@@ -80,7 +80,3 @@ void func_0041D268(void) {
 int func_0041D270(void) {
     return 0;
 }
-
-int func_0041D488(void) {
-    return 1;
-}

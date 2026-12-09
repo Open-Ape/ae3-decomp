@@ -1,0 +1,1 @@
+-O2 -G0 -DMALLOC_ALIGNMENT=16 -I{include}/newlib -I{include}/gcc

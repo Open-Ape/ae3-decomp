@@ -4,8 +4,3 @@ void func_00427220();
 void func_00427330() {
     func_00427220();
 }
-
-void func_004362B0();
-void func_0042BD10() {
-    func_004362B0();
-}
