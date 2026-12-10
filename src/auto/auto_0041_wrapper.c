@@ -4,38 +4,3 @@ void func_00416478();
 void func_00416B28() {
     func_00416478();
 }
-
-void __ieee754_acosf();
-void func_0041D628() {
-    __ieee754_acosf();
-}
-
-void func_0041DAE0();
-void func_0041D640() {
-    func_0041DAE0();
-}
-
-void func_0041DCA8();
-void func_0041D658() {
-    func_0041DCA8();
-}
-
-void func_0041DF18();
-void func_0041D670() {
-    func_0041DF18();
-}
-
-void func_0041E0A0();
-void func_0041D688() {
-    func_0041E0A0();
-}
-
-void __ieee754_powf();
-void func_0041D6A0() {
-    __ieee754_powf();
-}
-
-void func_0041EFD0();
-void func_0041D6B8() {
-    func_0041EFD0();
-}

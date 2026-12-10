@@ -1,0 +1,1 @@
+-O2 -G0 -D_IEEE_LIBM -D_FLT_LARGEST_EXPONENT_IS_NORMAL -D_FLT_NO_DENORMALS -I{include}/newlib -I{include}/gcc

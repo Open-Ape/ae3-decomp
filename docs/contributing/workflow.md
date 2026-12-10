@@ -82,6 +82,12 @@ were fixed this way; `tools/near_scan.py` lists them from the compiled drafts):
   {}` (a larger frame adds an unused local array: a compiled-out debug print).
 - **Operand order.** When retail adds base and index the other way round, an explicit `(u8 *)p + (i << n)` or a
   separate element-pointer temp can flip it.
+- **Structs passed by value.** A struct larger than 8 bytes is copied to the caller's stack and passed by address:
+  retail `lq`/`sq` pairs into `0(sp)` and then `move a1,sp` before the call. m2c shows this as `f(sp, M2C_FIELD(b,
+  s128 *, 0), M2C_FIELD(b, s128 *, 0x10), ...)` with an undeclared `sp`. Pass a struct of that many quadwords instead,
+  through a local copy (`({ Blk2 t = *(Blk2 *)b; t; })`): passing `*(Blk2 *)b` directly lets GCC pass `b` without
+  copying. The caller's unchanged first argument usually goes first (`f(arg0, copy)`). 13 functions matched this
+  way on 2026-12-09 (e.g. `func_001E234C`, `func_00384324`).
 - **Other argument kinds.** `por aN,zero,aM` is a 128-bit move (the parameter is `s128`); a constant retail puts in
   `$f12` (`mtc1 zero,$f12`) means the callee takes an `f32` there. m2c's undeclared `sp` / `sp0` is usually the
   address of a local (`s128 v = f(); g(&v);`) or a local array of the frame's size.

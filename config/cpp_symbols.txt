@@ -1155,3 +1155,8 @@ _ZN9LuaScript9setStringEPKcS1_ = 0x0036CF88; // type:func
 _ZN9Name32Map8checkAllEv = 0x0036D94C; // type:func
 _ZSt8for_eachIN9__gnu_cxx17__normal_iteratorIPP9HashTableI6Name32ESt6vectorIS5_SaIS5_EEEE10CheckTableET0_T_SD_SC_ = 0x005B9A50; // type:func
 _ZN10B_001661ECD1Ev = 0x00166238; // type:func
+// libsupc++ typeinfo objects (src/lib/libsupcxx-3.2/tinfo.cpp): each one is the word at +4 of its class's vtable,
+// and its name pointer leads to the matching mangled name in retail.
+_ZTIN10__cxxabiv117__class_type_infoE = 0x006B7F78; // type:data
+_ZTIN10__cxxabiv120__si_class_type_infoE = 0x006B7F68; // type:data
+_ZTISt9type_info = 0x006B7F88; // type:data

@@ -1,0 +1,1 @@
+-O2 -G0 -nostdinc++ -fno-implicit-templates -I{include}/libstdcxx -I{include}/libstdcxx/backward -I{include}/newlib -I{include}/gcc
