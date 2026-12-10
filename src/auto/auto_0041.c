@@ -38,38 +38,6 @@ int func_004197F8(void) {
     return 1;
 }
 
-extern char D_006B7E50[];
-void func_0041A690(char *p) {
-    *(void **)(p + 0) = D_006B7E50;
-}
-
-extern char D_006B7E50[];
-void func_0041A6A0(char *p) {
-    *(void **)(p + 0) = D_006B7E50;
-}
-
-extern char D_006B7F40[];
-void func_0041B910(char *p) {
-    *(void **)(p + 0) = D_006B7F40;
-}
-
-extern char D_006B7F40[];
-void func_0041B920(char *p) {
-    *(void **)(p + 0) = D_006B7F40;
-}
-
-int func_0041BA60(void) {
-    return 0;
-}
-
-int func_0041BA68(void) {
-    return 0;
-}
-
-int func_0041BA88(void) {
-    return 0;
-}
-
 void func_0041D260(char *p) {
     *(int *)(p + 0) = 0;
 }
@@ -79,8 +47,4 @@ void func_0041D268(void) {
 
 int func_0041D270(void) {
     return 0;
-}
-
-int func_0041D488(void) {
-    return 1;
 }

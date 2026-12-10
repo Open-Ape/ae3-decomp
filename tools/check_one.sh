@@ -14,8 +14,11 @@ cc="$CC_DIR"; [ -f "$dir/build.compiler" ] && cc="$(dirname "$CC_DIR")/$(tr -d '
 lib="$(ls -d "$cc"/lib/gcc-lib/ee/*/ 2>/dev/null | head -1)"
 # The 32-bit compiler cannot stat files on Windows drives under WSL, so everything is staged in /tmp.
 STAGE="$(mktemp -d)"; trap 'rm -rf "$STAGE"' EXIT
+flags="${flags//\{include\}/$STAGE/include}"   # as in tools/build.sh
 cp -r "$ROOT/include" "$STAGE/include"
-ls "$dir"/*.h >/dev/null 2>&1 && cp "$dir"/*.h "$STAGE/"
+# As tools/build.sh: a folder with headers is staged with its other sources (some files #include a .c, as libgcc's
+# dp_*.c include fp-bit.c) and *.def files (GCC's machmode.def)
+if ls "$dir"/*.h >/dev/null 2>&1; then cp "$dir"/*.h "$dir"/*.c "$STAGE/"; cp "$dir"/*.def "$STAGE/" 2>/dev/null || true; fi
 cp "$FILE" "$STAGE/"
 src="$STAGE/$(basename "$FILE")"
 (cd "$STAGE" && "$cc/bin/ee-gcc" -B"$lib" -B"$cc/ee/bin/" $flags -I"$STAGE/include" -I"$STAGE/include/libc" -I. \

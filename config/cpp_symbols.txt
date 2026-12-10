@@ -1145,3 +1145,8 @@ _ZNSt11__timepunctIcE2idE = 0x0072D620; // type:data
 _ZNSt8time_getIcE2idE = 0x0072D640; // type:data
 _ZNSt8time_putIcE2idE = 0x0072D628; // type:data
 _ZNSt8messagesIcE2idE = 0x0072D5A0; // type:data
+// libsupc++ typeinfo objects (src/lib/libsupcxx-3.2/tinfo.cpp): each one is the word at +4 of its class's vtable,
+// and its name pointer leads to the matching mangled name in retail.
+_ZTIN10__cxxabiv117__class_type_infoE = 0x006B7F78; // type:data
+_ZTIN10__cxxabiv120__si_class_type_infoE = 0x006B7F68; // type:data
+_ZTISt9type_info = 0x006B7F88; // type:data

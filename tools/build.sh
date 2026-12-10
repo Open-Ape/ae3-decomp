@@ -27,6 +27,8 @@ while IFS= read -r -d '' file; do
   # A folder can set its own flags in build.flags (e.g. src/lib/zlib-1.2.1 was built with -O2 by the original
   # developers); a folder with its own headers is staged as a whole so "local.h" includes work.
   flags="$FLAGS"; [ -f "$dir/build.flags" ] && flags="$(tr -d '\r\n' < "$dir/build.flags")"
+  # {include} in build.flags stands for the staged include/ folder (src/lib/newlib-2002-04: -I{include}/newlib).
+  flags="${flags//\{include\}/$STAGE/include}"
   # A folder can also name the compiler build in build.compiler (e.g. x030926 for the libraries), looked up next to
   # EE_GCC_DIR (both builds sit side by side in ~/ee-toolchains).
   cc="$CC_DIR"; lib="$LIB_DIR"
@@ -37,7 +39,8 @@ while IFS= read -r -d '' file; do
   fi
   if ls "$dir"/*.h >/dev/null 2>&1; then
     sdir="$STAGE/d/$(printf '%s' "$dir" | md5sum | cut -c1-12)"
-    [ -d "$sdir" ] || { mkdir -p "$sdir"; cp "$dir"/*.h "$dir"/*.c "$sdir/"; }
+    # *.def: files a header includes, such as GCC's machmode.def (src/lib/libgcc-3.2)
+    [ -d "$sdir" ] || { mkdir -p "$sdir"; cp "$dir"/*.h "$dir"/*.c "$sdir/"; cp "$dir"/*.def "$sdir/" 2>/dev/null || true; }
   else
     sdir="$STAGE"
   fi

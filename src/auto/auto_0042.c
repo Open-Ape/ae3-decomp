@@ -34,16 +34,7 @@ void func_004268A0(char *p, int v) {
     *(int *)(p + 712) = v;
 }
 
-extern int D_006A1300;
-int func_00428CA8(void) {
-    return D_006A1300;
-}
-
 extern char D_0072A518[];
 void *func_0042A510(void) {
     return D_0072A518;
-}
-
-int func_0042BF00(void) {
-    return 0;
 }

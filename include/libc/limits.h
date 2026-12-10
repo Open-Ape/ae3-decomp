@@ -1,4 +1,4 @@
-/* Minimal C library header (see stddef.h): 32-bit int and long on the EE. */
+/* Minimal C library header (see stddef.h): 32-bit int and 64-bit long on the EE (EE GCC 3.2, sizeof(long) == 8). */
 #ifndef _LIMITS_H
 #define _LIMITS_H
 #define CHAR_BIT 8
@@ -13,7 +13,7 @@
 #define INT_MIN (-2147483647 - 1)
 #define INT_MAX 2147483647
 #define UINT_MAX 4294967295U
-#define LONG_MIN (-2147483647L - 1)
-#define LONG_MAX 2147483647L
-#define ULONG_MAX 4294967295UL
+#define LONG_MIN (-9223372036854775807L - 1)
+#define LONG_MAX 9223372036854775807L
+#define ULONG_MAX 18446744073709551615UL
 #endif
