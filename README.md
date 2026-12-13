@@ -23,13 +23,13 @@ experimental recompilation, is used alongside it as a research tool.
 
 The compiler is found: Sony EE GCC 3.2 with `-Os` reproduces the game's code byte for byte (see
 [docs/build/toolchain.md](docs/build/toolchain.md)); some parts were built with `-O2` instead (the Sg2 sound engine,
-the C library and SDK code, and a few other modules: `src/lib/sg2/`, `src/m2c_o2/`). splat finds 27,121 functions (5,399,204 bytes of code) in
+the C library and SDK code, and a few other modules: `src/lib/sg2/`, `src/m2c_o2/`). splat finds 27,122 functions (5,399,368 bytes of code) in
 `.text` of the NTSC-U executable. Matched so far, per version ([ByteMatch](https://bytematch.dev/Open-Ape/ae3-decomp) tracks each update):
 
 | Version | Executable | Functions matched | Code bytes matched |
 |---|---|---|---|
-| NTSC-U | `SCUS_975.01` | 18,962 of 27,121 (69.92 %) | 34.66 % |
-| PAL | `SCES_536.42` | 18,955 of 27,122 (69.89 %) | 34.63 % |
+| NTSC-U | `SCUS_975.01` | 18,981 of 27,122 (69.98 %) | 34.73 % |
+| PAL | `SCES_536.42` | 18,981 of 27,122 (69.98 %) | 34.72 % |
 
 Both versions are built from the same source files: the PAL executable holds the same code at other addresses, and
 the few functions that differ carry their PAL lines in the same file ([docs/build/versions.md](docs/build/versions.md)).
