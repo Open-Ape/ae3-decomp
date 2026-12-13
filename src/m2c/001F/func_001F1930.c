@@ -42,7 +42,7 @@ s32 func_001EA9E4(s32);
 s32 func_0038AA78(void *, s32);
 void func_001E4BC4(Obj *, f32, f32, f32, f32, f32, u32);
 void func_001E4A64(Obj *, f32, f32, f32, f32, f32, u32);
-s32 func_001E7510(Obj *, v4si);
+void func_001E7510(Obj *, v4si);
 typedef struct { char s[32]; } __attribute__((aligned(16))) Name;
 s32 func_00362178(Name *);
 extern const Name D_006DC5A0;
