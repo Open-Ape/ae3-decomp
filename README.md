@@ -22,7 +22,7 @@ experimental recompilation, is used alongside it as a research tool.
 The compiler is found: Sony EE GCC 3.2 with `-Os` reproduces the game's code byte for byte (see
 [docs/build/toolchain.md](docs/build/toolchain.md)); some parts were built with `-O2` instead (the Sg2 sound engine,
 the C library and SDK code, and a few other modules: `src/lib/sg2/`, `src/m2c_o2/`). splat finds 27,121 functions (5,399,204 bytes of code) in
-`.text`. Matched so far: 18,831 functions (69.43 %), 34.35 % of code bytes ([ByteMatch](https://bytematch.dev/Open-Ape/ae3-decomp) tracks each update),
+`.text`. Matched so far: 18,842 functions (69.47 %), 34.48 % of code bytes ([ByteMatch](https://bytematch.dev/Open-Ape/ae3-decomp) tracks each update),
 all checked byte for byte and at full length by
 `tools/build.sh`, including every call target and global address (every relocated field resolved the way the linker
 would and compared with retail, except 8 fields in 4 expat functions, see
