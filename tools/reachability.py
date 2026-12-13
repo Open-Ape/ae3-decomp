@@ -17,7 +17,7 @@ from collections import deque
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import shape_transfer as st  # noqa: E402
-from symbols import address_of, function_sizes  # noqa: E402
+from symbols import address_of, function_sizes, original_asm  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TEXT_VRAM, TEXT_OFF, TEXT_END = 0x00100000, 0x1000, 0x00628258
@@ -71,7 +71,8 @@ def main():
                 queue.append(m)
     size = lambda n: sizes.get(address_of(n), 0)
     reached = list(depth)
-    todo = [n for n in reached if address_of(n) not in matched]
+    asm = original_asm()  # assembly in the original program: nothing to write in C
+    todo = [n for n in reached if address_of(n) not in matched and address_of(n) not in asm]
     total = sum(size(n) for n in funcs)
     r_bytes = sum(size(n) for n in reached)
     t_bytes = sum(size(n) for n in todo)
@@ -85,6 +86,9 @@ def main():
           f"({sum(size(n) for n in unreached)} bytes)")
     print(f"reached code: {r_bytes} of {total} bytes; still without C: {len(todo)} functions, {t_bytes} bytes "
           f"({100 * (r_bytes - t_bytes) / r_bytes:.2f} % of reached code has C)")
+    reached_asm = [n for n in reached if address_of(n) in asm and address_of(n) not in matched]
+    print(f"original assembly among the reached functions: {len(reached_asm)} "
+          f"({sum(size(n) for n in reached_asm)} bytes), not on the to-do list")
     print("to-do list, nearest first: build/reach_todo.txt")
 
 

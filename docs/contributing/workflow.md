@@ -206,6 +206,16 @@ removed. Keep library matches only inside that library's block of the executable
 that were kept on that basis, `f_call`, `luaX_error` and `expr` are now fully checked (their callees were located);
 `zError` and `zcalloc` read through tables of pointers, which cannot be compared byte for byte yet.
 
+## Functions that were assembly in the original
+
+Some functions were never C: the EE kernel call stubs (load a call number, `syscall`, return), the C library's
+string and memory routines written with 128-bit MMI instructions, a few Sony SDK routines (interrupt masking, cache
+operations) and the program entry code. They are listed in `config/original_asm.txt` with their kind. Do not wrap
+them in C with register variables and inline asm: they get no source file, the local split (`asm/`) stands for
+them, `tools/progress.py` reports them on their own line and `tools/reachability.py` leaves them off the to-do
+list. Add a function to the list only when its retail code shows it was hand-written (instructions or register use
+the compiler never produces), and say so in the pull request.
+
 ## objdiff
 
 [objdiff](https://github.com/encounter/objdiff) shows a function next to the retail code and updates as you edit,

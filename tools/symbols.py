@@ -100,3 +100,15 @@ def function_sizes():
             cache.parent.mkdir(exist_ok=True)
             cache.write_text(json.dumps({"stamp": stamp, "sizes": _sizes}), encoding="utf-8")
     return _sizes
+
+
+def original_asm():
+    """address -> kind for the functions that were assembly in the original program (config/original_asm.txt)."""
+    path = ROOT / "config" / "original_asm.txt"
+    table = {}
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            m = re.match(r"\s*([A-Za-z_]\w*)\s*=\s*(\w+)", line)
+            if m and address_of(m.group(1)) is not None:
+                table[address_of(m.group(1))] = m.group(2)
+    return table

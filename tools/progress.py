@@ -5,6 +5,8 @@ usage: python3 tools/progress.py [--markdown] [--badge FILE] [--largest-unmatche
 Counts the functions splat found in .text (asm/*.s, from `splat split`) and the matched ones: functions named
 func_XXXXXXXX that are defined in src/ and that `tools/build.sh` reported as OK (build/matched.txt). Prints counts
 and the share of code bytes. Run tools/build.sh first so build/matched.txt is current.
+Functions that were assembly in the original program (config/original_asm.txt) are reported on their own line and
+are not part of the matched count.
 --badge FILE also writes a shields.io "endpoint" JSON (the README's Code badge reads docs/progress.json).
 """
 import argparse
@@ -14,7 +16,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from symbols import address_of, function_sizes  # noqa: E402
+from symbols import address_of, function_sizes, original_asm  # noqa: E402
 
 def functions():
     """address -> size in bytes, from the split assembly (functions are counted by address, so a function counts
@@ -63,8 +65,13 @@ def main():
     else:
         print(f"functions: {len(done)} / {len(sizes)} matched ({100.0 * len(done) / max(1, len(sizes)):.2f} %)")
         print(f"code:      {done_bytes} / {total_bytes} bytes ({100.0 * done_bytes / max(1, total_bytes):.2f} %)")
+    # Functions that were assembly in the original program: listed apart, never counted as matched C.
+    asm = set(original_asm()) & set(sizes) - done
+    if asm and not args.markdown:
+        print(f"original assembly (config/original_asm.txt): {len(asm)} functions, "
+              f"{sum(sizes[a] for a in asm)} bytes, not counted above")
     if args.largest_unmatched:
-        largest = sorted(sizes.keys() - done, key=lambda addr: (-sizes[addr], addr))[:args.largest_unmatched]
+        largest = sorted(sizes.keys() - done - set(original_asm()), key=lambda addr: (-sizes[addr], addr))[:args.largest_unmatched]
         print(f"\nLargest {len(largest)} unmatched functions ({sum(sizes[a] for a in largest):,} retail bytes)")
         if args.markdown:
             print("\n| Address | Retail bytes |\n|---|---:|")

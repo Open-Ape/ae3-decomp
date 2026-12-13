@@ -48,6 +48,11 @@ write the literal; if retail moves a float to VU0 only after a later call, updat
 (`scale *= f()`) instead of a new local; an unused 16-byte frame is a dead local `v4sf tmp[1]`; `min.s` comes from
 g++'s `<?` operator (C++ only).
 
+**Single instructions with no C form.** Besides the helpers above, a one-line inline-asm helper is accepted for one
+instruction that C cannot express: `plzcw` on a scalar (`src/m2c/003A/func_003ACFA0.c`), `min.s` where retail issues
+it before the compiler's own `<?` would (`src/cpp/0039/func_00390908.cpp`), and the FPU-only truncation
+`cvt.w.s` + `cvt.s.w`. Not accepted: empty asm statements or `.set` directives used as scheduling barriers.
+
 ## 128-bit compares
 
 `==` on a 128-bit type does not compile ("unsupported wide integer operation"). Retail's

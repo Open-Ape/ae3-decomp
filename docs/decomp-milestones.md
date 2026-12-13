@@ -1,6 +1,6 @@
 # NTSC-U decompilation milestones
 
-At the December 12, 2026 checkpoint, the project counts **18,874 of 27,121 functions (69.59%)** and **1,855,056 of 5,399,204 retail code bytes (34.36%)**. That leaves 8,247 functions and 3,544,148 bytes. Sources that depended on compiler settings or inline assembly still under review were withdrawn from the tree at this checkpoint, so some totals quoted in the entries below are higher. Percentages use the current split of `SCUS_975.01`. If better evidence changes a function boundary, record the denominator change separately from new matches.
+At the December 12, 2026 checkpoint, the project counts **18,831 of 27,121 functions (69.43%)** and **1,854,688 of 5,399,204 retail code bytes (34.35%)**. That leaves 8,290 functions and 3,544,516 bytes, of which 181 functions (7,196 bytes) were assembly in the original program and are listed in `config/original_asm.txt`. Sources that depended on compiler settings or inline assembly still under review were withdrawn from the tree at this checkpoint, so some totals quoted in the entries below are higher. Percentages use the current split of `SCUS_975.01`. If better evidence changes a function boundary, record the denominator change separately from new matches.
 
 ## Targets
 
