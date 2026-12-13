@@ -42,7 +42,7 @@ typedef struct {
 } Obj;
 
 extern s32 D_006A5B08;
-extern Entry D_006349C8[];
+extern Entry D_006349C8[], D_00633EE0[];
 extern Entry30 D_00633C18[];
 extern f32 D_00633EA0[];
 
@@ -65,51 +65,57 @@ static inline s32 getMgr(void) {
     return D_006A5B08;
 }
 
-void func_00156D5C(Obj *obj, f32 scale) {
-    s32 idx = func_001531D4(obj, 5);
-    State *st = func_001524C0(obj, 5);
-    s32 mgr = getMgr();
-    s32 i;
-
-    for (i = 0; i < 1; i++) {
-        Entry *e = &D_006349C8[i];
-        func_0038BC98(mgr, e->f4C, mkvec(D_00633C18[idx].f28 + 0.05f, e->f44 + 0.5f - 0.02f, 1.0f, 1.0f));
-        if (i == st->f24 && !obj->f17C) {
-            if (0.84f <= e->f50) {
-                *(s32 *)&e->f50 = ONE_BITS; /* 1.0f */
-            } else {
-                e->f50 = e->f50 + 0.16f;
-            }
-        } else {
-            if (D_006349C8[i].f50 <= 0.16f) {
-                D_006349C8[i].f50 = 0.0f;
-            } else {
-                D_006349C8[i].f50 = D_006349C8[i].f50 - 0.16f;
-            }
-        }
-        func_0038BB7C(mgr, D_006349C8[i].f4C, D_006349C8[i].f50 * scale);
-    }
-
-    if (scale <= 0.0f) {
-        return;
-    }
-
-    for (i = 0; i < 1; i++) {
-        s32 k = i - st->f24 + 3;
-        Entry *e;
-        if (k <= 0) {
-            k = 0;
-        } else if (k >= 7) {
-            k = 7;
-        }
-        if (st->f2C) {
-            D_006349C8[i].f44 = D_006349C8[i].f44 + (D_00633EA0[k] - D_006349C8[i].f44) * 0.16f;
-        } else {
-            D_006349C8[i].f44 = D_006349C8[i].f44 - (D_006349C8[i].f44 - D_00633EA0[k]) * 0.16f;
-        }
-        e = &D_006349C8[i];
-        func_0038D9CC(e->f40, 0xC);
-        func_0038EBB8(e->f40, D_00633C18[idx].f28 - 0.51f, e->f44);
-        func_0038DBF8(e->f40, 0, scale);
-    }
+/* Passing entries as a pointer keeps the address live across the manager
+ * lookup. Expand the two table references at their original use sites. */
+#define UPDATE_ENTRY(fn, group, entries) \
+void fn(Obj *obj, f32 scale) { \
+    s32 idx = func_001531D4(obj, group); \
+    State *st = func_001524C0(obj, group); \
+    s32 mgr = getMgr(); \
+    s32 i; \
+ \
+    for (i = 0; i < 1; i++) { \
+        Entry *e = &entries[i]; \
+        func_0038BC98(mgr, e->f4C, mkvec(D_00633C18[idx].f28 + 0.05f, e->f44 + 0.5f - 0.02f, 1.0f, 1.0f)); \
+        if (i == st->f24 && !obj->f17C) { \
+            if (0.84f <= e->f50) { \
+                *(s32 *)&e->f50 = ONE_BITS; /* 1.0f */ \
+            } else { \
+                e->f50 = e->f50 + 0.16f; \
+            } \
+        } else { \
+            if (entries[i].f50 <= 0.16f) { \
+                entries[i].f50 = 0.0f; \
+            } else { \
+                entries[i].f50 = entries[i].f50 - 0.16f; \
+            } \
+        } \
+        func_0038BB7C(mgr, entries[i].f4C, entries[i].f50 * scale); \
+    } \
+ \
+    if (scale <= 0.0f) { \
+        return; \
+    } \
+ \
+    for (i = 0; i < 1; i++) { \
+        s32 k = i - st->f24 + 3; \
+        Entry *e; \
+        if (k <= 0) { \
+            k = 0; \
+        } else if (k >= 7) { \
+            k = 7; \
+        } \
+        if (st->f2C) { \
+            entries[i].f44 = entries[i].f44 + (D_00633EA0[k] - entries[i].f44) * 0.16f; \
+        } else { \
+            entries[i].f44 = entries[i].f44 - (entries[i].f44 - D_00633EA0[k]) * 0.16f; \
+        } \
+        e = &entries[i]; \
+        func_0038D9CC(e->f40, 0xC); \
+        func_0038EBB8(e->f40, D_00633C18[idx].f28 - 0.51f, e->f44); \
+        func_0038DBF8(e->f40, 0, scale); \
+    } \
 }
+
+UPDATE_ENTRY(func_00156D5C, 5, D_006349C8)
+UPDATE_ENTRY(func_001534E8, 0, D_00633EE0)

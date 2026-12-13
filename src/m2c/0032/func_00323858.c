@@ -474,7 +474,7 @@ extern M2C_UNK D_00741B90;
 extern s8 D_00741C30;
 extern M2C_UNK D_00741C40;
 
-void func_00323858(void *arg0) {
+static inline __attribute__((always_inline)) void destroy(void *arg0, int release) {
     s32 temp_t7;
     void *temp_v0;
     void *var_s0;
@@ -494,5 +494,18 @@ void func_00323858(void *arg0) {
     if (temp_t7 != 0) {
         func_0041A3D8(temp_t7);
     }
-    func_0041A3B0(var_s0);
+    if (release)
+        func_0041A3B0(var_s0);
+}
+
+void func_00323730(void *arg0) {
+    destroy(arg0, 0);
+}
+
+void func_003237C4(void *arg0) {
+    destroy(arg0, 0);
+}
+
+void func_00323858(void *arg0) {
+    destroy(arg0, 1);
 }

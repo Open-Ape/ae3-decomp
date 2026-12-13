@@ -2,10 +2,10 @@
 
 usage: python3 tools/compare_obj.py <object.o> [function ...] [--unresolved]
 
-Each function symbol in the object's .text named func_XXXXXXXX (the address it has in SCUS_975.01) is compared word
-for word with the retail code at that address. Relocated fields (call targets, %hi/%lo address halves, $gp offsets,
+Each function with a known retail address in .text, .text.* or .gnu.linkonce.t.* is compared word for word
+with SCUS_975.01 at that address. Relocated fields (call targets, %hi/%lo address halves, $gp offsets,
 branches to other functions) are filled in the way the linker would: symbols are named after their retail address
-(func_XXXXXXXX, D_XXXXXXXX, jtbl_XXXXXXXX), and references into the object's own .text are mapped to the retail
+(func_XXXXXXXX, D_XXXXXXXX, jtbl_XXXXXXXX), and references into the object's code sections are mapped to the retail
 address of the function they point into. Only references that cannot be placed (for example a string constant in the
 object's own .rodata) stay masked; the report counts them as "unresolved" (--unresolved lists them). Exit code 0
 only if every compared function matches.
@@ -52,13 +52,11 @@ def main():
     wanted = set(a for a in sys.argv[2:] if a != "--unresolved")
     rom = BASEROM.read_bytes()
     secs = sections(obj)
-    text_index = next(i for i, s in enumerate(secs) if s["name"] == ".text")
-    text = secs[text_index]
-    code = bytearray(obj[text["offset"]:text["offset"] + text["size"]])
-
+    code_sections = {i for i, s in enumerate(secs) if s["type"] == 1 and
+                     (s["name"] == ".text" or s["name"].startswith((".text.", ".gnu.linkonce.t.")))}
     symtab = next(s for s in secs if s["type"] == 2)
     strtab = secs[symtab["link"]]
-    symbols, functions, object_sizes, local_symbols = [], [], {}, set()
+    symbols, by_section, object_sizes, local_symbols = [], {}, {}, set()
     for off in range(symtab["offset"], symtab["offset"] + symtab["size"], 16):
         name_off, value, size, info, _, shndx = struct.unpack_from("<IIIBBH", obj, off)
         name = obj[strtab["offset"] + name_off:obj.index(b"\0", strtab["offset"] + name_off)].decode()
@@ -66,21 +64,35 @@ def main():
         if info >> 4 == 0:  # STB_LOCAL
             local_symbols.add(len(symbols) - 1)
         object_sizes[len(symbols) - 1] = size
-        if (info & 0xF) == 2 and shndx == text_index and address_of(name) is not None:
-            functions.append((name, value, size))
-    if not functions:
+        if (info & 0xF) == 2 and shndx in code_sections and address_of(name) is not None:
+            by_section.setdefault(shndx, []).append((name, value, size))
+    if not by_section:
         # e.g. a library file none of whose functions has been located in the game yet
         print(f"{pathlib.Path(sys.argv[1]).name}: no functions with a known address (nothing to compare)")
         sys.exit(0)
 
+    all_ok = True
+    for position, index in enumerate(sorted(by_section)):
+        ok = compare_section(obj, rom, secs, index, symbols, by_section, object_sizes, local_symbols,
+                             wanted, show_unresolved, check_data=position == 0)
+        all_ok &= ok
+    sys.exit(0 if all_ok else 1)
+
+
+def compare_section(obj, rom, secs, text_index, symbols, by_section, object_sizes, local_symbols,
+                    wanted, show_unresolved, check_data):
+    # Each executable section has its own offsets and independent HI16/LO16 relocation groups.
+    text = secs[text_index]
+    code = bytearray(obj[text["offset"]:text["offset"] + text["size"]])
+    functions = by_section[text_index]
     # $gp offsets to local symbols are stored relative to the object's own gp value (.reginfo ri_gp_value)
     reginfo = next((x for x in secs if x["type"] == 0x70000006), None)
     gp0 = struct.unpack_from("<i", obj, reginfo["offset"] + 20)[0] if reginfo else 0
     gprel_offset = lambda sym, insn: sext16(insn) + (gp0 if sym in local_symbols else 0)
 
-    def text_to_retail(offset):
-        """Retail address of an offset in this object's .text (inside one of its func_XXXXXXXX), or None."""
-        for name, value, size in functions:
+    def text_to_retail(offset, section=text_index):
+        """Retail address of a position inside a known function in the specified section."""
+        for name, value, size in by_section.get(section, ()):
             if value <= offset < value + size:
                 return address_of(name) + offset - value
         return None
@@ -91,16 +103,14 @@ def main():
         address = address_of(name)
         if address is not None:
             return address + addend
-        if shndx == text_index:  # section symbol or local label in our own .text
-            return text_to_retail(value + addend)
-        return None
+        return text_to_retail(value + addend, shndx)
 
     def retail_word(address):
         return struct.unpack_from("<I", rom, address - TEXT_VRAM + TEXT_OFFSET)[0]
 
     data_relocs = {}  # section index -> {offset in that section: symbol index} for its R_MIPS_32 pointers
     for s in secs:
-        if s["type"] == 9 and s["info"] != text_index:
+        if s["type"] == 9 and s["info"] not in by_section:
             table = data_relocs.setdefault(s["info"], {})
             for off in range(s["offset"], s["offset"] + s["size"], 8):
                 r_offset, r_info = struct.unpack_from("<II", obj, off)
@@ -143,9 +153,10 @@ def main():
                 addend, = struct.unpack_from("<I", ours, i)
                 p_name, p_value, _, p_shndx = symbols[pointers[here]]
                 known = address_of(p_name)
-                if p_shndx == text_index and known is None and text_to_retail(p_value + addend) is not None:
+                code_target = text_to_retail(p_value + addend, p_shndx)
+                if known is None and code_target is not None:
                     # e.g. a switch jump table: a code position inside a function whose address is known
-                    if text_to_retail(p_value + addend) != retail_pointer:
+                    if code_target != retail_pointer:
                         return False
                 elif known is not None:
                     if known + addend != retail_pointer:
@@ -184,8 +195,8 @@ def main():
     # Pair %hi and %lo by the instructions themselves: the %hi `lui` sets the register that the %lo instruction uses
     # as its base. A %lo's partner is the nearest such `lui` before it (same symbol); a %hi's partners are the %lo
     # entries that chose it, and also the nearest such %lo after it (several branches may each load the %hi and then
-    # share one %lo). The order of the relocation entries is not used: the assembler sometimes writes a %hi entry
-    # after its %lo. Pairs are worked out before any field is filled in.
+    # share one %lo). Also recognize an explicit run of HI16 relocations followed by their shared LO16.
+    # Pairs are worked out before any field is filled in.
     all_hi = [(o, s) for o, t, s in relocs if t == R_MIPS_HI16]
     all_lo = [(o, s) for o, t, s in relocs if t == R_MIPS_LO16]
     base_of = lambda o: (word(o) >> 21) & 0x1F
@@ -199,7 +210,29 @@ def main():
 
     lo_hi = {lo: nearest(lo, [o for o, s in all_hi if s == sym and rt_of(o) == base_of(lo)]) for lo, sym in all_lo}
     hi_los = {hi: {lo for lo, h in lo_hi.items() if h == hi} for hi, _ in all_hi}
+    # GAS groups alternative LUI instructions before one LO16 in the relocation table even when a branch
+    # executes the last LUI in a delay slot and jumps backwards to the ADDIU. Looking for the next low
+    # instruction in address order can then pick a different function's reference to the same section.
+    grouped_lo = {}
+    pending = []
+    for offset, kind, sym in relocs:
+        if kind == R_MIPS_HI16:
+            if pending and pending[-1][1] != sym:
+                pending.clear()
+            pending.append((offset, sym))
+            continue
+        if kind == R_MIPS_LO16 and len(pending) > 1:
+            primary = lo_hi[offset]
+            if (primary, sym) in pending:
+                for hi, hi_sym in pending:
+                    if (not hi_los[hi] and hi_sym == sym and rt_of(hi) == base_of(offset)
+                            and (word(hi) & 0xFFFF) == (word(primary) & 0xFFFF)):
+                        grouped_lo[hi] = offset
+        pending.clear()
     for hi, sym in all_hi:
+        if hi in grouped_lo:
+            hi_los[hi].add(grouped_lo[hi])
+            continue
         same = [o for o, s in all_lo if s == sym and base_of(o) == rt_of(hi)]
         after = [o for o in same if o > hi]
         if after:
@@ -329,6 +362,8 @@ def main():
                     print(f"    +0x{o - value:X}: relocation type {rtype} to {target}")
     # Named data defined in this object (config/symbol_addrs.txt gives its address, e.g. zlib's z_errmsg) must have
     # the retail contents, all of it; pointers stored in it are checked as in the %hi/%lo data check.
+    if not check_data:
+        return all_ok
     for index, (name, value, kind, shndx) in enumerate(symbols):
         address = address_of(name) if kind == 1 and not wanted and not ADDRESS_NAME.match(name) else None
         if address is None or not 0 < shndx < len(secs) or secs[shndx]["type"] != 1:
@@ -336,7 +371,7 @@ def main():
         ok = same_data(shndx, value, address, length=object_sizes[index])
         all_ok &= ok
         print(f"{name}: data, {object_sizes[index]} bytes: {'same as retail' if ok else 'DIFFERS (data)'}")
-    sys.exit(0 if all_ok else 1)
+    return all_ok
 
 
 if __name__ == "__main__":

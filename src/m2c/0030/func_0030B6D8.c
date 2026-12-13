@@ -212,7 +212,7 @@ typedef struct {
     s32 h;
 } T30B;
 
-void func_0030B6D8(T30B *arg0) {
+static inline __attribute__((always_inline)) void destroy(T30B *arg0, int release) {
     arg0->vt = &D_006B0AE0;
     if (func_0037052C(arg0->h) & 0xFF) {
         func_001F0268(func_003704E8(arg0->h));
@@ -221,5 +221,18 @@ void func_0030B6D8(T30B *arg0) {
     func_00288530(3);
     func_0028E700(arg0->sub);
     func_0025B5F0(arg0);
-    func_0041A3B0(arg0);
+    if (release)
+        func_0041A3B0(arg0);
+}
+
+void func_0030B5E0(T30B *arg0) {
+    destroy(arg0, 0);
+}
+
+void func_0030B65C(T30B *arg0) {
+    destroy(arg0, 0);
+}
+
+void func_0030B6D8(T30B *arg0) {
+    destroy(arg0, 1);
 }

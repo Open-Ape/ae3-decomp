@@ -158,7 +158,7 @@ typedef struct {
     s32 b;
 } Pair_17CE20;
 
-void func_0017CE20(void *arg0) {
+static inline __attribute__((always_inline)) void destroy(void *arg0, int release) {
     s32 i;
     s32 h;
     Pair_17CE20 *e;
@@ -178,5 +178,18 @@ loop:
     if (M2C_FIELD(arg0, s32 *, 0x2C) != 0) {
         func_0036EDE8(M2C_FIELD(arg0, s32 *, 0x2C));
     }
-    func_0041A3B0(arg0);
+    if (release)
+        func_0041A3B0(arg0);
+}
+
+void func_0017CD08(void *arg0) {
+    destroy(arg0, 0);
+}
+
+void func_0017CD94(void *arg0) {
+    destroy(arg0, 0);
+}
+
+void func_0017CE20(void *arg0) {
+    destroy(arg0, 1);
 }

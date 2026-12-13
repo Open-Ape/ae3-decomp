@@ -274,7 +274,7 @@ typedef struct {
     s32 m858;
 } S1FC024;
 
-void func_001FC024(S1FC024 *arg0) {
+static inline __attribute__((always_inline)) void destroy(S1FC024 *arg0, int release) {
     arg0->vt = &D_006AD8C8;
     if (func_0037052C(arg0->m858) & 0xFF) {
         func_001F0268(func_003704E8(arg0->m858));
@@ -290,5 +290,18 @@ void func_001FC024(S1FC024 *arg0) {
     func_001F7964(arg0->m744);
     func_0028E700(arg0->m23C);
     func_0025B5F0(arg0);
-    func_0041A3B0(arg0);
+    if (release)
+        func_0041A3B0(arg0);
+}
+
+void func_001FBEA4(S1FC024 *arg0) {
+    destroy(arg0, 0);
+}
+
+void func_001FBF64(S1FC024 *arg0) {
+    destroy(arg0, 0);
+}
+
+void func_001FC024(S1FC024 *arg0) {
+    destroy(arg0, 1);
 }

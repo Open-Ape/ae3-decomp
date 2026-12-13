@@ -146,7 +146,7 @@ extern s8 D_00742190;
 extern M2C_UNK D_007421A0;
 extern M2C_UNK func_00346C58;
 
-void func_0033C234(void *arg0) {
+static inline __attribute__((always_inline)) void destroy(void *arg0, int release) {
     void *temp_s0;
     void *temp_s0_2;
 
@@ -163,5 +163,14 @@ void func_0033C234(void *arg0) {
         func_0033A1D0(temp_s0_2);
         func_0041A3B0(temp_s0_2);
     }
-    func_0041A3B0(arg0);
+    if (release)
+        func_0041A3B0(arg0);
+}
+
+void func_0033C1B8(void *arg0) {
+    destroy(arg0, 0);
+}
+
+void func_0033C234(void *arg0) {
+    destroy(arg0, 1);
 }

@@ -230,7 +230,7 @@ extern M2C_UNK D_007726C8;
 extern M2C_UNK D_00772728;
 extern M2C_UNK D_00772748;
 
-void func_0029A1B4(M2C_UNK **arg0) {
+static inline __attribute__((always_inline)) void destroy(M2C_UNK **arg0, int release) {
     void **temp_t7;
 
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_006AFED8;
@@ -246,5 +246,18 @@ void func_0029A1B4(M2C_UNK **arg0) {
     }
     func_00240674();
     func_0052A4E0(arg0);
-    func_0041A3B0(arg0);
+    if (release)
+        func_0041A3B0(arg0);
+}
+
+void func_0029A074(M2C_UNK **arg0) {
+    destroy(arg0, 0);
+}
+
+void func_0029A114(M2C_UNK **arg0) {
+    destroy(arg0, 0);
+}
+
+void func_0029A1B4(M2C_UNK **arg0) {
+    destroy(arg0, 1);
 }

@@ -193,3 +193,30 @@
   label at all, after an unconditional jump, opening its own stack frame) and the executable split again; drafts of
   the separated functions.
 - 2026-12-06: drafts of the functions the second split separated: 66 matches.
+
+### December 9, 2026
+
+The full Ubuntu EE GCC build at `e8f796ac` matched 16,413 functions. Checking its saved objects against retail identified 17 more functions (4,176 bytes) whose addresses were missing from the symbol maps.
+
+| Source | New functions | Retail bytes |
+|---|---:|---:|
+| Expat XML token scanning and encoding conversion | 9 | 3,236 |
+| Lua API and debug information | 5 | 756 |
+| zlib `inflateSyncPoint` | 1 | 56 |
+| C++ complete-object destructors | 2 | 128 |
+
+The 15 library symbols occur at the same offsets relative to previously matched functions in their respective objects. The retail vtables at `0x006A5EB0` and `0x006B40C0` point to the complete-object destructors at `0x00166238` and `0x0036C33C`. After assigning the names, `tools/compare_obj.py` matched every byte of all 17 functions with zero unresolved relocations.
+
+Rechecking all 12,276 saved objects retained every previously matched symbol. The resulting total is 16,430 of 27,124 functions (60.57%) and 1,395,436 of 5,399,252 code bytes (25.84%). This update changed symbol maps only and used the existing EE GCC build for verification.
+
+Four more C++ functions matched in the same objects. The base-object constructor at `0x0015E8B4` occupies 1,452 bytes immediately before the known complete-object constructor at `0x0015EE60`. The retail output-stream vtables identify the complete and deleting destructors at `0x00625FE8` and `0x00626050` and the output-string-stream deleting destructor at `0x006269E8`. These four comparisons resolved all 146 relocation fields and added 1,884 bytes. A proposed fifth destructor failed at `+0xC` and was excluded.
+
+Every previously matched symbol passed the saved-object recheck. The total is 16,434 of 27,124 functions (60.59%) and 1,397,320 of 5,399,252 bytes (25.88%). The next [function and code-byte milestone](../decomp-milestones.md) is 61% and 30%, respectively.
+
+The object checker now compares mapped functions in dedicated code sections as well as the main text section. Four 32-byte virtual destructor thunks emitted by EE GCC in `func_006268B8.o` matched at `0x00626030`, `0x006260A8`, `0x006269C8` and `0x00626B00`. Each adjusts the object pointer and jumps to its destructor. All four jump targets resolved. In two test copies of the object, changing an instruction and redirecting a relocation each caused the checker to reject the affected thunk.
+
+The retail vtable entry at `0x006B7C50` points to `0x00626B00`. A fresh split moved the start of this routine past four bytes of leading padding. All other function starts and sizes stayed the same. Rechecking 12,276 saved EE objects retained all previous matches. The checker reported 13 additional symbol names, representing four previously uncounted addresses and 128 newly matched bytes. The updated total is **16,438 of 27,124 functions (60.60%)** and **1,397,448 of 5,399,248 bytes (25.88%)**.
+
+Two restored C sources account for another 936 bytes. The 164-byte file-write wrapper at `0x001DC87C` came from the archived `ua_big` build. The temporary compilation directory recorded in its EE object agrees with that build's log. Its old 236-byte split extended into the next routine at `0x001DC920`. The existing split now ends at that address, and all four relocations resolve. The 772-byte initializer at `0x0041A088` was restored from `1a094349` with its original `-O2 -G0` settings. Its saved EE object matches with all 72 relocations resolved.
+
+The checker passed all 12,278 distinct saved object paths and retained all previous matches. The new totals are **16,440 of 27,124 functions (60.61%)** and **1,398,384 of 5,399,248 bytes (25.90%)**. These results use the archived EE builds. A fresh compilation of the restored sources and the pending research candidates requires the Ubuntu toolchain.

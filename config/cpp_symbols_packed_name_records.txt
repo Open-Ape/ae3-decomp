@@ -1,0 +1,4 @@
+// The second entry constructs an eight-byte heap object at 0x0030F82C and 0x0030FA0C.
+// GCC emits the adjacent base and complete constructors in this order.
+_ZN10C_00311464C2EPK10PackedName = 0x00311464; // type:func
+_ZN10C_00311464C1EPK10PackedName = 0x00311B8C; // type:func

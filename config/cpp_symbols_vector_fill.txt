@@ -1,0 +1,11 @@
+// GCC 3.2 vector fill insertion, resize, and their out-of-line fill helpers.
+_ZNSt6vectorIP14Object0049BA4CSaIS1_EE14_M_fill_insertEN9__gnu_cxx17__normal_iteratorIPS1_S3_EEjRKS1_ = 0x0049BA4C; // type:func
+_ZSt4fillIN9__gnu_cxx17__normal_iteratorIPP14Object0049BA4CSt6vectorIS3_SaIS3_EEEES3_EvT_S9_RKT0_ = 0x0049BC60; // type:func
+_ZSt6fill_nIPP14Object0049BA4CjS1_ET_S3_T0_RKT1_ = 0x0049BC94; // type:func
+_ZSt6fill_nIN9__gnu_cxx17__normal_iteratorIPP14Object0049BA4CSt6vectorIS3_SaIS3_EEEEjS3_ET_S9_T0_RKT1_ = 0x0049BCB8; // type:func
+_ZNSt6vectorIP14Object0049BA4CSaIS1_EE6resizeEjRKS1_ = 0x0049BE54; // type:func
+_ZNSt6vectorIiSaIiEE14_M_fill_insertEN9__gnu_cxx17__normal_iteratorIPiS1_EEjRKi = 0x004EBE68; // type:func
+_ZSt4fillIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEEiEvT_S7_RKT0_ = 0x004EC6D4; // type:func
+_ZSt6fill_nIPijiET_S1_T0_RKT1_ = 0x004EC708; // type:func
+_ZSt6fill_nIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEEjiET_S7_T0_RKT1_ = 0x004EC72C; // type:func
+_ZNSt6vectorIiSaIiEE6resizeEjRKi = 0x00619E94; // type:func

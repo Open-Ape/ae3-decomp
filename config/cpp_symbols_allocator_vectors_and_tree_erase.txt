@@ -1,0 +1,20 @@
+// GCC 3.2 allocator-backed vectors, record copies, and the unsigned-key tree erasure.
+_ZNSt8_Rb_treeIjSt4pairIKjSsESt10_Select1stIS2_ESt4lessIjESaIS2_EE8_M_eraseEPSt13_Rb_tree_nodeIS2_E = 0x004C9428; // type:func
+_ZSt28_Rb_tree_rebalance_for_erasePSt18_Rb_tree_node_baseRS0_S1_S1_ = 0x004C9494; // type:func
+_ZNSt4pairIKjSsED1Ev = 0x004C981C; // type:func
+_ZNSt14__simple_allocISt13_Rb_tree_nodeISt4pairIKjSsEESt23__malloc_alloc_templateILi0EEE10deallocateEPS4_j = 0x004C98D8; // type:func
+_ZNSt6vectorI13Group005111E815RecordAllocatorIS0_EE13_M_insert_auxEN9__gnu_cxx17__normal_iteratorIPS0_S3_EERKS0_ = 0x0050F944; // type:func
+_ZNSt6vectorI14Record00510FE015RecordAllocatorIS0_EE13_M_insert_auxEN9__gnu_cxx17__normal_iteratorIPS0_S3_EERKS0_ = 0x0050FCD8; // type:func
+_ZNSt6vectorI14Record00510FE015RecordAllocatorIS0_EEaSERKS3_ = 0x00510FE0; // type:func
+_ZSt24__uninitialized_copy_auxIN9__gnu_cxx17__normal_iteratorIPK14Record00510FE0St6vectorIS2_15RecordAllocatorIS2_EEEEPS2_ET0_T_SC_SB_12__false_type = 0x0051118C; // type:func
+_ZSt24__uninitialized_copy_auxIN9__gnu_cxx17__normal_iteratorIP13Group005111E8St6vectorIS2_15RecordAllocatorIS2_EEEES8_ET0_T_SA_S9_12__false_type = 0x005111E8; // type:func
+_ZSt24__uninitialized_copy_auxIN9__gnu_cxx17__normal_iteratorIP14Record00510FE0St6vectorIS2_15RecordAllocatorIS2_EEEES8_ET0_T_SA_S9_12__false_type = 0x005112BC; // type:func
+_ZN13Group005111E8D1Ev = 0x005121D0; // type:func
+_ZNSt18_Vector_alloc_baseI14Record00510FE015RecordAllocatorIS0_ELb0EEC2ERKS2_ = 0x00512334; // type:func
+_ZNSt12_Vector_baseI14Record00510FE015RecordAllocatorIS0_EED2Ev = 0x00512344; // type:func
+_ZNSt18_Vector_alloc_baseI14Record00510FE015RecordAllocatorIS0_ELb0EE13_M_deallocateEPS0_j = 0x00512370; // type:func
+_ZSt13__destroy_auxIP14Record00510FE0EvT_S2_12__false_type = 0x005123EC; // type:func
+_ZNSt6vectorI14Record00510FE015RecordAllocatorIS0_EE7reserveEj = 0x005124C4; // type:func
+_ZN15RecordAllocatorI14Record00510FE0E8allocateEj = 0x005125E8; // type:func
+_ZNSt12_Vector_baseI14Record00510FE015RecordAllocatorIS0_EEC2EjRKS2_ = 0x0051393C; // type:func
+_ZSt6__copyIPK14Record00510FE0PS0_ET0_T_S5_S4_St26random_access_iterator_tag = 0x00513A54; // type:func

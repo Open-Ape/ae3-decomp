@@ -1,0 +1,8 @@
+// GCC 3.2 deque clear and pointer-vector insertion instantiations with their out-of-line helpers.
+_ZNSt5dequeI14Record005D77ECSaIS0_EE5clearEv = 0x005D77EC; // type:func
+_ZNSt6vectorIP12Slot00521F68SaIS1_EE13_M_insert_auxEN9__gnu_cxx17__normal_iteratorIPS1_S3_EERKS1_ = 0x00521F68; // type:func
+_ZNSt6vectorIP12Slot005DA7B8SaIS1_EE13_M_insert_auxEN9__gnu_cxx17__normal_iteratorIPS1_S3_EERKS1_ = 0x005DA7B8; // type:func
+_ZNSt24__copy_backward_dispatchIPP12Slot00521F68S2_11__true_typeE4copyEPKS1_S6_S2_ = 0x005220B8; // type:func
+_ZNSt14__simple_allocIP12Slot00521F68St23__malloc_alloc_templateILi0EEE10deallocateEPS1_j = 0x00521EF0; // type:func
+_ZNSt24__copy_backward_dispatchIPP12Slot005DA7B8S2_11__true_typeE4copyEPKS1_S6_S2_ = 0x005DA908; // type:func
+_ZNSt14__simple_allocIP12Slot005DA7B8St23__malloc_alloc_templateILi0EEE10deallocateEPS1_j = 0x005DA094; // type:func

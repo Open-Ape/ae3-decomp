@@ -1,0 +1,31 @@
+#include "common.h"
+#include "m2c_macros.h"
+
+void func_0035AB88(void *, void *);
+extern M2C_UNK D_006F63F0;
+extern M2C_UNK D_006F6408;
+extern M2C_UNK D_006F6420;
+
+void func_002A7D7C(void *arg0) {
+    s32 var_t5;
+    void *var_t6;
+
+    func_0035AB88(arg0, &D_006F63F0);
+    func_0035AB88(arg0 + 0x20, &D_006F6408);
+    func_0035AB88(arg0 + 0x40, &D_006F6420);
+    var_t6 = arg0 + 0x60;
+    var_t5 = 0x31;
+    do {
+        var_t5 -= 1;
+        M2C_FIELD(var_t6, f32 *, 0) = 0.5f;
+        M2C_FIELD(var_t6, f32 *, 4) = 0.5f;
+        var_t6 += 8;
+    } while (var_t5 != -1);
+    M2C_FIELD(arg0, s32 *, 0x208) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1FC) = 3;
+    M2C_FIELD(arg0, s32 *, 0x1F0) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1F4) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1F8) = 0;
+    M2C_FIELD(arg0, s32 *, 0x204) = 0;
+    M2C_FIELD(arg0, f32 *, 0x200) = 0.2f;
+}

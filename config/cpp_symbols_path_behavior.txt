@@ -1,0 +1,3 @@
+// EE GCC emits the base constructor immediately before the complete constructor.
+_ZN10C_00380110C2E4NameS0_S0_f = 0x00380110; // type:func
+_ZN10C_00380110C1E4NameS0_S0_f = 0x003809E8; // type:func

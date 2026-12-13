@@ -150,7 +150,7 @@ Decompilation failure in function func_004FDEE4:
 Cannot find branch target .L004FDED0
 */
 
-void func_004F19E8(M2C_UNK **arg0) {
+static inline __attribute__((always_inline)) void destroy(M2C_UNK **arg0, int release) {
     M2C_UNK **temp_s0;
     M2C_UNK **temp_s0_2;
     void **temp_t6;
@@ -171,5 +171,14 @@ void func_004F19E8(M2C_UNK **arg0) {
         func_0041A3B0(temp_s0_2);
     }
     func_0025B5F0(arg0);
-    func_0041A3B0(arg0);
+    if (release)
+        func_0041A3B0(arg0);
+}
+
+void func_004F1958(M2C_UNK **arg0) {
+    destroy(arg0, 0);
+}
+
+void func_004F19E8(M2C_UNK **arg0) {
+    destroy(arg0, 1);
 }

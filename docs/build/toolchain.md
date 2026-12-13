@@ -58,6 +58,9 @@ slots, where 2.96 uses 8-byte slots and never fills them, and it keeps a compare
 (`src/lib/sdk/991111/build.compiler` names it). Some newlib and libgcc routines match with 030926 at `-O2 -G0`
 instead (`src/lib/libc/`).
 
+The two VU projection matrices in `src/lib/sdk/991111-01` match with EE GCC `2.9-ee-991111-01`.
+This revision reproduces the divide-delay NOPs in both routines. Extract the [compiler archive](https://github.com/decompme/compilers/releases/download/compilers/ee-gcc2.9-991111-01.tar.xz) to `~/ee-toolchains/x2.9-991111-01`. Its SHA-256 is `ed684fd98f89d36b0121caab311052089103e3b36241fcef4338cc9ea41c75b8`.
+
 Earlier reading, kept for the record: EE GCC 3.2 reproduces retail code exactly; the two builds give the same output so far, and the two functions
 match at different optimisation levels (different source files with different flags, or a slightly different source;
 low addresses may be SDK library code). More, larger functions are needed.

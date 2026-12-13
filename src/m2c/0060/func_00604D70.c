@@ -291,7 +291,7 @@ extern s8 D_0072D588;
 extern s8 D_0072D590;
 extern s128 D_007728E0;
 
-void func_00604D70(M2C_UNK **arg0) {
+static inline __attribute__((always_inline)) void destroy(M2C_UNK **arg0, int release) {
     M2C_UNK **var_s0;
     M2C_UNK **var_s1;
     s32 temp_t7;
@@ -309,6 +309,15 @@ block_2:
     temp_t7 = M2C_FIELD(var_s1, s32 *, 0x40);
     func_005E88A4(temp_t7, (s32) (M2C_FIELD(var_s1, s32 *, 0x48) - temp_t7) >> 2);
     func_00378190(var_s1);
-    func_0041A3B0(var_s1);
+    if (release)
+        func_0041A3B0(var_s1);
     return;
+}
+
+void func_00604CF8(M2C_UNK **arg0) {
+    destroy(arg0, 0);
+}
+
+void func_00604D70(M2C_UNK **arg0) {
+    destroy(arg0, 1);
 }

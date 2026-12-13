@@ -98,7 +98,7 @@ Decompilation failure in function func_004DD010:
 Cannot find branch target func_004DD010
 */
 
-void func_004DCA34(M2C_UNK **arg0) {
+static inline __attribute__((always_inline)) void destroy(M2C_UNK **arg0, int release) {
     void *temp_s0;
 
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_006ADC40;
@@ -111,5 +111,14 @@ void func_004DCA34(M2C_UNK **arg0) {
         M2C_FIELD(temp_s0, s32 *, 0x44C) = 0;
     }
     func_00378190(arg0);
-    func_0041A3B0(arg0);
+    if (release)
+        func_0041A3B0(arg0);
+}
+
+void func_004DC9C4(M2C_UNK **arg0) {
+    destroy(arg0, 0);
+}
+
+void func_004DCA34(M2C_UNK **arg0) {
+    destroy(arg0, 1);
 }

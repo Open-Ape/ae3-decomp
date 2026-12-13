@@ -14,3 +14,15 @@ void WaitDma(volatile u32 *chcr)
         }
     }
 }
+
+void WatchDma(volatile u32 *channel, u32 end, int timeout)
+{
+    int remaining = timeout ? timeout : 0x1000000;
+    /* MADR is four words past the channel control register. */
+    while (channel[4] < end) {
+        if (--remaining < 0) {
+            func_004387C8(D_007288B8);
+            sceDmaPause(channel);
+        }
+    }
+}

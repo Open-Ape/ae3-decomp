@@ -10,3 +10,5 @@ either EE GCC 3.2 build (2026-12-06). Hand-written assembly (kernel syscall stub
 in `asm/`.
 
 Part of the runtime matches only with the older EE GCC 2.9-991111; those functions are in `991111/`.
+
+The sources under `ps2sdk/` adapt the public EE kernel routines from `sifrpc.c`, `glue.c`, and `timer.c`. The local copies retain the upstream notices and Academic Free License 2.0. They use the project types and the declarations needed for these routines. The four interrupt wrappers are distinguished by their target syscall numbers (-0x1a through -0x1d). [PS2SDK source revision](https://github.com/ps2dev/ps2sdk/tree/e228ff7b61a12ad1192a49338754534362a26e58)

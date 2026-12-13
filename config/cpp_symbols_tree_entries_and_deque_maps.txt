@@ -1,0 +1,25 @@
+// GCC 3.2 tree entries, deque initialization, vector insertion, and their out-of-line helpers.
+_ZNSt22_Rb_tree_base_iterator12_M_incrementEv = 0x0049C150; // type:func
+_ZSt18_Rb_tree_rebalancePSt18_Rb_tree_node_baseRS0_ = 0x0049C26C; // type:func
+_ZSt20_Rb_tree_rotate_leftPSt18_Rb_tree_node_baseRS0_ = 0x0049C3B0; // type:func
+_ZSt21_Rb_tree_rotate_rightPSt18_Rb_tree_node_baseRS0_ = 0x0049C3FC; // type:func
+_ZNSt8_Rb_treeIjSt4pairIKjSsESt10_Select1stIS2_ESt4lessIjESaIS2_EE11lower_boundERS1_ = 0x004C8DCC; // type:func
+_ZNSt8_Rb_treeIjSt4pairIKjSsESt10_Select1stIS2_ESt4lessIjESaIS2_EE5eraseERS1_ = 0x004C8FD4; // type:func
+_ZNSt8_Rb_treeIjSt4pairIKjSsESt10_Select1stIS2_ESt4lessIjESaIS2_EE9_M_insertEPSt18_Rb_tree_node_baseSA_RKS2_ = 0x004C90B8; // type:func
+_ZNSt8_Rb_treeIjSt4pairIKjSsESt10_Select1stIS2_ESt4lessIjESaIS2_EE5eraseESt17_Rb_tree_iteratorIS2_RS2_PS2_ESC_ = 0x004C92D0; // type:func
+_ZNSt8_Rb_treeIjSt4pairIKjSsESt10_Select1stIS2_ESt4lessIjESaIS2_EE11upper_boundERS1_ = 0x004C93E4; // type:func
+_ZNSt4pairIKjSsEC1ERKS1_ = 0x004C97F4; // type:func
+_ZNSt17_Rb_tree_iteratorISt4pairIKjSsERS2_PS2_EC1ERKS5_ = 0x004C986C; // type:func
+_ZNSt8_Rb_treeIjSt4pairIKjSsESt10_Select1stIS2_ESt4lessIjESaIS2_EE14_M_create_nodeERKS2_ = 0x004C9878; // type:func
+_ZNSt11_Deque_baseI14Record0050CC08SaIS0_EE17_M_initialize_mapEj = 0x0050CC08; // type:func
+_ZNSt11_Deque_baseI14Record0050CC08SaIS0_EE15_M_create_nodesEPPS0_S4_ = 0x0050CD64; // type:func
+_ZNSt8_Rb_treeISsSt4pairIKSs12Word0053C7D4ESt10_Select1stIS3_ESt4lessISsESaIS3_EE9_M_insertEPSt18_Rb_tree_node_baseSB_RKS3_ = 0x0053C7D4; // type:func
+_ZNSt8_Rb_treeISsSt4pairIKSs12Word0053C7D4ESt10_Select1stIS3_ESt4lessISsESaIS3_EE14_M_create_nodeERKS3_ = 0x0053C9C0; // type:func
+_ZSt13__destroy_auxIN9__gnu_cxx17__normal_iteratorIP14Record005DC45CSt6vectorIS2_SaIS2_EEEEEvT_S8_12__false_type = 0x005DBF50; // type:func
+_ZNSt14__simple_allocI14Record005DC45CSt23__malloc_alloc_templateILi0EEE10deallocateEPS0_j = 0x005DBF84; // type:func
+_ZNSt6vectorI14Record005DC45CSaIS0_EE13_M_insert_auxEN9__gnu_cxx17__normal_iteratorIPS0_S2_EERKS0_ = 0x005DC45C; // type:func
+_ZSt24__uninitialized_copy_auxIN9__gnu_cxx17__normal_iteratorIP14Record005DC45CSt6vectorIS2_SaIS2_EEEES7_ET0_T_S9_S8_12__false_type = 0x005DC5D8; // type:func
+_ZSt15__copy_backwardIP14Record005DC45CS1_ET0_T_S3_S2_St26random_access_iterator_tag = 0x005DC61C; // type:func
+_ZNSt11_Deque_baseI14Record005F2354SaIS0_EE17_M_initialize_mapEj = 0x005F2354; // type:func
+_ZNSt11_Deque_baseI14Record005F2354SaIS0_EE15_M_create_nodesEPPS0_S4_ = 0x005F2464; // type:func
+_ZNKSs7compareERKSs = 0x00627E60; // type:func

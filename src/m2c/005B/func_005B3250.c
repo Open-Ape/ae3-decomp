@@ -202,7 +202,7 @@ Decompilation failure in function func_005B55E0:
 Cannot find branch target .L005B55CC
 */
 
-void func_005B3250(s32 **arg0) {
+static inline __attribute__((always_inline)) void destroy(s32 **arg0, int release) {
     s32 **var_s0;
 
     *arg0 = &D_006B3D50;
@@ -210,6 +210,15 @@ void func_005B3250(s32 **arg0) {
     func_00356BB4(arg0, 0);
     *var_s0 = &D_006B3BA8;
     func_0020B3B8((u8 *)var_s0 + 0x60);
-    func_0041A3B0(var_s0);
+    if (release)
+        func_0041A3B0(var_s0);
     return;
+}
+
+void func_005B3208(s32 **arg0) {
+    destroy(arg0, 0);
+}
+
+void func_005B3250(s32 **arg0) {
+    destroy(arg0, 1);
 }

@@ -5,10 +5,7 @@
 // basic_ostream<char>::~basic_ostream() is defined first (D2 = func_00625FC8, which it matches): compiled
 // earlier in the same unit, g++ knows it cannot throw, so like retail the destructor has only the one landing
 // pad for ~basic_string (with an extern declaration it gets a second one for ~basic_ostream).
-// The compiled D1 is 0x110 bytes: the 0xB4-byte body plus its landing pad, which the split lists as the
-// start of func_0062696C (0x5C bytes; the rest of that block, 0x006269C8, is the virtual thunk to D1).
-// All 0x110 bytes equal retail, but tools/check_one.sh reports DIFFERS (size) until the split ends
-// func_006268B8 at 0x006269C8.
+// The 0x110-byte D1 includes its landing pad and ends at the virtual thunk at 0x006269C8.
 /* GCC 3.2 libstdc++ ostringstream pieces shared with the constructor/destructor next to this file */
 // Minimal placeholder copies of the GCC 3.2 libstdc++ stream classes used by std::ostringstream<char>
 // (func_00626758 = complete-object constructor C1, func_006268B8 = complete-object destructor D1).
@@ -18,7 +15,7 @@
 // not emitted here. basic_ostream<char> and basic_ostringstream<char> are plain placeholder classes;
 // `#pragma interface` keeps their vtables / VTT out of these objects too (the library has them once).
 // Out-of-line members, vtables and the VTT are mapped to their retail addresses in
-// config/cpp_symbols_boot7_s03.txt.
+// config/cpp_symbols.txt.
 #pragma interface
 namespace std {
 

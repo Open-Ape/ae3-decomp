@@ -1,0 +1,60 @@
+#include "common.h"
+#include "m2c_macros.h"
+
+s8 func_002445E4(void *, s32, u8, u8, s32, void *);
+extern void *D_0064AE00;
+s8 func_00244608(void *, s32, u8, u8, s32, void *);
+s8 func_0024462C(void *, s32, s32, u8, u8, s32, void *);
+s8 func_00244650(void *, s32, s32, u8, u8, s32, void *);
+
+void func_00285448(void *arg0, s32 arg1, s32 arg2, u8 arg3) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s8 *, 8) = func_002445E4(D_0064AE00, arg1, arg3, 0, arg2, arg0);
+}
+
+void func_00285494(void *arg0, s32 arg1, s32 arg2, u8 arg3) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s8 *, 8) = func_002445E4(D_0064AE00, arg1, arg3, 0, arg2, arg0);
+}
+
+void func_002854E0(void *arg0, s32 arg1, s32 arg2, u8 arg3) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s8 *, 8) = func_00244608(D_0064AE00, arg1, arg3, 0, arg2, arg0);
+}
+
+void func_0028552C(void *arg0, s32 arg1, s32 arg2, u8 arg3) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s8 *, 8) = func_00244608(D_0064AE00, arg1, arg3, 0, arg2, arg0);
+}
+
+void func_00285578(void *object, s32 first, s32 second, s32 third, u8 flags)
+{
+    M2C_FIELD(object, s32 *, 0) = 0;
+    M2C_FIELD(object, s32 *, 4) = 0;
+    M2C_FIELD(object, s8 *, 8) = func_0024462C(D_0064AE00, first, second, flags, 0, third, object);
+}
+
+void func_002855C4(void *object, s32 first, s32 second, s32 third, u8 flags)
+{
+    M2C_FIELD(object, s32 *, 0) = 0;
+    M2C_FIELD(object, s32 *, 4) = 0;
+    M2C_FIELD(object, s8 *, 8) = func_0024462C(D_0064AE00, first, second, flags, 0, third, object);
+}
+
+void func_00285610(void *object, s32 first, s32 second, s32 third, u8 flags)
+{
+    M2C_FIELD(object, s32 *, 0) = 0;
+    M2C_FIELD(object, s32 *, 4) = 0;
+    M2C_FIELD(object, s8 *, 8) = func_00244650(D_0064AE00, first, second, flags, 0, third, object);
+}
+
+void func_0028565C(void *object, s32 first, s32 second, s32 third, u8 flags)
+{
+    M2C_FIELD(object, s32 *, 0) = 0;
+    M2C_FIELD(object, s32 *, 4) = 0;
+    M2C_FIELD(object, s8 *, 8) = func_00244650(D_0064AE00, first, second, flags, 0, third, object);
+}

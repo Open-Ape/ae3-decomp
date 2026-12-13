@@ -189,7 +189,7 @@ Found jr instruction at _chunk.s line 2096, but the corresponding jump table is 
 Please include it in the input .s file(s), or in an additional file.
 */
 
-void func_003A19C4(void *arg0) {
+static inline __attribute__((always_inline)) void destroy(void *arg0, int release) {
     void *temp_s0;
 
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_006B73C0;
@@ -202,6 +202,19 @@ void func_003A19C4(void *arg0) {
     func_0016525C(temp_s0, 3);
 block_2:
     func_003A6070(arg0);
-    func_0041A3B0(arg0);
+    if (release)
+        func_0041A3B0(arg0);
     return;
+}
+
+void func_003A18CC(void *arg0) {
+    destroy(arg0, 0);
+}
+
+void func_003A1948(void *arg0) {
+    destroy(arg0, 0);
+}
+
+void func_003A19C4(void *arg0) {
+    destroy(arg0, 1);
 }

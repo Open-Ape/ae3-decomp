@@ -11,7 +11,8 @@ Status: the baserom check, the split and per-function comparison work. Linking a
    `~/ee-toolchains/x040921` (or set `EE_GCC_DIR`), and the 030926 build next to it in `~/ee-toolchains/x030926`
    (the libraries in `src/lib` name it in their `build.compiler` file), and EE GCC 2.96 in `~/ee-toolchains/x2.96` for the
    SDPR2 sound layer and the Sony SDK (`src/lib/sdpr2`, `src/lib/sdk`), and EE GCC 2.9-991111 in
-   `~/ee-toolchains/x2.9-991111` for the older SDK objects (`src/lib/sdk/991111`). Under WSL on 64-bit Ubuntu it needs
+   `~/ee-toolchains/x2.9-991111` for the older SDK objects (`src/lib/sdk/991111`). Install EE GCC revision `2.9-ee-991111-01` in
+   `~/ee-toolchains/x2.9-991111-01` for the VU projection routines. Under WSL on 64-bit Ubuntu it needs
    `sudo dpkg --add-architecture i386 && sudo apt install libc6:i386 libstdc++6:i386 zlib1g:i386`.
 4. `bash tools/build.sh` compiles every C/C++ file under `src/` with `-Os -G0` (override with `CFLAGS`) and runs
    `tools/compare_obj.py` on each object: every function named `func_XXXXXXXX` is compared byte for byte with

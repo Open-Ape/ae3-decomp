@@ -1,12 +1,13 @@
 """Progress report: how much of the executable's code is matched.
 
-usage: python3 tools/progress.py [--markdown] [--badge FILE]
+usage: python3 tools/progress.py [--markdown] [--badge FILE] [--largest-unmatched N]
 
 Counts the functions splat found in .text (asm/*.s, from `splat split`) and the matched ones: functions named
 func_XXXXXXXX that are defined in src/ and that `tools/build.sh` reported as OK (build/matched.txt). Prints counts
 and the share of code bytes. Run tools/build.sh first so build/matched.txt is current.
 --badge FILE also writes a shields.io "endpoint" JSON (the README's Code badge reads docs/progress.json).
 """
+import argparse
 import json
 import pathlib
 import sys
@@ -34,16 +35,27 @@ def matched():
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--markdown", action="store_true")
+    parser.add_argument("--badge", type=pathlib.Path, metavar="FILE")
+    parser.add_argument("--largest-unmatched", type=int, metavar="N",
+                        help="list the N largest unmatched function starts and their retail sizes")
+    args = parser.parse_args()
+    if args.largest_unmatched is not None:
+        if args.largest_unmatched < 1:
+            parser.error("--largest-unmatched needs a positive count")
+        if not (ROOT / "build" / "matched.txt").is_file():
+            parser.error("run tools/build.sh first to populate build/matched.txt")
     sizes = functions()
     done = matched() & set(sizes)
     total_bytes = sum(sizes.values())
     done_bytes = sum(sizes[address] for address in done)
-    if "--badge" in sys.argv:
-        badge = pathlib.Path(sys.argv[sys.argv.index("--badge") + 1])
+    if args.badge:
+        badge = args.badge
         share = 100.0 * len(done) / max(1, len(sizes))
         badge.write_text(json.dumps({"schemaVersion": 1, "label": "Code", "message": f"{share:.2f}% of functions",
                                      "color": "blue"}) + "\n", encoding="utf-8", newline="\n")
-    if "--markdown" in sys.argv:
+    if args.markdown:
         print("| | Matched | Total | Share |")
         print("|---|---|---|---|")
         print(f"| Functions | {len(done)} | {len(sizes)} | {100.0 * len(done) / max(1, len(sizes)):.2f} % |")
@@ -51,6 +63,16 @@ def main():
     else:
         print(f"functions: {len(done)} / {len(sizes)} matched ({100.0 * len(done) / max(1, len(sizes)):.2f} %)")
         print(f"code:      {done_bytes} / {total_bytes} bytes ({100.0 * done_bytes / max(1, total_bytes):.2f} %)")
+    if args.largest_unmatched:
+        largest = sorted(sizes.keys() - done, key=lambda addr: (-sizes[addr], addr))[:args.largest_unmatched]
+        print(f"\nLargest {len(largest)} unmatched functions ({sum(sizes[a] for a in largest):,} retail bytes)")
+        if args.markdown:
+            print("\n| Address | Retail bytes |\n|---|---:|")
+        for address in largest:
+            if args.markdown:
+                print(f"| `0x{address:08X}` | {sizes[address]:,} |")
+            else:
+                print(f"0x{address:08X}  {sizes[address]:>7,}")
 
 
 if __name__ == "__main__":

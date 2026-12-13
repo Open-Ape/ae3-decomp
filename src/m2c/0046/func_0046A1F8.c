@@ -98,9 +98,18 @@ Decompilation failure in function func_0046327C:
 Cannot find branch target .L00463268
 */
 
-void func_0046A1F8(M2C_UNK **arg0) {
+static inline __attribute__((always_inline)) void destroy(M2C_UNK **arg0, int release) {
     *arg0 = &D_006A46B8;
     func_00203244(0);
     func_00103CE8(arg0);
-    func_0041A3B0(arg0);
+    if (release)
+        func_0041A3B0(arg0);
+}
+
+void func_0046A1BC(M2C_UNK **arg0) {
+    destroy(arg0, 0);
+}
+
+void func_0046A1F8(M2C_UNK **arg0) {
+    destroy(arg0, 1);
 }

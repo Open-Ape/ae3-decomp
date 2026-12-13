@@ -73,7 +73,8 @@ def main():
     for e in right:
         op = e[0].split(" ")[0]
         if not e[1] and (op.startswith("b") or op in ("j", "jal")) and op not in ("break",):
-            e[0] = re.sub(r"(0x[0-9a-f]+|\d+)$", lambda m: hex(int(m.group(1), 16) - base + address), e[0])
+            # objdump prints object targets such as "7c" and "1c0" without a prefix.
+            e[0] = re.sub(r"(?<=[,\s])(?:0x)?[0-9a-f]+$", lambda m: hex(int(m[0], 16) - base + address), e[0])
         elif e[1].startswith("26 "):
             target = re.match(r"26 func_([0-9A-F]{8})$", e[1])
             if target:

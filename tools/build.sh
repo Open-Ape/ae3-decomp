@@ -37,6 +37,11 @@ while IFS= read -r -d '' file; do
     lib="$(ls -d "$cc"/lib/gcc-lib/ee/*/ 2>/dev/null | head -1)"
     [ -x "$cc/bin/ee-gcc" ] || { echo "compiler not found: $cc (named in $dir/build.compiler)"; status=1; continue; }
   fi
+  assembler_bin="$cc/ee/bin"
+  if [ -f "$dir/build.assembler" ]; then
+    assembler_bin="$(dirname "$CC_DIR")/$(tr -d '\r\n' < "$dir/build.assembler")/ee/bin"
+    [ -x "$assembler_bin/as" ] || { echo "assembler not found: $assembler_bin/as (named in $dir/build.assembler)" >&2; status=1; continue; }
+  fi
   if ls "$dir"/*.h >/dev/null 2>&1; then
     sdir="$STAGE/d/$(printf '%s' "$dir" | md5sum | cut -c1-12)"
     # *.def: files a header includes, such as GCC's machmode.def (src/lib/libgcc-3.2)
@@ -46,7 +51,7 @@ while IFS= read -r -d '' file; do
   fi
   staged="$sdir/$(basename "$file")"
   cp "$file" "$staged"
-  if ! (cd "$sdir" && "$cc/bin/ee-gcc" -B"$lib" -B"$cc/ee/bin/" $flags -I"$STAGE/include" -I"$STAGE/include/libc" -I. -c -o "$staged.o" "$staged"); then
+  if ! (cd "$sdir" && "$cc/bin/ee-gcc" -B"$lib" -B"$assembler_bin/" $flags -I"$STAGE/include" -I"$STAGE/include/libc" -I. -c -o "$staged.o" "$staged"); then
     echo "compile failed: $file"; status=1; continue
   fi
   cp "$staged.o" "$obj"

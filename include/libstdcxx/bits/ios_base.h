@@ -240,8 +240,6 @@ namespace std
     streamsize 		_M_precision;
     streamsize 		_M_width;
     fmtflags 		_M_flags;
-    iostate 		_M_exception;
-    iostate 	       	_M_streambuf_state;
 
     // 27.4.2.6  Members for callbacks
     // 27.4.2.6  ios_base callbacks

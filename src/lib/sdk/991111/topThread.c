@@ -10,8 +10,8 @@ typedef struct {
 } TopEnt;
 
 typedef struct {
-    s32 n;
-    s32 pad;
+    s32 readIndex;
+    s32 writeIndex;
     TopEnt ent[512];
 } TopQueue;
 
@@ -29,8 +29,8 @@ void topThread(TopQueue *q)
 
     while (1) {
         func_00435B20(D_00769B90);
-        idx = q->n & 0x1FF;
-        q->n = idx + 1;
+        idx = q->readIndex & 0x1FF;
+        q->readIndex = idx + 1;
         switch (q->ent[idx].cmd) {
         case 0:
             func_00435A10(q->ent[idx].arg);
@@ -46,4 +46,54 @@ void topThread(TopQueue *q)
             break;
         }
     }
+}
+
+extern TopQueue requests __asm__("D_00769B98");
+extern s32 helperThread __asm__("D_006A1788");
+s32 func_00435B10(s32 semaphore);
+s32 func_00435A20(s32 thread);
+s32 func_00435A60(s32 thread);
+
+static inline int interruptThreadId(void)
+{
+    register int id __asm__("$2");
+    __asm__ volatile("li $3,-47\n\tsyscall" : "=r"(id) : : "$3");
+    return id;
+}
+
+static inline s32 enqueueRequest(s32 command, s32 argument)
+{
+    s32 index = requests.writeIndex & 511;
+    requests.writeIndex = index + 1;
+    requests.ent[index].cmd = command;
+    requests.ent[index].arg = argument;
+    func_00435B10(D_00769B90);
+    return argument;
+}
+
+s32 iWakeupThread(s32 thread)
+{
+    s32 current = interruptThreadId();
+    if (current != thread)
+        return func_00435A20(thread);
+    if ((u32)current >= 256 || !helperThread)
+        return -1;
+    return enqueueRequest(0, current);
+}
+
+s32 iRotateThreadReadyQueue(s32 priority)
+{
+    if ((u32)priority >= 128 || !helperThread)
+        return -1;
+    return enqueueRequest(1, priority);
+}
+
+s32 iSuspendThread(s32 thread)
+{
+    s32 current = interruptThreadId();
+    if (current != thread)
+        return func_00435A60(thread);
+    if ((u32)current >= 256 || !helperThread)
+        return -1;
+    return enqueueRequest(2, current);
 }

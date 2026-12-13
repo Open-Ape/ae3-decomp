@@ -12,6 +12,11 @@ dir="$(dirname "$FILE")"
 flags="${CFLAGS:--Os -G0}"; [ -f "$dir/build.flags" ] && flags="$(tr -d '\r\n' < "$dir/build.flags")"
 cc="$CC_DIR"; [ -f "$dir/build.compiler" ] && cc="$(dirname "$CC_DIR")/$(tr -d '\r\n' < "$dir/build.compiler")"
 lib="$(ls -d "$cc"/lib/gcc-lib/ee/*/ 2>/dev/null | head -1)"
+assembler_bin="$cc/ee/bin"
+if [ -f "$dir/build.assembler" ]; then
+  assembler_bin="$(dirname "$CC_DIR")/$(tr -d '\r\n' < "$dir/build.assembler")/ee/bin"
+  [ -x "$assembler_bin/as" ] || { echo "assembler not found: $assembler_bin/as (named in $dir/build.assembler)" >&2; exit 2; }
+fi
 # The 32-bit compiler cannot stat files on Windows drives under WSL, so everything is staged in /tmp.
 STAGE="$(mktemp -d)"; trap 'rm -rf "$STAGE"' EXIT
 flags="${flags//\{include\}/$STAGE/include}"   # as in tools/build.sh
@@ -21,7 +26,7 @@ cp -r "$ROOT/include" "$STAGE/include"
 if ls "$dir"/*.h >/dev/null 2>&1; then cp "$dir"/*.h "$dir"/*.c "$STAGE/"; cp "$dir"/*.def "$STAGE/" 2>/dev/null || true; fi
 cp "$FILE" "$STAGE/"
 src="$STAGE/$(basename "$FILE")"
-(cd "$STAGE" && "$cc/bin/ee-gcc" -B"$lib" -B"$cc/ee/bin/" $flags -I"$STAGE/include" -I"$STAGE/include/libc" -I. \
+(cd "$STAGE" && "$cc/bin/ee-gcc" -B"$lib" -B"$assembler_bin/" $flags -I"$STAGE/include" -I"$STAGE/include/libc" -I. \
   -c -o "$src.o" "$src") || { echo "compile failed: $1"; exit 1; }
 report="$(python3 "$ROOT/tools/compare_obj.py" "$src.o")"; status=$?
 echo "$report"

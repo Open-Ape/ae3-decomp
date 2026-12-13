@@ -2,6 +2,10 @@
 
 usage: python3 tools/shape_transfer.py [output dir]   (default build/shape_out; run tools/build.sh first)
 
+Use --context to append symbol-only drafts to complete copies of their C templates in build/shape_context.
+Check the target line in tools/check_one.sh output. Only port the new function and any necessary declarations
+back to its original source file. The scratch copy also defines already matched functions.
+
 Many functions are copies of one pattern that differ only in the symbols they use and a few constants: table getters,
 vtable thunks, small wrappers. For every unmatched function this looks for a matched function whose instructions are
 the same once symbols, call targets and immediates are set aside (same mnemonics, same registers, same branch layout).
@@ -10,6 +14,7 @@ It then copies the matched function's C, renames it, swaps each symbol for the o
 with the template folder's build.flags, so check them with tools/check_one.sh before keeping any: nothing here
 proves a match.
 """
+import argparse
 import pathlib
 import re
 import sys
@@ -112,12 +117,37 @@ def replace_words(text, mapping):
     return text
 
 
-def draft(template_name, src, new_name, sym_map, imm_map):
+def substitutions(original, candidate):
+    """Reject ambiguous replacements, including both changed and unchanged uses."""
+    if len(original) != len(candidate):
+        return None
+    mapping = {}
+    for old, new in zip(original, candidate):
+        if mapping.setdefault(old, new) != new:
+            return None
+    return {a: b for a, b in mapping.items() if a != b}
+
+
+def draft(template_name, src, new_name, sym_map, imm_map, context=False):
     text = src.read_text(encoding="utf-8", errors="replace")
     funcs = top_level_functions(text)
     target = next((f for f in funcs if f[0] == template_name), None)
     if target is None:
         return None
+    if context:
+        # Compile a scratch copy of the complete C file so all its helpers and
+        # declarations stay available. Only the appended function is a candidate.
+        if src.suffix != ".c" or imm_map or any(name == new_name for name, _, _ in funcs):
+            return None
+        body = text[target[1]:target[2]].strip()
+        decls = []
+        for line in text.splitlines():
+            if not line.startswith("extern ") or not line.endswith(";"):
+                continue
+            if any(re.search(rf"\b{re.escape(old)}\b", line) for old in sym_map):
+                decls.append(replace_words(line, sym_map))
+        body = replace_words(body, {template_name: new_name, **sym_map})
+        return "\n\n".join(filter(None, (text.rstrip(), "\n".join(decls), body))) + "\n"
     if src.suffix == ".cpp":
         # C++ files keep their classes and helper templates: only the target function is renamed and rewritten
         body = text[target[1]:target[2]]
@@ -129,10 +159,13 @@ def draft(template_name, src, new_name, sym_map, imm_map):
                  if re.search(r"\b" + re.escape(o) + r"\b", l) and l.rstrip().endswith(";") and "{" not in l
                  and not l[:1].isspace()]
         return text[:target[1]] + "\n" + "\n".join(decls) + "\n" + new_body + text[target[2]:]
-    # keep everything that is not another function's body
+    # Inline helpers are part of the template's code generation too. Keep them so calls do not silently turn
+    # into undeclared external calls after transfer.
     parts, pos = [], 0
     for name, s, e in funcs:
-        if name != template_name:
+        signature = text[s:text.find("{", s, e)]
+        is_inline_helper = re.search(r"\bstatic\s+(?:inline|__inline__)\b", signature)
+        if name != template_name and not is_inline_helper:
             parts.append(text[pos:s])
             pos = e
     parts.append(text[pos:])
@@ -162,7 +195,12 @@ def draft(template_name, src, new_name, sym_map, imm_map):
 
 
 def main():
-    out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "build" / "shape_out"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("out", type=pathlib.Path, nargs="?")
+    parser.add_argument("--context", action="store_true",
+                        help="append symbol-only candidates to scratch copies of complete C sources")
+    args = parser.parse_args()
+    out = args.out or ROOT / "build" / ("shape_context" if args.context else "shape_out")
     funcs = parse_asm()
     matched = set((ROOT / "build" / "matched.txt").read_text().split())
     done = {address_of(n) for n in matched}
@@ -181,12 +219,12 @@ def main():
                 no_source += 1
                 continue
             _, tsyms, timms = shapes[t]
-            sym_map = {a: b for a, b in zip(tsyms, syms) if a != b}
-            if len({a for a in sym_map}) != len({(a, b) for a, b in sym_map.items()}):
+            sym_map = substitutions(tsyms, syms)
+            imm_map = substitutions(timms, imms)
+            if sym_map is None or imm_map is None:
                 continue
-            imm_map = {a: b for a, b in zip(timms, imms) if a != b}
             src, flags = index[t]
-            text = draft(t, src, n, sym_map, imm_map)
+            text = draft(t, src, n, sym_map, imm_map, args.context)
             if text is None:
                 continue
             plain = not (src.parent / "build.compiler").exists()

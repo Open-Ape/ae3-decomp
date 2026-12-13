@@ -1,0 +1,4 @@
+// The allocation at 0x0026675C requests 0x90 bytes. The caller then invokes the
+// complete face-material constructor at 0x00266770. GCC emits its base copy first.
+_ZN10C_00263EF0C2ERK4NameS2_ = 0x00263EF0; // type:func
+_ZN10C_00263EF0C1ERK4NameS2_ = 0x00264680; // type:func

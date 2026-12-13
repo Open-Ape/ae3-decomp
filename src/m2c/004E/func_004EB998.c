@@ -201,7 +201,7 @@ Decompilation failure in function func_004EB584:
 Cannot find branch target .L004EB570
 */
 
-void func_004EB998(void *arg0) {
+static inline __attribute__((always_inline)) void destroy(void *arg0, int release) {
     s32 temp_t6;
     s32 var_s0;
     void *var_s1;
@@ -221,5 +221,18 @@ void func_004EB998(void *arg0) {
     func_004EB550(temp_t6, ((s32) (M2C_FIELD(var_s1, s32 *, 0x20) - temp_t6) >> 2) * 0xAAAAAAAB);
     func_002291DC(var_s1 + 0x14);
     func_002A8B74(var_s1 + 0xC);
-    func_0041A3B0((s32) var_s1);
+    if (release)
+        func_0041A3B0((s32) var_s1);
+}
+
+void func_004EB8F0(void *arg0) {
+    destroy(arg0, 0);
+}
+
+void func_004EB998(void *arg0) {
+    destroy(arg0, 1);
+}
+
+void func_004EB4A8(void *arg0) {
+    destroy(arg0, 0);
 }

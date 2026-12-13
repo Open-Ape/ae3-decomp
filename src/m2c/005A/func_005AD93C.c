@@ -74,10 +74,19 @@ Decompilation failure in function func_005B30B0:
 Cannot find branch target .L005B309C
 */
 
-void func_005AD93C(M2C_UNK **arg0) {
+static inline __attribute__((always_inline)) void destroy(M2C_UNK **arg0, int release) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_006B36F0;
     func_00323938(M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), s32 *, 4), 1);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_006B1BC0;
     func_00351358(arg0);
-    func_0041A3B0(arg0);
+    if (release)
+        func_0041A3B0(arg0);
+}
+
+void func_005AD8EC(M2C_UNK **arg0) {
+    destroy(arg0, 0);
+}
+
+void func_005AD93C(M2C_UNK **arg0) {
+    destroy(arg0, 1);
 }

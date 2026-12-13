@@ -404,7 +404,7 @@ extern M2C_UNK func_0057F644;
 extern M2C_UNK func_0057F64C;
 extern M2C_UNK func_0057F658;
 
-void func_00592B74(M2C_UNK **arg0) {
+static inline __attribute__((always_inline)) void destroy(M2C_UNK **arg0, int release) {
     M2C_UNK **var_s0;
     void **var_s1;
 
@@ -420,6 +420,15 @@ void func_00592B74(M2C_UNK **arg0) {
 block_2:
     func_00580FC4((u8 *)var_s0 + 0x30);
     func_00323730(var_s0);
-    func_0041A3B0(var_s0);
+    if (release)
+        func_0041A3B0(var_s0);
     return;
+}
+
+void func_00592B04(M2C_UNK **arg0) {
+    destroy(arg0, 0);
+}
+
+void func_00592B74(M2C_UNK **arg0) {
+    destroy(arg0, 1);
 }

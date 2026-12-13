@@ -88,6 +88,12 @@ were fixed this way; `tools/near_scan.py` lists them from the compiled drafts):
   through a local copy (`({ Blk2 t = *(Blk2 *)b; t; })`): passing `*(Blk2 *)b` directly lets GCC pass `b` without
   copying. The caller's unchanged first argument usually goes first (`f(arg0, copy)`). 13 functions matched this
   way on 2026-12-09 (e.g. `func_001E234C`, `func_00384324`).
+- **Struct copies in the caller.** A caller that copies two quadwords to its stack and passes the stack address may
+  be passing a 32-byte struct by value. In `func_00237ABC`, a local struct copy and a typed callee declaration
+  reproduce the retail copy and call. Verify both the copy instructions and the argument register for each caller.
+  When several branches pass the same stack address to a reference parameter, declare one local outside the branches.
+  In [the selection routines](../../src/m2c/0015/selection_updates.c), each branch assigns its own name to that
+  local and passes its address to `func_00362178`. For `func_00157078`, this reproduces the 64-byte retail frame.
 - **Other argument kinds.** `por aN,zero,aM` is a 128-bit move (the parameter is `s128`); a constant retail puts in
   `$f12` (`mtc1 zero,$f12`) means the callee takes an `f32` there. m2c's undeclared `sp` / `sp0` is usually the
   address of a local (`s128 v = f(); g(&v);`) or a local array of the frame's size.
@@ -132,6 +138,13 @@ branch-likely (`bnezl`) in retail where the C gives a plain `bnez` with the same
 scheduling swaps of two independent instructions. Empty functions that only save `ra` in a frame (e.g.
 `func_00100088`) are crtstuff assembly stubs, and `func_00100388` is a kernel syscall stub (`li v1,35; syscall`).
 
+For the cinema handlers in `src/m2c/0011/cinema_text.c`, declaring the shared state pointer
+`D_006A5A98` weak reproduced two branch-likely instructions. With an ordinary external declaration,
+EE GCC speculatively loads the pointer in both delay slots. This is a matching technique for these
+handlers. The original symbol binding is unknown. For the 32-byte cinema name, form a pointer to the
+local copy before assigning through it. Direct initialization changes the order of the two quadword
+stores relative to the argument moves. Verify the full function after either change.
+
 ## Open-source libraries inside the game
 
 The game contains zlib 1.2.1, Lua 5.0 and expat 1.95.8. For these, the original source exists, so nothing has to be
@@ -139,6 +152,8 @@ reconstructed: `python3 tools/match_library.py <source dir> "-O2 -G0" "-Os -G0" 
 and lists the game functions it matches. Matched libraries go into `src/lib/<name-version>/` unmodified, with a
 `build.flags` file for their flags (zlib: `-O2 -G0`) and, if needed, a `build.skip` list of files that are only
 included by other files (expat's `xmltok_impl.c`), and their names into `config/symbol_addrs.txt`.
+For folders that require an earlier compiler with a different assembler, `build.compiler` selects the compiler toolchain and `build.assembler` selects the sibling toolchain that supplies `ee/bin/as`. Both the single-file check and full build use these settings.
+
 `include/libc/` holds minimal standard headers for this (the compiler ships without any). They follow the game's C
 library where that shows in the code: it is newlib-based, so `ctype.h` has newlib's table macros (`isspace(c)` reads
 `(_ctype_ + 1)[c]`; the table at `0x0072A3FF` has exactly newlib's values). `setjmp.h`'s `jmp_buf` is 13 128-bit slots, as

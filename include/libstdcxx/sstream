@@ -72,6 +72,8 @@ namespace std
 
     public:
       // Constructors:
+      virtual ~basic_stringbuf() { }
+
       explicit
       basic_stringbuf(ios_base::openmode __mode = ios_base::in | ios_base::out)
       : __streambuf_type(), _M_string()

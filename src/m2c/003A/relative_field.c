@@ -1,0 +1,18 @@
+#define REBASE_FIELD(name) \
+void name(unsigned *field) { \
+    if (*field) \
+        *field += (unsigned)field; \
+}
+
+REBASE_FIELD(func_003A87D8)
+REBASE_FIELD(func_003A8960)
+REBASE_FIELD(func_003A8C60)
+REBASE_FIELD(func_003A8C90)
+REBASE_FIELD(func_003A90A0)
+REBASE_FIELD(func_003A93C0)
+REBASE_FIELD(func_003A94F0)
+REBASE_FIELD(func_003A9718)
+REBASE_FIELD(func_003A9A58)
+REBASE_FIELD(func_003A9A88)
+REBASE_FIELD(func_003A9B98)
+REBASE_FIELD(func_003AA8E8)

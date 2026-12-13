@@ -1,5 +1,7 @@
 # Roadmap
 
+The [NTSC-U decompilation milestones](decomp-milestones.md) track matched functions and retail code bytes through 100%, with the current backlog and verification criteria.
+
 ae3-decomp is the base for a native PC port of Ape Escape 3, built the way OpenGOAL and OpenRAC brought their games
 to PC: the decompiled code compiled as a normal PC program, the console's libraries replaced where the game calls
 them, and a renderer of its own. No emulation. [reape3](https://github.com/Open-Ape/reape3) is used as a research

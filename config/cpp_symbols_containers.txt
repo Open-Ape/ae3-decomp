@@ -1,0 +1,4 @@
+// GCC 3.2 container instantiations. The list and deque use address-scoped types for their one-word values.
+_ZNSt4listIP17ListValue005DBBF8SaIS1_EE6uniqueEv = 0x005DBBF8; // type:func
+_ZNSt5dequeIP18DequeValue005C1AFCSaIS1_EE10push_frontERKS1_ = 0x005C1AFC; // type:func
+_ZNSt6vectorItSaItEE13_M_insert_auxEN9__gnu_cxx17__normal_iteratorIPtS1_EERKt = 0x004C5EC0; // type:func

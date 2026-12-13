@@ -1,4 +1,5 @@
 #include "common.h"
+#include "quadword_pair.h"
 #include "m2c_macros.h"
 
 M2C_UNK func_00101584(s32, s32);                    /* extern */
@@ -9,7 +10,7 @@ M2C_UNK func_0036C8EC(s32);                         /* extern */
 M2C_UNK func_0036C9FC(void *, s32, u32, s32);       /* extern */
 M2C_UNK func_0036CB04(void *, s32);                 /* extern */
 M2C_UNK func_0036CB84(void *, s32);                 /* extern */
-s32 *func_0036D6F4(s32);                            /* extern */
+s32 *func_0036D6F4(s32, const QuadwordPair *);                            /* extern */
 M2C_UNK func_0036E294(s32, s32);                    /* extern */
 M2C_UNK func_0036E368(s32);                         /* extern */
 M2C_UNK func_0036EDE8(s32);                         /* extern */
@@ -34,10 +35,8 @@ M2C_UNK sceGsSyncPath(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_0041A3B0(M2C_UNK *);                   /* extern */
 M2C_UNK func_0041A3D8(s32);                         /* extern */
 M2C_UNK *func_0041B800(M2C_UNK);                    /* extern */
-M2C_UNK memcpy(void *, M2C_UNK *, M2C_UNK);  /* extern */
 M2C_UNK memmove(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK func_0042BDA0(M2C_UNK, M2C_UNK *, s32);     /* extern */
-M2C_UNK strcpy(s32, M2C_UNK *);              /* extern */
 M2C_UNK func_00435D60(M2C_UNK);                     /* extern */
 s32 DIntr();                                /* extern */
 M2C_UNK func_0043FBF0(s32);                         /* extern */
@@ -111,11 +110,11 @@ extern M2C_UNK D_77390F;
 extern M2C_UNK InitTLB;
 extern M2C_UNK func_005B9950;
 
-s32 func_003713F8(s32 *arg0) {
+s32 func_003713F8(void *table, const QuadwordPair *key) {
     s32 *temp_v0;
     s32 var_t7;
 
-    temp_v0 = func_0036D6F4(*arg0);
+    temp_v0 = func_0036D6F4(*(s32 *)table, key);
     var_t7 = 0;
     if (temp_v0 != NULL) {
         var_t7 = *temp_v0;

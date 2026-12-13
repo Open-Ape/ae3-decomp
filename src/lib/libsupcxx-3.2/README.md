@@ -6,6 +6,8 @@ GCC 3.2's C++ runtime support library, unchanged: `del_op`, `del_opv`, `eh_catch
 `__si_class_type_info` vtables and typeinfo objects, which `tools/compare_obj.py` also finds identical. The
 sources are under the GPL with the runtime exception, stated in each file.
 
+The DWARF personality routine in `eh_personality.cpp` comes from GCC revision `1bc59af5`. Its exception-table helpers are declared separately so their existing retail implementations can be checked as call targets. The routine matches 1,112 bytes at `0x0041B090`. [GCC exception runtime source](https://github.com/gcc-mirror/gcc/blob/1bc59af5/libstdc%2B%2B-v3/libsupc%2B%2B/eh_personality.cc)
+
 Compiled with EE GCC 3.2 build 030926 (`build.compiler`) and `-O2 -G0 -nostdinc++` (`build.flags`), with
 libstdc++'s include tree (`include/libstdcxx/`, which has libsupc++'s public headers `exception`, `new`,
 `typeinfo`, `cxxabi.h`) and newlib's headers.

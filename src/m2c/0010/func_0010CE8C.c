@@ -540,7 +540,7 @@ Decompilation failure in function func_0017EF00:
 Cannot find branch target .L0017EEEC
 */
 
-void func_0010CE8C(void *arg0) {
+static inline __attribute__((always_inline)) void destroy(void *arg0, int release) {
     void *var_s0;
 
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_006A3530;
@@ -551,5 +551,18 @@ void func_0010CE8C(void *arg0) {
         *func_0016533C(arg0 + 0xD0) = 0;
     }
     func_0010C83C(var_s0);
-    func_0041A3B0((s64) var_s0);
+    if (release)
+        func_0041A3B0((s64) var_s0);
+}
+
+void func_0010CDC4(void *arg0) {
+    destroy(arg0, 0);
+}
+
+void func_0010CE28(void *arg0) {
+    destroy(arg0, 0);
+}
+
+void func_0010CE8C(void *arg0) {
+    destroy(arg0, 1);
 }

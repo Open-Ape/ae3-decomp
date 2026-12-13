@@ -28,14 +28,13 @@
 #ifndef _GLIBCPP_CPU_LIMITS
 #define _GLIBCPP_CPU_LIMITS 1
 
-// Nothing is defined in the generic file.  In that way, we fall back
-// on the defaults in std_limits.h.
-
-// If you need to override these defaults, you can either use a
-// CPU-specific version (in which case you must modify
-// configure.target) or you must add the overrides to your
-// os_defines.h.  In general, if all systems for your CPU use the
-// same values, it is best to use a cpu-specific configuration file.
-
+// EE GCC uses 64-bit long in its default ABI, including the rotation in
+// collate<char>::do_hash. Keep the generic default for 32-bit long.
+#if __LONG_MAX__ > 2147483647L
+#define __glibcpp_long_bits 64
 #endif
 
+// Both supported EE compilers store long double in 64 bits.
+#define __glibcpp_long_double_bits 64
+
+#endif
