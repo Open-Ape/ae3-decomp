@@ -127,7 +127,11 @@ void func_00291918(void) {
     func_005257DC(0);
     func_0052585C(0);
     if (D_0069266C == NULL) {
+#ifdef VERSION_SCES_53642
+        temp_v0_10 = _Znwj(0x34);
+#else
         temp_v0_10 = _Znwj(0x30);
+#endif
         func_002B3630(temp_v0_10);
         D_0069266C = temp_v0_10;
     }

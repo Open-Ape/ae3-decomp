@@ -21,10 +21,10 @@ import subprocess
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from symbols import address_of  # noqa: E402
+from symbols import ASM_DIR, BUILD_DIR, address_of  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / "build" / "objdiff"
+OUT = BUILD_DIR / "objdiff"
 GLABEL = re.compile(r"^glabel ([A-Za-z_]\w*)\s*$")
 HEADER = '.include "include/macro.inc"\n.set noat\n.set noreorder\n.section .text\n'
 
@@ -32,7 +32,7 @@ HEADER = '.include "include/macro.inc"\n.set noat\n.set noreorder\n.section .tex
 def asm_functions():
     """{name: (asm file stem, body)} for every glabel function in asm/*.s."""
     funcs = {}
-    for path in sorted((ROOT / "asm").glob("*.s")):
+    for path in sorted(ASM_DIR.glob("*.s")):
         current, lines = None, []
         for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
             m = GLABEL.match(line)
@@ -118,12 +118,12 @@ def write_and_assemble(jobs):
 
 def main():
     funcs = asm_functions()
-    matched_file = ROOT / "build" / "matched.txt"
+    matched_file = BUILD_DIR / "matched.txt"
     matched = {address_of(n) for n in matched_file.read_text().split()} if matched_file.exists() else set()
     by_addr = {address_of(n): n for n in funcs if address_of(n) is not None}
     # only files git tracks, so a report describes the commit and not uncommitted work in the folder
     tracked = subprocess.run(["git", "ls-files", "src"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
-    sources = [(src, ROOT / "build" / "obj" / f"{src.stem}.o")
+    sources = [(src, BUILD_DIR / "obj" / f"{src.stem}.o")
                for src in sorted(ROOT / f for f in tracked.splitlines() if f.endswith((".c", ".cpp")))]
     sources = [(src, base) for src, base in sources if base.exists()]
     defined = cached_defined_functions([base for _, base in sources])

@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # Builds an objdiff progress report and uploads it to ByteMatch (bytematch.dev) for the current commit.
-# Linux / WSL. usage: bash tools/upload_report.sh
+# Linux / WSL. usage: [VERSION=SCES_536.42] bash tools/upload_report.sh   (default version: SCUS_975.01)
 # Needs: tools/build.sh run on this commit, objdiff-cli (OBJDIFF_CLI, default ~/tools/objdiff-cli) and an upload token
 # created on the project's ByteMatch manage page, saved by its owner in ~/.bytematch_token (never in the repository).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 CLI="${OBJDIFF_CLI:-$HOME/tools/objdiff-cli}"
 TOKEN_FILE="${BYTEMATCH_TOKEN_FILE:-$HOME/.bytematch_token}"
-VERSION="${BYTEMATCH_VERSION:-SCUS_975.01}"
+export VERSION="${VERSION:-SCUS_975.01}"
+OUT="build"; [ "$VERSION" = "SCUS_975.01" ] || OUT="build/$VERSION"
 cd "$ROOT"
 [ -s "$TOKEN_FILE" ] || { echo "no upload token in $TOKEN_FILE"; exit 2; }
 commit="$(git rev-parse HEAD)"
@@ -15,13 +16,13 @@ if ! git branch -r --contains "$commit" | grep -q "origin/main"; then
   echo "commit $commit is not on origin/main yet: push first, so the report matches a public commit"; exit 2
 fi
 python3 tools/objdiff_setup.py
-"$CLI" report generate -p . -o build/report.json
-gzip -9 -c build/report.json > build/report.json.gz  # the uncompressed report is too large for the server
+"$CLI" report generate -p . -o "$OUT/report.json"
+gzip -9 -c "$OUT/report.json" > "$OUT/report.json.gz"  # the uncompressed report is too large for the server
 msg="$(git log -1 --format=%s | python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.stdin.read().strip()))')"
 when="$(git log -1 --format=%cI | python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.stdin.read().strip()))')"
-code=$(curl -sS -o build/upload_response.txt -w '%{http_code}' -X POST \
+code=$(curl -sS -o "$OUT/upload_response.txt" -w '%{http_code}' -X POST \
   -H "Authorization: Bearer $(tr -d '\r\n' < "$TOKEN_FILE")" -H "Content-Type: application/json" \
-  -H "Content-Encoding: gzip" --data-binary @build/report.json.gz \
+  -H "Content-Encoding: gzip" --data-binary @"$OUT/report.json.gz" \
   "https://bytematch.dev/api/v1/projects/Open-Ape/ae3-decomp/reports?version=$VERSION&commit=$commit&commit_message=$msg&commit_timestamp=$when")
-echo "HTTP $code: $(head -c 300 build/upload_response.txt)"
+echo "HTTP $code: $(head -c 300 "$OUT/upload_response.txt")"
 [ "${code:0:1}" = "2" ]

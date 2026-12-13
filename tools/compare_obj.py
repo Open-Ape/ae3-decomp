@@ -3,7 +3,7 @@
 usage: python3 tools/compare_obj.py <object.o> [function ...] [--unresolved]
 
 Each function with a known retail address in .text, .text.* or .gnu.linkonce.t.* is compared word for word
-with SCUS_975.01 at that address. Relocated fields (call targets, %hi/%lo address halves, $gp offsets,
+with the retail executable (SCUS_975.01, or the version named in VERSION) at that address. Relocated fields (call targets, %hi/%lo address halves, $gp offsets,
 branches to other functions) are filled in the way the linker would: symbols are named after their retail address
 (func_XXXXXXXX, D_XXXXXXXX, jtbl_XXXXXXXX), and references into the object's code sections are mapped to the retail
 address of the function they point into. Only references that cannot be placed (for example a string constant in the
@@ -16,12 +16,11 @@ import struct
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from symbols import address_of, function_sizes, located_only  # noqa: E402
+from symbols import BASEROM, address_of, function_sizes, located_only, version_map  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-BASEROM = ROOT / "baserom" / "SCUS_975.01"
 TEXT_VRAM, TEXT_OFFSET = 0x00100000, 0x1000
-GP = 0x00734070  # from .reginfo
+GP = version_map()["gp"] if version_map() else 0x00734070  # from .reginfo
 DATA_VRAM_TO_FILE = 0x000FF000  # .data, .rodata and .sdata: file offset = address - 0xFF000
 ADDRESS_NAME = re.compile(r"^(?:func|D|jtbl)_([0-9A-F]+)$")
 

@@ -2,7 +2,7 @@
 
 **Never commit** any of the following, in any form (whole, partial, compressed or encoded):
 
-- disc images, the executable (`SCUS_975.01`) or any other file from the game disc;
+- disc images, the executables (`SCUS_975.01`, `SCES_536.42`) or any other file from the game disc;
 - disassembly or data extracted from the game (`asm/`, `assets/`, `build/` are generated locally and ignored);
 - proprietary compilers, SDKs or libraries (they are fetched by setup scripts into `toolchain/`, which is ignored).
 

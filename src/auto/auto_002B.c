@@ -6,6 +6,9 @@ void func_002B20B8(char *p, int v) {
 
 void func_002B391C(char *p) {
     *(int *)(p + 20) = 0;
+#ifdef VERSION_SCES_53642
+    *(int *)(p + 28) = 0;
+#endif
 }
 
 void func_002B3924(void) {

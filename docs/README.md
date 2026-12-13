@@ -1,6 +1,7 @@
 # Documentation
 
 - [build/building.md](build/building.md): setting up and building
+- [build/versions.md](build/versions.md): the two game versions (NTSC-U and PAL) and how one source tree serves both
 - [build/toolchain.md](build/toolchain.md): the original compiler (being identified)
 - [contributing/workflow.md](contributing/workflow.md): how a function gets matched
 - [contributing/vu0_and_128bit.md](contributing/vu0_and_128bit.md): VU0 builtins, inline asm and 128-bit compares

@@ -2,7 +2,7 @@
 
 usage: python3 tools/diff_func.py <object.o> <function>     (Linux / WSL: needs mips-linux-gnu-objdump)
 
-Left: retail (SCUS_975.01); right: the object. Lines that differ are marked with '|'; '<' / '>' mark instructions
+Left: retail (SCUS_975.01, or the version named in VERSION); right: the object. Lines that differ are marked with '|'; '<' / '>' mark instructions
 only one side has. Relocated fields in the object are shown with their relocation (the linker fills them in), so a
 call or %hi/%lo that only differs by its target value is not a real difference; tools/compare_obj.py decides that.
 """
@@ -14,10 +14,9 @@ import sys
 import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from symbols import address_of, function_sizes  # noqa: E402
+from symbols import BASEROM, address_of, function_sizes  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-BASEROM = ROOT / "baserom" / "SCUS_975.01"
 TEXT_VRAM, TEXT_OFFSET = 0x00100000, 0x1000
 OBJDUMP = "mips-linux-gnu-objdump"
 INSN = re.compile(r"^\s*([0-9a-f]+):\s+([0-9a-f]{8})\s+(.*)$")
@@ -76,9 +75,9 @@ def main():
             # objdump prints object targets such as "7c" and "1c0" without a prefix.
             e[0] = re.sub(r"(?<=[,\s])(?:0x)?[0-9a-f]+$", lambda m: hex(int(m[0], 16) - base + address), e[0])
         elif e[1].startswith("26 "):
-            target = re.match(r"26 func_([0-9A-F]{8})$", e[1])
-            if target:
-                e[0], e[1] = f"{op} {hex(int(target.group(1), 16))}", ""
+            target = address_of(e[1][3:])  # the address in the version being compared
+            if target is not None:
+                e[0], e[1] = f"{op} {hex(target)}", ""
     # retail operands that the object leaves to the linker: compare those by opcode only
     lc = [e[0] for e in left]
     rc = [canon(e) for e in right]

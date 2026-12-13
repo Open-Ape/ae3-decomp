@@ -1,7 +1,8 @@
 # Contributing
 
 1. Read [LEGAL.md](LEGAL.md).
-2. Put your own `SCUS_975.01` in `baserom/` and run `python3 tools/check_baserom.py`.
+2. Put your own `SCUS_975.01` in `baserom/` and run `python3 tools/check_baserom.py`. The PAL executable
+   `SCES_536.42` is optional: [docs/build/versions.md](docs/build/versions.md).
 3. Follow [docs/contributing/workflow.md](docs/contributing/workflow.md).
 
 Before pushing: `bash tools/prepush.sh` (repository check plus the full build; every function in `src/` must still

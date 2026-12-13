@@ -4,7 +4,10 @@
 # usage: bash tools/check_one.sh <file.c> [--diff]
 #   --diff  also shows each differing function next to the retail code (tools/diff_func.py)
 # Uses the folder's build.flags / build.compiler like tools/build.sh. Exit code 0 only if every function matches.
+# VERSION selects the game version as in tools/build.sh (default SCUS_975.01).
 set -u
+export VERSION="${VERSION:-SCUS_975.01}"
+DEFINE=""; [ "$VERSION" = "SCUS_975.01" ] || DEFINE="-DVERSION_$(printf '%s' "$VERSION" | tr -d '.')"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 FILE="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"; DIFF="${2:-}"
 CC_DIR="${EE_GCC_DIR:-$HOME/ee-toolchains/x040921}"
@@ -26,7 +29,7 @@ cp -r "$ROOT/include" "$STAGE/include"
 if ls "$dir"/*.h >/dev/null 2>&1; then cp "$dir"/*.h "$dir"/*.c "$STAGE/"; cp "$dir"/*.def "$STAGE/" 2>/dev/null || true; fi
 cp "$FILE" "$STAGE/"
 src="$STAGE/$(basename "$FILE")"
-(cd "$STAGE" && "$cc/bin/ee-gcc" -B"$lib" -B"$assembler_bin/" $flags -I"$STAGE/include" -I"$STAGE/include/libc" -I. \
+(cd "$STAGE" && "$cc/bin/ee-gcc" -B"$lib" -B"$assembler_bin/" $flags $DEFINE -I"$STAGE/include" -I"$STAGE/include/libc" -I. \
   -c -o "$src.o" "$src") || { echo "compile failed: $1"; exit 1; }
 report="$(python3 "$ROOT/tools/compare_obj.py" "$src.o")"; status=$?
 echo "$report"

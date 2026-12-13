@@ -5,6 +5,7 @@ baserom/*
 *.ISO
 *.elf
 /SCUS_*
+/SCES_*
 
 # Generated from the game
 /asm/

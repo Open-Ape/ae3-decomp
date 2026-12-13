@@ -103,6 +103,10 @@ extern "C" void func_001EDA1C(const char *str)
         func_001ED900(0x21, &p);
         p.e = 0x315; p.f = 0x5B;
         func_001ED900(0xF1, &p);
+#ifdef VERSION_SCES_53642
+        p.e = 0x150; p.f = 0x1A;
+        func_001ED900(0xAA, &p);
+#endif
     }
     destroy(&s, &a);
 }

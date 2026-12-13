@@ -2,12 +2,14 @@
 
 usage: python3 tools/progress.py [--markdown] [--badge FILE] [--largest-unmatched N]
 
-Counts the functions splat found in .text (asm/*.s, from `splat split`) and the matched ones: functions named
+Counts the functions splat found in .text (asm/*.s, from `splat split`; for another version, named in VERSION,
+build/<version>/asm and build/<version>/matched.txt) and the matched ones: functions named
 func_XXXXXXXX that are defined in src/ and that `tools/build.sh` reported as OK (build/matched.txt). Prints counts
 and the share of code bytes. Run tools/build.sh first so build/matched.txt is current.
 Functions that were assembly in the original program (config/original_asm.txt) are reported on their own line and
 are not part of the matched count.
---badge FILE also writes a shields.io "endpoint" JSON (the README's Code badge reads docs/progress.json).
+--badge FILE also writes a shields.io "endpoint" JSON, labelled with the version (the README's NTSC-U and PAL badges
+read docs/progress.json and docs/progress_SCES_536.42.json).
 """
 import argparse
 import json
@@ -16,20 +18,20 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from symbols import address_of, function_sizes, original_asm  # noqa: E402
+from symbols import ASM_DIR, BUILD_DIR, VERSION, address_of, function_sizes, original_asm  # noqa: E402
 
 def functions():
     """address -> size in bytes, from the split assembly (functions are counted by address, so a function counts
     once whether it is called func_XXXXXXXX or has a real name). The same table as compare_obj.py uses
     (tools/symbols.py: switch cases declared jtbl_label count with their function, functions in expat's handler
     tables count as functions)."""
-    if not (ROOT / "asm").exists():
-        sys.exit("asm/ not found: run `python3 -m splat split config/SCUS_975.01.yaml` first")
+    if not ASM_DIR.exists():
+        sys.exit(f"{ASM_DIR.relative_to(ROOT)}/ not found: run `python3 -m splat split config/{VERSION}.yaml` first")
     return dict(function_sizes())
 
 
 def matched():
-    path = ROOT / "build" / "matched.txt"
+    path = BUILD_DIR / "matched.txt"
     if not path.exists():
         return set()
     names = {line.strip() for line in path.read_text().splitlines() if line.strip()}
@@ -46,7 +48,7 @@ def main():
     if args.largest_unmatched is not None:
         if args.largest_unmatched < 1:
             parser.error("--largest-unmatched needs a positive count")
-        if not (ROOT / "build" / "matched.txt").is_file():
+        if not (BUILD_DIR / "matched.txt").is_file():
             parser.error("run tools/build.sh first to populate build/matched.txt")
     sizes = functions()
     done = matched() & set(sizes)
@@ -55,7 +57,8 @@ def main():
     if args.badge:
         badge = args.badge
         share = 100.0 * len(done) / max(1, len(sizes))
-        badge.write_text(json.dumps({"schemaVersion": 1, "label": "Code", "message": f"{share:.2f}% of functions",
+        label = {"SCUS_975.01": "NTSC-U", "SCES_536.42": "PAL"}.get(VERSION, VERSION)
+        badge.write_text(json.dumps({"schemaVersion": 1, "label": label, "message": f"{share:.2f}% of functions",
                                      "color": "blue"}) + "\n", encoding="utf-8", newline="\n")
     if args.markdown:
         print("| | Matched | Total | Share |")

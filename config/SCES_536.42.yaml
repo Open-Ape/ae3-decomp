@@ -1,0 +1,39 @@
+# splat configuration for Ape Escape 3 (PAL: En, Fr, De, Es, It). Same layout as config/SCUS_975.01.yaml with the
+# addresses of this executable. Names come from build/SCES_536.42/symbol_addrs.txt, written by
+# tools/version_symbols.py, so the split uses the names of the NTSC-U split. Everything is written under
+# build/SCES_536.42/.
+name: Ape Escape 3 (PAL)
+sha1: 1820c036efc563dc05a69f142f99cbfa2a44d54d
+options:
+  basename: SCES_536.42
+  target_path: baserom/SCES_536.42
+  base_path: ..
+  platform: ps2
+  compiler: EEGCC
+  build_path: build/SCES_536.42
+  asm_path: build/SCES_536.42/asm
+  src_path: build/SCES_536.42/src
+  asset_path: build/SCES_536.42/assets
+  ld_script_path: build/SCES_536.42/SCES_536.42.ld
+  symbol_addrs_path: [build/SCES_536.42/symbol_addrs.txt]
+  undefined_funcs_auto_path: build/SCES_536.42/undefined_funcs_auto.txt
+  undefined_syms_auto_path: build/SCES_536.42/undefined_syms_auto.txt
+  gp_value: 0x00734470          # from .reginfo
+  find_file_boundaries: True
+  section_order: [".text", ".vutext", ".ctors", ".dtors", ".data", ".rodata", ".sdata", ".sbss", ".bss"]
+
+segments:
+  - [0x0, databin, elf_header]
+  - name: main
+    type: code
+    start: 0x1000
+    vram: 0x00100000
+    bss_size: 0x46310           # .sbss + .bss (0x72CA00 .. 0x772D10)
+    subsegments:
+      - [0x1000, asm]           # .text      0x00100000, 0x5285A8 bytes
+      - [0x5295B0, bin, vutext] # .vutext    VU microcode, 0x6400 bytes
+      - [0x52F9B0, data]        # .ctors .dtors .data
+      - [0x5B9380, rodata]      # .rodata
+      - [0x62D480, data]        # .sdata
+  - [0x62DA00, bin, elf_tail]   # .reginfo, VU overlays, section names
+  - [0x630454]
