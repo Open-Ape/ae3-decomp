@@ -145,6 +145,7 @@ _sceMpegPeepBit = 0x0040FEB0; // type:func size:0x8C libmpeg (SDK, by code hash)
 _sceMpegFlushBuf = 0x0040FF40; // type:func size:0x94 libmpeg (SDK, by code hash)
 _skipMB0 = 0x00410018; // type:func size:0xBC libmpeg (SDK, by code hash)
 _copyAddRefImage = 0x004100D8; // type:func size:0xEC libmpeg (SDK, by code hash)
+func_004101C8 = 0x004101C8; // type:func size:0xA4
 dmaRefImage = 0x00410288; // type:func size:0x17C libmpeg (SDK, by code hash)
 _rix_000 = 0x00410408; // type:func size:0x74 libmpeg (SDK, by code hash)
 _ri0_000 = 0x00410480; // type:func size:0x94 libmpeg (SDK, by code hash)

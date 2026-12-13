@@ -19,6 +19,12 @@ LOCAL_TEXT = re.compile(r"[A-Za-z]:[\\/](Users|Recomps)|/mnt/[a-z]/|/home/[a-z]+
 MAX_SIZE = 1 << 20
 
 
+def is_skipped(rel):
+    """True for a source its folder's build.skip lists (only included by other files, never compiled alone)."""
+    skip = ROOT / pathlib.PurePosixPath(rel).parent / "build.skip"
+    return skip.is_file() and pathlib.PurePosixPath(rel).name in skip.read_text(encoding="utf-8").split()
+
+
 def main():
     files = subprocess.run(["git", "ls-files", "--cached"], cwd=ROOT, capture_output=True, text=True,
                            check=True).stdout.splitlines()
@@ -42,6 +48,14 @@ def main():
             if LOCAL_TEXT.search(line):
                 problems.append(f"{rel}:{number}: local path or personal address")
                 break
+    # tools/build.sh names an object after its source file alone, so two sources with one name would share an object.
+    seen = {}
+    for rel in files:
+        if rel.startswith("src/") and rel.endswith((".c", ".cpp")):
+            stem = pathlib.PurePosixPath(rel).stem
+            if stem in seen and not is_skipped(rel) and not is_skipped(seen[stem]):
+                problems.append(f"{rel}: same file name as {seen[stem]} (their objects would overwrite each other)")
+            seen.setdefault(stem, rel)
     for problem in problems:
         print(problem)
     print(f"{len(files)} tracked files checked: {'OK' if not problems else str(len(problems)) + ' problem(s)'}")

@@ -8,7 +8,7 @@ comparison results and progress numbers.
 | v1.00 | NTSC-U | `SCUS_975.01` (default) | built 2005-12-16; names in the repository carry its addresses |
 | v1.00 | PAL (En, Fr, De, Es, It) | `SCES_536.42` | built 2006-02-21 |
 
-The PAL executable was built from the same code with the same compiler: all but 19 of the 27,121 NTSC-U functions are
+The PAL executable was built from the same code with the same compiler: all but 19 of the 27,122 NTSC-U functions are
 in it unchanged, at other addresses. The 19 functions that differ set up the 50 Hz video mode and a few PAL-only
 details.
 
