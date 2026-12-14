@@ -70,10 +70,10 @@ void func_004FC0F4(void *self) {
 void func_004FC0FC(void) {
 }
 
-void func_004FC104(void) {
+void func_004FC104(void *self) {
 }
 
-void func_004FC10C(void) {
+void func_004FC10C(void *self) {
 }
 
 void func_004FC114(void) {
