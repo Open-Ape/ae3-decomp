@@ -28,8 +28,8 @@ the C library and SDK code, and a few other modules: `src/lib/sg2/`, `src/m2c_o2
 
 | Version | Executable | Functions matched | Code bytes matched |
 |---|---|---|---|
-| NTSC-U | `SCUS_975.01` | 20,048 of 27,122 (73.92 %) | 40.53 % |
-| PAL | `SCES_536.42` | 20,048 of 27,122 (73.92 %) | 40.52 % |
+| NTSC-U | `SCUS_975.01` | 20,400 of 27,122 (75.22 %) | 41.41 % |
+| PAL | `SCES_536.42` | 20,400 of 27,122 (75.22 %) | 41.41 % |
 
 Both versions are built from the same source files: the PAL executable holds the same code at other addresses, and
 the few functions that differ carry their PAL lines in the same file ([docs/build/versions.md](docs/build/versions.md)).
