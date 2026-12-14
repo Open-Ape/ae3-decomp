@@ -16,10 +16,6 @@ int func_00436290(void) {
     return 1;
 }
 
-int func_004362B0(void) {
-    return 1;
-}
-
 extern char D_0076A518[];
 void *func_00438930(void) {
     return D_0076A518;

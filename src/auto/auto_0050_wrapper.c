@@ -6,10 +6,6 @@ void func_00505B90() {
 }
 
 void func_0036D6F4();
-void func_0050BDDC() {
-    func_0036D6F4();
-}
-
 void func_0050E2E4();
 void func_0050E288() {
     func_0050E2E4();

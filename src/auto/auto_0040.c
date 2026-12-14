@@ -8,18 +8,3 @@ void func_004039B0(void) {
 }
 
 extern char D_0069E270[];
-void *func_00403DA0(void) {
-    return D_0069E270;
-}
-
-int func_00408D28(void) {
-    return 1;
-}
-
-char *func_004091A8(char *p) {
-    return *(char **)(p + 64) + 200;
-}
-
-char *func_004091B8(char *p) {
-    return *(char **)(p + 64) + 200;
-}

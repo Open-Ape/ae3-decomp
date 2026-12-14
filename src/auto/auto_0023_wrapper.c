@@ -10,7 +10,10 @@ void func_0023AC04() {
     func_0023AB64();
 }
 
-void func_0023C168();
-void func_0023C194() {
-    func_0023C168();
+struct Name;
+extern int func_0023C168(void *self, const struct Name *key);
+
+int func_0023C194(void *self, const struct Name *key, int mode)
+{
+    return func_0023C168(self, key);
 }

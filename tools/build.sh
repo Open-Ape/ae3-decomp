@@ -98,6 +98,9 @@ while IFS= read -r -d '' file; do
   sed -n 's/^\([A-Za-z_][A-Za-z0-9_]*\): .*: OK (matches)$/\1/p' "$rep" >> "$OUT/matched.txt"
   count=$((count + 1))
 done < "$STAGE/files"
+# A game function has one source: two files that define the same func_XXXXXXXX would both report it.
+twice="$(grep '^func_' "$OUT/matched.txt" | sort | uniq -d)"
+if [ -n "$twice" ]; then echo "defined by more than one source file: $(echo $twice)"; status=1; fi
 echo "$count file(s) compiled; $([ $status -eq 0 ] && echo 'all functions match' || echo 'some functions differ or failed')"
 # The badge file reflects src/ only: test builds of other folders (drafts, permuter output) must not overwrite it.
 if [ "$(cd "$SRC" && pwd)" = "$ROOT/src" ]; then
