@@ -124,7 +124,8 @@ void func_005D3770(Self *self, Params *p)
     self->vt58 = D_006B4C80;
     self->params = *p;
     {
-        Blk unused;  /* the game reserves 32 bytes here that it never writes */
+        // Retail leaves a 32-byte slot unwritten before the by-value copy.
+        Blk unused;
         func_00379B9C(&self->m110, p->n40, 1);
     }
     self->b184 = 0;
@@ -160,7 +161,7 @@ void func_005D3770(Self *self, Params *p)
     }
     {
         Name d = D_00717C20;
-        /* the game builds the new name in the slot that already holds the copy */
+        // Retail constructs the new name in the slot holding the copied global.
         new (&d) Name(func_0035AB88(D_00717CD0));
         if (self->Is20(d)) {
             func_00268B34(self->model, func_0035AB88(D_00717CD8));
