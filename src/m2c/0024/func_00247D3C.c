@@ -96,7 +96,7 @@ extern s8 D_0073B9C8;
 extern void *D_0073B9D0;
 extern M2C_UNK D_007725E0;
 
-void func_00247D3C(s32 *arg0) {
+void func_00247D3C(s32 *arg0, s128 a, s128 b, s32 arg3, f32 size) {
     s32 temp_s0;
 
     temp_s0 = D_00649394;

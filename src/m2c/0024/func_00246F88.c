@@ -29,7 +29,7 @@ static inline Obj2 *get(void) {
     return &D_007725E0;
 }
 
-s32 func_00246F88(void *arg0) {
+s32 func_00246F88(void *arg0, s32 arg1) {
     u8 sp[0x20];
     Pair *p;
     Obj2 *o = get();

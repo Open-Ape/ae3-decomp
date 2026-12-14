@@ -1,0 +1,70 @@
+// func_001B2BA0: takes the matrix of the model's node named D_006D5280, passes it with the name D_006D52A0 to the
+// object at +0x1950 (func_0018BEDC), then resets the step state (table D_00734D00, handler: a static declared here
+// whose constructor sets its vtable D_006ACCE8, guard D_007350F0) and restarts the step counter at +0x608.
+// Both calls in one expression keep the two Name copies in separate stack slots (retail 0x90 frame).
+#include "common.h"
+
+typedef int v4si __attribute__((vector_size(16)));
+
+struct Name {
+    v4si v[2];
+    Name(const Name &o)
+    {
+        v[0] = o.v[0];
+        v[1] = o.v[1];
+    }
+};
+
+extern const void *D_006ACCE8;
+
+struct Handler {
+    const void *vt;
+    Handler() : vt(&D_006ACCE8) {}
+};
+
+
+struct Owner {
+    u8 pad[0x40];
+    v4si pos;
+};
+
+struct State {
+    void *table;
+    u8 pad4[4];
+    s32 timer;
+    bool flag, pad, active;
+    u8 pad13[9];
+    Handler *handler;
+};
+
+struct Model;
+struct Self {
+    u8 pad[0x34];
+    Model *model;
+    u8 pad38[0x5E4 - 0x38];
+    State state;
+    u8 pad600[8];
+    u8 steps[0x1950 - 0x608];
+    u8 target[1];
+};
+
+struct Model;
+extern const Name D_006D5280;
+extern const Name D_006D52A0;
+extern u8 D_00734D00[];
+extern "C" v4si *func_00277E6C(v4si *, Model *, Name) throw();
+extern "C" void func_0018BEDC(void *, Name, const v4si *, s32) throw();
+extern "C" int func_0018B5E8(void *, int);
+
+extern "C" void func_001B2BA0(void *, void *, Self *self)
+{
+    static Handler handler;
+    v4si matrix[4];
+    func_0018BEDC(self->target, D_006D52A0, (func_00277E6C(matrix, self->model, D_006D5280), matrix), 1);
+    self->state.timer = 0;
+    self->state.flag = 0;
+    self->state.table = D_00734D00;
+    self->state.active = 0;
+    self->state.handler = &handler;
+    func_0018B5E8(self->steps, 3);
+}

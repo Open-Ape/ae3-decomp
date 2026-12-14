@@ -102,6 +102,23 @@ def compare_section(obj, rom, secs, text_index, symbols, by_section, object_size
         address = address_of(name)
         if address is not None:
             return address + addend
+        if kind == 3 and shndx not in by_section:
+            # A reference to a local object (a function-local static, `b`/`d` in nm) goes through its section
+            # symbol plus the object's offset. Resolve it through the object at that offset, by its own name.
+            # The assembler may emit such a local as NOTYPE with size 0: then the nearest one at or below counts.
+            offset, best = value + addend, None
+            for o_index, (o_name, o_value, o_kind, o_shndx) in enumerate(symbols):
+                if o_shndx != shndx or o_kind not in (0, 1) or not o_name or o_value > offset:
+                    continue
+                if address_of(o_name) is None:
+                    continue
+                size = object_sizes[o_index]
+                if size and offset >= o_value + size:
+                    continue
+                if best is None or o_value > best[1]:
+                    best = (o_name, o_value)
+            if best is not None:
+                return address_of(best[0]) + offset - best[1]
         return text_to_retail(value + addend, shndx)
 
     def retail_word(address):

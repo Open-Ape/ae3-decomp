@@ -1,0 +1,1 @@
+-Os -G0 -fno-exceptions -fforce-addr -finline-limit=400 -nostdinc++ -fno-implicit-templates -fno-implicit-inline-templates -I{include}/libstdcxx -I{include}/libstdcxx/backward -I{include}/newlib -I{include}/gcc
