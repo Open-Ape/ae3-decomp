@@ -610,9 +610,9 @@ Please include it in the input .s file(s), or in an additional file.
 */
 
 
-s32 func_0019E3AC(void *arg0, void *arg1)
+u8 func_0019E3AC(void *arg0, void *arg1)
 {
-  s32 var_v0;
+  u8 var_v0;
   void **temp_t7;
   if (((*((u8 *) (((s8 *) arg0) + 0x6D4))) != 0) || ((temp_t7 = *((void ***) (((s8 *) arg1) + 4)), (*((s32 (**)(void **)) (((s8 *) (*temp_t7)) + 8)))(temp_t7) != 5)))
   {
