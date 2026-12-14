@@ -1,0 +1,149 @@
+// func_0055A270: while the timeline at 0x70 is between its first two keys, hits every object within the attack radius
+// around the joint named by the attack (and in debug mode draws that sphere); then lets the effect at 0x10 update.
+#include "common.h"
+
+typedef float v4sf __attribute__((vector_size(16)));
+typedef int v4si __attribute__((vector_size(16)));
+
+register v4sf vz asm("vf0");
+
+struct DbgDraw;
+extern "C" void func_002478EC(DbgDraw *) throw();
+
+/* The debug-draw context: a function-local static built by func_002478EC on first use (guard D_0072C6C8). */
+struct DbgDraw {
+    u8 data[0x10];
+    DbgDraw() { func_002478EC(this); }
+};
+
+inline DbgDraw &GetD_0072C6E0()
+{
+    static DbgDraw s;
+    return s;
+}
+
+static inline v4si Vec4(f32 x, f32 y, f32 z, f32 w)
+{
+    v4si xy, zw;
+    __asm__("ppacw %0,%1,%2" : "=r"(xy) : "r"(y), "r"(x));
+    __asm__("ppacw %0,%1,%2" : "=r"(zw) : "r"(w), "r"(z));
+    return __builtin_mips5900_ppacw(zw, xy);
+}
+
+struct Matrix {
+    v4sf r[4];
+};
+
+static inline v4sf operator*(const Matrix &m, v4sf p)
+{
+    v4sf t, o;
+    t = __builtin_mips5900_vmulbc(15, m.r[0], p, 1, t);
+    t = __builtin_mips5900_vmaddbc(15, t, m.r[1], p, 2, t);
+    t = __builtin_mips5900_vmaddbc(15, t, m.r[2], p, 4, t);
+    o = __builtin_mips5900_vmaddbc(15, t, m.r[3], p, 8, o);
+    return o;
+}
+
+struct Name {
+    v4si v[2];
+};
+
+struct Target;
+struct Actor;
+
+struct Hit {
+    Target *target;
+    s32 part;
+};
+
+extern "C" void func_0044BE94(struct HitList *) throw();
+
+struct HitList {
+    Hit *data;
+    s32 count;
+    ~HitList() { func_0044BE94(this); }
+};
+
+struct Target {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual s32 OnHit(Actor *, s32, void *) throw();
+};
+
+struct Model;
+struct Body {
+    u8 pad[4];
+    Actor *actor;
+    u8 pad8[0xC];
+    Model *model;
+};
+
+struct Attack {
+    u8 pad[0x60];
+    Name joint;
+    u8 pad80[0xC];
+    f32 radius;
+};
+
+struct Effect {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void Update() throw();
+};
+
+struct Timeline {
+    void *data;
+};
+
+struct Hitter {
+    u8 pad[4];
+    Body *body;
+    u8 pad8[8];
+    Effect *effect;
+    u8 pad14[4];
+    Attack *attack;
+    u8 pad1C[4];
+    u8 info[0x50];
+    Timeline timeline;
+};
+
+extern bool D_006354E0;
+extern bool D_006354E7;
+extern "C" {
+f32 func_00313B20(Timeline *) throw();
+f32 func_00313B34(Timeline *, s32) throw();
+Matrix func_00277E6C(Model *, const Name &) throw();
+HitList func_0028552C(v4sf pos, Actor *self, s32 kind, f32 radius) throw();
+void func_00247D3C(DbgDraw *, v4sf, v4si, s32, f32) throw();
+}
+
+static inline bool DebugShown()
+{
+    return D_006354E7 && !D_006354E0;
+}
+
+extern "C" void func_0055A270(Hitter *h)
+{
+    Timeline *tl = &h->timeline;
+    if (tl->data) {
+        f32 now = func_00313B20(tl);
+        if (func_00313B34(tl, 0) < now && now < func_00313B34(tl, 1)) {
+            Body *b = h->body;
+            Actor *self = b->actor;
+            Matrix m = func_00277E6C(b->model, h->attack->joint);
+            v4sf pos = m * vz;
+            HitList hits = func_0028552C(pos, self, 4, h->attack->radius);
+            for (s32 i = 0; i < hits.count; i++)
+                hits.data[i].target->OnHit(self, hits.data[i].part, h->info);
+            if (DebugShown())
+                func_00247D3C(&GetD_0072C6E0(), pos, Vec4(1.0f, 0.0f, 0.0f, 0.5f), 0, h->attack->radius);
+        }
+    }
+    if (h->effect)
+        h->effect->Update();
+}
