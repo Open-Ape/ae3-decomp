@@ -30,12 +30,12 @@ int func_00623EC0(void) {
 void func_00625C68(void) {
 }
 
-void func_00626C68(void) {
+void func_00626C68(void *allocator) {
 }
 
-void func_00626C70(void) {
+void func_00626C70(void *allocator) {
 }
 
-void func_00626F38(char *p, int v) {
+void func_00626F38(char *p, int v, void *allocator) {
     *(int *)(p + 0) = v;
 }

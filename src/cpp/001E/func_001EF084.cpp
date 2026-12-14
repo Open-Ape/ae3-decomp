@@ -77,7 +77,7 @@ struct Obj {
     void *d;
 };
 
-extern "C" void func_001EF084(Obj *self)
+extern "C" void func_001EF084(Obj *self, int id)
 {
     Inner *p;
 

@@ -89,7 +89,7 @@ void func_0049B07C(char *p) {
     *(int *)(p + 8) = 0;
 }
 
-void func_0049C148(void) {
+void func_0049C148(void *self) {
 }
 
 extern char D_006A3638[];

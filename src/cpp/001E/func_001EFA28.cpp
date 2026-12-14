@@ -15,7 +15,7 @@ static inline void destroy(String *s, Alloc *a)
     func_00626C70(a);
     func_00626C68(s);
 }
-int func_001EF938(void *self, String *s);
+extern "C" void *func_001EF938(void *self, const String *s);
 
 
 extern "C" int func_001EFA28(void *self, const char *str)
@@ -23,7 +23,7 @@ extern "C" int func_001EFA28(void *self, const char *str)
     String s;
     Alloc a;
     func_00627128(&s, str, &a);
-    int r = func_001EF938(self, &s);
+    int r = (int)func_001EF938(self, &s);
     destroy(&s, &a);
     return r;
 }
