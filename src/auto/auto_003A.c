@@ -142,7 +142,7 @@ int func_003A7308(char *p) {
     return *(int *)(*(char **)(p + 8) + 112) != 0;
 }
 
-unsigned short func_003A7590(char *p) {
+int func_003A7590(char *p) {
     return *(unsigned short *)(*(char **)(p + 16) + 44);
 }
 

@@ -44,9 +44,14 @@ void func_0026FA78(Status *p, float delta)
     p->life = bound(p->life + delta, 100.0f);
 }
 
-void func_0026FAA0(Status *p, float delta)
+float func_0026FAA0(Status *p, float delta)
 {
-    p->gear.energy = bound(p->gear.energy + delta, p->gear.capacity);
+    float e = p->gear.energy + delta;
+    __asm__("max.s %0,%1,%2" : "=f"(e) : "f"(e), "f"(0.0f));
+    float cap = p->gear.capacity;
+    __asm__("min.s %0,%1,%2" : "=f"(e) : "f"(e), "f"(cap));
+    p->gear.energy = e;
+    return e;
 }
 
 int func_0026FAC0(Status *p, int delta)
