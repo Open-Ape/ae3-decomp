@@ -51,7 +51,17 @@ g++'s `<?` operator (C++ only).
 **Single instructions with no C form.** Besides the helpers above, a one-line inline-asm helper is accepted for one
 instruction that C cannot express: `plzcw` on a scalar (`src/m2c/003A/func_003ACFA0.c`), `min.s` where retail issues
 it before the compiler's own `<?` would (`src/cpp/0039/func_00390908.cpp`), and the FPU-only truncation
-`cvt.w.s` + `cvt.s.w`. Not accepted: empty asm statements or `.set` directives used as scheduling barriers.
+`cvt.w.s` + `cvt.s.w`.
+
+**Matching devices.** When no plain C or C++ form reproduces the game's instruction order or register choice, a
+source may use a device: an empty asm statement (volatile, or with a `"memory"` clobber) as a scheduling barrier, a
+register pin (`register T x asm("reg")`, which GCC 3.2 only honours when `x` is an operand of an asm statement), a
+short asm helper for a few instructions, a `.set noreorder` line, `always_inline`, or a folder whose `build.flags`
+add GCC options (`-fforce-addr`, `-fno-optimize-sibling-calls`, ...) for the functions that need them. Each device
+is marked with a `/* matching device: ... */` comment, so the source says plainly what was needed. A device only
+changes how the compiler orders or allocates the same code. A whole function written as assembly is only used for
+functions the game itself had in assembly (config/original_asm.txt, such as the system-call stubs in
+src/lib/sdk/991111); the game's bytes emitted as data are never a match.
 
 ## 128-bit compares
 
