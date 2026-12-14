@@ -66,7 +66,7 @@ s32 func_0037052C(s32);
 void *func_003704E8(s32);
 void func_001F0268(void *);
 Name func_0035AB88(const char *) throw();
-void func_00362178(const Name &);
+s32 func_00362178(const Name &);
 s32 func_001E8BE8(const char *, const char *, const Name &);
 void func_001E7510(void *, v4si);
 void func_001E7708(void *, v4si);
