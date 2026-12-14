@@ -19,3 +19,5 @@ func_004E2148 = 0x004E2408; // type:func
 func_004E2730 = 0x004E29F8; // type:func
 func_004F26AC = 0x004F29F8; // type:func
 func_00525920 = 0x00525C6C; // type:func
+_ZN10B_002B3434C2Ev = 0x002B35D0; // type:func
+_ZN10B_002B3434C1Ev = 0x002B37D0; // type:func
