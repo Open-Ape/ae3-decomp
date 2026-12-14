@@ -77,7 +77,7 @@ f32 func_00367DB0(f32 value)
     return value;
 }
 
-f32 func_00367E20(f32 value)
+f32 func_00367E20(s32 context, f32 value)
 {
     value *= func_0036721C(D_006981A8, D_00714E70);
     value *= lookup_factor(D_00714DA0);

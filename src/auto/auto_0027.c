@@ -8,7 +8,7 @@ unsigned char func_00276530(char *p) {
     return *(unsigned char *)(p + 160);
 }
 
-void func_002782D0(void) {
+void func_002782D0(void *owner) {
 }
 
 void func_002782D8(void) {

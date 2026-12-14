@@ -64,7 +64,7 @@ void func_004FBD8C(char *p) {
 void func_004FC0EC(void) {
 }
 
-void func_004FC0F4(void) {
+void func_004FC0F4(void *self) {
 }
 
 void func_004FC0FC(void) {
@@ -79,7 +79,7 @@ void func_004FC10C(void) {
 void func_004FC114(void) {
 }
 
-void func_004FC11C(void) {
+void func_004FC11C(void *self) {
 }
 
 void func_004FC184(char *p) {

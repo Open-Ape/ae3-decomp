@@ -1,0 +1,33 @@
+#include "common.h"
+
+struct Name {
+    s128 q[2];
+    Name(const Name &o) { q[0] = o.q[0]; q[1] = o.q[1]; }
+};
+struct Owner {
+    u8 pad[4];
+    u8 *target;
+    u8 skip[12];
+    void *model;
+};
+
+extern "C" {
+extern Name D_00708B90, D_00708BB0, D_00708BD0, D_00708BF0;
+u8 func_00207F84(void);
+s128 *func_00277E6C(s128 *, void *, Name) throw();
+void func_002BDF00(s32, s32);
+s32 func_0036252C(Name, s128, s32, s32, s32, s32, s32, f32);
+void func_003104CC(Owner *, Name, Name);
+
+void func_00317F60(Owner *self)
+{
+    if (func_00207F84()) {
+        s128 m[4];
+        func_00277E6C(m, self->model, D_00708B90);
+        func_002BDF00((s32)m, (s32)(self->target + 16));
+        func_0036252C(D_00708BB0, m[3], 64, 64, 0, 0, 0, 1.0f);
+    } else {
+        func_003104CC(self, D_00708BF0, D_00708BD0);
+    }
+}
+}

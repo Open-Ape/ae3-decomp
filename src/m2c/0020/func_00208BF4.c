@@ -13,11 +13,12 @@ typedef struct {
     s32 x14;
 } S;
 
-void func_00208BF4(s32 arg0) {
+void *func_00208BF4(s32 arg0) {
     S *p = func_0041B800(0x20);
     p->x8 = arg0;
     p->b4 = 0;
     p->bC = 0;
     p->vt = &D_006ADA88;
     p->x14 = 0;
+    return p;
 }
