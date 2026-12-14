@@ -18,7 +18,8 @@ static inline _Bool Eq128(u128 a, u128 b)
 
 s128 func_003235C8(void);
 s32 func_00323E58(void *);
-s32 func_00326128(void *);
+struct Owner;
+struct State *func_00326128(struct Owner *);
 void func_003497A8(void *, int);
 
 s32 func_00324CB4(void *arg0) {
@@ -34,7 +35,7 @@ s32 func_00324CB4(void *arg0) {
         if (M2C_FIELD(temp_s2, f32 *, 0x18) > 0.0f) {
             func_003497A8(temp_s1 + 0x3D0, 0x27);
         }
-        return func_00326128(temp_s1);
+        return (s32)func_00326128(temp_s1);
     }
     return 0;
 }
