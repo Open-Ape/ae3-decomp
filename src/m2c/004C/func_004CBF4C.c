@@ -3,7 +3,7 @@
 
 
 /* func_004CBF4C: std::copy of 4-byte elements (__copy for random-access iterators): returns the end of the output. */
-s32 *func_004CBF4C(s32 *first, s32 *last, s32 *out)
+s32 *func_004CBF4C(s32 *first, s32 *last, s32 *out, int category)
 {
     s32 n;
     for (n = last - first; n > 0; n--) {

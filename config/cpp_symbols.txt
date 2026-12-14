@@ -1321,3 +1321,9 @@ _iDisableDmac = 0x004358B0; // type:func
 // Provisional names for the guarded list initialized by func_004DA294.
 _ZGVZN10RecordList8instanceEvE1s = 0x0072D3D8; // type:data
 _ZZN10RecordList8instanceEvE1s = 0x00772110; // type:data
+_ZN10B_002B5C44C2Ev = 0x002B5C44; // type:func
+_ZN10B_002B5C44C1Ev = 0x002B6294; // type:func
+_ZN10B_002A1BA0C2Ev = 0x002A1BA0; // type:func
+_ZN10B_002A1BA0C1Ev = 0x002A2438; // type:func
+_ZN10C_006A5E60C2Ev = 0x00160B2C; // type:func
+_ZN10C_006A5E60C1Ev = 0x0016142C; // type:func
