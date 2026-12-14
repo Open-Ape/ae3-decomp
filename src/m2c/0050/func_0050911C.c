@@ -4,7 +4,7 @@
 s32 *func_00101584(s32);
 s32 *func_0044E280(s32);
 
-void func_0050911C(void *arg0, s32 arg1) {
+void func_0050911C(void *arg0, s32 arg1, const void *alloc) {
     s32 *var_v0;
     s32 var_s1;
     s32 var_s2;

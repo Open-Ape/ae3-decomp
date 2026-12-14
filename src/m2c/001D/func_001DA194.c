@@ -9,7 +9,7 @@ typedef struct {
     char buf[0x100];
 } NameBuf;
 
-s32 func_001DA194(void *unused, NameBuf *dst, const u8 *src)
+u8 func_001DA194(void *unused, NameBuf *dst, const u8 *src)
 {
     char *p;
     u8 c;

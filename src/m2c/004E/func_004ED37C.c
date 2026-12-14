@@ -245,7 +245,7 @@ Found jr instruction at _chunk.s line 2329, but the corresponding jump table is 
 Please include it in the input .s file(s), or in an additional file.
 */
 
-void func_004ED37C(void *arg0, s32 arg1) {
+void func_004ED37C(void *arg0, s32 arg1, const void *alloc) {
     s32 temp_s0;
     void *var_v0;
 

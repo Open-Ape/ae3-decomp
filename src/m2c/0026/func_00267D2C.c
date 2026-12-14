@@ -280,7 +280,7 @@ extern M2C_UNK D_0073F840;
 extern M2C_UNK D_00772670;
 extern M2C_UNK func_0025D474;
 
-s32 func_00267D2C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+u8 func_00267D2C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK *temp_v0;
 
     if (arg3 == 0) {

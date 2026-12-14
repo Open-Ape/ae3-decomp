@@ -146,9 +146,9 @@ extern M2C_UNK D_007421A0;
 extern M2C_UNK func_00346C58;
 
 struct S344BF0 { u8 pad[0x404]; void **arr[1]; };
-s32 func_00344BF0(s32 arg0, s32 arg1) {
+u8 func_00344BF0(s32 arg0, s32 arg1) {
     s32 temp_a1;
-    s32 var_v0;
+    u8 var_v0;
     void ***temp_s0;
     void **temp_t7;
 

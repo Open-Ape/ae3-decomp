@@ -10,7 +10,9 @@ typedef struct {
 
 void func_005094C4(S *, S *);
 
-S *func_00509808(S *arg0, S *arg1, S *arg2) {
+typedef struct { char unused; } CopyTag;
+
+S *func_00509808(S *arg0, S *arg1, S *arg2, CopyTag tag) {
     s32 n;
     for (n = arg1 - arg0; n > 0; n--) {
         --arg2;

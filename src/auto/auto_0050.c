@@ -195,7 +195,7 @@ void func_005094B4(char *p) {
     *(int *)(p + 8) = 0;
 }
 
-void func_00509940(void) {
+void func_00509940(void *alloc) {
 }
 
 void func_0050AE80(char *p) {

@@ -149,7 +149,7 @@ extern s32 D_00771CC0;
 extern s32 D_00771CC8;
 extern s32 D_00771CCC;
 
-s32 func_001DA138(s32 arg0, u8 *arg1, s8 *arg2) {
+u8 func_001DA138(s32 arg0, u8 *arg1, s8 *arg2) {
     s32 n;
     u8 *p;
 

@@ -206,7 +206,7 @@ Found jr instruction at _chunk.s line 1841, but the corresponding jump table is 
 Please include it in the input .s file(s), or in an additional file.
 */
 
-s32 func_00250318(void *arg0, s32 arg1) {
+u8 func_00250318(void *arg0, s32 arg1) {
     if (arg1 & 0xFF) {
         func_0024FA04(arg0, 1);
     }

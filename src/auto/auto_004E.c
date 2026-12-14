@@ -89,10 +89,10 @@ void func_004EB594(char *p) {
     *(void **)(p + 0) = D_006AE568;
 }
 
-void func_004ED004(void) {
+void func_004ED004(void *alloc) {
 }
 
-void func_004ED00C(char *p) {
+void func_004ED00C(char *p, const void *alloc) {
     *(int *)(p + 0) = 0;
     *(int *)(p + 4) = 0;
     *(int *)(p + 8) = 0;

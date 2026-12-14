@@ -149,8 +149,9 @@ Found jr instruction at _chunk.s line 1410, but the corresponding jump table is 
 Please include it in the input .s file(s), or in an additional file.
 */
 
-s32 func_00252640(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 var_v0;
+u8 func_0024F54C();
+u8 func_00252640(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    u8 var_v0;
 
     var_v0 = 0;
     if (arg1 >= 0) {

@@ -8,9 +8,9 @@ typedef struct {
     void *f10;
 } S_2520F8;
 
-s32 func_002520F8(S_2520F8 *self, u8 wait)
+u8 func_002520F8(S_2520F8 *self, u8 wait)
 {
-    s32 ret = 1;
+    u8 ret = 1;
 
     if (self->f10 != 0) {
         if (wait != 0) {
