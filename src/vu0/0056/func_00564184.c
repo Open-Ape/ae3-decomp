@@ -1,0 +1,42 @@
+#include "common.h"
+
+/* Provisional action layouts. The EE compiler keeps both stack copies of the next state. */
+typedef struct { int first, second; } State;
+typedef struct {
+    void *vt;
+    char *actor;
+    State state;
+    void *task;
+} Action10;
+
+
+typedef float Vec __attribute__((vector_size(16)));
+
+extern const State D_007065A8;
+void *func_0030C21C(void *,s128,int);
+s32 func_003161B8(void *, s32, u8, u8);
+s32 func_00316174(void **, int);
+
+int func_00564184(Action10 *p, int arg)
+{
+    if (!p->task) {
+        Vec end = *(Vec *)((char *)p + 0x80);
+        Vec start = *(Vec *)((char *)p + 0x70);
+        Vec delta = __builtin_mips5900_vsub(15, end, start, end);
+        void *task = func_0030C21C(p->actor, (s128)delta, 1);
+        void *old = p->task;
+        if (old)
+            (*(void (***)(void *))old)[1](old);
+        p->task = task;
+    }
+    if (func_003161B8(&p->task, arg, 0, 0)) {
+        State copy, next;
+        next = D_007065A8;
+        p->state.first = next.first;
+        copy.first = next.first;
+        p->state.second = next.second;
+        copy.second = next.second;
+        return func_00316174((void **)p, arg);
+    }
+    return 0;
+}

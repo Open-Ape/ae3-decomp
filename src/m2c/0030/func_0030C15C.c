@@ -4,7 +4,7 @@
 void *_Znwj(u32);
 extern M2C_UNK D_006B0BA0;
 
-void func_0030C15C(s32 arg0, void *arg1, f32 fparg0, f32 fparg1) {
+void *func_0030C15C(s32 arg0, void *arg1, f32 fparg0, f32 fparg1) {
     void *temp_v0;
 
     temp_v0 = _Znwj(0x60);
@@ -15,4 +15,5 @@ void func_0030C15C(s32 arg0, void *arg1, f32 fparg0, f32 fparg1) {
     M2C_FIELD(temp_v0, f32 *, 0x34) = fparg1;
     M2C_FIELD(temp_v0, s32 *, 0x38) = 0;
     M2C_FIELD(temp_v0, s128 *, 0x20) = (s128) M2C_FIELD(arg1, s128 *, 0x10);
+    return temp_v0;
 }
