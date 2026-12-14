@@ -1,0 +1,56 @@
+#include "common.h"
+
+extern "C" void func_00597C70(void *);
+
+struct Owner;
+
+/* Embedded body of C_006B1C60 (src/cpp/0032/func_0032593C.cpp calls the complete-object copy at 0x003539DC). */
+struct B_00353904 {
+    Owner *owner;
+    int state;
+    u8 pad[8], data[0x60];
+    bool active, done;
+    int mode;
+    bool paused, ready;
+    u8 gap[0x3E];
+    f32 start;
+    int bc, c0, c4, count, cc, d0, d4, d8, dc, e0, e4;
+    f32 e8, ec, f0, f4, f8, fc;
+    bool enabled;
+    f32 f104, f108, f10c;
+    int f110, id, f118, f11c;
+    B_00353904(Owner *);
+};
+
+B_00353904::B_00353904(Owner *o) : owner(o), state(0)
+{
+    func_00597C70(data);
+    active = false;
+    done = false;
+    mode = 0;
+    paused = false;
+    ready = false;
+    start = -1.0f;
+    bc = 0;
+    c0 = 0;
+    count = 10;
+    cc = 0;
+    d0 = 0;
+    d4 = 0;
+    d8 = 0;
+    e0 = 0;
+    e4 = 0;
+    e8 = 15.707961f;
+    ec = -1.0f;
+    f0 = -1.0f;
+    f4 = -1.0f;
+    f8 = 0;
+    fc = -1.0f;
+    enabled = false;
+    f108 = 999.0f;
+    f10c = 10.0f;
+    id = -1;
+    f118 = 0;
+    f11c = 0;
+    f104 = -1.0f;
+}
