@@ -16,7 +16,7 @@ import sys
 from rapidfuzz import process
 from rapidfuzz.distance import Levenshtein
 
-from symbols import ASM_DIR, BUILD_DIR
+from symbols import ASM_DIR, BUILD_DIR, address_of
 
 GLABEL = re.compile(r"^glabel (\S+)")
 INSN = re.compile(r"^\s*/\* [0-9A-F]+ [0-9A-F]+ [0-9A-F]+ \*/\s+(\S+)")
@@ -54,7 +54,10 @@ def main():
     parser.add_argument("--min-size", type=int, default=32, help="smallest unmatched function, in bytes")
     args = parser.parse_args()
     funcs = opcode_strings()
-    matched = set((BUILD_DIR / "matched.txt").read_text(encoding="utf-8").split())
+    # A function matched under its C++ name is listed with that name, the split names it func_XXXXXXXX: compare
+    # addresses, not names.
+    matched_at = {address_of(n) for n in (BUILD_DIR / "matched.txt").read_text(encoding="utf-8").split()}
+    matched = {k for k in funcs if address_of(k) in matched_at}
     known = {k: v for k, v in funcs.items() if k in matched}
     by_length = sorted(known.items(), key=lambda kv: len(kv[1]))
     lengths = [len(v) for _, v in by_length]
