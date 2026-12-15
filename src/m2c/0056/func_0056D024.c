@@ -1,0 +1,30 @@
+#include "common.h"
+#include "m2c_macros.h"
+
+s32 func_0020B470(void *);
+void *func_0020B468(void *);
+void func_0020B3B8(void *);
+extern char D_006B12E0[];
+extern char D_006B0C40[];
+
+static inline u8 IsIdle(void *h) {
+    return M2C_FIELD(func_0020B468(h), u32 *, 0x4C) < 2;
+}
+
+void func_0056D024(void *arg0) {
+    void **temp_t7;
+    void *temp_s0;
+
+    M2C_FIELD(arg0, void **, 0) = D_006B12E0;
+    temp_s0 = (u8 *)arg0 + 0x30;
+    if (func_0020B470(temp_s0) != 0 && IsIdle(temp_s0)) {
+        temp_t7 = M2C_FIELD(arg0, void ***, 0x38);
+        M2C_FIELD(*temp_t7, void (**)(void **), 4)(temp_t7);
+    }
+    func_0020B3B8(temp_s0);
+    temp_t7 = M2C_FIELD(arg0, void ***, 0x8);
+    if (temp_t7 != NULL) {
+        M2C_FIELD(*temp_t7, void (**)(void **), 4)(temp_t7);
+    }
+    M2C_FIELD(arg0, void **, 0) = D_006B0C40;
+}
