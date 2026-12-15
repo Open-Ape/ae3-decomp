@@ -39,14 +39,10 @@ extern "C" void func_001A8998(Obj_001A8998 *self)
     if (self->ent->actor->state() == 4) {
         Ent_001A8998 *e = self->ent;
         if (!e->unk7D4) {
-            /* matching device: body pointer and scale bits share t7, scale pinned to vf3 */
-            register Body_001A8998 *b asm("t7") = e->body;
+            Body_001A8998 *b = e->body;
             v4sf pos = b->pos;
             v4sf dir = b->dir;
-            register f32 s asm("t7") = 50.0f;
-            register v4sf k asm("vf3");
-            __asm__("qmtc2 %1,%0" : "=j"(k) : "r"(s));
-            dir = __builtin_mips5900_vmulbc(15, dir, k, 1, dir);
+            dir = __builtin_mips5900_vmulf(15, dir, 50.0f, dir);
             e->unk7A0 = __builtin_mips5900_vadd(15, pos, dir, pos);
             func_0018B5E8(e->unk4C4, 3);
             func_00276F68(self->ent->body, D_007347A0, 0, 0);
