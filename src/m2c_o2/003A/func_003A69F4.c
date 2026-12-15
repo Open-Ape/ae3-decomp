@@ -1,0 +1,17 @@
+#include "common.h"
+
+typedef struct { float value; u8 active; } State;
+
+float func_003A69F4(State *p)
+{
+    /* matching device: keep the default value and the EE clamp in separate registers */
+    float limit = 1.0f;
+    asm("" : "+f"(limit));
+    if (p->active && p->value < 1.0f) {
+        float v;
+        asm("max.s %0,%1,%2" : "=f"(v) : "f"(p->value), "f"(0.0f));
+        asm("min.s %0,%1,%2" : "=f"(v) : "f"(v), "f"(1.0f));
+        return v;
+    }
+    return limit;
+}
