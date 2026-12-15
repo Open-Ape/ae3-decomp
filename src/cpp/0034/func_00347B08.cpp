@@ -3,7 +3,7 @@
 extern "C" char D_006B38C8[];
 struct State {
     void *table;
-    void * kind;
+    void *kind;
     u128 x, y;
     float value;
 };
@@ -16,7 +16,7 @@ extern "C" State *func_00347B08(const State *src)
     asm("" : "+r"(x));
     p->x = x;
     p->value = src->value;
-    void * kind = src->kind;
+    void *kind = src->kind;
     p->table = D_006B38C8;
     p->y = src->y;
     p->kind = kind;

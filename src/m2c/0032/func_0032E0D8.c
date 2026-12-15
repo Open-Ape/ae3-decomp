@@ -18,6 +18,7 @@ void func_0032E0D8(void *arg0) {
         }
         var_s1 -= 1;
         var_s0 += 4;
-    if (var_s1 >= 0) goto loop;
+        if (var_s1 >= 0)
+            goto loop;
     }
 }

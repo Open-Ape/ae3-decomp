@@ -9,6 +9,7 @@ float func_003A69F4(State *p)
     asm("" : "+f"(limit));
     if (p->active && p->value < 1.0f) {
         float v;
+        /* matching device: clamp with the EE max.s and min.s instructions */
         asm("max.s %0,%1,%2" : "=f"(v) : "f"(p->value), "f"(0.0f));
         asm("min.s %0,%1,%2" : "=f"(v) : "f"(v), "f"(1.0f));
         return v;
