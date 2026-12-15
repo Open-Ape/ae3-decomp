@@ -6,12 +6,14 @@ typedef long long v2di __attribute__((vector_size(16)));
 static inline f32 GetX(v4si v)
 {
     f32 f;
+    /* matching device: extract the low word into a general register */
     __asm__("sll %0,%1,0" : "=r"(f) : "r"(v));
     return f;
 }
 static inline f32 GetXu(v4si v)
 {
     s32 i;
+    /* matching device: extract the low word into a general register */
     __asm__("sll %0,%1,0" : "=r"(i) : "r"(v));
     union { s32 i; f32 f; } u;
     u.i = i;
@@ -64,10 +66,10 @@ struct Tween {
     Curve *curves;
 };
 
-
 static inline v4si WithW(v4si v, f32 w)
 {
     v4si zw;
+    /* matching device: reserve t6 during packing so the state load uses t5 */
     __asm__("ppacw %0,%1,%2" : "=r"(zw) : "r"(w), "r"(v) : "$14");
     return (v4si)__builtin_mips5900_pcpyld((v2di)__builtin_mips5900_prot3w(zw), (v2di)v);
 }
@@ -111,9 +113,9 @@ extern "C" u128 func_00166F00(Obj *self, Target *target, f32 u)
     v4si r[1];
     r[0] = func_0044BD3C(x, y, z, w);
 
-    /* matching device: keep the state pointer and local flag in t5 */
     v4si v = WithW(r[0], 0.0f);
     State *state = target->state;
+    /* matching device: keep the flag in t5 across the branch */
     register u32 local asm("$13");
     local = state->local;
     if (local)
