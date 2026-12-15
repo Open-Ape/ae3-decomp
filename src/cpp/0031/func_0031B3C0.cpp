@@ -1,0 +1,46 @@
+#include "common.h"
+
+/* matching device: keep the rounded quotient in a floating-point register. */
+static inline f32 rounded(f32 q) {
+    asm("cvt.w.s %0,%1\n\tcvt.s.w %0,%0" : "=f"(q) : "f"(q));
+    return q;
+}
+
+struct Range {
+    f32 lo, hi, rate;
+    f32 sign(f32 rate) const { return rate >= 0 ? 1.0f : -1.0f; }
+    bool done(f32 x, f32 r) const { return sign(r) > 0 ? x >= hi : x <= lo; }
+    f32 end(f32 r) const { return sign(r) > 0 ? hi : lo; }
+};
+
+struct Track {
+    u8 pad[0x20];
+    Range range;
+    s32 pad2;
+    f32 pos, speed;
+    s32 pad3;
+    s32 timer, repeats;
+};
+
+extern "C" bool func_0031B3C0(u8 *owner, Track *t, f32 delta) {
+    f32 &pos = t->pos;
+    f32 step = delta * t->range.rate * t->speed;
+    if (delta != 0)
+        pos = (pos + step) >? 0.0f;
+    if (t->timer > 0 && --t->timer == 0)
+        owner[0x153] = 1;
+    if (t->speed != 0 && t->range.done(pos, t->range.rate)) {
+        if (t->repeats && --t->repeats <= 0) {
+            t->speed = 0;
+            t->repeats = 1;
+            pos = t->range.end(t->range.rate);
+        } else {
+            /* matching device: keep the wrapped position in f2. */
+            register f32 x asm("$f2") = pos - t->range.lo;
+            asm("" : "+f"(x));
+            f32 len = __builtin_fabsf(t->range.hi - t->range.lo);
+            pos = (x - rounded(x / len) * len - step) + t->range.lo;
+        }
+    }
+    return !t->range.done(pos, t->range.rate);
+}
