@@ -1,0 +1,123 @@
+#include "common.h"
+
+typedef float v4sf __attribute__((vector_size(16)));
+typedef int v4si __attribute__((vector_size(16)));
+typedef long long v2di __attribute__((vector_size(16)));
+
+static inline u128 Q(v4sf a) { return (u128)a; }
+static inline u128 Q(v4si a) { return (u128)a; }
+
+static inline u128 MakeVec4(f32 x, f32 y, f32 z, f32 w)
+{
+    v4si xy;
+    u128 zw;
+    __asm__("ppacw %0,%1,%2" : "=r"(xy) : "r"(y), "r"(x));
+    __asm__("ppacw %0,%1,%2" : "=r"(zw) : "r"(w), "r"(z));
+    return Q(__builtin_mips5900_ppacw((v4si)zw, xy));
+}
+
+static inline u128 SetW(u128 v, f32 w)
+{
+    v4si tmp;
+    __asm__("ppacw %0,%1,%2" : "=r"(tmp) : "r"(w), "r"(v));
+    tmp = __builtin_mips5900_prot3w(tmp);
+    return (u128)__builtin_mips5900_pcpyld((v2di)tmp, (v2di)v);
+}
+
+struct Vec4 {
+    u128 q;
+    Vec4() {}
+    Vec4(u128 a) { q = a; }
+};
+
+struct Matrix {
+    Vec4 r[4];
+    Matrix();
+    Matrix &SetTrans(u128 v)
+    {
+        r[3].q = v;
+        return *this;
+    }
+};
+
+struct Target;
+struct Actor;
+
+struct Hit {
+    Target *target;
+    s32 part;
+};
+
+extern "C" void func_0044BE94(struct HitList *) throw();
+
+struct HitList {
+    Hit *data;
+    s32 count;
+    ~HitList() { func_0044BE94(this); }
+};
+
+struct Target {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void OnHit(void *, s32, s32, u128) throw();
+};
+
+struct Self {
+    u8 pad0[0x7C0];
+    u8 f7C0[0x10];
+    u128 f7D0;
+    u8 pad7E0[0x130];
+    u128 f910;
+    u8 pad920[0xA0];
+    bool b9C0;
+    u8 pad9C1[0xF];
+    Matrix m9D0;
+};
+
+extern "C" {
+u128 func_0044BD3C(f32 x, f32 y, f32 z, f32 w) throw();
+f32 func_0036DA14(f32) throw();
+f32 func_0036DBF4(f32) throw();
+v4sf *func_00441F70(Matrix *, const Matrix *, const Matrix *) throw();
+void func_003A02D8(void *, Matrix *) throw();
+void *func_00221644() throw();
+HitList func_0028552C(u128 pos, Self *self, s32 kind, f32 radius) throw();
+void func_00394024(Self *self);
+}
+
+static inline Matrix RotY(f32 a)
+{
+    Matrix m;
+    f32 s = func_0036DA14(a);
+    f32 c = func_0036DBF4(a);
+    u128 r0 = MakeVec4(c, 0.0f, -s, 0.0f), r1 = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f),
+         r2 = func_0044BD3C(s, 0.0f, c, 0.0f), r3 = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
+    m.r[0].q = r0;
+    m.r[1].q = r1;
+    m.r[2].q = r2;
+    m.r[3].q = r3;
+    return Matrix(m);
+}
+
+static inline Matrix operator*(const Matrix &a, const Matrix &b)
+{
+    Matrix r;
+    func_00441F70(&r, &a, &b);
+    return r;
+}
+
+static inline void Call(Target *t, void *a, s32 p, u128 q) { t->OnHit(a, 0, p, q); }
+
+void func_00394024(Self *self)
+{
+    if (self->b9C0) {
+        func_003A02D8(self->f7C0, &self->m9D0);
+        self->m9D0 = self->m9D0 * RotY(3.141592026f).SetTrans(SetW(MakeVec4(0.0f, 2.0f, 0.0f, 0.0f), 1.0f));
+        HitList hits = func_0028552C(self->f7D0, self, 1, 20.0f);
+        for (s32 i = 0; i < hits.count; i++)
+            Call(hits.data[i].target, func_00221644(), hits.data[i].part, self->f910);
+    }
+}
