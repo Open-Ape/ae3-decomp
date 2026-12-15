@@ -1,33 +1,34 @@
 #include "common.h"
 
+typedef float v4sf __attribute__((vector_size(16)));
 typedef int v4si __attribute__((vector_size(16)));
 typedef long long v2di __attribute__((vector_size(16)));
-typedef float v4sf __attribute__((vector_size(16)));
 
-/* matching device: lane write (pextlw) of the y lane, as src/vu0/0034/func_0034628C.c */
-static inline v4si SetY(v4si v, f32 y)
+/* matching device: pextlw helper writes y = 0 into the vector */
+static inline u128 SetY(u128 v, f32 y)
 {
-    v4si low;
-    __asm__("pextlw %0,%1,%2" : "=r"(low) : "r"(y), "r"(v));
-    v2di hi = __builtin_mips5900_pcpyud((v2di)v, (v2di)v);
-    return (v4si)__builtin_mips5900_pcpyld(hi, (v2di)low);
+    v4si t;
+    __asm__("pextlw %0,%1,%2" : "=r"(t) : "r"(y), "r"((v4si)v));
+    return (u128)__builtin_mips5900_pcpyld(__builtin_mips5900_pcpyud((v2di)v, (v2di)v), (v2di)t);
 }
 
 /* lane x as float (sll x,x,0) and the game square-root helper (mtc1; nop; nop; sqrt.s) */
 static inline f32 LengthX(v4sf v)
 {
     f32 x, r;
-    __asm__("sll %0,%1,0" : "=r"(x) : "r"(v)); /* matching device: lane x */
-    __asm__(".set noreorder\n\tnop\n\tnop\n\tsqrt.s %0,%1\n\t.set reorder" : "=f"(r) : "f"(x)); /* matching device: sqrt helper */
+    /* matching device: lane x move */
+    __asm__("sll %0,%1,0" : "=r"(x) : "0"(v));
+    /* matching device: .set noreorder keeps the assembler from moving sqrt.s into the jr delay slot */
+    __asm__("nop\n\tnop\n\t.set noreorder\n\tsqrt.s %0,%1\n\t.set reorder" : "=f"(r) : "f"(x));
     return r;
 }
 
-f32 func_004B7C24(void *a0, void *a1, v4si *v)
+f32 func_004B7C24(void *self, void *unused, const u128 *v)
 {
-    v4sf d = (v4sf)SetY(*v, 0.0f);
-    v4sf l;
-    l = __builtin_mips5900_vmul(15, d, d, l);
-    l = __builtin_mips5900_vaddbc(11, l, l, 2, l);
-    l = __builtin_mips5900_vaddbc(15, l, l, 4, l);
-    return LengthX(l);
+    v4sf a = (v4sf)SetY(*v, 0.0f);
+    v4sf d;
+    d = __builtin_mips5900_vmul(15, a, a, d);
+    d = __builtin_mips5900_vaddbc(11, d, d, 2, d);
+    d = __builtin_mips5900_vaddbc(15, d, d, 4, d);
+    return LengthX(d);
 }

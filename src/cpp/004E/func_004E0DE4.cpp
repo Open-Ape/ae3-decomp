@@ -4,20 +4,21 @@ struct Name {
     u128 a, b;
     Name() : a(0), b(0) {}
 };
-struct T {
-    Name e[6];
-    int c0;
-    bool c4;
+
+struct Obj {
+    Name names[6];
+    s32 count;
+    bool flag;
 };
 
-extern "C" void func_004E0DE4(T *p)
+extern "C" void func_004E0DE4(Obj *self)
 {
-    p->e[0] = Name();
-    p->e[5] = Name();
-    p->e[4] = Name();
-    p->e[3] = Name();
-    p->e[2] = Name();
-    p->e[1] = Name();
-    p->c0 = 0;
-    p->c4 = false;
+    self->count = 0;
+    self->names[0] = Name();
+    self->names[5] = Name();
+    self->names[4] = Name();
+    self->names[3] = Name();
+    self->names[2] = Name();
+    self->names[1] = Name();
+    self->flag = false;
 }
