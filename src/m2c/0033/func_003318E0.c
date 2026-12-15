@@ -1,0 +1,25 @@
+#include "common.h"
+
+typedef f32 (*Ease)(f32);
+
+typedef struct {
+    f32 time;
+    f32 length;
+    Ease ease;
+    f32 value;
+    f32 from;
+    f32 to;
+} Tween;
+
+f32 func_003318A0(Tween *t);
+
+f32 func_003318E0(Tween *t) {
+    Ease ease = t->ease;
+
+    if (ease == NULL)
+        return t->value;
+    {
+        f32 x = func_003318A0(t);
+        return t->from + (t->to - t->from) * ease(x);
+    }
+}

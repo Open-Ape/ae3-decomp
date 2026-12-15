@@ -1673,3 +1673,5 @@ _ZN10B_00332BD4C1EPvi = 0x00332CAC; // type:func
 _ZN10C_006B5640C2E4Name = 0x00378100; // type:func
 _ZN10C_006B5640C1E4Name = 0x00378148; // type:func
 _ZTV10C_006B5640 = 0x006B5640; // type:data
+_ZZ8GetStatevE1s = 0x00772770; // type:data
+_ZGVZ8GetStatevE1s = 0x0072D4C8; // type:data
