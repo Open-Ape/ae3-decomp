@@ -1,0 +1,44 @@
+/* Create an entry (making the manager on first use) and push it on the manager's list. */
+#include "common.h"
+
+struct Name {
+    u128 a, b;
+    Name(const Name &o) : a(o.a), b(o.b) {}
+};
+
+struct Entry {
+    u8 pad0[0x20];
+    Entry *next;
+};
+
+struct Mgr {
+    u8 pad0[0x5C];
+    Entry *head;
+};
+
+extern "C" {
+extern Mgr *D_00693A58;
+extern const Name D_006FA690;
+void *func_002C4810(Name name);
+void func_0054766C(Entry *e, u128 a, s32 b, s32 c, s32 d);
+void func_002C4888(u128 a, s32 b, s32 c, s32 d);
+}
+
+static inline void Push(Entry *e)
+{
+    if (e) {
+        Mgr *m = D_00693A58;
+        e->next = m->head;
+        m->head = e;
+    }
+}
+
+void func_002C4888(u128 a, s32 b, s32 c, s32 d)
+{
+    if (!D_00693A58) {
+        func_002C4810(D_006FA690);
+    }
+    Entry *e = (Entry *)operator new(0x40);
+    func_0054766C(e, a, b, c, d);
+    Push(e);
+}
