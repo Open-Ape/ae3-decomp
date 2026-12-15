@@ -1,0 +1,33 @@
+#include "common.h"
+
+typedef struct { s128 a, b; } Name;
+typedef struct { u8 pad[0xC]; void *obj; } Slot;
+typedef struct {
+    Slot slots[8];
+    Name names[8];
+} Self;
+
+extern char D_006C40B8[];
+s32 strcmp(const char *, const char *);
+Name func_0035AB88(const char *);
+void func_00118754(Self *, s32, Name *);
+void func_00276780(void *, Name *);
+
+void func_0011867C(Self *self, s32 i, Name *name)
+{
+    Name saved = *name;
+    if (strcmp(D_006C40B8, (char *)&self->names[i]) != 0) {
+        Name tmp;
+        s128 x = self->names[i].a;
+        tmp.a = x;
+        x = self->names[i].b;
+        tmp.b = x;
+        func_00118754(self, i, &tmp);
+        tmp = func_0035AB88(D_006C40B8);
+        self->names[i].a = tmp.a;
+        self->names[i].b = tmp.b;
+    }
+    func_00276780(self->slots[i].obj, &saved);
+    self->names[i].a = saved.a;
+    self->names[i].b = saved.b;
+}
