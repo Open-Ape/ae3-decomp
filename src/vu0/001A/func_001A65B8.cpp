@@ -4,6 +4,7 @@ typedef float v4sf __attribute__((vector_size(16)));
 typedef int v4si __attribute__((vector_size(16)));
 typedef long long v2di __attribute__((vector_size(16)));
 
+/* matching device: pextlw asm helper to replace the y word of a vector */
 static inline u128 SetY(u128 v, f32 y)
 {
     v4si t;

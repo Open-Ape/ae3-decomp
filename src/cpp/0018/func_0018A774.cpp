@@ -2,6 +2,7 @@
 
 typedef int v4si __attribute__((vector_size(16)));
 
+/* matching device: ppach/nor/sltiu asm tail of the 128-bit compare (pceqw result to bool), as retail */
 static inline s32 Eq128(v4si a, v4si b)
 {
     v4si t = __builtin_mips5900_pceqw(a, b);

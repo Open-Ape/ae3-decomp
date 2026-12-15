@@ -3,6 +3,7 @@
 typedef float v4sf __attribute__((vector_size(16)));
 typedef int v4si __attribute__((vector_size(16)));
 
+/* matching device: pextlw asm helper to replace the y word of a vector */
 static inline u128 Q(v4sf a) { return (u128)a; }
 static inline u128 Q(v4si a) { return (u128)a; }
 static inline v4sf F(u128 a) { return (v4sf)a; }

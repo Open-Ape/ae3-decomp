@@ -2,6 +2,7 @@
 
 typedef int v4si __attribute__((vector_size(16)));
 
+/* matching device: ppacw asm helpers that build a vector constant from four floats in retail register order */
 static inline v4si Vec4(f32 x, f32 y, f32 z, f32 w)
 {
     v4si xy, zw;

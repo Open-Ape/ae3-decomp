@@ -3,6 +3,7 @@
 typedef int v4si __attribute__((vector_size(16)));
 
 /* low word of a quad as a float (the game's lane read) */
+/* matching device: sll x,x,0 asm to read the low word of a 128-bit value as a float (as src/cpp/001E/func_001E7510.cpp) */
 static inline f32 GetX(u128 v)
 {
     f32 f;
