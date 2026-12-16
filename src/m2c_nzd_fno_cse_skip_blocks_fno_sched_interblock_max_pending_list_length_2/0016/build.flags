@@ -1,0 +1,1 @@
+-Os -G0 -mno-check-zero-division -fno-cse-skip-blocks -fno-sched-interblock --param max-pending-list-length=2
