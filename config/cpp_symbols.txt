@@ -1852,3 +1852,7 @@ _ZN10B_006181A4D1Ev = 0x006181A4; // type:func
 _ZN10B_006181A4D0Ev = 0x00618234; // type:func
 _ZN10B_00220614C2EPvnS0_nif = 0x00220614; // type:func
 _ZN10B_00220614C1EPvnS0_nif = 0x002207D4; // type:func
+_ZGVZ13func_001AA0DCE7handler = 0x00734930; // type:data
+_ZZ13func_001AA0DCE7handler = 0x00734938; // type:data
+_ZTV10C_006AE638 = 0x006AE638; // type:data
+_ZTV10C_006AE650 = 0x006AE650; // type:data
