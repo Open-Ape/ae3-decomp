@@ -1,0 +1,55 @@
+#include "common.h"
+
+struct Name {
+    s128 a, b;
+};
+struct Obj { virtual ~Obj(); };
+struct List { u8 pad[0x40]; Name *names; int count; };
+struct Action {
+    void *vt;
+    void *actor;
+    Obj *task;
+    int padC;
+    List *list;
+    bool flag;
+    int idx;
+};
+extern const Name D_007087F0;
+extern "C" Obj *func_0030C15C(void *, Name, f32, f32);
+extern "C" int func_003161B8(Obj **, int, int, int);
+extern "C" int func_00316174(void *, int);
+
+extern "C" int func_0057A268(Action *p, int arg)
+{
+    Obj **task = &p->task;
+    void *actor = p->actor;
+    int r;
+    if (!*task) {
+        Name nm;
+        int idx = p->idx;
+        if (idx < 0)
+            nm = D_007087F0;
+        else {
+            int off = idx * sizeof(Name);
+            u8 *base = (u8 *)p->list->names;
+            nm = *(Name *)(off + base);
+        }
+        Obj *n = func_0030C15C(actor, nm, 1.0f, 0.0f);
+        delete *task;
+        *task = n;
+    }
+    if (func_003161B8(task, arg, 0, 0)) {
+        if (p->flag) {
+            p->idx++;
+            if (p->idx < p->list->count)
+                r = func_00316174(p, arg);
+            else
+                r = 2;
+        } else {
+            r = 2;
+        }
+    } else {
+        r = 0;
+    }
+    return r;
+}
