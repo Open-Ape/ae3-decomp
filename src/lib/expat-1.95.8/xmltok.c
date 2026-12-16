@@ -384,7 +384,9 @@ static const struct normal_encoding utf8_encoding_ns = {
 };
 #endif
 
-static const struct normal_encoding utf8_encoding = {
+/* matching device: External linkage keeps the five descriptor names in the
+   encodings[] relocations so the table and each callback can be checked. */
+const struct normal_encoding utf8_encoding = {
   { VTABLE1, utf8_toUtf8, utf8_toUtf16, 1, 1, 0 },
   {
 #define BT_COLON BT_NMSTRT
@@ -466,7 +468,7 @@ static const struct normal_encoding latin1_encoding_ns = {
 
 #endif
 
-static const struct normal_encoding latin1_encoding = {
+const struct normal_encoding latin1_encoding = {
   { VTABLE1, latin1_toUtf8, latin1_toUtf16, 1, 0, 0 },
   {
 #define BT_COLON BT_NMSTRT
@@ -499,7 +501,7 @@ static const struct normal_encoding ascii_encoding_ns = {
 
 #endif
 
-static const struct normal_encoding ascii_encoding = {
+const struct normal_encoding ascii_encoding = {
   { VTABLE1, ascii_toUtf8, latin1_toUtf16, 1, 1, 0 },
   {
 #define BT_COLON BT_NMSTRT
@@ -723,7 +725,7 @@ static const struct normal_encoding little2_encoding_ns = {
 
 #endif
 
-static const struct normal_encoding little2_encoding = {
+const struct normal_encoding little2_encoding = {
   { VTABLE, 2, 0,
 #if BYTEORDER == 1234
     1
@@ -862,7 +864,7 @@ static const struct normal_encoding big2_encoding_ns = {
 
 #endif
 
-static const struct normal_encoding big2_encoding = {
+const struct normal_encoding big2_encoding = {
   { VTABLE, 2, 0,
 #if BYTEORDER == 4321
   1
