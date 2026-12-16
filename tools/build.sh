@@ -88,18 +88,19 @@ while IFS= read -r -d '' file; do
 done < <(find "$SRC" -type f \( -name '*.c' -o -name '*.cpp' \) -print0 | sort -z)
 xargs -0 -P "$JOBS" -n 1 bash "$0" --one < "$STAGE/files"
 status=0; count=0
-: > "$OUT/matched.txt"   # functions reported OK, for tools/progress.py
+: > "$STAGE/ok.txt"
 while IFS= read -r -d '' file; do
   rep="$STAGE/rep/$(basename "${file%.*}").txt"
   [ -f "$rep" ] || { echo "no result: $file"; status=1; continue; }
   cat "$rep"
   [ -f "$rep.fail" ] && status=1
   grep -q '^compile failed: ' "$rep" && continue
-  sed -n 's/^\([A-Za-z_][A-Za-z0-9_]*\): .*: OK (matches)$/\1/p' "$rep" >> "$OUT/matched.txt"
+  sed -n 's/^\([A-Za-z_][A-Za-z0-9_]*\): .*, \([0-9][0-9]*\) unresolved: OK (matches)$/\1 \2/p' "$rep" >> "$STAGE/ok.txt"
   count=$((count + 1))
 done < "$STAGE/files"
-# A game function has one source: two files that define the same func_XXXXXXXX would both report it.
-twice="$(grep '^func_' "$OUT/matched.txt" | sort | uniq -d)"
+# Masked fields are not verified bytes. Keep those definitions in the duplicate check only.
+awk '$2 == 0 {print $1}' "$STAGE/ok.txt" > "$OUT/matched.txt"
+twice="$(awk '/^func_/ {print $1}' "$STAGE/ok.txt" | sort | uniq -d)"
 if [ -n "$twice" ]; then echo "defined by more than one source file: $(echo $twice)"; status=1; fi
 echo "$count file(s) compiled; $([ $status -eq 0 ] && echo 'all functions match' || echo 'some functions differ or failed')"
 # The badge file reflects src/ only: test builds of other folders (drafts, permuter output) must not overwrite it.
