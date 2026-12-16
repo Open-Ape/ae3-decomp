@@ -1,0 +1,12 @@
+// Destructor sets, a vtable and a function-local static, for comparison.
+_ZN10B_004E9DCCD2Ev = 0x004E9DCC; // type:func
+_ZN10B_004E9DCCD1Ev = 0x004E9DCC; // type:func
+_ZN10B_004E9DCCD0Ev = 0x004E9F08; // type:func
+_ZTV10B_004E9DCC = 0x006AE468; // type:data
+_ZN10B_005AFCC4D2Ev = 0x005AFCC4; // type:func
+_ZN10B_005AFCC4D1Ev = 0x005AFCC4; // type:func
+_ZN10B_005AFCC4D0Ev = 0x005AFD58; // type:func
+_ZTV10B_005AFCC4 = 0x006B3860; // type:data
+_ZTV10C_006AF668 = 0x006AF668; // type:data
+_ZZ13GetD_0072D488vE1s = 0x0072D488; // type:data
+_ZGVZ13GetD_0072D488vE1s = 0x0072C6A8; // type:data

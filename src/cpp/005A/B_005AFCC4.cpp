@@ -20,25 +20,25 @@ typedef struct {
     u128 q770;
 } Body;
 
-typedef struct {
-    void *vt;
+struct B_005AFCC4 {
+    virtual void key();
+    /* matching device: throw() keeps the delete call in the deleting copy. */
+    virtual ~B_005AFCC4() throw();
     u8 pad[0x20 - 4];
     Body *body;
     u8 pad2[0x38 - 0x24];
-    _Bool b38;
-} Obj;
+    bool b38;
+};
 
-extern u8 D_006B3868[];
 extern u8 D_006B1BC0[];
-void func_00344728(Body *);
-void func_00351358(Obj *);
+extern "C" void func_00344728(Body *) throw();
+extern "C" void func_00351358(B_005AFCC4 *) throw();
 
-void func_005AFCC4(Obj *self)
+B_005AFCC4::~B_005AFCC4() throw()
 {
     Body *b;
 
-    self->vt = D_006B3868;
-    b = self->body;
+    b = body;
     b->f74 = 0;
     b->i70 = 0;
     b->q80 = 0;
@@ -50,10 +50,10 @@ void func_005AFCC4(Obj *self)
     b->fC0 = b->f74;
     b->fB4 = b->f74;
     b->fB0 = b->f74;
-    if (self->b38) {
+    if (b38) {
         b->b478 = 1;
     }
     func_00344728(b);
-    self->vt = D_006B1BC0;
-    func_00351358(self);
+    *(void **)this = D_006B1BC0;
+    func_00351358(this);
 }

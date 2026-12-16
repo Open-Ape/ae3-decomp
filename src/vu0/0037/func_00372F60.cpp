@@ -1,0 +1,77 @@
+#include "common.h"
+
+typedef float v4sf __attribute__((vector_size(16)));
+typedef int v4si __attribute__((vector_size(16)));
+typedef long long v2di __attribute__((vector_size(16)));
+
+/* matching device: VU constant register */
+register v4sf vz asm("vf0");
+
+struct Vec4 {
+    u128 q;
+};
+
+struct Matrix {
+    Vec4 r[4];
+};
+
+struct Rows {
+    v2di x, y, z;
+    v4sf w;
+    Rows() {}
+    Rows(const Rows &m) { x = m.x; y = m.y; z = m.z; w = m.w; }
+    Rows &operator=(const Rows &m) { x = m.x; y = m.y; z = m.z; w = m.w; return *this; }
+};
+
+extern "C" {
+void func_00441F40(Rows *);
+v4sf *func_00441F70(void *, const void *, const void *);
+Matrix *func_00359E74(Rows *, u128);
+}
+
+static inline Rows Translate(u128 t)
+{
+    Rows m;
+    func_00441F40(&m);
+    v4sf w;
+    w = __builtin_mips5900_vmove(7, (v4sf)t, w);
+    w = __builtin_mips5900_vmove(8, vz, w);
+    v2di z = (v2di)(__int128_t)0;
+    v2di r3 = __builtin_mips5900_pcpyud(z, (v2di)__builtin_mips5900_prot3w((v4si)vz));
+    v2di r1 = __builtin_mips5900_pcpyud(r3, z);
+    v4si r0 = __builtin_mips5900_prot3w((v4si)r1);
+    v4si r2 = __builtin_mips5900_prot3w(r0);
+    m.w = (v4sf)w;
+    m.x = (v2di)r0;
+    m.y = (v2di)r1;
+    m.z = (v2di)r2;
+    return Rows(m);
+}
+
+static inline Matrix operator*(const Rows &a, const Matrix &b)
+{
+    Matrix r;
+    func_00441F40((Rows *)&r);
+    func_00441F70(&r, &a, &b);
+    return r;
+}
+
+static inline Matrix QuatMatrix(u128 q)
+{
+    Rows m;
+    func_00441F40(&m);
+    return Matrix(*func_00359E74(&m, q));
+}
+
+struct Object {
+    u128 pos, rotation;
+    void *target;
+};
+
+extern "C" s32 func_00267F8C(void *, const Matrix *);
+
+extern "C" void func_00372F60(Object *self)
+{
+    Matrix result = Translate(self->pos) * QuatMatrix(self->rotation);
+    func_00267F8C(self->target, &result);
+}
