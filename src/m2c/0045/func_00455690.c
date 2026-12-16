@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 s32 func_00221668();
-void func_0028552C(void *, s128, void *, M2C_UNK, f32);
+void func_0028552C(void *, s128, void *, u8, f32);
 void func_002855C4(void *, s128, s128, void *, u8);
 void func_0029023C(void *, s128, s128, s32, s32, s32);
 void func_0044BE94();

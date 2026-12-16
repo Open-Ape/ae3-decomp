@@ -24,7 +24,7 @@ s32 func_00275ED4();                    /* extern */
 s32 func_00276380();            /* extern */
 M2C_UNK func_00276DF4();  /* extern */
 M2C_UNK func_002771C4(); /* extern */
-s32 func_00277C40();                     /* extern */
+s32 func_00277C40(void *, const void *);                     /* extern */
 M2C_UNK func_002801EC();                    /* extern */
 M2C_UNK func_00319968();                      /* extern */
 s32 func_003199F8();                     /* extern */
@@ -67,7 +67,7 @@ void func_0019A118(void *arg0, s32 arg1, s32 arg2) {
 
     M2C_FIELD(arg0, s32 *, 0) = arg1;
     func_0035AB88(sp, arg2);
-    temp_v0 = func_00277C40(arg1, sp);
+    temp_v0 = func_00277C40((void *)arg1, sp);
     M2C_FIELD(arg0, s32 *, 4) = temp_v0;
     if (temp_v0 < 0) {
         M2C_FIELD(arg0, s32 *, 0) = 0;

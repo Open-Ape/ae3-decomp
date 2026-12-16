@@ -40,7 +40,7 @@ s32 func_00400B58(s32);                             /* extern */
 void *func_00403410(s32);                           /* extern */
 M2C_UNK func_004037C0(s32);                         /* extern */
 s32 func_00403808();                                /* extern */
-s64 func_00422D30(s32, M2C_UNK);                    /* extern */
+u64 func_00422D30(u64, u64);                    /* extern */
 M2C_UNK printf(M2C_UNK *);                          /* extern */
 M2C_UNK sprintf(void *, M2C_UNK *, s32, f32);       /* extern */
 M2C_UNK strcat(s8 *, void *);                       /* extern */

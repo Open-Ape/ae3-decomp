@@ -139,7 +139,7 @@ s32 func_003FE8C8(s32 arg0, s32 arg1);
 s32 func_003FE940(s32 arg0, s32 arg1);
 s32 func_003FECA8(s32 arg0, s32 arg1, s32 arg2);
 s32 func_003FE5D0(s32 arg0, s32 arg1, s32 arg2);
-s64 func_00422D30(s64 arg0, s64 arg1);
+u64 func_00422D30(u64, u64);
 s32 func_003FE6D0(s32 arg0, s32 arg1);
 s32 func_00402E18(s32 arg0);
 s32 func_003FE658(s32 arg0, s32 arg1);

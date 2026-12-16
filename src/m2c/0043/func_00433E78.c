@@ -22,7 +22,7 @@ void *_malloc_r(s32 *, s32 *);                      /* extern */
 M2C_UNK _vfprintf_r(s32, s32, s64 *);               /* extern */
 s32 fflush(void *);                                 /* extern */
 M2C_UNK free(u32 *);                                /* extern */
-u32 func_00422D30(u64, s32);                        /* extern */
+u64 func_00422D30(u64, u64);                        /* extern */
 s64 func_00423E88(s64, s64);                        /* extern */
 u8 *func_00424628(u8 *, void *);                    /* extern */
 u8 *func_004246B8(u8, u32, u8 *, void *);           /* extern */

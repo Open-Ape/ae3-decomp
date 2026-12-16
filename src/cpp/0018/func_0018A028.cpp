@@ -18,11 +18,14 @@ extern "C" s32 func_00246F88(void *, s32);
 extern "C" s32 func_001C9900(u8 **, Pair128);
 extern "C" s32 func_001C98DC(void **, s32);
 
-extern "C" void func_0018A028(const Pair128 *name)
+extern "C" void *func_0018A028(const void *key)
 {
+    const Pair128 *name = (const Pair128 *)key;
     Mgr *m = &D_0063DD10;
     m->handle = (u8 **)func_00246F88((void *)D_006D0840, func_001C9944());
-    if (!func_001C9900(m->handle, *name)) {
-        func_001C98DC((void **)m->handle, 0);
+    s32 result = func_001C9900(m->handle, *name);
+    if (!result) {
+        result = func_001C98DC((void **)m->handle, 0);
     }
+    return (void *)result;
 }

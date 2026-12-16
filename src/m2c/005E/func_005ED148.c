@@ -6,7 +6,7 @@ typedef struct Entry { Hit *hit; s32 value; } Entry;
 typedef struct List { Entry *data; s32 count; s32 pad[2]; } List;
 typedef struct Obj { u8 pad0[0x30]; u128 pos; } Obj;
 
-void func_0028552C(List *, u128, Obj *, s32, f32);
+void func_0028552C(void *, s128, void *, u8, f32);
 void func_0044BE94(List *);
 
 void func_005ED148(Obj *p)

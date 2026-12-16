@@ -30,7 +30,7 @@ s32 func_0022D2B4();     /* extern */
 s32 func_0022E32C();                                /* extern */
 s32 func_00235824();                          /* extern */
 s32 func_002358C4();                     /* extern */
-s32 func_002364E8();                          /* extern */
+s32 func_002364E8(const void *);                          /* extern */
 s32 func_00236928();                                /* extern */
 M2C_UNK func_00237180();                            /* extern */
 M2C_UNK func_002371B4();                            /* extern */

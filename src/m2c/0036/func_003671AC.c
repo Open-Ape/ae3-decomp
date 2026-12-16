@@ -34,7 +34,7 @@ u8 *func_00363CDC();                                /* extern */
 s32 func_00363CE8();                                /* extern */
 f32 func_00363D38();                    /* extern */
 s32 func_00363DC8();                    /* extern */
-M2C_UNK func_0036484C(); /* extern */
+s32 func_0036484C(const void *, u128, s32, f32); /* extern */
 s32 func_00367180();                             /* extern */
 M2C_UNK func_0036C178();      /* extern */
 M2C_UNK func_0036E1C4();                   /* extern */

@@ -24,7 +24,7 @@ s32 func_002716BC();                                /* extern */
 s32 func_00271710();                                /* extern */
 M2C_UNK func_0029023C(); /* extern */
 M2C_UNK func_002903B8(); /* extern */
-s32 func_00290864();                       /* extern */
+s32 func_00290864(void *);                       /* extern */
 s32 func_002B803C();                          /* extern */
 M2C_UNK func_002B8044();                 /* extern */
 s32 func_002B8138();                          /* extern */

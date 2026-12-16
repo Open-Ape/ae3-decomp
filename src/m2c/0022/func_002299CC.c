@@ -198,7 +198,7 @@ M2C_UNK func_0041A3B0(void *);                      /* extern */
 M2C_UNK func_0041A3D8(void **);                     /* extern */
 void *func_0041B800(M2C_UNK, s32);                  /* extern */
 void **func_0041B8B0(s32);                          /* extern */
-M2C_UNK func_0041D640(f32, f32);                    /* extern */
+f32 func_0041D640(f32, f32);                    /* extern */
 s32 func_0042A420(s8);                              /* extern */
 M2C_UNK func_00441F40(s128 *, M2C_UNK);             /* extern */
 M2C_UNK func_00441F70(s128 *, s128 *, s128 *);      /* extern */
@@ -449,6 +449,6 @@ Found jr instruction at _chunk_522.s line 269, but the corresponding jump table 
 Please include it in the input .s file(s), or in an additional file.
 */
 
-void func_002299CC(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3) {
-    func_0041D640(fparg0 - fparg2, fparg1 - fparg3);
+f32 func_002299CC(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3) {
+    return func_0041D640(fparg0 - fparg2, fparg1 - fparg3);
 }

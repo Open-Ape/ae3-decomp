@@ -48,7 +48,7 @@ s32 func_0026A854();                             /* extern */
 s128 func_0026A8F4();                      /* extern */
 s32 func_0026AFAC();                             /* extern */
 s32 func_0026B550();                             /* extern */
-s32 func_0026B57C();                             /* extern */
+s32 func_0026B57C(void *);                             /* extern */
 s32 func_00283FC8();                             /* extern */
 s32 func_00284178();                                /* extern */
 s32 func_0028A31C();                                /* extern */

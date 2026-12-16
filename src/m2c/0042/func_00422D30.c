@@ -7,7 +7,7 @@
 /* Warning: missing "jr $ra" in last block of func_00428B50 (initial). */
 M2C_UNK func_00100380();                     /* extern */
 M2C_UNK func_001015D0();                         /* extern */
-M2C_UNK func_00422D48();                     /* extern */
+u64 func_00422D48(u64, u64, u64 *);                     /* extern */
 M2C_UNK func_00423418();                      /* extern */
 void *func_00423BA0(); /* extern */
 void *func_00423EE0(); /* extern */
@@ -79,6 +79,6 @@ extern M2C_UNK D_00769FA0;
 extern M2C_UNK func_0042C028;
 extern M2C_UNK func_0042C108;
 
-void func_00422D30(s32 arg0, s32 arg1) {
-    func_00422D48(arg0, arg1, 0);
+u64 func_00422D30(u64 arg0, u64 arg1) {
+    return func_00422D48(arg0, arg1, 0);
 }

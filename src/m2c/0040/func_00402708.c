@@ -55,7 +55,7 @@ M2C_UNK func_00403BA8(); /* extern */
 M2C_UNK func_00403BF0();                  /* extern */
 s64 *func_00403DA0();             /* extern */
 s32 __muldi3();                        /* extern */
-s64 func_00422D30();                    /* extern */
+u64 func_00422D30(u64, u64);                    /* extern */
 s64 litodp();                             /* extern */
 s32 func_00428C48();                       /* extern */
 M2C_UNK memset(); /* extern */

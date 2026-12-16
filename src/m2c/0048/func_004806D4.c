@@ -143,8 +143,8 @@ s32 func_0027F8CC(s32, s128 *, s128 *, M2C_UNK);    /* extern */
 M2C_UNK func_002801EC(s32, s32);                    /* extern */
 s32 func_00281870();                                /* extern */
 s32 func_0028197C(s32, s128 *);                     /* extern */
-M2C_UNK func_0028552C(void *, s128, void *, M2C_UNK, f32); /* extern */
-M2C_UNK func_002855C4(void *, s128, s128, s32);     /* extern */
+void func_0028552C(void *, s128, void *, u8, f32); /* extern */
+void func_002855C4(void *, s128, s128, void *, u8);     /* extern */
 M2C_UNK func_0028565C(void *, M2C_UNK, M2C_UNK, s32, f32); /* extern */
 M2C_UNK func_0028572C(M2C_UNK, M2C_UNK, s128 *, M2C_UNK, s128, s128, s128, s128); /* extern */
 M2C_UNK func_002857AC(M2C_UNK, s128, M2C_UNK, void *, f32); /* extern */
@@ -202,7 +202,7 @@ void func_00476C80(s128 *arg0, s32 arg1);           /* static */
 s32 func_0047C514(s128 *arg0);                      /* static */
 void func_0047D3B8(s128 *arg0);                     /* static */
 s32 func_0047DACC(f32 fparg0, f32);                 /* static */
-s32 func_0047EB04(s32 arg0);                        /* static */
+struct Entry *func_0047EB04(s32);                        /* static */
 void func_004802C0(s128 *arg0);                     /* static */
 void func_00480434(s128 *arg0);                     /* static */
 void func_0048C674(s128 *arg0, s32 arg1, s32 arg2); /* static */

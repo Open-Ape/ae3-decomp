@@ -104,7 +104,7 @@ extern bool D_006354E0;
 extern bool D_006354E7;
 extern "C" {
 Matrix func_00277E6C(Model *, const Name &) throw();
-HitList func_0028552C(v4sf pos, Actor *self, s32 kind, f32 radius) throw();
+void func_0028552C(void *, s128, void *, u8, f32) throw();
 void func_00247D3C(DbgDraw *, v4sf, v4si, s32, f32) throw();
 }
 
@@ -120,7 +120,8 @@ extern "C" void func_0055A960(Hitter *h)
         register Actor *self asm("s1") = b->actor; /* matching device: register pin */
         Matrix m = func_00277E6C(b->model, h->attack->joint);
         v4sf pos = m * vz;
-        HitList hits = func_0028552C(pos, self, 4, h->attack->radius);
+        HitList hits;
+        func_0028552C(&hits, (s128)pos, self, 4, h->attack->radius);
         for (s32 i = 0; i < hits.count; i++)
             hits.data[i].target->OnHit(self, hits.data[i].part, h->info);
         if (DebugShown())

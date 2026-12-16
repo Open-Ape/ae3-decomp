@@ -64,7 +64,7 @@ void *func_00359E74();               /* extern */
 void *func_00359F44();                /* extern */
 M2C_UNK func_0035AB88();                 /* extern */
 M2C_UNK func_0036252C(); /* extern */
-M2C_UNK func_0036484C(); /* extern */
+s32 func_0036484C(const void *, u128, s32, f32); /* extern */
 M2C_UNK func_0036DA14();                         /* extern */
 f32 func_0036DBF4();                             /* extern */
 s32 func_0036EDAC();        /* extern */

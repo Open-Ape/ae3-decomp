@@ -16,7 +16,7 @@ typedef struct { int pad[8]; float radius; int value; } Data;
 void func_00441F40(Transform *);
 s128 *func_00277D0C(Origin *, u128 *, Transform *);
 void *func_0018A09C(u128 *, int);
-void func_0028552C(List *, u128, int, int, float);
+void func_0028552C(void *, s128, void *, u8, f32);
 void func_0044BE94(List *);
 
 typedef int v4si __attribute__((vector_size(16)));
@@ -73,7 +73,7 @@ void func_001BACA8(Handler *self, Event *ev, Arg *args)
     func_00441F40(&f.tr);
     if (!func_00277D0C(self->owner->slots[8], second, &f.tr)) return;
     Data *data = func_0018A09C(first, 1);
-    func_0028552C(&f.list, f.tr.data[3], self->owner->id, 4, data->radius);
+    func_0028552C(&f.list, f.tr.data[3], (void *)self->owner->id, 4, data->radius);
     void *message = func_001B6DE4((u8 *)self->owner + 0x5B0, data->value);
     int k;
     for (k = 0; k < f.list.count; ++k) {

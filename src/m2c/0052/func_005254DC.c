@@ -145,7 +145,7 @@ M2C_UNK func_00276598();                 /* extern */
 s32 func_00281870();                      /* extern */
 M2C_UNK func_002818B8();              /* extern */
 M2C_UNK func_002819B0();              /* extern */
-M2C_UNK func_0028552C(); /* extern */
+void func_0028552C(void *, s128, void *, u8, f32); /* extern */
 M2C_UNK func_0028572C(); /* extern */
 M2C_UNK func_00286EA4();                     /* extern */
 M2C_UNK func_00287460();                            /* extern */

@@ -4,7 +4,7 @@
 s32 __muldi3(u32, s32);                             /* extern */
 s64 __umoddi3(M2C_UNK, s32);                        /* extern */
 M2C_UNK dptofp(s32);                                /* extern */
-u32 func_00422D30();                    /* extern */
+u64 func_00422D30(u64, u64);                    /* extern */
 s32 func_0042D580();                   /* extern */
 M2C_UNK func_0042FFB0();          /* extern */
 s32 read(s32, s32, s32);                            /* extern */

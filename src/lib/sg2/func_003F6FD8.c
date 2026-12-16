@@ -19,7 +19,7 @@ s32 func_00402838(s64);                             /* extern */
 s32 func_00402888(s64, s32);                        /* extern */
 M2C_UNK func_004028A0(M2C_UNK);                     /* extern */
 void *func_00403410();                              /* extern */
-s64 func_00422D30(s64, M2C_UNK);                    /* extern */
+u64 func_00422D30(u64, u64);                    /* extern */
 M2C_UNK func_004387C8(M2C_UNK *);                   /* extern */
 M2C_UNK func_0043FBF0();                            /* extern */
 s32 func_003F6250(s32 arg0, s32 arg1);              /* static */

@@ -14,7 +14,7 @@ void *_malloc_r(void *, void *);                    /* extern */
 M2C_UNK _vfprintf_r(void *, s32, M2C_UNK);          /* extern */
 M2C_UNK dptofp(s32);                                /* extern */
 s32 fflush(void *);                                 /* extern */
-u32 func_00422D30(u64, s32);                        /* extern */
+u64 func_00422D30(u64, u64);                        /* extern */
 s64 func_00423E88(s64, s64);                        /* extern */
 s32 func_0042B9E0(s32);                             /* extern */
 s32 func_0042F258(void *, M2C_UNK *, s32);          /* extern */
