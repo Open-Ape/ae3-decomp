@@ -1,7 +1,7 @@
+/* matching device: -fno-rtti keeps the typeinfo pointer zero in the vtable */
 #include "common.h"
 struct Name {u128 a,b; Name(const Name &n) { *this = n; }};
 extern "C" {
-extern char D_006AE788[];
 extern Name D_006E7F40,D_006E7F60,D_006E7F80,D_006E7FA0;
 void func_00267658();
 s32 func_0035E474(u32);
@@ -29,7 +29,6 @@ struct Model {~Model(){func_002A2E54(this);}};
 struct View {~View(){func_0038C18C(this);}};
 struct Node {~Node(){func_00275C90(this);}};
 struct B_0022E72C {
-    void *vt;
     u8 pad4[0x234];
     u8 sub[0x528];
     int id;
@@ -41,12 +40,11 @@ struct B_0022E72C {
     u8 pad928[0x30]; Node *more[5];
     u8 pad96C[0x68]; int list[24]; int slots[5];
     u8 padA48[0x48]; u8 c[0xC0];
-    ~B_0022E72C();
+    virtual ~B_0022E72C();
 };
 
 B_0022E72C::~B_0022E72C()
 {
-    vt = D_006AE788;
     if (root) {
         func_00267658();
         delete root;
