@@ -1,0 +1,49 @@
+/* matching device: -Os -G0 -fforce-addr -fno-strict-aliasing preserves instruction ordering and register allocation. */
+#include "common.h"
+#include "m2c_macros.h"
+
+void func_0023C3D8();
+f32 func_0023CAE8();
+s32 func_00267F8C();
+void *func_0027F8CC();
+void *** func_00281870();
+s32 func_0028197C();
+void func_0035AB88();
+void *func_0037A1CC();
+extern M2C_UNK D_0071B078;
+extern M2C_UNK D_0071B3E0;
+extern M2C_UNK D_0071B3F0;
+
+void func_005FE03C(void *arg0) {
+    u8 sp[0x40] __attribute__((aligned(16)));
+    void ***temp_s0;
+    s32 temp_s0_2;
+    void ***temp_s0_3;
+    s32 temp_s0_4;
+    s32 temp_s2;
+    void *temp_s4;
+    void *temp_s4_2;
+
+    temp_s4 = func_0037A1CC(M2C_FIELD(arg0, s32 *, 0x14) + 0x660);
+    temp_s0 = func_00281870();
+    func_0035AB88(sp, &D_0071B078);
+    temp_s0_2 = func_0028197C(temp_s0, sp);
+    func_0035AB88((sp + 0x20), &D_0071B3E0);
+    M2C_FIELD(arg0, void **, 0x44) = func_0027F8CC(temp_s0_2, (sp + 0x20), temp_s4, 0);
+    func_00267F8C(M2C_FIELD(arg0, void **, 0x44), func_0037A1CC(M2C_FIELD(arg0, s32 *, 0x14) + 0x660));
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0x44), _Bool *, 0x32) = 0;
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0x44), _Bool *, 0x30) = 0;
+    temp_s4_2 = func_0037A1CC(M2C_FIELD(arg0, s32 *, 0x14) + 0x660);
+    temp_s0_3 = func_00281870();
+    func_0035AB88((sp + 0x20), &D_0071B078);
+    temp_s2 = func_0028197C(temp_s0_3, (sp + 0x20));
+    func_0035AB88(sp, &D_0071B3F0);
+    M2C_FIELD(arg0, void **, 0x48) = func_0027F8CC(temp_s2, sp, temp_s4_2, 0);
+    func_00267F8C(M2C_FIELD(arg0, void **, 0x48), func_0037A1CC(M2C_FIELD(arg0, s32 *, 0x14) + 0x660));
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), _Bool *, 0x32) = 0;
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), _Bool *, 0x30) = 0;
+    temp_s0_4 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0xFC);
+    func_0035AB88((sp + 0x20), &D_0071B3F0);
+    func_0023C3D8(temp_s0_4, (sp + 0x20));
+    M2C_FIELD(arg0, f32 *, 0x50) = func_0023CAE8(temp_s0_4, 0);
+}
