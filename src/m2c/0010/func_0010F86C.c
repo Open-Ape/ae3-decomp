@@ -5,7 +5,7 @@ M2C_UNK *func_00101584(M2C_UNK);                    /* extern */
 M2C_UNK func_0010565C();                            /* extern */
 M2C_UNK func_001056EC();                            /* extern */
 M2C_UNK func_00105710(s32);                         /* extern */
-M2C_UNK func_00105E5C(s32, void *);                 /* extern */
+s128 func_00105E5C(s32, void *);                 /* extern */
 M2C_UNK func_0010B1F0(M2C_UNK);                     /* extern */
 M2C_UNK func_0010C34C(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_0010CC1C(s32);                         /* extern */
@@ -41,7 +41,7 @@ s32 func_001C561C();                                /* extern */
 M2C_UNK func_00207808(s32);                         /* extern */
 void *func_00207F78();                              /* extern */
 M2C_UNK func_0020AE70(M2C_UNK *, M2C_UNK, s32);     /* extern */
-M2C_UNK func_0020B76C(s32, M2C_UNK *);              /* extern */
+void func_0020B76C(s32, M2C_UNK *);              /* extern */
 M2C_UNK func_0020B8F0(M2C_UNK **);                  /* extern */
 s32 func_00236878();                                /* extern */
 s32 func_00236908();                                /* extern */
@@ -49,7 +49,7 @@ s32 func_00236928();                                /* extern */
 M2C_UNK func_0023C194(s32, void *, M2C_UNK);        /* extern */
 s32 func_0023CAA4(s32);                             /* extern */
 M2C_UNK func_0023CAC8(s32);                         /* extern */
-M2C_UNK func_0023CAD8(s32);                         /* extern */
+f32 func_0023CAD8(s32, s32);                         /* extern */
 M2C_UNK func_0023CAE8(s32);                         /* extern */
 s32 func_00246F88(M2C_UNK *, s32);                  /* extern */
 s32 func_0025F0CC();                                /* extern */
@@ -116,6 +116,6 @@ extern M2C_UNK D_0072DCD8;
 extern s8 D_0072DCF8;
 extern M2C_UNK D_0072DD00;
 
-void func_0010F86C(void *arg0) {
-    func_0023CAD8(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), s32 *, 0xFC));
+f32 func_0010F86C(void *arg0, s32 index) {
+    return func_0023CAD8(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), s32 *, 0xFC), index);
 }

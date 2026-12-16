@@ -8,11 +8,11 @@ extern QuadwordPair D_006E8C90;
 extern QuadwordPair D_006E8CF0;
 extern QuadwordPair D_006E8D10;
 
-void func_00236634(void)
+s32 func_00236634(void)
 {
     s32 context = func_00271710();
     QuadwordPair key = D_006E8C30;
-    func_003713F8(context, &key);
+    return func_003713F8(context, &key);
 }
 
 s32 func_002366F0(void)

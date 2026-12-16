@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 s32 fptodp(f32);                                    /* extern */
-s32 func_0015BA58();                    /* extern */
+void *func_0015BA58();                    /* extern */
 s32 func_0015BDE0();                                /* extern */
 M2C_UNK func_0015BE30();         /* extern */
 M2C_UNK func_0015BE88();       /* extern */

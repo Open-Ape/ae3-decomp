@@ -93,7 +93,7 @@ void *func_00344D90();                        /* extern */
 void *func_00344DA0();                        /* extern */
 f32 func_00344DC4();                          /* extern */
 s32 func_00344E14();                          /* extern */
-s32 func_00344E88();                          /* extern */
+void *func_00344E88();                          /* extern */
 M2C_UNK func_00344FF8();             /* extern */
 f32 func_00345160();                          /* extern */
 M2C_UNK func_003451A0();                      /* extern */

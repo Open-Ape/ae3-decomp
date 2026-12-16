@@ -114,7 +114,7 @@ M2C_UNK func_0037A6DC(void ***, f32, s128, s128, s128, s128); /* extern */
 f32 func_0037A6E4(void *);                          /* extern */
 M2C_UNK func_0037A6EC(void *, f32);                 /* extern */
 M2C_UNK func_0037A738(void *, f32);                 /* extern */
-M2C_UNK func_0037A75C(void *, M2C_UNK, f32);        /* extern */
+f32 func_0037A75C(void *, M2C_UNK, f32);        /* extern */
 M2C_UNK func_0037A778(void *, M2C_UNK);             /* extern */
 s32 func_0037A7AC();                                /* extern */
 M2C_UNK func_0037A7D0(void *, s128, s128);          /* extern */
@@ -501,11 +501,7 @@ extern M2C_UNK D_0072C6E0;
 
 void func_005D7520(void *arg0)
 {
-  unsigned char pad;
-  pad = D_00718110;
-  pad = 0x50;
-  if (pad < (*((f32 *) (((s8 *) arg0) + 0x84))))
-  {
-    *((s8 *) (((s8 *) arg0) + pad)) = 1;
-  }
+    if (4.0f < M2C_FIELD(arg0, f32 *, 0x84)) {
+        M2C_FIELD(arg0, s8 *, 0x50) = 1;
+    }
 }

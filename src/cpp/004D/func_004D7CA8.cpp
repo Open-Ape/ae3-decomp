@@ -54,7 +54,7 @@ extern "C" int func_0029105C(int);
 extern "C" Name *func_0022D23C(Name *, int);
 extern "C" Obj *func_0022D188(Name *);
 extern "C" Obj *func_0020A558(void);
-extern "C" int func_00207AB4(int, int);
+extern "C" void *func_00207AB4(int, int);
 extern const Fn D_006DF540;
 extern const Fn D_006DF548;
 extern "C" int func_004D7CA8(X *self)
@@ -112,7 +112,7 @@ fade:
     return (self->*self->fn)();
 done:
     func_0026CF50(0.5f);
-    return func_00207AB4(self->owner, 0);
+    return (int)func_00207AB4(self->owner, 0);
 }
 
 

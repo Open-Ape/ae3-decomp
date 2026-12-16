@@ -148,11 +148,11 @@ M2C_UNK func_003B76E8();                    /* extern */
 M2C_UNK func_003B76F8();               /* extern */
 M2C_UNK func_003B7708();                    /* extern */
 void *func_003B7738();                           /* extern */
-void *func_003B7740();                  /* extern */
+u32 func_003B7740();                  /* extern */
 M2C_UNK func_003B7798();                 /* extern */
-void *func_003B7820();                           /* extern */
+u32 func_003B7820();                           /* extern */
 M2C_UNK func_003B7840();                    /* extern */
-void *func_003B7890();                           /* extern */
+u32 func_003B7890();                           /* extern */
 M2C_UNK func_003B78B0();                 /* extern */
 s32 func_003B7A00();                      /* extern */
 s128 *func_003BAF48();                        /* extern */

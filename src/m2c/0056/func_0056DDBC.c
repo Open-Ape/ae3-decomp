@@ -27,7 +27,7 @@ extern u8 D_006B1360[];
 void *_Znwj(unsigned);
 int func_003112B4(int);
 int func_00317AB8(int);
-int func_0030FF80(char *);
+void *func_0030FF80(char *);
 void func_00311318(int, int);
 void func_0056E2A0(Action *);
 int func_003161B8(void **, int, int, int);

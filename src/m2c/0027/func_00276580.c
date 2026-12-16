@@ -4,7 +4,7 @@
 M2C_UNK _ZN10DemoStream10initializeEPKcb(M2C_UNK **, void *, M2C_UNK); /* extern */
 M2C_UNK _ZN16PlayStatusBackup8_restoreEb(M2C_UNK **, M2C_UNK); /* extern */
 u32 func_00159C20();                                /* extern */
-s32 func_0015BA58();                    /* extern */
+void *func_0015BA58();                    /* extern */
 s32 func_0015BDE0();                                /* extern */
 M2C_UNK func_0015BE30();    /* extern */
 M2C_UNK func_0015BE88();       /* extern */
@@ -125,7 +125,7 @@ s32 *func_0028A8E8();                /* extern */
 s32 *func_002EAA3C();                          /* extern */
 s32 *func_002EAADC();       /* extern */
 s32 *func_002EAC9C();       /* extern */
-M2C_UNK func_00359E48();                        /* extern */
+f32 func_00359E48();                        /* extern */
 M2C_UNK func_00359E74();                /* extern */
 M2C_UNK func_0035AB88(); /* extern */
 f32 func_00367B80();                        /* extern */
@@ -147,9 +147,9 @@ s32 *func_003B0A48();           /* extern */
 s32 *func_003B0AA8();       /* extern */
 M2C_UNK func_003B76D0();                    /* extern */
 M2C_UNK func_003B7708();   /* extern */
-s32 *func_003B7740();                   /* extern */
+u32 func_003B7740();                   /* extern */
 M2C_UNK func_003B7798();                  /* extern */
-s32 *func_003B7890();                         /* extern */
+u32 func_003B7890();                         /* extern */
 M2C_UNK func_003B78B0();                 /* extern */
 s32 func_003B7A00();     /* extern */
 s128 *func_003BAF58();                           /* extern */
@@ -336,6 +336,6 @@ extern s8 D_0073F8B8;
 extern M2C_UNK D_0073F8C0;
 extern M2C_UNK **D_00772670;
 
-void func_00276580(void *arg0) {
-    func_00359E48(M2C_FIELD(arg0, s128 *, 0x50));
+f32 func_00276580(void *arg0) {
+    return func_00359E48(M2C_FIELD(arg0, s128 *, 0x50));
 }

@@ -33,7 +33,7 @@ s32 *func_00252C18(s32 *);                          /* extern */
 M2C_UNK func_00252C38(s32 *);                       /* extern */
 s32 func_00252C70(s32 *, M2C_UNK *, s32 *, M2C_UNK); /* extern */
 M2C_UNK func_00252CA4(s32 *, s32, s32);             /* extern */
-s32 func_00252CD8(s32 *, s32, s32);                 /* extern */
+void *func_00252CD8(s32 *, s32, s32);                 /* extern */
 M2C_UNK func_00252CF0(s32 *, M2C_UNK);              /* extern */
 void *func_00252D10(s32 *, s32);                    /* extern */
 M2C_UNK func_00252D28(s32 *, s32, s32, s32);        /* extern */
@@ -299,8 +299,5 @@ Please include it in the input .s file(s), or in an additional file.
 
 f32 func_002542DC(void **arg0)
 {
-  unsigned int new_var;
-  new_var = D_006EB468;
-  new_var = 0xF4;
-  return new_var / (*((f32 *) (((s8 *) (*arg0)) + new_var)));
+    return 60.0f / M2C_FIELD(*arg0, f32 *, 0xF4);
 }

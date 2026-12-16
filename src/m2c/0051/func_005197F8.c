@@ -13,7 +13,7 @@ s32 func_00260000();    /* extern */
 s32 func_002601BC();              /* extern */
 M2C_UNK func_00260374();       /* extern */
 s32 func_0026059C();          /* extern */
-M2C_UNK func_0026FA78();                 /* extern */
+float func_0026FA78();                 /* extern */
 M2C_UNK func_0026FAA0();                 /* extern */
 M2C_UNK func_0026FAE8();    /* extern */
 M2C_UNK func_0026FB24();             /* extern */

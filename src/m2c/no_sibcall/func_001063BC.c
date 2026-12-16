@@ -6,8 +6,8 @@ typedef struct {
 } Info;
 
 Info *func_00221644(void);
-void func_001063EC(s128, s128);
+s128 func_001063EC(s128, s128);
 
-void func_001063BC(s128 a) {
-    func_001063EC(a, func_00221644()->value);
+s128 func_001063BC(s128 a) {
+    return func_001063EC(a, func_00221644()->value);
 }

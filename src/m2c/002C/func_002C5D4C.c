@@ -97,6 +97,8 @@ extern M2C_UNK D_006FCA50;
 extern M2C_UNK D_006FCA60;
 extern M2C_UNK D_006FCA70;
 
-void func_002C5D4C(void) {
-    *func_0041B800(4) = NULL;
+void *func_002C5D4C(void) {
+    M2C_UNK **p = func_0041B800(4);
+    *p = NULL;
+    return p;
 }

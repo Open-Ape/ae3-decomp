@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_0015958C();                                /* extern */
+void *func_0015958C();                                /* extern */
 M2C_UNK func_0015C0F0();                         /* extern */
 s32 func_0015C1E8();                                /* extern */
 s32 func_00207F78();                                /* extern */
@@ -44,7 +44,7 @@ M2C_UNK func_0036D498();                  /* extern */
 M2C_UNK func_0036D5A8();                  /* extern */
 M2C_UNK func_0036D6F4();             /* extern */
 M2C_UNK func_0036D844(); /* extern */
-M2C_UNK func_003713F8();                 /* extern */
+s32 func_003713F8(s32, const void *);                 /* extern */
 M2C_UNK func_00371424();            /* extern */
 s32 func_0037345C();                                /* extern */
 s32 func_003736AC();                /* extern */
@@ -136,11 +136,11 @@ Decompilation failure in function func_0021AFB8:
 Cannot find branch target func_0021AFB8
 */
 
-void func_00235824(s32 arg0) {
+s32 func_00235824(s32 arg0) {
     u8 sp[0x20];
     s32 temp_s1;
 
     temp_s1 = func_002716BC();
     func_002357E0(sp, arg0);
-    func_003713F8(temp_s1, sp);
+    return func_003713F8(temp_s1, sp);
 }

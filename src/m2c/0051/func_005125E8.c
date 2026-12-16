@@ -91,6 +91,6 @@ Decompilation failure in function func_005175BC:
 Cannot find branch target .L005175A8
 */
 
-void func_005125E8(s32 arg0) {
-    func_0036EDAC(arg0 << 6, &D_006EC600, &D_006EC5B0);
+void *func_005125E8(s32 arg0) {
+    return func_0036EDAC(arg0 << 6, &D_006EC600, &D_006EC5B0);
 }

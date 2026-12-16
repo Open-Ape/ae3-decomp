@@ -91,9 +91,9 @@ s32 func_00389698();                 /* extern */
 M2C_UNK func_0038A424();                   /* extern */
 s32 func_003AFB68();              /* extern */
 M2C_UNK func_003AFC08();                  /* extern */
-s32 func_003AFE00();                        /* extern */
+void *func_003AFE00();                        /* extern */
 s32 func_003AFE58();           /* extern */
-s32 func_003B2420(); /* extern */
+void *func_003B2420(); /* extern */
 M2C_UNK func_003B76D0();                    /* extern */
 s32 func_003B7740();                    /* extern */
 M2C_UNK func_003B7798();                    /* extern */

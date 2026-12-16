@@ -19,7 +19,7 @@ s32 func_00105B30();                      /* extern */
 s32 func_00105BD4();                 /* extern */
 M2C_UNK func_00105E98();              /* extern */
 f32 func_001062DC();                            /* extern */
-M2C_UNK func_001063BC();                        /* extern */
+s128 func_001063BC();                        /* extern */
 M2C_UNK func_0010647C();                /* extern */
 s32 func_00106610();           /* extern */
 s32 func_00106668();          /* extern */

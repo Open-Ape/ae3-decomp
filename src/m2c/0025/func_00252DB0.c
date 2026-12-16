@@ -94,6 +94,8 @@ extern M2C_UNK D_0073F210;
 extern s8 D_0073F240;
 extern M2C_UNK D_0073F248;
 
-void func_00252DB0(s32 *arg0) {
-    func_00252620(*arg0);
+s32 func_00252620(s32, s32);
+
+s32 func_00252DB0(s32 *arg0, s32 index) {
+    return func_00252620(*arg0, index);
 }

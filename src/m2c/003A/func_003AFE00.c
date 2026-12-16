@@ -94,7 +94,8 @@ Found jr instruction at _chunk.s line 1795, but the corresponding jump table is 
 Please include it in the input .s file(s), or in an additional file.
 */
 
-void func_003AFE00(s32 arg0, s32 arg1) {
-    func_003AFDD8(arg0, 6, 0x30, arg1);
-    return;
+void *func_003AFDD8(s32, u16, u8, u32);
+
+void *func_003AFE00(s32 arg0, s32 arg1) {
+    return func_003AFDD8(arg0, 6, 0x30, arg1);
 }

@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 M2C_UNK _ZN8NavGraph4loadEPKv(s32, s32);            /* extern */
-s32 func_0015958C(s32);                             /* extern */
+void *func_0015958C(s32);                             /* extern */
 M2C_UNK func_00159C04(s32);                         /* extern */
 s32 func_00159C20();                                /* extern */
 M2C_UNK func_0015A6C4(void *);                      /* extern */
@@ -14,7 +14,7 @@ M2C_UNK func_0015A8A0(void *);                      /* extern */
 M2C_UNK func_0015A910(void *);                      /* extern */
 M2C_UNK func_0015A980(void *);                      /* extern */
 M2C_UNK func_0015A9F0(void *);                      /* extern */
-s32 func_0015BA58(s32, M2C_UNK);                    /* extern */
+void *func_0015BA58(s32, M2C_UNK);                    /* extern */
 s32 func_0015BDE0();                                /* extern */
 M2C_UNK func_0015BF7C(s32);                         /* extern */
 M2C_UNK func_0015DF6C(s32, s128 *);                 /* extern */
@@ -44,11 +44,11 @@ s32 func_002072A0();                                /* extern */
 M2C_UNK func_00207924(M2C_UNK);                     /* extern */
 s32 func_00207A34(s32, M2C_UNK);                    /* extern */
 s32 func_00207A78(s32, M2C_UNK);                    /* extern */
-s32 func_00207AB4(s32, M2C_UNK);                    /* extern */
+void *func_00207AB4(s32, M2C_UNK);                    /* extern */
 s32 func_00207AFC(s32, M2C_UNK);                    /* extern */
 s32 func_00207B4C(s32, M2C_UNK);                    /* extern */
 s32 func_00207BA4(s32, M2C_UNK);                    /* extern */
-s32 func_00207C08(s32);                             /* extern */
+void *func_00207C08(s32);                             /* extern */
 s32 func_00207C44(s32);                             /* extern */
 s32 func_00207CA0(s32, M2C_UNK);                    /* extern */
 M2C_UNK func_00207D6C(void *, s128 *, s32);         /* extern */
@@ -258,7 +258,7 @@ M2C_UNK func_002B508C(void *, s32, M2C_UNK);        /* extern */
 M2C_UNK func_002B5248(void *);                      /* extern */
 M2C_UNK func_002B5588(void *);                      /* extern */
 M2C_UNK func_002B8354(s32, f32, f32);               /* extern */
-s32 func_002BE028(s32);                             /* extern */
+void *func_002BE028(s32);                             /* extern */
 M2C_UNK func_002C32F8(M2C_UNK, f32);                /* extern */
 M2C_UNK func_002EB250();                            /* extern */
 s128 *func_0034A7FC();                              /* extern */

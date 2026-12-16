@@ -5,13 +5,13 @@ void func_00505B90() {
     func_0036D498();
 }
 
-void func_0036D6F4();
+void *func_0036D6F4(void *, const void *);
 void func_0050E2E4();
 void func_0050E288() {
     func_0050E2E4();
 }
 
-void func_0036D6F4();
-void func_0050ED80() {
-    func_0036D6F4();
+void *func_0036D6F4(void *, const void *);
+void *func_0050ED80(void *table, const void *key) {
+    return func_0036D6F4(table, key);
 }

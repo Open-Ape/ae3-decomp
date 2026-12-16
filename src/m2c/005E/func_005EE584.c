@@ -123,7 +123,7 @@ s32 func_0037A6DC(f32 *, f32);                      /* extern */
 f32 func_0037A6E4(void *, f32);                     /* extern */
 M2C_UNK func_0037A6EC(void *, f32);                 /* extern */
 M2C_UNK func_0037A738(void *, f32);                 /* extern */
-M2C_UNK func_0037A75C(void *, M2C_UNK, f32);        /* extern */
+f32 func_0037A75C(void *, M2C_UNK, f32);        /* extern */
 M2C_UNK func_0037A778(void *, M2C_UNK);             /* extern */
 s32 func_0037A794(void *);                          /* extern */
 s32 func_0037A7AC();                                /* extern */

@@ -49,7 +49,7 @@ s32 func_00159AEC();                             /* extern */
 M2C_UNK func_00159E40();                            /* extern */
 M2C_UNK func_0015A488();                   /* extern */
 M2C_UNK func_0015A59C();                   /* extern */
-s32 func_0015BA58();                    /* extern */
+void *func_0015BA58();                    /* extern */
 M2C_UNK func_0015BDC8();                         /* extern */
 s32 func_0015BDE0();                                /* extern */
 M2C_UNK func_0015BE30(); /* extern */

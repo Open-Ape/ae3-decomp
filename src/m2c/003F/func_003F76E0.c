@@ -78,7 +78,7 @@ extern M2C_UNK D_0074E280;
 extern s32 D_0074E350;
 extern M2C_UNK func_003F8B98;
 
-void func_003F76E0(void *arg0) {
+s32 func_003F76E0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(arg0, s32 *, 4);
-    func_00402780(M2C_FIELD(arg0, s64 *, 0xA0), M2C_FIELD(arg0, s32 *, 0x30));
+    return func_00402780(M2C_FIELD(arg0, s64 *, 0xA0), M2C_FIELD(arg0, s32 *, 0x30));
 }

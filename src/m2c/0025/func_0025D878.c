@@ -7,7 +7,7 @@ typedef struct Obj25D {
 } Obj25D;
 
 void *func_00252E1C(void);
-s32 func_00252CD8(void *mgr, s32 key, s32 id);
+void *func_00252CD8(void *mgr, s32 key, s32 id);
 void func_00252CF0(void *mgr, s32 on);
 
 /* Whether slot i is set in the manager, optionally switching it on when it is not. */

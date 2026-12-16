@@ -5,7 +5,7 @@ M2C_UNK func_0023C898(s32, f32);
 f32 func_0023CAE8(s32, M2C_UNK);
 f32 func_0037A6E4(void *);
 M2C_UNK func_0037A738(void *, f32);
-M2C_UNK func_0037A75C(void *, f32, f32);
+f32 func_0037A75C(void *, f32, f32);
 
 void func_005FCD88(void *arg0) {
     s32 temp_s0;

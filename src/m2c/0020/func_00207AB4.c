@@ -26,7 +26,7 @@ M2C_UNK func_001E2658(s32, f32, f32);               /* extern */
 M2C_UNK func_001E2664(s32, M2C_UNK, M2C_UNK, M2C_UNK, f32); /* extern */
 M2C_UNK func_001E26AC(s32, f32, f32);               /* extern */
 M2C_UNK func_001E825C(s32, s32, s32, M2C_UNK);      /* extern */
-s32 func_001E96BC(u16);                             /* extern */
+void *func_001E96BC(u16);                             /* extern */
 M2C_UNK func_001EEC78(M2C_UNK *);                   /* extern */
 s32 func_001EEE34(M2C_UNK **);                      /* extern */
 M2C_UNK func_001EF084(M2C_UNK **, s32);             /* extern */
@@ -393,7 +393,7 @@ Please include it in the input .s file(s), or in an additional file.
 */
 
 
-void func_00207AB4(s32 arg0, s32 arg1)
+void *func_00207AB4(s32 arg0, s32 arg1)
 {
   M2C_UNK **temp_v0;
   unsigned char new_var;
@@ -402,4 +402,5 @@ void func_00207AB4(s32 arg0, s32 arg1)
   *((s32 *) (((s8 *) temp_v0) + 4)) = arg0;
   *((s8 *) (((s8 *) temp_v0) + 8)) = new_var;
   *((M2C_UNK **) (((s8 *) temp_v0) + 0)) = &D_006ADA10;
+    return temp_v0;
 }

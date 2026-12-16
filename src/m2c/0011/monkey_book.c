@@ -9,7 +9,7 @@ extern int func_00252B3C(void *, char *, int, int);
 extern void func_0024DA28(void *);
 extern void func_00252BC4(void *, void *, char *, char *);
 extern void *func_0024DC84(void *, char *);
-extern int func_0024DC9C(void *, char *);
+extern s32 func_0024DC9C(void *, char *);
 extern void func_001E825C(void *, int, char *, int);
 extern void *func_0041B800(int);
 extern void func_0025BFE0(void *, void *, int, int);

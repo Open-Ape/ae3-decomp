@@ -79,6 +79,6 @@ extern M2C_UNK D_00746EC0;
 extern M2C_UNK func_003EE728;
 extern M2C_UNK func_003F61B0;
 
-void func_003F6440(s32 arg0, s32 arg1, s32 arg2) {
-    func_003FBD78(0x13, arg0, arg1, arg2);
+s32 func_003F6440(s32 arg0, s32 arg1, s32 arg2) {
+    return func_003FBD78(0x13, arg0, arg1, arg2);
 }

@@ -20,7 +20,7 @@ s32 func_001D1A10();                                /* extern */
 M2C_UNK func_001E825C(s32, s32, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK func_00202DE8(M2C_UNK, f32);                /* extern */
 M2C_UNK func_00203660();                            /* extern */
-s32 func_00207AB4(s32, M2C_UNK);                    /* extern */
+void *func_00207AB4(s32, M2C_UNK);                    /* extern */
 s32 func_00207F84();                                /* extern */
 M2C_UNK func_0020B3B8(void *);                      /* extern */
 M2C_UNK func_0020B498(M2C_UNK **, s128 *, s128, s128); /* extern */
@@ -102,7 +102,7 @@ void **func_0030D19C(void *);                       /* extern */
 void **func_0030D1FC(void *, void *);               /* extern */
 void **func_0030D2B4(void *, u8);                   /* extern */
 M2C_UNK func_0030FDCC(void *, s128 *, s128 *, s128, s128, s128, s128); /* extern */
-s32 func_0030FF80(void *);                          /* extern */
+void *func_0030FF80(void *);                          /* extern */
 s32 func_0030FFD0(void *, M2C_UNK);                 /* extern */
 u8 func_003102F0(void *);                           /* extern */
 M2C_UNK func_003103A8(void *, M2C_UNK);             /* extern */

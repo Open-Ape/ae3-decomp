@@ -62,6 +62,6 @@ extern M2C_UNK D_006A2E98;
 extern M2C_UNK D_006B7290;
 extern M2C_UNK D_006B7368;
 
-void func_0038E4F8(void **arg0) {
-    func_0038E4E0(arg0, func_0038E4BC());
+void *func_0038E4F8(void **arg0) {
+    return func_0038E4E0(arg0, func_0038E4BC());
 }

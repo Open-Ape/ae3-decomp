@@ -44,7 +44,7 @@ struct X {
 };
 extern "C" Stage *func_00221644(void);
 extern "C" Obj *func_0038886C(void);
-extern "C" int func_00207AB4(int, int);
+extern "C" void *func_00207AB4(int, int);
 extern "C" float D_00635488;
 extern const u128 D_006DF2D0;
 extern const u128 D_006DF300;
@@ -72,5 +72,5 @@ extern "C" int func_004D7F84(X *self)
         return (self->*self->fn)();
     }
     func_00221644()->Find(D_006DF2D0)->Show(0, 0);
-    return func_00207AB4(self->owner, 0);
+    return (int)func_00207AB4(self->owner, 0);
 }

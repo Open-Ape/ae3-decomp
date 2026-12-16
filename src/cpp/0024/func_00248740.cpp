@@ -89,7 +89,7 @@ const CamMtx *func_003BAF58(Cam *cam);
 const CamMtx *func_003BAF68(Cam *cam);
 s32 func_003B7A00(Ctx *ctx, const GsState *st);
 s32 func_003B76D0(Ctx *ctx, s32 v);
-u8 *func_003B7740(Ctx *ctx, f32 f);
+u32 func_003B7740(Ctx *ctx, f32 f);
 u8 *func_003AFEA8(u8 *pkt, Ctx *ctx);
 u8 *func_003AFE58(u8 *pkt, u_long reg, u_long val);
 s32 func_003B7798(Ctx *ctx, u8 *pkt);
@@ -125,7 +125,7 @@ void func_00248740(s32 unused, Ctx *ctx)
     D_00649310 = AsM(C) * AsM(B) * AsM(A);
     const GsState st;
     func_003B76D0(ctx, func_003B7A00(ctx, &st));
-    u8 *pkt = func_003B7740(ctx, 0.0f);
+    u8 *pkt = (u8 *)func_003B7740(ctx, 0.0f);
     Prim *dst = D_00649390;
     pkt = func_003AFEA8(pkt, ctx);
     for (Prim *p = dst; p != D_00649394; p = (Prim *)((u8 *)p + p->size())) {

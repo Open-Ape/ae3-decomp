@@ -7,7 +7,7 @@ s32 func_003AFE58(s32, s32, s32);
 s32 func_003B0A48(s32, s32, s32, u64);
 s32 func_003B1248(s32, s32, s32);
 s32 func_003B76D0(s32, s32);
-s32 func_003B7740(s32, f32);
+u32 func_003B7740(s32, f32);
 s32 func_003B7798(s32, s32);
 s32 func_003B7A00(s32, void *);
 extern void *D_00649434;

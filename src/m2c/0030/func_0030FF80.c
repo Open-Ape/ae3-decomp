@@ -47,7 +47,7 @@ M2C_UNK func_0025D618(s32);                         /* extern */
 M2C_UNK func_0025D738(s32, s32);                    /* extern */
 s32 func_0025F0CC();                                /* extern */
 s32 func_0025F14C(s32, s32);                        /* extern */
-s32 func_0025F460(s32, s32, s128);                  /* extern */
+void *func_0025F460(s32, s32, s128);                  /* extern */
 s32 func_0025F4C8(s32, s32);                        /* extern */
 M2C_UNK func_0025F4F8(s32, s32, s32, void *);       /* extern */
 M2C_UNK func_0025F5DC(void *, s32);                 /* extern */
@@ -79,7 +79,7 @@ M2C_UNK func_0028E6A4(s32);                         /* extern */
 M2C_UNK func_0028E700(void *);                      /* extern */
 M2C_UNK func_0028EA44(void *);                      /* extern */
 M2C_UNK func_0029023C(s128 *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-s32 func_002907FC(s32);                             /* extern */
+void *func_002907FC(s32);                             /* extern */
 void *func_00290F68(void *);                        /* extern */
 M2C_UNK func_002BDF6C(void *, s32);                 /* extern */
 s32 func_0030C8E8(s32, M2C_UNK *);                  /* extern */
@@ -90,7 +90,7 @@ M2C_UNK func_0030F4A0(void *);                      /* extern */
 f32 func_003113CC(s32, s32, M2C_UNK);               /* extern */
 M2C_UNK func_00311B8C(s128 *, void *);              /* extern */
 M2C_UNK func_003122E0(M2C_UNK **);                  /* extern */
-M2C_UNK func_00312390(s32, s32, s32);               /* extern */
+void *func_00312390(s32, s32, s32);               /* extern */
 M2C_UNK func_00313534(void *, void *);              /* extern */
 M2C_UNK func_00314B40(s128 *, s32);                 /* extern */
 M2C_UNK func_00314B50();                            /* extern */
@@ -319,9 +319,9 @@ Found jr instruction at _chunk_523.s line 5813, but the corresponding jump table
 Please include it in the input .s file(s), or in an additional file.
 */
 
-void func_0030FF80(void *arg0) {
+void *func_0030FF80(void *arg0) {
     s32 temp_s1;
 
     temp_s1 = func_0030F380(M2C_FIELD(arg0, u8 *, 0x50), M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, f32 *, 0x4C));
-    func_00312390(M2C_FIELD(arg0, s32 *, 0x24), func_003167BC(M2C_FIELD(arg0, s32 *, 0x20)), temp_s1);
+    return func_00312390(M2C_FIELD(arg0, s32 *, 0x24), func_003167BC(M2C_FIELD(arg0, s32 *, 0x20)), temp_s1);
 }

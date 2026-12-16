@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 s32 fptodp(f32);                                    /* extern */
-s32 func_0015BA58(s32, M2C_UNK);                    /* extern */
+void *func_0015BA58(s32, M2C_UNK);                    /* extern */
 s32 func_0015BDE0();                                /* extern */
 M2C_UNK func_0015BE30(s32, M2C_UNK *, s8, s32, s128 *, s128 *); /* extern */
 M2C_UNK func_0015BE88(s32, M2C_UNK, M2C_UNK);       /* extern */
@@ -78,7 +78,7 @@ M2C_UNK func_0031C3A8(s32);                         /* extern */
 M2C_UNK func_0031C440(s32);                         /* extern */
 M2C_UNK func_0031C4D4(s32, s128, s128);             /* extern */
 M2C_UNK func_0032143C(M2C_UNK **, M2C_UNK);         /* extern */
-s32 func_0032176C();                                /* extern */
+void *func_0032176C();                                /* extern */
 s32 func_00323908(void *, s32);                     /* extern */
 s32 func_0032392C(void *);                          /* extern */
 M2C_UNK func_00323A38(void *, s32);                 /* extern */

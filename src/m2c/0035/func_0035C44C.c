@@ -4,7 +4,7 @@
 s32 func_0010091C();                     /* extern */
 M2C_UNK func_00100958();     /* extern */
 void *func_00159C20();                              /* extern */
-s32 func_0015BA58();                    /* extern */
+void *func_0015BA58();                    /* extern */
 s32 func_0015BDE0();                                /* extern */
 M2C_UNK func_0015BE30();    /* extern */
 M2C_UNK func_0015BE88();       /* extern */

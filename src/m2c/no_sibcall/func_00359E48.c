@@ -10,13 +10,13 @@ static inline f32 GetX(u128 v)
     return f;
 }
 
-void func_0035AA50(f32, f32);
+f32 func_0035AA50(f32, f32);
 
 /* passes lanes z and x of v */
-void func_00359E48(u128 v)
+f32 func_00359E48(u128 v)
 {
     register f32 x asm("$14"); /* matching device: register pin */
     __asm__("sll %0,%1,0" : "=r"(x) : "r"(v));
-    func_0035AA50(GetX((u128)__builtin_mips5900_pcpyud((v2di)v, (v2di)(u128)0)), x);
+    return func_0035AA50(GetX((u128)__builtin_mips5900_pcpyud((v2di)v, (v2di)(u128)0)), x);
 }
 

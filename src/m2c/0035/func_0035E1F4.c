@@ -132,7 +132,7 @@ M2C_UNK func_003F6148();                     /* extern */
 M2C_UNK func_003F63B0();                     /* extern */
 M2C_UNK func_003F63E0();                     /* extern */
 s32 func_003F6440();                   /* extern */
-s32 func_003F64B8();                             /* extern */
+int func_003F64B8();                             /* extern */
 M2C_UNK func_003F64D0();                     /* extern */
 M2C_UNK func_003F64D8();            /* extern */
 M2C_UNK func_003F6540();            /* extern */

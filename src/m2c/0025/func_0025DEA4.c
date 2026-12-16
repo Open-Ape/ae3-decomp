@@ -12,14 +12,14 @@ M2C_UNK func_001F0268();                         /* extern */
 M2C_UNK func_0024DA28();                   /* extern */
 M2C_UNK func_0024DAC0();                   /* extern */
 void **func_0024DC84();         /* extern */
-u32 func_0024DC9C();            /* extern */
+s32 func_0024DC9C();            /* extern */
 M2C_UNK func_00252BC4(); /* extern */
 s32 func_00252C18();                       /* extern */
 s32 func_00252C70(); /* extern */
 M2C_UNK func_00252C88();        /* extern */
 M2C_UNK func_00252CA4();         /* extern */
 M2C_UNK func_00252CBC();   /* extern */
-s32 func_00252CD8();       /* extern */
+void *func_00252CD8();       /* extern */
 M2C_UNK func_00252CF0();          /* extern */
 void *func_00252D10();                /* extern */
 M2C_UNK func_00252D28();    /* extern */
@@ -177,18 +177,20 @@ extern s8 D_0072D450;
 extern s8 D_0072D458;
 extern M2C_UNK func_0025D474;
 
-void func_0025DEA4(s32 arg0, s32 arg1) {
-    s32 temp_v0;
+void *func_0025DC98(s32, s32, void *);
+
+void *func_0025DEA4(s32 arg0, s32 arg1, void *key) {
+    void *temp_v0;
     s32 var_s0;
     s32 var_s1;
 
     var_s0 = arg1;
     var_s1 = arg0;
-    temp_v0 = func_0025DC98();
+    temp_v0 = func_0025DC98(arg0, arg1, key);
     if (temp_v0 == 0) {
         goto block_2;
     }
-    M2C_FIELD((u8 *)var_s1 + (var_s0 << 2), s32 *, 0x88) = temp_v0;
+    M2C_FIELD((u8 *)var_s1 + (var_s0 << 2), void **, 0x88) = temp_v0;
 block_2:
-    return;
+    return temp_v0;
 }

@@ -16,7 +16,7 @@ s32 func_0036EEBC(void);
 s32 func_0049A570(char *, s32, s32);
 s64 GetTimerSystemTime(void);
 s32 func_0015BDE0(void);
-s32 func_0015BA58(s32, s32);
+void *func_0015BA58(s32, s32);
 void func_0015BE88(s32, s32, s32);
 s32 func_00284178(void);
 s32 func_0035E3C8(void);

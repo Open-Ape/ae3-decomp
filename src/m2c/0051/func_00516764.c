@@ -18,7 +18,7 @@ extern s32 D_00649DC4;
 s32 func_003AFC08(void *);
 s32 func_003B7A00(s32, void *);
 s32 func_003B76D0(s32, s32);
-s32 func_003B7740(s32, f32);
+u32 func_003B7740(s32, f32);
 s32 func_003AFE58(s32, s32, s32);
 s32 func_003B1248(s32, s32, s32);
 s32 func_003B11D0(s32, s32, s32, s32, f32);

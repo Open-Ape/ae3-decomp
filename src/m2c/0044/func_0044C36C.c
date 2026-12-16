@@ -17,7 +17,7 @@ M2C_UNK func_00105388(); /* extern */
 M2C_UNK func_00105618();                            /* extern */
 M2C_UNK func_00105634();                            /* extern */
 M2C_UNK func_00105710();      /* extern */
-s32 *func_001058DC();                      /* extern */
+s32 func_001058DC();                      /* extern */
 f32 func_00105A18();                       /* extern */
 s32 func_00105B30();                 /* extern */
 s32 func_00105C74();              /* extern */

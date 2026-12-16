@@ -18,7 +18,7 @@ M2C_UNK func_00252BC4(); /* extern */
 s32 func_00252E1C();                                /* extern */
 s32 func_0025F0CC();                                /* extern */
 s32 func_0025F14C();                        /* extern */
-s32 func_0025F460();                  /* extern */
+void *func_0025F460();                  /* extern */
 s32 func_0025F4C8();                        /* extern */
 M2C_UNK func_0025F4F8();    /* extern */
 M2C_UNK func_0025F5DC();                 /* extern */
@@ -39,7 +39,7 @@ M2C_UNK func_002801EC();                    /* extern */
 s32 func_00281870();                  /* extern */
 s32 func_0028197C();         /* extern */
 M2C_UNK func_0029023C(); /* extern */
-s32 func_002907FC();                             /* extern */
+void *func_002907FC();                             /* extern */
 s32 func_0030C8E8();                  /* extern */
 s32 func_003112C0();                   /* extern */
 M2C_UNK func_00312CA4();             /* extern */
@@ -194,11 +194,12 @@ typedef struct {
     s32 d;
 } Obj316328;
 
-void func_00316328(s32 arg0) {
+void *func_00316328(s32 arg0) {
     Obj316328 *p = func_0041B800(0x14);
     p->a = arg0;
     p->vt = &D_006B15C0;
     p->b = 0;
     p->c = 0;
     p->d = 0;
+    return p;
 }

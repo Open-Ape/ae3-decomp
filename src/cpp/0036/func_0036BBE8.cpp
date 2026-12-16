@@ -21,7 +21,7 @@ s32 func_00369918(s32 a) throw();
 s32 func_00402F18(s32 a, s32 b) throw();
 s32 func_00360040(void *snd, s32 a, void *buf, s32 n) throw();
 s32 func_003F6440(void *buf, s32 src, s32 n) throw();
-s32 func_003F64B8(s32 id) throw();
+int func_003F64B8(s32 id) throw();
 s32 sceGsSyncV(s32) throw();
 void *sceSifAllocIopHeap(s32) throw();
 s32 func_0043DF80(void *) throw();

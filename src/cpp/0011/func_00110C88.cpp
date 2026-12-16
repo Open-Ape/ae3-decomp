@@ -6,7 +6,7 @@ extern "C" {
 extern char D_006A3CF0[];
 Name func_0035AB88(const char *s) throw();
 void func_0020B498(void *self, const Name &n) throw();
-u128 func_0010FC30(const char *, const char *) throw();
+s128 func_0010FC30(const char *, const char *) throw();
 void func_0020B8F0(void *self) throw();
 void func_00108990(const char *, f32) throw();
 }

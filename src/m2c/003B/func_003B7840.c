@@ -40,7 +40,7 @@ M2C_UNK sceRead();          /* extern */
 s32 DIntr();                                /* extern */
 M2C_UNK func_0043FBF0();                       /* extern */
 void func_003B88B8(); /* static */
-s32 func_003B8920();            /* static */
+s32 func_003B8920(void *, s32);            /* static */
 s32 func_003B8958();  /* static */
 s32 func_003B9018(); /* static */
 s32 func_003B9270();            /* static */
@@ -82,6 +82,6 @@ extern M2C_UNK func_003C2008;
 extern M2C_UNK func_003C2050;
 extern M2C_UNK func_003C2108;
 
-void func_003B7840(void *arg0) {
-    func_003B8920(M2C_FIELD(arg0, void **, 0x81C));
+s32 func_003B7840(void *arg0, s32 end) {
+    return func_003B8920(M2C_FIELD(arg0, void **, 0x81C), end);
 }

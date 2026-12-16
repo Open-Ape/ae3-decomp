@@ -87,7 +87,7 @@ s32 func_003D6ED8(s32, s32, s32, s32);              /* extern */
 M2C_UNK func_003E5730(s32, M2C_UNK);                /* extern */
 u8 *func_003E5C70(s32, M2C_UNK);                    /* extern */
 s32 func_003F6440(s32, s32, s32);                   /* extern */
-s32 func_003F64B8(s32);                             /* extern */
+int func_003F64B8(s32);                             /* extern */
 s32 func_00402E38(s32);                             /* extern */
 M2C_UNK func_00402F18(s32, s32);                    /* extern */
 M2C_UNK func_004159F8(M2C_UNK *);                   /* extern */

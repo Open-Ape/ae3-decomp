@@ -3,14 +3,14 @@
 
 M2C_UNK free(s32);                                  /* extern */
 s32 func_001037E0();                                /* extern */
-s32 func_0015958C();                                /* extern */
+void *func_0015958C();                                /* extern */
 M2C_UNK func_00159C04();                         /* extern */
 s32 func_00159C20();                                /* extern */
 M2C_UNK func_0015A63C();                      /* extern */
 M2C_UNK func_0015A6C4();                      /* extern */
 M2C_UNK func_0015A708();               /* extern */
 M2C_UNK func_0015B73C();                            /* extern */
-s32 func_0015BA58();                    /* extern */
+void *func_0015BA58();                    /* extern */
 s32 func_0015BDE0();                                /* extern */
 M2C_UNK func_0015BF7C();                         /* extern */
 M2C_UNK func_00165578();  /* extern */
@@ -32,8 +32,8 @@ M2C_UNK func_0020422C();                            /* extern */
 M2C_UNK func_00207388();                   /* extern */
 s32 func_00207508();                         /* extern */
 M2C_UNK func_002078D8();                         /* extern */
-s32 func_00207AB4();                    /* extern */
-s32 func_00207C08();                       /* extern */
+void *func_00207AB4();                    /* extern */
+void *func_00207C08();                       /* extern */
 M2C_UNK func_00207D6C();         /* extern */
 s128 *func_00207F78();                              /* extern */
 s32 func_00207F84();                                /* extern */
@@ -162,7 +162,7 @@ M2C_UNK func_002B5588();                      /* extern */
 M2C_UNK func_002B8354();               /* extern */
 s32 func_002BD928();                  /* extern */
 M2C_UNK func_002BD9EC();                            /* extern */
-s32 func_002BE054();                                /* extern */
+void *func_002BE054();                                /* extern */
 M2C_UNK func_002C32F8();                     /* extern */
 M2C_UNK func_002EA66C();                     /* extern */
 M2C_UNK func_002EAEA4();                            /* extern */
@@ -218,7 +218,7 @@ M2C_UNK func_0038C6B4();                      /* extern */
 M2C_UNK func_0038D4FC();                      /* extern */
 s32 func_003AFB68();                 /* extern */
 M2C_UNK func_003AFC08();              /* extern */
-s32 func_003AFE00();                        /* extern */
+void *func_003AFE00();                        /* extern */
 s32 func_003AFE58();               /* extern */
 s32 func_003B0AA8(); /* extern */
 M2C_UNK func_003B11D0(); /* extern */
@@ -448,7 +448,7 @@ Decompilation failure in function func_004DD010:
 Cannot find branch target func_004DD010
 */
 
-void func_004DDED4(s32 arg0, s32 *arg1) {
+s32 *func_004DDED4(s32 arg0, s32 *arg1) {
     s32 *var_s0;
     s32 *var_v0;
 
@@ -465,5 +465,5 @@ block_2:
             *q = *var_s0;
         }
     }
-    return;
+    return var_v0;
 }

@@ -22,7 +22,7 @@ void func_0036CC44(s32, s32, u8 *, s32);
 s32 func_00270144(void *, u8 *);
 void *func_002716BC();
 void func_00371388(void *);
-void func_003713E0(void *, u8 *);
+s32 func_003713E0(void *, u8 *);
 void func_00371424(void *, const Name &, s32);
 void func_0036C74C(Buffer *);
 }

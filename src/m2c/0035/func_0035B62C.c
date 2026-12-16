@@ -7,7 +7,7 @@ void *fptodp(s32, s32);                             /* extern */
 s32 func_0010091C(s32, void *);                     /* extern */
 M2C_UNK func_00100958(s32, s32, void *, s32 *);     /* extern */
 void *func_00159C20();                              /* extern */
-s32 func_0015BA58(s32, M2C_UNK);                    /* extern */
+void *func_0015BA58(s32, M2C_UNK);                    /* extern */
 s32 func_0015BDE0();                                /* extern */
 M2C_UNK func_0015BE30(s32, M2C_UNK *, s32, s32, s32); /* extern */
 M2C_UNK func_0015BE88(s32, M2C_UNK, M2C_UNK);       /* extern */
@@ -47,7 +47,7 @@ s32 func_002716BC();                                /* extern */
 s32 func_00271710();                                /* extern */
 M2C_UNK func_0029023C(s128 *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_002903B8(void *, M2C_UNK, M2C_UNK, M2C_UNK, f32); /* extern */
-s32 func_002907FC(s32);                             /* extern */
+void *func_002907FC(s32);                             /* extern */
 M2C_UNK func_0031AD24(M2C_UNK *);                   /* extern */
 M2C_UNK func_0031AE68(M2C_UNK *, s128 *, M2C_UNK *); /* extern */
 void *func_0031AF8C(s32, M2C_UNK *, M2C_UNK, f32);  /* extern */

@@ -2,8 +2,8 @@
 
 extern "C" {
 
-void func_0037A75C(f32 *p, f32 lo, f32 hi)
+f32 func_0037A75C(f32 *p, f32 lo, f32 hi)
 {
-    *p = (*p >? lo) <? hi;
+    return *p = (*p >? lo) <? hi;
 }
 }

@@ -1,13 +1,15 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+void *func_002907FC(s32);
+
 M2C_UNK func_001015D0(M2C_UNK *);                   /* extern */
 s32 func_001D8518(s32);                             /* extern */
 M2C_UNK func_001D8530(s32, s32);                    /* extern */
 s32 func_001D8594();                                /* extern */
 M2C_UNK func_001F0268(s32);                         /* extern */
 s32 func_00207F84();                                /* extern */
-M2C_UNK func_00221CC4();                            /* extern */
+void *func_00221CC4();                            /* extern */
 M2C_UNK func_00243FB8(M2C_UNK **, M2C_UNK);         /* extern */
 M2C_UNK func_002440EC(M2C_UNK **);                  /* extern */
 M2C_UNK func_0024443C(M2C_UNK **, s32, s32, s32);   /* extern */
@@ -159,5 +161,5 @@ void func_00290864(void *arg0) {
         D_0073FCD8 = 1;
         func_00428B80(func_00290A80);
     }
-    func_00370810(&D_0073FCE0, func_002907FC(M2C_FIELD(arg0, s32 *, 0x28)) + 0x20);
+    func_00370810(&D_0073FCE0, (s32)func_002907FC(M2C_FIELD(arg0, s32 *, 0x28)) + 0x20);
 }

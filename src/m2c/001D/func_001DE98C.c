@@ -33,7 +33,7 @@ void *func_0036D6F4();                   /* extern */
 void *func_003704E8();                           /* extern */
 s32 func_003AFB68();                    /* extern */
 M2C_UNK func_003AFC08();                   /* extern */
-s32 func_003AFE00();                        /* extern */
+void *func_003AFE00();                        /* extern */
 s32 func_003AFE58();               /* extern */
 s32 func_003B0AA8();              /* extern */
 s64 func_003B11D0();     /* extern */

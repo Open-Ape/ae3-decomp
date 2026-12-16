@@ -26,7 +26,7 @@ M2C_UNK func_001E7708();                /* extern */
 M2C_UNK func_001E825C(); /* extern */
 s32 func_001E8BE8(); /* extern */
 s32 func_001E8D68();       /* extern */
-s64 func_001E96BC();                             /* extern */
+void *func_001E96BC();                             /* extern */
 s32 func_001E96DC();                                /* extern */
 M2C_UNK func_001EF084();             /* extern */
 M2C_UNK func_001EF33C();                  /* extern */

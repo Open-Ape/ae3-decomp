@@ -8,7 +8,7 @@ static inline f32 fmin_asm(f32 a, f32 b) { f32 r; __asm__("min.s %0,%1,%2" : "=f
 extern "C" {
 extern void *D_00649434;
 extern s32 D_00649DC4;
-s32 func_003B7740(s32, f32);
+u32 func_003B7740(s32, f32);
 s32 func_003AFE58(s32, s32, u64);
 u64 func_003B11D0(s32, s32, s32, s32, f32);
 u64 func_003B1248(s32, s32, s32);

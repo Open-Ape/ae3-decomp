@@ -29,7 +29,7 @@ s32 func_00252C18(s32);                             /* extern */
 s32 func_00252E1C();                                /* extern */
 M2C_UNK func_0025E844(s32, s32, M2C_UNK, M2C_UNK, f32, f32); /* extern */
 M2C_UNK func_0029023C(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-s32 func_002907FC(s32);                             /* extern */
+void *func_002907FC(s32);                             /* extern */
 M2C_UNK func_002B8354(s32, f32, f32);               /* extern */
 M2C_UNK func_0031AD24(M2C_UNK *);                   /* extern */
 M2C_UNK func_0031AD78(M2C_UNK *, f32);              /* extern */
@@ -485,12 +485,10 @@ Cannot find branch target .L005B55CC
 
 void func_005B2D18(void *arg0, void *arg1)
 {
-  int new_var;
-  new_var = D_00713678;
-  if ((*((s32 *) (((s8 *) (*((void **) (((s8 *) (*((void **) (((s8 *) arg0) + 0xC)))) + 0x34)))) + 0x58))) == 2)
-  {
-    new_var = 0x21C;
-    *((f32 *) (((s8 *) arg1) + 0x230)) = (f32) new_var;
-    *((s32 *) (((s8 *) arg1) + new_var)) = (s32) ((*((s32 *) (((s8 *) arg1) + new_var))) & (~0x40));
-  }
+    void *p = M2C_FIELD(arg0, void **, 0xC);
+    p = M2C_FIELD(p, void **, 0x34);
+    if (M2C_FIELD(p, s32 *, 0x58) == 2) {
+        M2C_FIELD(arg1, f32 *, 0x230) = 3.141592264f;
+        M2C_FIELD(arg1, s32 *, 0x21C) &= ~0x40;
+    }
 }

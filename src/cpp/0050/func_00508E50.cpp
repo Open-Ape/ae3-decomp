@@ -77,7 +77,7 @@ static inline u128 Q(u64 lo, u64 hi) {
 
 struct Pkt;
 extern "C" {
-void *func_003B7820(Pkt *);
+u32 func_003B7820(Pkt *);
 s32 func_003B7840(Pkt *, void *);
 }
 struct Ctx { u8 pad[0x34]; Pkt *pkt; };
@@ -101,7 +101,7 @@ extern "C" void func_00508E50(Obj *o) {
     o->e[0].e14 = 15;
     o->f460 = -1;
     {
-        void *q = func_003B7820(pkt);
+        void *q = (void *)func_003B7820(pkt);
         q = func_00283FC8(q);
         func_003B7840(pkt, q);
     }

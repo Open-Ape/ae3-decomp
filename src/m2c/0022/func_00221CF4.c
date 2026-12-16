@@ -47,7 +47,7 @@ u16 *func_0021D884();                    /* extern */
 M2C_UNK func_0021DB64();     /* extern */
 s32 func_0021DFAC();         /* extern */
 f32 func_0021EF3C(); /* extern */
-u16 *func_0021F8B8();            /* extern */
+void *func_0021F8B8(void *, s128);
 void *func_00221644();                              /* extern */
 M2C_UNK func_00221E40();             /* extern */
 M2C_UNK func_002223F8();                /* extern */

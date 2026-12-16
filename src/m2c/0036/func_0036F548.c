@@ -8,7 +8,7 @@ M2C_UNK XML_SetCharacterDataHandler(s32, M2C_UNK *); /* extern */
 M2C_UNK XML_SetCommentHandler(s32, M2C_UNK *);      /* extern */
 M2C_UNK XML_SetElementHandler(s32, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK XML_SetUserData(s32, void *);               /* extern */
-s32 func_0015BA58(s32, M2C_UNK);                    /* extern */
+void *func_0015BA58(s32, M2C_UNK);                    /* extern */
 s32 func_0015BDE0();                                /* extern */
 M2C_UNK func_0015BE30(s32, M2C_UNK *, u32, u32);    /* extern */
 M2C_UNK func_0015BE88(s32, M2C_UNK, M2C_UNK);       /* extern */
@@ -104,7 +104,7 @@ M2C_UNK func_003D2F78(void *);                      /* extern */
 M2C_UNK func_003D6DE8(s32, M2C_UNK *);              /* extern */
 s32 func_003D6ED8(s32, s32, s32, s32);              /* extern */
 s32 func_003F6440(s32, s32, s32);                   /* extern */
-s32 func_003F64B8(s32);                             /* extern */
+int func_003F64B8(s32);                             /* extern */
 M2C_UNK func_00400530(M2C_UNK, M2C_UNK *);          /* extern */
 s32 func_00402E38(s32);                             /* extern */
 M2C_UNK func_00402F18(s32, s32);                    /* extern */

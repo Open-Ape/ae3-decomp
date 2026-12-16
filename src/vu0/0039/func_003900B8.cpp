@@ -83,7 +83,7 @@ s32 func_0028A31C(void);
 s32 func_0028A508(s32, void *);
 s32 func_003B7A00(Ctx *ctx, const GsState *st);
 s32 func_003B76D0(Ctx *ctx, s32 v);
-u8 *func_003B7740(Ctx *ctx, f32 f);
+u32 func_003B7740(Ctx *ctx, f32 f);
 s32 func_003AFB68(s32 h, s32 i);
 u8 *func_003AFE00(u8 *pkt, s32 v);
 u8 *func_003AFE58(u8 *pkt, s32 reg, u64 val);
@@ -191,7 +191,7 @@ void func_003900B8(void)
     st.SetTex(tex);
     s32 h = func_003B7A00(ctx, &st);
     func_003B76D0(ctx, h);
-    u8 *pkt = func_003B7740(ctx, 0.0f);
+    u8 *pkt = (u8 *)func_003B7740(ctx, 0.0f);
     pkt = func_003AFE00(pkt, func_003AFB68(h, 0));
     pkt = func_003AFE58(pkt, 0x42, (1ULL << 39) | 0x44);
     pkt = func_003AFE58(pkt, 8, 5);

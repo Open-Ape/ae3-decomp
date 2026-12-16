@@ -4,7 +4,7 @@
 M2C_UNK _ZN8Animator7NodeSet25createBasicLocalTransformEv(void *); /* extern */
 M2C_UNK _ZN8NavGraph17dispErrNavigationEN4simd6VectorES1_(s32, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK free(M2C_UNK *);                            /* extern */
-s32 func_0015958C();                             /* extern */
+void *func_0015958C();                             /* extern */
 M2C_UNK func_0015A6C4();                      /* extern */
 M2C_UNK func_0015A708();             /* extern */
 M2C_UNK func_0015A7C0();                      /* extern */
@@ -218,7 +218,7 @@ M2C_UNK func_002ABCA0();               /* extern */
 M2C_UNK func_002B3630();                  /* extern */
 M2C_UNK func_002B391C();                  /* extern */
 M2C_UNK func_002B8354();               /* extern */
-s32 func_002BE028();                             /* extern */
+void *func_002BE028();                             /* extern */
 void **func_0032D214();                             /* extern */
 M2C_UNK func_00359CE4();                            /* extern */
 M2C_UNK func_00359D08();                            /* extern */

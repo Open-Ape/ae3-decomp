@@ -5,7 +5,7 @@ s32 fptodp(f32);                                    /* extern */
 M2C_UNK func_001003A8();         /* extern */
 M2C_UNK func_00101334();                         /* extern */
 s32 func_001013EC();                             /* extern */
-s32 func_0015BA58();                    /* extern */
+void *func_0015BA58();                    /* extern */
 s32 func_0015BDE0();                                /* extern */
 M2C_UNK func_0015BE30();    /* extern */
 M2C_UNK func_00168838();                    /* extern */
@@ -82,7 +82,7 @@ M2C_UNK func_0031AF2C();                         /* extern */
 M2C_UNK func_0031B13C();                            /* extern */
 M2C_UNK func_0031B2B8();                    /* extern */
 s32 func_003216BC();                                /* extern */
-s32 func_0032176C();                                /* extern */
+void *func_0032176C();                                /* extern */
 s32 func_0032180C();                                /* extern */
 f32 func_003218C8();                        /* extern */
 s32 func_0032D214();                          /* extern */
@@ -113,7 +113,7 @@ M2C_UNK func_00371424(); /* extern */
 M2C_UNK func_00377364(); /* extern */
 s32 func_003AFB68();                    /* extern */
 M2C_UNK func_003AFC08();                      /* extern */
-s32 func_003AFE00();                        /* extern */
+void *func_003AFE00();                        /* extern */
 s32 func_003AFE58();               /* extern */
 s32 func_003B0A48();              /* extern */
 s32 func_003B0AA8();              /* extern */
@@ -387,9 +387,9 @@ Found jr instruction at _chunk.s line 1155, but the corresponding jump table is 
 Please include it in the input .s file(s), or in an additional file.
 */
 
-void func_0032161C(void) {
+void **func_0032161C(void) {
     void **temp_v0;
 
     temp_v0 = func_0020BAE8(func_00221728());
-    M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s128), 0x18)(temp_v0, D_007095D0);
+    return M2C_FIELD(*temp_v0, void **(**)(void **, s128), 0x18)(temp_v0, D_007095D0);
 }

@@ -32,7 +32,7 @@ M2C_UNK func_00435D60(M2C_UNK);                     /* extern */
 s32 sceOpen(M2C_UNK *, M2C_UNK);              /* extern */
 M2C_UNK sceClose(s32);                         /* extern */
 M2C_UNK sceRead(s32, s8 *, M2C_UNK);          /* extern */
-void func_003B88B8(void *arg0, s32 arg1, s32 arg2); /* static */
+u32 func_003B88B8(void *arg0, s32 arg1, s32 arg2); /* static */
 s32 func_003B8920(void *arg0, s32 arg1);            /* static */
 s32 func_003B8958(void *arg0, s32 arg1, s32 arg2);  /* static */
 s32 func_003B89B0(void *arg0, s32 arg1);            /* static */
@@ -59,6 +59,6 @@ extern M2C_UNK func_003C2008;
 extern M2C_UNK func_003C2050;
 extern M2C_UNK func_003C2108;
 
-void func_003B7890(void *arg0) {
-    func_003B88B8(M2C_FIELD(arg0, void **, 0x81C), 2, 0);
+u32 func_003B7890(void *arg0) {
+    return func_003B88B8(M2C_FIELD(arg0, void **, 0x81C), 2, 0);
 }

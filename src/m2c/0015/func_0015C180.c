@@ -95,6 +95,6 @@ extern M2C_UNK D_007312D0;
 extern M2C_UNK D_00771798;
 extern s32 D_007717A8;
 
-void func_0015C180(void) {
-    func_0015D9D8(&D_00731270);
+s32 func_0015C180(void) {
+    return func_0015D9D8(&D_00731270);
 }

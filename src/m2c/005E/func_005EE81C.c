@@ -12,7 +12,7 @@ typedef struct Obj {
 s32 func_0038003C(void *);
 void func_0037A738(Timer *, f32);
 f32 func_0037FE68(void *);
-void func_0037A75C(Timer *, f32, f32);
+f32 func_0037A75C(Timer *, f32, f32);
 void func_0037FAF0(void *, f32);
 
 void func_005EE81C(Obj *p)

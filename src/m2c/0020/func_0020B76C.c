@@ -53,7 +53,7 @@ M2C_UNK func_004DD304(void *);                      /* extern */
 M2C_UNK func_004DD340(void *, s32);                 /* extern */
 M2C_UNK func_004DD780(M2C_UNK *, s32 *, void *);    /* extern */
 M2C_UNK func_004DDB18(s32);                         /* extern */
-M2C_UNK func_004DDB94(s32);                         /* extern */
+void func_004DDB94(s32, void *);                         /* extern */
 M2C_UNK func_004DDCAC(s32);                         /* extern */
 M2C_UNK func_004DDD64(M2C_UNK **);                  /* extern */
 M2C_UNK func_004DDDAC(M2C_UNK **);                  /* extern */
@@ -112,6 +112,6 @@ Decompilation failure in function func_0021AFB8:
 Cannot find branch target func_0021AFB8
 */
 
-void func_0020B76C(void *arg0) {
-    func_004DDB94(M2C_FIELD(arg0, s32 *, 0x90));
+void func_0020B76C(void *arg0, void *link) {
+    func_004DDB94(M2C_FIELD(arg0, s32 *, 0x90), link);
 }

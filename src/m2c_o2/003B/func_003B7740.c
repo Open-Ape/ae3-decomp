@@ -81,7 +81,7 @@ M2C_UNK **func_003B8740();      /* static */
 s32 func_003B8780();      /* static */
 void *func_003B8840(); /* static */
 s32 func_003B8898();      /* static */
-void func_003B88B8(); /* static */
+u32 func_003B88B8(); /* static */
 s32 func_003B8958();  /* static */
 s32 func_003B89D0();          /* static */
 void *func_003B8FE0(); /* static */
@@ -119,7 +119,7 @@ Found jr instruction at _chunk.s line 6313, but the corresponding jump table is 
 Please include it in the input .s file(s), or in an additional file.
 */
 
-void func_003B7740(void *arg0, f32 fparg0) {
+u32 func_003B7740(void *arg0, f32 fparg0) {
     s32 i = *(s32 *)&fparg0;
-    func_003B88B8(M2C_FIELD(arg0, void **, 0x818), i ^ ((i >> 0x1F) | 0x80000000), 0);
+    return func_003B88B8(M2C_FIELD(arg0, void **, 0x818), i ^ ((i >> 0x1F) | 0x80000000), 0);
 }

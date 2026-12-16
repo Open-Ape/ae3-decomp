@@ -79,7 +79,7 @@ s32 func_0037A6A8();                   /* extern */
 M2C_UNK func_0037A6DC();              /* extern */
 f32 func_0037A6E4();                  /* extern */
 M2C_UNK func_0037A738();              /* extern */
-M2C_UNK func_0037A75C();         /* extern */
+f32 func_0037A75C();         /* extern */
 M2C_UNK func_0037A778();             /* extern */
 M2C_UNK func_0037A788();                      /* extern */
 s32 func_0037A7AC();                                /* extern */
@@ -364,7 +364,7 @@ Decompilation failure in function func_005DBF40:
 Cannot find branch target .L005DBF2C
 */
 
-void func_005DBEE0(s32 arg0, s32 *arg1) {
+s32 *func_005DBEE0(s32 arg0, s32 *arg1) {
     M2C_UNK *var_v0;
     s32 *var_s0;
     s32 *p;
@@ -382,5 +382,5 @@ block_2:
     }
     *p = *var_s0;
 block_4:
-    return;
+    return var_v0;
 }

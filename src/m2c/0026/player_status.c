@@ -39,9 +39,9 @@ int func_0026FA1C(Status *p, int delta)
     return p->left = clamp(p->left + delta, 99);
 }
 
-void func_0026FA78(Status *p, float delta)
+float func_0026FA78(Status *p, float delta)
 {
-    p->life = bound(p->life + delta, 100.0f);
+    return p->life = bound(p->life + delta, 100.0f);
 }
 
 float func_0026FAA0(Status *p, float delta)

@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 M2C_UNK _ZN11Mpeg2Stream10initializeEPKciib(s8 *, s8 *, s32, s32); /* extern */
-M2C_UNK func_0015958C();                            /* extern */
+void *func_0015958C();                            /* extern */
 M2C_UNK *func_00159C20();                           /* extern */
 M2C_UNK func_0015A63C();                      /* extern */
 M2C_UNK func_0015A708();                 /* extern */
@@ -131,7 +131,7 @@ M2C_UNK func_002B5248();                        /* extern */
 M2C_UNK func_002B5508();                        /* extern */
 M2C_UNK func_002B5640();                      /* extern */
 M2C_UNK func_002BE0C0();      /* extern */
-M2C_UNK func_002EB3C4();                            /* extern */
+void *func_002EB3C4();                            /* extern */
 M2C_UNK func_0031A1B4();                        /* extern */
 s64 func_0031A514();                                /* extern */
 M2C_UNK func_0031A600();     /* extern */

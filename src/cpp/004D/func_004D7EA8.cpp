@@ -16,7 +16,7 @@ struct X {
     char pad12[2];
     Obj *obj;
 };
-extern "C" int func_00207AB4(int, int);
+extern "C" void *func_00207AB4(int, int);
 extern const Fn D_006DF540;
 extern "C" int func_004D7EA8(X *self)
 {
@@ -29,6 +29,6 @@ extern "C" int func_004D7EA8(X *self)
         self->fn = f;
         return (self->*self->fn)();
     }
-    return func_00207AB4(self->owner, 0);
+    return (int)func_00207AB4(self->owner, 0);
 }
 

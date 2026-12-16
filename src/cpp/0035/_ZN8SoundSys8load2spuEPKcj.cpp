@@ -35,7 +35,7 @@ s32 func_00361AD4(void *) throw();
 s32 func_0035FE34(void *) throw();
 s32 func_00360040(void *, void *, void *, s32) throw();
 s32 func_003F6440(void *, u32, s32) throw();
-s32 func_003F64B8(s32) throw();
+int func_003F64B8(s32) throw();
 s32 sceGsSyncV(s32) throw();
 extern void *D_006B3EB0 __attribute__((weak));
 extern s32 D_00697F10;

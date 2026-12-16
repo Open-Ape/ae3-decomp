@@ -80,7 +80,7 @@ s32 func_003C5C80();                         /* extern */
 s32 func_003C5D20();                         /* extern */
 s32 func_003C6F78();                        /* extern */
 s32 func_003F6440();                   /* extern */
-s32 func_003F64B8();                             /* extern */
+int func_003F64B8();                             /* extern */
 s32 func_00402E38();                       /* extern */
 M2C_UNK func_00402F18();                    /* extern */
 M2C_UNK func_00404198();                     /* extern */

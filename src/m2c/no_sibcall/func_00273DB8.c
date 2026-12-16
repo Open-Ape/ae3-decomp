@@ -8,7 +8,7 @@ typedef struct {
 void func_003AFC08(Param *);
 void *func_003B7A00(void *, Param *);
 s32 func_003B76D0(void *, void *);
-void *func_003B7740(void *, f32);
+u32 func_003B7740(void *, f32);
 void *func_00273BF8(void *, s32, s32, s32);
 void func_003B7798(void *, void *);
 

@@ -5,7 +5,7 @@ extern s32 D_00649430;
 extern s32 *D_00649434;
 extern u8 *D_00649438;
 s32 func_003B4088(s32 a, f32 b);
-s32 func_003B7890(s32 a);
+u32 func_003B7890(s32 a);
 s32 func_003AFD98(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
 s32 func_003B78B0(s32 a, s32 b);
 

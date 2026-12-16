@@ -10,6 +10,6 @@ struct Item {
     Item() : table(&D_006B0430), flag(false), value(0) {}
 };
 extern Item *D_006931D0;
-extern "C" void func_002BE054() {
-    D_006931D0 = new Item;
+extern "C" void *func_002BE054() {
+    return D_006931D0 = new Item;
 }

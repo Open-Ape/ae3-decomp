@@ -10,7 +10,7 @@ typedef struct Obj2BE {
 
 s32 func_003AFC08(void *);
 s32 func_003B76D0(s32, s32);
-s32 func_003B7740(s32, f32);
+u32 func_003B7740(s32, f32);
 s32 func_003B7798(s32, s32);
 s32 func_003B7A00(s32, void *);
 s32 func_002BE3D0(Obj2BE *self, s32 p);

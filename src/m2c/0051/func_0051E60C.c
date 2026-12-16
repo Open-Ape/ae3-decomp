@@ -1,10 +1,10 @@
 #include "common.h"
 
 extern s32 *D_00649434;
-void *func_003B7820(s32);
+u32 func_003B7820(s32);
 u64 *func_003AFDD8(void *, s32, s32, s32);
 u8 *func_00284224(void);
-void func_003B7840(s32, void *);
+s32 func_003B7840(s32, void *);
 s32 memcpy(void *, void *, s32);
 
 void func_0051E60C(u8 *arg0) {
