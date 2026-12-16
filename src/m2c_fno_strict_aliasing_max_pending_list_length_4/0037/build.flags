@@ -1,0 +1,1 @@
+-Os -G0 -fno-strict-aliasing --param max-pending-list-length=4
