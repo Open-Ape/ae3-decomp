@@ -1,0 +1,5 @@
+// Constructor copies (C2 at the first address, C1 at the second) for comparison.
+_ZN10B_0025ACA0C2Ev = 0x0025ACA0; // type:func
+_ZN10B_0025ACA0C1Ev = 0x0025AD04; // type:func
+_ZN10B_0017CC68C2Ev = 0x0017CC68; // type:func
+_ZN10B_0017CC68C1Ev = 0x0017CCB8; // type:func

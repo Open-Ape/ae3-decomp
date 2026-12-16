@@ -3,11 +3,17 @@
 #include "m2c_macros.h"
 extern M2C_UNK D_006A7730;
 
-void func_0017CCB8(void *arg0) {
+struct B_0017CC68 {
+    u8 data[0x58];
+    B_0017CC68();
+};
+
+B_0017CC68::B_0017CC68() {
+    void *arg0 = this;
     /* matching device: pin var_t4 for the two-element loop. */
     register s32 var_t4 asm("t4");
     /* matching device: pin temp_t5 for the two-element loop. */
-    register void *temp_t5 asm("t5");
+    register u8 *temp_t5 asm("t5");
 
     M2C_FIELD(arg0, s32 *, 0x28) = 0;
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
@@ -19,7 +25,7 @@ void func_0017CCB8(void *arg0) {
     do {
         /* matching device: materialize the null handle in the loop. */
         register s32 empty asm("t7") = -1;
-        temp_t5 = arg0;
+        temp_t5 = (u8 *)arg0;
         temp_t5 += var_t4 * 8;
         /* matching device: constrain the lifetime of empty. */
         __asm__("" : "+r"(empty));

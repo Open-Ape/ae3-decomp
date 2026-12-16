@@ -1,7 +1,7 @@
 /* matching device: compile with -fno-schedule-insns to retain retail instruction order. */
 #include "common.h"
 
-typedef struct {
+struct B_0025ACA0 {
     void *vt;
     u8 pad4[0xC];
     u128 q10;
@@ -18,10 +18,12 @@ typedef struct {
     s32 f264;
     u8 pad268[0xBC];
     s32 f324, f328;
-} S;
+    B_0025ACA0();
+};
 extern char D_006AF420[];
 
-void func_0025AD04(S *p) {
+B_0025ACA0::B_0025ACA0() {
+    B_0025ACA0 *p = this;
     /* matching device: keep the initial slot index in t7. */
     register s32 i asm("t7");
     p->f44 = 0;
