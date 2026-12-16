@@ -198,7 +198,7 @@ M2C_UNK sprintf(M2C_UNK *, M2C_UNK *, s8, s32);     /* extern */
 M2C_UNK strcpy(M2C_UNK *, M2C_UNK *);               /* extern */
 s32 func_00449280(void *arg0);                      /* static */
 s32 func_004496A8(void *arg0);                      /* static */
-s128 func_0044BD3C(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3); /* static */
+s128 func_0044BD3C(f32, f32, f32, f32); /* static */
 s128 func_0044BD80(s128 arg1, f32 fparg0, f32, s128 *, s32, s128 *, s32, s128 *, s32, s128 *, s32); /* static */
 void func_0044C7E4(M2C_UNK **arg0);                 /* static */
 s32 func_00450C48(void *arg0);                      /* static */

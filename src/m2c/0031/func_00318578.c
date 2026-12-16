@@ -51,7 +51,8 @@ M2C_UNK func_0025CC5C();             /* extern */
 M2C_UNK **func_002716BC();                          /* extern */
 M2C_UNK **func_00271710();                          /* extern */
 s128 *func_00275D5C();                  /* extern */
-M2C_UNK func_00277E6C();         /* extern */
+struct Name;
+struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);         /* extern */
 s32 func_0028A31C();                             /* extern */
 s32 func_0028A3D0();    /* extern */
 M2C_UNK func_0028A444();                    /* extern */
@@ -282,12 +283,14 @@ Please include it in the input .s file(s), or in an additional file.
 
 /* HAND */
 
-void func_00318578(s32 arg0, s32 arg1)
+void *func_00318578(void *arg0, void *arg1)
 {
-  s32 *p = func_0041B800(0xC);
+  s32 *p = (s32 *)func_0041B800(0xC);
+  /* matching device: keep the second argument in s0 across the allocation. */
   arg1++;
   arg1--;
   p[0] = (s32) (&D_006B1840);
-  p[2] = arg1;
-  p[1] = arg0;
+  p[2] = (s32)arg1;
+  p[1] = (s32)arg0;
+  return p;
 }

@@ -6,8 +6,9 @@ struct Name {
     u128 a, b;
 };
 
-struct Motion {
-    u8 data[0x40];
+struct Matrix_00277E6C {
+    s128 r[4];
+    Matrix_00277E6C(void *, const void *);
 };
 
 struct Model {
@@ -27,9 +28,9 @@ struct Self {
 extern "C" {
 extern const Name D_00701DB0;
 void func_00277118(Model *m, s32 a, f32 speed);
-Motion func_00277E6C(Model *m, const Name &n);
+Matrix_00277E6C func_00277E6C(void *, const Name &);
 void *func_001652A8(void *q);
-void func_0015DF6C(void *q, const Motion &m);
+void func_0015DF6C(void *q, const Matrix_00277E6C &m);
 void func_00278014(Model *m);
 void func_002782D0(Model *m);
 void func_002782E0(Model *m);
@@ -43,7 +44,7 @@ void func_002EFD04(Self *self, f32 speed)
         func_00277118(self->model, 0, speed);
         Model *md = self->model;
         md->playing = 1;
-        Motion m = func_00277E6C(md, Name(D_00701DB0));
+        Matrix_00277E6C m = func_00277E6C(md, Name(D_00701DB0));
         func_0015DF6C(func_001652A8(self->queue), m);
     } else {
         func_00277118(self->model, 0, 0.0f);

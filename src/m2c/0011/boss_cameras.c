@@ -14,7 +14,7 @@ extern char D_006BA518[], D_006BA528[], D_006BA538[], D_006BA548[];
 extern char D_006A3C20[], D_006A3BF8[], D_006A3BD0[];
 extern void func_00452AB8(Camera *);
 extern void func_00452C14(Camera *, char *, int);
-extern s128 func_0044BD3C(float, float, float, float);
+extern s128 func_0044BD3C(f32, f32, f32, f32);
 extern char D_006BA4A8[], D_006BA4B0[], D_006A3CF0[];
 extern void func_0035AB88(void *, char *);
 extern void func_0020B498(Camera *, void *);

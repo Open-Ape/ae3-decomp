@@ -1,5 +1,10 @@
 #include "common.h"
 
+struct Matrix_00277E6C {
+    s128 r[4];
+    Matrix_00277E6C(void *, const void *);
+};
+
 typedef float v4sf __attribute__((vector_size(16)));
 typedef int v4si __attribute__((vector_size(16)));
 /* matching device: VU constant vector */
@@ -41,7 +46,7 @@ void func_002BD3D8(Name, s32);
 void func_002E1604(Self *);
 f32 func_0054F6A4(Self *, Name, f32, f32) throw();
 void func_00441F40(void *);
-s128 *func_00277E6C(s128 *, Self *, Name) throw();
+Matrix_00277E6C func_00277E6C(void *, const Name &);
 }
 
 static inline f32 Dot(v4sf a, v4sf b)
@@ -73,27 +78,27 @@ static inline v4sf UnitZ()
 extern "C" void func_002E13EC(Self *self)
 {
     if (self->timer == 0) {
-        s128 m[4], tmp[4];
+        s128 m[4];
         func_00441F40(m);
         self->b121 = false;
-        func_00277E6C(tmp, self, D_006FF2D0);
-        m[0] = tmp[0];
-        m[1] = tmp[1];
-        m[2] = tmp[2];
-        m[3] = tmp[3];
+        Matrix_00277E6C tmp = func_00277E6C(self, Name(D_006FF2D0));
+        m[0] = tmp.r[0];
+        m[1] = tmp.r[1];
+        m[2] = tmp.r[2];
+        m[3] = tmp.r[3];
         self->duration = func_0054F6A4(self, D_006FF2F0, 0, 0);
         self->q210 = (s128)__builtin_mips5900_vadd(15, (v4sf)m[3], __builtin_mips5900_vmulf(15, self->v340, 4.0f, self->v340), (v4sf)m[3]);
     }
     self->timer += D_00635488;
     self->flags |= 0x4121;
     if (self->timer > D_00635488) {
-        s128 m[4], tmp[4];
+        s128 m[4];
         func_00441F40(m);
-        func_00277E6C(tmp, self, D_006FF310);
-        m[0] = tmp[0];
-        m[1] = tmp[1];
-        m[2] = tmp[2];
-        m[3] = tmp[3];
+        Matrix_00277E6C tmp = func_00277E6C(self, Name(D_006FF310));
+        m[0] = tmp.r[0];
+        m[1] = tmp.r[1];
+        m[2] = tmp.r[2];
+        m[3] = tmp.r[3];
         if (GetY(m[3]) - self->f738 < 1.0f) {
             self->timer = 0;
             self->flags |= 0x10;

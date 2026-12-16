@@ -141,7 +141,7 @@ s16 func_0036F508();     /* extern */
 f32 func_0036F548();             /* extern */
 M2C_UNK func_0041A3B0();                   /* extern */
 M2C_UNK *func_0041B800();                    /* extern */
-M2C_UNK func_0044BD3C();          /* extern */
+s128 func_0044BD3C(f32, f32, f32, f32);          /* extern */
 f32 func_0044C3A8();                            /* extern */
 M2C_UNK func_0044C3C8();                /* extern */
 s128 func_00468E24();             /* extern */

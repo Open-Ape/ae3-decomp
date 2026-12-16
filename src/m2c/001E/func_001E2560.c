@@ -15,7 +15,7 @@ typedef struct {
 } Obj001E2560;
 
 void *func_0041B800(s32 size);
-s128 func_0044BD3C(f32 x, f32 y, f32 z, f32 w);
+s128 func_0044BD3C(f32, f32, f32, f32);
 
 void func_001E2560(Obj001E2560 **out)
 {

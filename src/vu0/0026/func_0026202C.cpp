@@ -46,7 +46,7 @@ Name func_0035AB88(const char *) throw();
 s32 func_0023C168(void *, const Name &);
 Matrix *func_0023CEF8(void *, s32);
 typedef v4si v4si_44BD3C;
-v4si_44BD3C func_0044BD3C(f32,f32,f32,f32);
+s128 func_0044BD3C(f32, f32, f32, f32);
 s32 func_00267F8C(Model *,const Matrix &);
 v4sf *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 void func_00261EF8(u128, u128, Matrix *, f32);

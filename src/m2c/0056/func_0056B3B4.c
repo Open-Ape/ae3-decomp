@@ -58,7 +58,8 @@ M2C_UNK func_0027679C(void *, s128 *, s128, s128);  /* extern */
 M2C_UNK func_002767F4(void *);                      /* extern */
 s32 func_00276B68(void *, s128 *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 f32 func_002773D4(void *, M2C_UNK, M2C_UNK);        /* extern */
-M2C_UNK func_00277E6C(M2C_UNK *, void *, s128 *);   /* extern */
+struct Name;
+struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);   /* extern */
 M2C_UNK func_00278014(s32);                         /* extern */
 M2C_UNK func_0029023C(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 s32 func_002EB150();                                /* extern */
@@ -71,7 +72,7 @@ void **func_0030CB88(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK **func_0030D0DC(s32);                       /* extern */
 void **func_0030D124(void *, M2C_UNK);              /* extern */
 s32 func_0030D35C(s32, s32, M2C_UNK **, s32);       /* extern */
-void **func_0030E188(s32, s32);                     /* extern */
+void *func_0030E188(void *, void *);                     /* extern */
 f32 func_0030EBFC(s32);                             /* extern */
 M2C_UNK func_0030F634(M2C_UNK *);                   /* extern */
 M2C_UNK func_0030F92C(M2C_UNK **, void *, M2C_UNK, M2C_UNK); /* extern */

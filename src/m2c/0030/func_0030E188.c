@@ -18,9 +18,10 @@ s32 func_00275ED4(s32, M2C_UNK);                    /* extern */
 s32 func_0028A31C();                                /* extern */
 s32 func_0028A5BC(s32, s32);                        /* extern */
 M2C_UNK func_0028A7E8(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_0030E1DC(s32, s32, s32);               /* extern */
-s32 func_003112A8(s32);                             /* extern */
-s32 func_003112B4(s32);                             /* extern */
+struct Name;
+void *func_0030E1DC(void *, const struct Name *, const struct Name *);               /* extern */
+char *func_003112A8(char *);                             /* extern */
+char *func_003112B4(char *);                             /* extern */
 M2C_UNK func_00311318(s32, M2C_UNK);                /* extern */
 s32 func_00316894(s32);                             /* extern */
 s32 func_003168A0(s32);                             /* extern */
@@ -116,9 +117,9 @@ extern M2C_UNK *D_00741918;
 extern M2C_UNK D_00772180;
 extern M2C_UNK func_0031A3E8;
 
-void func_0030E188(s32 arg0, s32 arg1) {
-    s32 temp_s1;
+void *func_0030E188(void *arg0, void *arg1) {
+    char *temp_s1;
 
     temp_s1 = func_003112A8(arg1);
-    func_0030E1DC(arg0, temp_s1, func_003112B4(arg1));
+    return func_0030E1DC(arg0, (const struct Name *)temp_s1, (const struct Name *)func_003112B4(arg1));
 }

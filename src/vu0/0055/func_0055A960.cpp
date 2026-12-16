@@ -30,17 +30,18 @@ static inline v4si Vec4(f32 x, f32 y, f32 z, f32 w)
     return __builtin_mips5900_ppacw(zw, xy);
 }
 
-struct Matrix {
-    v4sf r[4];
+struct Matrix_00277E6C {
+    s128 r[4];
+    Matrix_00277E6C(void *, const void *);
 };
 
-static inline v4sf operator*(const Matrix &m, v4sf p)
+static inline v4sf operator*(const Matrix_00277E6C &m, v4sf p)
 {
     v4sf t, o;
-    t = __builtin_mips5900_vmulbc(15, m.r[0], p, 1, t);
-    t = __builtin_mips5900_vmaddbc(15, t, m.r[1], p, 2, t);
-    t = __builtin_mips5900_vmaddbc(15, t, m.r[2], p, 4, t);
-    o = __builtin_mips5900_vmaddbc(15, t, m.r[3], p, 8, o);
+    t = __builtin_mips5900_vmulbc(15, (v4sf)m.r[0], p, 1, t);
+    t = __builtin_mips5900_vmaddbc(15, t, (v4sf)m.r[1], p, 2, t);
+    t = __builtin_mips5900_vmaddbc(15, t, (v4sf)m.r[2], p, 4, t);
+    o = __builtin_mips5900_vmaddbc(15, t, (v4sf)m.r[3], p, 8, o);
     return o;
 }
 
@@ -103,7 +104,7 @@ struct Hitter {
 extern bool D_006354E0;
 extern bool D_006354E7;
 extern "C" {
-Matrix func_00277E6C(Model *, const Name &) throw();
+Matrix_00277E6C func_00277E6C(void *, const Name &);
 void func_0028552C(void *, s128, void *, u8, f32) throw();
 void func_00247D3C(DbgDraw *, v4sf, v4si, s32, f32) throw();
 }
@@ -118,7 +119,7 @@ extern "C" void func_0055A960(Hitter *h)
     if (0.0f < h->timer && h->timer < h->attack->duration * 0.8f) {
         Body *b = h->body;
         register Actor *self asm("s1") = b->actor; /* matching device: register pin */
-        Matrix m = func_00277E6C(b->model, h->attack->joint);
+        Matrix_00277E6C m = func_00277E6C(b->model, h->attack->joint);
         v4sf pos = m * vz;
         HitList hits;
         func_0028552C(&hits, (s128)pos, self, 4, h->attack->radius);

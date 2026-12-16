@@ -144,7 +144,7 @@ void func_00448BD0();                     /* static */
 void func_00449118();                     /* static */
 s32 func_00449280();                      /* static */
 s32 func_004496A8();       /* static */
-s32 func_0044BD3C(); /* static */
+s128 func_0044BD3C(f32, f32, f32, f32); /* static */
 f32 func_0044BD5C();               /* static */
 s128 func_0044BD80();     /* static */
 void func_0044BDCC(); /* static */

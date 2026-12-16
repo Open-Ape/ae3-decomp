@@ -1,6 +1,6 @@
 #include "common.h"
 
-void *func_0030E188(char *, void *);
+void *func_0030E188(void *, void *);
 int func_003161B8(void *, int, int, int);
 void func_00311318(void *, int);
 

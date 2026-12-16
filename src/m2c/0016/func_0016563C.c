@@ -149,7 +149,8 @@ M2C_UNK func_0027735C(s8 **, M2C_UNK);              /* extern */
 M2C_UNK func_0027738C(s8 **, M2C_UNK);              /* extern */
 s32 func_00277C40(void *, const void *);                   /* extern */
 s32 func_00277D0C(s32, void *, s128 *);             /* extern */
-M2C_UNK func_00277E6C(M2C_UNK *, s8 **, s128 *);    /* extern */
+struct Name;
+struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);    /* extern */
 M2C_UNK func_002782E0(s8 **);                       /* extern */
 void func_0028552C(void *, s128, void *, u8, f32); /* extern */
 s32 func_0028A31C(s8 **);                           /* extern */

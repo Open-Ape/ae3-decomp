@@ -58,7 +58,7 @@ s32 func_0049E720(void *);
 s32 func_0015F5EC(void *);
 v4sf func_00168DF0(void);
 f32 func_00168DAC(void);
-v4sf func_0044BD3C(f32, f32, f32, f32);
+s128 func_0044BD3C(f32, f32, f32, f32);
 M3_1639D4 func_0049E710(s128, v4sf, void *);
 s32 func_00163E44(S_1639D4 *, f32);
 s32 func_001643F4(S_1639D4 *);
@@ -108,7 +108,7 @@ extern "C" void func_001639D4(S_1639D4 *self, u8 flag)
     c2 = d->b66 != 0;
     c3 = d->b6E != 0;
     one = Vec4_1639D4(1.0f, 1.0f, 1.0f, 1.0f);
-    t = func_0044BD3C(c0, c1, c2, c3);
+    t = (v4sf)func_0044BD3C(c0, c1, c2, c3);
     t = __builtin_mips5900_vsub(15, one, t, t);
     u = __builtin_mips5900_vmul(15, (v4sf)a128, t, u);
     w = __builtin_mips5900_vsub(15, (v4sf)b128, u, w);

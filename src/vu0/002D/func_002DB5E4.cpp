@@ -1,5 +1,10 @@
 #include "common.h"
 
+struct Matrix_00277E6C {
+    s128 r[4];
+    Matrix_00277E6C(void *, const void *);
+};
+
 typedef float v4sf __attribute__((vector_size(16)));
 typedef int v4si __attribute__((vector_size(16)));
 #include "m2c_ee_packed.h"
@@ -53,7 +58,7 @@ s32 func_002E1E20(Self *);
 f32 func_0054F6A4(Self *, Name, f32, f32) throw();
 s32 func_0036252C(const Name &, s128, s32, s32, s32, s32, s32, f32);
 void func_00441F40(void *);
-s128 *func_00277E6C(s128 *, Self *, Name) throw();
+Matrix_00277E6C func_00277E6C(void *, const Name &);
 }
 
 static inline s64 NextSerial()
@@ -93,19 +98,23 @@ extern "C" void func_002DB5E4(Self *self)
             func_002E4E44(self);
             if (self->flags & 0x800000)
                 self->flags |= 0x20;
-            s128 m[4], n[4], tmp[4];
+            s128 m[4], n[4];
             func_00441F40(m);
             func_00441F40(n);
-            func_00277E6C(tmp, self, D_006FDCF0);
-            m[0] = tmp[0];
-            m[1] = tmp[1];
-            m[2] = tmp[2];
-            m[3] = tmp[3];
-            func_00277E6C(tmp, self, D_006FDD10);
-            n[0] = tmp[0];
-            n[1] = tmp[1];
-            n[2] = tmp[2];
-            n[3] = tmp[3];
+            {
+                const Matrix_00277E6C &tmp = func_00277E6C(self, Name(D_006FDCF0));
+                m[0] = tmp.r[0];
+                m[1] = tmp.r[1];
+                m[2] = tmp.r[2];
+                m[3] = tmp.r[3];
+            }
+            {
+                const Matrix_00277E6C &other = func_00277E6C(self, Name(D_006FDD10));
+                n[0] = other.r[0];
+                n[1] = other.r[1];
+                n[2] = other.r[2];
+                n[3] = other.r[3];
+            }
             self->pos = SetW(m[3], 2.0f);
             self->axis = SetW(n[3], 4.0f);
             self->flags |= 0x400;

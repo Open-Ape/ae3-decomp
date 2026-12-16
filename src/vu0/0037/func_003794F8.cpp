@@ -46,7 +46,7 @@ struct Matrix {
 
 extern "C" {
 Matrix *func_00441F70(Matrix *dst, const Matrix *a, const Matrix *b) throw();
-v4sf func_0044BD3C(f32 x, f32 y, f32 z, f32 w) throw();
+s128 func_0044BD3C(f32, f32, f32, f32) throw();
 s32 func_0037A7AC(void) throw();
 void func_00247CF4(DbgDraw *, const Matrix *, v4si, s32) throw();
 }
@@ -74,7 +74,7 @@ static inline Matrix Translate(v4si t)
 static inline Matrix Scale(f32 k)
 {
     Matrix m;
-    v4sf s = func_0044BD3C(k, k, k, 0.0f);
+    v4sf s = (v4sf)func_0044BD3C(k, k, k, 0.0f);
     m.x = __builtin_mips5900_vsub(14, s, s, s);
     m.y = __builtin_mips5900_vsub(13, s, s, s);
     m.z = __builtin_mips5900_vsub(11, s, s, s);

@@ -50,7 +50,7 @@ f32 func_0044C39C(v4si v);
 f32 func_0044C3A8(v4si v);
 f32 func_0044C3B8(v4si v);
 f32 func_0049E974(v4si v);
-v4si func_0044BD3C(f32 x, f32 y, f32 z, f32 w);
+s128 func_0044BD3C(f32, f32, f32, f32);
 }
 
 struct Curve {
@@ -99,6 +99,6 @@ extern "C" v4si func_00163C9C(Obj163C9C *self, f32 t)
     f32 dw = func_0049E974(tw->delta);
     f32 w = func_0049DAC0(&tw->curves[3], u, GetW(tw->from), dw);
     v4si r[1];
-    r[0] = func_0044BD3C(x, y, z, w);
+    r[0] = (v4si)func_0044BD3C(x, y, z, w);
     return r[0];
 }

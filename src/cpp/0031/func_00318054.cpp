@@ -1,5 +1,10 @@
 #include "common.h"
 
+struct Matrix_00277E6C {
+    s128 r[4];
+    Matrix_00277E6C(void *, const void *);
+};
+
 struct Name {
     s128 q[2];
     Name(const Name &o) { q[0] = o.q[0]; q[1] = o.q[1]; }
@@ -14,7 +19,7 @@ struct Owner {
 extern "C" {
 extern Name D_00708C20, D_00708C40, D_00708C60, D_00708C80;
 u8 func_00207F84(void);
-s128 *func_00277E6C(s128 *, void *, Name) throw();
+Matrix_00277E6C func_00277E6C(void *, const Name &);
 void func_002BDF6C(s32, s32);
 s32 func_0036252C(Name, s128, s32, s32, s32, s32, s32, f32);
 void func_003104CC(Owner *, Name, Name);
@@ -22,10 +27,9 @@ void func_003104CC(Owner *, Name, Name);
 void func_00318054(Owner *self)
 {
     if (func_00207F84()) {
-        s128 m[4];
-        func_00277E6C(m, self->model, D_00708C20);
-        func_002BDF6C((s32)m, (s32)(self->target + 16));
-        func_0036252C(D_00708C40, m[3], 64, 64, 0, 0, 0, 1.0f);
+        Matrix_00277E6C m = func_00277E6C(self->model, Name(D_00708C20));
+        func_002BDF6C((s32)m.r, (s32)(self->target + 16));
+        func_0036252C(D_00708C40, m.r[3], 64, 64, 0, 0, 0, 1.0f);
     } else {
         func_003104CC(self, D_00708C80, D_00708C60);
     }

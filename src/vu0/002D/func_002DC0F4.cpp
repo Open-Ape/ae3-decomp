@@ -12,8 +12,9 @@ struct Name {
     Name(const Name &other) { q[0] = other.q[0]; q[1] = other.q[1]; }
 };
 
-struct Motion {
-    v4si row[4];
+struct Matrix_00277E6C {
+    s128 r[4];
+    Matrix_00277E6C(void *, const void *);
 };
 
 struct Actor {
@@ -45,7 +46,7 @@ extern char D_006FDEA0[];
 extern char D_006FDEB8[];
 f32 func_0054F6A4(Actor *, Name, f32, f32) throw();
 int func_002E1E20(Actor *);
-Motion func_00277E6C(Actor *, Name);
+Matrix_00277E6C func_00277E6C(void *, const Name &);
 int func_0036252C(const Name &, s128, int, int, int, int, int, f32);
 void func_002DC3D4(Actor *);
 void func_002DD880(Actor *);
@@ -89,8 +90,8 @@ extern "C" void func_002DC0F4(Actor *self)
     }
     self->flags |= 0x40;
     if (func_002E1E20(self)) {
-        Motion m = func_00277E6C(self, D_006FDE80);
-        self->v2F0 = SetW(m.row[3], 2.0f);
+        Matrix_00277E6C m = func_00277E6C(self, Name(D_006FDE80));
+        self->v2F0 = SetW((v4si)m.r[3], 2.0f);
         if (self->flags & 0x800000)
             self->v2E0 = (v4sf)MakeVec4(0, 10.0f, 0, 0);
         else

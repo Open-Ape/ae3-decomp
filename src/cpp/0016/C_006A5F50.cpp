@@ -25,19 +25,28 @@ struct Vec {
 
 extern "C" {
 extern Vec D_0063D710;
-extern u8 D_006A5F58[];
-extern u8 D_006A2E98[];
 void func_0049F4A0(Elem *) throw();
 void func_0049F50C(Vec *, Elem *, Elem *) throw();
 }
 
-struct Obj { void *vtbl; };
+struct Name {
+    u128 a, b;
+};
+struct B_0020AE70 {
+    B_0020AE70(const char *kind, s32 size, const Name &n, s32 z);
+    virtual ~B_0020AE70() throw() {}
+    virtual void key();
+    u8 pad04[0x5C];
+};
+struct C_006A5F50 : B_0020AE70 {
+    C_006A5F50();
+    virtual void key();
+    virtual ~C_006A5F50() throw();
+};
 
-extern "C" void func_00167EB8(Obj *self)
+C_006A5F50::~C_006A5F50() throw()
 {
-    self->vtbl = D_006A5F58;
     for (Iter it = D_0063D710.begin(); it != D_0063D710.end(); ++it)
         func_0049F4A0(&*it);
     func_0049F50C(&D_0063D710, D_0063D710.start, D_0063D710.finish);
-    self->vtbl = D_006A2E98;
 }

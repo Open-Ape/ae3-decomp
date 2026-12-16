@@ -1,5 +1,10 @@
 #include "common.h"
 
+struct Matrix_00277E6C {
+    s128 r[4];
+    Matrix_00277E6C(void *, const void *);
+};
+
 typedef float v4sf __attribute__((vector_size(16)));
 typedef int v4si __attribute__((vector_size(16)));
 register v4sf vz asm("vf0");
@@ -46,7 +51,7 @@ s32 func_002E1E20(Self *);
 f32 func_0054F6A4(Self *, Name, f32, f32) throw();
 s32 func_0036252C(const Name &, s128, s32, s32, s32, s32, s32, f32);
 void func_00441F40(void *);
-s128 *func_00277E6C(s128 *, Self *, Name) throw();
+Matrix_00277E6C func_00277E6C(void *, const Name &);
 }
 
 static inline f32 GetY(s128 v)
@@ -67,13 +72,13 @@ extern "C" void func_002DED88(Self *self)
         self->timer = 0;
         self->next = func_002DD880;
     }
-    s128 m[4], tmp[4];
+    s128 m[4];
     func_00441F40(m);
-    func_00277E6C(tmp, self, D_006FE7F0);
-    m[0] = tmp[0];
-    m[1] = tmp[1];
-    m[2] = tmp[2];
-    m[3] = tmp[3];
+    Matrix_00277E6C tmp = func_00277E6C(self, Name(D_006FE7F0));
+    m[0] = tmp.r[0];
+    m[1] = tmp.r[1];
+    m[2] = tmp.r[2];
+    m[3] = tmp.r[3];
     if (GetY(m[3]) - self->baseHeight < 1.0f) {
         self->flags |= 0x10;
         self->timer = 0;

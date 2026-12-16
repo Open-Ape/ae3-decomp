@@ -579,19 +579,10 @@ Please include it in the input .s file(s), or in an additional file.
 
 void func_002B01E4(void *arg0, s32 arg1)
 {
-  void *new_var2;
-  long new_var;
-  if (!(arg1 & 0xFF))
-  {
-    new_var = D_006F6FF0;
-    new_var2 = arg0;
-    new_var = 0x14;
-    *((s8 *) (((s8 *) new_var2) + new_var)) = 0;
-    if (1)
-    {
-      *(((s8 *) new_var2) + 0x15) = 0;
+    if (!(arg1 & 0xFF)) {
+        M2C_FIELD(arg0, s8 *, 0x14) = 0;
+        M2C_FIELD(arg0, s8 *, 0x15) = 0;
+        M2C_FIELD(arg0, s32 *, 8) = 0;
+        M2C_FIELD(arg0, f32 *, 0x18) = 1.0f;
     }
-    *((s32 *) (((s8 *) arg0) + 8)) = 0;
-    *((f32 *) (((s8 *) arg0) + 0x18)) = (f32) new_var;
-  }
 }

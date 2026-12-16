@@ -1,4 +1,9 @@
 #include "common.h"
+
+struct Matrix_00277E6C {
+    s128 r[4];
+    Matrix_00277E6C(void *, const void *);
+};
 struct Name {
     s128 q[2];
     Name(const Name &o) { q[0] = o.q[0]; q[1] = o.q[1]; }
@@ -17,7 +22,7 @@ extern Name D_006CF980;
 extern char D_006CF9A0[];
 void *func_0020B3F4(void *, void *) throw();
 Name func_0035AB88(const char *) throw();
-s128 *func_00277E6C(s128 *, Model *, Name) throw();
+Matrix_00277E6C func_00277E6C(void *, const Name &);
 void *func_0027F8CC(void *, const Name &, s128 *, int) throw();
 void **func_0023F4A0() throw();
 void func_0023F6C4(void **, const Name &, void *) throw();
@@ -29,8 +34,7 @@ extern "C" void func_004B2128(Self *self, void *arg)
     Model *model = self->actor->model;
     Name name = func_0035AB88(D_006CF9A0);
     Actor *actor = self->actor;
-    s128 matrix[4];
-    func_00277E6C(matrix, model, D_006CF980);
-    actor->item = func_0027F8CC(model->node, name, matrix, 0);
+    Matrix_00277E6C matrix = func_00277E6C(model, Name(D_006CF980));
+    actor->item = func_0027F8CC(model->node, name, matrix.r, 0);
     func_0023F6C4(func_0023F4A0(), name, self->actor->item);
 }

@@ -4,6 +4,11 @@
 // Both calls in one expression keep the two Name copies in separate stack slots (retail 0x90 frame).
 #include "common.h"
 
+struct Matrix_00277E6C {
+    s128 r[4];
+    Matrix_00277E6C(void *, const void *);
+};
+
 typedef int v4si __attribute__((vector_size(16)));
 
 struct Name {
@@ -52,15 +57,14 @@ struct Model;
 extern const Name D_006D5280;
 extern const Name D_006D52A0;
 extern u8 D_00734D00[];
-extern "C" v4si *func_00277E6C(v4si *, Model *, Name) throw();
-extern "C" void func_0018BEDC(void *, Name, const v4si *, s32) throw();
+extern "C" Matrix_00277E6C func_00277E6C(void *, const Name &);
+extern "C" void func_0018BEDC(void *, Name, const Matrix_00277E6C &, s32) throw();
 extern "C" int func_0018B5E8(void *, int);
 
 extern "C" void func_001B2BA0(void *, void *, Self *self)
 {
     static Handler handler;
-    v4si matrix[4];
-    func_0018BEDC(self->target, D_006D52A0, (func_00277E6C(matrix, self->model, D_006D5280), matrix), 1);
+    func_0018BEDC(self->target, D_006D52A0, func_00277E6C(self->model, Name(D_006D5280)), 1);
     self->state.timer = 0;
     self->state.flag = 0;
     self->state.table = D_00734D00;

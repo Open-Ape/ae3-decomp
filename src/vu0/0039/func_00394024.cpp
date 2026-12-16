@@ -78,7 +78,7 @@ struct Self {
 };
 
 extern "C" {
-u128 func_0044BD3C(f32 x, f32 y, f32 z, f32 w) throw();
+s128 func_0044BD3C(f32, f32, f32, f32) throw();
 f32 func_0036DA14(f32) throw();
 f32 func_0036DBF4(f32) throw();
 v4sf *func_00441F70(Matrix *, const Matrix *, const Matrix *) throw();

@@ -8,7 +8,7 @@ void func_00349C1C();
 s32 func_00350FA8();
 s32 func_00351218();
 typedef int v4si __attribute__((vector_size(16)));
-v4si func_0044BD3C(f32, f32, f32, f32);
+s128 func_0044BD3C(f32, f32, f32, f32);
 u128 func_0047DACC(u128, f32);
 extern M2C_UNK D_0070E560;
 extern M2C_UNK D_0070E580;

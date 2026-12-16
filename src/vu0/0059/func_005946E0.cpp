@@ -77,7 +77,7 @@ struct Self {
 extern char D_0070D380[];
 
 extern "C" {
-u128 func_0044BD3C(f32 x, f32 y, f32 z, f32 w);
+s128 func_0044BD3C(f32, f32, f32, f32);
 f32 func_0036DA14(f32);
 f32 func_0036DBF4(f32);
 f32 func_0044C3A8(u128);

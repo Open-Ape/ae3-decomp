@@ -101,7 +101,7 @@ M2C_UNK **func_0041B800();                   /* extern */
 s16 func_00428B40();                             /* extern */
 M2C_UNK func_00441F40();    /* extern */
 M2C_UNK func_00441F70();      /* extern */
-s128 func_0044BD3C();             /* extern */
+s128 func_0044BD3C(f32, f32, f32, f32);             /* extern */
 f32 func_004748AC();                /* extern */
 M2C_UNK func_00549958(); /* extern */
 M2C_UNK func_0054AC58(); /* extern */
@@ -367,7 +367,7 @@ void func_002C9D9C(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x23C) = (f32) (M2C_FIELD(arg0, f32 *, 0x23C) + D_00635488);
     func_002C6108();
     func_002C773C(arg0, 0x03030303, 0.300000012f);
-    if ((M2C_FIELD(arg0, f32 *, 0x258) < 0.0f) && (7.0f < M2C_FIELD(arg0, f32 *, 0x23C))) {
+    if ((M2C_FIELD(arg0, f32 *, 0x258) < 0.0f) && (4.0f < M2C_FIELD(arg0, f32 *, 0x23C))) {
         M2C_FIELD(arg0, f32 *, 0x23C) = 0.0f;
         M2C_FIELD(arg0, s32 *, 0x294) = 0;
         M2C_FIELD(arg0, s32 *, 0x288) = 4;

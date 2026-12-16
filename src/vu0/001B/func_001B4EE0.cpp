@@ -32,9 +32,9 @@ struct Name {
     bool operator==(const Name &o) const { return Eq128((u128)v[0], (u128)o.v[0]) && Eq128((u128)v[1], (u128)o.v[1]); }
 };
 
-struct Pose {
-    u128 m[3];
-    Vec pos;
+struct Matrix_00277E6C {
+    s128 r[4];
+    Matrix_00277E6C(void *, const void *);
 };
 
 struct Model;
@@ -67,7 +67,7 @@ Name func_0035AB88(const char *) throw();
 s32 atoi(const char *);
 f32 atoff(const char *);
 s32 strcmp(const char *, const char *);
-Pose func_00277E6C(Model *, const Name &);
+Matrix_00277E6C func_00277E6C(void *, const Name &);
 void func_00239324(const Name &, const char *, Vec, u128, s32);
 void func_00239114(const Name &, const char *, Vec, s32);
 void func_0020C0F8(f32, f32, f32, f32);
@@ -76,7 +76,7 @@ void func_0017DA00(void *, s32);
 void func_0017DA10(void *, f32);
 }
 
-static inline Vec PosOf(const Pose &p) { return p.pos; }
+static inline Vec PosOf(const Matrix_00277E6C &p) { return (Vec)p.r[3]; }
 
 static inline u128 Up()
 {

@@ -34,7 +34,7 @@ M2C_UNK func_00339E74();                      /* extern */
 M2C_UNK func_0033AF20();   /* extern */
 M2C_UNK func_0033B204();                 /* extern */
 M2C_UNK func_0033C314();                      /* extern */
-s32 func_0033F144();                             /* extern */
+void *func_0033F144(void *);                             /* extern */
 M2C_UNK func_0033FD90();                      /* extern */
 M2C_UNK func_003438A4();       /* extern */
 s32 func_003439A0();                         /* extern */
@@ -154,7 +154,7 @@ s32 func_0033F944(void *arg0, s32 arg1, s32 arg2) {
 
     var_s0 = arg1 & 0xFF;
     var_s1 = arg2;
-    temp_v0 = func_0033F144(M2C_FIELD(arg0, s32 *, 4));
+    temp_v0 = (s32)func_0033F144(M2C_FIELD(arg0, void **, 4));
     if (temp_v0 != 0) {
         var_v0 = func_00325414(temp_v0, var_s0, var_s1);
     } else {

@@ -6,7 +6,7 @@ M2C_UNK func_00165220();                      /* extern */
 void *func_001652F0();                        /* extern */
 M2C_UNK func_00165578();  /* extern */
 M2C_UNK func_001F0268();                         /* extern */
-M2C_UNK func_00202DD8();                            /* extern */
+void func_00202DD8(void);                            /* extern */
 s32 func_00207F84();                                /* extern */
 M2C_UNK func_0020B3B8();                  /* extern */
 s32 func_0021B788();               /* extern */
@@ -23,7 +23,7 @@ M2C_UNK func_0025B5F0();                  /* extern */
 M2C_UNK func_0025B9F4();     /* extern */
 M2C_UNK func_0025D618();                         /* extern */
 M2C_UNK func_0025D738();                    /* extern */
-f32 func_00271E84();                            /* extern */
+f32 func_00271E84(s128);                            /* extern */
 M2C_UNK func_00271EAC();                            /* extern */
 f32 func_00271EC4();                                /* extern */
 M2C_UNK func_00275460(); /* extern */
@@ -41,7 +41,8 @@ M2C_UNK func_00276780();              /* extern */
 M2C_UNK func_0027679C();                 /* extern */
 M2C_UNK func_00277154(); /* extern */
 M2C_UNK func_002773BC();                      /* extern */
-M2C_UNK func_00277E6C();        /* extern */
+struct Name;
+struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);        /* extern */
 M2C_UNK func_00278014();                      /* extern */
 void func_0028552C(void *, s128, void *, u8, f32); /* extern */
 M2C_UNK func_00285FD4(); /* extern */
@@ -85,7 +86,7 @@ M2C_UNK func_0041A3B0();                  /* extern */
 s128 *func_0041B800();                       /* extern */
 M2C_UNK func_00441F40();                      /* extern */
 M2C_UNK func_00441F70();   /* extern */
-M2C_UNK func_0044BD3C();      /* extern */
+s128 func_0044BD3C(f32, f32, f32, f32);      /* extern */
 M2C_UNK func_0044BE94();                       /* extern */
 M2C_UNK func_0044BEC8();                  /* extern */
 M2C_UNK func_00468E24();             /* extern */

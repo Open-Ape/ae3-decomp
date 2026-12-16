@@ -29,7 +29,7 @@ struct Matrix {
 };
 
 extern "C" {
-v4si func_0044BD3C(f32,f32,f32,f32);
+s128 func_0044BD3C(f32, f32, f32, f32);
 f32 func_0044C39C(v4sf);
 f32 func_0044C3A8(v4sf);
 f32 func_0044C3B8(v4sf);
@@ -51,11 +51,11 @@ static inline u128 AxisAngle(u128 axis, f32 rad)
 
 static inline u128 Euler(u128 angle)
 {
-    u128 axis = Q(func_0044BD3C(1.0f,0.0f,0.0f,0.0f));
+    u128 axis = Q((v4si)func_0044BD3C(1.0f,0.0f,0.0f,0.0f));
     u128 x = AxisAngle(axis, func_0044C39C(F(angle)));
-    axis = Q(func_0044BD3C(0.0f,1.0f,0.0f,0.0f));
+    axis = Q((v4si)func_0044BD3C(0.0f,1.0f,0.0f,0.0f));
     u128 y = AxisAngle(axis, func_0044C3A8(F(angle)));
-    axis = Q(func_0044BD3C(0.0f,0.0f,1.0f,0.0f));
+    axis = Q((v4si)func_0044BD3C(0.0f,0.0f,1.0f,0.0f));
     u128 z = AxisAngle(axis, func_0044C3B8(F(angle)));
     return Q(func_0044C3DC(func_0044C3DC(F(z), F(y)), F(x)));
 }

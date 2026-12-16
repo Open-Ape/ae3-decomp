@@ -22,7 +22,7 @@ struct Matrix {
 };
 
 extern "C" {
-v4si func_0044BD3C(f32 x, f32 y, f32 z, f32 w);
+s128 func_0044BD3C(f32, f32, f32, f32);
 v4sf *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 Matrix *func_004585E0(Matrix *, u128);
 s32 func_00267F8C(void *, Matrix *);

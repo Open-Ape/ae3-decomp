@@ -7,7 +7,7 @@ typedef struct {
     s32 count;
 } Obj;
 
-u128 func_0044BD3C(f32 x, f32 y, f32 z, f32 w);
+s128 func_0044BD3C(f32, f32, f32, f32);
 
 void func_0060A0E0(Obj *self)
 {

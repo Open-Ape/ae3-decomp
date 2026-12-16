@@ -1,5 +1,10 @@
 #include "common.h"
 
+struct Matrix_00277E6C {
+    s128 r[4];
+    Matrix_00277E6C(void *, const void *);
+};
+
 struct Name {
     s128 q[2];
     Name(const char *) throw();
@@ -28,7 +33,7 @@ void func_002DD880(Self *);
 extern const char D_006FE540[], D_006FE550[];
 extern Name D_006FE520;
 f32 func_0054F6A4(Self *, Name, f32, f32) throw();
-s128 *func_00277E6C(s128 *, Self *, Name) throw();
+Matrix_00277E6C func_00277E6C(void *, const Name &);
 void func_002BDF00(s32, s32);
 }
 
@@ -37,10 +42,9 @@ extern "C" void func_002DDD94(Self *self)
     if (self->timer == 0) {
         self->duration = func_0054F6A4(self, Name(D_006FE540), 1.0f, 0);
         self->duration -= D_00635488;
-        s128 m[4];
-        func_00277E6C(m, self, D_006FE520);
+        Matrix_00277E6C m = func_00277E6C(self, Name(D_006FE520));
         Name name(D_006FE550);
-        func_002BDF00((s32)m, (s32)&name);
+        func_002BDF00((s32)m.r, (s32)&name);
     }
     if (!func_002DD4F0(self)) {
         self->flags |= 0x20;

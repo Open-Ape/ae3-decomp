@@ -29,7 +29,7 @@ struct Obj {
 };
 
 extern "C" {
-v4si func_0044BD3C(f32 x, f32 y, f32 z, f32 w);
+s128 func_0044BD3C(f32, f32, f32, f32);
 f32 func_0036DA14(f32);
 f32 func_0036DBF4(f32);
 s32 func_00267F8C(void *, Matrix *);
@@ -41,8 +41,8 @@ static inline void SetRotation(Matrix &m, f32 a)
 {
     f32 s = func_0036DA14(a);
     f32 c = func_0036DBF4(a);
-    v4si r0 = func_0044BD3C(c, 0.0f, -s, 0.0f), r1 = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f),
-         r2 = func_0044BD3C(s, 0.0f, c, 0.0f), r3 = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
+    v4si r0 = (v4si)func_0044BD3C(c, 0.0f, -s, 0.0f), r1 = (v4si)func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f),
+         r2 = (v4si)func_0044BD3C(s, 0.0f, c, 0.0f), r3 = (v4si)func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
     m.r[0].q = (u128)r0;
     m.r[1].q = (u128)r1;
     m.r[2].q = (u128)r2;

@@ -1,5 +1,10 @@
 #include "common.h"
 
+struct Matrix_00277E6C {
+    s128 r[4];
+    Matrix_00277E6C(void *, const void *);
+};
+
 typedef float v4sf __attribute__((vector_size(16)));
 typedef int v4si __attribute__((vector_size(16)));
 register v4sf vz asm("vf0");
@@ -52,7 +57,7 @@ s32 func_002E1E20(Self *);
 f32 func_0054F6A4(Self *, Name, f32, f32) throw();
 s32 func_0036252C(const Name &, s128, s32, s32, s32, s32, s32, f32);
 void func_00441F40(void *);
-s128 *func_00277E6C(s128 *, Self *, Name) throw();
+Matrix_00277E6C func_00277E6C(void *, const Name &);
 }
 
 extern "C" void func_002DE5D4(Self *self)

@@ -75,7 +75,7 @@ extern Vec4 D_00699D90;
 extern Vec4 D_00699DA0[2];
 extern Vec4 D_00699DC0;
 extern u8 D_0071E220[];
-u128 func_0044BD3C(f32 x, f32 y, f32 z, f32 w);
+s128 func_0044BD3C(f32, f32, f32, f32);
 v4sf *func_00441F70(Matrix *dst, const Matrix *a, const Matrix *b);
 f32 func_0036DA14(f32);
 f32 func_0036DBF4(f32);

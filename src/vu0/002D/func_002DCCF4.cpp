@@ -1,5 +1,10 @@
 #include "common.h"
 
+struct Matrix_00277E6C {
+    s128 r[4];
+    Matrix_00277E6C(void *, const void *);
+};
+
 typedef float v4sf __attribute__((vector_size(16)));
 typedef int v4si __attribute__((vector_size(16)));
 #include "m2c_ee_packed.h"
@@ -54,7 +59,7 @@ extern f32 D_00635488;
 void func_002E05E8(Self *);
 f32 func_0054F6A4(Self *, Name, f32, f32) throw();
 s32 func_0036252C(const Name &, s128, s32, s32, s32, s32, s32, f32);
-s128 *func_00277E6C(s128 *, Self *, Name) throw();
+Matrix_00277E6C func_00277E6C(void *, const Name &);
 s32 func_002767B8(Self *, Name, s32);
 s32 func_00268D10(s32, Name, s32);
 }
@@ -95,18 +100,17 @@ extern "C" void func_002DCCF4(Self *self)
         func_0036252C(Name(D_006FDEB8), self->q210, 64, 64, 0, 0, 0, 1.f);
     if (D_00635488 * 18.f <= self->timer && self->timer < D_00635488 * 19.f)
         func_0036252C(Name(D_006FDEB8), self->q210, 64, 64, 0, 0, 0, 1.f);
-    s128 m[4];
     if (D_00635480 == 1) {
         if (D_00635488 * 19.f <= self->timer && self->timer < D_00635488 * 20.f) {
-            func_00277E6C(m, self, D_006FE230);
-            update(self, m[3]);
+            Matrix_00277E6C m = func_00277E6C(self, Name(D_006FE230));
+            update(self, m.r[3]);
             func_002767B8(self, D_006FE250, 0);
             func_00268D10(self->attachment, D_006FE270, 0);
         }
     } else {
         if (D_00635488 * 21.f <= self->timer && self->timer < D_00635488 * 22.f) {
-            func_00277E6C(m, self, D_006FE290);
-            update(self, m[3]);
+            Matrix_00277E6C m = func_00277E6C(self, Name(D_006FE290));
+            update(self, m.r[3]);
             func_002767B8(self, D_006FE2B0, 0);
             func_00268D10(self->attachment, D_006FE2D0, 0);
         }

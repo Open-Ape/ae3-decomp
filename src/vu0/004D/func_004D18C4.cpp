@@ -41,7 +41,7 @@ extern "C" {
 void func_00441F40(Rows *);
 void func_00441F70(void *, const void *, const void *);
 Matrix *func_00359E74(Rows *, u128);
-u128 func_0044BD3C(f32 x, f32 y, f32 z, f32 w);
+s128 func_0044BD3C(f32, f32, f32, f32);
 f32 func_0044C39C(u128);
 f32 func_0044C3A8(u128);
 f32 func_0044C3B8(u128);

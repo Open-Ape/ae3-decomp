@@ -57,13 +57,13 @@ void *func_00317AB8(const Name *);
 void *func_003178C8(const Name *);
 void *func_00317A3C(const Name *);
 void *func_003179C0(const Name *);
-void func_00318578(void *, void *);
+void *func_00318578(void *, void *);
 void *func_0030CA68(void *, void *, u8);
 s128 *func_0030C96C(void *, void *);
 s128 *func_00310CC4(void *, Name, const Name *);
 void *func_00312534(void *, void *);
 void *func_0031844C(void *, void *);
-void func_0030C4CC(void *, void *);
+void *func_0030C4CC(void *, void *);
 s128 *func_0030C908(void *, void *, u8);
 void *func_003183F8(void *, void *);
 State *func_003184F4(void *, void *);
@@ -78,87 +78,67 @@ void *func_003184A0(void *, void *);
 void *func_0030C15C(void *, Name, f32, f32);
 }
 
-extern "C" void func_0030E1DC(void *owner, const Name &key, const Name *source)
+extern "C" void *func_0030E1DC(void *owner, const Name &key, const Name *source)
 {
     if (key.matches(D_00705CB0)) {
-        func_00318578(owner, func_00317AB8(source));
-        return;
+        return func_00318578(owner, func_00317AB8(source));
     }
     if (key == D_00705CD0) {
-        func_0030CA68(owner, func_003178C8(source), 0);
-        return;
+        return func_0030CA68(owner, func_003178C8(source), 0);
     }
     if (key == D_00705CF0) {
-        func_0030C96C(owner, func_003178C8(source));
-        return;
+        return func_0030C96C(owner, func_003178C8(source));
     }
     if (key == D_00705D10) {
-        func_00310CC4(owner, D_00705D30, source);
-        return;
+        return func_00310CC4(owner, D_00705D30, source);
     }
     if (key == D_00705D50) {
-        func_00312534(owner, func_00317AB8(source));
-        return;
+        return func_00312534(owner, func_00317AB8(source));
     }
     if (key == D_00705D70) {
-        func_0031844C(owner, func_00317AB8(source));
-        return;
+        return func_0031844C(owner, func_00317AB8(source));
     }
     if (key == D_00705D90) {
-        func_0030C4CC(owner, func_00317A3C(source));
-        return;
+        return func_0030C4CC(owner, func_00317A3C(source));
     }
     if (key == D_00705DB0) {
-        func_0030C908(owner, func_003178C8(source), 0);
-        return;
+        return func_0030C908(owner, func_003178C8(source), 0);
     }
     if (key == D_00705DD0) {
-        func_003183F8(owner, func_00317AB8(source));
-        return;
+        return func_003183F8(owner, func_00317AB8(source));
     }
     if (key == D_00705DF0) {
-        func_003184F4(owner, func_00317AB8(source));
-        return;
+        return func_003184F4(owner, func_00317AB8(source));
     }
     if (key == D_00705E10) {
-        func_0030C9C0(owner, func_003178C8(source));
-        return;
+        return func_0030C9C0(owner, func_003178C8(source));
     }
     if (key == D_00705E30) {
-        func_003183A0(owner, func_00317AB8(source));
-        return;
+        return func_003183A0(owner, func_00317AB8(source));
     }
     if (key == D_00705E50) {
-        func_00310CC4(owner, D_00705E70, source);
-        return;
+        return func_00310CC4(owner, D_00705E70, source);
     }
     if (key == D_00705E90 || key == D_00705EB0) {
-        func_003128A4(owner, key, func_003179C0(source));
-        return;
+        return func_003128A4(owner, key, func_003179C0(source));
     }
     if (key.matches(D_00705ED0)) {
-        func_00318348(owner, func_00317AB8(source));
-        return;
+        return func_00318348(owner, func_00317AB8(source));
     }
     if (key == D_00705EF0) {
-        func_0030C670(owner);
-        return;
+        return func_0030C670(owner);
     }
     if (key == D_00705F10) {
-        func_0030C6D4(owner, D_00705F30);
-        return;
+        return func_0030C6D4(owner, D_00705F30);
     }
     if (key == D_00705F50) {
-        func_0030CA14(owner, func_003178C8(source));
-        return;
+        return func_0030CA14(owner, func_003178C8(source));
     }
     if (key == D_00705F70) {
-        func_003184A0(owner, func_00317AB8(source));
-        return;
+        return func_003184A0(owner, func_00317AB8(source));
     }
     if (key == D_00705F90) {
-        func_00310CC4(owner, D_00705FB0, source);
-        return;
+        return func_00310CC4(owner, D_00705FB0, source);
     }
-    func_0030C15C(owner, D_00705FD0, 1.0f, 0.0f);
+    return func_0030C15C(owner, D_00705FD0, 1.0f, 0.0f);
 }

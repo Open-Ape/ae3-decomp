@@ -11,22 +11,24 @@ static inline s32 Eq128(v4si a, v4si b)
     return r;
 }
 
-struct Mtx_0019E7BC {
-    v4si r[4];
+struct Matrix_00277E6C {
+    s128 r[4];
+    Matrix_00277E6C(void *, const void *);
 };
 struct Obj_0019E7BC {
     u8 pad0[0x20];
     void *unk20;
     u8 pad24[0xC];
-    Mtx_0019E7BC m;
+    Matrix_00277E6C m;
 };
 
 extern "C" const v4si D_006D2AB0;
 extern "C" const v4si D_006D2AC0;
-extern "C" u8 D_00733630[];
-extern "C" Mtx_0019E7BC func_00277E6C(void *, void *);
+struct Name;
+extern "C" Name D_00733630;
+extern "C" Matrix_00277E6C func_00277E6C(void *, const Name &);
 
-extern "C" bool func_0019E7BC(Obj_0019E7BC *self, void *a1, v4si key, Mtx_0019E7BC *out)
+extern "C" bool func_0019E7BC(Obj_0019E7BC *self, void *a1, v4si key, Matrix_00277E6C *out)
 {
     if (Eq128(key, D_006D2AB0)) {
         *out = self->m;

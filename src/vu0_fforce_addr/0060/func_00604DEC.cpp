@@ -31,7 +31,7 @@ struct Matrix {
 
 
 extern "C" {
-v4si func_0044BD3C(f32,f32,f32,f32);
+s128 func_0044BD3C(f32, f32, f32, f32);
 f32 func_0044C39C(v4sf);
 f32 func_0044C3A8(v4sf);
 f32 func_0044C3B8(v4sf);
