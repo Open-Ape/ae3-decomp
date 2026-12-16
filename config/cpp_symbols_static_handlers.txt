@@ -1,0 +1,13 @@
+// Function-local static handlers (object and guard) and a constructor pair, for comparison.
+_ZZ13func_001926D0E7handler = 0x00732EA8; // type:data
+_ZGVZ13func_001926D0E7handler = 0x00732EA0; // type:data
+_ZZ13func_001A38B4E7handler = 0x00734018; // type:data
+_ZGVZ13func_001A38B4E7handler = 0x00734010; // type:data
+_ZZ13func_00171590E7handler = 0x00731FE8; // type:data
+_ZGVZ13func_00171590E7handler = 0x00731FE0; // type:data
+_ZZ13func_001B5930E7handler = 0x007359C0; // type:data
+_ZGVZ13func_001B5930E7handler = 0x007359B0; // type:data
+_ZZ13func_001B5930E8handler2 = 0x007359C8; // type:data
+_ZGVZ13func_001B5930E8handler2 = 0x007359B8; // type:data
+_ZN10B_00313714C2EP4BodyPvf = 0x00313714; // type:func
+_ZN10B_00313714C1EP4BodyPvf = 0x003138C4; // type:func
