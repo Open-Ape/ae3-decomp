@@ -1912,3 +1912,6 @@ _ZGVZ13func_001A3BBCE7handler = 0x00734020; // type:data
 _ZGVZ13func_001A3BBCE8handler2 = 0x00734028; // type:data
 _ZZ13func_001A3BBCE7handler = 0x00734030; // type:data
 _ZZ13func_001A3BBCE8handler2 = 0x00734038; // type:data
+_ZTV10B_005B29B0 = 0x006B3C90; // type:data
+_ZN10B_005B29B0D1Ev = 0x005B29B0; // type:func
+_ZN10B_005B29B0D0Ev = 0x005B2AF8; // type:func
