@@ -4,6 +4,8 @@
 
 [![NTSC-U](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Open-Ape/ae3-decomp/main/docs/progress.json)](docs/build/versions.md)
 [![PAL](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Open-Ape/ae3-decomp/main/docs/progress_SCES_536.42.json)](docs/build/versions.md)
+[![NTSC-U code](https://bytematch.dev/Open-Ape/ae3-decomp.svg?mode=shield&label=NTSC-U%20code&measure=matched_code_percent&version=SCUS_975.01)](https://bytematch.dev/Open-Ape/ae3-decomp/SCUS_975.01)
+[![PAL code](https://bytematch.dev/Open-Ape/ae3-decomp.svg?mode=shield&label=PAL%20code&measure=matched_code_percent&version=SCES_536.42)](https://bytematch.dev/Open-Ape/ae3-decomp/SCES_536.42)
 [![Repository check](https://github.com/Open-Ape/ae3-decomp/actions/workflows/check.yml/badge.svg)](https://github.com/Open-Ape/ae3-decomp/actions/workflows/check.yml)
 [![Discord](https://img.shields.io/badge/Discord-join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/NeUzz78wzC)
 
