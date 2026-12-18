@@ -1,0 +1,1 @@
+-O2 -G0 -fno-schedule-insns -fno-cse-skip-blocks
