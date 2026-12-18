@@ -1,0 +1,63 @@
+/* matching device: -fno-cse-skip-blocks for the retail instruction order. */
+#include "common.h"
+
+typedef struct { s32 id, pad, frame, unk; } Entry;
+void func_0038D9CC(void *, s32);
+void func_0038F028(s32, s32, f32);
+
+s32 func_002CD388(s32 owner, Entry *entries)
+{
+    Entry *p;
+    s32 count, done, limit, next;
+
+    p = entries;
+    count = 2;
+    do {
+        limit = 8;
+        func_0038F028(owner, p[0].id, (f32)p[0].frame);
+        next = ++p[0].frame;
+        if (limit < next) {
+            p[0].frame = limit;
+        }
+        p++;
+    } while (--count >= 0);
+
+    p = entries;
+    count = 5;
+    do {
+        limit = 8;
+        func_0038F028(owner, p[3].id, (f32)p[3].frame);
+        next = ++p[3].frame;
+        if (limit < next) {
+            p[3].frame = limit;
+        }
+        p++;
+    } while (--count >= 0);
+
+    p = entries;
+    count = 4;
+    do {
+        limit = 8;
+        func_0038F028(owner, p[9].id, (f32)p[9].frame);
+        next = ++p[9].frame;
+        if (limit < next) {
+            p[9].frame = limit;
+        }
+        p++;
+    } while (--count >= 0);
+    /* matching device: keep the owner in s1 for the last call. */
+    register s32 saved asm("s1") = owner;
+    s32 lastLimit = 8;
+    /* matching device: retain the limit in a register for the final clamp. */
+    __asm__("" : "+r"(lastLimit));
+    func_0038F028(owner, entries[14].id, (f32)entries[14].frame);
+    next = ++entries[14].frame;
+    if (lastLimit < next) {
+        entries[14].frame = lastLimit;
+        done = 1;
+    } else {
+        done = 0;
+    }
+    func_0038D9CC((void *)saved, 8);
+    return done;
+}

@@ -1,0 +1,43 @@
+#include "common.h"
+extern "C" {
+void _ZSt20__throw_out_of_rangePKc(const char *) throw();
+bool func_0020B944(void *) throw();
+void func_0037D6B8(void *) throw();
+void func_005CF604(s32, s32) throw();
+extern char D_006A2E98[];
+extern char D_00717390[];
+}
+
+struct Element {
+    virtual void first();
+    virtual void second();
+    virtual ~Element();
+};
+
+/* The complete destructor is at 005CF37C and the deleting copy at 005CF4BC. */
+struct B_005CF37C {
+    virtual ~B_005CF37C() throw();
+    u8 pad[0xD4];
+    void *owner;
+    u8 fieldDC[8];
+    Element **first, **last, **end;
+    Element *&at(u32 i) {
+        if (i >= (u32)(last - first))
+            _ZSt20__throw_out_of_rangePKc(D_00717390);
+        return first[i];
+    }
+};
+
+/* matching device: disable sibling calls, exceptions and RTTI for this destructor and its vtable. */
+B_005CF37C::~B_005CF37C() throw() {
+    func_0020B944(owner);
+    for (int i = 0; i < 10; i++) {
+        if (at(i)) {
+            delete at(i);
+            at(i) = 0;
+        }
+    }
+    func_005CF604((s32)first, end - first);
+    func_0037D6B8(fieldDC);
+    *(void **)this = D_006A2E98;
+}
