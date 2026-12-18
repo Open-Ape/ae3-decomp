@@ -1,0 +1,73 @@
+#include "m2c_ee_packed.h"
+#include "m2c_macros.h"
+
+/* matching device: -fforce-addr materializes the key addresses.
+ * -fno-strict-aliasing preserves the loads through the inferred member types. */
+typedef struct Key { s128 low, high; } Key;
+typedef struct { u8 pad[4]; u8 active; } Status;
+typedef struct Entry Entry;
+typedef struct Switch Switch;
+
+struct Entry {
+    struct {
+        void *pad[2];
+        Status *(*get)(Entry *, s128);
+    } *vt;
+};
+struct Switch {
+    struct { void (*set)(Switch *, s32); } *vt;
+};
+
+extern s128 D_0071B200;
+Entry *func_0020B150(const Key *);
+
+/* An empty key leaves the input at its default value. */
+/* matching device: reuse one zero key and widen the comparison before the byte test. */
+#define READ_FLAG(flag, offset)                                         \
+    do {                                                                \
+        const Key *key =                                                \
+            (const Key *)(M2C_FIELD(self, u8 **, 0x14) + (offset));     \
+        s64 eq;                                                         \
+        blank.low = 0;                                                  \
+        blank.high = 0;                                                 \
+        eq = m2c_ee_eq128(key->low, blank.low) &&                       \
+             m2c_ee_eq128(key->high, blank.high);                       \
+        if ((eq ^ 1) & 0xFF) {                                          \
+            Entry *item = func_0020B150(key);                           \
+            (flag) = item->vt->get(item, D_0071B200)->active;           \
+        }                                                               \
+    } while (0)
+
+void func_005FD4E4(void *self)
+{
+    Key blank;
+    Switch *out;
+    s32 value;
+    /* matching device: declaration order assigns the inputs to their saved registers. */
+    u8 flag4 = 1;
+    u8 flag3 = 1;
+    u8 flag6 = 1;
+    u8 flag5 = 1;
+    u8 flag1 = 1;
+    u8 flag7 = 1;
+    u8 flag2 = 1;
+    u8 flag0 = 1;
+
+    READ_FLAG(flag0, 0x1D0);
+    READ_FLAG(flag1, 0x1F0);
+    READ_FLAG(flag2, 0x210);
+    READ_FLAG(flag3, 0x230);
+    READ_FLAG(flag4, 0x250);
+    READ_FLAG(flag5, 0x270);
+    READ_FLAG(flag6, 0x290);
+    READ_FLAG(flag7, 0x2B0);
+
+    out = (Switch *)(M2C_FIELD(self, u8 **, 0x14) + 0x5F0);
+    value = 0;
+    if (((flag0 ^ 1) | (flag1 ^ 1)) == 0 &&
+        ((flag2 ^ 1) | (flag3 ^ 1)) == 0 &&
+        ((flag4 ^ 1) | (flag5 ^ 1)) == 0) {
+        value = ((flag6 ^ 1) | (flag7 ^ 1)) == 0;
+    }
+    out->vt->set(out, value);
+}
