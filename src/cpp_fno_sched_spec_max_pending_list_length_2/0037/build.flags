@@ -1,0 +1,1 @@
+-Os -G0 -fno-sched-spec --param max-pending-list-length=2

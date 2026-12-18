@@ -1,0 +1,68 @@
+#include "common.h"
+#include "m2c_macros.h"
+
+s32 func_0034DD10(void *);
+s32 func_00351218(void *);
+/* The call at 003513A4 forwards the returned state to func_00351324. */
+s32 func_003513D0(void);
+void func_0034DF0C(void *, u8);
+
+/* The three adjacent constants supply the words at +0x140 and +0x144. */
+typedef struct { s32 a, b; } Pair;
+extern const Pair D_00712BA8;
+extern const Pair D_00712BB0;
+extern const Pair D_00712BB8;
+
+/* matching device: use -O2 with the first scheduling pass disabled for the shared tail. */
+s32 func_0034D8D4(void *self)
+{
+    /* matching device: hold the pair address in t6 through the second load. */
+    register const Pair *pair asm("t6");
+    s32 next;
+    s32 mode;
+    s32 a, b;
+    void *task;
+    /* matching device: prepare a0 on each path before the common stores. */
+    register void *receiver asm("a0");
+
+    task = M2C_FIELD(M2C_FIELD(self, void **, 0x20), void **, 0x40C);
+    mode = M2C_FIELD(M2C_FIELD(self, void **, 0), s32 (**)(void *), 0x20)(self);
+    switch (mode) {
+    case 3:
+        return func_003513D0();
+    default:
+        next = M2C_FIELD(task, s32 *, 0x1C) + 1;
+        if (next < M2C_FIELD(task, s32 *, 8)) {
+            M2C_FIELD(task, s32 *, 0x1C) = next;
+            receiver = self;
+            pair = &D_00712BB0;
+            a = pair->a;
+loadSecond:
+            b = pair->b;
+        } else {
+            if (mode == 1) {
+                pair = &D_00712BB8;
+                a = pair->a;
+            } else {
+                pair = &D_00712BA8;
+                a = pair->a;
+            }
+            b = pair->b;
+            receiver = self;
+        }
+        M2C_FIELD(self, s32 *, 0x140) = a;
+        M2C_FIELD(self, s32 *, 0x144) = b;
+        /* matching device: keep the task live until both stores so s0 is restored first. */
+        asm("" : : "r"(task));
+        return func_00351218(receiver);
+    case 0:
+        if (func_0034DD10(self) == 0) {
+            receiver = self;
+            pair = &D_00712BB8;
+            a = pair->a;
+            goto loadSecond;
+        }
+        func_0034DF0C(self, 0);
+        return 0;
+    }
+}
