@@ -101,8 +101,9 @@ Cannot find branch target .L00463268
 */
 
 
-void func_004621CC(s32 arg0, s32 arg1)
+void func_004621CC(s32 arg0, s32 arg1, s32 tag)
 {
+  /* matching device: keep the original stack stores for the range iterator. */
   volatile int sp0;
   s32 temp_t7;
   s32 var_a0;

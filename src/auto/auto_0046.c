@@ -30,19 +30,19 @@ int func_00461F78(void) {
     return 1;
 }
 
-void func_00462108(void) {
+void func_00462108(void *allocator) {
 }
 
-void func_00462110(void) {
+void func_00462110(void *allocator) {
 }
 
-void func_00462118(char *p) {
+void func_00462118(char *p, const void *allocator) {
     *(int *)(p + 0) = 0;
     *(int *)(p + 4) = 0;
     *(int *)(p + 8) = 0;
 }
 
-void func_004621BC(char *p) {
+void func_004621BC(char *p, const void *allocator) {
     *(int *)(p + 0) = 0;
     *(int *)(p + 4) = 0;
     *(int *)(p + 8) = 0;

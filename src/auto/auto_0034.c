@@ -4,7 +4,7 @@ void func_00343848(char *p) {
     *(int *)(p + 2124) = 0;
 }
 
-int func_00346A14(void) {
+int func_00346A14(int owner, int mode) {
     return 1;
 }
 

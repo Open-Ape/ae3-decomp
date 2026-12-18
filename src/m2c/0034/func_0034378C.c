@@ -15,7 +15,7 @@ extern s32 func_00351498(void *, s32, const char *);
 extern const char D_00711430[];
 extern const char D_00711438[];
 
-s32 func_0034378C(void)
+s32 func_0034378C(void *owner)
 {
     s32 r = 0;
     void *body = func_00344D90()->part->body;

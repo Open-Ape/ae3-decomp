@@ -6,6 +6,6 @@ void func_0037C854() {
 }
 
 void func_0037D5C0();
-void func_0037C868() {
-    func_0037D5C0();
+void func_0037C868(void *self) {
+    func_0037D5C0(self);
 }

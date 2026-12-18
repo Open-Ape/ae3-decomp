@@ -1,0 +1,1 @@
+-Os -G0 -fno-optimize-sibling-calls -fno-schedule-insns -fno-cse-follow-jumps

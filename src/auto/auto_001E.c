@@ -120,7 +120,7 @@ void func_001EAB00(void) {
 void func_001EAE68(void) {
 }
 
-void func_001EAE70(void) {
+void func_001EAE70(int entry, int id) {
 }
 
 char *func_001EB0CC(char *p) {
