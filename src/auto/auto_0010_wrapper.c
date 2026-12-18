@@ -5,7 +5,7 @@ void func_00102C54() {
     func_001024CC();
 }
 
-void func_0020AF68();
-void func_00107FC0() {
-    func_0020AF68();
+void func_0020AF68(void *);
+void func_00107FC0(void *arg0) {
+    func_0020AF68(arg0);
 }
