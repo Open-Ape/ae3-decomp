@@ -1,0 +1,53 @@
+/* matching device: enable VU0 and limit the pending list to 10 for the joint copy. */
+#include "common.h"
+
+typedef float Vec __attribute__((vector_size(16)));
+typedef struct { s128 lo, hi; } Name;
+
+/* The destination at +0xDA only has halfword alignment. */
+typedef struct { u32 word; } __attribute__((packed)) Handle;
+typedef struct {
+    Vec matrix[4];
+    Name joint;
+    Handle handle;
+    Name effect;
+} Work;
+
+extern Name D_00706330;
+void func_00277E6C(Vec *, void *, const Name *);
+u128 func_00468E24(Vec *, u128);
+void func_00165220(u16 *);
+void *func_001652F0(u16 *);
+void func_00165578(Handle *, const Name *, u128);
+
+s32 func_0036252C(const Name *, s128, s32, s32, u8, s32, u8, f32);
+
+void func_003104CC(void **self, const Name *name, const Name *sound)
+{
+    Work work;
+    s128 lo = D_00706330.lo;
+    s128 hi = D_00706330.hi;
+
+    void *arg = self[5];
+    /* matching device: store the two joint quadwords in order after loading the receiver. */
+    asm("sq %1,%0" : "=m"(work.joint.lo) : "r"(lo), "r"(arg));
+    /* matching device: keep the high store after the low store. */
+    asm("sq %1,%0" : "=m"(work.joint.hi) : "r"(hi), "m"(work.joint.lo));
+    /* matching device: prepare a2 with the low quadword still live. */
+    register Name *joint asm("a2") = &work.joint;
+    asm("" : "+r"(joint) : "r"(lo));
+    /* matching device: load the owner in s3 once the joint copy is complete. */
+    asm("" : "+r"(self) : "m"(work.joint));
+    register u8 *owner asm("s3") = (u8 *)*self;
+    u16 *slot = (u16 *)(owner + 0xDA);
+    func_00277E6C(work.matrix, arg, joint);
+    /* matching device: read the homogeneous origin from vf0. */
+    register Vec origin asm("vf0");
+    u128 position = func_00468E24(work.matrix, (u128)origin);
+    func_00165220(slot);
+    work.effect = *name;
+    func_00165578(&work.handle, &work.effect, position);
+    *(Handle *)(owner + 0xDA) = work.handle;
+    ((u8 *)func_001652F0(slot))[1] = 1;
+    func_0036252C(sound, (s128)position, 64, 64, 0, 0, 0, 1.0f);
+}
