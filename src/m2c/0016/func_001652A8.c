@@ -13,7 +13,7 @@ s32 func_00161DD8(s32);                             /* extern */
 M2C_UNK func_00162198();                            /* extern */
 M2C_UNK func_00163C14(s32, s32);                    /* extern */
 M2C_UNK func_00164070(s32);                         /* extern */
-void *func_00164AFC(s32);                           /* extern */
+int func_00164AFC(void *);                           /* extern */
 M2C_UNK func_00164DC8(s32 **, s32);                 /* extern */
 M2C_UNK func_001658EC(M2C_UNK **);                  /* extern */
 void **func_00166400(s32);                          /* extern */
@@ -100,14 +100,15 @@ Please include it in the input .s file(s), or in an additional file.
 */
 
 
-volatile unsigned short func_001652A8(u16 *arg0)
+s32 func_001651E4(u16 *);
+s32 func_00164C7C(s32 **, u16);
+
+void *func_001652A8(u16 *arg0)
 {
-  if (func_001651E4() != 0)
-  {
-    func_00164C7C(D_0063D570, *arg0);
-  }
-  else
-  {
-    func_00164AFC((s32) D_0063D570);
-  }
+    void *obj;
+    if (func_001651E4(arg0) != 0)
+        obj = (void *)func_00164C7C(D_0063D570, *arg0);
+    else
+        obj = (void *)func_00164AFC(D_0063D570);
+    return obj;
 }

@@ -9,7 +9,7 @@ void func_001643C4(char *p) {
 }
 
 extern int D_0063D58C;
-int func_00164AFC(void) {
+int func_00164AFC(void *self) {
     return D_0063D58C;
 }
 

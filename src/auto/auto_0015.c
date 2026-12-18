@@ -42,13 +42,13 @@ void func_0015DA78(void) {
 void func_0015DA80(void) {
 }
 
-void func_0015DAD0(void) {
+void func_0015DAD0(void *self, int color) {
 }
 
-void func_0015DAD8(void) {
+void func_0015DAD8(void *self, int x, int y) {
 }
 
-void func_0015DAE0(void) {
+void func_0015DAE0(void *self, int depth) {
 }
 
 void func_0015DB10(void) {
