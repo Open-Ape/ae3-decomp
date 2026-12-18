@@ -1,0 +1,1 @@
+-Os -G0 --param max-delay-slot-live-search=0
