@@ -102,8 +102,8 @@ extern M2C_UNK D_00745098;
 extern M2C_UNK D_007450B0;
 extern void *D_00745158;
 
-void func_0037C7A0(s32 arg0) {
+s32 func_0037C7A0(s32 arg0) {
     u8 sp[0x20];
     func_0035AB88(sp, &D_007194A0);
-    func_0037DFD8(arg0, sp);
+    return func_0037DFD8(arg0, sp);
 }
