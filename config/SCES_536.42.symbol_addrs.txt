@@ -21,3 +21,6 @@ func_004F26AC = 0x004F29F8; // type:func
 func_00525920 = 0x00525C6C; // type:func
 _ZN10B_002B3434C2Ev = 0x002B35D0; // type:func
 _ZN10B_002B3434C1Ev = 0x002B37D0; // type:func
+D_PAL_006F7860 = 0x006F7860; // type:data
+D_PAL_006F7880 = 0x006F7880; // type:data
+D_PAL_006F78A0 = 0x006F78A0; // type:data
