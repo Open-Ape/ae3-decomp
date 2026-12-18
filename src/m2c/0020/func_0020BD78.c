@@ -630,7 +630,7 @@ Found jr instruction at _chunk_522.s line 8741, but the corresponding jump table
 Please include it in the input .s file(s), or in an additional file.
 */
 
-void func_0020BD78(f32 fparg0) {
+void func_0020BD78(void *arg0, s32 arg1, f32 fparg0) {
     s32 temp_v0;
 
     temp_v0 = func_0020BAE8();
