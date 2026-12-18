@@ -63,12 +63,13 @@ static inline Matrix QuatMatrix(u128 q)
     return Matrix(*func_00359E74(&m, q));
 }
 
-/* matching device: pack both pairs of float lanes */
 static inline u128 MakeVec4(f32 x, f32 y, f32 z, f32 w)
 {
     v4si xy;
     u128 zw;
+    /* matching device: pack the first pair of float lanes */
     __asm__("ppacw %0,%1,%2" : "=r"(xy) : "r"(y), "r"(x));
+    /* matching device: pack the second pair of float lanes */
     __asm__("ppacw %0,%1,%2" : "=r"(zw) : "r"(w), "r"(z));
     return (u128)(__builtin_mips5900_ppacw((v4si)zw, xy));
 }
@@ -84,7 +85,7 @@ struct Object {
     Source **source;
 };
 
-extern "C" int func_005BE3C8(Object *self, Matrix *out)
+extern "C" int func_005BE3C8(Object *self, Matrix *out, f32 time)
 {
     if (self->source) {
         Transform raw;

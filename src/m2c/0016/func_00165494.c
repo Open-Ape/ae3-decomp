@@ -392,7 +392,7 @@ Found jr instruction at _chunk.s line 602, but the corresponding jump table is n
 Please include it in the input .s file(s), or in an additional file.
 */
 
-void *func_00165494(void *arg0, s128 *arg1, s128 first, s32 unused, s128 second) {
+void *func_00165494(void *arg0, s128 *arg1, s128 first, s128 unused, s128 second) {
     s128 sp[5];
     s128 *var_s2;
     s16 temp_t7;
