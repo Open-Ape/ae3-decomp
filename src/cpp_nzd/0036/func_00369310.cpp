@@ -3,12 +3,13 @@
 extern "C" {
 extern void *func_0041B800(s32);
 extern s32 func_00361AD4(void *);
-extern s32 func_0035FE34(void *);
+extern void func_0035FE34(void *);
 extern s32 func_003600A8(void *, s32, s32, s32);
 extern s32 func_00360040(void *, s32, s32, s32);
 extern s32 func_003F6468(s32, s32, s32);
 extern s32 func_003F6490(s32, s32, s32);
 extern int func_003F64B8(s32);
+/* matching device: keep the weak singleton load conditional. */
 extern void *D_006B3EB0 __attribute__((weak));
 extern s32 D_00697F10;
 extern s32 D_006981D0;
@@ -26,6 +27,7 @@ struct Impl {
     s32 dst;     /* 0x10 */
     s32 src;     /* 0x14 */
     s32 x18;
+    /* matching device: reload state after each transition. */
     volatile s32 state;   /* 0x1C */
     s32 count;   /* 0x20 */
     s32 pos;     /* 0x24 */
@@ -55,7 +57,7 @@ static inline void *instance()
     return D_006B3EB0;
 }
 
-extern "C" void func_00369310(Self *self)
+extern "C" void func_00369310(Self *self, s32 mode)
 {
     Impl *p;
 

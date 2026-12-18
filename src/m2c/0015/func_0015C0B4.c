@@ -62,7 +62,7 @@ s32 func_0015BA78(s32 arg0, s32 arg1);              /* static */
 void func_0015BD88(M2C_UNK *arg0);                  /* static */
 void func_0015BF14(M2C_UNK *arg0);                  /* static */
 s32 func_0015C694(s32 arg0, s32 arg1, s32 arg2);    /* static */
-void func_0015D52C(M2C_UNK *arg0);                  /* static */
+void func_0015D52C(void *, const char *);
 void func_0015D6B8(M2C_UNK *arg0, s32 (***arg1)(M2C_UNK)); /* static */
 s32 func_0015D9D8(M2C_UNK *arg0);                   /* static */
 s32 func_0015DA18(M2C_UNK *arg0);                   /* static */
@@ -95,6 +95,6 @@ extern M2C_UNK D_007312D0;
 extern M2C_UNK D_00771798;
 extern s32 D_007717A8;
 
-void func_0015C0B4(void) {
-    func_0015D52C(&D_00731270);
+void func_0015C0B4(void *self, const char *text) {
+    func_0015D52C(&D_00731270, text);
 }

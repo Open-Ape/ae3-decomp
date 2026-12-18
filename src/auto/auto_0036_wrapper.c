@@ -20,9 +20,9 @@ void func_0036CC44() {
     func_0036C810();
 }
 
-void func_0036E8B8();
-void func_0036EDE8() {
-    func_0036E8B8();
+void func_0036E8B8(void *);
+void func_0036EDE8(void *ap) {
+    func_0036E8B8(ap);
 }
 
 void func_0036E0A8();

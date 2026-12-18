@@ -133,9 +133,6 @@ M2C_UNK func_00627718();           /* extern */
 M2C_UNK func_00627A78(); /* extern */
 s32 func_00627C48();                          /* extern */
 M2C_UNK func_00627FC0();               /* extern */
-M2C_UNK memset(M2C_UNK, u32);                       /* extern */
-M2C_UNK strcpy(u32, s32 *);                         /* extern */
-s32 strlen(s32 *);                                  /* extern */
 void func_001DF3A0(); /* static */
 M2C_UNK func_001DF98C();          /* static */
 void func_001E0770();                     /* static */
@@ -249,7 +246,7 @@ Found jr instruction at _chunk.s line 3734, but the corresponding jump table is 
 Please include it in the input .s file(s), or in an additional file.
 */
 
-u32 func_001E1FA4(s32 arg0) {
+u32 func_001E1FA4(s32 arg0, const char *label) {
     s32 var_s1;
     u32 temp_v0;
     u32 var_s0;

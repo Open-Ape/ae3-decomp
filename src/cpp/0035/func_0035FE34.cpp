@@ -16,7 +16,7 @@ struct S_0035FE34 {
 
 extern "C" S_0035FE34 *D_00697F10;
 
-extern "C" void func_0035FE34(void)
+extern "C" void func_0035FE34(void *sound)
 {
     u8 buf[16];
 
