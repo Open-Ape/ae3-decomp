@@ -99,7 +99,7 @@ Found jr instruction at _chunk.s line 642, but the corresponding jump table is n
 Please include it in the input .s file(s), or in an additional file.
 */
 
-void func_00165388(u16 *arg0, s32 arg1) {
+void func_00165388(u16 *arg0, s32 arg1, f32 unused) {
     if (func_001651E4() != 0) {
         M2C_FIELD(func_00164C7C(D_0063D570, *arg0), s32 *, 0x128) = arg1;
     }

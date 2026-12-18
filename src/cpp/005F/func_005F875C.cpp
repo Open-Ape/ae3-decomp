@@ -11,7 +11,7 @@ struct Registry {
 extern "C" int func_00221644();
 extern "C" s128 D_0071AEE0;
 
-extern "C" bool func_005F875C()
+extern "C" bool func_005F875C(void *self)
 {
     Registry *registry = (Registry *)func_00221644();
     if (registry) {

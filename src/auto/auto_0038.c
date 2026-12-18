@@ -88,7 +88,7 @@ void func_0038AE08(void) {
 void func_0038BE10(void) {
 }
 
-void func_0038BE18(void) {
+void func_0038BE18(void *unused) {
 }
 
 void func_0038BF48(char *p) {

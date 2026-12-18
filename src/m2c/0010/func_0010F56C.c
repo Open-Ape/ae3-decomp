@@ -116,7 +116,7 @@ extern M2C_UNK D_0072DCD8;
 extern s8 D_0072DCF8;
 extern M2C_UNK D_0072DD00;
 
-s32 func_0010F56C(s32 arg0, void *arg1) {
+s32 func_0010F56C(s32 arg0, void *arg1, const void *unused) {
     func_00105710(arg0, M2C_FIELD(arg1, s32 *, 0x1C));
     return arg0;
 }
