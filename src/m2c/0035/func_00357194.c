@@ -1,0 +1,38 @@
+#include "common.h"
+
+typedef struct Factory Factory;
+struct Factory {
+    void *(**vtbl)(Factory *, void *);
+};
+
+typedef struct {
+    void *start;
+    void **names;
+    s32 count;
+    u8 pad0C[0xC];
+    u8 (*slots)[8];
+} Table;
+
+s32 func_0020B470(void *);
+void func_0020B3F4(void *, void *);
+void func_00352CA4(Table *);
+
+void func_00357194(Table *self, Factory *factory)
+{
+    s32 i;
+    s32 used = 0;
+
+    for (i = 0; i < self->count; i++) {
+        void *slot = self->slots[used];
+
+        if (!func_0020B470(slot)) {
+            void *obj = factory->vtbl[0](factory, self->names[i]);
+
+            if (obj) {
+                func_0020B3F4(slot, obj);
+                used++;
+            }
+        }
+    }
+    func_00352CA4(self);
+}
