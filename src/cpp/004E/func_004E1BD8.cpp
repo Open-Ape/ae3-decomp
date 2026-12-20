@@ -1,0 +1,33 @@
+#include "common.h"
+
+struct lua_State;
+struct Name;
+extern "C" {
+const char *lua_tostring(lua_State *, s32);
+void lua_pushnil(lua_State *);
+s32 lua_next(lua_State *, s32);
+void lua_settop(lua_State *, s32);
+void func_0035AB88(Name *, const char *);
+void func_002BE0C0(Name *, Name *, s32);
+}
+
+struct Name {
+    u128 lo, hi;
+    Name() {}
+    Name(const char *text) { func_0035AB88(this, text); }
+};
+
+/* The stack layout holds a key followed by ten names supplied by the Lua table. */
+extern "C" s32 func_004E1BD8(void *self, lua_State *L) {
+    Name key(lua_tostring(L, 1));
+    Name entries[10];
+    s32 count = 0;
+
+    lua_pushnil(L);
+    while (lua_next(L, 2)) {
+        entries[count++] = Name(lua_tostring(L, -1));
+        lua_settop(L, -2);
+    }
+    func_002BE0C0(&key, entries, count);
+    return 0;
+}
