@@ -1,0 +1,81 @@
+#include "common.h"
+
+/* Inferred from the 0x180-byte allocation and the model setup calls. */
+struct Model {
+    u8 pad[0x10];
+    void *owner;
+    u8 pad14[0xC];
+    s32 resource;
+    u8 pad24[0x5C];
+    s128 position;
+    u8 pad90[0x11];
+    bool flagA1;
+    u8 padA2[6];
+    s32 value;
+    bool flagAC;
+    u8 padAD[15];
+    bool flagBC;
+    u8 padBD[0x60];
+    bool flag11D;
+};
+struct Object {
+    u8 pad[4];
+    void *parent;
+    u8 pad8[4];
+    Model *model;
+    s128 position;
+    const u8 *id;
+    u8 pad24[0x2F0];
+    Model *primary;
+    u8 data[0x48];
+    Model *secondary;
+    u8 pad364[0x5C];
+    f32 time;
+};
+struct Name { s128 a, b; };
+extern "C" {
+Model *_Znwj(u32);
+void func_0035AB88(Name *, const char *);
+void func_00275460(Model *, void *, s128, s128, Name *, Name *);
+void func_00275DD8(Model *, Name *);
+void func_00275EB8(Model *, s32);
+void func_00275EA0(Model *, s32, f32, f32);
+s32 func_0018A818();
+void func_0027735C(Model *, s32);
+void func_0027738C(Model *, s32);
+}
+
+extern "C" void func_001A5AF4(Object *self, void *parent, Name *mode, const void *key,
+                              const s128 *a, const s128 *b, const s128 *pos, s32 value, s32 time)
+{
+    /* matching device: preserve the fourth argument in fp through model initialization. */
+    register const void *id asm("fp") = key;
+    self->parent = parent;
+    self->position = *pos;
+    /* matching device: keep the allocated model in s1 through initialization. */
+    register Model *m asm("s1") = _Znwj(0x180);
+    /* matching device: finish the allocation before creating the name. */
+    asm("" : "+r"(m));
+    Name name;
+    func_0035AB88(&name, 0);
+    func_00275460(m, parent, *a, *b, mode, &name);
+    m->flagBC = true;
+    m->position = *pos;
+    self->model = m;
+    m->flag11D = 0;
+    func_00275DD8(m, mode);
+    func_00275EB8(self->model, 1);
+    func_00275EA0(self->model, 0, 0.0f, 1000.0f);
+    self->model->resource = func_0018A818();
+    self->model->flagAC = 0;
+    func_0027735C(self->model, 2);
+    func_0027738C(self->model, 2);
+    Model *obj = self->model;
+    self->id = (const u8 *)id;
+    obj->value = value;
+    self->secondary = obj;
+    self->primary = obj;
+    obj->owner = self->data;
+    self->time = time;
+    obj->flagA1 = false;
+}
