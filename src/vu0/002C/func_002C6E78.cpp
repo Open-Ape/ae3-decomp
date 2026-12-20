@@ -1,0 +1,111 @@
+/* matching device: -mvu0-use-vf1-vf31 enables the vector math. */
+#include "common.h"
+
+typedef int v4si __attribute__((vector_size(16)));
+typedef long long v2di __attribute__((vector_size(16)));
+typedef float v4sf __attribute__((vector_size(16)));
+
+static inline v4si SetW(v4si v, f32 w)
+{
+    /* matching device: hold the W component in t4 for the pack. */
+    register f32 zero asm("t4") = w;
+    v4si t;
+    /* matching device: interleave the requested W lane with Z. */
+    __asm__("ppacw %0,%1,%2" : "=r"(t) : "r"(zero), "r"(v));
+    t = __builtin_mips5900_prot3w(t);
+    return (v4si)__builtin_mips5900_pcpyld((v2di)t, (v2di)v);
+}
+
+/* matching device: vf0 supplies the numerator for the inverse length. */
+register v4sf vz asm("vf0");
+
+static inline v4sf normalized(v4sf v)
+{
+    v4sf d = __builtin_mips5900_vmul(15, v, v, v);
+    d = __builtin_mips5900_vaddbc(11, d, d, 2, d);
+    d = __builtin_mips5900_vaddbc(15, d, d, 4, d);
+    f32 inv = __builtin_mips5900_vwaitq(__builtin_mips5900_vrsqrt(vz, 8, d, 1));
+    d = __builtin_mips5900_vmulf(15, v, inv, d);
+    return d;
+}
+
+static inline f32 lane(v4sf v)
+{
+    f32 f;
+    /* matching device: isolate the low word of a vector. */
+    __asm__("sll %0,%1,0" : "=r"(f) : "r"(v));
+    return f;
+}
+
+static inline f32 dot(v4sf a, v4sf b)
+{
+    v4sf d = __builtin_mips5900_vmul(15, a, b, a);
+    d = __builtin_mips5900_vaddbc(11, d, d, 2, d);
+    d = __builtin_mips5900_vaddbc(15, d, d, 4, d);
+    return lane(d);
+}
+
+/* Inferred from the three node lookups and the direction updates. */
+struct List { const char *names[3]; };
+struct Name { u128 a, b; Name(const char *); };
+struct Matrix { v4si x, y, z, pos; };
+struct Object {
+    u8 pad[0xB0];
+    v4sf origin, axis;
+    u8 gap[0x90];
+    v4sf reference[3], forward[3], points[3];
+    u8 tail[0x14];
+    void *model;
+    u8 more[0x28];
+    f32 length;
+};
+
+extern "C" {
+extern const List D_006FAD18;
+void func_00441F40(Matrix *);
+void *func_00268AA4(void *);
+s32 func_002564AC(void *, const Name &, Matrix *);
+}
+
+extern "C" void func_002C6E78(Object *o)
+{
+    /* matching device: keep the scaled axis in vf2 before the node calls. */
+    register v4sf offset asm("vf2");
+    v4sf target;
+    /* matching device: preserve the origin separately from the axis scale. */
+    register v4sf origin asm("vf3") = o->origin;
+    offset = __builtin_mips5900_vmulf(15, o->axis, o->length, o->axis);
+    target = __builtin_mips5900_vadd(15, origin, offset, offset);
+    for (int i = 0; i < 3; ++i) {
+        List list = D_006FAD18;
+        Matrix m;
+        func_00441F40(&m);
+        Name key(list.names[i]);
+        void *model = func_00268AA4(o->model);
+        Matrix pose;
+        func_00441F40(&pose);
+        func_002564AC(model, key, &pose);
+        /* Load all rows before publishing the position and copying the matrix. */
+        v4si pos = pose.pos;
+        v4si x = pose.x, y = pose.y, z = pose.z;
+        m.x = x;
+        m.y = y;
+        m.z = z;
+        m.pos = pos;
+        o->points[i] = (v4sf)pos;
+    }
+
+    for (int j = 0; j < 3; ++j) {
+        v4sf dir = __builtin_mips5900_vsub(15, o->points[j], o->points[0], target);
+        dir = __builtin_mips5900_vadd(15, target, dir, dir);
+        dir = __builtin_mips5900_vsub(15, dir, o->points[j], dir);
+        dir = normalized(dir);
+        /* matching device: keep the scaled direction separate from the dot product. */
+        register v4sf add asm("vf4") = __builtin_mips5900_vmulf(15, dir, 0.05f, dir);
+        if (dot(o->reference[j], dir) > 0.5f) {
+            v4sf sum = __builtin_mips5900_vmulf(15, o->forward[j], 0.95f, add);
+            sum = __builtin_mips5900_vadd(15, sum, add, sum);
+            o->forward[j] = normalized((v4sf)SetW((v4si)sum, 0.0f));
+        }
+    }
+}
