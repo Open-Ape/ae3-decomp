@@ -1,0 +1,1 @@
+-Os -G0 -fno-schedule-insns --param max-pending-list-length=6
