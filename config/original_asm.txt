@@ -5,6 +5,7 @@
 //   libc     the C library's string and memory routines written with 128-bit MMI instructions
 //   sdk      Sony SDK routines written in assembly (interrupt masking around a timer write, cache operations)
 //   crt0     program entry and the _init / _fini wrappers
+//   handler  exception and thread switch code: CP0 status and EPC writes, a full register restore through $k0, eret
 // name = kind
 entry = crt0
 func_00100388 = syscall
@@ -187,3 +188,4 @@ func_00440328 = syscall
 SetT2 = sdk
 func_00628210 = crt0
 func_00628234 = crt0
+func_0043F980 = handler
