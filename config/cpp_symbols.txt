@@ -1959,3 +1959,5 @@ _ZNSt5dequeIP19QueueObject00360804SaIS1_EE15_M_pop_back_auxEv = 0x005B63F0; // t
 _ZNSt5dequeIP19QueueObject00360804SaIS1_EE16_M_pop_front_auxEv = 0x005B63A8; // type:func
 _ZZ13func_0012FF24E4keys = 0x0072F400; // type:data
 _ZGVZ13func_0012FF24E4keys = 0x0072F3F8; // type:data
+_ZN10C_006A2E50C2EPK4Nameni = 0x00103AB0; // type:func
+_ZN10C_006A2E50C1EPK4Nameni = 0x00103BCC; // type:func

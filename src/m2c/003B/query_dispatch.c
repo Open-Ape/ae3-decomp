@@ -11,9 +11,9 @@ extern int func_003BE940();
 extern int func_003C2108();
 extern int func_003BF238();
 extern int func_003C2050();
-extern int D_003BF5F0();
+extern int func_003BF5F0();
 extern int func_003C2008();
-extern int D_003BEE20();
+extern int func_003BEE20();
 extern int func_003BFF00();
 extern int func_003C0488();
 
@@ -38,11 +38,11 @@ int func_003BFE88(void *tree, void *query, void *handler) {
 }
 
 int func_003BFEB0(void *tree, void *query, void *handler) {
-    return func_003BFBF8(tree, query, handler, func_003C2050, D_003BF5F0);
+    return func_003BFBF8(tree, query, handler, func_003C2050, func_003BF5F0);
 }
 
 int func_003BFED8(void *tree, void *query, void *handler) {
-    return func_003BFBF8(tree, query, handler, func_003C2008, D_003BEE20);
+    return func_003BFBF8(tree, query, handler, func_003C2008, func_003BEE20);
 }
 
 int func_003C09D8(void *tree, void *query, void *handler) {

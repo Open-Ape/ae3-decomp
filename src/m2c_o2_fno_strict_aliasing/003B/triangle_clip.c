@@ -204,7 +204,7 @@ static inline void pointOnEdge(Vector out, const Vector edge, const Vector verte
 #undef SEGMENT
 #undef EDGE_DISTANCE
 
-#define QUERY D_003BF5F0
+#define QUERY func_003BF5F0
 #define SEGMENT 0
 #define EDGE_DISTANCE func_003C1470
 #include "triangle_clip.h"
