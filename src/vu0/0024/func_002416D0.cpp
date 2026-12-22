@@ -39,6 +39,7 @@ extern "C" {
 void func_00441F40(Matrix *);
 Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 u128 func_0044BD80(u128, s32, f32);
+/* matching device: the definition takes the matrix by value; the ABI passes its address, so the call is the same. */
 void func_00241230(const Matrix *, Vec4 *, Vec4 *);
 void func_0023990C(s32 *, const Vec4 *, const Vec4 *, BoneShape *);
 }

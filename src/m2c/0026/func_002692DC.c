@@ -121,6 +121,7 @@ M2C_UNK func_0023ED80(s32, s128, s128);             /* extern */
 M2C_UNK func_00240ADC(M2C_UNK **, s32, s128 *);     /* extern */
 M2C_UNK func_00240E7C(s32, M2C_UNK *, M2C_UNK *, s32); /* extern */
 M2C_UNK func_00240F30(s32, s32, s32, s32 *);        /* extern */
+/* matching device: the definition takes the matrix by value; the ABI passes its address, so the call is the same. */
 M2C_UNK func_00241230(s128 *, M2C_UNK *, M2C_UNK *, s128, s128, s128, s128); /* extern */
 M2C_UNK func_00242734(M2C_UNK *, void *, void *);   /* extern */
 s32 func_00246664(s32);                             /* extern */
