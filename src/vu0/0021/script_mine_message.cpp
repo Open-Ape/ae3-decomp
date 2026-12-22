@@ -1,0 +1,82 @@
+/* matching device: -mvu0-use-vf1-vf31 enables the VU moves. */
+#include "common.h"
+
+typedef float v4sf __attribute__((vector_size(16)));
+typedef int v4si __attribute__((vector_size(16)));
+typedef long long v2di __attribute__((vector_size(16)));
+
+/* matching device: the VU constant register has xyz zero and w one. */
+register v4sf vz asm("vf0");
+
+struct Rows {
+    v2di x, y, z;
+    v4sf w;
+};
+struct Matrix { s128 r[4]; };
+
+struct Key {
+    s128 low, high;
+    Key() {}
+    Key(const Key &rhs) { low = rhs.low; high = rhs.high; }
+};
+/* World placement of a tag. Offsets follow the sibling script calls. */
+struct Tag {
+    u8 pad[0x20];
+    s128 position, rotation;
+};
+
+extern "C" {
+extern const char D_006E0AB8[], D_006E0AC0[], D_006E1E08[];
+Key func_0020D70C(void *, s32, const char *, const char *);
+Tag *func_0020D514(const Key *);
+void func_00441F40(void *);
+void func_00441F70(Matrix *, const Rows *, const Matrix *);
+Matrix *func_00359E74(Matrix *, s128);
+void func_002CA4A0(const Key *, const char *, const Matrix *);
+}
+
+static inline void Translate(Rows *out, s128 t)
+{
+    Rows m;
+    func_00441F40(&m);
+    v4sf w;
+    w = __builtin_mips5900_vmove(7, (v4sf)t, w);
+    w = __builtin_mips5900_vmove(8, vz, w);
+    v2di z = (v2di)(__int128_t)0;
+    v2di r3 = __builtin_mips5900_pcpyud(z, (v2di)__builtin_mips5900_prot3w((v4si)vz));
+    v2di r1 = __builtin_mips5900_pcpyud(r3, z);
+    v4si r0 = __builtin_mips5900_prot3w((v4si)r1);
+    v4si r2 = __builtin_mips5900_prot3w(r0);
+    /* matching device: publish the rows before filling the scratch copy. */
+    out->x = (v2di)r0;
+    out->y = r1;
+    out->z = (v2di)r2;
+    out->w = w;
+    m.x = (v2di)r0;
+    m.y = r1;
+    m.z = (v2di)r2;
+    m.w = w;
+}
+
+static inline Matrix QuatMatrix(s128 q)
+{
+    Matrix m;
+    func_00441F40(&m);
+    return *func_00359E74(&m, q);
+}
+
+extern "C" void func_00213EA8(void *state)
+{
+    Key name = func_0020D70C(state, 2, D_006E0AB8, 0);
+    Key tagName = func_0020D70C(state, 2, D_006E0AC0, 0);
+    Tag *tag = func_0020D514(&tagName);
+    Matrix placement;
+    {
+        Rows position;
+        Translate(&position, tag->position);
+        Matrix rotation = QuatMatrix(tag->rotation);
+        func_00441F40(&placement);
+        func_00441F70(&placement, &position, &rotation);
+    }
+    func_002CA4A0(&name, D_006E1E08, &placement);
+}
