@@ -96,21 +96,31 @@ struct MethodView {
     Pair method;
     void *owner;
 };
+/* One name that is recognised, or the entry for any other name when it has no code. */
 struct Icon {
-    s32 f0, hidden, f8;
+    const char *key;
+    const char *code;
+    u8 accepted;
     const char *texture;
     const char *name;
 };
+/* The number of characters the panel has room for. */
+#ifdef VERSION_SCPS_15096
+enum { NAME_SLOTS = 32 };
+#else
+enum { NAME_SLOTS = 48 };
+#endif
+/* The class of src/vu0_nzd_fforce_addr/0028/name_entry_state.cpp. */
 struct Panel {
     u8 pad0[0x238];
     s32 side;
 #ifndef VERSION_SCPS_15096
     /* These four members are not in the Japanese version. */
-    s32 height;
+    s32 lineLength; /* characters in a line */
     f32 offset;
     u8 pad244[0xC];
-    v4si color;
-    f32 f260;
+    v4si letterSize;
+    f32 pitch;
 #endif
     s32 banks[2], loaded[2];
     u8 pad274[0x14];
@@ -123,16 +133,17 @@ struct Panel {
     u8 pad338[8];
     f32 m340, m344, m348, m34C;
     u8 pad350[0xC];
+    s32 mode, cursor;
 #ifndef VERSION_SCPS_15096
-    s32 mode; /* not in the Japanese version */
+    u8 pad364[0xC];
+    v4si markPlace; /* not in the Japanese version */
 #endif
-    u8 pad360[0x23C];
-#ifndef VERSION_SCPS_15096
-    u8 pad59C[0x118]; /* The Japanese version is this much shorter, at three places between 0x364 and 0x6B0. */
-#endif
-    s32 sprite;
-    u8 pad6B8[4];
-    v4si m6C0;
+    u8 pad380[0x30];
+    char joined[NAME_SLOTS][8];
+    char text[NAME_SLOTS][8];
+    s32 label, sprite;
+    bool active;
+    v4si choice; /* the start of a menu object, which holds vectors */
     u8 pad6D0[0x8C];
     Icon *icon;
 };
@@ -267,42 +278,42 @@ extern "C" void func_0028B560(Panel *self, s32 side, s32 bank, const char *packa
 #ifndef VERSION_SCPS_15096
     self->offset = 0.0f;
     self->mode = 2;
-    self->f260 = 16.0f;
-    self->height = 10;
+    self->pitch = 16.0f;
+    self->lineLength = 10;
     if (D_006354D0) {
         if (side == 0) {
             self->mode = 1;
-            self->height = 12;
+            self->lineLength = 12;
             self->offset = 4.0f;
-            self->color = MakeVec4(0.85f, 0.9f, 1.0f, 1.0f);
+            self->letterSize = MakeVec4(0.85f, 0.9f, 1.0f, 1.0f);
         } else {
             self->mode = 1;
-            self->height = 20;
+            self->lineLength = 20;
             self->offset = 4.0f;
-            self->color = MakeVec4(0.5f, 0.9f, 1.0f, 1.0f);
+            self->letterSize = MakeVec4(0.5f, 0.9f, 1.0f, 1.0f);
         }
     } else if (D_006354CC == 2 ? 1 : D_006354CC == 3) {
         if (side == 0) {
             self->mode = 2;
-            self->height = 12;
+            self->lineLength = 12;
             self->offset = 4.0f;
-            self->color = MakeVec4(0.85f, 0.9f, 1.0f, 1.0f);
+            self->letterSize = MakeVec4(0.85f, 0.9f, 1.0f, 1.0f);
         } else {
             self->mode = 2;
-            self->height = 20;
+            self->lineLength = 20;
             self->offset = 4.0f;
-            self->color = MakeVec4(0.5f, 0.9f, 1.0f, 1.0f);
+            self->letterSize = MakeVec4(0.5f, 0.9f, 1.0f, 1.0f);
         }
     } else if (D_006354CC == 14) {
         self->mode = 2;
-        self->height = 10;
+        self->lineLength = 10;
         self->offset = 13.0f;
-        self->color = MakeVec4(1.0f, 0.9f, 1.0f, 1.0f);
+        self->letterSize = MakeVec4(1.0f, 0.9f, 1.0f, 1.0f);
     } else {
         self->mode = 0;
-        self->height = 10;
+        self->lineLength = 10;
         self->offset = 0.0f;
-        self->color = MakeVec4(1.0f, 0.9f, 1.0f, 1.0f);
+        self->letterSize = MakeVec4(1.0f, 0.9f, 1.0f, 1.0f);
     }
 #endif
     for (s32 i = 0; i < 2; ++i) {
@@ -412,7 +423,7 @@ extern "C" void func_0028B560(Panel *self, s32 side, s32 bank, const char *packa
     self->fadeTime = 0.0f;
     self->fadeEnd = self->fade->header[2] - 1.0f;
     self->icon = icon;
-    if (icon && icon->hidden == 0 && icon->name) {
+    if (icon && !icon->code && icon->name) {
         if (func_0037052C(self->sprite) & 0xFF)
             func_001F0268(func_003704E8(self->sprite));
         Icon *shown = self->icon;

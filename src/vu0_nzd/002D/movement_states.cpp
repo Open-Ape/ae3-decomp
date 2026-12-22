@@ -59,7 +59,8 @@ struct Actor {
 #endif
 };
 
-/* The two members that the Japanese version does not have: it neither scales a step nor waits for the flag. */
+/* The two members that the Japanese version does not have: it does not scale a step, and it does not stop
+   when the flag is off. */
 #ifdef VERSION_SCPS_15096
 static inline Vec Scaled(Actor *, Vec step) { return step; }
 static inline bool IsActive(Actor *) { return true; }

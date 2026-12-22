@@ -68,6 +68,13 @@ static inline void finishState(void)
     M2C_FIELD(D_00697204, s32 *, 0x8C) = (s32) (M2C_FIELD(D_00697CF4, f32 *, 0xB4) * D_00635484);
 }
 
+/* A flag of the owner that keeps X and Z of the offset at zero. The Japanese version does not test it. */
+#ifdef VERSION_SCPS_15096
+#define FLAG_1000(owner) 0
+#else
+#define FLAG_1000(owner) (M2C_FIELD(owner, s32 *, 0x48C) & 0x1000)
+#endif
+
 void func_00335014(void *self)
 {
     u8 scratch[0x40] __attribute__((aligned(16)));
@@ -110,10 +117,7 @@ void func_00335014(void *self)
     M2C_FIELD(self, f32 *, 0x90) = wrapped;
     y = func_0036DA14(wrapped) * 0.6f;
     v = 0;
-#ifndef VERSION_SCPS_15096
-    if (!(M2C_FIELD(owner, s32 *, 0x48C) & 0x1000))
-#endif
-    {
+    if (!FLAG_1000(owner)) {
         Vec pos = (Vec)func_0034526C(owner);
         v = (s128)__builtin_mips5900_vmulf(15, pos, 3.0f, pos);
     }

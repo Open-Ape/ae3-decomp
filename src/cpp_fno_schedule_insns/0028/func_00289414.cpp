@@ -63,7 +63,7 @@ struct Subtitle {
     TextHandle text;
     f32 fieldC;
     s32 line, entered, left;
-    u128 color, position;
+    u128 letterSize, position;
     bool shown;
 };
 
@@ -99,8 +99,8 @@ extern "C" bool func_00289414(Subtitle *self, f32 time)
         if (self->line != NO_LINE) {
             Line *line = &self->track->table[self->line];
             self->entered = line[1].event;
-            /* The Japanese version takes the color from the object and makes no text for a hidden line; the later
-               versions have a fixed color and give a hidden line the scale 0. */
+            /* The Japanese version takes the size of the letters from the object and makes no text for a hidden line;
+               the later versions have a fixed size and give a hidden line the scale 0. */
 #ifdef VERSION_SCPS_15096
             if (line[1].message != NO_MESSAGE && self->shown) {
                 sprintf(key, D_006EE610, line[1].message);
@@ -110,7 +110,7 @@ extern "C" bool func_00289414(Subtitle *self, f32 time)
                 func_001E7484(self->text.get(), 1);
                 func_001E7490(self->text.get(), 0);
                 func_001E7464(self->text.get(), 1);
-                func_001E7708(self->text.get(), self->color);
+                func_001E7708(self->text.get(), self->letterSize);
                 func_001E7510(self->text.get(), self->position);
             }
 #else
@@ -122,7 +122,7 @@ extern "C" bool func_00289414(Subtitle *self, f32 time)
                 func_001E744C(self->text.get(), 1);
                 func_001E7484(self->text.get(), 1);
                 func_001E7490(self->text.get(), 0);
-                /* Red and green at 0.7, blue and alpha at 1. */
+                /* Letters of 0.7 times the width and the height. */
                 func_001E7708(self->text.get(),
                               m2c_ee_ppacw(m2c_ee_ppacw_bits(one, one), m2c_ee_ppacw_bits(0.7f, 0.7f)));
                 func_001E7464(self->text.get(), 1);

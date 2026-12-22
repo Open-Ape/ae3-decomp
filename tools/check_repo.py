@@ -52,7 +52,7 @@ def main():
     # tools/build.sh names an object after its source file alone, so two sources with one name would share an object.
     seen = {}
     for rel in files:
-        if rel.startswith("src/") and rel.endswith((".c", ".cpp")):
+        if rel.startswith("src/") and rel.endswith((".c", ".cpp", ".S")):
             stem = pathlib.PurePosixPath(rel).stem
             if stem in seen and not is_skipped(rel) and not is_skipped(seen[stem]):
                 problems.append(f"{rel}: same file name as {seen[stem]} (their objects would overwrite each other)")

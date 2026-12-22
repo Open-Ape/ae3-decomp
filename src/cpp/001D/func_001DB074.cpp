@@ -22,7 +22,7 @@ struct Dev {
 
 /* The Japanese version has no t1 and t2, the two values the open method takes after the file mode. */
 #ifdef VERSION_SCPS_15096
-static inline bool doRead(Obj *o, u32 *out, s32 a, s32 b, s32 c)
+static inline bool doOpen(Obj *o, u32 *out, s32 a, s32 b, s32 c)
 {
     bool r = o->vt->fn1C(o, out, a, b, c, 0, 1);
     if (r) {
@@ -31,7 +31,7 @@ static inline bool doRead(Obj *o, u32 *out, s32 a, s32 b, s32 c)
     return r;
 }
 #else
-static inline bool doRead(Obj *o, u32 *out, s32 a, s32 b, s32 c, s32 d, s32 e)
+static inline bool doOpen(Obj *o, u32 *out, s32 a, s32 b, s32 c, s32 d, s32 e)
 {
     bool r = o->vt->fn1C(o, out, a, b, c, d, e, 0, 1);
     if (r) {
@@ -57,7 +57,7 @@ bool func_001DB074(Dev *self, u32 *out, char *name, s32 a3, s32 t0)
     }
     func_001D9EBC(self, func_001D9DE8(self, name));
     _ZN10FileSystem9cacheFileEv(self);
-    return doRead((Obj *)func_001DA1D4(self), out, self->f18, a3, t0);
+    return doOpen((Obj *)func_001DA1D4(self), out, self->f18, a3, t0);
 }
 #else
 bool func_001DAF20(Dev *, u32 *, s32, s32, s32, s32, s32, s32);
@@ -69,7 +69,7 @@ bool func_001DB074(Dev *self, u32 *out, char *name, s32 a3, s32 t0, s32 t1, s32 
     }
     func_001D9EBC(self, func_001D9DE8(self, name));
     _ZN10FileSystem9cacheFileEv(self);
-    return doRead((Obj *)func_001DA1D4(self), out, self->f18, a3, t0, t1, t2);
+    return doOpen((Obj *)func_001DA1D4(self), out, self->f18, a3, t0, t1, t2);
 }
 #endif
 }

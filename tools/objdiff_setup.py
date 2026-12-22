@@ -7,7 +7,7 @@ this project. The interactive project still compares partial matches, including 
 --check-report FILE checks the generated report against the build before upload.
 
 objdiff compares a "target" object (the retail code) with a "base" object (our compiled source), function by function,
-and its reports feed progress trackers such as ByteMatch and decomp.dev. For every C/C++ file under src/ this writes:
+and its reports feed progress trackers such as ByteMatch and decomp.dev. For every source file under src/ this writes:
   build/objdiff/target/<unit>.s and .o   the retail assembly (from asm/) of the functions the file defines
   base: build/obj/<file>.o               the object tools/build.sh compiled
 Functions without a matching source are grouped per asm/ file into target-only units ("nonmatching/<file>"), so a
@@ -215,7 +215,7 @@ def main():
     # only files git tracks, so a report describes the commit and not uncommitted work in the folder
     tracked = subprocess.run(["git", "ls-files", "src"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
     sources = [(src, BUILD_DIR / "obj" / f"{src.stem}.o")
-               for src in sorted(ROOT / f for f in tracked.splitlines() if f.endswith((".c", ".cpp")))]
+               for src in sorted(ROOT / f for f in tracked.splitlines() if f.endswith((".c", ".cpp", ".S")))]
     sources = [(src, base) for src, base in sources if base.exists()]
     defined = cached_defined_functions([base for _, base in sources])
 
@@ -273,7 +273,7 @@ def main():
     # Use one register naming convention for the o64 assembler and EABI compiler (e.g. t3 vs a7).
     config = {"$schema": "https://raw.githubusercontent.com/encounter/objdiff/main/config.schema.json",
               "options": {"mips.abi": "o32"},
-              "build_target": False, "build_base": False, "watch_patterns": ["*.c", "*.cpp", "*.h"], "units": units}
+              "build_target": False, "build_base": False, "watch_patterns": ["*.c", "*.cpp", "*.S", "*.h"], "units": units}
     (project / "objdiff.json").write_text(json.dumps(config, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(f"{len(units)} units ({sum(1 for u in units if 'base_path' in u)} with source), "
           f"{len(covered)} functions with source, {failed} target files failed to assemble; "

@@ -122,7 +122,7 @@ extern People *D_0064968C;
 extern Album D_00649910;
 extern void *D_0064943C; /* camera */
 extern s32 D_00635470;
-extern bool D_006354D0; /* the day comes before the month */
+extern bool D_006354D0; /* set for the European languages, numbers 4 to 13 */
 extern s32 D_00649DC4; /* screen height */
 extern s32 D_00649DC8; /* screen shape */
 extern const Name D_006DCE10, D_006DCE30; /* the names of two motions */
@@ -237,7 +237,7 @@ static inline s32 createText(const char *scene, const char *key, const Name &var
     return func_001E8BE8(scene, key, copy);
 }
 
-/* The later versions have narrower letters where the day comes before the month. */
+/* The European languages have narrower letters. */
 static inline void setLetterSize(const s32 &text)
 {
 #ifndef VERSION_SCPS_15096

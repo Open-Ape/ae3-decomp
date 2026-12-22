@@ -47,7 +47,9 @@ if [ "${1:-}" = "--one" ]; then
     sdir="$STAGE"
     ls "$dir"/*.h >/dev/null 2>&1 && sdir="$STAGE/d/$(printf '%s' "$dir" | md5sum | cut -c1-12)"
     staged="$sdir/$(basename "$file")"
-    cp "$file" "$staged"
+    # A folder staged as a whole already holds its .c files. Copying one again would leave it empty for a moment, while
+    # another source may be including it.
+    [ -e "$staged" ] || cp "$file" "$staged"
     rm -f "$obj"
     # Compiled by its bare name: assert messages hold __FILE__, which is "xmlparse.c" in the game.
     if (cd "$sdir" && "$cc/bin/ee-gcc" -B"$lib" -B"$assembler_bin/" $flags $DEFINE -I"$STAGE/include" -I"$STAGE/include/libc" -I. -c -o "$staged.o" "$(basename "$staged")") > "$log.log" 2>&1; then

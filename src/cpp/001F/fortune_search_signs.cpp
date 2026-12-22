@@ -108,7 +108,7 @@ s32 func_001F6F88(Match *, Date *);
 void func_001F7A90(Date *, s32, s32, s32);
 extern u8 D_00699D38[];
 extern Place D_00646790[], D_00646830[];
-extern bool D_006354D0; /* the day comes before the month */
+extern bool D_006354D0; /* set for the European languages, numbers 4 to 13 */
 extern s32 D_00649DC4; /* screen height */
 extern f32 D_00635484; /* frames per second */
 extern f32 D_00635488; /* frame time */
@@ -121,7 +121,7 @@ static inline s128 vec(f32 x, f32 y, f32 z, f32 w)
     return m2c_ee_ppacw(zw, xy);
 }
 
-/* Pictures are drawn for a screen of 448 lines. */
+/* Pictures are drawn for a screen of 448 lines. The Japanese version does not fit them to other heights. */
 static inline void fitHeight(Anim *s)
 {
 #ifndef VERSION_SCPS_15096
@@ -131,7 +131,7 @@ static inline void fitHeight(Anim *s)
 #endif
 }
 
-/* The later versions show the day in front of the month in some languages. */
+/* The European languages show the day in front of the month. */
 static inline void orderField(s32 &field)
 {
 #ifndef VERSION_SCPS_15096

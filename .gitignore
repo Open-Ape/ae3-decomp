@@ -6,6 +6,7 @@ baserom/*
 *.elf
 /SCUS_*
 /SCES_*
+/SCPS_*
 
 # Generated from the game
 /asm/
@@ -20,6 +21,7 @@ toolchain/*
 
 # Python / editors
 __pycache__/
+.venv/
 *.pyc
 .vscode/
 .idea/

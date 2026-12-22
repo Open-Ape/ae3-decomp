@@ -87,14 +87,14 @@ void func_001E744C(void *, s32);
 void func_001E7470(void *);
 void func_001E7484(void *, s32);
 void func_001E7490(void *, s32);
-/* The place of a text: in pixels in the Japanese version, as a part of the width and the height in the later ones. */
+/* PLACE_TEXT takes the pixels of a screen of 512 x 448; the later versions turn them into parts of the screen. */
 #ifdef VERSION_SCPS_15096
 void func_001E7614(void *, s128);
 extern const Name D_JP_006BACE0; /* "fortune", the variant of the result text */
-#define PLACE_TEXT(item) func_001E7614(item, vec(68.0f, 328.0f, 1.0f, 1.0f))
+#define PLACE_TEXT(text, x, y) func_001E7614(text, vec(x, y, 1.0f, 1.0f))
 #else
 void func_001E7510(void *, s128);
-#define PLACE_TEXT(item) func_001E7510(item, vec(0.1328125f, 0.7321428f, 1.0f, 1.0f))
+#define PLACE_TEXT(text, x, y) func_001E7510(text, vec((x) * (1.0f / 512.0f), (y) * (1.0f / 448.0f), 1.0f, 1.0f))
 #endif
 void func_001E7708(void *, s128);
 void func_001F0268(void *);
@@ -176,7 +176,7 @@ static inline s128 vec(f32 x, f32 y, f32 z, f32 w)
     return m2c_ee_ppacw(zw, xy);
 }
 
-/* Pictures are drawn for a screen of 448 lines. */
+/* Pictures are drawn for a screen of 448 lines. The Japanese version does not fit them to other heights. */
 static inline void fitHeight(Anim *s)
 {
 #ifndef VERSION_SCPS_15096
@@ -324,7 +324,7 @@ void Obj::ShowScore(Step *step)
         showTens = 1;
         releaseText();
         text = createText("fortune_text", "fortune_now", D_006DD2F0);
-        PLACE_TEXT(func_003704E8(text));
+        PLACE_TEXT(func_003704E8(text), 68.0f, 328.0f);
         func_001E744C(func_003704E8(text), 1);
         if ((u8)func_0037052C(music))
             func_00362D14(music, 0);
@@ -567,7 +567,7 @@ void Obj::ShowScore(Step *step)
             releaseText();
             text = createText("fortune_synastry", (const char *)&key, D_JP_006BACE0);
             func_001E45A0(func_003704E8(text), 0);
-            PLACE_TEXT(func_003704E8(text));
+            PLACE_TEXT(func_003704E8(text), 68.0f, 328.0f);
 #else
             releaseText();
             /* matching device: the key is a Name and one unused Name follows it; both fix the stack layout. */
@@ -577,7 +577,7 @@ void Obj::ShowScore(Step *step)
             sprintf((char *)&key, "fortune_result_%d%d%d", match->hundreds, match->tens, match->ones);
             func_0035AB88(&name, "default");
             text = func_001E8BE8("fortune_synastry", (const char *)&key, name);
-            PLACE_TEXT(func_003704E8(text));
+            PLACE_TEXT(func_003704E8(text), 68.0f, 328.0f);
             func_001E7708(func_003704E8(text), vec(0.5f, 0.82f, 1.0f, 1.0f));
             func_001E45A0(func_003704E8(text), 0);
 #endif
@@ -630,7 +630,7 @@ void Obj::ShowScore(Step *step)
                 sprintf((char *)&key, "fortune_result_%d%d%d", D_00646C58[2], D_00646C58[1], D_00646C58[0]);
                 func_0035AB88(&name, "default");
                 text = func_001E8BE8("fortune_synastry", (const char *)&key, name);
-                PLACE_TEXT(func_003704E8(text));
+                PLACE_TEXT(func_003704E8(text), 68.0f, 328.0f);
                 func_001E7708(func_003704E8(text), vec(0.5f, 0.82f, 1.0f, 1.0f));
                 func_001E744C(func_003704E8(text), 1);
                 func_001E7484(func_003704E8(text), 1);

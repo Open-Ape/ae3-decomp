@@ -17,11 +17,11 @@ typedef struct Ctx {
     void *f38;
 } Ctx;
 
-/* 64 bits wide in the Japanese version. */
+/* A color: 8 bits for each part in one word; in the Japanese version the 64 bits of a GS register. */
 #ifdef VERSION_SCPS_15096
-typedef u64 SpriteColor;
+typedef u64 Color;
 #else
-typedef u32 SpriteColor;
+typedef u32 Color;
 #endif
 
 typedef struct Sprite {
@@ -35,7 +35,7 @@ typedef struct Sprite {
     f32 sx;       /* 0x20 */
     f32 sy;       /* 0x24 */
     s32 z;        /* 0x28 */
-    SpriteColor color; /* 0x2C */
+    Color color;  /* 0x2C */
     u16 mode;     /* 0x30 */
     u8 center;    /* 0x32 */
 } Sprite;

@@ -142,12 +142,12 @@ extern "C" void *func_004E31C4(DispatchScreen *self)
     }
     if (self->matchesDelayed(slots[0] = D_006E3910))
         return func_0021AEC0(slots[1] = D_006E3930, 0, 0);
-    if (self->matches(slots[1] = D_006E3950) || inGroup(self, slots) || self->matchesDelayed(slots[5] = D_006E3A30)
-#ifndef VERSION_SCPS_15096
-        || self->matches(slots[5] = D_006E3A50) /* "demo_scene01" is new in the later versions */
-#endif
-    )
+    if (self->matches(slots[1] = D_006E3950) || inGroup(self, slots) || self->matchesDelayed(slots[5] = D_006E3A30))
         return func_0022E32C();
+#ifndef VERSION_SCPS_15096
+    if (self->matches(slots[5] = D_006E3A50)) /* "demo_scene01" is new in the later versions */
+        return func_0022E32C();
+#endif
     if (self->matches(slots[5] = D_006E3A70))
         return func_002072A0();
     if (self->matches(slots[5] = D_006E3A90)) {

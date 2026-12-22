@@ -36,6 +36,7 @@ void func_00130268(void *owner, const char *title) {
     int i;
     /* Retail probes 24 addresses even though only 22 entries have title keys. */
     for (i = 0; i < 24; i++) {
+        /* The Japanese version compares the title itself and goes on after a hit; the later versions look its text up. */
 #ifdef VERSION_SCPS_15096
         if (!func_0042C44C(D_00631AF8[i].title, title)) {
             func_00371424(func_002716BC(), &D_0072F700[i], 1);

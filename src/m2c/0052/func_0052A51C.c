@@ -6,6 +6,7 @@ typedef struct { s128 a, b; } Key;
 s32 func_0037052C(s32);
 s32 func_003704E8(s32);
 void func_001F0268(s32);
+/* The later versions have a third argument: 0 for a place in pixels, which is then fitted to a European screen. */
 #ifdef VERSION_SCPS_15096
 void func_001E7614(s32, u128);
 #define PLACE_LABEL(label, position) func_001E7614(label, position)

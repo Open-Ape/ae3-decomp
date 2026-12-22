@@ -53,6 +53,7 @@ static inline f32 randomLane(u128 lanes)
     __asm__("sll %0,%1,0" : "=r"(x) : "r"(lanes));
     return x;
 }
+/* The draw as a float: a number from 0 up to 1. */
 #define RANDOM_UNIT(place) __extension__ ({ RandomLanes lanes = RANDOM_DRAW(place); randomLane((u128)lanes); })
 
 #ifdef RANDOM_RANGE_REGISTER

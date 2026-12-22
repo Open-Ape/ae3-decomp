@@ -172,6 +172,7 @@ s32 func_001E8BE8(const char *, const char *, Name);
 void *func_003704E8(s32);
 void func_001E48FC(void *, Name);
 void func_001E611C(void *);
+/* The later versions have a third argument: 0 for a place in pixels, which is then fitted to a European screen. */
 #ifdef VERSION_SCPS_15096
 void func_001E7614(void *, s128);
 #define PLACE_LABEL(label, position) func_001E7614(label, position)

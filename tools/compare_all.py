@@ -7,8 +7,8 @@ build/<version>/obj), prints one report per source file in the order of the list
 that match completely, with no unresolved field, to build/matched.txt (build/<version>/matched.txt). A file whose
 compilation failed has a <name>.fail beside its compiler output <name>.log.
 
-Fails if a file did not compile, if a function or a named table differs, or if two source files define a func_XXXXXXXX of
-the same name. The rules of the comparison are in tools/compare_obj.py.
+Fails if a file did not compile, if a function or a named table differs, if two source files define a func_XXXXXXXX of the
+same name, or if an assembly source (.S) defines a function that is not in config/original_asm.txt. The rules of the comparison are in tools/compare_obj.py.
 """
 import multiprocessing
 import os
@@ -17,7 +17,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import compare_obj  # noqa: E402
-from symbols import BASEROM, BUILD_DIR, ROOT, address_of, function_sizes, located_only  # noqa: E402
+from symbols import BASEROM, BUILD_DIR, ROOT, address_of, function_sizes, located_only, original_asm  # noqa: E402
 
 RETAIL = None
 
@@ -66,6 +66,15 @@ def main():
             matched.append(name)
             twice.setdefault(name, set()).add(str(shown))
             places.setdefault(address_of(name), set()).add(str(shown))
+    # An assembly source (.S) is only for functions that were assembly in the original (config/original_asm.txt).
+    assembly = original_asm()
+    for source in sources:
+        if source.suffix == ".S":
+            shown = source.relative_to(ROOT) if source.is_relative_to(ROOT) else source
+            for name in reports.get(source.stem, ([], []))[1]:
+                if address_of(name) not in assembly:
+                    print(f"{name} in {shown} is not in config/original_asm.txt: compiled code needs a C or C++ source")
+                    ok = False
     for name, files in sorted(twice.items()):
         if len(files) > 1 and name.startswith("func_"):
             print(f"{name} is defined by more than one source file: {', '.join(sorted(files))}")

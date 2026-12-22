@@ -109,25 +109,25 @@ extern M2C_UNK D_00772900;
 /* The Japanese version replaces an object that is already there; the later versions keep it. */
 #ifdef VERSION_SCPS_15096
 void func_001ED2B0(void) {
-    M2C_UNK *temp_v0;
+    M2C_UNK *created;
     M2C_UNK *old = D_0063F970;
 
     if (old != NULL) {
         func_001ED284(old);
         _ZdlPv(old);
     }
-    temp_v0 = func_0041B800(4);
-    func_001ED218(temp_v0);
-    D_0063F970 = temp_v0;
+    created = func_0041B800(4);
+    func_001ED218(created);
+    D_0063F970 = created;
 }
 #else
 void func_001ED2B0(void) {
-    M2C_UNK *temp_v0;
+    M2C_UNK *created;
 
     if (D_0063F970 == NULL) {
-        temp_v0 = func_0041B800(4);
-        func_001ED218(temp_v0);
-        D_0063F970 = temp_v0;
+        created = func_0041B800(4);
+        func_001ED218(created);
+        D_0063F970 = created;
     }
 }
 #endif

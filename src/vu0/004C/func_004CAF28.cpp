@@ -29,17 +29,17 @@ struct String {
 };
 
 struct Vector { s32 first, last, limit; };
-/* Three members are 64 bits wide in the Japanese version. */
+/* A color: 8 bits for each part in one word; in the Japanese version the 64 bits of a GS register. */
 #ifdef VERSION_SCPS_15096
-typedef s64 Word;
+typedef u64 Color;
 #else
-typedef s32 Word;
+typedef u32 Color;
 #endif
-/* The style that func_004CA8B0 copies, with the member names of that file. */
+/* The style that func_004CA8B0 copies, with the member names of that file. func_001E3F04 sets the three colors. */
 struct Style {
-    Word field00, field04;
+    Color field00, field04;
     s32 field08[11];
-    Word field34;
+    Color field34;
     s32 field38[8];
     s32 field58;
     u8 pad5C[0x74];

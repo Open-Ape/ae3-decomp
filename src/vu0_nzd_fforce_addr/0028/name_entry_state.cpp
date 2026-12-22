@@ -175,10 +175,10 @@ struct Panel {
     s32 side;
 #ifndef VERSION_SCPS_15096
     /* These four members are not in the Japanese version. */
-    s32 height;
+    s32 lineLength; /* characters in a line */
     f32 offset;
     u8 pad244[0xC];
-    u128 color;
+    u128 letterSize;
     f32 pitch;
 #endif
     s32 banks[2], loaded[2];
@@ -199,13 +199,13 @@ struct Panel {
     s32 mode, cursor;
 #ifndef VERSION_SCPS_15096
     u8 pad364[0xC];
-    Vec4 mark; /* not in the Japanese version */
+    Vec4 markPlace; /* not in the Japanese version */
 #endif
     Grid keys;
     s32 tap;
     CellBits last;
     f32 hold, m3AC;
-    u8 pad3B0[NAME_SLOTS][8]; /* unknown; the size follows the number of characters */
+    char joined[NAME_SLOTS][8]; /* the whole text in one piece, from func_0028E500 */
     char text[NAME_SLOTS][8];
     s32 label, sprite;
     bool active;
@@ -306,7 +306,7 @@ static inline void Release(const s32 &sprite)
 #ifdef VERSION_SCPS_15096
 static inline s32 Capacity(Panel *self) { return self->side * 10 + 10; }
 #else
-static inline s32 Capacity(Panel *self) { return self->height * (self->side + 1); }
+static inline s32 Capacity(Panel *self) { return self->lineLength * (self->side + 1); }
 #endif
 
 static inline void PlaceIcon(Panel *self)
@@ -809,25 +809,25 @@ extern "C" void func_0028C16C(Panel *self, State *state)
                 moved = true;
             }
         } else if (count == 0) {
-            x = self->offset + x + (f32)(self->cursor % self->height) * (self->pitch * X(self->color));
+            x = self->offset + x + (f32)(self->cursor % self->lineLength) * (self->pitch * X(self->letterSize));
             if (D_006354D0)
                 y = y + (1.0f - (f32)self->side) * 16.0f;
             else
                 y = y + (1.0f - (f32)self->side) * 20.0f;
-            if (self->cursor >= self->height)
+            if (self->cursor >= self->lineLength)
                 y = y + 40.0f;
             moved = true;
         } else {
             s128 glyph = func_001E3FD4(func_003704E8(self->label), count - 1);
             if (X(glyph) > 0.0f) {
-                if (self->cursor >= self->height && self->height >= count) {
-                    x = self->offset + x + (f32)(self->cursor - self->height) * (self->pitch * X(self->color));
+                if (self->cursor >= self->lineLength && self->lineLength >= count) {
+                    x = self->offset + x + (f32)(self->cursor - self->lineLength) * (self->pitch * X(self->letterSize));
                     if (D_006354D0)
                         y = y + Y(glyph) + W(glyph) - 64.0f + 6.5f;
                     else
                         y = y + Y(glyph) + W(glyph) - 64.0f + 21.0f;
                 } else {
-                    x = x + (f32)(self->cursor - count) * (self->pitch * X(self->color));
+                    x = x + (f32)(self->cursor - count) * (self->pitch * X(self->letterSize));
                     x = x + X(glyph) + Z(glyph) - 128.0f + 41.0f;
                     if (D_006354D0)
                         y = y + Y(glyph) - 64.0f - 4.5f;
@@ -839,8 +839,8 @@ extern "C" void func_0028C16C(Panel *self, State *state)
         }
         if (!moved) {
             if (self->cursor) {
-                x = self->mark[0];
-                y = self->mark[1];
+                x = self->markPlace[0];
+                y = self->markPlace[1];
             } else {
                 x = x + self->offset;
                 if (D_006354D0)
@@ -849,8 +849,8 @@ extern "C" void func_0028C16C(Panel *self, State *state)
                     y = y + (1.0f - (f32)self->side) * 20.0f;
             }
         } else {
-            self->mark[0].set(x);
-            self->mark[1] = y;
+            self->markPlace[0].set(x);
+            self->markPlace[1] = y;
         }
         func_0038EBB8(self->layouts[4], x * 0.001953125f, y * 0.002232142724f);
     }

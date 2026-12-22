@@ -178,44 +178,47 @@ static inline f32 centeredY(Vec v)
 }
 
 #ifdef VERSION_SCPS_15096
-/* matching device: reserve t7 for the rotated Y lane so X goes through t6. */
-static inline f32 centerDeltaX(Vec v)
+/* Places a glyph that slides from an anchor, the middle or the right end of the line, to its own position. The two cases that
+   use it share the code from the load of the X position onward. */
+static inline void setCenteredPosition(Item *p, Target *target, Vec delta, f32 ratio, f32 anchor)
 {
-    f32 value;
-    asm("sll %0,%1,0" : "=r"(value) : "r"(v) : "t7");
-    return value;
-}
-
-/* matching device: leave t4 and t5 free for addresses while extracting X. */
-static inline f32 scaledDeltaX(Vec v)
-{
-    f32 value;
-    asm("sll %0,%1,0" : "=r"(value) : "r"(v) : "t4", "t5");
-    return value;
-}
-
-static inline __attribute__((always_inline)) void putCentered(Item *p, Target *target, Vec delta, f32 ratio, f32 edge)
-{
-    /* matching device: keep the Y transfer and the center address in each
-       case. The two cases share the code from the X position load onward. */
-    f32 k = edge;
+    /* matching device: take the Y lane to f1 in each case, before the shared part. */
     register f32 dy asm("$f1") = y(delta);
-    register Target *t asm("a0") = target;
     f32 py = p->position.y;
-    f32 inv = 1.0f - ratio;
-    register f32 px asm("$f12") = p->position.x;
-    asm("" : "+r"(t) : "f"(py), "r"(target));
+    /* matching device: the inverse ratio is made in f3 in each case. */
+    register f32 inverse asm("$f3") = 1.0f - ratio;
+    f32 px = p->position.x;
+    /* matching device: the first argument is set after the load of the Y position. */
+    asm("" : "+r"(target) : "f"(py));
     f32 posY = py + dy;
-    /* matching device: the empty loops separate the subtraction, X lane
-       extraction and Y offset load for the instruction scheduler. */
-    while (0) {}
-    k = k - px;
+
+    /* matching device: finish the Y addition before the subtraction. */
+    asm("" : "+f"(anchor) : "f"(posY) : "memory");
+    f32 distance = anchor - px;
     f32 ox = p->offset.x;
-    while (0) {}
-    f32 dx = centerDeltaX(delta);
-    while (0) {}
+    f32 dx;
+    /* matching device: the X lane passes through t6, between the loads of the two offsets. */
+    asm volatile("sll %0,%1,0" : "=r"(dx) : "r"(delta) : "t7");
     f32 oy = p->offset.y;
-    func_001E2658(t, px + k * inv + dx + ox, posY + oy);
+    /* matching device: multiply after the load of the Y offset. */
+    asm("" : "+f"(distance) : "f"(oy));
+    func_001E2658(target, px + distance * inverse + dx + ox, posY + oy);
+}
+
+/* Places a glyph whose X position grows with the ratio. */
+static inline void setScaledPosition(Item *p, Target *target, Vec delta, f32 ratio)
+{
+    f32 lowWord;
+    /* matching device: the X lane passes through t6. */
+    asm("sll %0,%1,0" : "=r"(lowWord) : "r"(delta) : "t4", "t5");
+    f32 dx = lowWord;
+    f32 oy = p->offset.y;
+    /* matching device: hold the X offset in f1. */
+    register f32 ox asm("$f1") = p->offset.x;
+    /* matching device: two empty statements keep the transfer of the X lane in front of the load of the Y offset. */
+    asm("" : "+f"(oy) : "f"(dx));
+    asm("" : "+f"(dx) : "f"(oy));
+    func_001E2658(target, p->position.x * ratio + dx + ox, p->position.y + y(delta) + oy);
 }
 
 /* The older version finds the packet by the glyph's font, does not test the answer, and adds up plain floats. */
@@ -278,31 +281,21 @@ extern "C" void func_001E35AC(Item *p)
         func_001E26AC(target, p->size.x * p->scale.x * p->stretch.x, p->size.y * p->scale.y * p->stretch.y);
         func_001E26B8(target, x(scale), y(scale));
         break;
-    case 1: {
-        putCentered(p, target, delta, ratio, 256.0f);
+    case 1:
+        setCenteredPosition(p, target, delta, ratio, 256.0f);
         func_001E26AC(target, p->size.x * p->stretch.x * (ratio * p->scale.x),
                       p->size.y * p->scale.y * p->stretch.y);
         break;
-    }
-    case 2: {
-        /* matching device: hold the offsets in f0 and f1 and transfer X to
-           f2 before loading the Y offset. The empty asms emit no code. */
-        f32 dx = scaledDeltaX(delta);
-        register f32 oy asm("$f0") = p->offset.y;
-        register f32 ox asm("$f1") = p->offset.x;
-        asm("" : "+f"(oy) : "f"(dx));
-        asm("" : "+f"(dx) : "f"(oy));
-        func_001E2658(target, p->position.x * ratio + dx + ox, p->position.y + y(delta) + oy);
+    case 2:
+        setScaledPosition(p, target, delta, ratio);
         func_001E26AC(target, p->size.x * p->stretch.x * (ratio * p->scale.x),
                       p->size.y * p->scale.y * p->stretch.y);
         break;
-    }
-    case 3: {
-        putCentered(p, target, delta, ratio, 512.0f);
+    case 3:
+        setCenteredPosition(p, target, delta, ratio, 512.0f);
         func_001E26AC(target, p->size.x * p->stretch.x * (ratio * p->scale.x),
                       p->size.y * p->scale.y * p->stretch.y);
         break;
-    }
     }
     Vec bounds = pack(target->position.x, target->position.y, target->size.x, target->size.y);
     p->bounds = (u128)bounds;

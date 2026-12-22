@@ -91,18 +91,20 @@ s32 func_00381900(Rope *, Matrix *);
 void func_00441F40(Matrix *);
 f32 func_0044C3A8(u128);
 
+/* In the later versions the actor stays on the rope only while func_00350988() is 3. */
+#ifdef VERSION_SCPS_15096
+#define MAY_HANG true
+#else
+#define MAY_HANG (func_00350988() == 3)
+#endif
+
 /* Slides the actor along the rope and lets go of it at the end or on the ground. */
 void func_00325138(Action *self)
 {
     Actor *actor = self->actor;
     Rope *rope = D_00697CF0->table->find(D_00697CF0, D_00709AD0);
 
-#ifdef VERSION_SCPS_15096
-    if (rope)
-#else
-    if (rope && func_00350988() == 3)
-#endif
-    {
+    if (rope && MAY_HANG) {
         bool release = false;
         if (func_00343800(actor)) {
             release = true;

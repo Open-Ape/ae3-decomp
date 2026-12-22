@@ -48,7 +48,8 @@ s32 func_0024BFF8(void *arg0) {
         }
         func_0024BFA8(var_s0);
 #ifdef VERSION_SCPS_15096
-        /* One object to release here, at 0x18; the later versions have four handles at 0x18 to 0x24. */
+        /* One buffer to free here, at 0x18. The later versions first wait for the end of a transfer (0x18) and then free
+           three buffers (0x24, 0x20 and 0x1C). */
         temp_a0 = M2C_FIELD(var_s0, s32 *, 0x18);
         if (temp_a0 != 0) {
             func_0036EDE8(temp_a0);

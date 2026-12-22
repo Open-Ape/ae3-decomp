@@ -26,7 +26,7 @@ def main():
     for folder, _, names in os.walk(source):
         folder = pathlib.Path(folder)
         skipped = set((folder / "build.skip").read_text(encoding="utf-8").split()) if "build.skip" in names else set()
-        files += [folder / n for n in names if n.endswith((".c", ".cpp")) and n not in skipped]
+        files += [folder / n for n in names if n.endswith((".c", ".cpp", ".S")) and n not in skipped]
         local = [folder / n for n in names if n.endswith(".h")]
         if local:
             headers += local

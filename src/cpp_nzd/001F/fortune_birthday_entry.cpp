@@ -89,13 +89,13 @@ void func_001E45A0(void *, s32);
 void func_001E71C0(void *);
 /* matching device: the unused u8 result is dropped. */
 void func_001E7470(void *);
-/* The place of a text: in pixels in the Japanese version, as a part of the width and the height in the later ones. */
+/* PLACE_TEXT takes the pixels of a screen of 512 x 448; the later versions turn them into parts of the screen. */
 #ifdef VERSION_SCPS_15096
 void func_001E7614(void *, s128);
-#define PLACE_TEXT(item) func_001E7614(item, vec(68.0f, 328.0f, 1.0f, 1.0f))
+#define PLACE_TEXT(text, x, y) func_001E7614(text, vec(x, y, 1.0f, 1.0f))
 #else
 void func_001E7510(void *, s128);
-#define PLACE_TEXT(item) func_001E7510(item, vec(0.1328125f, 0.7321428f, 1.0f, 1.0f))
+#define PLACE_TEXT(text, x, y) func_001E7510(text, vec((x) * (1.0f / 512.0f), (y) * (1.0f / 448.0f), 1.0f, 1.0f))
 #endif
 void func_001F0268(void *);
 /* matching device: the result is compared as a number; the definition returns a pointer. */
@@ -125,7 +125,7 @@ void func_00257ED4(Menu *, s128, s128, const char *, const char *, const Name &)
 void func_00257FD8(Menu *, s32, s32, s128);
 void func_002580AC(Menu *);
 extern u8 D_00699D38[];
-extern u8 D_006354D0; /* changes the order of the date */
+extern u8 D_006354D0; /* set for the European languages, numbers 4 to 13 */
 extern s32 D_006354CC; /* language */
 extern Place D_00646E60[], D_00646FB0[], D_00647100[];
 extern s32 D_00647250[], D_00647268[];
@@ -205,7 +205,7 @@ static inline s128 vec(f32 x, f32 y, f32 z, f32 w)
     return m2c_ee_ppacw(zw, xy);
 }
 
-/* Pictures are drawn for a screen of 448 lines. */
+/* Pictures are drawn for a screen of 448 lines. The Japanese version does not fit them to other heights. */
 static inline void fitHeight(Anim *s)
 {
 #ifndef VERSION_SCPS_15096
@@ -455,7 +455,7 @@ void Obj::EnterBirthdays(Step *step)
         else
             text = createText("fortune_text", "fortune_input2", D_006DD4F0);
         func_001E45A0(func_003704E8(text), 0);
-        PLACE_TEXT(func_003704E8(text));
+        PLACE_TEXT(func_003704E8(text), 68.0f, 328.0f);
         func_001E7470(func_003704E8(text));
         func_001E71C0(func_003704E8(text));
         repeat = 0.0f;

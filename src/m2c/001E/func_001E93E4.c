@@ -176,7 +176,6 @@ extern void *D_0063F8EC;
 extern s32 D_0063F908;
 extern s32 D_0063F910;
 extern M2C_UNK *D_0063F920;
-extern u8 D_0063F924;
 extern M2C_UNK *D_0063F928;
 extern M2C_UNK *D_0063F92C;
 extern M2C_UNK *D_0063F930;
@@ -231,17 +230,19 @@ Found jr instruction at _chunk.s line 5824, but the corresponding jump table is 
 Please include it in the input .s file(s), or in an additional file.
 */
 
+/* Has func_001E9320 set up the text system? The Japanese version has no flag for it. */
+#ifdef VERSION_SCPS_15096
+#define TEXT_READY 1
+#else
+extern u8 D_0063F924;
+#define TEXT_READY (D_0063F924 != 0)
+#endif
+
 void func_001E93E4(void) {
     M2C_UNK *temp_s0;
     M2C_UNK *temp_s0_2;
 
-    /* The Japanese version has no flag D_0063F924. */
-#ifdef VERSION_SCPS_15096
-    if (D_0063F920 != NULL)
-#else
-    if ((D_0063F924 != 0) && (D_0063F920 != NULL))
-#endif
-    {
+    if (TEXT_READY && (D_0063F920 != NULL)) {
         func_00288530(0xC);
         func_001F1FB0(D_0063F928);
         func_0041A3B0(D_0063F928);

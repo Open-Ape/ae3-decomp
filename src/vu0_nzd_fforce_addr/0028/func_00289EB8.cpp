@@ -68,9 +68,18 @@ struct StaffRoll {
     TextHandle lines[LINE_SLOTS];
     s32 last;
     f32 duration, total;
-    s128 color, position;
-    bool shown;
+    s128 letterSize, position;
+#ifndef VERSION_SCPS_15096
+    bool shown; /* not in the Japanese version */
+#endif
 };
+
+/* The Japanese version cannot hide the lines. */
+#ifdef VERSION_SCPS_15096
+static inline bool isShown(StaffRoll *) { return true; }
+#else
+static inline bool isShown(StaffRoll *self) { return self->shown; }
+#endif
 
 /* Starts the scale of a new line.
    matching device: always expanded, with the arguments held in their registers. */
@@ -139,12 +148,7 @@ extern "C" bool func_00289EB8(StaffRoll *self, f32 time)
         }
 
         s32 line = (s32)((f32)func_001E1A58(&self->script) * time / self->duration);
-#ifdef VERSION_SCPS_15096
-        if (self->last < line && line < (s32)func_001E1A58(&self->script))
-#else
-        if (self->last < line && line < (s32)func_001E1A58(&self->script) && self->shown)
-#endif
-        {
+        if (self->last < line && line < (s32)func_001E1A58(&self->script) && isShown(self)) {
             char text[0x100];
             /* matching device: the Japanese version does not use the name, but keeps its place on the stack. */
             Key key, name;
@@ -166,7 +170,7 @@ extern "C" bool func_00289EB8(StaffRoll *self, f32 time)
                 func_001E744C(slot.get(), 1);
                 func_001E7484(slot.get(), 1);
                 func_001E7490(slot.get(), 0);
-                func_001E7708(slot.get(), self->color);
+                func_001E7708(slot.get(), self->letterSize);
 #ifndef VERSION_SCPS_15096
                 scaleLine(slot, self->shown);
 #endif

@@ -556,11 +556,13 @@ update:
         s32 height = picture.height;
         s32 full = width;
 #ifdef VERSION_SCES_53642
+        /* unk117 is 0 for the movie "rc4" (see above). */
         if (self->unk117 && !self->interlaced && D_00635480 == 1)
+            height = (height << 9) / 448;
 #else
         if (!self->interlaced && D_00635480 == 1)
-#endif
             height = (height << 9) / 448;
+#endif
         /* matching device: keep the unscaled width in a register of its own. */
         asm("" : "+r"(width));
         if (self->isWide) {
