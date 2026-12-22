@@ -16,6 +16,7 @@ options:
   asset_path: build/SCES_536.42/assets
   ld_script_path: build/SCES_536.42/SCES_536.42.ld
   symbol_addrs_path: [build/SCES_536.42/symbol_addrs.txt]
+  reloc_addrs_path: [config/SCES_536.42.reloc_addrs.txt]
   undefined_funcs_auto_path: build/SCES_536.42/undefined_funcs_auto.txt
   undefined_syms_auto_path: build/SCES_536.42/undefined_syms_auto.txt
   gp_value: 0x00734470          # from .reginfo
