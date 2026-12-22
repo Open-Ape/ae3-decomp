@@ -793,19 +793,11 @@ int func_004BD758(void) {
 }
 
 int func_004BD9B8(void) {
-#ifdef VERSION_SCPS_15096
-    return 3;
-#else
     return 2;
-#endif
 }
 
 int func_004BDB64(void) {
-#ifdef VERSION_SCPS_15096
-    return 10;
-#else
     return 9;
-#endif
 }
 
 int func_004BDCEC(void) {
@@ -813,43 +805,23 @@ int func_004BDCEC(void) {
 }
 
 int func_004BDD84(void) {
-#ifdef VERSION_SCPS_15096
-    return 2;
-#else
     return 7;
-#endif
 }
 
 int func_004BDF0C(void) {
-#ifdef VERSION_SCPS_15096
-    return 9;
-#else
     return 6;
-#endif
 }
 
 int func_004BE0E4(void) {
-#ifdef VERSION_SCPS_15096
-    return 6;
-#else
     return 7;
-#endif
 }
 
 int func_004BE26C(void) {
-#ifdef VERSION_SCPS_15096
-    return 7;
-#else
     return 5;
-#endif
 }
 
 int func_004BE3F4(void) {
-#ifdef VERSION_SCPS_15096
-    return 5;
-#else
     return 3;
-#endif
 }
 
 int func_004BE5CC(void) {

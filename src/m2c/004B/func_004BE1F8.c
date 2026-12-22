@@ -74,16 +74,6 @@ extern M2C_UNK *D_0072D338;
 extern M2C_UNK *D_0072D340;
 extern s8 D_0072D368;
 
-#ifdef VERSION_SCPS_15096
-M2C_UNK **func_004BE1F8(void **arg0) {
-    M2C_FIELD(*arg0, void (**)(), 4)();
-    if (D_0072D2E8 == 0) {
-        D_0072D340 = &D_006A9450;
-        D_0072D2E8 = 1;
-    }
-    return &D_0072D340;
-}
-#else
 M2C_UNK **func_004BE1F8(void **arg0) {
     M2C_FIELD(*arg0, void (**)(), 4)();
     if (D_0072CE68 == 0) {
@@ -92,4 +82,3 @@ M2C_UNK **func_004BE1F8(void **arg0) {
     }
     return &D_0072D108;
 }
-#endif

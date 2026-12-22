@@ -78,13 +78,16 @@ def version_map():
             elif len(parts) == 3 and parts[0] in ("text", "data"):
                 _map[parts[0]][0].append(int(parts[1], 16))
                 _map[parts[0]][1].append(None if parts[2] == "none" else int(parts[2], 16))
-        _map["direct"] = {}
+        _map["direct"], _map["moved"] = {}, {}
         direct = ROOT / "config" / f"{VERSION}.symbol_addrs.txt"
         if direct.exists():
             for line in direct.read_text(encoding="utf-8").splitlines():
                 m = ENTRY.match(line)
                 if m:
                     _map["direct"][m.group(1)] = int(m.group(2), 16)
+                    base = base_address_of(m.group(1))
+                    if base is not None:
+                        _map["moved"].setdefault(base, int(m.group(2), 16))
     return _map
 
 
@@ -114,7 +117,10 @@ def address_of(name):
     m = TAGGED_NAME.match(name)
     if m:
         return int(m.group(2), 16) if VERSION_TAG.get(VERSION) == m.group(1) else None
-    return to_version(base_address_of(name))
+    base = base_address_of(name)
+    if table is not None and base in table["moved"]:  # another name of a function or object that is placed directly
+        return table["moved"][base]
+    return to_version(base)
 
 
 _sizes = None

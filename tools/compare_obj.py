@@ -24,7 +24,7 @@ import struct
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from symbols import BASEROM, address_of, function_sizes, located_only  # noqa: E402
+from symbols import BASEROM, address_of, base_address_of, function_sizes, located_only  # noqa: E402
 
 FILE_OFFSET = 0x000FF000  # .text to .sdata are one segment: file offset = address - 0xFF000
 SHT_PROGBITS, SHT_SYMTAB, SHT_REL, SHT_REGINFO, SHF_EXECINSTR = 1, 2, 9, 0x70000006, 4
@@ -390,7 +390,8 @@ def compare(path, retail, wanted=(), show_unresolved=False):
             if wanted and name not in wanted:
                 continue
             report.compared += 1
-            is_open = name in open_functions  # its address is known, its code is not expected to match yet
+            # Its address is known, its code is not expected to match yet. The mark counts for the C++ names of a function too.
+            is_open = name in open_functions or f"func_{base_address_of(name) or 0:08X}" in open_functions
             retail_size = sizes.get(address)
             if sizes and retail_size != size:
                 # The whole function must match: a shorter or longer version is not a match, whatever its bytes.
