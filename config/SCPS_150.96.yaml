@@ -1,0 +1,42 @@
+# splat configuration for Ape Escape 3 (NTSC-J: Japan and Asia). Same layout as config/SCUS_975.01.yaml with the
+# addresses of this executable. Names come from build/SCPS_150.96/symbol_addrs.txt, written by
+# tools/version_symbols.py, so the split uses the names of the NTSC-U split. Everything is written under
+# build/SCPS_150.96/.
+name: Ape Escape 3 (NTSC-J)
+sha1: 07a3711c8a7785b663c6094ffe32371ee659410e
+options:
+  basename: SCPS_150.96
+  target_path: baserom/SCPS_150.96
+  base_path: ..
+  platform: ps2
+  compiler: EEGCC
+  build_path: build/SCPS_150.96
+  asm_path: build/SCPS_150.96/asm
+  src_path: build/SCPS_150.96/src
+  asset_path: build/SCPS_150.96/assets
+  ld_script_path: build/SCPS_150.96/SCPS_150.96.ld
+  symbol_addrs_path: [build/SCPS_150.96/symbol_addrs.txt]
+  reloc_addrs_path: [config/SCPS_150.96.reloc_addrs.txt]
+  undefined_funcs_auto_path: build/SCPS_150.96/undefined_funcs_auto.txt
+  undefined_syms_auto_path: build/SCPS_150.96/undefined_syms_auto.txt
+  gp_value: 0x00710FF0          # from .reginfo
+  symbol_name_format: JP_$VRAM  # what has no NTSC-U name: func_JP_XXXXXXXX, D_JP_XXXXXXXX (tools/symbols.py)
+  symbol_name_format_no_rom: JP_$VRAM
+  find_file_boundaries: True
+  section_order: [".text", ".vutext", ".ctors", ".dtors", ".data", ".rodata", ".sdata", ".sbss", ".bss"]
+
+segments:
+  - [0x0, databin, elf_header]
+  - name: main
+    type: code
+    start: 0x1000
+    vram: 0x00100000
+    bss_size: 0x45DC0           # .sbss + .bss (0x709580 .. 0x74F340)
+    subsegments:
+      - [0x1000, asm]           # .text      0x00100000, 0x518660 bytes
+      - [0x519660, bin, vutext] # .vutext    VU microcode, 0x6400 bytes
+      - [0x51FA60, data]        # .ctors .dtors .data
+      - [0x596F80, rodata]      # .rodata
+      - [0x60A000, data]        # .sdata
+  - [0x60A580, bin, elf_tail]   # .reginfo, VU overlays, section names
+  - [0x60CFFC]

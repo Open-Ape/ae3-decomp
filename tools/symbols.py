@@ -22,6 +22,11 @@ BUILD_DIR = ROOT / "build" if VERSION == BASE_VERSION else ROOT / "build" / VERS
 ASM_DIR = ROOT / "asm" if VERSION == BASE_VERSION else BUILD_DIR / "asm"
 ADDRESS_NAME = re.compile(r"^(?:func|D|jtbl)_([0-9A-F]+)$")
 ENTRY = re.compile(r"^\s*([A-Za-z_]\w*)\s*=\s*(0x[0-9A-Fa-f]+)\s*;")
+# func_JP_XXXXXXXX, D_JP_XXXXXXXX: something that only the Japanese version has, with its address there. The split of that
+# version names everything this way that has no NTSC-U name (`symbol_name_format` in its splat configuration), so an
+# address of one version is never taken for an address of another.
+VERSION_TAG = {"SCPS_150.96": "JP", "SCES_536.42": "PAL"}
+TAGGED_NAME = re.compile(r"^(?:func|D|jtbl)_(JP|PAL)_([0-9A-F]{8})$")
 
 _names = None
 
@@ -43,12 +48,15 @@ def named_addresses():
 
 def located_only():
     """Names whose address is known but whose code is not expected to match yet (`located-only` in
-    config/symbol_addrs.txt): their call sites can be checked, and they count as matched only if they match."""
-    path = ROOT / "config" / "symbol_addrs.txt"
-    if not path.exists():
-        return set()
-    return {m.group(1) for line in path.read_text(encoding="utf-8").splitlines()
-            for m in [ENTRY.match(line)] if m and line.rstrip().endswith("located-only")}
+    config/symbol_addrs.txt, or in config/<version>.symbol_addrs.txt for that version): their call sites can be
+    checked, and they count as matched only if they match."""
+    names = set()
+    for path in [ROOT / "config" / "symbol_addrs.txt"] + (
+            [ROOT / "config" / f"{VERSION}.symbol_addrs.txt"] if VERSION != BASE_VERSION else []):
+        if path.exists():
+            names |= {m.group(1) for line in path.read_text(encoding="utf-8").splitlines()
+                      for m in [ENTRY.match(line)] if m and line.rstrip().endswith("located-only")}
+    return names
 
 
 _map = None
@@ -103,6 +111,9 @@ def address_of(name):
     table = version_map()
     if table is not None and name in table["direct"]:
         return table["direct"][name]
+    m = TAGGED_NAME.match(name)
+    if m:
+        return int(m.group(2), 16) if VERSION_TAG.get(VERSION) == m.group(1) else None
     return to_version(base_address_of(name))
 
 

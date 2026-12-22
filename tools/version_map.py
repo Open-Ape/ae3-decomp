@@ -82,6 +82,107 @@ def base_functions():
     return sorted((f[1], f[0], f[2]) for f in out if f[1] is not None)
 
 
+def evidence(funcs, offsets, base, other):
+    """Call targets and data addresses at the same place in both executables, for every function that `offsets`
+    ({NTSC-U address: offset}) places: ({target: Counter of targets there}, {address: Counter of addresses there})."""
+    gp_base, gp_other = gp_value(base), gp_value(other)
+    calls = collections.defaultdict(collections.Counter)
+    data = collections.defaultdict(collections.Counter)
+    for address, _, size in funcs:
+        if address not in offsets:
+            continue
+        upper = {}
+        for a, b in zip(words(base, address, size), words(other, address + offsets[address], size)):
+            op, rs, rt = a >> 26, (a >> 21) & 31, (a >> 16) & 31
+            if op in (2, 3):
+                calls[(a & 0x3FFFFFF) << 2][(b & 0x3FFFFFF) << 2] += 1
+            elif op == 15:
+                upper[rt] = ((a & 0xFFFF) << 16, (b & 0xFFFF) << 16)
+            elif op in IMMEDIATE:
+                if rs == 28:
+                    data[gp_base + sext16(a)][gp_other + sext16(b)] += 1
+                elif rs in upper:
+                    hi_a, hi_b = upper[rs]
+                    if op == 13:
+                        pair = hi_a | (a & 0xFFFF), hi_b | (b & 0xFFFF)
+                    else:
+                        pair = (hi_a + sext16(a)) & 0xFFFFFFFF, (hi_b + sext16(b)) & 0xFFFFFFFF
+                    data[pair[0]][pair[1]] += 1
+                if op in (9, 13) or op < 40 or op == 55:  # the instruction writes rt
+                    upper.pop(rt, None)
+            elif op == 0:
+                upper.pop((a >> 11) & 31, None)
+    return calls, data
+
+
+def share_out(funcs, final, anchors, masked, other_masked, text_start):
+    """Gives every place in the other version to one function. Small functions are often equal to others (empty virtual
+    functions, getters), so where the other version lacks some of them several names can fall on one address. The name
+    that a call site proves keeps it, then the one closest to where its neighbours lie; the rest take a free equal
+    place between their neighbours, or none."""
+    claims = collections.defaultdict(list)
+    for address, _, _ in funcs:
+        if address in final:
+            claims[address + final[address]].append(address)
+    if all(len(names) == 1 for names in claims.values()):
+        return
+    sizes = {a: size for a, _, size in funcs}
+    sure = [a for a in sorted(final) if len(claims[a + final[a]]) == 1 and (a in anchors or sizes[a] >= 64)]
+    places = [a + final[a] for a in sure]
+    # neighbours count only while their order is the same in both versions
+    keep = set(rising(places))
+    sure = [a for i, a in enumerate(sure) if i in keep]
+    losers = []
+    for place, names in claims.items():
+        if len(names) > 1:
+            def distance(a):
+                i = bisect.bisect_left(sure, a)
+                near = [final[sure[k]] for k in (i - 1, i) if 0 <= k < len(sure)]
+                return (0 if a in anchors else 1, min(abs(final[a] - d) for d in near) if near else 0)
+            names = sorted(names, key=distance)
+            losers += names[1:]
+    for a in losers:
+        del final[a]
+    taken = {a + d for a, d in final.items()}
+    for a in sorted(losers):
+        i = bisect.bisect_left(sure, a)
+        low = sure[i - 1] + final[sure[i - 1]] + sizes[sure[i - 1]] if i > 0 else text_start
+        high = sure[i] + final[sure[i]] if i < len(sure) else text_start + 4 * len(other_masked)
+        previous = max((p + d for p, d in ((q, final[q]) for q in range(a - 0x4000, a, 4) if q in final)
+                        if low <= p + d < high), default=low)
+        for place in range(max(low, previous), high, 4):
+            k = (place - text_start) // 4
+            if place not in taken and other_masked[k:k + len(masked[a])] == masked[a] and starts_function(other_masked, k):
+                final[a] = place - a
+                taken.add(place)
+                break
+
+
+def rising(values):
+    """Indices of a longest increasing subsequence."""
+    tails, ends, back = [], [], []
+    for i, value in enumerate(values):
+        k = bisect.bisect_left(tails, value)
+        if k == len(tails):
+            tails.append(value)
+            ends.append(i)
+        else:
+            tails[k], ends[k] = value, i
+        back.append(ends[k - 1] if k else -1)
+    out, i = [], ends[-1] if ends else -1
+    while i >= 0:
+        out.append(i)
+        i = back[i]
+    return out
+
+
+def starts_function(code, k):
+    """True if the word before index k (padding skipped) ends a function: `jr $ra` or `j` and its delay slot."""
+    while k > 0 and code[k - 1] == 0 and not (k > 1 and (code[k - 2] == 0x03E00008 or code[k - 2] >> 26 == 2)):
+        k -= 1
+    return k < 2 or code[k - 2] == 0x03E00008 or code[k - 2] >> 26 == 2
+
+
 def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
@@ -109,33 +210,7 @@ def main():
                 break
 
     # call targets and data addresses seen at the same place in both versions
-    gp_base, gp_other = gp_value(base), gp_value(other)
-    calls = collections.defaultdict(collections.Counter)
-    data = collections.defaultdict(collections.Counter)
-    for address, _, size in funcs:
-        if address not in first:
-            continue
-        upper = {}
-        for a, b in zip(words(base, address, size), words(other, address + first[address], size)):
-            op, rs, rt = a >> 26, (a >> 21) & 31, (a >> 16) & 31
-            if op in (2, 3):
-                calls[(a & 0x3FFFFFF) << 2][(b & 0x3FFFFFF) << 2] += 1
-            elif op == 15:
-                upper[rt] = ((a & 0xFFFF) << 16, (b & 0xFFFF) << 16)
-            elif op in IMMEDIATE:
-                if rs == 28:
-                    data[gp_base + sext16(a)][gp_other + sext16(b)] += 1
-                elif rs in upper:
-                    hi_a, hi_b = upper[rs]
-                    if op == 13:
-                        pair = hi_a | (a & 0xFFFF), hi_b | (b & 0xFFFF)
-                    else:
-                        pair = (hi_a + sext16(a)) & 0xFFFFFFFF, (hi_b + sext16(b)) & 0xFFFFFFFF
-                    data[pair[0]][pair[1]] += 1
-                if op in (9, 13) or op < 40 or op == 55:  # the instruction writes rt
-                    upper.pop(rt, None)
-            elif op == 0:
-                upper.pop((a >> 11) & 31, None)
+    calls, _ = evidence(funcs, first, base, other)
 
     # second pass: called functions are fixed by their call sites, the others follow the fixed ones around them
     sizes = {a: size for a, _, size in funcs}
@@ -160,6 +235,9 @@ def main():
     for a, b in zip(order, order[1:]):
         if a + final[a] + sizes[a] > b + final[b]:
             final[a] = final[b] if other_equal(a + final[b], masked[a]) else final[a]
+    share_out(funcs, final, anchors, masked, other_masked, text_start)
+    gp_other = gp_value(other)
+    _, data = evidence(funcs, final, base, other)
 
     lines = [f"# Addresses of {version} for the names of this repository (NTSC-U addresses). Written by",
              f"# tools/version_map.py {version}; read by tools/symbols.py when VERSION={version}.",

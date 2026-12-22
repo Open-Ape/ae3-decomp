@@ -7,6 +7,7 @@ import sys
 EXPECTED = {
     "SCUS_975.01": "475f5225b1be4890e114063ece0578baa3dce89d",  # NTSC-U
     "SCES_536.42": "1820c036efc563dc05a69f142f99cbfa2a44d54d",  # PAL (En, Fr, De, Es, It)
+    "SCPS_150.96": "07a3711c8a7785b663c6094ffe32371ee659410e",  # NTSC-J (Japan and Asia)
 }
 version = os.environ.get("VERSION") or "SCUS_975.01"
 if version not in EXPECTED:

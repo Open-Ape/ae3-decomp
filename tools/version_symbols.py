@@ -12,7 +12,7 @@ import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from symbols import BASE_VERSION, BUILD_DIR, ENTRY, ROOT, VERSION, address_of, version_map  # noqa: E402
+from symbols import BASE_VERSION, BUILD_DIR, ENTRY, ROOT, VERSION, address_of  # noqa: E402
 
 LABEL = re.compile(r"^(glabel|dlabel|jlabel) ((?:func|D|jtbl)_[0-9A-F]{8})\s*$")
 
@@ -32,8 +32,11 @@ def main():
         used[address] = name
         lines.append(f"{name} = 0x{address:08X};{' // ' + attributes if attributes else ''}")
 
-    for name in version_map()["direct"]:
-        add(name, "type:func")
+    direct = ROOT / "config" / f"{VERSION}.symbol_addrs.txt"
+    for line in direct.read_text(encoding="utf-8").splitlines() if direct.exists() else []:
+        m = ENTRY.match(line)
+        if m:  # functions, unless the line says that it is data
+            add(m.group(1), "" if "type:data" in line else "type:func")
     for line in (ROOT / "config" / "symbol_addrs.txt").read_text(encoding="utf-8").splitlines():
         m = ENTRY.match(line)
         if m:

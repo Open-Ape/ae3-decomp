@@ -57,7 +57,7 @@ def main():
     if args.badge:
         badge = args.badge
         share = 100.0 * len(done) / max(1, len(sizes))
-        label = {"SCUS_975.01": "NTSC-U", "SCES_536.42": "PAL"}.get(VERSION, VERSION)
+        label = {"SCUS_975.01": "NTSC-U", "SCES_536.42": "PAL", "SCPS_150.96": "NTSC-J"}.get(VERSION, VERSION)
         badge.write_text(json.dumps({"schemaVersion": 1, "label": label, "message": f"{share:.2f}% of functions",
                                      "color": "blue"}) + "\n", encoding="utf-8", newline="\n")
     if args.markdown:

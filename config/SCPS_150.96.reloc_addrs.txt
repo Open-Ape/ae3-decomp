@@ -1,0 +1,1 @@
+// Loads at a plain offset that splat pairs with an unrelated lui (none known in this version).
