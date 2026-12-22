@@ -1,0 +1,8 @@
+// GCC 3.2 std::map<std::string, bool> instantiation used by func_003897A4. 0x005B7EF0 and 0x00626C68 also carry older placeholder names in cpp_symbols.txt.
+_ZNSt3mapISsbSt4lessISsESaISt4pairIKSsbEEEixERS3_ = 0x005B7E24; // type:func
+_ZNSt8_Rb_treeISsSt4pairIKSsbESt10_Select1stIS2_ESt4lessISsESaIS2_EE11lower_boundERS1_ = 0x005B7704; // type:func
+_ZNSt8_Rb_treeISsSt4pairIKSsbESt10_Select1stIS2_ESt4lessISsESaIS2_EE13insert_uniqueESt17_Rb_tree_iteratorIS2_RS2_PS2_ERKS2_ = 0x005B7784; // type:func
+_ZNSt4pairIKSsbED1Ev = 0x005B7DE4; // type:func
+_ZNSt17_Rb_tree_iteratorISt4pairIKSsbERS2_PS2_EC1ERKS5_ = 0x005B7EF0; // type:func
+_ZNSaIcED2Ev = 0x00626C68; // type:func
+_ZNSaIcED1Ev = 0x00626C70; // type:func

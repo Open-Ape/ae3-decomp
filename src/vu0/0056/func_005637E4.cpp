@@ -1,0 +1,108 @@
+#include "common.h"
+
+/* Constructor. Layout inferred from the stores here and from func_005638F4 and func_00563A54. */
+typedef float Vec __attribute__((vector_size(16)));
+typedef int Words __attribute__((vector_size(16)));
+typedef long long Pair __attribute__((vector_size(16)));
+/* matching device: vf0 supplies the last row of the identity matrix. */
+register Vec unit asm("vf0");
+
+struct Matrix { u128 x, y, z, w; Matrix(); };
+struct Sound { u8 pad[0x50]; };
+struct Handle { s16 low, high; };
+struct Track {
+    void *vt;
+    u8 pad4[0xC];
+    u128 point;
+    s32 active;
+    s32 f14;
+    f32 f18;
+    f32 f1C;
+    s32 f20;
+    s32 f24;
+};
+struct Object {
+    u8 pad0[0x10];
+    s32 f10;
+    s32 f14;
+    s32 f18;
+    u8 pad1C[4];
+    u128 q20;
+    Matrix matrix;
+    s32 f70;
+    u8 pad74[0xC];
+    Sound sound;
+    f32 height;
+    bool visible;
+    Handle first;
+    Handle second;
+    void *owner;
+    Handle third;
+    u8 padE8[8];
+    Track track;
+    bool playing;
+    f32 phase;
+};
+
+extern "C" {
+extern u8 D_006A3298[];
+void func_00441F40(Matrix *) throw();
+void func_003134F0(Sound *) throw();
+f32 func_0030EBFC(void *);
+void func_005637E4(Object *self, void *model, void *owner);
+}
+
+inline Matrix::Matrix()
+{
+    func_00441F40(this);
+}
+
+static inline void setIdentity(Object *self)
+{
+    /* matching device: one more quadword below the matrix, as in the original frame. */
+    u128 unused[1];
+    Matrix m;
+    Pair zero = (Pair)(__int128_t)0;
+    Pair w = __builtin_mips5900_pcpyud(zero, (Pair)__builtin_mips5900_prot3w((Words)unit));
+    u128 y = (u128)__builtin_mips5900_pcpyud(w, zero);
+    u128 x = (u128)__builtin_mips5900_prot3w((Words)y);
+    u128 z = (u128)__builtin_mips5900_prot3w((Words)x);
+    m.w = (u128)w;
+    m.y = y;
+    m.x = x;
+    m.z = z;
+    self->matrix = m;
+}
+
+void func_005637E4(Object *self, void *model, void *owner)
+{
+    self->f10 = 0;
+    self->f14 = 0;
+    self->f18 = 0;
+    self->q20 = 0;
+    setIdentity(self);
+    self->f70 = 0;
+    func_003134F0(&self->sound);
+    self->height = func_0030EBFC(model);
+    self->visible = false;
+    self->first.low = -1;
+    self->first.high = -1;
+    self->second.low = -1;
+    self->second.high = -1;
+    self->owner = owner;
+    self->third.low = -1;
+    self->third.high = -1;
+    void *table = D_006A3298;
+    /* matching device: store the height before anything that follows the call. */
+    __asm__("" : "+r"(table) : "m"(self->height));
+    self->track.vt = table;
+    self->track.point = 0;
+    self->track.active = 0;
+    self->track.f14 = 1;
+    self->track.f18 = 1.0f;
+    self->track.f1C = 1.0f;
+    self->track.f20 = 0;
+    self->track.f24 = 0;
+    self->playing = false;
+    self->phase = 0.0f;
+}
