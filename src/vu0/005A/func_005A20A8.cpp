@@ -130,7 +130,11 @@ void func_005A20A8(Action *self)
         if (func_003439A0(actor, 4)) {
             Enter(self, D_0070F768);
         } else {
+#ifdef VERSION_SCPS_15096
+            func_003497A8(sound, 40);
+#else
             func_003497A8(sound, 41);
+#endif
             func_00349B2C(sound, D_0070F868);
             Enter(self, D_0070F6E8);
         }

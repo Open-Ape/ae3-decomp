@@ -117,6 +117,9 @@ static inline f32 maximum(f32 a, f32 b)
 
 extern "C" {
 extern f32 D_00697004, D_00697008;
+#ifdef VERSION_SCPS_15096
+extern f32 D_0069700C;
+#endif
 extern const s128 D_0070A3D0;
 Handle *func_00344D90(Actor *);
 s32 func_003439A0(Actor *, s32);
@@ -209,8 +212,10 @@ extern "C" void func_005845F4(Action *self)
         Info *aimInfo = self->info;
         aimInfo->direction = func_0034526C(actor);
         aimInfo->turn = 12.0f;
+#ifndef VERSION_SCPS_15096
         if (actor->motion == 0x15)
             actor->motion = 0x16;
+#endif
         s32 run = 0;
         if (!actor->active && func_003439A0(actor, 2)) {
             Vec aim = (Vec)func_003451A0(actor);
@@ -253,7 +258,11 @@ extern "C" void func_005845F4(Action *self)
             func_00350FA8(&clip, text.text);
             func_0031AF8C(func_0031B15C(handle->node->upper), &clip, blend, 1.5f);
             Layer *layer = handle->node->layer;
+#ifdef VERSION_SCPS_15096
+            layer->speed = (layer->speed * D_00697008 * D_0069700C + 4.0f) * D_00697004 / D_0069700C;
+#else
             layer->speed = (layer->speed * D_00697008 + 4.0f) * D_00697004;
+#endif
             self->info->rate = shoots.item[self->info->side].rate;
         }
         if (d < 0.93969297f && (func_00343800(actor) || !func_003439A0(actor, 2)))

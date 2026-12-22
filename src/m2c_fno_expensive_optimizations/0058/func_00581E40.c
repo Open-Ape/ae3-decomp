@@ -16,7 +16,11 @@ void func_00581E40(void *arg0) {
     void *temp_s0;
 
     temp_s0 = M2C_FIELD(arg0, void **, 0x20);
+#ifdef VERSION_SCPS_15096
+    func_00165220(arg0 + 0x74);
+#else
     func_00165220(arg0 + 0x76);
+#endif
     M2C_FIELD(temp_s0, s32 *, 0x48C) = (s32) (M2C_FIELD(temp_s0, s32 *, 0x48C) & ~0x100);
     M2C_FIELD(temp_s0, s32 *, 0x414) = 1;
     func_0034683C(temp_s0);

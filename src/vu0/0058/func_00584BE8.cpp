@@ -46,6 +46,20 @@ static inline s128 normalize(Vec v)
     return (s128)__builtin_mips5900_vmulf(15, v, inverse, v);
 }
 
+#ifdef VERSION_SCPS_15096
+/* The Japanese version draws its random numbers inline. */
+static inline f32 randomBetween(f32 low, f32 high)
+{
+    Vec v;
+    /* matching device: draw the next number (1 to 2) from the VU0 random register, in statement order. */
+    asm volatile("vrnext.x %0,R" : "=j"(v));
+    v = __builtin_mips5900_vsubbc(1, v, unit, 8, v);
+    f32 x;
+    asm("sll %0,%1,0" : "=r"(x) : "r"(v));
+    return x * (high - low) + low;
+}
+#endif
+
 static inline s128 pack(f32 x, f32 y, f32 z, f32 w)
 {
     s128 zw = m2c_ee_ppacw_bits(w, z);
@@ -73,9 +87,11 @@ Effect *func_0016533C(Handle *);
 extern "C" void func_00584BE8(Action *self, s128 *target, s128 aim)
 {
     s128 point = *target;
+#ifndef VERSION_SCPS_15096
     s128 start;
     /* matching device: empty; keeps the unclipped point in its own register. */
     asm("" : "=r"(start) : "0"(point));
+#endif
     s128 direction = normalize((Vec)aim);
     s32 stance = 2;
     /* matching device: step one pointer to the field, and name it, so that both use one register. */
@@ -91,6 +107,7 @@ extern "C" void func_00584BE8(Action *self, s128 *target, s128 aim)
     }
     *nextStance = stance;
 
+#ifndef VERSION_SCPS_15096
     Owner *owner = self->owner;
     s128 base = setY(owner->position, owner->height);
     base = setY(base, getY((Vec)start));
@@ -109,10 +126,15 @@ extern "C" void func_00584BE8(Action *self, s128 *target, s128 aim)
         middle = __builtin_mips5900_vadd(15, (Vec)scaled, middle, middle);
         point = (s128)middle;
     }
+#endif
 
     void *shots = func_00221680();
     func_00238F04(shots, D_0070A4D0, point, direction, func_00221644());
+#ifdef VERSION_SCPS_15096
+    f32 size = randomBetween(0.8f, 1.2f);
+#else
     f32 size = func_0036F548(&D_00698E48, 0.8f, 1.2f);
+#endif
     /* matching device: one-element arrays and pointers keep both addresses in saved registers. */
     Handle handles[1];
     Name names[1];

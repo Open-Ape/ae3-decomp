@@ -130,10 +130,14 @@ extern "C" void func_00580668(Action *self)
         self->delay = (s32)(D_00635484 * 8.49999809f * 0.0166666657f);
     }
     Request request;
+#ifdef VERSION_SCPS_15096
+    request.kind = 0x35;
+#else
     s32 kind = 0x25;
     if (!func_00343800(actor))
         kind = 0x35;
     request.kind = kind;
+#endif
     request.range = 40.0f;
     request.mode = 6;
     func_0033F41C(actor, &request);

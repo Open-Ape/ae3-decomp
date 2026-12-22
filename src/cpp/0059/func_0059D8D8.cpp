@@ -49,7 +49,7 @@ f32 func_00344DC4(Actor *);
 void func_0034F2A0(State *);
 s32 func_003500B4(State *);
 void func_0034C02C(void *, s32, s32);
-extern f32 D_00697004;
+extern f32 D_00697000, D_00697004, D_0069700C;
 
 static inline f32 integral(f32 value)
 {
@@ -117,7 +117,11 @@ s32 func_0059D8D8(State *self)
         if (trigger <= frame) {
             if (!func_003500B4(self) && self->action != 3) {
                 Motion *motion = func_00344D90(actor)->node->motion;
+#ifdef VERSION_SCPS_15096
+                motion->time = self->settings.restart * D_00697000 / D_0069700C;
+#else
                 motion->time = self->settings.restart * D_00697004;
+#endif
                 result = 2;
             } else {
                 func_0034C02C(actor->list, 1, 0);

@@ -7,7 +7,11 @@ typedef struct {
     Pos position;
     u8 pad1C4[12];
     u8 entries[4][6];
+#ifdef VERSION_SCPS_15096
+    u8 pad1E8[0x56C];
+#else
     u8 pad1E8[0x574];
+#endif
     s32 first, second;
     u32 pad764;
     void *owned;

@@ -133,6 +133,20 @@ static inline Vec reverse(Vec dir)
     return __builtin_mips5900_vsub(15, zero, dir, zero);
 }
 
+#ifdef VERSION_SCPS_15096
+/* The Japanese version draws most of its random numbers inline. */
+static inline f32 randomBetween(f32 low, f32 high)
+{
+    /* matching device: vf0 supplies the one to subtract. */
+    register Vec unit asm("vf0");
+    Vec v;
+    /* matching device: draw the next number (1 to 2) from the VU0 random register, in statement order. */
+    asm volatile("vrnext.x %0,R" : "=j"(v));
+    v = __builtin_mips5900_vsubbc(1, v, unit, 8, v);
+    return getX((s128)v) * (high - low) + low;
+}
+#endif
+
 }
 
 extern "C" {
@@ -296,9 +310,19 @@ s32 func_00589BFC(Action *self)
             if (self->timer == 0) {
                 func_003555C4(main);
                 ++self->phase;
+#ifdef VERSION_SCPS_15096
+                f32 height = randomBetween(40.0f, 60.0f);
+                /* matching device: load the shortest time before the branch, outside the block of the draw. */
+                f32 shortest = 0.4f;
+#else
                 f32 height = func_0036F548(&D_00698E48, 40.0f, 60.0f);
+#endif
                 if (self->count >= count) {
+#ifdef VERSION_SCPS_15096
+                    f32 length = randomBetween(shortest, 0.45f);
+#else
                     f32 length = func_0036F548(&D_00698E48, 0.4f, 0.45f);
+#endif
                     f32 delay = length - 0.05f;
                     body->pitch.previous = body->pitch.current;
                     body->pitch.target = 3.05432582f;
@@ -329,8 +353,8 @@ s32 func_00589BFC(Action *self)
                     body->offset.time = body->offset.duration = 0;
                     func_003452F8(body, v, func_0057F64C, 30.0f, 1.0f);
                     f32 x = getX(v);
-                    /* matching device: empty; keeps the zero in its register for the next pack. */
-                    asm("" : "+r"(none));
+                    /* matching device: empty; keeps the zero in its register for the next pack, after the rotation. */
+                    asm("" : "+r"(none) : "r"(v));
                     f32 z = getX(m2c_ee_pcpyud(v, none));
                     s128 side = m2c_ee_vec4_bits(z, 0, x, 0);
                     for (s32 i = 0; i < 2; ++i) {
@@ -350,7 +374,11 @@ s32 func_00589BFC(Action *self)
                     func_0020C0F8(0.4f, 2.0f, 0.4f, 0);
                     func_00168838(0.4f, 0.5f);
                 } else {
+#ifdef VERSION_SCPS_15096
+                    f32 length = randomBetween(0.1f, 0.4f);
+#else
                     f32 length = func_0036F548(&D_00698E48, 0.1f, 0.4f);
+#endif
                     body->lift.oldHeight = body->lift.height = 0;
                     body->lift.duration = length;
                     body->lift.time = 0;

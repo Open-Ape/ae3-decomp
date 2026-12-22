@@ -7,6 +7,7 @@ void *func_001DE4FC(void);
 void func_001E2664(void *, s32, s32, s32, s32, f32);
 s32 func_001EB0D8(s32, void *);
 
+#ifndef VERSION_SCPS_15096 /* the Japanese version is in src/jp/001E/text_entry_create.cpp */
 void *func_001E2750(void *self, s32 id) {
     s32 code;
     s32 found;
@@ -52,3 +53,4 @@ void *func_001E2750(void *self, s32 id) {
     }
     return result;
 }
+#endif

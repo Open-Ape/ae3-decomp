@@ -45,6 +45,26 @@ static inline s128 setY(s128 v, f32 y)
     return m2c_ee_pcpyld(m2c_ee_pcpyud(v, v), lo);
 }
 
+#ifdef VERSION_SCPS_15096
+typedef f32 Vec __attribute__((vector_size(16)));
+register Vec unit asm("vf0");
+
+/* The Japanese version draws its random numbers inline; this one is between 0 and 1. */
+static inline f32 randomUnit()
+{
+    /* matching device: name the vector register; this folder is built without the VU0 option. */
+    register Vec v asm("vf1");
+    /* matching device: draw the next number (1 to 2) from the VU0 random register, in statement order. */
+    asm volatile("vrnext.x %0,R" : "=j"(v));
+    v = __builtin_mips5900_vsubbc(1, v, unit, 8, v);
+    f32 x;
+    asm("sll %0,%1,0" : "=r"(x) : "r"(v));
+    return x;
+}
+
+static inline f32 randomBetween(f32 low, f32 high) { return randomUnit() * (high - low) + low; }
+#endif
+
 }
 
 extern "C" {
@@ -75,12 +95,20 @@ void func_005881B4(Action *self, u8 start)
         func_00350FA8((s32)&anim, (s32)D_0070AD28);
         func_0031AF8C(func_00344DA0(body), &anim, 0, 1.0f)->settings->active = 1;
     }
+#ifdef VERSION_SCPS_15096
+    f32 scale = self->count ? randomBetween(1.3f, 1.8f) : 1.75f;
+#else
     f32 scale = self->count ? func_0036F548(&D_00698E48, 1.3f, 1.8f) : 1.75f;
+#endif
     Handle handle;
+    /* matching device: take the address of the handle before the name is built. */
+    Handle *out = &handle;
     Name name = func_0035AB88(D_0070AA28);
     s128 pos = setY(body->position, body->height);
-    s128 size = m2c_ee_vec4_bits(scale, scale, scale, 0.0f);
-    func_00165518(&handle, &name.lo, pos, size);
+    s128 xy = m2c_ee_ppacw_bits(scale, scale);
+    s128 zw = m2c_ee_ppacw_bits(0.0f, scale);
+    s128 size = m2c_ee_ppacw(zw, xy);
+    func_00165518(out, &name.lo, pos, size);
     self->handle = handle;
 
     f32 strength;
@@ -90,7 +118,11 @@ void func_005881B4(Action *self, u8 start)
         func_00168968(0.4f, 15.0f, 10.0f);
         func_00168AD8(0.8f, 0.4f);
         func_00168838(1.0f, 0.7f);
+#ifdef VERSION_SCPS_15096
+        func_003497A8(&body->sound, 46);
+#else
         func_003497A8(&body->sound, 47);
+#endif
         func_00349BDC((s32)&body->sound, (s32)D_0070AD38, 0);
         func_00349B50(&body->sound, D_0070AD50);
     } else {
@@ -98,7 +130,11 @@ void func_005881B4(Action *self, u8 start)
         func_0020C0F8(0.2f, 3.0f, 0.7f, 0.0f);
         func_00168AD8(0.4f, 0.1f);
         func_00168838(0.75f, 0.5f);
+#ifdef VERSION_SCPS_15096
+        const char *sound = randomUnit() * 2.0f != 0.0f ? D_0070AA10 : D_0070AD68;
+#else
         const char *sound = func_0036F548(&D_00698E48, 0.0f, 2.0f) != 0.0f ? D_0070AA10 : D_0070AD68;
+#endif
         func_00349B50(&body->sound, sound);
     }
     void *target = body->link->item->target;

@@ -13,7 +13,11 @@ struct Camera { u8 pad[0x204]; Settings settings; };
 struct Action {
     u8 pad[0x30];
     Handler state;
+#ifdef VERSION_SCPS_15096
+    u8 pad38[0x54];
+#else
     u8 pad38[0x60];
+#endif
     f32 time;
 };
 struct Self { u8 pad[0xC]; Action *action; };

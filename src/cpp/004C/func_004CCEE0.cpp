@@ -50,6 +50,38 @@ struct Tree {
     void clear() { func_004CD1E8(this); }
 };
 
+#ifdef VERSION_SCPS_15096
+// The Japanese version has three strings, one name for every language and no events; the map is at +0x20.
+extern "C" char D_006DBD90[];
+
+struct Obj {
+    String s0, s1, s2;
+    s32 pad;
+    s32 a, b, c, d;
+    Tree map;
+};
+
+extern "C" void func_004CCEE0(Obj *self)
+{
+    self->s0.init();
+    self->s1.init();
+    self->s2.init();
+    {
+        TreeAlloc ta;
+        func_004CD304(&self->map, ta);
+    }
+    self->map.count = 0;
+    func_004CD344(&self->map);
+
+    self->s0 = D_006DBD90;
+    self->s2 = self->s0;
+    self->d = 0;
+    self->c = 0;
+    self->b = 0;
+    self->a = 0;
+    self->map.clear();
+}
+#else
 struct Obj {
     String s0, s1, s2, s3, s4, s5, s6;
     s32 pad;
@@ -116,4 +148,4 @@ extern "C" void func_004CCEE0(Obj *self)
     self->a = 0;
     self->map.clear();
 }
-
+#endif

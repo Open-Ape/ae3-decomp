@@ -25,7 +25,11 @@ void func_00203660();
 void _ZN16PlayStatusBackup8_restoreEb(Backup *, bool);
 void func_00271964(Backup *);
 void _ZdlPv(void *);
+#ifdef VERSION_SCPS_15096
+void func_003658C8();
+#else
 void func_0036352C();
+#endif
 void func_001EAB00(s32);
 void func_0026F184();
 void func_002C5D6C(void *);
@@ -83,7 +87,11 @@ extern "C" s32 func_00553A3C(Scene *self)
             _ZN16PlayStatusBackup8_restoreEb(b.p, false);
             b.reset();
         }
+#ifdef VERSION_SCPS_15096
+        func_003658C8();
+#else
         func_0036352C();
+#endif
         func_001EAB00(3);
         return func_0020C378(D_00701390, D_00701370);
     }

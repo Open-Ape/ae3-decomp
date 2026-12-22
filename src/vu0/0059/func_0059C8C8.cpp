@@ -54,7 +54,7 @@ void func_00335818(u8 *, u128, f32);
 s32 func_003439A0(Actor *, s32);
 void *func_00335FD4(Actor *, s32, u8, s32);
 s32 func_00335F9C(Actor *);
-extern f32 D_00697004;
+extern f32 D_00697000, D_00697004, D_0069700C;
 extern u8 *D_00697208;
 
 static inline Vec setHeight(u128 position, f32 height)
@@ -80,7 +80,11 @@ void *func_0059C8C8(State *self)
 
     if (list->type - 2 < 2U && self->index == 0 && self->mode == 1) {
         Motion *motion = func_00344D90(actor)->node->motion;
+#ifdef VERSION_SCPS_15096
+        motion->time = D_00697000 * 18.0f / D_0069700C;
+#else
         motion->time = D_00697004 * 18.0f;
+#endif
         if (!func_00350970()) {
             Vec delta = actor->direction;
             delta = __builtin_mips5900_vmulf(15, delta, 10.0f, delta);

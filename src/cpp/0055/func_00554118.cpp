@@ -25,7 +25,11 @@ void func_0015A830(void *);
 void *func_00554118(Owner *self)
 {
     if (!func_0025B980(self->target))
+#ifdef VERSION_SCPS_15096
+        return (void *)func_0020C378(D_007014C0, D_007014A0);
+#else
         return func_00208BF4(func_0020C378(D_007014A0, D_007014C0));
+#endif
     func_0015A7C0(self->state);
     func_0015A8A0(self->state);
     func_0015A910(self->state);

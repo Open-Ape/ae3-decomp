@@ -68,9 +68,14 @@ struct Self {
     u8 pad24[0x40];
     bool started;
     u8 pad65[7];
+#ifdef VERSION_SCPS_15096
+    s32 effectFrame, frame;
+    bool announced;
+#else
     bool announced;
     f32 elapsed;
     s32 effectDelay, sparkDelay, step;
+#endif
 };
 struct Status { u8 pad[0x151]; bool active; };
 struct Link { u8 pad[8]; Status *status; };
@@ -125,6 +130,39 @@ extern const char D_0070FE30[], D_0070FE90[], D_0070FEA0[], D_0070FEB8[], D_0070
 extern u8 D_00698E48[];
 extern f32 D_00635484, D_00635488;
 }
+
+#ifdef VERSION_SCPS_15096
+/* A random number from 0 up to 1, drawn from the VU0 generator. */
+static inline f32 random_unit()
+{
+    typedef float Lanes __attribute__((vector_size(16)));
+    /* matching device: vf0 supplies the constant 1. */
+    register Lanes one asm("vf0");
+    Lanes drawn;
+    f32 value;
+    /* matching device: draw with an asm statement, so that the subtraction follows directly. The number is read as
+       well as written, which keeps its register free of the values before it. */
+    __asm__ volatile("vrnext.x %0,R" : "+j"(drawn));
+    drawn = __builtin_mips5900_vsubbc(1, drawn, one, 8, drawn);
+    /* matching device: read the low vector word as a float. */
+    __asm__("sll %0,%1,0" : "=r"(value) : "r"(drawn));
+    return value;
+}
+
+static inline f32 random_between(f32 low, f32 high)
+{
+    f32 unit = random_unit();
+    return low + (high - low) * unit;
+}
+
+/* matching device: the remainder without the check for a zero divisor that the flags of this file add. */
+static inline s32 Remainder(s32 value, s32 divisor)
+{
+    register s32 rest asm("t6") = divisor;
+    __asm__("div $0,%1,%0\n\tmfhi %0" : "+r"(rest) : "r"(value) : "hi", "lo");
+    return rest;
+}
+#endif
 
 static inline void ResetVelocity(Body *body, u128 v)
 {
@@ -225,6 +263,40 @@ extern "C" s32 func_005A4DCC(Self *self)
     register Vec r2 asm("vf2") = body->joint.row[2];
     register Vec r3 asm("vf3") = body->joint.row[3];
     Vec origin = Origin(r0, r1, r2, r3);
+#ifdef VERSION_SCPS_15096
+    /* matching device: the last row stays live, so the product takes a register of its own. */
+    void *mover = body;
+    __asm__("" :: "j"(r3));
+    if (func_00344D90(mover)->status->active && Remainder(self->frame, 12) == 0) {
+        Vec v = func_00359D08();
+        v = __builtin_mips5900_vmulf(15, v, 20.0f, v);
+        Vec pos = __builtin_mips5900_vadd(15, origin, v, v);
+        f32 scale = random_between(0.8f, 2.0f);
+        /* matching device: these names give the order in which the arguments are formed. */
+        register const char *effect asm("a1") = D_0070FE90;
+        u16 *out = handle;
+        func_0035AB88(&key, effect);
+        Key *effectName = &key;
+        Vec size = MakeVec(scale, scale, scale, 0.0f);
+        func_00165518(out, effectName, (u128)pos, size);
+    }
+    if (self->frame == 30) {
+        if (func_0032D214()) {
+            Item *owner = func_0032D214();
+            Item *item = owner->vt->lookup(owner, D_0070FE80);
+            /* matching device: the loop notes keep the constant ahead of the load of the function table. */
+            register f32 level asm("$f12");
+            for (;;) {
+                level = -1.0f;
+                break;
+            }
+            item->vt->set(item, level);
+        }
+    }
+    if (self->frame == self->effectFrame)
+        func_00332428(body->effect, 1);
+    if (self->frame == 260) {
+#else
     /* matching device: the last row stays live, so the product takes a register of its own. */
     void *mover = body;
     __asm__("" :: "j"(r3));
@@ -263,6 +335,7 @@ extern "C" s32 func_005A4DCC(Self *self)
         self->step = 2;
     }
     if (self->step == 2 && self->elapsed >= 4.33333302f) {
+#endif
         func_00349B50(body->sound, D_0070FED8);
         func_00168AD8(1.0f, 0.5f);
         func_00168838(0.5f, 0.6f);
@@ -273,8 +346,19 @@ extern "C" s32 func_005A4DCC(Self *self)
         func_00165518(handle, &key, (u128)__builtin_mips5900_vadd(15, pos, offset, pos), size);
         M2C_FIELD(func_001652F0(handle), s32 *, 4) = 6;
         func_0020C0F8(0.5f, 4.0f, 3.0f, 0.0f);
+#ifdef VERSION_SCPS_15096
+    }
+    if (self->frame == 250) {
+        func_0020C0F8(0.7f, 1.0f, 0.9f, 0.0f);
+        func_00349B2C(body->sound, D_0070FEA0);
+        func_00349B50(body->sound, D_0070FEB8);
+        func_00349B50(body->sound, D_0070FEC8);
+    }
+    self->frame++;
+#else
         self->step = 3;
     }
     self->elapsed += D_00635488;
+#endif
     return 0;
 }

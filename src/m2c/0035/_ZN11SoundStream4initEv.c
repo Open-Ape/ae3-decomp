@@ -49,6 +49,14 @@ static inline Mgr *GetMgr(void)
 static inline s32 GetRes(Mgr *m, s32 id, s32 *res) { return func_001DB6A4(m, id, res); }
 static inline s32 Parse(void *buf, s32 *a, s32 *b) { return func_001008E0(buf, a, b); }
 
+#ifdef VERSION_SCPS_15096
+void _ZN11SoundStream4initEv(void)
+{
+    func_003F69D8();
+    func_003F6A68(0, 2);
+    D_00742C48.iopMem = sceSifAllocSysMemory(0, D_00742C48.size, 0);
+}
+#else
 void _ZN11SoundStream4initEv(void)
 {
     s32 id;
@@ -85,3 +93,4 @@ void _ZN11SoundStream4initEv(void)
     func_001DB798(m, id);
 #endif
 }
+#endif

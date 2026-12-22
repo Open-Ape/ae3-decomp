@@ -64,6 +64,7 @@ s32 func_00560B40(Action *self, s32 flags)
         func_00277118(body, 0, 1.5f);
         self->time = 0.0f;
         func_00317F60(actor);
+#ifndef VERSION_SCPS_15096
         if (actor->kind == 1) {
             s32 handle[4];
             Name copy, key;
@@ -83,6 +84,7 @@ s32 func_00560B40(Action *self, s32 flags)
             key = D_00705530;
             func_0036252C(&key, center, 64, 64, 1.0f, 0, 0, 0);
         }
+#endif
     }
     self->time += D_00635488;
     if (self->time < self->duration)

@@ -26,7 +26,11 @@ void func_005945D4(void *arg0) {
     M2C_FIELD(M2C_FIELD(func_0031AF8C(func_00344DA0(temp_s0), sp, 0xA, 1.3f), void **, 0x140), s32 *, 0x40) = 2;
     func_003482C0(temp_s2, 0, 9, &D_0070D360, 1.0f);
     func_003482C0(temp_s2, 0, 0xA, &D_0070D360, 1.0f);
+#ifdef VERSION_SCPS_15096
+    M2C_FIELD(arg0, s32 *, 0x70) = 0;
+#else
     M2C_FIELD(arg0, s32 *, 0x7C) = 0;
+#endif
     M2C_FIELD(arg0, Pair *, 0x30) = D_0070D348;
     func_00351218(arg0);
 }

@@ -64,7 +64,11 @@ struct Action {
     Tween rise;
     s32 frames;
     u8 pad6C[7];
+#ifdef VERSION_SCPS_15096
+    bool special;
+#else
     bool special, second;
+#endif
 };
 
 static inline s128 setY(s128 v, f32 y)
@@ -129,10 +133,15 @@ extern "C" void func_005811EC(Action *self)
     self->velocity = setY(setY(actor->velocity, actor->speedY), 0.0f);
     actor->targetY = actor->startY = actor->speedY = 0.0f;
     actor->dx = actor->dy = 0.0f;
+#ifdef VERSION_SCPS_15096
+    void *input = actor->input;
+    self->special = func_00323FD4(input);
+#else
     bool special = func_00323FD4(actor->input);
     void *input = actor->input;
     self->special = special;
     self->second = func_00323F70(input);
+#endif
     f32 angle, duration, height;
     s32 delay;
     if (self->special) {
@@ -183,7 +192,11 @@ extern "C" void func_005811EC(Action *self)
     Node *node = func_0031AF8C(func_00344DA0(actor), &clip, 0, 1.0f);
     node->part->enabled = 1;
     func_00332428(actor->timer, 8);
+#ifdef VERSION_SCPS_15096
+    func_003497A8(actor->sound, 37);
+#else
     func_003497A8(actor->sound, 38);
+#endif
     func_00349B50(actor->sound, D_00709DE0);
     func_00345520(actor, -156.0f);
     void *handler = D_00709DC8.handler;

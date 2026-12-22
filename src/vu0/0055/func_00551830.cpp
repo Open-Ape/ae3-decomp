@@ -36,9 +36,17 @@ struct Body {
     s32 step;
     u8 pad720[0x20];
     State state;
+#ifdef VERSION_SCPS_15096
+    u8 pad744[0xC];
+#else
     u8 pad744[0x10];
+#endif
     bool canClimb, canFall;
+#ifdef VERSION_SCPS_15096
+    u8 pad752[0x26];
+#else
     u8 pad756[0x2A];
+#endif
     s32 buzzer;
 };
 

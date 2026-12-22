@@ -8,6 +8,10 @@ struct BodyMark { s32 value; BodyMark(s32 v) : value(v) {} };
 struct Params { f32 start, end, rate; };
 struct Name { s128 text[2]; Params params; };
 struct Entry { f32 start, end; s32 mode; };
+#ifdef VERSION_SCPS_15096
+/* A spoken mark with the part of the motion that may start it. */
+struct SpokenMark { f32 start, end; const char *name; };
+#endif
 struct Channel { u8 pad0[0x10]; f32 level; };
 struct Sound {
     u8 pad0[0xC0]; Channel *left, *right;
@@ -103,6 +107,42 @@ static inline void setRange(Self *self, f32 start, f32 end)
     *last = end < 0.0f ? start : end;
 }
 
+#ifdef VERSION_SCPS_15096
+/* A field of mark i.
+   matching device: each field is addressed from its own column, which leaves the offset of the table in the frame in
+   the load. */
+#define MARK(field) ((&marks[0].field)[i * 3])
+
+/* Starts the sounds of the four spoken marks. */
+static inline __attribute__((always_inline)) void SpeakAll(Self *self, Body *body, s64 id, f32 scale)
+{
+    const SpokenMark marks[4] = {
+        { 8.1f, 9.0f, "mark_atk8" },
+        { 9.1f, 10.0f, "mark_atk9" },
+        { 10.1f, 11.0f, "mark_atk10" },
+        { 11.1f, 12.0f, "mark_atk11" },
+    };
+    for (s32 i = 0; i < 4; i++) {
+        Interval interval;
+        f32 silent = 0.0f;
+        Target *target = &self->target;
+        const Interval *range = &interval;
+        func_0031BD94(&interval, MARK(start), MARK(end));
+        Item *item = (Item *)_Znwj(sizeof(Item));
+        Channel *right = D_006971D8->right;
+        Channel *left = D_006971D8->left;
+        func_0035179C(item, body, id, range, left, right, scale);
+        setLevel(silent);
+        item->target = target;
+        item->mode = (s32)MARK(name);
+        item->vtable = D_006B2B38;
+        void *manager = D_00697CF8;
+        func_0031C314(manager, item);
+    }
+}
+#undef MARK
+#endif
+
 /* Runs the timed sound action: resets it at ten seconds, then handles the target steps and the four sounds. */
 extern "C" s32 func_005980F8(Self *self)
 {
@@ -160,6 +200,9 @@ extern "C" s32 func_005980F8(Self *self)
         }
     } else {
         if (self->hits > 0) {
+#ifdef VERSION_SCPS_15096
+            SpeakAll(self, body, self->id, D_00697CF4->view->scale);
+#else
             s64 id = self->id;
             f32 scale = D_00697CF4->view->scale;
             const Entry *table;
@@ -193,6 +236,7 @@ extern "C" s32 func_005980F8(Self *self)
                 asm("" : : "r"(id), "r"(table), "r"(i), "r"(i), "r"(body), "r"(body), "r"(body), "r"(body),
                     "r"(body), "r"(body), "r"(body), "r"(self));
             }
+#endif
         }
         f32 value = func_00344DC4(body);
         f32 level = value >= 11.0f && value <= 16.0f ? 0.65f : 0.0f;

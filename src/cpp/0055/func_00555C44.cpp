@@ -95,6 +95,9 @@ s32 func_0025B980(Sub *);
 void func_0025AB98(void *);
 void func_0025B844(Obj *);
 void func_0026CCF0(f32);
+#ifdef VERSION_SCPS_15096
+void func_0026CD6C(f32);
+#endif
 void func_00305620(void *);
 void func_002574F8(void *, Pair *);
 Pair *func_00256F00(void *);
@@ -274,6 +277,9 @@ void func_00555C44(Obj *self, Step *step)
         }
         break;
     case 15:
+#ifdef VERSION_SCPS_15096
+        func_0026CD6C(0.0f);
+#endif
         func_0025B844(self);
         break;
     }

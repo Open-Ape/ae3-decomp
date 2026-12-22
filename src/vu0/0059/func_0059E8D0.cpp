@@ -94,6 +94,7 @@ extern const char D_0070EF48[], D_0070EF60[];
 extern const s32 D_0070EF38[4];
 f32 func_0036F548(Random *, f32, f32);
 s32 func_0036F508(Random *, s32, s32);
+f32 func_0044C39C(Vec);
 f32 func_003317FC(f32);
 f32 func_0057F64C(f32);
 f32 func_0057F658(f32);
@@ -115,6 +116,68 @@ void func_00332428(void *, s32);
 void func_00349778(void *, s32, s32, f32);
 void func_003497A8(void *, s32);
 
+/* A random number between two limits. The Japanese version draws it here from the VU0 generator; the lane is read by a
+   call in most places and inline in two of them. */
+#ifdef VERSION_SCPS_15096
+static inline Vec Draw()
+{
+    Vec drawn;
+    /* matching device: draw with an asm statement, so that the subtraction follows directly. The number is read as
+       well as written, which keeps its register free of the values before it. */
+    asm volatile("vrnext.x %0,R" : "+j"(drawn));
+    return __builtin_mips5900_vsubbc(1, drawn, unit, 8, drawn);
+}
+
+static inline f32 RandomPart()
+{
+    return func_0044C39C(Draw());
+}
+
+static inline f32 RandomBetween(f32 low, f32 high)
+{
+    f32 part = RandomPart();
+    return low + (high - low) * part;
+}
+
+static inline f32 RandomBetweenInline(f32 low, f32 high)
+{
+    f32 part;
+    /* matching device: read the low vector word as a float. */
+    asm("sll %0,%1,0" : "=r"(part) : "r"(Draw()));
+    return low + (high - low) * part;
+}
+#else
+#define RandomBetween(low, high) func_0036F548(&D_00698E48, low, high)
+#define RandomBetweenInline(low, high) func_0036F548(&D_00698E48, low, high)
+#endif
+
+/* The scale track has no unused word in front of its values. */
+struct ScaleTrack { f32 time, duration; Curve curve; f32 current, start, end; };
+
+/* Holds a track at one value, then starts it towards another.
+   matching device: a macro, so that every field keeps its offset from the actor. */
+#define START_TRACK_WITH(least, track, from, to, length, shape) \
+    do { \
+        (track).time = (track).duration = 0.0f; \
+        (track).start = (track).end = (track).current = (from); \
+        (track).end = (to); \
+        (track).duration = (length); \
+        (track).time = least((track).time, (length)); \
+        (track).curve = (shape); \
+    } while (0)
+#define START_TRACK(track, from, to, length, shape) START_TRACK_WITH(minimum, track, from, to, length, shape)
+
+#ifdef VERSION_SCPS_15096
+static inline f32 HeldMinimum(f32 a, f32 b)
+{
+    f32 result = minimum(a, b);
+    /* matching device: one more step behind the minimum, so that the length is loaded before the random range is
+       applied. */
+    asm("" : "+f"(result));
+    return result;
+}
+#endif
+
 void func_0059E8D0(Action *self, u8 shake)
 {
     /* matching device: the clip follows four reserved quadwords in the stack frame. */
@@ -126,56 +189,51 @@ void func_0059E8D0(Action *self, u8 shake)
         if (shake) {
             s32 kind = actor->list->kind;
             if ((u32)(kind - 2) >= 2) {
-                f32 pitch = func_0036F548(&D_00698E48, -0.52359867f, 0.17453291f);
-                /* matching device: preserve the pitch reset before the minimum. */
-                f32 zero = 0.0f;
-                *(volatile f32 *)&actor->pitch.time = zero;
-                actor->pitch.current = 0.0f;
-                actor->pitch.time = minimum(zero, 0.2f);
-                actor->pitch.start = 0.0f;
-                actor->pitch.duration = 0.2f;
-                actor->pitch.end = pitch;
-                actor->pitch.curve = func_003317FC;
-                f32 angle = func_0036F548(&D_00698E48, -2.2689276f, 2.2689276f);
+                f32 pitch = RandomBetween(-0.52359867f, 0.17453291f);
+#ifdef VERSION_SCPS_15096
+                START_TRACK_WITH(HeldMinimum, actor->pitch, 0.0f, pitch, 0.2f, func_003317FC);
+#else
+                START_TRACK(actor->pitch, 0.0f, pitch, 0.2f, func_003317FC);
+#endif
+                f32 angle = RandomBetween(-2.2689276f, 2.2689276f);
                 f32 current = actor->yaw.current;
                 f32 yaw = func_003363D4(current + angle);
-                f32 duration = func_0036F548(&D_00698E48, 0.3f, 0.5f);
-                actor->yaw.current = current;
-                actor->yaw.duration = duration;
-                actor->yaw.time = minimum(0.0f, duration);
-                actor->yaw.start = current;
-                actor->yaw.end = yaw;
-                actor->yaw.curve = func_003317FC;
-                f32 roll = func_0036F548(&D_00698E48, -0.26179934f, 0.26179934f);
-                actor->roll.current = 0.0f;
-                actor->roll.start = 0.0f;
-                actor->roll.duration = 0.3f;
-                actor->roll.end = roll;
-                actor->roll.curve = func_0057F64C;
-                actor->roll.time = minimum(0.0f, 0.3f);
+                f32 duration = RandomBetween(0.3f, 0.5f);
+                START_TRACK(actor->yaw, current, yaw, duration, func_003317FC);
+                f32 roll = RandomBetween(-0.26179934f, 0.26179934f);
+                START_TRACK(actor->roll, 0.0f, roll, 0.3f, func_0057F64C);
             }
             func_0020C0F8(-0.3f, 3.0f, 1.0f, 0.0f);
         }
         if (!self->blocked) {
             Actor *body = self->actor;
-            f32 chance = func_0036F548(&D_00698E48, 0.0f, 100.0f);
+#ifdef VERSION_SCPS_15096
+            f32 chance = RandomPart() * 100.0f;
+#else
+            f32 chance = RandomBetween(0.0f, 100.0f);
+#endif
             body->mode = chance <= 75.0f ? (chance > 50.0f ? 3 : 0) : 1;
-            f32 end = func_0036F548(&D_00698E48, 0.0f, 0.0f);
-            f32 duration = func_0036F548(&D_00698E48, 0.2f, 0.3f);
+#ifdef VERSION_SCPS_15096
+            /* The number is drawn, but the end stays at zero. */
+            RandomPart();
+            f32 end = 0.0f;
+#else
+            f32 end = RandomBetween(0.0f, 0.0f);
+#endif
+            f32 duration = RandomBetween(0.2f, 0.3f);
             body->offset = func_0044BD3C(0.0f, 9.0f, 0.0f, 0.0f);
-            body->curve = func_0057F658;
-            body->current = 0.0f;
-            body->end = end;
-            body->start = 0.0f;
-            body->duration = duration;
-            body->time = minimum(0.0f, duration);
+            START_TRACK(*(ScaleTrack *)&body->time, 0.0f, end, duration, func_0057F658);
             func_00349B50(body->sound, D_0070EF48);
-            f32 speed = func_0036F548(&D_00698E48, -3.0f, 10.0f);
+            f32 speed = RandomBetweenInline(-3.0f, 10.0f);
             func_003452F8(actor, direction(actor, target), func_003317FC, speed, 0.3f);
             List *list = self->actor->list;
             f32 limit = list->items[list->index]->weight * 0.8f + 0.5f;
-            if (limit < func_0036F548(&D_00698E48, 0.0f, 1.0f))
-                self->delay = func_0036F548(&D_00698E48, 16.0f, 20.0f);
+#ifdef VERSION_SCPS_15096
+            if (limit < RandomPart())
+#else
+            if (limit < RandomBetween(0.0f, 1.0f))
+#endif
+                self->delay = RandomBetween(16.0f, 20.0f);
         }
         if (shake) {
             func_00168A3C();
@@ -197,7 +255,7 @@ void func_0059E8D0(Action *self, u8 shake)
                 goto sound;
         }
         func_00350FA8(&clip, D_0070EF60);
-        f32 rate = func_0036F548(&D_00698E48, 1.0f, 2.0f);
+        f32 rate = RandomBetweenInline(1.0f, 2.0f);
         func_0031AF8C(func_00344DA0(actor), &clip, 6, rate)->part->enabled = 1;
         /* matching device: preserve the reset before starting the second track. */
         *(volatile f32 *)&actor->time = 0.0f;

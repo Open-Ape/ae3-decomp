@@ -19,7 +19,7 @@ s32 func_00351218(void *);
 extern const State D_0070FF98;
 extern const char D_0070FFA0[], D_0070FFB0[], D_0070FFB8[];
 extern const f32 D_00710190[];
-extern f32 D_00697004;
+extern f32 D_00697000, D_00697004, D_0069700C;
 
 void func_005A591C(void *self)
 {
@@ -54,9 +54,16 @@ void func_005A591C(void *self)
     f32 value = *(const f32 *)(table + offset + 0x4C);
     void *model = M2C_FIELD(func_00344D90(actor), void **, 8);
     void *track = M2C_FIELD(model, void **, 0x148);
+#ifdef VERSION_SCPS_15096
+    M2C_FIELD(self, s32 *, 0x2C) = (s32)D_0070FF98.first;
+    M2C_FIELD(track, f32 *, 0x30) = value * D_00697000 / D_0069700C;
+    M2C_FIELD(self, s32 *, 0x30) = (s32)D_0070FF98.second;
+    M2C_FIELD(body, f32 *, 0x898) = 0.0f;
+#else
     M2C_FIELD(track, f32 *, 0x30) = value * D_00697004;
     M2C_FIELD(body, f32 *, 0x898) = 0.0f;
     M2C_FIELD(self, State *, 0x2C) = D_0070FF98;
+#endif
     M2C_FIELD(self, f32 *, 0x44) = -1.0f;
     func_00351218(self);
 }

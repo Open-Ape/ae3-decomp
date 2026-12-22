@@ -31,8 +31,12 @@ struct Action {
     Track rise, turn;
     u8 pad64[4];
     f32 speed;
+#ifdef VERSION_SCPS_15096
+    s32 delay;
+#else
     u8 pad6C[8];
     s32 delay, period;
+#endif
 };
 struct Random;
 
@@ -52,6 +56,25 @@ void func_0016887C(s64);
 void func_0020C0F8(f32, f32, f32, f32);
 s32 func_00351218(Action *);
 }
+
+#ifdef VERSION_SCPS_15096
+typedef float Vec4 __attribute__((vector_size(16)));
+
+/* A random number between two limits, drawn from the VU0 generator. */
+static inline f32 random_between(f32 low, f32 high)
+{
+    /* matching device: the constant and the drawn number have fixed VU registers. */
+    register Vec4 one asm("vf0");
+    register Vec4 drawn asm("vf1");
+    f32 unit;
+    /* matching device: draw with an asm statement, so that the subtraction follows directly. */
+    __asm__ volatile("vrnext.x %0,R" : "=j"(drawn));
+    drawn = __builtin_mips5900_vsubbc(1, drawn, one, 8, drawn);
+    /* matching device: read the low vector word as a float. */
+    __asm__("sll %0,%1,0" : "=r"(unit) : "r"(drawn));
+    return low + (high - low) * unit;
+}
+#endif
 
 /* matching device: compute the minimum of two constants at run time. */
 static inline f32 Min(f32 a, f32 b)
@@ -94,11 +117,20 @@ extern "C" s32 func_005A4504(Action *self)
     void *sound = actor->sound;
     func_00349B50(sound, D_0070FC98);
     self->speed = 50.0f;
+#ifdef VERSION_SCPS_15096
+    self->delay = func_0036F508(&D_00698E48, 0, 2) ? 75 : 120;
+#else
     self->delay = Frames(func_0036F508(&D_00698E48, 0, 2) ? 75 : 120);
     self->period = Frames(12);
+#endif
     START_TRACK(self->rise, 100.0f, 30.0f, 0.75f);
+#ifdef VERSION_SCPS_15096
+    f32 from = random_between(-1.0471973f, 1.0471973f);
+    f32 to = random_between(-0.1745329f, 0.1745329f);
+#else
     f32 from = func_0036F548(&D_00698E48, -1.0471973f, 1.0471973f);
     f32 to = func_0036F548(&D_00698E48, -0.1745329f, 0.1745329f);
+#endif
     START_TRACK(self->turn, from, to, 0.75f);
     func_00168838(0.5f, 0.6f);
     func_00168888(1.18f, 1.22f);

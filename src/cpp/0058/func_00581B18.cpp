@@ -43,6 +43,7 @@ extern "C" void func_00581B18(void *self)
     s128 key[2];
     char text[32];
     u8 *body = M2C_FIELD(self, u8 **, 0x20);
+#ifndef VERSION_SCPS_15096
     s32 mode = func_00323F70(M2C_FIELD(body, void **, 4));
     if (M2C_FIELD(self, u8 *, 0x74) != mode) {
         f32 zero = 0.0f;
@@ -65,11 +66,21 @@ extern "C" void func_00581B18(void *self)
         M2C_FIELD(self, f32 *, 0x64) = -50.0f;
         M2C_FIELD(self, Curve *, 0x58) = func_0057F644;
         func_00351218(self);
-    } else {
+    } else
+#endif
+    {
+#ifdef VERSION_SCPS_15096
+        func_00165220((u16 *)((u8 *)self + 0x74));
+#else
         func_00165220((u16 *)((u8 *)self + 0x76));
+#endif
+#ifdef VERSION_SCPS_15096
+        u8 *position = body + 0x600;
+#else
         /* matching device: retain the position address across the effect calls. */
         register u8 *position asm("s3") = body + 0x600;
         __asm__("" : "+r"(position));
+#endif
         func_00323938(M2C_FIELD(M2C_FIELD(self, void **, 0x20), void **, 4), 0);
         func_0031AE0C(&params, 1.0f, 0.0f, 28.0f);
         func_00350F54((s32)&name, (s32)D_00709EE0, &params);

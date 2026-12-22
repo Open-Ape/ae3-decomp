@@ -43,8 +43,15 @@ struct Action {
     u8 pad24[8];
     Link *link;
     Handler next;
+#ifdef VERSION_SCPS_15096
+    u8 pad38[0x50 - 0x38];
+    f32 side;
+    s32 framesLeft;
+    f32 rate, tilt, unk6C;
+#else
     u8 pad38[0x60 - 0x38];
     f32 side, rate, tilt, unk6C;
+#endif
     s32 frames, delay;
 };
 
@@ -75,6 +82,37 @@ void func_00165494(Handle *, const Name *, s128, s128, s128);
 void func_0020C0F8(f32, f32, f32, f32);
 s32 func_00351218(Action *);
 }
+
+#ifdef VERSION_SCPS_15096
+/* A random number from 0 up to 1, drawn from the VU0 generator. */
+static inline f32 random_unit()
+{
+    typedef float Lanes __attribute__((vector_size(16)));
+    /* matching device: vf0 supplies the constant 1. */
+    register Lanes one asm("vf0");
+    Lanes drawn;
+    f32 value;
+    /* matching device: draw with an asm statement, so that the subtraction follows directly. The number is read as
+       well as written, which keeps its register free of the values before it. */
+    __asm__ volatile("vrnext.x %0,R" : "+j"(drawn));
+    drawn = __builtin_mips5900_vsubbc(1, drawn, one, 8, drawn);
+    /* matching device: read the low vector word as a float. */
+    __asm__("sll %0,%1,0" : "=r"(value) : "r"(drawn));
+    return value;
+}
+
+static inline f32 random_between(f32 low, f32 high)
+{
+    f32 unit = random_unit();
+    return low + (high - low) * unit;
+}
+
+/* Converts a count of 60 Hz frames to the current rate, rounded. */
+static inline s32 Frames(s32 count)
+{
+    return (s32)(((f32)count + 0.499999f) * D_00635484 * 0.016666666f);
+}
+#endif
 
 /* matching device: vf0 supplies the constant vector (0, 0, 0, 1). */
 register Vec unit asm("vf0");
@@ -170,11 +208,12 @@ static inline void SetLean(Actor *a, f32 v)
 
 static inline void TurnTo(Actor *a, f32 target, f32 (*curve)(f32), f32 duration)
 {
-    a->turn.duration = duration;
-    a->turn.time = Min(0.0f, a->turn.duration);
-    a->turn.curve = curve;
+    a->turn.time = a->turn.duration = 0.0f;
     a->turn.start = a->turn.value;
     a->turn.end = target;
+    a->turn.duration = duration;
+    a->turn.time = Min(a->turn.time, duration);
+    a->turn.curve = curve;
 }
 
 static inline void SetSide(f32 &side, f32 v)
@@ -192,18 +231,38 @@ extern "C" void func_00593D10(Action *self)
         func_00350FA8(&clip, D_0070D250);
         func_0031AF8C(func_00344DA0(actor), &clip, 4, 3.0f)->control->enabled = 1;
     }
+#ifdef VERSION_SCPS_15096
+    self->rate = 2.5f;
+#else
     self->rate = 150.0f / actor->speed;
+#endif
     s128 velocity = func_003451A0(actor);
     s128 across = Normalize(WithY(Cross(self->link->direction, Up()), 0.0f));
+#ifdef VERSION_SCPS_15096
+    /* matching device: the side is stored through a reference after the frame count is computed. */
+    f32 &side = self->side;
+    f32 direction = Dot(velocity, across) < 0.0f ? -1.0f : 1.0f;
+    self->framesLeft = Frames((s32)(200.0f / self->rate));
+    side = direction;
+    func_00355A50(&actor->facing, Scale(across, self->side), 10.471973f);
+    self->tilt = random_between(-0.6981316f, 0.6981316f) * self->side;
+#else
     SetSide(self->side, Dot(velocity, across));
     func_00355A50(&actor->facing, Scale(across, self->side), 10.471973f);
     self->tilt = func_0036F548(&D_00698E48, -0.6981316f, 0.6981316f) * self->side;
+#endif
     actor->unk7C8 = 0;
     SetLean(actor, self->side * -0.8726645f);
     actor->offset = Pack(0.0f, 4.0f, 0.0f, 0.0f);
+#ifdef VERSION_SCPS_15096
+    f32 angle = random_between(0.43633226f, 0.78539807f);
+    f32 duration = random_between(D_00635488 * 30.0f, D_00635488 * 90.0f);
+    TurnTo(actor, angle, func_0057F658, duration);
+#else
     f32 angle = func_0036F548(&D_00698E48, 0.43633226f, 0.78539807f);
     TurnTo(actor, angle, func_0057F658,
            func_0036F548(&D_00698E48, D_00635488 * 30.0f, D_00635488 * 90.0f));
+#endif
     self->frames = (s32)(D_00635484 * 20.499998f * 0.016666666f);
     SetPosition(actor, self->link->position);
     self->unk6C = 0.0f;

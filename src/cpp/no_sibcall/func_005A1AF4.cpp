@@ -44,7 +44,11 @@ extern "C" void func_005A1AF4(Self *self)
 {
     u8 *body = self->body;
     if (--self->timer == 0) {
+#ifdef VERSION_SCPS_15096
+        func_003497A8(body + 0x3D0, 0x27);
+#else
         func_003497A8(body + 0x3D0, 0x28);
+#endif
         func_00349B2C(body + 0x3D0, D_0070F7B0);
         func_003489A8(self->body + 0x3D0);
     }

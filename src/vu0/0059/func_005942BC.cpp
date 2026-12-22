@@ -42,8 +42,15 @@ struct Self {
     Wall *wall;
     Handler next;
     u8 pad38[8];
+#ifdef VERSION_SCPS_15096
+    u128 velocity;
+    f32 side;
+    s32 framesLeft;
+    f32 speed;
+#else
     u128 origin, velocity;
     f32 side, speed;
+#endif
     u8 pad68[4];
     f32 slipping;
     s32 cameraDelay;
@@ -174,9 +181,13 @@ extern "C" s32 func_005942BC(Self *self)
         func_00349B50(sound, D_0070D308);
         func_003482C0(sound, 0, 9, D_0070D320, 1.0f);
     }
+#ifdef VERSION_SCPS_15096
+    if (--self->framesLeft == 0 || slipped || self->wall->contacts <= 0) {
+#else
     u128 moved = setY(bits(__builtin_mips5900_vsub(15, (Vec)position(actor), (Vec)self->origin, unit)), 0.0f);
     bool far = length(moved) >= 200.0f;
     if (far || slipped || self->wall->contacts <= 0) {
+#endif
         self->next.fn = D_0070D300.fn;
         self->next.delta = D_0070D300.delta;
         return func_00351218(self);

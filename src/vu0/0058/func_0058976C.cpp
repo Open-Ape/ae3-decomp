@@ -120,7 +120,11 @@ void func_0058976C(Action *self)
     dir = __builtin_mips5900_vmulf(15, dir, inverse, dir);
     s128 direction = (s128)dir;
 
+#ifdef VERSION_SCPS_15096
+    func_003497A8(body->sound, 0x2F);
+#else
     func_003497A8(body->sound, 0x30);
+#endif
     /* matching device: hold the direction in a saved register across the call above. */
     asm("" : "+r"(direction));
     func_0035AB88(&name, D_0070AC10);

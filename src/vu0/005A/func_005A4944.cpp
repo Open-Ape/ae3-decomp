@@ -64,11 +64,17 @@ struct Self {
     Body *body;
     u8 pad24[8];
     State next;
+#ifdef VERSION_SCPS_15096
+    u8 pad34[0x3C];
+    s32 frame;
+    bool ready;
+#else
     u8 pad34[0x38];
     bool ready;
     s32 frame;
     u8 pad74[8];
     s32 status;
+#endif
 };
 
 extern "C" {
@@ -190,8 +196,16 @@ extern "C" void func_005A4944(Self *self)
     if (!func_00350988())
         func_00323A38(body->model, 2);
 
+#ifdef VERSION_SCPS_15096
+    {
+        Params params;
+        func_0031AE0C(&params, 1.0f, 1.0f, 250.0f);
+        func_00350F54((s32)&first, (s32)"clr_s_b", &params);
+    }
+#else
     const char *source = func_00350988() == 4 ? D_0070FE38 : func_0034367C(body, D_0070FE28, -1);
     MakeName(&first, source, 1.0f, 1.0f, 250.0f);
+#endif
     const char *secondSource = func_0034367C(body, D_0070FE30, -1);
     Name second;
     MakeName(&second, secondSource, 0.25f, 1.0f, 4.0f);
@@ -199,11 +213,15 @@ extern "C" void func_005A4944(Self *self)
     node->part->enabled = 1;
     node = func_0031AF8C(node, &second, 3, 1.0f);
     node->part->enabled = 1;
+#ifdef VERSION_SCPS_15096
+    s32 effect = func_0036F4D4(D_00698E48) < 0.4f ? 7 : 1;
+#else
     s32 effect;
     if (!func_00350988() || func_00350988() == 4)
         effect = func_0036F4D4(D_00698E48) < 0.4f ? 7 : 1;
     else
         effect = 1;
+#endif
     func_00332428(body->effect, effect);
     if (!func_0034ABE0())
         func_003497A8(body->sound, func_0036F4D4(D_00698E48) < 0.5f ? 22 : 14);
@@ -214,7 +232,9 @@ extern "C" void func_005A4944(Self *self)
         camera->vt->angle(camera, 2.7052598f);
         camera->vt->tilt(camera, 0.261799335f);
     }
+#ifndef VERSION_SCPS_15096
     self->status = 0;
+#endif
     self->next = D_0070FE20;
     func_00351218(self);
 }

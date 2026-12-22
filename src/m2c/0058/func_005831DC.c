@@ -470,6 +470,13 @@ extern M2C_UNK func_0057F644;
 extern M2C_UNK func_0057F64C;
 extern M2C_UNK func_0057F658;
 
+/* Offset of the member destroyed first. */
+#ifdef VERSION_SCPS_15096
+#define MEMBER_OFFSET 0x7C
+#else
+#define MEMBER_OFFSET 0x80
+#endif
+
 static inline __attribute__((always_inline)) void destroy(M2C_UNK *arg0, int release) {
     M2C_UNK *var_s1;
     void *var_s0;
@@ -487,8 +494,8 @@ block_2:
     func_0033A980(var_s0, -1);
     func_002465D0(M2C_FIELD(var_s0, s32 *, 8));
     func_001656F4(0);
-    M2C_FIELD(var_s1, M2C_UNK **, 0x80) = &D_006B1CF8;
-    func_003214CC((u8 *)var_s1 + 0x80);
+    M2C_FIELD(var_s1, M2C_UNK **, MEMBER_OFFSET) = &D_006B1CF8;
+    func_003214CC((u8 *)var_s1 + MEMBER_OFFSET);
     M2C_FIELD(var_s1, M2C_UNK **, 0) = &D_006B1BC0;
     func_00351358(var_s1);
     if (release)

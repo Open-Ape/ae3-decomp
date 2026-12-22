@@ -12,13 +12,17 @@ struct X {
     int handle;
     bool IsOther() const;
 };
-extern "C" bool func_00316FD0(X *);
+extern "C" bool func_00316FD0(void);
 extern "C" int func_00317140(void);
 extern const Fn D_00705730;
 inline bool X::IsOther() const { return fn != D_00705730; }
 extern "C" int func_005625D4(X *self, int flags)
 {
-    bool changed = !func_00316FD0(self);
+#ifdef VERSION_SCPS_15096
+    if (self->IsOther() && !func_00316FD0())
+        flags |= 1;
+#else
+    bool changed = !func_00316FD0();
     if (!changed) {
         if (self->handle == 0)
             self->handle = func_00317140();
@@ -27,6 +31,7 @@ extern "C" int func_005625D4(X *self, int flags)
     }
     if (self->IsOther() && changed)
         flags |= 1;
+#endif
     if (self->busy == 0 && ((flags & 1) == 1 || ((flags >> 1) & 1)))
         return 1;
     Fn &f = self->fn;

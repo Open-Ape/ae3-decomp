@@ -68,7 +68,11 @@ void func_005938E8(Object *self, Source *source)
     self->count = 0x63;
     self->scale = first;
     self->high = 29.0f;
+#ifdef VERSION_SCPS_15096
+    self->size = 0x2B;
+#else
     self->size = 0x2C;
+#endif
     self->data = D_00697178 + 0x80;
     self->state = 0;
     self->slots[0] = 0;

@@ -61,7 +61,11 @@ void func_00581648(void *self)
             s128 pos = SetY(M2C_FIELD(body, s128 *, 0x20), M2C_FIELD(body, f32 *, 0x5C));
             s128 size = m2c_ee_vec4_bits(1.0f, 1.0f, 1.0f, 0.0f);
             func_00165518(handle, key, pos, size);
+#ifdef VERSION_SCPS_15096
+            u16 *slot = (u16 *)((u8 *)self + 0x74);
+#else
             u16 *slot = (u16 *)((u8 *)self + 0x76);
+#endif
             __builtin_memcpy(slot, handle, sizeof(handle));
             M2C_FIELD(func_001652F0(slot), u8 *, 1) = 1;
             void *effect = func_0016533C(slot);

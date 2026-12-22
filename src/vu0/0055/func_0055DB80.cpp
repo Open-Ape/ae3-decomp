@@ -258,8 +258,10 @@ extern "C" void func_0055DB80(Decoy *self, s128 position)
         parts = &D_006B0E48;
     } else if (self->is(Name(D_007051A0))) {
         parts = &D_006B0E58;
+#ifndef VERSION_SCPS_15096
     } else if (self->is(Name(D_00705200))) {
         parts = &D_006B0E68;
+#endif
     }
     if (parts) {
         s128 from = center;

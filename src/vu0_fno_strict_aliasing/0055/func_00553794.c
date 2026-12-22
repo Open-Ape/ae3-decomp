@@ -57,7 +57,11 @@ u8 *func_002D2B88(s32, s32);
 s32 func_002D3CCC(void *, s32);
 u8 *func_002D6D38(s32);
 Name func_0035AB88(const char *);
+#ifdef VERSION_SCPS_15096
+void func_003658A4(void);
+#else
 void func_00363504(void);
+#endif
 void func_003648AC(Name *);
 void func_0036EDFC(const char *);
 extern void *D_0064943C;
@@ -70,7 +74,11 @@ extern s8 D_0072D4D8;
 void func_00553794(Scene *self)
 {
     Name name;
+#ifdef VERSION_SCPS_15096
+    func_003658A4();
+#else
     func_00363504();
+#endif
     name = func_0035AB88(D_007012E0);
     func_003648AC(&name);
     func_0036EDFC(D_007012E8);

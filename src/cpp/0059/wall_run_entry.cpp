@@ -63,9 +63,13 @@ struct WallRun {
     u8 pad24[8];
     Wall *wall;
     State state;
+#ifdef VERSION_SCPS_15096
+    u8 pad38[0x34];
+#else
     u8 pad38[8];
     s128 origin;
     u8 pad50[0x28];
+#endif
     s32 stepDelay;
     u8 pad7C[4];
     Rise rise;
@@ -90,7 +94,9 @@ s32 func_00594140(WallRun *self)
 {
     Runner *runner = self->runner;
     u8 **voice = &runner->voiceOwner;
+#ifndef VERSION_SCPS_15096
     self->origin = self->wall->origin;
+#endif
     Clip clip;
     func_00350FA8((s32)&clip, (s32)"run_s_02");
     func_0031AF8C((Player *)func_00344DA0(runner), &clip, 10, 1.0f);
@@ -112,7 +118,11 @@ s32 func_00594140(WallRun *self)
     self->rise.curve = func_0057F64C;
     self->timer = D_00635488 * 60.0f;
 
+#ifdef VERSION_SCPS_15096
+    func_003497A8((Voice *)voice, 44);
+#else
     func_003497A8((Voice *)voice, 45);
+#endif
     func_0034869C(voice, 0.1f);
     self->state = &WallRun::update;
     return func_00351218(self);

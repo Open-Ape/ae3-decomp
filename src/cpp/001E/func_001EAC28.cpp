@@ -53,8 +53,19 @@ struct list : protected _List_base<_Tp, _Alloc> {
     explicit list(const allocator_type &__a = allocator_type()) : _Base(__a) {}
 };
 
+// The Japanese version has an empty std::vector in each object.
+template <class _Tp, class _Alloc = allocator<_Tp> >
+struct vector {
+    _Tp *_M_start, *_M_finish, *_M_end_of_storage;
+    explicit vector(const _Alloc & = _Alloc()) : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+};
+
 struct Obj {
+#ifdef VERSION_SCPS_15096
+    vector<int> l;
+#else
     list<int> l;
+#endif
     static void *operator new(size_t n) { return func_0041B800(n); }
 };
 
@@ -79,6 +90,19 @@ struct ObjVector {
     _Tp *_M_finish;
     _Tp *_M_end_of_storage;
     iterator end() { return iterator(_M_finish); }
+#ifdef VERSION_SCPS_15096
+    // matching device: the two pointers are read through their addresses, which keeps the offsets from the owner.
+    _Tp **finish() { return &_M_finish; }
+    _Tp **limit() { return &_M_end_of_storage; }
+    void push_back(const _Tp &__x) {
+        _Tp *__f = *finish();
+        if (__f != *limit()) {
+            new (__f) _Tp(__x);
+            *finish() = __f + 1;
+        } else
+            func_004CD3E8(this, iterator(__f), __x);
+    }
+#else
     void push_back(const _Tp &__x) {
         _Tp *__f = _M_finish;
         if (__f != _M_end_of_storage) {
@@ -87,6 +111,7 @@ struct ObjVector {
         } else
             func_004CD3E8(this, iterator(__f), __x);
     }
+#endif
 };
 
 struct Owner {

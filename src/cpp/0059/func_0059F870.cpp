@@ -115,8 +115,10 @@ extern "C" s32 func_0059F870(Action *self)
         }
     }
     if (done) {
+#ifndef VERSION_SCPS_15096
         if (self->option)
             actor->active = true;
+#endif
         return func_0033F318(actor, 6, self->option);
     }
     return 0;

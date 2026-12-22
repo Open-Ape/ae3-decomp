@@ -64,6 +64,34 @@ void func_0059F1E8(void *, s32);
 void func_0034D024(void *);
 }
 
+#ifdef VERSION_SCPS_15096
+/* A random number from 0 up to 1, drawn from the VU0 generator. */
+static inline f32 random_unit()
+{
+    typedef float Lanes __attribute__((vector_size(16)));
+    /* matching device: vf0 supplies the constant 1. */
+    register Lanes one asm("vf0");
+    Lanes drawn;
+    f32 value;
+    /* matching device: draw with an asm statement, so that the subtraction follows directly. The number is read as
+       well as written, which keeps its register free of the values before it. */
+    __asm__ volatile("vrnext.x %0,R" : "+j"(drawn));
+    drawn = __builtin_mips5900_vsubbc(1, drawn, one, 8, drawn);
+    /* matching device: read the low vector word as a float. */
+    __asm__("sll %0,%1,0" : "=r"(value) : "r"(drawn));
+    return value;
+}
+
+static inline f32 random_between(f32 low, f32 high)
+{
+    f32 unit = random_unit();
+    return low + (high - low) * unit;
+}
+#else
+/* Later versions call the shared generator. */
+#define random_between(low, high) func_0036F548(D_00698E48, low, high)
+#endif
+
 extern "C" void func_0059CBC8(void *self, s32 kind)
 {
     Name name;
@@ -96,7 +124,7 @@ extern "C" void func_0059CBC8(void *self, s32 kind)
     } else if (M2C_FIELD(self, s8 *, 0x1D0)) {
         f32 zero = 0.0f;
         motion->offset = pack(zero, func_0036F548(D_00698E48, 2.0f, 6.0f), zero, zero);
-        motion->step = func_0036F548(D_00698E48, 0.25f, 0.3f);
+        motion->step = random_between(0.25f, 0.3f);
         motion->speed = 10.0f;
         if (primary)
             motion->high = func_0036F548(D_00698E48, 15.5f, 18.0f);
@@ -153,7 +181,7 @@ extern "C" void func_0059CBC8(void *self, s32 kind)
             motion->rate = 1.5f;
             motion->start = 4.0f;
             motion->end = 12.0f;
-            motion->step = func_0036F548(D_00698E48, 0.4f, 0.7f);
+            motion->step = random_between(0.4f, 0.7f);
             f32 height = func_0036F548(D_00698E48, 31.5f, 34.0f);
             motion->low = minimum(height - 1.0f, 31.0f);
             motion->high = height;
@@ -162,7 +190,7 @@ extern "C" void func_0059CBC8(void *self, s32 kind)
             motion->rate = 1.0f;
             motion->start = 2.0f;
             motion->end = 10.0f;
-            motion->step = func_0036F548(D_00698E48, 0.3f, 0.5f);
+            motion->step = random_between(0.3f, 0.5f);
             f32 height = func_0036F548(D_00698E48, 19.0f, 22.5f);
             motion->low = minimum(height - 2.0f, 19.0f);
             motion->high = height;
@@ -171,7 +199,7 @@ extern "C" void func_0059CBC8(void *self, s32 kind)
             motion->rate = 1.0f;
             motion->start = 2.0f;
             motion->end = 10.0f;
-            motion->step = func_0036F548(D_00698E48, 0.3f, 0.5f);
+            motion->step = random_between(0.3f, 0.5f);
             f32 height = func_0036F548(D_00698E48, 17.5f, 22.0f);
             motion->low = minimum(height - 1.0f, 20.0f);
             motion->high = height;
@@ -180,7 +208,7 @@ extern "C" void func_0059CBC8(void *self, s32 kind)
             motion->rate = 1.5f;
             motion->start = 8.0f;
             motion->end = 15.0f;
-            motion->step = func_0036F548(D_00698E48, 0.4f, 0.7f);
+            motion->step = random_between(0.4f, 0.7f);
             f32 height = func_0036F548(D_00698E48, 35.5f, 38.0f);
             motion->low = minimum(height - 1.0f, 35.0f);
             motion->high = height;
@@ -191,16 +219,16 @@ extern "C" void func_0059CBC8(void *self, s32 kind)
                 motion->rate = 0.8f;
                 motion->start = 1.0f;
                 motion->end = 7.0f;
-                motion->step = func_0036F548(D_00698E48, 0.2f, 0.25f);
+                motion->step = random_between(0.2f, 0.25f);
                 motion->low = 10.0f;
-                motion->duration = 0.0f;
                 motion->angles[1] = motion->angles[2] = motion->angles[0] = 90.0f;
+                motion->duration = 0.0f;
                 motion->time = 0.0f;
             } else {
                 motion->rate = 0.9f;
                 motion->start = 2.0f;
                 motion->end = 6.5f;
-                motion->step = func_0036F548(D_00698E48, 0.15f, 0.3f);
+                motion->step = random_between(0.15f, 0.3f);
                 motion->low = 12.5f;
             }
             motion->high = func_0036F548(D_00698E48, 13.4f, 14.0f);

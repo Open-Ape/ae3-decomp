@@ -66,6 +66,20 @@ static inline Vec normalize(Vec v)
     f32 inv = __builtin_mips5900_vwaitq(__builtin_mips5900_vrsqrt(unit, 8, dot, 1));
     return __builtin_mips5900_vmulf(15, v, inv, v);
 }
+
+#ifdef VERSION_SCPS_15096
+/* The Japanese version draws its random numbers inline. */
+static inline f32 randomBetween(f32 low, f32 high)
+{
+    Vec v;
+    /* matching device: draw the next number (1 to 2) from the VU0 random register, in statement order. */
+    asm volatile("vrnext.x %0,R" : "=j"(v));
+    v = __builtin_mips5900_vsubbc(1, v, unit, 8, v);
+    f32 x;
+    asm("sll %0,%1,0" : "=r"(x) : "r"(v));
+    return x * (high - low) + low;
+}
+#endif
 }
 
 extern "C" {
@@ -142,12 +156,20 @@ s32 func_0058EFDC(Action *self, Target *target, s32 arg)
     strong = (u8)strong;
     void **parts = target->vt->parts(target, D_0070C0F0);
     if (parts) {
+#ifdef VERSION_SCPS_15096
+        for (s32 i = 0; i < 2; ++i) {
+            void *part = parts[i];
+            if (!part)
+                continue;
+            f32 t = randomBetween(0.06f, 0.1f);
+#else
         for (s32 i = 1; i >= 0; --i) {
             /* matching device: keep each part in s2 across the random and effect calls. */
             register void *part asm("s2") = *parts++;
             if (!part)
                 continue;
             f32 t = func_0036F548(&D_00698E48, 0.06f, 0.1f);
+#endif
             func_0020C62C(part, dir, point, t, self->power * 0.099999994f);
             if (strong) {
                 func_0035AB88(&name, D_0070C050);

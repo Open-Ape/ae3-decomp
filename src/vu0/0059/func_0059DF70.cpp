@@ -108,6 +108,31 @@ static inline s128 pack(f32 x, f32 y, f32 z, f32 w)
     return m2c_ee_ppacw(zw, xy);
 }
 
+#ifdef VERSION_SCPS_15096
+/* A random number from 0 up to 1, drawn from the VU0 generator. */
+static inline f32 random_unit()
+{
+    typedef float Lanes __attribute__((vector_size(16)));
+    /* matching device: vf0 supplies the constant 1. */
+    register Lanes one asm("vf0");
+    Lanes drawn;
+    f32 value;
+    /* matching device: draw with an asm statement, so that the subtraction follows directly. The number is read as
+       well as written, which keeps its register free of the values before it. */
+    __asm__ volatile("vrnext.x %0,R" : "+j"(drawn));
+    drawn = __builtin_mips5900_vsubbc(1, drawn, one, 8, drawn);
+    /* matching device: read the low vector word as a float. */
+    __asm__("sll %0,%1,0" : "=r"(value) : "r"(drawn));
+    return value;
+}
+
+static inline f32 random_between(f32 low, f32 high)
+{
+    f32 unit = random_unit();
+    return low + (high - low) * unit;
+}
+#endif
+
 static inline bool reached(const f32 &duration, const f32 &time)
 {
     return duration <= time;
@@ -159,11 +184,20 @@ s32 func_0059DF70(Self *self)
     if (self->thrown) {
         if (!self->fallen && 0.2f <= settings->time) {
             self->fallen = 1;
+#ifdef VERSION_SCPS_15096
+            f32 height = random_between(130.0f, 180.0f);
+            f32 speed = random_between(-20.0f, 40.0f);
+#else
             f32 height = func_0036F548(&D_00698E48, 130.0f, 180.0f);
             f32 speed = func_0036F548(&D_00698E48, -20.0f, 40.0f);
+#endif
             Vec push = __builtin_mips5900_vmulf(15, direction, speed, direction);
             /* matching device: keep the product as a separate VU0 value until the height is inserted. */
+#ifdef VERSION_SCPS_15096
+            asm("" : "=j"(push) : "0"(push));
+#else
             asm("" : "=j"(push) : "0"(push), "r"(height));
+#endif
             s128 v = setY((s128)push, height);
             s128 flat = func_0047DACC(v, 0.0f);
             actor->slide.previous = actor->slide.next = actor->slide.position = flat;
@@ -217,7 +251,11 @@ s32 func_0059DF70(Self *self)
         settings->rate = 0.0f;
         settings->fD8 = settings->fDC = settings->fD4 = 60.0f;
     } else {
+#ifdef VERSION_SCPS_15096
+        f32 scale = random_between(0.5f, 0.6f);
+#else
         f32 scale = func_0036F548(&D_00698E48, 0.5f, 0.6f);
+#endif
         f32 limit = settings->limit;
         if (self->action == 2)
             scale *= 0.7f;

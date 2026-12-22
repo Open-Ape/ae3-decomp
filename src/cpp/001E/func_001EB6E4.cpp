@@ -32,9 +32,22 @@ struct Tree {
 };
 extern "C" Tree *D_0063F96C;
 
+#ifdef VERSION_SCPS_15096
+// The Japanese version keeps one text object instead of a map of them.
+struct Single {
+    char pad00[0x14];
+    void *text;
+};
+
+extern "C" s32 func_001EB6E4(void)
+{
+    return func_001EB080(((Single *)D_0063F96C)->text);
+}
+#else
 extern "C" void func_001EB6E4(void)
 {
     for (Iter it = D_0063F96C->begin(); it != D_0063F96C->end(); ++it) {
         func_001EB080(it->second);
     }
 }
+#endif

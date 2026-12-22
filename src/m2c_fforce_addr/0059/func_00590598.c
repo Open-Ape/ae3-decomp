@@ -42,7 +42,9 @@ s32 func_00590598(void *arg0) {
         M2C_FIELD(temp_v0_2, s32 *, 0) = -1;
         M2C_FIELD(func_0016533C(sp), s32 *, 8) = temp_s2;
         func_002464B0(M2C_FIELD(M2C_FIELD(M2C_FIELD(temp_s4, void **, 0x2E4), void **, 4), s32 *, 8), &D_00741CE0, 1.0f, 1.0f);
+#ifndef VERSION_SCPS_15096
         M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(temp_s4, void **, 0x2E4), void **, 4), void **, 8), s32 *, 0x24) = 0;
+#endif
         func_00349B2C(temp_s5, &D_0070C408);
         func_00349B2C(temp_s5, &D_0070C420);
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0xA4) = (s32) (D_00635484 * 600.49994f * 0.016666666f);

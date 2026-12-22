@@ -28,6 +28,19 @@ inline bool isButton(s32 code) { return code >= 0xFFEB && code <= 0xFFEE; }
 /* Finds the texture page and cell of a glyph and adds the glyph to that page. */
 extern "C" void func_001EB0D8(Font *self, Glyph *glyph)
 {
+#ifdef VERSION_SCPS_15096
+    /* This version has one kind of font. */
+    s32 entry = func_001F1258(glyph->code);
+    if (entry != 0) {
+        s32 index = func_001F1210(entry);
+        glyph->cell = index % self->cellsPerPage;
+        func_001EACDC(self->lists, glyph, index / self->cellsPerPage);
+    } else {
+        func_001DE4FC();
+        if (isButton(glyph->code))
+            func_001EACDC(self->lists, glyph, 0);
+    }
+#else
     if (func_001DFC2C() == 0) {
         s32 entry = func_001F1258(glyph->code);
         if (entry != 0) {
@@ -56,4 +69,5 @@ extern "C" void func_001EB0D8(Font *self, Glyph *glyph)
             }
         }
     }
+#endif
 }

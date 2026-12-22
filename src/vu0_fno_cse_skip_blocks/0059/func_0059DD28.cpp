@@ -70,6 +70,31 @@ static inline Vec normalize(Vec v)
     return __builtin_mips5900_vmulf(15, v, q, v);
 }
 
+#ifdef VERSION_SCPS_15096
+/* A random number from 0 up to 1, drawn from the VU0 generator. */
+static inline f32 random_unit()
+{
+    typedef float Lanes __attribute__((vector_size(16)));
+    /* matching device: vf0 supplies the constant 1. */
+    register Lanes one asm("vf0");
+    Lanes drawn;
+    f32 value;
+    /* matching device: draw with an asm statement, so that the subtraction follows directly. The number is read as
+       well as written, which keeps its register free of the values before it. */
+    __asm__ volatile("vrnext.x %0,R" : "+j"(drawn));
+    drawn = __builtin_mips5900_vsubbc(1, drawn, one, 8, drawn);
+    /* matching device: read the low vector word as a float. */
+    __asm__("sll %0,%1,0" : "=r"(value) : "r"(drawn));
+    return value;
+}
+
+static inline f32 random_between(f32 low, f32 high)
+{
+    f32 unit = random_unit();
+    return low + (high - low) * unit;
+}
+#endif
+
 static inline s128 setY(s128 v, f32 y)
 {
     s128 lo;
@@ -106,14 +131,22 @@ void func_0059DD28(Self *self)
     Actor *actor = self->actor;
     func_0034D024(self);
 
+#ifdef VERSION_SCPS_15096
+    f32 lift = random_between(-5.0f, -3.0f);
+#else
     Random *random = &D_00698E48;
     f32 lift = func_0036F548(random, -5.0f, -3.0f);
+#endif
     if (actor->list->kind - 2 < 2)
         lift *= 0.5f;
 
     Vec away = __builtin_mips5900_vsub(15, self->target->position, D_00697208->position, self->target->position);
     self->direction = normalize((Vec)setY((s128)away, 0.0f));
+#ifdef VERSION_SCPS_15096
+    f32 time = func_0036F548(&D_00698E48, 0.3f, 0.6f);
+#else
     f32 time = func_0036F548(random, 0.3f, 0.6f);
+#endif
     func_003452F8(actor, self->direction, func_003317FC, lift, time);
 
     s32 slowed = func_00350970();
@@ -123,21 +156,33 @@ void func_0059DD28(Self *self)
 
     f32 duration = D_00635488 * 16.0f;
     f32 zero = 0.0f;
-    self->push.duration = duration;
-    self->push.time = minimum(zero, duration);
+    self->push.time = self->push.duration = zero;
+    self->push.current = self->push.start = self->push.value = zero;
     self->push.start = start;
-    self->push.current = zero;
-    self->push.value = zero;
+    self->push.duration = duration;
+    self->push.time = minimum(self->push.time, duration);
     self->push.curve = func_0057F63C;
 
+#ifdef VERSION_SCPS_15096
+    settings->height = random_between(40.0f, 65.0f);
+#else
     Random *second = &D_00698E48;
     settings->height = func_0036F548(second, 40.0f, 65.0f);
+#endif
     self->fallen = 0;
     if (!self->thrown) {
         actor->flags &= ~0x20;
+#ifdef VERSION_SCPS_15096
+        self->settings.speed = random_between(-5.0f, 21.0f);
+#else
         self->settings.speed = func_0036F548(second, -5.0f, 21.0f);
+#endif
     } else {
+#ifdef VERSION_SCPS_15096
+        self->settings.speed = random_between(-15.0f, 24.0f);
+#else
         self->settings.speed = func_0036F548(second, -15.0f, 24.0f);
+#endif
     }
 
     List *list = actor->list;

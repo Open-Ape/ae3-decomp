@@ -3,11 +3,12 @@
 usage: python3 tools/stage_sources.py <source folder> <staging folder>
 
 Writes <staging>/list, one source file per line in sorted order. Files named in a folder's build.skip are left out: other
-files include them (expat's xmltok_impl.c). A folder with its own headers is staged as a whole in <staging>/d/<key>, with
-its .c and .def files, so that #include "local.h" and #include of a source work; the key is the MD5 of the folder's name.
-Also writes <staging>/versioned: the headers with a version switch. A source that includes one is compiled again for every
-version, like a source that has a switch itself.
+files include them (expat's xmltok_impl.c). Fails if two sources have the same name. A folder with its own headers is
+staged as a whole in <staging>/d/<key>, with its .c and .def files, so that #include "local.h" and #include of a source
+work; the key is the MD5 of the folder's name. Also writes <staging>/versioned: the headers with a version switch. A
+source that includes one is compiled again for every version, like a source that has a switch itself.
 """
+import collections
 import hashlib
 import os
 import pathlib
@@ -34,6 +35,9 @@ def main():
             for name in names:
                 if name.endswith((".h", ".c", ".def")):
                     shutil.copyfile(folder / name, target / name)
+    stems = collections.Counter(f.stem for f in files)
+    if twice := sorted(str(f) for f in files if stems[f.stem] > 1):
+        sys.exit("two sources cannot have the same name, their objects would overwrite each other:\n" + "\n".join(twice))
     (staging / "list").write_text("".join(f"{f}\n" for f in sorted(files)), encoding="utf-8")
     versioned = {h.name for h in headers if "VERSION_S" in h.read_text(encoding="utf-8", errors="replace")}
     (staging / "versioned").write_text("".join(f"{n}\n" for n in sorted(versioned)), encoding="utf-8")

@@ -81,7 +81,23 @@ static inline u128 pack(f32 x, f32 y, f32 z, f32 w)
     return m2c_ee_ppacw(zw, xy);
 }
 
+#ifdef VERSION_SCPS_15096
+/* The Japanese version draws its random numbers inline; this one is between 0 and 1. */
+static inline f32 randomUnit()
+{
+    Vec v;
+    /* matching device: draw the next number (1 to 2) from the VU0 random register, in statement order. */
+    asm volatile("vrnext.x %0,R" : "=j"(v));
+    v = __builtin_mips5900_vsubbc(1, v, unit, 8, v);
+    f32 x;
+    asm("sll %0,%1,0" : "=r"(x) : "r"(v));
+    return x;
+}
+
+static inline f32 between(f32 low, f32 high) { return randomUnit() * (high - low) + low; }
+#else
 static inline f32 between(f32 low, f32 high) { return func_0036F548(&D_00698E48, low, high); }
+#endif
 
 /* The point halfway between the hand, moved ahead by one step, and the target. */
 static inline u128 guardPoint(Actor *actor)
@@ -104,7 +120,11 @@ extern "C" void func_0058D0AC(Action *self)
     Actor *actor = self->actor;
     if (self->kind == 1) {
         u128 direction = (u128)self->direction;
+#ifdef VERSION_SCPS_15096
+        f32 k = randomUnit() * 2.0f;
+#else
         f32 k = between(0.0f, 2.0f);
+#endif
         actor->body->shake->offset = scaled(direction, k);
     }
     if (--self->delay <= 0) {

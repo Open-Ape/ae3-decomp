@@ -157,7 +157,11 @@ extern "C" State *func_00594EE0(Self *self)
         /* matching device: the shared flag variable keeps the narrowing of the bool result. */
         same = canRunOnWall(self->owner);
         if (same) {
+#ifdef VERSION_SCPS_15096
+            State *run = (State *)operator new(0xA0);
+#else
             State *run = (State *)operator new(0xB0);
+#endif
             func_00593C60(run, self->owner);
             next = run;
         }

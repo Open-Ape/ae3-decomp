@@ -68,9 +68,17 @@ struct Actor {
 struct Self {
     u8 pad0[0x20];
     Actor *actor;
+#ifdef VERSION_SCPS_15096
+    u8 pad24[0x2C];
+#else
     u8 pad24[0x3C];
+#endif
     f32 f60;
+#ifdef VERSION_SCPS_15096
+    u8 pad64[0x1C];
+#else
     u8 pad64[0x18];
+#endif
     s32 f7C;
 };
 

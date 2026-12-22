@@ -59,7 +59,11 @@ void func_005A040C(S *task)
     M2C_FIELD(task, s32 *, 0x70) = handle;
     func_0020B8F0(handle);
     func_0020BC3C(M2C_FIELD(task, s32 *, 0x70), 0, 0.17f);
+#ifdef VERSION_SCPS_15096
+    M2C_FIELD(func_0032161C(), s32 *, 4) = 2;
+#else
     M2C_FIELD(func_0032161C(), s32 *, 4) = 0;
+#endif
 
     table = func_0032176C();
     entry = M2C_FIELD(*table, Lookup *, 0x18)(table, D_0070F490);

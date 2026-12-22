@@ -51,12 +51,20 @@ void func_00580960(Action *self)
         next->entry->flag = 1;
         p = func_0031AF8C(next, c, 0, 1.0f);
         p->entry->flag = 1;
+#ifdef VERSION_SCPS_15096
+        func_003497A8(body->effect, 41);
+#else
         func_003497A8(body->effect, 42);
+#endif
     } else {
         Name *d = &last;
         func_00350FA8((s32)d, (s32)D_00709A80);
         func_0031AF8C(func_00344DA0(body), d, 3, 1.0f)->entry->flag = 1;
+#ifdef VERSION_SCPS_15096
+        kind = func_0036F4D4(D_00698E48) < 0.7f ? 42 : 43;
+#else
         kind = func_0036F4D4(D_00698E48) < 0.7f ? 43 : 44;
+#endif
         func_003497A8(body->effect, kind);
     }
 }

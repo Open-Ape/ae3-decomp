@@ -146,7 +146,11 @@ extern "C" s32 func_0058F918(Action *self, s32 index)
         s128 flat = setY((s128)delta, zero);
         Vec heading = normalize((Vec)flat);
         self->direction = (s128)heading;
+#ifdef VERSION_SCPS_15096
+        if (func_00352868(target)->type == 5) {
+#else
         if (func_00352868(target) && func_00352868(target)->type == 5) {
+#endif
             self->move = 4;
             move = &D_006B23B8[4];
         }

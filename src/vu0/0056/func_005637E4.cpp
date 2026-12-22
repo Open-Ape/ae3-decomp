@@ -36,9 +36,11 @@ struct Object {
     bool visible;
     Handle first;
     Handle second;
+#ifndef VERSION_SCPS_15096
     void *owner;
     Handle third;
     u8 padE8[8];
+#endif
     Track track;
     bool playing;
     f32 phase;
@@ -49,7 +51,11 @@ extern u8 D_006A3298[];
 void func_00441F40(Matrix *) throw();
 void func_003134F0(Sound *) throw();
 f32 func_0030EBFC(void *);
+#ifdef VERSION_SCPS_15096
+void func_005637E4(Object *self, void *model);
+#else
 void func_005637E4(Object *self, void *model, void *owner);
+#endif
 }
 
 inline Matrix::Matrix()
@@ -74,7 +80,11 @@ static inline void setIdentity(Object *self)
     self->matrix = m;
 }
 
+#ifdef VERSION_SCPS_15096
+void func_005637E4(Object *self, void *model)
+#else
 void func_005637E4(Object *self, void *model, void *owner)
+#endif
 {
     self->f10 = 0;
     self->f14 = 0;
@@ -89,9 +99,11 @@ void func_005637E4(Object *self, void *model, void *owner)
     self->first.high = -1;
     self->second.low = -1;
     self->second.high = -1;
+#ifndef VERSION_SCPS_15096
     self->owner = owner;
     self->third.low = -1;
     self->third.high = -1;
+#endif
     void *table = D_006A3298;
     /* matching device: store the height before anything that follows the call. */
     __asm__("" : "+r"(table) : "m"(self->height));

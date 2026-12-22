@@ -7,6 +7,25 @@ f32 func_0036F548(M2C_UNK *, f32, f32);
 extern const f32 D_00635484;
 extern M2C_UNK D_00698E48;
 
+#ifdef VERSION_SCPS_15096
+typedef float Vec4 __attribute__((vector_size(16)));
+
+/* A random number between two limits, drawn from the VU0 generator. */
+static inline f32 random_between(f32 low, f32 high)
+{
+    /* matching device: the constant and the drawn number have fixed VU registers. */
+    register Vec4 one asm("vf0");
+    register Vec4 drawn asm("vf1");
+    f32 unit;
+    /* matching device: draw with an asm statement, so that the subtraction follows directly. */
+    __asm__ volatile("vrnext.x %0,R" : "=j"(drawn));
+    drawn = __builtin_mips5900_vsubbc(1, drawn, one, 8, drawn);
+    /* matching device: read the low vector word as a float. */
+    __asm__("sll %0,%1,0" : "=r"(unit) : "r"(drawn));
+    return low + (high - low) * unit;
+}
+#endif
+
 void func_0059E768(void *arg0) {
     void *temp_s0;
 
@@ -36,5 +55,9 @@ void func_0059E768(void *arg0) {
     }
     M2C_FIELD(temp_s0, s32 *, 0x8B8) = 0;
     func_00332428(temp_s0 + 0x2E8, 0xA);
+#ifdef VERSION_SCPS_15096
+    M2C_FIELD(arg0, f32 *, 0x1FC) = (f32) (s32) (random_between(0.15f, 0.4f) * D_00635484);
+#else
     M2C_FIELD(arg0, f32 *, 0x1FC) = (f32) (s32) (func_0036F548(&D_00698E48, 0.15f, 0.4f) * D_00635484);
+#endif
 }

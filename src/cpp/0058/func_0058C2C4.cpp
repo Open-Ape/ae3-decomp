@@ -61,7 +61,11 @@ void func_0058C2C4(State *self, Source *source)
     self->low = 16.0f;
     self->high = 33.0f;
     self->count = 0;
+#ifdef VERSION_SCPS_15096
+    self->kind = 0x2C;
+#else
     self->kind = 0x2D;
+#endif
     self->f184 = 0;
     self->combo = "COM3_HR_Dush_Jump3";
     self->f19C = 0;

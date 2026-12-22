@@ -46,16 +46,46 @@ void func_00596A34(Target *, u8);
 s32 func_00344480(Actor *);
 s32 func_00351218(Self *);
 
+#ifdef VERSION_SCPS_15096
+typedef float Vec4 __attribute__((vector_size(16)));
+
+/* A random number between two limits, drawn from the VU0 generator. */
+static inline f32 random_between(f32 low, f32 high)
+{
+    /* matching device: the constant and the drawn number have fixed VU registers. */
+    register Vec4 one asm("vf0");
+    register Vec4 drawn asm("vf1");
+    f32 unit;
+    /* matching device: draw with an asm statement, so that the subtraction follows directly. */
+    __asm__ volatile("vrnext.x %0,R" : "=j"(drawn));
+    drawn = __builtin_mips5900_vsubbc(1, drawn, one, 8, drawn);
+    /* matching device: read the low vector word as a float. */
+    __asm__("sll %0,%1,0" : "=r"(unit) : "r"(drawn));
+    return low + (high - low) * unit;
+}
+#endif
+
 /* matching device: -fno-sched-interblock keeps each handler address load in its own arm. */
 s32 func_005962D8(Self *self)
 {
     Actor *actor = self->actor;
     func_00596680(self);
+#ifdef VERSION_SCPS_15096
+    Clip clip;
+    s32 done = func_00344E14(actor);
+    /* matching device: the clip address is passed on ahead of the branch. */
+    register Clip *name asm("a0") = &clip;
+    if (done) {
+        func_00350FA8(name, D_0070D540);
+        s32 frames = (s32)random_between(3.0f, 10.0f);
+        f32 zero = 0.0f;
+#else
     if (func_00344E14(actor)) {
         Clip clip;
         f32 zero = 0.0f;
         func_00350FA8(&clip, D_0070D540);
         s32 frames = (s32)func_0036F548(&D_00698E48, 3.0f, 10.0f);
+#endif
         func_0031AF8C(func_00344DA0(actor), &clip, frames, 1.0f);
         Target *target = self->link->target;
         u8 *data = target->data;
@@ -81,6 +111,21 @@ s32 func_005962D8(Self *self)
         target->first.time = time;
         target->first.curve = func_0057F658;
         func_00596A34(next, 1);
+#ifdef VERSION_SCPS_15096
+        s32 arrived = func_00344480(actor);
+        /* matching device: both handler addresses are formed ahead of the branch. */
+        const Handler *stay = &D_0070D530;
+        const Handler *turn = &D_0070D538;
+        if (arrived) {
+            s32 fn = stay->fn, delta = stay->delta;
+            self->next.fn = fn;
+            self->next.delta = delta;
+        } else {
+            s32 fn = turn->fn, delta = turn->delta;
+            self->next.fn = fn;
+            self->next.delta = delta;
+        }
+#else
         if (func_00344480(actor)) {
             const Handler *h = &D_0070D530;
             s32 fn = h->fn, delta = h->delta;
@@ -92,6 +137,7 @@ s32 func_005962D8(Self *self)
             self->next.fn = fn;
             self->next.delta = delta;
         }
+#endif
         return func_00351218(self);
     }
     return 0;

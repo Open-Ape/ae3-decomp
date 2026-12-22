@@ -21,7 +21,11 @@ void func_00562C54(s32 *self) {
     Pair tmp;
 
     if (func_00316FD0() == 0) return;
+#ifdef VERSION_SCPS_15096
+    if (func_00317140() == 1) {
+#else
     if (func_00317140() == 2) {
+#endif
         tmp = D_00705830;
         arg = tmp;
     } else if (D_00649910 == 0) {

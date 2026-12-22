@@ -9,6 +9,13 @@ extern s32 D_006B2990;
 extern s128 D_0070D230;
 extern const StateCopy D_0070D240;
 
+/* The first of the counters cleared below; the Japanese object is 12 bytes shorter in front of it. */
+#ifdef VERSION_SCPS_15096
+#define COUNTERS 0x64
+#else
+#define COUNTERS 0x70
+#endif
+
 void func_00593C60(void *self, void *owner)
 {
     M2C_FIELD(self, s128 *, 0x10) = D_0070D230;
@@ -20,16 +27,19 @@ void func_00593C60(void *self, void *owner)
     M2C_FIELD(self, StateCopy *, 0x30) = D_0070D240;
     M2C_FIELD(self, _Bool *, 0x29) = 0;
     M2C_FIELD(self, _Bool *, 0x2A) = 0;
-    M2C_FIELD(self, s32 *, 0x70) = 0;
-    M2C_FIELD(self, s32 *, 0x74) = 0;
-    M2C_FIELD(self, s32 *, 0x78) = 0;
-    M2C_FIELD(self, s32 *, 0x80) = 0;
-    M2C_FIELD(self, s32 *, 0x84) = 0;
-    M2C_FIELD(self, s32 *, 0x88) = 0;
-    M2C_FIELD(self, s32 *, 0x8C) = 0;
-    M2C_FIELD(self, s32 *, 0x90) = 0;
-    M2C_FIELD(self, s32 *, 0x94) = 0;
-    func_0032143C(self + 0x9C, 0x65);
-    M2C_FIELD(self, void **, 0xA8) = self;
-    M2C_FIELD(self, s32 **, 0x9C) = &D_006B2990;
+#ifdef VERSION_SCPS_15096
+    M2C_FIELD(self, s32 *, 0x54) = 0;
+#endif
+    M2C_FIELD(self, s32 *, COUNTERS) = 0;
+    M2C_FIELD(self, s32 *, COUNTERS + 0x4) = 0;
+    M2C_FIELD(self, s32 *, COUNTERS + 0x8) = 0;
+    M2C_FIELD(self, s32 *, COUNTERS + 0x10) = 0;
+    M2C_FIELD(self, s32 *, COUNTERS + 0x14) = 0;
+    M2C_FIELD(self, s32 *, COUNTERS + 0x18) = 0;
+    M2C_FIELD(self, s32 *, COUNTERS + 0x1C) = 0;
+    M2C_FIELD(self, s32 *, COUNTERS + 0x20) = 0;
+    M2C_FIELD(self, s32 *, COUNTERS + 0x24) = 0;
+    func_0032143C(self + COUNTERS + 0x2C, 0x65);
+    M2C_FIELD(self, void **, COUNTERS + 0x38) = self;
+    M2C_FIELD(self, s32 **, COUNTERS + 0x2C) = &D_006B2990;
 }

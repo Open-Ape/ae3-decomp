@@ -77,7 +77,11 @@ void *func_00594B98(Self *self)
         cone.width = 20.0f;
         func_003501C8(actor, &cone, 1, 0x12);
         func_0032DFB8(self->owner);
+#ifdef VERSION_SCPS_15096
+        func_003497A8(actor->sound, 0x2B);
+#else
         func_003497A8(actor->sound, 0x2C);
+#endif
         self->fired = true;
     }
     if (self->fired) {

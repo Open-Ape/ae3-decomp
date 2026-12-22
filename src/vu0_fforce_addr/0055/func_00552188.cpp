@@ -97,10 +97,16 @@ struct Body {
     u8 pad738[0xC];
     f32 height, chainScale;
     u8 pad74C[4];
+#ifndef VERSION_SCPS_15096
     f32 gravity;
+#endif
     u8 pad754[2];
     bool landed;
+#ifdef VERSION_SCPS_15096
+    u8 pad753;
+#else
     u8 pad757[5];
+#endif
     Part *model, *weapon;
     s32 sightColour;
     u8 pad768[0x10];
@@ -109,7 +115,9 @@ struct Body {
 struct Player {
     u8 pad000[0x70];
     Body body;
+#ifndef VERSION_SCPS_15096
     u8 pad7F0[0x10];
+#endif
     s32 stage;
 };
 
@@ -282,7 +290,11 @@ extern "C" void func_00552188(Player *player)
     if (!(self->flags & 0x20))
         func_002E59D8(self);
     if (!(self->flags & 0x200) && !self->landed) {
+#ifdef VERSION_SCPS_15096
+        self->fall -= 0.2f;
+#else
         self->fall -= self->gravity * 0.2f;
+#endif
         self->velocity = add(self->velocity, (Vec)vector(0.0f, self->fall, 0.0f, 0.0f));
         if (getY(self->velocity) < 0.0f)
             updateJump(self);

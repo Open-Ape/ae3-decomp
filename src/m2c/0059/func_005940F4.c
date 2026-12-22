@@ -404,8 +404,15 @@ extern M2C_UNK func_0057F644;
 extern M2C_UNK func_0057F64C;
 extern M2C_UNK func_0057F658;
 
+/* The countdown of the wall run state. */
+#ifdef VERSION_SCPS_15096
+#define COUNTDOWN 0x68
+#else
+#define COUNTDOWN 0x74
+#endif
+
 s32 func_005940F4(void *arg0) {
-    s32 n = M2C_FIELD(arg0, s32 *, 0x74) - 1; M2C_FIELD(arg0, s32 *, 0x74) = n; if (n == 0) {
+    s32 n = M2C_FIELD(arg0, s32 *, COUNTDOWN) - 1; M2C_FIELD(arg0, s32 *, COUNTDOWN) = n; if (n == 0) {
         P8_ *s = &D_0070D2C8;
         s32 x = s->a;
         s32 y = s->b;

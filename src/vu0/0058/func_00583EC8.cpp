@@ -173,7 +173,11 @@ extern "C" s32 func_00583EC8(State *self, u8 fire, u8 aim, s32 kind, Factory *fa
     register f32 zero asm("s4") = 0.0f;
     Body **sound = &body->sound;
     func_00349B50(sound, D_0070A318);
+#ifdef VERSION_SCPS_15096
+    func_003497A8(sound, self->locked ? 43 : 44);
+#else
     func_003497A8(sound, self->locked ? 44 : 45);
+#endif
     f32 strength = 0.17f;
     if (!self->locked) {
         s128 position = D_0069712C->position;

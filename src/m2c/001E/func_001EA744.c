@@ -25,6 +25,7 @@ void func_001EA744(void)
     Obj *o = D_0063F968;
     o->s0.p[LEN(&o->s0)] = D_0072BFB4;
     func_001EA9E4(o->s0.p);
+#ifndef VERSION_SCPS_15096
     if (LEN(&D_0063F968->s1) != 0) {
         func_001E9670(&D_0063F968->s1);
     }
@@ -37,4 +38,5 @@ void func_001EA744(void)
     if (LEN(&D_0063F968->s4) != 0) {
         func_001E9670(&D_0063F968->s4);
     }
+#endif
 }

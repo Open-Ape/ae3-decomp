@@ -1,8 +1,10 @@
 #include "common.h"
 
 #ifdef VERSION_SCPS_15096
-/* The Japanese version has only one font, which the font manager holds directly instead of in a tree. */
+/* The Japanese version has only one font at a time, which the font manager holds directly instead of in a tree. The name of
+ * the font is passed, but not used. */
 struct Item;
+struct String;
 struct FontManager {
     u8 pad[0x14];
     Item *font;
@@ -11,7 +13,7 @@ struct FontManager {
 extern "C" {
 extern FontManager *D_0063F96C;
 
-Item *func_001EC440()
+Item *func_001EC440(const String &)
 {
     return D_0063F96C->font;
 }

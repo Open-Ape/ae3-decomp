@@ -10,7 +10,7 @@ int func_00350988(void);
 s32 func_00350FA8(void *, const void *);
 s32 func_00351218(void *);
 extern f32 D_00635484;
-extern f32 D_00697004;
+extern f32 D_00697000, D_00697004, D_0069700C;
 extern const s32 D_0070FFD8[2];
 extern M2C_UNK D_0070FFE0;
 extern M2C_UNK D_0070FFF0;
@@ -57,7 +57,11 @@ void func_005A5C0C(void *self)
     value = *(const f32 *)(base + 0x4C);
     target = M2C_FIELD(M2C_FIELD(func_00344D90(owner), void **, 8), u8 **, 0x148);
     M2C_FIELD(self, s32 *, 0x2C) = D_0070FFD8[0];
+#ifdef VERSION_SCPS_15096
+    M2C_FIELD(target, f32 *, 0x30) = value * D_00697000 / D_0069700C;
+#else
     M2C_FIELD(target, f32 *, 0x30) = value * D_00697004;
+#endif
     M2C_FIELD(self, s32 *, 0x30) = D_0070FFD8[1];
     M2C_FIELD(self, f32 *, 0x44) = -1.0f;
     func_00351218(self);

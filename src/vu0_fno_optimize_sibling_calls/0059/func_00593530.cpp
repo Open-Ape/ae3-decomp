@@ -42,6 +42,20 @@ u128 func_00359D08(void);
 f32 func_0036F548(void *, f32, f32);
 }
 
+#ifdef VERSION_SCPS_15096
+/* The Japanese version draws its random numbers inline; this one is between 0 and 1. */
+static inline f32 randomUnit()
+{
+    Vec v;
+    /* matching device: draw the next number (1 to 2) from the VU0 random register, in statement order. */
+    asm volatile("vrnext.x %0,R" : "=j"(v));
+    v = __builtin_mips5900_vsubbc(1, v, unit, 8, v);
+    f32 x;
+    asm("sll %0,%1,0" : "=r"(x) : "r"(v));
+    return x;
+}
+#endif
+
 /* matching device: pack two floats without a memory round trip. */
 static inline Words pack(f32 a, f32 b)
 {
@@ -98,9 +112,16 @@ extern "C" void func_00593530(Action *self)
     func_00354A88(effect, scale(add(from, to), 0.5f));
 
     u128 random = func_00359D08();
+#ifdef VERSION_SCPS_15096
+    Vec spread = vec(1.0f, 1.0f, randomUnit() * 0.5f, 0.0f);
+    Vec direction = normalized(__builtin_mips5900_vmul(15, (Vec)random, spread, spread));
+    randomUnit(); /* drawn, but the range is empty */
+    func_00354A08(effect, direction, 0.2f);
+#else
     Vec spread = vec(1.0f, 1.0f, func_0036F548(D_00698E48, 0.0f, 0.5f), 0.0f);
     Vec direction = normalized(__builtin_mips5900_vmul(15, (Vec)random, spread, spread));
     func_00354A08(effect, direction, func_0036F548(D_00698E48, 0.2f, 0.2f));
+#endif
 
     Vec start = add(withY(source->pos, source->height), join(pack(0.0f, 2.0f), none));
     func_00354AEC(effect, start, start, D_00635488 * 20.0f, 7.0f, 0.0f);

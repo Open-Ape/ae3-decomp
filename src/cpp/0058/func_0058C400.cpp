@@ -63,7 +63,11 @@ void func_0058C400(State *self, Source *source)
     swing->level = 1;
     swing->low = low;
     swing->high = high;
+#ifdef VERSION_SCPS_15096
+    swing->kind = 0x2B;
+#else
     swing->kind = 0x2C;
+#endif
     swing->tip = D_00697154->tip;
     swing->combo = "COM3_HR_Dush_Jump3";
     swing->effect = "fx_pl_knt_magic1";

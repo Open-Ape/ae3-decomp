@@ -82,12 +82,20 @@ register Vec unit asm("vf0");
 void func_00586D70(Action *self)
 {
     Actor *actor = self->actor;
+#ifdef VERSION_SCPS_15096
+    s32 *frames = &self->frames;
+    u8 fast = self->fast;
+    actor->flags = 0x10C0;
+    /* matching device: finish the statements above before the delay is chosen. */
+    asm volatile("");
+#else
     actor->flags = 0x10C0;
     if (actor->active == 1)
         actor->active = 0;
     /* matching device: -fno-cse-skip-blocks retains the address of the timer across the delay selection. */
     s32 *frames = &self->frames;
     u8 fast = self->fast;
+#endif
     f32 delay = 0.3f;
     if (!fast)
         delay = 0.1f;
