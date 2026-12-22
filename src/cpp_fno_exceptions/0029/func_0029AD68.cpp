@@ -49,7 +49,11 @@ char *strcpy(char *, const char *);
 char *strcat(char *, const char *);
 u32 strlen(const char *);
 extern void *D_00649910, *D_006A3318, *D_006A331C;
+#ifdef VERSION_SCPS_15096
+extern s32 D_006354CC;
+#else
 extern u8 D_00647930;
+#endif
 extern const char *D_00692380[];
 extern const char D_006F10F8[], D_006F1100[], D_006F1108[], D_006F1128[];
 extern const char D_006F1148[], D_006F1158[], D_006F1160[], D_006F1168[];
@@ -111,7 +115,11 @@ extern "C" void func_0029AD68(Owner *self, s32 index)
         func_0038D280(item->resource);
     }
     func_00252B3C(mgr, D_006F1108, func_00252C18(mgr), 0);
+#ifdef VERSION_SCPS_15096
+    if ((D_006354CC ^ 1) != 0)
+#else
     if (!D_00647930)
+#endif
         func_00252B3C(mgr, D_006F1128, func_00252C18(mgr), 0);
     FileIter file;
     FileIter *last = &file;

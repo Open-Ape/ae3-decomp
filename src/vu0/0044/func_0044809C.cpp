@@ -39,13 +39,19 @@ struct Curve {
 };
 union Cell {
     struct { s32 x, z; } point;
+#ifndef VERSION_SCPS_15096
     s64 value;
+#endif
 };
 struct Node { u8 pad[0x10]; s32 exits[4]; };
 
 /* Field names follow the two position samples and the grid direction choices. */
 struct Grid {
+#ifdef VERSION_SCPS_15096
+    u8 pad00[0x70];
+#else
     u8 pad00[0x80];
+#endif
     f32 timer;
     u8 pad84[0x110-0x84];
     Vec direction;
@@ -55,7 +61,9 @@ struct Grid {
     Vec offset;
     u8 pad160[0x20];
     f32 angle;
+#ifndef VERSION_SCPS_15096
     s128 last, older;
+#endif
     Cell previous, current;
     Point front, next, back;
     u8 pad1F0[0x1D58-0x1F0];
@@ -192,16 +200,22 @@ extern "C" void func_0044809C(Grid *p)
     /* matching device: share v0 between the cached point and the evaluator result. */
     register s128 point asm("v0") = bool(p->curve.flags & 1) ? p->curve.point : func_0036F83C(&p->curve);
     s128 old = p->position;
-    Vec to = (Vec)point;
     Vec from = (Vec)old;
+#ifdef VERSION_SCPS_15096
+    /* matching device: load the position before transferring the selected point. */
+    asm("" : "+r"(point) : "j"(from));
+#endif
+    Vec to = (Vec)point;
     Vec diff = sub(to, from);
     /* matching device: recompute the difference for normalization after testing its length. */
     asm("" : "+j"(to));
     if (length(diff) > 0.1f) {
         p->direction = normalized(sub(to, from));
     }
+#ifndef VERSION_SCPS_15096
     p->older = p->last;
     p->last = old;
+#endif
     if (done) {
         Vec moved = add((Vec)old, scale(scale(p->direction, speed), p->dt));
         p->position = (s128)moved;
@@ -218,7 +232,11 @@ extern "C" void func_0044809C(Grid *p)
     p->previous.point = p->current.point;
     p->current.point.x = x;
     p->current.point.z = z;
+#ifdef VERSION_SCPS_15096
+    if (p->previous.point.x != x || p->previous.point.z != z) {
+#else
     if (p->previous.value != p->current.value) {
+#endif
         u8 oddX = bool(x & 1);
         u8 oddZ = bool(z & 1);
         if (!oddX && !oddZ) {
@@ -265,6 +283,7 @@ extern "C" void func_0044809C(Grid *p)
         }
     }
 
+#ifndef VERSION_SCPS_15096
     if (done) {
         func_0036F954(&p->curve, speed * p->dt);
         Vec end = (Vec)(bool(p->curve.flags & 1) ? p->curve.point : func_0036F83C(&p->curve));
@@ -274,4 +293,5 @@ extern "C" void func_0044809C(Grid *p)
         p->curve.t = 0.0f;
         p->curve.flags = 0;
     }
+#endif
 }

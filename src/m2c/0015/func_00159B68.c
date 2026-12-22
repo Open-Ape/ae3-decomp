@@ -10,9 +10,14 @@ extern f32 D_00635488;
 
 s32 func_00159AEC(void *);
 
+#ifdef VERSION_SCPS_15096
+void func_00159B68(void *path) {
+#else
 void func_00159B68(s32 a0, void **a1) {
+    void *path = *a1;
+#endif
     D_00635470 = 2;
-    D_00635474 = func_00159AEC(*a1);
+    D_00635474 = func_00159AEC(path);
     D_0063547C = 3;
 #ifdef VERSION_SCES_53642
     D_00635480 = 1;

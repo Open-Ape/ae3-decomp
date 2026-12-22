@@ -28,7 +28,11 @@ struct Node {
     Vec position, direction;
     u8 pad230[0x30];
     Vec aim;
+#ifdef VERSION_SCPS_15096
+    u8 pad270[0x4EC];
+#else
     u8 pad270[0x4F4];
+#endif
     Target *owner;
 };
 

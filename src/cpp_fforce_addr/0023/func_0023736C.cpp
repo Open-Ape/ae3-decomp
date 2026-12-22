@@ -53,5 +53,7 @@ extern "C" void func_0023736C()
     state->field74 = 4;
     state->field6C = 7;
     state->field4 = 0;
+#ifndef VERSION_SCPS_15096
     func_0026FB24(state, 0);
+#endif
 }

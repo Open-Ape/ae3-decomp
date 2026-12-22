@@ -79,7 +79,11 @@ void func_001E744C(void *, s32);
 void func_001E7484(void *, s32);
 void func_001E7490(void *, s32);
 void func_001E74CC(void *, s32);
+#ifdef VERSION_SCPS_15096
+void func_001E7614(void *, s128);
+#else
 void func_001E7510(void *, s128);
+#endif
 void func_001E7708(void *, s128);
 void func_001F0268(void *);
 s32 func_001F7B28(Date *);
@@ -183,9 +187,11 @@ static inline s128 vec(f32 x, f32 y, f32 z, f32 w)
 /* Pictures are drawn for a screen of 448 lines. */
 static inline void fitHeight(Anim *s)
 {
+#ifndef VERSION_SCPS_15096
     f32 height = D_00649DC4;
     s->width = s->width * height * (1.0f / 448.0f);
     s->height = s->height * height * (1.0f / 448.0f);
+#endif
 }
 
 static inline void setUv(Anim *s, f32 left, f32 top, f32 right, f32 bottom)
@@ -274,7 +280,9 @@ void Obj::SignsResult(Step *step)
                 setPosition(s, D_00646720[place].x + 0.015625f, D_00646720[place].y + 1.0f / 448.0f * 28.0f);
                 func_00288AB0(s, D_00646720[place].picture + i + 1, -1, -1);
                 fitHeight(s);
+#ifndef VERSION_SCPS_15096
                 setUv(s, 0.0f, 0.0f, 1.0f, 0.99f);
+#endif
                 s->flags &= ~2;
                 func_00288BD4(s, 0, 1);
             }
@@ -294,9 +302,15 @@ void Obj::SignsResult(Step *step)
             fitHeight(s);
             setPivot(s, 0.5f, 0.5f);
             if (i == 0)
+#ifdef VERSION_SCPS_15096
+                setUv(s, 0.5f, 0.0f, 0.75f, 1.0f);
+            else
+                setUv(s, 0.75f, 0.0f, 1.0f, 1.0f);
+#else
                 setUv(s, 0.5f, 0.0f, 0.765f, 0.965f);
             else
                 setUv(s, 0.75f, 0.0f, 0.965f, 0.965f);
+#endif
             s->flags &= ~2;
             func_00288BD4(s, 0, 1);
             func_002586B8(s, vec(1.0f, 1.0f, 1.0f, 0.0f), vec(1.0f, 1.0f, 1.0f, 0.0f));
@@ -372,11 +386,16 @@ void Obj::SignsResult(Step *step)
             func_0035AB88(&variant, "default");
             nameText = func_001E8BE8("monkeytext", key, variant);
         }
+#ifdef VERSION_SCPS_15096
+        func_001E7614(func_003704E8(nameText), vec(40.0f, 102.0f, 1.0f, 1.0f));
+        func_001E7708(func_003704E8(nameText), vec(0.7f, 0.7f, 1.0f, 1.0f));
+#else
         func_001E7510(func_003704E8(nameText), vec(0.078125f, 0.22767855f, 1.0f, 1.0f));
         if (D_006354D0)
             func_001E7708(func_003704E8(nameText), vec(0.5f, 0.7f, 1.0f, 1.0f));
         else
             func_001E7708(func_003704E8(nameText), vec(0.7f, 0.7f, 1.0f, 1.0f));
+#endif
         func_001E744C(func_003704E8(nameText), 1);
         func_001E7484(func_003704E8(nameText), 1);
         func_001E7490(func_003704E8(nameText), 0);
@@ -388,11 +407,16 @@ void Obj::SignsResult(Step *step)
             func_0035AB88(&variant, "default");
             placeText = func_001E8BE8("monitor", key, variant);
         }
+#ifdef VERSION_SCPS_15096
+        func_001E7614(func_003704E8(placeText), vec(40.0f, 198.0f, 1.0f, 1.0f));
+        func_001E7708(func_003704E8(placeText), vec(0.7f, 0.7f, 1.0f, 1.0f));
+#else
         func_001E7510(func_003704E8(placeText), vec(0.078125f, 0.44196424f, 1.0f, 1.0f));
         if (D_006354D0)
             func_001E7708(func_003704E8(placeText), vec(0.5f, 0.7f, 1.0f, 1.0f));
         else
             func_001E7708(func_003704E8(placeText), vec(0.7f, 0.7f, 1.0f, 1.0f));
+#endif
         func_001E744C(func_003704E8(placeText), 1);
         func_001E7484(func_003704E8(placeText), 1);
         func_001E7490(func_003704E8(placeText), 0);
@@ -400,7 +424,11 @@ void Obj::SignsResult(Step *step)
         sprintf(key, D_006466F0[sign], func_001F7B28(today) % 50);
         resultText = createText("fortune_12signs", key, D_006DCE50);
         func_001E74CC(func_003704E8(resultText), 0x69);
+#ifdef VERSION_SCPS_15096
+        func_001E7614(func_003704E8(resultText), vec(40.0f, 318.0f, 1.0f, 1.0f));
+#else
         func_001E7510(func_003704E8(resultText), vec(0.078125f, 0.70982134f, 1.0f, 1.0f));
+#endif
         func_001E744C(func_003704E8(resultText), 1);
         func_001E7484(func_003704E8(resultText), 1);
         func_001E7490(func_003704E8(resultText), 0);
@@ -414,6 +442,7 @@ void Obj::SignsResult(Step *step)
     case 3: {
         s32 direction = 0;
         s32 moved = 0;
+#ifndef VERSION_SCPS_15096
         if (D_00635470 != 2) {
             /* The text can be chosen by hand. */
             void *pad = D_00699D38;
@@ -457,6 +486,7 @@ void Obj::SignsResult(Step *step)
                 func_001E7490(func_003704E8(resultText), 0);
             }
         }
+#endif
         if (func_0038AA78(keys, 2) == 3 || func_0038AA78(keys, 2) == 7) {
             func_00258994(arrows[0], 1, 1);
             direction = -1;

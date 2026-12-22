@@ -506,7 +506,11 @@ extern "C" void func_00302BF4(Self *self, Step *step)
             self->speed *= 1.0f - turn;
         }
         position = (v4sf)self->part[self->set][1]->position;
+#ifdef VERSION_SCPS_15096
+        next = self->velocity + Vec4((u128)position);
+#else
         next = Vec4((u128)position) + self->velocity * (59.94f / D_00635484);
+#endif
         Place(self->part[self->set][1], &next);
         Hit hit;
         func_0028FFB0(&hit, position, (v4sf)next.q, 0, 0.0f, 0, 0);
@@ -545,7 +549,11 @@ extern "C" void func_00302BF4(Self *self, Step *step)
                 self->velocity = Splat(0.0f);
         } else {
             self->gravity = limit <? self->gravity + 0.01f;
+#ifdef VERSION_SCPS_15096
+            self->velocity[1] = self->velocity[1] - self->gravity;
+#else
             self->velocity[1] = self->velocity[1] - self->gravity * (59.94f / D_00635484);
+#endif
         }
         if (self->landings == 0)
             self->rotation[0] = -func_00304ED4(Length(WithY(self->velocity.q, 0.0f)), LaneY(self->velocity.q));

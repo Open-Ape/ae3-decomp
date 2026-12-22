@@ -80,7 +80,11 @@ void func_0038D280(Group *);
 void func_0038EBB8(Group *, f32, f32);
 s32 func_0038E4BC(Group *, const char *);
 void func_0038C16C(Cursor *);
+#ifdef VERSION_SCPS_15096
+void func_0038C1A0(Cursor *, s32);
+#else
 void func_0038C1A0(Cursor *, s32, const char *, const char *);
+#endif
 void func_0038C444(Cursor *, s32);
 u128 func_0038EE1C(Group *, s32, s32);
 void func_0038C44C(Cursor *, f32, f32, f32);
@@ -113,7 +117,11 @@ extern "C" void func_0038C7B4(Choice *self, s32 id, u8 second, u8 reset)
 {
     self->source = new Group;
     Group *group = self->source;
+#ifdef VERSION_SCPS_15096
+    func_0038D2DC(group, func_0038FCC4(reader(), "ui_yesno", "/static", "ui_static"));
+#else
     func_0038D2DC(group, func_0038FCC4(reader(), D_0071E0B0, D_0071E0A8, D_0071E0C0));
+#endif
     func_0038D610(group, id);
     func_0038DA5C(self->source, 12);
     func_0038D280(self->source);
@@ -142,12 +150,20 @@ extern "C" void func_0038C7B4(Choice *self, s32 id, u8 second, u8 reset)
     func_0038EBB8(self->source, px, lowWord(yBits));
 
     self->keys[0] = func_0038E4BC(self->source, D_0071E0D0);
+#ifdef VERSION_SCPS_15096
+    self->keys[1] = func_0038E4BC(self->source, "no1");
+#else
     self->keys[1] = func_0038E4BC(self->source, D_0071E0D8);
+#endif
 
     Cursor *cursor = new Cursor;
     func_0038C16C(cursor);
     self->target = cursor;
+#ifdef VERSION_SCPS_15096
+    func_0038C1A0(cursor, id);
+#else
     func_0038C1A0(cursor, id, D_0071E0A8, D_0071E0C0);
+#endif
     func_0038C444(self->target, 1);
     if (reset)
         func_0038CB18(self, m2c_ee_ppacw((s128)zw, (s128)zw));

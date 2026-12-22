@@ -142,7 +142,11 @@ bool func_0026831C(Model *self, Context *ctx, bool full, f32 scale)
         self->time += D_00635488 * self->rate;
         break;
     }
+#ifdef VERSION_SCPS_15096
+    if (!self->active)
+#else
     if (!self->active || D_006496F0)
+#endif
         return false;
 
     s32 lod = 0;

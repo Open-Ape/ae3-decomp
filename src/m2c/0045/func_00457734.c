@@ -149,7 +149,11 @@ void func_00457734(Scene *self) {
     }
     func_001044B8(self, 1);
     func_0036F508(D_00698E48, 0, 0x50);
+#ifdef VERSION_SCPS_15096
+    if (func_0010BC3C() && self->state >= 3) {
+#else
     if (func_0010BC3C() && self->state >= 5) {
+#endif
         func_0010CD9C(self->fade[0]);
         func_0010CD9C(self->fade[1]);
         func_0010CD9C(self->fade[2]);

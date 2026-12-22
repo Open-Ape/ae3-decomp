@@ -15,8 +15,10 @@ struct Self {
     v4sf input;
     u8 pad690[0x44];
     f32 speed;
+#ifndef VERSION_SCPS_15096
     u8 pad6D8[0x78];
     f32 scale;
+#endif
 };
 
 extern "C" {
@@ -83,10 +85,17 @@ extern "C" void func_002E524C(Self *self)
         v4sf up = UnitY();
         if (turn) {
             v4sf c = __builtin_mips5900_vopmsub(__builtin_mips5900_vopmula(self->v220, self->input), self->input, self->v220);
+#ifdef VERSION_SCPS_15096
+            if (Dot(c, up) < zero)
+                self->v250 = __builtin_mips5900_vadd(15, self->v250, (v4sf)MakeVec4(zero, self->speed * -0.31415924f, zero, zero), self->v250);
+            else
+                self->v250 = __builtin_mips5900_vadd(15, self->v250, (v4sf)MakeVec4(zero, self->speed * 0.31415924f, zero, zero), self->v250);
+#else
             if (Dot(c, up) < zero)
                 self->v250 = __builtin_mips5900_vadd(15, self->v250, (v4sf)MakeVec4(zero, self->speed * self->scale * -0.31415924f, zero, zero), self->v250);
             else
                 self->v250 = __builtin_mips5900_vadd(15, self->v250, (v4sf)MakeVec4(zero, self->speed * self->scale * 0.31415924f, zero, zero), self->v250);
+#endif
         } else {
             v4sf a = __builtin_mips5900_vmulf(15, self->input, 0.2f, a);
             v4sf b = __builtin_mips5900_vmulf(15, self->v220, 0.79999995f, b);

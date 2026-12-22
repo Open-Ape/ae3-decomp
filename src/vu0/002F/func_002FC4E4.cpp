@@ -284,6 +284,10 @@ void func_002FC4E4(Obj *self, Step *step)
         self->ui.slots.setTime(5, 10.0f);
         self->ui.slots.setLoop(5, 10.0f);
         self->ui.slots.setEnd(5, 20.0f);
+#ifdef VERSION_SCPS_15096
+        self->ui.load(7, 3, "/minigame/apethrow/static", "ui", "score_cursor");
+        self->ui.slots.setState(7, 4);
+#endif
         self->ui.load(8, 3, "/minigame/apethrow/static", "ui", "time");
         self->ui.slots.setState(8, 2);
         self->ui.add(9, 8, "no4");
@@ -305,15 +309,25 @@ void func_002FC4E4(Obj *self, Step *step)
         self->ui.slots.setState(15, 4);
         self->ui.load(16, 3, "/minigame/apethrow/static", "ui", "kiroku");
         self->ui.add(17, 16, "foul");
-        self->ui.add(18, 16, "m05");
-        self->ui.add(19, 16, "m04");
-        self->ui.add(20, 16, "m03");
+#ifdef VERSION_SCPS_15096
         /* matching device: this condition is always false and is removed, but the menu address is formed again after
          * it. The compiler then keeps two copies of that address, as in retail. */
         s32 first = 0, second = 0;
         if (first && second) {
             func_00288530(1);
         }
+#endif
+        self->ui.add(18, 16, "m05");
+        self->ui.add(19, 16, "m04");
+        self->ui.add(20, 16, "m03");
+#ifndef VERSION_SCPS_15096
+        /* matching device: this condition is always false and is removed, but the menu address is formed again after
+         * it. The compiler then keeps two copies of that address, as in retail. */
+        s32 first = 0, second = 0;
+        if (first && second) {
+            func_00288530(1);
+        }
+#endif
         self->ui.add(21, 16, "m02");
         self->ui.add(22, 16, "m01");
         self->ui.add(23, 16, "point");
@@ -381,8 +395,10 @@ void func_002FC4E4(Obj *self, Step *step)
         self->arrows.slots.setState(3, 4);
         self->arrows.add(4, 0, "arrowRight3");
         self->arrows.slots.setState(4, 4);
+#ifndef VERSION_SCPS_15096
         self->ui.load(7, 4, "/minigame/apethrow/static", "ui", "score_cursor");
         self->ui.slots.setState(7, 4);
+#endif
         func_00283D30(0x36, 0x92, 0xFF, 0x80);
         func_0025B2AC(step);
         break;

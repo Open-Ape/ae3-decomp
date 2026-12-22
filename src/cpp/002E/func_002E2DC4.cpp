@@ -41,7 +41,11 @@ struct Actor {
     f32 duration;
     u8 pad730[0x10];
     void (*next)(Actor *);
+#ifdef VERSION_SCPS_15096
+    u8 pad744[0x24];
+#else
     u8 pad744[0x2C];
+#endif
     Counter *counter;
     u8 pad774[8];
     Handle effect;

@@ -44,12 +44,18 @@ struct DemoStream {
     s32 state;
     s32 id0C;
     s32 id10;
+#ifdef VERSION_SCPS_15096
+    s32 id14;
+    StreamInfo *info;
+    u8 *buffer;
+#else
     s32 id14;
     s32 id18;
     StreamInfo *info;
     void *map;
     void *iopBuffer;
     u8 *buffer;
+#endif
     AudioHeader *audioHeader;
     AudioWork *audioWork;
     u8 *buffers[3];
@@ -59,9 +65,14 @@ struct DemoStream {
     s32 index;
     s32 unk54;
     s32 nextSize;
+#ifdef VERSION_SCPS_15096
+    s32 unk5C;
+    s32 unk60;
+#else
     s32 unk5C;
     s32 unk60;
     s32 unk64;
+#endif
     s32 limit;
     s32 offset;
     s32 position;
@@ -71,7 +82,9 @@ struct DemoStream {
     bool reading;
     f32 volume;
     s32 loop;
+#ifndef VERSION_SCPS_15096
     char path[256];
+#endif
 
     bool initialize(const char *, bool);
     void allocateBuffer();
@@ -79,7 +92,15 @@ struct DemoStream {
 
 extern "C" {
 extern s32 D_006493C0;
+#ifdef VERSION_SCPS_15096
+bool func_001DB074(Mgr *, s32 *, const char *, s32, s32);
+bool func_001DA880(Mgr *, s32, u8, s32);
+u8 func_001DB6A4(Mgr *, s32, s32 *);
+bool func_001DB798(Mgr *, s32);
+u8 func_001DB31C(Mgr *, s32 *, s32, void *, s32, s32);
+#else
 bool func_001DACF8(Mgr *, s32 *, const char *, void *, s32, s32, bool);
+#endif
 s32 func_0024CD04(s32, u32, s32, s32);
 void func_0035E75C(s32 *, s32 *, s32 *, s32 *);
 s32 func_0035E788(s32 (*)(s32, u32, s32, s32));
@@ -92,6 +113,43 @@ void *sceSifAllocSysMemory(s32, u32, void *);
 s32 snprintf(char *, u32, const char *, ...);
 }
 
+#ifdef VERSION_SCPS_15096
+bool DemoStream::initialize(const char *name, bool large)
+{
+    if (state)
+        return false;
+    info = 0;
+    buffer = 0;
+    unk5C = 0;
+    unk60 = 0;
+    id10 = -1;
+    id0C = -1;
+    id14 = -1;
+    index = 0;
+    unk54 = 0;
+    D_006493C0++;
+    volume = 1.0f;
+    capacity = large ? 3 : 2;
+    loop = 0x4000;
+    block = 0;
+    current = 0;
+    processed = 0;
+    reading = false;
+    Mgr *files = &Mgr::instance();
+    func_001DB074(files, &id0C, name, 1, 0x1B6);
+    func_001DA880(files, id0C, 1, 0);
+    s32 file;
+    func_001DB6A4(files, id0C, &file);
+    func_001DB798(files, id0C);
+    if (file < 0)
+        return false;
+    id14 = file;
+    state = 1;
+    info = (StreamInfo *)func_0036EDAC(0x800, "str header", __PRETTY_FUNCTION__);
+    func_001DB31C(files, &id0C, id14, info, 0x800, 0);
+    return true;
+}
+#else
 bool DemoStream::initialize(const char *name, bool large)
 {
     if (state)
@@ -126,6 +184,7 @@ bool DemoStream::initialize(const char *name, bool large)
     func_001DACF8(files, &id0C, name, info, 0, 0x800, false);
     return true;
 }
+#endif
 
 void DemoStream::allocateBuffer()
 {

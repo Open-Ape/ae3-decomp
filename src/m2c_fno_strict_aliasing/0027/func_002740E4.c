@@ -58,11 +58,17 @@ u64 *func_002740E4(u64 *packet, u64 frame, u64 test, u64 alpha, u64 color, s32 *
     packet[3] = GS_TEXFLUSH;
     {
         u64 texture = func_00283F34() << 5;
+#ifdef VERSION_SCPS_15096
+        const s32 height = 448;
+        u64 top = (0x800 - height / 2) * 16;
+        u64 bottom = (0x800 + height / 2) * 16;
+#else
         s32 height = D_00649DC4;
         /* matching device: the pinned registers keep each widening move apart from the shift that follows it. */
         register u64 top asm("t5") = (0x800 - height / 2) * 16;
         s32 lastLine = 0x800 + height / 2;
         register u64 bottom asm("t6") = lastLine * 16;
+#endif
 
         packet[4] = texture | (0x332D9ULL << 17);
         packet[5] = GS_TEX0_2;

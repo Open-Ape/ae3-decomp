@@ -30,8 +30,10 @@ struct Actor {
     u8 pad734[12];
     void (*next)(Actor *);
     f32 height;
+#ifndef VERSION_SCPS_15096
     u8 pad748[8];
     f32 factor;
+#endif
 };
 
 extern "C" {
@@ -54,8 +56,17 @@ extern "C" void func_002E0AC4(Actor *self)
     self->flags |= 0x20;
     self->timer += D_00635488;
     if (!func_002E1E20(self)) {
+#ifdef VERSION_SCPS_15096
+        if (self->timer > D_00635488 * 8.0f && self->phase > 0) {
+            self->next = func_002DD880;
+            self->timer = 0;
+            self->flags |= 0x10;
+        }
+#endif
         Vec delta = __builtin_mips5900_vmulf(15, self->direction, 0.3f, self->direction);
+#ifndef VERSION_SCPS_15096
         delta = __builtin_mips5900_vmulf(15, delta, self->factor, delta);
+#endif
         self->position = __builtin_mips5900_vadd(15, self->position, delta, self->position);
         if (self->timer >= self->duration) {
             self->next = func_002DD880;

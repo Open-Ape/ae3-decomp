@@ -101,13 +101,22 @@ struct Icon {
     const char *texture;
     const char *name;
 };
+#ifdef VERSION_SCPS_15096
+/* matching device: retain quadword alignment without the color vector. */
+struct __attribute__((aligned(16))) Panel {
+#else
 struct Panel {
+#endif
     u8 pad0[0x238];
+#ifdef VERSION_SCPS_15096
+    s32 side;
+#else
     s32 side, height;
     f32 offset;
     u8 pad244[0xC];
     v4si color;
     f32 f260;
+#endif
     s32 banks[2], loaded[2];
     u8 pad274[0x14];
     Layout *base, *bar, *digits, *gauge, *mark, *fade;
@@ -118,11 +127,17 @@ struct Panel {
     s32 m318, m31C, m320, m324, m328, m32C, m330, m334;
     u8 pad338[8];
     f32 m340, m344, m348, m34C;
+#ifdef VERSION_SCPS_15096
+    u8 pad328[0x570 - 0x328];
+    s32 sprite;
+    u8 pad574[0x61C - 0x574];
+#else
     u8 pad350[0xC];
     s32 mode;
     u8 pad360[0x354];
     s32 sprite;
     u8 pad6B8[0xA4];
+#endif
     Icon *icon;
 };
 
@@ -252,6 +267,9 @@ static inline bool IsMode(s32 mode) { return D_006354CC == mode; }
 
 extern "C" void func_0028B560(Panel *self, s32 side, s32 bank, const char *package, const char *file, Icon *icon)
 {
+#ifdef VERSION_SCPS_15096
+    self->side = side;
+#else
     self->offset = 0.0f;
     self->side = side;
     self->mode = 2;
@@ -292,6 +310,7 @@ extern "C" void func_0028B560(Panel *self, s32 side, s32 bank, const char *packa
         self->offset = 0.0f;
         self->color = MakeVec4(1.0f, 0.9f, 1.0f, 1.0f);
     }
+#endif
     for (s32 i = 0; i < 2; ++i) {
         s32 id = bank + i;
         if (!func_0028843C(id)) {

@@ -59,21 +59,33 @@ void func_001FE21C(Obj *self, void *arg1)
     {
         Sprite *t = self->sprite;
         t->flags &= ~2;
+#ifndef VERSION_SCPS_15096
         t->sx = t->sx * (f32)D_00649DC4 * k;
         t->sy = t->sy * (f32)D_00649DC4 * k;
+#endif
         func_00288BD4(t, 0, 1);
     }
     func_002885D8(0x21, D_006DDA70);
     b = func_002886C0(0x21);
     func_00288AB0(b, func_002885D8(0x21, D_006DDA70), -1, -1);
+#ifndef VERSION_SCPS_15096
     b->sx = b->sx * (f32)D_00649DC4 * k;
     b->sy = b->sy * (f32)D_00649DC4 * k;
+#endif
     if (func_0025B1E0(arg1) == 0) {
+#ifdef VERSION_SCPS_15096
+        b->u = 28.0f;
+        b->v = 208.0f;
+    } else {
+        b->u = 175.0f;
+        b->v = 232.0f;
+#else
         b->x = 0.0546875f;
         b->y = 0.4642856717f;
     } else {
         b->x = 0.341796875f;
         b->y = 0.5178570747f;
+#endif
     }
     b->flags &= ~2;
     func_00288BD4(b, 0, 1);

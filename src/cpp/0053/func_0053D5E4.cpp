@@ -46,10 +46,12 @@ extern "C" void func_0053D5E4(Panel *p)
 {
     if ((D_0073FF28 == 24) & (D_0073FF2C == 24))
         return;
+#ifndef VERSION_SCPS_15096
     if ((D_0073FF28 == 23) & (D_0073FF2C == 23))
         return;
     if ((D_0073FF28 == 25) & (D_0073FF2C == 25))
         return;
+#endif
     if (D_0073FF28 == 26) {
         Name check;
         check = lookup(func_002716BC(), D_006F82E0);

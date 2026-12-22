@@ -16,7 +16,11 @@ struct Actor {
     u32 flags;
     u8 pad6F8[0x38];
     f32 speed, pad734, height;
+#ifdef VERSION_SCPS_15096
+    u8 pad73C[0x28];
+#else
     u8 pad73C[0x30];
+#endif
     void *surface;
 };
 

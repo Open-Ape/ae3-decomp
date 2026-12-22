@@ -48,7 +48,13 @@ extern Layout D_006E56B8[];
 void func_001E45A0(s32, s32);
 s32 func_001E497C(s32);
 void func_001E744C(s32, s32);
+#ifdef VERSION_SCPS_15096
+void func_001E7614(s32, s128);
+#define PLACE_LABEL(label, position) func_001E7614(label, position)
+#else
 void func_001E7614(s32, s128, u8);
+#define PLACE_LABEL(label, position) func_001E7614(label, position, 0)
+#endif
 s32 func_001E8BE8(const char *, const char *, const Key *);
 void func_001F0268(s32);
 void func_0022235C(void *, s32, u8);
@@ -97,7 +103,7 @@ static inline __attribute__((always_inline)) void show(Menu *m, s32 &handle,
     key = m->image;
     handle = func_001E8BE8(D_006E5160, text, &key);
     func_001E744C(func_003704E8(handle), 1);
-    func_001E7614(func_003704E8(handle), m->position, 0);
+    PLACE_LABEL(func_003704E8(handle), m->position);
 }
 
 static inline s128 nextPosition(Menu *m)
@@ -141,10 +147,12 @@ extern "C" void func_0022389C(Menu *m)
         void *pad = D_00699D38;
         s32 old = m->selected;
         s32 direction = func_0038AA78(pad, 4);
+#ifndef VERSION_SCPS_15096
         /* matching device: the two empty barriers lengthen the live range of pad, so it gets s6 and
            the page copy in the row loop gets s5. */
         asm("" : "+r"(direction));
         asm("" : "+r"(direction));
+#endif
         if (direction == 4 || direction == 8)
             ++m->selected;
         if (direction == 3 || direction == 7)
@@ -203,7 +211,7 @@ extern "C" void func_0022389C(Menu *m)
                 show(m, m->first, text, key);
                 key = m->image;
                 m->second = func_001E8BE8(D_006E5160, D_006E5260, &key);
-                func_001E7614(func_003704E8(m->second), m->position, 0);
+                PLACE_LABEL(func_003704E8(m->second), m->position);
                 func_001E744C(func_003704E8(m->second), 1);
                 func_001E45A0(func_003704E8(m->second), 0);
                 m->state = 3;
@@ -257,26 +265,32 @@ extern "C" void func_0022389C(Menu *m)
             const char *name = !func_00222340(detail) ? D_006E52A0 : D_006E5288;
             key = m->image;
             m->first = func_001E8BE8(D_006E5160, name, &key);
-            func_001E7614(func_003704E8(m->first), m->position, 0);
+            PLACE_LABEL(func_003704E8(m->first), m->position);
             m->phase = 1;
             func_0035AB88(&partKey, !func_00222340(detail) ? D_006E52C8 : D_006E52B8);
             func_00362178(&partKey);
             break;
         }
         case 1: {
+#ifndef VERSION_SCPS_15096
             u8 alternate = D_006354D0;
+#endif
             void *detail = m->detail;
             if (!func_00222340(detail)) {
                 sprintf(text, D_006E52E0, func_00222348(detail) + 1);
                 key = m->image;
                 m->first = func_001E8BE8(D_006E5160, text, &key);
+#ifdef VERSION_SCPS_15096
+                PLACE_LABEL(func_003704E8(m->first), m->position);
+#else
                 if (alternate)
-                    func_001E7614(func_003704E8(m->first), nextPosition(m), 0);
+                    PLACE_LABEL(func_003704E8(m->first), nextPosition(m));
                 else
-                    func_001E7614(func_003704E8(m->first), m->position, 0);
+                    PLACE_LABEL(func_003704E8(m->first), m->position);
+#endif
                 key = m->image;
                 m->second = func_001E8BE8(D_006E5160, D_006E5300, &key);
-                func_001E7614(func_003704E8(m->second), m->position, 0);
+                PLACE_LABEL(func_003704E8(m->second), m->position);
                 func_001E744C(func_003704E8(m->second), 1);
                 m->phase = 2;
                 func_00221FB8(detail, anim);
@@ -285,30 +299,42 @@ extern "C" void func_0022389C(Menu *m)
                 sprintf(text, D_006E5310, name);
                 key = m->image;
                 m->first = func_001E8BE8(D_006E5150, text, &key);
+#ifdef VERSION_SCPS_15096
+                PLACE_LABEL(func_003704E8(m->first), nextPosition(m));
+#else
                 if (alternate) {
                     Vec step = m->offset;
                     Vec v = (Vec)m->position;
                     v = __builtin_mips5900_vadd(15, v, step, v);
                     v = __builtin_mips5900_vadd(15, v, step, v);
                     s128 bits = (s128)v;
-                    func_001E7614(func_003704E8(m->first), (s128)bits, 0);
+                    PLACE_LABEL(func_003704E8(m->first), (s128)bits);
                 } else {
-                    func_001E7614(func_003704E8(m->first), nextPosition(m), 0);
+                    PLACE_LABEL(func_003704E8(m->first), nextPosition(m));
                 }
+#endif
                 key = m->image;
                 m->second = func_001E8BE8(D_006E5160, D_006E5300, &key);
+#ifdef VERSION_SCPS_15096
+                PLACE_LABEL(func_003704E8(m->second), nextPosition(m));
+#else
                 if (alternate)
-                    func_001E7614(func_003704E8(m->second), m->position, 0);
+                    PLACE_LABEL(func_003704E8(m->second), m->position);
                 else
-                    func_001E7614(func_003704E8(m->second), nextPosition(m), 0);
+                    PLACE_LABEL(func_003704E8(m->second), nextPosition(m));
+#endif
                 func_001E744C(func_003704E8(m->second), 1);
                 func_002228EC(text, *(const s32 *)(name + 0x24));
                 key = m->image;
                 m->third = func_001E8BE8(D_006E5160, text, &key);
+#ifdef VERSION_SCPS_15096
+                PLACE_LABEL(func_003704E8(m->third), m->position);
+#else
                 if (alternate)
-                    func_001E7614(func_003704E8(m->third), nextPosition(m), 0);
+                    PLACE_LABEL(func_003704E8(m->third), nextPosition(m));
                 else
-                    func_001E7614(func_003704E8(m->third), m->position, 0);
+                    PLACE_LABEL(func_003704E8(m->third), m->position);
+#endif
                 func_001E744C(func_003704E8(m->third), 1);
                 m->phase = 2;
                 func_00222070(detail);

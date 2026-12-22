@@ -343,11 +343,16 @@ Please include it in the input .s file(s), or in an additional file.
 */
 
 void func_0035F97C(void) {
+#ifndef VERSION_SCPS_15096
     M2C_UNK var_a0;
+#endif
 
     func_003F63E0(0);
     func_003FC100(0);
     func_003F6148(0);
+#ifdef VERSION_SCPS_15096
+    func_003F63B0(0x3C);
+#else
     var_a0 = 0x32;
     switch (D_00635480) {
     case 0:
@@ -360,6 +365,7 @@ void func_0035F97C(void) {
     }
     func_003F63B0(var_a0);
 block_5:
+#endif
     func_003F6998(0);
     func_003F98F0(0);
     func_003FD1A0(0);
@@ -369,7 +375,7 @@ block_5:
     func_00403078(0);
     Sg2MemInit();
     func_003F6118(0x880);
-    func_0035D788();
+    _ZN11SoundStream4initEv();
     func_00436628(3);
     func_003F64D8(0, 0x1FFFFF);
     func_003F64D8(1, 0x1DFFFF);

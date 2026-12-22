@@ -113,24 +113,42 @@ extern "C" void func_005331A0(Panel *s)
     if (!s->visible)
         return;
     if (image(s, s->current).ready) {
+#ifndef VERSION_SCPS_15096
         bool standard = D_00635480 == 0;
+#endif
         if (s->large) {
+#ifdef VERSION_SCPS_15096
+            Preview *p = s->preview;
+            p->x = 0x7000;
+            p->y = 0x7200;
+            p->width = 0x2000;
+            p->height = 0x1C00;
+#else
             u32 height = standard ? 448 : 512;
             Preview *p = s->preview;
             p->x = 0x7000;
             p->y = (2048 - height / 2) << 4;
             p->width = 0x2000;
             p->height = height << 4;
+#endif
             hide(s, 0);
             hide(s, 1);
             hide(s, 2);
         } else {
+#ifdef VERSION_SCPS_15096
+            Preview *p = s->preview;
+            p->x = 0x7A00;
+            p->y = 0x78C0;
+            p->width = 0xC00;
+            p->height = 0xA80;
+#else
             u32 height = standard ? 168 : 192;
             Preview *p = s->preview;
             p->y = (2048 - height / 2 - (standard ? 32 : 36)) << 4;
             p->x = 0x7A00;
             p->width = 0xC00;
             p->height = height << 4;
+#endif
         }
         func_0031A7D8(image(s, s->current).texture, 0x7000, 0x7200, 0x80808080, 0, 1, 0);
         Preview *p = s->preview;

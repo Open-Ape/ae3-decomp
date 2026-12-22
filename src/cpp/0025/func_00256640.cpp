@@ -94,8 +94,12 @@ extern "C" void func_00256640(CardJob *self)
             break;
         case CARD_DELETE:
             snprintf(path, 0x100, D_006EB8A0, self->directory, self->name);
+#ifdef VERSION_SCPS_15096
+            sceMcDelete(D_00649684, D_00649688, path);
+#else
             trimSlash(path);
             sceMcDelete(D_00649684, D_00649688, path);
+#endif
             self->request = 0;
             break;
         case CARD_LIST:

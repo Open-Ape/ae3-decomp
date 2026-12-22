@@ -1,6 +1,37 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#ifdef VERSION_SCPS_15096
+extern f32 D_00635484;
+
+f32 func_0038C0DC(void *arg0) {
+    f32 frame;
+    f32 length;
+
+    switch (M2C_FIELD(arg0, s32 *, 0x10)) {
+    case 0:
+        frame = M2C_FIELD(arg0, f32 *, 8);
+        length = M2C_FIELD(arg0, f32 *, 0xC);
+        if (length <= frame) {
+            M2C_FIELD(arg0, f32 *, 8) = length;
+            M2C_FIELD(arg0, s8 *, 5) = 1;
+        } else {
+            M2C_FIELD(arg0, f32 *, 8) = frame + 59.94f / D_00635484;
+        }
+        break;
+    case 1:
+        frame = M2C_FIELD(arg0, f32 *, 8);
+        length = M2C_FIELD(arg0, f32 *, 0xC);
+        if (length <= frame) {
+            M2C_FIELD(arg0, f32 *, 8) = frame - length;
+        } else {
+            M2C_FIELD(arg0, f32 *, 8) = frame + 59.94f / D_00635484;
+        }
+        break;
+    }
+    return M2C_FIELD(arg0, f32 *, 8);
+}
+#else
 f32 func_0038C0DC(void *arg0) {
     f32 temp_f0;
     f32 temp_f0_2;
@@ -31,3 +62,4 @@ wrap:
     }
     goto done;
 }
+#endif

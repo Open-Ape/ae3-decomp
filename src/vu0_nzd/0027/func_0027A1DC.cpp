@@ -25,7 +25,13 @@ struct Playback {
     u8 padC[8];
     s32 length;
     bool fading, started;
+#ifdef VERSION_SCPS_15096
+    u8 pad1A[2];
+    s32 vibrationFrame;
+    u8 pad20[0x10];
+#else
     u8 pad1A[0x16];
+#endif
     u8 data[1];
 };
 
@@ -49,6 +55,11 @@ u8 func_002664FC(void *, f32);
 void func_002666A0(f32);
 s32 func_00266D14(f32);
 s32 func_00266D88(void);
+#ifdef VERSION_SCPS_15096
+extern s32 D_006354CC;
+void func_00266D98(s32 *, s32 *, f32);
+void func_0028FAF4(void *, s32, f32, f32);
+#endif
 f32 func_00266E58(void);
 f32 func_00266E78(void);
 s32 func_00266FC0(void);
@@ -117,6 +128,15 @@ void func_0027A1DC(f32)
 
     s32 *line = func_0015BA58(func_0015BDE0(), 2);
     func_0015BE88(line, 16, 16);
+#ifdef VERSION_SCPS_15096
+    if ((D_006354CC ^ 1) != 0) {
+        s32 first, second;
+        func_00266D98(&first, &second, time);
+        if (D_00649DB0->vibrationFrame++ & 1)
+            second = 0;
+        func_0028FAF4(0, 5, first * 0.001867413753643632f, second * 0.003921568393707275f);
+    }
+#endif
     s32 minutes = (s32)(time * step);
     f32 remainder = time - minutes * 59.94f;
     s32 seconds = (s32)remainder;

@@ -65,6 +65,9 @@ struct Obj {
 };
 typedef void (Obj::*Handler)(Step *);
 extern "C" {
+#ifdef VERSION_SCPS_15096
+extern s32 D_00649DC4;
+#endif
 extern Pad D_00699D38[];
 extern Entry D_00696690[][8];
 s32 func_0025B1E0(Step *);
@@ -130,7 +133,12 @@ static inline u128 SetLane(u128 v, s32 index, f32 value)
 /* A reference to one lane of a vector. */
 struct Lane {
     u128 *const vector;
+#ifdef VERSION_SCPS_15096
+    /* matching device: let the lane index stores move past the height load. */
+    s32 index;
+#else
     const s32 index;
+#endif
     Lane(u128 *v, s32 i) : vector(v), index(i) {}
     operator f32() const
     {
@@ -270,11 +278,19 @@ extern "C" void func_00305A2C(Obj *self, Step *step)
         if (item) {
             Point p(item->x, item->y);
             p[0].replace(p[0] - 0.28125f);
+#ifdef VERSION_SCPS_15096
+            p[1] = p[1] + 4.0f / D_00649DC4;
+#else
             p[1] = p[1] + 0.008928571f;
+#endif
             func_001E7510(func_003704E8(self->names[i][0]), p.q);
             p = Point(item->x, item->y);
             p[0] = p[0] + 0.078125f;
+#ifdef VERSION_SCPS_15096
+            p[1] = p[1] + 4.0f / D_00649DC4;
+#else
             p[1] = p[1] + 0.008928571f;
+#endif
             func_001E7510(func_003704E8(self->names[i][1]), p.q);
         }
     }

@@ -191,9 +191,11 @@ static inline s128 vec(f32 x, f32 y, f32 z, f32 w)
 /* Pictures are drawn for a screen of 448 lines. */
 static inline void fitHeight(Anim *s)
 {
+#ifndef VERSION_SCPS_15096
     f32 height = D_00649DC4;
     s->width = s->width * height * (1.0f / 448.0f);
     s->height = s->height * height * (1.0f / 448.0f);
+#endif
 }
 
 static inline void setUv(Anim *s, f32 left, f32 top, f32 right, f32 bottom)
@@ -291,7 +293,9 @@ void Obj::SelectDay(Step *step)
             setPosition(s, D_006475F0[place].x, D_006475F0[place].y);
             func_00288AB0(s, D_006475F0[place].picture, -1, -1);
             fitHeight(s);
+#ifndef VERSION_SCPS_15096
             setUv(s, 0.0f, 0.0f, 1.0f, 0.99f);
+#endif
             s->flags &= ~2;
             func_00288BD4(s, 2, 1);
             ++place;

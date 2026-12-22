@@ -28,7 +28,11 @@ extern "C" {
 void func_0049A688(Mgr *m);
 extern s8 D_0072C7A0;
 extern Mgr D_00771798;
+#ifdef VERSION_SCPS_15096
+int func_001DAC20(Mgr *m, int *id, const char *path, int a, int b, int c);
+#else
 int func_001DAC20(Mgr *m, int *id, const char *path, int a, int b, int c, int d);
+#endif
 int func_00435D60(int);
 }
 static inline Mgr *GetMgr()
@@ -51,6 +55,9 @@ struct Task {
     int state;   // 0x18
 };
 
+#ifdef VERSION_SCPS_15096
+extern "C" void func_0049BF08(String *sum, const String *a, const String *b);
+#endif
 extern "C" int func_0024E10C(Task *t, int a, int b, int n)
 {
     Mgr *m = GetMgr();
@@ -62,6 +69,22 @@ extern "C" int func_0024E10C(Task *t, int a, int b, int n)
         t->f10 = t->f8;
     }
     func_00435D60(0);
+#ifdef VERSION_SCPS_15096
+    String path;
+    String prefix;
+    Alloc tmp;
+    func_00627128(&prefix, D_006493C8, &tmp);
+    func_0049BF08(&path, &prefix, (String *)&t->name);
+    int opened = func_001DAC20(m, &t->id, c_str(&path), t->f4, t->fC, t->f10);
+    Alloc al;
+    destroy(&path, &al);
+    destroy(&prefix, &al);
+    if (!opened) {
+        t->state = 5;
+        return 0;
+    }
+    t->state = 3;
+#else
     String s;
     Alloc al;
     func_00627128(&s, D_006493C8, &al);
@@ -74,5 +97,6 @@ extern "C" int func_0024E10C(Task *t, int a, int b, int n)
     }
     t->state = 3;
     destroy(&s, &al);
+#endif
     return 1;
 }

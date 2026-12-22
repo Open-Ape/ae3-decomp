@@ -15,7 +15,11 @@ void func_001F0268(void *);
 void func_0035AB88(Name *, const char *);
 s32 func_001E8BE8(const char *, const char *, const Name *);
 void func_001E3F70(void *);
+#ifdef VERSION_SCPS_15096
+void func_001E7614(void *, s128);
+#else
 void func_001E7614(void *, s128, u8);
+#endif
 void func_001E7708(void *, s128);
 void func_001E744C(void *, s32);
 void func_001E7490(void *, s32);
@@ -40,7 +44,11 @@ void func_002B5774(Item *p, const char *a, const char *b)
     level = 1.0f;
     p->handle = func_001E8BE8(a, b, &key);
     func_001E3F70(get(p));
+#ifdef VERSION_SCPS_15096
+    func_001E7614(get(p), p->v0);
+#else
     func_001E7614(get(p), p->v0, 0);
+#endif
     func_001E7708(get(p), p->v1);
     func_001E744C(get(p), p->flags[0]);
     func_001E7490(get(p), p->flags[2]);

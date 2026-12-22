@@ -45,10 +45,16 @@ void func_004840C8(void *self)
         for (i = 0; i < query.count; ++i) {
             Target *target = query.hits[i].target;
             if (func_00221668((s32)target)) {
+#ifdef VERSION_SCPS_15096
+                s32 param = query.hits[i].arg;
+                u64 id = D_006A2F28++;
+                func_00105998(&record, D_006C1858, 0, 0, id);
+#else
                 u64 id = D_006A2F28++;
                 func_00105998(&record, D_006C1858, 0, 0, id);
                 s32 param = query.hits[i].arg;
                 record.a = M2C_FIELD(obj, u128 *, 0x100);
+#endif
                 target->vt->notify(target, obj, param, &record);
             }
         }

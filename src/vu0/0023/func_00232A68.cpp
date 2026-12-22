@@ -33,7 +33,12 @@ struct Menu {
 };
 
 extern "C" {
+#ifdef VERSION_SCPS_15096
+extern s32 D_00649DC4;
+extern char D_JP_006C4F40[];
+#else
 extern u8 D_00647930;
+#endif
 extern u8 D_00699D38[];
 extern char D_006E7690[], D_006E8350[], D_006E8480[], D_006E8490[];
 extern char D_006E8630[], D_006E8680[], D_006E8690[];
@@ -84,6 +89,10 @@ extern "C" void func_00232A68(Menu *self, Step *step)
         func_0022EFF0(self);
         func_0028EBAC(self->fade, &self->field238, 14, 0);
         if (self->fade > 0.1f && !(u8)func_0037052C(self->handle)) {
+#ifdef VERSION_SCPS_15096
+            func_0035AB88(&name, D_006E8350);
+            self->handle = func_001E8BE8(D_JP_006C4F40, D_006E8680, name);
+#else
             if (D_00647930) {
                 func_0035AB88(&name, D_006E8350);
                 self->handle = func_001E8BE8(D_006E7690, D_006E8680, name);
@@ -91,12 +100,21 @@ extern "C" void func_00232A68(Menu *self, Step *step)
                 func_0035AB88(&alternate, D_006E8350);
                 self->handle = func_001E8BE8(D_006E7690, D_006E8690, alternate);
             }
+#endif
+#ifdef VERSION_SCPS_15096
+            Vec offset = (Vec)m2c_ee_vec4_bits(0.125f, 32.0f / D_00649DC4, 0, 0);
+#else
             Vec offset = (Vec)m2c_ee_vec4_bits(0.03125f, 0.071428567f, 0, 0);
+#endif
             Item *item = func_0028EB48(&self->field238, 15, 0);
             Vec pos = (Vec)m2c_ee_vec4_bits(item->x, item->y, 0, 0);
             pos = __builtin_mips5900_vadd(15, pos, offset, pos);
             func_001E7510((void *)func_003704E8(self->handle), (m2c_ee_v4si)pos);
+#ifdef VERSION_SCPS_15096
+            func_001E7708((void *)func_003704E8(self->handle), (m2c_ee_v4si)m2c_ee_vec4_bits(0.73f, 0.82f, 1, 1));
+#else
             func_001E7708((void *)func_003704E8(self->handle), (m2c_ee_v4si)m2c_ee_vec4_bits(0.5f, 0.8f, 1, 1));
+#endif
             func_001E744C((void *)func_003704E8(self->handle), 1);
         }
         if (!func_0022EFE8(self))

@@ -48,7 +48,13 @@ s32 func_003704E8(s32);
 void func_001F0268(void *);
 s32 func_001E8BE8(const char *, const char *, QuadwordPair);
 void func_001E744C(void *, s32);
+#ifdef VERSION_SCPS_15096
+void func_001E7614(void *, Packed);
+#define PLACE_LABEL(label, position) func_001E7614(label, position)
+#else
 void func_001E7614(void *, Packed, u8);
+#define PLACE_LABEL(label, position) func_001E7614(label, position, 0)
+#endif
 void func_00222824(s32 *, s32);
 /* Forwards the key and label to func_00229058. */
 s32 func_00229238(void *, const char *, ShopLabel *);
@@ -96,12 +102,14 @@ extern "C" void func_00227DB8(HobbyShop *menu, s32 index)
     if (balance < cost) {
         scratch = menu->style;
         menu->label = func_001E8BE8(D_006E5160, D_006E5350, scratch);
-        func_001E7614((void *)func_003704E8(menu->label), menu->position, 0);
+        PLACE_LABEL((void *)func_003704E8(menu->label), menu->position);
         menu->state = 7;
         return;
     }
 
+#ifndef VERSION_SCPS_15096
     u8 reverse = D_006354D0;
+#endif
     func_00222824(menu->wallet, -cost);
     label.id = -1;
     label.value = 0;
@@ -111,6 +119,9 @@ extern "C" void func_00227DB8(HobbyShop *menu, s32 index)
     style = menu->style;
     menu->label = func_001E8BE8(D_006E5150, (const char *)&label.name, style);
     func_001E744C((void *)func_003704E8(menu->label), 1);
+#ifdef VERSION_SCPS_15096
+    PLACE_LABEL((void *)func_003704E8(menu->label), shifted(menu));
+#else
     if (reverse) {
         /* matching device: keep the two-step result in a local vector across the call. */
         register Vec v asm("vf2") = add((Vec)menu->position, menu->step);
@@ -125,17 +136,22 @@ extern "C" void func_00227DB8(HobbyShop *menu, s32 index)
         register Vec result asm("vf2") = saved;
         register Packed packed asm("a1");
         asm("qmfc2.ni %0,%1" : "=r"(packed) : "j"(result));
-        func_001E7614(object, packed, 0);
+        PLACE_LABEL(object, packed);
     } else {
-        func_001E7614((void *)func_003704E8(menu->label), shifted(menu), 0);
+        PLACE_LABEL((void *)func_003704E8(menu->label), shifted(menu));
     }
+#endif
 
     style = menu->style;
     menu->separator = func_001E8BE8(D_006E5160, D_006E5300, style);
+#ifdef VERSION_SCPS_15096
+    PLACE_LABEL((void *)func_003704E8(menu->separator), shifted(menu));
+#else
     if (reverse)
-        func_001E7614((void *)func_003704E8(menu->separator), menu->position, 0);
+        PLACE_LABEL((void *)func_003704E8(menu->separator), menu->position);
     else
-        func_001E7614((void *)func_003704E8(menu->separator), shifted(menu), 0);
+        PLACE_LABEL((void *)func_003704E8(menu->separator), shifted(menu));
+#endif
 
     if (menu->selection == 4)
         func_002228EC(text, label.value);
@@ -144,10 +160,14 @@ extern "C" void func_00227DB8(HobbyShop *menu, s32 index)
     style = menu->style;
     menu->number = func_001E8BE8(D_006E5160, text, style);
     func_001E744C((void *)func_003704E8(menu->number), 1);
+#ifdef VERSION_SCPS_15096
+    PLACE_LABEL((void *)func_003704E8(menu->number), menu->position);
+#else
     if (reverse)
-        func_001E7614((void *)func_003704E8(menu->number), shifted(menu), 0);
+        PLACE_LABEL((void *)func_003704E8(menu->number), shifted(menu));
     else
-        func_001E7614((void *)func_003704E8(menu->number), menu->position, 0);
+        PLACE_LABEL((void *)func_003704E8(menu->number), menu->position);
+#endif
 
     func_002271BC(menu);
     menu->state = 5;

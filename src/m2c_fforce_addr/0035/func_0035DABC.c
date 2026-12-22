@@ -30,6 +30,9 @@ s32 func_0035DABC(Slot *s, const char *name)
     if (s->state)
         return 0;
     if (name) {
+#ifdef VERSION_SCPS_15096
+        snprintf(s->path, 128, D_00713E08, (char *)func_00159C20(), name);
+#else
         if (D_006354D0 && (name[0] != 'm' || name[1] != 'g')) {
             s32 sector, size;
             snprintf(s->path, 128, D_00713E08, name);
@@ -46,6 +49,7 @@ s32 func_0035DABC(Slot *s, const char *name)
             s->end = 0;
             s->file = 0;
         }
+#endif
         s->active = 0;
         s->volume = 100;
     }

@@ -26,12 +26,16 @@ void func_0046AEF8(u8 *arg0)
     m.range = 20.0f;
     m.id = M2C_FIELD(arg0, s64 *, 0x138);
     m.pos = M2C_FIELD(arg0, s128 *, 0xF0);
+#ifdef VERSION_SCPS_15096
+    m.dir = m2c_ee_vec4_bits(0.0f, 1.0f, 0.0f, 0.0f);
+#else
     m.dir = M2C_FIELD(arg0, s128 *, 0x100);
+#endif
     m.color = D_006BE220;
     func_00108C44(arg0 + 0x140, m.pos, M2C_FIELD(arg0, s32 *, 0x130), m, M2C_FIELD(arg0, f32 *, 0x128));
     void *target = func_001652A8((u16 *)(arg0 + 0x12C));
     s128 q = M2C_FIELD(arg0, s128 *, 0xF0);
-    M2C_FIELD(target, s128 *, 0x30) = EE_pcpyld(EE_prot3w(EE_ppacw(0x3F800000, q)), q);
+    M2C_FIELD(target, s128 *, 0x30) = EE_pcpyld(EE_prot3w(EE_ppacw(1.0f, q)), q);
     v4sf delta = M2C_FIELD(arg0, v4sf *, 0x100);
     delta = __builtin_mips5900_vmulf(15, delta, M2C_FIELD(arg0, f32 *, 0x124), delta);
     delta = __builtin_mips5900_vmulf(15, delta, M2C_FIELD(arg0, f32 *, 0x120), delta);

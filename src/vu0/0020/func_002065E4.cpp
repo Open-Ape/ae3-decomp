@@ -231,9 +231,15 @@ void func_002065E4(void) {
         D_00647800->value = 0;
         D_0073B370 = 0.0f;
         D_0073B368 = 0.001f;
+#ifdef VERSION_SCPS_15096
+        D_0073B36C = 0.03f;
+        D_0073B374 = 1.0f;
+        SetActive(&D_006477F0, 1);
+#else
         D_0073B36C = func_0038FE84() * 0.03f;
         SetActive(&D_006477F0, 1);
         D_0073B374 = 1.0f;
+#endif
         D_0073B3B0 = 0;
     }
 

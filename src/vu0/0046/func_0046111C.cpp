@@ -112,7 +112,9 @@ extern "C" void func_0046111C(Obj *p)
         func_0010CD14(p->start);
         v4sf rise = MakeVec4(0.0f, 200.0f, 0.0f, 0.0f);
         p->pos.q = (s128)__builtin_mips5900_vadd(15, rise, (v4sf)p->pos.q, rise);
+#ifndef VERSION_SCPS_15096
         p->part->active = 1;
+#endif
         func_0010CD14(p->fall);
         p->gravity = p->speed = -120.0f;
         func_00104470(p, 1);

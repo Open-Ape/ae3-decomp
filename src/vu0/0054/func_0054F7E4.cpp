@@ -67,11 +67,18 @@ struct Player {
     u8 pad7AC[4];
     void (*handler)();
     u8 pad7B4[12];
+#ifdef VERSION_SCPS_15096
+    bool hasStart, hasCheckpoint;
+    u8 pad7C2[10];
+    Player *owner;
+    u8 pad7D0[0x20];
+#else
     f32 scale;
     bool hasStart, hasCheckpoint;
     u8 pad7C6[14];
     Player *owner;
     u8 pad7D8[0x28];
+#endif
     s32 stage;
 };
 
@@ -170,11 +177,17 @@ extern "C" void func_0054F7E4(Player *self, s32 parent, s128 position, s128 dire
         func_0035AB88(&name, D_00700400);
         func_0054FED8(body, self, position, direction, &model, &name);
     }
+#ifndef VERSION_SCPS_15096
     if (D_00635480 == 1)
         self->scale = 1.1999999f;
+#endif
     D_00693D28 = body;
     func_00221650(self);
+#ifdef VERSION_SCPS_15096
+    self->spawn = position;
+#else
     *(Vec *)&self->spawn = (Vec)position;
+#endif
     void *camera = func_002BD224(func_00221728());
     func_0020B8F0(camera);
     func_0020BC3C(camera, 0, 0.0f);
@@ -221,12 +234,23 @@ extern "C" void func_0054F7E4(Player *self, s32 parent, s128 position, s128 dire
         query.found = false;
         func_0027242C(D_00649D60, &query);
         if (query.found) {
+#ifdef VERSION_SCPS_15096
+            self->hasStart = true;
+            s128 second = query.values[1];
+            /* matching device: the empty loops keep the loads and stores of the three rows apart. */
+            while (0) {}
+            self->start[0] = query.values[0];
+            self->start[1] = second;
+            while (0) {}
+            self->start[2] = query.values[2];
+#else
             self->start[0] = query.values[0];
             self->start[1] = query.values[1];
             /* matching device: load the third row after the first two are stored. */
             while (0) {}
             self->start[2] = query.values[2];
             self->hasStart = true;
+#endif
         }
         query.vtable = D_006A31D0;
     }

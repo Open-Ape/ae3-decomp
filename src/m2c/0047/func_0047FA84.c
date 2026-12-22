@@ -24,7 +24,9 @@ void func_0047FA84(void *arg0) {
             temp_t7 = (void *)(temp_s1 + M2C_FIELD(sp, s32 *, 0));
             temp_a0 = M2C_FIELD(temp_t7, void ***, 0);
             temp_a2 = M2C_FIELD(temp_t7, s32 *, 4);
+#ifndef VERSION_SCPS_15096
             M2C_FIELD(arg0, s128 *, 0x160) = (s128) M2C_FIELD(arg0, s128 *, 0x100);
+#endif
             temp_v0 = M2C_FIELD(*temp_a0, s32 (**)(void **, void *, s32, void *), 0x18);
             var_s3 += 1;
             if ((temp_v0(temp_a0, arg0, temp_a2, arg0 + 0x160) ^ 1) == 0) {

@@ -33,7 +33,11 @@ M2C_UNK func_002B1238(void *, f32);             /* extern */
 M2C_UNK func_002B3630(void *);                      /* extern */
 M2C_UNK func_002B6294(void *);                      /* extern */
 M2C_UNK func_002B6974(void *);                      /* extern */
+#ifdef VERSION_SCPS_15096
+M2C_UNK func_0038C1A0(void *, M2C_UNK); /* extern */
+#else
 M2C_UNK func_0038C1A0(void *, M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
+#endif
 extern void *D_00691FF0;
 extern void *D_00691FF4;
 extern void *D_00691FF8;
@@ -96,6 +100,11 @@ void func_00291918(void) {
     if (temp_v0_4 != NULL) {
         D_006AE47C = temp_v0_4;
     }
+#ifdef VERSION_SCPS_15096
+    /* matching device: leave s2 free for the later singleton lookup. */
+    register s32 scratch __asm__("s2");
+    __asm__ volatile ("" : "=r"(scratch));
+#endif
     temp_v0_5 = _Znwj(0x28);
     func_002AEAD4(temp_v0_5);
     D_00692000 = temp_v0_5;
@@ -111,7 +120,11 @@ void func_00291918(void) {
     temp_v0_7 = _Znwj(0x60);
     func_0038C16C(temp_v0_7);
     D_00692008 = temp_v0_7;
+#ifdef VERSION_SCPS_15096
+    func_0038C1A0(temp_v0_7, 1);
+#else
     func_0038C1A0(temp_v0_7, 1, &D_006EF938, &D_006EF940);
+#endif
     temp_v0_8 = func_004F05E8(0);
     M2C_FIELD(temp_v0_8, s8 *, 0xC) = 0;
     M2C_FIELD(temp_v0_8, s32 *, 8) = 0;

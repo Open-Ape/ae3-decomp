@@ -231,7 +231,9 @@ extern "C" void func_0053AF98(Self *self)
     func_001E744C(func_003704E8(self->camera), 0);
     func_001E45AC(func_003704E8(self->camera), 1);
     func_001E45B8(func_003704E8(self->camera), 1);
+#ifndef VERSION_SCPS_15096
     func_001E611C(func_003704E8(self->camera));
+#endif
     func_0038B164(manager, self->layer, 0.0f);
     func_0038B1A0(manager, self->layer, 0.06f, 0.66f, 0.94f, 0.94f);
     func_0038BC28(manager, self->layer, vec4(0.7f, 0.7f, 1.0f, 0.0f));

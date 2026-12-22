@@ -140,6 +140,9 @@ extern Name D_006E7300, D_006E7320;
 extern const Name D_006E7340, D_006E7360;
 extern const char D_006E7380[], D_006E7388[], D_006E7398[], D_006E73A8[];
 extern const char D_006E73B8[], D_006E73C8[], D_006E73D8[];
+#ifdef VERSION_SCPS_15096
+extern const char D_JP_006C4C98[];
+#endif
 }
 
 /* The two archive reads finish before the name address is formed. */
@@ -212,6 +215,11 @@ extern "C" void func_0022D7B4()
     func_00363260(250.0f);
     f.f = *func_00290F68(func_00207F78())->name;
     func_00364890(&f.f);
+#ifdef VERSION_SCPS_15096
+    f.f = D_006E7340;
+    s32 p = func_0024DC84(&f.file, D_JP_006C4C98);
+    func_001EA018(&f.f, p, func_0024DC9C(&f.file, D_JP_006C4C98));
+#else
     if (D_006354D0) {
         char *name = (char *)&f.f;
         sprintf(name, D_006E73C8, func_00159C20());
@@ -222,10 +230,18 @@ extern "C" void func_0022D7B4()
         s32 p = func_0024DC84(&f.file, D_006E73D8);
         func_001EA018(&f.f, p, func_0024DC9C(&f.file, D_006E73D8));
     }
+#endif
+#ifndef VERSION_SCPS_15096
     bool disabled = D_006354F7 || func_002384A8();
+#endif
     f.options.initial = 0;
+#ifdef VERSION_SCPS_15096
+    f.options.mode = 1;
+    f.options.enabled = true;
+#else
     f.options.enabled = !disabled;
     f.options.mode = 1;
+#endif
     f.options.start = true;
     f.options.index = 0;
     func_00284230(&f.options);

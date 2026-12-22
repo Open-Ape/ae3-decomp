@@ -48,6 +48,35 @@ extern "C" SelectorState *func_004BC5B0(SelectorHandler *handler, void *context,
 
 extern signed char D_0072CD28;
 extern SelectorState D_0072D350;
+extern signed char D_0072D248;
+extern SelectorState D_0072D180;
+extern char D_006A9588[];
+#ifdef VERSION_SCPS_15096
+extern signed char D_JP_0070A0D8;
+extern SelectorState D_JP_00709D00;
+extern char D_JP_00687FC8[];
+extern signed char D_JP_0070A040;
+extern SelectorState D_JP_0070A2A8;
+extern char D_JP_00687F70[];
+extern signed char D_JP_00709DD8;
+extern SelectorState D_JP_00709D68;
+extern char D_JP_00687F18[];
+
+extern "C" SelectorState *func_004BCDE8(SelectorHandler *handler, void *context, UnkVirtualRet *source, void *, s64 *) {
+    switch (source->vfunc59()) {
+    case 0:
+        return enter(handler, context, source, D_0072D248, D_0072D180, D_006A9588);
+    case 1:
+        return enter(handler, context, source, D_JP_0070A0D8, D_JP_00709D00, D_JP_00687FC8);
+    case 2:
+        return enter(handler, context, source, D_JP_0070A040, D_JP_0070A2A8, D_JP_00687F70);
+    case 3:
+        return enter(handler, context, source, D_JP_00709DD8, D_JP_00709D68, D_JP_00687F18);
+    default:
+        return 0;
+    }
+}
+#else
 extern char D_006AA010[];
 extern signed char D_0072CF10;
 extern SelectorState D_0072CDA0;
@@ -73,6 +102,7 @@ extern "C" SelectorState *func_004BCDE8(SelectorHandler *handler, void *context,
         return 0;
     }
 }
+#endif
 
 extern signed char D_0072CC28;
 extern SelectorState D_0072CFA8;
@@ -85,7 +115,11 @@ extern SelectorState D_0072CFC0;
 extern char D_006A9690[];
 extern signed char D_0072CC38;
 extern SelectorState D_0072CEE8;
+#ifdef VERSION_SCPS_15096
+extern char D_JP_00688020[];
+#else
 extern char D_006A9E88[];
+#endif
 
 extern "C" SelectorState *func_004BD0F0(SelectorHandler *handler, void *context, UnkVirtualRet *source, void *, s64 *) {
     switch (source->vfunc51()) {
@@ -96,15 +130,19 @@ extern "C" SelectorState *func_004BD0F0(SelectorHandler *handler, void *context,
     case 2:
         return enter(handler, context, source, D_0072CC58, D_0072CFC0, D_006A9690);
     case 3:
+#ifdef VERSION_SCPS_15096
+        return enter(handler, context, source, D_0072CC38, D_0072CEE8, D_JP_00688020);
+#else
         return enter(handler, context, source, D_0072CC38, D_0072CEE8, D_006A9E88);
+#endif
     default:
         return 0;
     }
 }
 
-extern signed char D_0072D248;
-extern SelectorState D_0072D180;
-extern char D_006A9588[];
+#ifdef VERSION_SCPS_15096
+extern char D_JP_006881A8[];
+#endif
 extern signed char D_0072D168;
 extern SelectorState D_0072CD88;
 extern char D_006A9E30[];
@@ -116,9 +154,15 @@ extern SelectorState D_0072CDF0;
 extern char D_006A9D80[];
 
 extern "C" SelectorState *func_004BD7F8(SelectorHandler *handler, void *context, UnkVirtualRet *source, void *, s64 *) {
+#ifdef VERSION_SCPS_15096
+    switch (source->vfunc50()) {
+    case 0:
+        return enter(handler, context, source, D_0072CD28, D_0072D350, D_JP_006881A8);
+#else
     switch (source->vfunc59()) {
     case 0:
         return enter(handler, context, source, D_0072D248, D_0072D180, D_006A9588);
+#endif
     case 1:
         return enter(handler, context, source, D_0072D168, D_0072CD88, D_006A9E30);
     case 2:

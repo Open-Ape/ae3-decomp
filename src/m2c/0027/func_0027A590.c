@@ -1,7 +1,11 @@
 #include "common.h"
 
 typedef struct {
+#ifdef VERSION_SCPS_15096
+    u8 pad[0x50];
+#else
     u8 pad[0x5C];
+#endif
     s32 v5C;
 } Inner;
 

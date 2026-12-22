@@ -54,10 +54,12 @@ extern "C" void func_0053E978(Indicator *p)
         goto both;
     if ((D_0073FF28 == 24) & (strcmp(text, D_006F7B08) == 0))
         goto both;
+#ifndef VERSION_SCPS_15096
     if ((D_0073FF28 == 23) & (D_0073FF2C == 23))
         goto both;
     if ((D_0073FF28 == 25) & (D_0073FF2C == 25))
         goto both;
+#endif
 
     if (func_0025C9E0(&D_0073FF50[D_0073FF28], 0) ==
         func_0025C8D0(&D_0073FF50[D_0073FF28], 0)) {

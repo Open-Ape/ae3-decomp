@@ -41,7 +41,11 @@ void func_0044BBC0(void *arg0) {
 
     case 3:
         func_0010A3DC(arg0 + 0xB00);
+#ifdef VERSION_SCPS_15096
+        func_00442374(_Znwj(0x2170));
+#else
         func_00442374(_Znwj(0x21A0));
+#endif
         func_0026CD6C(0.5f);
         func_0010DF0C(arg0 + 0x94);
         func_0020AF68(arg0);

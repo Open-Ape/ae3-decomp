@@ -138,7 +138,9 @@ struct Name {
 struct Cell { s32 x, y; };
 union CellBits {
     Cell c;
+#ifndef VERSION_SCPS_15096
     s64 both;
+#endif
 };
 struct Input {
     s32 held, pressed, m8, mC, m10, m14;
@@ -160,13 +162,24 @@ struct Icon {
 struct KeyPair { s32 from, to; };
 struct KeyPairs { KeyPair p[10]; };
 struct Grid { u8 pad[0x1C]; };
+#ifdef VERSION_SCPS_15096
+enum { NAME_SLOTS = 32 };
+/* matching device: retain quadword alignment without the color vector. */
+struct __attribute__((aligned(16))) Panel {
+#else
+enum { NAME_SLOTS = 48 };
 struct Panel {
+#endif
     u8 pad0[0x238];
+#ifdef VERSION_SCPS_15096
+    s32 side;
+#else
     s32 side, height;
     f32 offset;
     u8 pad244[0xC];
     u128 color;
     f32 pitch;
+#endif
     s32 banks[2], loaded[2];
     s32 dirty[5];
     Layout *layouts[5];
@@ -183,17 +196,27 @@ struct Panel {
     s32 result;
     f32 time, end;
     s32 mode, cursor;
+#ifndef VERSION_SCPS_15096
     u8 pad364[0xC];
     Vec4 mark;
+#endif
     Grid keys;
     s32 tap;
     CellBits last;
     f32 hold, m3AC;
+#ifdef VERSION_SCPS_15096
+    u8 pad36C[0x100];
+#else
     u8 pad3B0[0x180];
-    char text[48][8];
+#endif
+    char text[NAME_SLOTS][8];
     s32 label, sprite;
     bool active;
+#ifdef VERSION_SCPS_15096
+    u8 pad575[11];
+#else
     u8 pad6B9[7];
+#endif
     Grid choice;
     u8 pad6DC[0x74];
     f32 slide;
@@ -264,7 +287,11 @@ void func_0038F560(Layout *, f32) throw();
 void func_0038F5D4(Layout *, s32, f32) throw();
 extern u8 D_006354D0;
 extern Input D_006496F8;
+#ifdef VERSION_SCPS_15096
+extern Key *D_00691CB0[];
+#else
 extern Key *D_00691FA0[], *D_00691FB0[];
+#endif
 extern const char D_00691FC0[];
 extern Controls D_00699D38;
 extern const char D_006EEA18[];
@@ -281,7 +308,11 @@ static inline void Release(const s32 &sprite)
     if (func_0037052C(sprite) & 0xFF)
         func_001F0268(func_003704E8(sprite));
 }
+#ifdef VERSION_SCPS_15096
+static inline s32 Capacity(Panel *self) { return self->side * 10 + 10; }
+#else
 static inline s32 Capacity(Panel *self) { return self->height * (self->side + 1); }
+#endif
 
 static inline void PlaceIcon(Panel *self)
 {
@@ -342,7 +373,11 @@ static inline void Advance(Panel *self)
 }
 extern "C" void func_0028C16C(Panel *self, State *state)
 {
+#ifdef VERSION_SCPS_15096
+    Key *(&tables)[] = D_00691CB0;
+#else
     Key **tables = D_006354D0 ? D_00691FB0 : D_00691FA0;
+#endif
     Input input;
     input = D_006496F8;
     Controls *controls = &D_00699D38;
@@ -399,10 +434,14 @@ extern "C" void func_0028C16C(Panel *self, State *state)
             Sound(D_006EF280);
             self->mode = self->mode + 1;
             if (self->mode >= 6) {
+#ifdef VERSION_SCPS_15096
+                self->mode = 0;
+#else
                 if (D_006354D0)
                     self->mode = 1;
                 else
                     self->mode = 2;
+#endif
             }
             self->tap = 0;
             if (self->last.c.x != -1)
@@ -489,11 +528,11 @@ extern "C" void func_0028C16C(Panel *self, State *state)
             }
             if (func_0038AA78(controls, 0) == 6) {
                 Sound(D_006EF300);
-                for (column = self->cursor; column < 47; column++)
+                for (column = self->cursor; column < NAME_SLOTS - 1; column++)
                     if (strcmp(self->text[column], D_00691FC0))
                         break;
-                if (column < 47) {
-                    for (column = self->cursor; column < 47; column++)
+                if (column < NAME_SLOTS - 1) {
+                    for (column = self->cursor; column < NAME_SLOTS - 1; column++)
                         strcpy(self->text[column], self->text[column + 1]);
                     strcpy(self->text[column], D_00691FC0);
                 } else {
@@ -503,7 +542,7 @@ extern "C" void func_0028C16C(Panel *self, State *state)
                         self->result = 0;
                         func_0025B2AC(state);
                     }
-                    for (column = self->cursor; column < 47; column++)
+                    for (column = self->cursor; column < NAME_SLOTS - 1; column++)
                         strcpy(self->text[column], self->text[column + 1]);
                     strcpy(self->text[column], D_00691FC0);
                 }
@@ -516,12 +555,16 @@ extern "C" void func_0028C16C(Panel *self, State *state)
                         bool fits = true;
                         if (self->last.c.x != at.x || self->last.c.y != at.y) {
                             if (func_0028E5E4(self) < Capacity(self)) {
+#ifdef VERSION_SCPS_15096
+                                if (self->last.c.x != -1 || self->last.c.y != -1)
+#else
                                 if (self->last.both != -1)
+#endif
                                     Advance(self);
                                 if (self->cursor < Capacity(self) - 1) {
-                                    for (column = self->cursor; column < 47; column++) {
+                                    for (column = self->cursor; column < NAME_SLOTS - 1; column++) {
                                         if (strcmp(self->text[column], D_00691FC0)) {
-                                            for (column = 46; column >= 0; column--) {
+                                            for (column = NAME_SLOTS - 2; column >= 0; column--) {
                                                 strcpy(self->text[column + 1], self->text[column]);
                                                 if (column == self->cursor)
                                                     break;
@@ -576,11 +619,16 @@ extern "C" void func_0028C16C(Panel *self, State *state)
                     } else if (tables[self->mode][at.y * 3 + at.x].count == -2) {
                         if (func_0028E5E4(self) < Capacity(self)) {
                             Sound(D_006EF2C0);
+#ifdef VERSION_SCPS_15096
+                            if ((self->last.c.x != at.x || self->last.c.y != at.y) &&
+                                (self->last.c.x != -1 || self->last.c.y != -1))
+#else
                             if ((self->last.c.x != at.x || self->last.c.y != at.y) && self->last.both != -1)
+#endif
                                 Advance(self);
-                            for (column = self->cursor; column < 47; column++) {
+                            for (column = self->cursor; column < NAME_SLOTS - 1; column++) {
                                 if (strcmp(self->text[column], D_00691FC0)) {
-                                    for (column = 46; column >= 0; column--) {
+                                    for (column = NAME_SLOTS - 2; column >= 0; column--) {
                                         strcpy(self->text[column + 1], self->text[column]);
                                         if (column == self->cursor)
                                             break;
@@ -747,6 +795,16 @@ extern "C" void func_0028C16C(Panel *self, State *state)
             }
         }
     }
+#ifdef VERSION_SCPS_15096
+    {
+        f32 row = 0.089285709f;
+        if (self->cursor < 10)
+            row = 0.0f;
+        f32 x = (f32)(self->cursor % 10) * 0.06640625f + (-0.033203125f);
+        row = (row + (-0.0446428545f)) + (1.0f - (f32)self->side) * 0.0446428545f;
+        func_0038EBB8(self->layouts[4], x, row);
+    }
+#else
     if (Alive(self->label)) {
         s32 count = func_0028E5E4(self);
         bool moved = false;
@@ -810,14 +868,22 @@ extern "C" void func_0028C16C(Panel *self, State *state)
         }
         func_0038EBB8(self->layouts[4], x * 0.001953125f, y * 0.002232142724f);
     }
+#endif
     if (!self->cursor || !self->blink) {
         self->left = self->left - 0.2f;
         if (self->left < 0.0f)
             self->left = 0.0f;
     } else {
+#ifdef VERSION_SCPS_15096
+        f32 left = self->left + 0.2f;
+        /* matching device: clamp with the scalar minimum before the store. */
+        asm("min.s %0,%1,%2" : "=f"(left) : "f"(1.0f), "f"(left));
+        self->left = left;
+#else
         self->left = self->left + 0.2f;
         if (self->left > 1.0f)
             self->left = 1.0f;
+#endif
     }
     func_0038DC78(self->layouts[3], self->leftParts[0], 0, self->left);
     func_0038DC78(self->layouts[3], self->leftParts[1], 0, self->left);

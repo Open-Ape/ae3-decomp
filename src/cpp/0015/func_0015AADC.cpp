@@ -95,8 +95,13 @@ extern "C" void func_0015AADC(void)
         sceCdDiskReady(0);
     }
     if (boot == 1) {
+#ifdef VERSION_SCPS_15096
+        while (!sceSifRebootIop(D_006CD120))
+            ;
+#else
         while (!sceSifRebootIop(!D_00647930 ? D_006CD120 : D_006CD100))
             ;
+#endif
         while (!sceSifSyncIop())
             ;
         cdInit = 0;
@@ -119,7 +124,11 @@ extern "C" void func_0015AADC(void)
     func_00159BDC();
     if (cd) {
         SifParam *p = &SifParam::instance();
+#ifdef VERSION_SCPS_15096
+        _ZN8CdvdFile10initializeEPKc(p, D_006CD138);
+#else
         _ZN8CdvdFile10initializeEPKc(p, !D_00647930 ? D_006CD138 : D_006CD1F0);
+#endif
         func_0015DB50(func_001D92FC(p, D_00635270));
         D_00635540 = sceSifAllocSysMemory(1, 0x19000, 0);
     } else if (cdInit) {

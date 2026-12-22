@@ -115,7 +115,11 @@ struct Obj {
 };
 
 extern "C" {
+#ifdef VERSION_SCPS_15096
+extern s32 D_00649DC4;
+#else
 extern const s32 D_006354CC;
+#endif
 extern f32 D_00635484;
 extern Pad D_00699D38[];
 s32 func_0025B1E0(Step *);
@@ -147,7 +151,11 @@ s32 func_0037052C(s32);
 s32 func_003704E8(s32);
 void func_001F0268(void *);
 s32 func_001E8BE8(const char *, const char *, const Name &);
+#ifdef VERSION_SCPS_15096
+void func_001E7614(void *, v4si);
+#else
 void func_001E7510(void *, v4si);
+#endif
 void func_001E7708(void *, v4si);
 u8 func_001E7470(void *);
 void func_001E744C(void *, s32);
@@ -164,7 +172,14 @@ static inline void showPage(Obj *self, const char **inst)
         func_001F0268((void *)func_003704E8(self->fE34));
     }
     self->fE34 = func_001E8BE8("monitor", inst[self->fE30], func_0035AB88("minigame_manual"));
+#ifdef VERSION_SCPS_15096
+    /* matching device: retain the packed coordinates in s0 across the monitor lookup. */
+    register v4si pos asm("s0") = Vec2(49.0f, 88.0f);
+    asm("" : "+r"(pos));
+    func_001E7614((void *)func_003704E8(self->fE34), pos);
+#else
     func_001E7510((void *)func_003704E8(self->fE34), Vec2(0.095703125f, 0.19642855f));
+#endif
     func_001E7708((void *)func_003704E8(self->fE34), Vec2(0.73f, 0.82f));
     func_001E7470((void *)func_003704E8(self->fE34));
     func_001E744C((void *)func_003704E8(self->fE34), 1);
@@ -211,6 +226,23 @@ void func_002F5FA8(Obj *self, Step *step)
         self->f23C.state[27] = 1;
         func_00257800(&self->fD70, 1, 3, 0, 0);
         Item *e = func_0028EB48(m, 0x1E, 0);
+#ifdef VERSION_SCPS_15096
+        /* matching device: retain the zero pair in s1 while loading the panel. */
+        register v4si h asm("s1") = Half(0.0f, 0.0f);
+        asm("" : "+r"(h));
+        zero = h;
+        /* matching device: pack the panel coordinates in t6. */
+        register v4si xy asm("t6") = Half(e->x, e->y);
+        self->fD70.f20 = __builtin_mips5900_ppacw(zero, xy);
+        v4si scale = Vec4(0.8f, 0.8f, 1.0f, 1.0f);
+        func_002579F8(&self->fD70, 0, 0, Pack(zero, 0.125f, 40.0f / D_00649DC4), scale, "monitor", "mini_pause_end",
+                      func_0035AB88("default"));
+        func_002579F8(&self->fD70, 0, 1, Pack(zero, 0.125f, 88.0f / D_00649DC4), scale, "monitor", "mini_pause_inst",
+                      func_0035AB88("default"));
+        func_002579F8(&self->fD70, 0, 2, Pack(zero, 0.125f, 136.0f / D_00649DC4), scale, "monitor", "mini_pause_return",
+                      func_0035AB88("default"));
+        func_00257B88(&self->fD70, 1, __builtin_mips5900_ppacw(zero, zero), 0.5f);
+#else
         {
             /* matching device: keep the zero pair in t7 during the position load. */
             register v4si h asm("$15");
@@ -248,6 +280,7 @@ void func_002F5FA8(Obj *self, Step *step)
             __asm__("" : "+f"(half) : "r"(z));
             func_00257B88(&self->fD70, 1, __builtin_mips5900_ppacw(z, z), half);
         }
+#endif
         func_0025B2AC(step);
     }
     /* fall through */

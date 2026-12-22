@@ -120,7 +120,11 @@ extern "C" void func_00533E44(Scene *self)
             arrow->flags |= 1;
             func_00288BD4(arrow, 0, 1);
             self->arrow->x = 0.1f;
+#ifdef VERSION_SCPS_15096
+            self->arrow->y = (self->selected - self->first) * 0.06f + 0.27f;
+#else
             self->arrow->y = (self->selected - self->first) * 0.0605f + 0.27f;
+#endif
         }
         Picture *picture = self->picture;
         picture->x = 0x9700;

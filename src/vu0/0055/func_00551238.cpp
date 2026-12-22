@@ -41,7 +41,11 @@ struct Node {
     s32 state;
     u8 gap704[4];
     s32 mode;
+#ifdef VERSION_SCPS_15096
+    u8 pad70C[0x47];
+#else
     u8 pad70C[0x4B];
+#endif
     u8 disabled;
 };
 struct Obj { u8 pad[0x70]; Node node; };

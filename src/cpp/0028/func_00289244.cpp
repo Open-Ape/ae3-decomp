@@ -58,7 +58,10 @@ extern "C" void func_00289244(State_00289244 *self, const char *first, const cha
     self->fieldC = 0.0f;
     self->second = pack(0.5f, 0.81f, 0.0f, 0.0f);
     self->field10 = -1;
-#ifdef VERSION_SCES_53642
+#ifdef VERSION_SCPS_15096
+    void *state = func_002716BC();
+    self->enabled = func_003713F8(state, func_0035AB88(D_006EE5D0));
+#elif defined(VERSION_SCES_53642)
     func_0028933C(self, force || lookupEnabled());
 #else
     func_0028933C(self, lookupEnabled());

@@ -63,7 +63,9 @@ void func_0046BFB4(Object *p)
     func_0010D080(p->a, p->end);
     func_0010D080(p->b, p->start);
     func_0010D080(p->c, p->end);
+#ifndef VERSION_SCPS_15096
     p->params.vectors[0] = p->dir;
+#endif
     Params copy = p->params;
     func_00108D60(p->other, p->start, p->end, p->count, copy);
     p->scale = Pack(p->size, p->size, p->depth * 0.1f, 0.0f);

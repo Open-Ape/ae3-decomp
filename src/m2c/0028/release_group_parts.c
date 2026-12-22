@@ -1,13 +1,28 @@
+#include <stddef.h>
+
 typedef struct {
     void *vtable;
+#ifdef VERSION_SCPS_15096
+    char pad[0x240];
+#else
     char pad[0x268];
+#endif
     int ids[2];
     char reserved[0x14];
     void *parts[5], *last;
+#ifdef VERSION_SCPS_15096
+    char space[0xC4];
+    char state[0x230];
+#else
     char space[0xE0];
     char state[0x330];
+#endif
     void *handles[2];
+#ifdef VERSION_SCPS_15096
+    char gap[12], group[1];
+#else
     char gap[8], group[1];
+#endif
 } Object;
 
 extern char D_006AF960[];
@@ -51,7 +66,7 @@ static inline __attribute__((always_inline)) void destroy(Object *p)
     }
     cursor = (char *)p;
     for (j = 0; j < 2; j++) {
-        int *id = (int *)(cursor + 0x26C);
+        int *id = (int *)(cursor + offsetof(Object, ids));
         if (*id != 34) {
             func_00288530(*id);
             *id = 34;

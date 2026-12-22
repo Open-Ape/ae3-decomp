@@ -36,7 +36,11 @@ struct Input {
 struct Menu {
     Track tracks[6];
     s32 frame, state, unk68, unk6C, mode, unk74, unk78, unk7C, unk80, value;
+#ifdef VERSION_SCPS_15096
+    s32 unk88, unk8C;
+#else
     s32 unk88, unk8C, unk90;
+#endif
     f32 timer;
     s32 unk98, unk9C, unkA0, status, handle;
 };
@@ -63,7 +67,11 @@ void func_00256640(Input *);
 void func_001E45A0(void *, s32);
 void func_001E71C0(void *);
 /* matching device: the vector is s128 and the flag s32 here; the definition takes v4si and u8. */
+#ifdef VERSION_SCPS_15096
+void func_001E7614(void *, s128);
+#else
 void func_001E7614(void *, s128, s32);
+#endif
 /* matching device: the definition takes the name by value as a class passed by address; same registers. */
 s32 func_001E8BE8(const char *, const char *, const Name &);
 void func_001F0268(void *);
@@ -110,7 +118,11 @@ static inline void Close(Menu *m)
 
 static inline void Place(Menu *m)
 {
+#ifdef VERSION_SCPS_15096
+    func_001E7614(func_003704E8(m->handle), Vec4(64.0f, 128.0f, 1.0f, 1.0f));
+#else
     func_001E7614(func_003704E8(m->handle), Vec4(64.0f, 128.0f, 1.0f, 1.0f), 0);
+#endif
     func_001E71C0(func_003704E8(m->handle));
     func_001E45A0(func_003704E8(m->handle), 0);
 }

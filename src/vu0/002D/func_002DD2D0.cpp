@@ -51,7 +51,11 @@ struct Self {
     f32 height;
     u8 pad73C[4];
     void (*next)(Self *);
+#ifdef VERSION_SCPS_15096
+    u8 pad744[0x10];
+#else
     u8 pad744[0x18];
+#endif
     s32 child;
     u8 pad760[4];
     s32 f764;

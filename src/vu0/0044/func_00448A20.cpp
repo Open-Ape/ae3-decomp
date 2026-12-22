@@ -34,7 +34,9 @@ struct Model {
     Vec4 position;
 };
 struct Actor {
+#ifndef VERSION_SCPS_15096
     u8 pad0[0x10];
+#endif
     u8 base[0xE0];
     Model *model;
     u8 gap[0x1C];

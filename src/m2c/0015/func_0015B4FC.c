@@ -24,6 +24,7 @@ extern s32 func_00255CA0(void);
 extern s32 func_0016837C(void);
 extern s32 func_00165458(s32);
 extern s32 func_0016842C(char *, char *, char *);
+extern s32 func_001E9320(void);
 extern s32 func_001EA018(S0015B4FC *, s32, s32);
 extern s32 func_001E9524(void);
 extern s32 _ZN8SoundSys4initEv(void);
@@ -41,6 +42,9 @@ extern s32 func_00270598(void);
 extern s32 func_00361EE0(void);
 extern s32 func_003682C4(void);
 extern s32 func_0026CAE0(void);
+#ifdef VERSION_SCPS_15096
+extern s32 func_JP_002037B0(void);
+#endif
 extern s32 func_00202C70(void);
 extern s32 func_0021A93C(void);
 extern s32 func_00385270(void);
@@ -48,7 +52,9 @@ extern s32 func_003854C8(void);
 
 void func_0015B4FC(void) {
     Obj0015B4FC obj;
+#ifndef VERSION_SCPS_15096
     S0015B4FC s;
+#endif
 
     func_00255520();
     func_00255690();
@@ -56,9 +62,13 @@ void func_0015B4FC(void) {
     func_00255CA0();
     func_00165458(func_0016837C());
     func_0016842C(D_006CD2A0, D_006CD290, D_006CD2A8);
+#ifdef VERSION_SCPS_15096
+    func_001E9320();
+#else
     s = D_006CD270;
     func_001EA018(&s, 0, 0);
     func_001E9524();
+#endif
     _ZN8SoundSys4initEv();
     func_00290C64();
     func_0028F96C();
@@ -81,6 +91,9 @@ void func_0015B4FC(void) {
         func_003682C4();
     }
     func_0026CAE0();
+#ifdef VERSION_SCPS_15096
+    func_JP_002037B0();
+#endif
     func_00202C70();
     func_0021A93C();
     func_00385270();

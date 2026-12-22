@@ -39,8 +39,10 @@ struct Self {
     f32 duration, f730, weight;
     u8 pad738[8];
     void (*next)(Self *);
+#ifndef VERSION_SCPS_15096
     u8 pad744[12];
     f32 scale;
+#endif
 };
 
 static inline v4si SetW(v4si v, f32 w)
@@ -87,7 +89,11 @@ extern "C" void func_002DE6F8(Self *self)
     if (self->timer == 0) {
         self->duration = func_0054F6A4(self, D_006FE700, 1.0f, 0);
         self->duration -= D_00635488;
+#ifdef VERSION_SCPS_15096
+        self->f730 = 1.4f;
+#else
         self->f730 = self->scale * 1.4f;
+#endif
         self->flags |= 0x08000000;
         self->serial = NextSerial();
         func_0036252C(Name(D_006FE720), (s128)self->q210, 64, 64, 0, 0, 0, 1.0f);

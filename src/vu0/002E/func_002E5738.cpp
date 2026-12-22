@@ -22,8 +22,10 @@ struct State {
     f32 speed;       /* 0x6D4 */
     u8 pad6D8[0x1C];
     u32 flags;       /* 0x6F4 */
+#ifndef VERSION_SCPS_15096
     u8 pad6F8[0x58];
     f32 scale;       /* 0x750 */
+#endif
 };
 
 extern "C" void func_002E5738(State *self);
@@ -114,14 +116,22 @@ void func_002E5738(State *self)
     f32 amount = side;
     if (!(self->flags & 0x1008) && self->speed >= 0.2f && magnitude(side) > 0.5f) {
         self->flags &= ~0x4000000;
+#ifdef VERSION_SCPS_15096
+        self->delta = add(self->delta, scale(scale(scale(self->dir, self->speed), side), -0.2f));
+#else
         self->delta = add(self->delta, scale(scale(scale(scale(self->dir, self->speed), side), -0.2f), self->scale));
+#endif
         if (side > 0.0f)
             self->flags |= 0x4000000;
     }
     f32 cross = getX(input) * getZ(now) - getZ(input) * getX(now);
     amount = magnitude(amount);
     if (amount < 0.8f) {
+#ifdef VERSION_SCPS_15096
+        amount = (1.0f - amount) * self->speed;
+#else
         amount = (1.0f - amount) * self->speed * self->scale;
+#endif
         if (cross < 0.0f)
             cross = amount;
         else

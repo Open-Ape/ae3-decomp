@@ -322,7 +322,11 @@ extern "C" void func_00399734(Vehicle *self)
         }
         func_0015BE88(text, 400, 324);
         func_0015BE30(text, D_0071EC20, (s32)speed(self->velocity));
+#ifdef VERSION_SCPS_15096
+        s32 value = (s32)speed(self->velocity);
+#else
         s32 value = (s32)(D_006354CC == 2 ? speed(self->velocity) * 0.621371210f : speed(self->velocity));
+#endif
         func_0035AB88(&name, D_0071E8F0);
         void *digits = func_002A8F60(self->page, name);
         func_002A89A0(digits, D_0071EC28, (f32)(value / 100));

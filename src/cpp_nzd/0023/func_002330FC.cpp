@@ -108,7 +108,11 @@ extern "C" void func_002330FC(Title *self, void *step)
         break;
     }
 
+#ifdef VERSION_SCPS_15096
+    s32 start = func_00370660(0.33333331f);
+#else
     s32 start = func_00370660(0.6666666f);
+#endif
     if (elapsed < start)
         return;
     if (elapsed == start)
@@ -154,7 +158,11 @@ extern "C" void func_002330FC(Title *self, void *step)
     case 3:
         if (--remaining <= 0) {
             duration = remaining = func_00370660(0.41666663f);
+#ifdef VERSION_SCPS_15096
+            phase = 10;
+#else
             phase = 99;
+#endif
         } else {
             f32 t = func_0036DA14(angle) * ((f32)remaining / duration);
             sx += t * 0.03f;
@@ -293,10 +301,18 @@ extern "C" void func_002330FC(Title *self, void *step)
     s->pivotX = 0.5f;
     s->pivotY = 0.6f;
     s->scaleX = sx + zoom;
+#ifdef VERSION_SCPS_15096
+    s->scaleY = sy + zoom;
+#else
     s->scaleY = (sy + zoom) * D_00649DC4 * 0.002232142724f;
+#endif
     s->scaleZ = 1.0f;
     f32 x = centerX - 0.5f;
+#ifdef VERSION_SCPS_15096
+    f32 y = 160.0f / D_00649DC4 + 0.5f - (1.0f - progress) * 0.5f - self->offset * 0.8f;
+#else
     f32 y = D_00649DC4 * 0.00079719373f + 0.5f - (1.0f - progress) * 0.5f - self->offset * 0.8f;
+#endif
     s->cx = x;
     s->cy = y;
     s->rx = zero;

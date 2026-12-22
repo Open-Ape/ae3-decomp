@@ -65,7 +65,11 @@ struct Owner {
     v4sf position, direction;
     u8 gap[0x4C4];
     u32 flags;
+#ifdef VERSION_SCPS_15096
+    u8 gap6F8[0x60];
+#else
     u8 gap6F8[0x68];
+#endif
     void *model;
 };
 

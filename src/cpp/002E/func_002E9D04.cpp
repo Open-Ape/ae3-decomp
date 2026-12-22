@@ -11,7 +11,11 @@ struct Self {
     Entry entries[4];
     u8 pad1E8[0x520];
     s32 index;
+#ifdef VERSION_SCPS_15096
+    u8 pad70C[0x48];
+#else
     u8 pad70C[0x50];
+#endif
     s32 attachment;
 };
 

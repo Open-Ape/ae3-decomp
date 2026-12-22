@@ -81,7 +81,9 @@ void func_0014F6D8(void) {
         frame = D_0073112C;
         clock = D_006A59F8;
         clock->frame = frame;
+#ifndef VERSION_SCPS_15096
         clock->frame_f = frame;
+#endif
         clock->seconds = (frame + 1) * 0.016666666f;
     }
 }

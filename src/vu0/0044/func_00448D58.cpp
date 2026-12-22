@@ -53,9 +53,17 @@ struct Thrown {
 
 /* Inferred from the held object name, the position and the launch effect. */
 struct Boss {
+#ifdef VERSION_SCPS_15096
+    u8 pad[0xF0];
+#else
     u8 pad[0x100];
+#endif
     u128 position;
+#ifdef VERSION_SCPS_15096
+    u8 gap110[0xF0];
+#else
     u8 gap110[0x110];
+#endif
     Name held;
     u8 gap240[0x1700];
     u8 effect[4];

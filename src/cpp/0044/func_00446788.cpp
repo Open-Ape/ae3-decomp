@@ -18,11 +18,17 @@ struct State {
     bool busy;
 };
 struct Object {
+#ifndef VERSION_SCPS_15096
     u8 pad0[0x10];
+#endif
     State state;
     u8 pad8C[0x64];
     void *model;
+#ifdef VERSION_SCPS_15096
+    u8 padF4[0xFC];
+#else
     u8 padF4[0x11C];
+#endif
     void *left, *right;
     u8 pad218[0x1528];
     Effect glow, spark;

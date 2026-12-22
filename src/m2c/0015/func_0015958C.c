@@ -115,6 +115,7 @@ extern M2C_UNK D_00771530;
 extern M2C_UNK func_00118FD0;
 
 void *func_0015958C(void) {
+#ifndef VERSION_SCPS_15096
     if (D_00635260 != 0) {
         D_00635260 = 0;
         if (D_006354D0 != 0) {
@@ -122,5 +123,6 @@ void *func_0015958C(void) {
         }
         return func_00208C38();
     }
+#endif
     return func_0029BFF0();
 }

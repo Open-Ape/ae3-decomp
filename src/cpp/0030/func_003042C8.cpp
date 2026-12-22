@@ -121,7 +121,11 @@ struct Obj {
 };
 
 extern "C" {
+#ifdef VERSION_SCPS_15096
+extern s32 D_00649DC4;
+#else
 extern const s32 D_006354CC;
+#endif
 extern f32 D_00635484;
 extern PadInfo D_006496F8[];
 extern Pad D_00699D38[];
@@ -154,7 +158,11 @@ s32 func_0037052C(s32);
 s32 func_003704E8(s32);
 void func_001F0268(void *);
 s32 func_001E8BE8(const char *, const char *, const Name &);
+#ifdef VERSION_SCPS_15096
+void func_001E7614(void *, v4si);
+#else
 void func_001E7510(void *, v4si);
+#endif
 void func_001E7708(void *, v4si);
 u8 func_001E7470(void *);
 void func_001E744C(void *, s32);
@@ -170,7 +178,14 @@ static inline void showPage(Obj *self, const char **inst)
         func_001F0268((void *)func_003704E8(self->f18C4));
     }
     self->f18C4 = func_001E8BE8("monitor", inst[self->f18C0], func_0035AB88("minigame_manual"));
+#ifdef VERSION_SCPS_15096
+    /* matching device: retain the packed coordinates in s0 across the monitor lookup. */
+    register v4si pos asm("s0") = Vec2(49.0f, 88.0f);
+    asm("" : "+r"(pos));
+    func_001E7614((void *)func_003704E8(self->f18C4), pos);
+#else
     func_001E7510((void *)func_003704E8(self->f18C4), Vec2(0.095703125f, 0.19642855f));
+#endif
     func_001E7708((void *)func_003704E8(self->f18C4), Vec2(0.73f, 0.82f));
     func_001E7470((void *)func_003704E8(self->f18C4));
     func_001E744C((void *)func_003704E8(self->f18C4), 1);
@@ -215,6 +230,21 @@ void func_003042C8(Obj *self, Step *step)
         self->f23C.state[27] = 1;
         func_00257800(&self->f1800, 1, 3, 0, 0);
         Item *e = func_0028EB48(m, 0x1D, 0);
+#ifdef VERSION_SCPS_15096
+        /* matching device: hold the zero pair in s1 throughout the three menu entries. */
+        register v4si h asm("s1");
+        __asm__("ppacw %0,%1,%2" : "=r"(h) : "r"(0.0f), "r"(0.0f));
+        zero = h;
+        self->f1800.f20 = Pack(zero, e->x, e->y);
+        v4si scale = Vec4(0.8f, 0.8f, 1.0f, 1.0f);
+        func_002579F8(&self->f1800, 0, 0, Pack(zero, 0.125f, 40.0f / D_00649DC4), scale, "monitor", "mini_pause_end",
+                      func_0035AB88("default"));
+        func_002579F8(&self->f1800, 0, 1, Pack(zero, 0.125f, 88.0f / D_00649DC4), scale, "monitor", "mini_pause_inst",
+                      func_0035AB88("default"));
+        func_002579F8(&self->f1800, 0, 2, Pack(zero, 0.125f, 136.0f / D_00649DC4), scale, "monitor", "mini_pause_return",
+                      func_0035AB88("default"));
+        func_00257B88(&self->f1800, 1, __builtin_mips5900_ppacw(zero, zero), 0.5f);
+#else
         {
             /* matching device: keep the zero pair in t7 during the position load. */
             register v4si h asm("$15");
@@ -252,6 +282,7 @@ void func_003042C8(Obj *self, Step *step)
             __asm__("" : "+f"(half) : "r"(z));
             func_00257B88(&self->f1800, 1, __builtin_mips5900_ppacw(z, z), half);
         }
+#endif
         func_0025B2AC(step);
     }
     /* fall through */
@@ -378,8 +409,13 @@ void func_003042C8(Obj *self, Step *step)
         break;
     }
     case 8:
+#ifdef VERSION_SCPS_15096
+        self->f17E8 = 0.0f;
+        self->f17EC = 0.15f;
+#else
         self->f17EC = 0.15f;
         self->f17E8 = 0.0f;
+#endif
         self->f17F0 = 128.0f / (D_00635484 * self->f17EC);
         func_0025B284(step, 10);
         break;

@@ -88,6 +88,12 @@ struct DemoStream {
     s32 state;
     s32 id;
     s32 id10;
+#ifdef VERSION_SCPS_15096
+    s32 file;
+    DemoHeader *header;
+    void *allocation;
+    void *context;
+#else
     s32 file;
     s32 transfer;
     DemoHeader *header;
@@ -95,6 +101,7 @@ struct DemoStream {
     s32 destination;
     void *allocation;
     void *context;
+#endif
     void *owner;
     Buffer *buffers[3];
     void *workspace[2];
@@ -104,8 +111,12 @@ struct DemoStream {
     s32 pad54;
     s32 nextSize;
     s32 duration;
+#ifdef VERSION_SCPS_15096
+    s32 time;
+#else
     s32 time;
     s32 scaled;
+#endif
     s32 limit;
     s32 offset;
     s32 position;
@@ -150,6 +161,104 @@ static inline void finishRequest(FileSystem *fs, DemoStream *s, s32 *result)
     s->id = -1;
 }
 
+#ifdef VERSION_SCPS_15096
+static inline void dispatchChunk(DemoStream *s)
+{
+    /* matching device: compare all four words of the chunk key. */
+    DemoHandler *h = 0;
+    while ((h = func_00508684(&C_006AF300::Shared(), h)) != 0) {
+        if (h->active && EQ128(h->key(), s->current->key)) {
+            Chunk *chunk = s->current;
+            h->apply(s->time, chunk->value, chunk + 1, chunk->size);
+            break;
+        }
+    }
+}
+
+extern "C" void func_0024C164(DemoStream *s, s32 delta)
+{
+    s32 result;
+    FileSystem *fs = fileSystem();
+    switch (s->state) {
+    case 0:
+    case 6:
+        break;
+    case 1:
+        if (func_001DA880(fs, s->id, 0, 0) != 1)
+            break;
+        finishRequest(fs, s, &result);
+        if (result >= 0 && s->header->magic == 0x727473) {
+            s->duration = s->header->duration;
+            s->allocateBuffer();
+            s->nextSize = s->header->firstSize;
+            s->limit = s->header->start;
+            if (!s->managed)
+                func_0024CA3C(s, 0, 0);
+            s->state = 2;
+        } else {
+            s->state = 6;
+        }
+        break;
+    case 2:
+    case 3:
+        if (s->managed)
+            func_003F7E38(s->owner);
+        break;
+    case 4:
+        if (s->managed) {
+            func_003F7E38(s->owner);
+            if ((u32)func_003F7780(s->owner, 0) >= s->threshold)
+                s->state = 5;
+        }
+        break;
+    case 5:
+retry:
+        if (s->current) {
+            s32 end = s->time + delta;
+            while (s->position < s->block->count) {
+                s32 at = s->current->value;
+                if ((at < 0 ? 0 : at) >= end)
+                    break;
+                dispatchChunk(s);
+                Chunk *chunk = s->current;
+                s->current = (Chunk *)((u8 *)chunk + ((chunk->size + 15) / 16) * 16 + sizeof(Chunk));
+                ++s->position;
+            }
+            DemoHandler *h = 0;
+            while ((h = func_00508684(&C_006AF300::Shared(), h)) != 0) {
+                if (h->active)
+                    h->advance(s->time, delta);
+            }
+
+            s->time += delta;
+            if (s->time >= s->duration)
+                s->state = 6;
+            if (s->time < s->offset + s->block->offset) {
+                func_003F7E38(s->owner);
+                break;
+            }
+            if (!s->managed)
+                break;
+            s->current = 0;
+            func_003F7E38(s->owner);
+            if (s->current) {
+                if (s->time <= s->offset)
+                    break;
+                s->time -= delta;
+                goto retry;
+            }
+            s->time -= delta;
+        } else if (s->managed) {
+            s->time += delta;
+            func_003F7E38(s->owner);
+            if (s->current)
+                goto retry;
+            s->time -= delta;
+        }
+        break;
+    }
+}
+#else
 static inline void dispatchChunk(DemoStream *s, s32 start)
 {
     /* matching device: compare all four words of the chunk key. */
@@ -329,3 +438,4 @@ retry:
     }
     }
 }
+#endif

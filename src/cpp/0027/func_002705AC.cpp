@@ -51,10 +51,14 @@ void func_002705AC(void)
     func_0035AB88(&first, D_006ED2B8);
     Set(ctx, &first, 1);
     func_0035AB88(&first, D_006ED2C8);
+#ifdef VERSION_SCPS_15096
+    Set(ctx, &first, 1);
+#else
     /* matching device: keep the flag inversion at word width. */
     u32 flag = D_006354D0;
     __asm__("" : "+r"(flag));
     func_00371424(ctx, &first, (flag ^ 1U) & 1U);
+#endif
     func_0035AB88(&first, D_006ED2D8);
     Set(ctx, &first, 1);
     func_0035AB88(&first, D_006ED2E8);

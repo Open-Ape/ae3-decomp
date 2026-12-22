@@ -18,9 +18,13 @@ struct State {
     u32 flags;
     u8 pad6F8[0x40];
     f32 height;
+#ifdef VERSION_SCPS_15096
+    u8 pad73C[0x30];
+#else
     u8 pad73C[0x1C];
     u8 active;
     u8 pad759[0x1B];
+#endif
     s32 filter;
 };
 struct Hit {
@@ -155,7 +159,9 @@ void func_002E75C4(State *self, bool)
     Vec outer = add(center, scale(self->surface, 8.0f));
     func_0028FFB0(&hit, outer, inner, 0.0f, self->filter, 0, 0);
     if (!hit.hit) {
+#ifndef VERSION_SCPS_15096
         self->active = 0;
+#endif
         self->delta = stop(self->delta);
         return;
     }

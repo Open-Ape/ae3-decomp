@@ -32,7 +32,11 @@ typedef struct {
 s32 func_0037052C(s32);
 s32 func_003704E8(s32);
 void func_001F0268(void *);
+#ifdef VERSION_SCPS_15096
+void func_001E7614(void *, v4si);
+#else
 void func_001E7614(void *, v4si, u8);
+#endif
 void func_001E45A0(void *, s32);
 void func_001E71C0(void *);
 void func_0035AB88(Key *, const char *);
@@ -58,7 +62,11 @@ void func_002D32F0(Self *self)
             key = D_006FD050;
             self->handle = func_001E8BE8(D_006FD070, sub->names[self->count], key);
             func_001E45A0((void *)func_003704E8(self->handle), 0);
+#ifdef VERSION_SCPS_15096
+            func_001E7614((void *)func_003704E8(self->handle), Vec4(64, 232, 1, 1));
+#else
             func_001E7614((void *)func_003704E8(self->handle), Vec4(64, 232, 1, 1), 0);
+#endif
             func_001E71C0((void *)func_003704E8(self->handle));
             self->count++;
             func_0035AB88(&key, D_006FD078);

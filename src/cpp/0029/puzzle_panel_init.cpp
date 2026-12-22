@@ -120,13 +120,22 @@ PuzzlePanel::PuzzlePanel(s32 first, s32 count, const char *title, s32 kind, Scre
     step = 0.05f;
     scale = 1.0f;
     position = pack(256.0f, 88.0f, 1.0f, 1.0f);
+#ifndef VERSION_SCPS_15096
     Manager *manager = screen->manager;
+#endif
     if (count == 50) {
         position = pack(256.0f, 48.0f, 1.0f, 1.0f);
+#ifdef VERSION_SCPS_15096
+        Widget *widget = func_002A8FFC(screen->manager, D_006F0C50);
+#else
         Widget *widget = func_002A8FFC(manager, D_006F0C50);
+#endif
         if (widget)
             widget->right = widget->left = -0.09f;
     }
+#ifdef VERSION_SCPS_15096
+    Manager *manager = screen->manager;
+#endif
     Widget *widget = func_002A8FFC(this->screen->manager, D_006F0C50);
     if (widget) {
         func_002A8930(widget, 1);
@@ -142,8 +151,10 @@ PuzzlePanel::PuzzlePanel(s32 first, s32 count, const char *title, s32 kind, Scre
     func_002A89E8(widget, 7);
     play(widget);
     s32 column = 0;
+#ifndef VERSION_SCPS_15096
     if (kind == 7)
         column = func_00292F10();
+#endif
     func_002A8298(manager->cursor, count, column);
     manager->cursor->columns = 10;
     manager->cursor->sound = Name();

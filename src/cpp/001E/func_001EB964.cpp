@@ -136,6 +136,24 @@ struct Map {
     }
 };
 
+#ifdef VERSION_SCPS_15096
+struct Glob {
+    s32 counter;
+    u8 pad04[0xC];
+    s32 p10;
+    Obj *font; /* the only font; the older game keeps no map of them */
+};
+
+struct Obj {
+    u8 pad[0x1C];
+    s32 id;
+    s32 a;
+    s32 b;
+    struct NameField {
+        char *p;
+        NameField &operator=(const Str &o) { func_00627718((Str *)this, o); return *this; }
+    } name;
+#else
 struct Glob {
     s32 counter;
     Map m;
@@ -152,6 +170,7 @@ struct Obj {
         char *p;
         NameField &operator=(const Str &o) { func_00627718((Str *)this, o); return *this; }
     } name;
+#endif
     Obj();
     static void *operator new(size_t n);
 };
@@ -159,6 +178,10 @@ struct Obj {
 extern "C" {
 extern Glob *D_0063F96C;
 extern char D_006DBF78[];
+#ifdef VERSION_SCPS_15096
+void func_001EAFEC(Obj *o) throw();
+void _ZdlPv(void *p) throw();
+#endif
 extern char D_006DBF88[];
 extern char D_006DBFA0[];
 extern char D_006DBFC0[];
@@ -185,6 +208,32 @@ void func_00252B8C(s32 mgr, const char *path) throw();
 inline Obj::Obj() { func_001EAEE4(this); }
 inline void *Obj::operator new(size_t n) { return func_0041B800(n); }
 
+#ifdef VERSION_SCPS_15096
+/* The older game has one font at a time: the new one replaces the old one. */
+extern "C" void func_001EB964(const Str &arg)
+{
+    Str path(arg);
+    Vec parts = func_001F28C4(path, '/');
+    Str name(parts.finish[-1]);
+    if (D_0063F96C->font) {
+        Obj *old = D_0063F96C->font;
+        func_001EAFEC(old);
+        _ZdlPv(old);
+        D_0063F96C->font = 0;
+    }
+    Obj *obj = D_0063F96C->font = new Obj;
+    obj->name = name;
+    s32 mgr = func_00252E1C();
+    Str full = func_004CD70C("/etc/font/", name);
+    s32 res = func_00252B3C(mgr, full.c_str(), D_0063F96C->p10, 0);
+    obj->b = res;
+    obj->a = res;
+    func_001EB2E4(obj);
+    obj->id = D_0063F96C->counter++;
+    func_001EAE68(obj);
+    func_00252B8C(mgr, full.c_str());
+}
+#else
 extern "C" Obj *func_001EB964(const Str &arg)
 {
     Str path(arg);
@@ -233,3 +282,4 @@ extern "C" Obj *func_001EB964(const Str &arg)
 extern "C" void func_001EC40C(void)
 {
 }
+#endif

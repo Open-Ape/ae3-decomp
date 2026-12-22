@@ -40,6 +40,11 @@ static inline f32 GetX(Vec a)
     return r;
 }
 
+#ifdef VERSION_SCPS_15096
+extern s32 D_006354CC; /* language */
+static inline _Bool isLanguageOne(void) { return D_006354CC == 1; }
+#endif
+
 void func_0052B8C4(void *self)
 {
     Name name;
@@ -57,7 +62,11 @@ void func_0052B8C4(void *self)
             return;
         }
         if (M2C_FIELD(self, u8 *, 0x1B4) == 0) {
+#ifdef VERSION_SCPS_15096
+            if (isLanguageOne() || M2C_FIELD(self, s32 *, 0x1B8) == 0) {
+#else
             if (D_00647930 != 0 || M2C_FIELD(self, s32 *, 0x1B8) == 0) {
+#endif
                 M2C_FIELD(self, _Bool *, 0x110) = 1;
                 return;
             }

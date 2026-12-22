@@ -1,7 +1,11 @@
 #include "common.h"
 
 typedef struct Mgr {
+#ifdef VERSION_SCPS_15096
+    u8 pad[0x24];
+#else
     u8 pad[0x64];
+#endif
     void *slots[2];
 } Mgr;
 

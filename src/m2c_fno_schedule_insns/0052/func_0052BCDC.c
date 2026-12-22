@@ -12,6 +12,11 @@ extern M2C_UNK D_006F15A0;
 extern M2C_UNK D_006F15E0;
 extern M2C_UNK D_006F15F0;
 
+#ifdef VERSION_SCPS_15096
+extern s32 D_006354CC; /* language */
+static inline _Bool isLanguage(s32 language) { return D_006354CC == language; }
+#endif
+
 void func_0052BCDC(void *arg0) {
     s32 var_t5;
     /* matching device: pin temp_t4 to its original register. */
@@ -21,7 +26,11 @@ void func_0052BCDC(void *arg0) {
     void *var_a0;
 
     func_0029AD68(arg0, 1);
+#ifdef VERSION_SCPS_15096
+    if (!isLanguage(1)) {
+#else
     if (D_00647930 == 0) {
+#endif
         M2C_FIELD(M2C_FIELD(arg0, void **, 0), void (**)(void *), 0x10)(arg0);
         M2C_FIELD(arg0, s32 *, 0x1BC) = 0;
         const u8 *table = D_00649910;
@@ -37,7 +46,11 @@ void func_0052BCDC(void *arg0) {
         } while (var_t5 < 3);
         func_0052C7E4(arg0);
     }
+#ifdef VERSION_SCPS_15096
+    if (isLanguage(1)) {
+#else
     if (D_00647930 != 0) {
+#endif
         var_a0 = arg0 + 0x1B4;
         func_003887E8(var_a0, (s32)&D_006F1598, (s32)&D_006F15A0);
         return;

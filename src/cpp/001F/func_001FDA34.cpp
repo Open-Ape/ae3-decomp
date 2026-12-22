@@ -353,7 +353,12 @@ void func_001FDA34(Obj *self, Step *step)
         func_00257FD8(&self->f770, 3, 1, Vec(0.0f, -8.0f / (f32)D_00649DC4));
 #endif
 #if W == 1
+#ifdef VERSION_SCPS_15096
+        Open(&self->f770, Vec(0.095703125f, 304.0f / (f32)D_00649DC4), Vec(0.0f, 0.0f), "fortune_text", "fortune_exit",
+             kFortune);
+#else
         Open(&self->f770, Vec(0.095703125f, 0.67857134f), Vec(0.0f, 0.0f), "fortune_text", "fortune_exit", kFortune);
+#endif
 #elif W == 2
         Open2(&self->f770, Vec(0.095703125f, 0.67857134f), Vec(0.0f, 0.0f), "fortune_text", "fortune_exit", kFortune);
 #elif W == 3
@@ -384,8 +389,10 @@ void func_001FDA34(Obj *self, Step *step)
         {
             Sprite *s = self->f764;
 #if S == 7
+#ifndef VERSION_SCPS_15096
             s->sub.f24 = s->sub.f24 * (f32)D_00649DC4 * 0.0022321427f;
             s->sub.f2C = s->sub.f2C * (f32)D_00649DC4 * 0.0022321427f;
+#endif
             s->sub.f10 = 0.0703125f;
             s->sub.f14 = 0.6428571f;
             s->sub.f4 &= ~2;
@@ -452,8 +459,10 @@ void func_001FDA34(Obj *self, Step *step)
 #else
         {
             Sprite *s = self->f760;
+#ifndef VERSION_SCPS_15096
             s->sub.f24 = s->sub.f24 * (f32)D_00649DC4 * 0.0022321427f;
             s->sub.f2C = s->sub.f2C * (f32)D_00649DC4 * 0.0022321427f;
+#endif
             s->sub.f85 = 4;
         }
 #endif

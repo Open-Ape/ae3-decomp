@@ -15,7 +15,11 @@ void func_00288820(void) {
 }
 
 unsigned char func_0028B4F0(char *p) {
+#ifdef VERSION_SCPS_15096
+    return *(unsigned char *)(p + 0x618);
+#else
     return *(unsigned char *)(p + 1880);
+#endif
 }
 
 void func_0028F1D8(void) {

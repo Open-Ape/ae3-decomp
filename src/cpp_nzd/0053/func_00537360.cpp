@@ -147,7 +147,9 @@ void func_00537360(Panel *p, bool show) {
         func_0038DAC8(p->group, p->num[1], 0xC);
         func_0038DAC8(p->group, p->num[2], 0xC);
     } else {
+#ifndef VERSION_SCPS_15096
         s32 a, b;
+#endif
         if (st->unk1 >= 99) {
             func_0038F5D4(p->group, p->num[1], 9.0f);
             func_0038F5D4(p->group, p->num[2], 9.0f);
@@ -161,6 +163,7 @@ void func_00537360(Panel *p, bool show) {
             func_0038F5D4(p->group, p->num[2], (f32)(st->unk1 % 10));
             func_0038DAC8(p->group, p->num[0], 0xC);
         }
+#ifndef VERSION_SCPS_15096
         a = D_006354CC == 2;
         b = D_006354CC == 3;
         if (a | b | D_006354D0) {
@@ -170,6 +173,7 @@ void func_00537360(Panel *p, bool show) {
                 func_0038F5D4(p->group, p->num[4], 1.0f);
             }
         }
+#endif
     }
     if (st->unk1 == 1) {
         func_0038F5D4(p->group, p->num[3], 1.0f);

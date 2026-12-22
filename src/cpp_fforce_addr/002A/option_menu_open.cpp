@@ -112,6 +112,12 @@ extern "C" void func_002A2FD8(OptionMenu *menu)
     menu->unkD8 = 0;
     menu->unk78 = LIT;
     menu->unk80 = LIT;
+#ifdef VERSION_SCPS_15096
+    /* matching device: keep the reset after both highlight stores. */
+    asm volatile ("" ::: "memory");
+    menu->unk88 = 0;
+#else
     menu->unk88 = 0;
     menu->item = 1;
+#endif
 }

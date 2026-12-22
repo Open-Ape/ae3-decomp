@@ -144,6 +144,9 @@ static inline s128 Arc(v4sf a, v4sf b)
    When direction is almost +Z, start from +Z and add a half turn about Y. */
 extern "C" Matrix func_0023E46C(s128 position, s128 direction)
 {
+#ifdef VERSION_SCPS_15096
+    return Translate(position) * Rotate(ArcInline((v4sf)m2c_ee_vec4_bits(0.0f, 0.0f, -1.0f, 0.0f), (v4sf)direction));
+#else
     v4sf forward = (v4sf)m2c_ee_vec4_bits(0.0f, 0.0f, -1.0f, 0.0f);
     if (Dot((v4sf)direction, forward) <= -0.995f) {
         return Translate(position)
@@ -152,4 +155,5 @@ extern "C" Matrix func_0023E46C(s128 position, s128 direction)
     } else {
         return Translate(position) * Rotate(Arc(forward, (v4sf)direction));
     }
+#endif
 }

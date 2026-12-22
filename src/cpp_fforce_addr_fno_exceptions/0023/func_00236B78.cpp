@@ -109,12 +109,19 @@ extern "C" void func_00236B78()
         player->flag408 = 1;
     if (has(unlocks, D_006E90B0))
         player->flag407 = 1;
+#ifdef VERSION_SCPS_15096
+    if (has(unlocks, D_006E9110)) {
+        if (player->coins < 9999)
+            func_0026FB24(player, 9999);
+    }
+#else
     if (differs(lookup(table, D_006E90D0), D_006E90F0)) {
         if (has(unlocks, D_006E9110)) {
             if (player->coins < 9999)
                 func_0026FB24(player, 9999);
         }
     }
+#endif
     if (has(unlocks, D_006E9130)) {
         for (s32 i = 0; i < 12; ++i)
             player->items[i] = 2;

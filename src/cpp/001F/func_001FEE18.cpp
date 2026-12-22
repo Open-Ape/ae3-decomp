@@ -14,7 +14,11 @@ struct Panel {
 };
 
 extern "C" {
+#ifdef VERSION_SCPS_15096
+u32 sceScfGetDateNotation(void);
+#else
 extern u8 D_006354D0;
+#endif
 extern const char *D_00647540[], *D_00647570[];
 extern char D_006DDC80[], D_006DDC88[], D_006DDC98[], D_006DDCA8[];
 extern char D_006DDCB0[], D_006DDCC0[], D_006DDCC8[];
@@ -45,6 +49,17 @@ extern "C" void func_001FEE18(Panel *self, u32 index, Selection *choice)
     QuadwordPair desc;
     s32 cursor;
 
+#ifdef VERSION_SCPS_15096
+    if (sceScfGetDateNotation() < 2) {
+        strcpy(label, D_00647540[choice->first - 1]);
+        strcat(label, D_006DDC80);
+        strcat(label, D_00647570[choice->second - 1]);
+    } else {
+        strcpy(label, D_00647570[choice->second - 1]);
+        strcat(label, D_006DDC80);
+        strcat(label, D_00647540[choice->first - 1]);
+    }
+#else
     if (D_006354D0) {
         strcpy(label, D_00647570[choice->second - 1]);
         strcat(label, D_006DDC80);
@@ -54,6 +69,7 @@ extern "C" void func_001FEE18(Panel *self, u32 index, Selection *choice)
         strcat(label, D_006DDC80);
         strcat(label, D_00647570[choice->second - 1]);
     }
+#endif
 
     /* matching device: use a four-byte offset for each parallel array. */
 #define ROW ((Panel *)((u8 *)self + (index << 2)))
@@ -86,7 +102,11 @@ extern "C" void func_001FEE18(Panel *self, u32 index, Selection *choice)
         func_0035AB88(&desc, D_006DDCC0);
         ROW->icon[0] = func_001E8BE8(D_006DDCC8, key, desc);
     }
+#ifdef VERSION_SCPS_15096
+    func_001E7708((void *)func_003704E8(ROW->icon[0]), (m2c_ee_v4si)m2c_ee_vec4_bits(0.7f, 0.7f, 1, 1));
+#else
     func_001E7708((void *)func_003704E8(ROW->icon[0]), (m2c_ee_v4si)m2c_ee_vec4_bits(0.6f, 0.7f, 1, 1));
+#endif
     func_001E744C((void *)func_003704E8(ROW->icon[0]), 1);
     func_001E7490((void *)func_003704E8(ROW->icon[0]), 0);
     func_001E7484((void *)func_003704E8(ROW->icon[0]), 1);

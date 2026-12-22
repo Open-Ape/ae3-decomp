@@ -115,8 +115,10 @@ extern M2C_UNK D_00771530;
 extern M2C_UNK func_00118FD0;
 
 void func_00159BEC(void) {
-#ifdef VERSION_SCES_53642
+#if defined(VERSION_SCES_53642)
     func_00159C04(4);
+#elif defined(VERSION_SCPS_15096)
+    D_006354CC = 0;
 #else
     func_00159C04(2);
 #endif

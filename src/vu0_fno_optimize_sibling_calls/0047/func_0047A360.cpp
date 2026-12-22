@@ -267,9 +267,13 @@ extern "C" void func_0047A360(Actor *p)
         p->direction = bits(add(scale(scale(sub(want, last), p->homing), p->dt), last));
         D_007714C0.q = p->direction;
         Effect effect;
+#ifdef VERSION_SCPS_15096
+        effect.direction = 0;
+#else
         /* matching device: read the heading once through an integer register. */
         register s128 heading asm("t7") = p->direction;
         effect.direction = heading;
+#endif
         s128 none = 0;
         effect.position = none;
         effect.strength = 20.0f;
@@ -278,6 +282,13 @@ extern "C" void func_0047A360(Actor *p)
         /* matching device: keep the start point in vf3 and the running sum in vf2. */
         register Vec from asm("vf3");
         register Vec v asm("vf2");
+#ifdef VERSION_SCPS_15096
+        Vec h = (Vec)p->direction;
+        /* matching device: load the start point after the heading and keep vf2 for the sum. */
+        asm("lqc2 %0,%2" : "=j"(from), "=j"(v) : "m"(p->position.q), "j"(h));
+        /* matching device: scale into vf2 so vf1 is free for the upward offset. */
+        asm("vmulx.xyzw %0,%1,%2x" : "+j"(v) : "j"(h), "j"(10.0f));
+#else
         /* matching device: load the start point only after the heading has been read. */
         asm("lqc2 %0,%1" : "=j"(from) : "m"(p->position.q), "r"(heading));
         Vec h;
@@ -285,6 +296,7 @@ extern "C" void func_0047A360(Actor *p)
         asm("qmtc2 %2,%0" : "=j"(h), "=j"(v) : "r"(heading));
         /* matching device: scale after the heading has been stored in the effect. */
         asm("vmulx.xyzw %0,%1,%2x" : "+j"(v) : "j"(h), "j"(10.0f), "m"(effect.direction));
+#endif
         v = __builtin_mips5900_vadd(15, from, v, v);
         Vec up = (Vec)vertical(10.0f);
         /* matching device: copy the sum before the upward offset is added. */

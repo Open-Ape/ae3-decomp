@@ -1,6 +1,10 @@
 #include "m2c_ee_packed.h"
 #include "m2c_macros.h"
+#ifdef VERSION_SCPS_15096
 void func_001E7614();
+#else
+void func_001E7614();
+#endif
 s32 func_003704E8();
 s32 func_0037052C();
 void func_0038D9CC();
@@ -48,7 +52,11 @@ void func_0049A2FC(void *arg0, f32 progress) {
             f32 y = (f32)((i * 28) + 164);
             /* matching device: assemble the screen position in four lanes. */
             position = m2c_ee_vec4_bits(x, y, 1.0f, 1.0f);
+#ifdef VERSION_SCPS_15096
+            func_001E7614(func_003704E8(M2C_FIELD(entry, s32 *, 0x18)), position);
+#else
             func_001E7614(func_003704E8(M2C_FIELD(entry, s32 *, 0x18)), position, 0);
+#endif
         }
         i += 1;
         /* matching device: separate the index and pointer increments. */

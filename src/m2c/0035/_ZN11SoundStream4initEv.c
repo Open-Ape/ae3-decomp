@@ -63,6 +63,7 @@ void _ZN11SoundStream4initEv(void)
     func_003F6A68(0, 2);
     d = &D_00742C48;
     d->iopMem = sceSifAllocSysMemory(0, d->size, 0);
+#ifndef VERSION_SCPS_15096
     d->buf = 0;
     if (!D_006354D0)
         return;
@@ -82,4 +83,5 @@ void _ZN11SoundStream4initEv(void)
     func_001DACF8(m, &id, d->name, d->buf, 0, sectors << 11, 0);
     func_001DA880(m, id, 1, 0);
     func_001DB798(m, id);
+#endif
 }

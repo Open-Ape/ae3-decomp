@@ -68,6 +68,9 @@ struct Obj;
 
 extern "C" {
 extern char D_00713AC0[];
+#ifdef VERSION_SCPS_15096
+extern char D_JP_006F0B90[];
+#endif
 extern s32 D_00697F90;
 s32 func_0035BD30(const Name *n) throw();
 s32 func_00365F78(const Name *n) throw();
@@ -80,7 +83,11 @@ void func_0035C7EC(Obj *o, const Desc &d) throw();
 s32 func_00370488(Obj *o) throw();
 s32 func_0037052C(s32 h) throw();
 s32 func_003704E8(s32 h) throw();
+#ifdef VERSION_SCPS_15096
+void func_001E0D74(s32 a, const char *fmt, ...) throw();
+#else
 void func_001E0D74(s32 a, const char *fmt, const char *n) throw();
+#endif
 void func_0035AF20(Self *self, Name n, s32 c) throw();
 }
 
@@ -105,6 +112,9 @@ extern "C" s32 func_0035B0A8(Self *self, const Name &k)
         s32 h = func_00370488(o);
         if ((u8)func_0037052C(h))
             self->owner->list.push_back(h);
+#ifdef VERSION_SCPS_15096
+        func_001E0D74(func_003704E8(D_00697F90), D_JP_006F0B90, e->name.s, e->f6C, e->f74);
+#endif
         func_0035AF20(self, e->name, 0x7F);
         return h;
     } else {

@@ -103,5 +103,9 @@ extern M2C_UNK D_00771288;
 extern M2C_UNK _kTLBException;
 
 void func_0044442C(s32 arg0) {
+#ifdef VERSION_SCPS_15096
+    func_0010CD14(arg0 + 0x1090);
+#else
     func_00444234(arg0 - 0x10);
+#endif
 }

@@ -444,16 +444,20 @@ void func_0035FE78(void) {
     func_00362ADC();
     func_003634C0();
     func_00366708();
+#ifndef VERSION_SCPS_15096
     func_00368040();
+#endif
     func_00362840();
     func_0036470C();
     func_00361E64();
     func_0036439C();
     func_00368008();
+#ifndef VERSION_SCPS_15096
     temp_s0_5 = D_00697D4C;
     if (temp_s0_5 != NULL) {
         func_0035B740(temp_s0_5);
         func_0041A3B0(temp_s0_5);
     }
     D_00697D4C = NULL;
+#endif
 }

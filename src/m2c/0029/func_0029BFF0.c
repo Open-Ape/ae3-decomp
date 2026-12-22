@@ -156,9 +156,11 @@ extern M2C_UNK D_00772748;
 void *func_0029BFF0(void) {
     M2C_UNK **temp_v0;
 
+#ifndef VERSION_SCPS_15096
     if (D_00647930 != 0) {
         return func_00221CC4();
     }
+#endif
     temp_v0 = func_0041B800(0x40);
     M2C_FIELD(temp_v0, s8 *, 4) = 0;
     M2C_FIELD(temp_v0, M2C_UNK **, 0) = &D_006B0110;

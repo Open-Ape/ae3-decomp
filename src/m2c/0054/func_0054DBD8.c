@@ -9,8 +9,13 @@ typedef struct {
     s32 step, next, index, count, unknown70;
     s32 hasIcon, hasSystem, present;
     u32 mask;
+#ifdef VERSION_SCPS_15096
+    s32 unknown84[3];
+    u8 gap[0x30];
+#else
     s32 unknown84[3], error;
     u8 gap[0x2C];
+#endif
     DirectoryEntry directory[10];
 } LoadState;
 
@@ -54,7 +59,11 @@ void func_0054DBD8(char *self) {
         ++state->step;
         break;
     case 1: {
+#ifdef VERSION_SCPS_15096
+        const char *path = "BISCPS-15096-M00";
+#else
         const char *path = func_002CF278();
+#endif
         Request *req = storage();
         void *out = state->directory;
         func_002569E0(req, path);
@@ -68,11 +77,15 @@ void func_0054DBD8(char *self) {
             clearSlots(state);
             state->step = 0;
             state->next = 3;
+#ifndef VERSION_SCPS_15096
             state->error = storage()->result;
+#endif
         } else {
             state->count = storage()->result;
             ++state->step;
+#ifndef VERSION_SCPS_15096
             state->error = 0;
+#endif
         }
         break;
     case 3:
@@ -83,11 +96,19 @@ void func_0054DBD8(char *self) {
         state->hasSystem = func_0054EC8C(self, D_006FCDB8, state->count);
         if (!func_0054ED04(self, D_006FCDB8, state->count, 0x3C4))
             state->hasSystem = 0;
+#ifdef VERSION_SCPS_15096
+        if (!func_0054ED04(self, D_006FCDB0, state->count, 0xEFB8))
+#else
         if (!func_0054ED04(self, D_006FCDB0, state->count, 0xEDE6))
+#endif
             state->hasIcon = 0;
         state->mask = 0;
         for (i = 0; i < 5; ++i) {
+#ifdef VERSION_SCPS_15096
+            sprintf(name, "BISCPS-15096-M0%d", i);
+#else
             sprintf(name, func_002CF2B8(), i);
+#endif
             if (func_0054EC8C(self, name, state->count))
                 state->mask |= 1U << i;
             if (!func_0054ED04(self, name, state->count, 0x1000))
@@ -102,7 +123,11 @@ void func_0054DBD8(char *self) {
             state->next = 3;
             break;
         }
+#ifdef VERSION_SCPS_15096
+        sprintf(name, "BISCPS-15096-M0%d", state->index);
+#else
         sprintf(name, func_002CF2B8(), state->index);
+#endif
         if (func_0054EC8C(self, name, state->count)) {
             FileHeader *slot = &state->slots[state->index];
             if (func_00256A60(storage(), name, slot, sizeof(FileHeader)) & 0xFF)

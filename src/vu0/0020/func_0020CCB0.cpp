@@ -135,7 +135,9 @@ void func_0020CCB0(Debris *self)
         return;
 
     s128 step = scaleBits((s128)self->velocity, dt);
+#ifndef VERSION_SCPS_15096
     s128 bounce = step;
+#endif
     self->position = addBits(self->position, step);
     Hit hit;
     func_0029023C(&hit, subtractBits(self->position, step), self->position, 0, 0, 0);
@@ -155,10 +157,16 @@ void func_0020CCB0(Debris *self)
             }
             func_0020C0F8(-0.2f, 2.0f, 0.4f, 0.0f);
         }
+#ifndef VERSION_SCPS_15096
         if (D_00635480 == 1)
             bounce = scaleBits(step, 0.792459011f);
+#endif
         v4sf normal = (v4sf)hit.normal;
+#ifdef VERSION_SCPS_15096
+        self->velocity = add(scale(self->velocity, 0.7f), scale(scale(normal, dot((v4sf)step, normal)), -80.0f));
+#else
         self->velocity = add(scale(self->velocity, 0.7f), scale(scale(normal, dot((v4sf)bounce, normal)), -80.0f));
+#endif
         self->life += func_0036F548(D_00698E48, 0.1f, 0.2f);
     }
     self->velocity = scale(self->velocity, 0.97f);

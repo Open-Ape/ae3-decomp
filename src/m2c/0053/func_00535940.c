@@ -28,9 +28,17 @@ void func_00535940(void *self, const char *name, s32 index)
         M2C_FIELD(self, _Bool *, 0x19C) = 0;
         func_002B43A0(self, name, &D_006F2DA0, index);
         func_0025D55C(self + 0x78, 1, 1);
+#ifdef VERSION_SCPS_15096
+        _ZN4Tim211initialize2EiiPKc(self + 0x60, 0x120, 0x20, &D_006F2DB0);
+#else
         _ZN4Tim211initialize2EiiPKc(self + 0x60, 0x120, 0x28, &D_006F2DB0);
+#endif
         func_00435D60(0);
+#ifdef VERSION_SCPS_15096
+        remaining = 0x23FF;
+#else
         remaining = 0x2CFF;
+#endif
         address = (M2C_FIELD(self, u32 *, 0x60)) | 0x20000000;
         do
         {
@@ -60,8 +68,13 @@ void func_00535940(void *self, const char *name, s32 index)
             func_00288BD4(active, 0, 1);
             updated = M2C_FIELD(self, void **, 0x184);
             M2C_FIELD(updated, f32 *, 0x10) = 0.1f;
+#ifdef VERSION_SCPS_15096
+            M2C_FIELD(updated, f32 *, 0x14) =
+                (f32)(M2C_FIELD(self, s32 *, 0x144) - M2C_FIELD(self, s32 *, 0x148)) * 0.06f + 0.27f;
+#else
             M2C_FIELD(updated, f32 *, 0x14) =
                 (f32)(M2C_FIELD(self, s32 *, 0x144) - M2C_FIELD(self, s32 *, 0x148)) * 0.0605f + 0.27f;
+#endif
         }
         M2C_FIELD(self, _Bool *, 0x140) = 1U;
         M2C_FIELD(self, s32 *, 0x74) = invalid;

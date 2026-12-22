@@ -13,7 +13,11 @@ extern const char D_006C08C0[];
 
 static inline u8 active(void *p) { return M2C_FIELD(p, u32 *, 0x4C) < 2U; }
 
+#ifdef VERSION_SCPS_15096
+s32 func_00480594(void *self, void *event, s32 part, s32 value) {
+#else
 s32 func_00480594(void *self, void *event, u8 unused, s32 value) {
+#endif
     Name name, lookup;
     /* matching device: keep the default result in t5 across the initial tests. */
     register s32 handled asm("t5");
@@ -36,6 +40,19 @@ s32 func_00480594(void *self, void *event, u8 unused, s32 value) {
         }
         handled = 0;
         if (!(equal & 0xFF) && M2C_FIELD(self, s32 *, 0x58) != 2) {
+#ifdef VERSION_SCPS_15096
+            func_001043E8(self, 2, 1);
+            if (M2C_FIELD(self, u8 *, 0x130) != 0) {
+                lookup = func_0035AB88(D_006C0100);
+                obj = func_0020B130(&lookup);
+                Test test = M2C_FIELD(*obj, Test *, 0x18);
+                test(obj, event, part, value);
+                target = self + 0x540;
+            } else {
+                target = self + 0x5C0;
+            }
+            func_0010CD14(target);
+#else
             if (M2C_FIELD(self, u8 *, 0x130) != 0) {
                 lookup = func_0035AB88(D_006C0100);
                 obj = func_0020B130(&lookup);
@@ -51,6 +68,7 @@ activate:
                 func_0010CD14(target);
                 func_001043E8(self, 2, 1);
             }
+#endif
             handled = 1;
         }
     }

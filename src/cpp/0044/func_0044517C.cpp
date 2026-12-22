@@ -16,13 +16,21 @@ struct Name { s128 lo, hi; };
 struct Source { u8 pad[0x10]; Name name; };
 struct Target { u8 pad[0xF0]; s128 position; };
 struct Actor {
+#ifdef VERSION_SCPS_15096
+    u8 object[0x58];
+#else
     u8 pad[0x10];
     u8 object[0x58];
+#endif
     s32 state;
     u8 gap6C[0x1F];
     u8 active;
     f32 delay;
+#ifdef VERSION_SCPS_15096
+    u8 gap80[0x170];
+#else
     u8 gap90[0x190];
+#endif
     Name target;
     u8 gap240[0x1A44];
     f32 current, base, maximum;

@@ -117,12 +117,21 @@ extern "C" Vec D_006981B8;
 struct Pool;
 extern "C" void func_003683C0(Pool *self);
 
+/* The Japanese version has no flag and registers the regions on every call. */
+#ifdef VERSION_SCPS_15096
+#define FIRST_CALL true
+#else
+#define FIRST_CALL (!D_006981C4)
+#endif
+
 extern "C" void func_0036843C(Pool *self)
 {
-    if (!D_006981C4) {
+    if (FIRST_CALL) {
         Entry *e;
         Entry *e2;
+#ifndef VERSION_SCPS_15096
         D_006981C4 = 1;
+#endif
         e = new (func_0041B800(sizeof(Entry))) Entry(0);
         e->name.assign(D_00714F80);
         e->size = 0x7000;

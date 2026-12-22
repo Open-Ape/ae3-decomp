@@ -166,10 +166,12 @@ extern "C" void func_00530544(Menu *s)
     func_003714A0(&w.second, table, w.first);
     w.first = D_006F2070;
     if (same(w.second, w.first)) {
+#ifndef VERSION_SCPS_15096
         /* matching device: keep separate constants for the mode and panel flags. */
         register bool one asm("t7") = true;
         asm("" : "+r"(one));
         s->special = one;
+#endif
         s->normal->visible = false;
         s->alternate->visible = true;
         func_002B4904(s->alternate, D_006F20E8, h1);
@@ -194,7 +196,9 @@ extern "C" void func_00530544(Menu *s)
         }
         s->percent = 0;
     } else {
+#ifndef VERSION_SCPS_15096
         s->special = false;
+#endif
         w.fourth = D_006F20B0;
         if (func_0025C8D0(w.fourth, 0)) {
             func_0035AB88(&w.third, D_006F19B0);

@@ -67,6 +67,22 @@ static inline Vec setY(Vec v, f32 y)
     return (Vec)m2c_ee_pcpyld(m2c_ee_pcpyud((s128)v, (s128)v), lo);
 }
 
+#ifdef VERSION_SCPS_15096
+/* A random number between the two limits. */
+static inline f32 range(f32 low, f32 high)
+{
+    Vec r;
+    f32 x;
+    /* matching device: the draw from the VU0 random number register (1.0 to 2.0) is volatile, so nothing moves
+       across it. */
+    asm volatile("vrnext.x %0,R" : "=j"(r));
+    r = __builtin_mips5900_vsubbc(1, r, unit, 8, r);
+    /* matching device: read the low word of the lanes as a float. */
+    asm("sll %0,%1,0" : "=r"(x) : "r"(r));
+    return low + (high - low) * x;
+}
+#endif
+
 static inline f32 getX(Vec v)
 {
     f32 x;
@@ -97,7 +113,11 @@ extern "C" {
 extern s128 D_00713260, D_00713270;
 extern const char D_00713280[], D_00713298[], D_007132B0[], D_007132C8[];
 extern const char D_007132D8[], D_007132E8[], D_007132F8[], D_00713310[];
+#ifdef VERSION_SCPS_15096
+extern f32 D_00697000, D_00697008, D_0069700C;
+#else
 extern f32 D_00697004, D_00697008;
+#endif
 extern Random D_00698E48;
 s32 func_00221668(s32);
 /* matching device: the point and the center are declared as s128; the definition takes and returns float vectors. */
@@ -237,8 +257,13 @@ s32 func_00351B74(Action *self, Target *target, s32 arg)
                     reaction -= 3;
             }
         }
+#ifdef VERSION_SCPS_15096
+        f32 time = func_00344D90(actor)->node->motion->time * D_00697008 * D_0069700C + 0.25f;
+        func_00344D90(actor)->node->motion->time = time * D_00697000 / D_0069700C;
+#else
         f32 time = func_00344D90(actor)->node->motion->time * D_00697008 + 0.25f;
         func_00344D90(actor)->node->motion->time = time * D_00697004;
+#endif
         func_00344FF8(actor, reaction);
         if (mode3)
             func_00345570(actor, 0.5f);
@@ -256,20 +281,36 @@ s32 func_00351B74(Action *self, Target *target, s32 arg)
                 func_00349B50(actor->sound, D_00713280);
                 func_00349B50(actor->sound, D_00713298);
                 effect = D_007132B0;
+#ifdef VERSION_SCPS_15096
+                size = range(0.8f, 1.0f);
+#else
                 size = func_0036F548(&D_00698E48, 0.8f, 1.0f);
+#endif
             } else if (mode3) {
                 effect = D_007132C8;
+#ifdef VERSION_SCPS_15096
+                size = range(2.0f, 3.0f);
+#else
                 size = func_0036F548(&D_00698E48, 2.0f, 3.0f);
+#endif
                 func_00349B50(actor->sound, D_007132D8);
                 func_00349B70(actor->sound, D_007132E8, 0.75f);
             } else if (mode6) {
                 effect = D_007132F8;
                 func_00349B50(actor->sound, D_007132E8);
                 func_00349B50(actor->sound, D_00713310);
+#ifdef VERSION_SCPS_15096
+                size = range(1.0f, 1.5f);
+#else
                 size = func_0036F548(&D_00698E48, 1.0f, 1.5f);
+#endif
             } else {
                 func_00349B50(actor->sound, D_007132E8);
+#ifdef VERSION_SCPS_15096
+                size = range(1.3f, 1.5f);
+#else
                 size = func_0036F548(&D_00698E48, 1.3f, 1.5f);
+#endif
                 if (func_00350988() == 7) {
                     weight = 0.0f;
                     size = 1.0f;

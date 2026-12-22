@@ -58,6 +58,9 @@ struct Task {
     int result;  // 0x5C
 };
 
+#ifdef VERSION_SCPS_15096
+extern "C" void func_0049BF08(String *sum, const String *a, const String *b);
+#endif
 extern "C" int func_0024DF30(Task *t, u8 mode)
 {
     Mgr *m = GetMgr();
@@ -65,6 +68,22 @@ extern "C" int func_0024DF30(Task *t, u8 mode)
     if ((unsigned)(st - 4) < 2) return 0;
     if (st == 2) return 0;
     if (st == 0) {
+#ifdef VERSION_SCPS_15096
+        String path;
+        String prefix;
+        Alloc a;
+        func_00627128(&prefix, D_006493C8, &a);
+        func_0049BF08(&path, &prefix, (String *)&t->name);
+        int opened = func_001DA940(m, &t->id, c_str(&path), &t->f1C);
+        Alloc b;
+        destroy(&path, &b);
+        destroy(&prefix, &b);
+        if (!opened) {
+            t->state = 5;
+            return 0;
+        }
+        t->state = 1;
+#else
         String s;
         Alloc a;
         func_00627128(&s, D_006493C8, &a);
@@ -77,6 +96,7 @@ extern "C" int func_0024DF30(Task *t, u8 mode)
         }
         t->state = 1;
         destroy(&s, &a);
+#endif
     }
     int r = func_001DA880(m, t->id, mode, 0);
     if (r == 1) {

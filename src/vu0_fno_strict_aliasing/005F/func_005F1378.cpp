@@ -90,7 +90,8 @@ static inline Flag anyInput()
 static inline s32 playerActive(Actor *actor)
 {
     if (actor) {
-        Component *part = actor->find(D_0071A610);
+        static const char key[16] __attribute__((aligned(16))) = "main_player";
+        Component *part = actor->find(*(const s128 *)key);
         if (part)
             return (u8)part->value();
     }

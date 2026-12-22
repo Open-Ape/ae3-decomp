@@ -1,8 +1,12 @@
 #include "common.h"
 typedef float Vec __attribute__((vector_size(16)));
-/* Offsets are relative to the controller at 0x10. */
+/* The controller starts at 0x10 in the US and PAL builds and at zero in Japan. */
 struct Object {
+#ifdef VERSION_SCPS_15096
+    u8 controller[0x60];
+#else
     u8 pad[0x10], controller[0x60];
+#endif
     s32 step;
     u8 gap74[8];
     f32 timer, rate;
@@ -13,7 +17,11 @@ struct Object {
     void *model;
     u8 gapF4[12];
     Vec pos, forward;
+#ifdef VERSION_SCPS_15096
+    u8 gap120[0xD0];
+#else
     u8 gap120[0xF0];
+#endif
     void *a, *b;
     u8 gap218[0xB38];
     u8 effect[0xE0], other[0x910];
@@ -50,7 +58,7 @@ void func_004474C8(Object *p)
         step = p->step;
     switch (step) {
     case 0: {
-        /* The controller pointer is taken before the model calls (it lives in s2 across them). */
+        /* The controller pointer is taken before the model calls. */
         void *controller = p->controller;
         p->active = 0;
         p->depth = 0.0f;

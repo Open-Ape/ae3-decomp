@@ -74,6 +74,11 @@ inline void Curve::point(s32 index, f32 x, f32 y) { func_002A8238(data, index, x
 static inline f32 GetX(s128 v) { f32 f; __asm__("sll %0,%1,0" : "=r"(f) : "r"(v)); return f; }
 static inline f32 GetY(s128 v) { return GetX((s128)__builtin_mips5900_prot3w((v4si)v)); }
 
+#ifdef VERSION_SCPS_15096
+extern "C" s32 D_006354CC; /* language */
+static inline bool isLanguageOne(void) { return D_006354CC == 1; }
+#endif
+
 extern "C" void func_0052BE30(Menu *self)
 {
     Item *p;
@@ -84,7 +89,11 @@ extern "C" void func_0052BE30(Menu *self)
         return;
     }
     if (!self->initialized) {
+#ifdef VERSION_SCPS_15096
+        if (isLanguageOne()) {
+#else
         if (D_00647930) {
+#endif
             self->closing = true;
             return;
         }

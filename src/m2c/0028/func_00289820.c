@@ -215,6 +215,8 @@ loop_1:
         goto loop_1;
     }
     M2C_FIELD(var_s0, s8 *, 0x50) = 0;
+#ifndef VERSION_SCPS_15096
     func_00289D6C(var_s0, 1);
+#endif
     return;
 }

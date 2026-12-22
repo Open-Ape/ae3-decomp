@@ -23,8 +23,10 @@ struct State {
     s128 input;      /* 0x680 */
     u8 pad690[0xA8];
     f32 height;      /* 0x738 */
+#ifndef VERSION_SCPS_15096
     u8 pad73C[0x1C];
     bool active;     /* 0x758 */
+#endif
 };
 struct Hit {
     s128 point, normal;
@@ -218,7 +220,9 @@ s32 func_002E86D0(State *self, f32 distance)
         self->target = ends[1].v;
     else if (t < 0.0f)
         self->target = ends[0].v;
+#ifndef VERSION_SCPS_15096
     self->active = true;
+#endif
     release(buffer);
     return 1;
 }

@@ -124,9 +124,15 @@ s32 func_0024CBD8(void *arg0) {
     s32 var_v0;
 
     var_v0 = 0;
+#ifdef VERSION_SCPS_15096
+    if (M2C_FIELD(arg0, s32 *, 8) == 5) {
+        var_v0 = 1;
+        M2C_FIELD(arg0, s32 *, 8) = 3;
+#else
     if (M2C_FIELD(arg0, s32 *, 8) == 9) {
         var_v0 = 1;
         M2C_FIELD(arg0, s32 *, 8) = 7;
+#endif
     }
     return var_v0;
 }

@@ -19,7 +19,11 @@ extern "C" {
 s32 func_0037052C(s32);
 s32 func_003704E8(s32);
 void func_001F0268(s32);
+#ifdef VERSION_SCPS_15096
+void func_001E7614(s32, v4si);
+#else
 void func_001E7614(s32, v4si, u8);
+#endif
 void func_001E7464(s32, int);
 void func_001E744C(s32, int);
 s32 func_001E8BE8(const char *, const char *, const Key *);
@@ -39,13 +43,21 @@ void func_002937C4(u8 *self) {
         func_001F0268(func_003704E8(AT(s32, 0x144)));
     k1 = AT(Key, 0xe0);
     AT(s32, 0x140) = func_001E8BE8(D_006F0AF0, name, &k1);
+#ifdef VERSION_SCPS_15096
+    func_001E7614(func_003704E8(AT(s32, 0x140)), Vec4(256, 32, 1, 1));
+#else
     func_001E7614(func_003704E8(AT(s32, 0x140)), Vec4(256, 32, 1, 1), 0);
+#endif
     func_001E7464(func_003704E8(AT(s32, 0x140)), 1);
     func_001E744C(func_003704E8(AT(s32, 0x140)), 1);
     strcat(name, D_006F0B00);
     k2 = AT(Key, 0x100);
     AT(s32, 0x144) = func_001E8BE8(D_006F0AF0, name, &k2);
+#ifdef VERSION_SCPS_15096
+    func_001E7614(func_003704E8(AT(s32, 0x144)), Vec4(64, 100, 1, 1));
+#else
     func_001E7614(func_003704E8(AT(s32, 0x144)), Vec4(64, 100, 1, 1), 0);
+#endif
     func_001E744C(func_003704E8(AT(s32, 0x144)), 1);
 }
 }

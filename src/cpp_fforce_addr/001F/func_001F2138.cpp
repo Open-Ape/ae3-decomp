@@ -17,7 +17,11 @@ void func_001E825C(s32, s32, const char *, s32);
 struct Rep { u32 len, cap; s32 ref; };
 struct Alloc { u8 pad[16]; };
 struct String { char *p; u8 pad[12]; };
+#ifdef VERSION_SCPS_15096
+struct Frame { String path, key; Alloc init, alloc; File file; };
+#else
 struct Frame { String path, key; Alloc init, alloc; String full, prefix; File file; };
+#endif
 
 extern "C" {
 void func_00627128(String *, const char *, Alloc *);
@@ -72,6 +76,7 @@ extern "C" void func_001F2138(const char *name)
 
     func_00252BC4(mgr, &f.file, c_str(f.path), D_006DC660);
     func_00627128(&f.key, D_006DC668, &f.alloc);
+#ifndef VERSION_SCPS_15096
     if (D_006354D0) {
         func_00626FB0(&f.prefix, &f.key);
         func_00627600(&f.prefix, D_006DC670, strlen(D_006DC670));
@@ -82,6 +87,7 @@ extern "C" void func_001F2138(const char *name)
         release(f.full, f.alloc);
         release(f.prefix, f.alloc);
     }
+#endif
     if (func_0024DC84(&f.file, c_str(f.key))) {
         s32 data = func_0024DC84(&f.file, c_str(f.key));
         func_001E825C(data, func_0024DC9C(&f.file, c_str(f.key)), D_006465D8, 2);

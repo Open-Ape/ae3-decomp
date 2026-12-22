@@ -56,15 +56,27 @@ void func_0046B254(Object *p)
     case 3: func_0046BC08(p); break;
     case 4: func_0046BE10(p); break;
     }
+#ifndef VERSION_SCPS_15096
     p->params.data[0] = p->direction;
+#endif
     Vec offset = (Vec)Pack(0.0f, 60.0f, 0.0f, 0.0f);
     Vec end = __builtin_mips5900_vadd(15, p->pos, offset, p->pos);
+#ifdef VERSION_SCPS_15096
+    /* matching device: reserve the first two rows before loading the remaining three. */
+    register s128 row0 asm("t4") = p->params.data[0];
+    register s128 row1 asm("t3") = p->params.data[1];
+    register s128 row3 asm("t5") = p->params.data[3];
+    register s128 row2 asm("t6") = p->params.data[2];
+    Params copy;
+    copy.data[0] = row0;
+#else
     /* matching device: keep rows one and three in t4 and t5 during the five-row copy. */
     s128 row2 = p->params.data[2];
     register s128 row1 asm("t4") = p->params.data[1];
     register s128 row3 asm("t5") = p->params.data[3];
     Params copy;
     copy.data[0] = p->params.data[0];
+#endif
     copy.data[1] = row1;
     copy.data[2] = row2;
     copy.data[3] = row3;

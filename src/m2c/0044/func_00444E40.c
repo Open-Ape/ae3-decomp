@@ -410,6 +410,11 @@ Found jr instruction at _chunk_60464.s line 8453, but the corresponding jump tab
 Please include it in the input .s file(s), or in an additional file.
 */
 
+void func_00445474(s32);
 void func_00444E40(s32 arg0) {
+#ifdef VERSION_SCPS_15096
+    func_00445474(arg0 - 0x124);
+#else
     func_00444B3C(arg0 - 0x10);
+#endif
 }

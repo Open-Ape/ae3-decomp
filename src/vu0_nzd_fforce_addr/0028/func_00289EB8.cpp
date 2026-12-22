@@ -23,7 +23,12 @@ struct Script {
 };
 
 extern "C" {
+#ifdef VERSION_SCPS_15096
+extern const char D_006EE640[];
+Key func_0035AB88(const char *);
+#else
 extern const Key D_006EE650;
+#endif
 u32 func_001E1A58(Script *);
 void func_001E1AA8(Key *, Script *, s32);
 void func_001E3F70(void *);
@@ -110,24 +115,38 @@ extern "C" bool func_00289EB8(StaffRoll *self, f32 time)
         }
 
         s32 line = (s32)((f32)func_001E1A58(&self->script) * time / self->duration);
+#ifdef VERSION_SCPS_15096
+        if (self->last < line && line < (s32)func_001E1A58(&self->script)) {
+#else
         if (self->last < line && line < (s32)func_001E1A58(&self->script) && self->shown) {
+#endif
             char text[0x100];
             Key key;
+#ifdef VERSION_SCPS_15096
+            /* matching device: retain the second key slot before the temporary style. */
+            Key spare;
+#endif
             self->last = line;
             func_001E1AA8(&key, &self->script, line);
             func_001E8728(self->group, &key, text, sizeof(text));
             TextHandle &slot = self->lines[self->last % LINE_SLOTS];
             slot.remove();
             if (text[0]) {
+#ifdef VERSION_SCPS_15096
+                func_001E1AA8(&key, &self->script, self->last);
+                slot.id = func_001E8BE8(self->group, &key, func_0035AB88(D_006EE640));
+#else
                 Key name;
                 key.set(D_006EE650);
                 func_001E1AA8(&name, &self->script, self->last);
                 slot.id = func_001E8BE8(self->group, &name, key);
+#endif
                 func_001E3F70(slot.get());
                 func_001E744C(slot.get(), 1);
                 func_001E7484(slot.get(), 1);
                 func_001E7490(slot.get(), 0);
                 func_001E7708(slot.get(), self->color);
+#ifndef VERSION_SCPS_15096
                 f32 scale;
                 void *object;
                 if (self->shown) {
@@ -146,8 +165,11 @@ extern "C" bool func_00289EB8(StaffRoll *self, f32 time)
                     startScale(object, scale, false);
                 }
                 func_001E4A64(object, SCALE_CHANNEL, scale, scale, scale, scale, 0.0f);
+#endif
             }
+#ifndef VERSION_SCPS_15096
         next:;
+#endif
         }
 
         if (line < (s32)func_001E1A58(&self->script)) {

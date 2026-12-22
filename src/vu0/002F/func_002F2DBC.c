@@ -21,6 +21,9 @@ static inline u128 Pack(f32 x, f32 y, f32 z, f32 w)
 
 #define FIELD(type, base, off) (*(type *)((u8 *)(base) + (off)))
 
+#ifdef VERSION_SCPS_15096
+extern s32 D_00649DC4;
+#endif
 s32 func_0037052C(s32);
 void *func_0028EB48(void *, s32, s32);
 s32 func_003704E8(s32);
@@ -30,7 +33,11 @@ void func_002F2DBC(u8 *self, u8 small)
 {
     Vec offset;
     if (small)
+#ifdef VERSION_SCPS_15096
+        offset = (Vec)Pack(0.015625f, 7.0f / D_00649DC4, 0, 0);
+#else
         offset = (Vec)Pack(0.015625f, 0.015624999068677425f, 0, 0);
+#endif
     else
         offset = (Vec)Pack(2, 2, 0, 0);
     s32 i;

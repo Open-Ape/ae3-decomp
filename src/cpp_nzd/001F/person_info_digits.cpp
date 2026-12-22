@@ -42,6 +42,27 @@ struct PersonInfo {
 /* matching device: -mno-check-zero-division for the nonzero digit divisors. */
 extern "C" void func_001F9F68(PersonInfo *self)
 {
+#ifdef VERSION_SCPS_15096
+    s32 value = self->year;
+    self->rows[self->person][0][0]->tile = value / 1000;
+    value %= 1000;
+    self->rows[self->person][0][1]->tile = value / 100;
+    value %= 100;
+    self->rows[self->person][1][0]->tile = value / 10;
+    value %= 10;
+    self->rows[self->person][1][1]->tile = value;
+
+    value = self->month;
+    self->rows[self->person][2][0]->tile = value / 10;
+    self->rows[self->person][2][1]->tile = value % 10;
+
+    value = self->day;
+    self->rows[self->person][3][0]->tile = value / 10;
+    self->rows[self->person][3][1]->tile = value % 10;
+
+    self->rows[self->person][4][0]->tile = self->bloodType;
+    self->rows[self->person][4][1]->tile = self->bloodType;
+#else
     s32 value = self->year;
     self->rows[self->person][0][0]->setDigit(value / 1000);
     value %= 1000;
@@ -62,4 +83,5 @@ extern "C" void func_001F9F68(PersonInfo *self)
 
     self->rows[self->person][4][0]->setBloodType(self->bloodType);
     self->rows[self->person][4][1]->setBloodType(self->bloodType);
+#endif
 }

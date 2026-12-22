@@ -56,6 +56,24 @@ struct Action {
 
 }
 
+#ifdef VERSION_SCPS_15096
+/* A random number between the two limits. */
+static inline f32 range(f32 low, f32 high)
+{
+    /* matching device: vf0 supplies the unit W lane. */
+    register Vec one asm("vf0");
+    Vec r;
+    f32 x;
+    /* matching device: the draw from the VU0 random number register (1.0 to 2.0) is volatile, so nothing moves
+       across it. */
+    asm volatile("vrnext.x %0,R" : "=j"(r));
+    r = __builtin_mips5900_vsubbc(1, r, one, 8, r);
+    /* matching device: read the low word of the lanes as a float. */
+    asm("sll %0,%1,0" : "=r"(x) : "r"(r));
+    return low + (high - low) * x;
+}
+#endif
+
 extern "C" {
 extern u32 D_00698E48;
 extern f32 D_00635484;
@@ -82,7 +100,13 @@ void func_0034F720(Action *self)
     s32 count = group->count;
     if (group->items[group->index]->type == 19) {
         f32 low = 0.1f - (count - 1) * 0.2f;
+#ifdef VERSION_SCPS_15096
+        /* matching device: an empty statement keeps the 0.05 load before the subtraction. */
+        asm("" : "+f"(low));
+        self->timer = (s32)(range(low >? 0.05f, 0.1f) * D_00635484);
+#else
         self->timer = (s32)(func_0036F548(&D_00698E48, low >? 0.05f, 0.1f) * D_00635484);
+#endif
     } else {
         self->timer = 999999;
     }

@@ -20,7 +20,11 @@ struct Node {
     u32 flags;
     u8 gap6F8[4];
     u32 status;
+#ifdef VERSION_SCPS_15096
+    u8 gap700[0x58];
+#else
     u8 gap700[0x60];
+#endif
     void *model;
 };
 struct Self {

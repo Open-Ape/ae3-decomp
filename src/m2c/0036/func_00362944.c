@@ -107,5 +107,9 @@ extern void *D_00744CD0;
 
 void func_00362944(s32 arg0, s32 arg1) {
     memcpy(func_003629A4(), arg0, 0x1000);
+#ifdef VERSION_SCPS_15096
+    memcpy(func_00362998(), arg1, 0x10000);
+#else
     memcpy(func_00362998(), arg1, 0x299B);
+#endif
 }

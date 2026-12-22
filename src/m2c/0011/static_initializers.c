@@ -53,12 +53,20 @@ void func_003502A4(int init, int priority)
 }
 
 extern char D_00698E48[];
+#ifdef VERSION_SCPS_15096
+extern void func_0036F380(void *, unsigned);
+#else
 extern void func_0036F380(void *);
+#endif
 
 void func_0036F5A4(int init, int priority)
 {
     if (((priority ^ 65535) | (init ^ 1)) == 0)
+#ifdef VERSION_SCPS_15096
+        func_0036F380(D_00698E48, 0x1571);
+#else
         func_0036F380(D_00698E48);
+#endif
 }
 
 extern char D_00699D70[];

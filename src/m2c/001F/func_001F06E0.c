@@ -158,7 +158,11 @@ Please include it in the input .s file(s), or in an additional file.
 
 typedef struct {
     s8 m0;
+#ifdef VERSION_SCPS_15096
+    s32 m8 __attribute__((aligned(16)));
+#else
     s32 m8 __attribute__((aligned(8)));
+#endif
     s32 mC;
     s32 m10;
     s32 m14;

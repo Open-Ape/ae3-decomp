@@ -22,6 +22,10 @@ u8 func_00112264(void);
 extern "C" void *func_00444658(u8 *self, u128 key)
 {
     if (Eq128(key, D_006B90D0))
+#ifdef VERSION_SCPS_15096
+        return func_00112264() ? 0 : self + 0x124;
+#else
         return func_00112264() ? 0 : self;
+#endif
     return 0;
 }

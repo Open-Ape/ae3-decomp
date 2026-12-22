@@ -43,9 +43,17 @@ struct Body {
     f32 step;
 };
 struct Actor {
+#ifdef VERSION_SCPS_15096
+    Body body;
+#else
     u8 pad[0x10];
     Body body;
+#endif
+#ifdef VERSION_SCPS_15096
+    u8 gap130[0x140];
+#else
     u8 gap140[0x160];
+#endif
     f32 cooldown;
     u32 serial;
     u8 gap2A8[0xD48];

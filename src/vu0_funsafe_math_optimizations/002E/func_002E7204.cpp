@@ -19,8 +19,12 @@ struct State {
     u32 flags;       /* 0x6F4 */
     u8 pad6F8[0x40];
     f32 height;      /* 0x738 */
+#ifdef VERSION_SCPS_15096
+    u8 pad73C[0x30];
+#else
     u8 pad73C[0x38];
-    s32 filter;      /* 0x774 */
+#endif
+    s32 filter;      /* US 0x774, JP 0x76C */
 };
 struct Buffer {
     u8 *data;

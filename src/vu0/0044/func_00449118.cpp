@@ -27,10 +27,16 @@ inline ElemRef::operator f32() const
 
 /* Inferred from the state change and the saved previous state. */
 struct Boss {
+#ifndef VERSION_SCPS_15096
     u8 pad[0x10];
+#endif
     u8 states[0x58];
     s32 previous;
+#ifdef VERSION_SCPS_15096
+    u8 gap6C[0x20D4];
+#else
     u8 gap6C[0x20F4];
+#endif
     s32 resume, count;
 };
 

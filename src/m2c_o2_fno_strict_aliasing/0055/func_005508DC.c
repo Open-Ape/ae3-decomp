@@ -14,9 +14,16 @@ extern s32 D_00693D28;
 extern M2C_UNK D_006A2E98;
 extern M2C_UNK D_006B07E8;
 
+/* Fields that sit lower in the Japanese class; named after their offset in the other versions. */
+#ifdef VERSION_SCPS_15096
+enum { FIELD_7C7 = 0x7C3, FIELD_800 = 0x7F0 };
+#else
+enum { FIELD_7C7 = 0x7C7, FIELD_800 = 0x800 };
+#endif
+
 void func_005508DC(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_006B07E8;
-    if (M2C_FIELD(arg0, u8 *, 0x7C7) != 0) {
+    if (M2C_FIELD(arg0, u8 *, FIELD_7C7) != 0) {
         D_00693A44 = 0xA;
     } else {
         /* matching device: retain the component registers over the stores. */
@@ -36,7 +43,7 @@ void func_005508DC(void *arg0) {
     }
     func_002C3EFC();
     func_002BFC74(M2C_FIELD(arg0, s32 *, 0x780));
-    func_002C5E18(M2C_FIELD(arg0, s32 *, 0x800));
+    func_002C5E18(M2C_FIELD(arg0, s32 *, FIELD_800));
     func_00221650(0);
     D_00693D28 = 0;
     func_00551760(arg0 + 0x70);

@@ -79,7 +79,9 @@ void func_0045FEE4(Obj *p, s128 pos, f32 value)
     func_0010D6D4(p->c, p, D_006BC8F0, 0);
     func_001043E8(p, 1, 1);
     p->fDC = func_00103E60(p, D_006BB7D0, D_006BC908);
+#ifndef VERSION_SCPS_15096
     p->fDC->f30 = 0;
+#endif
     p->f158 = func_00103E60(p, D_006BB7D0, D_006BC910);
     p->f15C = func_00103E60(p, D_006BB7D0, D_006BC928);
     p->f6C = value;

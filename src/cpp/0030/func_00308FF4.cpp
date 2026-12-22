@@ -64,6 +64,9 @@ struct Obj {
     void *f9A0;
 };
 extern "C" {
+#ifdef VERSION_SCPS_15096
+extern s32 D_00649DC4;
+#endif
 extern f32 D_00635484;
 extern Pad D_00699D38[];
 u32 func_0025B1E0(Step *);
@@ -97,7 +100,7 @@ void func_00308FF4(Obj *self, Step *step)
     f32 fade = 0.25f;
 
     switch (func_0025B1E0(step)) {
-    case 0:
+    case 0: {
         self->f760 = func_002886C0(3);
         func_00288AB0(self->f760, func_00288684(3, "menu_back"), -1, -1);
         self->f760->sub.f85 = 4;
@@ -111,15 +114,32 @@ void func_00308FF4(Obj *self, Step *step)
             s->sub.col[3] = 0;
             func_00288BD4(s, 0, 1);
         }
+#ifdef VERSION_SCPS_15096
+        f32 height = D_00649DC4;
+#endif
         self->f73C = 1;
         self->f2D8 = 1;
         self->f830 = 1;
+#ifdef VERSION_SCPS_15096
+        func_00257FD8(&self->f840, 1, 1, Vec2(0.0f, -24.0f / height));
+        /* matching device: pack the zero pair in s0 and its four-lane copy in s1. */
+        register v4si pair asm("s0");
+        __asm__("ppacw %0,%1,%2" : "=r"(pair) : "r"(0.0f), "r"(0.0f));
+        v4si pos = Vec2(49.0f / 512.0f, 92.0f / D_00649DC4);
+        register v4si origin asm("s1") = __builtin_mips5900_ppacw(pair, pair);
+        /* matching device: finish the pack after reading the display height. */
+        __asm__("" : "+r"(origin) : : "memory");
+        func_00257ED4(&self->f840, pos, origin, "monitor", "apethrow_exit",
+                      func_0035AB88("minigame_manual"));
+#else
         func_00257FD8(&self->f840, 1, 1, Vec2(0.0f, -24.0f / 448.0f));
         func_00257ED4(&self->f840, Vec2(49.0f / 512.0f, 0.20535712f), Zero(), "monitor", "apethrow_exit",
                       func_0035AB88("minigame_manual"));
+#endif
         func_0025B2AC(step);
         func_0025B208(step, 3, 0);
         break;
+    }
     case 1:
         func_0025B2AC(step);
         break;

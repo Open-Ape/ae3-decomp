@@ -317,7 +317,11 @@ extern M2C_UNK D_00714380;
 extern u32 D_0072BFB0;
 extern u8 D_0072BFB4;
 extern s8 D_0072C7A0;
+#ifdef VERSION_SCPS_15096
+extern struct { u8 pad[0x24]; s32 *arr[1]; } D_00742C48;
+#else
 extern struct { u8 pad[0x64]; s32 *arr[1]; } D_00742C48;
+#endif
 extern u8 D_00742C60;
 extern s32 D_00742C68;
 extern s32 D_00742CB4;

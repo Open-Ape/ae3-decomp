@@ -28,9 +28,13 @@ void I3dManager::initialize()
     D_0064942C = func_0036EDAC(0x70F0, D_006EB3F8, D_006EB3D0);
     D_00649420 = func_0036EDAC(0x2E0000, D_006EB408, D_006EB3D0);
     func_003B4178(D_0064942C, D_00649420, 0x2E0000, 2);
+#ifdef VERSION_SCPS_15096
+    func_003B3658(D_0064942C, 0x150, 0xB0);
+#else
     if (D_00635480 == 1)
         func_003B3658(D_0064942C, 0x180, 0x80);
     else
         func_003B3658(D_0064942C, 0x150, 0xB0);
+#endif
     func_003B4078(D_0064942C, 0.1f);
 }

@@ -98,12 +98,20 @@ struct Slots { Slot s[3]; };
 
 static inline s64 nextSerial() { return D_006A2F28++; }
 
-#define AT(type, off) (*(type *)(self + (off)))
+/* Offset of a field given by its place in the later class. The Japanese class starts with its body, which comes 0x10 bytes
+   later in the others, and is 0x20 bytes smaller between 0x184 and 0x1C0. */
+#ifdef VERSION_SCPS_15096
+#define OFFSET(offset) ((offset) >= 0x1C0 ? (offset) - 0x30 : (offset) - 0x10)
+#else
+#define OFFSET(offset) (offset)
+#endif
+
+#define AT(type, off) (*(type *)(self + OFFSET(off)))
 
 /* Adds a part to the list at +0xA8. */
 static inline void Append(u8 *self, void *part)
 {
-    void **items = (void **)(self + 0xAC);
+    void **items = (void **)(self + OFFSET(0xAC));
     s32 n = AT(s32, 0xA8);
     items[n] = part;
     AT(s32, 0xA8) = n + 1;
@@ -111,55 +119,64 @@ static inline void Append(u8 *self, void *part)
 
 extern "C" void func_00442374(u8 *self)
 {
+#ifndef VERSION_SCPS_15096
     AT(void *, 0) = D_006A3158;
     AT(void *, 4) = D_006A3188;
     AT(void *, 8) = D_006A3198;
-    func_00103AB0(self + 0x10, func_0035AB88(D_006B8BC8), Vec4(0, 0, 0, 0), 6);
+#endif
+    func_00103AB0(self + OFFSET(0x10), func_0035AB88(D_006B8BC8), Vec4(0, 0, 0, 0), 6);
+#ifdef VERSION_SCPS_15096
+    *(void **)self = D_006A3010;
+    *(void **)(self + 0x124) = D_006A3010 + 0x84;
+    *(void **)(self + 0x128) = D_006A3010 + 0xB0;
+    *(void **)(self + 0x12C) = D_006A3010 + 0xC0;
+#else
     AT(void *, 0) = D_006A3010;
     AT(void *, 4) = D_006A3010 + 0x70;
     AT(void *, 8) = D_006A3010 + 0x80;
     AT(void *, 0x10) = D_006A3010 + 0xA4;
-    func_00105300(self + 0x240);
-    func_0010AA48(self + 0x2B0);
-    func_0010D3DC(self + 0x570);
-    func_0010D3DC(self + 0x650);
-    func_0010D3DC(self + 0x730);
-    func_0010D3DC(self + 0x810);
-    func_0010D3DC(self + 0x8F0);
-    func_0010D3DC(self + 0x9D0);
-    func_0010D3DC(self + 0xAB0);
-    func_0010D3DC(self + 0xB90);
-    func_0010D3DC(self + 0xC70);
-    func_0010D3DC(self + 0xD50);
-    func_0010D3DC(self + 0xE30);
-    func_0010D3DC(self + 0xF10);
-    func_0010C6E4(self + 0xFF0);
+#endif
+    func_00105300(self + OFFSET(0x240));
+    func_0010AA48(self + OFFSET(0x2B0));
+    func_0010D3DC(self + OFFSET(0x570));
+    func_0010D3DC(self + OFFSET(0x650));
+    func_0010D3DC(self + OFFSET(0x730));
+    func_0010D3DC(self + OFFSET(0x810));
+    func_0010D3DC(self + OFFSET(0x8F0));
+    func_0010D3DC(self + OFFSET(0x9D0));
+    func_0010D3DC(self + OFFSET(0xAB0));
+    func_0010D3DC(self + OFFSET(0xB90));
+    func_0010D3DC(self + OFFSET(0xC70));
+    func_0010D3DC(self + OFFSET(0xD50));
+    func_0010D3DC(self + OFFSET(0xE30));
+    func_0010D3DC(self + OFFSET(0xF10));
+    func_0010C6E4(self + OFFSET(0xFF0));
     AT(void *, 0xFF0) = D_006A34F0;
-    func_0010D530(self + 0x1040);
-    func_0010D530(self + 0x10C0);
-    func_0010D530(self + 0x1140);
-    func_0010D530(self + 0x11C0);
-    func_0010D530(self + 0x1240);
-    func_0010D530(self + 0x12C0);
-    func_0010D530(self + 0x1340);
-    func_0010D530(self + 0x13C0);
-    func_0010D530(self + 0x1440);
-    func_0010D530(self + 0x14C0);
-    func_0010D530(self + 0x1540);
-    func_0010D530(self + 0x15C0);
-    func_0010D530(self + 0x1640);
-    func_0010D530(self + 0x16C0);
-    func_0010D530(self + 0x1740);
-    func_0010D530(self + 0x17C0);
-    func_0010D530(self + 0x1840);
-    func_0010D530(self + 0x18C0);
-    func_0010D530(self + 0x1940);
-    func_0010D530(self + 0x19C0);
-    func_0010D530(self + 0x1A40);
-    func_0010D530(self + 0x1AC0);
-    func_0010D530(self + 0x1B40);
-    new (self + 0x1BC0) Slots;
-    func_004434BC(self + 0x1C00);
+    func_0010D530(self + OFFSET(0x1040));
+    func_0010D530(self + OFFSET(0x10C0));
+    func_0010D530(self + OFFSET(0x1140));
+    func_0010D530(self + OFFSET(0x11C0));
+    func_0010D530(self + OFFSET(0x1240));
+    func_0010D530(self + OFFSET(0x12C0));
+    func_0010D530(self + OFFSET(0x1340));
+    func_0010D530(self + OFFSET(0x13C0));
+    func_0010D530(self + OFFSET(0x1440));
+    func_0010D530(self + OFFSET(0x14C0));
+    func_0010D530(self + OFFSET(0x1540));
+    func_0010D530(self + OFFSET(0x15C0));
+    func_0010D530(self + OFFSET(0x1640));
+    func_0010D530(self + OFFSET(0x16C0));
+    func_0010D530(self + OFFSET(0x1740));
+    func_0010D530(self + OFFSET(0x17C0));
+    func_0010D530(self + OFFSET(0x1840));
+    func_0010D530(self + OFFSET(0x18C0));
+    func_0010D530(self + OFFSET(0x1940));
+    func_0010D530(self + OFFSET(0x19C0));
+    func_0010D530(self + OFFSET(0x1A40));
+    func_0010D530(self + OFFSET(0x1AC0));
+    func_0010D530(self + OFFSET(0x1B40));
+    new (self + OFFSET(0x1BC0)) Slots;
+    func_004434BC(self + OFFSET(0x1C00));
     AT(void *, 0x1C80) = D_006A3348;
     {
         f32 zero = 0;
@@ -178,25 +195,25 @@ extern "C" void func_00442374(u8 *self)
     AT(s32, 0x1CD4) = 0;
     AT(s32, 0x1CD8) = 0;
     AT(void *, 0x1CA0) = D_006A31C0;
-    func_0010A6C8(self + 0x1CE0);
-    func_00443490(self + 0x1D00);
-    func_004432CC(self + 0x1DE0);
+    func_0010A6C8(self + OFFSET(0x1CE0));
+    func_00443490(self + OFFSET(0x1D00));
+    func_004432CC(self + OFFSET(0x1DE0));
     AT(s32, 0x2070) = func_00208F2C(func_0035AB88(D_006B8BD0));
-    func_0010B234(self + 0x2074);
-    func_00441F40(self + 0x2090);
-    func_00441F40(self + 0x20D0);
+    func_0010B234(self + OFFSET(0x2074));
+    func_00441F40(self + OFFSET(0x2090));
+    func_00441F40(self + OFFSET(0x20D0));
     func_00444004(self);
     AT(bool, 0x89) = true;
     AT(bool, 0x8A) = true;
-    Append(self, self + 0x1BC0);
-    Append(self, self + 0x1BD4);
-    Append(self, self + 0x1BE8);
-    Append(self, self + 0x1C00);
-    Append(self, self + 0x1C80);
-    Append(self, self + 0x1D00);
+    Append(self, self + OFFSET(0x1BC0));
+    Append(self, self + OFFSET(0x1BD4));
+    Append(self, self + OFFSET(0x1BE8));
+    Append(self, self + OFFSET(0x1C00));
+    Append(self, self + OFFSET(0x1C80));
+    Append(self, self + OFFSET(0x1D00));
 
     Entity *first = (Entity *)::operator new(0x1F0);
-    func_0010E4CC(first, self + 0x10, func_0035AB88(D_006B8BD8), D_0062F900, 0x18);
+    func_0010E4CC(first, self + OFFSET(0x10), func_0035AB88(D_006B8BD8), D_0062F900, 0x18);
     AT(Entity *, 0xF0) = first;
     func_0010EFE0(first, D_006B82F0);
     func_002773BC(AT(Entity *, 0xF0));
@@ -204,13 +221,13 @@ extern "C" void func_00442374(u8 *self)
     AT(s32, 0x1CD8) = func_0010F894(AT(Entity *, 0xF0));
 
     Entity *second = (Entity *)::operator new(0x1F0);
-    func_0010E4CC(second, self + 0x10, func_0035AB88(D_006B8BE8), D_0062FBE0, 0x18);
+    func_0010E4CC(second, self + OFFSET(0x10), func_0035AB88(D_006B8BE8), D_0062FBE0, 0x18);
     AT(Entity *, 0x210) = second;
     func_0010EFE0(second, D_006B82F0);
     AT(Entity *, 0x210)->visible = false;
 
     Entity *third = (Entity *)::operator new(0x1F0);
-    func_0010E4CC(third, self + 0x10, func_0035AB88(D_006B8BF8), D_0062FD60, 0x17);
+    func_0010E4CC(third, self + OFFSET(0x10), func_0035AB88(D_006B8BF8), D_0062FD60, 0x17);
     AT(Entity *, 0x214) = third;
     func_0010EFE0(third, D_006B82F0);
     AT(Entity *, 0x214)->unkAD = true;
@@ -221,7 +238,7 @@ extern "C" void func_00442374(u8 *self)
     func_00275DD8(AT(Entity *, 0xF0), func_0035AB88(D_006B8C20));
     func_00275DD8(AT(Entity *, 0x210), func_0035AB88(D_006B8C30));
     func_00275DD8(AT(Entity *, 0x214), func_0035AB88(D_006B8C40));
-    func_0010A24C(self + 0x1C80, D_006B8C50, !D_0072DBDC, AT(f32, 0x1D50));
+    func_0010A24C(self + OFFSET(0x1C80), D_006B8C50, !D_0072DBDC, AT(f32, 0x1D50));
     D_0072DBDC = false;
 
     /* matching device: the constant is set before the branches, so it gets its register late. */
@@ -239,7 +256,7 @@ extern "C" void func_00442374(u8 *self)
     } else {
         AT(f32, 0x1DB8) = -1;
     }
-    func_001081A8(self + 0x1C80, self + 0x10, self + 0xA4);
+    func_001081A8(self + OFFSET(0x1C80), self + OFFSET(0x10), self + OFFSET(0xA4));
 
     u128 start, end, middle;
     {
@@ -276,14 +293,14 @@ extern "C" void func_00442374(u8 *self)
     AT(u128, 0x100) = Add(Add(point, Q(AT(v4si, 0x150))), AT(u128, 0x160));
     AT(Name, 0x220) = func_0035AB88(D_006B8C58);
     func_00443BBC(self);
-    func_0010A73C(self + 0x1CE0, 1);
-    func_0010A744(self + 0x1CE0, 1);
+    func_0010A73C(self + OFFSET(0x1CE0), 1);
+    func_0010A744(self + OFFSET(0x1CE0), 1);
     AT(f32, 0x2A0) = zero;
     AT(s32, 0x2A4) = nextSerial();
-    func_001043E8(self + 0x10, 3, 1);
+    func_001043E8(self + OFFSET(0x10), 3, 1);
     AT(s32, 0x2A8) = 0;
     AT(bool, 0x564) = false;
-    func_0010AA90(self + 0x2B0, self + 0x10, AT(Entity *, 0xF0));
-    func_0010CD14(self + 0x1040);
+    func_0010AA90(self + OFFSET(0x2B0), self + OFFSET(0x10), AT(Entity *, 0xF0));
+    func_0010CD14(self + OFFSET(0x1040));
     func_0010B1F0(1);
 }

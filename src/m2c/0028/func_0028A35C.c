@@ -203,5 +203,7 @@ void func_0028A35C(M2C_UNK ***arg0, s32 arg1) {
     func_00521410(p, arg1, 0x200);
     *arg0 = p;
     func_0028A41C(arg0);
+#ifndef VERSION_SCPS_15096
     func_0028A3D0(arg0, &D_006EE6B0, &D_00650CA0, 1);
+#endif
 }

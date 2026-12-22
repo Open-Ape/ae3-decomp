@@ -20,7 +20,11 @@ static inline v4si Vec4(f32 x, f32 y, f32 z, f32 w)
     return __builtin_mips5900_ppacw(zw, xy);
 }
 
+#ifdef VERSION_SCPS_15096
+typedef struct { u8 pad[0x58]; s32 f68; u8 pad2[0x100 - 0x6C]; v4sf f100; u8 pad3[0xD0]; v4sf f200; } O_445510;
+#else
 typedef struct { u8 pad[0x68]; s32 f68; u8 pad2[0x100 - 0x6C]; v4sf f100; u8 pad3[0xF0]; v4sf f200; } O_445510;
+#endif
 typedef struct { u8 pad[0x30]; v4sf f30; } P_445510;
 
 void func_00445510(O_445510 *a0, v4si a1, P_445510 *a2)

@@ -23,7 +23,11 @@ struct State {
     f32 height;
     u8 pad73C[0x1C];
     u8 active;
+#ifdef VERSION_SCPS_15096
+    u8 pad759[0x13];
+#else
     u8 pad759[0x1B];
+#endif
     s32 filter;
 };
 struct Hit {

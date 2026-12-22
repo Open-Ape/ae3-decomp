@@ -55,7 +55,9 @@ void func_0022DF48(void) {
     void *var_s0;
 
     var_s2 = &name.a;
+#ifndef VERSION_SCPS_15096
     func_0023874C();
+#endif
     func_00366C4C(1);
     M2C_FIELD(sp, u8 *, 0) = 0;
     M2C_FIELD(sp, s32 *, 4) = 1;

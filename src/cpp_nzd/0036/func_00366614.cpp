@@ -51,10 +51,17 @@ extern Vec D_00698120[];
 
 extern "C" s32 func_00366614(void)
 {
+#ifdef VERSION_SCPS_15096
+    s32 idx = ++D_006980F4 % 7;
+    D_006980F8++;
+    D_00698120[idx].clear();
+    return func_0036693C();
+#else
     if (D_006980F0) {
         s32 idx = ++D_006980F4 % 7;
         D_006980F8++;
         D_00698120[idx].clear();
         return func_0036693C();
     }
+#endif
 }

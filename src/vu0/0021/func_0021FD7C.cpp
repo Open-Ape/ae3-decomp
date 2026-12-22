@@ -141,7 +141,11 @@ extern "C" void func_0021FD7C()
             func_0038BE60(&D_00647B98, func_0021FD3C);
         } else {
             f32 step = (1.0f - D_0073B534) * 0.24f <? 0.008f;
+#ifdef VERSION_SCPS_15096
+            D_0073B534 += step;
+#else
             D_0073B534 += step * func_0038FE84();
+#endif
         }
         D_0073B560 *= 1.06f;
         if (D_0073B534 >= 0.5f) {

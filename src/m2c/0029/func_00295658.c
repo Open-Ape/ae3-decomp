@@ -69,7 +69,14 @@ void func_00295658(void *arg0, s32 arg1, s32 arg2) {
             func_00295870(var_s0);
         }
         if (M2C_FIELD(var_s0, s32 *, 0x164) >= 2) {
+#ifdef VERSION_SCPS_15096
+            void *item = func_002A8FFC(var_s1, &D_006F0A88);
+            if (item != NULL) {
+                func_002A8930(item, 1);
+            }
+#else
             func_00295A58(var_s0);
+#endif
         }
         M2C_FIELD(var_s0, f32 *, 0x170) = 0.4f;
         func_00362178(var_s0 + 0xA0);

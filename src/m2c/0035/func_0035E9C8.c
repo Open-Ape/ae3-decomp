@@ -350,7 +350,11 @@ void func_0035E9C8(M2C_UNK **arg0) {
     var_s1 = 0;
 loop_1:
     ep = arg0 + var_s1;
+#ifdef VERSION_SCPS_15096
+    var_s0 = ep[9];
+#else
     var_s0 = ep[25];
+#endif
     var_s1 += 1;
     if (var_s0 == NULL) {
         goto block_3;

@@ -1,7 +1,11 @@
 #include "common.h"
 
 _Bool func_001DA880(void *, s32, u8, s32);
+#ifdef VERSION_SCPS_15096
+s32 func_001DAC20(void *, s32, s8 *, s32, s32, s32);
+#else
 s32 func_001DAC20(void *, s32, s8 *, s32, s32, s32, u8);
+#endif
 s32 func_0036EDAC(s32, void *, void *);
 void func_0036EDE8(void *);
 void func_0049A688(void *);
@@ -28,12 +32,24 @@ void func_00373D48(void)
     second = (s8 *)func_0036EDAC(0x200000, D_00717BF0, D_00717BD0);
 
     s8 *file = D_00717BF8;
+#ifdef VERSION_SCPS_15096
+    func_001DAC20(dev, (s32)&handle, file, (s32)first, 0, 0x200000);
+#else
     func_001DAC20(dev, (s32)&handle, file, (s32)first, 0, 0x200000, 0);
+#endif
     s32 chunk = 0xFEE40;
     func_001DA880(dev, handle, 1, 0);
+#ifdef VERSION_SCPS_15096
+    func_001DAC20(dev, (s32)&handle, file, (s32)second, 0, chunk);
+#else
     func_001DAC20(dev, (s32)&handle, file, (s32)second, 0, chunk, 0);
+#endif
     func_001DA880(dev, handle, 1, 0);
+#ifdef VERSION_SCPS_15096
+    func_001DAC20(dev, (s32)&handle, file, (s32)(second + chunk), chunk, 0x1011C0);
+#else
     func_001DAC20(dev, (s32)&handle, file, (s32)(second + chunk), chunk, 0x1011C0, 0);
+#endif
     func_001DA880(dev, handle, 1, 0);
 
     for (i = 0; i < 0x200000; ++i) {

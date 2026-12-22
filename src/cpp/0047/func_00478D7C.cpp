@@ -140,8 +140,10 @@ extern "C" s32 func_00478D7C(Actor *p, Source *source, s32 part, Hit *hit)
         return 0;
     if (!ready(p))
         return 0;
+#ifndef VERSION_SCPS_15096
     if (p->state == 6 && part != -1)
         return 0;
+#endif
 
     History *ring = &p->hits;
     if (!func_0044BE58(ring, hit))

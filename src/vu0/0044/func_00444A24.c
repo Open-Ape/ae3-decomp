@@ -24,9 +24,17 @@ static inline v4sf Normalize(v4sf v)
 }
 
 typedef struct {
+#ifdef VERSION_SCPS_15096
+    u8 pad0[0x100];
+#else
     u8 pad0[0x110];
+#endif
     v4si f110;
+#ifdef VERSION_SCPS_15096
+    u8 pad120[0x1AC4];
+#else
     u8 pad120[0x1AE4];
+#endif
     f32 f1C04;
     u8 pad1C08[0x8];
     v4sf f1C10;

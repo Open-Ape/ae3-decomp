@@ -94,7 +94,11 @@ struct Owner {
     u32 flags;
     u8 gap6F8[0x44];
     f32 side;
+#ifdef VERSION_SCPS_15096
+    u8 gap740[0x2C];
+#else
     u8 gap740[0x34];
+#endif
     s32 mask;
 };
 

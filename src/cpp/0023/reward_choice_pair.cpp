@@ -55,7 +55,12 @@ struct Game {
 extern "C" {
 extern Name D_006E89E0, D_006E8A00, D_006E8A20, D_006E8A40;
 extern Game D_00649910;
+#ifdef VERSION_SCPS_15096
+extern s32 D_006354CC;
+static inline bool useAlternate(void) { return D_006354CC == 1; }
+#else
 extern bool D_00647930;
+#endif
 s32 *func_002716BC();
 Name *func_003714A0(Name *, s32 *, const Name &);
 Record *func_00290F68(const Name *);
@@ -89,7 +94,11 @@ static inline void pickReward(Choice *out, const Name *id)
         return;
     }
     Name *name = func_00290F68(id)->name;
+#ifdef VERSION_SCPS_15096
+    if (!useAlternate()) {
+#else
     if (!D_00647930) {
+#endif
         if (*name != current)
             return;
         func_003714A0(&next, table, key = D_006E8A40);

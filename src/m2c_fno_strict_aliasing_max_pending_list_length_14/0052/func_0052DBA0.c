@@ -42,7 +42,9 @@ void func_0052DBA0(void *self, void *source, void *target, void *context) {
     M2C_FIELD(self, s8 *, 0x1C4) = source == NULL;
     M2C_FIELD(self, s32 *, 0x160) = 0;
     M2C_FIELD(self, s32 *, 0x164) = 0;
+#ifndef VERSION_SCPS_15096
     M2C_FIELD(self, s8 *, 0x168) = 0;
+#endif
     M2C_FIELD(self, s32 *, 0x174) = 0;
     M2C_FIELD(self, s8 *, 0x184) = 0;
     M2C_FIELD(self, s32 *, 0x18C) = 0;

@@ -16,16 +16,24 @@ union Cell {
     s64 value;
 };
 struct Object {
+#ifndef VERSION_SCPS_15096
     u8 pad[0x10];
+#endif
     State state;
     f32 duration;
     u8 gap90[0x60];
     u8 *model;
     u8 gapF4[0x3C];
     f32 delta;
+#ifdef VERSION_SCPS_15096
+    u8 gap134[0x58];
+    struct { s32 x, z; } current;
+    u8 gap184[0x5C];
+#else
     u8 gap134[0x84];
     Cell current;
     u8 gap1C0[0x50];
+#endif
     u8 *second, *third;
     u8 gap218[0x1740-0x218];
     u8 first[0x80], next[0x1BC4-0x17C0];
@@ -144,13 +152,21 @@ void func_00447870(Object *p)
         break;
     }
     case 1:
+#ifdef VERSION_SCPS_15096
+        if (p->current.x == p->target.point.x && p->current.z == p->target.point.z)
+#else
         if (p->current.value == p->target.value)
+#endif
             func_00104470(&p->state, 1);
         break;
     case 2: {
+#ifdef VERSION_SCPS_15096
+        State *state = &p->state;
+#else
         /* matching device: retain the state address across the three rate updates. */
         register State *state asm("s0") = &p->state;
         asm("" : "+r"(state));
+#endif
         f32 rate = (p->remaining * 0.0062499996f + 0.2f) <? 1.0f;
         func_00277118(p->model, 0, rate);
         func_00277118(p->second, 0, rate);

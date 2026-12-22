@@ -366,10 +366,15 @@ Cannot find branch target func_00370C24
 void func_003631CC(void) {
     M2C_UNK *temp_v0;
 
+#ifdef VERSION_SCPS_15096
+    D_00697F24 = NULL;
+    D_00697F28 = NULL;
+#else
     func_0036EDE8(D_00697F24);
     D_00697F24 = NULL;
     func_0036EDE8(D_00697F28);
     D_00697F28 = NULL;
+#endif
     if (D_006B3EB0 == NULL) {
         temp_v0 = func_0041B800(0x34);
         func_00361AD4(temp_v0);

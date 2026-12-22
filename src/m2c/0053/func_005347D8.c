@@ -574,6 +574,8 @@ Found jr instruction at _chunk.s line 6509, but the corresponding jump table is 
 Please include it in the input .s file(s), or in an additional file.
 */
 
+/* The Japanese version has this code inside func_00534188 and no separate function. */
+#ifndef VERSION_SCPS_15096
 void func_005347D8(M2C_UNK *arg0) {
     M2C_UNK **var_s0;
     M2C_UNK **var_s2;
@@ -605,3 +607,4 @@ block_5:
 block_6:
     return;
 }
+#endif

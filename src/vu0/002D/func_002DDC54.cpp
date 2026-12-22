@@ -17,7 +17,11 @@ struct Self {
     f32 duration;
     u8 pad730[16];
     void (*next)(Self *);
+#ifdef VERSION_SCPS_15096
+    u8 pad744[0x2C];
+#else
     u8 pad744[0x34];
+#endif
     s32 state;
 };
 

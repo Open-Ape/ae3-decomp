@@ -98,11 +98,13 @@ block_11:
         var_f0 = var_f20 - 2.1f;
         goto block_11;
     case 4:
+#ifndef VERSION_SCPS_15096
         func_00104470(arg0, 1);
         M2C_FIELD(arg0, s32 *, 0x74) = 0;
         M2C_FIELD(arg0, _Bool *, 0x78) = 1U;
         break;
     case 5:
+#endif
         M2C_FIELD(arg0, s32 *, 0x134) = 0;
         func_0048BC78(arg0);
         break;

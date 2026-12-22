@@ -59,7 +59,11 @@ void func_0038D610(Group *, s32);
 void func_0038DA5C(Group *, s32);
 f32 func_0044BD5C(u128, s32);
 u128 func_0044BD80(u128, s32, f32);
+#ifdef VERSION_SCPS_15096
+void func_0038C1A0(Cursor *, s32);
+#else
 void func_0038C1A0(Cursor *, s32, const char *, const char *);
+#endif
 }
 
 static inline GroupLoader *reader()
@@ -101,11 +105,19 @@ static inline f32 extractLane(u128 v, s32 i)
     return f;
 }
 
+#ifdef VERSION_SCPS_15096
+void func_0038C1A0(Cursor *c, s32 id)
+#else
 void func_0038C1A0(Cursor *c, s32 id, const char *dir, const char *name)
+#endif
 {
     c->group = new Group;
     Group *group = c->group;
+#ifdef VERSION_SCPS_15096
+    func_0038D2DC(group, func_0038FCC4(reader(), "ui_pointer", "/static", "ui_static"));
+#else
     func_0038D2DC(group, func_0038FCC4(reader(), "ui_pointer", dir, name));
+#endif
     func_0038D610(group, id);
     func_0038DA5C(c->group, 12);
     Lane x = c->v20[0], y = c->v20[1], z = c->v20[2];

@@ -20,6 +20,15 @@ extern const char *D_0062FED8;
 extern const char *D_0062FEDC;
 extern M2C_UNK D_006B9380;
 
+/* The controller starts at zero in Japan. The later parts also
+ * lose 0x20 bytes before the extra models. */
+#ifdef VERSION_SCPS_15096
+#define PART(offset) (self + ((offset) < 0x210 ? (offset) - 0x10 : (offset) - 0x30))
+#else
+#define PART(offset) (self + (offset))
+#endif
+#define BOSS_FIELD(type, offset) M2C_FIELD(PART(offset), type, 0)
+
 void func_00446944(void *self)
 {
     const char *names[4];
@@ -38,21 +47,21 @@ void func_00446944(void *self)
     f32 delay;
     s32 step = -1;
 
-    if (!M2C_FIELD(self, u8 *, 0x88) && !(M2C_FIELD(self, f32 *, 0x7C) > 0.0f)) {
-        step = M2C_FIELD(self, s32 *, 0x70);
+    if (!BOSS_FIELD(u8 *, 0x88) && !(BOSS_FIELD(f32 *, 0x7C) > 0.0f)) {
+        step = BOSS_FIELD(s32 *, 0x70);
     }
     switch (step) {
     case 0:
-        func_00104470(self + 0x10, 1);
-        panel = self + 0x1CE0;
+        func_00104470(PART(0x10), 1);
+        panel = PART(0x1CE0);
         names[0] = D_0062FED8;
         names[1] = D_0062FED0;
         names[2] = D_0062FED4;
         names[3] = D_0062FEDC;
         name = names[func_004496A8(self)];
-        func_0010EFE0(M2C_FIELD(self, u8 **, 0xF0), name);
-        func_0010EFE0(M2C_FIELD(self, u8 **, 0x210), name);
-        M2C_FIELD(self, f32 *, 0x7C) = 0.6f;
+        func_0010EFE0(BOSS_FIELD(u8 **, 0xF0), name);
+        func_0010EFE0(BOSS_FIELD(u8 **, 0x210), name);
+        BOSS_FIELD(f32 *, 0x7C) = 0.6f;
         func_0010A744(panel, 1);
         /* matching device: preserve the instruction order for the panel update. */
         __asm__("" ::: "memory");
@@ -66,28 +75,28 @@ void func_00446944(void *self)
 
     case 1:
         func_00448BD0(self);
-        func_00104470(self + 0x10, 1);
+        func_00104470(PART(0x10), 1);
         delay = 1.0f;
     set_delay:
-        M2C_FIELD(self, f32 *, 0x7C) = delay;
+        BOSS_FIELD(f32 *, 0x7C) = delay;
         goto update;
 
     case 2:
-        func_0010F56C((s32)matrix, M2C_FIELD(self, void **, 0x210), &D_006B9380);
-        effect = self + 0xC70;
+        func_0010F56C((s32)matrix, BOSS_FIELD(void **, 0x210), &D_006B9380);
+        effect = PART(0xC70);
         func_0010D080(effect, matrix[3]);
         func_0010CD14(effect);
-        func_0010CD14(self + 0x18C0);
-        s32 previous = M2C_FIELD(self, s32 *, 0x68);
-        id = M2C_FIELD(self, s32 *, 0x2160);
-        controller = self + 0x10;
+        func_0010CD14(PART(0x18C0));
+        s32 previous = BOSS_FIELD(s32 *, 0x68);
+        id = BOSS_FIELD(s32 *, 0x2160);
+        controller = PART(0x10);
         if (id != previous) {
-            count = M2C_FIELD(self, s32 *, 0x2164) - 1;
-            M2C_FIELD(self, s32 *, 0x2164) = count;
+            count = BOSS_FIELD(s32 *, 0x2164) - 1;
+            BOSS_FIELD(s32 *, 0x2164) = count;
             if (count <= 0) {
                 func_00104434(controller, 4);
-                M2C_FIELD(self, s32 *, 0x84) = 0;
-                M2C_FIELD(self, _Bool *, 0x88) = 1;
+                BOSS_FIELD(s32 *, 0x84) = 0;
+                BOSS_FIELD(_Bool *, 0x88) = 1;
             } else {
                 func_00104434(controller, 3);
             }
@@ -102,23 +111,23 @@ void func_00446944(void *self)
         names[1] = D_0062FED0;
         names[2] = D_0062FED4;
         names[3] = D_0062FEDC;
-        timer = self + 0x10;
+        timer = PART(0x10);
         other = names[func_004496A8(self)];
-        part = M2C_FIELD(self, u8 **, 0xF0);
+        part = BOSS_FIELD(u8 **, 0xF0);
         M2C_FIELD(part, f32 *, 0x114) = 0.25f;
-        M2C_FIELD(M2C_FIELD(self, u8 **, 0x210), f32 *, 0x114) = 0.25f;
+        M2C_FIELD(BOSS_FIELD(u8 **, 0x210), f32 *, 0x114) = 0.25f;
         func_0010EFE0(part, other);
-        func_0010EFE0(M2C_FIELD(self, u8 **, 0x210), other);
-        M2C_FIELD(M2C_FIELD(self, u8 **, 0xF0), f32 *, 0x114) = 0.083333f;
-        M2C_FIELD(M2C_FIELD(self, u8 **, 0x210), f32 *, 0x114) = 0.083333f;
+        func_0010EFE0(BOSS_FIELD(u8 **, 0x210), other);
+        M2C_FIELD(BOSS_FIELD(u8 **, 0xF0), f32 *, 0x114) = 0.083333f;
+        M2C_FIELD(BOSS_FIELD(u8 **, 0x210), f32 *, 0x114) = 0.083333f;
         func_00104434(timer, 1);
         delay = 0.5f;
         goto set_delay;
 
     case 4:
-        current = M2C_FIELD(self, s32 *, 0x68);
-        state = M2C_FIELD(self, s32 *, 0x2160);
-        controller = self + 0x10;
+        current = BOSS_FIELD(s32 *, 0x68);
+        state = BOSS_FIELD(s32 *, 0x2160);
+        controller = PART(0x10);
         if (state == current) {
             goto reset;
         }

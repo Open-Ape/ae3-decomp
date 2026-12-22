@@ -51,5 +51,9 @@ extern s8 D_0072D2A0;
 extern M2C_UNK *D_0072D2C8;
 
 void func_004BDB6C(s32 arg0, s32 arg1, void **arg2) {
+#ifdef VERSION_SCPS_15096
+    M2C_FIELD(*arg2, M2C_UNK (**)(void **), 0x24)(arg2);
+#else
     M2C_FIELD(*arg2, M2C_UNK (**)(void **), 0x20)(arg2);
+#endif
 }

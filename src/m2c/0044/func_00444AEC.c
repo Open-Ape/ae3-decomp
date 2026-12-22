@@ -370,8 +370,13 @@ Please include it in the input .s file(s), or in an additional file.
 void func_00444AEC(void *arg0)
 {
   void *new_var;
+#ifdef VERSION_SCPS_15096
+  new_var = arg0;
+  if ((*((s32 *) (((s8 *) arg0) + 0x58))) == 0x10)
+#else
   new_var = arg0 + 0x10;
   if ((*((s32 *) (((s8 *) arg0) + 0x68))) == 0x10)
+#endif
   {
     goto block_3;
   }

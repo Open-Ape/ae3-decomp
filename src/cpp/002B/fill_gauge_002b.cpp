@@ -65,7 +65,11 @@ extern "C" void func_002B6D68(FillGauge *self)
             self->ripple[i] += 6.28f;
     }
     if (self->frames >= 4)
+#ifdef VERSION_SCPS_15096
+        self->power *= 0.64f;
+#else
         self->power = self->power * (1.0f - (func_0038FE84() - 1.0f)) * 0.64f;
+#endif
     else
         self->frames++;
     if (self->power <= 0.0f)

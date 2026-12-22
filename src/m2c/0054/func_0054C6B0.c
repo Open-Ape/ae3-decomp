@@ -42,7 +42,11 @@ void func_0054C6B0(Radar *self, void *owner, s32 valueF4, s32 valueF8)
     s32 i = 0;
     void *textures;
     s32 frame, dot;
+#ifdef VERSION_SCPS_15096
+    Quad *mark, *shade;
+#else
     Quad *mark;
+#endif
 
     func_0020AE70(self, D_006FBDD8, sizeof(Radar), owner, 1);
     self->vt = D_006B0758;
@@ -59,8 +63,10 @@ next:
     self->y = 148;
     self->range = 100.0f;
     self->value118 = 0;
+#ifndef VERSION_SCPS_15096
     if (D_00635480 == 1)
         self->y = D_00649DC4 * 0.3303571f;
+#endif
     self->radius = 48;
     self->valueFC = 32;
     self->value110 = 10.0f;
@@ -77,9 +83,15 @@ next:
     self->mark.mode = 5;
     self->mark.blend = 7;
     self->mark.texture = dot;
+#ifdef VERSION_SCPS_15096
+    shade = &self->shade;
+#endif
     func_002CCA30(&self->dial, (self->x - self->radius) << 4, (self->y - self->radius) << 4, 8, 8,
                   (self->x + self->radius) << 4, (self->y + self->radius) << 4, 0x7F8, 0x7F8, 0x34808080);
     mark = &self->mark;
+#ifdef VERSION_SCPS_15096
+    func_002CCA30(shade, 0, 0, 0, 0, 0x1000, 0xE00, 8, 8, 0x34808080);
+#else
     func_002CCA30(&self->shade, 0, 0, 0, 0, 0x1000, 0xE00, 8, 8, 0x34808080);
     if (D_00635480 == 1) {
         /* The other display mode: scale the heights to the screen. */
@@ -90,6 +102,7 @@ next:
                       (self->x + self->radius) << 4, (y + height) << 4, 0x7F8, 0x7F8, 0x34808080);
         func_002CCA30(&self->shade, 0, 0, 0, 0, 0x1000, (s32)(D_00649DC4 * 0.49999997f) << 4, 8, 8, 0x34808080);
     }
+#endif
     {
         u16 x = self->x, y = self->y;
         func_002CCA30(mark, (x - 6) << 4, (y - 6) << 4, 8, 8,

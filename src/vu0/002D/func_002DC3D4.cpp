@@ -35,9 +35,13 @@ struct Self {
     f32 duration;
     u8 pad730[0x10];
     void (*next)(Self *);
+#ifdef VERSION_SCPS_15096
+    u8 pad744[0x10];
+#else
     u8 pad744[12];
     f32 size;
     u8 pad754[8];
+#endif
     s32 attachment;
 };
 
@@ -80,7 +84,11 @@ static inline v4sf MakeVec4(f32 x, f32 y, f32 z, f32 w)
 /* Moves the contact sphere to the point and turns its axis along the movement, tilted up. */
 static inline void Update(Self *self, s128 point)
 {
+#ifdef VERSION_SCPS_15096
+    self->pos = SetW(point, 5.0f);
+#else
     self->pos = SetW(point, self->size * 5.0f);
+#endif
     if (self->flags & 0x800000)
         self->axis = MakeVec4(0, 0.2f, 0, 0);
     else
@@ -101,6 +109,14 @@ extern "C" void func_002DC3D4(Self *self)
         }
         return;
     }
+#ifdef VERSION_SCPS_15096
+    if (D_00635488 * 16.0f <= self->timer && self->timer < D_00635488 * 17.0f) {
+        Matrix_00277E6C m = func_00277E6C(self, Name(D_006FDF20));
+        Update(self, m.r[3]);
+        func_002767B8(self, D_006FDF40, 0);
+        func_00268D10(self->attachment, D_006FDF60, 0);
+    }
+#else
     if (D_00635480 == 1) {
         if (D_00635488 * 13.0f <= self->timer && self->timer < D_00635488 * 14.0f) {
             Matrix_00277E6C m = func_00277E6C(self, Name(D_006FDF20));
@@ -116,6 +132,7 @@ extern "C" void func_002DC3D4(Self *self)
             func_00268D10(self->attachment, D_006FDFC0, 0);
         }
     }
+#endif
     self->timer += D_00635488;
     self->flags |= 0x20;
     if (self->duration <= self->timer) {

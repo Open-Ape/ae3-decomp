@@ -40,7 +40,9 @@ void func_00475A84(void *self, void *parent) {
     register void *second asm("s0");
 
     func_00111B14(self, parent);
+#ifndef VERSION_SCPS_15096
     M2C_FIELD(self, void **, 0x5C) = 0;
+#endif
     M2C_FIELD(self, s32 **, 0) = &D_006A4CF8;
     func_001109B4();
     first = func_00207F78();

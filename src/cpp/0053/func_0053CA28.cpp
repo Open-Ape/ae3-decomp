@@ -53,7 +53,11 @@ void func_0038DA5C(Group *, s32);
 void func_0038EBB8(Group *, f32, f32);
 s32 func_0038E4BC(Group *, const char *);
 void func_0038C16C(Cursor *);
+#ifdef VERSION_SCPS_15096
+void func_0038C1A0(Cursor *, s32);
+#else
 void func_0038C1A0(Cursor *, s32, const char *, const char *);
+#endif
 void func_0038C444(Cursor *, s32);
 u128 func_0038EE1C(Group *, s32, s32);
 void func_0038C44C(Cursor *, f32, f32, f32);
@@ -152,7 +156,11 @@ extern "C" void func_0053CA28(Selection *self, const char *name, const char *key
     Cursor *cursor = new Cursor;
     func_0038C16C(cursor);
     self->cursor = cursor;
+#ifdef VERSION_SCPS_15096
+    func_0038C1A0(cursor, 1);
+#else
     func_0038C1A0(cursor, 1, D_006F6350, D_006F6358);
+#endif
 
     if (extra) {
         setupGroup(self->extra, D_006F6388);

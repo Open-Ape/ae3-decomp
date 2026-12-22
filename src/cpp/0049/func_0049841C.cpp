@@ -95,7 +95,11 @@ extern "C" void func_0049841C(Game *self)
     func_0015A708(self->list, (s32)func_001683DC());
     func_0015A708(self->list, (s32)self->third);
     func_001EA018(func_0035AB88(D_006C5110), 0, 0);
+#ifdef VERSION_SCPS_15096
+    INSTALL(D_006318C0, D_006A59F8, 0x38, func_001324FC);
+#else
     INSTALL(D_006318C0, D_006A59F8, 0x3C, func_001324FC);
+#endif
     func_00132708(D_006318C0);
     INSTALL(D_006318B4, D_006A5AA0, 0x50, func_00114F08);
     func_00115008(D_006318B4);

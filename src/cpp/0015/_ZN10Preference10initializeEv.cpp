@@ -31,7 +31,11 @@ s32 sprintf(char *buf, const char *fmt, ...);
 void func_0049A688(Mgr *m);
 s32 func_00435D60(s32);
 s32 func_001DA940(Mgr *m, s32 *id, const char *path, FileInfo *info);
+#ifdef VERSION_SCPS_15096
+s32 func_001DAC20(Mgr *m, s32 *id, const char *path, void *buf, s32 a, s32 size);
+#else
 s32 func_001DAC20(Mgr *m, s32 *id, const char *path, void *buf, s32 a, s32 size, s32 b);
+#endif
 s32 func_001DA880(Mgr *m, s32 id, s32 mode, s32 z);
 s32 func_001DB6A4(Mgr *m, s32 id, s32 *res);
 s32 func_001DB798(Mgr *m, s32 id);
@@ -76,8 +80,13 @@ void Preference::initialize()
         return;
     buf = func_0036EDAC(info.size, D_006CCB28, D_006CCAE8);
     func_00435D60(0);
+#ifdef VERSION_SCPS_15096
+    if (!func_001DAC20(m, pid, path, buf, 0, info.size) || !func_001DA880(m, id, 1, 0) || !GetRes(m, id, &res))
+        res = -1;
+#else
     if (!func_001DAC20(m, pid, path, buf, 0, info.size, 0) || !func_001DA880(m, id, 1, 0) || !GetRes(m, id, &res))
         res = -1;
+#endif
     func_001DB798(m, id);
     if (res >= 0) {
         C_006A5BE0 obj;

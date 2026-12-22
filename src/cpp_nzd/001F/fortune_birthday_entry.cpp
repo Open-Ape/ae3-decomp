@@ -89,7 +89,11 @@ void func_001E45A0(void *, s32);
 void func_001E71C0(void *);
 /* matching device: the unused u8 result is dropped. */
 void func_001E7470(void *);
+#ifdef VERSION_SCPS_15096
+void func_001E7614(void *, s128);
+#else
 void func_001E7510(void *, s128);
+#endif
 void func_001F0268(void *);
 /* matching device: the result is compared as a number; the definition returns a pointer. */
 s32 func_0038AA78(void *, s32);
@@ -201,9 +205,11 @@ static inline s128 vec(f32 x, f32 y, f32 z, f32 w)
 /* Pictures are drawn for a screen of 448 lines. */
 static inline void fitHeight(Anim *s)
 {
+#ifndef VERSION_SCPS_15096
     f32 height = D_00649DC4;
     s->width = s->width * height * (1.0f / 448.0f);
     s->height = s->height * height * (1.0f / 448.0f);
+#endif
 }
 
 static inline void setUv(Anim *s, f32 left, f32 top, f32 right, f32 bottom)
@@ -253,10 +259,12 @@ static inline s32 createText(const char *scene, const char *key, const Name &var
 /* The order of year, month and day depends on the language. */
 static inline void orderField(s32 &field)
 {
+#ifndef VERSION_SCPS_15096
     if (D_006354D0)
         field = D_00647250[field];
     else if (language() == 2 || language() == 3)
         field = D_00647268[field];
+#endif
 }
 
 /* The entry page of the match: two people, each with a birthday in four numbers and a sex. */
@@ -275,6 +283,9 @@ void Obj::EnterBirthdays(Step *step)
         func_002885D8(4, "figure2");
         func_002885D8(4, "seibetsu");
         func_002885D8(4, "u_triangle");
+#ifdef VERSION_SCPS_15096
+#define places D_00646E60
+#else
         Place *places;
         if (D_006354D0)
             places = D_00646FB0;
@@ -282,6 +293,7 @@ void Obj::EnterBirthdays(Step *step)
             places = D_00647100;
         else
             places = D_00646E60;
+#endif
         s32 place = 0;
         for (s32 i = 0; i < 2; ++i) {
             Anim *s = func_002886C0(4);
@@ -310,7 +322,11 @@ void Obj::EnterBirthdays(Step *step)
             for (s32 i = 0; i < 3; ++i, ++place) {
                 Anim *s = func_002886C0(4);
                 setPosition(s, places[place].x, places[place].y + side * (1.0f / 448.0f * 120.0f));
+#ifdef VERSION_SCPS_15096
+                func_00288AB0(s, title + places[place].picture, 32, 36);
+#else
                 func_00288AB0(s, title + places[place].picture, 32, 34);
+#endif
                 fitHeight(s);
                 s->flags &= ~2;
                 s->sign = i;
@@ -349,10 +365,15 @@ void Obj::EnterBirthdays(Step *step)
                     func_00288AB0(s, places[place].picture, 24, 24);
                     fitHeight(s);
                     setPivot(s, 0.5f, 0.5f);
+#ifdef VERSION_SCPS_15096
+                    if (i == 1)
+                        setUv(s, 0.26f, 0.0f, 0.5f, 1.0f);
+#else
                     if (i == 1)
                         setUv(s, 0.265f, 0.0f, 0.5f, 0.965f);
                     else
                         setUv(s, 0.0f, 0.0f, 0.2447f, 0.965f);
+#endif
                     s->flags &= ~2;
                     func_00288BD4(s, 0, 1);
                     func_002586B8(s, vec(1.5f, 1.5f, 1.0f, 0.0f), vec(1.0f, 1.0f, 1.0f, 0.0f));
@@ -433,7 +454,11 @@ void Obj::EnterBirthdays(Step *step)
         else
             text = createText("fortune_text", "fortune_input2", D_006DD4F0);
         func_001E45A0(func_003704E8(text), 0);
+#ifdef VERSION_SCPS_15096
+        func_001E7614(func_003704E8(text), vec(68.0f, 328.0f, 1.0f, 1.0f));
+#else
         func_001E7510(func_003704E8(text), vec(0.1328125f, 0.7321428f, 1.0f, 1.0f));
+#endif
         func_001E7470(func_003704E8(text));
         func_001E71C0(func_003704E8(text));
         repeat = 0.0f;
@@ -527,7 +552,11 @@ void Obj::EnterBirthdays(Step *step)
         releaseText();
         s128 zero = vec(0.0f, 0.0f, 0.0f, 0.0f);
         func_00257FD8(&menu, 3, 0, vec(0.0f, 8.0f / (f32)D_00649DC4, 0.0f, 0.0f));
+#ifdef VERSION_SCPS_15096
+        s128 at = vec(0.1328125f, 328.0f / (f32)D_00649DC4, 0.0f, 0.0f);
+#else
         s128 at = vec(0.1328125f, 0.7321428f, 0.0f, 0.0f);
+#endif
         Name name;
         func_0035AB88(&name, "default");
         func_00257ED4(&menu, at, zero, "fortune_text", "fortune_confirm", name);

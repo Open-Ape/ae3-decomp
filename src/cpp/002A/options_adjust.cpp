@@ -69,13 +69,19 @@ static inline void SetVector(void *table, Name key, const Vec4 &vector)
     func_003714F4(table, key, value);
 }
 
+#ifdef VERSION_SCPS_15096
+enum { FIRST_OPTION = 0 };
+#else
+enum { FIRST_OPTION = 1 };
+#endif
+
 extern "C" void func_002A41D0(State *p)
 {
     u32 state = p->state;
     if (state == 1) {
-        p->index = p->index == 1 ? 6 : p->index - 1;
+        p->index = p->index == FIRST_OPTION ? 6 : p->index - 1;
     } else if (state == 0) {
-        p->index = p->index == 1 ? 6 : p->index - 1;
+        p->index = p->index == FIRST_OPTION ? 6 : p->index - 1;
     } else if (state == 2) {
         p->index = p->index == 0 ? 5 : p->index - 1;
     } else if (state == 3) {
@@ -118,9 +124,9 @@ extern "C" void func_002A448C(State *p)
 {
     u32 state = p->state;
     if (state == 1) {
-        p->index = p->index == 6 ? 1 : p->index + 1;
+        p->index = p->index == 6 ? FIRST_OPTION : p->index + 1;
     } else if (state == 0) {
-        p->index = p->index == 6 ? 1 : p->index + 1;
+        p->index = p->index == 6 ? FIRST_OPTION : p->index + 1;
     } else if (state == 2) {
         p->index = p->index == 5 ? 0 : p->index + 1;
     } else if (state == 3) {

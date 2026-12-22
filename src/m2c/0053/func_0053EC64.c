@@ -902,8 +902,17 @@ Found jr instruction at _chunk_460.s line 8989, but the corresponding jump table
 Please include it in the input .s file(s), or in an additional file.
 */
 
+#ifdef VERSION_SCPS_15096
+extern s32 D_006354CC; /* language */
+static inline _Bool isLanguage(s32 language) { return D_006354CC == language; }
+#endif
+
 void func_0053EC64(void *arg0) {
+#ifdef VERSION_SCPS_15096
+    if (!isLanguage(1)) {
+#else
     if (D_00647930 == 0) {
+#endif
         func_0038D9CC(M2C_FIELD(arg0, M2C_UNK **, 0), 8);
         func_0038EFC8(M2C_FIELD(arg0, M2C_UNK **, 0), M2C_FIELD(arg0, f32 *, 0xC));
         if (D_0073FF28 == 0) {

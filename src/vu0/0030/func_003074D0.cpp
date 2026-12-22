@@ -114,6 +114,9 @@ struct Obj {
 typedef void (Obj::*Handler)(Step *);
 
 extern "C" {
+#ifdef VERSION_SCPS_15096
+extern s32 D_00649DC4;
+#endif
 extern Rating D_00696690[2][8];
 extern Progress D_00649910;
 extern Pad D_00699D38[];
@@ -517,7 +520,11 @@ void func_003074D0(Obj *self, Step *step)
         func_0028ED00(&self->gauges[i]);
         func_0028ED00(&self->others[i]);
     }
+#ifdef VERSION_SCPS_15096
+    v4si offset = Vec4(16.0f / 512.0f, 156.0f / D_00649DC4, 0.0f, 0.0f);
+#else
     v4si offset = Vec4(16.0f / 512.0f, 0.34821424f, 0.0f, 0.0f);
+#endif
     for (s32 i = 0; i < 2; i++) {
         if ((u8)func_0037052C(self->monitors[0][i])) {
             Item *e = func_0028EB48(&self->gauges[i], 2, 0);

@@ -59,7 +59,11 @@ void func_00285E60(Rows *, f32, f32);
 extern "C" void func_0045FE2C(void)
 {
     v4sf v = (v4sf)func_00108830();
+#ifdef VERSION_SCPS_15096
+    v = __builtin_mips5900_vadd(15, v, MakeVec4(0.0f, 0.5f, 0.0f, 0.0f), v);
+#else
     v = __builtin_mips5900_vadd(15, v, MakeVec4(0.0f, 0.8f, 0.0f, 0.0f), v);
+#endif
     Rows t = Translate((u128)v);
     func_00285E60(&t, 8.0f, 1.0f);
 }

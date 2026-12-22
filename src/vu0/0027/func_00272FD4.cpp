@@ -97,16 +97,24 @@ extern "C" void func_00272FD4(void *ctx, const Vec *matrix, u64 color)
     alpha <<= 32;
     alpha |= 0x64;
     q = func_003AFE58(q, 0x42, alpha);
+#ifdef VERSION_SCPS_15096
+    p = func_003AFE58(q, 0x47, 0x31001);
+#else
     q = func_003AFE58(q, 0x47, 0x31001);
+#endif
 
     Vec tl = transform(matrix, corner(-1, -1, 0, 1));
     Vec tr = transform(matrix, corner(1, -1, 0, 1));
     Vec bl = transform(matrix, corner(-1, 1, 0, 1));
     Vec br = transform(matrix, corner(1, 1, 0, 1));
 
+#ifdef VERSION_SCPS_15096
+    Vec scale = corner(256, D_00649DC4 * 0.5f, 0, 1);
+#else
     /* matching device: hold the screen height in s4, where the texture coordinate is then built. */
     register s32 height asm("s4") = D_00649DC4;
     Vec scale = corner(256, height * 0.5f, 0, 1);
+#endif
     Vec offset = corner(2048, 2048, 0, 0);
     Vec tl1 = scaled(tl, scale), tr1 = scaled(tr, scale), bl1 = scaled(bl, scale), br1 = scaled(br, scale);
     Vec tl2 = moved(tl1, offset), tr2 = moved(tr1, offset), bl2 = moved(bl1, offset), br2 = moved(br1, offset);
@@ -116,16 +124,38 @@ extern "C" void func_00272FD4(void *ctx, const Vec *matrix, u64 color)
     s32 blPos = position(bl3);
     s32 brPos = position(br3);
 
+#ifdef VERSION_SCPS_15096
+    const u64 topLeft = 8;
+    const u64 topRight = 0x2008;
+#else
     s64 v = (s64)height << 4;
     v += 8;
     v <<= 16;
     u64 uvLeft = v | 8;
     /* matching device: hold the last texture coordinate in s6. */
     register u64 uvRight asm("s6") = v | 0x2008;
+#endif
 
+#ifdef VERSION_SCPS_15096
+    q = func_003AFD98(p, 8, 0x10, 0, 0, 0x50000008);
+#else
     q = func_003AFD98(q, 8, 0x10, 0, 0, 0x50000008);
+#endif
     u64 xy0 = tlPos, xy1 = trPos, xy2 = blPos, xy3 = brPos;
     q[0] = pack(0x5135135135130ULL, (53ULL << 58) | 0x8001);
+#ifdef VERSION_SCPS_15096
+    /* The texture covers 448 lines even when the display height changes. */
+    q[1] = pack(topLeft, 0x15C);
+    q[2] = pack(XYZ(xy0), color);
+    q[3] = pack(color, topRight);
+    /* matching device: keep the lower left texture coordinate separate from the packed output. */
+    register u64 uvLeft asm("t5") = 0x1C080008;
+    s128 packedLeft;
+    asm volatile("pcpyld %0,%1,%2" : "=&r"(packedLeft) : "r"(uvLeft), "r"(XYZ(xy1)));
+    q[4] = packedLeft;
+    q[5] = pack(XYZ(xy2), color);
+    q[6] = pack(color, 0x1C082008);
+#else
     u64 uv = 8;
     q[1] = pack(uv, 0x15C);
     q[2] = pack(XYZ(xy0), color);
@@ -134,6 +164,7 @@ extern "C" void func_00272FD4(void *ctx, const Vec *matrix, u64 color)
     q[4] = pack(uvLeft, XYZ(xy1));
     q[5] = pack(XYZ(xy2), color);
     q[6] = pack(color, uvRight);
+#endif
     q[7] = pack(0, XYZ(xy3));
     p = q + 8;
     func_003B7798(ctx, p);

@@ -1,3 +1,7 @@
+/* The date drawn with digit sprites: shared by the fortune telling menu and the save menu, which are separate files of the
+ * original program (each has its own copy of the texture names). */
+#ifndef DATE_SPRITES_H
+#define DATE_SPRITES_H
 #include "common.h"
 
 /* Names inferred from the date and digit textures and sprite field accesses. */
@@ -41,8 +45,10 @@ static inline __attribute__((always_inline)) Sprite *draw(s32 texture, f32 x, f3
     s->cy = y;
     func_00288AB0(s, texture, size, size);
     s->flags &= ~2;
+#ifndef VERSION_SCPS_15096
     s->sy = s->sy * D_00649DC4 * 0.002232142724f;
     s->otherY = s->otherY * D_00649DC4 * 0.002232142724f;
+#endif
     func_00288BD4(s, 0, 1);
     return s;
 }
@@ -73,6 +79,22 @@ template<int group, class T>
 static inline __attribute__((always_inline)) void drawDate(T *self, f32 x, f32 y)
 {
     s32 parts[3];
+#ifdef VERSION_SCPS_15096
+    s32 notation = sceScfGetDateNotation();
+    if (notation == 0) {
+        parts[0] = self->year();
+        parts[1] = self->month();
+        parts[2] = self->day();
+    } else if (notation == 1) {
+        parts[0] = self->month();
+        parts[1] = self->day();
+        parts[2] = self->year();
+    } else {
+        parts[0] = self->day();
+        parts[1] = self->month();
+        parts[2] = self->year();
+    }
+#else
     /* matching device: separate format tests preserve both branches. */
     if (D_006354D0) {
         parts[0] = self->day();
@@ -91,6 +113,7 @@ static inline __attribute__((always_inline)) void drawDate(T *self, f32 x, f32 y
         parts[1] = self->month();
         parts[2] = self->day();
     }
+#endif
 
     s32 digits = func_00288684(group, "figure");
     for (s32 i = 0; i < 3; i++) {
@@ -117,25 +140,4 @@ static inline __attribute__((always_inline)) void drawDate(T *self, f32 x, f32 y
     }
 }
 
-/* matching device: -mno-check-zero-division for the nonzero digit divisors. */
-extern "C" void func_00202488(Menu *self, f32 x, f32 y)
-{
-    s32 label = func_00288684(4, "menu_date");
-    draw<4>(label, x, y, -1);
-    x += 0.15234375f;
-    drawDate<4>(self, x, y);
-}
-
-/* matching device: -mno-check-zero-division for the nonzero digit divisors. */
-extern "C" void func_001FC0E8(SaveMenu *self, f32 x, f32 y)
-{
-    func_001F7A90(&self->date, self->stamp->date.year, self->stamp->date.month, self->stamp->date.day);
-    func_001F7B18(&self->date, self->stamp->hour, self->stamp->minute, self->stamp->second);
-    /* matching device: retain the label in s2 while allocating the sprite. */
-    register s32 label asm("s2") = func_00288684(5, "menu_date");
-    asm("" : "+r"(label));
-    draw<5>(label, x, y, -1);
-    x += 0.15234375f;
-    sceScfGetDateNotation();
-    drawDate<5>(self, x, y);
-}
+#endif

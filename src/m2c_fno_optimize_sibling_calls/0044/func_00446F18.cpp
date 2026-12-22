@@ -4,7 +4,9 @@
 struct Model { u8 pad[0x114]; f32 rate; };
 struct Matrix { s128 row[4]; };
 struct Object {
+#ifndef VERSION_SCPS_15096
     u8 pad[0x10];
+#endif
     u8 state[0x58];
     s32 current;
     u8 gap[4];
@@ -15,7 +17,11 @@ struct Object {
     u8 disabled;
     u8 gap89[0x67];
     Model *a;
+#ifdef VERSION_SCPS_15096
+    u8 gapF4[0xFC];
+#else
     u8 gapF4[0x11C];
+#endif
     Model *b;
     u8 gap214[0xA5C];
     u8 effect[0xC50], second[0x420], part[0x480];

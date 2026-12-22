@@ -54,12 +54,14 @@ void func_005302A4(Self *self, s32 a1, s32 a2, s32 kind)
     case 5:
         func_002B5774(self->fC, D_006F1CF0, D_006F1F70);
         break;
+#ifndef VERSION_SCPS_15096
     case 6:
         func_002B5774(self->fC, D_006F1CF0, D_006F1F88);
         break;
     case 7:
         func_002B5774(self->fC, D_006F1CF0, D_006F1F98);
         break;
+#endif
     }
     zero = 0.0f;
     func_002B5AFC(self->fC, 0);

@@ -68,7 +68,9 @@ static inline Key check_name(const Key &key)
         key == func_0035AB88(D_006E1398) ||
         key == func_0035AB88(D_006E13A8) ||
         key == func_0035AB88(D_006E13B8) ||
+#ifndef VERSION_SCPS_15096
         key == func_0035AB88(D_006E13C8) ||
+#endif
         key == func_0035AB88(D_006E13D8));
     return key;
 }

@@ -87,7 +87,11 @@ void func_001E744C(void *, s32);
 void func_001E7470(void *);
 void func_001E7484(void *, s32);
 void func_001E7490(void *, s32);
+#ifdef VERSION_SCPS_15096
+void func_001E7614(void *, s128);
+#else
 void func_001E7510(void *, s128);
+#endif
 void func_001E7708(void *, s128);
 void func_001F0268(void *);
 /* matching device: the definition does not name its arguments. */
@@ -111,6 +115,9 @@ extern s32 D_00635470;
 extern s32 D_00649DC4; /* screen height */
 extern f32 D_00635484; /* frames per second */
 extern const Name D_006DD2F0; /* "fortune" */
+#ifdef VERSION_SCPS_15096
+extern const Name D_JP_006BACE0;
+#endif
 }
 
 struct Obj {
@@ -171,9 +178,11 @@ static inline s128 vec(f32 x, f32 y, f32 z, f32 w)
 /* Pictures are drawn for a screen of 448 lines. */
 static inline void fitHeight(Anim *s)
 {
+#ifndef VERSION_SCPS_15096
     f32 height = D_00649DC4;
     s->width = s->width * height * (1.0f / 448.0f);
     s->height = s->height * height * (1.0f / 448.0f);
+#endif
 }
 
 static inline void setUv(Anim *s, f32 left, f32 top, f32 right, f32 bottom)
@@ -314,7 +323,11 @@ void Obj::ShowScore(Step *step)
         showTens = 1;
         releaseText();
         text = createText("fortune_text", "fortune_now", D_006DD2F0);
+#ifdef VERSION_SCPS_15096
+        func_001E7614(func_003704E8(text), vec(68.0f, 328.0f, 1.0f, 1.0f));
+#else
         func_001E7510(func_003704E8(text), vec(0.1328125f, 0.7321428f, 1.0f, 1.0f));
+#endif
         func_001E744C(func_003704E8(text), 1);
         if ((u8)func_0037052C(music))
             func_00362D14(music, 0);
@@ -551,6 +564,14 @@ void Obj::ShowScore(Step *step)
             else if (match->score < 10)
                 playJingle("ura_poor");
             state[0] = 1;
+#ifdef VERSION_SCPS_15096
+            Name key;
+            sprintf((char *)&key, "fortune_result_%d%d%d", match->hundreds, match->tens, match->ones);
+            releaseText();
+            text = createText("fortune_synastry", (const char *)&key, D_JP_006BACE0);
+            func_001E45A0(func_003704E8(text), 0);
+            func_001E7614(func_003704E8(text), vec(68.0f, 328.0f, 1.0f, 1.0f));
+#else
             releaseText();
             /* matching device: the key is a Name and one unused Name follows it; both fix the stack layout. */
             Name key;
@@ -562,12 +583,14 @@ void Obj::ShowScore(Step *step)
             func_001E7510(func_003704E8(text), vec(0.1328125f, 0.7321428f, 1.0f, 1.0f));
             func_001E7708(func_003704E8(text), vec(0.5f, 0.82f, 1.0f, 1.0f));
             func_001E45A0(func_003704E8(text), 0);
+#endif
             func_001E7470(func_003704E8(text));
             func_001E71C0(func_003704E8(text));
             func_0025B2AC(step);
         }
         break;
     case 21:
+#ifndef VERSION_SCPS_15096
         if (D_00635470 != 2) {
             /* The three digits can be set by hand. */
             void *pad = D_00699D38;
@@ -617,6 +640,7 @@ void Obj::ShowScore(Step *step)
                 func_001E7490(func_003704E8(text), 0);
             }
         }
+#endif
         if (func_0038AA78(keys, 0) == 5 || func_0038AA78(keys, 0) == 6) {
             if (func_0038AA78(keys, 0) == 6) {
                 play("COM3_NSYS_Cansel");

@@ -47,6 +47,22 @@ struct Random;
 /* matching device: use VU0 and the unit W component of vf0. */
 register Vec unit asm("vf0");
 
+#ifdef VERSION_SCPS_15096
+/* A random number between the two limits. */
+static inline f32 range(f32 low, f32 high)
+{
+    Vec r;
+    f32 x;
+    /* matching device: the draw from the VU0 random number register (1.0 to 2.0) is volatile, so nothing moves
+       across it. */
+    asm volatile("vrnext.x %0,R" : "=j"(r));
+    r = __builtin_mips5900_vsubbc(1, r, unit, 8, r);
+    /* matching device: read the low word of the lanes as a float. */
+    asm("sll %0,%1,0" : "=r"(x) : "r"(r));
+    return low + (high - low) * x;
+}
+#endif
+
 static inline Vec flat(Vec v)
 {
     s128 lo;
@@ -108,7 +124,11 @@ s32 func_0035253C(Attack *self, Target *target, s32 arg)
                 for (s32 i = 0; i < 2; ++i) {
                     void *part = parts[i];
                     if (part)
+#ifdef VERSION_SCPS_15096
+                        func_0020C62C(part, direction, point, range(0.06f, 0.1f),
+#else
                         func_0020C62C(part, direction, point, func_0036F548(&D_00698E48, 0.06f, 0.1f),
+#endif
                                       self->power * 0.099999994f);
                 }
             }
@@ -119,7 +139,13 @@ s32 func_0035253C(Attack *self, Target *target, s32 arg)
                 Name sound = D_00713390;
                 func_0036252C(&sound, position, 64, 64, 0, 0, 0, 1.0f);
                 Handle handle;
+#ifdef VERSION_SCPS_15096
+                f32 size = range(1.3f, 1.5f);
+                /* matching device: the size goes through a general register before it is packed. */
+                asm("" : "+r"(size));
+#else
                 f32 size = func_0036F548(&D_00698E48, 1.3f, 1.5f);
+#endif
                 func_00165494(&handle, effect, point, m2c_ee_vec4_bits(size, size, size, 0.0f), direction);
             }
             self->finish(answer);

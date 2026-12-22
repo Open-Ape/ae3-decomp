@@ -226,8 +226,10 @@ extern "C" void func_0047B6AC(Actor *p)
             if (a)
                 func_001043E8(a, 8, 1);
         }
+#ifndef VERSION_SCPS_15096
         func_0027651C(p->model, 1);
         func_0027651C(p->shadow, 1);
+#endif
         break;
     }
     case 1: {

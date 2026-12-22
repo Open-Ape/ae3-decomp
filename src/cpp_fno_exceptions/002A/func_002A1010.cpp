@@ -68,7 +68,11 @@ void func_0038E2E8(Group *, f32, f32);
 void func_002A2438(Options *);
 void func_00537140(void *);
 void func_0038C16C(Cursor *);
+#ifdef VERSION_SCPS_15096
+void func_0038C1A0(Cursor *, s32);
+#else
 void func_0038C1A0(Cursor *, s32, const char *, const char *);
+#endif
 void func_0038C44C(Cursor *, f32, f32, f32);
 void func_0038C444(Cursor *, s32);
 void func_0038C618(Cursor *, f32, f32);
@@ -168,7 +172,11 @@ extern "C" void func_002A1010()
     func_0038C16C(cursor);
     D_006925D4 = cursor;
     D_0069260C->cursor = cursor;
+#ifdef VERSION_SCPS_15096
+    func_0038C1A0(cursor, 1);
+#else
     func_0038C1A0(cursor, 1, D_006F3938, D_006F3940);
+#endif
     func_0038C44C(D_006925D4, 0.0f, 0.0f, 0.0f);
     func_0038C444(D_006925D4, 1);
     func_0038C618(D_006925D4, 1.0f, 1.0f);

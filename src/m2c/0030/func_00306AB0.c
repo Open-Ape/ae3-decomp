@@ -33,7 +33,9 @@ void func_00306AB0(void *arg, s32 index)
     s128 v, lo;
     /* matching device: pack the upper pair in s0 for both calls. */
     register s128 hi asm("s0");
+#ifndef VERSION_SCPS_15096
     f32 saved;
+#endif
     f32 position;
     f32 value;
     void *name;
@@ -43,11 +45,20 @@ void func_00306AB0(void *arg, s32 index)
     s32 y2;
     s32 base;
     s32 group;
+#ifndef VERSION_SCPS_15096
     f32 unit;
+#endif
     s32 second;
     s32 first;
+#ifdef VERSION_SCPS_15096
+    /* matching device: preserve the byte offset in s6. */
+    register s32 offset asm("s6");
+    /* matching device: pass the new handle in a0 on both paths. */
+    register s32 current asm("a0");
+#else
     /* matching device: preserve the byte offset in s7. */
     register s32 offset asm("s7");
+#endif
     s32 selectedOffset;
     s32 otherOffset;
     s32 i;
@@ -79,12 +90,31 @@ void func_00306AB0(void *arg, s32 index)
         sprintf(buffer, D_00703FB0, D_00696690[group][first].code);
         func_0035AB88(name, D_00703FC0);
         M2C_FIELD(slot, s32 *, 0x1C08) = func_001E8BE8(&D_00703FD0, buffer, name);
+#ifdef VERSION_SCPS_15096
+        current = M2C_FIELD(slot, s32 *, 0x1C08);
+        f32 lowWord = 0.73f;
+        /* matching device: pack the two scale factors before reusing t7 for 1.0f. */
+        register f32 highWord asm("t7") = 0.82f;
+        lo = m2c_ee_ppacw_bits(highWord, lowWord);
+#endif
     } else {
         s32 stride = group * 0x508;
         M2C_FIELD(self + stride, f32 *, 0x9CC) = 30.0f;
         M2C_FIELD(slot, s32 *, 0x1C08) = func_001E8D68(&D_00703FE0, &D_00703FF0);
+#ifdef VERSION_SCPS_15096
+        current = M2C_FIELD(slot, s32 *, 0x1C08);
+        lo = m2c_ee_ppacw_bits(0.5f, 0.5f);
+#endif
     }
     slot = self + offset;
+#ifdef VERSION_SCPS_15096
+    /* matching device: pack the upper lanes in s0 with the same input register as the second slot. */
+    register f32 one asm("t7") = 1.0f;
+    __asm__("ppacw %0,%1,%2" : "=r"(hi) : "r"(one), "r"(one));
+    v = m2c_ee_ppacw(hi, lo);
+    second = -1;
+    func_001E7708(func_003704E8(current), v);
+#else
     unit = 1.0f;
     s32 lowWord = 0x3F3AE148;
     s32 highWord = 0x3F51EB85;
@@ -97,19 +127,26 @@ void func_00306AB0(void *arg, s32 index)
     v = m2c_ee_ppacw(hi, lo);
     second = -1;
     func_001E7708(func_003704E8(M2C_FIELD(slot, s32 *, 0x1C08)), v);
+#endif
     func_001E744C(func_003704E8(M2C_FIELD(slot, s32 *, 0x1C08)), 1);
     func_001E7484(func_003704E8(M2C_FIELD(slot, s32 *, 0x1C08)), 1);
     func_001E7490(func_003704E8(M2C_FIELD(slot, s32 *, 0x1C08)), 0);
     if (*M2C_FIELD(self, s32 **, 0x1C30) == 2) {
         coords2 = func_00256F00(self + 0x1BAC);
         M2C_FIELD(buffer, Pair *, 0x10) = *(Pair *)coords2;
+#ifndef VERSION_SCPS_15096
         saved = unit;
+#endif
         x2 = M2C_FIELD(buffer, Pair *, 0x10).x;
         y2 = M2C_FIELD(buffer, Pair *, 0x10).y;
         second = (x2 * 4) + y2;
         position = (f32) second;
         second = x2 + (y2 * 2);
+#ifdef VERSION_SCPS_15096
+        M2C_FIELD(self, f32 *, 0x4D4) = (f32) (position + 1.0f);
+#else
         M2C_FIELD(self, f32 *, 0x4D4) = (f32) (position + saved);
+#endif
         if (func_0037052C(M2C_FIELD(slot, s32 *, 0x1C10)) & 0xFF) {
             func_001F0268(func_003704E8(M2C_FIELD(slot, s32 *, 0x1C10)));
         }

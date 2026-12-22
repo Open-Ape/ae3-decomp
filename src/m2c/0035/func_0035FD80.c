@@ -147,6 +147,14 @@ extern M2C_UNK D_00772900;
 void func_0035FD80(void) {
     M2C_FIELD(D_00697F10, s32 *, 0x10) = (s32) (M2C_FIELD(D_00697F10, s32 *, 0x10) + 1);
     func_003FD170();
+#ifdef VERSION_SCPS_15096
+    func_00369310(D_006981D0, 0);
+    func_00369078(D_006981D0);
+    func_00369964(D_006981D8, 0);
+    func_0035BD40(D_00697D4C);
+    func_00368AB4(D_006981C8);
+    func_003678E0(D_006981A8);
+#else
     if (D_006981D0 != 0) {
         func_00369310(D_006981D0, 0);
         func_00369078(D_006981D0);
@@ -163,5 +171,6 @@ void func_0035FD80(void) {
     if (D_006981A8 != 0) {
         func_003678E0(D_006981A8);
     }
+#endif
     func_00366614();
 }

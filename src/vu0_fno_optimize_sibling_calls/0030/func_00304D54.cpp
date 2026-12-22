@@ -71,14 +71,22 @@ void func_00304D54(Self *self, Task *task)
     case 0:
         break;
     case 1: {
+#ifdef VERSION_SCPS_15096
+        Vec step = self->velocity;
+#else
         Vec step = Scale(self->velocity, 59.94f / D_00635484);
+#endif
         Subject *subject = self->slots[self->current].subject;
         self->target = subject->pos;
         self->eye = Add((Vec)subject->pos, Scale(step, 10.0f));
         break;
     }
     case 2: {
+#ifdef VERSION_SCPS_15096
+        Vec step = self->velocity;
+#else
         Vec step = Scale(self->velocity, 59.94f / D_00635484);
+#endif
         Subject *subject = self->slots[self->current].subject;
         self->target = subject->pos;
         self->eye = Sub((Vec)subject->pos, Scale(step, 10.0f));

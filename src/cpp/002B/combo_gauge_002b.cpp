@@ -80,6 +80,7 @@ extern "C" void func_002B20C0(ComboGauge *self)
         active = false;
     if (!(u8)func_00221644()->find(D_006F7270)->ready())
         active = false;
+#ifndef VERSION_SCPS_15096
     Mode *mode = func_00221644()->find(D_006F6F60);
     if (mode->kind() == 1)
         active = false;
@@ -93,6 +94,7 @@ extern "C" void func_002B20C0(ComboGauge *self)
         active = false;
     if (mode->kind() == 23)
         active = false;
+#endif
     if (active) {
         if (func_0029D7E8()) {
             self->frame = 0.0f;

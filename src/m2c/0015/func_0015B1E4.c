@@ -58,7 +58,9 @@ void func_0015B1E4(void)
     char buf[256];
     void *p;
 
+#ifndef VERSION_SCPS_15096
     func_00208778();
+#endif
     func_00435970(func_004359D0(), 8);
     sceDmaReset(1);
     if (D_00635474 != 0) {
@@ -127,6 +129,8 @@ void func_0015B1E4(void)
     func_0028A35C(func_0028A31C(), 0);
     _ZN7DbgDraw10initializeEv();
     _ZN11MovieSystem10initializeEv();
+#ifndef VERSION_SCPS_15096
     func_001E9320();
+#endif
     func_0024B7F8();
 }

@@ -29,7 +29,13 @@ extern Layout D_006E5780[];
 void func_001E45A0(s32, s32);
 s32 func_001E497C(s32);
 void func_001E744C(s32, s32);
+#ifdef VERSION_SCPS_15096
+void func_001E7614(s32, s128);
+#define PLACE_LABEL(label, position) func_001E7614(label, position)
+#else
 void func_001E7614(s32, s128, u8);
+#define PLACE_LABEL(label, position) func_001E7614(label, position, 0)
+#endif
 s32 func_001E8BE8(const char *, const char *, const Key *);
 void func_001F0268(s32);
 void func_0022235C(void *, s32, s32);
@@ -75,7 +81,7 @@ static inline __attribute__((always_inline)) void show(Menu *m, s32 &handle,
     key = m->image;
     handle = func_001E8BE8(D_006E5160, text, &key);
     func_001E744C(func_003704E8(handle), 1);
-    func_001E7614(func_003704E8(handle), m->position, 0);
+    PLACE_LABEL(func_003704E8(handle), m->position);
 }
 
 extern "C" void func_00224DB8(Menu *m)
@@ -137,9 +143,15 @@ extern "C" void func_00224DB8(Menu *m)
             s32 off = i * 20;
             func_0035AB88(&partKey, ((Layout *)((u8 *)base + off))->name);
             Part *part = func_002A8F60(page, &partKey);
+#ifdef VERSION_SCPS_15096
+            /* matching device: hides the table base from cse, so the second address stays (base + off)
+               and takes the base register. */
+            asm("" : "+r"(base));
+#else
             /* matching device: hides the table base from cse, so the second address stays (base + off)
                and takes the base register; the m and page uses set the s5/s6 order. */
             asm("" : "+r"(base) : "r"(m), "r"(page));
+#endif
             f32 y = ((Layout *)((u8 *)base + off))->y - m->selected * 3.5999997f;
             f32 shade = 1.0f;
             part->x = 0.5f;
@@ -166,7 +178,7 @@ extern "C" void func_00224DB8(Menu *m)
                 show(m, m->first, text, key);
                 key = m->image;
                 m->second = func_001E8BE8(D_006E5160, D_006E5260, &key);
-                func_001E7614(func_003704E8(m->second), m->position, 0);
+                PLACE_LABEL(func_003704E8(m->second), m->position);
                 func_001E744C(func_003704E8(m->second), 1);
                 func_001E45A0(func_003704E8(m->second), 0);
                 func_002A9030(page, D_006E5068, 0);

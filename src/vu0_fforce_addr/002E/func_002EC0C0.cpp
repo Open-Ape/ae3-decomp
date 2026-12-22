@@ -116,7 +116,9 @@ static inline void apply(Actor *self, Vec4 acceleration)
     v4sf v = (v4sf)self->velocity.q;
     a = __builtin_mips5900_vmulf(15, a, self->speed, a);
     a = __builtin_mips5900_vmulf(15, a, self->rate, a);
+#ifndef VERSION_SCPS_15096
     a = __builtin_mips5900_vmulf(15, a, 59.94f / D_00635484, a);
+#endif
     self->velocity.q = (u128)__builtin_mips5900_vadd(15, v, a, v);
 }
 
@@ -183,8 +185,13 @@ extern "C" void func_002EC0C0(Actor *self)
     }
     }
 
+#ifdef VERSION_SCPS_15096
+    self->position[0] = self->position[0] + self->velocity[0] * self->direction *
+                        (self->speed * self->facing) * self->rate;
+#else
     self->position[0] = self->position[0] + self->velocity[0] * (59.94f / D_00635484) *
                         (self->rate * self->speed) * (self->facing * self->direction);
+#endif
     if (func_002EB8F0(self) < 5.0f) {
         self->position[0] = self->other->position[0] - self->facing * 5.0f;
         self->direction = self->recoil;
@@ -196,12 +203,20 @@ extern "C" void func_002EC0C0(Actor *self)
     if (less(self->arena->limit, self->position[0]))
         self->position[0] = self->arena->limit;
 
+#ifdef VERSION_SCPS_15096
+    self->position[1] = self->position[1] + self->velocity[1] * self->speed * self->rate;
+#else
     self->position[1] = self->position[1] + self->velocity[1] * (59.94f / D_00635484) *
                         (self->rate * self->speed);
+#endif
     if (self->position[1] < 0.0f)
         self->position[1] = 0.0f;
+#ifdef VERSION_SCPS_15096
+    self->position[2] = self->position[2] + self->velocity[2] * self->speed * self->rate;
+#else
     self->position[2] = self->position[2] + self->velocity[2] * (59.94f / D_00635484) *
                         (self->rate * self->speed);
+#endif
     f32 full = 1.0f;
     self->guard = full <? (self->guard + 1.0f / (D_00635484 * 2.0f));
 }

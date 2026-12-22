@@ -15,13 +15,19 @@ struct State {
 
 struct Fade { f32 value, duration, target, rate; };
 struct Object {
+#ifndef VERSION_SCPS_15096
     u8 pad[0x10];
+#endif
     State state;
     u8 gap8C[0x64];
     void *model;
     u8 gapF4[12];
     s128 position;
+#ifdef VERSION_SCPS_15096
+    u8 gap110[0xE0];
+#else
     u8 gap110[0x100];
+#endif
     void *second, *third;
     u8 gap218[0x1740-0x218];
     u8 first[0x80], next[0x1BC4-0x17C0];

@@ -23,17 +23,27 @@ extern "C" void func_002A4004(State *p)
         goto down;
     if (prev == 3) {
         p->state = 1;
+#ifdef VERSION_SCPS_15096
+        if (p->count >= 6)
+            p->count = 6;
+#else
         if (p->count >= 7)
             p->count = 6;
         else
             p->count += 1;
+#endif
     } else if (prev == 0) {
 down:
         p->state = 2;
+#ifdef VERSION_SCPS_15096
+        if (p->count >= 5)
+            p->count = 5;
+#else
         if (p->count >= 6)
             p->count = 5;
         else
             p->count -= 1;
+#endif
     }
 
     if (prev != p->state) {

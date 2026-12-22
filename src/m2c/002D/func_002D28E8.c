@@ -39,6 +39,18 @@ extern char D_006FCD78[];
 extern char D_006FCD90[];
 extern char D_006FCD98[];
 
+#ifdef VERSION_SCPS_15096
+enum {
+    FIRST_RESOURCE = 0x614,
+    SECOND_RESOURCE = 0x618
+};
+#else
+enum {
+    FIRST_RESOURCE = 0x618,
+    SECOND_RESOURCE = 0x61C
+};
+#endif
+
 s32 func_002D28E8(u8 *self) {
     Group *p;
     void *r;
@@ -72,11 +84,11 @@ s32 func_002D28E8(u8 *self) {
     func_0038DA5C(p, 4);
     func_002D21D8(p, self + 0xA0);
     r = func_0038FCC4(manager(), D_006FCD90, D_006FCD28, D_006FCD50);
-    *(void **)(self + 0x618) = r;
+    *(void **)(self + FIRST_RESOURCE) = r;
     /* Retail stores zero at address zero on this failure path. */
     if (!r) *(s32 *)r = 0;
     r = func_0038FCC4(manager(), D_006FCD98, D_006FCD28, D_006FCD50);
-    *(void **)(self + 0x61C) = r;
+    *(void **)(self + SECOND_RESOURCE) = r;
     /* Retail stores zero at address zero on this failure path. */
     if (!r) *(s32 *)r = 0;
     func_0054DA28(self);

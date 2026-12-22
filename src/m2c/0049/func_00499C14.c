@@ -14,7 +14,11 @@ s32 func_0012FF24(void *, s32);
 void func_001E744C(void *, s32);
 u8 func_001E7470(void *);
 void func_001E7484(void *, s32);
+#ifdef VERSION_SCPS_15096
+void func_001E7614(void *, m2c_ee_v4si);
+#else
 void func_001E7614(void *, m2c_ee_v4si, u8);
+#endif
 void func_001E7708(void *, m2c_ee_v4si);
 s32 func_001E8BE8(const char *, const char *, QuadwordPair);
 void func_001F0268(void *);
@@ -82,8 +86,13 @@ void func_00499C14(Panel *panel, u8 clear)
         func_001E744C((void *)func_003704E8(*slot), 1);
         func_001E7470((void *)func_003704E8(*slot));
         func_001E7484((void *)func_003704E8(*slot), 1);
+#ifdef VERSION_SCPS_15096
+        func_001E7614((void *)func_003704E8(*slot),
+                      (m2c_ee_v4si)m2c_ee_vec4_bits(48.0f, i * 28 + 164, 1.0f, 1.0f));
+#else
         func_001E7614((void *)func_003704E8(*slot),
                       (m2c_ee_v4si)m2c_ee_vec4_bits(48.0f, i * 28 + 164, 1.0f, 1.0f), 0);
+#endif
         func_001E7708((void *)func_003704E8(*slot),
                       (m2c_ee_v4si)m2c_ee_vec4_bits(0.5f, 0.48f, 1.0f, 0.0f));
     }

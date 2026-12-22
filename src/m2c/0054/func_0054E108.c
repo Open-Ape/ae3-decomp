@@ -15,7 +15,11 @@ typedef struct {
     s32 step, next, index, count, unknown70;
     s32 hasIcon, hasSystem, present;
     u32 mask;
+#ifdef VERSION_SCPS_15096
+    s32 unknown84[6];
+#else
     s32 unknown84[7];
+#endif
     SaveFile *buffer;
 } LoadState;
 typedef struct {
@@ -67,7 +71,11 @@ void func_0054E108(Screen *self)
 
     switch (self->load.step) {
     case 0: {
+#ifdef VERSION_SCPS_15096
+        const char *path = "BISCPS-15096-M00";
+#else
         const char *path = func_002CF278();
+#endif
         func_002569E0(storage(), path);
         if (!state->buffer)
             state->buffer = func_0036EDAC(0x8000, D_006FCE10, D_006FCDE0);
@@ -76,7 +84,11 @@ void func_0054E108(Screen *self)
     }
     case 1: {
         char name[32];
+#ifdef VERSION_SCPS_15096
+        sprintf(name, "BISCPS-15096-M0%d", self->slot);
+#else
         sprintf(name, func_002CF2B8(), self->slot);
+#endif
         SaveFile *buffer = state->buffer;
         s32 size = header.size + 0x10;
         if (func_00256A60(storage(), name, buffer, size) & 0xFF)

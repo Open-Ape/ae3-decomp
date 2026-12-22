@@ -97,5 +97,8 @@ extern s32 D_007717A8;
 
 void func_0015B720(void) {
     func_0015B1E4();
+#ifdef VERSION_SCPS_15096
+    func_0015B4FC();
+#endif
     func_0015B930();
 }

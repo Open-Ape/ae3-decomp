@@ -42,8 +42,12 @@ struct Actor {
     u8 pad740[4];
     f32 f744;
     u8 pad748[8];
+#ifdef VERSION_SCPS_15096
+    u8 b754, b755, b756, b757;
+#else
     f32 f750;
     u8 b754, b755, b756, b757, b758, pad759[3];
+#endif
     Node *first, *second;
     u8 pad764[4];
     void *w768;
@@ -145,7 +149,9 @@ void func_0054FED8(Actor *self)
     self->b755 = 0;
     self->b756 = 0;
     self->b757 = 0;
+#ifndef VERSION_SCPS_15096
     self->b758 = 0;
+#endif
     self->w770 = 0;
     self->w778 = 0;
     self->q240 = PackB(zero, zero, zero, zero);
@@ -160,7 +166,9 @@ void func_0054FED8(Actor *self)
         func_00276780(self, D_00700580);
         func_00276780(self, D_007005A0);
     }
+#ifndef VERSION_SCPS_15096
     f32 one = 1.0f;
+#endif
     func_00276780(self, D_007005C0);
     func_00276780(self, D_007005E0);
     func_00276780(self, D_00700600);
@@ -169,10 +177,20 @@ void func_0054FED8(Actor *self)
     func_002773BC(self);
     func_00276320(self, D_00700660);
     {
+#ifdef VERSION_SCPS_15096
+        self->scale = PackA(1.1f, 1.1f, 1.1f, 1.0f);
+#else
         self->scale = PackA(1.1f, 1.1f, 1.1f, one);
+#endif
         /* matching device: read both halves of the name before the flag stores. */
         const Name &from = D_00700680;
+#ifdef VERSION_SCPS_15096
+        /* matching device: fixed register for the first half, so both reads stay ahead of the flags. */
+        register s128 low asm("t5") = from.half[0];
+        s128 high = from.half[1];
+#else
         s128 low = from.half[0], high = from.half[1];
+#endif
         self->fB0 = 5.0f;
         self->bAD = 1;
         func_002767B8(self, Name(low, high), 0);
@@ -197,14 +215,23 @@ void func_0054FED8(Actor *self)
     self->w70C = 0xA;
     void *extra = _Znwj(0x18);
     func_002EA6DC(extra, self);
+#ifndef VERSION_SCPS_15096
     self->f750 = one;
+#endif
     self->w768 = extra;
     {
+#ifdef VERSION_SCPS_15096
+        self->rows[0] = 0;
+        self->rows[1] = 0;
+        self->rows[2] = 0;
+        self->rows[3] = 0;
+#else
         /* matching device: hold the zero quadword in the original register. */
         register s128 none asm("t4") = 0;
         self->rows[1] = none;
         self->rows[2] = none;
         self->rows[3] = none;
         self->rows[0] = none;
+#endif
     }
 }

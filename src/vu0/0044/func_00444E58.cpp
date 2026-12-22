@@ -16,11 +16,19 @@ struct Matrix {
 
 /* Inferred from the flag test and the placement vectors. */
 struct Actor {
+#ifdef VERSION_SCPS_15096
+    u8 pad[0x100];
+#else
     u8 pad[0x110];
+#endif
     u128 facing, scale;
     u8 gap130[0x10];
     u128 offsets[4];
+#ifdef VERSION_SCPS_15096
+    u8 gap170[0x60];
+#else
     u8 gap180[0x80];
+#endif
     u128 shake;
     u8 gap210[0x354];
     bool plain;

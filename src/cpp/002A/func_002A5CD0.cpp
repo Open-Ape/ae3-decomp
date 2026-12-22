@@ -270,12 +270,20 @@ extern "C" void func_002A5CD0(Options *self)
         light(self->top[0]);
     else
         dim(self->top[0]);
+#ifdef VERSION_SCPS_15096
+    func_0038DB5C(self->models[5], func_0038E4BC(self->models[5], D_006F5FE0), self->top[0]);
+#else
     func_0038DB5C(self->models[5], func_0038E4BC(self->models[5], D_006F5FE0), 0.0f);
+#endif
     if (!has(func_002716BC(), D_006F5DC0))
         light(self->top[1]);
     else
         dim(self->top[1]);
+#ifdef VERSION_SCPS_15096
+    func_0038DB5C(self->models[5], func_0038E4BC(self->models[5], D_006F5FF0), self->top[1]);
+#else
     func_0038DB5C(self->models[5], func_0038E4BC(self->models[5], D_006F5FF0), 0.0f);
+#endif
     if (has(func_002716BC(), D_006F5DE0))
         light(self->top[2]);
     else

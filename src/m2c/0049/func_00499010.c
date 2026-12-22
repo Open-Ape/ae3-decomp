@@ -12,7 +12,11 @@ typedef struct {
 void func_001E744C(void *, s32);
 u8 func_001E7470(void *);
 void func_001E7484(void *, s32);
+#ifdef VERSION_SCPS_15096
+void func_001E7614(void *, s128);
+#else
 void func_001E7614(void *, s128, u8);
+#endif
 void func_001E7708(void *, s128);
 s32 func_001E8BE8(const char *, const char *, QuadwordPair);
 void func_001F0268(void *);
@@ -75,7 +79,11 @@ void func_00499010(Panel *panel, s32 page)
         func_001E744C((void *)func_003704E8(*slot), 1);
         func_001E7470((void *)func_003704E8(*slot));
         func_001E7484((void *)func_003704E8(*slot), 1);
+#ifdef VERSION_SCPS_15096
+        func_001E7614((void *)func_003704E8(*slot), m2c_ee_vec4_bits(32.0f, i * 28 + 236, 1.0f, 1.0f));
+#else
         func_001E7614((void *)func_003704E8(*slot), m2c_ee_vec4_bits(32.0f, i * 28 + 236, 1.0f, 1.0f), 0);
+#endif
         func_001E7708((void *)func_003704E8(*slot), m2c_ee_vec4_bits(0.5f, 0.48f, 1.0f, 0.0f));
     }
 }

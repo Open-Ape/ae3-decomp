@@ -24,8 +24,10 @@ struct State {
     u32 flags;       /* 0x6F4 */
     u8 pad6F8[0x28];
     f32 timer;       /* 0x720 */
+#ifndef VERSION_SCPS_15096
     u8 pad724[0x2C];
     f32 scale;       /* 0x750 */
+#endif
 };
 
 extern "C" {
@@ -126,7 +128,11 @@ void func_002E5424(State *self)
             self->dir = unit(self->dir);
             self->speed *= 0.2f;
             self->flags &= ~0x4000000;
+#ifdef VERSION_SCPS_15096
+            self->delta = add(self->delta, scale(scale(self->dir, self->speed), sign));
+#else
             self->delta = add(self->delta, scale(scale(scale(self->dir, self->speed), sign), self->scale));
+#endif
             if (sign < zero)
                 self->flags |= 0x4000000;
         }

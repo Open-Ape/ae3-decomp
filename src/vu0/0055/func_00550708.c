@@ -30,6 +30,10 @@ void func_00550708(void *self, void *input, s32 mode)
             M2C_FIELD(body, v4sf *, 0x240) = __builtin_mips5900_vadd(15, position, (v4sf)offset, position);
         }
         if (mode != 3)
+#ifdef VERSION_SCPS_15096
+            M2C_FIELD(body, _Bool *, 0x752) = 1;
+#else
             M2C_FIELD(body, _Bool *, 0x756) = 1;
+#endif
     }
 }

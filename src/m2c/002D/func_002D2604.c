@@ -17,7 +17,11 @@ typedef struct {
     s32 field55C, field560;
     s16 field564;
     s32 index;
+#ifdef VERSION_SCPS_15096
+    u8 gap[0x61C - 0x56C];
+#else
     u8 gap[0x620 - 0x56C];
+#endif
     s32 field620;
 } State;
 

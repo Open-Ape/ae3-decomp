@@ -72,6 +72,11 @@ void func_0053D950(Menu *menu, f32 alpha);
 }
 
 
+#ifdef VERSION_SCPS_15096
+extern "C" s32 D_006354CC; /* language */
+static inline bool isLanguage(s32 language) { return D_006354CC == language; }
+#endif
+
 static inline Name Lookup(void *x, Name key) { return func_003714A0(x, key); }
 void func_0053D950(Menu *menu, f32 alpha) {
     Name name;
@@ -108,7 +113,11 @@ void func_0053D950(Menu *menu, f32 alpha) {
             func_0038DAC8(menu->group, menu->ids[1][i], 0xC);
             func_0038DAC8(menu->group, menu->ids[2][i], 0xC);
         } else {
+#ifdef VERSION_SCPS_15096
+            if (isLanguage(1) && i != D_0073FF28) {
+#else
             if (D_00647930 && i != D_0073FF28) {
+#endif
                 func_0038DAC8(menu->group, menu->ids[0][i], 0xC);
                 func_0038DAC8(menu->group, menu->ids[1][i], 0xC);
                 func_0038DAC8(menu->group, menu->ids[2][i], 0xC);

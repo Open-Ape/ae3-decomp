@@ -104,7 +104,11 @@ void func_001E744C(Item *, s32);
 void func_001E7484(Item *, s32);
 void func_001E7490(Item *, s32);
 void func_001E3F58(Item *, s32);
+#ifdef VERSION_SCPS_15096
+void func_001E7614(Item *, s128);
+#else
 void func_001E7510(Item *, s128);
+#endif
 void func_001E7708(Item *, s128);
 void func_001F792C(Calendar *);
 void func_001F7964(Calendar *);
@@ -387,9 +391,11 @@ static inline f32 absolute(f32 a)
 /* Pictures are drawn for a screen of 448 lines. */
 static inline void fitHeight(Anim *s)
 {
+#ifndef VERSION_SCPS_15096
     f32 height = D_00649DC4;
     s->width = s->width * height * (1.0f / 448.0f);
     s->height = s->height * height * (1.0f / 448.0f);
+#endif
 }
 
 static inline void setUv(Anim *s, f32 left, f32 top, f32 right, f32 bottom)
@@ -497,7 +503,11 @@ void Obj::TodayResult(Step *step)
             s->flags &= ~2;
             setPosition(s, D_00647710[place].x, D_00647710[place].y);
             func_00288BD4(s, 0, 1);
+#ifdef VERSION_SCPS_15096
+            setUv(s, 0.0f, i * 0.25f + 0.01f, 1.0f, (i + 1.0f) * 0.25f);
+#else
             setUv(s, 0.0f, i * 0.25f + 0.02f, 1.0f, (i + 1.0f) * 0.25f - 0.01f);
+#endif
             if (i < 3)
                 func_0020050C(this, 4, 0, D_006DDE70, D_00647710[place].x, D_00647710[place].y + 0.04687499627f, 224.0f,
                               40.0f, 1);
@@ -531,9 +541,15 @@ void Obj::TodayResult(Step *step)
             fitHeight(s);
             setPivot(s, 0.5f, 0.5f);
             if (i == 0)
+#ifdef VERSION_SCPS_15096
+                setUv(s, 0.5f, 0.0f, 0.75f, 1.0f);
+            else
+                setUv(s, 0.75f, 0.0f, 1.0f, 1.0f);
+#else
                 setUv(s, 0.5f, 0.0f, 0.75f, 0.965f);
             else
                 setUv(s, 0.75f, 0.0f, 1.0f, 0.965f);
+#endif
             s->flags &= ~2;
             func_00288BD4(s, 0, 1);
             func_002586B8(s, vec(1.0f, 1.0f, 1.0f, 0.0f), vec(1.0f, 1.0f, 1.0f, 0.0f));
@@ -581,15 +597,36 @@ void Obj::TodayResult(Step *step)
             lookAt(D_0064943C, vec(0.0f, 5.0f, 0.0f, 1.0f), vec(0.0f, -1.0f, 0.0f, 1.0f),
                    vec(0.0f, 5.0f, 30.0f, 1.0f), 0.0f);
             func_001FEE18(this, 0, &date);
+#ifdef VERSION_SCPS_15096
+            func_001E7614(func_003704E8(labels[0]), vec(40.0f, 70.0f, 1.0f, 1.0f));
+            func_001E7614(func_003704E8(texts[0]), vec(168.0f, 70.0f, 1.0f, 1.0f));
+#else
             func_001E7510(func_003704E8(labels[0]), vec(0.078125f, 0.15624999f, 1.0f, 1.0f));
             func_001E7510(func_003704E8(texts[0]), vec(0.296875f, 0.15624999f, 1.0f, 1.0f));
             func_001E7708(func_003704E8(texts[0]), vec(0.5f, 0.7f, 1.0f, 1.0f));
+#endif
 
             Name key;
             Calendar newYear;
             func_001F7A90(&newYear, date.year, 1, 1);
             s32 day = func_001F7C88(&newYear, (Calendar *)&date);
             Item *item;
+#ifdef VERSION_SCPS_15096
+#define SHOW_TEXT(slot, format, group, positionX, positionY) \
+            RELEASE(texts[slot + 1]); \
+            sprintf(key.text(), format, fortunes[slot][day]); \
+            texts[slot + 1] = func_001E8BE8(group, key.text(), Name(D_006DDCC0)); \
+            item = func_003704E8(texts[slot + 1]); \
+            func_001E7614(item, vec(positionX, positionY, 1.0f, 1.0f)); \
+            func_001E744C(func_003704E8(texts[slot + 1]), 1); \
+            func_001E7490(func_003704E8(texts[slot + 1]), 0); \
+            func_001E7484(func_003704E8(texts[slot + 1]), 1)
+
+            SHOW_TEXT(0, D_006DDEB0, D_006DDEC0, 272.0f, 162.0f);
+            SHOW_TEXT(1, D_006DDED0, D_006DDEE0, 272.0f, 234.0f);
+            SHOW_TEXT(2, D_006DDEF0, D_006DDF00, 272.0f, 306.0f);
+            SHOW_TEXT(3, D_006DDF10, D_006DDF28, 48.0f, 364.0f);
+#else
 #define SHOW_TEXT(slot, format, group, positionX, positionY) \
             RELEASE(texts[slot + 1]); \
             sprintf(key.text(), format, fortunes[slot][day]); \
@@ -606,6 +643,7 @@ void Obj::TodayResult(Step *step)
             SHOW_TEXT(1, D_006DDED0, D_006DDEE0, 0.53125f, 0.51339281f);
             SHOW_TEXT(2, D_006DDEF0, D_006DDF00, 0.53125f, 0.68080348f);
             SHOW_TEXT(3, D_006DDF10, D_006DDF28, 0.09375f, 0.80357134f);
+#endif
 #undef SHOW_TEXT
             for (s32 i = 0; i < 5; ++i) {
                 if (fortunes[1][day] < D_006477D0[i])
@@ -623,6 +661,7 @@ void Obj::TodayResult(Step *step)
     case 3: {
         s32 direction = 0;
         s32 changed = 0;
+#ifndef VERSION_SCPS_15096
         if (D_00635470 != 2) {
             /* Debug view: step through all texts. */
             s32 moved = 0;
@@ -671,6 +710,7 @@ void Obj::TodayResult(Step *step)
                 }
             }
         }
+#endif
         if (func_0038AA78(keys, 2) == 3 || func_0038AA78(keys, 2) == 7) {
             direction = -1;
             func_00258994(arrows[0], 1, 1);

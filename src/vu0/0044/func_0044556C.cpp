@@ -49,11 +49,19 @@ struct Body {
 };
 
 struct Actor {
+#ifdef VERSION_SCPS_15096
+    Body body;
+#else
     u8 pad[0x10];
     Body body;
+#endif
     u8 gap120[0x50];
     u128 push;
+#ifdef VERSION_SCPS_15096
+    u8 gap170[0x70];
+#else
     u8 gap180[0x90];
+#endif
     Model *second, *third;
     u8 gap218[0x1A08];
     u128 pull;

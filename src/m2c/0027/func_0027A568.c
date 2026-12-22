@@ -92,7 +92,11 @@ s32 func_0027A568(void) {
     temp_t7 = *D_00649DB0;
     var_v0 = 0;
     if (temp_t7 != NULL) {
+#ifdef VERSION_SCPS_15096
+        var_v0 = M2C_FIELD(temp_t7, s32 *, 8) == 3;
+#else
         var_v0 = M2C_FIELD(temp_t7, s32 *, 8) == 7;
+#endif
     }
     return var_v0 & 0xFF;
 }

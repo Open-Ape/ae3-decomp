@@ -109,9 +109,18 @@ Decompilation failure in function func_00522BD8:
 Cannot find branch target .L00522BC4
 */
 
+#ifdef VERSION_SCPS_15096
+extern s32 D_006354CC; /* language */
+static inline _Bool isLanguage(s32 language) { return D_006354CC == language; }
+#endif
+
 void func_0052BDEC(void **arg0) {
     func_0029B120();
+#ifdef VERSION_SCPS_15096
+    if (!isLanguage(1)) {
+#else
     if (D_00647930 == 0) {
+#endif
         M2C_FIELD(*arg0, void (**)(void **), 0x14)(arg0);
     }
 }

@@ -294,7 +294,9 @@ Please include it in the input .s file(s), or in an additional file.
 void func_0015B480(void) {
     void *temp_s0;
 
+#ifndef VERSION_SCPS_15096
     func_001E93E4();
+#endif
     func_0031A474();
     func_0024788C();
     temp_s0 = D_0064943C;

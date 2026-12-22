@@ -89,8 +89,12 @@ void func_004618CC(Object *self)
         Target *target = hits.items[i].target;
         if (func_00221668(target)) {
             s32 part = hits.items[i].part;
+#ifdef VERSION_SCPS_15096
+            Message message((Vec)(s128)0, nextSerial());
+#else
             Vec zero = __builtin_mips5900_vsub(15, unit, unit, unit);
             Message message(__builtin_mips5900_vsub(15, zero, owner->direction, zero), nextSerial());
+#endif
             /* matching device: the answer is tested with its low bit flipped. */
             if ((target->vt->notify(target, owner, part, &message) ^ 1) == 0) {
                 func_0010CD14(owner->effect);

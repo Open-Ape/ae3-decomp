@@ -7,7 +7,11 @@ void func_001E7464(s32, s32);
 void func_001E7484(s32, s32);
 void func_001E7490(s32, s32);
 f32 func_001E74AC(s32, f32);
+#ifdef VERSION_SCPS_15096
+void func_001E7614(s32, s128);
+#else
 void func_001E7614(s32, s128, u8);
+#endif
 void func_001E7708(s32, s128);
 typedef struct { s128 a, b; } Name;
 s32 func_001E8BE8(const char *, const char *, Name);
@@ -58,9 +62,15 @@ void func_005339F0(void *self) {
             func_001E744C(func_003704E8(M2C_FIELD(self, s32 *, 0xA4)), 1);
             func_001E7490(func_003704E8(M2C_FIELD(self, s32 *, 0xA4)), 0);
             func_001E7484(func_003704E8(M2C_FIELD(self, s32 *, 0xA4)), 1);
+#ifdef VERSION_SCPS_15096
+            func_001E7464(func_003704E8(M2C_FIELD(self, s32 *, 0xA4)), 1);
+            firstPosition = MakeVector(264.0f, 28.0f, 1.0f, 1.0f);
+            func_001E7614(func_003704E8(M2C_FIELD(self, s32 *, 0xA4)), firstPosition);
+#else
             func_001E7464(func_003704E8(M2C_FIELD(self, s32 *, 0xA4)), 0);
             firstPosition = MakeVector(176.0f, 28.0f, 1.0f, 1.0f);
             func_001E7614(func_003704E8(M2C_FIELD(self, s32 *, 0xA4)), firstPosition, 0);
+#endif
             func_001E74AC(func_003704E8(M2C_FIELD(self, s32 *, 0xA4)), 0.0f);
         }
         snprintf(key, 0x20, D_006F2A10, M2C_FIELD(self, s32 *, 0xB4));
@@ -73,9 +83,20 @@ void func_005339F0(void *self) {
             func_001E7484(func_003704E8(M2C_FIELD(self, s32 *, 0xA8)), 1);
             func_001E7464(func_003704E8(M2C_FIELD(self, s32 *, 0xA8)), 1);
             secondPosition = MakeVector(256.0f, 312.0f, 1.0f, 1.0f);
+#ifdef VERSION_SCPS_15096
+            func_001E7614(func_003704E8(M2C_FIELD(self, s32 *, 0xA8)), secondPosition);
+#else
             func_001E7614(func_003704E8(M2C_FIELD(self, s32 *, 0xA8)), secondPosition, 0);
+#endif
             func_001E74AC(func_003704E8(M2C_FIELD(self, s32 *, 0xA8)), 0.0f);
         }
+#ifdef VERSION_SCPS_15096
+        {
+            s32 b = M2C_FIELD(M2C_FIELD(self, void **, 0xBC), s32 *, 0x5C);
+            s32 a = M2C_FIELD(M2C_FIELD(self, void **, 0xBC), s32 *, 0x58);
+            snprintf(key, 32, D_006F2A20, a, b);
+        }
+#else
         switch (D_006354CC) {
         case 0: case 1:
             {
@@ -107,6 +128,7 @@ void func_005339F0(void *self) {
             }
             break;
         }
+#endif
         third = func_001E8D68(D_006F27B8, (s32)key);
         M2C_FIELD(self, s32 *, 0xAC) = third;
         if (func_0037052C(third) & 0xFF) {
@@ -116,7 +138,11 @@ void func_005339F0(void *self) {
             func_001E7490(func_003704E8(M2C_FIELD(self, s32 *, 0xAC)), 0);
             func_001E7484(func_003704E8(M2C_FIELD(self, s32 *, 0xAC)), 1);
             thirdPosition = MakeVector(380.0f, 112.0f, 1.0f, 1.0f);
+#ifdef VERSION_SCPS_15096
+            func_001E7614(func_003704E8(M2C_FIELD(self, s32 *, 0xAC)), thirdPosition);
+#else
             func_001E7614(func_003704E8(M2C_FIELD(self, s32 *, 0xAC)), thirdPosition, 0);
+#endif
             func_001E74AC(func_003704E8(M2C_FIELD(self, s32 *, 0xAC)), 0.0f);
         }
     }

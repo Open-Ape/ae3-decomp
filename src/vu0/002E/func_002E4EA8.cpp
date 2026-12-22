@@ -19,8 +19,10 @@ struct Self {
     u8 pad6B0[0x24];
     f32 power;
     f32 speed;
+#ifndef VERSION_SCPS_15096
     u8 pad6DC[0x74];
     f32 scale;
+#endif
 };
 
 extern "C" {
@@ -89,12 +91,21 @@ static inline v4sf Normalized(v4sf v)
 extern "C" void func_002E4EA8(Self *self)
 {
     f32 s = self->power;
+#ifdef VERSION_SCPS_15096
+    if (s > 0.8f)
+        self->v230 = __builtin_mips5900_vadd(15, self->v230,
+            __builtin_mips5900_vmulf(15, __builtin_mips5900_vmulf(15, self->v220, s, self->v220), 0.6666666f, self->v220), self->v230);
+    else if (s > 0)
+        self->v230 = __builtin_mips5900_vadd(15, self->v230,
+            __builtin_mips5900_vmulf(15, __builtin_mips5900_vmulf(15, self->v220, s, self->v220), 0.25f, self->v220), self->v230);
+#else
     if (s > 0.8f)
         self->v230 = __builtin_mips5900_vadd(15, self->v230,
             __builtin_mips5900_vmulf(15, __builtin_mips5900_vmulf(15, __builtin_mips5900_vmulf(15, self->v220, s, self->v220), 0.6666666f, self->v220), self->scale, self->v220), self->v230);
     else if (s > 0)
         self->v230 = __builtin_mips5900_vadd(15, self->v230,
             __builtin_mips5900_vmulf(15, __builtin_mips5900_vmulf(15, __builtin_mips5900_vmulf(15, self->v220, s, self->v220), 0.25f, self->v220), self->scale, self->v220), self->v230);
+#endif
     f32 zero = 0;
     v4sf in = self->v680;
     if (Dot(in, in) > zero) {
@@ -107,10 +118,17 @@ extern "C" void func_002E4EA8(Self *self)
             v4sf c = __builtin_mips5900_vopmsub(__builtin_mips5900_vopmula(self->v220, self->v680), self->v680, self->v220);
             up = __builtin_mips5900_vsub(13, vz, vz, up);
             up = __builtin_mips5900_vaddbc(2, vz, vz, 8, up);
+#ifdef VERSION_SCPS_15096
+            if (Dot(c, up) < zero)
+                self->v250 = __builtin_mips5900_vadd(15, self->v250, (v4sf)MakeVec4(zero, self->power * -0.31415924f, zero, zero), self->v250);
+            else
+                self->v250 = __builtin_mips5900_vadd(15, self->v250, (v4sf)MakeVec4(zero, self->power * 0.31415924f, zero, zero), self->v250);
+#else
             if (Dot(c, up) < zero)
                 self->v250 = __builtin_mips5900_vadd(15, self->v250, (v4sf)MakeVec4(zero, self->power * self->scale * -0.31415924f, zero, zero), self->v250);
             else
                 self->v250 = __builtin_mips5900_vadd(15, self->v250, (v4sf)MakeVec4(zero, self->power * self->scale * 0.31415924f, zero, zero), self->v250);
+#endif
         } else {
             v4sf a = __builtin_mips5900_vmulf(15, self->v220, 0.5f, a);
             v4sf b = __builtin_mips5900_vmulf(15, self->v680, 0.5f, b);

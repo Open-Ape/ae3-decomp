@@ -25,8 +25,12 @@ static inline Vec Transform(const Matrix *m, Vec v)
 /* Inferred from the position row, paired effect updates and count-controlled loop. */
 struct Name { s128 data[2]; };
 struct Object {
+#ifdef VERSION_SCPS_15096
+    u8 owner[0x1E0];
+#else
     u8 pad[0x10];
     u8 owner[0x200];
+#endif
     void *model;
     u8 gap214[0x6DC];
     u8 effect[0xA50], first[0x80], last[0x480], part[0x52C];

@@ -16,7 +16,16 @@ struct Matrix {
     }
 };
 struct Output { u8 pad[0x20]; u128 first, second, field40, velocity, position; };
-struct MatrixOwner { u8 pad[0x6F4]; u32 flags; u8 pad6F8[0x68]; void *model; };
+struct MatrixOwner {
+    u8 pad[0x6F4];
+    u32 flags;
+#ifdef VERSION_SCPS_15096
+    u8 pad6F8[0x60];
+#else
+    u8 pad6F8[0x68];
+#endif
+    void *model;
+};
 
 extern "C" {
 extern const Name D_006F8E90, D_006F8EB0;

@@ -15,9 +15,15 @@ void func_001F0318(void) {
 void func_001F0320(void) {
 }
 
+#ifdef VERSION_SCPS_15096
+void func_001F04BC(char *p, long v) {
+    *(long *)(p + 8) = v;
+}
+#else
 void func_001F04BC(char *p, int v) {
     *(int *)(p + 8) = v;
 }
+#endif
 
 void func_001F05DC(void) {
 }
@@ -140,8 +146,18 @@ void func_001F0DD8(void) {
 void func_001F0DE0(void) {
 }
 
+#ifdef VERSION_SCPS_15096
+unsigned long func_003B11D0(int r, int g, int b, int a, float q);
+void func_0055D54C(int x, int y, int w, int h, unsigned long color, int arg5);
+
+void func_001F11C4(char *p) {
+    unsigned long color = func_003B11D0(200, 200, 200, 112, 1.0f);
+    func_0055D54C(*(int *)(p + 0x18), *(int *)(p + 0x1C), *(int *)(p + 0x20), *(int *)(p + 0x24), color, 0);
+}
+#else
 void func_001F11C4(void) {
 }
+#endif
 
 void func_001F11CC(void) {
 }

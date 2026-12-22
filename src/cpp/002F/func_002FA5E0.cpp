@@ -129,7 +129,11 @@ struct Obj {
 typedef void (Obj::*Handler)(Step *);
 
 extern "C" {
+#ifdef VERSION_SCPS_15096
+extern s32 D_00649DC4;
+#else
 extern s32 D_006354CC;
+#endif
 extern Pad D_00699D38[];
 u32 func_0025B1E0(Step *);
 void func_0025B208(Step *, s32, s32);
@@ -173,6 +177,9 @@ void func_001E7484(void *, s32);
 void func_001E7490(void *, s32);
 /* matching device: the matched definition types the vector as v4si. */
 void func_001E7510(void *, s128);
+#ifdef VERSION_SCPS_15096
+void func_001E7614(void *, s128);
+#endif
 /* matching device: the matched definition types the vector as v4si. */
 void func_001E7708(void *, s128);
 /* matching device: the matched definition takes the name by value; it is passed by address either way. */
@@ -202,6 +209,13 @@ extern "C" void func_002FA5E0(Obj *self, Step *step)
         { "apefist_time1", "apefist_time2", "apefist_time3" },
         { "apefist_life1", "apefist_life2", "apefist_life3" },
     };
+#ifdef VERSION_SCPS_15096
+    Vector positions[3][3] = {
+        { Vector(208.0f, 220.0f, 0.0f, 0.0f), Vector(344.0f, 220.0f, 0.0f, 0.0f), Vector(0.0f, 0.0f, 0.0f, 0.0f) },
+        { Vector(224.0f, 268.0f, 0.0f, 0.0f), Vector(296.0f, 268.0f, 0.0f, 0.0f), Vector(376.0f, 268.0f, 0.0f, 0.0f) },
+        { Vector(224.0f, 316.0f, 0.0f, 0.0f), Vector(296.0f, 316.0f, 0.0f, 0.0f), Vector(368.0f, 316.0f, 0.0f, 0.0f) },
+    };
+#else
     Vector positions[15][3][3] = {
         { { Vector(0.40625f, 220.0f * (1.0f / 448.0f), 0.0f, 0.0f),
             Vector(0.671875f, 220.0f * (1.0f / 448.0f), 0.0f, 0.0f),
@@ -476,6 +490,7 @@ extern "C" void func_002FA5E0(Obj *self, Step *step)
             Vector(0.73f, 0.82f, 1.0f, 0.0f),
             Vector(0.73f, 0.82f, 1.0f, 0.0f) } },
     };
+#endif
     const char *headings[3] = { "apefist_round", "apefist_time", "apefist_life" };
 
     Name aux;
@@ -515,7 +530,11 @@ extern "C" void func_002FA5E0(Obj *self, Step *step)
         self->monitor.release();
         func_0035AB88(&temp, "minigame_manual");
         self->monitor.id = func_001E8BE8("monitor", "apefist_opt", temp);
+#ifdef VERSION_SCPS_15096
+        func_001E7614(self->monitor.text(), Vec4(49.0f, 88.0f, 1.0f, 1.0f));
+#else
         func_001E7510(self->monitor.text(), Vec4(0.095703125f, 0.19642855f, 1.0f, 1.0f));
+#endif
         func_001E7708(self->monitor.text(), Vec4(0.73f, 0.82f, 1.0f, 1.0f));
         func_001E7470(self->monitor.text());
         func_001E744C(self->monitor.text(), 1);
@@ -537,12 +556,18 @@ extern "C" void func_002FA5E0(Obj *self, Step *step)
 
             func_0035AB88(&temp, headings[i]);
             func_00256EE0(&self->choices[i], func_003713F8(save, temp), 0);
+#ifdef VERSION_SCPS_15096
+            s128 position = Vec4(0.0625f, (i * 48.0f + 144.0f) / D_00649DC4, 0.0f, 0.0f);
+#else
             s128 position = Vec4(0.0625f, (i * 48.0f + 144.0f) * (1.0f / 448.0f), 0.0f, 0.0f);
+#endif
             zero = Vec4(0.0f, 0.0f, 0.0f, 0.0f);
             func_0035AB88(&temp, "default");
             func_002579F8(&self->list, 0, i, position, zero, "monitor", headings[i], temp);
         }
+#ifndef VERSION_SCPS_15096
         s32 stage = D_006354CC;
+#endif
         func_00257B88(&self->list, 3, zero, 0.5f);
         for (s32 i = 0; i < 3; i++) {
             Pair sel = *(Pair *)func_00256F00(&self->choices[i]);
@@ -556,8 +581,12 @@ extern "C" void func_002FA5E0(Obj *self, Step *step)
                     func_001E744C(item.text(), 1);
                     func_001E7484(item.text(), 1);
                     func_001E7490(item.text(), 0);
+#ifdef VERSION_SCPS_15096
+                    func_001E7614(item.text(), positions[i][j].v);
+#else
                     func_001E7510(item.text(), (positions[stage][i] + j)->v);
                     func_001E7708(item.text(), (scales[stage][i] + j)->v);
+#endif
                     if (j == sel.a) {
                         func_001E4BC4(item.text(), 0, 1.0f, 1.0f, 0.0f, 1.0f, 0.0f);
                     } else {

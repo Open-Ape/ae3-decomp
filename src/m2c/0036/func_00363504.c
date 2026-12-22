@@ -130,5 +130,7 @@ extern void *D_00744D48;
 
 void func_00363504(void) {
     func_003658A4();
+#ifndef VERSION_SCPS_15096
     D_00697F95 = 1;
+#endif
 }

@@ -1,0 +1,1 @@
+-O2 -G0 -fno-gcse -malign-loops=2

@@ -157,7 +157,11 @@ s32 Sound::BGM__LoadByExdb(const char *name, bool files, bool flag)
     if (!files) {
         s32 s = func_003704E8(func_001EF82C(func_003704E8(D_00697F10->aC), D_00714140));
         void *p = func_0041B800(0x40);
+#ifdef VERSION_SCPS_15096
+        func_0035CAF8(p, 0);
+#else
         func_0035CAF8(p, e);
+#endif
         r = func_001EF4CC(s, p);
         func_0035CFD4(func_003704E8(r), 0, bank, ext, extSize, s20.c_str(), loop);
     } else {

@@ -274,9 +274,11 @@ extern s32 D_007726B0;
 void func_0026CBC4(void) {
     u8 *p;
 
+#ifndef VERSION_SCPS_15096
     if (D_006496F4 == NULL) {
         return;
     }
+#endif
     if (func_00284178() != 0) {
         return;
     }

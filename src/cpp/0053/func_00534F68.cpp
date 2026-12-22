@@ -106,11 +106,17 @@ extern "C" void func_00534F68(Loader *self)
             self->current = next;
             func_00535E1C(self, id);
             func_00535B14(self->scene, 0, 0);
+#ifdef VERSION_SCPS_15096
+            Model *model = self->scene->model;
+            model->looping = 0;
+            model->frame = 0x80000000;
+#else
             Scene *scene = self->scene;
             Model *model = scene->model;
             model->frame = 0x80000000;
             model->looping = 0;
             func_005347D8(scene);
+#endif
             self->pending = true;
         }
     }

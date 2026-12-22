@@ -5,6 +5,30 @@ extern const char D_00691FC0[], D_006EF3A8[];
 int strcmp(const char *, const char *);
 char *strcat(char *, const char *);
 
+#ifdef VERSION_SCPS_15096
+/* One or two rows of ten eight-byte entries. */
+char *func_0028E500(char *self)
+{
+    self[0x36C] = 0;
+    if (M2C_FIELD(self, s32 *, 0x328)) {
+        s32 i;
+        s32 len = 9;
+        if (M2C_FIELD(self, s32 *, 0x238))
+            len = 19;
+        for (; len >= 0; --len) {
+            if (strcmp(self + 0x46C + len * 8, D_00691FC0))
+                break;
+        }
+        ++len;
+        for (i = 0; i < len; ++i) {
+            if (i == 10)
+                strcat(self + 0x36C, D_006EF3A8);
+            strcat(self + 0x36C, self + 0x46C + 8 * i);
+        }
+    }
+    return self + 0x36C;
+}
+#else
 /* The eight-byte fields appear to be strings. The output starts at 0x3B0. */
 char *func_0028E500(char *self)
 {
@@ -54,3 +78,4 @@ done: ;
     asm("" : "+r"(receiver));
     return receiver + 0x3B0;
 }
+#endif

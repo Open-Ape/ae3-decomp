@@ -33,7 +33,11 @@ void func_002565D8(Input *);
 void func_00256640(Input *);
 void func_001E45A0(void *, s32);
 void func_001E71C0(void *);
+#ifdef VERSION_SCPS_15096
+void func_001E7614(void *, m2c_ee_v4si);
+#else
 void func_001E7614(void *, m2c_ee_v4si, u8);
+#endif
 s32 func_001E8BE8(const char *, const char *, Key);
 void func_001F0268(Item *);
 Item *func_003704E8(s32);
@@ -84,7 +88,11 @@ static inline __attribute__((always_inline)) void show(Menu *m, const char *text
 {
     Key key = src;
     m->handle = func_001E8BE8(D_006FAAC0, text, key);
+#ifdef VERSION_SCPS_15096
+    func_001E7614(func_003704E8(m->handle), position(64, 128, 1, 1));
+#else
     func_001E7614(func_003704E8(m->handle), position(64, 128, 1, 1), 0);
+#endif
     func_001E45A0(func_003704E8(m->handle), 0);
     func_001E71C0(func_003704E8(m->handle));
 }

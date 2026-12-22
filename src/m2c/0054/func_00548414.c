@@ -25,7 +25,11 @@ void func_00548414(void *self)
     state = M2C_FIELD(self, s32 *, 0x84);
     switch (state) {
         case 0: {
+#ifdef VERSION_SCPS_15096
+            source = (s32)"BISCPS-15096-M00";
+#else
             source = func_002C50C0();
+#endif
             if (D_0072C798 == 0)
             {
                 func_002565D8(&D_00771530);
@@ -76,7 +80,11 @@ void func_00548414(void *self)
                 M2C_FIELD(self, s32 *, 0xA0) = func_005485FC(self, &D_006FABC0, M2C_FIELD(self, s32 *, 0x94));
                 do
                 {
+#ifdef VERSION_SCPS_15096
+                    sprintf(buffer, "BISCPS-15096-M0%d", i);
+#else
                     sprintf(buffer, (const char *)func_002C5100(), i);
+#endif
                     if (func_005485FC(self, buffer, M2C_FIELD(self, s32 *, 0x94)) != 0)
                     {
                         M2C_FIELD(self, s32 *, 0xA8) = (s32) ((M2C_FIELD(self, s32 *, 0xA8)) | (1 << i));

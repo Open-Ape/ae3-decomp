@@ -18,7 +18,11 @@ void func_001F0268(void *);
 s32 func_001E8D68(const char *, s32);
 void func_001E744C(void *, s32);
 void func_001E7708(void *, m2c_ee_v4si);
+#ifdef VERSION_SCPS_15096
+void func_001E7614(void *, m2c_ee_v4si);
+#else
 void func_001E7614(void *, m2c_ee_v4si, u8);
+#endif
 void func_001E7510(void *, m2c_ee_v4si);
 }
 
@@ -42,8 +46,13 @@ extern "C" void func_0038B320(DisplayPanel *panel, u32 index, const char *name, 
         func_001E744C((void *)func_003704E8(ROW.handle), 1);
         func_001E7708((void *)func_003704E8(ROW.handle),
                       (m2c_ee_v4si)m2c_ee_vec4_bits(0.73f, 0.82f, 1, 1));
+#ifdef VERSION_SCPS_15096
+        func_001E7614((void *)func_003704E8(ROW.handle),
+                      (m2c_ee_v4si)m2c_ee_vec4_bits(38, 320, 1, 1));
+#else
         func_001E7614((void *)func_003704E8(ROW.handle),
                       (m2c_ee_v4si)m2c_ee_vec4_bits(38, 320, 1, 1), 0);
+#endif
         break;
     /* The two matching position cases have separate jump table targets. */
     case 3:

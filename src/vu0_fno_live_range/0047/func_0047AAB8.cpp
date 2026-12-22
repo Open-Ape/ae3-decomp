@@ -232,8 +232,10 @@ extern "C" void func_0047AAB8(Actor *p)
         }
         func_0010CD14(p->effect19A0);
         func_001043E8(p, 6, 1);
+#ifndef VERSION_SCPS_15096
         func_0010EFE0(p->model, D_006BF9E0);
         func_0010EFE0(p->other, D_006BF9E0);
+#endif
         break;
     }
 }

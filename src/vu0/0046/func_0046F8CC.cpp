@@ -144,13 +144,17 @@ static inline __attribute__((always_inline)) void Finish(Actor *p, Frame &f, boo
 {
     func_00202DE8(1.0f, 0.33f);
     func_0026CCC0();
+#ifndef VERSION_SCPS_15096
     if (skip)
         func_0026CD6C(0.3f);
+#endif
     func_00105378(p->transform);
     func_0010BC58();
     func_00104470(p, 1);
+#ifndef VERSION_SCPS_15096
     if (!skip)
         p->position = Pack(0, 0, 0, 0);
+#endif
     func_00105FD4(Pack(0, 0, -80, 0));
     func_00108990(D_006BF1D8, skip ? 0.8f : 0.0f);
     p->delay = 1.2f;
@@ -210,7 +214,11 @@ extern "C" void func_0046F8CC(Actor *p)
         func_0020B0C4(f.first);
         break;
     case 2:
+#ifdef VERSION_SCPS_15096
+        p->active = 0;
+#else
         p->active = 1;
+#endif
         if (func_0010B37C(p->clip)) {
             func_00104470(p, 1);
             func_0010857C();

@@ -13,6 +13,8 @@ extern s32 func_0043DF08(s32);
 
 s32 func_0035D940(void)
 {
+#ifndef VERSION_SCPS_15096
     func_0036EDE8(D_00742C48.unk70);
+#endif
     return func_0043DF08(D_00742C48.unk10);
 }

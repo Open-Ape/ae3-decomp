@@ -4,6 +4,16 @@
 typedef struct {
     u8 pad0[8];
     s32 state;
+#ifdef VERSION_SCPS_15096
+    u8 padC[0x30];
+    s32 *value;
+    u8 pad40[0x14];
+    s32 limit;
+    u8 pad58[4];
+    s32 offset;
+    u8 pad60[0xD];
+    u8 flag;
+#else
     u8 padC[0x3C];
     s32 *value;
     u8 pad4C[0x18];
@@ -12,6 +22,7 @@ typedef struct {
     s32 offset;
     u8 pad70[0xD];
     u8 flag;
+#endif
 } Object;
 
 Object *func_003F7018(void);
@@ -33,7 +44,11 @@ s32 func_0024CD04(s32 unused, u32 op, s32 a, s32 b)
         func_0024CA3C(obj, a, b);
         goto zero;
     case 4:
+#ifdef VERSION_SCPS_15096
+        obj->state = 6;
+#else
         obj->state = 10;
+#endif
         result = 0;
         break;
     case 8: {
@@ -42,7 +57,11 @@ s32 func_0024CD04(s32 unused, u32 op, s32 a, s32 b)
             result = -2;
             break;
         }
+#ifdef VERSION_SCPS_15096
+        if (obj->state == 4) {
+#else
         if (obj->state == 8) {
+#endif
             result = -2;
             /* matching device: keep this exit separate so the limit load is annulled. */
             asm("");
@@ -63,7 +82,11 @@ s32 func_0024CD04(s32 unused, u32 op, s32 a, s32 b)
             result = -2;
             break;
         }
+#ifdef VERSION_SCPS_15096
+        obj->state = 3;
+#else
         obj->state = 7;
+#endif
         goto zero;
     /* Include every opcode in the jump table, even the no-ops. */
     case 2:

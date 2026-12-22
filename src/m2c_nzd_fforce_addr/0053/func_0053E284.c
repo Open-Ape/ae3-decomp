@@ -55,6 +55,7 @@ void func_0053E284(void *arg0) {
         s32 second = (strcmp((const char *)&copy, &D_006F7B08) == 0);
         if (first & second) return;
     }
+#ifndef VERSION_SCPS_15096
     {
         s32 first = (D_0073FF28 == 0x17);
         s32 second = (D_0073FF2C == 0x17);
@@ -65,6 +66,7 @@ void func_0053E284(void *arg0) {
         s32 second = (D_0073FF2C == 0x19);
         if (first & second) return;
     }
+#endif
     base = (void *)((u32)D_00740610 - 0x6C0);
     count = func_0025C9E0((D_0073FF28 << 6) + base, 0);
     if (count == func_0025C8D0((D_0073FF28 << 6) + base, 0)) {

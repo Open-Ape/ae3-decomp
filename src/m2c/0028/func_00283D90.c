@@ -32,7 +32,11 @@ void func_00283D90(void)
         D_00649DC4 = 0x200;
     else
         D_00649DC4 = 0x1C0;
+#ifdef VERSION_SCPS_15096
+    p = func_0041B800(0x370);
+#else
     p = func_0041B800(0x380);
+#endif
     func_0051DF88(p, 0x200, D_00649DC4, 0x800, 0x800);
     D_00649DC0 = p;
     cfg.unk0 = 0;

@@ -9,7 +9,12 @@ extern u8 D_006A5E20[];
 void *malloc(u32) throw();
 void *func_0044E280(u32) throw();
 void func_0016E3FC(void *, void *);
+#ifdef VERSION_SCPS_15096
+extern u8 D_00698E48[];
+f32 func_0036F4D4(void *);
+#else
 f32 func_00168DAC();
+#endif
 }
 
 /* Layout inferred from the two range and five curve initializers. */
@@ -48,8 +53,13 @@ struct Sample {
     Curve *curve;
 
     void set(Curve *c) {
+#ifdef VERSION_SCPS_15096
+        f32 a = c->start + (c->startMax - c->start) * func_0036F4D4(D_00698E48);
+        f32 b = c->end + (c->endMax - c->end) * func_0036F4D4(D_00698E48);
+#else
         f32 a = c->start + (c->startMax - c->start) * func_00168DAC();
         f32 b = c->end + (c->endMax - c->end) * func_00168DAC();
+#endif
         f32 d;
         if (c->relative)
             d = b;

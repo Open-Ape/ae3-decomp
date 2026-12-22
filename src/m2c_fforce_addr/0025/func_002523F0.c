@@ -28,7 +28,11 @@ extern char D_00771798[];
 extern void func_0049A688(void *);
 extern void func_00627128(String *, const char *, Allocator *);
 extern void func_00252924(String *);
+#ifdef VERSION_SCPS_15096
+extern u8 func_001DB074(void *, u32 *, const char *, s32, s32);
+#else
 extern u8 func_001DB074(void *, u32 *, char *, s32, s32, s32, s32);
+#endif
 extern u8 func_001DA880(void *, s32, u8, s32);
 extern u8 func_001DB6A4(void *, s32, s32 *);
 extern u8 func_001DB798(void *, s32);
@@ -52,6 +56,30 @@ s32 func_002523F0(Owner *owner, const char *path, s32 a, s32 b)
 
     for (i = 0; i < 1; ++i) {
         if (!owner->table.entries[i]) {
+#ifdef VERSION_SCPS_15096
+            u32 request;
+            s32 file;
+            Entry *entry;
+
+            if (!D_0072C7A0) {
+                func_0049A688(D_00771798);
+                D_0072C7A0 = 1;
+            }
+            char *device = D_00771798;
+
+            if (!func_001DB074(device, &request, path, 1, 0x1B6))
+                return -1;
+            func_001DA880(device, request, 1, 0);
+            func_001DB6A4(device, request, &file);
+            func_001DB798(device, request);
+            if (file < 0)
+                return file;
+            entry = _Znwj(sizeof(Entry));
+            entry->a = -1;
+            entry->file = file;
+            entry->b = -1;
+            owner->table.entries[i] = entry;
+#else
             String s;
             Allocator alloc;
             u32 request;
@@ -85,6 +113,7 @@ s32 func_002523F0(Owner *owner, const char *path, s32 a, s32 b)
             entry->b = -1;
             owner->table.entries[i] = entry;
             release(&s, &alloc);
+#endif
             return i;
         }
     }

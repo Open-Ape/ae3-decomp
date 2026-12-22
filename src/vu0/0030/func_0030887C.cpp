@@ -179,7 +179,9 @@ void func_0030887C(Obj *self, Step *step)
     case 1: {
         Menu *m = &self->f238;
         s32 i;
+#ifndef VERSION_SCPS_15096
         s32 n;
+#endif
         v4si zero;
 
         func_00288498(1, 0x40, 0);
@@ -193,10 +195,14 @@ void func_0030887C(Obj *self, Step *step)
         func_0028E96C(m, 3, 1, "play2");
         func_0028E96C(m, 4, 1, "sousa");
         func_0028E96C(m, 5, 1, "play_stop");
+#ifndef VERSION_SCPS_15096
         n = D_006354CC;
+#endif
         for (i = 0; i < 4; i++) {
             Item *e = func_0028EB48(m, i + 2, 0);
+#ifndef VERSION_SCPS_15096
             v4sf *row = &D_006968A0[n * 4 + i];
+#endif
             {
                 // Retail packs the zero half in t7 and copies it to the saved register (por s2,zero,t7).
                 register v4si h asm("$15"); /* matching device: register pin */
@@ -204,8 +210,13 @@ void func_0030887C(Obj *self, Step *step)
                 zero = h;
             }
             s128 pos = Add((v4sf)Pack(zero, e->x, e->y), (v4sf)Pack(zero, 1.0f / 128.0f, 12.0f / (f32)D_00649DC4));
+#ifdef VERSION_SCPS_15096
+            /* matching device: keep the packed scale in s0 across name construction. */
+            register v4si scale asm("s0") = Vec4(0.8f, 0.8f, 1.0f, 1.0f);
+#else
             pos = Add((v4sf)pos, *row);
             v4si scale = Vec4a(0.8f, 0.8f, 1.0f, 1.0f);
+#endif
 
             func_002579F8(&self->f8E0, 0, i, pos, scale, 0, 0, func_0035AB88("default"));
         }

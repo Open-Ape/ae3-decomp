@@ -13,7 +13,7 @@ extern s32 D_00649DC4;
 s32 func_001019B8(Info001019B8 *);
 s32 func_0036EE88(void);
 s32 func_0036EEBC(void);
-s32 func_0049A570(char *, s32, s32);
+void func_0049A570(char *, s32, s32);
 s64 GetTimerSystemTime(void);
 s32 func_0015BDE0(void);
 void *func_0015BA58(s32, s32);
@@ -46,10 +46,11 @@ void func_001595D0(void) {
     D_00731240 = now;
     pct = n < 0x67 ? 100 : n;
     obj = func_0015BA58(func_0015BDE0(), 2);
+#ifdef VERSION_SCPS_15096
+    func_0015BE88(obj, 0xC, 0x1A4);
+#else
     func_0015BE88(obj, 0xC, D_00649DC4 - 0x1C);
-    mode = 0x2A;
-    if (func_00284178() == 0) {
-        mode = 0x3A;
-    }
+#endif
+    mode = func_00284178() ? '*' : ':';
     func_0015BE30(obj, "REGN:%s HEAP:%s SYNC%c%d%% STREAM:%d", buf1, buf2, mode, pct, func_0035E3C8());
 }

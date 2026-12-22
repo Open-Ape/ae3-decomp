@@ -3,7 +3,11 @@
 #include "m2c_ee_packed.h"
 
 void func_001E744C(s32, s32);
+#ifdef VERSION_SCPS_15096
+void func_001E7614(s32, s128);
+#else
 void func_001E7614(s32, s128, s32);
+#endif
 void func_001E7708(s32, s128);
 s32 func_00252B3C(s32, const char *, s32, s32);
 s32 func_00252C18(s32);
@@ -30,7 +34,12 @@ void func_002B5AFC(void *, s32);
 void func_002B8354(s32, f32, f32);
 s32 func_003704E8(s32);
 s32 func_0037052C(s32);
+#ifdef VERSION_SCPS_15096
+void func_0038C1A0(void *, s32);
+extern s32 D_006923B0; /* card file name */
+#else
 void func_0038C1A0(void *, s32, const char *, const char *);
+#endif
 void func_0038C444(void *, s32);
 void func_0038C44C(void *, f32, f32, f32);
 void func_0038C618(void *, f32, f32);
@@ -98,7 +107,11 @@ void func_0053141C(u8 *screen)
 
         M2C_FIELD(screen, s128 *, 0x30) = position;
         if (func_0037052C(M2C_FIELD(screen, s32 *, 0x70)) & 0xFF) {
+#ifdef VERSION_SCPS_15096
+            func_001E7614(func_003704E8(M2C_FIELD(screen, s32 *, 0x70)), position);
+#else
             func_001E7614(func_003704E8(M2C_FIELD(screen, s32 *, 0x70)), position, 0);
+#endif
         }
 
         scale = m2c_ee_vec4_bits(0.75f, 0.75f, 1.0f, 1.0f);
@@ -121,7 +134,11 @@ void func_0053141C(u8 *screen)
         position = m2c_ee_vec4_bits(48.0f, 80.0f, 1.0f, 1.0f);
         M2C_FIELD(screen, s128 *, 0x80) = position;
         if (func_0037052C(M2C_FIELD(screen, s32 *, 0xC0)) & 0xFF) {
+#ifdef VERSION_SCPS_15096
+            func_001E7614(func_003704E8(M2C_FIELD(screen, s32 *, 0xC0)), position);
+#else
             func_001E7614(func_003704E8(M2C_FIELD(screen, s32 *, 0xC0)), position, 0);
+#endif
         }
         M2C_FIELD(screen, s128 *, 0x90) = scale;
         if (func_0037052C(M2C_FIELD(screen, s32 *, 0xC0)) & 0xFF) {
@@ -138,10 +155,17 @@ void func_0053141C(u8 *screen)
             func_002B43A0(screen + 0x470, "etc/memorycard", "ui_memcard_retsave", 0x1E);
             func_002B44C4(baseGroup, "face");
         }
+#ifndef VERSION_SCPS_15096
         staticGroup = screen + 0x4D0;
+#endif
         func_002B43A0(screen + 0x350, "etc/memorycard", "ui_memcard_window", 0x1E);
         func_002B43A0(screen + 0x410, "etc/memorycard", "ui_memcard_yesno", 0x1E);
+#ifdef VERSION_SCPS_15096
+        staticGroup = screen + 0x4D0;
+        func_0038C1A0(staticGroup, 0x1E);
+#else
         func_0038C1A0(staticGroup, 0x1E, "/static", "ui_static");
+#endif
         func_0038C444(staticGroup, 0);
         menu = screen + 0xD0;
         base = screen + 0x230;
@@ -178,8 +202,12 @@ void func_0053141C(u8 *screen)
         }
         {
             void *manager = &D_00771530;
+#ifdef VERSION_SCPS_15096
+            func_002569E0(manager, D_006923B0);
+#else
             int value = func_0029BC38();
             func_002569E0(manager, value);
+#endif
         }
         if (D_0072C798 == 0) {
             func_002565D8(&D_00771530);

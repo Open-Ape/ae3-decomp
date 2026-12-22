@@ -91,5 +91,9 @@ extern M2C_UNK D_007726B8;
 extern s32 D_007726BC;
 
 void func_0028419C(void) {
+#ifdef VERSION_SCPS_15096
+    M2C_FIELD(D_00649DC0, s8 *, 0x368) = 1;
+#else
     M2C_FIELD(D_00649DC0, s8 *, 0x378) = 1;
+#endif
 }

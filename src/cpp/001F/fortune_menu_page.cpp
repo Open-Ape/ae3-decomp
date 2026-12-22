@@ -138,7 +138,12 @@ s32 func_003713F8(void *, const Name &);
 s32 sprintf(char *, const char *, ...);
 extern u8 D_00699D38[];
 extern Place D_006474A0[], D_006474B8[], D_00647510[];
+#ifdef VERSION_SCPS_15096
+extern Place D_00647280[];
+void func_001E7614(void *, s128);
+#else
 extern Place D_00647280[][3];
+#endif
 /* matching device: a type of its own; as s32 its read would stay in front of the store of the cursor. */
 enum Language { LANGUAGE_0, LANGUAGE_1, LANGUAGE_2, LANGUAGE_3, LANGUAGE_4, LANGUAGE_5 };
 extern Language D_006354CC;
@@ -255,9 +260,11 @@ static inline s128 vec(f32 x, f32 y, f32 z, f32 w)
 /* Pictures are drawn for a screen of 448 lines. */
 static inline void fitHeight(Anim *s)
 {
+#ifndef VERSION_SCPS_15096
     f32 height = D_00649DC4;
     s->width = s->width * height * (1.0f / 448.0f);
     s->height = s->height * height * (1.0f / 448.0f);
+#endif
 }
 
 static inline void setUv(Anim *s, f32 left, f32 top, f32 right, f32 bottom)
@@ -417,7 +424,11 @@ void Obj::SelectFortune(Step *step)
             func_00258758(buttons[i * 2], on);
             func_00258758(buttons[i * 2 + 1], on);
         }
+#ifdef VERSION_SCPS_15096
+        moveItem(2, D_00647280[chosen.b].x, D_00647280[chosen.b].y);
+#else
         moveItem(2, D_00647280[D_006354CC][chosen.b].x, D_00647280[D_006354CC][chosen.b].y);
+#endif
         cursor = 0;
         best = 0;
         for (;;) {
@@ -483,14 +494,23 @@ void Obj::SelectFortune(Step *step)
             text = func_001E8BE8("monkeytext", key, variant);
             state[3] = 4;
         } else {
+#ifdef VERSION_SCPS_15096
+            text = func_001E8D68("monkeytext", "？？？");
+#else
             text = func_001E8D68("monkeytext", "???");
+#endif
             func_0026B310(actor, vec(0.0f, 0.0f, 0.0f, 0.0f), 0.88f);
             state[3] = 2;
             moveItem(3, -0.28125f, -0.14285713f);
         }
+#ifdef VERSION_SCPS_15096
+        func_001E7614(func_003704E8(text), vec(36.0f, 349.0f, 1.0f, 1.0f));
+        func_001E7708(func_003704E8(text), vec(0.73f, 0.82f, 1.0f, 1.0f));
+#else
         func_001E7464(func_003704E8(text), 1);
         func_001E7510(func_003704E8(text), vec(0.25f, 0.7790178f, 1.0f, 1.0f));
         func_001E7708(func_003704E8(text), vec(0.55f, 0.82f, 1.0f, 1.0f));
+#endif
         func_001E744C(func_003704E8(text), 1);
         func_001E7484(func_003704E8(text), 1);
         func_001E7490(func_003704E8(text), 0);
@@ -514,7 +534,11 @@ void Obj::SelectFortune(Step *step)
                     func_00258994(buttons[i * 2], 1, 0);
                     func_00258994(buttons[i * 2 + 1], 1, 0);
                     time[2] = 0.0f;
+#ifdef VERSION_SCPS_15096
+                    moveItem(2, D_00647280[i].x, D_00647280[i].y);
+#else
                     moveItem(2, D_00647280[D_006354CC][i].x, D_00647280[D_006354CC][i].y);
+#endif
                 } else {
                     func_00258994(buttons[i * 2], 0, 0);
                     func_00258994(buttons[i * 2 + 1], 0, 0);
@@ -562,7 +586,9 @@ void Obj::SelectFortune(Step *step)
             setPosition(s, D_00647510[chosen.b].x, D_00647510[chosen.b].y);
             func_00288AB0(s, 0, -1, -1);
             fitHeight(s);
+#ifndef VERSION_SCPS_15096
             setUv(s, 0.0f, 0.0f, 1.0f, 0.99f);
+#endif
             s->flags &= ~2;
             func_00288BD4(s, 0, 1);
         }
@@ -601,7 +627,11 @@ void Obj::SelectFortune(Step *step)
             *(NameWords *)&copy = *(const NameWords *)&D_006DD750;
             text = func_001E8BE8("fortune_text", texts[chosen.b], copy);
         }
+#ifdef VERSION_SCPS_15096
+        func_001E7614(func_003704E8(text), vec(40.0f, 318.0f, 1.0f, 1.0f));
+#else
         func_001E7510(func_003704E8(text), vec(0.078125f, 0.70982134f, 1.0f, 1.0f));
+#endif
         func_001E74CC(func_003704E8(text), 0x69);
         func_001E744C(func_003704E8(text), 1);
         func_001E7484(func_003704E8(text), 1);

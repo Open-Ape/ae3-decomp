@@ -1,8 +1,9 @@
 // Functions that were written in assembly in the original program, not compiled from C or C++.
-// They have no C source here: the build takes them from the local split (asm/), and tools/progress.py reports
-// them on a line of their own, apart from the matched functions.
+// Most have a source all the same: the kernel call stubs and two cache routines are written in src/lib/sdk as C functions
+// around the instruction, and count as matched. The others have none: the build takes them from the local split (asm/), and
+// tools/progress.py reports them on a line of their own.
 //   syscall  EE kernel call stubs: load the call number, `syscall`, return (found by that exact shape)
-//   libc     the C library's string and memory routines written with 128-bit MMI instructions, setjmp and longjmp
+//   libc     setjmp and longjmp
 //   sdk      Sony SDK routines written in assembly (interrupt masking around a timer write, cache operations)
 //   mpeg     libmpeg motion compensation: 128-bit copy loops counted with the trapping `addi`, which the compiler never emits
 //   crt0     program entry and the _init / _fini wrappers
@@ -11,18 +12,6 @@
 entry = crt0
 func_00100388 = syscall
 func_00404DB8 = syscall
-memchr = libc
-memcmp = libc
-memcpy = libc
-memmove = libc
-memset = libc
-strcat = libc
-strchr = libc
-strcmp = libc
-strcpy = libc
-strlen = libc
-strncmp = libc
-strncpy = libc
 func_004356C0 = syscall
 func_004356D0 = syscall
 func_004356E0 = syscall
@@ -190,6 +179,7 @@ SetT2 = sdk
 func_00628210 = crt0
 func_00628234 = crt0
 func_0043F980 = handler
+func_0043FA80 = handler
 _copyAddRefImage = mpeg
 func_004101C8 = mpeg
 _rix_000 = mpeg
@@ -211,6 +201,3 @@ _ri0_111 = mpeg
 setjmp = libc
 longjmp = libc
 _kTLBException = handler
-// Hand-scheduled 128-bit routines of the game itself: dead shifts and filled branch slots that no EE compiler emits.
-func_00100400 = game
-func_003BDBA0 = game

@@ -70,6 +70,11 @@ extern u8 D_00699D38[], D_006B01B8[], D_0073FE20[];
 extern Name D_006F2AD0, D_006F2AF0, D_006F2B10, D_006F2B30, D_006F2B50;
 extern char D_006F2B70[];
 void func_002B5508(State *);
+#ifdef VERSION_SCPS_15096
+void func_00275C90(Model *);
+void func_0025DF0C(void *, s32);
+void func_0025D738(void *, s32);
+#endif
 bool func_0025D878(void *, s32, s32);
 s32 func_0038AA78(void *, s32);
 s32 func_0025D6A4(void *, s32);
@@ -232,8 +237,22 @@ extern "C" void func_00534188(State *s)
                     func_00278550(s->extra);
                 }
             } else {
+#ifdef VERSION_SCPS_15096
+                if (func_0025DEE4(s->loader, s->handle)) {
+                    Model *extra = s->extra;
+                    if (extra) {
+                        func_00275C90(extra);
+                        ::operator delete(extra);
+                    }
+                    s->extra = 0;
+                    func_0025DF0C(s->loader, s->handle);
+                }
+                func_0025D738(s->loader, s->handle);
+                s->id = id;
+#else
                 func_005347D8(s);
                 s->id = id;
+#endif
                 s->handle = func_0025D6A4(s->loader, id);
             }
         }

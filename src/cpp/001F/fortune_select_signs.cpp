@@ -141,9 +141,11 @@ static inline s128 vec(f32 x, f32 y, f32 z, f32 w)
 /* Pictures are drawn for a screen of 448 lines. */
 static inline void fitHeight(Anim *s)
 {
+#ifndef VERSION_SCPS_15096
     f32 height = D_00649DC4;
     s->width = s->width * height * (1.0f / 448.0f);
     s->height = s->height * height * (1.0f / 448.0f);
+#endif
 }
 
 static inline void setUv(Anim *s, f32 left, f32 top, f32 right, f32 bottom)
@@ -217,7 +219,9 @@ void Obj::SelectSigns(Step *step)
             setPosition(title, D_00646648[0].x, D_00646648[0].y);
             func_00288AB0(title, D_00646648[0].picture, -1, -1);
             fitHeight(title);
+#ifndef VERSION_SCPS_15096
             setUv(title, 0.0f, 0.0f, 1.0f, 0.99f);
+#endif
             title->flags &= ~2;
             func_00288BD4(title, 0, 1);
         }
@@ -229,7 +233,9 @@ void Obj::SelectSigns(Step *step)
             Anim *s = cursor;
             fitHeight(s);
             setPivot(s, 0.5f, 0.5f);
+#ifndef VERSION_SCPS_15096
             setUv(s, 0.0f, 0.0f, 1.0f, 0.99f);
+#endif
             s->flags &= ~2;
             func_00288BD4(s, 5, 1);
         }

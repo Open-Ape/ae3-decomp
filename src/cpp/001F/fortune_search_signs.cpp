@@ -124,9 +124,11 @@ static inline s128 vec(f32 x, f32 y, f32 z, f32 w)
 /* Pictures are drawn for a screen of 448 lines. */
 static inline void fitHeight(Anim *s)
 {
+#ifndef VERSION_SCPS_15096
     f32 height = D_00649DC4;
     s->width = s->width * height * (1.0f / 448.0f);
     s->height = s->height * height * (1.0f / 448.0f);
+#endif
 }
 
 static inline void setUv(Anim *s, f32 left, f32 top, f32 right, f32 bottom)
@@ -184,14 +186,20 @@ void Obj::SearchSigns(Step *step)
             func_00288BD4(s, 0, 1);
         }
         picture = func_00288684(4, "seiza_kennsaku_base");
+#ifdef VERSION_SCPS_15096
+#define places D_00646790
+#else
         const Place *places = D_006354D0 ? D_00646830 : D_00646790;
+#endif
         s32 place = 0;
         for (s32 i = 0; i < 2; ++i) {
             Anim *s = func_002886C0(4);
             setPosition(s, places[place].x, places[place].y);
             func_00288AB0(s, picture + places[place].picture, -1, -1);
             fitHeight(s);
+#ifndef VERSION_SCPS_15096
             setUv(s, 0.0f, 0.0f, 1.0f, 0.95f);
+#endif
             s->flags &= ~2;
             func_00288BD4(s, 0, 1);
             frames[place] = s;
@@ -200,7 +208,11 @@ void Obj::SearchSigns(Step *step)
         for (s32 i = 0; i < 2; ++i) {
             Anim *s = func_002886C0(4);
             setPosition(s, places[place].x, places[place].y);
+#ifdef VERSION_SCPS_15096
+            func_00288AB0(s, picture + places[place].picture, 30, 36);
+#else
             func_00288AB0(s, picture + places[place].picture, 30, 35);
+#endif
             fitHeight(s);
             s->sign = i + 1;
             s->flags &= ~2;
@@ -255,8 +267,10 @@ void Obj::SearchSigns(Step *step)
         for (s32 i = 0; i < 31; ++i)
             func_00256F90(&fields[1], 0, i, i + 1);
         now = *func_00256F00(&side);
+#ifndef VERSION_SCPS_15096
         if (D_006354D0)
             now.a = 1 - now.a;
+#endif
         for (s32 i = 0; i < 2; ++i) {
             if (i == now.a) {
                 func_00258758(pictures[i][2], 1);
@@ -285,8 +299,10 @@ void Obj::SearchSigns(Step *step)
         if (func_002570A0(&side, 0, 4, 0)) {
             play("COM3_NSYS_Cursor");
             now = *func_00256F00(&side);
+#ifndef VERSION_SCPS_15096
             if (D_006354D0)
                 now.a = 1 - now.a;
+#endif
             for (s32 i = 0; i < 2; ++i) {
                 if (i == now.a) {
                     func_00258994(pictures[i][2], 1, 0);
@@ -298,8 +314,10 @@ void Obj::SearchSigns(Step *step)
             }
         } else {
             s32 field = func_00256F00(&side)->a;
+#ifndef VERSION_SCPS_15096
             if (D_006354D0)
                 field = 1 - field;
+#endif
             if (func_002570A0(&fields[field], 0, 2, 0)) {
                 if (repeat > 0.045f) {
                     play("COM3_NSYS_Cursor");

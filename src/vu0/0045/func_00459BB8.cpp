@@ -90,6 +90,8 @@ struct Hit {
     bool hit;
 };
 
+/* matching device: the 1.0f of this file's constant pool, by its address, so that the address can be formed ahead of the load. */
+extern "C" const f32 D_006BB9D8;
 extern "C" {
 extern f32 D_00635488;
 extern Matrix D_0072DD10, D_0072DD50;
@@ -313,9 +315,8 @@ extern "C" void func_00459BB8(Object *self)
 
     /* matching device: keep the parameter pointer in t4 for both halves of the trail name. */
     register Params *params asm("t4") = self->params;
-    static const f32 unitScale = 1.0f;
     /* matching device: form the full scale address before loading the position. */
-    register const f32 *amount asm("t6") = &unitScale;
+    register const f32 *amount asm("t6") = &D_006BB9D8;
     s128 at = self->position;
     s32 *word = &params->trailEffect.firstWord;
     /* matching device: leave a scheduling slot for the high pair of the up vector. */

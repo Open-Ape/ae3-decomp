@@ -27,7 +27,11 @@ inline ElemRef::operator f32() const
 }
 
 struct Boss {
+#ifdef VERSION_SCPS_15096
+    u8 pad[0xF0];
+#else
     u8 pad[0x100];
+#endif
     s128 position;
     Vec4 facing;
 };

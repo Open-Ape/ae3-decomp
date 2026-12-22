@@ -158,7 +158,11 @@ Please include it in the input .s file(s), or in an additional file.
 
 typedef struct {
     s8 unk0;
+#ifdef VERSION_SCPS_15096
+    u8 pad1[15];
+#else
     u8 pad1[7];
+#endif
     s32 unk8;
     s32 unkC;
     s32 unk10;

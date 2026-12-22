@@ -52,6 +52,33 @@ struct Load {
     int count;   // 0x14
 };
 
+#ifdef VERSION_SCPS_15096
+extern "C" void func_0049BF08(String *sum, const String *a, const String *b);
+extern "C" int func_0024DD6C(Load *t, const String *name)
+{
+    Mgr *m = GetMgr();
+    String path;
+    String prefix;
+    Alloc a;
+    func_00627128(&prefix, D_006493C8, &a);
+    func_0049BF08(&path, &prefix, name);
+    int opened = func_001DAA88(m, &t->id, c_str(&path), (char *)t->buf, 0x40, 0x400);
+    Alloc b;
+    destroy(&path, &b);
+    destroy(&prefix, &b);
+    if (!opened)
+        return 0;
+    func_001DA880(m, t->id, 1, 0);
+    func_001DB6A4(m, t->id, &t->res);
+    func_001DB798(m, t->id);
+    if (t->res < 0)
+        return 0;
+    t->count = t->res;
+    t->cur = t->buf;
+    t->end = t->buf + t->res * 64;
+    return 1;
+}
+#else
 extern "C" int func_0024DD6C(Load *t, const String *name)
 {
     Mgr *m = GetMgr();
@@ -77,3 +104,4 @@ extern "C" int func_0024DD6C(Load *t, const String *name)
     destroy(&s, &a);
     return 1;
 }
+#endif

@@ -166,10 +166,17 @@ void func_00205150(void) {
         D_0073B2D0.q = D_006477F8->target;
         func_004D17F4(D_006477FC, 0);
         func_004D1724(D_006477FC, 1);
+#ifdef VERSION_SCPS_15096
+        D_0073B294 = 0.08f;
+        SetActive(&D_006477F0, 1);
+        D_0073B290 = 0.0f;
+        D_0073B298 = 0;
+#else
         D_0073B290 = 0.0f;
         D_0073B294 = func_0038FE84() * 0.08f;
         D_0073B298 = 0;
         SetActive(&D_006477F0, 1);
+#endif
     }
     func_004D144C(D_0064780C);
     counter = D_00647800;

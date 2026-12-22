@@ -27,8 +27,10 @@ struct Self {
     f32 duration, f730, weight;
     u8 pad738[8];
     void (*next)(Self *);
+#ifndef VERSION_SCPS_15096
     u8 pad744[12];
     f32 scale;
+#endif
 };
 
 extern "C" {
@@ -65,7 +67,11 @@ extern "C" void func_002E1234(Self *self)
         self->duration -= D_00635488;
         func_0036252C(Name(D_006FEE80), self->q210, 64, 64, 0, 0, 0, 1.0f);
     }
+#ifdef VERSION_SCPS_15096
+    f32 k = D_00635488 * 2.0f / self->duration;
+#else
     f32 k = D_00635488 * 2.0f / self->duration * self->scale;
+#endif
     self->timer += D_00635488;
     self->flags |= 0x321;
     self->s700 = 7;

@@ -19,10 +19,18 @@ register Vec unit asm("vf0");
 /* Inferred from the three direction tests and the segment query. */
 struct Hit { s128 point, normal; u8 gap[12]; bool hit; };
 struct Object {
+#ifdef VERSION_SCPS_15096
+    u8 pad[0xF0];
+#else
     u8 pad[0x100];
+#endif
     Vec pos;
     s128 facing;
+#ifdef VERSION_SCPS_15096
+    u8 gap[0x1C3C];
+#else
     u8 gap[0x1C5C];
+#endif
     f32 angle, threshold, distance;
 };
 

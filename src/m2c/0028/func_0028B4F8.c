@@ -616,17 +616,23 @@ Found jr instruction at _chunk.s line 16172, but the corresponding jump table is
 Please include it in the input .s file(s), or in an additional file.
 */
 
+#ifdef VERSION_SCPS_15096
+enum { FADE_OFFSET = 0x610 };
+#else
+enum { FADE_OFFSET = 0x750 };
+#endif
+
 f32 func_0028B4F8(void *arg0) {
     f32 temp_f1;
 
-    temp_f1 = M2C_FIELD(arg0, f32 *, 0x750) + (1.00000000f / (D_00635484 * M2C_FIELD(arg0, f32 *, 0x754)));
-    M2C_FIELD(arg0, f32 *, 0x750) = temp_f1;
+    temp_f1 = M2C_FIELD(arg0, f32 *, FADE_OFFSET) + (1.00000000f / (D_00635484 * M2C_FIELD(arg0, f32 *, FADE_OFFSET + 4)));
+    M2C_FIELD(arg0, f32 *, FADE_OFFSET) = temp_f1;
     if (1.00000000f < temp_f1) {
-        M2C_FIELD(arg0, f32 *, 0x750) = (f32) 1.00000000f;
-        M2C_FIELD(arg0, s8 *, 0x758) = 0;
+        M2C_FIELD(arg0, f32 *, FADE_OFFSET) = (f32) 1.00000000f;
+        M2C_FIELD(arg0, s8 *, FADE_OFFSET + 8) = 0;
     } else if (temp_f1 < 0.0f) {
-        M2C_FIELD(arg0, s8 *, 0x758) = 0;
-        M2C_FIELD(arg0, f32 *, 0x750) = 0.0f;
+        M2C_FIELD(arg0, s8 *, FADE_OFFSET + 8) = 0;
+        M2C_FIELD(arg0, f32 *, FADE_OFFSET) = 0.0f;
     }
-    return M2C_FIELD(arg0, f32 *, 0x750);
+    return M2C_FIELD(arg0, f32 *, FADE_OFFSET);
 }

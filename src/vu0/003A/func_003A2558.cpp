@@ -198,11 +198,15 @@ extern "C" void func_003A2558(Body *b, f32 dt)
                 func_003A06F8(b->rigid, scale(scale(b->world.x, 5000.0f), -pad->lx), apply(b->world.x, b->world.y, b->world.z, b->world.pos, p, p));
             }
             if (absolute(pad->ly) > 0.3f) {
+#ifdef VERSION_SCPS_15096
+                b->angle -= pad->ly * D_00635488 * 0.62831837f;
+#else
                 void *manager = func_002716BC();
                 Name name;
                 func_0035AB88(&name, D_0071FB28);
                 f32 sign = (u8)func_003713F8(manager, &name) ? -1.0f : 1.0f;
                 b->angle -= sign * D_00635488 * pad->ly * 0.62831837f;
+#endif
                 if (b->angle >= 0.5235987f)
                     b->angle = 0.5235987f;
                 if (b->angle <= -1.0471973f)

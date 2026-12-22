@@ -26,7 +26,11 @@ struct Owner {
     s16 delay;
     u8 pad6F0[4];
     s32 flags;
+#ifdef VERSION_SCPS_15096
+    u8 pad6F8[0x60];
+#else
     u8 pad6F8[0x68];
+#endif
     void *model;
 };
 struct Target {

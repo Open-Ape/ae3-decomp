@@ -52,6 +52,9 @@ static inline Archive *getArchive()
     return &D_00771798;
 }
 
+#ifdef VERSION_SCPS_15096
+extern "C" void func_0049BF08(String *sum, const String *a, const String *b);
+#endif
 extern "C" s32 func_0025035C(const String *self, const char *path)
 {
     Archive *ar = getArchive();
@@ -76,19 +79,38 @@ extern "C" s32 func_0025035C(const String *self, const char *path)
         destroy(&t, &a);
         destroy(&full, &a);
     }
+#ifdef VERSION_SCPS_15096
+    func_00627128(&t, D_006493C8, &a);
+    func_0049BF08(&full, &t, &s);
+    openf(ar, h, c_str(&full), info);
+    Alloc b;
+    destroy(&full, &b);
+    destroy(&t, &b);
+#else
     func_00627128(&full, D_006493C8, &a);
     func_00627550(&full, &s);
     func_00252924(&full);
     openf(ar, h, c_str(&full), info);
+#endif
     if (func_001DA880(ar, h, 1, 0) == 1) {
         func_001DB6A4(ar, h, &res);
         func_001DB798(ar, h);
         s32 r = res >= 0;
+#ifdef VERSION_SCPS_15096
+        destroy(&s, &b);
+        return r;
+#else
         destroy(&full, &a);
         destroy(&s, &a);
         return r;
+#endif
     }
+#ifdef VERSION_SCPS_15096
+    destroy(&s, &b);
+    return 0;
+#else
     destroy(&full, &a);
     destroy(&s, &a);
     return 0;
+#endif
 }

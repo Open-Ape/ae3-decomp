@@ -69,7 +69,11 @@ static inline u128 Raised(u128 base, f32 height)
 
 /* Layout inferred from the field offsets and VU loads. */
 struct Object {
+#ifdef VERSION_SCPS_15096
+    u8 pad[0x58];
+#else
     u8 pad[0x68];
+#endif
     s32 state;
     u8 gap[0x94];
     u128 position;

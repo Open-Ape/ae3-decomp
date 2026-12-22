@@ -45,7 +45,11 @@ void func_0052E47C(void *arg0)
         func_002A7B54(temp_a0);
     }
     if (M2C_FIELD(arg0, s32 *, 0x10) == 0) {
+#ifdef VERSION_SCPS_15096
+        func_0031A888(0x7000, 0x7200, 0x2000, 0x1C00, 0x40000000, -1, 12);
+#else
         func_0031A888(0x7000, (0x800 - ((s32)(D_00649DC4 + ((u32)D_00649DC4 >> 0x1F)) >> 1)) * 0x10, 0x2000,
                       D_00649DC4 * 0x10, 0x40000000, -1, 12);
+#endif
     }
 }

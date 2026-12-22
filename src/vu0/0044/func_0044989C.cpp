@@ -42,9 +42,17 @@ struct Node { u8 pad[0x10]; s32 exits[4]; };
 
 /* Field names follow the position sample and the grid direction choices. */
 struct Grid {
+#ifdef VERSION_SCPS_15096
+    u8 pad00[0x130];
+#else
     u8 pad00[0x140];
+#endif
     s128 position;
+#ifdef VERSION_SCPS_15096
+    u8 pad150[0x34];
+#else
     u8 pad150[0x60];
+#endif
     Cell previous, current;
     Point front, next, back;
     u8 pad1F0[0x2090-0x1F0];

@@ -74,7 +74,11 @@ struct Hit { s128 point, normal; u8 pad20[8]; s32 surface; bool found; };
 struct Delay { f32 low, high; };
 
 extern "C" {
+#ifdef VERSION_SCPS_15096
+extern f32 D_00635484, D_00635488, D_00697000, D_0069700C;
+#else
 extern f32 D_00635484, D_00635488, D_00697004;
+#endif
 extern Random D_00698E48;
 extern void *D_00697CF8;
 f32 func_0034522C(Actor *);
@@ -218,7 +222,11 @@ s32 func_00353D00(Walk *self)
         self->state = 1;
     }
     if (self->state == 1 && self->walkRange < distance)
+#ifdef VERSION_SCPS_15096
+        func_00344D90(actor)->holder->model->rate = self->walkRange * D_00697000 / D_0069700C;
+#else
         func_00344D90(actor)->holder->model->rate = self->walkRange * D_00697004;
+#endif
     if (self->state == 1 || self->state == 2) {
         if (moving) {
             if (self->phase == 2) {

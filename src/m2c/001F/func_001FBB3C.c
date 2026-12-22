@@ -59,8 +59,10 @@ void func_001FBB3C(Obj *self_, void *arg1)
     {
         Sprite *t = self->sprite;
         t->flags &= ~2;
+#ifndef VERSION_SCPS_15096
         t->sx = t->sx * (f32)D_00649DC4 * k;
         t->sy = t->sy * (f32)D_00649DC4 * k;
+#endif
         func_00288BD4(t, 0, 1);
     }
     if (func_0025B1E0(arg1) == 1) {
@@ -75,8 +77,10 @@ void func_001FBB3C(Obj *self_, void *arg1)
         __asm__("" : "+r"(b) : "r"(a));
         func_00288AB0(a, b, -1, -1);
         spr->flags &= ~2;
+#ifndef VERSION_SCPS_15096
         spr->sx = spr->sx * (f32)D_00649DC4 * k;
         spr->sy = spr->sy * (f32)D_00649DC4 * k;
+#endif
         func_00288BD4(spr, 0, 1);
     }
     func_0025B284(arg1, 2);

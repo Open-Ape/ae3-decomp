@@ -129,6 +129,16 @@ extern "C" void func_0046EE4C(Boss *self)
         func_0010D080(self->stage->first, position);
         func_0010D080(self->stage->second, next);
     }
+#ifdef VERSION_SCPS_15096
+    if (self->model && self->hidden == 1) {
+        Matrix center;
+        func_00105710(&center, func_0010F894(self->model), D_006BEAD8);
+        s128 position = center.w;
+        Name name;
+        func_0035AB88(&name, D_006BF080);
+        func_00108710(position, &name);
+    }
+#else
     if (self->model) {
         Matrix center;
         func_00105710(&center, func_0010F894(self->model), D_006BEAD8);
@@ -144,4 +154,5 @@ extern "C" void func_0046EE4C(Boss *self)
             func_001087A0(offset, &name);
         }
     }
+#endif
 }

@@ -113,7 +113,11 @@ extern s32 D_00742CB4;
 extern void *D_00744CD0;
 
 typedef struct {
+#ifdef VERSION_SCPS_15096
+    u8 pad[0x24];
+#else
     u8 pad[0x64];
+#endif
     s32 *p[2];
 } S742C48;
 

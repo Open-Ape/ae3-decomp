@@ -6,7 +6,11 @@ void *_Znwj(size_t n);
 }
 
 struct O_001F0AE4 {
+#ifdef VERSION_SCPS_15096
+    char pad[0x18];
+#else
     char pad[0x14];
+#endif
     static void *operator new(size_t n) { return _Znwj(n); }
     O_001F0AE4(int n);
     void init(s32 a, s32 b);

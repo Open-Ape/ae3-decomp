@@ -159,8 +159,10 @@ extern "C" void func_00270DA8()
 
     Options &saved = frame.saved;
     func_00518128(&saved, table);
+#ifndef VERSION_SCPS_15096
     func_0035AB88(&frame.costume, D_006ED400);
     s32 type = func_003713F8(table, frame.costume);
+#endif
     func_00518778(&frame.costume, table);
     _ZN16PlayStatusBackup8_restoreEb(backup->handle, true);
     if (!frame.costume.empty()) {
@@ -198,6 +200,8 @@ extern "C" void func_00270DA8()
     func_003714F4(table, key, value);
     func_0035AB88(&key, D_006ED3B0);
     func_00371424(table, key, saved.brightness);
+#ifndef VERSION_SCPS_15096
     func_0035AB88(&key, D_006ED400);
     func_00371424(table, key, type);
+#endif
 }

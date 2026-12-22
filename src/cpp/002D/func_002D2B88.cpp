@@ -13,7 +13,11 @@ extern "C" u8 *func_002D2B88(s32 arg0, s32 arg1) {
     u8 *var_14;
 
     temp_2 = _Znwj(0x8C0);
+#ifdef VERSION_SCPS_15096
+    FIELD(temp_2, s32, 0x624) = 0;
+#else
     FIELD(temp_2, s32, 0x628) = 0;
+#endif
     func_002C5E84(arg0, temp_2, 0, &D_002D1C5C, &D_002D1F3C);
     if (temp_2 != 0) {
         FIELD(temp_2, s32, 0x544) = arg0;

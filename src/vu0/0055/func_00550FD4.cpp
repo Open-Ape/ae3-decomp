@@ -36,7 +36,11 @@ struct Node {
     u32 flags;
     u8 gap[0x18];
     void *line;
+#ifdef VERSION_SCPS_15096
+    u8 gap714[0x40];
+#else
     u8 gap714[0x48];
+#endif
     void *model;
 };
 struct Self { u8 pad[0x70]; Node node; };

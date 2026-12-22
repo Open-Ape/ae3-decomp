@@ -35,7 +35,11 @@ void *func_004BC518(Target *self, void *context, void *source) {
 void *func_004BCD2C(Target *self, void *context, void *source) {
     SelectionArgs args;
     args.value = 0;
+#ifdef VERSION_SCPS_15096
+    return self->methods[18](self, context, source, &args.scratch, &args.value);
+#else
     return self->methods[14](self, context, source, &args.scratch, &args.value);
+#endif
 }
 
 void *func_004BD058(Target *self, void *context, void *source) {
@@ -47,5 +51,9 @@ void *func_004BD058(Target *self, void *context, void *source) {
 void *func_004BD760(Target *self, void *context, void *source) {
     SelectionArgs args;
     args.value = 0;
+#ifdef VERSION_SCPS_15096
+    return self->methods[14](self, context, source, &args.scratch, &args.value);
+#else
     return self->methods[18](self, context, source, &args.scratch, &args.value);
+#endif
 }

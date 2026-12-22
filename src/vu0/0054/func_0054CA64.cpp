@@ -257,6 +257,12 @@ FORCE_INLINE s32 halfHeight(const Radar *self)
     return (s32)((f32)self->radius * (f32)D_00649DC4 * 0.00223214272f);
 }
 
+#ifdef VERSION_SCPS_15096
+/* A square around the radar's centre. */
+#define DRAW_SQUARE(quad, u0, v0, u1, v1, color) \
+    func_002CCA30(quad, (self->x - self->radius) << 4, (self->y - self->radius) << 4, u0, v0, \
+                  (self->x + self->radius) << 4, (self->y + self->radius) << 4, u1, v1, color)
+#else
 /* A square around the radar's centre; its height follows the display mode.
    matching device: a macro evaluates every argument in both branches. */
 #define DRAW_SQUARE(quad, u0, v0, u1, v1, color) do { \
@@ -268,6 +274,7 @@ FORCE_INLINE s32 halfHeight(const Radar *self)
                           (self->x + self->radius) << 4, (self->y + self->radius) << 4, u1, v1, color); \
         } \
     } while (0)
+#endif
 
 extern "C" void func_0054CA64(Radar *self)
 {

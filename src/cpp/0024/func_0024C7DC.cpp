@@ -81,9 +81,15 @@ struct StreamTask {
     s32 state;
     s32 id0C;
     s32 id10;
+#ifdef VERSION_SCPS_15096
+    u8 pad14[4];
+    StreamInfo *info;
+    u8 pad1C[0xC];
+#else
     u8 pad14[8];
     StreamInfo *info;
     u8 pad20[0x14];
+#endif
     Buffer *buffers[3];
     void *workspace[2];
     Block *block;
@@ -91,7 +97,11 @@ struct StreamTask {
     s32 index;
     s32 pad54;
     s32 nextSize;
+#ifdef VERSION_SCPS_15096
+    u8 pad50[8];
+#else
     u8 pad5C[0xC];
+#endif
     s32 limit;
     s32 offset;
     s32 position;
@@ -123,14 +133,22 @@ extern "C" void func_0024C7DC(StreamTask *t, s32)
         t->id0C = -1;
     }
     if (result < 0) {
+#ifdef VERSION_SCPS_15096
+        t->state = 6;
+#else
         t->state = 10;
+#endif
         return;
     }
     if (t->processed >= t->info->count)
         return;
 
     /* matching device: byte indexing keeps the task base first in the address sum. */
+#ifdef VERSION_SCPS_15096
+    Buffer *buffer = *(Buffer **)((u8 *)t + (t->index << 2) + 0x28);
+#else
     Buffer *buffer = *(Buffer **)((u8 *)t + (t->index << 2) + 0x34);
+#endif
     Chunk *header = &buffer->header;
     t->current = header;
     /* matching device: use the packed comparison for both 128-bit keys. */
@@ -157,7 +175,11 @@ extern "C" void func_0024C7DC(StreamTask *t, s32)
         ++t->processed;
     } else {
         t->nextSize = 0;
+#ifdef VERSION_SCPS_15096
+        t->state = 6;
+#else
         t->state = 10;
+#endif
     }
     t->limit = t->info->limit;
 }

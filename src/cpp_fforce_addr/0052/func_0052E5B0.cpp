@@ -44,6 +44,10 @@ struct Loader {
     u8 pad08[8];
     s32 kind;
     s32 unk14;
+#ifdef VERSION_SCPS_15096
+    /* matching device: the getter keeps the two tests of the question separate. */
+    s32 question() const { return kind; }
+#endif
 };
 struct SaveData {
     u8 pad00[4];
@@ -163,6 +167,15 @@ struct Icons {
         cursor->frame = 0.0f;
     }
 };
+
+/* The older version has no notice about the game mode of the save, so later states and questions have lower numbers. */
+#ifdef VERSION_SCPS_15096
+enum { STATE_FADE = 10, STATE_CLOSED = 11 };
+enum { ASK_LOAD = 4, ASK_QUIT = 5 };
+#else
+enum { STATE_FADE = 11, STATE_CLOSED = 12 };
+enum { ASK_LOAD = 6, ASK_QUIT = 7 };
+#endif
 
 struct Menu {
     u8 pad00[5];
@@ -301,7 +314,7 @@ extern "C" void func_0052E5B0(Menu *self)
                 func_002B5AB0(&self->message);
                 func_00530230(&saver);
                 self->active = false;
-                self->state = 12;
+                self->state = STATE_CLOSED;
             }
         } else if (op == 0) {
             if (card.status == 2) {
@@ -367,12 +380,12 @@ extern "C" void func_0052E5B0(Menu *self)
             if (self->mode == 2) {
                 self->entered = true;
                 self->state = 4;
-                self->open(7);
+                self->open(ASK_QUIT);
             } else {
                 func_002B5AB0(&self->message);
                 self->active = false;
                 self->entered = true;
-                self->state = 12;
+                self->state = STATE_CLOSED;
             }
         }
         func_00531284(&self->choice);
@@ -394,6 +407,9 @@ extern "C" void func_0052E5B0(Menu *self)
                 func_00362178(D_006F1B20);
                 self->state = 4;
                 self->entered = true;
+#ifdef VERSION_SCPS_15096
+                func_005302A4(&self->loader, &self->cursor, &self->windows[5], saving ? (used ? 3 : 2) : ASK_LOAD);
+#else
                 if (saving) {
                     if (used) {
                         s32 current = func_00236928();
@@ -407,8 +423,9 @@ extern "C" void func_0052E5B0(Menu *self)
                         self->open(2);
                     }
                 } else {
-                    self->open(6);
+                    self->open(ASK_LOAD);
                 }
+#endif
             } else {
                 func_00362178(D_006F1B40);
             }
@@ -438,19 +455,21 @@ extern "C" void func_0052E5B0(Menu *self)
         }
         bool cancelled = false;
         if (finished(self->loader)) {
-            if (self->kind() == 7) {
+            if (self->kind() == ASK_QUIT) {
                 if (accepted(self->loader)) {
                     func_002B5AB0(&self->message);
                     self->hideIcons();
                     release(self->loader);
-                    self->state = 12;
+                    self->state = STATE_CLOSED;
                     self->active = false;
                 } else {
                     release(self->loader);
                     func_0038C444(&self->cursor, 1);
                     func_00530F64(&self->choice, 1);
+#ifndef VERSION_SCPS_15096
                     self->icons.clear();
                     self->entered = true;
+#endif
                     self->state = 2;
                 }
                 break;
@@ -472,7 +491,7 @@ extern "C" void func_0052E5B0(Menu *self)
                     release(self->loader);
                     func_00530230(&self->saver);
                     self->active = false;
-                    self->state = 12;
+                    self->state = STATE_CLOSED;
                 } else {
                     func_002B5AB0(&self->message);
                     release(self->loader);
@@ -483,10 +502,14 @@ extern "C" void func_0052E5B0(Menu *self)
                 }
             } else {
                 cancelled = true;
+#ifdef VERSION_SCPS_15096
+                if (self->mode == 2 && (self->loader.question() == 3 || self->loader.question() == 2)) {
+#else
                 if (self->mode == 2 &&
                     (self->kind() == 3 || self->kind() == 4 || self->kind() == 5 || self->kind() == 2)) {
+#endif
                     release(self->loader);
-                    self->open(7);
+                    self->open(ASK_QUIT);
                     break;
                 }
             }
@@ -510,7 +533,7 @@ extern "C" void func_0052E5B0(Menu *self)
             func_0038C444(&self->cursor, 1);
             self->state = 3;
         }
-        if (self->mode != 1 && card.status != 2 && self->kind() != 7) {
+        if (self->mode != 1 && card.status != 2 && self->kind() != ASK_QUIT) {
             func_002B5AB0(&self->message);
             release(self->loader);
             func_00530E54(&self->icons, 0);
@@ -534,7 +557,9 @@ extern "C" void func_0052E5B0(Menu *self)
             if (card.formatted) {
                 if (saving) {
                     if (!self->saver.found && card.space < 0x77) {
+#ifndef VERSION_SCPS_15096
                         func_0038C444(&self->cursor, 0);
+#endif
                         self->state = 7;
                         self->next = D_006F1E20;
                         break;
@@ -586,8 +611,10 @@ extern "C" void func_0052E5B0(Menu *self)
         if (self->showNext()) {
             func_00362178(D_006F1BF0);
             func_002B5AFC(&self->message, 0);
+#ifndef VERSION_SCPS_15096
             func_0038C444(&self->cursor, 1);
             func_00530F64(&self->choice, 1);
+#endif
             self->state = 2;
         }
         break;
@@ -602,7 +629,7 @@ extern "C" void func_0052E5B0(Menu *self)
             if (self->saver.resume)
                 func_0020862C();
             self->active = false;
-            self->state = 12;
+            self->state = STATE_CLOSED;
         }
         break;
     case 9:
@@ -614,16 +641,17 @@ extern "C" void func_0052E5B0(Menu *self)
             bool close = false;
             if (self->mode != 2 && self->icons.played >= 100) {
                 self->entered = true;
-                self->state = 11;
+                self->state = STATE_FADE;
             } else {
                 close = true;
             }
             if (close) {
                 self->active = false;
-                self->state = 12;
+                self->state = STATE_CLOSED;
             }
         }
         break;
+#ifndef VERSION_SCPS_15096
     case 10:
         if (self->next) {
             self->show(self->next);
@@ -641,7 +669,8 @@ extern "C" void func_0052E5B0(Menu *self)
             self->open(func_00236928() ? 4 : 5);
         }
         break;
-    case 11:
+#endif
+    case STATE_FADE:
         if (self->entered) {
             func_0026CD6C(0.5f);
             func_00362178(D_006F1C50);
@@ -663,10 +692,10 @@ extern "C" void func_0052E5B0(Menu *self)
         if (func_0038AA78(pad, 0) == 5 && self->timer == 0.0f) {
             func_00362178(D_006F1CD0);
             self->active = false;
-            self->state = 12;
+            self->state = STATE_CLOSED;
         }
         break;
-    case 12:
+    case STATE_CLOSED:
         return;
     }
     func_002B5508(&self->windows[0]);

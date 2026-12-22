@@ -48,7 +48,11 @@ s32 func_00362178(const Name &);
 
 static inline void advance(Panel *self)
 {
+#ifdef VERSION_SCPS_15096
+    if (self->count > 1) {
+#else
     if (self->count > 1 && self->index < self->count - 1) {
+#endif
         if (++self->index >= self->count)
             self->index = 0;
         func_00362178(self->change);
@@ -98,7 +102,9 @@ extern "C" void func_00295A84(Panel *self)
             self->current = id;
             if (!self->active) {
                 func_00295870(self);
+#ifndef VERSION_SCPS_15096
                 func_00295A58(self);
+#endif
             }
             self->ready = 1;
             func_0026E7D8(incoming);
@@ -117,7 +123,11 @@ extern "C" void func_00295A84(Panel *self)
     } else if (action == 4 || action == 8) {
         advance(self);
     } else if (action == 3 || action == 7) {
+#ifdef VERSION_SCPS_15096
+        if (self->count > 1) {
+#else
         if (self->count > 1 && self->index > 0) {
+#endif
             if (--self->index < 0)
                 self->index = self->count - 1;
             func_00362178(self->change);

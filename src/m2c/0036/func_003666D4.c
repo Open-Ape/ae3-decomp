@@ -129,7 +129,9 @@ extern s32 D_00744D18;
 extern void *D_00744D48;
 
 void func_003666D4(void) {
+#ifndef VERSION_SCPS_15096
     D_006980F0 = 1;
+#endif
     D_006980FC = 0;
     func_003664E8();
     func_003661B0();

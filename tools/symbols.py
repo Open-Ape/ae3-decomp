@@ -164,7 +164,7 @@ def function_sizes():
                         _sizes[start] = address + 4 - start
                     else:
                         count += 1
-                if line.startswith("endlabel"):
+                if line.startswith(("endlabel", "enddlabel")):  # splat ends a function it could not decode like data
                     if start is not None and not continuing:
                         _sizes[start] = count * 4
                         last = start

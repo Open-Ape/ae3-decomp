@@ -71,6 +71,14 @@ s32 strcmp(const char *, const char *);
 u32 crc32(const void *, s32);
 }
 
+/* The format of the save file names. The older version has one language, so it reads the format directly. */
+#ifdef VERSION_SCPS_15096
+extern "C" const char *const D_006923B4;
+#define SAVE_NAME D_006923B4
+#else
+#define SAVE_NAME func_0029BC98()
+#endif
+
 /* matching device: keep the state pointer as the base of the slot walks. */
 #define SLOT_FIELD(i, field) \
     (*(__typeof__(s->slots[0].field) *)((u8 *)s->slots + (i) * sizeof(Slot) + \
@@ -107,24 +115,29 @@ extern "C" void func_0052FB10(State *s)
                 s->step = 3;
             }
         } else if (n < 0) {
+#ifdef VERSION_SCPS_15096
+            s->error = n;
+            s->step = 0;
+#else
             if (n == -6 && s->mode == 2)
                 func_00256BA4(req, D_006F1EB8);
             else {
                 s->error = n;
                 s->step = 0;
             }
+#endif
         } else if (s->mode == 2) {
             s->step = s->hasIcon ? 4 : 3;
         } else {
             s->hasSystem = false;
             s->hasIcon = false;
             s->selected = 0;
-            snprintf(name, sizeof(name), func_0029BC98(), s->index);
+            snprintf(name, sizeof(name), SAVE_NAME, s->index);
             for (s32 i = 0; i < n; i++) {
                 u8 *base = (u8 *)s + sizeof(Slot);
                 Entry *entry = &s->entries[i];
                 const char *file = entry->name;
-                s32 cmp = strncmp(func_0029BC98(), file, 13);
+                s32 cmp = strncmp(SAVE_NAME, file, 13);
                 /* matching device: keep the next comparison argument in a0. */
                 register char *ptr asm("$4") = name;
                 if (!cmp) {
@@ -173,7 +186,7 @@ extern "C" void func_0052FB10(State *s)
             u8 started = false;
             for (s32 i = 0; i < 6; i++) {
                 if (SLOT_FIELD(i, dirty)) {
-                    snprintf(name, sizeof(name), func_0029BC98(), i);
+                    snprintf(name, sizeof(name), SAVE_NAME, i);
                     if (func_00256AD8(req, name, SLOT_FIELD(i, data), sizeof(Save))) {
                         SLOT_FIELD(i, dirty) = false;
                         started = true;
@@ -185,7 +198,7 @@ extern "C" void func_0052FB10(State *s)
                 }
             }
             if (!started) {
-                snprintf(name, sizeof(name), func_0029BC98(), s->index);
+                snprintf(name, sizeof(name), SAVE_NAME, s->index);
                 Save *work = s->work;
                 s32 size = s->input->size;
                 void *data = s->input->data;
@@ -202,7 +215,7 @@ extern "C" void func_0052FB10(State *s)
             u8 started = false;
             for (s32 i = 0; i < 6; i++) {
                 if (SLOT_FIELD(i, present) && !SLOT_FIELD(i, loaded)) {
-                    snprintf(name, sizeof(name), func_0029BC98(), i);
+                    snprintf(name, sizeof(name), SAVE_NAME, i);
                     if (func_00256A60(req, name, SLOT_FIELD(i, data), sizeof(Save))) {
                         SLOT_FIELD(i, loaded) = true;
                         started = true;

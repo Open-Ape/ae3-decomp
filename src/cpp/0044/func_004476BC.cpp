@@ -13,11 +13,17 @@ struct State {
 };
 
 struct Object {
+#ifndef VERSION_SCPS_15096
     u8 pad[0x10];
+#endif
     State state;
     u8 gap8C[0x74];
     u128 pos;
+#ifdef VERSION_SCPS_15096
+    u8 gap110[0x1610];
+#else
     u8 gap110[0x1630];
+#endif
     u8 first[0x80], second[0x520], part[0x46C];
     u8 active, done;
     u8 gap214E[0x12];
@@ -73,8 +79,10 @@ void func_004476BC(Object *p)
         /* matching device: preserve a0 at the branch join. */
         asm("" : "+r"(table));
         s32 n = func_001058DC(table);
+#ifndef VERSION_SCPS_15096
         /* matching device: keep the state pointer live and the barrier before the saved state load. */
         asm("" : "+r"(state) : : "memory");
+#endif
         p->saved = p->state.current;
         p->choice = func_0036F508(D_00698E48, 1, 3);
         switch (n) {

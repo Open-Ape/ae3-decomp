@@ -22,13 +22,21 @@ typedef struct Slot {
 typedef struct Manager {
     s32 f0, f4, f8, fC, f10;
     u8 pad14[0x10];
+#ifdef VERSION_SCPS_15096
+    char gap24[8];
+#else
     char archive[0x48];
+#endif
     Slot *owner;
 } Manager;
 
 extern Manager D_00742C48;
 void *func_00252E1C(void);
+#ifdef VERSION_SCPS_15096
+s32 func_00252D40(void *, const char *);
+#else
 s32 func_00252D40(void *, const char *, s32, s32);
+#endif
 s32 func_00252D58(void *, s32);
 s32 func_00252D74(void *, s32, s32, s32, s32);
 s32 func_00252D94(void *, s32);
@@ -47,7 +55,9 @@ void func_003F7E38(void *);
 
 void func_0035DC24(Slot *s) {
     void *banks = func_00252E1C();
+#ifndef VERSION_SCPS_15096
     const char *path;
+#endif
     switch (s->state) {
     case 4:
         if (s->stop) {
@@ -56,10 +66,14 @@ void func_0035DC24(Slot *s) {
         }
         if (D_00742C48.owner && D_00742C48.owner != s)
             break;
+#ifdef VERSION_SCPS_15096
+        s->bank = func_00252D40(func_00252E1C(), s->path);
+#else
         path = D_00742C48.archive;
         if (!s->file)
             path = s->path;
         s->bank = func_00252D40(func_00252E1C(), path, s->start, s->end);
+#endif
         if (s->bank < 0) {
             s->state = 1;
             break;

@@ -27,7 +27,11 @@ inline ElemRef::operator f32() const
 
 /* Axis names follow the two vector lanes and paired index fields. */
 struct Grid {
+#ifdef VERSION_SCPS_15096
+    u8 pad[0x17C];
+#else
     u8 pad[0x1B8];
+#endif
     s32 column, row;
     Vec4 front;
     u8 gap[16];

@@ -23,6 +23,9 @@ String &func_0049C0A4(String *, char *, char *, const char *, const char *);
 void func_00627128(String *, const char *, Alloc *);
 String &func_00627600(String *, const char *, u32);
 void func_00626FB0(String *, const String *);
+#ifdef VERSION_SCPS_15096
+void func_0049BF08(String *, const String *, const String *);
+#endif
 String &func_00627718(String *, const String *);
 String &func_00627550(String *, const String *);
 void func_00626D48(Rep *, Alloc *);
@@ -96,7 +99,14 @@ struct Work {
     Alloc alloc __attribute__((aligned(16)));
     String path __attribute__((aligned(16)));
     Name key;
+#ifdef VERSION_SCPS_15096
+    String combined __attribute__((aligned(16)));
+    String localized __attribute__((aligned(16)));
+    String root __attribute__((aligned(16)));
+    Alloc streamAlloc __attribute__((aligned(16)));
+#else
     String suffix;
+#endif
 };
 
 extern "C" void func_00279D14(Demo *self, const char *name, u8 kind)
@@ -106,8 +116,10 @@ extern "C" void func_00279D14(Demo *self, const char *name, u8 kind)
     func_00627128(&w.prefix, D_006ED8D8, &w.alloc);
     w.prefix.append(self->name.c_str());
     String *dest = &self->path;
+#ifndef VERSION_SCPS_15096
     /* matching device: keep the path destination in a saved register across the copy. */
     asm("" : "+r"(dest) : : "memory");
+#endif
     func_00626FB0(&w.path, &w.prefix);
     w.path.append(D_006ED8E0);
     func_00627718(dest, &w.path);
@@ -128,16 +140,31 @@ extern "C" void func_00279D14(Demo *self, const char *name, u8 kind)
     self->previous = func_0020BA94();
     func_0020BC3C(self->camera, 0, 0.0f);
 
+#ifdef VERSION_SCPS_15096
+    func_00627128(&w.root, D_006ED8E8, &w.alloc);
+    const char *language = func_00159C20();
+    func_00626FB0(&w.localized, &w.root);
+    w.localized.append(language);
+    func_0049BF08(&w.combined, &w.localized, &w.prefix);
+    func_00626FB0(&w.path, &w.combined);
+    w.path.append(D_006ED8F0);
+    w.combined.destroy(&w.streamAlloc);
+    w.localized.destroy(&w.streamAlloc);
+    w.root.destroy(&w.streamAlloc);
+#else
     func_00627128(&w.path, D_006ED8E8, &w.alloc);
     w.path.append(D_006354D0 ? (D_00647930 ? D_006ED8F0 : "uk") : func_00159C20());
     func_00626FB0(&w.suffix, &w.prefix);
     w.suffix.append(D_006ED8F8);
     func_00627550(&w.path, &w.suffix);
     w.suffix.destroy(&w.alloc);
+#endif
 
 #ifdef VERSION_SCES_53642
     bool force = D_006354D0 && func_00627EB0(&self->name, "s016a_c") == 0;
     func_00289244(self->state, "/demo", name, force);
+#elif defined(VERSION_SCPS_15096)
+    func_00289244(self->state, D_006ED8F8, name);
 #else
     func_00289244(self->state, "/demo", name);
 #endif
@@ -147,12 +174,21 @@ extern "C" void func_00279D14(Demo *self, const char *name, u8 kind)
     s128 xy = m2c_ee_ppacw_bits(y, x);
     s128 zw = m2c_ee_ppacw_bits(0.0f, 0.0f);
     self->offset = m2c_ee_ppacw(zw, xy);
+#ifdef VERSION_SCPS_15096
+    DemoStream *stream = (DemoStream *)::operator new(0x78);
+#else
     DemoStream *stream = (DemoStream *)::operator new(0x188);
+#endif
     func_0024BB00(stream);
     self->stream = stream;
     /* matching device: read the terminator after publishing the stream. */
     w.path.p[w.path.size()] = *(volatile char *)&D_0072BFB4;
     _ZN10DemoStream10initializeEPKcb(self->stream, w.path.p, false);
+#ifdef VERSION_SCPS_15096
+    w.path.destroy(&w.streamAlloc);
+    w.prefix.destroy(&w.streamAlloc);
+#else
     w.path.destroy(&w.alloc);
     w.prefix.destroy(&w.alloc);
+#endif
 }

@@ -118,6 +118,24 @@ extern s32 D_0073B248;
 extern M2C_UNK *D_0073B3C8;
 extern M2C_UNK D_00772100;
 
+#ifdef VERSION_SCPS_15096
+/* Number of the memory card slot in use, or a choice made from the clock when none is set. */
+extern s32 D_00647920;
+s32 func_JP_0020359C(void);
+s32 func_JP_00203674(void);
+
+s32 func_00208734(void) {
+    s32 found = func_JP_0020359C();
+
+    if (found >= 0) {
+        D_00647920 = found;
+    }
+    if (D_00647920 >= 0) {
+        return D_00647920;
+    }
+    return func_JP_00203674();
+}
+#else
 void func_00208734(void) {
     func_003647B8();
     func_003626D8();
@@ -127,3 +145,4 @@ void func_00208734(void) {
     func_0026EAE8();
     func_00438BC0();
 }
+#endif

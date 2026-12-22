@@ -2,6 +2,13 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+/* A field that sits lower in the Japanese class; named after its offset in the other versions. */
+#ifdef VERSION_SCPS_15096
+enum { FIELD_770 = 0x768 };
+#else
+enum { FIELD_770 = 0x770 };
+#endif
+
 s32 func_00550648(void *arg0, s32 arg1, u32 arg2, s32 arg3) {
     s32 var_t7;
     s32 var_v0;
@@ -28,7 +35,7 @@ s32 func_00550648(void *arg0, s32 arg1, u32 arg2, s32 arg3) {
 block_8:
         var_v0 = 0;
         if (var_t7 != 0) {
-            if ((temp_a1 != 0) && (M2C_FIELD(temp_t5, s32 *, 0x770) == 0)) {
+            if ((temp_a1 != 0) && (M2C_FIELD(temp_t5, s32 *, FIELD_770) == 0)) {
                 M2C_FIELD(temp_t5, s32 *, 0x714) = arg3;
                 M2C_FIELD(temp_t5, s32 *, 0x74C) = 0;
                 M2C_FIELD(temp_t5, s32 *, 0x6F4) = (s32) (M2C_FIELD(temp_t5, s32 *, 0x6F4) | 0x200000);

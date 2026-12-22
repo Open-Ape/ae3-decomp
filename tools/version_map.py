@@ -27,6 +27,7 @@ BASE = "SCUS_975.01"
 TEXT_VRAM, TEXT_OFFSET = 0x00100000, 0x1000
 GLABEL = re.compile(r"^glabel ([A-Za-z_]\w*)\s*$")
 INSN = re.compile(r"^\s*/\* [0-9A-F]+ ([0-9A-F]{8}) [0-9A-F]{8} \*/")
+DIRECT = re.compile(r"^([A-Za-z_]\w*) = 0x([0-9A-Fa-f]+); // type:func")
 IMMEDIATE = set([9, 13, 26, 27, 30, 31]) | set(range(32, 64))  # addiu, ori, loads and stores
 
 
@@ -236,6 +237,14 @@ def main():
         if a + final[a] + sizes[a] > b + final[b]:
             final[a] = final[b] if other_equal(a + final[b], masked[a]) else final[a]
     share_out(funcs, final, anchors, masked, other_masked, text_start)
+    # config/<version>.symbol_addrs.txt places single functions by hand: no other name may fall on their address
+    direct = ROOT / "config" / f"{version}.symbol_addrs.txt"
+    by_hand = {int(m.group(2), 16): m.group(1) for line in
+               (direct.read_text(encoding="utf-8").splitlines() if direct.exists() else [])
+               for m in [DIRECT.match(line)] if m}
+    for address, name, _ in funcs:
+        if address in final and by_hand.get(address + final[address], name) != name:
+            del final[address]
     gp_other = gp_value(other)
     _, data = evidence(funcs, final, base, other)
 

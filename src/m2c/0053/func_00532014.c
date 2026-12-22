@@ -28,7 +28,11 @@ extern char D_006F2258[], D_006F1DB8[], D_006F21A0[], D_006F1DB0[], D_006F21B0[]
 void func_002B574C(v4si *, const char *);
 s32 func_0037052C(s32);
 s32 func_003704E8(s32);
+#ifdef VERSION_SCPS_15096
+void func_001E7614(s32, v4si);
+#else
 void func_001E7614(s32, v4si, u8);
+#endif
 void func_001E7708(s32, v4si);
 void func_002B4778(Group *, const char *);
 void func_002B46E4(Group *, const char *);
@@ -49,7 +53,11 @@ void func_00532014(Menu *m, void *motion, s32 i, Group *labels, s32 a, s32 b)
         v4si pos = __builtin_mips5900_ppacw(high, Pair(88.0f, 128.0f));
         m->pos = pos;
         if (func_0037052C(m->handle) & 255)
+#ifdef VERSION_SCPS_15096
+            func_001E7614(func_003704E8(m->handle), pos);
+#else
             func_001E7614(func_003704E8(m->handle), pos, 0);
+#endif
         v4si scale = __builtin_mips5900_ppacw(high, Pair(0.6f, 0.6f));
         m->scale = scale;
         if (func_0037052C(m->handle) & 255)

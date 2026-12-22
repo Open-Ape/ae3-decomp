@@ -48,7 +48,11 @@ s32 func_00498704(u8 *arg0)
     first.hi = D_006C5140.hi;
     second.lo = D_006C5160.lo;
     second.hi = D_006C5160.hi;
+#ifdef VERSION_SCPS_15096
+    var_v0 = (s32)func_0020C378(&second, &first);
+#else
     var_v0 = (s32)func_00208BF4((s32)func_0020C378(&first, &second));
+#endif
   }
   return var_v0;
 }

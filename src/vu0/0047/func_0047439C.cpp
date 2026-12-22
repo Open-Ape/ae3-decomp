@@ -56,8 +56,13 @@ static inline bool strayed(Actor *p)
     bool result = false;
     Vec home = (Vec)pack(0.0f, 0.0f, 110.0f, 0.0f);
     Vec delta = __builtin_mips5900_vsub(15, home, (Vec)p->position, home);
+#ifdef VERSION_SCPS_15096
+    if (length(delta) > 10.0f) {
+        if (func_00112CC4() != 2)
+#else
     if (length(delta) > 10.0f && func_00112CC4() == 2) {
         if (p->state == 11)
+#endif
             /* matching device: the empty barrier preserves the branch-likely that sets the flag. */
             asm("");
         else
