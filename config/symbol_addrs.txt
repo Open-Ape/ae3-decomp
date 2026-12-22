@@ -1048,7 +1048,8 @@ sh_iterator = 0x004032B0; // type:func Sg2 (assert message)
 work_clear = 0x00403338; // type:func Sg2 (assert message)
 sh_alloc = 0x004034D0; // type:func Sg2 (assert message)
 // Located from the call instructions of matched functions (tools/infer_callees.py).
-crc32 = 0x00101460; // type:func
+// zlib's own crc32 is not in the game, which has another function of this name (src/m2c/0010/func_00101460.c)
+crc32 = 0x00101460; // type:func located-only
 tr_static_init = 0x003D39D8; // type:func
 build_tree = 0x003D3F68; // type:func
 scan_tree = 0x003D4228; // type:func
