@@ -162,6 +162,9 @@ data tables are reported as "unresolved" until those tables are mapped to their 
 
 Unresolved fields can often be checked after all:
 
+- `tools/compare_obj.py` follows an upper address half that the compiler kept in `hi`/`lo` (or `hi1`/`lo1`) between the
+  `lui` and the access, so such a pair is joined and checked like any other. A call, a multiply or a divide in between ends
+  the search and the field stays unresolved.
 - `tools/compare_obj.py` checks a `%hi`/`%lo` pair that points into the object's own data (a library table or string)
   by its data: it takes the address the game's instructions point to and accepts it only if the game's bytes there
   equal the object's bytes for that item. An item ends where the next item something refers to begins, after 16

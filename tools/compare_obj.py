@@ -224,7 +224,53 @@ def compare_section(obj, rom, secs, text_index, symbols, by_section, object_size
             return max(before)
         return min(candidates, key=lambda o: abs(o - offset)) if candidates else None
 
+    def hi_through_hilo(lo, sym):
+        """The %hi `lui` whose value reaches the %lo instruction at `lo` through the HI/LO registers.
+
+        Under register pressure the compiler parks a %hi there: `lui rA,%hi(X)`, `mthi rA`, ..., `mfhi rB`,
+        `addiu rC,rB,%lo(X)` (also mtlo/mflo and the second pair mthi1/mfhi1, mtlo1/mflo1). Walks back in address
+        order and follows that one path only: the last write of the base register must be the move from HI/LO, the
+        last write of that unit a move to it, and the last write of its source the `lui` with the same symbol.
+        Returns None when anything else could have written one of them. This only finds the partner; the filled-in
+        halves are still compared with retail like any other pair."""
+        start = next((v for n, v, size in functions if v <= lo < v + size), None)
+        if start is None:
+            return None
+        his = {o for o, s in all_hi if s == sym}
+        want, unit = base_of(lo), None  # the register, or the HI/LO unit, whose last write is looked for
+        for o in range(lo - 4, start - 1, -4):
+            insn = word(o)
+            op, funct = insn >> 26, insn & 0x3F
+            rs, rt, rd = (insn >> 21) & 0x1F, (insn >> 16) & 0x1F, (insn >> 11) & 0x1F
+            if op == 3 or (op == 0 and funct == 9) or (op == 1 and rt & 0x10):
+                return None  # a call may change the register or HI/LO
+            # mfhi 0x10, mthi 0x11, mflo 0x12, mtlo 0x13; the same numbers under opcode 0x1C are the second pair
+            if unit:
+                if (op, funct) == unit:
+                    want, unit = rs, None
+                elif ((op in (0, 0x1C) and 0x18 <= funct <= 0x1B)  # multiply, divide
+                      or (op == 0x1C and funct in (0, 1, 0x20, 0x21))  # multiply-add
+                      or (op == 0x1C and funct in (9, 0x29) and ((insn >> 6) & 0x1F) not in (0x0E, 0x12, 0x13))):
+                    return None  # packed operations that may write HI/LO (all but pcpyld/pcpyud, pand/por, pxor/pnor)
+                continue
+            written = (rd if op in (0, 0x1C) else  # register form
+                       (rt if rs < 3 else None) if op in (0x10, 0x11, 0x12) else  # move from a coprocessor
+                       None if op in (1, 2, 4, 5, 6, 7, 0x14, 0x15, 0x16, 0x17, 0x1F, 0x28, 0x29, 0x2A, 0x2B, 0x2C,
+                                      0x2D, 0x2E, 0x31, 0x36, 0x39, 0x3E, 0x3F) else rt)  # branch, store; else rt
+            if written != want:
+                continue
+            if op in (0, 0x1C) and funct in (0x10, 0x12):
+                unit = (op, funct + 1)
+            elif op == 0x0F:
+                return o if o in his else None
+            else:
+                return None
+        return None
+
     lo_hi = {lo: nearest(lo, [o for o, s in all_hi if s == sym and rt_of(o) == base_of(lo)]) for lo, sym in all_lo}
+    for lo, sym in all_lo:
+        if lo_hi[lo] is None:
+            lo_hi[lo] = hi_through_hilo(lo, sym)
     hi_los = {hi: {lo for lo, h in lo_hi.items() if h == hi} for hi, _ in all_hi}
     # GAS groups alternative LUI instructions before one LO16 in the relocation table even when a branch
     # executes the last LUI in a delay slot and jumps backwards to the ADDIU. Looking for the next low

@@ -211,3 +211,6 @@ _ri0_111 = mpeg
 setjmp = libc
 longjmp = libc
 _kTLBException = handler
+// Hand-scheduled 128-bit routines of the game itself: dead shifts and filled branch slots that no EE compiler emits.
+func_00100400 = game
+func_003BDBA0 = game
