@@ -2,8 +2,9 @@
 // They have no C source here: the build takes them from the local split (asm/), and tools/progress.py reports
 // them on a line of their own, apart from the matched functions.
 //   syscall  EE kernel call stubs: load the call number, `syscall`, return (found by that exact shape)
-//   libc     the C library's string and memory routines written with 128-bit MMI instructions
+//   libc     the C library's string and memory routines written with 128-bit MMI instructions, setjmp and longjmp
 //   sdk      Sony SDK routines written in assembly (interrupt masking around a timer write, cache operations)
+//   mpeg     libmpeg motion compensation: 128-bit copy loops counted with the trapping `addi`, which the compiler never emits
 //   crt0     program entry and the _init / _fini wrappers
 //   handler  exception and thread switch code: CP0 status and EPC writes, a full register restore through $k0, eret
 // name = kind
@@ -189,3 +190,24 @@ SetT2 = sdk
 func_00628210 = crt0
 func_00628234 = crt0
 func_0043F980 = handler
+_copyAddRefImage = mpeg
+func_004101C8 = mpeg
+_rix_000 = mpeg
+_ri0_000 = mpeg
+_rix_001 = mpeg
+_ri0_001 = mpeg
+_rix_010 = mpeg
+_ri0_010 = mpeg
+_rix_011 = mpeg
+_ri0_011 = mpeg
+_rix_100 = mpeg
+_ri0_100 = mpeg
+_rix_101 = mpeg
+_ri0_101 = mpeg
+_rix_110 = mpeg
+_ri0_110 = mpeg
+_rix_111 = mpeg
+_ri0_111 = mpeg
+setjmp = libc
+longjmp = libc
+_kTLBException = handler
