@@ -1,0 +1,313 @@
+/* matching device: -mvu0-use-vf1-vf31 for the up vector, and a pending list of 12 memory references for the order of
+   the first stores. */
+#include "common.h"
+
+typedef float v4sf __attribute__((vector_size(16)));
+typedef int v4si __attribute__((vector_size(16)));
+
+/* matching device: vf0 holds (0, 0, 0, 1). */
+register v4sf vz asm("vf0");
+
+static inline u128 MakeVec4(f32 x, f32 y, f32 z, f32 w)
+{
+    v4si xy;
+    u128 zw;
+    /* matching device: pack pairs of floating lanes before combining the vector. */
+    __asm__("ppacw %0,%1,%2" : "=r"(xy) : "r"(y), "r"(x));
+    __asm__("ppacw %0,%1,%2" : "=r"(zw) : "r"(w), "r"(z));
+    return (u128)__builtin_mips5900_ppacw((v4si)zw, xy);
+}
+
+static inline u128 UnitZ()
+{
+    v4sf v;
+    v = __builtin_mips5900_vsub(11, vz, vz, v);
+    v = __builtin_mips5900_vaddbc(4, vz, vz, 8, v);
+    return (u128)v;
+}
+
+struct Name {
+    u128 a, b;
+};
+
+/* Partial layouts inferred from the allocations and field accesses. */
+struct Layout {
+    f32 *header;
+    s32 f4, f8, fC, f10, f14, f18;
+};
+struct Loader {
+    u8 pad;
+};
+/* The path and key of the archive for each screen variant. */
+struct Archives {
+    const char *entries[3][2];
+};
+struct Titles {
+    const char *names[3];
+};
+struct Actor;
+struct Task;
+struct Screen {
+    u8 pad0[0x64];
+    u8 callTracks[0x20];
+    u8 tracks84[0xF0];
+    u8 tracks174[0x20];
+    u8 tracks194[0x10];
+    u8 tracks1A4[0x60];
+    u8 choiceTracks[3][0x20];
+    Layout *call;
+    Layout *layout268, *layout26C, *layout270, *layout274, *layout278, *layout27C;
+    Layout *choices[3];
+    s32 m28C;
+    void *scene, *effects;
+    Actor *actor;
+    s16 state, variant;
+    s32 m2A0, flags, m2A8, m2AC;
+    u8 pad2B0[0x14];
+    Task *task;
+};
+
+extern "C" {
+/* matching device: a weak loader pointer is not read ahead of its null check. */
+extern Loader *D_006A3320 __attribute__((weak));
+extern void *D_006B0790[];
+extern const Name D_006FC200, D_006FC220, D_006FC240, D_006FC260, D_006FC280, D_006FC2A0, D_006FC2C0, D_006FC2E0,
+    D_006FC300, D_006FC320, D_006FC340, D_006FC360, D_006FC380;
+extern const Archives D_006FC410;
+extern const Titles D_006FC470;
+extern const char D_006FC480[], D_006FC490[], D_006FC4A0[], D_006FC4B0[], D_006FC4C0[], D_006FC4D0[], D_006FC4E0[],
+    D_006FC4F0[], D_006FC500[], D_006FC518[];
+void func_0035AB88(Name *, const char *);
+s32 func_0038FCC4(Loader *, const char *, const char *, const char *);
+void func_0038D2DC(Layout *, s32);
+void func_0038D610(Layout *, s32);
+void func_0038DA5C(Layout *, s32);
+void func_0038EBB8(Layout *, f32, f32);
+void func_002CE428(Layout *, void *);
+void func_002CE498(Layout *, void *);
+void func_002CE4F4(Layout *, void *, s32);
+void func_002CE550(Layout *, void *);
+void func_002CE57C(Layout *, void *);
+void func_002CE638(Layout *, void *);
+void *func_00281870();
+void *func_002818B8(void *, const Name *);
+void *func_0028197C(void *, const Name *);
+void func_0027CE10(void *);
+void func_00275688(Actor *, s32, const Name *, u128, u128, const Name *, const Name *);
+s32 func_00276780(Actor *, const Name *);
+s32 func_00277138(Actor *, const Name *, const Name *);
+void func_002773BC(Actor *);
+void func_0027651C(Actor *, s32);
+void func_001EE308(Task *);
+void func_001EDFFC(Task *, const char *);
+void func_001EE53C(Task *);
+}
+
+struct Actor {
+    u8 pad0[0xA1];
+    u8 mA1;
+    u8 padA2[0xAC - 0xA2];
+    u8 mAC;
+    u8 padAD[0xF0 - 0xAD];
+    u8 mF0;
+    u8 padF1[0x176 - 0xF1];
+    u8 m176;
+    u8 pad177[9];
+};
+struct Task {
+    void **vtable;
+    u8 pad4[0x2C];
+    u8 active;
+    u8 pad31[0xF];
+};
+
+static inline Task *CreateTask()
+{
+    Task *task = new Task;
+    func_001EE308(task);
+    task->vtable = D_006B0790;
+    return task;
+}
+
+static inline Layout *CreateLayout()
+{
+    Layout *layout = new Layout;
+    layout->header = 0;
+    layout->f8 = 0;
+    layout->f4 = 0;
+    layout->fC = 0;
+    layout->f10 = 0;
+    layout->f14 = 0;
+    return layout;
+}
+
+static inline Loader *GetLoader(Loader **slot)
+{
+    if (!*slot)
+        *slot = new Loader;
+    return *slot;
+}
+
+extern "C" s32 func_002CE7CC(Screen *self, s32 variant)
+{
+    Name key, target, name;
+    Loader **loader = &D_006A3320;
+
+    self->flags = 1;
+    self->state = -1;
+    self->m2A8 = 0;
+    self->call = 0;
+    self->variant = variant;
+    self->m2A0 = 0;
+    self->m2AC = 0;
+    self->actor = 0;
+    self->task = 0;
+
+    key = D_006FC200;
+    void *scene = func_002818B8(func_00281870(), &key);
+    self->scene = scene;
+    key = D_006FC220;
+    self->effects = func_0028197C(func_00281870(), &key);
+    func_0027CE10(scene);
+
+    Actor *actor = new Actor;
+    key = D_006FC240;
+    u128 rotation = MakeVec4(0.0f, 0.0f, 0.0f, 1.0f);
+    u128 up = UnitZ();
+    func_0035AB88(&name, D_006FC480);
+    func_0035AB88(&target, D_006FC490);
+    func_00275688(actor, 0, &key, rotation, up, &name, &target);
+    self->actor = actor;
+    name = D_006FC260;
+    func_00276780(actor, &name);
+    name = D_006FC280;
+    func_00276780(actor, &name);
+    name = D_006FC2A0;
+    func_00276780(actor, &name);
+    name = D_006FC2C0;
+    func_00276780(actor, &name);
+    name = D_006FC2E0;
+    target = D_006FC300;
+    func_00277138(actor, &target, &name);
+    name = D_006FC320;
+    target = D_006FC340;
+    func_00277138(actor, &target, &name);
+    name = D_006FC360;
+    target = D_006FC380;
+    func_00277138(actor, &target, &name);
+    func_002773BC(actor);
+    actor->mAC = 0;
+    func_0027651C(actor, 0);
+    actor->m176 = 0;
+
+    Archives archives = D_006FC410;
+    actor->mF0 = 0;
+    actor->mA1 = 0;
+
+    s32 id = func_0038FCC4(GetLoader(loader), D_006FC4A0, archives.entries[variant][0], archives.entries[variant][1]);
+    Layout *layout;
+    if (id) {
+        layout = CreateLayout();
+        self->call = layout;
+        func_0038D2DC(layout, id);
+        func_0038D610(layout, 0x1B);
+        func_0038DA5C(layout, 4);
+        func_002CE428(layout, self->callTracks);
+        self->flags |= 0x8000;
+    }
+
+    layout = CreateLayout();
+    self->layout268 = layout;
+    if (!layout)
+        return -1;
+    id = func_0038FCC4(GetLoader(loader), D_006FC4B0, archives.entries[variant][0], archives.entries[variant][1]);
+    if (!id)
+        return -1;
+    func_0038D2DC(layout, id);
+    func_0038D610(layout, 0x21);
+    func_0038DA5C(layout, 4);
+
+    layout = CreateLayout();
+    self->layout26C = layout;
+    if (!layout)
+        return -1;
+    id = func_0038FCC4(GetLoader(loader), D_006FC4C0, archives.entries[variant][0], archives.entries[variant][1]);
+    if (!id)
+        return -1;
+    func_0038D2DC(layout, id);
+    func_0038D610(layout, 0x21);
+    func_0038DA5C(layout, 4);
+
+    layout = CreateLayout();
+    self->layout270 = layout;
+    if (!layout)
+        return -1;
+    id = func_0038FCC4(GetLoader(loader), D_006FC4D0, archives.entries[variant][0], archives.entries[variant][1]);
+    if (!id)
+        return -1;
+    func_0038D2DC(layout, id);
+    func_0038D610(layout, 0x1B);
+    func_0038DA5C(layout, 4);
+    func_002CE638(layout, self->tracks84);
+
+    layout = CreateLayout();
+    self->layout27C = layout;
+    if (!layout)
+        return -1;
+    id = func_0038FCC4(GetLoader(loader), D_006FC4E0, archives.entries[variant][0], archives.entries[variant][1]);
+    if (!id)
+        return -1;
+    func_0038D2DC(layout, id);
+    func_0038D610(layout, 0x1B);
+    func_0038DA5C(layout, 4);
+    func_002CE57C(layout, self->tracks1A4);
+
+    layout = CreateLayout();
+    self->layout274 = layout;
+    if (!layout)
+        return -1;
+    id = func_0038FCC4(GetLoader(loader), D_006FC4F0, archives.entries[variant][0], archives.entries[variant][1]);
+    if (!id)
+        return -1;
+    func_0038D2DC(layout, id);
+    func_0038D610(layout, 0x1B);
+    func_0038DA5C(layout, 4);
+    func_002CE498(layout, self->tracks174);
+
+    layout = CreateLayout();
+    self->layout278 = layout;
+    if (!layout)
+        return -1;
+    id = func_0038FCC4(GetLoader(loader), D_006FC500, archives.entries[variant][0], archives.entries[variant][1]);
+    if (!id)
+        return -1;
+    func_0038D2DC(layout, id);
+    func_0038D610(layout, 0x1B);
+    func_0038DA5C(layout, 4);
+    func_002CE550(layout, self->tracks194);
+
+    for (s32 i = 0; i < 3; i++) {
+        Titles titles = D_006FC470;
+        /* matching device: form the address with the offset first. */
+        Layout **slot = (Layout **)((u32)i * 4 + (u32)self + 0x280);
+        layout = CreateLayout();
+        *slot = layout;
+        if (!layout)
+            return -1;
+        id = func_0038FCC4(GetLoader(&D_006A3320), titles.names[i], archives.entries[variant][0], archives.entries[variant][1]);
+        if (!id)
+            return -1;
+        func_0038D2DC(layout, id);
+        func_0038D610(layout, 0x1B);
+        func_0038DA5C(layout, 4);
+        func_002CE4F4(layout, self->choiceTracks[i], i == 2 ? 5 : 3);
+    }
+    func_0038EBB8(self->choices[0], 0.5f, 0.0f);
+
+    Task *task = CreateTask();
+    func_001EDFFC(task, D_006FC518);
+    self->task = task;
+    task->active = 0;
+    func_001EE53C(task);
+    return 0;
+}
