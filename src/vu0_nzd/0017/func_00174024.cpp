@@ -195,15 +195,22 @@ extern "C" Vec func_00174024(Self *self, Move *move)
                         if (kind(self) == 11) {
                             Triangle *triangle = walls->triangle;
                             if (triangle) {
+#ifdef VERSION_SCPS_15096
+                                Vec a = func_0021B458(triangle, (i + 1) % 3);
+                                Vec b = func_0021B458(triangle, (i + 2) % 3);
+#else
                                 Vec a = func_0021B458(triangle, (i + 2) % 3);
                                 Vec b = func_0021B458(triangle, (i + 3) % 3);
+#endif
                                 Vec first;
                                 /* matching device: hold both corners, which orders their loads. */
                                 asm("" : "=j"(first) : "0"(a), "j"(b));
                                 Vec middle = scale(add(first, b), 0.5f);
                                 self->position = middle;
+#ifndef VERSION_SCPS_15096
                                 Vec out = sub(middle, func_0021B468(triangle));
                                 self->position = add(self->position, out);
+#endif
                             }
                             *(s128 *)&move->target = *(s128 *)&self->position;
                             move->speed = 0.0f;

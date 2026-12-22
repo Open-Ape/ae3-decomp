@@ -78,7 +78,11 @@ Result *func_00165578(Result *, Name *, u128);
 
 extern "C" void func_001AF27C(Self *self, s32, Target *target, s32, s32, const u128 *point)
 {
+#ifdef VERSION_SCPS_15096
+    if (func_00221668(target)) {
+#else
     if (func_00221668(target) && self->mode == 3) {
+#endif
         if (!D_00734FC0) {
             /* matching device: write the guard before its handler. */
             *(volatile s8 *)&D_00734FC0 = 1;

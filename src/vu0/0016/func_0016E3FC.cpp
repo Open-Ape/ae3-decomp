@@ -25,6 +25,11 @@ struct VectorRange {
     s128 fromMin, fromMax, toMin, toMax;
 };
 
+#ifdef VERSION_SCPS_15096
+/* The Japanese version has no func_00168DF0. It calls the random vector function that keeps its seed in memory. */
+#define func_00168DF0 func_00359DE4
+#endif
+
 extern "C" {
 Vec func_00168DF0(void);
 s128 func_0044BD3C(f32, f32, f32, f32);

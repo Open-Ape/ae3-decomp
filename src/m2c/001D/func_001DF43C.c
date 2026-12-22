@@ -28,9 +28,15 @@ typedef struct Sprite {
     f32 sx;       /* 0x20 */
     f32 sy;       /* 0x24 */
     s32 z;        /* 0x28 */
+#ifdef VERSION_SCPS_15096
+    u64 color;    /* 0x30 */
+    u16 mode;     /* 0x38 */
+    u8 center;    /* 0x3A */
+#else
     u32 color;    /* 0x2C */
     u16 mode;     /* 0x30 */
     u8 center;    /* 0x32 */
+#endif
 } Sprite;
 
 typedef struct Effect {
@@ -133,13 +139,23 @@ void func_001DF43C(Self *self, Sprite *spr, s32 arg2)
     u64 xyz1;
     u64 uv0;
     u64 uv1;
+#ifdef VERSION_SCPS_15096
+    f32 px;
+#else
     f32 px = spr->x;
+#endif
     f32 py;
 
     if (D_006354F6) return;
     py = spr->y;
+#ifdef VERSION_SCPS_15096
+    if (py > 490.0f) return;
+    if (py < -64.0f) return;
+    px = spr->x;
+#else
     if (py > 480.0f) return;
     if (py < -32.0f) return;
+#endif
     if (px >= 513.0f) return;
     if (px < -64.0f) return;
     special = 0;
@@ -160,32 +176,42 @@ void func_001DF43C(Self *self, Sprite *spr, s32 arg2)
     D_0063F8DC = func_003B7A00(m, &a);
     func_003B76D0(m, D_0063F8DC);
     count = 0;
+#ifndef VERSION_SCPS_15096
     if (D_0063F970 == 0) {
         func_001ED2B0();
     }
+#endif
     if (spr->mode == 3) {
         fx = getFx(D_0063F970, 3, &count);
     } else {
         fx = getFx(D_0063F970, spr->type, &count);
     }
     pkt = func_003B7740(m, 0.0f);
+#ifndef VERSION_SCPS_15096
     pkt = func_003AFE58(pkt, 0x47, 0x3000D);
     if (special) count = 1;
+#endif
     for (i = 0; i < count; i++) {
         col = spr->color;
         hi = col & 0xFF000000;
         if (spr->mode == 3) {
             alpha = fx->alpha;
-            col &= ~(u64)0xFF000000;
         } else {
             alpha = fx->alpha;
             col = func_001ED144(fx, col);
-            col &= ~(u64)0xFF000000;
         }
+        col &= ~(u64)0xFF000000;
+#ifdef VERSION_SCPS_15096
+        pkt = func_003AFE58(pkt, 0x47, 0x3000D);
+#endif
         col |= hi;
         if (special) {
+#ifdef VERSION_SCPS_15096
+            pkt = func_003AFE58(pkt, 0x42, 0x44);
+#else
             pkt = func_003AFE58(pkt, 0x42, 0xA);
             col = func_003B11D0(0x80, 0x80, 0x80, 0x80, 1.0f);
+#endif
         } else {
             pkt = func_003AFE58(pkt, 0x42, alpha);
         }

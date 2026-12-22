@@ -81,8 +81,13 @@ extern "C" s32 func_001B0E28(Actor *self)
     self->unkBE8 = false;
     Body *body = self->body;
     Vec position = (Vec)body->position;
+#ifdef VERSION_SCPS_15096
+    /* The Japanese version aims along the facing as it is, not flattened onto the ground plane. */
+    Vec ahead = __builtin_mips5900_vmulf(15, (Vec)self->facing, 100.0f, ahead);
+#else
     Vec ahead = Normalize((Vec)WithY(self->facing, 0.0f));
     ahead = __builtin_mips5900_vmulf(15, ahead, 100.0f, ahead);
+#endif
     self->target = __builtin_mips5900_vadd(15, position, ahead, position);
 
     self->mover.handler = 0;

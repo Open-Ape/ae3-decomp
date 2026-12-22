@@ -197,6 +197,13 @@ static inline bool react(Actor *p)
     return false;
 }
 
+/* More damage than this gives the critical hit effect. */
+#ifdef VERSION_SCPS_15096
+#define STRONG_HIT 10.0f
+#else
+#define STRONG_HIT 11.0f
+#endif
+
 extern "C" s32 func_0017956C(Actor *p, void *source, s32 part, Hit *hit)
 {
     History *ring = &p->hits;
@@ -218,7 +225,7 @@ extern "C" s32 func_0017956C(Actor *p, void *source, s32 part, Hit *hit)
     if (facing < 0.0f) {
         s128 position = p->body->position;
         Name name;
-        if (p->amount > 11.0f)
+        if (p->amount > STRONG_HIT)
             load(name, D_006CE930);
         else
             load(name, D_006CE950);

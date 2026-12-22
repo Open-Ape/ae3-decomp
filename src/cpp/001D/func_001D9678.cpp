@@ -34,7 +34,11 @@ s32 func_001DA940(Mgr *m, s32 *id, const char *path, s32 *out);
 s32 func_001DA880(Mgr *m, s32 id, s32 mode, s32 z);
 s32 func_001DB6A4(Mgr *m, s32 id, s32 *res);
 s32 func_001DB798(Mgr *m, s32 id);
+#ifdef VERSION_SCPS_15096
+s32 func_001DAC20(Mgr *m, s32 *id, const char *path, u32 addr, s32 a4, s32 size);
+#else
 s32 func_001DAC20(Mgr *m, s32 *id, const char *path, u32 addr, s32 a4, s32 size, u8 a6);
+#endif
 s32 sceOpen(const char *, s32);
 s32 sceLseek(s32, s32, s32);
 s32 sceRead(s32, u32, s32);
@@ -98,7 +102,11 @@ loop:
         e = &D_0063F6F8[i];
         e->addr = addr;
         if (useMgr) {
+#ifdef VERSION_SCPS_15096
+            if (!func_001DAC20(mgr, &id2, path, addr, 0, e->size)) {
+#else
             if (!func_001DAC20(mgr, &id2, path, addr, 0, e->size, 0)) {
+#endif
                 goto fail;
             }
             func_001DA880(mgr, id2, 1, 0);

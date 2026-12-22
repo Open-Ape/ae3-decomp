@@ -248,6 +248,19 @@ Found jr instruction at _chunk.s line 3734, but the corresponding jump table is 
 Please include it in the input .s file(s), or in an additional file.
 */
 
+#ifdef VERSION_SCPS_15096
+/* a new, empty std::vector; the later versions create a std::deque */
+void func_001E1D20(s32 ***arg0) {
+    u8 localArea[16];
+    s32 **temp_v0;
+
+    temp_v0 = func_0041B800(0xC);
+    M2C_FIELD(temp_v0, s32 **, 0) = NULL;
+    M2C_FIELD(temp_v0, s32 *, 4) = 0;
+    M2C_FIELD(temp_v0, s32 *, 8) = 0;
+    *arg0 = temp_v0;
+}
+#else
 void func_001E1D20(s32 ***arg0) {
     u8 localArea[16];
     s32 ***var_s0;
@@ -268,3 +281,4 @@ void func_001E1D20(s32 ***arg0) {
     *var_s0 = var_s1;
     return;
 }
+#endif

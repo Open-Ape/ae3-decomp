@@ -116,6 +116,15 @@ Please include it in the input .s file(s), or in an additional file.
 */
 
 
+#ifdef VERSION_SCPS_15096
+/* size() of a std::vector of 32-byte records; the later versions keep them in a std::deque */
+u32 func_001E1A58(void **arg0)
+{
+  s32 *temp_t7;
+  temp_t7 = *arg0;
+  return (temp_t7[1] - temp_t7[0]) >> 5;
+}
+#else
 u32 func_001E1A58(void **arg0)
 {
   void *temp_t4;
@@ -128,3 +137,4 @@ u32 func_001E1A58(void **arg0)
   temp_t4 = temp_t5 + 8;
   return ((((((s32) ((*((s32 *) (((s8 *) temp_t6) + 0xC))) - (*((s32 *) (((s8 *) temp_t4) + 0xC))))) >> 2) - new_var) * 0x10) + (((s32) ((*((s32 *) (((s8 *) temp_t5) + 0x18))) - (*((s32 *) (((s8 *) temp_t6) + 4))))) >> 5)) + (((s32) ((*((s32 *) (((s8 *) temp_t4) + 8))) - (*((s32 *) (((s8 *) temp_t5) + 8))))) >> 5);
 }
+#endif

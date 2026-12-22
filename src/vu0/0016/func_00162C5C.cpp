@@ -11,7 +11,6 @@ struct Matrix { s128 r[4]; };
 
 extern "C" {
 f32 func_0049DAC0(Curve *, f32, f32, f32);
-f32 func_00168DAC();
 f32 func_0036DA14(f32);
 f32 func_0036DBF4(f32);
 s128 func_0044BD3C(f32, f32, f32, f32);
@@ -19,6 +18,18 @@ void func_00441F40(Matrix *);
 Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 void func_00162BC4(State *, Matrix *, Matrix *);
 }
+
+/* The Japanese version has no generator of its own for the effects: it draws from the shared one. */
+#ifdef VERSION_SCPS_15096
+extern "C" {
+extern u8 D_00698E48[];
+f32 func_0036F4D4(void *);
+}
+static inline f32 randomUnit() { return func_0036F4D4(D_00698E48); }
+#else
+extern "C" f32 func_00168DAC();
+static inline f32 randomUnit() { return func_00168DAC(); }
+#endif
 
 /* Curve and sample layouts follow the initialization in func_00162198. */
 struct Curve {
@@ -48,7 +59,7 @@ struct Span {
     f32 sample(f32 t, f32 lo)
     {
         f32 hi = func_0049DAC0(curve, t, upper, deltaMax);
-        return lo + (hi - lo) * func_00168DAC();
+        return lo + (hi - lo) * randomUnit();
     }
 };
 
@@ -167,7 +178,7 @@ extern "C" Result *func_00162C5C(State *self, u8 reuse)
         func_00441F40(&pitch);
         func_00441F40(&yaw);
         {
-            f32 angle = func_00168DAC();
+            f32 angle = randomUnit();
             angle *= 3.1415927f;
             angle += angle;
             f32 s = func_0036DA14(angle);

@@ -40,7 +40,11 @@ s32 snprintf(char *, u32, const char *, ...);
 void *func_00101674(s32, s32);
 void free(void *);
 s32 func_0043C100(const char *);
+#ifdef VERSION_SCPS_15096
+_Bool func_001DAF20(FileSystem *, s32 *, const char *, s32, s32, s32);
+#else
 _Bool func_001DAF20(FileSystem *, s32 *, const char *, s32, s32, s32, s32, s32);
+#endif
 _Bool func_001DB428(FileSystem *, s32 *, s32, void *, s32, _Bool);
 _Bool func_001DB164(FileSystem *, s32 *, s32);
 extern const char D_006DB288[];
@@ -88,7 +92,11 @@ s32 func_001D9358(void)
         }
         sceClose(fd);
         snprintf(path, sizeof(path), D_006DB298, D_0063526C, entry.name + 6);
+#ifdef VERSION_SCPS_15096
+        func_001DAF20(fs, &id, path, 0x603, 0x1FF, entry.size);
+#else
         func_001DAF20(fs, &id, path, 0x603, 0x1FF, entry.size, 0, 0);
+#endif
         func_001DA880(fs, id, 1, 0);
         func_001DB6A4(fs, id, &result);
         func_001DB798(fs, id);

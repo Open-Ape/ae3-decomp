@@ -132,6 +132,14 @@ static inline bool debugShown()
     return D_006354E9 && !D_006354E0;
 }
 
+/* The actor's field at 0xAC, called height here, holds the damage of the last hit: more than this gives the large
+   effect. */
+#ifdef VERSION_SCPS_15096
+#define STRONG_HIT 10.0f
+#else
+#define STRONG_HIT 11.0f
+#endif
+
 /* Moves the body along its segment and stops it when it meets a surface. */
 extern "C" s32 func_00173C48(Self *self, void *machine)
 {
@@ -164,7 +172,7 @@ extern "C" s32 func_00173C48(Self *self, void *machine)
             func_0020A7C8(&mark, 0, self->owner->actor->param->id, 0);
             Matrix n = func_00277E6C(self->owner->actor->body, func_004A06CC());
             Owner *owner = self->owner;
-            Handle h = owner->actor->height > 11.0f
+            Handle h = owner->actor->height > STRONG_HIT
                 ? func_0016563C(Key(D_006CE620), &owner->actor->place)
                 : func_0016563C(Key(D_006CE640), &owner->actor->place);
             Name name;

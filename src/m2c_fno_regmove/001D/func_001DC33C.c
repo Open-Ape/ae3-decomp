@@ -24,7 +24,11 @@ typedef struct Pkt {
     s32 handle;
     s32 arg;
     s32 arg2, arg3;
+#ifdef VERSION_SCPS_15096
+    s32 mode;
+#else
     s16 mode, flag;
+#endif
     char name[];
 } Pkt;
 
@@ -44,6 +48,40 @@ void func_004363D8(void *start, void *end);
 /* matching device: update the operation bits without changing either flag. */
 static inline void SetOp(Flags *f, s32 v) { f->op = v; }
 
+#ifdef VERSION_SCPS_15096
+/* The Japanese code is the same as in func_001DBC28, with another command number. */
+s32 func_001DC33C(S *s, Req *r, const char *name, s32 arg, s32 arg2, s32 arg3, s32 mode) {
+    u32 size = (strlen(name) + 0x30) & ~0xF;
+    s32 intr = DIntr();
+    Pkt *p = (Pkt *)func_001DB9A4(s, size);
+    if (p == 0) {
+        if (intr) {
+            func_0043FBF0();
+        }
+        return 0;
+    }
+    func_004C594C(r);
+    SetOp(&r->fl, 11);
+    p->size = size;
+    p->cmd = 11;
+    p->req = (s32)r;
+    if (s->sync) {
+        mode |= 4;
+    }
+    p->handle = r->handle;
+    /* matching device: the two volatile stores keep the reload of arg3 behind the first one. */
+    ((volatile Pkt *)p)->arg = arg;
+    ((volatile Pkt *)p)->arg2 = arg2;
+    p->arg3 = arg3;
+    p->mode = mode;
+    strcpy(p->name, name);
+    func_004363D8(p, (u8 *)p + size - 1);
+    if (intr) {
+        func_0043FBF0();
+    }
+    return 1;
+}
+#else
 s32 func_001DC33C(S *s, Req *r, const char *name, s32 arg, s32 arg2, s32 arg3, s32 mode, u8 flag) {
     u32 size = (strlen(name) + 0x30) & ~0xF;
     s32 intr = DIntr();
@@ -86,3 +124,4 @@ s32 func_001DC33C(S *s, Req *r, const char *name, s32 arg, s32 arg2, s32 arg3, s
     }
     return 1;
 }
+#endif

@@ -17,7 +17,11 @@ struct CtlVt {
     s32 (*wait)(Ctl *, s32, s32, s32);
     bool (*stat)(Ctl *, s32 *, s32, sceIoStat *, s32);
     s32 pad0C[4];
+#ifdef VERSION_SCPS_15096
+    bool (*open)(Ctl *, s32 *, s32, s32, s32, s32, s32);
+#else
     bool (*open)(Ctl *, s32 *, s32, s32, s32, s32, s32, s32, s32);
+#endif
     bool (*close)(Ctl *, s32 *, s32);
     s32 pad24;
     bool (*read)(Ctl *, s32 *, s32, void *, s32, s32);
@@ -64,9 +68,15 @@ static inline bool doStat(Ctl *o, s32 *h, s32 name, sceIoStat *st, s32 x)
     return r;
 }
 
+#ifdef VERSION_SCPS_15096
+static inline bool doOpen(Ctl *o, s32 *h, s32 name, s32 a, s32 b, s32 c)
+{
+    bool r = o->vt->open(o, h, name, a, b, c, 0);
+#else
 static inline bool doOpen(Ctl *o, s32 *h, s32 name, s32 a, s32 b, s32 c, s32 d, s32 e)
 {
     bool r = o->vt->open(o, h, name, a, b, c, d, e, 0);
+#endif
     if (r) {
         o->state = 6;
     }
@@ -220,7 +230,11 @@ void _ZN10FileSystem9cacheFileEv(FileSystem *self)
         }
         return;
     }
+#ifdef VERSION_SCPS_15096
+    doOpen(self->ctl, &h, self->name, 1, 0x1FF, 0);
+#else
     doOpen(self->ctl, &h, self->name, 1, 0x1FF, 0, 0, 0);
+#endif
     doWait(self->ctl, h, 1, 0);
     doResult(self->ctl, h, &fd);
     doRelease(self->ctl, h);

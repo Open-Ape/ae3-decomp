@@ -115,6 +115,13 @@ static inline Handle spawn(const Name &name, const Matrix &world)
     return handle;
 }
 
+/* More damage than this gives the large effect. */
+#ifdef VERSION_SCPS_15096
+#define STRONG_HIT 10.0f
+#else
+#define STRONG_HIT 11.0f
+#endif
+
 extern "C" s32 func_00174FE4(Self *self, void *ctx)
 {
     func_0018BFA4(self->sequence, &self->actor->transform);
@@ -127,7 +134,7 @@ extern "C" s32 func_00174FE4(Self *self, void *ctx)
             const void *joint = func_004A06CC();
             Matrix world = func_00277E6C(self->actor->body, joint);
             func_0020A7C8(&world.w, 0, self->actor->header->sound, 0);
-            self->actor->power > 11.0f ? spawn(Name(strong(D_006CE6A0)), world) : spawn(Name(D_006CE6C0), world);
+            self->actor->power > STRONG_HIT ? spawn(Name(strong(D_006CE6A0)), world) : spawn(Name(D_006CE6C0), world);
             func_0036252C(Text(D_006CE6E0), world.w, 64, 64, 0, 0, 0, 1.0f);
             func_0017C39C(ctx, 6);
         }

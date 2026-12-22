@@ -3,6 +3,11 @@
 
 M2C_UNK func_0018B5E8(void *, M2C_UNK);
 extern M2C_UNK D_006ABF20;
+#ifdef VERSION_SCPS_15096
+/* In the US and European versions this guard byte sits at the address $gp holds. In the Japanese version the two are
+   apart, and D_00734070 is the $gp value there. */
+#define D_00734070 D_JP_00710560
+#endif
 extern s8 D_00734070;
 extern M2C_UNK *D_00734078;
 

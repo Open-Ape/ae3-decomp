@@ -1,5 +1,5 @@
 // func_001639D4: re-randomises an effect's emitter: clears the per-slot flags, then lerps the two 128-bit endpoints
-// (f70->f80, f90->fA0) by func_00168DF0(), masks the offset by the four enable bytes (1 - Vec4(flags) per lane),
+// (f70->f80, f90->fA0) by randomVector(), masks the offset by the four enable bytes (1 - Vec4(flags) per lane),
 // builds the matrix with func_0049E710 (returned by value into self->fE0) and picks a random range from fB8..fC4.
 // f70/f90 are s128 (not v4sf): a vector-typed load has alias set 0 and would be held behind the fC0 store.
 // The T_1639D4 local is declared where it is filled so its stack slot comes after the returned matrix temporary.
@@ -56,14 +56,30 @@ typedef struct {
 extern "C" {
 s32 func_0049E720(void *);
 s32 func_0015F5EC(void *);
-v4sf func_00168DF0(void);
-f32 func_00168DAC(void);
 s128 func_0044BD3C(f32, f32, f32, f32);
 M3_1639D4 func_0049E710(s128, v4sf, void *);
 s32 func_00163E44(S_1639D4 *, f32);
 s32 func_001643F4(S_1639D4 *);
 s32 func_0049E830(void *, f32);
 }
+
+/* The Japanese version has no generators of its own for the effects: it draws from the shared ones. */
+#ifdef VERSION_SCPS_15096
+extern "C" {
+extern u8 D_00698E48[];
+f32 func_0036F4D4(void *);
+v4sf func_00359DE4();
+}
+static inline f32 randomUnit() { return func_0036F4D4(D_00698E48); }
+static inline v4sf randomVector() { return func_00359DE4(); }
+#else
+extern "C" {
+f32 func_00168DAC();
+v4sf func_00168DF0();
+}
+static inline f32 randomUnit() { return func_00168DAC(); }
+static inline v4sf randomVector() { return func_00168DF0(); }
+#endif
 
 static inline v4sf Vec4_1639D4(f32 x, f32 y, f32 z, f32 w)
 {
@@ -76,7 +92,7 @@ static inline v4sf Vec4_1639D4(f32 x, f32 y, f32 z, f32 w)
 extern "C" void func_001639D4(S_1639D4 *self, u8 flag)
 {
     s32 i;
-    D_1639D4 *d;
+    D_1639D4 *d, *settings;
     v4sf da, db, one, t, u, w;
     s128 a128, b128;
     f32 x, y, z;
@@ -97,11 +113,11 @@ extern "C" void func_001639D4(S_1639D4 *self, u8 flag)
     a128 = d->f70;
     p50 = d->f50;
     da = __builtin_mips5900_vsub(15, d->f80, (v4sf)a128, da);
-    da = __builtin_mips5900_vmul(15, da, func_00168DF0(), da);
+    da = __builtin_mips5900_vmul(15, da, randomVector(), da);
     b128 = d->f90;
     db = __builtin_mips5900_vsub(15, d->fA0, (v4sf)b128, db);
     a128 = (s128)__builtin_mips5900_vadd(15, (v4sf)a128, da, da);
-    db = __builtin_mips5900_vmul(15, db, func_00168DF0(), db);
+    db = __builtin_mips5900_vmul(15, db, randomVector(), db);
     b128 = (s128)__builtin_mips5900_vadd(15, (v4sf)b128, db, db);
     c0 = d->b56 != 0;
     c1 = d->b5E != 0;
@@ -113,11 +129,13 @@ extern "C" void func_001639D4(S_1639D4 *self, u8 flag)
     u = __builtin_mips5900_vmul(15, (v4sf)a128, t, u);
     w = __builtin_mips5900_vsub(15, (v4sf)b128, u, w);
     self->fE0 = func_0049E710(a128, w, p50);
-    d = self->f11C;
-    pB0 = d->fB0;
-    x = d->fB8 + (d->fBC - d->fB8) * func_00168DAC();
-    z = d->fC0 + (d->fC4 - d->fC0) * func_00168DAC();
-    if (d->bB6) {
+    /* matching device: a second pointer for the scalar range; sharing d takes one more saved register in the Japanese
+       version. */
+    settings = self->f11C;
+    pB0 = settings->fB0;
+    x = settings->fB8 + (settings->fBC - settings->fB8) * randomUnit();
+    z = settings->fC0 + (settings->fC4 - settings->fC0) * randomUnit();
+    if (settings->bB6) {
         y = z;
     } else {
         y = z - x;

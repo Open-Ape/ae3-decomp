@@ -22,10 +22,15 @@ typedef struct Pkt {
     s32 req;
     s32 handle;
     s32 arg;
+#ifdef VERSION_SCPS_15096
+    s32 arg2;
+    s32 mode;
+#else
     s16 arg2;
     s16 mode;
     s32 arg3;
     s32 arg4;
+#endif
     char name[];
 } Pkt;
 
@@ -45,6 +50,37 @@ void func_004363D8(void *start, void *end);
 /* matching device: update the operation bits without changing either flag. */
 static inline void SetOp(Flags *f, s32 v) { f->op = v; }
 
+#ifdef VERSION_SCPS_15096
+s32 func_001DBD6C(S *s, Req *r, const char *name, s32 arg, s32 arg2, s32 mode) {
+    u32 size = (strlen(name) + 0x2C) & ~0xF;
+    s32 intr = DIntr();
+    Pkt *p = (Pkt *)func_001DB9A4(s, size);
+    if (p == 0) {
+        if (intr) {
+            func_0043FBF0();
+        }
+        return 0;
+    }
+    func_004C594C(r);
+    SetOp(&r->fl, 3);
+    p->size = size;
+    p->cmd = 3;
+    p->req = (s32)r;
+    if (s->sync) {
+        mode |= 4;
+    }
+    p->handle = r->handle;
+    p->arg = arg;
+    p->arg2 = arg2;
+    p->mode = mode;
+    strcpy(p->name, name);
+    func_004363D8(p, (u8 *)p + size - 1);
+    if (intr) {
+        func_0043FBF0();
+    }
+    return 1;
+}
+#else
 s32 func_001DBD6C(S *s, Req *r, const char *name, s32 arg, s32 arg2, s32 arg3, s32 arg4, s32 mode) {
     u32 size = (strlen(name) + 0x30) & ~0xF;
     /* matching device: retain the register for intr. */
@@ -89,3 +125,4 @@ s32 func_001DBD6C(S *s, Req *r, const char *name, s32 arg, s32 arg2, s32 arg3, s
     }
     return 1;
 }
+#endif

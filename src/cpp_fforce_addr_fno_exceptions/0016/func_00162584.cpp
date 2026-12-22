@@ -8,8 +8,19 @@ namespace EmitterCopyInit {
 extern "C" {
 extern u8 D_006A5E20[];
 void func_0016E3FC(void *, void *);
-f32 func_00168DAC();
 }
+
+/* The Japanese version has no generator of its own for the effects: it draws from the shared one. */
+#ifdef VERSION_SCPS_15096
+extern "C" {
+extern u8 D_00698E48[];
+f32 func_0036F4D4(void *);
+}
+static inline f32 randomUnit() { return func_0036F4D4(D_00698E48); }
+#else
+extern "C" f32 func_00168DAC();
+static inline f32 randomUnit() { return func_00168DAC(); }
+#endif
 
 /* Layout inferred from the two range and five curve initializers. */
 struct Curve {
@@ -47,8 +58,8 @@ struct Sample {
     Curve *curve;
 
     void set(Curve *c) {
-        f32 a = c->start + (c->startMax - c->start) * func_00168DAC();
-        f32 b = c->end + (c->endMax - c->end) * func_00168DAC();
+        f32 a = c->start + (c->startMax - c->start) * randomUnit();
+        f32 b = c->end + (c->endMax - c->end) * randomUnit();
         f32 d;
         if (c->relative)
             d = b;

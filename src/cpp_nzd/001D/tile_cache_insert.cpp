@@ -80,8 +80,12 @@ struct Shape {
 struct Sheet {
     u8 pad0[8];
     s32 cols;    // 0x8
+#ifdef VERSION_SCPS_15096
+    u8 padC[0x24 - 0xC];
+#else
     u8 padC[0x28 - 0xC];
-    Shape *shape; // 0x28
+#endif
+    Shape *shape; // 0x28 (0x24 in the Japanese version)
 };
 
 struct Desc {

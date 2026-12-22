@@ -12,7 +12,11 @@ typedef struct {
 } Sub28;
 
 typedef struct {
+#ifdef VERSION_SCPS_15096
+    u8 pad[0x24];
+#else
     u8 pad[0x28];
+#endif
     Sub28 *sub;
 } Sub8;
 
@@ -57,10 +61,19 @@ void func_001DEED8(Self *self, Rect *out, s32 id)
     out->x0 = (x << 4) + 8;
     out->y0 = (y << 4) + 8;
     out->x1 = ((x + w) << 4) - 8;
+#ifdef VERSION_SCPS_15096
+    out->y1 = ((y + h) << 4) + 8;
+#else
     out->y1 = ((y + h) << 4) - 0x18;
+#endif
     getofs(id, &n0, &n1, &n2, &n3);
     out->x0 += n0;
     out->y0 += n1;
+#ifdef VERSION_SCPS_15096
+    out->x1 += n2;
+    out->y1 += n3;
+#else
     out->x1 += n2 - 0x20;
     out->y1 += n3 + 0x10;
+#endif
 }

@@ -37,12 +37,28 @@ struct ScalarCurve {
 };
 
 extern "C" {
-f32 func_00168DAC(void);
-Vec func_00168DF0(void);
 s128 func_0044BD3C(f32, f32, f32, f32);
 /* matching device: the definition takes the result address and the range address as plain words. */
 VectorCurve func_0049E710(s128 from, s128 delta, const VectorRange *range);
 }
+
+/* The Japanese version has no generators of its own for the effects: it draws from the shared ones. */
+#ifdef VERSION_SCPS_15096
+extern "C" {
+extern u8 D_00698E48[];
+f32 func_0036F4D4(void *);
+Vec func_00359DE4();
+}
+static inline f32 randomUnit() { return func_0036F4D4(D_00698E48); }
+static inline Vec randomVector() { return func_00359DE4(); }
+#else
+extern "C" {
+f32 func_00168DAC();
+Vec func_00168DF0();
+}
+static inline f32 randomUnit() { return func_00168DAC(); }
+static inline Vec randomVector() { return func_00168DF0(); }
+#endif
 
 struct Matrix {
     s128 r[4];
@@ -109,11 +125,11 @@ static inline VectorCurve sampleScale(const Settings *const settings)
     const VectorRange *range = &settings->scale;
     s128 from = settings->scale.fromMin;
     Vec spread = __builtin_mips5900_vsub(15, (Vec)settings->scale.fromMax, (Vec)from, spread);
-    Vec offset = __builtin_mips5900_vmul(15, spread, func_00168DF0(), offset);
+    Vec offset = __builtin_mips5900_vmul(15, spread, randomVector(), offset);
     s128 to = settings->scale.toMin;
     Vec toSpread = __builtin_mips5900_vsub(15, (Vec)settings->scale.toMax, (Vec)to, toSpread);
     s128 start = (s128)__builtin_mips5900_vadd(15, (Vec)from, offset, offset);
-    Vec toOffset = __builtin_mips5900_vmul(15, toSpread, func_00168DF0(), toOffset);
+    Vec toOffset = __builtin_mips5900_vmul(15, toSpread, randomVector(), toOffset);
     s128 end = (s128)__builtin_mips5900_vadd(15, (Vec)to, toOffset, toOffset);
     s32 x = settings->scale.lane[0].absolute != 0;
     s32 y = settings->scale.lane[1].absolute != 0;
@@ -132,11 +148,11 @@ static inline VectorCurve sampleColor(const Settings *const settings)
     const VectorRange *range = &settings->color;
     s128 from = settings->color.fromMin;
     Vec spread = __builtin_mips5900_vsub(15, (Vec)settings->color.fromMax, (Vec)from, spread);
-    Vec offset = __builtin_mips5900_vmul(15, spread, func_00168DF0(), offset);
+    Vec offset = __builtin_mips5900_vmul(15, spread, randomVector(), offset);
     s128 to = settings->color.toMin;
     Vec toSpread = __builtin_mips5900_vsub(15, (Vec)settings->color.toMax, (Vec)to, toSpread);
     s128 start = (s128)__builtin_mips5900_vadd(15, (Vec)from, offset, offset);
-    Vec toOffset = __builtin_mips5900_vmul(15, toSpread, func_00168DF0(), toOffset);
+    Vec toOffset = __builtin_mips5900_vmul(15, toSpread, randomVector(), toOffset);
     s128 end = (s128)__builtin_mips5900_vadd(15, (Vec)to, toOffset, toOffset);
     s128 one = func_0044BD3C(1.0f, 1.0f, 1.0f, 1.0f);
     s32 x = settings->color.lane[0].absolute != 0;
@@ -155,8 +171,8 @@ static inline VectorCurve sampleColor(const Settings *const settings)
     {                                                                                                                \
         ScalarCurve *target = (out);                                                                                 \
         const ScalarRange *range = &(source);                                                                        \
-        f32 from = (source).fromMin + ((source).fromMax - (source).fromMin) * func_00168DAC();                       \
-        f32 to = (source).toMin + ((source).toMax - (source).toMin) * func_00168DAC();                               \
+        f32 from = (source).fromMin + ((source).fromMax - (source).fromMin) * randomUnit();                          \
+        f32 to = (source).toMin + ((source).toMax - (source).toMin) * randomUnit();                                  \
         f32 delta;                                                                                                   \
         if ((source).absolute)                                                                                       \
             delta = to;                                                                                              \
@@ -197,7 +213,7 @@ extern "C" void func_001664B8(Emitter *self, Launch *launch)
     self->phase = launch->phase;
     if (settings->random) {
         s32 frames = settings->columns * settings->rows;
-        self->frame = (s32)(func_00168DAC() * frames);
+        self->frame = (s32)(randomUnit() * frames);
     } else {
         self->frame = 0;
     }

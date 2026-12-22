@@ -106,6 +106,14 @@ extern M2C_UNK D_0073A0E4;
 extern M2C_UNK D_0073A1F0;
 extern M2C_UNK D_00772900;
 
+#ifdef VERSION_SCPS_15096
+/* Not the lookup below, which the Japanese version does not have: this is the test that the later versions have inline
+ * in func_001E4940. */
+s32 func_001EC414(void) {
+    return func_0038AA78(&D_00699D38, 0) == 9;
+}
+#else
 s32 func_001EC414(s32 arg0) {
     return *func_004CE180(D_0063F96C + 4, arg0);
 }
+#endif

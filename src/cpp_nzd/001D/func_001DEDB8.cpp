@@ -67,12 +67,17 @@ struct vector {
     _Tp &at(u32 __n) { _M_range_check(__n); return _M_start[__n]; }
 };
 
+struct Sheet {
+    u8 pad0[0x1C];
+    s32 f1C;
+};
+
 struct Entry {
     s32 time;   // frame the entry was set
     u8 active;
     u8 pad5;
     u16 id;     // bucket = id % 100
-    u8 pad8[4];
+    Sheet *sheet;
 };
 
 // The 16x16 grid starts at +8 with a 0x14 stride; it is addressed from the object base, as a slot whose Entry
@@ -93,6 +98,7 @@ struct Grid {
 struct Key {
     s32 pad0;
     u32 id;
+    Sheet *sheet;
 };
 
 extern "C" Entry *func_001DEAF0(Grid *g, Key *k, s32 a2);
@@ -103,10 +109,17 @@ extern "C" Entry *func_001DEDB8(Grid *self, Key *k, s32 a2)
     list<Entry *> *l = self->buckets.at(id % 100);
     for (list<Entry *>::iterator it = l->begin(); it != l->end(); it++) {
         Entry *e = *it;
+#ifdef VERSION_SCPS_15096
+        if (e->id == id && k->sheet->f1C == e->sheet->f1C) {
+            e->time = self->frame;
+            return e;
+        }
+#else
         if (e->id == id) {
             e->time = self->frame;
             return e;
         }
+#endif
     }
     Entry *e = func_001DEAF0(self, k, a2);
     e->time = self->frame;

@@ -9,6 +9,52 @@ typedef int ptrdiff_t;
 typedef unsigned int size_t;
 struct Elem { int a[8]; };
 struct Cmp {};
+
+template <typename _Size>
+inline _Size __lg(_Size __n)
+{
+    _Size __k;
+    for (__k = 0; __n != 1; __n >>= 1) ++__k;
+    return __k;
+}
+
+#ifdef VERSION_SCPS_15096
+// std::vector in the Japanese version: func_JP_004BD2BC = __introsort_loop, func_JP_004BD3A0 = __final_insertion_sort.
+template <typename _Iterator>
+class __normal_iterator {
+protected:
+    _Iterator _M_current;
+public:
+    explicit __normal_iterator(const _Iterator &__i) : _M_current(__i) {}
+    const _Iterator &base() const { return _M_current; }
+    ptrdiff_t operator-(const __normal_iterator &__x) const { return _M_current - __x._M_current; }
+    bool operator!=(const __normal_iterator &__x) const { return _M_current != __x._M_current; }
+};
+typedef __normal_iterator<Elem *> It;
+extern "C" {
+void func_JP_004BD2BC(It first, It last, int depth, Cmp comp) throw();
+void func_JP_004BD3A0(It first, It last, Cmp comp) throw();
+}
+
+template <class _Tp>
+struct vector {
+    typedef __normal_iterator<_Tp *> iterator;
+    _Tp *_M_start;
+    _Tp *_M_finish;
+    _Tp *_M_end_of_storage;
+    iterator begin() { return iterator(_M_start); }
+    iterator end() { return iterator(_M_finish); }
+};
+typedef vector<Elem> Container;
+
+inline void sort(It __first, It __last, Cmp __comp)
+{
+    if (__first != __last) {
+        func_JP_004BD2BC(__first, __last, __lg(__last - __first) * 2, __comp);
+        func_JP_004BD3A0(__first, __last, __comp);
+    }
+}
+#else
 template <class _Tp> struct _Deque_iterator;
 extern "C" {
 void func_004C6FA4(_Deque_iterator<Elem> first, _Deque_iterator<Elem> last, int depth, Cmp comp) throw();
@@ -48,14 +94,7 @@ struct deque {
     iterator end() { return iterator(_M_finish._M_cur, _M_finish._M_first, _M_finish._M_last, _M_finish._M_node); }
 };
 typedef _Deque_iterator<Elem> It;
-
-template <typename _Size>
-inline _Size __lg(_Size __n)
-{
-    _Size __k;
-    for (__k = 0; __n != 1; __n >>= 1) ++__k;
-    return __k;
-}
+typedef deque<Elem> Container;
 
 inline void sort(It __first, const It &__last, Cmp __comp)
 {
@@ -64,8 +103,9 @@ inline void sort(It __first, const It &__last, Cmp __comp)
         func_004C7214(__first, __last, __comp);
     }
 }
+#endif
 
-struct Owner { deque<Elem> *d; };
+struct Owner { Container *d; };
 
 extern "C" void func_001E1BB0(Owner *o)
 {

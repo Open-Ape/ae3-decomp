@@ -37,12 +37,28 @@ struct ScalarCurve {
 };
 
 extern "C" {
-f32 func_00168DAC(void);
-Vec func_00168DF0(void);
 s128 func_0044BD3C(f32, f32, f32, f32);
 /* matching device: the definition takes the result address and the range address as plain words. */
 VectorCurve func_0049E710(s128 from, s128 delta, const VectorRange *range);
 }
+
+/* The Japanese version has no generators of its own for the effects: it draws from the shared ones. */
+#ifdef VERSION_SCPS_15096
+extern "C" {
+extern u8 D_00698E48[];
+f32 func_0036F4D4(void *);
+Vec func_00359DE4();
+}
+static inline f32 randomUnit() { return func_0036F4D4(D_00698E48); }
+static inline Vec randomVector() { return func_00359DE4(); }
+#else
+extern "C" {
+f32 func_00168DAC();
+Vec func_00168DF0();
+}
+static inline f32 randomUnit() { return func_00168DAC(); }
+static inline Vec randomVector() { return func_00168DF0(); }
+#endif
 
 struct Settings {
     u8 pad[0x10];
@@ -82,11 +98,11 @@ static inline VectorCurve sampleVector(const Data *data)
     const VectorRange *range = &data->settings.vector;
     s128 from = data->settings.vector.fromMin;
     Vec spread = __builtin_mips5900_vsub(15, (Vec)data->settings.vector.fromMax, (Vec)from, spread);
-    spread = __builtin_mips5900_vmul(15, spread, func_00168DF0(), spread);
+    spread = __builtin_mips5900_vmul(15, spread, randomVector(), spread);
     s128 to = data->settings.vector.toMin;
     Vec toSpread = __builtin_mips5900_vsub(15, (Vec)data->settings.vector.toMax, (Vec)to, toSpread);
     from = (s128)__builtin_mips5900_vadd(15, (Vec)from, spread, spread);
-    toSpread = __builtin_mips5900_vmul(15, toSpread, func_00168DF0(), toSpread);
+    toSpread = __builtin_mips5900_vmul(15, toSpread, randomVector(), toSpread);
     to = (s128)__builtin_mips5900_vadd(15, (Vec)to, toSpread, toSpread);
     s32 x = data->settings.vector.lane[0].absolute != 0;
     s32 y = data->settings.vector.lane[1].absolute != 0;
@@ -105,8 +121,8 @@ static inline VectorCurve sampleVector(const Data *data)
     {                                                                                                                \
         ScalarCurve *target = (out);                                                                                 \
         const ScalarRange *range = &(source);                                                                        \
-        f32 from = (source).fromMin + ((source).fromMax - (source).fromMin) * func_00168DAC();                       \
-        f32 to = (source).toMin + ((source).toMax - (source).toMin) * func_00168DAC();                               \
+        f32 from = (source).fromMin + ((source).fromMax - (source).fromMin) * randomUnit();                          \
+        f32 to = (source).toMin + ((source).toMax - (source).toMin) * randomUnit();                                  \
         f32 delta;                                                                                                   \
         if ((source).absolute)                                                                                       \
             delta = to;                                                                                              \

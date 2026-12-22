@@ -25,6 +25,13 @@ static inline u8 entryReady(void *self)
     return (u8)ok;
 }
 
+/* The two heights are named fields and not offsets: the compiler then knows that storing one does not change the
+   other, which decides the order of the store and the loads after it in the Japanese version. */
+typedef struct {
+    u8 pad0[0x84];
+    f32 goalHeight, height;
+} Actor;
+
 /* The model and state fields are inferred from the call sites. */
 s32 func_00175DA8(void *self, void *context)
 {
@@ -63,16 +70,19 @@ s32 func_00175DA8(void *self, void *context)
     if (M2C_FIELD(state, _Bool *, 0x90))
         func_00276234(M2C_FIELD(state, void **, 0x14), &result);
 
-    void *current = M2C_FIELD(self, void **, 8);
-    M2C_FIELD(current, f32 *, 0x88) = func_00187ED0(M2C_FIELD(current, f32 *, 0x88),
-        M2C_FIELD(current, f32 *, 0x84), D_00635488 * 10.0f);
-    void *done = M2C_FIELD(self, void **, 8);
+    Actor *current = M2C_FIELD(self, Actor **, 8);
+    current->height = func_00187ED0(current->height, current->goalHeight, D_00635488 * 10.0f);
+    Actor *done = M2C_FIELD(self, Actor **, 8);
 
-    if (M2C_FIELD(done, f32 *, 0x88) == M2C_FIELD(done, f32 *, 0x84)) {
-        if (func_0020B470(done + 0x160) && entryReady(self))
+    if (done->height == done->goalHeight) {
+#ifdef VERSION_SCPS_15096
+        func_0017C39C(context, 17);
+#else
+        if (func_0020B470((u8 *)done + 0x160) && entryReady(self))
             func_0017C39C(context, 11);
         else
             func_0017C39C(context, 17);
+#endif
     }
     return 0;
 }

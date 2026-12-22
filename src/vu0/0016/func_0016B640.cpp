@@ -18,10 +18,18 @@ extern int D_006A60B8;
 extern "C" {
 void func_001664B8(void *, void *);
 void *func_001657F8(u32);
-v4sf func_00168DF0();
 v4si func_0044BD3C(float, float, float, float);
 void func_0049E710(void *, s128, s128, void *);
 }
+
+/* The Japanese version has no generator of its own for the effects: it draws from the shared one. */
+#ifdef VERSION_SCPS_15096
+extern "C" v4sf func_00359DE4();
+static inline v4sf randomVector() { return func_00359DE4(); }
+#else
+extern "C" v4sf func_00168DF0();
+static inline v4sf randomVector() { return func_00168DF0(); }
+#endif
 
 struct B_0016B640 {
     void *table;
@@ -52,11 +60,11 @@ extern "C" void func_0016B640(B_0016B640 *self, void *owner)
     void *settings = d->component;
     v4sf delta = __builtin_mips5900_vsub(15, d->b, (v4sf)lo, d->b);
     self->buffer = mem;
-    delta = __builtin_mips5900_vmul(15, delta, func_00168DF0(), delta);
+    delta = __builtin_mips5900_vmul(15, delta, randomVector(), delta);
     s128 hi = d->c;
     v4sf other = __builtin_mips5900_vsub(15, d->d, (v4sf)hi, d->d);
     lo = (s128)__builtin_mips5900_vadd(15, (v4sf)lo, delta, delta);
-    other = __builtin_mips5900_vmul(15, other, func_00168DF0(), other);
+    other = __builtin_mips5900_vmul(15, other, randomVector(), other);
     hi = (s128)__builtin_mips5900_vadd(15, (v4sf)hi, other, other);
     int x = d->component[0].enabled != 0;
     int y = d->component[1].enabled != 0;

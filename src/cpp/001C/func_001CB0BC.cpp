@@ -4,7 +4,10 @@ struct Name { u128 a, b; };
 struct Out {
     Name n0, n20, n40;
     f32 f60, f64, f68, f6C, f70, f74, f78, f7C;
-    f32 f80, f84, f88, f8C, f90, f94, f98, f9C;
+#ifndef VERSION_SCPS_15096
+    f32 f80; /* "ttx_margin_adj": the Japanese version lacks it, and the fields after it are 4 bytes lower there */
+#endif
+    f32 f84, f88, f8C, f90, f94, f98, f9C;
     f32 fA0, fA4;
     s32 iA8, iAC;
 };
@@ -55,7 +58,9 @@ extern "C" void func_001CB0BC(void *self, Out *out, void *x)
     out->f74 = func_002BB1D0(x, D_006D9280, 0.7f);
     out->f78 = func_002BB1D0(x, D_006D9288, 1.0f);
     out->f7C = func_002BB1D0(x, D_006D9298, 5.0f);
+#ifndef VERSION_SCPS_15096
     out->f80 = func_002BB1D0(x, D_006D92A8, 0.0f);
+#endif
     out->f84 = func_002BB1D0(x, D_006D92B8, 0.0f);
     out->f88 = func_002BB1D0(x, D_006D92C8, 32.0f);
     out->f8C = func_002BB1D0(x, D_006D92D0, 0.7f);

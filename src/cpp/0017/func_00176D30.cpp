@@ -39,9 +39,13 @@ extern "C" void func_004A0F80(void *, s32);
 
 extern "C" s32 func_00176D30(Obj_00176D30 *self)
 {
+#ifndef VERSION_SCPS_15096
     self->unk43C = 0;
+#endif
     u8 *anim = self->unk4B0;
+#ifndef VERSION_SCPS_15096
     func_0018B5E8(self->unk4D4, 1);
+#endif
     func_004A0F80(anim, 5);
     Ent_00176D30 *e = self->ent;
     Sub_00176D30 *s = self->sub;
