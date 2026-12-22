@@ -28,7 +28,13 @@ struct Obj {
     s32 f24C;
 };
 extern "C" {
+#ifdef VERSION_SCPS_15096
+/* matching device: with an enum type the test of the mode stays behind the store of an int. */
+enum Mode { ModeZero, ModeOne };
+extern Mode D_006354CC;
+#else
 extern u8 D_00647930;
+#endif
 extern Name D_006E7640;
 extern Name D_006E7660;
 s32 func_0025B1E0(Step *);
@@ -61,7 +67,11 @@ void func_004F1A7C(Obj *self, Step *step)
         if (Has(D_006E7640, n1) || Has(D_006E7660, n2))
             flag = 1;
         self->f238 = 0;
+#ifdef VERSION_SCPS_15096
+        if (D_006354CC == ModeOne)
+#else
         if (D_00647930)
+#endif
             flag = 0;
         self->f23C = flag;
         func_0026CCF0(0.0f);

@@ -18,7 +18,9 @@ void func_004D0AC4(s32 arg0, s32 arg1) {
 
     temp_s1 = arg0 + 0x310;
     if (sceCdReadClock(sp) != 0) {
+#ifndef VERSION_SCPS_15096
         sceScfGetLocalTimefromRTC(sp);
+#endif
         s32 year = DecodeBcd(sp[7]);
         s32 month = DecodeBcd(sp[6]);
         s32 day = DecodeBcd(sp[5]);

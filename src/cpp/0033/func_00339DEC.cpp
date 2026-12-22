@@ -38,7 +38,11 @@ extern "C" State *func_00339DEC(Owner *owner)
     p->f2A = false;
     p->f38 = D_0070F698;
     p->target = owner;
+#ifdef VERSION_SCPS_15096
+    p->f3C = 34;
+#else
     p->f3C = 35;
+#endif
     p->count = 0;
     return p;
 }

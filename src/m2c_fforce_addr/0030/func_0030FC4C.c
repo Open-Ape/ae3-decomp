@@ -46,8 +46,12 @@ void func_0030FC4C(void *arg0) {
     if (temp_s1 != NULL) {
         func_00165220(temp_s1 + 0xD6);
         func_00165220(temp_s1 + 0xDA);
+#ifdef VERSION_SCPS_15096
+        func_0044BEC8(temp_s1 + 0xE0);
+#else
         func_0044BEC8(temp_s1 + 0xF0);
         func_005637CC(temp_s1 + 0xE0);
+#endif
         func_0020B3B8(temp_s1 + 0x70);
         func_00563C90(M2C_FIELD(temp_s1, s32 *, 0x10), M2C_FIELD(temp_s1, s32 *, 0x14), 0);
         func_00563C40(temp_s1 + 0x10);

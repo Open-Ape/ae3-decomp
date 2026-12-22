@@ -35,7 +35,11 @@ void *func_00328834(void *owner) {
     M2C_FIELD(s, f32 *, 0x148) = 31.0f;
     secondary = ref + 0x84;
     M2C_FIELD(s, s32 *, 0x150) = secondary;
+#ifdef VERSION_SCPS_15096
+    M2C_FIELD(s, s32 *, 0x154) = 0x2C;
+#else
     M2C_FIELD(s, s32 *, 0x154) = 0x2D;
+#endif
     M2C_FIELD(s, f32 *, 0x9C) = 17.0f;
     M2C_FIELD(s, s32 **, 0x90) = &D_0070B6C0;
     M2C_FIELD(s, f32 *, 0xA4) = 0.2f;

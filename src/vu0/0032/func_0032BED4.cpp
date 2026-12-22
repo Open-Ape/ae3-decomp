@@ -105,7 +105,11 @@ void func_0032BED4(Follower *self)
         Vec dir = normalize((Vec)setY((u128)offset, 0.0f));
         func_00355A50(self->heading, (u128)dir, 8.37757874f);
     } else if (self->state == 4) {
+#ifdef VERSION_SCPS_15096
+        if (self->slowed && !D_006354FB)
+#else
         if (self->slowed && !D_006354FB && !func_002384A8())
+#endif
             self->clock = func_002031EC() <? 10.0f;
         else
             self->clock = self->clock + D_00635488;

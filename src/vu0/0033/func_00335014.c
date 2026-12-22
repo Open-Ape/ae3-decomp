@@ -95,7 +95,11 @@ void func_00335014(void *self)
     M2C_FIELD(self, f32 *, 0x90) = wrapped;
     y = func_0036DA14(wrapped) * 0.6f;
     v = 0;
+#ifdef VERSION_SCPS_15096
+    {
+#else
     if (!(M2C_FIELD(owner, s32 *, 0x48C) & 0x1000)) {
+#endif
         Vec pos = (Vec)func_0034526C(owner);
         v = (s128)__builtin_mips5900_vmulf(15, pos, 3.0f, pos);
     }
@@ -141,6 +145,12 @@ void func_00335014(void *self)
             }
         }
     } else {
+#ifdef VERSION_SCPS_15096
+        if (M2C_FIELD(self, s32 *, 0x88) > 0 && M2C_FIELD(self, s32 *, 0xD4) > 0) {
+            M2C_FIELD(self, s32 *, 0x88) = Tick(M2C_FIELD(self, s32 *, 0x88));
+        } else {
+            if (timer > 0 && (M2C_FIELD(self, s32 *, 0x84) = timer - 1) == 0) {
+#else
         if (M2C_FIELD(self, s32 *, 0x88) > 0) {
             if (M2C_FIELD(self, s32 *, 0xD4) > 0) {
                 M2C_FIELD(self, s32 *, 0x88) = Tick(M2C_FIELD(self, s32 *, 0x88));
@@ -152,6 +162,7 @@ decrement:
             remaining = timer - 1;
             M2C_FIELD(self, s32 *, 0x84) = remaining;
             if (remaining <= 0) {
+#endif
                 current = D_00697204;
                 M2C_FIELD(current, s32 *, 0x84) = 0;
                 M2C_FIELD(current, s32 *, 0x88) = 0;

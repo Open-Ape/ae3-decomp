@@ -133,7 +133,9 @@ void func_00602740(Actor *p)
                 /* The branches only selected a label that is no longer printed. */
                 if (p->mode == Name()) {
                 } else if (p->mode == func_0035AB88(D_0071B5A0)) {
+#ifndef VERSION_SCPS_15096
                 } else if (p->mode == func_0035AB88(D_0071B5B0)) {
+#endif
                 } else if (p->mode == func_0035AB88(D_0071B5C8)) {
                 } else if (p->mode == func_0035AB88(D_0071B5D8)) {
                 } else if (p->mode == func_0035AB88(D_0071B5E8)) {

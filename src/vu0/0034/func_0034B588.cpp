@@ -137,6 +137,28 @@ static inline Matrix rotateY(f32 angle)
     return Matrix(m);
 }
 
+#ifdef VERSION_SCPS_15096
+/* The older code draws its random numbers from the VU0 generator, inline. */
+static inline f32 Random01()
+{
+    /* matching device: vf0 supplies one. */
+    register Vec unit asm("vf0");
+    Vec r;
+    f32 x;
+    /* matching device: the draw changes the generator, so nothing may move across it. */
+    asm volatile("vrnext.x %0,R" : "=j"(r));
+    r = __builtin_mips5900_vsubbc(1, r, unit, 8, r);
+    /* matching device: move the low word to a scalar. */
+    asm("sll %0,%1,0" : "=r"(x) : "r"(r));
+    return x;
+}
+static inline f32 Random(f32 low, f32 high)
+{
+    f32 x = Random01();
+    return low + (high - low) * x;
+}
+#endif
+
 extern "C" void func_0034B588(Action *self)
 {
     Node *root = func_00352868(self);
@@ -150,15 +172,28 @@ extern "C" void func_0034B588(Action *self)
         }
         f32 left = 1.0f - self->progress;
         Node *goal = func_00352868(self);
+#ifdef VERSION_SCPS_15096
+        /* matching device: hold the base point in s0 across the calls below. */
+        register Vec base asm("s0") = (Vec)setY(self->body->position, self->body->height);
+#else
         s128 base = setY(self->body->position, self->body->height);
+#endif
         Vec delta = __builtin_mips5900_vsub(15, (Vec)goal->position, (Vec)base, (Vec)base);
         s128 flat = setY((s128)delta, 0.0f);
         /* matching device: hold the direction in s5 across the calls below. */
         register Vec dir asm("s5") = (Vec)normalize(flat);
         /* a random point towards the target, 5 to 35 units away; the spread narrows with progress */
+#ifdef VERSION_SCPS_15096
+        f32 distance = Random01() * left * 30.0f + 5.0f;
+#else
         f32 distance = func_0036F548(&D_00698E48, 0.0f, left) * 30.0f + 5.0f;
+#endif
         f32 range = (left + 1.0f) * 1.5707961f;
+#ifdef VERSION_SCPS_15096
+        Matrix m = rotateY(Random(-range, range));
+#else
         Matrix m = rotateY(func_0036F548(&D_00698E48, -range, range));
+#endif
         Vec step = __builtin_mips5900_vmulf(15, dir, distance, dir);
         Vec turned = turn(m, step);
         Vec p = __builtin_mips5900_vadd(15, (Vec)base, turned, (Vec)base);

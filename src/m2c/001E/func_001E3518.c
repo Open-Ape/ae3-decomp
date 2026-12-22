@@ -5,7 +5,11 @@ typedef float v4sf __attribute__((vector_size(16)));
 register v4sf origin asm("vf0");
 
 typedef struct { v4sf *begin, *end, *capacity; } Vector;
+#ifdef VERSION_SCPS_15096
+typedef struct { u8 pad[0xD4]; Vector values; } Object;
+#else
 typedef struct { u8 pad[0xB4]; Vector values; } Object;
+#endif
 
 void func_004630C8(Vector *, v4sf *, v4sf *);
 

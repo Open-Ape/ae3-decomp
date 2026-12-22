@@ -21,8 +21,10 @@ void func_00208260(s32);
 extern "C" s32 func_0033D228(Obj *o)
 {
     o->Reset();
+#ifndef VERSION_SCPS_15096
     if (func_00292DDC())
         func_00292D74();
+#endif
     s32 map[3] = { 0, 1, 1 };
     func_00208260(map[o->mode]);
     return 0;

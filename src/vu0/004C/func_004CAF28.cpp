@@ -29,7 +29,11 @@ struct String {
 };
 
 struct Vector { s32 first, last, limit; };
+#ifdef VERSION_SCPS_15096
+struct Style { s32 color[26]; s32 f58; u8 rest[0x74]; };
+#else
 struct Style { s32 color[22]; s32 f58; u8 rest[0x74]; };
+#endif
 struct Name { s128 lo, hi; };
 struct List { void *head; };
 
@@ -70,9 +74,11 @@ struct State {
     s32 f094;
     s32 f098;
     s32 f09C;
+#ifndef VERSION_SCPS_15096
     s32 f0A0;
     s32 f0A4;
     s32 f0A8;
+#endif
     s32 f0AC;
     s32 f0B0;
     s32 f0B4;
@@ -86,7 +92,9 @@ struct State {
     s32 f0D4;
     s32 f0D8;
     f32 f0DC;
+#ifndef VERSION_SCPS_15096
     s32 f0E0;
+#endif
     u8 f0E4;
     u8 pad0E5[0x3];
     s32 f0E8;
@@ -133,11 +141,13 @@ struct State {
     s32 f284;
     s32 f288;
     s32 f28C;
+#ifndef VERSION_SCPS_15096
     s32 f290;
     List f294;
     s32 f298;
     u8 pad29C[0x4];
     u8 f2A0;
+#endif
 };
 
 struct Tag { u8 pad[16]; } __attribute__((aligned(16)));
@@ -166,13 +176,17 @@ extern "C" void func_004CAF28(State *self, s32 owner, const Style *style)
     self->f000 = owner;
     Style *own = &self->f0F0;
     new (&self->f004) String;
+#ifndef VERSION_SCPS_15096
     List *list;
+#endif
     {
         Alloc alloc;
         new (&self->f008) String(alloc);
+#ifndef VERSION_SCPS_15096
         /* matching device: finish the string before the list address is taken. */
         asm("" : "+r"(self) : "m"(self->f008));
         list = &self->f294;
+#endif
     }
     self->f00C = func_003705AC();
     self->f010 = 0;
@@ -204,9 +218,11 @@ extern "C" void func_004CAF28(State *self, s32 owner, const Style *style)
     self->f094 = 0;
     self->f098 = 0;
     self->f09C = 0;
+#ifndef VERSION_SCPS_15096
     self->f0A0 = 0;
     self->f0A4 = 0;
     self->f0A8 = 0;
+#endif
     self->f0AC = 0;
     self->f0B0 = 0;
     self->f0B4 = 0;
@@ -259,15 +275,21 @@ extern "C" void func_004CAF28(State *self, s32 owner, const Style *style)
     self->f284 = 20;
     self->f288 = 0;
     self->f28C = 255;
+#ifndef VERSION_SCPS_15096
     Tag last;
     func_004CC5B4(list, &last);
     self->f298 = 0;
     func_004CC5F4(list);
     self->f290 = 0;
     self->f2A0 = 0;
+#endif
     self->f028 = -1;
-    self->f0E0 = 0;
     /* matching device: store the vector after the scalar fields. */
+#ifdef VERSION_SCPS_15096
+    asm("" : : "m"(self->f028));
+#else
+    self->f0E0 = 0;
     asm("" : : "m"(self->f0E0));
+#endif
     self->f260 = unit;
 }

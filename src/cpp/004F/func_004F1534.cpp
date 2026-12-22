@@ -38,13 +38,16 @@ void *func_004F1534(State *self)
         case 2:
             return func_00237FC0();
         case 3:
+#ifndef VERSION_SCPS_15096
             if (D_00647930) {
                 func_0020895C();
                 goto cycle;
             }
+#endif
             func_0023736C();
             return func_002072A0();
         case 4:
+#ifndef VERSION_SCPS_15096
     cycle:
             if (D_00647930) {
                 Name names[] = {
@@ -55,7 +58,9 @@ void *func_004F1534(State *self)
                 if (D_00647CAC >= 4)
                     D_00647CAC = 0;
                 return func_0021AEC0(names[i], 0, 0);
-            } else {
+            } else
+#endif
+            {
                 Name names[] = {
                     func_0035AB88(D_006E7620), func_0035AB88(D_006E7610),
                     func_0035AB88(D_006E7628), func_0035AB88(D_006E7610),

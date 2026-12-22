@@ -45,9 +45,11 @@ typedef struct {
     u8 pad094[0x4];
     s32 field098;
     u8 pad09C[0x4];
+#ifndef VERSION_SCPS_15096
     s32 field0A0;
     s32 field0A4;
     s32 field0A8;
+#endif
     s32 field0AC;
     s32 field0B0;
     s32 field0B4;
@@ -57,7 +59,11 @@ typedef struct {
     s32 field0D0;
     s32 field0D4;
     s32 field0D8;
+#ifdef VERSION_SCPS_15096
+    u8 pad0D0[0xF0];
+#else
     u8 pad0DC[0xE4];
+#endif
     s32 field1C0;
     s32 field1C4;
     s32 field1C8;
@@ -91,7 +97,9 @@ void func_004CB1A0(State *self)
     s32 ref8;
     s32 ref4;
     s32 begin;
+#ifndef VERSION_SCPS_15096
     void *subobject;
+#endif
     void *header8;
     void *header4;
 
@@ -119,7 +127,9 @@ void func_004CB1A0(State *self)
         func_001E2194(handleBC, &D_006DB8E8);
         self->field0BC = 0;
     }
+#ifndef VERSION_SCPS_15096
     subobject = &self->field294;
+#endif
     func_004CC26C(self->field0D0, self->field0D4, 0);
     firstEntry = self->field0D0;
     lastEntry = self->field0D4;
@@ -128,6 +138,12 @@ void func_004CB1A0(State *self)
     s32 len = ((lastEntry - firstEntry) >> 2) * 4;
     s32 end = self->field0D4;
     end -= len;
+#ifdef VERSION_SCPS_15096
+    self->flag = 0;
+    /* matching device: the store as an asm instruction stays behind the other stores. */
+    asm("sqc2 $vf0,%0" : "=m"(self->position));
+    self->field0D4 = end;
+#else
     self->flag = 0;
     /* matching device: clear the byte before the vector store while updating the end pointer. */
     asm("" : "+r"(end) : "m"(self->flag));
@@ -135,6 +151,7 @@ void func_004CB1A0(State *self)
     self->field0D4 = end;
     func_004CC48C(subobject);
     func_004CC474(subobject);
+#endif
     func_004CC5A4(self->field250, self->field254, 0);
     begin = self->field250;
     func_004CC3C4(begin, (s32) (self->field258 - begin) >> 2);
@@ -147,9 +164,11 @@ void func_004CB1A0(State *self)
     func_004CC5A4(self->field0AC, self->field0B0, 0);
     begin = self->field0AC;
     func_004CC3C4(begin, (s32) (self->field0B4 - begin) >> 2);
+#ifndef VERSION_SCPS_15096
     func_004CC5A4(self->field0A0, self->field0A4, 0);
     begin = self->field0A0;
     func_004CC3C4(begin, (s32) (self->field0A8 - begin) >> 2);
+#endif
     begin = self->field090;
     func_004CC3A4(begin, (s32) (self->field098 - begin) >> 2);
     begin = self->field080;

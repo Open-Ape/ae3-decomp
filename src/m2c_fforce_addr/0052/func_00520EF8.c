@@ -29,12 +29,14 @@ void func_00520EF8(void *arg0, const char *arg1, const char *arg2) {
     s32 temp_s0;
     void *temp_s2;
 
-    temp_s3 = arg0 + 0x40;
     strncpy(arg0, arg1, 0x40);
+    temp_s3 = arg0 + 0x40;
     strncpy(temp_s3, arg2, 0x40);
+#ifndef VERSION_SCPS_15096
     if (D_006354D0 != 0) {
         snprintf(temp_s3, 0x40, &D_006EE680, arg2, func_00159C20());
     }
+#endif
     temp_s2 = func_00252E1C();
     func_0024DA28(&sp80);
     strncpy(sp, arg0, 0x80);

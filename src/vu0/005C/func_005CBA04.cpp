@@ -58,8 +58,14 @@ struct Actor {
     s32 type;
 };
 
+#ifdef VERSION_SCPS_15096
+enum { NAMES = 9 };
+#else
+enum { NAMES = 10 };
+#endif
+
 struct Work {
-    Name names[10];
+    Name names[NAMES];
     Matrix copy, temp;
     Hit hit;
 };
@@ -96,6 +102,18 @@ extern "C" void func_005CBA04(Controller *self, Actor *actor)
             work.names[0].lo = 0;
             *(volatile s128 *)&work.names[0].hi = 0;
             /* Each miss builds the next name. The last two constructions share a slot. */
+#ifdef VERSION_SCPS_15096
+            /* This version does not have the name "damage2player.fire". */
+            if (!self->empty() &&
+                !(func_0035AB88(&work.names[1], D_00717100), self->matches(work.names[1])) &&
+                !(func_0035AB88(&work.names[2], D_00717128), self->matches(work.names[2])) &&
+                !(func_0035AB88(&work.names[3], D_007170F0), self->matches(work.names[3])) &&
+                !(func_0035AB88(&work.names[4], D_00717138), self->matches(work.names[4])) &&
+                !(func_0035AB88(&work.names[5], D_00717148), self->matches(work.names[5])) &&
+                !(func_0035AB88(&work.names[6], D_00717158), self->matches(work.names[6])) &&
+                !(func_0035AB88(&work.names[7], D_00717168), self->matches(work.names[7])))
+                func_0035AB88(&work.names[NAMES - 1], D_00717178);
+#else
             if (!self->empty() &&
                 !(func_0035AB88(&work.names[1], D_00717100), self->matches(work.names[1])) &&
                 !(func_0035AB88(&work.names[2], D_00717110), self->matches(work.names[2])) &&
@@ -105,9 +123,10 @@ extern "C" void func_005CBA04(Controller *self, Actor *actor)
                 !(func_0035AB88(&work.names[6], D_00717148), self->matches(work.names[6])) &&
                 !(func_0035AB88(&work.names[7], D_00717158), self->matches(work.names[7])) &&
                 !(func_0035AB88(&work.names[8], D_00717168), key->matches(work.names[8])))
-                func_0035AB88(&work.names[9], D_00717178);
-            func_0035AB88(&work.names[9], D_007170F0);
-            if (key->matches(work.names[9])) {
+                func_0035AB88(&work.names[NAMES - 1], D_00717178);
+#endif
+            func_0035AB88(&work.names[NAMES - 1], D_007170F0);
+            if (key->matches(work.names[NAMES - 1])) {
                 actor->find(D_007170E0)->apply(&self->result, 2);
                 func_00441F40(&work.temp);
                 s128 w = m2c_ee_pcpyud(0, m2c_ee_prot3w((s128)unit));

@@ -158,7 +158,9 @@ extern "C" void func_005AEF5C(Action *self)
     SetClimb(actor, func_0044C3A8(0));
     self->time = 0.0f;
     self->delay = 2;
+#ifndef VERSION_SCPS_15096
     func_00344D90(actor)->model->field2B0 = 0;
+#endif
 
     Name name;
     func_00350FA8(&name, D_00711230);

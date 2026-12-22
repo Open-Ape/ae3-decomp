@@ -119,6 +119,8 @@ void func_001E92CC(void) {
     func_001EF028();
     func_001E12AC();
     func_001EE620();
+#ifndef VERSION_SCPS_15096
     func_001ED410();
     func_001DFC98();
+#endif
 }

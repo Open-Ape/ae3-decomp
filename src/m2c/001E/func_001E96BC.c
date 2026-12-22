@@ -19,7 +19,11 @@ s32 func_001E1FE4(s32, M2C_UNK *);                  /* extern */
 M2C_UNK func_001E2274(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_001E2740(s32 *);                       /* extern */
 M2C_UNK func_001E2748(s32 *);                       /* extern */
+#ifdef VERSION_SCPS_15096
+void *func_001E2750(s32 *, s32, char *);
+#else
 void *func_001E2750(s32 *, s32);                  /* extern */
+#endif
 M2C_UNK func_001E59AC(M2C_UNK);                     /* extern */
 M2C_UNK func_001E79C4();                            /* extern */
 void *func_001E7B80(void *, s32, M2C_UNK);          /* extern */
@@ -115,6 +119,15 @@ Found jr instruction at _chunk.s line 1480, but the corresponding jump table is 
 Please include it in the input .s file(s), or in an additional file.
 */
 
+#ifdef VERSION_SCPS_15096
+void *func_001E96BC(s32 arg0, char **name) {
+    char *text = *name;
+    text[((s32 *)text)[-3]] = D_0072BFB4;
+    char *data = *name;
+    return func_001E2750(D_0063F92C, arg0, data);
+}
+#else
 void *func_001E96BC(s32 arg0) {
     return func_001E2750(D_0063F92C, arg0);
 }
+#endif

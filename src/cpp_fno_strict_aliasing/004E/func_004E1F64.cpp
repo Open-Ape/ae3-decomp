@@ -5,7 +5,11 @@
 
 struct B_0024BA80 {
     B_0024BA80() throw();
+#ifdef VERSION_SCPS_15096
+    u8 pad[0x78];
+#else
     u8 pad[0x188];
+#endif
     s32 a;
     u8 pad18C[0x70];
     s32 b;

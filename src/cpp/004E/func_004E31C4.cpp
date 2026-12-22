@@ -136,7 +136,11 @@ extern "C" void *func_004E31C4(DispatchScreen *self)
     if (self->matchesDelayed(slots[0] = D_006E3910))
         return func_0021AEC0(slots[1] = D_006E3930, 0, 0);
     if (self->matches(slots[1] = D_006E3950) || inGroup(self, slots) ||
+#ifdef VERSION_SCPS_15096
+        self->matchesDelayed(slots[5] = D_006E3A30))
+#else
         self->matchesDelayed(slots[5] = D_006E3A30) || self->matches(slots[5] = D_006E3A50))
+#endif
         return func_0022E32C();
     if (self->matches(slots[5] = D_006E3A70))
         return func_002072A0();
@@ -145,9 +149,17 @@ extern "C" void *func_004E31C4(DispatchScreen *self)
         slots[4] = D_006E3AB0;
         return func_0020C2F4(&slots[4], 0);
     }
+#ifdef VERSION_SCPS_15096
+    if (self->matches(slots[5] = D_006E3AD0))
+#else
     if (self->matchesEarlyExit(slots[5] = D_006E3AD0))
+#endif
         return func_0021AEC0(slots[4] = D_006E3AF0, 0, 0);
+#ifdef VERSION_SCPS_15096
+    if (self->matches(slots[5] = D_006E3B10)) {
+#else
     if (self->matchesInRegister(slots[5] = D_006E3B10)) {
+#endif
         setName(table, slots, D_006E3B30, D_006E3B50);
         slots[4] = D_006E3B70;
         return func_0022051C(&slots[4], 0);

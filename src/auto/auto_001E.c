@@ -15,16 +15,26 @@ void func_001E1F80(void) {
 void func_001E1F9C(void) {
 }
 
+#ifdef VERSION_SCPS_15096
+void func_001E26A4(char *p, long long v) {
+    *(long long *)(p + 48) = v;
+}
+#else
 void func_001E26A4(char *p, int v) {
     *(int *)(p + 44) = v;
 }
+#endif
 
 void func_001E26C4(char *p, int v) {
     *(int *)(p + 40) = v;
 }
 
 void func_001E26CC(char *p, int v) {
+#ifdef VERSION_SCPS_15096
+    *(short *)(p + 56) = v;
+#else
     *(short *)(p + 48) = v;
+#endif
 }
 
 void func_001E2740(char *p) {
@@ -53,7 +63,11 @@ void func_001E2AAC(void) {
 }
 
 void func_001E3510(char *p, int v) {
+#ifdef VERSION_SCPS_15096
+    *(char *)(p + 169) = v;
+#else
     *(char *)(p + 141) = v;
+#endif
 }
 
 void func_001E3A44(void) {
@@ -63,7 +77,11 @@ void func_001E3A4C(void) {
 }
 
 int func_001E4934(char *p) {
+#ifdef VERSION_SCPS_15096
+    return *(int *)(*(char **)(p + 24) + 216);
+#else
     return *(int *)(*(char **)(p + 24) + 232);
+#endif
 }
 
 void func_001E7444(void) {
@@ -114,8 +132,38 @@ int func_001E96DC(void) {
     return D_0063F930;
 }
 
+#ifdef VERSION_SCPS_15096
+extern char **D_0063F968;
+extern unsigned char D_0072BFB4;
+extern const char D_006DBD90[], D_006DBDB0[];
+void func_001EA9E4(const char *);
+void func_00627718(char **, char **);
+
+void func_001EAB00(int mode) {
+    switch (mode) {
+    case 0:
+        func_001EA9E4(D_006DBDB0);
+        break;
+    case 1:
+        func_001EA9E4(D_006DBD90);
+        break;
+    case 2:
+        func_00627718(&D_0063F968[2], D_0063F968);
+        func_001EA9E4("mgs_rodin_18x18.apefnt");
+        break;
+    case 3: {
+        char **fonts = D_0063F968;
+        char *name = fonts[2];
+        name[((int *)name)[-3]] = D_0072BFB4;
+        func_001EA9E4(fonts[2]);
+        break;
+    }
+    }
+}
+#else
 void func_001EAB00(void) {
 }
+#endif
 
 void func_001EAE68(void) {
 }
@@ -124,7 +172,11 @@ void func_001EAE70(int entry, int id) {
 }
 
 char *func_001EB0CC(char *p) {
+#ifdef VERSION_SCPS_15096
+    return *(char **)(p + 32) + 128;
+#else
     return *(char **)(p + 36) + 128;
+#endif
 }
 
 void func_001EC584(void) {

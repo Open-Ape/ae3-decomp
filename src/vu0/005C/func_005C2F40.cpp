@@ -26,6 +26,13 @@ void func_005C2F40(Self *self)
     Name result;
     Name key = D_00716510;
     if (func_0037E28C(self->query, key, &result)) {
+#ifdef VERSION_SCPS_15096
+        Vec offset = (Vec)m2c_ee_vec4_bits(0.0f, 10.0f, 0.0f, 1.0f);
+        Vec pos = (Vec)self->pos;
+        s128 point = (s128)__builtin_mips5900_vadd(15, pos, offset, pos);
+        s128 unit = m2c_ee_vec4_bits(0.0f, 0.0f, 0.0f, 1.0f);
+        func_00207650(0, point, unit, (s32)func_00207574(&result), 1, 0, 0.0f);
+#else
         void *object = func_00207574(&result);
         /* matching device: reuse the packed upper lanes for the two vectors. */
         s128 unit = m2c_ee_vec4_bits(0.0f, 0.0f, 0.0f, 1.0f);
@@ -33,6 +40,7 @@ void func_005C2F40(Self *self)
         Vec pos = (Vec)self->pos;
         s128 point = (s128)__builtin_mips5900_vadd(15, pos, offset, pos);
         func_00207650(0, point, unit, func_00371DE4(object), 1, 0, 0.0f);
+#endif
     }
     func_0037B540(self, self->query);
 }

@@ -56,6 +56,21 @@ static inline Vec Normalize(u128 a)
     return v;
 }
 
+#ifdef VERSION_SCPS_15096
+/* The older code draws its random numbers from the VU0 generator, inline. */
+static inline f32 Random(f32 low, f32 high)
+{
+    Vec r;
+    f32 x;
+    /* matching device: the draw changes the generator, so nothing may move across it. */
+    asm volatile("vrnext.x %0,R" : "=j"(r));
+    r = __builtin_mips5900_vsubbc(1, r, unit, 8, r);
+    /* matching device: move the low word to a scalar. */
+    asm("sll %0,%1,0" : "=r"(x) : "r"(r));
+    return x * (high - low) + low;
+}
+#endif
+
 /* Layouts inferred from the fields used here. */
 struct Name { u128 lo, hi; };
 struct Handle { u16 id, generation; };
@@ -121,7 +136,11 @@ s32 func_0032F3E0(State *self, Other *other, s32, Damage *damage)
     u128 head = Add(SetY(self->position, self->height), Pack(0.0f, 10.0f, 0.0f, 0.0f));
     u128 middle = Scale(Add(head, other->point), 0.5f);
     Vec dir = Normalize(Sub(head, middle));
+#ifdef VERSION_SCPS_15096
+    f32 size = Random(1.0f, 1.2f);
+#else
     f32 size = func_0036F548(D_00698E48, 1.0f, 1.2f);
+#endif
     Name name;
     func_0035AB88(&name, "fx_pl_com_Damage1");
     func_00165494(&effect, &name, middle, Pack(size, size, size, 0.0f), dir);

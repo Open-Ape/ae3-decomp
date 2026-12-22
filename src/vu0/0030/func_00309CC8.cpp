@@ -110,6 +110,9 @@ typedef void (Obj::*Handler)(Step *);
 extern "C" {
 extern Pad D_00699D38[];
 extern Entry D_00696690[][8];
+#ifdef VERSION_SCPS_15096
+extern s32 D_00649DC4;
+#endif
 s32 func_0025B1E0(Step *);
 void func_0025B208(Step *, s32, s32);
 void func_0025B284(Step *, s32);
@@ -220,8 +223,13 @@ extern "C" void func_00309CC8(Obj *self, Step *step)
         const char *labels[2][2] = { { "p1_s", "p1_h" }, { "p2_s", "p2_h" } };
         char text[16];
         Vec offsets[2] = {
+#ifdef VERSION_SCPS_15096
+            Vec(0.0625f, 25.0f / D_00649DC4, 0.0f, 0.0f),
+            Vec(0.0625f, 54.0f / D_00649DC4, 0.0f, 0.0f),
+#else
             Vec(0.0625f, 0.055803567f, 0.0f, 0.0f),
             Vec(0.0625f, 0.1205357f, 0.0f, 0.0f),
+#endif
         };
         Name temp;
         for (s32 i = 0; i < 2; ++i) {

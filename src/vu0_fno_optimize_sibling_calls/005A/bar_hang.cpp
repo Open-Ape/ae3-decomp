@@ -289,10 +289,14 @@ void func_005AD2F4(Hang *self)
     actor->held = 1;
     func_00344798(actor);
     func_00344760(actor);
+#ifdef VERSION_SCPS_15096
+    func_0033E304(actor);
+#else
     bool visible = actor->visible;
     func_0033E304(actor);
     if (visible)
         actor->visible = 1;
+#endif
     self->bar = D_00697CF0->find(D_00710DB0);
     self->turn = func_005AC960(self->bar);
 

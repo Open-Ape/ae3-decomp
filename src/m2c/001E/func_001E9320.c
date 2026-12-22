@@ -46,6 +46,10 @@ M2C_UNK func_001E9318();                   /* extern */
 M2C_UNK func_001E9670();                      /* extern */
 M2C_UNK *func_001E96DC();                           /* extern */
 M2C_UNK func_001E98D0();                            /* extern */
+#ifdef VERSION_SCPS_15096
+void func_001EA660(void);
+void func_001EA6F0(void);
+#endif
 M2C_UNK func_001EA70C();                            /* extern */
 M2C_UNK func_001EA82C();    /* extern */
 M2C_UNK func_001EA9E4();                      /* extern */
@@ -237,7 +241,9 @@ void func_001E9320(void) {
     M2C_UNK *temp_v0_3;
     M2C_UNK *temp_v0_4;
 
+#ifndef VERSION_SCPS_15096
     D_0063F924 = 1;
+#endif
     temp_v0 = func_0041B800(4);
     func_001E9308(temp_v0);
     D_0063F920 = temp_v0;
@@ -253,7 +259,12 @@ void func_001E9320(void) {
     temp_v0_4 = func_0041B800(0xC);
     D_0063F928 = temp_v0_4;
     func_001F15AC(temp_v0_4);
+#ifdef VERSION_SCPS_15096
+    func_001EA660();
+    func_001EA6F0();
+#else
     func_001EA70C();
     func_001EA744();
+#endif
     func_00288498(0xC, 0x40, 0);
 }

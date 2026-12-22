@@ -106,7 +106,15 @@ extern M2C_UNK D_0073A0E4;
 extern M2C_UNK D_0073A1F0;
 extern M2C_UNK D_00772900;
 
+#ifdef VERSION_SCPS_15096
+void func_001EA660(void) {
+    M2C_UNK *fonts = func_0041B800(0x2C);
+    func_004CCEE0(fonts);
+    D_0063F968 = fonts;
+}
+#else
 s32 func_001EA660(void) {
     D_0073A0E0 += 1;
     return func_0015C128(func_0015C1E8()) != 0;
 }
+#endif

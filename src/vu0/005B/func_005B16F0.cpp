@@ -72,7 +72,11 @@ struct State {
 
 extern "C" {
 extern f32 D_00635488;
+#ifdef VERSION_SCPS_15096
+extern f32 D_00697000, D_0069700C;
+#else
 extern f32 D_00697004;
+#endif
 void func_0033AAEC(void *);
 void func_0020AF68(State *);
 Vec func_00331AA8(VectorTrack *);
@@ -97,7 +101,11 @@ extern "C" void func_005B16F0(State *self)
         self->fading = 1;
         if (self->time > 0.2f)
             self->time = 0.2f;
+#ifdef VERSION_SCPS_15096
+        self->object->model->material->scale = D_00697000 * 44.0f / D_0069700C;
+#else
         self->object->model->material->scale = D_00697004 * 44.0f;
+#endif
         self->remaining = self->time;
         self->rate = 4.0f;
         self->amount = 2.0f;

@@ -36,10 +36,18 @@ next:
             func_004C9B58(names, tail, &copy);
         }
         void **slot = &entry;
+#ifdef VERSION_SCPS_15096
+        void *p = _Znwj(0x18);
+#else
         void *p = _Znwj(0x14);
+#endif
         func_001F0430(p, 1);
         *slot = p;
+#ifdef VERSION_SCPS_15096
+        List *items = (List *)(self + 0xC4);
+#else
         List *items = (List *)(self + 0xD0);
+#endif
         tail = items->end;
         if (tail != items->limit) {
             if (tail)

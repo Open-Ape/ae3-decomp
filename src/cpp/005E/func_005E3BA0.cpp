@@ -67,6 +67,18 @@ extern "C" void func_005E3BA0(Obj *self, s32 arg1, void *arg2)
     none.words[0] = 0;
     none.words[1] = 0;
     /* The name constructors are conditional even though the final result is discarded. */
+#ifdef VERSION_SCPS_15096
+    /* This version does not have the name "damage2player.fire". */
+    (void)(Is(self, none) ||
+           Is(self, func_0035AB88(D_00719060)) ||
+           Is(self, func_0035AB88(D_00719088)) ||
+           Is(self, func_0035AB88(D_00719098)) ||
+           Is(self, func_0035AB88(D_007190A8)) ||
+           Is(self, func_0035AB88(D_007190B8)) ||
+           Is(self, func_0035AB88(D_007190C8)) ||
+           Is(self, func_0035AB88(D_007190D8)) ||
+           Is(self, func_0035AB88(D_007190E8)));
+#else
     (void)(Is(self, none) ||
            Is(self, func_0035AB88(D_00719060)) ||
            Is(self, func_0035AB88(D_00719070)) ||
@@ -77,6 +89,7 @@ extern "C" void func_005E3BA0(Obj *self, s32 arg1, void *arg2)
            Is(self, func_0035AB88(D_007190C8)) ||
            Is(self, func_0035AB88(D_007190D8)) ||
            Is(self, func_0035AB88(D_007190E8)));
+#endif
 
     if (*name == func_0035AB88(D_00719060)) {
         /* matching device: pack the direction in a general register before the first call. */

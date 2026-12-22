@@ -396,6 +396,11 @@ Please include it in the input .s file(s), or in an additional file.
 */
 
 void func_001EAF58(void *arg0) {
+#ifdef VERSION_SCPS_15096
+    const int nameOffset = 0x28;
+#else
+    const int nameOffset = 0x2C;
+#endif
     u8 sp[0x10];
     M2C_UNK *var_s2;
     s32 var_s0;
@@ -403,14 +408,14 @@ void func_001EAF58(void *arg0) {
     void *var_s1;
 
     var_s1 = arg0;
-    var_s2 = arg0 + 0x2C;
+    var_s2 = arg0 + nameOffset;
     var_s3 = arg0 + 0x10;
     var_s0 = M2C_FIELD(arg0, s32 *, 0);
     if (var_s0 != 0) {
         func_004CDF24(var_s0);
         func_0041A3B0(var_s0);
     }
-    func_00626D48(M2C_FIELD(var_s1, s32 *, 0x2C) - 0xC, sp);
+    func_00626D48(M2C_FIELD(var_s1, s32 *, nameOffset) - 0xC, sp);
     func_00626C70(sp);
     func_00626C68(var_s2);
     func_004CE074(M2C_FIELD(var_s1, s32 *, 0x10), M2C_FIELD(var_s1, s32 *, 0x14), 0);

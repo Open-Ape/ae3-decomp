@@ -94,6 +94,21 @@ static inline s128 setY(s128 v, f32 y)
     return m2c_ee_pcpyld(m2c_ee_pcpyud(v, v), lo);
 }
 
+#ifdef VERSION_SCPS_15096
+/* The older code draws its random numbers from the VU0 generator, inline. */
+static inline f32 Random(f32 low, f32 high)
+{
+    Vec r;
+    f32 x;
+    /* matching device: the draw changes the generator, so nothing may move across it. */
+    asm volatile("vrnext.x %0,R" : "=j"(r));
+    r = __builtin_mips5900_vsubbc(1, r, unit, 8, r);
+    /* matching device: move the low word to a scalar. */
+    asm("sll %0,%1,0" : "=r"(x) : "r"(r));
+    return x * (high - low) + low;
+}
+#endif
+
 static inline s32 frames(f32 count)
 {
     return (s32)(D_00635484 * count * 0.016666666f);
@@ -242,7 +257,11 @@ s32 func_0032CB3C(Enemy *self, Source *source, s32, const Hit *hit)
         func_003319A4(&self->push, 0, curve, 0.4f);
         Handle handle;
         Name name;
+#ifdef VERSION_SCPS_15096
+        f32 scale = Random(1.7f, 2.0f);
+#else
         f32 scale = func_0036F548(&D_00698E48, 1.7f, 2.0f);
+#endif
         func_0035AB88(&name, D_0070CA10);
         s128 low = m2c_ee_ppacw_bits(scale, scale);
         s128 high = m2c_ee_ppacw_bits(zero, scale);

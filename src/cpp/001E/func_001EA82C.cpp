@@ -76,12 +76,19 @@ struct Map {
 };
 
 struct Global {
+#ifdef VERSION_SCPS_15096
+    u8 pad[0x10];
+#else
     u8 pad[0x20];
+#endif
     s32 total[4];
     Map map;
 };
 
 extern "C" Global *D_0063F968;
+#ifdef VERSION_SCPS_15096
+extern "C" Quad *func_004CBDFC(Map *, const Key &) throw();
+#endif
 
 extern "C" void func_001EA82C(Key key, s32 *a, s32 *b, s32 *c, s32 *d)
 {
@@ -90,7 +97,11 @@ extern "C" void func_001EA82C(Key key, s32 *a, s32 *b, s32 *c, s32 *d)
     *c = D_0063F968->total[2];
     *d = D_0063F968->total[3];
     if (D_0063F968->map.find(key) != D_0063F968->map.end()) {
+#ifdef VERSION_SCPS_15096
+        Quad q = *func_004CBDFC(&D_0063F968->map, key);
+#else
         Quad q = D_0063F968->map.get(key);
+#endif
         *a += q.a;
         *b += q.b;
         *c += q.c;

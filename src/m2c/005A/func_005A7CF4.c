@@ -465,8 +465,10 @@ void func_005A7CF4(M2C_UNK **arg0) {
 
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_006B3548;
     var_s0 = arg0;
+#ifndef VERSION_SCPS_15096
     M2C_FIELD(arg0, M2C_UNK **, 0x4C) = &D_006B3618;
     func_003214CC((u8 *)arg0 + 0x4C);
+#endif
     func_0033D0E0(var_s0);
     func_0041A3B0(var_s0);
     return;

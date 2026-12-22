@@ -68,7 +68,11 @@ void func_001F0268(void *);
 Name func_0035AB88(const char *) throw();
 s32 func_00362178(const Name &);
 s32 func_001E8BE8(const char *, const char *, const Name &);
+#ifdef VERSION_SCPS_15096
+void func_001E7614(void *, v4si);
+#else
 void func_001E7510(void *, v4si);
+#endif
 void func_001E7708(void *, v4si);
 u8 func_001E7470(void *);
 void func_001E744C(void *, s32);
@@ -91,7 +95,11 @@ static inline void Show(Obj *self, const char **inst)
         func_001F0268(func_003704E8(self->f764));
     }
     self->f764 = func_001E8BE8("monitor", inst[self->f768], func_0035AB88("minigame_manual"));
+#ifdef VERSION_SCPS_15096
+    func_001E7614(func_003704E8(self->f764), Vec2(49.0f, 88.0f));
+#else
     func_001E7510(func_003704E8(self->f764), Vec2(0.095703125f, 0.19642855f));
+#endif
     func_001E7708(func_003704E8(self->f764), Vec2(0.73f, 0.82f));
     func_001E7470(func_003704E8(self->f764));
     func_001E744C(func_003704E8(self->f764), 1);
@@ -131,6 +139,11 @@ void func_0030B758(Obj *self, Step *step)
     case 1:
         Show(self, inst);
         func_0025B2AC(step);
+#ifdef VERSION_SCPS_15096
+        /* matching device: with something after the last call, the compiler loads the 1.0 of the position before it
+           stores the new monitor. */
+        __asm__("" : : "r"(self));
+#endif
         break;
     case 2: {
         s32 i;

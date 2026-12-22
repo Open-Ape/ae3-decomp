@@ -89,7 +89,12 @@ extern M2C_UNK D_00710850;
 extern M2C_UNK D_00710968;
 
 void func_005AA7B4(M2C_UNK **arg0) {
+#ifdef VERSION_SCPS_15096
+    *arg0 = &D_006B1BC0;
+    func_00351358();
+#else
     *arg0 = &D_006B3618;
     func_003214CC();
+#endif
     func_0041A3B0(arg0);
 }

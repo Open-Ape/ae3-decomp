@@ -667,9 +667,11 @@ void func_00326C78(void *arg0) {
 
     func_00353704(arg0 + 0x48);
     M2C_FIELD(arg0, s32 *, 0xCC) = (s32) (M2C_FIELD(arg0, s32 *, 0xCC) - 1);
+#ifndef VERSION_SCPS_15096
     if (M2C_FIELD(M2C_FIELD(arg0, void **, 4), u8 *, 0x47D) != 0) {
         func_00326CF0(arg0);
     }
+#endif
     if (func_00350970() != 1) {
         return;
     }

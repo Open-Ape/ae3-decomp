@@ -89,10 +89,14 @@ void func_0032B9B4(Action *self)
 {
     if (self->mode == 1 || self->mode == 4) {
         Body *body = self->owner->body;
+#ifdef VERSION_SCPS_15096
+        if (self->enabled && func_003439A0(body, 4)) {
+#else
         if (self->enabled && func_003439A0(body, 4) &&
             body->mode != 26 && body->mode != 37 && body->mode != 27 &&
             body->mode != 38 && body->mode != 28 && body->mode != 41 &&
             func_0020BA94() != func_0032176C()) {
+#endif
             /* matching device: preserve the playback weight in f20 across the direction call. */
             register f32 weight asm("$f20") = func_0034522C(body);
             self->state = 0.0f;

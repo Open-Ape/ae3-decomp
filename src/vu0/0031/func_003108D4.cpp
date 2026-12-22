@@ -119,7 +119,11 @@ Matrix func_00277E6C(Model *, const Name *);
 void func_00316948(void *, s128, s128);
 s32 func_0030F380(u8, s32 *, f32);
 void func_00312428(void *, s128, s128, s32);
+#ifdef VERSION_SCPS_15096
+void func_00563A54(Object *, Model *, bool);
+#else
 void func_00563A54(Object *, Model *, s32, bool);
+#endif
 void func_003157B8(s32 *);
 void func_00313704(void *);
 }
@@ -253,7 +257,11 @@ extern "C" void func_003108D4(Body *self)
         self->reach = smaller(self->reach + self->params->rate * D_00635488, self->object->limit);
     if (0.0f < self->shown)
         self->shown = larger(self->shown - self->params->rate * D_00635488, 0.0f);
+#ifdef VERSION_SCPS_15096
+    func_00563A54(self->object, self->model, 0.0f < self->shown);
+#else
     func_00563A54(self->object, self->model, self->mode, 0.0f < self->shown);
+#endif
     if (self->sound)
         func_003157B8(self->sound);
     func_00313704(self->object->timer);

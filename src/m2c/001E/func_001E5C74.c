@@ -1,6 +1,10 @@
 #include "common.h"
 
+#ifdef VERSION_SCPS_15096
+typedef struct { u8 pad[0xAC]; char *sB8; void *hBC; } X;
+#else
 typedef struct { u8 pad[0xB8]; char *sB8; void *hBC; } X;
+#endif
 typedef struct { u8 pad[0x18]; X *x; } S;
 extern char D_006DB930[];
 u32 strlen(const char *);

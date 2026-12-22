@@ -72,18 +72,27 @@ s32 func_00352868(void *);
 s32 func_00350988();
 
 /* Eases the view offset of the body towards the current target. */
+#ifdef VERSION_SCPS_15096
+/* The older function has no result. */
+#define FINISHED(result) return
+void func_0034DD10(Action *self)
+#else
+#define FINISHED(result) return result
 s32 func_0034DD10(Action *self)
+#endif
 {
     Body *body = self->body;
     Group *group = body->group;
     if (!group->count)
-        return 0;
+        FINISHED(0);
     Item *item = group->items[group->index];
     if (!item)
-        return 0;
+        FINISHED(0);
     self->target = item->position;
+#ifndef VERSION_SCPS_15096
     if (!func_00352868(item))
-        return 0;
+        FINISHED(0);
+#endif
     Vec target = (Vec)item->position;
     Vec from = (Vec)setY(body->position, body->height);
     Vec next;
@@ -107,6 +116,6 @@ s32 func_0034DD10(Action *self)
         next = approach(body->offset, (Vec)setY((s128)delta, 8.0f), 0.12f);
     }
     body->offset = (Vec)setW((s128)next, 0);
-    return 1;
+    FINISHED(1);
 }
 }

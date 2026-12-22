@@ -106,7 +106,9 @@ extern "C" void func_0032E4A0(State *self)
     Owner *owner = self->part->owner;
     if (!params->enabled) {
         func_0033A950(owner, 0);
+#ifndef VERSION_SCPS_15096
         func_002465D0(self->part->owner->effect);
+#endif
         return;
     }
 

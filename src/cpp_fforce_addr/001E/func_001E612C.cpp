@@ -4,6 +4,21 @@
 namespace {
 /* matching device: -fforce-addr preserves the address calculations for the lists and packed constants. */
 /* Inferred from the record initialization and the copy into the glyph object. */
+#ifdef VERSION_SCPS_15096
+struct Record {
+    char name[32];
+    s32 index;
+    f32 x, y, width, height, u, v, adjustment;
+    u64 color;
+    s32 alpha, field48, field4C;
+    s16 mode;
+    bool flag;
+    f32 scaleX, scaleY;
+    u64 components[5];
+    u8 first, normal;
+    s32 field74, field78, field7C, field80, field84, field88;
+};
+#else
 struct Record {
     char name[32];
     s32 index;
@@ -16,10 +31,15 @@ struct Record {
     u8 first, normal;
     s32 field74, field78, field7C, field80, field84, field88;
 };
+#endif
 struct List { s32 *begin, *end, *limit; };
 struct Metric { s32 right; s32 pad[3]; s32 advance, left; };
 struct Font { u8 pad[0x1C]; void *table; };
+#ifdef VERSION_SCPS_15096
+struct Glyph { u8 pad[0x114]; bool active; };
+#else
 struct Glyph { u8 pad[0xF4]; bool active; u8 gap[0x3F]; f32 advance; };
+#endif
 struct State {
     u8 pad00[0x1C];
     s32 index;
@@ -29,6 +49,17 @@ struct State {
     s32 count;
     u8 pad38[0x2C];
     List visible;
+#ifdef VERSION_SCPS_15096
+    u8 pad70[0x30];
+    List line;
+    u8 padAC[8];
+    s32 fieldC0;
+    u8 padB8[0x28];
+    union { u64 color; u8 rgba[8]; };
+    u8 padE8[12];
+    f32 x, y, width, height, spacing, leading, factorX, factorY, dx, dy;
+    u8 pad11C[12];
+#else
     u8 pad70[0x30];
     List glyphs, line;
     u8 padB8[8];
@@ -38,13 +69,18 @@ struct State {
     u8 padF4[8];
     f32 x, y, width, height, spacing, leading, factorX, factorY, dx, dy;
     u8 pad124[4];
+#endif
     bool first;
     f32 scaleX, scaleY;
     u8 pad134[8];
     f32 offsetX, offsetY;
     u8 pad144[0x2C];
     s32 field170;
+#ifdef VERSION_SCPS_15096
+    bool track;
+#else
     u8 track;
+#endif
     u8 pad175[0x37];
     s32 field1AC, field1B0;
     u8 pad1B4[4];
@@ -68,7 +104,11 @@ extern "C" {
 void func_001E5DBC(Object *, bool);
 s32 *func_004CBF4C(s32 *, s32 *, s32 *, s32);
 void func_004CBF7C(s32 *, s32 *, s32);
+#ifdef VERSION_SCPS_15096
+s32 func_001DFC3C(s32);
+#else
 u16 func_001E5F60(Object *, s32);
+#endif
 void func_001E2BC8(Record *);
 u128 func_004CB644(State *);
 void func_001E5F48(Object *, u128);
@@ -79,7 +119,11 @@ unsigned long func_003B11D0(s32, s32, s32, s32, f32);
 void func_001E2CDC(Record *, s32);
 s32 func_001E4934(Object *);
 void *_Znwj(u32);
+#ifdef VERSION_SCPS_15096
+void func_001E2F5C(void *, s32, const Record *);
+#else
 void func_001E2F5C(void *, u16, const Record *);
+#endif
 s32 func_001EF4CC(Object *, void *);
 void func_004CA020(List *, s32 *, const s32 &);
 Glyph *func_003704E8(s32);
@@ -145,6 +189,165 @@ inline __attribute__((always_inline)) void clearLine(List &v)
 inline bool narrow(s32 code) { return (u32)code - 0xFFEB < 4; }
 }
 
+#ifdef VERSION_SCPS_15096
+extern "C" void func_001E612C(Object *self, u16 code, bool special)
+{
+    if (code == 10) {
+        if (self->state->track)
+            func_001E5DBC(self, special);
+        State *s = self->state;
+        clearLine(s->line);
+        clearPending(s->pending);
+        State *line = self->state;
+        line->first = 0;
+        ++line->index;
+        line->column = 0;
+        line->dx = 0;
+        line->dy += line->height + line->leading;
+        return;
+    }
+
+    s32 glyphCode = func_001DFC3C(code);
+    /* matching device: the record begins at a quadword boundary. */
+    Record info __attribute__((aligned(16)));
+    func_001E2BC8(&info);
+    State *layout = self->state;
+    s32 field80 = layout->field1AC;
+    s32 field78 = layout->field23C;
+    info.field80 = field80;
+    s32 field7C = layout->field170;
+    /* matching device: order the first record store and the last parameter load. */
+    asm("" : "+m"(layout->field170) : "m"(info.field80));
+    info.field84 = layout->field1B0;
+    info.field78 = field78;
+    info.field7C = field7C;
+    info.index = layout->column;
+    u128 box;
+    if (special) {
+        box = func_004CB644(layout);
+        ++self->state->count;
+    } else {
+        box = pack(layout->x + layout->dx + layout->offsetX, layout->y + layout->dy + layout->offsetY,
+                   layout->width * layout->factorX * layout->scaleX, layout->height * layout->factorY * layout->scaleY);
+    }
+    if (!special)
+        func_001E5F48(self, box);
+
+    Words high = (Words)__builtin_mips5900_pcpyud((Doublewords)box, (Doublewords)(u128)0);
+    f32 width;
+    /* matching device: extract width from the low word of the upper pair. */
+    asm("sll %0,%1,0" : "=r"(width) : "r"(high));
+    info.width = width;
+    Words heightVec = __builtin_mips5900_prot3w(high);
+    Words yVec = __builtin_mips5900_prot3w((Words)box);
+    f32 y;
+    /* matching device: transfer Y through a general register after rotating the packed vector. */
+    asm("sll %0,%1,0" : "=r"(y) : "r"(yVec));
+    info.y = y;
+    f32 height;
+    /* matching device: extract height from the rotated upper pair. */
+    asm("sll %0,%1,0" : "=r"(height) : "r"(heightVec));
+    info.height = height;
+    /* matching device: extract X through t5 while the other lanes are stored. */
+    register f32 x asm("t5");
+    asm("sll %0,%1,0" : "=r"(x) : "r"(box));
+    info.x = x;
+    /* matching device: keep the state pointer in t4 until the color loads. */
+    register State *style asm("t4") = self->state;
+    info.flag = style->flag;
+    info.scaleX = style->scaleX;
+    /* matching device: copy the X scale before the remaining integer fields. */
+    asm("" : "+m"(style->fieldC0), "+m"(style->field288) : "m"(info.scaleX));
+    s32 field74 = style->fieldC0;
+    f32 scaleY = style->scaleY;
+    s32 field88;
+    /* matching device: issue the last integer load just after the Y scale. */
+    asm("lw %0,%1" : "=r"(field88) : "m"(style->field288), "f"(scaleY));
+    info.field74 = field74;
+    info.scaleY = scaleY;
+    info.field88 = field88;
+    if (style->transparent)
+        info.alpha = 0;
+    else
+        info.alpha = 255;
+    /* matching device: keep the state pointer live across the alpha selection. */
+    asm("" : : "r"(style));
+    if (style->hidden || style->paused)
+        info.u = info.v = 1.0f;
+    /* matching device: keep the packed color in t5 and the red and green channels in t7 and t6. */
+    register u64 color asm("t5") = style->color;
+    register u64 red asm("t7") = color & 255;
+    register u64 green asm("t6") = style->rgba[1];
+    u64 blue = style->rgba[2];
+    /* matching device: finish both byte loads before narrowing the channels. */
+    asm("" : "+r"(green), "+r"(blue));
+    s32 r = red;
+    s32 g = green;
+    s32 b = blue;
+    info.color = color;
+    if ((r | g | b) == 0) {
+        info.mode = 3;
+        info.color = func_003B11D0(128, 128, 128, 128, 1.0f);
+    } else {
+        info.mode = 2;
+    }
+    info.first = self->state->first;
+    if (self->state->highlight) {
+        info.mode = 2;
+        info.color = func_003B11D0(128, 128, 0, 128, 1.0f);
+    }
+    if (self->state->style != -1)
+        func_001E2CDC(&info, self->state->style);
+    if (func_001E4934(self) == 301) {
+        info.mode = 1;
+        info.color = func_003B11D0(r, g, b, 128, 1.0f);
+    }
+    if (special)
+        info.normal = 0;
+
+    void *glyph = _Znwj(0x160);
+    func_001E2F5C(glyph, glyphCode, &info);
+    s32 key;
+    /* matching device: reserve the temporary key slot before the handle is created. */
+    asm("" : "=m"(key));
+    s32 id = func_001EF4CC(self, glyph);
+    s32 *slot = &id;
+    State *owner = self->state;
+    owner->current = id;
+    if (special) {
+        /* matching device: reload the handle from its local copy. */
+        asm("" : "+m"(id));
+        key = id;
+        s32 *keyRef = &key;
+        func_003704E8(key)->active = 1;
+        if ((u8)func_0037052C(key)) {
+            List &visible = owner->visible;
+            s32 *tail = visible.end;
+            if (tail != visible.limit) {
+                if (tail)
+                    *tail = key;
+                visible.end = tail + 1;
+            } else {
+                func_004CA020(&visible, tail, *keyRef);
+            }
+        }
+        func_004CBFB0(&owner->pending, *keyRef);
+    }
+    if (!special) {
+        State *line = self->state;
+        f32 *metrics = (f32 *)&line->color;
+        f32 scale = glyphCode == 0x20 ? 0.5f : 1.0f;
+        /* matching device: use the color field as the base for the spacing calculation. */
+        asm("" : : "r"(metrics));
+        metrics[13] += (metrics[7] + metrics[9]) * scale * (metrics[19] * metrics[11]);
+        if (line->track)
+            func_004CBFB0(&line->line, *slot);
+    }
+    if (self->state->track)
+        func_001E5DBC(self, special);
+    ++self->state->index;
+}
+#else
 extern "C" void func_001E612C(Object *self, u16 code, bool special)
 {
     if (code == 10) {
@@ -310,3 +513,4 @@ extern "C" void func_001E612C(Object *self, u16 code, bool special)
         func_001E5DBC(self, special);
     ++self->state->index;
 }
+#endif

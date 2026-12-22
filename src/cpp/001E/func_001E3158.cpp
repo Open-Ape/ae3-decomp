@@ -13,7 +13,11 @@ struct Base {
 };
 
 struct Object : Base {
+#ifdef VERSION_SCPS_15096
+    char pad[0xD4 - sizeof(Base)];
+#else
     char pad[0xB4 - sizeof(Base)];
+#endif
     char *first, *last, *end;
     char gap[0x38];
     char *member;

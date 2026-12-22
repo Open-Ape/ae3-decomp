@@ -51,8 +51,12 @@ void func_0030FB0C(void *arg0) {
     }
     func_00165220(((u8 *)temp_s0_5 + 0xD6));
     func_00165220(((u8 *)temp_s0_5 + 0xDA));
+#ifdef VERSION_SCPS_15096
+    func_0044BEC8(((u8 *)temp_s0_5 + 0xE0));
+#else
     func_0044BEC8(((u8 *)temp_s0_5 + 0xF0));
     func_005637CC((s32)((u8 *)temp_s0_5 + 0xE0));
+#endif
     func_0020B3B8(((u8 *)temp_s0_5 + 0x70));
     items = (Array *)(temp_s0_5 + 1);
     end = M2C_FIELD(temp_s0_5, Item **, 0x14);

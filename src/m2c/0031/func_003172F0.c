@@ -34,7 +34,11 @@ void func_003172F0(s32 *self, s128 first, s128 second)
     Handler *handler = manager->vt->find(manager, D_00708940);
     Name name;
     s32 mode;
+#ifdef VERSION_SCPS_15096
+    if (*self == 1) {
+#else
     if (*self == 2) {
+#endif
         mode = 2;
         s32 *p = func_00271710();
         name = D_00708990;

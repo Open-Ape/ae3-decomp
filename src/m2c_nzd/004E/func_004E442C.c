@@ -42,8 +42,10 @@ typedef struct {
 } Obj;
 
 void func_004E442C(Obj *arg0) {
+#ifndef VERSION_SCPS_15096
     s32 a;
     s32 b;
+#endif
 
     if ((arg0->unk34 | arg0->unk35) != 0) {
         func_0038D9CC(arg0->unk0, 8);
@@ -61,6 +63,7 @@ void func_004E442C(Obj *arg0) {
         func_0038F5D4(arg0->unk8, func_0038E4BC(arg0->unk8, D_006E4038), (f32) (D_0073B4E0 / 10));
     }
     func_0038F5D4(arg0->unk8, func_0038E4BC(arg0->unk8, D_006E4040), (f32) (D_0073B4E0 % 10));
+#ifndef VERSION_SCPS_15096
     a = D_006354CC == 2;
     b = D_006354CC == 3;
     if (a | b | D_006354D0) {
@@ -75,6 +78,7 @@ void func_004E442C(Obj *arg0) {
             func_0038F5D4(arg0->unk4, func_0038E4BC(arg0->unk4, D_006E4048), 1.0f);
         }
     }
+#endif
     func_0038D9CC(arg0->unkC, 8);
     func_0038F028(arg0->unkC, func_0038E4BC(arg0->unkC, D_006E4058), arg0->unk2C);
     func_0038DAC8(arg0->unkC, func_0038E4BC(arg0->unkC, D_006E4070), 0xC);

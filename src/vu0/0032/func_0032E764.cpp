@@ -80,6 +80,24 @@ f32 func_0044C3A8(s128);
 extern f32 D_00635484, D_00635488;
 extern const char D_0070CFA8[], D_0070CFB8[];
 extern u8 D_00698E48[], D_00741DA0[];
+#ifdef VERSION_SCPS_15096
+/* The older code draws its random numbers from the VU0 generator, inline. */
+static inline f32 Random(f32 high)
+{
+    /* matching device: vf0 supplies one. */
+    register Vec unit asm("vf0");
+    Vec r;
+    f32 x;
+    /* matching device: the draw changes the generator, so nothing may move across it. It writes X only, so r is also an
+       input, which gives r its own register. */
+    asm volatile("vrnext.x %0,R" : "+j"(r));
+    r = __builtin_mips5900_vsubbc(1, r, unit, 8, r);
+    /* matching device: move the low word to a scalar. */
+    asm("sll %0,%1,0" : "=r"(x) : "r"(r));
+    return x * high;
+}
+#endif
+
 void func_0032E764(Obj *self);
 }
 
@@ -181,7 +199,11 @@ void func_0032E764(Obj *self)
             rotation.row[2] = z;
             rotation.row[3] = w;
             Vec v = Apply((Vec)x, (Vec)y, (Vec)z, (Vec)w, scale((Vec)self->owner->actor->forward, 2.0f));
+#ifdef VERSION_SCPS_15096
+            v = (Vec)SetY((s128)v, Random(2.0f));
+#else
             v = (Vec)SetY((s128)v, func_0036F548(D_00698E48, 0.0f, 2.0f));
+#endif
             s128 flat = SetY((s128)v, 0.0f);
             f32 up = GetY((s128)v);
             self->velocity.speed = self->velocity.delta = 0.0f;

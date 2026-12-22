@@ -57,7 +57,11 @@ struct Obj {
     s32 w;
     s32 h;
     vector v;
+#ifdef VERSION_SCPS_15096
+    u8 pad1C[8];
+#else
     u8 pad1C[0xC];
+#endif
     Hdr *hdr;
 };
 

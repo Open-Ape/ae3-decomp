@@ -184,7 +184,11 @@ extern "C" void func_005BFD14(Action *self)
                     Vec offset = (Vec)func_0044BD3C(0.0f, 10.0f, 0.0f, 1.0f);
                     Vec point = __builtin_mips5900_vadd(15, (Vec)pos, offset, offset);
                     s128 rotation = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
+#ifdef VERSION_SCPS_15096
+                    void *kind = func_00207574(name);
+#else
                     void *kind = func_00371DE4(func_00207574(name));
+#endif
                     func_00207650(0, (s128)point, rotation, kind, 1, 0, 0.0f);
                 }
                 Next *next = _Znwj(0x50);

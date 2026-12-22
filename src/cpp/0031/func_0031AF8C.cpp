@@ -31,6 +31,9 @@ struct Player {
 
 extern "C" {
 extern f32 D_0069700C;
+#ifdef VERSION_SCPS_15096
+extern f32 D_00697008;
+#endif
 void func_0031B090(Player *, Track *) throw();
 }
 
@@ -53,6 +56,14 @@ extern "C" Player *func_0031AF8C(Player *self, const Clip *clip, s32 time, f32 s
         *position = 0.0f < sign ? range->lo : range->hi;
         track->scale = scale;
         f32 blend = time;
+#ifdef VERSION_SCPS_15096
+        static const f32 seconds = 1.0f / 59.94f;
+        const f32 *unit = &seconds;
+        /* matching device: store the scale before the address of the constant is formed. */
+        asm("" : "+r"(unit) : "m"(track->scale));
+        s32 frames = (s32)(blend * D_00697008 * *unit);
+        track->total = track->left = frames;
+#else
         f32 rate;
         /* matching device: the load is written out so that it can name the scale as an input, which keeps it after
            the scale's store. */
@@ -60,6 +71,7 @@ extern "C" Player *func_0031AF8C(Player *self, const Clip *clip, s32 time, f32 s
         time = (s32)(blend * rate);
         time = GetXi(PMaxW(time, 0));
         track->total = track->left = time;
+#endif
         track->enabled = 0;
         func_0031B090(self, track);
         self->current = track;

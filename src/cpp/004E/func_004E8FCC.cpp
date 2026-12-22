@@ -63,16 +63,28 @@ static inline Image *createImage(s32 slot, const char *path)
     return image;
 }
 
+#ifdef VERSION_SCPS_15096
+static inline bool IsModeOne() { return D_006354CC == 1; }
+#endif
+
 /* Start the publisher logo: the warning screen on the first pass, the company logo after that. */
 extern "C" void func_004E8FCC(State *self)
 {
+#ifdef VERSION_SCPS_15096
+    {
+#else
     if (D_006354CC != 14) {
+#endif
         Name name = D_006E4A00;
         func_003648AC(name);
     }
     func_0036EDFC(D_006E4A20);
     func_00255718(D_006E4A28);
+#ifdef VERSION_SCPS_15096
+    if (IsModeOne()) {
+#else
     if (D_006354CC == 1) {
+#endif
         Fade *fade = new Fade(true);
         func_00288498(3, 1, 1);
         Image *image = createImage(3, D_006E4A38);

@@ -179,6 +179,17 @@ extern "C" void func_0060190C(Object *self)
     if (func_00381A78(&self->power) && ready) {
         Name *name = &self->name;
         /* The name constructors are conditional even though the final result is discarded. */
+#ifdef VERSION_SCPS_15096
+        (void)(self->named(None()) ||
+               self->named(func_0035AB88(D_0071B5A0)) ||
+               self->named(func_0035AB88(D_0071B5C8)) ||
+               self->named(func_0035AB88(D_0071B5D8)) ||
+               self->named(func_0035AB88(D_0071B5E8)) ||
+               self->named(func_0035AB88(D_0071B5F8)) ||
+               self->named(func_0035AB88(D_0071B590)) ||
+               self->named(func_0035AB88(D_0071B608)) ||
+               self->named(func_0035AB88(D_0071B618)));
+#else
         (void)(self->named(None()) ||
                self->named(func_0035AB88(D_0071B5A0)) ||
                self->named(func_0035AB88(D_0071B5B0)) ||
@@ -189,6 +200,7 @@ extern "C" void func_0060190C(Object *self)
                self->named(func_0035AB88(D_0071B590)) ||
                self->named(func_0035AB88(D_0071B608)) ||
                self->named(func_0035AB88(D_0071B618)));
+#endif
         if (*name != func_0035AB88(D_0071B5C8)) {
             if (self->effect) {
                 if (!self->inState(func_0035AB88(D_0071B100)))

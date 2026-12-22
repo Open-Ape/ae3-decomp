@@ -123,6 +123,7 @@ extern "C" s32 func_003334E4(Walker *self, u128 start, u128 goal)
     f32 y = (getX(dot3(normal, p0)) - getX(part) - getZ(part)) / getY(normal);
     u128 blend = add(scale(self->from, 0.050000012f), scale(setY(to, y), 0.95f));
     self->to = blend;
+#ifndef VERSION_SCPS_15096
     u128 up = scale(unitY(), 4.0f);
     Hit hit;
     func_0029023C(&hit, add(self->from, up), add(blend, up), 0, 0, 0);
@@ -130,5 +131,6 @@ extern "C" s32 func_003334E4(Walker *self, u128 start, u128 goal)
         self->from = self->to = start;
         return 0;
     }
+#endif
     return 1;
 }

@@ -235,7 +235,11 @@ void func_001E93E4(void) {
     M2C_UNK *temp_s0;
     M2C_UNK *temp_s0_2;
 
+#ifdef VERSION_SCPS_15096
+    if (D_0063F920 != NULL) {
+#else
     if ((D_0063F924 != 0) && (D_0063F920 != NULL)) {
+#endif
         func_00288530(0xC);
         func_001F1FB0(D_0063F928);
         func_0041A3B0(D_0063F928);

@@ -8,7 +8,11 @@
 extern "C" {
 s32 func_001E96DC(void) throw();
 s32 func_001DF43C(s32 a, s32 b, u32 c) throw();
+#ifdef VERSION_SCPS_15096
+void func_004CDFE0(void *p, unsigned int n) throw();
+#else
 void func_004CE000(void *p, unsigned int n) throw();
+#endif
 }
 
 template <typename T>
@@ -72,7 +76,11 @@ struct Vector {
     T *_M_end_of_storage;
     typedef __normal_iterator<T> iterator;
     explicit Vector(const allocator &__a = allocator()) : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+#ifdef VERSION_SCPS_15096
+    ~Vector() { func_004CDFE0(_M_start, _M_end_of_storage - _M_start); }
+#else
     ~Vector() { func_004CE000(_M_start, _M_end_of_storage - _M_start); }
+#endif
     iterator begin() { return iterator(_M_start); }
     iterator end() { return iterator(_M_finish); }
     u32 size() { return u32(end() - begin()); }
@@ -81,9 +89,41 @@ struct Vector {
 
 struct Obj {
     s32 f0;
+#ifdef VERSION_SCPS_15096
+    Vector<Vector<s32> *> lists;
+#else
     Vector<List *> lists;
+#endif
 };
 
+#ifdef VERSION_SCPS_15096
+extern "C" void func_001EAD88(Obj *o)
+{
+    Vector<s32> tmp;
+    for (u32 i = 0;; i++) {
+        if (!(i < o->lists.size())) return;
+        Vector<s32> *v = o->lists[i];
+        s32 *it = 0;
+        /* matching device: keep the iterator on the stack across calls. */
+        asm("" : : "m"(it));
+        s32 *current;
+        for (it = v->_M_start; ({
+            /* matching device: separate the updated pointer from the comparison copy. */
+            register s32 *next asm("t7") = it;
+            asm("" : "+r"(next) : "m"(it) : "memory");
+            current = next;
+            /* matching device: compare the copied pointer after updating the iterator. */
+            asm("" : "+r"(current) : : "memory");
+            current != v->_M_finish;
+        }); ++it) {
+            s32 d = *current;
+            func_001DF43C(func_001E96DC(), d, i);
+            /* matching device: reload the iterator after the callback. */
+            asm("" : "+m"(it));
+        }
+    }
+}
+#else
 extern "C" void func_001EAD88(Obj *o)
 {
     Vector<void *> tmp;
@@ -96,3 +136,4 @@ extern "C" void func_001EAD88(Obj *o)
         }
     }
 }
+#endif

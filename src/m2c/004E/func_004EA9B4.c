@@ -33,7 +33,31 @@ extern M2C_UNK D_006E4D50;
 extern M2C_UNK D_006E4DB0;
 extern M2C_UNK D_006E4DC0;
 
+#ifdef VERSION_SCPS_15096
+typedef int v4si __attribute__((vector_size(16)));
+extern M2C_UNK D_006E4D40;
+void func_001E744C(s32, s32);
+void func_001E7464(s32, s32);
+void func_001E7484(s32, s32);
+void func_001E7490(s32, s32);
+void func_001E74CC(s32, s32);
+void func_001E7510(s32, v4si);
+void func_001E7708(s32, v4si);
+s32 func_001E8BE8(const char *, const char *, const Name *);
+
+/* matching device: pack the low words of two floats with an asm ppacw. */
+static inline v4si Pair(f32 lo, f32 hi)
+{
+    v4si r;
+    __asm__("ppacw %0,%1,%2" : "=r"(r) : "r"(hi), "r"(lo));
+    return r;
+}
+#endif
+
 void func_004EA9B4(void *arg0, s32 arg1) {
+#ifdef VERSION_SCPS_15096
+    Name sound;
+#endif
     Name key;
     M2C_UNK var_a1;
     s32 temp_s1;
@@ -72,6 +96,26 @@ void func_004EA9B4(void *arg0, s32 arg1) {
     default:
         break;
     case 1:
+#ifdef VERSION_SCPS_15096
+        if (func_0037052C(M2C_FIELD(arg0, s32 *, 0x254)) & 0xFF) {
+            func_001F0268(func_003704E8(M2C_FIELD(arg0, s32 *, 0x254)));
+        }
+        sound = func_0035AB88("COM3_Sword_Swing_Down1");
+        func_00362178(&sound);
+        key = func_0035AB88("tri_ending");
+        M2C_FIELD(arg0, s32 *, 0x254) = func_001E8BE8((const char *)&D_006E4D40, "passwd_ape6", &key);
+        func_001E744C(func_003704E8(M2C_FIELD(arg0, s32 *, 0x254)), 1);
+        func_001E7484(func_003704E8(M2C_FIELD(arg0, s32 *, 0x254)), 1);
+        func_001E7490(func_003704E8(M2C_FIELD(arg0, s32 *, 0x254)), 0);
+        func_001E7464(func_003704E8(M2C_FIELD(arg0, s32 *, 0x254)), 1);
+        {
+            /* matching device: both vectors share the upper half. */
+            v4si zw = Pair(0.0f, 1.0f);
+            func_001E7708(func_003704E8(M2C_FIELD(arg0, s32 *, 0x254)), __builtin_mips5900_ppacw(zw, Pair(1.25f, 1.25f)));
+            func_001E7510(func_003704E8(M2C_FIELD(arg0, s32 *, 0x254)), __builtin_mips5900_ppacw(zw, Pair(0.53f, 0.742f)));
+        }
+        func_001E74CC(func_003704E8(M2C_FIELD(arg0, s32 *, 0x254)), 0x68);
+#endif
         func_0025B2AC(arg1);
         break;
     case 2:

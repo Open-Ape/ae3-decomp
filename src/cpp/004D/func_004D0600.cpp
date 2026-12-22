@@ -62,8 +62,39 @@ extern const char D_006DC8F8[], D_006DC940[], D_006DCA00[], D_006DCA10[];
 extern const char D_006DCA30[], D_006DCA38[], D_006DCA58[], D_006DCA68[];
 }
 
+#ifdef VERSION_SCPS_15096
+extern "C" {
+s32 sceCdReadClock(void *);
+void func_001F7B18(Date *, s32, s32, s32);
+}
+
+static inline s32 decodeBcd(u8 v)
+{
+    return (v >> 4) * 10 + (v & 15);
+}
+
+/* The body of func_004D0AC4 is expanded in the constructor here. */
+static inline void readClock(Object *self, u8 *clock)
+{
+    Date *date = &self->current;
+    if (sceCdReadClock(clock) != 0) {
+        s32 year = decodeBcd(clock[7]);
+        s32 month = decodeBcd(clock[6]);
+        s32 day = decodeBcd(clock[5]);
+        func_001F7A90(date, year + 2000, month, day);
+        s32 hour = decodeBcd(clock[3]);
+        s32 minute = decodeBcd(clock[2]);
+        s32 second = decodeBcd(clock[1]);
+        func_001F7B18(date, hour, minute, second);
+    }
+}
+#endif
+
 extern "C" void func_004D0600(Object *self)
 {
+#ifdef VERSION_SCPS_15096
+    u8 clock[0x10] __attribute__((aligned(16)));
+#endif
     char buf[32];
     Name key;
     File file;
@@ -91,7 +122,11 @@ extern "C" void func_004D0600(Object *self)
     self->x = 0;
     self->y = 0;
     self->z = 0;
+#ifdef VERSION_SCPS_15096
+    readClock(self, clock);
+#else
     func_004D0AC4(self, 0);
+#endif
     for (s32 i = 0; i < 2; ++i) {
         sprintf(buf, D_006DCA58, i + 1);
         void *table = func_002716BC();

@@ -81,7 +81,11 @@ void func_004CBD84(void *, Item *const &) throw();
 }
 
 struct Item {
+#ifdef VERSION_SCPS_15096
+    u8 pad[0x14];
+#else
     u8 pad[0x10];
+#endif
     Str name;
     void setName(const Str &s) { name = s; }
 };
@@ -113,7 +117,11 @@ extern "C" void func_001E5068(u8 *self, const Str &text)
             current->setName(Str(part.c_str()));
         }
         Item **slot = &item;
+#ifdef VERSION_SCPS_15096
+        func_004CBD84(self + 0xC4, *slot);
+#else
         func_004CBD84(self + 0xD0, *slot);
+#endif
         func_004CBD84(self + 0x74, *slot);
     }
 }

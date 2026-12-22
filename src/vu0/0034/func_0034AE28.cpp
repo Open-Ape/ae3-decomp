@@ -84,13 +84,34 @@ void func_0020C0F8(f32, f32, f32, f32);
 void func_00168968(f32, f32, f32);
 void func_00349B2C(void *, const char *);
 
+#ifdef VERSION_SCPS_15096
+/* The older code draws its random numbers from the VU0 generator, inline. */
+static inline f32 Random(f32 low, f32 high)
+{
+    /* matching device: vf0 supplies one. */
+    register Vec unit asm("vf0");
+    Vec r;
+    f32 x;
+    /* matching device: the draw changes the generator, so nothing may move across it. */
+    asm volatile("vrnext.x %0,R" : "=j"(r));
+    r = __builtin_mips5900_vsubbc(1, r, unit, 8, r);
+    /* matching device: move the low word to a scalar. */
+    asm("sll %0,%1,0" : "=r"(x) : "r"(r));
+    return x * (high - low) + low;
+}
+#endif
+
 void func_0034AE28(Impact *self, s128 dir, u8 shake, s128 axis)
 {
     Handle handle;
     Name name;
     s128 pos = self->position;
     bool special = self->type == 2;
+#ifdef VERSION_SCPS_15096
+    f32 scale = Random(0.7f, 0.85f);
+#else
     f32 scale = func_0036F548(&D_00698E48, 0.7f, 0.85f);
+#endif
     if (self->body->flags & 0x80)
         scale += func_00350108() * 0.3f;
     func_0035AB88(&name, D_007127E8);
@@ -119,8 +140,13 @@ void func_0034AE28(Impact *self, s128 dir, u8 shake, s128 axis)
     ((u8 *)func_001652F0(&handle.id))[1] = 1;
     if (shake) {
         func_0020C0F8(-0.7f, 3.0f, D_00635488 * 80.0f, 0.0f);
+#ifdef VERSION_SCPS_15096
+        f32 depth = Random(-5.0f, -20.0f);
+        f32 angle = Random(10.0f, 30.0f);
+#else
         f32 depth = func_0036F548(&D_00698E48, -5.0f, -20.0f);
         f32 angle = func_0036F548(&D_00698E48, 10.0f, 30.0f);
+#endif
         func_00168968(angle * D_00635488, 0.0f, depth);
     }
     if (special)

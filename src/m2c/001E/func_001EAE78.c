@@ -12,7 +12,9 @@ typedef struct {
     f32 field10;
     void *field14;
     f32 field18;
+#ifndef VERSION_SCPS_15096
     s32 field1C;
+#endif
     u8 pad20[0xC];
     u8 *data;
 } Object;
@@ -33,8 +35,12 @@ void func_001EAE78(Object *self)
     registry->count++;
     self->field14 = NULL;
     self->field18 = 0.0f;
+#ifdef VERSION_SCPS_15096
+    child = _Znwj(16);
+#else
     self->field1C = 0;
     child = _Znwj(20);
+#endif
     func_001EAB7C(child);
     self->child = child;
 }

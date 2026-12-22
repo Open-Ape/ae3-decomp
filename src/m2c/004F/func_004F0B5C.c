@@ -121,7 +121,9 @@ Cannot find branch target .L004FDED0
 */
 
 void func_004F0B5C(void) {
+#ifndef VERSION_SCPS_15096
     func_002386C0();
+#endif
     func_0024B820(&D_006E7438, 0x80000080);
     func_0024B830(&D_006E7438, M2C_FIELD(D_00649434, s32 *, 0x28), 0x80000080);
 }

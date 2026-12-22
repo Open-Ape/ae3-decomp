@@ -281,6 +281,7 @@ block_5:
     func_001E5C74(arg0, arg1);
     goto block_2;
 block_7:
+#ifndef VERSION_SCPS_15096
     if (temp_t6 == 4) {
         goto block_9;
     }
@@ -289,6 +290,7 @@ block_9:
     func_001E5BB8(arg0, arg1);
     goto block_2;
 block_11:
+#endif
     if (temp_t6 != 3) {
         goto block_2;
     }

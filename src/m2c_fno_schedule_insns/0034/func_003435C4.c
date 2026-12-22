@@ -8,6 +8,15 @@ void func_003435C4(void *self)
 {
     f32 value;
     s128 zero;
+#ifdef VERSION_SCPS_15096
+    s32 reset = 0;
+    s32 different = M2C_FIELD(self, s32 *, 0x840) ^ 15;
+    if (different) {
+        if (32.0f <= M2C_FIELD(self, f32 *, 0x330))
+            reset = 1;
+    }
+    if (reset || func_00238BF8(M2C_FIELD(self, u128 *, 0x300)) != NULL) {
+#else
     /* matching device: -fno-schedule-insns keeps the receiver save in the branch delay slot.
        Keep the original state in t7 and the comparison result in t6. */
     register s32 different asm("t6");
@@ -26,6 +35,7 @@ void func_003435C4(void *self)
     if (!reset && different)
         reset = func_00238BF8(M2C_FIELD(self, u128 *, 0x300)) != NULL;
     if (reset) {
+#endif
         M2C_FIELD(self, f32 *, 0x204) = 0.0f;
         zero = 0;
         /* matching device: materialize the quadword zero before the float reload. */

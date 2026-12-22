@@ -62,6 +62,22 @@ void func_001EB94C(s32 node, f32 v) throw();
 void func_001EDA1C(const char *name) throw();
 }
 
+#ifdef VERSION_SCPS_15096
+extern "C" void func_JP_001E80D0(void);
+
+static inline void assignName(char **dst, const String &value)
+{
+    func_00627718(dst, &value);
+}
+
+extern "C" void func_001EA9E4(const char *name)
+{
+    char **dst = &D_0063F968->name;
+    assignName(dst, TmpString(name));
+    func_001E9670(&D_0063F968->name);
+    func_JP_001E80D0();
+}
+#else
 extern "C" void func_001EA9E4(const char *name)
 {
     {
@@ -80,3 +96,4 @@ extern "C" void func_001EA9E4(const char *name)
         func_001EDA1C(name);
     }
 }
+#endif

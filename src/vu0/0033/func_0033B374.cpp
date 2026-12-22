@@ -148,7 +148,11 @@ static inline void PushOut(u128 &point, u128 outward, Matrix &temp, const Matrix
 {
     Multiply(temp, world, joint);
     v4sf obstacle = F(temp.w);
+#ifdef VERSION_SCPS_15096
+    f32 radius = link.radius;
+#else
     f32 radius = link.radius * self->scale;
+#endif
     if (Closer(F(point), obstacle, radius)) {
         point = Q(Add(obstacle, Scale(Normalize(Sub(Add(F(point), Scale(F(outward), radius)), obstacle)), radius)));
         if (Closer(F(point), self->center, Length(Sub(obstacle, self->center)) + radius))
@@ -162,6 +166,21 @@ static inline Matrix &FromQuat(Matrix &work, s128 q)
     func_00441F40(&work);
     return *func_00359E74(&work, q);
 }
+
+#ifdef VERSION_SCPS_15096
+/* The older code draws its random numbers from the VU0 generator, inline. */
+static inline f32 Random(f32 low, f32 high)
+{
+    v4sf r;
+    f32 x;
+    /* matching device: the draw changes the generator, so nothing may move across it. */
+    asm volatile("vrnext.x %0,R" : "=j"(r));
+    r = __builtin_mips5900_vsubbc(1, r, vz, 8, r);
+    /* matching device: move the low word to a scalar. */
+    asm("sll %0,%1,0" : "=r"(x) : "r"(r));
+    return low + (high - low) * x;
+}
+#endif
 
 extern "C" void func_0033B374(Chain *self)
 {
@@ -218,9 +237,18 @@ extern "C" void func_0033B374(Chain *self)
         if (GetX(Dot(Normalize(step), self->axis)) < 0.1f)
             length = -length;
         parent.angle += self->gain * length;
+#ifdef VERSION_SCPS_15096
+        v4sf along = Normalize(Sub(F(point), F(joint.w)));
+        f32 cosine = GetX(Dot(F(bone), along));
+#else
         f32 cosine = GetX(Dot(F(bone), Normalize(Sub(F(point), F(joint.w)))));
+#endif
         parent.angle = -func_0036DEC8(__builtin_sqrtf(1.0f - cosine * cosine) / cosine);
+#ifdef VERSION_SCPS_15096
+        parent.angle *= Random(low, high);
+#else
         parent.angle *= func_0036F548(D_00698E48, low, high);
+#endif
 
         v4sf axis = Normalize(Cross(F(outward), F(bone)));
         temp = joint;

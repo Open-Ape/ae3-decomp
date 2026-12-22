@@ -1,5 +1,22 @@
 #include "common.h"
 
+#ifdef VERSION_SCPS_15096
+/* The Japanese version has only one font, which the font manager holds directly instead of in a tree. */
+struct Item;
+struct FontManager {
+    u8 pad[0x14];
+    Item *font;
+};
+
+extern "C" {
+extern FontManager *D_0063F96C;
+
+Item *func_001EC440()
+{
+    return D_0063F96C->font;
+}
+}
+#else
 /* The node links and data fields are inferred from the tree traversal. */
 struct Data { u8 pad[0x20]; s128 value; };
 struct Item { u8 pad[0x28]; Data *data; };
@@ -37,3 +54,4 @@ Item *func_001EC440(u16 c)
     return 0;
 }
 }
+#endif

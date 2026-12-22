@@ -53,6 +53,8 @@ static inline Words makeVector(f32 x, f32 y, f32 z, f32 w)
 
 #ifdef VERSION_SCES_53642
 enum { ClipCount = 33 };
+#elif defined(VERSION_SCPS_15096)
+enum { ClipCount = 23 };
 #else
 enum { ClipCount = 32 };
 #endif
@@ -72,14 +74,25 @@ struct Movie {
     Movie() throw() { func_0024BB00(this); }
     u8 pad0[8];
     s32 state;
+#ifdef VERSION_SCPS_15096
+    u8 padC[0x48];
+    s32 frame;
+    u8 pad58[0x20];
+#else
     u8 padC[0x54];
     s32 frame;
     u8 pad64[0x124];
+#endif
     s32 unk188;
     u8 pad18C[0x70];
     s32 unk1FC, texture, width, height;
+#ifdef VERSION_SCPS_15096
+    bool isFinished() const { return state == 6; }
+    bool isWaiting() const { return state == 3; }
+#else
     bool isFinished() const { return state == 10; }
     bool isWaiting() const { return state == 7; }
+#endif
     void initialize(const char *, s32, s32, u8) asm("_ZN11Mpeg2Stream10initializeEPKciib");
 };
 
@@ -97,7 +110,11 @@ struct Overlay {
 };
 struct Credits {
     virtual ~Credits();
+#ifdef VERSION_SCPS_15096
+    u8 pad4[0x17C];
+#else
     u8 pad4[0x18C];
+#endif
 };
 
 /* Partial layout: a full-screen movie, its overlay and its title texture. */
@@ -112,7 +129,11 @@ struct Screen {
     u8 padF8[8];
     u64 last, total;
     s32 clip;
+#ifdef VERSION_SCPS_15096
+    u8 isWide, isTall, unk116, unk117;
+#else
     u8 interlaced, isWide, isTall, unk117;
+#endif
     f32 delay;
     Overlay *overlay;
     Credits *credits;
@@ -127,10 +148,17 @@ struct Screen {
 
     void close()
     {
+#ifdef VERSION_SCPS_15096
+        delete overlay;
+        overlay = 0;
+        delete credits;
+        credits = 0;
+#else
         if (overlay)
             func_0028933C(overlay, 0);
         if (credits)
             func_00289D6C(credits, 0);
+#endif
         state++;
     }
 
@@ -267,6 +295,145 @@ static inline void drawCentered(s32 texture, s32 w, s32 h)
                   1);
 }
 
+#ifdef VERSION_SCPS_15096
+extern "C" {
+extern const Name D_JP_006C10F0;
+void func_0031A7D8(s32, s32, s32, s32, s32, s32, s32);
+}
+
+/* An older form: one list of clips for all languages, no interlaced clips, and the movie is copied at its own size
+ * when the screen is not wide. */
+extern "C" void *func_004E2730(Screen *self)
+{
+    Name slot, name;
+    char path[256];
+    Movie &movie = getMovie();
+    Movie &picture = movie;
+    if (self->state == 0) {
+        func_002841B0(self->isPair);
+        getLoader();
+        if (D_00771BB8)
+            return 0;
+        if (self->differsCopied(slot, D_006E37E0)) {
+            self->clip = 0;
+            for (s32 i = 0; i < ClipCount; ++i) {
+                func_0035AB88(&name, D_006ADFC0[i].name);
+                if (self->matches(name)) {
+                    self->clip = i;
+                    break;
+                }
+            }
+        }
+        self->isTall = D_006ADFC0[self->clip].isTall;
+        if (D_006ADFC0[self->clip].hasOverlay) {
+            if (self->isPair) {
+                Credits *credits = (Credits *)::operator new(sizeof(Credits));
+                func_00289820(credits);
+                self->credits = credits;
+                func_00289B50(credits, D_006E38B0, D_006E38C0, 120.0f);
+            } else {
+                Overlay *overlay = (Overlay *)::operator new(sizeof(Overlay));
+                func_002890DC(overlay);
+                self->overlay = overlay;
+                func_00289244(overlay, D_006E38F8, D_006ADFC0[self->clip].name);
+                self->overlay->offset = makeVector(0.5f, 0.795f, 0.0f, 0.0f);
+            }
+        }
+        snprintf(path, sizeof(path), D_006E38D0, func_00159C20(), D_006ADFC0[self->clip].name);
+        getMovie().initialize(path, D_006ADFC0[self->clip].width, D_006ADFC0[self->clip].height,
+                              D_006ADFC0[self->clip].interlaced);
+        getMovie().unk1FC = 1;
+        func_0026CF50(0.1f);
+        if (self->matchesHeld(name, D_006E3850)) {
+            if (++self->clip >= ClipCount)
+                self->clip = 0;
+        }
+        self->state++;
+        self->delay = D_006ADFC0[self->clip].delay;
+        return 0;
+    }
+    if (self->state == 1) {
+        self->delay -= D_00635488;
+        if (self->delay < 0.0f)
+            self->state = 2;
+        return 0;
+    }
+    if (self->state == 2) {
+        bool skip = (D_006496FC & 2) && self->total > func_00370660(1.5f);
+        if (skip) {
+            if (self->isTitle)
+                func_00362178(name = D_006E3870);
+        }
+        /* Both branches have the same code. The compiler merges them, only the copy of the name stays. */
+        if (self->matches(name = D_JP_006C10F0)) {
+            if (skip || movie.isFinished()) {
+                self->close();
+                return 0;
+            }
+        } else {
+            if (skip || movie.isFinished()) {
+                self->close();
+                return 0;
+            }
+        }
+    } else if (self->state == 3) {
+        if (self->matchesCopied(name, D_006E3890)) {
+            func_0031A1B4(&movie);
+            self->state = 0;
+            return 0;
+        }
+        return func_004E31C4(self);
+    }
+    s32 elapsed = 0;
+    if (self->last)
+        elapsed = func_0031A514() - self->last;
+    self->last = func_0031A514();
+    self->total += elapsed;
+    if (elapsed) {
+        func_0024CE28(elapsed);
+        if (movie.isWaiting())
+            func_0024CB38(&movie);
+    }
+    s32 texture = picture.texture;
+    if (texture >= 0) {
+        s32 width = picture.width;
+        s32 height = picture.height;
+        if (self->isWide) {
+            if (self->isTall)
+                height = (s32)(height * 1.306249976f);
+            else
+                width = width * 3 / 4;
+            drawCentered(texture, width, height);
+        } else
+            func_0031A7D8(texture, (0x800 - width / 2) << 4, (0x800 - height / 2) << 4, 0x80808080, 0xFFFFFF, 13, 0);
+        if (self->overlay && movie.frame)
+            func_00289414(self->overlay, D_00635488 * movie.frame);
+        if (self->credits && movie.frame) {
+            func_00289EB8(self->credits, D_00635488 * movie.frame);
+            s32 x = (0x800 - width / 2) << 4;
+            s32 half = height / 2;
+            func_0031A888(x, (0x800 - half) << 4, width << 4, -half << 4, 0x80000000, -1, 15);
+            func_0031A888(x, (0x800 + half) << 4, width << 4, half << 4, 0x80000000, -1, 15);
+        }
+    }
+    if (self->isGroup) {
+        s32 width, height;
+        func_0028A554(func_0028A31C(), self->handle, &width, &height);
+        s32 x = 0x70;
+        if (self->isWide) {
+            x = 0x54;
+            width = width * 3 / 4;
+        }
+        func_0031A600(self->handle, (0x800 + x) << 4, 0x7400, width << 4, height << 4, 0x80808080, 0xFFFFFF, 13,
+                      1);
+    }
+    func_00288798();
+    func_002B5248(self->label);
+    for (s32 i = 0; i < elapsed; ++i)
+        func_002B5508(self->label);
+    return 0;
+}
+#else
 extern "C" void *func_004E2730(Screen *self)
 {
     Name slot, name;
@@ -425,3 +592,4 @@ update:
         func_002B5508(self->label);
     return 0;
 }
+#endif

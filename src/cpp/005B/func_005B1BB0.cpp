@@ -152,11 +152,13 @@ extern "C" void func_005B1BB0(Action *self)
             func_0035AB88(&loaded, D_00713598);
             self->turn = loaded;
         }
+#ifndef VERSION_SCPS_15096
         if (!func_00350988() && !func_00350970()) {
             Effect *effect = self->actor->part->skeleton->effect;
             if (effect)
                 effect->mode = 0;
         }
+#endif
         break;
     case 1: {
         func_0035AB88(&loaded, !func_00350970() ? D_007135C8 : D_007135B0);
@@ -164,11 +166,13 @@ extern "C" void func_005B1BB0(Action *self)
         func_0031AE0C(&playback, 0.0f, 26.0f, 26.0f);
         func_0031AE68(&clip1, &name1, &playback);
         start(func_00344DA0(actor), clip1, 5, 1.0f);
+#ifndef VERSION_SCPS_15096
         if (func_00350988() == 3) {
             Effect *effect = self->actor->part->skeleton->effect;
             if (effect)
                 effect->visible = 0;
         }
+#endif
         break;
     }
     }

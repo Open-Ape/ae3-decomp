@@ -52,7 +52,11 @@ void *func_00317194(s32 id)
         func_00371424(p, (s32)&name, id);
         D_00696CA0.pending = 0;
         obj = _Znwj(0x10);
+#ifdef VERSION_SCPS_15096
+        func_00315464(obj, 1);
+#else
         func_00315464(obj, 2);
+#endif
         return obj;
     }
     func_0057BA00(&D_00696CD0);
@@ -63,7 +67,11 @@ void *func_00317194(s32 id)
         func_00371424(p, (s32)&name, id);
         D_00696CD0.pending = 0;
         obj = _Znwj(0x10);
+#ifdef VERSION_SCPS_15096
+        func_00315464(obj, 0);
+#else
         func_00315464(obj, 1);
+#endif
         return obj;
     }
     return NULL;

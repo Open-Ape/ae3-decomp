@@ -5,10 +5,18 @@ typedef struct {
     u8 pad[0x10];
     s32 count;
     s32 time;
+#ifdef VERSION_SCPS_15096
+    u8 pad18[0x114 - 0x18];
+#else
     u8 pad18[0x11C - 0x18];
+#endif
     f32 x;
     f32 y;
+#ifdef VERSION_SCPS_15096
+    u8 pad124[0x248 - 0x11C];
+#else
     u8 pad124[0x248 - 0x124];
+#endif
     s32 state;
 } Track;
 

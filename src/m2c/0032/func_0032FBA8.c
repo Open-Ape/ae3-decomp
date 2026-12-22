@@ -33,7 +33,11 @@ void *func_0032FBA8(void *parent)
     M2C_FIELD(obj, s32 *, 0x16C) = 0;
     M2C_FIELD(obj, f32 *, 0x144) = 14.0f;
     M2C_FIELD(obj, f32 *, 0x148) = 18.1f;
+#ifdef VERSION_SCPS_15096
+    M2C_FIELD(obj, s32 *, 0x154) = 0x2A;
+#else
     M2C_FIELD(obj, s32 *, 0x154) = 0x2B;
+#endif
     M2C_FIELD(obj, s32 **, 0x158) = &D_0070D0E0;
     M2C_FIELD(obj, f32 *, 0x14C) = initialValue;
     data = func_00349604();

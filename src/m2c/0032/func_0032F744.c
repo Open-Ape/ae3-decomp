@@ -50,7 +50,11 @@ void func_0032F744(u8 *self)
             void *obj = M2C_FIELD(self, void **, 0x34);
             func_0033C35C(obj, 1);
             func_0033C2B4(obj);
+#ifdef VERSION_SCPS_15096
+            func_00323938(M2C_FIELD(owner, void **, 4), 0);
+#else
             func_00344760(owner);
+#endif
 
             void *p = func_00354868(M2C_FIELD(obj, void **, 8));
             s128 pos = SetY(M2C_FIELD(p, s128 *, 0x10), M2C_FIELD(p, f32 *, 0x4C));
@@ -65,7 +69,11 @@ void func_0032F744(u8 *self)
         func_0033C314(obj);
         func_0033C35C(obj, 0);
         func_0033C35C(M2C_FIELD(self, void **, 0x30), 1);
+#ifdef VERSION_SCPS_15096
+        func_00323938(M2C_FIELD(owner, void **, 4), 1);
+#else
         func_00344728(owner);
+#endif
         func_00349B2C(owner + 0x3D0, D_0070D0A8);
         self[0x44] = 0;
     }

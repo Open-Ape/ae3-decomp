@@ -4,7 +4,11 @@
 s32 func_0034DD10(void *);
 s32 func_00351218(void *);
 /* The call at 003513A4 forwards the returned state to func_00351324. */
+#ifdef VERSION_SCPS_15096
+s32 func_003513D0(void *);
+#else
 s32 func_003513D0(void);
+#endif
 void func_0034DF0C(void *, u8);
 
 /* The three adjacent constants supply the words at +0x140 and +0x144. */
@@ -13,6 +17,54 @@ extern const Pair D_00712BA8;
 extern const Pair D_00712BB0;
 extern const Pair D_00712BB8;
 
+#ifdef VERSION_SCPS_15096
+s32 func_0034D8D4(void *self)
+{
+    void *task = M2C_FIELD(M2C_FIELD(self, void **, 0x20), void **, 0x40C);
+    s32 mode = M2C_FIELD(M2C_FIELD(self, void **, 0), s32 (**)(void *), 0x20)(self);
+    s32 next;
+    /* The first path loads the pair the other way round. */
+    s32 x, y;
+    /* matching device: prepare a0 before the branches and again before the stores. */
+    register void *receiver asm("a0") = self;
+    switch (mode) {
+    case 0:
+        func_0034DD10(receiver);
+        func_0034DF0C(self, 0);
+        return 0;
+    case 3:
+        return func_003513D0(receiver);
+    default:
+        next = M2C_FIELD(task, s32 *, 0x1C) + 1;
+        if (next < M2C_FIELD(task, s32 *, 8)) {
+            /* matching device: hold the pair address in t7. */
+            register const Pair *pair asm("t7") = &D_00712BB0;
+            M2C_FIELD(task, s32 *, 0x1C) = next;
+            /* matching device: the argument is set again on this path. */
+            asm("" : "=r"(receiver));
+            receiver = self;
+            y = pair->a;
+            x = pair->b;
+            M2C_FIELD(self, s32 *, 0x140) = y;
+            M2C_FIELD(self, s32 *, 0x144) = x;
+        } else {
+            const Pair *pair;
+            if (mode == 1) {
+                pair = &D_00712BB8;
+                x = pair->a;
+            } else {
+                pair = &D_00712BA8;
+                x = pair->a;
+            }
+            y = pair->b;
+            receiver = self;
+            M2C_FIELD(self, s32 *, 0x140) = x;
+            M2C_FIELD(self, s32 *, 0x144) = y;
+        }
+        return func_00351218(receiver);
+    }
+}
+#else
 /* matching device: use -O2 with the first scheduling pass disabled for the shared tail. */
 s32 func_0034D8D4(void *self)
 {
@@ -66,3 +118,4 @@ loadSecond:
         return 0;
     }
 }
+#endif

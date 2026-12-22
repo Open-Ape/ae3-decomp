@@ -37,7 +37,11 @@ extern "C" {
 extern Playing D_006975A0;
 /* the rank and time fields of D_006975A0, read through their own symbols */
 extern s32 D_006975A8, D_006975AC;
+#ifdef VERSION_SCPS_15096
+extern Line D_00697240[][49];
+#else
 extern Line D_00697240[][50];
+#endif
 extern const u8 *D_00697560[];
 extern const u8 *D_00697580[];
 extern s32 D_006981D8;
@@ -56,17 +60,29 @@ void func_003497A8(Voice *self, s32 line)
     if (line == -1)
         return;
     s32 row = func_00350970();
+#ifdef VERSION_SCPS_15096
+    s32 index = clamp(line, 0, 48);
+#else
     s32 index = clamp(line, 0, 49);
+#endif
     const u8 *name;
     s32 rank;
+#ifdef VERSION_SCPS_15096
+    if (index < 41) {
+#else
     if (index < 42) {
+#endif
         Line *entry = &D_00697240[row][index];
         name = entry->text;
         rank = entry->rank;
     } else {
         if (!func_0036A340(D_006981D8, D_007121A0))
             return;
+#ifdef VERSION_SCPS_15096
+        s32 kind = index - 41;
+#else
         s32 kind = index - 42;
+#endif
         u8 *p = text;
         *p++ = 'p';
         const u8 *s = D_00697560[func_00350988()];

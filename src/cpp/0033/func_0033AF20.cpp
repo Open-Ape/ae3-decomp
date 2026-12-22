@@ -72,7 +72,9 @@ extern "C" void func_0033AF20(Group *self, Resource **resource, Config *cfg, s32
     void *model = *(*self->resource)->model;
     self->active = true;
     self->flag = false;
+#ifndef VERSION_SCPS_15096
     self->scale = 1.0f;
+#endif
 
     func_0035AB88(&local.base, cfg->base);
     self->base = func_0023C168(model, &local.base);

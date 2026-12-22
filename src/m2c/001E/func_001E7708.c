@@ -4,7 +4,11 @@ typedef int v4si __attribute__((vector_size(16)));
 typedef long long v2di __attribute__((vector_size(16)));
 typedef float v4sf __attribute__((vector_size(16)));
 
+#ifdef VERSION_SCPS_15096
+typedef struct { u8 pad[0xE0]; u8 aF0[0x2C]; s32 h114; s32 h118; } X;
+#else
 typedef struct { u8 pad[0xF0]; u8 aF0[0x24]; s32 h114; s32 h118; } X;
+#endif
 typedef struct { u8 pad[0x18]; X *x; } S;
 s32 func_001E3EC4(void *);
 

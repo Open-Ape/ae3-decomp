@@ -29,9 +29,15 @@ Str operator+(const Str &a, const Str &b) throw() __asm__("func_0049BF08");
 
 struct Pair { __uint128_t a, b; };
 struct Desc {
+#ifdef VERSION_SCPS_15096
+    unsigned char pad[0x64];
+    int kind, handle;
+    unsigned char pad6C[0xE0 - 0x6C];
+#else
     unsigned char pad[0x54];
     int kind, handle;
     unsigned char pad5C[0xD0 - 0x5C];
+#endif
 };
 struct Node { int pad[7]; };
 

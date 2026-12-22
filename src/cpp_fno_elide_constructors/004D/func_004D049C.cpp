@@ -22,7 +22,11 @@ void *func_004D049C(void **self)
     func_0024B820(D_006DC8F8, 0x80000080);
     if (!func_0025B980(self[2])) {
         Name a = D_006DC9A0, b = D_006DC9C0;
+#ifdef VERSION_SCPS_15096
+        return func_0020C378(b.words, a.words);
+#else
         return func_00208BF4((s32)func_0020C378(a.words, b.words));
+#endif
     }
     func_0024B828(D_006DC8F8);
     func_0024B820(D_006DC9E0, 0x80000080);

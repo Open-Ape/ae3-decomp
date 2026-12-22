@@ -62,6 +62,16 @@ static inline bool Near(v4si a, v4si b)
         && __builtin_fabsf(GetY(a) - GetY(b)) < e;
 }
 
+#ifdef VERSION_SCPS_15096
+extern "C" void func_001E7614(O_001E7614 *self, v4si v)
+{
+    P_001E7614 *p = self->f18;
+    if (p->f244 >= 2 && p->f244 < p->f284 && !p->f280)
+        return;
+    p->f260 = v;
+    p->f270 = 1;
+}
+#else
 extern "C" void func_001E7614(O_001E7614 *self, v4si v, u8 flag)
 {
     P_001E7614 *p = self->f18;
@@ -78,3 +88,4 @@ extern "C" void func_001E7614(O_001E7614 *self, v4si v, u8 flag)
         p->f290 = 0;
     }
 }
+#endif

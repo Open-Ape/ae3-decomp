@@ -51,8 +51,8 @@ struct Self {
     u8 pad124[12]; u8 state[0x74];
     LinkVector links;
     u8 pad1B0[8];
-    u8 prev;
-    u8 pad1B9[15]; u8 curr;
+    bool prev;
+    u8 pad1B9[15]; bool curr;
     u8 pad1C9[11]; s32 indices[64];
     u8 fixed;
     u8 pad2D5[11]; s128 target;
@@ -161,10 +161,14 @@ void func_00615EB4(Self *p)
 {
     char text[32];
     p->prev = p->curr;
+#ifdef VERSION_SCPS_15096
+    p->pos = p->target;
+#else
     if (p->fixed)
         p->pos = p->target;
     else
         p->pos = point(p->links.back()->pos);
+#endif
     void *data = p->model->data;
     Matrix *rows = func_0023CDB4(data);
     Matrix *world = func_0037A0B8(p->state);

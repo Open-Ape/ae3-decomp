@@ -33,7 +33,11 @@ void *func_0032FCEC(void *owner)
     M2C_FIELD(obj, s32 *, 0x16C) = 0;
     M2C_FIELD(obj, s32 *, 0x158) = 0;
     M2C_FIELD(obj, f32 *, 0x148) = 16.1f;
+#ifdef VERSION_SCPS_15096
+    M2C_FIELD(obj, s32 *, 0x154) = 0x2A;
+#else
     M2C_FIELD(obj, s32 *, 0x154) = 0x2B;
+#endif
 
     void *entry = func_00349604();
     M2C_FIELD(obj, s8 *, 0x98) = 0;

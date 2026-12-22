@@ -116,10 +116,16 @@ static inline bool hasAction(const Actor *a, const Name &o)
 /* The retail code tests the action name here but does not use the result. */
 static inline bool special(const Actor *a)
 {
+#ifdef VERSION_SCPS_15096
+    return hasAction(a, Name()) || hasAction(a, Name(D_0071A9C0)) || hasAction(a, Name(D_0071A9E8))
+        || hasAction(a, Name(D_0071A9F8)) || hasAction(a, Name(D_0071AA08)) || hasAction(a, Name(D_0071AA18))
+        || hasAction(a, Name(D_0071AA28)) || hasAction(a, Name(D_0071AA38)) || hasAction(a, Name(D_0071AA48));
+#else
     return hasAction(a, Name()) || hasAction(a, Name(D_0071A9C0)) || hasAction(a, Name(D_0071A9D0))
         || hasAction(a, Name(D_0071A9E8)) || hasAction(a, Name(D_0071A9F8)) || hasAction(a, Name(D_0071AA08))
         || hasAction(a, Name(D_0071AA18)) || hasAction(a, Name(D_0071AA28)) || hasAction(a, Name(D_0071AA38))
         || hasAction(a, Name(D_0071AA48));
+#endif
 }
 
 static inline s32 hasJoint(const Actor *a)

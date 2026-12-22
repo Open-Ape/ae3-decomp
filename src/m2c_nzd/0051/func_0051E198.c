@@ -32,13 +32,28 @@ typedef struct Disp {
     u8 u354;       /* 0x354 */
     s32 i358;      /* 0x358 */
     s32 i35C;      /* 0x35C */
+#ifndef VERSION_SCPS_15096
     s32 i360;      /* 0x360 */
     s32 i364;      /* 0x364 */
     s32 i368;      /* 0x368 */
     s32 i36C;      /* 0x36C */
+#endif
     u64 cnt;       /* 0x370 */
-    u8 u378;       /* 0x378 */
+    _Bool u378;    /* 0x378 */
 } Disp;
+
+/* Timer counts for one frame. The Japanese version has them as constants. */
+#ifdef VERSION_SCPS_15096
+#define FRAME_WAIT(d) 2450000
+#define FRAME_USUAL(d) 2400000
+#define FRAME_LATE(d) 2600000
+#define FRAME_MISSED(d) 2800000
+#else
+#define FRAME_WAIT(d) (d)->i360
+#define FRAME_USUAL(d) (d)->i364
+#define FRAME_LATE(d) (d)->i368
+#define FRAME_MISSED(d) (d)->i36C
+#endif
 
 /* low word of a 128-bit value: sll x,x,0 */
 static inline f32 GetXf(v4si v)
@@ -51,16 +66,15 @@ static inline f32 GetXf(v4si v)
 static inline s32 GetXi(v4si v)
 {
     s32 i;
-    __asm__ __volatile__("sll %0,%1,0" : "=r"(i) : "r"(v));
+    __asm__("sll %0,%1,0" : "=r"(i) : "r"(v));
     return i;
 }
 
-/* pminw on two ints (the builtin needs v4si, and no int->v4si conversion is free in C). The "memory" clobber
-   keeps the following stores after it, as in retail, while the lui of the global may still move ahead. */
+/* pminw on two ints (the builtin needs v4si, and no int->v4si conversion is free in C). */
 static inline v4si PMinW(s32 a, s32 b)
 {
     v4si r;
-    __asm__("pminw %0,%1,%2" : "=r"(r) : "r"(a), "r"(b) : "memory");
+    __asm__("pminw %0,%1,%2" : "=r"(r) : "r"(a), "r"(b));
     return r;
 }
 
@@ -111,21 +125,21 @@ void func_0051E198(Disp *d)
     now = GetTimerSystemTime();
     dt = (s32)(now - D_0072D490);
     if (dt > 20000000) {
-        dt = d->i364;
+        dt = FRAME_USUAL(d);
     }
     if (d->u378 != 0) {
         v4si r;
-        r = PMinW(d->i360, dt);
+        r = PMinW(FRAME_WAIT(d), dt);
         d->u378 = 0;
         D_0072D498 = 0;
         dt = GetXi(r);
     }
     vs = 0;
     if (d->cnt == 0) {
-        if (dt < d->i360 * cfg->i4) {
+        if (dt < FRAME_WAIT(d) * cfg->i4) {
             goto sync;
         }
-        if (dt < d->i36C * cfg->i4) {
+        if (dt < FRAME_MISSED(d) * cfg->i4) {
             goto check;
         }
         if (cfg->b8 != 0) {
@@ -133,11 +147,15 @@ void func_0051E198(Disp *d)
             D_0072D498 = 0;
         }
     } else {
-        if (dt < d->i368 * cfg->i4 && d->cnt > 0x32) {
+        if (dt < FRAME_LATE(d) * cfg->i4 && d->cnt > 0x32) {
             d->cnt = 0;
             D_0072D498 = 1;
         }
-        if ((s32)(now - D_0072D4A0) < d->i360 * 2) {
+#ifdef VERSION_SCPS_15096
+        if ((u64)(now - D_0072D4A0) < FRAME_USUAL(d) * 2) {
+#else
+        if ((s32)(now - D_0072D4A0) < FRAME_WAIT(d) * 2) {
+#endif
             goto sync;
         }
 check:
@@ -150,7 +168,7 @@ sync:
         n = D_0072D498;
         a1 = 0x80;
         if (n > 0) {
-            if (n < 100 || dt < d->i364) {
+            if (n < 100 || dt < FRAME_USUAL(d)) {
                 if (n < 200) {
                     D_0072D498 = n + 1;
                 }

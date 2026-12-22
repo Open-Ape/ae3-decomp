@@ -61,7 +61,9 @@ extern "C" void func_001E4BC4(Obj *self, u32 idx, f32 x, f32 y, f32 z, f32 w, f3
     u32 n;
     s32 i;
 
+#ifndef VERSION_SCPS_15096
     self->f18->fE0 = 0;
+#endif
     if (self->f18->vec._M_start == self->f18->vec._M_finish) {
         for (i = 0; i < 3; i++) {
             Elem *e = (Elem *)func_0041B800(4);

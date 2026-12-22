@@ -108,7 +108,9 @@ extern "C" Action *func_005AFAD0(Action *self)
     if (func_00345160(actor) > 0.0f) {
         func_003451C0(actor, 10.471973f);
         if (self->released) {
+#ifndef VERSION_SCPS_15096
             ClearBlend(self->actor);
+#endif
             return func_0033E804(actor, 2, 1.0f, 30.0f);
         }
     } else if (self->time >= 0.2f) {
@@ -120,8 +122,12 @@ extern "C" Action *func_005AFAD0(Action *self)
     query.type = 0x10;
     query.value = -1.0f;
     query.flags = 6;
+#ifdef VERSION_SCPS_15096
+    return func_0033F41C(actor, &query);
+#else
     Action *next = func_0033F41C(actor, &query);
     if (next)
         ClearBlend(self->actor);
     return next;
+#endif
 }

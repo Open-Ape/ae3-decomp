@@ -31,7 +31,11 @@ void *func_00328BD8(void *owner) {
     M2C_FIELD(s, f32 *, 0x14C) = height;
     M2C_FIELD(s, f32 *, 0x144) = 11.0f;
     M2C_FIELD(s, f32 *, 0x148) = 16.0f;
+#ifdef VERSION_SCPS_15096
+    M2C_FIELD(s, s32 *, 0x154) = 0x2C;
+#else
     M2C_FIELD(s, s32 *, 0x154) = 0x2D;
+#endif
     secondary = ref + 0x84;
     M2C_FIELD(s, _Bool *, 0x98) = 0;
     M2C_FIELD(s, s32 **, 0x158) = &D_0070B720;

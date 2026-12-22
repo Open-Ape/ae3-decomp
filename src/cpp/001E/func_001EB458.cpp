@@ -1,6 +1,10 @@
 #include "common.h"
 typedef unsigned int size_t;
+#ifdef VERSION_SCPS_15096
+extern "C" { void func_004CDED4(void *) throw(); s32 func_004CE128(void *) throw(); }
+#else
 extern "C" { void func_004CDED4(void *, s32) throw(); s32 func_004CE128(void *) throw(); }
+#endif
 #include "common.h"
 typedef unsigned int size_t;
 
@@ -91,12 +95,22 @@ struct V {
 
 struct Pool {
     u8 pad[0x10];
+#ifdef VERSION_SCPS_15096
+    Pool() { func_004CDED4(this); }
+#else
     Pool(s32 n) { func_004CDED4(this, n); }
+#endif
     static void *operator new(size_t n) { return func_0041B800(n); }
 };
 
 struct Mgr {
     s32 flag;
+#ifdef VERSION_SCPS_15096
+    map<V, malloc_alloc> m;
+    Pool *p10;
+    void *p14;
+    Mgr() : p10(new Pool), p14(0) {}
+#else
     map<V, default_alloc> m;
     Pool *p10;
     Pool *p14;
@@ -112,6 +126,7 @@ struct Mgr {
         p20 = new Pool(0x1C04);
         p24 = new Pool(0x203D0);
     }
+#endif
     static void *operator new(size_t n) { return func_0041B800(n); }
 };
 
@@ -119,8 +134,13 @@ extern "C" Mgr *D_0063F96C;
 
 extern "C" void func_001EB458(void)
 {
+#ifdef VERSION_SCPS_15096
+    D_0063F96C = new Mgr;
+    D_0063F96C->m.clear();
+#else
     Mgr *p = new Mgr;
     D_0063F96C = p;
     p->m.clear();
+#endif
     D_0063F96C->flag = 1;
 }

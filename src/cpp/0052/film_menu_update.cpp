@@ -44,7 +44,11 @@ void func_001E4BC4(void *, s32, f32, f32, f32, f32, f32);
 void func_001E744C(void *, s32);
 void func_001E7464(void *, s32);
 void func_001E7484(void *, s32);
+#ifdef VERSION_SCPS_15096
+void func_001E7614(void *, u128);
+#else
 void func_001E7614(void *, u128, s32);
+#endif
 s32 func_001E85CC(const char *, const char *);
 void func_00202DE8(f32, f32);
 const char *func_00207F78();
@@ -111,7 +115,11 @@ static inline void setPosition(FilmMenu *self, u128 v)
 {
     self->picture.position = v;
     if ((u8)func_0037052C(self->picture.handle))
+#ifdef VERSION_SCPS_15096
+        func_001E7614(func_003704E8(self->picture.handle), v);
+#else
         func_001E7614(func_003704E8(self->picture.handle), v, 0);
+#endif
 }
 
 static inline void set48(FilmMenu *self, bool on)
@@ -264,7 +272,11 @@ void func_00527054(FilmMenu *self)
             else
                 func_00362178(Name(D_006EFC40));
             func_00362178(Name(D_006EFC60));
+#ifdef VERSION_SCPS_15096
+            const char *demo = D_006EFCF8;
+#else
             const char *demo = D_00647930 ? D_006EFCF8 : D_006EFD10;
+#endif
             func_002B5774(&self->picture, D_006EFCD0, demo);
             set4D(self, false);
             setPosition(self, Pack(48.0f, 200.0f, 1.0f, 1.0f));

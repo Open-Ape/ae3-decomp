@@ -498,7 +498,11 @@ s32 func_0030F380(u8 arg0, s32 *arg1, f32 fparg0) {
         if (!(fparg0 > 0.0f)) {
             var_v0 = 0;
             if (arg1 != NULL) {
+#ifdef VERSION_SCPS_15096
+                var_v0 = 2; if (*arg1 != 1) var_v0 = 3;
+#else
                 var_v0 = 2; if (*arg1 != 2) var_v0 = 3;
+#endif
             }
         }
     }

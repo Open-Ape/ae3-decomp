@@ -460,13 +460,20 @@ extern M2C_UNK func_003317FC;
 extern M2C_UNK func_0057F64C;
 extern M2C_UNK func_0057F658;
 
+/* Offset of the embedded member that has its own vtable. */
+#ifdef VERSION_SCPS_15096
+#define MEMBER_OFFSET 0x78
+#else
+#define MEMBER_OFFSET 0x80
+#endif
+
 static inline __attribute__((always_inline)) void destroy(M2C_UNK **arg0, int release) {
     M2C_UNK **var_s0;
 
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_006B33E0;
     var_s0 = arg0;
-    M2C_FIELD(arg0, M2C_UNK **, 0x80) = &D_006B3400;
-    func_003214CC((u8 *)arg0 + 0x80);
+    M2C_FIELD(arg0, M2C_UNK **, MEMBER_OFFSET) = &D_006B3400;
+    func_003214CC((u8 *)arg0 + MEMBER_OFFSET);
     M2C_FIELD(var_s0, M2C_UNK **, 0) = &D_006B1BC0;
     func_00351358(var_s0);
     if (release)

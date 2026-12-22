@@ -46,16 +46,28 @@ struct Group { u8 pad00[8]; Holder *holder; };
 /* Offsets follow the accesses here and in func_004CB1A0. */
 struct Panel {
     Group *group;
+#ifdef VERSION_SCPS_15096
+    u8 pad04[0xD0 - 4];
+    f32 depth;
+    u8 padD4[0x1C0 - 0xD4];
+#else
     u8 pad04[0xDC - 4];
     f32 depth;
     u8 padE0[0x1C0 - 0xE0];
+#endif
     ElementVector tints, shades;
 };
 
 struct Sprite {
+#ifdef VERSION_SCPS_15096
+    u8 pad00[0xD0];
+    f32 depth;
+    u8 padD4[0xF0 - 0xD4];
+#else
     u8 pad00[0xB0];
     f32 depth;
     u8 padB4[0xD0 - 0xB4];
+#endif
     s128 tint, shade;
 };
 

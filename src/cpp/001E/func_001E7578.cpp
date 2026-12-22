@@ -17,10 +17,18 @@ static inline f32 GetY(u128 v)
 }
 
 struct P_1E7578 {
+#ifdef VERSION_SCPS_15096
+    u8 pad[0xF4];
+#else
     u8 pad[0xFC];
+#endif
     f32 fFC;
     f32 f100;
+#ifdef VERSION_SCPS_15096
+    u8 padFC[0x13C - 0xFC];
+#else
     u8 pad104[0x13C - 0x104];
+#endif
     f32 f13C;
     f32 f140;
     u8 pad144[0x260 - 0x144];
@@ -28,8 +36,10 @@ struct P_1E7578 {
     u8 pad270[8];
     f32 f278;
     f32 f27C;
+#ifndef VERSION_SCPS_15096
     u8 pad280[0x10];
     s32 i290;
+#endif
 };
 struct O_1E7578 {
     u8 pad[0x18];
@@ -41,7 +51,11 @@ extern "C" void func_004CB8B8(P_1E7578 *, f32, f32, f32, f32);
 extern "C" void func_001E7578(O_1E7578 *o)
 {
     P_1E7578 *p = o->p;
+#ifdef VERSION_SCPS_15096
+    {
+#else
     if (p->i290 < 2) {
+#endif
         f32 x = GetX(p->q260);
         f32 y = GetY(p->q260);
         func_004CB8B8(p, x - p->fFC, y - p->f100, p->f13C, p->f140);

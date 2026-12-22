@@ -1,7 +1,11 @@
 #include "m2c_ee_packed.h"
 
 struct Body {
+#ifdef VERSION_SCPS_15096
+    u8 pad[0xE0];
+#else
     u8 pad[0xC0];
+#endif
     bool active;
 };
 
@@ -22,11 +26,23 @@ struct Vector {
     Iterator end() { return Iterator(last); }
 };
 struct Owner {
+#ifdef VERSION_SCPS_15096
+    u8 pad[0xA0];
+#else
     u8 pad[0xAC];
+#endif
     Vector first;
+#ifdef VERSION_SCPS_15096
+    u8 padAC[0x114 - 0xAC];
+#else
     u8 padB8[0x11C - 0xB8];
+#endif
     f32 width;
+#ifdef VERSION_SCPS_15096
+    u8 pad118[0x174 - 0x118];
+#else
     u8 pad120[0x174 - 0x120];
+#endif
     bool active;
     u8 pad175[0x250 - 0x175];
     Vector second;

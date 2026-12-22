@@ -60,6 +60,13 @@ struct Mgr {
     s32 flag;
     Tree m;
     Pool *p10;
+#ifdef VERSION_SCPS_15096
+    Obj *p14;
+    ~Mgr() {
+        delete p14;
+        delete p10;
+    }
+#else
     Pool *p14;
     Pool *p18;
     Pool *p1C;
@@ -73,6 +80,7 @@ struct Mgr {
         delete p20;
         delete p24;
     }
+#endif
     static void operator delete(void *p) { func_0041A3B0(p); }
 };
 
@@ -80,10 +88,12 @@ extern "C" Mgr *D_0063F96C;
 
 extern "C" void func_001EB590(void)
 {
+#ifndef VERSION_SCPS_15096
     for (Iter it = D_0063F96C->m.begin(); it != D_0063F96C->m.end(); ++it) {
         delete it->second;
     }
     D_0063F96C->m.clear();
+#endif
     delete D_0063F96C;
     D_0063F96C = 0;
 }

@@ -97,6 +97,19 @@ Please include it in the input .s file(s), or in an additional file.
 */
 
 
+#ifdef VERSION_SCPS_15096
+void func_001E39D4(void *arg0)
+{
+    u64 color = M2C_FIELD(arg0, u64 *, 0x60);
+    M2C_FIELD(arg0, u64 *, 0x80) = color & 0xFF;
+    M2C_FIELD(arg0, u64 *, 0x88) = (color >> 8) & 0xFF;
+    M2C_FIELD(arg0, u64 *, 0x90) = (color >> 16) & 0xFF;
+    /* matching device: keep the 64-bit store before the low-word reload. */
+    M2C_FIELD(arg0, volatile u64 *, 0x98) = (color >> 24) & 0xFF;
+    M2C_FIELD(arg0, u64 *, 0xA0) = color >> 32;
+    M2C_FIELD(arg0, u32 *, 0x6C) = M2C_FIELD(arg0, volatile u32 *, 0x98);
+}
+#else
 void func_001E39D4(void *arg0)
 {
   u32 temp_t4;
@@ -112,3 +125,4 @@ void func_001E39D4(void *arg0)
   *((u32 *) (((s8 *) arg0) + 0x64)) = temp_t4;
   *((s32 *) (((s8 *) arg0) + 0x78)) = new_var;
 }
+#endif

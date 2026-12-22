@@ -27,11 +27,19 @@ struct Vec {
 
 extern "C" {
 extern s32 D_00649DC4;
+#ifdef VERSION_SCPS_15096
+void func_001E7614(void *self, v4si v) throw();
+#else
 u8 func_001E7614(void *self, v4si v, s32 flag) throw();
+#endif
 void func_001E7510(void *self, v4si v);
 }
 
 void func_001E7510(void *self, v4si v)
 {
+#ifdef VERSION_SCPS_15096
+    func_001E7614(self, Vec(512.0f * GetX(v), (f32)D_00649DC4 * GetX(__builtin_mips5900_prot3w(v)), 0.0f, 0.0f));
+#else
     func_001E7614(self, Vec(512.0f * GetX(v), (f32)D_00649DC4 * GetX(__builtin_mips5900_prot3w(v)), 0.0f, 0.0f), 1);
+#endif
 }

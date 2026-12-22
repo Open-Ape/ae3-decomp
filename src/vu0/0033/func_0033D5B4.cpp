@@ -58,6 +58,21 @@ static inline s128 SetY(s128 v, f32 y)
 
 #include "mmi.h"
 
+#ifdef VERSION_SCPS_15096
+/* The older code draws its random numbers from the VU0 generator, inline. */
+static inline f32 Random(f32 high)
+{
+    Vec r;
+    f32 x;
+    /* matching device: the draw changes the generator, so nothing may move across it. */
+    asm volatile("vrnext.x %0,R" : "=j"(r));
+    r = __builtin_mips5900_vsubbc(1, r, unit, 8, r);
+    /* matching device: move the low word to a scalar. */
+    asm("sll %0,%1,0" : "=r"(x) : "r"(r));
+    return x * high;
+}
+#endif
+
 static inline Vec Vertical(f32 height)
 {
     Words xy, zw;
@@ -247,7 +262,14 @@ extern "C" Action *func_0033D5B4(Action *self)
     f32 power = actor->hit.power;
     f32 volume = 1.0f;
     /* matching device: make s2 the common result of the reaction branches. */
+#ifdef VERSION_SCPS_15096
+    /* matching device: keep the key in s3. */
+    register s128 held asm("s3") = key;
+    asm("" : "=r"(key) : "0"(held));
+    Action *next = 0;
+#else
     register Action *next asm("s2") = 0;
+#endif
     if (func_00350784(actor->status)) {
         next = func_0033DF84(actor);
         actor->savedFacing = actor->facing;
@@ -286,7 +308,11 @@ extern "C" Action *func_0033D5B4(Action *self)
             Action *old = next;
             next = replacement;
             old->vt[1](old);
+#ifdef VERSION_SCPS_15096
+        } else if (!(actor->flags & 0x80) && Random(100.0f) < record->chance) {
+#else
         } else if (!(actor->flags & 0x80) && func_0036F548(D_00698E48, 0.0f, 100.0f) < record->chance) {
+#endif
             Manager *manager = func_00221644();
             Effect *effect = manager->vt[2](manager, D_00710530);
             effect->vt[8](effect);

@@ -82,11 +82,7 @@ M2C_UNK func_004CA9E8(void *, void *);              /* extern */
 M2C_UNK func_004CA9F8(void *);                      /* extern */
 M2C_UNK func_004CB514(void *);                      /* extern */
 extern s32 D_006354CC;
-#ifdef VERSION_SCPS_15096
-extern s32 *D_0063F96C;
-#else
 extern s32 *D_0063F8E0;
-#endif
 extern void *D_0063F8E4;
 extern void *D_0063F8EC;
 extern s32 D_0063F900;
@@ -120,9 +116,5 @@ Please include it in the input .s file(s), or in an additional file.
 */
 
 s32 func_001DFC88(void) {
-#ifdef VERSION_SCPS_15096
-    return M2C_FIELD(D_0063F96C, s32 *, 0x14);
-#else
     return M2C_FIELD(D_0063F8E0, s32 *, 4);
-#endif
 }

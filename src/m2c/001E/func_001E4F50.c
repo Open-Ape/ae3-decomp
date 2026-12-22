@@ -24,10 +24,18 @@ next:
         if (i < (unsigned)(src->end - src->begin)) goto append;
         func_004CBD2C(self + 0x90, &copy);
         void **slot = &entry;
+#ifdef VERSION_SCPS_15096
+        void *p = _Znwj(0x18);
+#else
         void *p = _Znwj(0x14);
+#endif
         func_001F0430(p, 9);
         *slot = p;
+#ifdef VERSION_SCPS_15096
+        func_004CBD84(self + 0xC4, slot);
+#else
         func_004CBD84(self + 0xD0, slot);
+#endif
         func_004CBD84(self + 0x74, slot);
         first = src->begin;
         last = src->end;

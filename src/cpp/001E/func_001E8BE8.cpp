@@ -22,9 +22,15 @@ struct Pair_001E8BE8 {
 };
 
 struct Desc_001E8BE8 {
+#ifdef VERSION_SCPS_15096
+    u8 pad[0x64];
+    s32 unk54;
+    u8 pad68[0xE0 - 0x68];
+#else
     u8 pad[0x54];
     s32 unk54;
     u8 pad58[0xD0 - 0x58];
+#endif
 };
 extern "C" void func_001E3B9C(Desc_001E8BE8 *, const Pair_001E8BE8 *) throw();
 

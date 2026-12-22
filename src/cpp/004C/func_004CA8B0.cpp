@@ -7,11 +7,19 @@ struct Packed {
     Packed &operator=(const Packed &o) { q = o.q; return *this; }
 };
 
+/* Three members are 64 bits wide in the Japanese version. */
+#ifdef VERSION_SCPS_15096
+typedef s64 Word;
+#else
+typedef s32 Word;
+#endif
+
 /* The member types follow the loads and stores of the copy. Their meaning is unknown. */
 struct State {
-    s32 field00, field04, field08;
+    Word field00, field04;
+    s32 field08;
     f32 field0C, field10, field14, field18, field1C, field20, field24, field28, field2C, field30;
-    s32 field34;
+    Word field34;
     bool flag38;
     u16 field3A;
     f32 field3C, field40, field44, field48, field4C, field50;
@@ -23,7 +31,10 @@ struct State {
     Packed packed90, packedA0;
     f32 fieldB0, fieldB4, fieldB8;
     s32 fieldBC, fieldC0;
-    f32 fieldC4, fieldC8;
+    f32 fieldC4;
+#ifndef VERSION_SCPS_15096
+    f32 fieldC8;
+#endif
 };
 
 extern "C" State *func_004CA8B0(State *self, const State *other)
@@ -65,6 +76,8 @@ extern "C" State *func_004CA8B0(State *self, const State *other)
     self->fieldBC = other->fieldBC;
     self->fieldC0 = other->fieldC0;
     self->fieldC4 = other->fieldC4;
+#ifndef VERSION_SCPS_15096
     self->fieldC8 = other->fieldC8;
+#endif
     return self;
 }

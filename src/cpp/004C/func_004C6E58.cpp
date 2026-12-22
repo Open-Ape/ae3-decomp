@@ -5,6 +5,7 @@ typedef unsigned int size_t;
 extern "C" {
 void *malloc(size_t);
 void *func_0044E280(size_t);
+void *func_0044E420(size_t);
 }
 
 struct malloc_alloc {
@@ -41,7 +42,11 @@ struct deque {
     size_t _M_map_size;
     iterator _M_start;
     iterator _M_finish;
+#ifdef VERSION_SCPS_15096
+    _Tp *_M_allocate_node() { return (_Tp *)func_0044E420(16 * sizeof(_Tp)); }
+#else
     _Tp *_M_allocate_node() { return (_Tp *)malloc_alloc::allocate(16 * sizeof(_Tp)); }
+#endif
     void _M_reserve_map_at_back(size_t __nodes_to_add = 1) {
         if (__nodes_to_add + 1 > _M_map_size - (_M_finish._M_node - _M_map))
             func_004C758C(this, __nodes_to_add, false);

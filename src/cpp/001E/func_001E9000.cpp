@@ -44,7 +44,11 @@ inline Str operator+(const Str &a, const char *s)
 }
 
 extern "C" {
+#ifdef VERSION_SCPS_15096
+extern char D_006DBAA0[], D_006DBAD8[];
+#else
 extern char D_006DBAA0[], D_006DBAE8[];
+#endif
 void *func_001EEE34(void) throw();
 void *func_003704E8(void *) throw();
 int func_001EFA94(void *, const Str &) throw();
@@ -52,7 +56,11 @@ int func_0037052C(int) throw();
 
 int func_001E9000(const char *a, const char *b)
 {
+#ifdef VERSION_SCPS_15096
+    Str s = Str(D_006DBAA0) + Str(a) + Str(D_006DBAD8) + Str(b);
+#else
     Str s = Str(D_006DBAA0) + Str(a) + D_006DBAE8 + Str(b);
+#endif
     int r = func_001EFA94(func_003704E8(func_001EEE34()), s);
     func_0037052C(r);
     return r;

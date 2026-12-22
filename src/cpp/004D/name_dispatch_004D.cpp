@@ -72,11 +72,18 @@ extern const Name D_006DF840, D_006DF860;
 s32 func_0044BDD8(u128, u128);
 void *func_0029BB38(const Name *, s32);
 void func_00203660();
+#ifdef VERSION_SCPS_15096
+void *func_001F30C4();
+void *func_001188A0();
+void *func_002FBCB8();
+void *func_002EB4BC();
+#else
 s32 func_001F30C4();
 void *func_00208BF4(s32);
 s32 func_001188A0();
 s32 func_002FBCB8();
 s32 func_002EB4BC();
+#endif
 void *func_002BFD10();
 void *func_002EB3C4();
 void func_00208928();
@@ -123,6 +130,15 @@ extern "C" void *func_004D8BBC(Dispatch *self)
 
     func_00203660();
     if (Name::matchWithDelayedFlag(self->key.lo, self->key.hi, key = D_006DF760))
+#ifdef VERSION_SCPS_15096
+        return func_001F30C4();
+    if (self->exact(key = D_006DF780))
+        return func_001188A0();
+    if (self->exact(key = D_006DF7A0))
+        return func_002FBCB8();
+    if (self->exact(key = D_006DF7C0))
+        return func_002EB4BC();
+#else
         return func_00208BF4(func_001F30C4());
     if (self->exact(key = D_006DF780))
         return func_00208BF4(func_001188A0());
@@ -130,6 +146,7 @@ extern "C" void *func_004D8BBC(Dispatch *self)
         return func_00208BF4(func_002FBCB8());
     if (self->exact(key = D_006DF7C0))
         return func_00208BF4(func_002EB4BC());
+#endif
     if (self->exact(key = D_006DF7E0))
         return func_002BFD10();
     if (self->exact(key = D_006DF800))

@@ -233,7 +233,11 @@ void func_00336ECC(Action *self)
     s32 ready = 0;
     if (func_003439A0(body, 4) && func_0034522C(body) >= 0.5f)
         ready = 1;
+#ifdef VERSION_SCPS_15096
+    if (!ready || (body->flags & 0x1000) || body->blocked) {
+#else
     if (!ready || (body->flags & 0x1000) || body->mode == 1 || body->blocked) {
+#endif
         self->direction = body->facing;
         func_00336C38(self, 0, 0);
     } else {
@@ -299,7 +303,11 @@ void func_00336ECC(Action *self)
         if (best) {
             if (best->type == 1) {
                 
+#ifdef VERSION_SCPS_15096
+                if (body->mode != 14) { follow = 1; named = 1; mode = 3; chosen = best->name; } else { follow = 1; named = 1; mode = 2; chosen = best->name; }
+#else
                 if (body->mode != 14 && body->mode != 7) { follow = 1; named = 1; mode = 3; chosen = best->name; } else { follow = 1; named = 1; mode = 2; chosen = best->name; }
+#endif
             } else if (best->type == 2) {
                 named = 0;
                 follow = 1;
@@ -325,6 +333,11 @@ void func_00336ECC(Action *self)
                 Channel *channel = self->owner->vt->find(self->owner, D_0070F0F0);
                 if (channel) {
                     Params p = channel->vt->get(channel)->current;
+#ifdef VERSION_SCPS_15096
+                    p.speed = func_00336508(obj);
+                    p.height = 30.0f;
+                    p.yaw = p.roll = p.pitch = p.depth = p.z = p.y = p.x = 0.0f;
+#else
                     f32 speed = func_00336508(obj);
                     f32 height = 30.0f, xOffset = 0.0f, depth = 0.0f;
                     if (best && (best->name == Name(D_0070F100) || best->name == Name(D_0070F120))) {
@@ -337,6 +350,7 @@ void func_00336ECC(Action *self)
                     p.height = height;
                     p.speed = speed;
                     p.yaw = p.roll = p.pitch = p.z = p.y = 0.0f;
+#endif
                     Context *ctx = channel->vt->get(channel);
                     ctx->second.elapsed = ctx->second.duration = 0.0f;
                     ctx->second.current = ctx->second.target = ctx->second.position = setY(0, 0.0f);

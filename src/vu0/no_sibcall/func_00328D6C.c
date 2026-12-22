@@ -73,7 +73,9 @@ s32 func_00328D6C(State *self, void *arg1, Hit *hit, u8 force)
         }
     }
     if (force) return 1;
+#ifndef VERSION_SCPS_15096
     if (func_0020BA94() == func_0032176C()) return 1;
+#endif
     if (actor->flags & 0x1000) return 0;
     return func_00328D10(self);
 }

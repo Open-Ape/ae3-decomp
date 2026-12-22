@@ -38,7 +38,9 @@ struct Stage { Name key; Name *name; };
 struct StageScreen { u8 pad[0x10]; Name key; };
 struct State {
     s32 active;
-    u8 pad04[0x44];
+    u8 pad04[0x20];
+    s32 field24, field28;
+    u8 pad2C[0x1C];
     s32 field48;
     u8 pad4C[0x1C];
     s32 field68;
@@ -54,7 +56,12 @@ extern const Name D_006E6450, D_006E6470, D_006E6490, D_006E64B0;
 extern const Name D_006E64D0, D_006E64F0, D_006E6510;
 extern char D_006E6530[];
 extern State D_00649910;
+#ifdef VERSION_SCPS_15096
+extern const Name D_JP_006C3C40, D_JP_006C3CC0, D_JP_006C3CE0, D_JP_006C3D00;
+extern s32 D_006354CC;
+#else
 extern u8 D_00647930;
+#endif
 void *func_002716BC();
 void func_00270DA8();
 Stage *func_00290E3C(const Name *);
@@ -110,9 +117,23 @@ static inline void copyName(volatile Name &dest, const volatile Name &src)
     dest.hi = src.hi;
 }
 
+#ifdef VERSION_SCPS_15096
+/* One more slot for temporary names: the early names and the names of the places share it. */
+#define EARLY_NAME extra
+#define PLACE_NAME extra
+static inline bool IsModeOne() { return D_006354CC == 1; }
+#else
+#define EARLY_NAME last
+#define PLACE_NAME target
+#endif
+
 extern "C" void *func_004EE6B8(StageScreen *self)
 {
+#ifdef VERSION_SCPS_15096
+    Name current, key, target, value, result, extra, last;
+#else
     Name current, key, target, value, result, last;
+#endif
     void *table = func_002716BC();
     func_00270DA8();
     Stage *stage = func_00290E3C(&self->key);
@@ -139,14 +160,37 @@ extern "C" void *func_004EE6B8(StageScreen *self)
     if (stage->key != current) {
         if (unset(table, target = D_006E6350) && func_0023758C()) {
             key = D_006E6370;
-            last = D_006E6390;
-            func_003714F4(table, key, last);
+            EARLY_NAME = D_006E6390;
+            func_003714F4(table, key, EARLY_NAME);
         }
-        last = D_006E63B0;
-        return func_0020C2F4(&last, 0);
+        EARLY_NAME = D_006E63B0;
+        return func_0020C2F4(&EARLY_NAME, 0);
     }
 
     Stage *next = func_00291014(&current);
+#ifdef VERSION_SCPS_15096
+    if (IsModeOne()) {
+        State *state = &D_00649910;
+        s32 type = func_003713F8(table, EARLY_NAME = D_JP_006C3C40);
+        if (!(stage->key == (EARLY_NAME = D_006E63D0))) {
+            if (stage->key == (target = D_006E63F0)) {
+                state->field48 = 2;
+            } else if (stage->key == (key = D_006E6410)) {
+                state->field68 = 2;
+                if (type == 1) {
+                    next = func_00290E3C(&(last = D_JP_006C3CC0));
+                    state->field24 = 2;
+                } else if (type == 2) {
+                    next = func_00290E3C(&(last = D_JP_006C3CE0));
+                    state->field24 = 2;
+                    state->field28 = 2;
+                }
+            } else if (type != 3 || stage->key == (last = D_JP_006C3D00)) {
+                return func_00221CF4(D_006E6530);
+            }
+        }
+    }
+#else
     if (D_00647930) {
         State *state = &D_00649910;
         if (!(stage->key == (last = D_006E63D0))) {
@@ -158,18 +202,19 @@ extern "C" void *func_004EE6B8(StageScreen *self)
                 return func_00221CF4(D_006E6530);
         }
     }
+#endif
     source = func_002716BC();
     func_003714F4(source, last = D_006E6430, next->key);
     func_003714F4(table, last = D_006E6450, next->key);
     if (matches(next->key, last = D_006E6470))
         return func_0022051C(next->name, 0);
     if (stage->key == (last = D_006E6490))
-        return func_0021AEC0(target = D_006E64B0, 0, 0);
+        return func_0021AEC0(PLACE_NAME = D_006E64B0, 0, 0);
     if (stage->key == (last = D_006E64D0))
-        return func_0021AEC0(target = D_006E64F0, 0, 0);
+        return func_0021AEC0(PLACE_NAME = D_006E64F0, 0, 0);
     func_0022D278(&last, &stage->key);
     if (!last.empty())
         return func_0022D2B4(&last, 0);
-    target = D_006E6510;
-    return func_0020C2F4(&target, 0);
+    PLACE_NAME = D_006E6510;
+    return func_0020C2F4(&PLACE_NAME, 0);
 }

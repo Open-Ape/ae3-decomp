@@ -33,7 +33,9 @@ typedef struct {
     u8 pad355[3];
     s32 width;
     s32 height;
+#ifndef VERSION_SCPS_15096
     u32 table[4];
+#endif
     u64 u370;
     u8 b378;
 } DBuff;
@@ -50,7 +52,9 @@ s32 func_00435D60(s32);
 s32 func_0051DF88(DBuff *db, s32 w, s32 h, s32 a, s32 b) {
     db->width = w;
     db->height = h;
+#ifndef VERSION_SCPS_15096
     func_0051E98C(db->table);
+#endif
     db->b378 = 0;
     db->b350 = 0;
     db->b351 = 0;

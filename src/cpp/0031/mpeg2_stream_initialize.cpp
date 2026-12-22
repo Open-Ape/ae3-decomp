@@ -34,9 +34,15 @@ s32 sceMpegInit(void);
 }
 
 struct DemoStream {
+#ifdef VERSION_SCPS_15096
+    /* The older class does not keep the path. */
+    u8 unk0[0x74];
+    s32 loop;
+#else
     u8 unk0[0x84];
     s32 loop;
     char path[256];
+#endif
 
     bool initialize(const char *, bool);
 };
@@ -62,16 +68,28 @@ struct Mpeg2Stream : DemoStream {
 
 void Mpeg2Stream::initialize(const char *name, int width, int height, bool interlaced)
 {
+#ifdef VERSION_SCPS_15096
+    const s32 size = 0xFE800;
+#else
     s32 size = 0x122800;
+#endif
     sceMpegInit();
+#ifdef VERSION_SCPS_15096
+    this->height = height;
+    this->width = width;
+    this->interlaced = interlaced;
+#else
     this->height = height;
     this->interlaced = interlaced;
     this->width = width;
+#endif
     if ((height / 16) & 1)
         height += 16;
     blocks = (width / 16) * (height / 16);
+#ifndef VERSION_SCPS_15096
     if (!D_006354D0)
         size = 0xFE800;
+#endif
     work = func_0036EDAC(size, "mpeg buffer", __PRETTY_FUNCTION__);
     sceMpegCreate(&decoder, work, size);
     func_0031A110(this);

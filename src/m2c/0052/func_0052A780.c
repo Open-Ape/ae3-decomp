@@ -82,7 +82,9 @@ void func_0052A780(Screen *self)
             panel->count = 3;
             *(_Bool *)&panel->control[8] = 0;
             panel->data = D_00692030;
+#ifndef VERSION_SCPS_15096
             func_00292F04(0);
+#endif
             self->panel = panel;
             break;
         }

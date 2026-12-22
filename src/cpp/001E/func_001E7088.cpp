@@ -6,11 +6,23 @@ struct Track {
     s32 id;
     u32 index;
     s32 state;
+#ifdef VERSION_SCPS_15096
+    u8 pad18[0xC0 - 0x18];
+#else
     u8 pad18[0xCC - 0x18];
+#endif
     u32 limit;
+#ifdef VERSION_SCPS_15096
+    u8 padC4[0x10];
+#else
     u8 padD0[0x14];
+#endif
     bool done;
+#ifdef VERSION_SCPS_15096
+    u8 padD5[0x144 - 0xD5];
+#else
     u8 padE5[0x144 - 0xE5];
+#endif
     s32 mode;
     u8 pad148[0x232 - 0x148];
     bool repeat;

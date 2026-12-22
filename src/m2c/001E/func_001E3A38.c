@@ -273,5 +273,9 @@ Please include it in the input .s file(s), or in an additional file.
 */
 
 void func_001E3A38(void *arg0) {
+#ifdef VERSION_SCPS_15096
+    M2C_FIELD(arg0, s8 *, 0xC8) = 1;
+#else
     M2C_FIELD(arg0, s8 *, 0xA8) = 1;
+#endif
 }

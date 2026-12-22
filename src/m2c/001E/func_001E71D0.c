@@ -6,7 +6,11 @@ typedef struct Ctx_001E71D0 {
     s32 unk14;
     u8 pad1[0x1C - 0x18];
     s32 unk1C;
+#ifdef VERSION_SCPS_15096
+    u8 pad2[0xB0 - 0x20];
+#else
     u8 pad2[0xBC - 0x20];
+#endif
     u16 *unkBC;
 } Ctx_001E71D0;
 

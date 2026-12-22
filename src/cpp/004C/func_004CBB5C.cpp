@@ -19,7 +19,11 @@ struct State {
     Vector a, b;
     u8 pad8C[4];
     Vector c;
+#ifdef VERSION_SCPS_15096
+    u8 pad9C[0x28];
+#else
     u8 pad9C[0x34];
+#endif
     Vector d;
 };
 

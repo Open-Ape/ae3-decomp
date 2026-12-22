@@ -6,6 +6,20 @@ static inline f32 rounded(f32 q) {
     return q;
 }
 
+#ifdef VERSION_SCPS_15096
+extern "C" f32 D_00697004;
+/* matching device: the older code has its own abs.s and max.s helpers. */
+static inline f32 absolute(f32 v) {
+    asm("abs.s %0,%1" : "=f"(v) : "f"(v));
+    return v;
+}
+static inline f32 larger(f32 a, f32 b) {
+    f32 r;
+    asm("max.s %0,%1,%2" : "=f"(r) : "f"(a), "f"(b));
+    return r;
+}
+#endif
+
 struct Range {
     f32 lo, hi, rate;
     f32 sign(f32 rate) const { return rate >= 0 ? 1.0f : -1.0f; }
@@ -24,12 +38,29 @@ struct Track {
 
 extern "C" bool func_0031B3C0(u8 *owner, Track *t, f32 delta) {
     f32 &pos = t->pos;
+#ifdef VERSION_SCPS_15096
+    if (delta != 0)
+        pos = larger(pos + delta * t->range.rate * t->speed, 0.0f);
+#else
     f32 step = delta * t->range.rate * t->speed;
     if (delta != 0)
         pos = (pos + step) >? 0.0f;
+#endif
     if (t->timer > 0 && --t->timer == 0)
         owner[0x153] = 1;
     if (t->speed != 0 && t->range.done(pos, t->range.rate)) {
+#ifdef VERSION_SCPS_15096
+        if (t->repeats == 0) {
+            f32 length = absolute(t->range.hi - t->range.lo);
+            pos = pos - (length * t->range.sign(t->range.rate) + D_00697004);
+        } else if (--t->repeats <= 0) {
+            t->speed = 0;
+            t->repeats = 1;
+            pos = t->range.end(t->range.rate);
+        } else {
+            pos = pos - (absolute(t->range.hi - t->range.lo) + D_00697004);
+        }
+#else
         if (t->repeats && --t->repeats <= 0) {
             t->speed = 0;
             t->repeats = 1;
@@ -41,6 +72,7 @@ extern "C" bool func_0031B3C0(u8 *owner, Track *t, f32 delta) {
             f32 len = __builtin_fabsf(t->range.hi - t->range.lo);
             pos = (x - rounded(x / len) * len - step) + t->range.lo;
         }
+#endif
     }
     return !t->range.done(pos, t->range.rate);
 }

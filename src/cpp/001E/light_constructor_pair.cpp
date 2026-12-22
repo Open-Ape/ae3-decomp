@@ -10,6 +10,28 @@ struct LightName {
     };
 };
 
+#ifdef VERSION_SCPS_15096
+struct Light {
+    u64 color, colorCopy;
+    s32 f10;
+    f32 f14, f18, f1C, f20, f24, f28, f2C, f30;
+    f32 f34;
+    s32 f38;
+    u64 colorDefault;
+    bool f48;
+    s16 f4A;
+    f32 f4C, f50, f54, f58, f5C, f60;
+    s32 f64, f68;
+    LightName name;
+    s32 f90;
+    bool f94;
+    f32 f98;
+    s128 fA0, fB0;
+    f32 fC0, fC4, fC8;
+    s32 fCC, fD0;
+    f32 fD4;
+};
+#else
 struct Light {
     s32 color, colorCopy, f08;
     f32 f0C, f10, f14, f18, f1C, f20, f24, f28;
@@ -27,6 +49,7 @@ struct Light {
     s32 fBC, fC0;
     f32 fC4, fC8;
 };
+#endif
 
 static inline LightName emptyName()
 {
@@ -42,6 +65,39 @@ void func_001E3CE4(Light *, LightName);
 }
 
 /* matching device: the shared constructor body has to be expanded in both copies. */
+#ifdef VERSION_SCPS_15096
+static inline __attribute__((always_inline)) void initLight(Light *p)
+{
+    p->f34 = 0.0f;
+    p->f20 = p->f1C = 32.0f;
+    p->f30 = p->f2C = 0.7f;
+    p->f50 = p->f4C = 1.0f;
+    p->fC8 = 1.0f;
+    p->fC0 = p->fC4 = 0.9f;
+    p->fA0 = 0;
+    p->fB0 = 0;
+    p->f14 = 10.0f;
+    p->f18 = 50.0f;
+    p->f24 = 2.0f;
+    p->f28 = 8.0f;
+    p->f4A = 3;
+    p->f64 = 1;
+    p->f98 = 5.0f;
+    p->fCC = 255;
+    p->f38 = 0;
+    p->f48 = false;
+    p->f68 = 0;
+    p->f94 = false;
+    p->fD4 = 0.0f;
+    p->fD0 = 0;
+    p->f10 = 0;
+    p->f54 = 0.0f;
+    p->f58 = 1.0f;
+    p->f5C = p->f60 = p->f34;
+    p->name = emptyName();
+    func_001E3F04(p);
+}
+#else
 static inline __attribute__((always_inline)) void initLight(Light *p)
 {
     p->f1C = 0.0f;
@@ -74,6 +130,7 @@ static inline __attribute__((always_inline)) void initLight(Light *p)
     p->name = emptyName();
     func_001E3F04(p);
 }
+#endif
 
 /* The two functions are one constructor, emitted once for the base object and once for the complete object. */
 extern "C" void func_001E3A54(Light *self, LightName name)

@@ -150,13 +150,19 @@ extern "C" void func_00343FB8(Mover *self)
     func_00345610(self, 0.22689277f, 0.25f, degrees, 0.25f);
     f32 dt = self->dt;
     f32 frames = dt * 59.94f;
+#ifndef VERSION_SCPS_15096
     bool slow = D_00635480 == 1;
+#endif
     if (mode == 1)
         return;
     if (mode == 2) {
         f32 speed = D_00697CF4->speed;
         if (self->velocity.y >= speed - 44.955f && self->velocity.y < speed - 11.988f && !func_003439A0(self, 9)) {
+#ifdef VERSION_SCPS_15096
+            f32 scale = frames;
+#else
             f32 scale = slow ? frames * 0.35f : frames;
+#endif
             Vec base;
             Vec delta = velocityDrag(loadForVelocity(self->velocity.value, base, self->velocity.y), -0.1f, -0.2f, scale);
             self->velocity.value = __builtin_mips5900_vadd(15, base, setY(delta, 0.0f), base);
@@ -167,11 +173,18 @@ extern "C" void func_00343FB8(Mover *self)
             self->velocity.targetY = self->velocity.startY = self->velocity.y = y;
             self->velocity.yTime = self->velocity.yDuration = 0.0f;
         }
+#ifdef VERSION_SCPS_15096
+        gravity = D_00697CF4->gravity;
+        if (absolute(self->velocity.y) < 23.976f)
+            gravity -= gravity * frames * 0.77f;
+        func_003455A4(self, D_00697CF4->step, D_00697CF4->limit);
+#else
         gravity = D_00697CF4->gravity * frames;
         f32 factor = slow ? frames * 0.71875f : frames;
         if (absolute(self->velocity.y) < 23.976f)
             gravity *= 0.23f / factor;
         func_003455A4(self, D_00697CF4->step * frames, D_00697CF4->limit);
+#endif
         self->angle = 3.1415923f;
         self->elapsed = 0.0f;
     } else if (mode == 3) {
@@ -187,10 +200,17 @@ extern "C" void func_00343FB8(Mover *self)
             self->position.targetY = self->position.startY = self->position.y = y;
             self->position.yTime = self->position.yDuration = 0.0f;
         } else {
+#ifdef VERSION_SCPS_15096
+            gravity = D_00697CF4->gravity3;
+            if (absolute(self->velocity.y) < 23.976f)
+                gravity -= gravity * frames * 0.76f;
+            func_003455A4(self, D_00697CF4->step3, D_00697CF4->limit3);
+#else
             gravity = D_00697CF4->gravity3 * frames;
             if (absolute(self->velocity.y) < 23.976f)
                 gravity *= 0.24f / frames;
             func_003455A4(self, D_00697CF4->step3 * frames, D_00697CF4->limit3);
+#endif
         }
         self->angle = self->elapsed < dt * 12.0f ? 10.471973f : 3.1415923f;
     } else {

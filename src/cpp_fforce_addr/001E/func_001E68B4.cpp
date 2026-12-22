@@ -9,7 +9,11 @@ struct String { char *data; };
 struct LocalString : String { u8 pad[12]; };
 struct Alloc { u8 pad[16]; };
 struct Rep { u32 length, capacity; s32 refs; };
+#ifdef VERSION_SCPS_15096
+struct Command { s32 type, unused; s64 color; s32 mode; String text; };
+#else
 struct Command { s32 type, unused, color, mode; String text; };
+#endif
 struct List { s32 *first, *last, *limit; };
 struct Request { u8 active; u8 pad[47]; u16 code; };
 struct State {
@@ -27,10 +31,20 @@ struct State {
     u16 **text;
     u8 pad90[12];
     u16 **annotation;
+#ifdef VERSION_SCPS_15096
+    u8 padA0[0x40];
+    s64 color, savedColor;
+    s32 changed;
+#else
     u8 padA0[0x50];
     s32 color, savedColor, changed;
+#endif
     f32 x, y, width, height, spacing, leading, factorX, factorY, dx, dy;
+#ifdef VERSION_SCPS_15096
+    u8 pad11C[12];
+#else
     u8 pad124[4];
+#endif
     u8 firstGlyph;
     f32 scaleX, scaleY;
     u8 pad134[8];
@@ -201,7 +215,11 @@ extern "C" bool func_001E68B4(Object *self)
             break;
         case 4: {
             State *style = self->state;
+#ifdef VERSION_SCPS_15096
+            s64 color = cmd->color;
+#else
             s32 color = cmd->color;
+#endif
             if (!style->changed) {
                 style->changed = 1;
                 style->savedColor = style->color;

@@ -97,7 +97,11 @@ void func_00325138(Action *self)
     Actor *actor = self->actor;
     Rope *rope = D_00697CF0->table->find(D_00697CF0, D_00709AD0);
 
+#ifdef VERSION_SCPS_15096
+    if (rope) {
+#else
     if (rope && func_00350988() == 3) {
+#endif
         bool release = false;
         if (func_00343800(actor)) {
             release = true;

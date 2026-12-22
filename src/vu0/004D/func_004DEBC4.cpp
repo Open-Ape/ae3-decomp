@@ -80,7 +80,12 @@ struct Scene {
 
 extern "C" {
 extern f32 D_00635488;
+#ifdef VERSION_SCPS_15096
+extern s32 D_006354CC;
+static inline bool IsModeOne() { return D_006354CC == 1; }
+#else
 extern u8 D_00647930;
+#endif
 extern s32 D_00649910;
 extern u8 D_00698E48[], D_00699D38[];
 extern const char D_006E0450[], D_006E0460[];
@@ -353,14 +358,22 @@ extern "C" void func_004DEBC4(Scene *self, State *state)
         func_0025B2AC(state);
         break;
     case 5:
+#ifdef VERSION_SCPS_15096
+        if (IsModeOne())
+#else
         if (D_00647930)
+#endif
             self->timer -= D_00635488;
         if (func_0038AA78(pad, 0) == 5 || func_0038AA78(pad, 0) == 9 || self->timer < 0.0f) {
             if (self->timer >= 0.0f)
                 func_00362178(func_0035AB88(D_006E07F8));
             if ((u8)func_0037052C(self->voice))
                 func_003622A8(self->voice, 1);
+#ifdef VERSION_SCPS_15096
+            if (IsModeOne()) {
+#else
             if (D_00647930) {
+#endif
                 func_0025B284(state, 13);
                 func_0025B208(state, 11, 0);
             } else {

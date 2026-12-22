@@ -2,7 +2,11 @@
 #include "mmi.h"
 
 typedef struct {
+#ifdef VERSION_SCPS_15096
+    u8 pad[0x70];
+#else
     u8 pad[0x60];
+#endif
     u128 name[2];
 } NameOwner;
 

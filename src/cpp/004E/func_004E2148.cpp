@@ -82,9 +82,17 @@ struct Screen {
     u64 flags;
     u8 pad90[0x60];
     s32 handle, unkF4, unkF8;
+#ifdef VERSION_SCPS_15096
+    u8 padFC[0x18];
+#else
     u8 padFC[0x19];
+#endif
     Flag unk115, unk116, unk117;
+#ifdef VERSION_SCPS_15096
+    u8 pad117[0xD];
+#else
     u8 pad118[0xC];
+#endif
     Color color;
 
 #ifdef VERSION_SCES_53642

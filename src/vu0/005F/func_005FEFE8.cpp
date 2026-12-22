@@ -93,6 +93,9 @@ struct Contact {
     u8 pad24[0xC];
     u128 type;
     s64 id;
+#ifdef VERSION_SCPS_15096
+    Contact() {}
+#endif
     Contact(u128 u, u128 z, f32 p, u128 t) { up.q = u; zero.q = z; power = p; type = t; id = NextId(); }
 };
 struct ObjectTable {
@@ -131,6 +134,13 @@ void func_00375E28(List *, const Name &);
 void func_00372360(Object *, Self *);
 void func_00605748(Self *, Vec4 *, const Key &);
 f32 func_0037A6E4(f32 *);
+#ifdef VERSION_SCPS_15096
+extern u128 D_JP_006F8580;
+u128 func_0044BD3C(f32, f32, f32, f32);
+void func_0037C384(Self *);
+f32 func_0037B960(const char *, f32);
+void func_0048C3A4(Contact *, u128, u128, u128, f32, s64);
+#endif
 }
 
 struct Self {
@@ -170,11 +180,18 @@ struct Self {
     const Key &kind() const
     {
         const Key &k = params.kind;
+#ifdef VERSION_SCPS_15096
+        isEmptyKind(Name()) || isKind(Name(D_0071B5A0)) || isKind(Name(D_0071B5C8))
+            || isKind(Name(D_0071B5D8)) || isKind(Name(D_0071B5E8))
+            || isKind(Name(D_0071B5F8)) || isKind(Name(D_0071B590))
+            || isKind(Name(D_0071B608)) || isKind(Name(D_0071B618));
+#else
         isEmptyKind(Name()) || isKind(Name(D_0071B5A0)) || isKind(Name(D_0071B5B0))
             || isKind(Name(D_0071B5C8)) || isKind(Name(D_0071B5D8))
             || isKind(Name(D_0071B5E8)) || isKind(Name(D_0071B5F8))
             || isKind(Name(D_0071B590)) || isKind(Name(D_0071B608))
             || isKind(Name(D_0071B618));
+#endif
         return k;
     }
     s32 lasting() const
@@ -184,6 +201,21 @@ struct Self {
             || isState(Name(D_0071B1C0));
         return r & 1;
     }
+#ifdef VERSION_SCPS_15096
+    /* Hits the player with the power from the settings. */
+    void hurtPlayer(Vec4 *where)
+    {
+        u128 up = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f);
+        if (func_00221644()) {
+            func_0037C384(this);
+            f32 power = func_0037B960("dmgpow", 10.0f);
+            Object *player = func_00221644();
+            Contact contact;
+            func_0048C3A4(&contact, D_JP_006F8580, up, 0, power, NextId());
+            player->vt->hit(player, this, where, &contact);
+        }
+    }
+#endif
 };
 
 extern "C" void func_005FEFE8(Self *self, Object *who, Vec4 *where, s32 event, u128 data)
@@ -249,6 +281,18 @@ extern "C" void func_005FEFE8(Self *self, Object *who, Vec4 *where, s32 event, u
                 func_00372360(other, self);
         }
         return;
+#ifdef VERSION_SCPS_15096
+    } else if (same(self->kind(), Name(D_0071B5A0))) {
+        if (func_00221668(who)) {
+            if (self->noClip())
+                self->hurtPlayer(where);
+            /* matching device: the empty branch keeps the order of the two calls' tests. */
+            if (func_0037A6E4(&self->timer) == self->length && self->notModel(Name(D_0071B630)))
+                ;
+            else
+                self->hurtPlayer(where);
+        }
+#else
     } else if (same(self->kind(), Name(D_0071B5A0)) || same(self->kind(), Name(D_0071B5B0))) {
         if (func_00221668(who)) {
             if (self->noClip())
@@ -259,6 +303,7 @@ extern "C" void func_005FEFE8(Self *self, Object *who, Vec4 *where, s32 event, u
             else
                 func_00605748(self, where, Key(self->kind()));
         }
+#endif
     } else if (same(self->kind(), Name(D_0071B5C8))) {
         Contact contact(Pack(0.0f, 1.0f, 0.0f, 0.0f), 0, 10.0f, D_0071B580);
         who->vt->hit(who, self, where, &contact);

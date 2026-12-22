@@ -76,7 +76,11 @@ struct IpicStream {
 
 extern "C" {
 bool func_001DA880(Mgr *, s32, bool, s32);
+#ifdef VERSION_SCPS_15096
+bool func_001DB074(Mgr *, s32 *, const char *, s32, s32);
+#else
 bool func_001DB074(Mgr *, s32 *, const char *, s32, s32, s32, s32);
+#endif
 bool func_001DB31C(Mgr *, s32 *, s32, void *, s32, bool);
 u8 func_001DB6A4(Mgr *, s32, s32 *);
 bool func_001DB798(Mgr *, s32);
@@ -116,7 +120,11 @@ bool IpicStream::initialize(const char *name, bool tiled)
     unk63 = false;
     func_0031A4A0();
     Mgr *files = &Mgr::instance();
+#ifdef VERSION_SCPS_15096
+    func_001DB074(files, &id0C, name, 1, 0666);
+#else
     func_001DB074(files, &id0C, name, 1, 0666, 0, 0);
+#endif
     func_001DA880(files, id0C, true, 0);
     func_001DB6A4(files, id0C, &result);
     func_001DB798(files, id0C);

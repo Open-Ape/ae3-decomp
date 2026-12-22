@@ -55,13 +55,26 @@ static inline const char *c_str(StringField *s)
 struct Model {
     s32 unk0;
     StringField first, second;
+#ifdef VERSION_SCPS_15096
+    u8 padC[0xAC];
+#else
     u8 padC[0xB8];
+#endif
     s32 c4, c8, cc;
+#ifdef VERSION_SCPS_15096
+    u8 padC4[0x1C];
+    u8 sub[0x64];
+#else
     u8 padD0[0x20];
     u8 sub[0x54];
+#endif
     s32 kind;
     s32 entry;
+#ifdef VERSION_SCPS_15096
+    u8 pad14C[0x144];
+#else
     u8 pad14C[0x164];
+#endif
 };
 
 struct Self {
@@ -107,7 +120,11 @@ extern "C" void func_001E4178(Self *self, const char *first, const char *second,
         Alloc a;
         func_00627128(&t, first, &a);
         func_00627718(firstField, &t);
+#ifdef VERSION_SCPS_15096
+        destroy_outline(&t);
+#else
         destroy_inline(&t);
+#endif
     }
     StringField *secondField = &self->model->second;
     {
@@ -129,5 +146,7 @@ extern "C" void func_001E4178(Self *self, const char *first, const char *second,
         m->cc = func_001E7C40(box, func_00627C48(&m->second));
     }
     func_001EE694();
+#ifndef VERSION_SCPS_15096
     func_001E5FCC(self, 0x20, 0.3f);
+#endif
 }

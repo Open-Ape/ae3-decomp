@@ -20,6 +20,9 @@ typedef struct {
 } KeyTimes;
 
 extern v4si D_00707840;
+#ifdef VERSION_SCPS_15096
+extern f32 D_00635488;
+#endif
 void *func_0025F0CC(void);
 s32 func_0025F14C(void *anims, s32 id);
 s32 func_0025F4C8(void *anims, s32 index);
@@ -37,7 +40,11 @@ void func_00313C6C(KeyTimes *self, s32 id) {
     for (i = 0; i < total; i++) {
         func_0025F4F8(anims, index, i, &key, &extra);
         if (Eq128(key->name, D_00707840)) {
+#ifdef VERSION_SCPS_15096
+            self->times[self->count] = key->frame * D_00635488;
+#else
             self->times[self->count] = key->frame * (1.0f / 59.94f);
+#endif
             self->count++;
             if (self->count == 8) {
                 return;
