@@ -159,6 +159,7 @@ extern "C" void func_00111D64(Handler *self)
                 msg.init(dir, 1000.0f, serial);
                 methods->send(target, self, 0, &msg);
             }
+#ifndef VERSION_SCPS_15096
             if (primary.pressed & 0x80) {
                 func_0028552C(&list, m2c_ee_vec4_bits(0, 0, 0, 0), self, 4, 3000.0f);
                 for (s32 i = 0; i < list.count; ++i) {
@@ -168,6 +169,7 @@ extern "C" void func_00111D64(Handler *self)
                 }
                 func_0044BE94(&list);
             }
+#endif
         } else {
             if (primary.pressed & 0x200)
                 self->actions->button200(self);

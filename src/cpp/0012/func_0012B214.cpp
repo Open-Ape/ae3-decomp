@@ -59,7 +59,11 @@ void func_0013296C(CinemaState *, void (*)());
 void func_001329F4(CinemaState *, s32);
 void func_001E744C(void *, s32);
 void func_001E7464(void *, s32);
+#ifdef VERSION_SCPS_15096
+void func_001E7614(void *, s128);
+#else
 void func_001E7614(void *, s128, s32);
+#endif
 s32 func_001E8BE8(const char *, const char *, Name);
 s32 func_001E8D68(const char *, const char *);
 void func_001F0268(void *);
@@ -114,7 +118,11 @@ struct Handle {
 };
 /* matching device: these two take the handle's address, so its register is shared by neighbouring handles. */
 static inline void Show(Handle *h) { func_001E744C(func_003704E8(h->id), 1); func_001E7464(func_003704E8(h->id), 1); }
+#ifdef VERSION_SCPS_15096
+static inline void Place(Handle *h, f32 y) { func_001E7614(func_003704E8(h->id), MakeVec4(256.0f, y, 1.0f, 1.0f)); }
+#else
 static inline void Place(Handle *h, f32 y) { func_001E7614(func_003704E8(h->id), MakeVec4(256.0f, y, 1.0f, 1.0f), 0); }
+#endif
 extern "C" Handle D_0072F228[10];
 
 extern "C" void func_0012B214()
@@ -134,7 +142,14 @@ extern "C" void func_0012B214()
         D_0072F228[0].Set(func_001E8D68(D_006C68F0, entry->title));
         Show(&D_0072F228[0]);
         Place(&D_0072F228[0], D_0072F258);
+#ifdef VERSION_SCPS_15096
+        char text[32];
+        /* "Shutsuen" (cast). */
+        sprintf(text, "\xe3\x81\x97\xe3\x82\x85\xe3\x81\xa4\xe3\x81\x88\xe3\x82\x93");
+        D_0072F228[1].Set(func_001E8D68(D_006C68F0, text));
+#else
         D_0072F228[1].Set(func_001E8BE8(D_006C68F0, D_006C69B8, func_0035AB88(D_006C69B0)));
+#endif
         Show(&D_0072F228[1]);
         Place(&D_0072F228[1], D_0072F258 + 144.0f);
         slot = 2;
@@ -148,13 +163,23 @@ extern "C" void func_0012B214()
                 ++slot;
             }
         }
+#ifdef VERSION_SCPS_15096
+        /* "Kantoku" (director). */
+        sprintf(text, "\xe3\x82\xab\xe3\x83\xb3\xe3\x83\x88\xe3\x82\xaf");
+        D_0072F228[6].Set(func_001E8D68(D_006C68F0, text));
+#else
         D_0072F228[6].Set(func_001E8BE8(D_006C68F0, D_006C69E8, func_0035AB88(D_006C69B0)));
+#endif
         Show(&D_0072F228[6]);
         Place(&D_0072F228[6], D_0072F258 + 384.0f);
+#ifdef VERSION_SCPS_15096
+        D_0072F228[7].Set(func_001E8D68(D_006C68F0, entry->label));
+#else
         if (!entry->useTitle)
             D_0072F228[7].Set(func_001E8BE8(D_006C68F0, entry->label, func_0035AB88(D_006C69B0)));
         else
             D_0072F228[7].Set(func_001E8D68(D_006C68F0, entry->label));
+#endif
         Show(&D_0072F228[7]);
         Place(&D_0072F228[7], D_0072F258 + 432.0f);
         D_0072F254 = 0;

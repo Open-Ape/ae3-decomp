@@ -79,9 +79,17 @@ void func_00119D64(void) {
     char path[256];
     MenuManager *m = manager();
     if (start(cinema())) {
+#ifdef VERSION_SCPS_15096
+        sprintf(path, D_006C5498, D_0072DF84 + 10);
+#else
         sprintf(path, D_006C5498, func_00118F2C(), D_0072DF84 + 10);
+#endif
         func_002569E0(request(), path);
+#ifdef VERSION_SCPS_15096
+        sprintf(D_0072E248, D_006C54A0, D_0072DF84 + 10);
+#else
         sprintf(D_0072E248, D_006C54A0, func_00118F2C(), D_0072DF84 + 10);
+#endif
         func_00256BF8(request(), D_006C54A8, 0, 10, D_0072DFC0);
         D_0072E240 = 0;
     }

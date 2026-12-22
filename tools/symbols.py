@@ -134,7 +134,10 @@ def function_sizes():
     stamp = [[p.name, p.stat().st_mtime_ns, p.stat().st_size] for p in sources]
     cache = BUILD_DIR / "function_sizes.json"
     if cache.exists():  # one read of the split per change of asm/, not one per compared object
-        data = json.loads(cache.read_text(encoding="utf-8"))
+        try:
+            data = json.loads(cache.read_text(encoding="utf-8"))
+        except ValueError:
+            data = {}
         if data.get("stamp") == stamp:
             _sizes = {int(k): v for k, v in data["sizes"].items()}
             return _sizes
@@ -168,7 +171,9 @@ def function_sizes():
                     inside = False
         if sources:
             cache.parent.mkdir(parents=True, exist_ok=True)
-            cache.write_text(json.dumps({"stamp": stamp, "sizes": _sizes}), encoding="utf-8")
+            part = cache.with_suffix(f".{os.getpid()}.tmp")  # written aside: comparisons run in parallel
+            part.write_text(json.dumps({"stamp": stamp, "sizes": _sizes}), encoding="utf-8")
+            part.replace(cache)
     return _sizes
 
 

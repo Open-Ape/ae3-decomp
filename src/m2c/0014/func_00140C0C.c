@@ -134,7 +134,9 @@ void func_00140C0C(void) {
                     frame = active < frame ? frame : 0;
                     D_007308F0 = frame;
                     cam->frame = frame;
+#ifndef VERSION_SCPS_15096
                     cam->time = frame;
+#endif
                     cam->unk4 = (frame + 1) * 0.016666666f;
                 } else if (ahead > 0) {
                     register Camera *cam asm("t3"); /* matching device: register pin */
@@ -145,7 +147,9 @@ void func_00140C0C(void) {
                     frame = frame < last ? frame : last;
                     D_007308F0 = frame;
                     cam->frame = frame;
+#ifndef VERSION_SCPS_15096
                     cam->time = frame;
+#endif
                     cam->unk4 = (frame + 1) * 0.016666666f;
                 }
             }

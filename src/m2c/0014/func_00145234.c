@@ -131,7 +131,9 @@ void func_00145234(void) {
                     }
                 } else {
                     D_006A59F8->unk10 = D_007308A0;
+#ifndef VERSION_SCPS_15096
                     D_006A59F8->unk18 = D_007308A0;
+#endif
                     D_006A59F8->step = (D_007308A0 + 1) * 0.016666666f;
                     func_0013296C(cinema(), func_00144304);
                 }

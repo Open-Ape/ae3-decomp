@@ -95,7 +95,9 @@ void func_0014D288(void)
         char *obj = D_006A59F8;
         *(int *)(obj + 0x10) = 0;
         *(float *)(obj + 4) = *ptr;
+#ifndef VERSION_SCPS_15096
         *(int *)(obj + 0x18) = 0;
+#endif
     }
     /* Each lazy lookup can initialize the shared state. */
     cinema();

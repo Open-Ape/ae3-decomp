@@ -7,7 +7,9 @@ typedef struct {
     s32 unkC;
     s32 frame;
     s32 unk14;
+#ifndef VERSION_SCPS_15096
     f32 time;
+#endif
     void *group;
     f32 anim_length;
     s32 start_mark;

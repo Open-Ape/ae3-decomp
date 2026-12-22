@@ -16,7 +16,9 @@ struct Timeline {
     int unknown;
     f32 time;
     int pad, count, frame, field14;
+#ifndef VERSION_SCPS_15096
     f32 position;
+#endif
 };
 
 extern "C" {
@@ -260,6 +262,12 @@ extern "C" void func_001367A4(void)
                 func_00362178(&name);
                 func_0013296C(cinema(), func_00135DDC);
                 int frame = D_00730430.start;
+#ifdef VERSION_SCPS_15096
+                /* matching device: keep the frame store ahead of the time update. */
+                volatile Timeline *line = D_006A59F8;
+                line->frame = frame;
+                line->time = (f32)(frame + 1) * 0.016666666f;
+#else
                 Timeline *line = D_006A59F8;
                 line->frame = frame;
                 f32 next = frame + 1;
@@ -268,6 +276,7 @@ extern "C" void func_001367A4(void)
                 next *= 0.016666666f;
                 line->time = next;
                 line->position = (f32)frame;
+#endif
                 D_00730430.from[1] = 0.0f;
                 void *cast = D_006A5AA4;
                 func_00117A28(cast, D_00730474, D_00730430.from.q);

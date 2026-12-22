@@ -3,10 +3,18 @@
 extern s32 D_00635544;
 extern s32 D_0064942C;
 
+#ifdef VERSION_SCPS_15096
+void func_00159B68(s32);
+#else
 s32 func_00159B68(void);
+#endif
 s32 func_00159BEC(void);
 s32 func_00159728(s32, s32);
+#ifdef VERSION_SCPS_15096
+void func_0015B720(void);
+#else
 s32 func_0015B720(s32, s32 *);
+#endif
 s32 func_003B7DF0(s32);
 s32 func_00253904(void);
 s32 func_00253B98(s32);
@@ -24,11 +32,19 @@ s32 func_0015B834(void);
 
 s32 func_001037E8(s32 argc, s32 *argv)
 {
+#ifdef VERSION_SCPS_15096
+    func_00159B68(argv[0]);
+#else
     func_00159B68();
+#endif
     func_00159BEC();
     func_00159728(argv[0], argc < 2 ? 0 : argv[1]);
     D_00635544 = 1;
+#ifdef VERSION_SCPS_15096
+    func_0015B720();
+#else
     func_0015B720(argc, argv);
+#endif
     D_00635544 = 2;
     do {
         func_003B7DF0(D_0064942C);

@@ -66,7 +66,9 @@ void func_00139B60(void)
         int frame = D_00730660;
         Camera *cam = D_006A59F8;
         cam->frame = frame;
+#ifndef VERSION_SCPS_15096
         cam->frameF = frame;
+#endif
         cam->seconds = (frame + 1) * (1.0f / 60.0f);
     }
     if (in_phase(cinema(), 2))

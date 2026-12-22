@@ -76,9 +76,17 @@ void func_0011E140(void) {
     char path[256];
     MenuManager *m = manager();
     if (start(cinema())) {
+#ifdef VERSION_SCPS_15096
+        sprintf(path, D_006C5498, D_0072DF84 + 10);
+#else
         sprintf(path, D_006C5498, func_00118F2C(), D_0072DF84 + 10);
+#endif
         func_002569E0(request(), path);
+#ifdef VERSION_SCPS_15096
+        sprintf(D_0072EB48, D_006C54A0, D_0072DF84 + 10);
+#else
         sprintf(D_0072EB48, D_006C54A0, func_00118F2C(), D_0072DF84 + 10);
+#endif
         func_00256BF8(request(), D_006C54A8, 0, 10, D_0072E8C0);
         D_0072EB40 = 0;
     }
@@ -131,8 +139,12 @@ next_slot:
             } else {
                 func_0013296C(cinema(), func_0011E7C8);
             }
+#ifdef VERSION_SCPS_15096
+        } else if (request()->result >= 0) {
+#else
         } else if ((request()->result >= 0) | (request()->result == -6)) {
             /* matching device: the bitwise OR keeps both request guards. */
+#endif
             char *text = (char *)D_0072E7B0 + 4;
             void *owner;
             sprintf(text, D_006C5718);

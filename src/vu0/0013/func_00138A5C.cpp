@@ -19,7 +19,12 @@ struct Loader { u8 empty; };
 struct Table;
 struct Camera;
 struct Actors;
-struct Timeline { s32 unknown; f32 time; s32 unk08, count, frame, unk14; f32 position; };
+struct Timeline {
+    s32 unknown; f32 time; s32 unk08, count, frame, unk14;
+#ifndef VERSION_SCPS_15096
+    f32 position;
+#endif
+};
 struct Input { s32 unk00, buttons; f32 x, y, z, axis; };
 struct Vec4;
 
@@ -207,7 +212,9 @@ extern "C" void func_00138A5C()
         D_00730620.q = (u128)__builtin_mips5900_vadd(15, (Vec)D_00730620.q, (Vec)pos.q, (Vec)D_00730620.q);
         D_006A59F8->frame = D_00730610;
         D_006A59F8->time = (f32)(D_00730610 + 1) * 0.016666666f;
+#ifndef VERSION_SCPS_15096
         D_006A59F8->position = (f32)D_00730610;
+#endif
         pos.q = func_0011589C(D_006A5AA0);
         Input *input = &D_006496F8;
         if (input->x != 0.0f) {

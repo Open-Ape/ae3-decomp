@@ -10,7 +10,9 @@ struct Entry {
 
 struct Caption;
 
-#ifdef VERSION_SCES_53642
+#if defined(VERSION_SCPS_15096)
+#define CAPTION_X 256.0f
+#elif defined(VERSION_SCES_53642)
 #define CAPTION_X 112.0f
 #else
 #define CAPTION_X 136.0f
@@ -28,8 +30,12 @@ void func_001E7484(Caption *, s32);
 void func_001E7490(Caption *, s32);
 // matching device: the definition returns the previous scale, which is not used here
 void func_001E74AC(Caption *, f32 scale);
+#ifdef VERSION_SCPS_15096
+void func_001E7614(Caption *, m2c_ee_v4si position);
+#else
 // matching device: the definition takes the flag as a byte; the zero is passed as a word here
 void func_001E7614(Caption *, m2c_ee_v4si position, s32);
+#endif
 void func_001E4A64(Caption *, u32 layer, f32 r, f32 g, f32 b, f32 a, f32 time);
 void func_001E4BC4(Caption *, u32 layer, f32 r, f32 g, f32 b, f32 a, f32 time);
 extern s32 D_006318A8; // handle of the caption on screen
@@ -61,13 +67,21 @@ static inline void Show(const char *name)
     // matching device: z and w are packed before the x and y constants are loaded
     s128 zw = m2c_ee_ppacw_bits(one, one);
     m2c_ee_v4si position = WithXY(CAPTION_X, 368.0f, zw);
+#ifdef VERSION_SCPS_15096
+    func_001E7614(func_003704E8(D_006318A8), position);
+#else
     func_001E7614(func_003704E8(D_006318A8), position, 0);
+#endif
     func_001E74AC(func_003704E8(D_006318A8), one);
 
     Caption *caption = func_003704E8(D_006318A8);
     func_001E4BC4(caption, 2, one, one, one, one, zero);
     func_001E4A64(caption, 2, one, one, one, one, zero);
+#ifdef VERSION_SCPS_15096
+    func_001E7464(func_003704E8(D_006318A8), 1);
+#else
     func_001E7464(func_003704E8(D_006318A8), 0);
+#endif
     func_001E7490(func_003704E8(D_006318A8), 0);
 }
 

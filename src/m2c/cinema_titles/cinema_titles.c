@@ -36,10 +36,16 @@ void func_00130268(void *owner, const char *title) {
     int i;
     /* Retail probes 24 addresses even though only 22 entries have title keys. */
     for (i = 0; i < 24; i++) {
+#ifdef VERSION_SCPS_15096
+        if (!func_0042C44C(D_00631AF8[i].title, title)) {
+#else
         func_001E8728(D_006C7690, D_00631AF8[i].title, D_0072FA00, 64);
         if (!func_0042C44C(D_0072FA00, title)) {
+#endif
             func_00371424(func_002716BC(), &D_0072F700[i], 1);
+#ifndef VERSION_SCPS_15096
             break;
+#endif
         }
     }
 }
@@ -66,8 +72,13 @@ extern int func_0042BE90(char *, const char *, ...);
 extern int func_003713F8(void *, CinemaName *);
 
 void func_00130318(CinemaCatalog *owner) {
+#ifdef VERSION_SCPS_15096
+    /* matching device: here the catalog is in s3 and the byte offset of its current record in s4. */
+    register CinemaCatalog *catalog asm("s3") = owner;
+#else
     /* Retail keeps the catalog in s4 and the byte offset of its current record in s5. */
     register CinemaCatalog *catalog asm("s4") = owner;
+#endif
     int count = catalog->count;
     int i;
     for (i = 0; i < 24; i++) {
@@ -78,8 +89,12 @@ void func_00130318(CinemaCatalog *owner) {
             catalog->records[count].tag[1] = '0';
             catalog->records[count].tag[2] = 5;
             catalog->records[count].tag[3] = 0;
+#ifdef VERSION_SCPS_15096
+            func_0042BE90(catalog->records[count].title, D_00631AF8[i].title);
+#else
             func_001E8728(D_006C7690, D_00631AF8[i].title, D_0072FA40, 64);
             func_0042BE90(catalog->records[count].title, D_0072FA40);
+#endif
             func_0042BE90(catalog->records[count].director, D_00631AF8[i].director);
             catalog->records[count].ids[0] = D_00631AF8[i].ids[0];
             catalog->records[count].ids[1] = D_00631AF8[i].ids[1];

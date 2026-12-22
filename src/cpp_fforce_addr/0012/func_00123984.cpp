@@ -52,7 +52,11 @@ void func_0038D280(Group *);
 void func_0038EBB8(Group *, f32, f32);
 s32 func_0038E4BC(Group *, const char *);
 void func_0038C16C(Cursor *);
+#ifdef VERSION_SCPS_15096
+void func_0038C1A0(Cursor *, s32);
+#else
 void func_0038C1A0(Cursor *, s32, const char *, const char *);
+#endif
 void func_0038C444(Cursor *, s32);
 u128 func_0038EE1C(Group *, s32, s32);
 void func_0038C44C(Cursor *, f32, f32, f32);
@@ -141,7 +145,11 @@ extern "C" void func_00123984(Panel *self, s32 mode, s32 id)
     Cursor *cursor = new Cursor;
     func_0038C16C(cursor);
     self->target = cursor;
+#ifdef VERSION_SCPS_15096
+    func_0038C1A0(cursor, id);
+#else
     func_0038C1A0(cursor, id, D_006C5D88, D_006C5D78);
+#endif
     PanelLane y, x;
     u128 point = func_0038EE1C(self->rows[self->row], 0, 0);
     y.bind(point, 1);

@@ -4,7 +4,10 @@ typedef struct {
     int unk0;
     float step;
     u8 pad[8];
-    int unk10, unk14, unk18;
+    int unk10, unk14;
+#ifndef VERSION_SCPS_15096
+    int unk18;
+#endif
 } CinemaClock;
 
 extern CinemaClock *D_006A59F8;
@@ -30,7 +33,9 @@ void func_0014D898(void) {
         func_00288498(15, 16, 0);
         D_006A59F8->step = 0.016666666f;
         D_006A59F8->unk10 = 0;
+#ifndef VERSION_SCPS_15096
         D_006A59F8->unk18 = 0;
+#endif
         func_0014D67C();
         D_00731128 = 0;
         p = _Znwj(0x38);

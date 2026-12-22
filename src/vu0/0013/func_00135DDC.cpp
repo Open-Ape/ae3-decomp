@@ -16,7 +16,9 @@ struct Timeline {
     int unknown;
     f32 time;
     int pad, count, frame, field14;
+#ifndef VERSION_SCPS_15096
     f32 position;
+#endif
 };
 
 extern "C" {
@@ -156,7 +158,9 @@ static inline void show_frame(int frame)
     Timeline *line = D_006A59F8;
     line->frame = frame;
     line->time = (f32)(frame + 1) * 0.016666666f;
+#ifndef VERSION_SCPS_15096
     line->position = (f32)frame;
+#endif
 }
 
 /* The camera path of the subject and the frames it runs between. */
@@ -188,8 +192,13 @@ extern "C" void func_00135DDC(void)
         CinemaName *key = &name;
         D_00730580 = D_00730450;
         show_frame(D_00730450);
+#ifdef VERSION_SCPS_15096
+        D_00730558 = 0;
+        D_00730560 = 1;
+#else
         D_00730560 = 1;
         D_00730558 = 0;
+#endif
         D_0073055C = func_0038AE10(m, 4, 16);
         __builtin_memcpy(key, &D_006C8D50, sizeof(*key));
         func_0038B5C0(m, D_0073055C, D_006C8B78, D_006C8DF0, key);

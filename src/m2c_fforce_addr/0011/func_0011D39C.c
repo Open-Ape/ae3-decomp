@@ -74,7 +74,11 @@ void func_0011D39C(void)
         s32 slot;
         D_0072E7A0 = func_0036EDAC(sizeof(Recording), D_006C5860, D_006C5838);
         slot = func_0012FB3C(D_006A5AAC)[0x7A];
+#ifdef VERSION_SCPS_15096
+        sprintf(path, D_006C5498, slot + 10);
+#else
         sprintf(path, D_006C5498, func_00118F2C(), slot + 10);
+#endif
         func_002569E0(request(), path);
         func_00256A60(request(), D_006C5870, D_0072E7A0, sizeof(Recording));
         D_0072E7A4 = 0;

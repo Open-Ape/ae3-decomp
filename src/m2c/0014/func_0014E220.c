@@ -9,7 +9,9 @@ typedef struct {
     int unk8, unkC;
     int frame;
     int unk14;
+#ifndef VERSION_SCPS_15096
     f32 frame_f;
+#endif
 } CinemaClock;
 
 extern MenuManager *D_006A5B08;
@@ -46,7 +48,9 @@ static inline MenuManager *manager(void) {
 static inline void set_clock(int frame) {
     CinemaClock *clock = D_006A59F8;
     clock->frame = frame;
+#ifndef VERSION_SCPS_15096
     clock->frame_f = frame;
+#endif
     clock->seconds = (frame + 1) * 0.016666666f;
 }
 

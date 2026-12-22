@@ -116,6 +116,19 @@ extern "C" void func_00123F40(FilmMenu *self, u8 redraw)
                 func_0038BC98(panel, *(self->stages + i), Vec4(0.086f, i * 0.08f + 0.25f, 0.0f, 0.0f));
             }
             *(self->titles + i) = func_0038AE10(panel, 5, self->layer);
+#ifdef VERSION_SCPS_15096
+            if (film->kind >= 10)
+                func_0038B320(panel, *(self->titles + i), "monitor", film->title);
+            else if (film->kind == 0)
+                func_0038B320(panel, *(self->titles + i), "monitor", film->title);
+            else if (film->kind == 1)
+                func_0038B320(panel, *(self->titles + i), "monitor", film->title);
+            else if (film->kind == 2)
+                func_0038B320(panel, *(self->titles + i), "monitor", film->title);
+            else
+                /* "Hason deeta" (damaged data). */
+                func_0038B320(panel, *(self->titles + i), "monitor", "\xe7\xa0\xb4\xe6\x90\x8d\xe3\x83\x87\xe3\x83\xbc\xe3\x82\xbf");
+#else
             if (film->kind >= 10)
                 func_0038B320(panel, *(self->titles + i), "cinema_text", film->title);
             else if (film->kind == 0)
@@ -126,6 +139,7 @@ extern "C" void func_00123F40(FilmMenu *self, u8 redraw)
                 func_0038B320(panel, *(self->titles + i), "cinema_text", film->title);
             else
                 func_0038B5C0(panel, *(self->titles + i), "cinema_text", "cinema_add_002", func_0035AB88("default"));
+#endif
             func_0038BC28(panel, *(self->titles + i), Vec4(0.6f, 0.6f, 0.6f, 0.0f));
             func_0038BC98(panel, *(self->titles + i), Vec4(0.14999999f, i * 0.08f + 0.234f, 0.0f, 0.0f));
         }
@@ -144,6 +158,19 @@ extern "C" void func_00123F40(FilmMenu *self, u8 redraw)
     else
         film = func_0012FAC8(D_006A5AAC, index);
     self->comment = func_0038AE10(panel, 5, self->layer);
+#ifdef VERSION_SCPS_15096
+    if (film->kind >= 10)
+        func_0038B320(panel, self->comment, "monitor", film->comment);
+    else if (film->kind == 0)
+        func_0038B320(panel, self->comment, "monitor", film->comment);
+    else if (film->kind == 1)
+        func_0038B320(panel, self->comment, "monitor", film->comment);
+    else if (film->kind == 2)
+        func_0038B320(panel, self->comment, "monitor", film->comment);
+    else
+        func_0038B320(panel, self->comment, "monitor", "\xef\xbc\x8d");
+    func_0038BC28(panel, self->comment, Vec4(0.4f, 0.5f, 1.0f, 0.0f));
+#else
     if (film->kind >= 10)
         func_0038B320(panel, self->comment, "cinema_text", film->comment);
     else if (film->kind == 0)
@@ -155,6 +182,7 @@ extern "C" void func_00123F40(FilmMenu *self, u8 redraw)
     else
         func_0038B320(panel, self->comment, "cinema_text", "\xef\xbc\x8d");
     func_0038BC28(panel, self->comment, Vec4(0.3f, 0.5f, 1.0f, 0.0f));
+#endif
     func_0038BC98(panel, self->comment, Vec4(0.8f, 0.4f, 1.0f, 0.0f));
     func_0038B9C4(panel, self->comment, 1);
     if (self->mode != 3) {

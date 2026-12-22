@@ -2,7 +2,12 @@
 
 /* Camera layout inferred from the frame and time stores. */
 typedef struct { s128 words[2]; } CinemaName;
-typedef struct { u8 pad[4]; f32 seconds; u8 pad8[8]; int frame; u8 pad14[4]; f32 frameF; } Camera;
+typedef struct {
+    u8 pad[4]; f32 seconds; u8 pad8[8]; int frame; u8 pad14[4];
+#ifndef VERSION_SCPS_15096
+    f32 frameF;
+#endif
+} Camera;
 
 void func_0013296C(CinemaState *, void (*)(void));
 void *func_00497C90(int);
@@ -65,7 +70,9 @@ void func_0014E564(void)
         frame = D_0073112C;
         cam = D_006A59F8;
         cam->frame = frame;
+#ifndef VERSION_SCPS_15096
         cam->frameF = frame;
+#endif
         cam->seconds = (frame + 1) * (1.0f / 60.0f);
     }
 }

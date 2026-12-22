@@ -137,9 +137,17 @@ static inline void next_file(CinemaState **slot) {
 void func_0011BB3C(void) {
     char path[256];
     if (start(cinema())) {
+#ifdef VERSION_SCPS_15096
+        sprintf(path, D_006C5498, D_0072DF84 + 10);
+#else
         sprintf(path, D_006C5498, func_00118F2C(), D_0072DF84 + 10);
+#endif
         func_002569E0(request(), path);
+#ifdef VERSION_SCPS_15096
+        sprintf(D_0072E648, D_006C54A0, D_0072DF84 + 10);
+#else
         sprintf(D_0072E648, D_006C54A0, func_00118F2C(), D_0072DF84 + 10);
+#endif
         func_00256BF8(request(), D_006C54A8, 0, 10, D_0072E3C0);
         D_0072E640 = 0;
     }
@@ -188,8 +196,12 @@ void func_0011BB3C(void) {
             } else {
                 func_0013296C(cinema(), func_0011C244);
             }
+#ifdef VERSION_SCPS_15096
+        } else if (request()->lastResult >= 0) {
+#else
         /* matching device: bitwise OR preserves both guarded result reads. */
         } else if ((request()->lastResult >= 0) | (request()->lastResult == -6)) {
+#endif
         missing:
             store_missing();
             D_0072DF84++;

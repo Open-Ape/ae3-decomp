@@ -106,7 +106,9 @@ void func_00140054(void) {
         }
         camera = D_006A59F8;
         camera->frame = 0;
+#ifndef VERSION_SCPS_15096
         camera->time = 0.0f;
+#endif
         camera->speed = 0.016666666f;
         D_007308AC = -1;
         D_007308A0 = 0;

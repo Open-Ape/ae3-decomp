@@ -170,17 +170,25 @@ extern "C" void func_0014ACC4() {
         func_0038BC28(m, D_00730E10, Vec4(0.5f, 0.5f, 0, 0));
         D_00730E14 = func_0038AE10(m, 5, 16);
         if (func_0012FE40(saves(), save->id[sel->index]))
+#ifdef VERSION_SCPS_15096
+            func_0038B320(m, D_00730E14, "monkeytext", func_0012FE40(saves(), save->id[sel->index]));
+#else
             func_0038B5C0(m, D_00730E14, "cinema_text", func_0012FE40(saves(), save->id[sel->index]),
                           func_0035AB88("default"));
+#endif
         else
             func_0038B5C0(m, D_00730E14, "cinema_text", func_0012FEE8(saves(), save->code[sel->index]),
                           func_0035AB88("default"));
         func_0038B954(m, D_00730E14, 1);
+#ifdef VERSION_SCPS_15096
+        func_0038BC98(m, D_00730E14, Vec4(0.63f, 0.305f, 0, 0));
+#else
         wide = D_006354D0;
         if (D_006354CC == 2 || wide)
             func_0038BC98(m, D_00730E14, Vec4(0.55f, 0.305f, 0, 0));
         else
             func_0038BC98(m, D_00730E14, Vec4(0.63f, 0.305f, 0, 0));
+#endif
         func_0038BC28(m, D_00730E14, Vec4(0.5f, 0.5f, 0, 0));
         func_00125F60(func_00497C90(0), 2, "cinema_saru_222", 0, -1.0f);
         func_00125E90(func_00497C90(0), 1);

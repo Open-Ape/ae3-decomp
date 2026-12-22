@@ -3,6 +3,10 @@
 #ifdef VERSION_SCES_53642
 #define CINEMA_PHASE 1
 #define DEFAULT_NAME "abc"
+#elif defined(VERSION_SCPS_15096)
+#define CINEMA_PHASE 2
+/* "Jannu Daruku" (Jeanne d'Arc) in hiragana. */
+#define DEFAULT_NAME "\xe3\x81\x98\xe3\x82\x83\xe3\x82\x93\xe3\x81\xac\xe3\x81\xa0\xe3\x82\x8b\xe3\x81\x8f"
 #else
 #define CINEMA_PHASE 2
 #define DEFAULT_NAME "a"

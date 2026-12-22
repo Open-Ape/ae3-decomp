@@ -66,7 +66,11 @@ BossManager *func_00114994(void *parent) {
     obj = func_0041B800(0x33A0);
     func_0048EBD0(obj);
     self->instance = obj;
+#ifdef VERSION_SCPS_15096
+    obj = func_0041B800(0x140);
+#else
     obj = func_0041B800(0x150);
+#endif
     func_0048F4F8(obj, self->instance);
     func_0010DB3C(D_00631868, 13);
     func_00110018();

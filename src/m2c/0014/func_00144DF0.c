@@ -83,7 +83,9 @@ void func_00144DF0(void) {
         frame = D_0073094C;
         cam = D_006A59F8;
         cam->frame = frame;
+#ifndef VERSION_SCPS_15096
         cam->time = frame;
+#endif
         cam->unk4 = (frame + 1) * 0.016666666f;
         func_0013273C(cam, 0.0f, 0.0f, 1.0f);
         func_001169DC(D_006A5AA4, D_007307C4, D_0073094C);

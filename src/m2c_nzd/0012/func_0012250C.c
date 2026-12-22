@@ -105,6 +105,63 @@ static inline SaveRequest *request(void) {
     D_0072ECB8.newline = (line); \
 } while (0)
 
+#ifdef VERSION_SCPS_15096
+#define PUT_SJIS(i, code) \
+    (D_0072ECB8.title[(i) * 2] = (code) >> 8, D_0072ECB8.title[(i) * 2 + 1] = (code) & 0xFF)
+
+void func_0012250C(void) {
+    char path[256];
+    int slot;
+    if (start(cinema())) {
+        D_0072F07C = 0;
+        memset(&D_0072ECB8, 0, sizeof(D_0072ECB8));
+        copy_bytes(D_0072ECB8.magic, D_006C5CC0, 4);
+        /* Saru Cinema Save Data in Shift JIS, followed by the two slot digits. */
+        PUT_SJIS(0, 0x8354);
+        PUT_SJIS(1, 0x838B);
+        PUT_SJIS(2, 0x8356);
+        PUT_SJIS(3, 0x836C);
+        PUT_SJIS(4, 0x837D);
+        PUT_SJIS(5, 0x835A);
+        PUT_SJIS(6, 0x815B);
+        PUT_SJIS(7, 0x8375);
+        PUT_SJIS(8, 0x8366);
+        PUT_SJIS(9, 0x815B);
+        PUT_SJIS(10, 0x835E);
+        PUT_WIDE(11, D_006319A0[(func_00498AB8(0)->slot + 1) / 10]);
+        PUT_WIDE(12, D_006319A0[(func_00498AB8(0)->slot + 1) % 10]);
+        D_0072ECB8.newline = 22;
+        D_0072ECB8.opacity = 0x40;
+        copy_bytes(D_0072ECB8.background, D_006318E0, sizeof(D_006318E0));
+        copy_bytes(D_0072ECB8.light_direction, D_00631920, sizeof(D_00631920));
+        copy_bytes(D_0072ECB8.light_color, D_00631950, sizeof(D_00631950));
+        copy_bytes(D_0072ECB8.ambient, D_00631980, sizeof(D_00631980));
+        strcpy(D_0072ECB8.icon_view, D_00631990[0]);
+        strcpy(D_0072ECB8.icon_copy, D_00631990[1]);
+        strcpy(D_0072ECB8.icon_delete, D_00631990[2]);
+        slot = func_00498AB8(0)->slot + 10;
+        sprintf(path, D_006C5C38, slot);
+        func_002569E0(request(), path);
+        func_00256AD8(request(), D_006C5C48, &D_0072ECB8, sizeof(D_0072ECB8));
+    }
+    if (in_phase(cinema(), 0)) {
+        func_00256640(request());
+        if (request()->mode != 2 || request()->count)
+            D_0072F07C = 1;
+    }
+    if (in_phase(cinema(), 2))
+        func_0038D0A8(func_00498A38(0), 0, 0.0f, 0.0f, 0.0f, 1.0f);
+    if (in_phase(cinema(), 3) && request()->complete) {
+        if (D_0072F07C)
+            func_0013296C(cinema(), func_0012063C);
+        else if (request()->result >= 0)
+            func_0013296C(cinema(), func_00122F58);
+        else
+            func_0013296C(cinema(), func_0012063C);
+    }
+}
+#undef PUT_SJIS
+#else
 void func_0012250C(void) {
     char path[256];
     int slot;
@@ -219,3 +276,4 @@ void func_0012250C(void) {
             func_0013296C(cinema(), func_0012063C);
     }
 }
+#endif

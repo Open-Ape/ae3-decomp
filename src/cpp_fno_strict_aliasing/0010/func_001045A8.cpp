@@ -38,7 +38,11 @@ extern "C" App_001045A8 *func_001045A8(void *arg)
     D_0072DBDC = 1;
     func_00364890(D_006B82C0);
     func_0010DB50(D_006B82E0);
+#ifdef VERSION_SCPS_15096
+    void *x = operator new(0x2170);
+#else
     void *x = operator new(0x21A0);
+#endif
     func_00442374(x);
     a->unk5C = x;
     func_00442150(operator new(0x270));

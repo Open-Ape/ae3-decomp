@@ -72,7 +72,11 @@ void func_00121F7C(void)
     s32 i, j;
     if (start(cinema())) {
         s32 slot = func_00498AB8(0)->slot + 10;
+#ifdef VERSION_SCPS_15096
+        sprintf(path, D_006C5C38, slot);
+#else
         sprintf(path, D_006C5C38, func_00118F2C(), slot);
+#endif
         func_002569E0(request(), path);
         D_0072ECB0 = func_0036EDAC(sizeof(Recording), D_006C5860, D_006C5C90);
         for (i = 0; i < 4; ++i) {

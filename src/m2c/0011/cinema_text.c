@@ -862,11 +862,18 @@ void func_00120870(void) {
     }
 }
 
+/* The Japanese format strings already include the product code. */
+#ifdef VERSION_SCPS_15096
+#define FORMAT_SAVE_PATH(dest, format, slot) func_0042BE90(dest, format, slot)
+#else
+#define FORMAT_SAVE_PATH(dest, format, slot) func_0042BE90(dest, format, func_00118F2C(), slot)
+#endif
+
 void func_00120B3C(void) {
     char path[256];
     if (start(cinema())) {
         int slot = 10 + ((int *)func_00498AB8(0))[6];
-        func_0042BE90(path, D_006C5C28, func_00118F2C(), slot);
+        FORMAT_SAVE_PATH(path, D_006C5C28, slot);
         func_002569E0(request(), D_006C5C30);
         func_00256B50(request(), path);
         D_0072ECA9 = 0;
@@ -892,11 +899,11 @@ void func_00120EB0(void) {
     char path[256], filename[64];
     if (start(cinema())) {
         int slot = 10 + ((int *)func_00498AB8(0))[6];
-        func_0042BE90(path, D_006C5C38, func_00118F2C(), slot);
+        FORMAT_SAVE_PATH(path, D_006C5C38, slot);
         func_002569E0(request(), path);
         {
             int file_slot = 10 + ((int *)func_00498AB8(0))[6];
-            func_0042BE90(filename, D_006C54A0, func_00118F2C(), file_slot);
+            FORMAT_SAVE_PATH(filename, D_006C54A0, file_slot);
         }
         func_00256BA4(request(), filename);
         D_0072ECAA = 0;
@@ -924,7 +931,7 @@ void handler(void) { \
     char path[256]; \
     if (start(cinema())) { \
         int slot = 10 + ((int *)func_00498AB8(0))[6]; \
-        func_0042BE90(path, D_006C5C38, func_00118F2C(), slot); \
+        FORMAT_SAVE_PATH(path, D_006C5C38, slot); \
         func_002569E0(request(), path); \
         func_00256BA4(request(), file); \
         failed = 0; \
@@ -968,12 +975,16 @@ void func_00121BF4(void) {
         void *icon;
         D_0072ECAE = 0;
         slot = 10 + ((int *)func_00498AB8(0))[6];
-        func_0042BE90(path, D_006C5C38, func_00118F2C(), slot);
+        FORMAT_SAVE_PATH(path, D_006C5C38, slot);
         func_002569E0(request(), path);
         if (!D_006A3320)
             D_006A3320 = _Znwj(1);
         icon = func_0038FCC4(D_006A3320, D_006C5C68, D_006C5C70, D_006C5C88);
+#ifdef VERSION_SCPS_15096
+        func_00256AD8(request(), D_006C5C58, icon, 0xAB38);
+#else
         func_00256AD8(request(), D_006C5C58, icon, 0xA966);
+#endif
     }
     if (in_phase(cinema(), 0)) {
         setup();
@@ -1014,7 +1025,7 @@ void func_00122F58(void) {
     char filename[64];
     if (start(cinema())) {
         int slot = 10 + ((int *)func_00498AB8(0))[6];
-        func_0042BE90(path, D_006C5C38, func_00118F2C(), slot);
+        FORMAT_SAVE_PATH(path, D_006C5C38, slot);
         func_002569E0(request(), path);
         func_0042B16C(&D_0072F088, func_0012FB04(D_006A5AAC), 256);
         {
@@ -1030,7 +1041,7 @@ void func_00122F58(void) {
         D_0072F084 = 0;
         {
             int fileSlot = 10 + ((int *)func_00498AB8(0))[6];
-            func_0042BE90(filename, D_006C54A0, func_00118F2C(), fileSlot);
+            FORMAT_SAVE_PATH(filename, D_006C54A0, fileSlot);
         }
         func_00256AD8(request(), filename, &D_0072F088, 256);
     }
@@ -1050,6 +1061,8 @@ void func_00122F58(void) {
             func_0013296C(cinema(), func_0012063C);
     }
 }
+
+#undef FORMAT_SAVE_PATH
 
 extern CinemaName D_006C5680;
 extern char D_006C53C0[];
@@ -1431,7 +1444,10 @@ typedef struct {
     int unk0;
     float step;
     u8 pad[8];
-    int unk10, unk14, unk18;
+    int unk10, unk14;
+#ifndef VERSION_SCPS_15096
+    int unk18;
+#endif
 } CinemaClock;
 
 extern CinemaClock *D_006A59F8;
@@ -1450,7 +1466,9 @@ void func_0013B2D0(void) {
         func_00288498(15, 16, 0);
         D_006A59F8->step = 0.016666666f;
         D_006A59F8->unk10 = 0;
+#ifndef VERSION_SCPS_15096
         D_006A59F8->unk18 = 0;
+#endif
         func_0013B0B4();
         D_007306EC = func_001162BC(D_006A5AB0);
     }

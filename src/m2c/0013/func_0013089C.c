@@ -26,5 +26,7 @@ void func_0013089C(s32 arg0, s32 arg1) {
     var_s0 += 1;
     M2C_FIELD(D_006A59F8, s32 *, 0x10) = var_s0;
     M2C_FIELD(D_006A59F8, f32 *, 4) = (f32) ((f32) temp_f1 * 0.016666666f);
+#ifndef VERSION_SCPS_15096
     M2C_FIELD(D_006A59F8, f32 *, 0x18) = (f32) var_s0;
+#endif
 }

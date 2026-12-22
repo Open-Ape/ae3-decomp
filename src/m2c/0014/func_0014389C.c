@@ -102,7 +102,9 @@ void func_0014389C(void) {
         frame = D_00730938;
         cam = D_006A59F8;
         cam->frame = frame;
+#ifndef VERSION_SCPS_15096
         cam->time = frame;
+#endif
         cam->unk4 = (frame + 1) * 0.016666666f;
         func_0013273C(cam, 0.0f, 0.0f, 1.0f);
         release_s0_register();

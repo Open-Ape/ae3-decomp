@@ -226,12 +226,16 @@ void func_0014704C(void) {
                     D_007309F0[D_00730D34] = func_0038AE10(m, 5, 0x10);
                     func_0038B320(m, D_007309F0[D_00730D34], D_006CAAD0, D_006CAAC0);
                     func_0038B954(m, D_007309F0[D_00730D34], 1);
+#ifdef VERSION_SCPS_15096
+                    func_0038BC98(m, D_007309F0[D_00730D34], m2c_ee_vec4_bits(0.63f, 0.305f, 0, 0));
+#else
                     wide = D_006354D0;
                     if (D_006354CC == 2 || wide) {
                         func_0038BC98(m, D_007309F0[D_00730D34], m2c_ee_vec4_bits(0.55f, 0.305f, 0, 0));
                     } else {
                         func_0038BC98(m, D_007309F0[D_00730D34], m2c_ee_vec4_bits(0.63f, 0.305f, 0, 0));
                     }
+#endif
                     func_0038BC28(m, D_007309F0[D_00730D34], m2c_ee_vec4_bits(0.5f, 0.5f, 0, 0));
                 }
             } else {
@@ -282,21 +286,30 @@ void func_0014704C(void) {
                 if (D_007309F0[D_00730D34] == -1) {
                     D_007309F0[D_00730D34] = func_0038AE10(m, 5, 0x10);
                     if (func_0012FE40(D_006A5AAC, D_00730D30->entries[D_007309F8].id)) {
+#ifdef VERSION_SCPS_15096
+                        func_0038B320(m, D_007309F0[D_00730D34], D_006CAAD0,
+                                      (char *)func_0012FE40(D_006A5AAC, D_00730D30->entries[D_007309F8].id));
+#else
                         char *other = (char *)func_0012FE40(D_006A5AAC, D_00730D30->entries[D_007309F8].id);
                         name = func_0035AB88(D_006CAAF0);
                         func_0038B5C0(m, D_007309F0[D_00730D34], D_006CA930, other, &name);
+#endif
                     } else {
                         char *other = (char *)func_0012FEE8((s32)D_006A5AAC, (void *)D_007309FC);
                         name = func_0035AB88(D_006CAAF0);
                         func_0038B5C0(m, D_007309F0[D_00730D34], D_006CA930, other, &name);
                     }
                     func_0038B954(m, D_007309F0[D_00730D34], 1);
+#ifdef VERSION_SCPS_15096
+                    func_0038BC98(m, D_007309F0[D_00730D34], m2c_ee_vec4_bits(0.63f, 0.305f, 0, 0));
+#else
                     wide = D_006354D0;
                     if (D_006354CC == 2 || wide) {
                         func_0038BC98(m, D_007309F0[D_00730D34], m2c_ee_vec4_bits(0.55f, 0.305f, 0, 0));
                     } else {
                         func_0038BC98(m, D_007309F0[D_00730D34], m2c_ee_vec4_bits(0.63f, 0.305f, 0, 0));
                     }
+#endif
                     func_0038BC28(m, D_007309F0[D_00730D34], m2c_ee_vec4_bits(0.5f, 0.5f, 0, 0));
                 }
             }

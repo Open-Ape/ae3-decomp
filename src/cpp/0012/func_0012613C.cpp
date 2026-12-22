@@ -71,7 +71,11 @@ extern s32 D_00631A70;
 s32 func_0037052C(s32);
 void *func_003704E8(s32);
 f32 func_001E74AC(void *, f32);
+#ifdef VERSION_SCPS_15096
+void func_001E7614(void *, v4si);
+#else
 void func_001E7614(void *, v4si, u8);
+#endif
 Vec4 func_001E3F80(void *);
 }
 
@@ -133,7 +137,11 @@ extern "C" void func_0012613C(Overlay *self)
         else
             func_001E74AC(func_003704E8(D_00631A70), zero);
         self->x -= 3.0f;
+#ifdef VERSION_SCPS_15096
+        func_001E7614(func_003704E8(D_00631A70), position(self->x, self->y));
+#else
         func_001E7614(func_003704E8(D_00631A70), position(self->x, self->y), 0);
+#endif
         if (func_001E3F80(func_003704E8(D_00631A70))[0] <= -10.0f)
             self->x = 512.0f;
     }

@@ -123,7 +123,9 @@ void func_00143CA8(void) {
                 frame = D_007308A0;
                 cam = D_006A59F8;
                 cam->frame = frame;
+#ifndef VERSION_SCPS_15096
                 cam->time = frame;
+#endif
                 cam->unk4 = (frame + 1) * 0.016666666f;
                 func_0013296C(cinema(), func_00143314);
             }

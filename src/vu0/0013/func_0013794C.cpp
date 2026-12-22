@@ -16,7 +16,9 @@ struct Timeline {
     int unknown;
     f32 time;
     int pad, count, frame, field14;
+#ifndef VERSION_SCPS_15096
     f32 position;
+#endif
 };
 
 extern "C" {
@@ -151,7 +153,9 @@ static inline void show_frame(int frame)
     Timeline *line = D_006A59F8;
     line->frame = frame;
     line->time = (f32)(frame + 1) * 0.016666666f;
+#ifndef VERSION_SCPS_15096
     line->position = (f32)frame;
+#endif
 }
 
 struct Input {

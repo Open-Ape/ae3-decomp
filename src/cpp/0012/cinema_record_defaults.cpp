@@ -132,9 +132,14 @@ void func_0012FB50(RecordTable *table, s32 index) {
     record_at(table, rest)->unk7C[7] = 0;
     record_at(table, rest)->unk7C[8] = 0;
     record_at(table, rest)->unk7C[9] = 0;
+#ifdef VERSION_SCPS_15096
+    /* "Atarashii sakuhin" (new work). */
+    sprintf(text_record_at(table, rest)->title, "\xe3\x81\x82\xe3\x81\x9f\xe3\x82\x89\xe3\x81\x97\xe3\x81\x84\xe4\xbd\x9c\xe5\x93\x81");
+#else
     sprintf(text_record_at(table, rest)->title, "cinema_add_001");
     func_001E8728("cinema_text", "cinema_add_001", D_0072F378, 0x40);
     sprintf(text_record_at(table, rest)->title, D_0072F378);
+#endif
     {
         Name player = func_003714A0(func_002716BC(), D_006C7660);
         sprintf(text_record_at(table, rest)->player, (const char *)&player);

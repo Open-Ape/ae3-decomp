@@ -36,7 +36,11 @@ void func_0013D990(void)
         buffer = _Znwj(0x40);
         func_00254E68(buffer, D_006C9990);
         D_00632704 = buffer;
+#ifdef VERSION_SCPS_15096
+        dialog = _Znwj(0x620);
+#else
         dialog = _Znwj(0x760);
+#endif
         func_0028AE48(dialog);
         D_00632700 = dialog;
         func_0028B560(dialog, 0, 19, D_006C9990, D_006C99A0, D_00632708);

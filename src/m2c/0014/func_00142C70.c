@@ -98,11 +98,13 @@ void func_00142C70(void) {
         D_00730930 = frame;
         cam = D_006A59F8;
         owner = D_006A5AA4;
+        cam->frame = frame;
+#ifndef VERSION_SCPS_15096
+        cam->time = frame;
+#endif
         cam->unk4 = (frame + 1) * 0.016666666f;
         ACTIVE = 1;
         ACCEPTED = 0;
-        cam->frame = frame;
-        cam->time = frame;
         func_00117B04(owner, D_007307C4, 1, 1.0f);
         func_0013FA78(0);
         D_007308AC = func_0038AE10(m, 4, 16);
@@ -144,7 +146,9 @@ void func_00142C70(void) {
                 frame = D_007308A0;
                 cam = D_006A59F8;
                 cam->frame = frame;
+#ifndef VERSION_SCPS_15096
                 cam->time = frame;
+#endif
                 cam->unk4 = (frame + 1) * 0.016666666f;
             } else if (!(active = ACTIVE)) {
                 int back = func_00124FCC(func_00497C90(0));
@@ -158,7 +162,9 @@ void func_00142C70(void) {
                     frame = first < frame ? frame : first;
                     D_00730930 = frame;
                     cam->frame = frame;
+#ifndef VERSION_SCPS_15096
                     cam->time = frame;
+#endif
                     cam->unk4 = (frame + 1) * 0.016666666f;
                 } else if (ahead > 0) {
                     register Camera *cam asm("t3"); /* matching device: register pin */
@@ -169,7 +175,9 @@ void func_00142C70(void) {
                     frame = frame < last ? frame : last;
                     D_00730930 = frame;
                     cam->frame = frame;
+#ifndef VERSION_SCPS_15096
                     cam->time = frame;
+#endif
                     cam->unk4 = (frame + 1) * 0.016666666f;
                 }
                 func_0013FA78(1);

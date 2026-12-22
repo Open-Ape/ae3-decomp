@@ -8,7 +8,9 @@ extern struct {
     float step;
     int unknown8, frames;
     int frame, unk14;
+#ifndef VERSION_SCPS_15096
     float position;
+#endif
 } *D_006A59F8;
 extern void *D_006A5AA4;
 extern void func_001177C8(void *, int, int, int);
@@ -45,7 +47,9 @@ void func_001305AC(CastCatalog *catalog) {
             func_0011866C(D_006A5AA4, i);
         }
     }
+#ifndef VERSION_SCPS_15096
     D_006A59F8->position = 0.0f;
+#endif
     D_006A59F8->frame = 0;
     D_006A59F8->step = 0.016666666f;
     func_00131AF8(D_006A5AA8);
@@ -59,6 +63,24 @@ extern void func_00116970(void *, int);
 extern void func_00116320(void *, int);
 extern void func_00131B04(void *, int);
 
+#ifdef VERSION_SCPS_15096
+int func_001306F0(void) {
+    int done = 0;
+    int frame = D_006A59F8->frame;
+    if (frame >= D_006A59F8->frames - 1) {
+        frame = D_006A59F8->frames - 1;
+        done = 1;
+    }
+    func_001151C0(D_006A5AA0, frame);
+    func_00116970(D_006A5AA4, frame);
+    func_00116320(D_006A5AB0, frame);
+    func_00131B04(D_006A5AA8, frame);
+    frame++;
+    D_006A59F8->frame = frame;
+    D_006A59F8->step = (frame + 1) * 0.016666666f;
+    return done;
+}
+#else
 /* Both paths advance the same scene. Mode 1 samples a fractional position
  * and uses its integer part for the cast and event tracks. */
 int func_001306F0(void) {
@@ -96,3 +118,4 @@ int func_001306F0(void) {
     }
     return done;
 }
+#endif
