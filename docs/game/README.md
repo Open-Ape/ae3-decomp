@@ -1,4 +1,10 @@
 # How the game works
 
-Filled in as code is understood. So far: [memory-map.md](memory-map.md), where the game code and the Sony SDK
-libraries are in the executable, and [cpp-classes.md](cpp-classes.md), C++ class names found in its strings.
+Filled in as code is understood. So far:
+
+- [memory-map.md](memory-map.md): where the game code, the open-source libraries and the Sony SDK libraries are in the
+  executable
+- [cpp-classes.md](cpp-classes.md): C++ class names found in its strings, and functions named from their own signatures
+
+How the PAL and the Japanese version differ from the NTSC-U one is described in
+[docs/build/versions.md](../build/versions.md#what-differs-in-the-pal-version).

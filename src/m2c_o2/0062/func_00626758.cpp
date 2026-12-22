@@ -1,9 +1,7 @@
 // std::basic_ostringstream<char>::basic_ostringstream(ios_base::openmode __mode = ios_base::out), the
 // complete-object constructor (C1, mapped as _ZNSt15ostringstream_cC1Ei) of GCC 3.2 libstdc++:
 //   : __ostream_type(NULL), _M_stringbuf(__mode | ios_base::out) { this->init(&_M_stringbuf); }
-// The compiled function is 0x160 bytes: the 0xA0-byte body plus its exception landing pads, which the split
-// lists as a separate function func_006267F8 (0xC0 bytes). All 0x160 bytes equal retail, but
-// tools/check_one.sh reports DIFFERS (size) until the split counts func_006267F8 as part of func_00626758.
+// The function is 0x160 bytes: the 0xA0-byte body and its exception landing pads (0xC0 bytes at 0x006267F8).
 /* GCC 3.2 libstdc++ ostringstream pieces shared with the constructor/destructor next to this file */
 // Minimal placeholder copies of the GCC 3.2 libstdc++ stream classes used by std::ostringstream<char>
 // (func_00626758 = complete-object constructor C1, func_006268B8 = complete-object destructor D1).
@@ -13,7 +11,7 @@
 // not emitted here. basic_ostream<char> and basic_ostringstream<char> are plain placeholder classes;
 // `#pragma interface` keeps their vtables / VTT out of these objects too (the library has them once).
 // Out-of-line members, vtables and the VTT are mapped to their retail addresses in
-// config/cpp_symbols_boot7_s03.txt.
+// config/cpp_symbols.txt.
 #pragma interface
 namespace std {
 

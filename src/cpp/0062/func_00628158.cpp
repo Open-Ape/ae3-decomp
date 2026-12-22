@@ -2,10 +2,8 @@
 // func_00415828 = __throw_logic_error, D_00772900 = _S_empty_rep_storage, func_00627F00 = _Rep::_S_create,
 // func_00626D20 = _S_copy_chars (declared throw(): it only calls memcpy, so the try/catch(...) around it leaves no
 // landing pad). The allocator() temporary in 'a == allocator()' gives the extra 16 bytes of stack frame.
-// All 46 instructions are identical to retail. The split still counts the next 9 instructions as part of this
-// function: D_00628210 is _init (crti/crtn .init: jal frame_dummy func_001000A0, jal __do_global_ctors_aux
-// func_00428AB8), which crt0 loads at 0x0010032C; func_00628234 is _fini. D_00628210 needs to become its own
-// function in the split for the size check to pass.
+// It is the last compiled function of .text. After it come _init (func_00628210, crti/crtn .init: jal frame_dummy
+// func_001000A0, jal __do_global_ctors_aux func_00428AB8), which crt0 loads at 0x0010032C, and _fini (func_00628234).
 
 #include "common.h"
 struct allocator {

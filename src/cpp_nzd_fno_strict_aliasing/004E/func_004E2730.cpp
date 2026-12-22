@@ -74,14 +74,22 @@ struct Movie {
     Movie() throw() { func_0024BB00(this); }
     u8 pad0[8];
     s32 state;
-#ifdef VERSION_SCPS_15096
-    u8 padC[0x48];
+    u8 padC[0x18 - 0xC];
+#ifndef VERSION_SCPS_15096
+    s32 id18; /* the older class has no transfer number */
+#endif
+    s32 info;
+#ifndef VERSION_SCPS_15096
+    s32 map, iopBuffer; /* the older class has no map and no IOP buffer */
+#endif
+    u8 pad28[0x60 - 0x28];
     s32 frame;
-    u8 pad58[0x20];
-#else
-    u8 padC[0x54];
-    s32 frame;
-    u8 pad64[0x124];
+#ifndef VERSION_SCPS_15096
+    s32 unk64; /* the older class has only one of the two times */
+#endif
+    u8 pad68[0x88 - 0x68];
+#ifndef VERSION_SCPS_15096
+    char path[256]; /* the older class does not keep the path */
 #endif
     s32 unk188;
     u8 pad18C[0x70];
@@ -110,10 +118,9 @@ struct Overlay {
 };
 struct Credits {
     virtual ~Credits();
-#ifdef VERSION_SCPS_15096
     u8 pad4[0x17C];
-#else
-    u8 pad4[0x18C];
+#ifndef VERSION_SCPS_15096
+    u8 shown, pad181[15]; /* not in the Japanese version */
 #endif
 };
 
@@ -129,11 +136,10 @@ struct Screen {
     u8 padF8[8];
     u64 last, total;
     s32 clip;
-#ifdef VERSION_SCPS_15096
-    u8 isWide, isTall, unk116, unk117;
-#else
-    u8 interlaced, isWide, isTall, unk117;
+#ifndef VERSION_SCPS_15096
+    u8 interlaced; /* not in the Japanese version */
 #endif
+    u8 isWide, isTall, unk117;
     f32 delay;
     Overlay *overlay;
     Credits *credits;
@@ -297,7 +303,7 @@ static inline void drawCentered(s32 texture, s32 w, s32 h)
 
 #ifdef VERSION_SCPS_15096
 extern "C" {
-extern const Name D_JP_006C10F0;
+extern const Name D_JP_006C10F0; /* "ageing", one more copy of the name D_006E3850 */
 void func_0031A7D8(s32, s32, s32, s32, s32, s32, s32);
 }
 

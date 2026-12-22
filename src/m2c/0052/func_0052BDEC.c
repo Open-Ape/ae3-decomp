@@ -58,7 +58,6 @@ M2C_UNK func_00626D48(s32, void *);                 /* extern */
 void func_00525430(s32 arg0, void *arg1);           /* static */
 void func_005254BC(void *arg1, M2C_UNK);            /* static */
 void func_0052C528(void *arg0);                     /* static */
-extern u8 D_00647930;
 extern s32 D_006499AC;
 extern M2C_UNK D_00692010;
 extern u8 D_0069201C;
@@ -109,18 +108,18 @@ Decompilation failure in function func_00522BD8:
 Cannot find branch target .L00522BC4
 */
 
+/* Is this a demo disc? The Japanese version compares the language number, the later versions keep the answer in a flag. */
 #ifdef VERSION_SCPS_15096
-extern s32 D_006354CC; /* language */
-static inline _Bool isLanguage(s32 language) { return D_006354CC == language; }
+extern s32 D_006354CC;
+static inline _Bool isDemo(void) { return D_006354CC == 1; }
+#else
+extern u8 D_00647930;
+static inline _Bool isDemo(void) { return D_00647930; }
 #endif
 
 void func_0052BDEC(void **arg0) {
     func_0029B120();
-#ifdef VERSION_SCPS_15096
-    if (!isLanguage(1)) {
-#else
-    if (D_00647930 == 0) {
-#endif
+    if (!isDemo()) {
         M2C_FIELD(*arg0, void (**)(void **), 0x14)(arg0);
     }
 }

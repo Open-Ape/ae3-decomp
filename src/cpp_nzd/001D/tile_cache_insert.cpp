@@ -77,15 +77,17 @@ struct Shape {
     s32 stride; // 0x40
 };
 
+// The class of the fonts in src/cpp/001E/func_001EB964.cpp.
 struct Sheet {
     u8 pad0[8];
-    s32 cols;    // 0x8
-#ifdef VERSION_SCPS_15096
-    u8 padC[0x24 - 0xC];
-#else
-    u8 padC[0x28 - 0xC];
+    s32 cols;     // 0x8
+    u8 padC[0x1C - 0xC];
+#ifndef VERSION_SCPS_15096
+    s32 f1C;      // not in the Japanese version: what follows is 4 bytes lower there
 #endif
-    Shape *shape; // 0x28 (0x24 in the Japanese version)
+    s32 id;       // 0x20: serial number
+    u8 pad24[4];
+    Shape *shape; // 0x28
 };
 
 struct Desc {

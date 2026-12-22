@@ -50,6 +50,8 @@ void func_004363D8(void *start, void *end);
 /* matching device: update the operation bits without changing either flag. */
 static inline void SetOp(Flags *f, s32 v) { f->op = v; }
 
+/* The Japanese version has the older packet: arg2 and mode are 32-bit words, arg3 and arg4 do not exist, and the
+   name starts at 0x1C. */
 #ifdef VERSION_SCPS_15096
 s32 func_001DBD6C(S *s, Req *r, const char *name, s32 arg, s32 arg2, s32 mode) {
     u32 size = (strlen(name) + 0x2C) & ~0xF;

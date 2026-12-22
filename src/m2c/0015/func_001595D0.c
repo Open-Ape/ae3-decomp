@@ -47,10 +47,11 @@ void func_001595D0(void) {
     pct = n < 0x67 ? 100 : n;
     obj = func_0015BA58(func_0015BDE0(), 2);
 #ifdef VERSION_SCPS_15096
-    func_0015BE88(obj, 0xC, 0x1A4);
+    func_0015BE88(obj, 0xC, 448 - 0x1C); /* the picture height is a constant here */
 #else
     func_0015BE88(obj, 0xC, D_00649DC4 - 0x1C);
 #endif
+    /* A conditional expression in all versions: with an if, the Japanese version gets other registers. */
     mode = func_00284178() ? '*' : ':';
     func_0015BE30(obj, "REGN:%s HEAP:%s SYNC%c%d%% STREAM:%d", buf1, buf2, mode, pct, func_0035E3C8());
 }

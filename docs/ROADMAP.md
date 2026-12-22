@@ -1,41 +1,45 @@
 # Roadmap
 
-The [NTSC-U decompilation milestones](decomp-milestones.md) track matched functions and retail code bytes through 100%, with the current backlog and verification criteria.
+## Done
 
-ae3-decomp is the base for a native PC port of Ape Escape 3, built the way OpenGOAL and OpenRAC brought their games
-to PC: the decompiled code compiled as a normal PC program, the console's libraries replaced where the game calls
-them, and a renderer of its own. No emulation. [reape3](https://github.com/Open-Ape/reape3) is used as a research
-tool (traces, checking how the real game behaves); the port does not build on it.
+- **Matching.** Since December 2026 every function that was compiled from C or C++ has a matching source, in the
+  NTSC-U, the PAL and the NTSC-J version. The way there is recorded in [history/progress.md](history/progress.md) and
+  [decomp-milestones.md](decomp-milestones.md).
+- **A strict check.** A match covers the whole function, every address in it and the data that belongs to it
+  ([contributing/workflow.md](contributing/workflow.md)). When this comparison was introduced, a review of the whole
+  tree found three functions that had been counted although a table or a string of theirs was wrong, one that had
+  passed through a loophole, and 14 functions that had been listed as original assembly although they were compiled
+  code. All of them match now. `python3 tools/progress.py --complete` fails if a compiled function has no matching
+  source.
 
-## What the port needs from the decompilation
+## Next
 
-Every function the game can run must be decompiled. Two kinds of decompiled code are kept apart:
+The work goes on with the sources themselves. All functions keep matching while the sources change, and the check stays
+as it is. The goals for this repository, in no fixed order except that the last one needs the fourth:
 
-- **matched:** rebuilds the original bytes exactly; this is what progress counts.
-- **functional:** behaves the same but is not byte-exact yet. It lets the port run before everything matches, is
-  listed separately, and is matched later. It never counts as matched.
+1. **Names and types.** Most functions of the game are named after their address, and about half of the sources still
+   use the placeholders of the decompiler (`M2C_FIELD`, `arg0`). The goal is real names and real structs, each with a
+   reason that others can check ([contributing/style.md](contributing/style.md)).
+2. **Shared headers.** About 8,500 source files define the structs they use themselves, and the declarations of one
+   function can differ from file to file. The goal is one declaration for each class and each function, in headers that
+   all files include.
+3. **Fewer matching devices.** Register pins, empty asm statements, volatile accesses and extra compiler options stand
+   where no plain form is known that gives the retail instructions. The goal is plain code with the right types and
+   statement order.
+4. **Data.** The sources refer to the game's tables, strings and other data by address. The goal is definitions in the
+   order of the original files, within the limits that [LEGAL.md](../LEGAL.md) sets.
+5. **A linked executable.** So far the functions are compared one by one. The goal is to link the objects, the data and
+   the 28 assembly functions into a file with the SHA-1 of the retail executable. That also checks what a comparison of
+   single functions cannot show: the order of the files and the space between them.
 
-Code that is only assembly so far cannot be used by a PC build. Inline PS2 assembly inside matched files (VU0 and
-128-bit helpers) gets plain C replacements on the port's side; the matching sources stay as they are.
+Alongside, [game/README.md](game/README.md) describes how the game works, as far as it is understood.
 
-## Order of work
+## The PC port
 
-`tools/reachability.py` lists what the game can reach that has no C yet, nearest to the entry point first.
+A native PC port is planned as a project of its own that builds on this one: the decompiled code compiled as a normal
+PC program, the console's libraries replaced where the game calls them, and a renderer of its own. No emulation.
+OpenGOAL and OpenRAC brought their games to PC this way. [reape3](https://github.com/Open-Ape/reape3) serves as a
+research tool (traces, checks of how the real game behaves); the port does not build on it.
 
-1. The boot and main-loop chain: functions reached by direct calls from the entry point.
-2. The C++ systems the game creates first, reached through vtables.
-3. The rest of the reachable code, largest first. Code nothing reaches comes last.
-
-## Milestones
-
-1. Boot chain fully decompiled (matched or functional).
-2. Platform inventory: every call into the Sony libraries (disc, memory card, pads, sound, GS sync), the list of what
-   the port replaces.
-3. First host build: a slice of the decompiled code compiled for PC and run with test inputs.
-4. The game boots natively with a placeholder renderer.
-5. Native renderer: the game's frames drawn on the GPU; widescreen and higher resolutions follow.
-
-## Alongside
-
-- Renderer research: how the game builds a frame (DMA chains, VU1 programs), written up in docs/game/.
-- Naming and documenting systems as they are understood (docs/game/).
+The port needs what the list above brings: readable code, real types and the data. Inline PS2 assembly in matched files
+(VU0 and 128-bit helpers) gets plain C replacements on the port's side; the matching sources stay as they are.

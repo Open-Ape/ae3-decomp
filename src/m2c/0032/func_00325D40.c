@@ -171,7 +171,6 @@ s32 func_00325D40(void *arg0) {
         if (temp_v0 == 0) {
             return func_0033E5D8(temp_s1);
         }
-        /* Duplicate return node #4. Try simplifying control flow for better match */
         return var_t6;
     }
     return var_t6;

@@ -172,7 +172,6 @@ s32 func_0054408C(void *arg0) {
 block_2:
             M2C_FIELD(arg0, s32 *, 0x14) = (s32) (M2C_FIELD(arg0, s32 *, 0x14) + 1);
         }
-        /* Duplicate return node #3. Try simplifying control flow for better match */
         func_002C5D6C(M2C_FIELD(arg0, s32 *, 8));
         func_00288798();
         return 0;
@@ -182,7 +181,6 @@ block_2:
             func_002D2D18();
             return func_002EB3C4();
         }
-        /* Duplicate return node #3. Try simplifying control flow for better match */
         func_002C5D6C(M2C_FIELD(arg0, s32 *, 8));
         func_00288798();
         return 0;

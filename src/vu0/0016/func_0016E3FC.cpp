@@ -2,6 +2,7 @@
    guesses. */
 /* matching device: -mvu0-use-vf1-vf31 enables the vector builtins. */
 #include "common.h"
+#include "effect_random.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 typedef int Words __attribute__((vector_size(16)));
@@ -25,13 +26,7 @@ struct VectorRange {
     s128 fromMin, fromMax, toMin, toMax;
 };
 
-#ifdef VERSION_SCPS_15096
-/* The Japanese version has no func_00168DF0. It calls the random vector function that keeps its seed in memory. */
-#define func_00168DF0 func_00359DE4
-#endif
-
 extern "C" {
-Vec func_00168DF0(void);
 s128 func_0044BD3C(f32, f32, f32, f32);
 /* matching device: the definition takes the result address and the range address as plain words. */
 VectorCurve func_0049E710(s128 from, s128 delta, const VectorRange *range);
@@ -58,11 +53,11 @@ static inline VectorCurve sample(const RangeSet *const set, const s32 i)
     const VectorRange *range = &set->range[i];
     s128 from = set->range[i].fromMin;
     Vec spread = __builtin_mips5900_vsub(15, (Vec)set->range[i].fromMax, (Vec)from, spread);
-    Vec offset = __builtin_mips5900_vmul(15, spread, func_00168DF0(), offset);
+    Vec offset = __builtin_mips5900_vmul(15, spread, randomVector(), offset);
     s128 to = set->range[i].toMin;
     Vec toSpread = __builtin_mips5900_vsub(15, (Vec)set->range[i].toMax, (Vec)to, toSpread);
     s128 start = (s128)__builtin_mips5900_vadd(15, (Vec)from, offset, offset);
-    Vec toOffset = __builtin_mips5900_vmul(15, toSpread, func_00168DF0(), toOffset);
+    Vec toOffset = __builtin_mips5900_vmul(15, toSpread, randomVector(), toOffset);
     s128 end = (s128)__builtin_mips5900_vadd(15, (Vec)to, toOffset, toOffset);
     s128 one = func_0044BD3C(1.0f, 1.0f, 1.0f, 1.0f);
     s32 x = set->range[i].lane[0].absolute != 0;

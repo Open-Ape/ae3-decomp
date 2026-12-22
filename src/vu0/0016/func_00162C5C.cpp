@@ -1,5 +1,6 @@
 /* matching device: -mvu0-use-vf1-vf31 for the two matrix transforms. */
 #include "m2c_ee_packed.h"
+#include "effect_random.h"
 
 namespace EmitterEvaluation {
 
@@ -18,18 +19,6 @@ void func_00441F40(Matrix *);
 Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 void func_00162BC4(State *, Matrix *, Matrix *);
 }
-
-/* The Japanese version has no generator of its own for the effects: it draws from the shared one. */
-#ifdef VERSION_SCPS_15096
-extern "C" {
-extern u8 D_00698E48[];
-f32 func_0036F4D4(void *);
-}
-static inline f32 randomUnit() { return func_0036F4D4(D_00698E48); }
-#else
-extern "C" f32 func_00168DAC();
-static inline f32 randomUnit() { return func_00168DAC(); }
-#endif
 
 /* Curve and sample layouts follow the initialization in func_00162198. */
 struct Curve {

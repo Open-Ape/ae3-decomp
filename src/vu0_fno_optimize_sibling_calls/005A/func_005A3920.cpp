@@ -1,6 +1,7 @@
 /* matching device: -fno-optimize-sibling-calls keeps the last calls before the shared epilogue. */
 #include "common.h"
 #include "m2c_ee_packed.h"
+#include "random_range.h"
 
 /* Layouts inferred from the calls and field accesses. Field names are guesses. */
 struct Track {
@@ -57,47 +58,19 @@ struct Action {
     u8 pad7C[0xB8 - 0x7C];
     s32 phase;
 };
-struct Random;
 struct State;
 
 extern "C" {
 extern f32 D_00635484, D_00635488;
-extern Random D_00698E48;
 void func_00344798(Actor *);
 s32 func_00350754(Control *);
 void func_00330E9C(Vehicle *);
 State *func_0033E804(Actor *, s32, f32, f32);
-f32 func_0036F548(Random *, f32, f32);
 void func_00349DF4(void *, s128, s32);
 void *func_0052565C(s32);
 void func_002B1238(void *, f32);
 State *func_00339DEC(Actor *);
 }
-
-#ifdef VERSION_SCPS_15096
-/* A random number from 0 up to 1, drawn from the VU0 generator. */
-static inline f32 random_unit()
-{
-    typedef float Lanes __attribute__((vector_size(16)));
-    /* matching device: vf0 supplies the constant 1. */
-    register Lanes one asm("vf0");
-    Lanes drawn;
-    f32 value;
-    /* matching device: draw with an asm statement, so that the subtraction follows directly. The number is read as
-       well as written, which keeps its register free of the values before it. */
-    __asm__ volatile("vrnext.x %0,R" : "+j"(drawn));
-    drawn = __builtin_mips5900_vsubbc(1, drawn, one, 8, drawn);
-    /* matching device: read the low vector word as a float. */
-    __asm__("sll %0,%1,0" : "=r"(value) : "r"(drawn));
-    return value;
-}
-
-static inline f32 random_between(f32 low, f32 high)
-{
-    f32 unit = random_unit();
-    return low + (high - low) * unit;
-}
-#endif
 
 static inline s128 SetY(s128 v, f32 y)
 {
@@ -153,22 +126,13 @@ extern "C" State *func_005A3920(Action *self)
     }
     actor->offset = m2c_ee_vec4_bits(0.0f, 6.0f, 0.0f, 0.0f);
     if (--self->sway <= 0) {
-#ifdef VERSION_SCPS_15096
-        self->rate = random_between(-5.0f, 5.0f);
-#else
-        self->rate = func_0036F548(&D_00698E48, -5.0f, 5.0f);
-#endif
+        self->rate = randomRange(-5.0f, 5.0f);
         s32 longest = 100;
         if (Turning(self)) {
             self->rate *= 2.0f;
             longest = 30;
         }
-#ifdef VERSION_SCPS_15096
-        f32 limit = longest;
-        self->sway = (s32)(random_unit() * limit) + 20;
-#else
-        self->sway = (s32)func_0036F548(&D_00698E48, 0.0f, (f32)longest) + 20;
-#endif
+        self->sway = (s32)randomUpTo((f32)longest) + 20;
     }
     self->angle += self->rate * D_00635488;
     self->rate = (self->rate + self->angle * -0.5f) * 0.98f;

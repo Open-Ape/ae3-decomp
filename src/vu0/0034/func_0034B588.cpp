@@ -1,6 +1,7 @@
 /* Picks a random goal point between the body and its target node. */
 #include "common.h"
 #include "m2c_ee_packed.h"
+#include "random_range.h"
 
 /* matching device: -mvu0-use-vf1-vf31 enables the VU0 vector operations. */
 typedef float Vec __attribute__((vector_size(16)));
@@ -110,10 +111,8 @@ static inline f32 clamp(f32 value, f32 low, f32 high)
 extern "C" {
 extern const s128 D_007128C0;
 extern s32 D_00697CF0;
-extern u32 D_00698E48;
 Node *func_00352868(Action *);
 f32 func_0034B3C0(Body *, s32, f32);
-f32 func_0036F548(void *, f32, f32);
 void func_00441F40(Matrix *);
 f32 func_0036DA14(f32);
 f32 func_0036DBF4(f32);
@@ -136,28 +135,6 @@ static inline Matrix rotateY(f32 angle)
     m.r[3].q = r3;
     return Matrix(m);
 }
-
-#ifdef VERSION_SCPS_15096
-/* The older code draws its random numbers from the VU0 generator, inline. */
-static inline f32 Random01()
-{
-    /* matching device: vf0 supplies one. */
-    register Vec unit asm("vf0");
-    Vec r;
-    f32 x;
-    /* matching device: the draw changes the generator, so nothing may move across it. */
-    asm volatile("vrnext.x %0,R" : "=j"(r));
-    r = __builtin_mips5900_vsubbc(1, r, unit, 8, r);
-    /* matching device: move the low word to a scalar. */
-    asm("sll %0,%1,0" : "=r"(x) : "r"(r));
-    return x;
-}
-static inline f32 Random(f32 low, f32 high)
-{
-    f32 x = Random01();
-    return low + (high - low) * x;
-}
-#endif
 
 extern "C" void func_0034B588(Action *self)
 {
@@ -183,17 +160,9 @@ extern "C" void func_0034B588(Action *self)
         /* matching device: hold the direction in s5 across the calls below. */
         register Vec dir asm("s5") = (Vec)normalize(flat);
         /* a random point towards the target, 5 to 35 units away; the spread narrows with progress */
-#ifdef VERSION_SCPS_15096
-        f32 distance = Random01() * left * 30.0f + 5.0f;
-#else
-        f32 distance = func_0036F548(&D_00698E48, 0.0f, left) * 30.0f + 5.0f;
-#endif
+        f32 distance = randomUpTo(left) * 30.0f + 5.0f;
         f32 range = (left + 1.0f) * 1.5707961f;
-#ifdef VERSION_SCPS_15096
-        Matrix m = rotateY(Random(-range, range));
-#else
-        Matrix m = rotateY(func_0036F548(&D_00698E48, -range, range));
-#endif
+        Matrix m = rotateY(randomRange(-range, range));
         Vec step = __builtin_mips5900_vmulf(15, dir, distance, dir);
         Vec turned = turn(m, step);
         Vec p = __builtin_mips5900_vadd(15, (Vec)base, turned, (Vec)base);

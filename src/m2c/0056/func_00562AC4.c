@@ -211,7 +211,6 @@ void func_00562AC4(void *arg0) {
         if (var_t6 != 0) {
             if ((((s32) M2C_FIELD(temp_s0, s32 *, 0xC) >> 6) & 1) && (*M2C_FIELD(arg0, s32 **, 0x18) != 0)) {
                 var_a1 = 1;
-                /* Duplicate return node #7. Try simplifying control flow for better match */
                 func_003167E0(temp_s1, var_a1);
                 return;
             }

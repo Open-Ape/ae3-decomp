@@ -1,6 +1,6 @@
 // bool FileControl_default::initializeSifCmd(int, int, int, int): registers the SIF command handler, sends the
 // setup parameters to the IOP side, waits for its reply registers and allocates the transfer buffer.
-// SifParam::instance is a function-local static (names in config/cpp_symbols_boot4_m26.txt).
+// SifParam::instance is a function-local static (names in config/cpp_symbols.txt).
 #include "common.h"
 
 extern "C" {

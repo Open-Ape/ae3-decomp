@@ -1,4 +1,4 @@
-/* matching device: diagnostic folder options -Os -G0 -fforce-addr */
+/* matching device: folder options -Os -G0 -fforce-addr */
 #include "common.h"
 
 typedef float v4sf __attribute__((vector_size(16)));

@@ -1,5 +1,6 @@
-// Ape Escape 3 (PAL), SCES_536.42: functions that differ from NTSC-U, by their name in this repository (the
-// NTSC-U address) and their address in this executable. Every other name is placed by config/SCES_536.42.map.txt.
+// Ape Escape 3 (PAL), SCES_536.42: functions that differ from NTSC-U, and functions and data that the map does not place
+// or places wrongly, by their name in this repository (the NTSC-U address) and their address in this executable. D_PAL_...
+// exists only in this version. Every other name is placed by config/SCES_536.42.map.txt.
 func_0012250C = 0x0012250C; // type:func
 func_0012C010 = 0x0012C130; // type:func
 func_00159B68 = 0x00159C88; // type:func

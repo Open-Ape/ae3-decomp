@@ -174,6 +174,15 @@ static inline Vec forward()
 
 }
 
+/* Two modes of the body that the Japanese version does not look at. */
+#ifdef VERSION_SCPS_15096
+#define IN_MODE_1(body) false
+#define IN_MODE_7(body) false
+#else
+#define IN_MODE_1(body) ((body)->mode == 1)
+#define IN_MODE_7(body) ((body)->mode == 7)
+#endif
+
 extern "C" {
 /* matching device: caller-side types; the definition uses its own names or result type for the same registers. */
 f32 func_0044C3A8(s128);
@@ -233,11 +242,7 @@ void func_00336ECC(Action *self)
     s32 ready = 0;
     if (func_003439A0(body, 4) && func_0034522C(body) >= 0.5f)
         ready = 1;
-#ifdef VERSION_SCPS_15096
-    if (!ready || (body->flags & 0x1000) || body->blocked) {
-#else
-    if (!ready || (body->flags & 0x1000) || body->mode == 1 || body->blocked) {
-#endif
+    if (!ready || (body->flags & 0x1000) || IN_MODE_1(body) || body->blocked) {
         self->direction = body->facing;
         func_00336C38(self, 0, 0);
     } else {
@@ -302,12 +307,7 @@ void func_00336ECC(Action *self)
         }
         if (best) {
             if (best->type == 1) {
-                
-#ifdef VERSION_SCPS_15096
-                if (body->mode != 14) { follow = 1; named = 1; mode = 3; chosen = best->name; } else { follow = 1; named = 1; mode = 2; chosen = best->name; }
-#else
-                if (body->mode != 14 && body->mode != 7) { follow = 1; named = 1; mode = 3; chosen = best->name; } else { follow = 1; named = 1; mode = 2; chosen = best->name; }
-#endif
+                if (body->mode != 14 && !IN_MODE_7(body)) { follow = 1; named = 1; mode = 3; chosen = best->name; } else { follow = 1; named = 1; mode = 2; chosen = best->name; }
             } else if (best->type == 2) {
                 named = 0;
                 follow = 1;

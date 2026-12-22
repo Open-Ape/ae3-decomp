@@ -1,9 +1,6 @@
-// STATUS: every instruction matches retail at -O2 -G0 (check with ../verify.py, which runs compare_obj with the
-// true function boundaries); tools/check_one.sh reports DIFFERS (size) only because the split merged the next
-// function(s) into this symbol. It needs those names declared in the split before check_one can report OK.
 // func_00419498: std::locale::_Impl::_M_install_facet(const locale::id *, facet *) (GCC 3.2 libstdc++ locale.cc
-// shape, placeholder names). The split merged the next function into this symbol: 0x004195C8 is a facet
-// subclass constructor (facet(refs), then its vtable), compared here as func_004195C8.
+// shape, placeholder names). The next function, func_004195C8, is a facet subclass constructor (facet(refs), then
+// its vtable).
 // func_00622820 = vector<facet *>::_M_fill_insert, func_00417328 / func_00417338 = facet::_M_add_reference /
 // _M_remove_reference, func_00417268 = facet::facet(size_t), D_0069E634 = locale::id::_S_highwater.
 typedef unsigned int size_t;

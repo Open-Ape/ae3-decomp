@@ -10,7 +10,7 @@ objdiff compares a "target" object (the retail code) with a "base" object (our c
 and its reports feed progress trackers such as ByteMatch and decomp.dev. For every C/C++ file under src/ this writes:
   build/objdiff/target/<unit>.s and .o   the retail assembly (from asm/) of the functions the file defines
   base: build/obj/<file>.o               the object tools/build.sh compiled
-Functions that have no source yet are grouped per asm/ file into target-only units ("nonmatching/<file>"), so a
+Functions without a matching source are grouped per asm/ file into target-only units ("nonmatching/<file>"), so a
 report covers the whole executable. Needs mips-linux-gnu-as; run tools/build.sh first so the base objects exist.
 The assembler runs on every CPU core, and a target file whose text has not changed since the last run keeps its
 object, so after the first run only the files touched by new matches are assembled again.

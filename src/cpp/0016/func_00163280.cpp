@@ -1,4 +1,5 @@
 #include "common.h"
+#include "effect_random.h"
 
 namespace EmitterSpawn {
 
@@ -10,18 +11,6 @@ extern s32 D_0063D580;
 f32 func_0049DAC0(Curve *, f32, f32, f32);
 s32 func_00162A74(State *, s32);
 }
-
-/* The Japanese version has no generator of its own for the effects: it draws from the shared one. */
-#ifdef VERSION_SCPS_15096
-extern "C" {
-extern u8 D_00698E48[];
-f32 func_0036F4D4(void *);
-}
-static inline f32 randomUnit() { return func_0036F4D4(D_00698E48); }
-#else
-extern "C" f32 func_00168DAC();
-static inline f32 randomUnit() { return func_00168DAC(); }
-#endif
 
 /* Curve and span layouts follow the initialization in func_00162198. */
 struct Curve {

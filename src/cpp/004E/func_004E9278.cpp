@@ -21,12 +21,15 @@ extern "C" s32 func_004E9278(Fade *p)
         func_0026CD6C(0.2f);
 #ifdef VERSION_SCPS_15096
         if (!p->first) {
-#else
-        if (!p->first && D_006354CC != 14) {
-#endif
             Name n = D_006E4AA0;
             func_00362178(n);
         }
+#else
+        if (!p->first && D_006354CC != 14) {
+            Name n = D_006E4AA0;
+            func_00362178(n);
+        }
+#endif
     }
     p->time += D_00635488;
     if (p->time < 2.0f)

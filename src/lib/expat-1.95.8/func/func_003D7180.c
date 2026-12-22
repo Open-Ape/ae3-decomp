@@ -2,9 +2,8 @@
 
 /*
  * expat 1.95.8 (xmlparse.c) as built in the game (x030926, -O2 -G8, XML_CONTEXT_BYTES 1024).
- * The split's func_003D7180 block (832 bytes) is four expat functions: XML_GetBuffer (0x003D7180),
- * XML_StopParser (0x003D7330), XML_ResumeParser (0x003D7388) and XML_GetParsingStatus (0x003D7468).
- * Each is written here under its own address; func_003D7180 can only match once the split ends it at 0x003D732C.
+ * Four expat functions in a row, each under its own address: XML_GetBuffer (0x003D7180), XML_StopParser
+ * (0x003D7330), XML_ResumeParser (0x003D7388) and XML_GetParsingStatus (0x003D7468).
  */
 typedef struct Parser Parser;
 typedef struct Encoding Encoding;

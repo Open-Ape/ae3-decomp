@@ -1,8 +1,4 @@
 /* func_003AD608 / func_003AD9E0: texture setup from a TIM2 picture / from a texture descriptor.
-   NOTE: asm/ has no glabel at 0x003AD9E0, so the split gives func_003AD608 one 0x6A0-byte body that really holds
-   two functions (the second starts after the nop at 0x003AD9DC with its own prologue). check_one.sh can therefore
-   not report a match for func_003AD608 until the split gets "glabel func_003AD9E0" (0x2C8 bytes, up to
-   func_003ADCA8). Measured at their own sizes, both functions are identical to retail with this file.
    Built with x030926 -O2 -G0.
    Retail behaves as if (nearly) every memory access had alias set 0, which is what -fno-strict-aliasing gives.
    This file gets the same result with types alone: union-member accesses get alias set 0 in GCC 3.2, so the

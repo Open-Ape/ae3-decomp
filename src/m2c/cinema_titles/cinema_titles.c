@@ -38,15 +38,15 @@ void func_00130268(void *owner, const char *title) {
     for (i = 0; i < 24; i++) {
 #ifdef VERSION_SCPS_15096
         if (!func_0042C44C(D_00631AF8[i].title, title)) {
+            func_00371424(func_002716BC(), &D_0072F700[i], 1);
+        }
 #else
         func_001E8728(D_006C7690, D_00631AF8[i].title, D_0072FA00, 64);
         if (!func_0042C44C(D_0072FA00, title)) {
-#endif
             func_00371424(func_002716BC(), &D_0072F700[i], 1);
-#ifndef VERSION_SCPS_15096
             break;
-#endif
         }
+#endif
     }
 }
 

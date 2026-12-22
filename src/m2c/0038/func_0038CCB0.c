@@ -1,4 +1,3 @@
-/* Diagnostic draft only. See NOTE.md. */
 #include "common.h"
 typedef struct { int id, handle, flip; f32 level; s32 a, b; } Mixer;
 extern void func_0038D9CC(int,int);

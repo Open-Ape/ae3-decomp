@@ -49,14 +49,19 @@ s32 func_00362178(const Name &);
 static inline void advance(Panel *self)
 {
 #ifdef VERSION_SCPS_15096
+    /* The Japanese version goes on from the last entry to the first one. */
     if (self->count > 1) {
-#else
-    if (self->count > 1 && self->index < self->count - 1) {
-#endif
         if (++self->index >= self->count)
             self->index = 0;
         func_00362178(self->change);
     }
+#else
+    if (self->count > 1 && self->index < self->count - 1) {
+        if (++self->index >= self->count)
+            self->index = 0;
+        func_00362178(self->change);
+    }
+#endif
     if (self->active)
         func_00295658(self, 0, self->count == 1);
 }
@@ -124,14 +129,19 @@ extern "C" void func_00295A84(Panel *self)
         advance(self);
     } else if (action == 3 || action == 7) {
 #ifdef VERSION_SCPS_15096
+        /* And back from the first entry to the last one. */
         if (self->count > 1) {
-#else
-        if (self->count > 1 && self->index > 0) {
-#endif
             if (--self->index < 0)
                 self->index = self->count - 1;
             func_00362178(self->change);
         }
+#else
+        if (self->count > 1 && self->index > 0) {
+            if (--self->index < 0)
+                self->index = self->count - 1;
+            func_00362178(self->change);
+        }
+#endif
         if (self->active)
             func_00295658(self, 0, self->count == 1);
     } else if (func_0038AA78(input, 0) == 5) {

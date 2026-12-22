@@ -1,26 +1,117 @@
 # Building
 
-Status: the baserom check, the split and per-function comparison work. Linking a whole executable does not exist yet.
+A build compiles every source and compares every function with the retail executable. No complete executable is linked
+yet.
 
-1. `python3 tools/check_baserom.py`
-2. Install splat (`python3 -m pip install "splat64[mips]"`, tested with 0.50.1) and split from the repository root:
-   `python3 -m splat split config/SCUS_975.01.yaml` (about two minutes). It writes `asm/` and `linker/`, which are
-   ignored by git. The first run found about 25,000 functions in `.text` and suggested about 200 file boundaries
-   from jump tables in `.rodata`.
-3. Install the compiler (Linux or WSL), see [toolchain.md](toolchain.md): unpack EE GCC 3.2 to
-   `~/ee-toolchains/x040921` (or set `EE_GCC_DIR`), and the 030926 build next to it in `~/ee-toolchains/x030926`
-   (the libraries in `src/lib` name it in their `build.compiler` file), and EE GCC 2.96 in `~/ee-toolchains/x2.96` for the
-   SDPR2 sound layer and the Sony SDK (`src/lib/sdpr2`, `src/lib/sdk`), and EE GCC 2.9-991111 in
-   `~/ee-toolchains/x2.9-991111` for the older SDK objects (`src/lib/sdk/991111`). Install EE GCC revision `2.9-ee-991111-01` in
-   `~/ee-toolchains/x2.9-991111-01` for the VU projection routines. Under WSL on 64-bit Ubuntu it needs
-   `sudo dpkg --add-architecture i386 && sudo apt install libc6:i386 libstdc++6:i386 zlib1g:i386`.
-4. `bash tools/build.sh` compiles every C/C++ file under `src/` with `-Os -G0` (override with `CFLAGS`) and runs
-   `tools/compare_obj.py` on each object: every function named `func_XXXXXXXX` is compared byte for byte with
-   retail at that address. Fields the linker fills in (call targets, `%hi`/`%lo` address halves, `$gp` offsets,
-   branches to other functions) are computed the way the linker would, because every symbol is named after its
-   retail address (`func_XXXXXXXX`, `D_XXXXXXXX`), and compared too; only references that cannot be placed (data in
-   the object's own sections) stay masked and are reported as "unresolved". A function also has to be exactly as
-   long as the original (alignment padding after it excepted): a shorter version that matches only the start of
-   the original is reported as `DIFFERS (size)`. Sources are staged in a Linux temporary directory because the 32-bit compiler cannot
-   read files on Windows drives. Functions reported OK are listed in `build/matched.txt`, and the run ends with
-   `tools/progress.py`: matched functions and code bytes out of everything splat found.
+Everything runs on Linux. These steps start from a fresh 64-bit Ubuntu; on Windows use Ubuntu in WSL.
+
+## 1. Packages
+
+```
+sudo dpkg --add-architecture i386
+sudo apt update
+sudo apt install git python3 python3-venv curl xz-utils libc6:i386 binutils-mips-linux-gnu
+```
+
+The compilers are 32-bit programs and need the 32-bit C library, `libc6:i386`. `binutils-mips-linux-gnu` is for the
+`--diff` option of `tools/check_one.sh` and for the optional tools around objdiff and decomp-permuter; the build itself
+runs without it.
+
+## 2. The executable
+
+Copy `SCUS_975.01` from your own disc into `baserom/` and check it:
+
+```
+git clone https://github.com/Open-Ape/ae3-decomp.git && cd ae3-decomp
+cp /path/to/SCUS_975.01 baserom/
+python3 tools/check_baserom.py
+```
+
+## 3. The split
+
+[splat](https://github.com/ethteck/splat) disassembles the executable. The function list and the function sizes come
+from its output, so use the version the project uses, 0.50.1. Current Ubuntu does not let `pip` install into the
+system, so it goes into a virtual environment, here `.venv` in the repository:
+
+```
+python3 -m venv .venv
+.venv/bin/pip install "splat64[mips]==0.50.1"
+.venv/bin/python -m splat split config/SCUS_975.01.yaml
+```
+
+This takes one or two minutes and writes `asm/`, `assets/` and `linker/`, which Git ignores like everything else taken
+from the game. All tools read `asm/`. Split again when `config/symbol_addrs.txt` gets a new function or another size.
+
+## 4. The compilers
+
+The executable was built with five releases of Sony's EE GCC ([toolchain.md](toolchain.md)). All are in the
+[compiler collection of decomp.me](https://github.com/decompme/compilers/releases/tag/compilers). Each one goes into a
+folder of its own in `~/ee-toolchains`, so that `bin/ee-gcc` lies directly in it:
+
+| Folder | Archive | Used for |
+|---|---|---|
+| `x040921` | `ee-gcc3.2-040921.tar.xz` | the game's own code |
+| `x030926` | `ee-gcc3.2-030926.tar.gz` | zlib, expat, Lua, newlib, GCC's own libraries, the Sg2 sound engine, the graphics packet library |
+| `x2.96` | `ee-gcc2.96.tar.xz` | the SDPR2 sound layer and part of the Sony SDK |
+| `x2.9-991111` | `ee-gcc2.9-991111.tar.xz` | most of the Sony SDK, the C library's string routines |
+| `x2.9-991111-01` | `ee-gcc2.9-991111-01.tar.xz` | four SDK sources, among them the VU projection matrices |
+
+```
+get() {
+  mkdir -p ~/ee-toolchains/$1
+  curl -L https://github.com/decompme/compilers/releases/download/compilers/$2 -o /tmp/$2
+  tar xf /tmp/$2 -C ~/ee-toolchains/$1
+}
+get x040921 ee-gcc3.2-040921.tar.xz
+get x030926 ee-gcc3.2-030926.tar.gz
+get x2.96 ee-gcc2.96.tar.xz
+get x2.9-991111 ee-gcc2.9-991111.tar.xz
+get x2.9-991111-01 ee-gcc2.9-991111-01.tar.xz
+```
+
+`x040921` alone is enough to check the game's own code with `tools/check_one.sh`; the full build needs all five. If the
+collection lies somewhere else, set `EE_GCC_DIR` to the `x040921` folder: the others are looked up next to it.
+
+## 5. Build
+
+```
+bash tools/build.sh
+python3 tools/progress.py --complete
+```
+
+`tools/build.sh` compiles every C and C++ file under `src/` and compares the objects with the executable. A first build
+takes a few minutes on a machine with many processor cores. `JOBS=16 bash tools/build.sh` compiles 16 files at the same
+time; without `JOBS`, half of the processors are used. The build ends with the numbers of `tools/progress.py`.
+`--complete` lists every function that is neither matched nor known assembly, and fails if there is one.
+
+- The options are `-Os -G0`, or those in the `build.flags` file of the source's folder. `build.compiler` names another
+  compiler folder, `build.assembler` another folder to take the assembler from, and `build.skip` files that are only
+  included by others ([src/README.md](../../src/README.md)).
+- Objects go to `build/obj/`, the names of the matched functions to `build/matched.txt`.
+- Sources are copied to a temporary Linux folder first, because the 32-bit compilers cannot read files on Windows
+  drives.
+- Two sources cannot have the same file name, since each object is named after its source (`tools/stage_sources.py`
+  stops the build).
+
+What is compared, and when a function counts as matched:
+[workflow.md](../contributing/workflow.md#what-counts-as-a-match).
+
+## Check one file
+
+```
+bash tools/check_one.sh src/m2c/0021/func_0021AFB8.c --diff
+```
+
+This compiles one file in a temporary folder and compares it, which takes a few seconds. It does not touch the results
+of the full build, so several can run at once. `--diff` shows each function that differs next to the retail code. The
+report looks like this:
+
+```
+func_0021AFB8: 92 bytes, 0 relocated fields, 0 unresolved: OK (matches)
+```
+
+## All versions
+
+The PAL and the Japanese version are built from the same sources. Each needs its own executable and its own split:
+[versions.md](versions.md). `bash tools/prepush.sh` runs the repository check and then builds NTSC-U and every other
+version that is set up. Run it before a pull request.

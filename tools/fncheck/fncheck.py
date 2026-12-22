@@ -1,7 +1,7 @@
 """Functional-equivalence check of a function against captures recorded by reape3 (PS2X_FNCHECK).
 
-For code that cannot byte-match (no matching compiler) this shows the C does what the game's code does on real
-inputs: the captured entry state is run through an R5900 interpreter, every call the code makes is answered with
+For C that does not match byte for byte this shows whether it does what the game's code does on real inputs: the
+captured entry state is run through an R5900 interpreter, every call the code makes is answered with
 the recorded callee effects (memory it changed, registers it returned), and the end state is compared.
 
   retail     mode A: runs the retail bytes of the function on each capture; must reproduce the recorded end state

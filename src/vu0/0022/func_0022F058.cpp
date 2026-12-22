@@ -154,9 +154,17 @@ struct Root {
 };
 struct Dialog {
     virtual ~Dialog();
-    u8 pad4[0x34C];
+    u8 pad4[0x238];
+#ifndef VERSION_SCPS_15096
+    u8 pad23C[0x28]; /* four members that are not in the Japanese version, see func_0028AD58 */
+#endif
+    u8 pad264[0xEC];
     s32 choice;
+#ifdef VERSION_SCPS_15096
+    u8 pad354[0x2F4]; /* the older dialog has room for fewer characters */
+#else
     u8 pad354[0x40C];
+#endif
     Dialog(int) {}
 };
 struct View {
@@ -236,8 +244,15 @@ extern Input D_006496F8;
 extern Pad D_00699D38[];
 extern u8 D_00698E48[];
 extern void *D_006981A8;
+/* Is this a demo disc? The Japanese version compares the language number, the later versions keep the answer in a flag. */
+extern s32 D_006354CC;
+#ifdef VERSION_SCPS_15096
+static inline bool isDemo() { return D_006354CC == 1; }
+#else
 extern bool D_00647930;
-extern s32 D_00635470, D_006354CC;
+static inline bool isDemo() { return D_00647930; }
+#endif
+extern s32 D_00635470;
 extern f32 D_00635488;
 extern const Vec D_00647CB0[], D_00648070[], D_00648340[], D_00648890[];
 extern Choice D_00648520[], D_00648560[], D_006486F0[], D_00648768[];
@@ -369,7 +384,11 @@ s32 func_003713F8(Table *, Name);
 void func_00371424(Table *, const Name &, s32);
 void func_003714F4(Table *, Name, Name);
 s32 func_0038AA78(Pad *, s32);
+#ifdef VERSION_SCPS_15096
+void func_0038C1A0(View *, s32);
+#else
 void func_0038C1A0(View *, s32, const char *, const char *);
+#endif
 void func_0038C444(View *, s32);
 void func_0038C618(View *, f32, f32);
 void func_0038C638(View *);
@@ -381,6 +400,14 @@ f32 func_004748AC(u128, u128);
 void func_004F1C30(Title *, const char *, Handler, s32);
 void func_0022F058(Title *, Step *);
 }
+
+/* A number of screen lines as a part of the height, which the later versions fix at 448. */
+#ifdef VERSION_SCPS_15096
+extern "C" s32 D_00649DC4; /* screen height */
+#define LINE_PLACE(y) ((y) / D_00649DC4)
+#else
+#define LINE_PLACE(y) ((y) / 448.0f)
+#endif
 
 static inline Words pack(f32 x, f32 y, f32 z, f32 w)
 {
@@ -412,6 +439,16 @@ static inline u128 sub(Vec a, Vec b)
     Vec r;
     r = __builtin_mips5900_vsub(15, a, b, r);
     return (u128)r;
+}
+
+/* The place of one line of the main menu; the later versions move it by a table for the language. */
+static inline u128 mainMenuLine(u128 pos, s32 language, s32 line)
+{
+#ifdef VERSION_SCPS_15096
+    return pos;
+#else
+    return add((Vec)pos, D_00647CB0[language * 4 + line]);
+#endif
 }
 
 static inline Words withW(Words v, f32 w)
@@ -564,35 +601,35 @@ void func_0022F058(Title *self, Step *step)
             self->menu.slots.mode[2] = 4;
         }
         NameList names = D_006E8040;
-        s32 aspect = D_006354CC;
+        s32 language = D_006354CC;
         func_00257800(&self->menuList, 1, 4, 0, 0);
         func_0028E758(&self->menu, 4, 3, "/etc/title", "ui_title", "ui_title_menu");
         self->menu.slots.mode[4] = 4;
         for (s32 i = 0; i < 4; i++) {
-            if (D_00647930) {
+            if (isDemo()) {
                 func_0028E96C(&self->menu, i + 5, 4, names.name[i]);
                 self->menu.slots.set(i + 5, 4);
                 Item *item = func_0028EB48(&self->menu, i + 5, 0);
-                u128 pos = add((Vec)pack(item->x, item->y, 0, 0), (Vec)pack(0.140625f, 4.0f / 448.0f, 0, 0));
+                u128 pos = add((Vec)pack(item->x, item->y, 0, 0), (Vec)pack(0.140625f, LINE_PLACE(4.0f), 0, 0));
                 if (i == 0) {
                     self->menu.slots.offsetX[5] = 0.0f;
-                    self->menu.slots.offsetY[5] = 12.0f / 448.0f;
-                    pos = add((Vec)pos, (Vec)pack(0, 12.0f / 448.0f, 0, 0));
+                    self->menu.slots.offsetY[5] = LINE_PLACE(12.0f);
+                    pos = add((Vec)pos, (Vec)pack(0, LINE_PLACE(12.0f), 0, 0));
                 }
                 if (i == 2) {
                     self->menu.slots.offsetX[7] = 0.0f;
-                    self->menu.slots.offsetY[7] = -12.0f / 448.0f;
-                    pos = add((Vec)pos, (Vec)pack(0, -12.0f / 448.0f, 0, 0));
+                    self->menu.slots.offsetY[7] = LINE_PLACE(-12.0f);
+                    pos = add((Vec)pos, (Vec)pack(0, LINE_PLACE(-12.0f), 0, 0));
                 }
-                pos = add((Vec)pos, D_00647CB0[aspect * 4 + i]);
+                pos = mainMenuLine(pos, language, i);
                 Words scale = pack(0.8f, 0.8f, 1, 1);
                 func_002579F8(&self->menuList, 0, i, pos, scale, 0, 0, func_0035AB88("default"));
             } else {
                 func_0028E96C(&self->menu, i + 5, 4, names.name[i]);
                 self->menu.slots.set(i + 5, 4);
                 Item *item = func_0028EB48(&self->menu, i + 5, 0);
-                u128 pos = add((Vec)pack(item->x, item->y, 0, 0), (Vec)pack(0.140625f, 4.0f / 448.0f, 0, 0));
-                pos = add((Vec)pos, D_00647CB0[aspect * 4 + i]);
+                u128 pos = add((Vec)pack(item->x, item->y, 0, 0), (Vec)pack(0.140625f, LINE_PLACE(4.0f), 0, 0));
+                pos = mainMenuLine(pos, language, i);
                 Words scale = pack(0.8f, 0.8f, 1, 1);
                 func_002579F8(&self->menuList, 0, i, pos, scale, 0, 0, func_0035AB88("default"));
             }
@@ -607,8 +644,13 @@ void func_0022F058(Title *self, Step *step)
             func_0028E96C(&self->menu, i + 10, 9, names.name[i]);
             self->menu.slots.set(i + 10, 4);
             Item *item = func_0028EB48(&self->menu, i + 10, 0);
-            u128 pos = add((Vec)pack(item->x, item->y, 0, 0), (Vec)pack(0.15625f, 4.0f / 448.0f, 0, 0));
-            pos = add((Vec)pos, D_00648070[aspect * 3 + i]);
+            u128 pos = add((Vec)pack(item->x, item->y, 0, 0), (Vec)pack(0.15625f, LINE_PLACE(4.0f), 0, 0));
+#ifdef VERSION_SCPS_15096
+            if (i == 1)
+                pos = sub((Vec)pos, (Vec)pack(0.03125f, 0, 0, 0));
+#else
+            pos = add((Vec)pos, D_00648070[language * 3 + i]);
+#endif
             Words scale = pack(0.8f, 0.8f, 1, 1);
             func_002579F8(continued, 0, i, pos, scale, 0, 0, func_0035AB88("default"));
         }
@@ -624,8 +666,13 @@ void func_0022F058(Title *self, Step *step)
             func_0028E96C(&self->menu, i + 16, 14, names.name[i]);
             self->menu.slots.set(i + 16, 4);
             Item *item = func_0028EB48(&self->menu, i + 16, 0);
-            u128 pos = add((Vec)pack(item->x, item->y, 0, 0), (Vec)pack(0.13671875f, 4.0f / 448.0f, 0, 0));
-            pos = add((Vec)pos, D_00648340[aspect * 2 + i]);
+            u128 pos = add((Vec)pack(item->x, item->y, 0, 0), (Vec)pack(0.13671875f, LINE_PLACE(4.0f), 0, 0));
+#ifdef VERSION_SCPS_15096
+            if (i == 1)
+                pos = add((Vec)pos, (Vec)pack(0.0390625f, 0, 0, 0));
+#else
+            pos = add((Vec)pos, D_00648340[language * 2 + i]);
+#endif
             Words scale = pack(0.8f, 0.8f, 1, 1);
             func_002579F8(survival, 0, i, pos, scale, 0, 0, func_0035AB88("default"));
         }
@@ -813,6 +860,10 @@ void func_0022F058(Title *self, Step *step)
         self->limit = 30.0f;
         startMusic(self);
         setVolume(self);
+#ifdef VERSION_SCPS_15096
+        /* The older version starts to fade in here, the later ones at the end of the next state. */
+        func_0026CD6C(0.25f);
+#endif
         func_0025B2AC(step);
         break;
     }
@@ -835,7 +886,9 @@ void func_0022F058(Title *self, Step *step)
             }
         }
         if (ready) {
+#ifndef VERSION_SCPS_15096
             func_0026CD6C(0.25f);
+#endif
             func_0025B2AC(step);
         }
         break;
@@ -939,16 +992,26 @@ void func_0022F058(Title *self, Step *step)
                 func_0025B284(select, -1);
                 func_0025B284(step, 27);
                 func_0025B208(step, 25, 0);
-            } else if (!D_00647930 && input.down(0x400) && input.down(0x800) && input.down(0x2000)
-                       && input.down(0x4000) && input.down(2)) {
+            }
+#ifdef VERSION_SCPS_15096
+            else if (input.down(0x400) && input.down(0x800) && input.down(0x2000) && input.down(0x4000)
+                     && input.down(2)) {
                 sound("COM2_SYS_StageClear_Peace");
                 func_0025B284(select, -1);
                 func_0025B284(step, 22);
             }
+#else
+            else if (!isDemo() && input.down(0x400) && input.down(0x800) && input.down(0x2000) && input.down(0x4000)
+                     && input.down(2)) {
+                sound("COM2_SYS_StageClear_Peace");
+                func_0025B284(select, -1);
+                func_0025B284(step, 22);
+            }
+#endif
         } else {
             Selection chosen = *func_00256F00(&self->menuList);
             if (chosen.row == 0) {
-                if (D_00647930) {
+                if (isDemo()) {
                     func_002707C8();
                     Table *table = func_002716BC();
                     func_003714F4(table, D_006E8230, func_0035AB88(D_006E84D8));
@@ -1023,7 +1086,11 @@ void func_0022F058(Title *self, Step *step)
         self->timer = 0.0f;
         self->options = new Options;
         self->view = new View;
+#ifdef VERSION_SCPS_15096
+        func_0038C1A0(self->view, 1);
+#else
         func_0038C1A0(self->view, 1, "/static", "ui_static");
+#endif
         func_0038C618(self->view, 1.0f, 0.0f);
         func_0038C444(self->view, 1);
         self->options->view = self->view;
@@ -1033,7 +1100,7 @@ void func_0022F058(Title *self, Step *step)
     case 15: {
         Pad *p = D_00699D38;
         Input *in = &D_006496F8;
-        if (D_00647930) {
+        if (isDemo()) {
             self->timer += D_00635488;
             if (func_0038AA78(p, 0) == 5 || func_0038AA78(p, 0) == 6 || in->on(0x400) || in->on(0x2000)
                 || func_0038AA78(p, 4) == 1 || func_0038AA78(p, 4) == 2 || func_0038AA78(p, 4) == 3
@@ -1095,10 +1162,14 @@ void func_0022F058(Title *self, Step *step)
     case 17:
         if (!func_0025B758(self, "SurvivalSelect")) {
             if (self->result) {
-                if (D_00647930)
+#ifdef VERSION_SCPS_15096
+                func_0025B2AC(step);
+#else
+                if (isDemo())
                     leave(self, step, 3);
                 else
                     func_0025B2AC(step);
+#endif
             } else {
                 func_0025B284(step, 8);
             }
@@ -1146,7 +1217,7 @@ void func_0022F058(Title *self, Step *step)
     case 22:
         if (!func_0025B758(self, "ModeSelect")) {
             self->dialog = newDialog();
-            if (D_00647930)
+            if (isDemo())
                 func_0028B560(self->dialog, 1, 1, "/etc/ime", "ui_ime", D_006486F0);
             else
                 func_0028B560(self->dialog, 1, 1, "/etc/ime", "ui_ime", D_00648560);
@@ -1154,7 +1225,7 @@ void func_0022F058(Title *self, Step *step)
         }
         break;
     case 23:
-        if (D_00647930) {
+        if (isDemo()) {
             self->timer += D_00635488;
             if (func_0038AA78(pad, 0) == 5 || func_0038AA78(pad, 0) == 6 || input.on(0x400)
                 || input.on(0x2000) || input.on(0x800) || input.on(0x4000)
@@ -1178,7 +1249,7 @@ void func_0022F058(Title *self, Step *step)
             s32 choice = self->dialog->choice;
             if (choice) {
                 Name key;
-                if (D_00647930)
+                if (isDemo())
                     key = func_0035AB88(D_006486F0[choice].key);
                 else
                     key = func_0035AB88(D_00648560[choice].key);

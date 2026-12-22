@@ -13,6 +13,8 @@ first, by the linker's own rules:
   instructions load, and what lies there has to be the same: the whole string, every entry of the table, the whole
   constant. It has to lie in the same kind of section. One item of the object can have only one address, and two items
   cannot share bytes; otherwise no linker could make the retail file from this object.
+  The numbers that a function loads from memory have to stand in the same order and at the same distances as in retail:
+  the compiler lists them in the order in which the source needs them, so another order means another source.
 - A reference that cannot be placed stays masked; the report counts it as "unresolved" (--unresolved lists them).
 
 Data that the object defines under a name with a known address is compared as well. Exit code 0 only if everything that
@@ -30,6 +32,7 @@ FILE_OFFSET = 0x000FF000  # .text to .sdata are one segment: file offset = addre
 SHT_PROGBITS, SHT_SYMTAB, SHT_REL, SHT_REGINFO, SHF_EXECINSTR = 1, 2, 9, 0x70000006, 4
 STT_NOTYPE, STT_OBJECT, STT_FUNC, STT_SECTION = 0, 1, 2, 3
 R_MIPS_32, R_MIPS_26, R_MIPS_HI16, R_MIPS_LO16, R_MIPS_GPREL16, R_MIPS_PC16 = 2, 4, 5, 6, 7, 10
+ADDIU, LWC1 = 0x09, 0x31  # opcodes
 FIELD = {R_MIPS_26: 0x03FFFFFF, R_MIPS_HI16: 0xFFFF, R_MIPS_LO16: 0xFFFF, R_MIPS_GPREL16: 0xFFFF,
          R_MIPS_PC16: 0xFFFF, R_MIPS_32: 0xFFFFFFFF}
 
@@ -160,6 +163,7 @@ class Comparison:
         for index in obj.functions:
             self.link(index)
         self.check_layout()
+        self.check_constant_order()
 
     def item_starts(self):
         """Where referenced items begin in each data section: named objects, targets of pointers in data, and of the
@@ -337,6 +341,49 @@ class Comparison:
             if (section, start) in wrong:
                 self.trouble[index].setdefault(
                     offset, f"{self.obj.sections[section]['name']}+0x{start:X} {wrong[section, start]}")
+
+    def check_constant_order(self):
+        """The compiler writes the numbers that a function loads from memory into a pool of that function, in the order in
+        which the source first needs them. The distances in the pool have to be those of retail. Otherwise the source
+        needs the numbers in another order than the original did, or the original needed one more (or one less) of them,
+        even if the instructions are the same."""
+        for index, functions in self.obj.functions.items():
+            contents = self.obj.contents(index)
+            code = struct.unpack(f"<{len(contents) // 4}I", contents[:len(contents) & ~3])
+            for _, value, size, _ in functions:
+                pool = {}  # (data section, offset there) -> (retail address, first use)
+                for used_in, offset, section, start, address in self.uses:
+                    if (used_in == index and value <= offset < value + size
+                            and self.loads_float(code, offset // 4, (value + size) // 4)):
+                        pool.setdefault((section, start), (address, offset))
+                numbers = sorted(pool.items())
+                for ((section, start), (address, _)), ((section2, start2), (address2, use)) in zip(numbers, numbers[1:]):
+                    if section == section2 and address2 - address != start2 - start:
+                        name = self.obj.sections[section]["name"]
+                        self.trouble[index].setdefault(
+                            use, f"the numbers at {name}+0x{start:X} and +0x{start2:X} lie at {address:08X} and "
+                                 f"{address2:08X} in retail, so the original needed them in another order")
+
+    @staticmethod
+    def loads_float(code, at, end):
+        """True if the instruction at `at` loads a float register, or puts the address of one into a register that the
+        next instruction to use it loads from."""
+        insn = code[at]
+        if insn >> 26 == LWC1:
+            return True
+        if insn >> 26 != ADDIU:
+            return False
+        register = insn >> 16 & 31
+        for later in code[at + 1:end]:
+            opcode, rs, rt, rd = later >> 26, later >> 21 & 31, later >> 16 & 31, later >> 11 & 31
+            if opcode == LWC1 and rs == register:
+                return later & 0xFFFF == 0
+            reads_rt = opcode in (0, 4, 5, 0x14, 0x15, 0x1C, 0x1F) or opcode >= 0x28 and opcode not in (0x31, 0x36, 0x37)
+            if opcode not in (2, 3, 0x0F) and rs == register or reads_rt and rt == register:
+                return False
+            if rd == register and opcode in (0, 0x1C) or rt == register and not reads_rt:
+                return False
+        return False
 
     def function(self, index, value, size, address):
         """(relocated fields, [(offset, symbol)] unresolved, first difference or None) of one function."""

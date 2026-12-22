@@ -1,7 +1,7 @@
 #include "common.h"
 typedef struct { s128 lo, hi; } Name;
 
-extern const char D_006DB6F0[];
+extern const char D_006DB6F0[]; /* container name in the message: "deque", in the Japanese version "vector" */
 u32 func_001E1A58(void **);
 #ifdef VERSION_SCPS_15096
 /* at() of a std::vector; the later versions keep the records in a std::deque */

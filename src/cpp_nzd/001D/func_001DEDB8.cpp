@@ -67,9 +67,13 @@ struct vector {
     _Tp &at(u32 __n) { _M_range_check(__n); return _M_start[__n]; }
 };
 
+// The sheet class of tile_cache_insert.cpp and func_001EB964.cpp.
 struct Sheet {
     u8 pad0[0x1C];
-    s32 f1C;
+#ifndef VERSION_SCPS_15096
+    s32 f1C; // not in the Japanese version: what follows is 4 bytes lower there
+#endif
+    s32 id;  // 0x20: serial number, set by func_001EB964
 };
 
 struct Entry {
@@ -110,7 +114,7 @@ extern "C" Entry *func_001DEDB8(Grid *self, Key *k, s32 a2)
     for (list<Entry *>::iterator it = l->begin(); it != l->end(); it++) {
         Entry *e = *it;
 #ifdef VERSION_SCPS_15096
-        if (e->id == id && k->sheet->f1C == e->sheet->f1C) {
+        if (e->id == id && k->sheet->id == e->sheet->id) {
             e->time = self->frame;
             return e;
         }

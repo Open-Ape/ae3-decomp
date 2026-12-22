@@ -1,7 +1,7 @@
 // func_00366354: map[std::string(D_00714AE8)] = true (operator[] inlined), then map[std::string(D_00714B00)] = true
 // through the out-of-line operator[] (func_005B7E24) on the std::map<std::string, bool> D_00698188.
 // func_005B7704 = lower_bound, func_005B7784 = insert_unique(hint, v); func_005B7EF0 = the iterator copy ctor that
-// was left out of line for the by-value hint (TIter, config/cpp_symbols_boot16_m23.txt); func_00626FB0 = string copy
+// was left out of line for the by-value hint (TIter, config/cpp_symbols.txt); func_00626FB0 = string copy
 // ctor, func_005B7DE4 = ~pair.
 #include "common.h"
 typedef unsigned int size_t;

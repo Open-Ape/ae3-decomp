@@ -49,7 +49,7 @@ void func_004363D8(void *start, void *end);
 static inline void SetOp(Flags *f, s32 v) { f->op = v; }
 
 #ifdef VERSION_SCPS_15096
-/* The Japanese code is the same as in func_001DBC28, with another command number. */
+/* Same code as func_001DBC28 with another command number: keep both texts alike. */
 s32 func_001DC33C(S *s, Req *r, const char *name, s32 arg, s32 arg2, s32 arg3, s32 mode) {
     u32 size = (strlen(name) + 0x30) & ~0xF;
     s32 intr = DIntr();

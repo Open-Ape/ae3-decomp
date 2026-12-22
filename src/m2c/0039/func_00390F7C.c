@@ -36,8 +36,8 @@ void func_00390F7C(void) {
     func_003900B8();
 }
 
-/* 0x0039104C: an empty function the split merged into func_00390F7C (retail "jr ra; nop" there; nothing
-   references it, in code or data). Needs func_0039104C = 0x0039104C in config/symbol_addrs.txt and a re-split.
+/* 0x0039104C: an empty function right after func_00390F7C (retail "jr ra; nop" there; nothing references it, in
+   code or data), not a dead end of func_00390F7C.
    Evidence: retail has 1015 empty "jr ra; nop" functions and 91 of them have no reference at all. 90 of those
    91 follow a function ending in jr/j, which the splitter ends by itself. Only 10 functions in the whole binary
    end in an unreachable "jr ra; nop" after a final unconditional b (this one, func_0036F06C, func_0038CCB0,

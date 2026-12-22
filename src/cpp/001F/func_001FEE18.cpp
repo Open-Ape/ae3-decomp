@@ -19,6 +19,8 @@ u32 sceScfGetDateNotation(void);
 #else
 extern u8 D_006354D0;
 #endif
+/* The numbers of the months and of the days, and the slash between them. The Japanese version has them in full-width
+   characters, as it has the three question marks of D_006DDCA8. */
 extern const char *D_00647540[], *D_00647570[];
 extern char D_006DDC80[], D_006DDC88[], D_006DDC98[], D_006DDCA8[];
 extern char D_006DDCB0[], D_006DDCC0[], D_006DDCC8[];

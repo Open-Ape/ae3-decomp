@@ -1,29 +1,37 @@
 #include "common.h"
 
-/* Partial layout inferred from the state and limit checks. */
+/* Part of the demo stream, with the member names of func_0024C164.cpp. The first word of a block is its offset. */
 typedef struct {
     u8 pad0[8];
     s32 state;
-#ifdef VERSION_SCPS_15096
-    u8 padC[0x30];
-    s32 *value;
-    u8 pad40[0x14];
+    u8 padC[0xC];
+#ifndef VERSION_SCPS_15096
+    s32 transfer; /* the older class has no third request number */
+#endif
+    void *header;
+#ifndef VERSION_SCPS_15096
+    void *source; /* the older class loads no map and has no buffer on the IOP */
+    s32 destination;
+#endif
+    u8 pad28[0x20];
+    s32 *block;
+    u8 pad4C[0x14];
+    s32 time;
+#ifndef VERSION_SCPS_15096
+    s32 scaled; /* the older class has only one of the two times */
+#endif
     s32 limit;
-    u8 pad58[4];
-    s32 offset;
-    u8 pad60[0xD];
-    u8 flag;
-#else
-    u8 padC[0x3C];
-    s32 *value;
-    u8 pad4C[0x18];
-    s32 limit;
-    u8 pad68[4];
     s32 offset;
     u8 pad70[0xD];
-    u8 flag;
-#endif
+    u8 reading;
 } Object;
+
+/* The later versions have four more states before these. */
+#ifdef VERSION_SCPS_15096
+enum { STATE_READY = 3, STATE_STARTING = 4, STATE_ENDED = 6 };
+#else
+enum { STATE_READY = 7, STATE_STARTING = 8, STATE_ENDED = 10 };
+#endif
 
 Object *func_003F7018(void);
 s32 func_0024CBFC(Object *obj);
@@ -44,37 +52,33 @@ s32 func_0024CD04(s32 unused, u32 op, s32 a, s32 b)
         func_0024CA3C(obj, a, b);
         goto zero;
     case 4:
-#ifdef VERSION_SCPS_15096
-        obj->state = 6;
-#else
-        obj->state = 10;
-#endif
+        obj->state = STATE_ENDED;
         result = 0;
         break;
     case 8: {
-        s32 limit;
+        s32 time;
         if (func_0024CBFC(obj)) {
             result = -2;
             break;
         }
-#ifdef VERSION_SCPS_15096
-        if (obj->state == 4) {
-#else
-        if (obj->state == 8) {
-#endif
+        if (obj->state == STATE_STARTING) {
             result = -2;
-            /* matching device: keep this exit separate so the limit load is annulled. */
+            /* matching device: keep this exit separate so the load of the time is annulled. */
             asm("");
             break;
         }
 
-        limit = obj->limit;
-        if (limit > 0 && limit < obj->offset + *obj->value) {
+#ifdef VERSION_SCPS_15096
+        time = obj->time;
+#else
+        time = obj->scaled;
+#endif
+        if (time > 0 && time < obj->offset + *obj->block) {
             result = -2;
             break;
         }
         func_0024C7DC(obj, a);
-        obj->flag = 0;
+        obj->reading = 0;
         goto zero;
     }
     case 16:
@@ -82,11 +86,7 @@ s32 func_0024CD04(s32 unused, u32 op, s32 a, s32 b)
             result = -2;
             break;
         }
-#ifdef VERSION_SCPS_15096
-        obj->state = 3;
-#else
-        obj->state = 7;
-#endif
+        obj->state = STATE_READY;
         goto zero;
     /* Include every opcode in the jump table, even the no-ops. */
     case 2:

@@ -46,7 +46,7 @@ typedef struct {
     s32 field098;
     u8 pad09C[0x4];
 #ifndef VERSION_SCPS_15096
-    s32 field0A0;
+    s32 field0A0; /* a vector that is not in the Japanese version */
     s32 field0A4;
     s32 field0A8;
 #endif
@@ -59,10 +59,15 @@ typedef struct {
     s32 field0D0;
     s32 field0D4;
     s32 field0D8;
+    f32 field0DC;
+#ifndef VERSION_SCPS_15096
+    s32 field0E0; /* not in the Japanese version */
+#endif
+    u8 pad0E4[0xC];
 #ifdef VERSION_SCPS_15096
-    u8 pad0D0[0xF0];
+    u8 style[0xE0]; /* three of its members are 64 bits wide here */
 #else
-    u8 pad0DC[0xE4];
+    u8 style[0xD0];
 #endif
     s32 field1C0;
     s32 field1C4;
@@ -78,8 +83,11 @@ typedef struct {
     u8 pad25C[0x4];
     v4sf position;
     s8 flag;
-    u8 pad271[0x23];
+    u8 pad271[0x1F];
+#ifndef VERSION_SCPS_15096
+    s32 field290; /* from here on not in the Japanese version */
     s32 field294;
+#endif
 } State;
 
 /* The three-word ranges are inferred from their begin, end and capacity accesses. */
@@ -97,9 +105,6 @@ void func_004CB1A0(State *self)
     s32 ref8;
     s32 ref4;
     s32 begin;
-#ifndef VERSION_SCPS_15096
-    void *subobject;
-#endif
     void *header8;
     void *header4;
 
@@ -127,9 +132,6 @@ void func_004CB1A0(State *self)
         func_001E2194(handleBC, &D_006DB8E8);
         self->field0BC = 0;
     }
-#ifndef VERSION_SCPS_15096
-    subobject = &self->field294;
-#endif
     func_004CC26C(self->field0D0, self->field0D4, 0);
     firstEntry = self->field0D0;
     lastEntry = self->field0D4;
@@ -138,19 +140,18 @@ void func_004CB1A0(State *self)
     s32 len = ((lastEntry - firstEntry) >> 2) * 4;
     s32 end = self->field0D4;
     end -= len;
-#ifdef VERSION_SCPS_15096
     self->flag = 0;
+#ifdef VERSION_SCPS_15096
     /* matching device: the store as an asm instruction stays behind the other stores. */
     asm("sqc2 $vf0,%0" : "=m"(self->position));
     self->field0D4 = end;
 #else
-    self->flag = 0;
     /* matching device: clear the byte before the vector store while updating the end pointer. */
     asm("" : "+r"(end) : "m"(self->flag));
     self->position = origin;
     self->field0D4 = end;
-    func_004CC48C(subobject);
-    func_004CC474(subobject);
+    func_004CC48C(&self->field294);
+    func_004CC474(&self->field294);
 #endif
     func_004CC5A4(self->field250, self->field254, 0);
     begin = self->field250;

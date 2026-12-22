@@ -104,11 +104,13 @@ loop:
         if (useMgr) {
 #ifdef VERSION_SCPS_15096
             if (!func_001DAC20(mgr, &id2, path, addr, 0, e->size)) {
-#else
-            if (!func_001DAC20(mgr, &id2, path, addr, 0, e->size, 0)) {
-#endif
                 goto fail;
             }
+#else
+            if (!func_001DAC20(mgr, &id2, path, addr, 0, e->size, 0)) {
+                goto fail;
+            }
+#endif
             func_001DA880(mgr, id2, 1, 0);
             func_001DB6A4(mgr, id2, &res2);
             func_001DB798(mgr, id2);

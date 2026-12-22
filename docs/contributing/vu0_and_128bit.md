@@ -1,7 +1,8 @@
 # VU0 and 128-bit code
 
-About 2,000 unmatched functions use VU0 macro instructions and about 750 compare 128-bit values. Both can be
-written so that EE GCC 3.2 (build 040921) produces the retail code; these recipes come from functions that match.
+The EE's registers are 128 bits wide, and the game calculates with vectors on the VU0, mostly through single
+instructions in the normal code (macro mode). 2,175 functions of the NTSC-U executable contain VU0 instructions, and 833
+compare 128-bit values. All of them match with EE GCC; this page collects how their sources are written.
 
 ## Compiler code or hand-written asm?
 
@@ -12,8 +13,9 @@ Look at the registers first.
   build.flags add `-mvu0-use-vf1-vf31` (without it the builtins fail with "unable to find a register to spill").
 - **Hand-written:** fixed higher registers (`vf4`-`vf9`), `mfc1 $8`/`$9`, a self-contained block. Write one
   `__asm__ __volatile__` block (pointers as `"r"`, floats as `"f"`, clobbers `"$8"`, `"memory"`). Put a final `sqc2` in
-  its own one-line asm: GCC then moves it into the `jr ra` delay slot as retail has it. Several are Sony libvu0
-  routines (`sceVu0InterVector` and others), pasted verbatim, and they build with the default flags.
+  its own one-line asm: GCC then moves it into the `jr ra` delay slot as retail has it. Several of these are routines of
+  Sony's libvu0 (`sceVu0InterVector` and others). They are written here as one asm block that follows the retail
+  instructions, and they build with the default flags.
 
 ## VU0 builtins
 
@@ -31,7 +33,7 @@ broadcast fields are encoded x=1, y=2, z=4, w=8. vf0 is `register v4sf z asm("vf
 - To find a builtin's signature, call it with wrong arguments and read the "incompatible type for argument N" errors.
   The names are listed by `grep -ao '[a-z_0-9]*5900_[a-z0-9_]*'` on the compiler's `cc1`.
 
-**Lane of a vector as a float (GetX/GetY/GetZ).** Retail has about 2,700 `sll rd,rs,0` instructions, mostly
+**Lane of a vector as a float (GetX/GetY/GetZ).** Retail has about 2,800 `sll rd,rs,0` instructions, mostly
 `sll t7,a0,0` followed by `mtc1 t7,$f0`: the game's own one-line inline-asm helper that takes the low word of a
 128-bit value. No compiler setting produces `sll rd,rs,0` from C (casts give `dsll32`/`dsra32`, unions go through
 the stack, `vgetf` moves the register directly), so write the helper as retail had it (see
@@ -41,7 +43,19 @@ the stack, `vgetf` moves the register directly), so write the helper as retail h
 
 For other lanes, rotate the lane into the low word first as retail does (`prot3w` for y, `pcpyud` for z), with the
 builtins, then the same `sll`. Other small helpers that retail repeats verbatim are also accepted as inline asm: the
-`ppacw` pack, `pmaxw`/`pminw` clamps, and the square root `mtc1; nop; nop; sqrt.s` (14 places, fixed `$f1`).
+`ppacw` pack, `pmaxw`/`pminw` clamps, and the square root `mtc1; nop; nop; sqrt.s` (fixed `$f1`).
+
+**Random numbers.** The VU0 has a random number generator (register `R`). In the Japanese version most random numbers
+are drawn in place, where the later versions call `func_0036F548`. The draw has to be `volatile`, because retail never
+moves anything across it (`src/vu0/0059/func_00593D10.cpp`):
+
+    register v4sf one asm("vf0");
+    v4sf drawn;
+    f32 part;
+    __asm__ volatile("vrnext.x %0,R" : "+j"(drawn));           /* a number from 1 to 2 */
+    drawn = __builtin_mips5900_vsubbc(1, drawn, one, 8, drawn);
+    __asm__("sll %0,%1,0" : "=r"(part) : "r"(drawn));
+    return low + (high - low) * part;
 
 Other patterns seen: a float constant read through `lui; addiu %lo(D_...); lwc1` is a float literal in .rodata, so
 write the literal; if retail moves a float to VU0 only after a later call, update the float parameter in place
@@ -57,11 +71,18 @@ it before the compiler's own `<?` would (`src/cpp/0039/func_00390908.cpp`), and 
 source may use a device: an empty asm statement (volatile, or with a `"memory"` clobber) as a scheduling barrier, a
 register pin (`register T x asm("reg")`, which GCC 3.2 only honours when `x` is an operand of an asm statement), a
 short asm helper for a few instructions, a `.set noreorder` line, `always_inline`, or a folder whose `build.flags`
-add GCC options (`-fforce-addr`, `-fno-optimize-sibling-calls`, ...) for the functions that need them. Each device
-is marked with a `/* matching device: ... */` comment, so the source says plainly what was needed. A device only
-changes how the compiler orders or allocates the same code. A whole function written as assembly is only used for
-functions the game itself had in assembly (config/original_asm.txt, such as the system-call stubs in
-src/lib/sdk/991111); the game's bytes emitted as data are never a match.
+add GCC options (`-fforce-addr`, `-fno-optimize-sibling-calls`, ...) for the functions that need them. A device only
+changes how the compiler orders or allocates the same code. Most devices are marked with a `/* matching device: ... */`
+comment, so the source says plainly what was needed; [workflow.md](workflow.md#matching-devices) has the rules.
+
+**Whole functions in inline assembly.** The body of a function is a single asm block in two cases only:
+
+- functions that the game itself had in assembly, such as the kernel call stubs (164 of the functions in
+  `config/original_asm.txt`);
+- about 100 vector and matrix routines, most of them in `src/m2c/003B/` and `src/vu0/0040/`. Their fixed registers
+  suggest that the original was a C function around an asm block too: the compiler adds little more than the return.
+
+The game's bytes written as data are never a match.
 
 ## 128-bit compares
 

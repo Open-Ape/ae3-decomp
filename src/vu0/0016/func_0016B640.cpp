@@ -1,5 +1,6 @@
 /* matching device: -Os -G0 -mvu0-use-vf1-vf31 for instruction scheduling and register allocation. */
 #include "common.h"
+#include "effect_random.h"
 
 typedef float v4sf __attribute__((vector_size(16)));
 typedef int v4si __attribute__((vector_size(16)));
@@ -21,15 +22,6 @@ void *func_001657F8(u32);
 v4si func_0044BD3C(float, float, float, float);
 void func_0049E710(void *, s128, s128, void *);
 }
-
-/* The Japanese version has no generator of its own for the effects: it draws from the shared one. */
-#ifdef VERSION_SCPS_15096
-extern "C" v4sf func_00359DE4();
-static inline v4sf randomVector() { return func_00359DE4(); }
-#else
-extern "C" v4sf func_00168DF0();
-static inline v4sf randomVector() { return func_00168DF0(); }
-#endif
 
 struct B_0016B640 {
     void *table;

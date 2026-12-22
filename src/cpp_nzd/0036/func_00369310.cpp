@@ -57,30 +57,28 @@ static inline void *instance()
     return D_006B3EB0;
 }
 
-#ifdef VERSION_SCPS_15096
-extern "C" void func_00369310(Self *object, s32 mode)
+extern "C" void func_00369310(Self *self, s32 mode)
 {
+    /* The Japanese version does not test D_006981D0. */
+#ifdef VERSION_SCPS_15096
     /* matching device: the argument stays in its own register until the state is read, so that the copy fills the
        delay slot of the test. */
-    register Self *argument asm("a0") = object;
+    register Self *argument asm("a0") = self;
     Impl *p = argument->impl;
     p->busy = 1;
     s32 state = p->state;
+    /* matching device: an empty statement keeps the copy of the argument behind the read. */
     asm("" : "+r"(p), "+r"(argument));
-    Self *self = argument;
-    if (state == 100) {
+    self = argument;
 #else
-extern "C" void func_00369310(Self *self, s32 mode)
-{
-    Impl *p;
-
     if (D_006981D0 == 0) {
         return;
     }
-    p = self->impl;
+    Impl *p = self->impl;
     p->busy = 1;
-    if (p->state == 100) {
+    s32 state = p->state;
 #endif
+    if (state == 100) {
         p->idle++;
     } else {
         p->idle = 0;

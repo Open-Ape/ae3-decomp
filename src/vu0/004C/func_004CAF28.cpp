@@ -29,11 +29,21 @@ struct String {
 };
 
 struct Vector { s32 first, last, limit; };
+/* Three members are 64 bits wide in the Japanese version. */
 #ifdef VERSION_SCPS_15096
-struct Style { s32 color[26]; s32 f58; u8 rest[0x74]; };
+typedef s64 Word;
 #else
-struct Style { s32 color[22]; s32 f58; u8 rest[0x74]; };
+typedef s32 Word;
 #endif
+/* The style that func_004CA8B0 copies, with the member names of that file. */
+struct Style {
+    Word field00, field04;
+    s32 field08[11];
+    Word field34;
+    s32 field38[8];
+    s32 field58;
+    u8 pad5C[0x74];
+};
 struct Name { s128 lo, hi; };
 struct List { void *head; };
 
@@ -75,7 +85,7 @@ struct State {
     s32 f098;
     s32 f09C;
 #ifndef VERSION_SCPS_15096
-    s32 f0A0;
+    s32 f0A0; /* a vector that is not in the Japanese version */
     s32 f0A4;
     s32 f0A8;
 #endif
@@ -93,7 +103,7 @@ struct State {
     s32 f0D8;
     f32 f0DC;
 #ifndef VERSION_SCPS_15096
-    s32 f0E0;
+    s32 f0E0; /* not in the Japanese version */
 #endif
     u8 f0E4;
     u8 pad0E5[0x3];
@@ -142,7 +152,7 @@ struct State {
     s32 f288;
     s32 f28C;
 #ifndef VERSION_SCPS_15096
-    s32 f290;
+    s32 f290; /* from here on not in the Japanese version */
     List f294;
     s32 f298;
     u8 pad29C[0x4];
@@ -176,18 +186,18 @@ extern "C" void func_004CAF28(State *self, s32 owner, const Style *style)
     self->f000 = owner;
     Style *own = &self->f0F0;
     new (&self->f004) String;
-#ifndef VERSION_SCPS_15096
+#ifdef VERSION_SCPS_15096
+    new (&self->f008) String;
+#else
     List *list;
-#endif
     {
         Alloc alloc;
         new (&self->f008) String(alloc);
-#ifndef VERSION_SCPS_15096
         /* matching device: finish the string before the list address is taken. */
         asm("" : "+r"(self) : "m"(self->f008));
         list = &self->f294;
-#endif
     }
+#endif
     self->f00C = func_003705AC();
     self->f010 = 0;
     self->f014 = 0;
@@ -238,7 +248,7 @@ extern "C" void func_004CAF28(State *self, s32 owner, const Style *style)
     self->f0DC = 1.0f;
     self->f0E4 = 0;
     self->f0E8 = 300;
-    self->f0F0.f58 = 0;
+    self->f0F0.field58 = 0;
     func_004CA8B0(own, style);
     func_001E3F04(own);
     func_001E3A4C(own);
@@ -282,14 +292,10 @@ extern "C" void func_004CAF28(State *self, s32 owner, const Style *style)
     func_004CC5F4(list);
     self->f290 = 0;
     self->f2A0 = 0;
+    self->f0E0 = 0;
 #endif
     self->f028 = -1;
     /* matching device: store the vector after the scalar fields. */
-#ifdef VERSION_SCPS_15096
     asm("" : : "m"(self->f028));
-#else
-    self->f0E0 = 0;
-    asm("" : : "m"(self->f0E0));
-#endif
     self->f260 = unit;
 }

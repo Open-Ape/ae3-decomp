@@ -68,20 +68,26 @@ static inline bool doStat(Ctl *o, s32 *h, s32 name, sceIoStat *st, s32 x)
     return r;
 }
 
+/* The Japanese version has no c and d, the two values the open method takes after the file mode. */
 #ifdef VERSION_SCPS_15096
-static inline bool doOpen(Ctl *o, s32 *h, s32 name, s32 a, s32 b, s32 c)
+static inline bool doOpen(Ctl *o, s32 *h, s32 name, s32 a, s32 b, s32 e)
 {
-    bool r = o->vt->open(o, h, name, a, b, c, 0);
-#else
-static inline bool doOpen(Ctl *o, s32 *h, s32 name, s32 a, s32 b, s32 c, s32 d, s32 e)
-{
-    bool r = o->vt->open(o, h, name, a, b, c, d, e, 0);
-#endif
+    bool r = o->vt->open(o, h, name, a, b, e, 0);
     if (r) {
         o->state = 6;
     }
     return r;
 }
+#else
+static inline bool doOpen(Ctl *o, s32 *h, s32 name, s32 a, s32 b, s32 c, s32 d, s32 e)
+{
+    bool r = o->vt->open(o, h, name, a, b, c, d, e, 0);
+    if (r) {
+        o->state = 6;
+    }
+    return r;
+}
+#endif
 
 static inline bool doRead(Ctl *o, s32 *h, s32 fd, void *buf, s32 size, s32 x)
 {

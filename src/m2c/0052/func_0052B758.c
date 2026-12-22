@@ -6,16 +6,19 @@ s32 func_0038872C(void *, void *);
 void func_003887E8(void *, void *, void *);
 void func_0052C7E4(void *);
 
-#ifdef VERSION_SCPS_15096
-extern s32 D_006354CC;
-static inline s32 IsModeOne(void) { return D_006354CC == 1; }
-#else
-extern u8 D_00647930;
-#endif
 extern u8 D_00649910[];
 extern M2C_UNK D_006F1598;
 extern M2C_UNK D_006F15A0;
 extern M2C_UNK D_006F15C8;
+
+/* Is this a demo disc? The Japanese version compares the language number, the later versions keep the answer in a flag. */
+#ifdef VERSION_SCPS_15096
+extern s32 D_006354CC;
+static inline _Bool isDemo(void) { return D_006354CC == 1; }
+#else
+extern u8 D_00647930;
+static inline _Bool isDemo(void) { return D_00647930; }
+#endif
 
 /* Each 24-byte record indexes a run of flag bytes. */
 void func_0052B758(void *self)
@@ -29,11 +32,7 @@ void func_0052B758(void *self)
     void *entry;
 
     func_0029AD68(self, 1);
-#ifdef VERSION_SCPS_15096
-    if (!IsModeOne()) {
-#else
-    if (D_00647930 == 0) {
-#endif
+    if (!isDemo()) {
         M2C_FIELD(M2C_FIELD(self, void **, 0), void (**)(void *), 0x10)(self);
         M2C_FIELD(self, s32 *, 0x1B8) = 0;
         u8 *table = D_00649910;
@@ -73,11 +72,7 @@ void func_0052B758(void *self)
         func_0052C7E4(self);
     }
 
-#ifdef VERSION_SCPS_15096
-    if (IsModeOne()) {
-#else
-    if (D_00647930 != 0) {
-#endif
+    if (isDemo()) {
         func_003887E8(self + 0x1B0, &D_006F1598, &D_006F15A0);
         return;
     }

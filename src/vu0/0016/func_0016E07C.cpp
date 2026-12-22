@@ -3,6 +3,7 @@
    guesses. */
 /* matching device: -mvu0-use-vf1-vf31 enables the vector builtins. */
 #include "common.h"
+#include "effect_random.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 typedef int Words __attribute__((vector_size(16)));
@@ -31,15 +32,6 @@ s128 func_0044BD3C(f32, f32, f32, f32);
 /* matching device: the definition takes the result address and the range address as plain words. */
 VectorCurve func_0049E710(s128 from, s128 delta, const VectorRange *range);
 }
-
-/* The Japanese version has no generator of its own for the effects: it draws from the shared one. */
-#ifdef VERSION_SCPS_15096
-extern "C" Vec func_00359DE4();
-static inline Vec randomVector() { return func_00359DE4(); }
-#else
-extern "C" Vec func_00168DF0();
-static inline Vec randomVector() { return func_00168DF0(); }
-#endif
 
 struct Matrix {
     s128 r[4];

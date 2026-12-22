@@ -1,5 +1,6 @@
 /* matching device: enable VU0 registers for vector arithmetic. */
 #include "common.h"
+#include "random_range.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 typedef int Words __attribute__((vector_size(16)));
@@ -57,21 +58,6 @@ static inline s128 SetY(s128 v, f32 y)
 }
 
 #include "mmi.h"
-
-#ifdef VERSION_SCPS_15096
-/* The older code draws its random numbers from the VU0 generator, inline. */
-static inline f32 Random(f32 high)
-{
-    Vec r;
-    f32 x;
-    /* matching device: the draw changes the generator, so nothing may move across it. */
-    asm volatile("vrnext.x %0,R" : "=j"(r));
-    r = __builtin_mips5900_vsubbc(1, r, unit, 8, r);
-    /* matching device: move the low word to a scalar. */
-    asm("sll %0,%1,0" : "=r"(x) : "r"(r));
-    return x * high;
-}
-#endif
 
 static inline Vec Vertical(f32 height)
 {
@@ -139,7 +125,6 @@ struct Record { u8 pad[0x14]; f32 chance; };
 
 extern "C" {
 extern u64 D_006A2F28;
-extern u8 D_00698E48[];
 extern const Name D_007104C0;
 extern const s128 D_007104E0, D_007104F0, D_00710510, D_00710520;
 extern const s128 D_00710530, D_00710540, D_00710550;
@@ -164,7 +149,6 @@ s32 func_003460EC(Actor *, Vec);
 Action *func_0033DB70(Action *, f32);
 /* matching device: the direction is passed in a2 although the callee does not read it. */
 void func_00349134(void *, s32, s128, f32);
-f32 func_0036F548(void *, f32, f32);
 Manager *func_00221644();
 }
 
@@ -308,11 +292,7 @@ extern "C" Action *func_0033D5B4(Action *self)
             Action *old = next;
             next = replacement;
             old->vt[1](old);
-#ifdef VERSION_SCPS_15096
-        } else if (!(actor->flags & 0x80) && Random(100.0f) < record->chance) {
-#else
-        } else if (!(actor->flags & 0x80) && func_0036F548(D_00698E48, 0.0f, 100.0f) < record->chance) {
-#endif
+        } else if (!(actor->flags & 0x80) && randomUpTo(100.0f) < record->chance) {
             Manager *manager = func_00221644();
             Effect *effect = manager->vt[2](manager, D_00710530);
             effect->vt[8](effect);

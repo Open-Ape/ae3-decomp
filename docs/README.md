@@ -1,14 +1,28 @@
 # Documentation
 
-- [build/building.md](build/building.md): setting up and building
-- [build/versions.md](build/versions.md): the two game versions (NTSC-U and PAL) and how one source tree serves both
-- [build/toolchain.md](build/toolchain.md): the original compiler (being identified)
-- [contributing/workflow.md](contributing/workflow.md): how a function gets matched
+## Building
+
+- [build/building.md](build/building.md): setting up, building and checking a single file
+- [build/versions.md](build/versions.md): the three game versions, how one source tree serves them, and what differs
+- [build/toolchain.md](build/toolchain.md): the original compilers and options, and how they were found
+
+## Working on the source
+
+- [../CONTRIBUTING.md](../CONTRIBUTING.md): quick start and rules
+- [contributing/workflow.md](contributing/workflow.md): how a change is checked, what counts as a match, what changes
+  the generated code
 - [contributing/vu0_and_128bit.md](contributing/vu0_and_128bit.md): VU0 builtins, inline asm and 128-bit compares
-- [contributing/style.md](contributing/style.md): names, types, code style
+- [contributing/style.md](contributing/style.md): names and how they are found
 - [../src/README.md](../src/README.md): how the source tree is organised
+
+## The game
+
 - [game/README.md](game/README.md): how the game works (filled in as code is understood)
-- [game/memory-map.md](game/memory-map.md): where the game code and the Sony libraries are in the executable
+- [game/memory-map.md](game/memory-map.md): where the game code and the libraries are in the executable
 - [game/cpp-classes.md](game/cpp-classes.md): C++ class names found in the executable's strings
-- [agents/README.md](agents/README.md): instructions for AI agents
+
+## The project
+
+- [ROADMAP.md](ROADMAP.md): what is done and what comes next
 - [history/progress.md](history/progress.md): progress log
+- [decomp-milestones.md](decomp-milestones.md): the checkpoints of the matching work, with the totals over time

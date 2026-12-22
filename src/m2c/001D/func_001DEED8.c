@@ -11,13 +11,15 @@ typedef struct {
     s32 h;
 } Sub28;
 
+/* The sheet class of src/cpp_nzd/001D/tile_cache_insert.cpp. */
 typedef struct {
-#ifdef VERSION_SCPS_15096
-    u8 pad[0x24];
-#else
-    u8 pad[0x28];
+    u8 pad[0x1C];
+#ifndef VERSION_SCPS_15096
+    s32 f1C;    /* not in the Japanese version: what follows is 4 bytes lower there */
 #endif
-    Sub28 *sub;
+    s32 id;     /* 0x20: serial number */
+    u8 pad24[4];
+    Sub28 *sub; /* 0x28 */
 } Sub8;
 
 typedef struct {

@@ -68,6 +68,13 @@ void func_0027651C(s32, s32);
 void func_0010EFE0(s32, char *);
 void func_0026CCC0(void);
 
+/* The first state in which the scene can be skipped: two states earlier in the Japanese version. */
+#ifdef VERSION_SCPS_15096
+enum { FIRST_SKIP_STATE = 3 };
+#else
+enum { FIRST_SKIP_STATE = 5 };
+#endif
+
 static inline void PlayMotion(Scene *s, char *name) {
     func_0027651C(s->model, 1);
     func_0010EFE0(s->model, name);
@@ -149,11 +156,7 @@ void func_00457734(Scene *self) {
     }
     func_001044B8(self, 1);
     func_0036F508(D_00698E48, 0, 0x50);
-#ifdef VERSION_SCPS_15096
-    if (func_0010BC3C() && self->state >= 3) {
-#else
-    if (func_0010BC3C() && self->state >= 5) {
-#endif
+    if (func_0010BC3C() && self->state >= FIRST_SKIP_STATE) {
         func_0010CD9C(self->fade[0]);
         func_0010CD9C(self->fade[1]);
         func_0010CD9C(self->fade[2]);

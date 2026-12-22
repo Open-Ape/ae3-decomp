@@ -101,17 +101,12 @@ struct Icon {
     const char *texture;
     const char *name;
 };
-#ifdef VERSION_SCPS_15096
-/* matching device: retain quadword alignment without the color vector. */
-struct __attribute__((aligned(16))) Panel {
-#else
 struct Panel {
-#endif
     u8 pad0[0x238];
-#ifdef VERSION_SCPS_15096
     s32 side;
-#else
-    s32 side, height;
+#ifndef VERSION_SCPS_15096
+    /* These four members are not in the Japanese version. */
+    s32 height;
     f32 offset;
     u8 pad244[0xC];
     v4si color;
@@ -127,17 +122,18 @@ struct Panel {
     s32 m318, m31C, m320, m324, m328, m32C, m330, m334;
     u8 pad338[8];
     f32 m340, m344, m348, m34C;
-#ifdef VERSION_SCPS_15096
-    u8 pad328[0x570 - 0x328];
-    s32 sprite;
-    u8 pad574[0x61C - 0x574];
-#else
     u8 pad350[0xC];
-    s32 mode;
-    u8 pad360[0x354];
-    s32 sprite;
-    u8 pad6B8[0xA4];
+#ifndef VERSION_SCPS_15096
+    s32 mode; /* not in the Japanese version */
 #endif
+    u8 pad360[0x23C];
+#ifndef VERSION_SCPS_15096
+    u8 pad59C[0x118]; /* The Japanese version is this much shorter, at three places between 0x364 and 0x6B0. */
+#endif
+    s32 sprite;
+    u8 pad6B8[4];
+    v4si m6C0;
+    u8 pad6D0[0x8C];
     Icon *icon;
 };
 
@@ -267,11 +263,9 @@ static inline bool IsMode(s32 mode) { return D_006354CC == mode; }
 
 extern "C" void func_0028B560(Panel *self, s32 side, s32 bank, const char *package, const char *file, Icon *icon)
 {
-#ifdef VERSION_SCPS_15096
     self->side = side;
-#else
+#ifndef VERSION_SCPS_15096
     self->offset = 0.0f;
-    self->side = side;
     self->mode = 2;
     self->f260 = 16.0f;
     self->height = 10;

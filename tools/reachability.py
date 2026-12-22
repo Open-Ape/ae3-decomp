@@ -1,13 +1,13 @@
-"""Which functions the game can reach, and which of those still have no C: the to-do list for a native port.
+"""Which functions the game can reach, and which of those have no matching source.
 
 usage: python3 tools/reachability.py   (after tools/build.sh, so build/matched.txt is current)
 
-A native port compiles the decompiled C for the PC, so every function the game can run needs C. This walks the
-code from the ELF entry point: direct calls and jumps (`jal`/`j`), function addresses loaded with %hi/%lo (callbacks,
-thread entries), and every function whose address is stored in data (vtables, callback tables), which are reached
-from wherever the data is used. Reached functions without a matching source are written nearest first to
-build/reach_todo.txt ("<depth> <name> <bytes>"; depth 0 = the entry point, "data" = only known from a pointer in
-data). The walk is static: it over-approximates (a pointer in data may be dead) and cannot follow computed jumps.
+A native port needs a source for every function the game can run. This walks the code from the ELF entry point: direct
+calls and jumps (`jal`/`j`), function addresses loaded with %hi/%lo (callbacks, thread entries), and every function whose
+address is stored in data (vtables, callback tables), which are reached from wherever the data is used. Reached
+functions without a matching source are written nearest first to build/reach_todo.txt ("<depth> <name> <bytes>"; depth
+0 = the entry point, "data" = only known from a pointer in data). The walk is static: it over-approximates (a pointer in
+data may be dead) and cannot follow computed jumps.
 """
 import pathlib
 import re

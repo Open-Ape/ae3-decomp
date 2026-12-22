@@ -1,34 +1,58 @@
 # Contributing
 
 1. Read [LEGAL.md](LEGAL.md).
-2. Put your own `SCUS_975.01` in `baserom/` and run `python3 tools/check_baserom.py`. The PAL executable
-   `SCES_536.42` is optional: [docs/build/versions.md](docs/build/versions.md).
-3. Follow [docs/contributing/workflow.md](docs/contributing/workflow.md).
-
-Before pushing: `bash tools/prepush.sh` (repository check plus the full build; every function in `src/` must still
-report OK).
+2. Set up the build with your own `SCUS_975.01`: the quick start below, or
+   [docs/build/building.md](docs/build/building.md) for every step in detail. The PAL and the Japanese executable are
+   optional: [docs/build/versions.md](docs/build/versions.md).
+3. Follow [docs/contributing/workflow.md](docs/contributing/workflow.md): how a change is checked, what counts as a
+   match and what changes the generated code.
 
 ## Quick start
 
-Everything except splat runs under Linux or WSL (Ubuntu):
+Everything runs on Linux, or on Windows in WSL (Ubuntu).
 
-1. Packages: `sudo dpkg --add-architecture i386 && sudo apt update && sudo apt install libc6:i386 libstdc++6:i386
-   zlib1g:i386 binutils-mips-linux-gnu python3`.
-2. Compilers: Sony EE GCC 3.2 builds `3.2-ee-040921` (game code) and `3.2-ee-030926` (the libraries in `src/lib`),
-   from the decomp.me compiler collection, unpacked side by side in `~/ee-toolchains/x040921` and
-   `~/ee-toolchains/x030926` ([docs/build/toolchain.md](docs/build/toolchain.md)).
-3. Split once: `python3 -m pip install "splat64[mips]"` then `python3 -m splat split config/SCUS_975.01.yaml`
-   (writes `asm/`, which every tool reads).
-4. Check one function quickly: `bash tools/check_one.sh src/m2c/0010/func_00100B24.c --diff` (seconds; shows your
-   code next to retail). The full `bash tools/prepush.sh` compiles everything and takes about 20 minutes.
+1. Packages: `sudo dpkg --add-architecture i386 && sudo apt update && sudo apt install git python3 python3-venv curl
+   xz-utils libc6:i386 binutils-mips-linux-gnu`. The compilers are 32-bit programs and need `libc6:i386`; the last
+   package is for `--diff` below.
+2. Executable: copy `SCUS_975.01` from your own disc into `baserom/` and run `python3 tools/check_baserom.py`.
+3. Split it once. splat goes into a virtual environment, because current Ubuntu does not let `pip` install into the
+   system. The result, `asm/`, is read by every tool:
 
-Working with others: fork, then send a pull request; pull often, since many files are added every day; say in the
-project chat which functions or address range you are working on, so nobody does the same ones twice. A function
-already in `src/` (including inside the combined files in `src/auto/`) is done. Common reasons an m2c draft is a few
-instructions off, and how to fix them: [docs/contributing/workflow.md](docs/contributing/workflow.md).
+   ```
+   python3 -m venv .venv
+   .venv/bin/pip install "splat64[mips]==0.50.1"
+   .venv/bin/python -m splat split config/SCUS_975.01.yaml
+   ```
 
-Rules:
+4. Compilers: five releases of Sony's EE GCC, unpacked side by side in `~/ee-toolchains/`. They come from the [compiler
+   collection of decomp.me](https://github.com/decompme/compilers/releases/tag/compilers). Archives and folder names:
+   [docs/build/building.md](docs/build/building.md). `x040921` (3.2, build 040921) alone is enough to check the game's
+   own code with `tools/check_one.sh`; the full build needs all five.
+5. Check one function: `bash tools/check_one.sh src/m2c/0010/func_00100B24.c --diff`. It takes seconds and shows your
+   code next to retail where they differ.
+6. Before a pull request: `bash tools/prepush.sh`. It checks the repository, builds NTSC-U and every other version that
+   is set up, and fails if a function differs or a compiled function has no matching source. This takes a few minutes
+   with many processor cores.
 
-- A function counts as done only when its compiled bytes equal retail. Partial matches stay marked as non-matching.
-- One function or a small related group per change; say how you checked it.
+## What there is to do
+
+Every compiled function matches. The work that is left is to make the sources better while they keep matching: real
+names and types, shared headers, fewer matching devices, the game's data, and descriptions of how things work. See
+[docs/contributing/workflow.md](docs/contributing/workflow.md#what-is-left-to-do) and
+[docs/ROADMAP.md](docs/ROADMAP.md).
+
+Fork, then send a pull request. Say in the project chat ([Discord](https://discord.gg/NeUzz78wzC)) which files you are
+working on, so that nobody does the same ones twice.
+
+## Rules
+
+- A function counts as matched only when the check says `OK (matches)` with `0 unresolved`. Report a partial match as
+  partial; it does not go into `src/`.
+- Every function has to keep matching in every version that has it.
+- One function or a small related group per change. Say what you checked, how, and for which versions. Claim only what
+  you checked.
 - Names and types follow [docs/contributing/style.md](docs/contributing/style.md). Guesses are marked as guesses.
+- A matching device gets a comment that begins with `matching device:` and says what it does.
+- Never add game files, disassembly, extracted data or compiler binaries ([LEGAL.md](LEGAL.md)).
+- Code from another project keeps its license notice and gets an entry in
+  [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

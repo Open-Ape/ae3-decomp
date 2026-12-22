@@ -9,15 +9,22 @@ typedef struct {
     s32 step, next, index, count, unknown70;
     s32 hasIcon, hasSystem, present;
     u32 mask;
-#ifdef VERSION_SCPS_15096
     s32 unknown84[3];
-    u8 gap[0x30];
+#ifdef VERSION_SCPS_15096
+    u8 gap[0x30]; /* no error number here; the directory is at the same place */
 #else
-    s32 unknown84[3], error;
+    s32 error;
     u8 gap[0x2C];
 #endif
     DirectoryEntry directory[10];
 } LoadState;
+
+/* Only the later versions keep the error number. */
+#ifdef VERSION_SCPS_15096
+#define KEEP_ERROR(state, number)
+#else
+#define KEEP_ERROR(state, number) (state)->error = (number)
+#endif
 
 typedef struct { u8 pad[0x20]; s32 result; } Request;
 extern char D_00771530[];
@@ -27,8 +34,6 @@ extern void func_002565D8(void *);
 extern void func_002569E0(void *, const char *);
 extern s32 func_00256BF8(void *, const char *, s32, s32, void *);
 extern s32 func_00256A60(void *, const char *, void *, s32);
-extern const char *func_002CF278(void);
-extern const char *func_002CF2B8(void);
 extern s32 func_0054EC8C(char *, const char *, s32);
 extern s32 func_0054ED04(char *, const char *, s32, s32);
 
@@ -39,6 +44,19 @@ static inline Request *storage(void) {
     }
     return (Request *)D_00771530;
 }
+
+/* The older version has one language and names the files directly. Its icon file is larger. */
+#ifdef VERSION_SCPS_15096
+enum { ICON_SIZE = 0xEFB8 };
+#define FOLDER_NAME "BISCPS-15096-M00"
+#define SAVE_NAME "BISCPS-15096-M0%d"
+#else
+enum { ICON_SIZE = 0xEDE6 };
+extern const char *func_002CF278(void);
+extern const char *func_002CF2B8(void);
+#define FOLDER_NAME func_002CF278()
+#define SAVE_NAME func_002CF2B8()
+#endif
 
 static inline void clearSlots(LoadState *state) {
     s32 i;
@@ -59,11 +77,7 @@ void func_0054DBD8(char *self) {
         ++state->step;
         break;
     case 1: {
-#ifdef VERSION_SCPS_15096
-        const char *path = "BISCPS-15096-M00";
-#else
-        const char *path = func_002CF278();
-#endif
+        const char *path = FOLDER_NAME;
         Request *req = storage();
         void *out = state->directory;
         func_002569E0(req, path);
@@ -77,15 +91,11 @@ void func_0054DBD8(char *self) {
             clearSlots(state);
             state->step = 0;
             state->next = 3;
-#ifndef VERSION_SCPS_15096
-            state->error = storage()->result;
-#endif
+            KEEP_ERROR(state, storage()->result);
         } else {
             state->count = storage()->result;
             ++state->step;
-#ifndef VERSION_SCPS_15096
-            state->error = 0;
-#endif
+            KEEP_ERROR(state, 0);
         }
         break;
     case 3:
@@ -96,19 +106,11 @@ void func_0054DBD8(char *self) {
         state->hasSystem = func_0054EC8C(self, D_006FCDB8, state->count);
         if (!func_0054ED04(self, D_006FCDB8, state->count, 0x3C4))
             state->hasSystem = 0;
-#ifdef VERSION_SCPS_15096
-        if (!func_0054ED04(self, D_006FCDB0, state->count, 0xEFB8))
-#else
-        if (!func_0054ED04(self, D_006FCDB0, state->count, 0xEDE6))
-#endif
+        if (!func_0054ED04(self, D_006FCDB0, state->count, ICON_SIZE))
             state->hasIcon = 0;
         state->mask = 0;
         for (i = 0; i < 5; ++i) {
-#ifdef VERSION_SCPS_15096
-            sprintf(name, "BISCPS-15096-M0%d", i);
-#else
-            sprintf(name, func_002CF2B8(), i);
-#endif
+            sprintf(name, SAVE_NAME, i);
             if (func_0054EC8C(self, name, state->count))
                 state->mask |= 1U << i;
             if (!func_0054ED04(self, name, state->count, 0x1000))
@@ -123,11 +125,7 @@ void func_0054DBD8(char *self) {
             state->next = 3;
             break;
         }
-#ifdef VERSION_SCPS_15096
-        sprintf(name, "BISCPS-15096-M0%d", state->index);
-#else
-        sprintf(name, func_002CF2B8(), state->index);
-#endif
+        sprintf(name, SAVE_NAME, state->index);
         if (func_0054EC8C(self, name, state->count)) {
             FileHeader *slot = &state->slots[state->index];
             if (func_00256A60(storage(), name, slot, sizeof(FileHeader)) & 0xFF)

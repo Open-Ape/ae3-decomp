@@ -52,6 +52,22 @@ static inline s32 Tick(s32 x)
     return out;
 }
 
+/* Ends the state: clears both countdowns, stops its effects and starts the pause before the next one. */
+static inline void finishState(void)
+{
+    void *current = D_00697204;
+
+    M2C_FIELD(current, s32 *, 0x84) = 0;
+    M2C_FIELD(current, s32 *, 0x88) = 0;
+    M2C_FIELD(current, s32 *, 0xC4) = 0;
+    M2C_FIELD(M2C_FIELD(current, void **, 0xC0), void (**)(void *), 4)(current + 0xC0);
+    func_00334A80();
+    func_00334B20();
+    func_0016525C(current + 0x104, 1);
+    func_0031C378(D_00697CF8);
+    M2C_FIELD(D_00697204, s32 *, 0x8C) = (s32) (M2C_FIELD(D_00697CF4, f32 *, 0xB4) * D_00635484);
+}
+
 void func_00335014(void *self)
 {
     u8 scratch[0x40] __attribute__((aligned(16)));
@@ -66,7 +82,6 @@ void func_00335014(void *self)
     s128 v, lo, hi;
     void *first;
     void *second;
-    void *current;
     void *owner;
     void *third;
     void *slot104;
@@ -95,11 +110,10 @@ void func_00335014(void *self)
     M2C_FIELD(self, f32 *, 0x90) = wrapped;
     y = func_0036DA14(wrapped) * 0.6f;
     v = 0;
-#ifdef VERSION_SCPS_15096
-    {
-#else
-    if (!(M2C_FIELD(owner, s32 *, 0x48C) & 0x1000)) {
+#ifndef VERSION_SCPS_15096
+    if (!(M2C_FIELD(owner, s32 *, 0x48C) & 0x1000))
 #endif
+    {
         Vec pos = (Vec)func_0034526C(owner);
         v = (s128)__builtin_mips5900_vmulf(15, pos, 3.0f, pos);
     }
@@ -148,8 +162,9 @@ void func_00335014(void *self)
 #ifdef VERSION_SCPS_15096
         if (M2C_FIELD(self, s32 *, 0x88) > 0 && M2C_FIELD(self, s32 *, 0xD4) > 0) {
             M2C_FIELD(self, s32 *, 0x88) = Tick(M2C_FIELD(self, s32 *, 0x88));
-        } else {
-            if (timer > 0 && (M2C_FIELD(self, s32 *, 0x84) = timer - 1) == 0) {
+        } else if (timer > 0 && (M2C_FIELD(self, s32 *, 0x84) = timer - 1) == 0) {
+            finishState();
+        }
 #else
         if (M2C_FIELD(self, s32 *, 0x88) > 0) {
             if (M2C_FIELD(self, s32 *, 0xD4) > 0) {
@@ -162,19 +177,10 @@ decrement:
             remaining = timer - 1;
             M2C_FIELD(self, s32 *, 0x84) = remaining;
             if (remaining <= 0) {
-#endif
-                current = D_00697204;
-                M2C_FIELD(current, s32 *, 0x84) = 0;
-                M2C_FIELD(current, s32 *, 0x88) = 0;
-                M2C_FIELD(current, s32 *, 0xC4) = 0;
-                M2C_FIELD(M2C_FIELD(current, void **, 0xC0), void (**)(void *), 4)(current + 0xC0);
-                func_00334A80();
-                func_00334B20();
-                func_0016525C(current + 0x104, 1);
-                func_0031C378(D_00697CF8);
-                M2C_FIELD(D_00697204, s32 *, 0x8C) = (s32) (M2C_FIELD(D_00697CF4, f32 *, 0xB4) * D_00635484);
+                finishState();
             }
         }
+#endif
         M2C_FIELD(self, f32 *, 0x90) = 0.0f;
         M2C_FIELD(self, f32 *, 0x124) = -0.5235987f;
     }

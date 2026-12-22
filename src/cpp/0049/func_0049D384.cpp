@@ -3,7 +3,7 @@
 // temporaries named D_006CD7C0/C8/D0 that each point at one byte of the owner block passed in a2 and clear it)
 // and one member (vtable 0x006A5EE8, name D_006CD648) keeping the owner block pointer.
 // func_0049D05C is the entry destructor. Placeholder class names after their vtables.
-// Matching notes: real virtual classes (vtable symbols in config/cpp_symbols_boot16_m61.txt) so the entry
+// Matching notes: real virtual classes (vtable symbols in config/cpp_symbols.txt) so the entry
 // vtable address is shared in s7; the out-of-line calls must be throw() so the body is one scheduling block;
 // the entry copies and the link owner are written as members of the outer object (this-relative addressing,
 // an inlined Entry::operator= would keep &e[i] in a register); the four entry flags are u8, not bool.

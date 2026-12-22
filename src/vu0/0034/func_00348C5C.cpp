@@ -30,7 +30,6 @@ extern "C" {
 extern s8 D_007420C0; /* guard of D_007420D0 */
 extern Name D_007420D0;
 extern const Name D_00711ED0;
-extern const f32 D_00711EF8; /* 1.0f */
 extern Random D_00698E48;
 f32 func_0036F548(Random *, f32, f32);
 /* matching device: the result is not used here; the definition returns a pointer. */
@@ -99,6 +98,7 @@ void func_00348C5C(Steps *self, s32 mode)
             effect = &entry->step;
             const Name *trail = &entry->trail;
             if (mode == 2) {
+                /* Keep both default effect names. */
             } else if (mode == 3) {
                 if (heavy) {
                     func_0020C0F8(0.2f, 2.0f, 0.2f, 0);
@@ -115,11 +115,15 @@ void func_00348C5C(Steps *self, s32 mode)
                 effect = &entry->heavy;
                 trail = 0;
             }
-            if (trail && trail->text[0]) {
-                /* matching device: form the address of the constant in t6. */
-                register const f32 *volume asm("t6") = &D_00711EF8;
-                asm("" : "+r"(volume));
-                func_003482C0(self, 0, slot, trail, *volume);
+            if (trail) {
+                char first = trail->text[0];
+                if (first) {
+                    f32 volume = 1.0f;
+                    /* matching device: keep the first character live through the volume load
+                     * and set the unused output argument in the call delay slot. */
+                    asm("" : "+f"(volume) : "r"(first) : "a1");
+                    func_003482C0(self, 0, slot, trail, volume);
+                }
             }
         }
     }

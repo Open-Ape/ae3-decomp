@@ -17,6 +17,13 @@ typedef struct Ctx {
     void *f38;
 } Ctx;
 
+/* 64 bits wide in the Japanese version. */
+#ifdef VERSION_SCPS_15096
+typedef u64 SpriteColor;
+#else
+typedef u32 SpriteColor;
+#endif
+
 typedef struct Sprite {
     s32 type;     /* 0x00 */
     s32 id;       /* 0x04 */
@@ -28,15 +35,9 @@ typedef struct Sprite {
     f32 sx;       /* 0x20 */
     f32 sy;       /* 0x24 */
     s32 z;        /* 0x28 */
-#ifdef VERSION_SCPS_15096
-    u64 color;    /* 0x30 */
-    u16 mode;     /* 0x38 */
-    u8 center;    /* 0x3A */
-#else
-    u32 color;    /* 0x2C */
+    SpriteColor color; /* 0x2C */
     u16 mode;     /* 0x30 */
     u8 center;    /* 0x32 */
-#endif
 } Sprite;
 
 typedef struct Effect {
@@ -139,22 +140,17 @@ void func_001DF43C(Self *self, Sprite *spr, s32 arg2)
     u64 xyz1;
     u64 uv0;
     u64 uv1;
+    /* Sprites outside the screen are skipped; the Japanese version allows more room above and below. */
 #ifdef VERSION_SCPS_15096
-    f32 px;
+    if (D_006354F6) return;
+    if (spr->y > 490.0f) return;
+    if (spr->y < -64.0f) return;
+    f32 px = spr->x;
 #else
     f32 px = spr->x;
-#endif
-    f32 py;
-
     if (D_006354F6) return;
-    py = spr->y;
-#ifdef VERSION_SCPS_15096
-    if (py > 490.0f) return;
-    if (py < -64.0f) return;
-    px = spr->x;
-#else
-    if (py > 480.0f) return;
-    if (py < -32.0f) return;
+    if (spr->y > 480.0f) return;
+    if (spr->y < -32.0f) return;
 #endif
     if (px >= 513.0f) return;
     if (px < -64.0f) return;
@@ -188,6 +184,7 @@ void func_001DF43C(Self *self, Sprite *spr, s32 arg2)
     }
     pkt = func_003B7740(m, 0.0f);
 #ifndef VERSION_SCPS_15096
+    /* The later versions set the test register only here and draw a special sprite once, without its color. */
     pkt = func_003AFE58(pkt, 0x47, 0x3000D);
     if (special) count = 1;
 #endif
@@ -201,20 +198,22 @@ void func_001DF43C(Self *self, Sprite *spr, s32 arg2)
             col = func_001ED144(fx, col);
         }
         col &= ~(u64)0xFF000000;
+        col |= hi;
 #ifdef VERSION_SCPS_15096
         pkt = func_003AFE58(pkt, 0x47, 0x3000D);
-#endif
-        col |= hi;
         if (special) {
-#ifdef VERSION_SCPS_15096
             pkt = func_003AFE58(pkt, 0x42, 0x44);
-#else
-            pkt = func_003AFE58(pkt, 0x42, 0xA);
-            col = func_003B11D0(0x80, 0x80, 0x80, 0x80, 1.0f);
-#endif
         } else {
             pkt = func_003AFE58(pkt, 0x42, alpha);
         }
+#else
+        if (special) {
+            pkt = func_003AFE58(pkt, 0x42, 0xA);
+            col = func_003B11D0(0x80, 0x80, 0x80, 0x80, 1.0f);
+        } else {
+            pkt = func_003AFE58(pkt, 0x42, alpha);
+        }
+#endif
         pkt = func_003AFE00(pkt, func_003AFB68(D_0063F8DC, 0));
         ofs = 0x800 - D_00649DC4 / 2;
         if (special) {

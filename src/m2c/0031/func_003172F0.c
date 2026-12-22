@@ -28,17 +28,20 @@ void func_00371424(s32 *, s32, s32);
 void func_003154D8(void *);
 void _ZdlPv(void *);
 
+/* What was dropped, the net or the club. The later versions count from one. */
+#ifdef VERSION_SCPS_15096
+enum { DROPPED_NET = 1 };
+#else
+enum { DROPPED_NET = 2 };
+#endif
+
 void func_003172F0(s32 *self, s128 first, s128 second)
 {
     Manager *manager = func_00221644();
     Handler *handler = manager->vt->find(manager, D_00708940);
     Name name;
     s32 mode;
-#ifdef VERSION_SCPS_15096
-    if (*self == 1) {
-#else
-    if (*self == 2) {
-#endif
+    if (*self == DROPPED_NET) {
         mode = 2;
         s32 *p = func_00271710();
         name = D_00708990;

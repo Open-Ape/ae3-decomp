@@ -33,6 +33,7 @@ extern "C" {
 extern f32 D_0069700C;
 #ifdef VERSION_SCPS_15096
 extern f32 D_00697008;
+extern const f32 secondsPerFrame;
 #endif
 void func_0031B090(Player *, Track *) throw();
 }
@@ -57,8 +58,7 @@ extern "C" Player *func_0031AF8C(Player *self, const Clip *clip, s32 time, f32 s
         track->scale = scale;
         f32 blend = time;
 #ifdef VERSION_SCPS_15096
-        static const f32 seconds = 1.0f / 59.94f;
-        const f32 *unit = &seconds;
+        const f32 *unit = &secondsPerFrame;
         /* matching device: store the scale before the address of the constant is formed. */
         asm("" : "+r"(unit) : "m"(track->scale));
         s32 frames = (s32)(blend * D_00697008 * *unit);
@@ -79,3 +79,8 @@ extern "C" Player *func_0031AF8C(Player *self, const Clip *clip, s32 time, f32 s
     }
     return self;
 }
+
+#ifdef VERSION_SCPS_15096
+/* Defined here because it stands behind the other numbers of the function in the game. */
+extern "C" const f32 secondsPerFrame = 1.0f / 59.94f;
+#endif

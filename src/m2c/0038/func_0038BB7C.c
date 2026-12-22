@@ -449,7 +449,6 @@ f32 func_0038BB7C(s32 arg0, s32 arg1, f32 fparg0) {
         if (func_0037052C(M2C_FIELD(temp_s0, s32 *, 0xC), temp_a1) & 0xFF) {
             return func_001E74AC(func_003704E8(M2C_FIELD(temp_s0, s32 *, 0xC)), fparg0);
         }
-        /* Duplicate return node #5. Try simplifying control flow for better match */
         return 0.0f;
     }
     return 0.0f;

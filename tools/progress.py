@@ -2,16 +2,16 @@
 
 usage: python3 tools/progress.py [--markdown] [--badge FILE] [--largest-unmatched N] [--complete]
 
-Counts the functions splat found in .text (asm/*.s, from `splat split`; for another version, named in VERSION,
-build/<version>/asm and build/<version>/matched.txt) and the matched ones: functions named
-func_XXXXXXXX that are defined in src/ and that `tools/build.sh` reported as OK (build/matched.txt). Prints counts
-and the share of code bytes. Run tools/build.sh first so build/matched.txt is current.
-Functions that were assembly in the original program (config/original_asm.txt) and have no source are reported on their
-own line and are not part of the matched count.
+Counts the functions that the split found in .text (asm/*.s, from `splat split`) and the matched ones: those that
+tools/build.sh reported as OK with no unresolved field (build/matched.txt). For another version, named in VERSION, both
+are read from build/<version>/. Prints counts and the share of code bytes. Run tools/build.sh first so that the list
+of matches is current.
+A function that was assembly in the original program (config/original_asm.txt) counts as matched if src/ has a source
+for it, as for most kernel call stubs. The others are reported on a line of their own and not counted as matched.
 --complete fails, and lists what is missing, unless every function of the executable's .text is matched or is such an
 assembly function, and nothing but padding lies outside the functions (tools/prepush.sh asks for this).
---badge FILE also writes a shields.io "endpoint" JSON, labelled with the version (the README's NTSC-U and PAL badges
-read docs/progress.json and docs/progress_SCES_536.42.json).
+--badge FILE also writes a shields.io "endpoint" JSON, labelled with the version (tools/build.sh writes the badges in
+docs/progress*.json).
 """
 import argparse
 import json
@@ -87,7 +87,7 @@ def main():
     else:
         print(f"functions: {len(done)} / {len(sizes)} matched ({100.0 * len(done) / max(1, len(sizes)):.2f} %)")
         print(f"code:      {done_bytes} / {total_bytes} bytes ({100.0 * done_bytes / max(1, total_bytes):.2f} %)")
-    # Functions that were assembly in the original program: listed apart, never counted as matched C.
+    # Functions that were assembly in the original program and have no source: listed apart.
     asm = set(original_asm()) & set(sizes) - done
     if asm and not args.markdown:
         print(f"original assembly (config/original_asm.txt): {len(asm)} functions, "

@@ -52,9 +52,6 @@ extern s32 func_003854C8(void);
 
 void func_0015B4FC(void) {
     Obj0015B4FC obj;
-#ifndef VERSION_SCPS_15096
-    S0015B4FC s;
-#endif
 
     func_00255520();
     func_00255690();
@@ -65,9 +62,12 @@ void func_0015B4FC(void) {
 #ifdef VERSION_SCPS_15096
     func_001E9320();
 #else
-    s = D_006CD270;
-    func_001EA018(&s, 0, 0);
-    func_001E9524();
+    {
+        S0015B4FC s;
+        s = D_006CD270;
+        func_001EA018(&s, 0, 0);
+        func_001E9524();
+    }
 #endif
     _ZN8SoundSys4initEv();
     func_00290C64();

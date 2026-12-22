@@ -1,7 +1,7 @@
 // func_001E0D74(obj, fmt, ...): when the debug-print flags allow it, formats into a 0x400-byte buffer
 // (func_00432630 = vsnprintf) and hands it to func_001E0BC0 line by line through a COW std::string
 // (push_back = replace(end, end, 1, c) func_00627A78, clear = _M_mutate func_00626D78; D_00772900 = empty rep;
-// ~_Alloc_hider = func_00626C68 is declared out of line, config/cpp_symbols_boot16_m23.txt).
+// ~_Alloc_hider = func_00626C68 is declared out of line, config/cpp_symbols.txt).
 #include "common.h"
 typedef unsigned int size_t;
 

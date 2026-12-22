@@ -1,7 +1,7 @@
 // std::sort(deque<Elem>::iterator, deque<Elem>::iterator, Compare) on o->d (GCC 3.2 libstdc++ shape, placeholder names),
 // 32-byte elements, 16 per node. func_004C6FA4 = __introsort_loop, func_004C7214 = __final_insertion_sort.
 // The iterator copy constructor is a real out-of-line member (_ZN15_Deque_iteratorI4ElemEC1ERKS1_ = 0x004C8C08, in
-// config/cpp_symbols_boot13_m01.txt). Not inlined, each copy is a plain call that expand_call's sibcall attempt
+// config/cpp_symbols.txt). Not inlined, each copy is a plain call that expand_call's sibcall attempt
 // re-expands in both passes, which gives retail's forward copy order and the unused 0x20 bytes before each call's
 // copies; the inlined __lg loop is "wildly unsafe" and is evaluated first. __last is bound by const reference: its
 // address (sp+0x10) is then one pseudo from the first block on, which retail keeps in s3.

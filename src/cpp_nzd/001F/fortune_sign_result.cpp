@@ -79,11 +79,6 @@ void func_001E744C(void *, s32);
 void func_001E7484(void *, s32);
 void func_001E7490(void *, s32);
 void func_001E74CC(void *, s32);
-#ifdef VERSION_SCPS_15096
-void func_001E7614(void *, s128);
-#else
-void func_001E7510(void *, s128);
-#endif
 void func_001E7708(void *, s128);
 void func_001F0268(void *);
 s32 func_001F7B28(Date *);
@@ -184,7 +179,16 @@ static inline s128 vec(f32 x, f32 y, f32 z, f32 w)
     return m2c_ee_ppacw(zw, xy);
 }
 
-/* Pictures are drawn for a screen of 448 lines. */
+/* PLACE_TEXT takes the pixels of a screen of 512 x 448; the later versions turn them into parts of the screen. */
+#ifdef VERSION_SCPS_15096
+extern "C" void func_001E7614(void *, s128);
+#define PLACE_TEXT(text, x, y) func_001E7614(text, vec(x, y, 1.0f, 1.0f))
+#else
+extern "C" void func_001E7510(void *, s128);
+#define PLACE_TEXT(text, x, y) func_001E7510(text, vec((x) * (1.0f / 512.0f), (y) * (1.0f / 448.0f), 1.0f, 1.0f))
+#endif
+
+/* Pictures are drawn for a screen of 448 lines. The Japanese version does not fit them to other heights. */
 static inline void fitHeight(Anim *s)
 {
 #ifndef VERSION_SCPS_15096
@@ -231,6 +235,18 @@ static inline s32 createText(const char *scene, const char *key, const Name &var
 {
     Name copy = variant;
     return func_001E8BE8(scene, key, copy);
+}
+
+/* The later versions have narrower letters where the day comes before the month. */
+static inline void setLetterSize(const s32 &text)
+{
+#ifndef VERSION_SCPS_15096
+    if (D_006354D0) {
+        func_001E7708(func_003704E8(text), vec(0.5f, 0.7f, 1.0f, 1.0f));
+        return;
+    }
+#endif
+    func_001E7708(func_003704E8(text), vec(0.7f, 0.7f, 1.0f, 1.0f));
 }
 
 static inline void setMotion(Actor *actor, const Name &motion, const Name &face)
@@ -281,7 +297,7 @@ void Obj::SignsResult(Step *step)
                 func_00288AB0(s, D_00646720[place].picture + i + 1, -1, -1);
                 fitHeight(s);
 #ifndef VERSION_SCPS_15096
-                setUv(s, 0.0f, 0.0f, 1.0f, 0.99f);
+                setUv(s, 0.0f, 0.0f, 1.0f, 0.99f); /* without the lowest edge of the picture */
 #endif
                 s->flags &= ~2;
                 func_00288BD4(s, 0, 1);
@@ -301,12 +317,13 @@ void Obj::SignsResult(Step *step)
             func_00288AB0(s, D_00646720[place].picture, 24, 24);
             fitHeight(s);
             setPivot(s, 0.5f, 0.5f);
-            if (i == 0)
 #ifdef VERSION_SCPS_15096
+            if (i == 0)
                 setUv(s, 0.5f, 0.0f, 0.75f, 1.0f);
             else
                 setUv(s, 0.75f, 0.0f, 1.0f, 1.0f);
 #else
+            if (i == 0)
                 setUv(s, 0.5f, 0.0f, 0.765f, 0.965f);
             else
                 setUv(s, 0.75f, 0.0f, 0.965f, 0.965f);
@@ -386,16 +403,8 @@ void Obj::SignsResult(Step *step)
             func_0035AB88(&variant, "default");
             nameText = func_001E8BE8("monkeytext", key, variant);
         }
-#ifdef VERSION_SCPS_15096
-        func_001E7614(func_003704E8(nameText), vec(40.0f, 102.0f, 1.0f, 1.0f));
-        func_001E7708(func_003704E8(nameText), vec(0.7f, 0.7f, 1.0f, 1.0f));
-#else
-        func_001E7510(func_003704E8(nameText), vec(0.078125f, 0.22767855f, 1.0f, 1.0f));
-        if (D_006354D0)
-            func_001E7708(func_003704E8(nameText), vec(0.5f, 0.7f, 1.0f, 1.0f));
-        else
-            func_001E7708(func_003704E8(nameText), vec(0.7f, 0.7f, 1.0f, 1.0f));
-#endif
+        PLACE_TEXT(func_003704E8(nameText), 40.0f, 102.0f);
+        setLetterSize(nameText);
         func_001E744C(func_003704E8(nameText), 1);
         func_001E7484(func_003704E8(nameText), 1);
         func_001E7490(func_003704E8(nameText), 0);
@@ -407,16 +416,8 @@ void Obj::SignsResult(Step *step)
             func_0035AB88(&variant, "default");
             placeText = func_001E8BE8("monitor", key, variant);
         }
-#ifdef VERSION_SCPS_15096
-        func_001E7614(func_003704E8(placeText), vec(40.0f, 198.0f, 1.0f, 1.0f));
-        func_001E7708(func_003704E8(placeText), vec(0.7f, 0.7f, 1.0f, 1.0f));
-#else
-        func_001E7510(func_003704E8(placeText), vec(0.078125f, 0.44196424f, 1.0f, 1.0f));
-        if (D_006354D0)
-            func_001E7708(func_003704E8(placeText), vec(0.5f, 0.7f, 1.0f, 1.0f));
-        else
-            func_001E7708(func_003704E8(placeText), vec(0.7f, 0.7f, 1.0f, 1.0f));
-#endif
+        PLACE_TEXT(func_003704E8(placeText), 40.0f, 198.0f);
+        setLetterSize(placeText);
         func_001E744C(func_003704E8(placeText), 1);
         func_001E7484(func_003704E8(placeText), 1);
         func_001E7490(func_003704E8(placeText), 0);
@@ -424,11 +425,7 @@ void Obj::SignsResult(Step *step)
         sprintf(key, D_006466F0[sign], func_001F7B28(today) % 50);
         resultText = createText("fortune_12signs", key, D_006DCE50);
         func_001E74CC(func_003704E8(resultText), 0x69);
-#ifdef VERSION_SCPS_15096
-        func_001E7614(func_003704E8(resultText), vec(40.0f, 318.0f, 1.0f, 1.0f));
-#else
-        func_001E7510(func_003704E8(resultText), vec(0.078125f, 0.70982134f, 1.0f, 1.0f));
-#endif
+        PLACE_TEXT(func_003704E8(resultText), 40.0f, 318.0f);
         func_001E744C(func_003704E8(resultText), 1);
         func_001E7484(func_003704E8(resultText), 1);
         func_001E7490(func_003704E8(resultText), 0);
@@ -472,7 +469,7 @@ void Obj::SignsResult(Step *step)
                 Name spare;
                 sprintf(key, D_006466F0[D_006465E0 / 50], D_006465E0 % 50);
                 placeText = func_001E8D68("fortune_text", key);
-                func_001E7510(func_003704E8(placeText), vec(0.078125f, 0.44196424f, 1.0f, 1.0f));
+                PLACE_TEXT(func_003704E8(placeText), 40.0f, 198.0f);
                 func_001E7708(func_003704E8(placeText), vec(0.7f, 0.7f, 1.0f, 1.0f));
                 func_001E744C(func_003704E8(placeText), 1);
                 func_001E7484(func_003704E8(placeText), 1);
@@ -480,7 +477,7 @@ void Obj::SignsResult(Step *step)
                 releaseText(resultText);
                 resultText = createText("fortune_12signs", key, D_006DCE70);
                 func_001E74CC(func_003704E8(resultText), 0x69);
-                func_001E7510(func_003704E8(resultText), vec(0.078125f, 0.70982134f, 1.0f, 1.0f));
+                PLACE_TEXT(func_003704E8(resultText), 40.0f, 318.0f);
                 func_001E744C(func_003704E8(resultText), 1);
                 func_001E7484(func_003704E8(resultText), 1);
                 func_001E7490(func_003704E8(resultText), 0);

@@ -50,6 +50,13 @@ static inline Loader *GetLoader()
     return D_006A3320;
 }
 
+/* The item that is selected when the menu is opened for the first time. */
+#ifdef VERSION_SCPS_15096
+enum { FIRST_ITEM = 0 };
+#else
+enum { FIRST_ITEM = 1 };
+#endif
+
 struct B_002A1BA0 {
     s32 f0;
     s32 f4;
@@ -68,7 +75,7 @@ struct B_002A1BA0 {
     u8 padF4[0x64];
     s32 f158[6];
     u8 pad170[0x1C];
-    s32 f18C;
+    s32 item;
     u8 pad190[0x10];
     Model *pos[3];
     f32 posEnd[3];
@@ -152,7 +159,7 @@ B_002A1BA0::B_002A1BA0()
     func_0038DEB0(bright[0], func_0038E4BC(bright[0], "saru6"), 1, 80.0f / 255.0f, 80.0f / 255.0f, 80.0f / 255.0f);
     LOAD(bright, 1, "pm_bright_help");
     LOAD(bright, 2, "pm_bright_window");
-    f18C = 1;
+    item = FIRST_ITEM;
     f0 = 0;
     Init();
 }

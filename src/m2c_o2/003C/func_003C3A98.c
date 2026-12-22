@@ -1,4 +1,4 @@
-/* matching device: diagnostic settings -O2 -G0 for the closest instruction order. */
+/* matching device: -O2 -G0 */
 int func_003C3008(void *, void *, void *, void *, float *, float *);
 
 int func_003C3A98(void *a, void *b, void *c, void *d, float *near, float *far)

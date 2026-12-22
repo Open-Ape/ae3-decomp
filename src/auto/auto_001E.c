@@ -15,26 +15,31 @@ void func_001E1F80(void) {
 void func_001E1F9C(void) {
 }
 
+/* A color: 8 bits for each part in one word; in the Japanese version the 64 bits of a GS register. */
 #ifdef VERSION_SCPS_15096
-void func_001E26A4(char *p, long long v) {
-    *(long long *)(p + 48) = v;
-}
+typedef unsigned long long Color;
 #else
-void func_001E26A4(char *p, int v) {
-    *(int *)(p + 44) = v;
-}
+typedef unsigned int Color;
 #endif
 
-void func_001E26C4(char *p, int v) {
-    *(int *)(p + 40) = v;
+/* The sprite that src/vu0_fno_optimize_sibling_calls/001E/func_001E35AC.cpp fills in. */
+struct Sprite {
+    char pad0[40];
+    int f28;
+    Color color;
+    short depth;
+};
+
+void func_001E26A4(struct Sprite *p, Color v) {
+    p->color = v;
 }
 
-void func_001E26CC(char *p, int v) {
-#ifdef VERSION_SCPS_15096
-    *(short *)(p + 56) = v;
-#else
-    *(short *)(p + 48) = v;
-#endif
+void func_001E26C4(struct Sprite *p, int v) {
+    p->f28 = v;
+}
+
+void func_001E26CC(struct Sprite *p, int v) {
+    p->depth = v;
 }
 
 void func_001E2740(char *p) {
@@ -62,12 +67,26 @@ void func_001E2AA4(void) {
 void func_001E2AAC(void) {
 }
 
-void func_001E3510(char *p, int v) {
-#ifdef VERSION_SCPS_15096
-    *(char *)(p + 169) = v;
-#else
-    *(char *)(p + 141) = v;
-#endif
+/* A glyph with its copy of the record that src/cpp_fforce_addr/001E/func_001E612C.cpp fills in. */
+struct Glyph {
+    char pad0[24];
+    unsigned short id;
+    struct {
+        char name[32];
+        int index;
+        float x, y, width, height, u, v, adjustment;
+        Color color;
+        int alpha, field48, field4C;
+        short mode;
+        char flag;
+        float scaleX, scaleY;
+        Color components[5];
+        char first, normal;
+    } record;
+};
+
+void func_001E3510(struct Glyph *p, int v) {
+    p->record.normal = v;
 }
 
 void func_001E3A44(void) {
@@ -76,12 +95,26 @@ void func_001E3A44(void) {
 void func_001E3A4C(void) {
 }
 
-int func_001E4934(char *p) {
-#ifdef VERSION_SCPS_15096
-    return *(int *)(*(char **)(p + 24) + 216);
-#else
-    return *(int *)(*(char **)(p + 24) + 232);
+/* The text panel that src/vu0/004C/func_004CAF28.cpp builds, as far as it is used here. */
+struct Track {
+    char pad[0xA0];
+#ifndef VERSION_SCPS_15096
+    int fA0, fA4, fA8; /* not in the Japanese version */
 #endif
+    char padAC[0xE0 - 0xAC];
+#ifndef VERSION_SCPS_15096
+    int frame;         /* not in the Japanese version */
+#endif
+    char padE4[4];
+    int fE8;
+};
+struct State {
+    char pad[0x18];
+    struct Track *track;
+};
+
+int func_001E4934(struct State *p) {
+    return p->track->fE8;
 }
 
 void func_001E7444(void) {
@@ -132,6 +165,7 @@ int func_001E96DC(void) {
     return D_0063F930;
 }
 
+/* Loads the font for a mode; the later versions have nothing left to do here. */
 #ifdef VERSION_SCPS_15096
 extern char **D_0063F968;
 extern unsigned char D_0072BFB4;
@@ -165,18 +199,32 @@ void func_001EAB00(void) {
 }
 #endif
 
+/* The body is left out of all versions; only the Japanese one still has a trace of it. */
+#ifdef VERSION_SCPS_15096
+void func_001EAE68(void *font) {
+    /* matching device: the text buffer of the missing body, which still takes stack space. */
+    char text[0x20];
+}
+#else
 void func_001EAE68(void) {
 }
+#endif
 
 void func_001EAE70(int entry, int id) {
 }
 
-char *func_001EB0CC(char *p) {
-#ifdef VERSION_SCPS_15096
-    return *(char **)(p + 32) + 128;
-#else
-    return *(char **)(p + 36) + 128;
+/* The class of the fonts in src/cpp/001E/func_001EB964.cpp. */
+struct Font {
+    char pad[0x1C];
+#ifndef VERSION_SCPS_15096
+    int f1C; /* not in the Japanese version: what follows is 4 bytes lower there */
 #endif
+    int id;
+    char *a;
+};
+
+char *func_001EB0CC(struct Font *p) {
+    return p->a + 128;
 }
 
 void func_001EC584(void) {

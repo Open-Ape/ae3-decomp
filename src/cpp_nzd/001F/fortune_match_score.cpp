@@ -87,10 +87,14 @@ void func_001E744C(void *, s32);
 void func_001E7470(void *);
 void func_001E7484(void *, s32);
 void func_001E7490(void *, s32);
+/* The place of a text: in pixels in the Japanese version, as a part of the width and the height in the later ones. */
 #ifdef VERSION_SCPS_15096
 void func_001E7614(void *, s128);
+extern const Name D_JP_006BACE0; /* "fortune", the variant of the result text */
+#define PLACE_TEXT(item) func_001E7614(item, vec(68.0f, 328.0f, 1.0f, 1.0f))
 #else
 void func_001E7510(void *, s128);
+#define PLACE_TEXT(item) func_001E7510(item, vec(0.1328125f, 0.7321428f, 1.0f, 1.0f))
 #endif
 void func_001E7708(void *, s128);
 void func_001F0268(void *);
@@ -115,9 +119,6 @@ extern s32 D_00635470;
 extern s32 D_00649DC4; /* screen height */
 extern f32 D_00635484; /* frames per second */
 extern const Name D_006DD2F0; /* "fortune" */
-#ifdef VERSION_SCPS_15096
-extern const Name D_JP_006BACE0;
-#endif
 }
 
 struct Obj {
@@ -323,11 +324,7 @@ void Obj::ShowScore(Step *step)
         showTens = 1;
         releaseText();
         text = createText("fortune_text", "fortune_now", D_006DD2F0);
-#ifdef VERSION_SCPS_15096
-        func_001E7614(func_003704E8(text), vec(68.0f, 328.0f, 1.0f, 1.0f));
-#else
-        func_001E7510(func_003704E8(text), vec(0.1328125f, 0.7321428f, 1.0f, 1.0f));
-#endif
+        PLACE_TEXT(func_003704E8(text));
         func_001E744C(func_003704E8(text), 1);
         if ((u8)func_0037052C(music))
             func_00362D14(music, 0);
@@ -570,7 +567,7 @@ void Obj::ShowScore(Step *step)
             releaseText();
             text = createText("fortune_synastry", (const char *)&key, D_JP_006BACE0);
             func_001E45A0(func_003704E8(text), 0);
-            func_001E7614(func_003704E8(text), vec(68.0f, 328.0f, 1.0f, 1.0f));
+            PLACE_TEXT(func_003704E8(text));
 #else
             releaseText();
             /* matching device: the key is a Name and one unused Name follows it; both fix the stack layout. */
@@ -580,7 +577,7 @@ void Obj::ShowScore(Step *step)
             sprintf((char *)&key, "fortune_result_%d%d%d", match->hundreds, match->tens, match->ones);
             func_0035AB88(&name, "default");
             text = func_001E8BE8("fortune_synastry", (const char *)&key, name);
-            func_001E7510(func_003704E8(text), vec(0.1328125f, 0.7321428f, 1.0f, 1.0f));
+            PLACE_TEXT(func_003704E8(text));
             func_001E7708(func_003704E8(text), vec(0.5f, 0.82f, 1.0f, 1.0f));
             func_001E45A0(func_003704E8(text), 0);
 #endif
@@ -633,7 +630,7 @@ void Obj::ShowScore(Step *step)
                 sprintf((char *)&key, "fortune_result_%d%d%d", D_00646C58[2], D_00646C58[1], D_00646C58[0]);
                 func_0035AB88(&name, "default");
                 text = func_001E8BE8("fortune_synastry", (const char *)&key, name);
-                func_001E7510(func_003704E8(text), vec(0.1328125f, 0.7321428f, 1.0f, 1.0f));
+                PLACE_TEXT(func_003704E8(text));
                 func_001E7708(func_003704E8(text), vec(0.5f, 0.82f, 1.0f, 1.0f));
                 func_001E744C(func_003704E8(text), 1);
                 func_001E7484(func_003704E8(text), 1);

@@ -104,11 +104,6 @@ void func_001E744C(Item *, s32);
 void func_001E7484(Item *, s32);
 void func_001E7490(Item *, s32);
 void func_001E3F58(Item *, s32);
-#ifdef VERSION_SCPS_15096
-void func_001E7614(Item *, s128);
-#else
-void func_001E7510(Item *, s128);
-#endif
 void func_001E7708(Item *, s128);
 void func_001F792C(Calendar *);
 void func_001F7964(Calendar *);
@@ -388,7 +383,31 @@ static inline f32 absolute(f32 a)
     return r;
 }
 
-/* Pictures are drawn for a screen of 448 lines. */
+/* PLACE_TEXT takes the pixels of a screen of 512 x 448; the later versions turn them into parts of the screen. They also
+   have narrower letters, other places for the texts and a smaller part of the arrow picture. */
+#ifdef VERSION_SCPS_15096
+extern "C" void func_001E7614(Item *, s128);
+#define PLACE_TEXT(text, x, y) func_001E7614(text, vec(x, y, 1.0f, 1.0f))
+#define NARROW_LETTERS(text, width, height)
+#define ARROW_BOTTOM 1.0f
+#define NAME_COLUMN 168.0f
+#define SPOT_LINE 162.0f
+#define LOVE_LINE 234.0f
+#define ITEM_LINE 306.0f
+#define LUCK_LINE 364.0f
+#else
+extern "C" void func_001E7510(Item *, s128);
+#define PLACE_TEXT(text, x, y) func_001E7510(text, vec((x) * (1.0f / 512.0f), (y) * (1.0f / 448.0f), 1.0f, 1.0f))
+#define NARROW_LETTERS(text, width, height) func_001E7708(func_003704E8(text), vec(width, height, 1.0f, 1.0f))
+#define ARROW_BOTTOM 0.965f
+#define NAME_COLUMN 152.0f
+#define SPOT_LINE 158.0f
+#define LOVE_LINE 230.0f
+#define ITEM_LINE 305.0f
+#define LUCK_LINE 360.0f
+#endif
+
+/* Pictures are drawn for a screen of 448 lines. The Japanese version does not fit them to other heights. */
 static inline void fitHeight(Anim *s)
 {
 #ifndef VERSION_SCPS_15096
@@ -541,15 +560,9 @@ void Obj::TodayResult(Step *step)
             fitHeight(s);
             setPivot(s, 0.5f, 0.5f);
             if (i == 0)
-#ifdef VERSION_SCPS_15096
-                setUv(s, 0.5f, 0.0f, 0.75f, 1.0f);
+                setUv(s, 0.5f, 0.0f, 0.75f, ARROW_BOTTOM);
             else
-                setUv(s, 0.75f, 0.0f, 1.0f, 1.0f);
-#else
-                setUv(s, 0.5f, 0.0f, 0.75f, 0.965f);
-            else
-                setUv(s, 0.75f, 0.0f, 1.0f, 0.965f);
-#endif
+                setUv(s, 0.75f, 0.0f, 1.0f, ARROW_BOTTOM);
             s->flags &= ~2;
             func_00288BD4(s, 0, 1);
             func_002586B8(s, vec(1.0f, 1.0f, 1.0f, 0.0f), vec(1.0f, 1.0f, 1.0f, 0.0f));
@@ -597,53 +610,28 @@ void Obj::TodayResult(Step *step)
             lookAt(D_0064943C, vec(0.0f, 5.0f, 0.0f, 1.0f), vec(0.0f, -1.0f, 0.0f, 1.0f),
                    vec(0.0f, 5.0f, 30.0f, 1.0f), 0.0f);
             func_001FEE18(this, 0, &date);
-#ifdef VERSION_SCPS_15096
-            func_001E7614(func_003704E8(labels[0]), vec(40.0f, 70.0f, 1.0f, 1.0f));
-            func_001E7614(func_003704E8(texts[0]), vec(168.0f, 70.0f, 1.0f, 1.0f));
-#else
-            func_001E7510(func_003704E8(labels[0]), vec(0.078125f, 0.15624999f, 1.0f, 1.0f));
-            func_001E7510(func_003704E8(texts[0]), vec(0.296875f, 0.15624999f, 1.0f, 1.0f));
-            func_001E7708(func_003704E8(texts[0]), vec(0.5f, 0.7f, 1.0f, 1.0f));
-#endif
+            PLACE_TEXT(func_003704E8(labels[0]), 40.0f, 70.0f);
+            PLACE_TEXT(func_003704E8(texts[0]), NAME_COLUMN, 70.0f);
+            NARROW_LETTERS(texts[0], 0.5f, 0.7f);
 
             Name key;
             Calendar newYear;
             func_001F7A90(&newYear, date.year, 1, 1);
             s32 day = func_001F7C88(&newYear, (Calendar *)&date);
-            Item *item;
-#ifdef VERSION_SCPS_15096
 #define SHOW_TEXT(slot, format, group, positionX, positionY) \
             RELEASE(texts[slot + 1]); \
             sprintf(key.text(), format, fortunes[slot][day]); \
             texts[slot + 1] = func_001E8BE8(group, key.text(), Name(D_006DDCC0)); \
-            item = func_003704E8(texts[slot + 1]); \
-            func_001E7614(item, vec(positionX, positionY, 1.0f, 1.0f)); \
+            PLACE_TEXT(func_003704E8(texts[slot + 1]), positionX, positionY); \
+            NARROW_LETTERS(texts[slot + 1], 0.5f, 0.82f); \
             func_001E744C(func_003704E8(texts[slot + 1]), 1); \
             func_001E7490(func_003704E8(texts[slot + 1]), 0); \
             func_001E7484(func_003704E8(texts[slot + 1]), 1)
 
-            SHOW_TEXT(0, D_006DDEB0, D_006DDEC0, 272.0f, 162.0f);
-            SHOW_TEXT(1, D_006DDED0, D_006DDEE0, 272.0f, 234.0f);
-            SHOW_TEXT(2, D_006DDEF0, D_006DDF00, 272.0f, 306.0f);
-            SHOW_TEXT(3, D_006DDF10, D_006DDF28, 48.0f, 364.0f);
-#else
-#define SHOW_TEXT(slot, format, group, positionX, positionY) \
-            RELEASE(texts[slot + 1]); \
-            sprintf(key.text(), format, fortunes[slot][day]); \
-            texts[slot + 1] = func_001E8BE8(group, key.text(), Name(D_006DDCC0)); \
-            item = func_003704E8(texts[slot + 1]); \
-            func_001E7510(item, vec(positionX, positionY, 1.0f, 1.0f)); \
-            item = func_003704E8(texts[slot + 1]); \
-            func_001E7708(item, vec(0.5f, 0.82f, 1.0f, 1.0f)); \
-            func_001E744C(func_003704E8(texts[slot + 1]), 1); \
-            func_001E7490(func_003704E8(texts[slot + 1]), 0); \
-            func_001E7484(func_003704E8(texts[slot + 1]), 1)
-
-            SHOW_TEXT(0, D_006DDEB0, D_006DDEC0, 0.53125f, 0.35267854f);
-            SHOW_TEXT(1, D_006DDED0, D_006DDEE0, 0.53125f, 0.51339281f);
-            SHOW_TEXT(2, D_006DDEF0, D_006DDF00, 0.53125f, 0.68080348f);
-            SHOW_TEXT(3, D_006DDF10, D_006DDF28, 0.09375f, 0.80357134f);
-#endif
+            SHOW_TEXT(0, D_006DDEB0, D_006DDEC0, 272.0f, SPOT_LINE);
+            SHOW_TEXT(1, D_006DDED0, D_006DDEE0, 272.0f, LOVE_LINE);
+            SHOW_TEXT(2, D_006DDEF0, D_006DDF00, 272.0f, ITEM_LINE);
+            SHOW_TEXT(3, D_006DDF10, D_006DDF28, 48.0f, LUCK_LINE);
 #undef SHOW_TEXT
             for (s32 i = 0; i < 5; ++i) {
                 if (fortunes[1][day] < D_006477D0[i])
@@ -686,21 +674,21 @@ void Obj::TodayResult(Step *step)
                 func_001E744C(func_003704E8(labels[0]), 1);
                 func_001E7490(func_003704E8(labels[0]), 0);
                 func_001E3F58(func_003704E8(labels[0]), 0);
-                func_001E7510(func_003704E8(labels[0]), vec(0.078125f, 0.15624999f, 1.0f, 1.0f));
+                PLACE_TEXT(func_003704E8(labels[0]), 40.0f, 70.0f);
 #define SHOW_TEXT(slot, format, group, font, positionX, positionY) \
                 RELEASE(texts[slot + 1]); \
                 sprintf(key.text(), format, D_00647538); \
                 texts[slot + 1] = func_001E8BE8(group, key.text(), font); \
-                func_001E7510(func_003704E8(texts[slot + 1]), vec(positionX, positionY, 1.0f, 1.0f)); \
-                func_001E7708(func_003704E8(texts[slot + 1]), vec(0.5f, 0.82f, 1.0f, 1.0f)); \
+                PLACE_TEXT(func_003704E8(texts[slot + 1]), positionX, positionY); \
+                NARROW_LETTERS(texts[slot + 1], 0.5f, 0.82f); \
                 func_001E744C(func_003704E8(texts[slot + 1]), 1); \
                 func_001E7490(func_003704E8(texts[slot + 1]), 0); \
                 func_001E7484(func_003704E8(texts[slot + 1]), 1)
 
-                SHOW_TEXT(0, D_006DDEB0, D_006DDEC0, Name(D_006DDCC0), 0.53125f, 0.35267854f);
-                SHOW_TEXT(1, D_006DDED0, D_006DDEE0, font.set(D_006DDCC0), 0.53125f, 0.51339281f);
-                SHOW_TEXT(2, D_006DDEF0, D_006DDF00, font.set(D_006DDCC0), 0.53125f, 0.68080348f);
-                SHOW_TEXT(3, D_006DDF10, D_006DDF28, font.set(D_006DDCC0), 0.09375f, 0.80357134f);
+                SHOW_TEXT(0, D_006DDEB0, D_006DDEC0, Name(D_006DDCC0), 272.0f, SPOT_LINE);
+                SHOW_TEXT(1, D_006DDED0, D_006DDEE0, font.set(D_006DDCC0), 272.0f, LOVE_LINE);
+                SHOW_TEXT(2, D_006DDEF0, D_006DDF00, font.set(D_006DDCC0), 272.0f, ITEM_LINE);
+                SHOW_TEXT(3, D_006DDF10, D_006DDF28, font.set(D_006DDCC0), 48.0f, LUCK_LINE);
 #undef SHOW_TEXT
                 for (s32 i = 0; i < 5; ++i) {
                     if (D_00647538 < D_006477D0[i])

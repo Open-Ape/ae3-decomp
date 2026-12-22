@@ -12,7 +12,6 @@ void func_0053AF2C(void *arg0) {
         temp_f1 = M2C_FIELD(arg0, f32 *, 4);
         if (!((temp_f0 - 1.0f) <= temp_f1)) {
             var_f0 = temp_f1 + 1.0f;
-            /* Duplicate return node #5. Try simplifying control flow for better match */
             M2C_FIELD(arg0, f32 *, 4) = var_f0;
             return;
         }

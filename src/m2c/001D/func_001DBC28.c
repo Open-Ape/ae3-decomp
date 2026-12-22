@@ -41,8 +41,8 @@ void func_004363D8(void *start, void *end);
 
 static inline void SetOp(Flags *f, s32 v) { f->op = v; }
 
-/* matching device: keep the incoming arg3 spill volatile. */
-s32 func_001DBC28(S *s, Req *r, const char *name, s32 arg, s32 arg2, volatile s32 arg3, s32 mode) {
+/* func_001DC33C of the Japanese version is the same code with another command number: keep both texts alike. */
+s32 func_001DBC28(S *s, Req *r, const char *name, s32 arg, s32 arg2, s32 arg3, s32 mode) {
     u32 size = (strlen(name) + 0x30) & ~0xF;
     s32 intr = DIntr();
     Pkt *p = (Pkt *)func_001DB9A4(s, size);
@@ -57,17 +57,15 @@ s32 func_001DBC28(S *s, Req *r, const char *name, s32 arg, s32 arg2, volatile s3
     p->size = size;
     p->cmd = 10;
     p->req = (s32)r;
-    {
-        s32 m = s->sync ? mode | 4 : mode;
-        s32 h = r->handle;
-        p->arg = arg;
-        /* matching device: keep the argument spill reload after the first store. */
-        __asm__("" : "+m"(arg3) : "m"(p->arg));
-        p->handle = h;
-        p->arg2 = arg2;
-        p->arg3 = arg3;
-        p->mode = m;
+    if (s->sync) {
+        mode |= 4;
     }
+    p->handle = r->handle;
+    /* matching device: the two volatile stores keep the reload of arg3 behind the first one. */
+    ((volatile Pkt *)p)->arg = arg;
+    ((volatile Pkt *)p)->arg2 = arg2;
+    p->arg3 = arg3;
+    p->mode = mode;
     strcpy(p->name, name);
     func_004363D8(p, (u8 *)p + size - 1);
     if (intr) {

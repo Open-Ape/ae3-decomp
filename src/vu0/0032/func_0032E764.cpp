@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_ee_packed.h"
+#include "random_range.h"
 
 typedef f32 Vec __attribute__((vector_size(16)));
 
@@ -63,10 +64,8 @@ void func_0032ECC0(Obj *);
 void func_0032EDF8(Obj *, s32);
 /* matching device: the second argument is an address; the definition takes the same word as an integer. */
 void func_002464B0(void *, void *, f32, f32);
-s32 func_0036F508(void *, s32, s32);
 void func_00441F40(Matrix *);
 s128 func_0044BD3C(f32, f32, f32, f32);
-f32 func_0036F548(void *, f32, f32);
 void func_0035AB88(s128 *, const char *);
 s128 func_0047DACC(s128, f32);
 void *func_00165518(Handle *, s128 *, s128, s128);
@@ -79,24 +78,7 @@ void func_003556BC(Track *);
 f32 func_0044C3A8(s128);
 extern f32 D_00635484, D_00635488;
 extern const char D_0070CFA8[], D_0070CFB8[];
-extern u8 D_00698E48[], D_00741DA0[];
-#ifdef VERSION_SCPS_15096
-/* The older code draws its random numbers from the VU0 generator, inline. */
-static inline f32 Random(f32 high)
-{
-    /* matching device: vf0 supplies one. */
-    register Vec unit asm("vf0");
-    Vec r;
-    f32 x;
-    /* matching device: the draw changes the generator, so nothing may move across it. It writes X only, so r is also an
-       input, which gives r its own register. */
-    asm volatile("vrnext.x %0,R" : "+j"(r));
-    r = __builtin_mips5900_vsubbc(1, r, unit, 8, r);
-    /* matching device: move the low word to a scalar. */
-    asm("sll %0,%1,0" : "=r"(x) : "r"(r));
-    return x * high;
-}
-#endif
+extern u8 D_00741DA0[];
 
 void func_0032E764(Obj *self);
 }
@@ -180,7 +162,7 @@ void func_0032E764(Obj *self)
             func_00350F54(&name, D_0070CFA8, &params);
             func_0031AF8C(func_0031B15C(self->slot->body->model->player), &name, 5, 1.0f);
             func_002464B0(self->slot->body->shake, D_00741DA0, 1.0f, 1.0f);
-            s32 delay = func_0036F508(D_00698E48, 0, 6) + 1;
+            s32 delay = func_0036F508(&D_00698E48, 0, 6) + 1;
             self->delay = (s32)((delay + 0.499999f) * D_00635484 * 0.016666666f);
             f32 angle = (self->side * 2 - 1) * 0.698131621f;
             func_00441F40(&temp);
@@ -199,11 +181,7 @@ void func_0032E764(Obj *self)
             rotation.row[2] = z;
             rotation.row[3] = w;
             Vec v = Apply((Vec)x, (Vec)y, (Vec)z, (Vec)w, scale((Vec)self->owner->actor->forward, 2.0f));
-#ifdef VERSION_SCPS_15096
-            v = (Vec)SetY((s128)v, Random(2.0f));
-#else
-            v = (Vec)SetY((s128)v, func_0036F548(D_00698E48, 0.0f, 2.0f));
-#endif
+            v = (Vec)SetY((s128)v, randomUpTo(2.0f));
             s128 flat = SetY((s128)v, 0.0f);
             f32 up = GetY((s128)v);
             self->velocity.speed = self->velocity.delta = 0.0f;

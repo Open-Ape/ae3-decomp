@@ -3,7 +3,7 @@
 // and registered in a map<string, T*> (+0x34); the last two lines give +0x24 and +0x4 (= +0x0 + value).
 // GCC 3.2 libstdc++ shapes (vector::at with func_004159F8 as __throw_out_of_range, COW string c_str/at/compare,
 // map::operator[] inlined). The out-of-line ~pair (func_00541F24) and _Rb_tree_iterator copy ctor (func_00542118)
-// are mapped in config/cpp_symbols_boot17_l29.txt. The end iterator is copied then decremented (it -= 2) like retail.
+// are mapped in config/cpp_symbols.txt. The end iterator is copied then decremented (it -= 2) like retail.
 #include "common.h"
 typedef unsigned int size_t;
 

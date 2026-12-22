@@ -466,13 +466,15 @@ sceSifAddRebootNotifyHandler = 0x00441C18; // type:func size:0xB8 libkernl (SDK,
 sceSifRemoveRebootNotifyHandler = 0x00441CD0; // type:func size:0x54 libkernl (SDK, by code hash)
 sceSifExecNotifyHandler = 0x00441D28; // type:func size:0xA8 libkernl (SDK, by code hash)
 __fixunsdfdi = 0x00441DD0; // type:func size:0x100 libgcc (SDK, by code hash)
-// libgcc (src/lib/libgcc-3.2), located from the link map of a complete relink of the executable.
+// libgcc (src/lib/libgcc-3.2): places found with the link map of AutoMoo's separate rebuild, which relinks the whole
+// executable (pull requests 2 to 5). Each address is confirmed here: the function compiles to the bytes at that address.
 fptoui = 0x00423B08; // type:func libgcc-3.2
 dpadd = 0x00423DC8; // type:func libgcc-3.2
 dpmul = 0x00423E88; // type:func libgcc-3.2
 __make_dp = 0x004243C8; // type:func libgcc-3.2
 __make_fp = 0x00428778; // type:func libgcc-3.2
-// newlib (src/lib/newlib-2002-04), located from the link map of a complete relink of the executable.
+// newlib (src/lib/newlib-2002-04): places found with the link map of AutoMoo's separate rebuild (pull requests 2 to 5).
+// Each address is confirmed here: the function compiles to the bytes at that address.
 cos = 0x0041D2F8; // type:func newlib-2002-04
 finitef = 0x0041D488; // type:func newlib-2002-04
 sin = 0x0041D548; // type:func newlib-2002-04
@@ -587,7 +589,9 @@ _lseek_r = 0x00433F10; // type:func newlib-2002-04
 _mbtowc_r = 0x00433F68; // type:func newlib-2002-04
 _read_r = 0x00434F60; // type:func newlib-2002-04
 _realloc_r = 0x00434FC0; // type:func newlib-2002-04
-// libstdc++ and libsupc++ (src/lib/libstdcxx-3.2, src/lib/libsupcxx-3.2), located from the link map of a complete relink of the executable.
+// libstdc++ and libsupc++ (src/lib/libstdcxx-3.2, src/lib/libsupcxx-3.2): places found with the link map of AutoMoo's
+// separate rebuild (pull requests 2 to 5). Each address is confirmed here: the function compiles to the bytes at that
+// address.
 _ZSt21__throw_bad_exceptionv = 0x00415748; // type:func libstdcxx-3.2
 _ZSt17__throw_bad_allocv = 0x00415780; // type:func libstdcxx-3.2
 _ZSt20__throw_length_errorPKc = 0x00415988; // type:func libstdcxx-3.2
@@ -675,7 +679,7 @@ func_002C3E4C = 0x002C3E4C; // type:func
 func_0033F8F0 = 0x0033F8F0; // type:func
 func_0033F998 = 0x0033F998; // type:func
 func_00368B1C = 0x00368B1C; // type:func
-func_003D6D78 = 0x003D6D78; // type:func
+XML_GetBase = 0x003D6D78; // type:func expat-1.95.8
 func_00402780 = 0x00402780; // type:func
 func_00498C64 = 0x00498C64; // type:func
 func_004A15B4 = 0x004A15B4; // type:func
@@ -749,7 +753,8 @@ zcalloc = 0x003D5A80; // type:func
 adler32 = 0x003D5AB8; // type:func
 compressBound = 0x003D5D20; // type:func
 inflate_fast = 0x003D5D40; // type:func
-// Located from the link map of a complete relink of the executable that reproduces its SHA-1 (checked by tools/build.sh).
+// Places found with the link map of AutoMoo's separate rebuild (pull requests 2 to 5). Each address is confirmed here:
+// the function compiles to the bytes at that address.
 deflateParams = 0x003CF898; // type:func zlib-1.2.1
 deflateBound = 0x003CF990; // type:func zlib-1.2.1
 deflate_stored = 0x003D0968; // type:func zlib-1.2.1
@@ -940,7 +945,8 @@ streqci = 0x003E4110; // type:func
 isSpace = 0x003E41D8; // type:func
 XmlUtf16Encode = 0x003E48E0; // type:func
 getEncodingIndex = 0x003E4F88; // type:func
-// Located from the link map of a complete relink of the executable that reproduces its SHA-1 (checked by tools/build.sh).
+// Places found with the link map of AutoMoo's separate rebuild (pull requests 2 to 5). Each address is confirmed here:
+// the function compiles to the bytes at that address.
 XML_ParserCreateNS = 0x003D6308; // type:func expat-1.95.8
 moveToFreeBindingList = 0x003D6700; // type:func expat-1.95.8
 XML_ParserReset = 0x003D6730; // type:func expat-1.95.8
@@ -1305,7 +1311,8 @@ luaX_lexerror = 0x003F4A78; // type:func lua-5.0
 inclinenumber = 0x003F4AD0; // type:func lua-5.0
 luaX_setinput = 0x003F4B50; // type:func lua-5.0
 read_long_string = 0x003F51E0; // type:func lua-5.0
-// Located from the link map of a complete relink of the executable that reproduces its SHA-1 (checked by tools/build.sh).
+// Places found with the link map of AutoMoo's separate rebuild (pull requests 2 to 5). Each address is confirmed here:
+// the function compiles to the bytes at that address.
 lua_settop = 0x003E5730; // type:func lua-5.0
 lua_tostring = 0x003E5C70; // type:func lua-5.0
 lua_getmetatable = 0x003E6338; // type:func lua-5.0
@@ -2890,7 +2897,7 @@ func_003B3F50 = 0x003B3F50; // type:func
 func_003B9CB0 = 0x003B9CB0; // type:func
 func_003BF238 = 0x003BF238; // type:func
 func_003C0488 = 0x003C0488; // type:func
-func_003D7050 = 0x003D7050; // type:func
+XML_ParseBuffer = 0x003D7050; // type:func expat-1.95.8
 normal_scanDecl = 0x003DFC98; // type:func expat-1.95.8
 normal_scanPi = 0x003DFF38; // type:func expat-1.95.8
 normal_scanCdataSection = 0x003E0318; // type:func expat-1.95.8
@@ -2898,7 +2905,7 @@ normal_scanEndTag = 0x003E06C0; // type:func expat-1.95.8
 normal_scanHexCharRef = 0x003E0988; // type:func expat-1.95.8
 normal_scanLt = 0x003E1288; // type:func size:0x4B8
 normal_scanLit = 0x003E1F90; // type:func expat-1.95.8
-func_003E4BB0 = 0x003E4BB0; // type:func
+unknown_toUtf16 = 0x003E4BB0; // type:func expat-1.95.8
 func_003FB1F0 = 0x003FB1F0; // type:func
 func_003FC9B0 = 0x003FC9B0; // type:func
 func_003FCE80 = 0x003FCE80; // type:func
@@ -3209,8 +3216,8 @@ func_003C09D8 = 0x003C09D8; // type:func
 func_003C0CE8 = 0x003C0CE8; // type:func
 func_003C0E78 = 0x003C0E78; // type:func
 func_003C5340 = 0x003C5340; // type:func
-func_003D16E8 = 0x003D16E8; // type:func
-func_003D5D08 = 0x003D5D08; // type:func
+inflateInit_ = 0x003D16E8; // type:func zlib-1.2.1
+compress = 0x003D5D08; // type:func zlib-1.2.1
 lua_remove = 0x003E5790; // type:func lua-5.0
 lua_strlen = 0x003E5D00; // type:func lua-5.0
 lua_getfenv = 0x003E63C8; // type:func lua-5.0
@@ -3488,10 +3495,11 @@ func_0038C5F8 = 0x0038C5F8; // type:func
 func_003A63B0 = 0x003A63B0; // type:func
 func_003B1BE8 = 0x003B1BE8; // type:func
 inflateSyncPoint = 0x003D32C0; // type:func zlib-1.2.1
+inflateInit2_ = 0x003D15C8; // type:func zlib-1.2.1
 utf8_toUtf8 = 0x003E36F8; // type:func expat-1.95.8
 latin1_toUtf16 = 0x003E3940; // type:func expat-1.95.8
 big2_toUtf16 = 0x003E3E58; // type:func expat-1.95.8
-func_003E68F0 = 0x003E68F0; // type:func
+lua_getgcthreshold = 0x003E68F0; // type:func lua-5.0
 func_00401490 = 0x00401490; // type:func
 func_004018C8 = 0x004018C8; // type:func
 func_00508724 = 0x00508724; // type:func
@@ -3500,7 +3508,7 @@ func_005576AC = 0x005576AC; // type:func
 func_0057F234 = 0x0057F234; // type:func
 
 // C++ exception landing pads after jr ra belong to the function before them; code after a pad starts a new
-// function (2026-12-06, build/eh_fix.py)
+// function (2026-12-06)
 func_00414D20 = 0x00414D20; // type:func size:0x270
 func_00414F90 = 0x00414F90; // type:func size:0x190
 func_004154B0 = 0x004154B0; // type:func size:0x78
@@ -3571,7 +3579,7 @@ func_00626B00 = 0x00626B00; // type:func size:0x20
 
 // Leaf functions splat had folded into the previous function (2026-12-07): an inner label right after an
 // unconditional branch, crossed by no branch or jump table of the function before it, and reached from other
-// functions by a tail jump or by its address. They have no stack frame, which the 2026-12-05 pass required.
+// functions by a tail jump or by its address. They have no stack frame, unlike the starts found on 2026-12-05.
 func_00112D44 = 0x00112D44; // type:func
 func_0014BA98 = 0x0014BA98; // type:func
 func_0015D3A0 = 0x0015D3A0; // type:func
@@ -3620,7 +3628,7 @@ func_0050BE80 = 0x0050BE80; // type:func
 func_00520210 = 0x00520210; // type:func
 func_00628210 = 0x00628210; // type:func
 
-// split fix 3: boundaries proven by C objects that match retail byte for byte at their own size; a function
+// Boundaries proven by C objects that match retail byte for byte at their own size; a function
 // that ends in a call that does not return is followed by a new one, and C++ landing pads stay with their function
 func_001EB964 = 0x001EB964; // type:func size:0xAA8
 func_001EC40C = 0x001EC40C; // type:func size:0x8
@@ -3633,10 +3641,19 @@ func_003AD608 = 0x003AD608; // type:func size:0x3D4
 func_003AD9E0 = 0x003AD9E0; // type:func size:0x2C8
 inflateEnd = 0x003D2F78; // type:func size:0x6C zlib
 inflateSetDictionary = 0x003D2FE8; // type:func size:0x108 zlib
-func_003D7180 = 0x003D7180; // type:func size:0x1AC
-func_003D7330 = 0x003D7330; // type:func size:0x54
-func_003D7388 = 0x003D7388; // type:func size:0xDC
-func_003D7468 = 0x003D7468; // type:func size:0x58
+XML_GetBuffer = 0x003D7180; // type:func size:0x1AC expat-1.95.8
+XML_StopParser = 0x003D7330; // type:func size:0x54 expat-1.95.8
+XML_ResumeParser = 0x003D7388; // type:func size:0xDC expat-1.95.8
+XML_GetParsingStatus = 0x003D7468; // type:func size:0x58 expat-1.95.8
+XML_Parse = 0x003D6ED8; // type:func expat-1.95.8
+handleUnknownEncoding = 0x003D99E0; // type:func expat-1.95.8
+toAscii = 0x003E4190; // type:func expat-1.95.8
+parsePseudoAttribute = 0x003E4220; // type:func expat-1.95.8
+doParseXmlDecl = 0x003E4480; // type:func expat-1.95.8
+unknown_toUtf8 = 0x003E4AB0; // type:func expat-1.95.8
+XmlInitUnknownEncoding = 0x003E4C80; // type:func expat-1.95.8
+findEncoding = 0x003E5360; // type:func expat-1.95.8
+XmlParseXmlDecl = 0x003E5418; // type:func expat-1.95.8
 func_003F8690 = 0x003F8690; // type:func size:0x508
 func_003F9158 = 0x003F9158; // type:func size:0x6D4
 func_003F9830 = 0x003F9830; // type:func size:0xA4

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_ee_packed.h"
+#include "random_range.h"
 
 namespace {
 /* Layout inferred from the shot setup of this action. */
@@ -39,7 +40,6 @@ struct Action {
     s32 frame;
     u8 trail[4];
 };
-struct Random;
 
 /* matching device: keep the truncation in the FPU. */
 static inline f32 truncate(f32 x)
@@ -86,19 +86,6 @@ static inline f32 rootX(Vec v)
 static inline void turn(f32 &angle) { angle = wrap(0.0f); }
 /* matching device: vf0 supplies the unit W lane. */
 register Vec unit asm("vf0");
-#ifdef VERSION_SCPS_15096
-/* The Japanese version draws its random numbers inline. */
-static inline f32 randomBetween(f32 low, f32 high)
-{
-    Vec v;
-    /* matching device: draw the next number (1 to 2) from the VU0 random register, in statement order. */
-    asm volatile("vrnext.x %0,R" : "=j"(v));
-    v = __builtin_mips5900_vsubbc(1, v, unit, 8, v);
-    f32 x;
-    asm("sll %0,%1,0" : "=r"(x) : "r"(v));
-    return x * (high - low) + low;
-}
-#endif
 static inline Vec normalize(Vec v, f32 *length)
 {
     /* matching device: keep the squared length in vf2. */
@@ -114,8 +101,6 @@ static inline Vec normalize(Vec v, f32 *length)
 }
 
 extern "C" {
-extern Random D_00698E48;
-f32 func_0036F548(Random *, f32, f32);
 void func_003497A8(void *, s32);
 void *func_003277E4(Owner *, void *, s128, s128, void *);
 void func_00351324(Action *, void *);
@@ -127,11 +112,7 @@ void func_00589A1C(Action *self)
     Actor *actor = self->actor;
     Pose *pose = &self->pose;
     turn(pose->yaw);
-#ifdef VERSION_SCPS_15096
-    pose->roll = randomBetween(-0.52359867f, 0.52359867f);
-#else
-    pose->roll = func_0036F548(&D_00698E48, -0.52359867f, 0.52359867f);
-#endif
+    pose->roll = randomRange(-0.52359867f, 0.52359867f);
     bool fired = self->fired;
     if (!fired) {
         s128 eye = setY(actor->position, actor->height);

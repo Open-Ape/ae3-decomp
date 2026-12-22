@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_ee_packed.h"
+#include "random_range.h"
 
 /* matching device: -mvu0-use-vf1-vf31 enables the VU0 vector operations. */
 typedef float Vec __attribute__((vector_size(16)));
@@ -12,14 +13,6 @@ struct Name { s128 lo, hi; };
 struct Handle { u16 id, generation; };
 
 typedef f32 (*Curve)(f32);
-
-static inline f32 smaller(f32 a, f32 b)
-{
-    f32 r;
-    /* matching device: fixed operand order for min.s. */
-    asm("min.s %0,%1,%2" : "=&f"(r) : "f"(a), "f"(b));
-    return r;
-}
 
 static inline f32 larger(f32 a, f32 b)
 {
@@ -37,39 +30,6 @@ static inline f32 clampTo(f32 value, f32 limit)
     return r;
 }
 
-#ifdef VERSION_SCPS_15096
-/* A random number between the two limits. */
-static inline f32 range(f32 low, f32 high)
-{
-    Vec r;
-    f32 x;
-    /* matching device: the draw from the VU0 random number register (1.0 to 2.0) is volatile, so nothing moves
-       across it. The unset result is also an input, which decides its register. */
-    asm volatile("vrnext.x %0,R" : "+j"(r));
-    r = __builtin_mips5900_vsubbc(1, r, unit, 8, r);
-    /* matching device: read the low word of the lanes as a float. */
-    asm("sll %0,%1,0" : "=r"(x) : "r"(r));
-    return low + (high - low) * x;
-}
-
-/* The same between zero and a limit, with the devices of the function above. */
-static inline f32 range(f32 high)
-{
-    Vec r;
-    f32 x;
-    asm volatile("vrnext.x %0,R" : "+j"(r));
-    r = __builtin_mips5900_vsubbc(1, r, unit, 8, r);
-    asm("sll %0,%1,0" : "=r"(x) : "r"(r));
-    return x * high;
-}
-
-#define RANDOM(low, high) range(low, high)
-#define RANDOM_TO(high) range(high)
-#else
-#define RANDOM(low, high) func_0036F548(&D_00698E48, low, high)
-#define RANDOM_TO(high) func_0036F548(&D_00698E48, 0.0f, high)
-#endif
-
 /* A value that runs from "from" to "to" along a curve. */
 struct Tween {
     f32 time, duration;
@@ -77,7 +37,7 @@ struct Tween {
     f32 value, from, to;
 };
 
-#ifdef VERSION_SCPS_15096
+/* Starts a tween. The time is set first, from a variable. */
 #define SET_TWEEN(tween, fn, target, length) \
     { \
         f32 start = 0.0f; \
@@ -87,13 +47,6 @@ struct Tween {
         (tween).duration = length; \
         (tween).time = clampTo(start, length); \
     }
-#else
-#define SET_TWEEN(tween, fn, target, length) \
-    (tween).to = target; \
-    (tween).duration = length; \
-    (tween).curve = fn; \
-    (tween).time = smaller(0.0f, length)
-#endif
 
 #define MOVE_TWEEN(tween, fn, target, length) \
     do { \
@@ -214,12 +167,10 @@ static inline f32 reducePeriod(f32 value, f32 period)
 }
 
 extern "C" {
-extern u32 D_00698E48;
 extern f32 D_00635484, D_00635488;
 extern const char D_00712E18[];
 extern const Name D_00712DF0;
 extern const State D_00712E10;
-f32 func_0036F548(void *, f32, f32);
 Tween *func_00349E7C(void *);
 void func_0035AB88(Name *, const char *);
 void *func_00165518(void *, s128 *, s128, s128);
@@ -282,16 +233,16 @@ s32 func_0034E694(Action *self)
     f32 zoomAt = motion->t78;
     angle = next;
     if (ratio < zoomAt) {
-        f32 zoomTo = RANDOM(0.9f, 0.95f);
-        f32 zoomTime = RANDOM(D_00635488 * 4.0f, D_00635488 * 7.0f);
+        f32 zoomTo = randomRange(0.9f, 0.95f);
+        f32 zoomTime = randomRange(D_00635488 * 4.0f, D_00635488 * 7.0f);
         MOVE_TWEEN(motion->zoom, func_0057F63C, zoomTo, zoomTime);
         motion->t78 = -1.0f;
         Tween *shake = func_00349E7C(body->sound);
-        f32 shakeTo = RANDOM(-10.0f, -20.0f);
-        f32 shakeTime = RANDOM(D_00635488 * 30.0f, D_00635488 * 40.0f);
+        f32 shakeTo = randomRange(-10.0f, -20.0f);
+        f32 shakeTime = randomRange(D_00635488 * 30.0f, D_00635488 * 40.0f);
         START_TWEEN(*shake, func_0057F658, 0.0f, shakeTo, shakeTime);
-        f32 fadeFrom = RANDOM(50.0f, 80.0f);
-        f32 fadeTime = RANDOM(0.3f, 0.5f);
+        f32 fadeFrom = randomRange(50.0f, 80.0f);
+        f32 fadeTime = randomRange(0.3f, 0.5f);
         START_TWEEN(motion->fade, func_0057F63C, fadeFrom, 128.0f, fadeTime);
     }
     if (stage == 0 && ratio < motion->t74) {
@@ -301,46 +252,39 @@ s32 func_0034E694(Action *self)
         s128 size = m2c_ee_vec4_bits(4.0f, 4.0f, 4.0f, 0.0f);
         func_00165518(&handle, &name.lo, (s128)point, size);
         ((u8 *)func_001652F0(&handle.id))[1] = 1;
-        if (RANDOM_TO(10.0f) < 4.0f)
-            motion->slow = (s32)RANDOM_TO(12.0f);
+        if (randomUpTo(10.0f) < 4.0f)
+            motion->slow = (s32)randomUpTo(12.0f);
         stage = 1;
     }
     if (stage == 1 && ratio < motion->t7C) {
-        motion->f30 = RANDOM(60.0f, 70.0f);
-#ifdef VERSION_SCPS_15096
-        /* The zero is set before the draw and used for the direction below. */
+        motion->f30 = randomRange(60.0f, 70.0f);
+        /* matching device: the Japanese version makes this zero, used for the direction below, before the draw. */
         f32 none = 0.0f;
-        motion->f34 = range(80.0f);
-#else
-        motion->f34 = RANDOM_TO(80.0f);
-#endif
+        motion->f34 = randomUpTo(80.0f);
         Vec from = (Vec)setY(body->position, body->height);
         Vec delta = __builtin_mips5900_vsub(15, (Vec)origin, from, from);
-#ifdef VERSION_SCPS_15096
         Vec dir = normalize((Vec)setY((s128)delta, none));
-#else
-        Vec dir = normalize((Vec)setY((s128)delta, 0.0f));
-#endif
-        Vec sum = __builtin_mips5900_vmulf(15, dir, RANDOM(0.5f, 6.0f), dir);
-        /* matching device: a fixed register keeps the axis and its scaled copy apart. */
+        Vec sum = __builtin_mips5900_vmulf(15, dir, randomRange(0.5f, 6.0f), dir);
 #ifdef VERSION_SCPS_15096
         Vec axis = (Vec)motion->direction;
 #else
+        /* matching device: a fixed register keeps the axis and its scaled copy apart. */
         register Vec axis asm("s1") = (Vec)motion->direction;
 #endif
-        Vec part = __builtin_mips5900_vmulf(15, axis, RANDOM(1.0f, 4.0f), axis);
+        Vec part = __builtin_mips5900_vmulf(15, axis, randomRange(1.0f, 4.0f), axis);
         sum = __builtin_mips5900_vadd(15, sum, part, sum);
-        Vec up = (Vec)setY(0, RANDOM(0.5f, 6.0f));
+        Vec up = (Vec)setY(0, randomRange(0.5f, 6.0f));
         sum = __builtin_mips5900_vadd(15, sum, up, sum);
         Vec hit = normalize(sum);
-        if (item->type != 19)
+        if (item->type != 19) {
 #ifdef VERSION_SCPS_15096
             func_0034AE28(item, (s128)hit, 1, (s128)axis);
 #else
             func_0034AE28(item, (s128)hit, 1, motion->direction);
 #endif
-        f32 hitFrom = RANDOM(16.0f, 60.0f);
-        f32 hitTime = RANDOM(1.5f, 2.0f);
+        }
+        f32 hitFrom = randomRange(16.0f, 60.0f);
+        f32 hitTime = randomRange(1.5f, 2.0f);
 #ifdef VERSION_SCPS_15096
         /* The two tweens start together. */
         f32 start = 0.0f;
@@ -387,7 +331,7 @@ s32 func_0034E694(Action *self)
                 dir = direction((Vec)setY((s128)dir, 0.0f));
                 View *view = func_0032161C();
                 view->vt->turn(view, 1, (s128)dir, 0.0f);
-                self->motion.f34 = RANDOM(-10.0f, -5.0f);
+                self->motion.f34 = randomRange(-10.0f, -5.0f);
                 self->motion.zoom.time = 0.0f;
                 self->motion.zoom.value = 0.9f;
                 self->motion.zoom.from = 0.9f;

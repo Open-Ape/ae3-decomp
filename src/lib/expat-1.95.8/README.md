@@ -16,6 +16,8 @@ nothing that matched before is lost), the functions listed in
 one block of the executable, checked by `tools/build.sh`). `xmltok_impl.c` and `xmltok_ns.c` are included by
 `xmltok.c` and not compiled on their own (`build.skip`).
 
+All 261 functions in the game's expat block (0x003D62E8-0x003E5480) match from these files.
+
 One change from upstream: in `xmltok.c` the five constant encoding descriptors have external linkage instead of
 `static`, so the comparison can name them and check their pointer tables and callbacks in full. Their initializers
 are unchanged.

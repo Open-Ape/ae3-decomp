@@ -11,7 +11,7 @@ struct S_4B3CD8 {
     Obj *unk4;
 };
 
-extern "C" u8 func_0019E3AC(void *arg0, void *arg1); /* retyped u8 (build/famZ3/src/m2c/0019/func_0019E3AC.c) */
+extern "C" u8 func_0019E3AC(void *arg0, void *arg1); /* src/m2c/0019/func_0019E3AC.c */
 
 extern "C" u8 func_004B3CD8(S_4B3CD8 *self)
 {

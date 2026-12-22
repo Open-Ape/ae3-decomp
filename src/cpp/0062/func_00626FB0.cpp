@@ -2,10 +2,8 @@
 
 /* std::string::basic_string(const string &str) (GCC 3.2 libstdc++ COW copy constructor):
  * _M_dataplus(__str._M_rep()->_M_grab(_Alloc(), __str.get_allocator()), __str.get_allocator())
- * All 31 instructions equal retail. The object is 132 bytes because the EH landing pad
- * (jal _Unwind_Resume; nop) for the cleanup of the temporaries around _M_grab follows the
- * epilogue; in retail those same 8 bytes were split off as func_0062702C. The checker reports
- * DIFFERS (size) until func_0062702C is folded into func_00626FB0 (size 0x84) in the split.
+ * The last 8 of its 132 bytes, after the epilogue, are the EH landing pad (jal _Unwind_Resume; nop)
+ * for the cleanup of the temporaries around _M_grab.
  * get_allocator and the _Alloc_hider constructor are throw(): with _Alloc_hider throw(), the
  * call-result pseudo is no longer forced across an EH block boundary and local-alloc gives it v0,
  * which puts 'move a0,s3' before 'move a1,v0' like retail. */

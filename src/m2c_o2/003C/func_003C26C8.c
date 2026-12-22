@@ -1,4 +1,4 @@
-/* Diagnostic draft only. matching device: -O2 -G0. */
+/* matching device: -O2 -G0 */
 typedef float Vector[4] __attribute__((aligned(16)));
 int func_003C2548(const Vector, const Vector, const Vector, float *, float *);
 

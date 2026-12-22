@@ -89,10 +89,13 @@ void func_001E45A0(void *, s32);
 void func_001E71C0(void *);
 /* matching device: the unused u8 result is dropped. */
 void func_001E7470(void *);
+/* The place of a text: in pixels in the Japanese version, as a part of the width and the height in the later ones. */
 #ifdef VERSION_SCPS_15096
 void func_001E7614(void *, s128);
+#define PLACE_TEXT(item) func_001E7614(item, vec(68.0f, 328.0f, 1.0f, 1.0f))
 #else
 void func_001E7510(void *, s128);
+#define PLACE_TEXT(item) func_001E7510(item, vec(0.1328125f, 0.7321428f, 1.0f, 1.0f))
 #endif
 void func_001F0268(void *);
 /* matching device: the result is compared as a number; the definition returns a pointer. */
@@ -284,8 +287,10 @@ void Obj::EnterBirthdays(Step *step)
         func_002885D8(4, "seibetsu");
         func_002885D8(4, "u_triangle");
 #ifdef VERSION_SCPS_15096
-#define places D_00646E60
+        Place *const places = D_00646E60;
+        const s32 height = 36;
 #else
+        const s32 height = 34;
         Place *places;
         if (D_006354D0)
             places = D_00646FB0;
@@ -322,11 +327,7 @@ void Obj::EnterBirthdays(Step *step)
             for (s32 i = 0; i < 3; ++i, ++place) {
                 Anim *s = func_002886C0(4);
                 setPosition(s, places[place].x, places[place].y + side * (1.0f / 448.0f * 120.0f));
-#ifdef VERSION_SCPS_15096
-                func_00288AB0(s, title + places[place].picture, 32, 36);
-#else
-                func_00288AB0(s, title + places[place].picture, 32, 34);
-#endif
+                func_00288AB0(s, title + places[place].picture, 32, height);
                 fitHeight(s);
                 s->flags &= ~2;
                 s->sign = i;
@@ -454,11 +455,7 @@ void Obj::EnterBirthdays(Step *step)
         else
             text = createText("fortune_text", "fortune_input2", D_006DD4F0);
         func_001E45A0(func_003704E8(text), 0);
-#ifdef VERSION_SCPS_15096
-        func_001E7614(func_003704E8(text), vec(68.0f, 328.0f, 1.0f, 1.0f));
-#else
-        func_001E7510(func_003704E8(text), vec(0.1328125f, 0.7321428f, 1.0f, 1.0f));
-#endif
+        PLACE_TEXT(func_003704E8(text));
         func_001E7470(func_003704E8(text));
         func_001E71C0(func_003704E8(text));
         repeat = 0.0f;

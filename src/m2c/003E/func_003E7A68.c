@@ -79,7 +79,6 @@ M2C_UNK *func_003E7A68(void *arg0, s32 arg1) {
         if (M2C_FIELD(temp_a0, s32 *, 0) == 4) {
             return M2C_FIELD(temp_a0, s32 *, 4) + 0x10;
         }
-        /* Duplicate return node #4. Try simplifying control flow for better match */
         return &D_0072C1F0;
     }
     return &D_0072C1F0;

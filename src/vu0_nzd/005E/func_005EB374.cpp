@@ -1,6 +1,9 @@
 /* matching device: enable VU0 vector arithmetic with -mvu0-use-vf1-vf31. */
 #include "m2c_ee_packed.h"
 
+/* The largest number of the EE's floating-point unit, 0x7FFFFFFF. */
+#define FLOAT_MAX 6.80564693e38f
+
 typedef float Vec __attribute__((vector_size(16)));
 
 /* The loop of path points and the progress along it. Names are inferred from the arithmetic. */
@@ -19,8 +22,6 @@ struct Path {
 };
 
 extern "C" {
-extern const f32 D_00719AA8;
-extern char D_00719AA0[];
 void _ZSt20__throw_out_of_rangePKc(const char *);
 u128 func_0037A948();
 f32 func_004748AC(Vec, Vec);
@@ -29,7 +30,7 @@ f32 func_004748AC(Vec, Vec);
 inline s128 &Path::at(u32 i)
 {
     if (i >= size())
-        _ZSt20__throw_out_of_rangePKc(D_00719AA0);
+        _ZSt20__throw_out_of_rangePKc("vector");
     return begin[i];
 }
 
@@ -57,20 +58,21 @@ static inline f32 dot(Vec a, Vec b)
 
 static inline s128 upper(s128 v) { return m2c_ee_pcpyud(v, 0); }
 
-/* matching device: an empty barrier on the difference keeps the point's upper pair out of the branch delay slot;
-   naming the player position here gives it the first saved register. */
-static inline f32 hold(f32 x, s128 v)
+static inline f32 absolute(f32 v)
 {
-    __asm__("" : "+f"(x) : "r"(v));
-    return x;
+    f32 r;
+    /* matching device: abs.s without the FPU latency of the builtin; the limit is loaded before the coordinates. */
+    __asm__("abs.s %0,%1" : "=f"(r) : "f"(v));
+    return r;
 }
 
 /* Finds the path point nearest to the player and the progress along the segment that starts there. */
 extern "C" void func_005EB374(Path *self)
 {
     s128 here = (s128)func_0037A948();
-    f32 best = D_00719AA8;
+    f32 best = FLOAT_MAX;
     s32 nearest = 0;
+    f32 t;
     for (u32 i = 0;; ++i) {
         if (i >= self->size()) {
             self->distance = best;
@@ -81,17 +83,16 @@ extern "C" void func_005EB374(Path *self)
             Vec b = sub(to, (Vec)from);
             f32 la = __builtin_sqrtf(dot(a, a));
             f32 lb = __builtin_sqrtf(dot(b, b));
-            f32 t = dot(a, b) / (lb * la);
-            self->progress = (nearest + t) * 0.2f;
-            return;
+            t = dot(a, b) / (lb * la);
+            break;
         }
         s128 p = (*self)[i];
         s128 ph = upper(p);
-        if (__builtin_fabsf(hold(low(here) - low(p), here)) > 300.0f)
+        if (absolute(low(here) - low(p)) > 300.0f)
             continue;
-        if (__builtin_fabsf(low(upper(here)) - low(ph)) > 300.0f)
+        if (absolute(low(upper(here)) - low(ph)) > 300.0f)
             continue;
-        if (__builtin_fabsf(getY(here) - getY(p)) > 50.0f)
+        if (absolute(getY(here) - getY(p)) > 50.0f)
             continue;
         Vec d = sub((Vec)p, (Vec)here);
         f32 length = __builtin_sqrtf(func_004748AC(d, d));
@@ -100,4 +101,5 @@ extern "C" void func_005EB374(Path *self)
             nearest = i;
         }
     }
+    self->progress = (nearest + t) * 0.2f;
 }

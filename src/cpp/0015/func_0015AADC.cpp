@@ -16,7 +16,7 @@ extern char D_006CD1F0[];
 extern char D_00635270[];
 extern char D_006CD148[];
 extern char D_006CD150[];
-extern char D_006CD160[];
+extern char D_006CD160[]; // "file3.irx", in the Japanese version "file.irx"
 extern char D_006CD170[];
 extern char D_006CD180[];
 extern char D_006CD190[];

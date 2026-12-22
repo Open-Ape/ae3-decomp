@@ -18,15 +18,6 @@ struct ScalarTrack {
     f32 value, start, end;
 };
 
-static inline Vec WithY(Vec v, f32 y)
-{
-    Pair xy;
-    /* matching device: replace Y without unpacking the other three lanes. */
-    asm("pextlw %0,%1,%2" : "=r"(xy) : "r"(y), "r"(v));
-    Pair zw = __builtin_mips5900_pcpyud((Pair)v, (Pair)v);
-    return (Vec)__builtin_mips5900_pcpyld(zw, xy);
-}
-
 struct Arc {
     u8 pad[0x50];
     VectorTrack path;
@@ -37,26 +28,60 @@ struct Arc {
     u8 done;
 };
 
-static inline f32 GetY(Vec v)
-{
-    register f32 y asm("t4");
-    Words r = __builtin_mips5900_prot3w((Words)v);
-    /* matching device: extract the rotated Y word into t4. */
-    asm("sll %0,%1,0" : "=r"(y) : "r"(r));
-    return y;
-}
-
 extern "C" {
 f32 func_0057F658(f32);
 void func_003319A4(VectorTrack *, Words, s32, f32);
 Vec func_00331AA8(VectorTrack *);
 f32 func_00331948(f32 *);
+f32 func_003318A0(f32 *, f32);
+void func_00354F18(Arc *);
 }
 
-extern "C" const f32 D_00713694, D_00713690;
-extern "C" f32 func_003318A0(f32 *, f32);
-extern "C" void func_00354F18(Arc *);
+static inline s128 withY(s128 v, f32 y)
+{
+    Pair xy;
+    /* matching device: replace Y without unpacking the other three lanes. */
+    asm("pextlw %0,%1,%2" : "=r"(xy) : "r"(y), "r"(v));
+    Pair zw = __builtin_mips5900_pcpyud((Pair)v, (Pair)v);
+    return (s128)__builtin_mips5900_pcpyld(zw, xy);
+}
 
+static inline Vec withY(Vec v, f32 y) { return (Vec)withY((s128)v, y); }
+
+static inline f32 getY(s128 v)
+{
+    f32 y;
+    Words r = __builtin_mips5900_prot3w((Words)v);
+    /* matching device: transfer the low word into a scalar register. */
+    asm("sll %0,%1,0" : "=r"(y) : "r"(r));
+    return y;
+}
+
+static inline Vec add(Vec a, Vec b) { return __builtin_mips5900_vadd(15, a, b, a); }
+static inline Vec sub(Vec a, Vec b) { return __builtin_mips5900_vsub(15, a, b, a); }
+static inline Vec scale(Vec a, f32 k) { return __builtin_mips5900_vmulf(15, a, k, a); }
+
+static inline f32 absolute(f32 v)
+{
+    f32 r;
+    /* matching device: abs.s without the FPU latency of the builtin. */
+    asm("abs.s %0,%1" : "=f"(r) : "f"(v));
+    return r;
+}
+
+static inline f32 least(f32 a, f32 b)
+{
+    f32 r;
+    /* matching device: min.s helper, as in func_00331948. */
+    asm("min.s %0,%1,%2" : "=f"(r) : "f"(a), "f"(b));
+    return r;
+}
+
+static inline f32 ratio(f32 time, f32 duration) { return duration == 0.0f ? 1.0f : time / duration; }
+static inline void blend(f32 &out, f32 from, f32 to, f32 t) { out = from + (to - from) * t; }
+
+/* Moves along the path while the height follows a parabola. At the end of an arc the next, lower bounce starts, or
+ * the object comes to rest when the bounce would be too small. */
 extern "C" void func_00354D14(Arc *self)
 {
     VectorTrack *path = &self->path;
@@ -64,52 +89,21 @@ extern "C" void func_00354D14(Arc *self)
     func_00331AA8(path);
     func_00331948(&track->time);
 
-    /* matching device: use f1 for elapsed time before dividing by the duration. */
-    register f32 time asm("$f1") = self->height.time;
-    f32 length = self->height.duration;
-    f32 t = length == 0.0f ? 1.0f : time / length;
-    /* matching device: form the address of 4.0f in t5 after the division. */
-    register const f32 *factor asm("t5");
-    asm("la %0,%1" : "=r"(factor) : "i"(&D_00713694), "f"(t));
-    /* matching device: retain a copy of t in f1 before squaring it. */
-    register f32 u asm("$f1") = t;
-    asm("" : "+f"(t) : "f"(u));
-    /* matching device: subtract the square in f0 to compute t times one minus t. */
-    register f32 parabola asm("$f0");
-    asm("sub.s %0,%1,%2" : "=f"(parabola) : "f"(u), "f"(t * t));
-    /* matching device: compute the height span while the square is live. */
-    f32 span;
-    asm("sub.s %0,%1,%2" : "=f"(span) : "f"(track->end), "f"(track->start), "f"(t * t));
-    f32 scale = parabola * *factor;
-    /* matching device: keep the product separate from the unscaled parabola. */
-    asm("" : "+f"(scale) : "f"(parabola));
-    /* matching device: store height before reloading time for the progress check. */
-    *(volatile f32 *)&track->value = track->start + span * scale;
+    /* matching device: two working values, used for the progress and its length here and for the next bounce below. */
+    f32 t = self->height.time;
+    f32 s = self->height.duration;
+    t = ratio(t, s);
+    t = 4.0f * (t - t * t);
+    blend(track->value, track->start, track->end, t);
 
-    f32 progress = func_003318A0(&track->time, *(volatile f32 *)&self->height.time);
-    /* matching device: form the address of 1.0f in t6 for the completion test. */
-    register const f32 *limit asm("t6");
-    asm("la %0,%1" : "=r"(limit) : "i"(&D_00713690));
-    if (progress >= *limit) {
-        Vec raw = self->path.value;
-        f32 level = self->height.value;
-        Pair high = __builtin_mips5900_pcpyud((Pair)raw, (Pair)raw);
-        /* matching device: insert Y from t4 after saving the high pair. */
-        register f32 lane asm("t4") = level;
-        Pair low;
-        asm("pextlw %0,%1,%2" : "=r"(low) : "r"(lane), "r"(raw));
-        Vec current = (Vec)__builtin_mips5900_pcpyld(high, low);
-        /* matching device: retain a vector copy in vf2 and a packed copy for GetY. */
-        register Vec position asm("vf2") = current;
-        asm("" : "+j"(position), "+r"(current));
-        f32 y = GetY(current);
-        f32 duration = self->height.duration * 0.3f;
-        /* matching device: set up f12 before comparing the next bounce height. */
-        register f32 lengthArg asm("$f12") = duration;
-        asm("" : "+f"(lengthArg));
+    if (func_003318A0(&track->time, self->height.time) >= 1.0f) {
+        s128 position = withY((s128)self->path.value, self->height.value);
+        f32 y = getY(position);
+        s = self->height.duration;
+        f32 duration = s * 0.3f;
         f32 bounce = (self->height.end - y) * 0.15f;
-        if (__builtin_fabsf(bounce) < 0.4f) {
-            Vec flat = WithY(self->path.value, 0.0f);
+        if (absolute(bounce) < 0.4f) {
+            Vec flat = withY(self->path.value, 0.0f);
             self->path.value = flat;
             self->path.end = flat;
             self->path.start = flat;
@@ -118,21 +112,16 @@ extern "C" void func_00354D14(Arc *self)
             self->height.time = self->height.duration = 0.0f;
             self->done = 1;
         } else {
-            Vec delta = __builtin_mips5900_vsub(15, self->path.end, position, position);
-            delta = WithY(delta, 0.0f);
-            Vec half = __builtin_mips5900_vmulf(15, delta, 0.5f, delta);
-            Vec next = __builtin_mips5900_vadd(15, position, half, half);
+            Vec delta = withY(sub(self->path.end, (Vec)position), 0.0f);
+            Vec next = add((Vec)position, scale(delta, 0.5f));
+            s = y + bounce;
+            t = least(0.0f, duration);
             self->height.start = self->height.value;
-            self->height.end = y + bounce;
+            self->height.end = s;
+            self->height.time = t;
             self->height.duration = duration;
-            /* matching device: finish the three track stores before reusing the time argument. */
-            asm("" : "+f"(lengthArg) : "m"(self->height.start), "m"(self->height.duration), "m"(self->height.end));
-            /* matching device: clamp the initial time in f1 without overwriting zero. */
-            register f32 initial asm("$f1");
-            asm("min.s %0,%1,%2" : "=&f"(initial) : "f"(0.0f), "f"(duration));
-            self->height.time = initial;
             self->height.curve = (s32)func_0057F658;
-            func_003319A4(path, (Words)next, (s32)func_0057F658, lengthArg);
+            func_003319A4(path, (Words)next, (s32)func_0057F658, duration);
         }
     }
     self->speed *= 0.95f;

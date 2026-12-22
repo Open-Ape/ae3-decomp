@@ -2,7 +2,7 @@
  * a function already compiled earlier in the same file as nothrow (REG_EH_REGION note), so reorg's liveness scan goes
  * past the call to func_003CA960 and sees v0 dead after the 'mode == 1' test: bne instead of bnel. With
  * func_003CA960 only declared, the call stops the scan and the delay slot is annulled. func_003CA960 is therefore
- * defined here first (it matches retail on its own too, see build/boot9/m04/sdpr2/func_003CA960.c). */
+ * defined here first; it matches as well. */
 #include "common.h"
 
 typedef struct {

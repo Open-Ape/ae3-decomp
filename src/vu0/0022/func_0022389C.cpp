@@ -272,7 +272,9 @@ extern "C" void func_0022389C(Menu *m)
             break;
         }
         case 1: {
-#ifndef VERSION_SCPS_15096
+#ifdef VERSION_SCPS_15096
+            const bool alternate = false; /* the Japanese version has one arrangement of the lines */
+#else
             u8 alternate = D_006354D0;
 #endif
             void *detail = m->detail;
@@ -280,14 +282,10 @@ extern "C" void func_0022389C(Menu *m)
                 sprintf(text, D_006E52E0, func_00222348(detail) + 1);
                 key = m->image;
                 m->first = func_001E8BE8(D_006E5160, text, &key);
-#ifdef VERSION_SCPS_15096
-                PLACE_LABEL(func_003704E8(m->first), m->position);
-#else
                 if (alternate)
                     PLACE_LABEL(func_003704E8(m->first), nextPosition(m));
                 else
                     PLACE_LABEL(func_003704E8(m->first), m->position);
-#endif
                 key = m->image;
                 m->second = func_001E8BE8(D_006E5160, D_006E5300, &key);
                 PLACE_LABEL(func_003704E8(m->second), m->position);
@@ -299,9 +297,6 @@ extern "C" void func_0022389C(Menu *m)
                 sprintf(text, D_006E5310, name);
                 key = m->image;
                 m->first = func_001E8BE8(D_006E5150, text, &key);
-#ifdef VERSION_SCPS_15096
-                PLACE_LABEL(func_003704E8(m->first), nextPosition(m));
-#else
                 if (alternate) {
                     Vec step = m->offset;
                     Vec v = (Vec)m->position;
@@ -312,29 +307,20 @@ extern "C" void func_0022389C(Menu *m)
                 } else {
                     PLACE_LABEL(func_003704E8(m->first), nextPosition(m));
                 }
-#endif
                 key = m->image;
                 m->second = func_001E8BE8(D_006E5160, D_006E5300, &key);
-#ifdef VERSION_SCPS_15096
-                PLACE_LABEL(func_003704E8(m->second), nextPosition(m));
-#else
                 if (alternate)
                     PLACE_LABEL(func_003704E8(m->second), m->position);
                 else
                     PLACE_LABEL(func_003704E8(m->second), nextPosition(m));
-#endif
                 func_001E744C(func_003704E8(m->second), 1);
                 func_002228EC(text, *(const s32 *)(name + 0x24));
                 key = m->image;
                 m->third = func_001E8BE8(D_006E5160, text, &key);
-#ifdef VERSION_SCPS_15096
-                PLACE_LABEL(func_003704E8(m->third), m->position);
-#else
                 if (alternate)
                     PLACE_LABEL(func_003704E8(m->third), nextPosition(m));
                 else
                     PLACE_LABEL(func_003704E8(m->third), m->position);
-#endif
                 func_001E744C(func_003704E8(m->third), 1);
                 m->phase = 2;
                 func_00222070(detail);

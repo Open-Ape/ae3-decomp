@@ -292,7 +292,6 @@ s32 func_00560888(void *arg0, s32 arg1) {
         if (M2C_FIELD(arg0, s32 *, 0x1C) != 0) {
             return func_005608D0(arg0 + 8, arg0, arg0 + 0x10, arg1);
         }
-        /* Duplicate return node #5. Try simplifying control flow for better match */
         return 0;
     }
     return 0;

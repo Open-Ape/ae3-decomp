@@ -1,5 +1,5 @@
 // func_0015AFB4: boot setup of the file/device manager static; registers the device object for the current boot mode.
-// Mgr::instance / Obj::instance are function-local statics (names in config/cpp_symbols_boot4_m01.txt).
+// Mgr::instance / Obj::instance are function-local statics (names in config/cpp_symbols.txt).
 #include "common.h"
 
 extern "C" {

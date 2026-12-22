@@ -121,14 +121,13 @@ void func_0054E398(void *arg0) {
         break;
 #endif
     case 0:
-#ifdef VERSION_SCPS_15096
-        if (M2C_FIELD(temp_s0, s32 *, 0x7C) == 0) {
-#else
+#ifndef VERSION_SCPS_15096
         if (M2C_FIELD(temp_s0, s32 *, 0x90) == -6) {
             M2C_FIELD(temp_s0, s32 *, 0x68) = 0;
             M2C_FIELD(temp_s0, s32 *, 0x60) -= 3;
-        } else if (M2C_FIELD(temp_s0, s32 *, 0x7C) == 0) {
+        } else
 #endif
+        if (M2C_FIELD(temp_s0, s32 *, 0x7C) == 0) {
             func_002569E0(storage(), &D_006FCE68);
             temp_s2_2 = FOLDER_NAME;
             if (func_00256B50(storage(), temp_s2_2) & 0xFF) {
@@ -177,13 +176,15 @@ void func_0054E398(void *arg0) {
             M2C_FIELD(temp_s0, s32 *, 0x60) += 2;
             break;
         }
+        /* The two parts stand the other way round in the Japanese version. */
 #ifdef VERSION_SCPS_15096
         if (((u32) M2C_FIELD(temp_s0, u32 *, 0x80) >> temp_t6_2) & 1) {
             M2C_FIELD(temp_s0, s32 *, 0x68)++;
-        } else {
+        } else
 #else
-        if (!(((u32) M2C_FIELD(temp_s0, u32 *, 0x80) >> temp_t6_2) & 1)) {
+        if (!(((u32) M2C_FIELD(temp_s0, u32 *, 0x80) >> temp_t6_2) & 1))
 #endif
+        {
             if (M2C_FIELD(temp_s0, void **, SAVE_BUFFER) == NULL) {
                 temp_v0 = (void *)func_0036EDAC(0x8000, &D_006FCE10, &D_006FCE38);
                 M2C_FIELD(temp_s0, void **, SAVE_BUFFER) = temp_v0;
@@ -196,11 +197,12 @@ void func_0054E398(void *arg0) {
             if (func_00256AD8(storage(), sp, temp_s2_3, 0x1000) & 0xFF) {
                 M2C_FIELD(temp_s0, s32 *, 0x60)++;
             }
-#ifndef VERSION_SCPS_15096
-        } else {
-            M2C_FIELD(temp_s0, s32 *, 0x68)++;
-#endif
         }
+#ifndef VERSION_SCPS_15096
+        else {
+            M2C_FIELD(temp_s0, s32 *, 0x68)++;
+        }
+#endif
         break;
     case 5:
         if (M2C_FIELD(storage(), s32 *, 0x20) >= 0) {

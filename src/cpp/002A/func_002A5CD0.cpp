@@ -148,19 +148,7 @@ void func_0038F10C(Model *, f32);
 void func_0038F998(Model *, s32, f32, f32);
 }
 
-static inline void damp(f32 &v)
-{
-    /* matching device: keep the factor in its own register. */
-    register f32 k asm("$f1") = 0.86f;
-    v *= k;
-}
-static inline void dampFirst(f32 &v)
-{
-    /* matching device: keep the value in its own register. */
-    register f32 k asm("$f0") = v;
-    k *= 0.86f;
-    v = k;
-}
+static inline void damp(f32 &v) { v *= 0.86f; }
 static inline f32 turned(f32 phase, f32 end, f32 step) { return phase >= end ? phase - end : phase + step; }
 static inline void turnTo(f32 &out, f32 v, f32 end, f32 step) { out = v >= end ? v - end : v + step; }
 /* matching device: the two phases are copied as different types, so the second load can pass the first store. */
@@ -219,25 +207,18 @@ extern "C" void func_002A5CD0(Options *self)
             self->rightScale = 0.0f;
         else
             self->rightScale -= self->rightStep;
+        damp(self->rightStep);
     } else {
         func_0038F998(self->models[2], self->rightId[0], self->rightScale, self->rightScale);
         func_0038F998(self->models[2], self->rightId[1], self->rightScale, self->rightScale);
         func_0038EC34(self->models[2], self->rightId[0], -(dy + dx), 0.0f);
         func_0038EC34(self->models[2], self->rightId[1], -(dy + dx), 0.0f);
-        {
-            f32 at = self->rightScale;
-            /* matching device: keep t6 busy while the constant is loaded. No code is emitted. */
-            register s32 hold asm("$14");
-            asm("" : "=r"(hold));
-            f32 one = 1.0f;
-            asm("" : : "r"(hold));
-            if (at > one)
-                self->rightScale -= self->rightStep;
-            else if (at < one)
-                self->rightScale += self->rightStep;
-        }
+        if (self->rightScale > 1.0f)
+            self->rightScale -= self->rightStep;
+        else if (self->rightScale < 1.0f)
+            self->rightScale += self->rightStep;
+        damp(self->rightStep);
     }
-    dampFirst(self->rightStep);
 
     if ((self->page == 3) | (self->page == 6)) {
         func_0038F998(self->models[2], self->leftId[0], self->leftScale, self->leftScale);
@@ -246,25 +227,18 @@ extern "C" void func_002A5CD0(Options *self)
             self->leftScale = 0.0f;
         else
             self->leftScale -= self->leftStep;
+        damp(self->leftStep);
     } else {
         func_0038F998(self->models[2], self->leftId[0], self->leftScale, self->leftScale);
         func_0038F998(self->models[2], self->leftId[1], self->leftScale, self->leftScale);
         func_0038EC34(self->models[2], self->leftId[0], dy + dx, 0.0f);
         func_0038EC34(self->models[2], self->leftId[1], dy + dx, 0.0f);
-        {
-            f32 at = self->leftScale;
-            /* matching device: keep t6 busy while the constant is loaded. No code is emitted. */
-            register s32 hold asm("$14");
-            asm("" : "=r"(hold));
-            f32 one = 1.0f;
-            asm("" : : "r"(hold));
-            if (at > one)
-                self->leftScale -= self->leftStep;
-            else if (at < one)
-                self->leftScale += self->leftStep;
-        }
+        if (self->leftScale > 1.0f)
+            self->leftScale -= self->leftStep;
+        else if (self->leftScale < 1.0f)
+            self->leftScale += self->leftStep;
+        damp(self->leftStep);
     }
-    damp(self->leftStep);
 
     if (has(func_002716BC(), D_006F5DA0))
         light(self->top[0]);

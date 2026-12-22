@@ -862,11 +862,13 @@ void func_00120870(void) {
     }
 }
 
-/* The Japanese format strings already include the product code. */
+/* The Japanese format strings already include the product code, and the icon file has another size. */
 #ifdef VERSION_SCPS_15096
 #define FORMAT_SAVE_PATH(dest, format, slot) func_0042BE90(dest, format, slot)
+#define ICON_SIZE 0xAB38
 #else
 #define FORMAT_SAVE_PATH(dest, format, slot) func_0042BE90(dest, format, func_00118F2C(), slot)
+#define ICON_SIZE 0xA966
 #endif
 
 void func_00120B3C(void) {
@@ -980,11 +982,7 @@ void func_00121BF4(void) {
         if (!D_006A3320)
             D_006A3320 = _Znwj(1);
         icon = func_0038FCC4(D_006A3320, D_006C5C68, D_006C5C70, D_006C5C88);
-#ifdef VERSION_SCPS_15096
-        func_00256AD8(request(), D_006C5C58, icon, 0xAB38);
-#else
-        func_00256AD8(request(), D_006C5C58, icon, 0xA966);
-#endif
+        func_00256AD8(request(), D_006C5C58, icon, ICON_SIZE);
     }
     if (in_phase(cinema(), 0)) {
         setup();
@@ -1440,13 +1438,15 @@ void func_0013D7B8(void) {
         func_0013296C(cinema(), func_0013D990);
 }
 
+/* The clock of the cinema mode. */
 typedef struct {
     int unk0;
-    float step;
-    u8 pad[8];
-    int unk10, unk14;
+    f32 seconds;
+    int unk8, unkC;
+    int frame;
+    int unk14;
 #ifndef VERSION_SCPS_15096
-    int unk18;
+    f32 frame_f; /* the frame as a float; the Japanese version does not keep it */
 #endif
 } CinemaClock;
 
@@ -1458,17 +1458,22 @@ extern int func_001162BC(void *);
 extern void func_0013B238(int);
 extern void func_0013B4C8(void);
 
+static inline void set_clock(int frame) {
+    CinemaClock *clock = D_006A59F8;
+    clock->frame = frame;
+    clock->seconds = (frame + 1) * 0.016666666f;
+#ifndef VERSION_SCPS_15096
+    clock->frame_f = frame;
+#endif
+}
+
 void func_0013B2D0(void) {
     if (start(cinema())) {
         func_001317A4(D_006A5AA8, 0);
         func_001329F4(cinema(), 1);
         func_0026CD6C(0.3f);
         func_00288498(15, 16, 0);
-        D_006A59F8->step = 0.016666666f;
-        D_006A59F8->unk10 = 0;
-#ifndef VERSION_SCPS_15096
-        D_006A59F8->unk18 = 0;
-#endif
+        set_clock(0);
         func_0013B0B4();
         D_007306EC = func_001162BC(D_006A5AB0);
     }
@@ -1717,7 +1722,7 @@ static inline __attribute__((always_inline)) void update_cinema_cast(int mode) {
     /* Keep the slot in s1 across updates and the shared frame in s2. */
     register int i asm("s1") = 0;
     short *ids = (short *)(func_0012FB3C(D_006A5AAC) + 0x64);
-    int frame = D_006A59F8->unk10;
+    int frame = D_006A59F8->frame;
     for (; i < 4; i++) {
         int id = *ids++;
         if (id != -1)

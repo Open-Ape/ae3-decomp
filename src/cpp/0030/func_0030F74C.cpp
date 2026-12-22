@@ -19,7 +19,12 @@ struct Source {
 struct Object {
     u8 pad0[0xD0];
     f32 fD0;
-    u8 padD4[0x6C];
+    u8 padD4[0xC];
+#ifndef VERSION_SCPS_15096
+    void *owner; /* the older class has no owner and no third handle behind it */
+    u8 padE4[0xC];
+#endif
+    u8 padF0[0x50];
 };
 
 struct Matrix { u128 rows[4]; };
@@ -32,7 +37,11 @@ struct List { void *entries; s32 count; };
 struct Link { s32 type, id; };
 
 extern "C" {
+#ifdef VERSION_SCPS_15096
+void func_005637E4(Object *, Source *);
+#else
 void func_005637E4(Object *, Source *, s32);
+#endif
 s32 func_0030F318(s32);
 void func_00441F40(void *);
 void func_00316620(void *, Source *, s32);
@@ -69,7 +78,11 @@ struct B_0030F74C {
 B_0030F74C::B_0030F74C(s32 a, u128 pos, u128 dir, Source *src, s32 b, s32 c)
 {
     Object *o = new Object;
+#ifdef VERSION_SCPS_15096
+    func_005637E4(o, src);
+#else
     func_005637E4(o, src, b);
+#endif
     obj = o;
     w04 = a;
     source = src;

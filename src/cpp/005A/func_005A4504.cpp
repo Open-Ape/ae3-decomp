@@ -1,4 +1,7 @@
 #include "common.h"
+/* matching device: this folder has no VU0 registers to allocate; the draws of the Japanese version name theirs. */
+#define RANDOM_RANGE_REGISTER "vf1"
+#include "random_range.h"
 
 /* Layouts inferred from the calls and field accesses. Field names are guesses. */
 typedef f32 (*Curve)(f32);
@@ -38,43 +41,20 @@ struct Action {
     s32 delay, period;
 #endif
 };
-struct Random;
 
 extern "C" {
 extern const State D_0070FD48;
 extern const char D_0070FC98[];
 extern f32 D_00635484;
-extern Random D_00698E48;
 void func_00332428(void *, s32);
 void func_00349B50(void *, const char *);
 f32 func_003317FC(f32);
-s32 func_0036F508(Random *, s32, s32);
-f32 func_0036F548(Random *, f32, f32);
 void func_00168838(f32, f32);
 void func_00168888(f32, f32);
 void func_0016887C(s64);
 void func_0020C0F8(f32, f32, f32, f32);
 s32 func_00351218(Action *);
 }
-
-#ifdef VERSION_SCPS_15096
-typedef float Vec4 __attribute__((vector_size(16)));
-
-/* A random number between two limits, drawn from the VU0 generator. */
-static inline f32 random_between(f32 low, f32 high)
-{
-    /* matching device: the constant and the drawn number have fixed VU registers. */
-    register Vec4 one asm("vf0");
-    register Vec4 drawn asm("vf1");
-    f32 unit;
-    /* matching device: draw with an asm statement, so that the subtraction follows directly. */
-    __asm__ volatile("vrnext.x %0,R" : "=j"(drawn));
-    drawn = __builtin_mips5900_vsubbc(1, drawn, one, 8, drawn);
-    /* matching device: read the low vector word as a float. */
-    __asm__("sll %0,%1,0" : "=r"(unit) : "r"(drawn));
-    return low + (high - low) * unit;
-}
-#endif
 
 /* matching device: compute the minimum of two constants at run time. */
 static inline f32 Min(f32 a, f32 b)
@@ -124,13 +104,8 @@ extern "C" s32 func_005A4504(Action *self)
     self->period = Frames(12);
 #endif
     START_TRACK(self->rise, 100.0f, 30.0f, 0.75f);
-#ifdef VERSION_SCPS_15096
-    f32 from = random_between(-1.0471973f, 1.0471973f);
-    f32 to = random_between(-0.1745329f, 0.1745329f);
-#else
-    f32 from = func_0036F548(&D_00698E48, -1.0471973f, 1.0471973f);
-    f32 to = func_0036F548(&D_00698E48, -0.1745329f, 0.1745329f);
-#endif
+    f32 from = randomRange(-1.0471973f, 1.0471973f);
+    f32 to = randomRange(-0.1745329f, 0.1745329f);
     START_TRACK(self->turn, from, to, 0.75f);
     func_00168838(0.5f, 0.6f);
     func_00168888(1.18f, 1.22f);

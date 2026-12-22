@@ -1,7 +1,9 @@
 #include "common.h"
+/* matching device: this folder has no VU0 registers to allocate; the draws of the Japanese version name theirs. */
+#define RANDOM_RANGE_REGISTER "vf1"
+#include "random_range.h"
 
 struct Actor;
-struct Random;
 struct Handler { s32 fn, delta; };
 struct Clip { s128 data[3]; };
 struct Timer {
@@ -29,13 +31,11 @@ struct Self {
 
 extern "C" {
 extern const char D_0070D540[];
-extern Random D_00698E48;
 extern f32 D_00635488;
 extern const Handler D_0070D530, D_0070D538;
 void func_00596680(Self *);
 s32 func_00344E14(Actor *);
 void func_00350FA8(Clip *, const char *);
-f32 func_0036F548(Random *, f32, f32);
 void *func_00344DA0(Actor *);
 void *func_0031AF8C(void *, Clip *, s32, f32);
 s128 func_0044BD3C(f32, f32, f32, f32);
@@ -46,46 +46,30 @@ void func_00596A34(Target *, u8);
 s32 func_00344480(Actor *);
 s32 func_00351218(Self *);
 
-#ifdef VERSION_SCPS_15096
-typedef float Vec4 __attribute__((vector_size(16)));
-
-/* A random number between two limits, drawn from the VU0 generator. */
-static inline f32 random_between(f32 low, f32 high)
+static inline void setNext(Self *self, const Handler *handler)
 {
-    /* matching device: the constant and the drawn number have fixed VU registers. */
-    register Vec4 one asm("vf0");
-    register Vec4 drawn asm("vf1");
-    f32 unit;
-    /* matching device: draw with an asm statement, so that the subtraction follows directly. */
-    __asm__ volatile("vrnext.x %0,R" : "=j"(drawn));
-    drawn = __builtin_mips5900_vsubbc(1, drawn, one, 8, drawn);
-    /* matching device: read the low vector word as a float. */
-    __asm__("sll %0,%1,0" : "=r"(unit) : "r"(drawn));
-    return low + (high - low) * unit;
+    s32 fn = handler->fn, delta = handler->delta;
+    self->next.fn = fn;
+    self->next.delta = delta;
 }
-#endif
 
 /* matching device: -fno-sched-interblock keeps each handler address load in its own arm. */
 s32 func_005962D8(Self *self)
 {
     Actor *actor = self->actor;
     func_00596680(self);
-#ifdef VERSION_SCPS_15096
     Clip clip;
     s32 done = func_00344E14(actor);
+#ifdef VERSION_SCPS_15096
     /* matching device: the clip address is passed on ahead of the branch. */
     register Clip *name asm("a0") = &clip;
+#else
+    Clip *name = &clip;
+#endif
     if (done) {
         func_00350FA8(name, D_0070D540);
-        s32 frames = (s32)random_between(3.0f, 10.0f);
+        s32 frames = (s32)randomRange(3.0f, 10.0f);
         f32 zero = 0.0f;
-#else
-    if (func_00344E14(actor)) {
-        Clip clip;
-        f32 zero = 0.0f;
-        func_00350FA8(&clip, D_0070D540);
-        s32 frames = (s32)func_0036F548(&D_00698E48, 3.0f, 10.0f);
-#endif
         func_0031AF8C(func_00344DA0(actor), &clip, frames, 1.0f);
         Target *target = self->link->target;
         u8 *data = target->data;
@@ -116,27 +100,15 @@ s32 func_005962D8(Self *self)
         /* matching device: both handler addresses are formed ahead of the branch. */
         const Handler *stay = &D_0070D530;
         const Handler *turn = &D_0070D538;
-        if (arrived) {
-            s32 fn = stay->fn, delta = stay->delta;
-            self->next.fn = fn;
-            self->next.delta = delta;
-        } else {
-            s32 fn = turn->fn, delta = turn->delta;
-            self->next.fn = fn;
-            self->next.delta = delta;
-        }
+        if (arrived)
+            setNext(self, stay);
+        else
+            setNext(self, turn);
 #else
-        if (func_00344480(actor)) {
-            const Handler *h = &D_0070D530;
-            s32 fn = h->fn, delta = h->delta;
-            self->next.fn = fn;
-            self->next.delta = delta;
-        } else {
-            const Handler *h = &D_0070D538;
-            s32 fn = h->fn, delta = h->delta;
-            self->next.fn = fn;
-            self->next.delta = delta;
-        }
+        if (func_00344480(actor))
+            setNext(self, &D_0070D530);
+        else
+            setNext(self, &D_0070D538);
 #endif
         return func_00351218(self);
     }

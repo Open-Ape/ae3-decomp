@@ -6,10 +6,10 @@ code is organised. They are leads, not names for specific functions yet: most of
 (GCC's encoded "mangled" names include them).
 
 Matched C++ code uses placeholder class names until real ones are known: `C_<vtable address>` and
-`B_<destructor address>` (src/cpp/, config/cpp_symbols.txt). Standard library code (std::vector, std::map with
-std::string keys, std::deque) is matched from minimal copies of GCC 3.2's libstdc++.
+`B_<destructor address>`, about 620 classes so far (`src/cpp/`, `config/cpp_symbols.txt`). Standard library code
+(std::vector, std::map with std::string keys, std::deque) is matched from minimal copies of GCC 3.2's libstdc++.
 
-Found 2026-12-01 by listing the strings that functions refer to (`asm/`, after a split):
+Found by listing the strings that functions refer to (`asm/`, after a split):
 
 | Area | Names in strings |
 |---|---|
@@ -24,12 +24,16 @@ Found 2026-12-01 by listing the strings that functions refer to (`asm/`, after a
 `CTask::AddTask` (at `0x001EF4CC`) and `CDeci2Connect::OnStart` (`0x00357BEC`) are each referred to by exactly one
 function, which is most likely the function of that name.
 
+The PAL executable has the same names. The Japanese one, which is older, says `boss::Base` instead of `boss::bossBase`,
+and four signatures are not in it: a constructor of `Recorder`, `LoadScreenProcessState::onUpdate`,
+`SoundStream::init` and `Tim2::initialize2`. The constructor of `OnceAllocator` takes no size there.
+
 ## Functions named from their own signatures
 
 Many game functions pass `__PRETTY_FUNCTION__`, their full C++ signature, as a tag (to the memory or file managers,
 or to error messages): `bool CdvdFile::initialize(const char*)`, `void AnimBlender::getMotion(I3mPosture_s*, int)`,
 `virtual void* MemoryManagerFileBufferAllocator::alloc(int, const char*)`. A signature that exactly one function
-refers to names that function. 54 functions are named this way (2026-12-01) in `config/symbol_addrs.txt`, with
+refers to names that function. 54 functions are named this way in `config/symbol_addrs.txt`, with
 their mangled names: each signature was compiled with the EE g++ itself and the resulting symbol demangled back to
 the same signature, so the mangling is the compiler's own. The readable signature is on the comment line above each
 entry. Left out:
@@ -40,6 +44,6 @@ entry. Left out:
   original file, which is not known;
 - signatures referred to by more than one function (inlined copies).
 
-The game was built without run-time type information: the only type-name strings in the executable are those of
-the C++ runtime's own classes (`__cxxabiv1::__class_type_info` and its two subclasses), so vtables carry no class
-names.
+The game was built without run-time type information. The type-name strings in the executable all belong to the C++
+runtime and the standard library (`__cxxabiv1::__class_type_info`, `std::logic_error`, the streams and locale facets),
+so the vtables of the game's own classes carry no class names.

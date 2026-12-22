@@ -1,49 +1,54 @@
-# NTSC-U decompilation milestones
+# Decompilation milestones
 
-At the December 12, 2026 checkpoint, the project counts **18,831 of 27,121 functions (69.43%)** and **1,854,688 of 5,399,204 retail code bytes (34.35%)**. That leaves 8,290 functions and 3,544,516 bytes, of which 181 functions (7,196 bytes) were assembly in the original program and are listed in `config/original_asm.txt`. Sources that depended on compiler settings or inline assembly still under review were withdrawn from the tree at this checkpoint, so some totals quoted in the entries below are higher. Percentages use the current split of `SCUS_975.01`. If better evidence changes a function boundary, record the denominator change separately from new matches.
+Every function that was compiled from C or C++ is matched, in all three versions of the game (December 22, 2026):
 
-## Targets
+| Version | Functions matched | Code bytes matched |
+|---|---:|---:|
+| NTSC-U `SCUS_975.01` | 27,135 of 27,163 (99.90 %) | 5,393,820 of 5,399,344 (99.90 %) |
+| PAL `SCES_536.42` | 27,135 of 27,163 (99.90 %) | 5,394,672 of 5,400,196 (99.90 %) |
+| NTSC-J `SCPS_150.96` | 26,957 of 26,985 (99.90 %) | 5,329,312 of 5,334,836 (99.90 %) |
 
-Checkpoint 2 targets full coverage of the US split. Steps 2a through 2d track progress toward it. Each row requires both minimums. The counts are rounded up to the next whole function or byte. These are working targets, with no calendar deadlines.
+The other 28 functions (5,524 bytes) of each version were assembly in the original program and have no source
+(`config/original_asm.txt`). `python3 tools/progress.py --complete` prints the numbers and fails if a compiled function
+is not matched. They are about code: the game's data is not part of them, and no complete executable is linked yet.
 
-| Checkpoint | Function minimum | Code-byte minimum | Work to prioritize |
+## The checkpoints
+
+In December the work was measured by these checkpoints for NTSC-U. Each needed both shares.
+
+| Checkpoint | Functions | Code bytes | Reached |
 |---|---:|---:|---|
-| 1 | 61% · 16,544 | 30% · 1,619,762 | Close near matches and reconstruct switch-heavy functions with their retail tables. |
-| 2a | 70% · 18,985 | 50% · 2,699,602 | Group large functions by shared callees, argument types and data layouts. Verify a representative before applying the same definitions to its siblings. |
-| 2b | 85% · 23,053 | 75% · 4,049,403 | Work through the remaining large routines. Revisit EE-specific vector operations, stack layouts and C++ compiler-generated functions by family. |
-| 2c | 95% · 25,765 | 90% · 4,859,284 | Use the size-ranked backlog alongside a list of short unmatched functions. Audit functions skipped by drafting or compilation. |
-| 2d | 99% · 26,850 | 99% · 5,345,212 | Give each remaining address a source owner or a concrete blocker. Recheck ambiguous boundaries, relocation targets and compiler settings. |
-| 2 | 100% · 27,121 | 100% · 5,399,204 | Reproduce both totals from a fresh split and full EE build, and resolve every relocated field in each counted function. |
+| 1 | 61 % | 30 % | December 10, 2026 |
+| 2a | 70 % | 50 % | December 16, 2026 |
+| 2b | 85 % | 75 % | December 21, 2026 |
+| 2c | 95 % | 90 % | December 22, 2026 |
+| 2d | 99 % | 99 % | December 22, 2026 |
+| 2 | everything that was compiled | everything that was compiled | December 22, 2026 |
 
-## Choosing the next large batch
+Both shares over time, at the end of the day. The number of functions changed a little when the split was corrected.
 
-Run `python tools/rank_families.py --sequence 6` to find groups of unmatched functions with six direct calls in the same order. The matched examples column lists verified routines that can supply types and helper functions, even when they are smaller than the minimum candidate size. For example, the sequence beginning with `00497C90 00125F60 00497C90 00125E90` occurs in three verified routines in `src/m2c/0011/cinema_text.c`. The scan follows instruction order and stops a sequence at indirect, unknown or recursive calls. Each unmatched caller counts once across the output. The bytes shown are whole caller sizes and give no guarantee of matching. Check each candidate with the retail compiler before adding it to a checkpoint.
+| Date | Functions matched | Share | Code bytes |
+|---|---:|---:|---:|
+| November 30 | 8,324 of 25,055 | 33.22 % | 5.26 % |
+| December 1 | 9,599 of 25,184 | 38.12 % | 7.98 % |
+| December 2 | 12,298 of 25,184 | 48.83 % | 12.64 % |
+| December 3 | 14,106 of 26,134 | 53.98 % | 16.16 % |
+| December 12 | 18,874 of 27,121 | 69.59 % | 34.36 % |
+| December 13 | 19,989 of 27,122 | 73.70 % | 40.09 % |
+| December 14 | 20,762 of 27,123 | 76.55 % | 43.01 % |
+| December 16 | 23,103 of 27,127 | 85.17 % | 52.62 % |
+| December 18 | 24,333 of 27,127 | 89.70 % | 59.52 % |
+| December 20 | 25,135 of 27,127 | 92.66 % | 65.81 % |
+| December 21 | 26,039 of 27,162 | 95.87 % | 80.41 % |
+| December 22 | 27,135 of 27,163 | 99.90 % | 99.90 % |
 
-Run `python tools/rank_families.py` after rebuilding the match ledger. It ranks groups of unmatched functions of at least 1,024 bytes that call the same pair of helpers. The ten groups have distinct callers. Their byte totals measure the code available to investigate.
+The byte share grew late because the large functions came last.
 
-The first group contains 39 switch-table callers of `0x0025B284` and `0x0025B2AC`, totaling 144,152 bytes. Start with `0x00555C44`: the current draft reproduces its entry frame and switch bounds. At `-Os -G0` it is 44 bytes short, and the retail body has more branch-likely instructions. Check the control flow and delay slots of a single case, then try that correction in a second caller before extending it across the group. The draft at `0x00232094` is also 44 bytes short, but it allocates an 80-byte stack frame where retail allocates 112.
+## Log of the second checkpoint up to December 12, 2026
 
-The ten disjoint groups cover 460,248 retail bytes. In the largest group, 31 of 39 callers (119,420 bytes) also call `0x0026CCF0`. The callee reads the incoming single-precision argument in `$f12`. Adding that prototype to existing drafts restored the missing floating-point argument setup in `0x00555C44` and `0x005546D4`. Their compiled lengths stayed at 996/1,040 and 1,112/1,320 bytes respectively. Two control callers already passed a float and showed no improvement. Carry the verified argument type into future drafts and investigate the remaining control-flow differences separately.
-
-In `0x00555C44`, all seven calls to the status helper `0x0025B980` lead to the same exit when it returns nonzero. Computing `object + 0x290` at the common final call restores the exact delay-slot instruction (`addiu a0,s1,0x290`) at all seven sites. Three of seven also have the retail branch opcode. The resulting 976-byte draft still differs from the 1,040-byte retail body. Rebuilding with typed primary-object fields at 11 offsets in `0x00555C44` and 14 in `0x005546D4` produced identical instruction bytes, so the next experiment targets control flow in the 976/1,040-byte and 1,112/1,320-byte drafts.
-
-In `0x004DEBC4`, four local pointer tables (4, 4, 2 and 3 entries) start at stack offsets `0x00`, `0x10`, `0x20` and `0x30`. The two calls to `0x00275688` pass seven arguments, including two vectors by value. Restoring those arguments, the 32-byte temporary records and the 64-byte matrix output from `0x00277E6C` reproduces the 416-byte frame, the object in `s7` and both `bnezl` exits with `addiu a0,s7,0x238` in the delay slot. The current draft also reproduces the two VU unit-Z constructions and the packed four-byte copy from stack offset `0xA0` to object offset `0x7D0`. With the recovered float call signatures it compiles to 3,236 of 3,368 bytes at `-Os -G0 -mvu0-use-vf1-vf31`. Both prologues save three quadwords at stack offsets 0x130, 0x140 and 0x150. Retail uses `s0/s1/s2` and the draft uses `s0/s5/s6`. Explicitly reusing the packed (8, 0) pair across the first loop and fade call produced identical object code. Compare the other values kept live across calls in that loop before changing the remaining vector expressions.
-
-Use `python tools/rank_families.py --identical --min-bytes 64` for a second queue. At the 18,388-function checkpoint, 238 groups of unmatched functions contain 498 addresses and 111,748 bytes with byte-identical bodies within each group. The three largest pairs start at `0x00380110`, `0x00263EF0` and `0x00311464`. All six functions now match, accounting for 12,064 bytes. Each address and its relocation targets were verified independently. The next cinema pair starts at `0x00151700` and `0x00151B38`. A draft of the first constructor reproduces its 160-byte stack frame and emits all eleven `ppacw` operations. The fifth argument to `0x0038B5C0` points to a 32-byte stack copy. The 1,076-byte draft still differs from the 1,080-byte retail body in the ten-icon loop.
-
-All three representatives use the four-instruction packed equality idiom from `include/mmi.h`. The opt-in `--packed-names` mode of `tools/m2c_batch.py` recovered 22, 20 and 18 such comparisons in the three drafts. For the pair at `0x00311464` and `0x00311B8C`, the recovered constructor tests nine packed names and collects nonempty entries in a local array of nine 28-byte records. It then builds a heap array of the required length. The complete constructor is called after an eight-byte allocation at `0x0030F82C`. Reserving `a1` for arguments reproduces the final packed-name test, and `-fforce-addr` reproduces the indexed record copies. Across the 64 shortest unmatched functions containing the idiom, seven drafts compiled to retail length with resolved relocations, and none passed the full comparison. In `0x002216C0` the generated instructions reproduce all four instructions of the second comparison. The first comparison and the result use different registers.
-
-The full packed-name sweep drafted 624 unmatched functions. Of these, 191 compiled in the initial pass. The 214 candidates with a literal zero register were then redrafted using `EQ128_ZERO`. One of those matched directly at `0x001E3EC4`. At `0x004C3060` a typed C++ comparison with `-fno-schedule-insns` restored both initial quadword loads and the branch delay slots.
-
-At the 18,413-function checkpoint, 213 older failed drafts calling `0x0035AB88` represented 275,060 retail bytes. In 39 drafts, a pilot combined nonoverlapping `s128` stack slots into a 32-byte record where the retail code directly compared the high half. Three drafts then compiled, covering 1,276 retail bytes. None matched. In 26 of the other 36 drafts the first compiler error was still an undeclared stack pointer. Recover the individual stack buffers and outgoing arguments from retail before scaling up.
-
-Run `python tools/rank_families.py --similar --min-bytes 128` to find instruction patterns for which `shape_transfer.py` still needs its first verified source. At 18,429 matches, 184 groups cover 422 addresses and 149,488 bytes. Groups with identical bytes throughout are excluded. The union with the 64-byte minimum identical-body queue covers 888 addresses and 245,516 bytes after removing ten overlapping addresses. These figures measure candidates only.
-
-The largest pair, `0x00160B2C` and `0x0016142C`, contains 576 instructions each. Only eleven `addiu` operands differ. They select adjacent 44-byte blocks starting at `0x006CD928` and `0x006CD954`. Recover the first routine's 832-byte frame, then check both copies independently with their own data references.
-
-## Second checkpoint progress
-
-Checkpoint 2 requires **3,472,088 more matched bytes** and **7,803 more matched functions** to reach 100% on both measures.
+Newest entries first. Totals and sizes describe the day they were written. On December 12 sources that depended on
+compiler settings or inline assembly still under review were taken out of the tree, so some totals below are higher than
+the one of that day in the table above.
 
 The two-argument FILE3 command added 224 bytes. All 6 relocated fields resolved. Rebuilding 13,556 sources preserved all 19,317 prior matches.
 
@@ -397,136 +402,133 @@ MPEG initialization and 19 EE kernel calls added 480 verified bytes. The initial
 
 Nine EE kernel calls for SIF DMA, chain setup and register access add 144 verified bytes. Ghidra confirmed all nine ranges. Rebuilding all 13,206 sources preserved every earlier matched address.
 
-Nine DBC SDK routines add 2,184 verified bytes after local commit `634d1846`. They cover socket setup and deletion, device and connection status, and synchronous and asynchronous transfers. Ghidra confirmed all nine instruction sequences. The 13,205-source rebuild preserved every earlier matched address.
+Nine DBC SDK routines add 2,184 verified bytes. They cover socket setup and deletion, device and connection status, and synchronous and asynchronous transfers. Ghidra confirmed all nine instruction sequences. The 13,205-source rebuild preserved every earlier matched address.
 
-The EE kernel thread, semaphore and system settings call wrappers add 576 verified bytes across 36 addresses after local commit `472e0816`. They pass arguments in the kernel ABI registers and execute the MIPS syscall instruction. Ghidra confirmed all 36 ranges, and the 13,202-source rebuild preserved all earlier matches.
+The EE kernel thread, semaphore and system settings call wrappers add 576 verified bytes across 36 addresses. They pass arguments in the kernel ABI registers and execute the MIPS syscall instruction. Ghidra confirmed all 36 ranges, and the 13,202-source rebuild preserved all earlier matches.
 
-The PS2 system language and time-zone getters add 172 verified bytes after local commit `5ee474f3`. All nine relocated fields resolve. Ghidra confirmed both instruction sequences, and the 13,200-source rebuild preserved all earlier matches.
+The PS2 system language and time-zone getters add 172 verified bytes. All nine relocated fields resolve. Ghidra confirmed both instruction sequences, and the 13,200-source rebuild preserved all earlier matches.
 
-Eight EE kernel routines add 968 verified bytes after local commit `2b75f00f`. They cover StartThread, three interrupt-thread queue operations, three I/O error stubs and a DECI2 call. Ghidra confirmed the retail bytes for all eight routines. All 34 relocated fields resolve, and the 13,199-source rebuild preserved every previously matched address.
+Eight EE kernel routines add 968 verified bytes. They cover StartThread, three interrupt-thread queue operations, three I/O error stubs and a DECI2 call. Ghidra confirmed the retail bytes for all eight routines. All 34 relocated fields resolve, and the 13,199-source rebuild preserved every previously matched address.
 
-Three EE kernel routines add 292 verified bytes after local commit `02a48c4c`. They prepare arguments for ExecPS2, install debug exception handlers and validate a TLB entry index. All 16 relocated fields resolve. Ghidra confirmed the instruction bytes for each routine, and the 13,196-source build preserved all earlier matched addresses.
+Three EE kernel routines add 292 verified bytes. They prepare arguments for ExecPS2, install debug exception handlers and validate a TLB entry index. All 16 relocated fields resolve. Ghidra confirmed the instruction bytes for each routine, and the 13,196-source build preserved all earlier matched addresses.
 
-MPEG dual-prime prediction and motion-vector dispatch add 800 retail bytes after local commit `a1014e0d`. Ghidra confirmed both instruction sequences. All six relocated fields resolve, and the 13,193-source comparison preserved every earlier matched address.
+MPEG dual-prime prediction and motion-vector dispatch add 800 retail bytes. Ghidra confirmed both instruction sequences. All six relocated fields resolve, and the 13,193-source comparison preserved every earlier matched address.
 
-Five MPEG SDK routines add 1,596 verified bytes after local commit `93541edb`. They implement picture header parsing, start-code dispatch, skipped macroblocks and two IPU wait paths. Ghidra confirmed all five instruction sequences, all 27 relocated fields resolve, and the 13,193-source comparison preserved every earlier match.
+Five MPEG SDK routines add 1,596 verified bytes. They implement picture header parsing, start-code dispatch, skipped macroblocks and two IPU wait paths. Ghidra confirmed all five instruction sequences, all 27 relocated fields resolve, and the 13,193-source comparison preserved every earlier match.
 
-Seven IPU and MPEG SDK routines add 1,816 verified retail bytes after local commit `dd1dc460`, including IPU initialization, DMA interrupt handling, bit reading and decoder error recovery. Ghidra independently confirmed each routine. All 19 relocated fields resolve, and the full 13,193-source build retains every earlier match.
+Seven IPU and MPEG SDK routines add 1,816 verified retail bytes, including IPU initialization, DMA interrupt handling, bit reading and decoder error recovery. Ghidra independently confirmed each routine. All 19 relocated fields resolve, and the full 13,193-source build retains every earlier match.
 
-Seven SDK routines for IPU synchronization and DMA add 1,192 retail bytes after local commit `1cbdd254`. All 14 relocated fields resolve. Ghidra confirmed the instruction bytes for each routine, and the full 13,191-source build preserved every earlier matched address.
+Seven SDK routines for IPU synchronization and DMA add 1,192 retail bytes. All 14 relocated fields resolve. Ghidra confirmed the instruction bytes for each routine, and the full 13,191-source build preserved every earlier matched address.
 
-The MPEG stream-ID lookup and aligned work-buffer allocator add 276 verified bytes after local commit `464dfd47`. All seven relocated fields resolve. Ghidra independently confirmed the retail instructions, and the full 13,189-source build preserved each earlier match.
+The MPEG stream-ID lookup and aligned work-buffer allocator add 276 verified bytes. All seven relocated fields resolve. Ghidra independently confirmed the retail instructions, and the full 13,189-source build preserved each earlier match.
 
-MPEG callback registration and two dispatch routines add 288 bytes after local commit `15577c28`. Ghidra confirmed their instruction bytes. The full 13,189-source build retained every previous address. The reference-buffer clear already had a source under its address-based name and contributes no new bytes.
+MPEG callback registration and two dispatch routines add 288 bytes. Ghidra confirmed their instruction bytes. The full 13,189-source build retained every previous address. The reference-buffer clear already had a source under its address-based name and contributes no new bytes.
 
-The MPEG picture decode wrapper, frame output and delayed flush add 540 bytes after local commit `d212b971`. Ghidra confirmed the retail bytes for all three functions. All 15 relocated fields resolve, and the full 13,189-source comparison preserved every earlier match.
+The MPEG picture decode wrapper, frame output and delayed flush add 540 bytes. Ghidra confirmed the retail bytes for all three functions. All 15 relocated fields resolve, and the full 13,189-source comparison preserved every earlier match.
 
-Two MPEG bit-buffer functions and the controller vibration-profile query add 416 bytes after local commit `9598baa0`. The R5900 Ghidra project independently supplied the same bytes. All five relocated fields resolve, and the full 13,189-source build retained every previous match.
+Two MPEG bit-buffer functions and the controller vibration-profile query add 416 bytes. The R5900 Ghidra project independently supplied the same bytes. All five relocated fields resolve, and the full 13,189-source build retained every previous match.
 
-Three SDK loadfile RPC functions add 716 bytes after local commit `218ebf0b`. They read and write IOP memory and request an ELF section from the loader. All 27 relocated fields resolve. A full comparison of 13,189 translation units preserved every previously matched address.
+Three SDK loadfile RPC functions add 716 bytes. They read and write IOP memory and request an ELF section from the loader. All 27 relocated fields resolve. A full comparison of 13,189 translation units preserved every previously matched address.
 
-Twenty-seven SDK vector and matrix routines add 1,508 retail bytes after local commit `54ef722e`. They include the three axis rotations, rigid matrix inversion, vector normalization and homogeneous clipping. All 8 relocated fields resolve. A rebuild of 13,187 translation units preserved every previous match.
+Twenty-seven SDK vector and matrix routines add 1,508 retail bytes. They include the three axis rotations, rigid matrix inversion, vector normalization and homogeneous clipping. All 8 relocated fields resolve. A rebuild of 13,187 translation units preserved every previous match.
 
-Eight SDK matrix, projection and clipping routines add 864 retail bytes after local commit `3c770e68`. All 18 relocated fields resolve. Rebuilding all 13,184 translation units preserved every previous match.
+Eight SDK matrix, projection and clipping routines add 864 retail bytes. All 18 relocated fields resolve. Rebuilding all 13,184 translation units preserved every previous match.
 
-Seven timer, formatted-output and MPEG-2 header routines add 1,104 retail bytes after local commit `56990a0c`. All 35 relocated fields resolve. Rebuilding all 13,181 translation units preserved every previously matched address and size.
+Seven timer, formatted-output and MPEG-2 header routines add 1,104 retail bytes. All 35 relocated fields resolve. Rebuilding all 13,181 translation units preserved every previously matched address and size.
 
-The first batch after local commit `a83efe87` adds 9 functions and 1,204 retail bytes. The EE timer and alarm routines, SIF reboot notification handlers and peripheral DMA buffer query resolve all 48 relocated fields. The full rebuild covered 13,180 translation units and preserved every previous match.
+The first batch adds 9 functions and 1,204 retail bytes. The EE timer and alarm routines, SIF reboot notification handlers and peripheral DMA buffer query resolve all 48 relocated fields. The full rebuild covered 13,180 translation units and preserved every previous match.
 
-## First checkpoint
+## Log of the first checkpoint, up to December 10, 2026
 
 **Reached December 10, 2026.** That build exceeded the 30% code threshold by 46 bytes and the 61% function threshold by 1,210 functions.
 
-**Checkpoint batch.** Compared with local commit `2682f87d`, 31 SDK functions add 6,352 retail bytes. They cover file reads and writes, 64-bit seeks, controller button profiles, MPEG picture setup and headers, and IOP module and heap queries. All 351 relocation fields resolve. A rebuild of all 13,176 translation units preserves every previously matched address.
+**Checkpoint batch.** 31 SDK functions add 6,352 retail bytes. They cover file reads and writes, 64-bit seeks, controller button profiles, MPEG picture setup and headers, and IOP module and heap queries. All 351 relocation fields resolve. A rebuild of all 13,176 translation units preserves every previously matched address.
 
-Compared with local commit `5cadc59e`, twelve file-server RPC routines add 4,972 bytes. The directory, link and mount requests reproduce all 270 relocation fields. A rebuild of all 13,170 translation units preserves every previously matched address.
+Twelve file-server RPC routines add 4,972 bytes. The directory, link and mount requests reproduce all 270 relocation fields. A rebuild of all 13,170 translation units preserves every previously matched address.
 
-Compared with local commit `d991480a`, 20 memory-card client routines, five DMA transfers and two SIF RPC queue routines add 5,716 bytes. All 367 relocation fields resolve. The memory-card matches cover directory queries, semaphore handling and the DMA read-completion callbacks. A rebuild of all 13,169 translation units preserves every previously matched address.
+20 memory-card client routines, five DMA transfers and two SIF RPC queue routines add 5,716 bytes. All 367 relocation fields resolve. The memory-card matches cover directory queries, semaphore handling and the DMA read-completion callbacks. A rebuild of all 13,169 translation units preserves every previously matched address.
 
-Compared with local commit `adffbf20`, four SIF RPC routines, three timer routines and four interrupt wrappers add 940 bytes. All 30 relocation fields resolve. The interrupt wrappers call four distinct kernel syscalls. A rebuild of all 13,167 translation units preserves every previous match.
+Four SIF RPC routines, three timer routines and four interrupt wrappers add 940 bytes. All 30 relocation fields resolve. The interrupt wrappers call four distinct kernel syscalls. A rebuild of all 13,167 translation units preserves every previous match.
 
-Compared with local commit `e7d760f5`, eleven GCC library functions add 1,956 bytes and four SDK functions add 284 bytes. These include both monetary amount conversions, locale construction and teardown, an MPEG decoder reset, and a timer conversion. All 84 relocation fields resolve. The fresh split places compiler-generated cleanup paths back inside their functions. It reduces the function denominator by six and excludes four bytes of alignment padding. A full rebuild preserves every previously matched address.
+Eleven GCC library functions add 1,956 bytes and four SDK functions add 284 bytes. These include both monetary amount conversions, locale construction and teardown, an MPEG decoder reset, and a timer conversion. All 84 relocation fields resolve. The fresh split places compiler-generated cleanup paths back inside their functions. It reduces the function denominator by six and excludes four bytes of alignment padding. A full rebuild preserves every previously matched address.
 
-Compared with local commit `c9a76134`, the locale implementation constructors and integer format builder add four functions and 3,236 retail code bytes. All 177 relocation fields resolve. The fresh split separates two adjacent constructors and separates the format builder from the following static initializer. The two four-byte alignment gaps reduce the code denominator by eight bytes. Every previous match survives the full rebuild.
+The locale implementation constructors and integer format builder add four functions and 3,236 retail code bytes. All 177 relocation fields resolve. The fresh split separates two adjacent constructors and separates the format builder from the following static initializer. The two four-byte alignment gaps reduce the code denominator by eight bytes. Every previous match survives the full rebuild.
 
-Compared with local commit `971fa993`, four GCC routines add 6,020 retail bytes. The locale integer and floating-point parsers account for 4,804 bytes. The C++ exception personality routine and the character-conversion facet lookup account for the remaining 1,216. All 137 relocation fields resolve. The full rebuild preserves every previously matched address.
+Four GCC routines add 6,020 retail bytes. The locale integer and floating-point parsers account for 4,804 bytes. The C++ exception personality routine and the character-conversion facet lookup account for the remaining 1,216. All 137 relocation fields resolve. The full rebuild preserves every previously matched address.
 
-Compared with local commit `db446953`, nine GCC routines add 6,180 matched bytes. They include all three virtual date readers for weekdays, month names and years, the format parser they use, widening formatted numeric text through the character facet, locale equality, stream output and two message-facet destructors. Every relocation in the nine functions resolves.
+Nine GCC routines add 6,180 matched bytes. They include all three virtual date readers for weekdays, month names and years, the format parser they use, widening formatted numeric text through the character facet, locale equality, stream output and two message-facet destructors. Every relocation in the nine functions resolves.
 
 The retail date facet has separate virtual slots for three functions previously grouped into one. Fresh splitting also restored exception cleanup blocks to their owning routines. It excluded three four-byte alignment gaps and kept the total number of functions at 27,125. The new code denominator is 5,399,216 bytes.
 
-Compared with local commit `fc58c394`, 27 new GCC locale functions add 8,676 retail bytes. These include currency formatting, named locale construction, facet destruction, and category replacement. Every relocation in these functions resolves. The currency formatter uses a 64-bit `long double` and matches 3,164 bytes, including 94 relocation fields.
+27 new GCC locale functions add 8,676 retail bytes. These include currency formatting, named locale construction, facet destruction, and category replacement. Every relocation in these functions resolves. The currency formatter uses a 64-bit `long double` and matches 3,164 bytes, including 94 relocation fields.
 
 The split now includes the 32-byte exception landing pad in the complete `ctype<char>` destructor at `0x004177C0`. The compiler emits both parts under one symbol. Regenerating the split reduced the function denominator by one and kept the code-byte denominator at 5,399,228.
 
-Compared with local commit `85627923`, the February GCC locale and stream routines add 16 functions and 8,880 retail bytes. They include currency parsing, Boolean input and output, date and time parsing, character conversion and stream storage. The retail format strings distinguish the date and time functions. All new code relocations resolve.
+The February GCC locale and stream routines add 16 functions and 8,880 retail bytes. They include currency parsing, Boolean input and output, date and time parsing, character conversion and stream storage. The retail format strings distinguish the date and time functions. All new code relocations resolve.
 
-Compared with local commit `6317ba9b`, the historical GCC file and string streams add 21 functions and 6,320 retail bytes. All relocation targets resolve for those functions. The three stream-buffer virtual tables and their type information also match the retail data.
+The historical GCC file and string streams add 21 functions and 6,320 retail bytes. All relocation targets resolve for those functions. The three stream-buffer virtual tables and their type information also match the retail data.
 
-Compared with local commit `c485e65c`, GCC’s `time_put<char>::do_put` adds 380 retail bytes. The time-formatting facet reads the locale at offset 0xA8 in `ios_base`. Its virtual slot and all nine call relocations match.
+GCC’s `time_put<char>::do_put` adds 380 retail bytes. The time-formatting facet reads the locale at offset 0xA8 in `ios_base`. Its virtual slot and all nine call relocations match.
 
-Compared with local commit `89f14f97`, four GCC stream-buffer functions add 832 retail code bytes. The putback helpers account for 292 bytes and bulk input and output account for 540 bytes. All six relocation fields resolve. The same source also reproduces three helpers at previously counted addresses.
+Four GCC stream-buffer functions add 832 retail code bytes. The putback helpers account for 292 bytes and bulk input and output account for 540 bytes. All six relocation fields resolve. The same source also reproduces three helpers at previously counted addresses.
 
-Compared with local commit `ad8dc595`, four stream-buffer functions add 704 retail code bytes. Both string-buffer destructors, `setbuf` and file-buffer `xsgetn` match with all 29 relocation fields resolved. The virtual tables and the stream-buffer constructor identify the earlier libstdc++ putback layout.
+Four stream-buffer functions add 704 retail code bytes. Both string-buffer destructors, `setbuf` and file-buffer `xsgetn` match with all 29 relocation fields resolved. The virtual tables and the stream-buffer constructor identify the earlier libstdc++ putback layout.
 
-Compared with local commit `dd37927a`, the GCC 3.2 collation hash adds 52 matched bytes at `0x00622368`. The collation virtual table identifies the method. Configuring the standard library for EE GCC’s 64-bit `long` reproduces its rotation. The method has no relocation fields.
+The GCC 3.2 collation hash adds 52 matched bytes at `0x00622368`. The collation virtual table identifies the method. Configuring the standard library for EE GCC’s 64-bit `long` reproduces its rotation. The method has no relocation fields.
 
-At local commit `dd37927a`, the revised split counted two more functions and 20 fewer retail code bytes than the previous split. GCC’s function sizes and the locale virtual tables place exception cleanup code inside its owning methods. Expat’s final start-tag switch case belongs to the scanner at `0x003E1288`. These corrections lower the 30% target by six bytes. All previous matches retain their addresses and sizes.
+The revised split counted two more functions and 20 fewer retail code bytes than the previous split. GCC’s function sizes and the locale virtual tables place exception cleanup code inside its owning methods. Expat’s final start-tag switch case belongs to the scanner at `0x003E1288`. These corrections lower the 30% target by six bytes. All previous matches retain their addresses and sizes.
 
-Compared with local commit `6291c7cb`, 16 additional functions match 4,952 retail code bytes. All 146 relocation fields resolved. Expat’s start-tag scanner accounts for 1,208 bytes. The GCC 3.2 locale headers account for 3,744 bytes across ten numeric input overloads, four monetary format accessors and one collation method.
+16 additional functions match 4,952 retail code bytes. All 146 relocation fields resolved. Expat’s start-tag scanner accounts for 1,208 bytes. The GCC 3.2 locale headers account for 3,744 bytes across ten numeric input overloads, four monetary format accessors and one collation method.
 
-Compared with local commit `1c9db439`, 13 additional functions match 1,864 retail code bytes. All 32 relocation fields resolved. The bundled GCC 3.2 headers reproduce three string members, eight stream-buffer members and two numeric formatting members. The string allocator helper also matched at a previously counted address.
+13 additional functions match 1,864 retail code bytes. All 32 relocation fields resolved. The bundled GCC 3.2 headers reproduce three string members, eight stream-buffer members and two numeric formatting members. The string allocator helper also matched at a previously counted address.
 
-Compared with local commit `adaccbf2`, 45 additional functions match 12,432 retail code bytes. All 104 relocation fields resolved. Nineteen vector insertion routines account for 10,352 bytes. The other matches are 24 routines that copy records into uninitialized storage and two that fill a range.
+45 additional functions match 12,432 retail code bytes. All 104 relocation fields resolved. Nineteen vector insertion routines account for 10,352 bytes. The other matches are 24 routines that copy records into uninitialized storage and two that fill a range.
 
-Compared with local commit `23180b4c`, 81 additional functions match 6,056 retail code bytes. All 337 relocation fields resolved. The batch includes 54 destructor entry points across 44 classes, 23 forward and backward record-copy routines, three angle-wrapping routines and one field-by-field assignment.
+81 additional functions match 6,056 retail code bytes. All 337 relocation fields resolved. The batch includes 54 destructor entry points across 44 classes, 23 forward and backward record-copy routines, three angle-wrapping routines and one field-by-field assignment.
 
-Compared with local commit `4fa8796c`, 36 additional functions match 3,704 retail code bytes. All 199 relocation fields resolved. The batch includes 29 game routines that pass or look up 32-byte keys and seven numeric input conversions. Seven of the key lookups fall back to entry zero when the requested key is missing.
+36 additional functions match 3,704 retail code bytes. All 199 relocation fields resolved. The batch includes 29 game routines that pass or look up 32-byte keys and seven numeric input conversions. Seven of the key lookups fall back to entry zero when the requested key is missing.
 
-Compared with local commit `38c6941b`, 49 additional functions match 8,768 retail code bytes. All 523 relocation fields resolved. Nine routines share the initialization of a 28-byte record. Other matches include four slot updates and routines that construct 32-byte keys in aligned stack storage.
+49 additional functions match 8,768 retail code bytes. All 523 relocation fields resolved. Nine routines share the initialization of a 28-byte record. Other matches include four slot updates and routines that construct 32-byte keys in aligned stack storage.
 
-Compared with local commit `b002551c`, 65 additional functions match 7,480 retail code bytes. All 431 relocation fields resolved. The double and long double num_put conversion routines match at -O2. Nine game routines look up a 32-byte key and use the returned word as a floating-point scale factor.
+65 additional functions match 7,480 retail code bytes. All 431 relocation fields resolved. The double and long double num_put conversion routines match at -O2. Nine game routines look up a 32-byte key and use the returned word as a floating-point scale factor.
 
-Compared with local commit `18413567`, 57 additional functions match 7,500 retail code bytes. All 156 relocation fields resolved. The batch includes 38 object allocation routines and 16 number-formatting routines. The num_put virtual table and its callers identify the numeric type for each of the six sprintf overload paths.
+57 additional functions match 7,500 retail code bytes. All 156 relocation fields resolved. The batch includes 38 object allocation routines and 16 number-formatting routines. The num_put virtual table and its callers identify the numeric type for each of the six sprintf overload paths.
 
-Compared with local commit `46ede351`, 42 additional functions match 7,044 retail code bytes. All 467 relocation fields resolved. The additions include paired destructors, eight handle dispatch routines, and a loop that advances through 16-byte records.
+42 additional functions match 7,044 retail code bytes. All 467 relocation fields resolved. The additions include paired destructors, eight handle dispatch routines, and a loop that advances through 16-byte records.
 
-Compared with local commit `e6b7c51a`, 16 additional functions match 2,788 retail code bytes. All 193 relocation fields resolved. Six selection update routines reuse a stack slot for name arguments. The remaining matches include name queries, name sequences and two object cleanup routines.
+16 additional functions match 2,788 retail code bytes. All 193 relocation fields resolved. Six selection update routines reuse a stack slot for name arguments. The remaining matches include name queries, name sequences and two object cleanup routines.
 
-Compared with local commit `de7e35b8`, 44 additional functions match 6,572 retail code bytes. All 504 relocation fields resolved. Thirty-seven callers make a stack copy of a 32-byte argument. Seven C++ routines reuse instruction patterns from PR #6.
+44 additional functions match 6,572 retail code bytes. All 504 relocation fields resolved. Thirty-seven callers make a stack copy of a 32-byte argument. Seven C++ routines reuse instruction patterns from PR #6.
 
-Compared with local commit `e1d0d1d1`, 110 additional addresses match 11,668 retail code bytes. The EE comparisons resolved all 596 relocated fields across these functions.
+110 additional addresses match 11,668 retail code bytes. The EE comparisons resolved all 596 relocated fields across these functions.
 
-- AutoMoo's [PR #6](https://github.com/Open-Ape/ae3-decomp/pull/6) contributes 93 new matches and 10,200 bytes. These include both 240-byte GZDeflator constructors and three LuaScript methods. The other 52 proposed addresses already had local matches.
-- AutoMoo's [PR #7](https://github.com/Open-Ape/ae3-decomp/pull/7) contributes 17 new matches and 1,468 bytes, including callers that copy a two-quadword struct by value. Nine proposed addresses already had local matches.
+- AutoMoo's [PR #6](https://github.com/Open-Ape/ae3-decomp/pull/6) contributes 93 new matches and 10,200 bytes. These include both 240-byte GZDeflator constructors and three LuaScript methods. The other 52 proposed addresses were already matched.
+- AutoMoo's [PR #7](https://github.com/Open-Ape/ae3-decomp/pull/7) contributes 17 new matches and 1,468 bytes, including callers that copy a two-quadword struct by value. Nine proposed addresses were already matched.
 
-Compared with local commit `afc24e6c`, 90 additional functions match 8,296 retail bytes. The individual comparisons resolved all 284 relocation fields.
+90 additional functions match 8,296 retail bytes. The individual comparisons resolved all 284 relocation fields.
 
 - The 25 routines in [vertical_probes.c](../src/vu0/0016/vertical_probes.c) probe along the Y axis. On a hit they replace the input point's Y coordinate and preserve the bits of X, Z and W. Eleven [update wrappers](../src/m2c/0016/vertical_probe_updates.c) copy the object's position and store the probe result. Together they cover 4,128 bytes.
 - The splitter prints some EE `cvt.w.s` instructions as annotated `.word` directives. The batch drafter now recognizes the instruction encoding and extracts its two FP register numbers. This recovered 18 functions covering 1,800 bytes. A single-function run through the standard drafter and EE checker reproduces `func_0049EC94`.
 - Other additions include the 232-byte `func_00537E90` initializer and the 136-byte `func_003BD238` switch. The switch preserves the final table entry at index 35.
 
-Compared with local commit `2d73d30a`, 140 more functions match 23,244 retail bytes with all 1,278 relocation fields resolved.
+140 more functions match 23,244 retail bytes with all 1,278 relocation fields resolved.
 
 - Five upstream newlib math functions account for 5,380 bytes. Keeping calls to `fabs` and `fabsf` out of line reproduces the 2,044-byte `__ieee754_powf` and both argument-reduction kernels. Three libc routines add 300 bytes.
 - The EE GCC 991111 SDK build adds 13 functions and 968 bytes. Game code adds 119 functions and 16,596 bytes. The 772-byte `func_00291918` reconstructs the allocation and setup sequence with integer and floating-point arguments. The 548-byte `func_00324A90` uses four packed equality tests. Two recursive traversals at `0x00239B18` and `0x00239BE4` forward the packed input to the child predicate and advance the output cursor by one element per hit.
 
-The preceding batch, measured against local commit `0fdb2566`, matched 189 more functions covering 20,352 retail bytes, including all 1,172 relocated fields. Supplying read-only float constants, recovering callee argument types and varying how m2c represents saved registers produced matches across the executable. These include `func_0010F1B0` (456 bytes), `func_0048489C` (392 bytes), and the ten-case selection switch `func_0053A400` (288 bytes). The switch uses the callee's verified pointer/float signature and retains the table base in a register before adding the selection offset.
+The preceding batch matched 189 more functions covering 20,352 retail bytes, including all 1,172 relocated fields. Supplying read-only float constants, recovering callee argument types and varying how m2c represents saved registers produced matches across the executable. These include `func_0010F1B0` (456 bytes), `func_0048489C` (392 bytes), and the ten-case selection switch `func_0053A400` (288 bytes). The switch uses the callee's verified pointer/float signature and retains the table base in a register before adding the selection offset.
 
-The earlier checkpoint added 134 retail addresses and 27,204 bytes over `ef2e3767`.
+The earlier checkpoint added 134 retail addresses and 27,204 bytes.
 
 - **Branch routines, verified.** `src/m2c/0036/func_00362C1C.c` (120 bytes) and `src/m2c/0053/func_00536C50.c` (248 bytes) now reproduce the branch-likely delay slots, with all 31 relocation fields resolved. Weak singleton declarations prevent the speculative load; the sources explicitly mark that linkage as a code-generation hypothesis, not recovered original linkage.
 - **Animation-name switch, verified.** `src/m2c/0011/func_00116B30.c` matches all 1,668 bytes and resolves all 299 relocation fields. Its 177-entry jump table selects 98 distinct source records and defaults for the other 79 IDs. Removing `const` from the external record declarations restored retail copy scheduling. The earlier host checks covered all 177 IDs and five out-of-range inputs.
 - **Record traversal and camera setup, verified.** `src/m2c/0021/func_0021AFB8.c` matches all 92 bytes. `src/lib/graphics/func_003BAF98.c` matches 2,156 bytes with 49 resolved relocation fields, using that folder's EE GCC 030926 and `-O2 -G0` settings.
 - **Template families, verified.** New matches include SDPR2 callbacks, packet writers, container iterators and destructors, and C++ compiler thunks. `tools/shape_transfer.py` now retains static inline helpers. Transferred structure offsets, element sizes and helper callees still need inspection and EE checking.
 - **Switch and float recovery.** The continuation checked 251 switch drafts beyond the animation routine. Successful repairs included virtual methods returning `void`, byte-based table indexing, explicit default-sharing cases, float parameter prototypes and actual float literals. The 1,276-byte `func_002D89D8` is one verified example. `tools/m2c_batch.py` now supplies eligible 4/8-byte read-only float pools to m2c, preserves mixed address/integer uses and float parameter prototypes, and leaves `M2C_FIELD` macro dereferences intact.
-- **Largest functions, outstanding.** `func_00248E74` now compiles to 10,624 bytes against 10,600 in retail. Its recovered vector buffer and copy cursors pass a focused instruction-model check. The active input reproduces the final values at all 14,096 externally written byte addresses and both delay-loop call arguments. Stack allocation and code generation still differ. `func_0021498C` (12,720 bytes) needs stack and argument recovery, and `func_0022F058` (12,348 bytes) also needs VU and unaligned-load support.
-- **Remaining relocation checks.** The build at `afc24e6c` resolved 88 previously open relocation fields. Of the 107 previously counted functions with open fields, 41 now have every relocation resolved and 66 still have open fields. These improvements are separate from the 140 newly matched addresses.
 
-## Reproduce the measurements
+## How the numbers are measured
 
-All 13,158 translation units passed an EE build. The build used 12 isolated runs of `tools/build.sh`, partitioned by whole source directories to preserve compiler settings, headers and skip lists. The union of passing addresses retains all 17,641 previous matches. All four source files contributing new matches passed their individual retail comparisons.
-
-After an EE build, run `python3 tools/progress.py --largest-unmatched 25` to print both totals and rank the remaining addresses by retail size. Use `bash tools/check_one.sh path/to/file.c --diff` for a C or C++ source candidate. For a symbol-map-only change, compare the affected EE objects with `tools/compare_obj.py --unresolved`, then check the entire saved object set for regressions. Count each retail address once. A draft, a size match or a functional test alone earns no match credit.
-
-At each checkpoint run `bash tools/build.sh` over `src/` and save the exact totals with the commit. To reproduce the three large drafts, put their three `func_XXXXXXXX` names on separate lines in a local file and run `python3 tools/m2c_batch.py LIST build/large-drafts --chunk 1` after installing m2c in `toolchain/m2c`. Generated drafts belong under `build/` until the EE checker passes.
+`bash tools/build.sh` compiles all sources, compares every function and ends with the totals of `tools/progress.py`.
+Each address counts once, also when a function has two names. A function that has the right size, or that only behaves
+the same, does not count. The rules of the comparison are in
+[contributing/workflow.md](contributing/workflow.md#what-counts-as-a-match).

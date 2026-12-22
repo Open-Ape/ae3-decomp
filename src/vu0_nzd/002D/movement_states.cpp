@@ -49,13 +49,24 @@ struct Actor {
     u8 pad730[12];
     f32 ratio;
     void (*next)(Actor *);
-#ifndef VERSION_SCPS_15096
     u8 pad744[12];
-    f32 scale;
+#ifndef VERSION_SCPS_15096
+    f32 scale;   /* not in the Japanese version: what follows is 4 bytes lower there */
+#endif
     u8 pad754[4];
-    bool active;
+#ifndef VERSION_SCPS_15096
+    bool active; /* not in the Japanese version */
 #endif
 };
+
+/* The two members that the Japanese version does not have: it neither scales a step nor waits for the flag. */
+#ifdef VERSION_SCPS_15096
+static inline Vec Scaled(Actor *, Vec step) { return step; }
+static inline bool IsActive(Actor *) { return true; }
+#else
+static inline Vec Scaled(Actor *self, Vec step) { return __builtin_mips5900_vmulf(15, step, self->scale, step); }
+static inline bool IsActive(Actor *self) { return self->active; }
+#endif
 
 extern "C" {
 extern f32 D_00635488;
@@ -228,23 +239,14 @@ static inline f32 GetZ(Vec v)
     return GetX((Vec)__builtin_mips5900_pcpyud((Pair)v, (Pair)(u128)0));
 }
 
-#ifdef VERSION_SCPS_15096
 static inline Vec SideStep(Vec facing, f32 turn)
-#else
-static inline Vec SideStep(Vec facing, f32 turn, f32 scale)
-#endif
 {
     Vec up = __builtin_mips5900_vsub(13, vz, vz, up);
     up = __builtin_mips5900_vaddbc(2, vz, vz, 8, up);
     Vec side = __builtin_mips5900_vopmsub(__builtin_mips5900_vopmula(facing, up), up, facing);
     side = __builtin_mips5900_vmulbc(8, vz, vz, 1, side);
     side = __builtin_mips5900_vmulf(15, side, -0.2f, side);
-    side = __builtin_mips5900_vmulf(15, side, turn, side);
-#ifdef VERSION_SCPS_15096
-    return side;
-#else
-    return __builtin_mips5900_vmulf(15, side, scale, side);
-#endif
+    return __builtin_mips5900_vmulf(15, side, turn, side);
 }
 
 /* matching device: keep the three names in the caller's stack frame. */
@@ -266,15 +268,9 @@ static inline __attribute__((always_inline)) void StepSound(Actor *self, f32 tur
 
 static inline bool ShouldStop(Actor *self)
 {
-#ifdef VERSION_SCPS_15096
-    return (self->flags & 0x800000) ||
+    return !IsActive(self) || (self->flags & 0x800000) ||
            ((self->flags & 0x20000000) && GetZ(self->input) > 0.99f) ||
            self->timer > D_00635488 * 15.0f;
-#else
-    return !self->active || (self->flags & 0x800000) ||
-           ((self->flags & 0x20000000) && GetZ(self->input) > 0.99f) ||
-           self->timer > D_00635488 * 15.0f;
-#endif
 }
 
 extern "C" void func_002DF680(Actor *self)
@@ -324,11 +320,7 @@ extern "C" void func_002DF680(Actor *self)
     f32 turn = GetX(self->input) * self->speed;
     if (__builtin_fabsf(turn) < 0.2f)
         turn = 0;
-#ifdef VERSION_SCPS_15096
-    self->motion = SideStep(self->facing, turn);
-#else
-    self->motion = SideStep(self->facing, turn, self->scale);
-#endif
+    self->motion = Scaled(self, SideStep(self->facing, turn));
     self->elapsed += D_00635488;
     if (self->elapsed > D_00635488 * 5.0f)
         hit = func_002E8BC4(self);
@@ -556,11 +548,7 @@ extern "C" void func_002E0E2C(Actor *self)
     }
 
     f32 turn = GetX(self->input) * self->speed;
-#ifdef VERSION_SCPS_15096
-    self->motion = SideStep(Negate(self->facing), turn);
-#else
-    self->motion = SideStep(Negate(self->facing), turn, self->scale);
-#endif
+    self->motion = Scaled(self, SideStep(Negate(self->facing), turn));
     if (turn > 0.1f) {
         func_0054F6A4(self, D_006FF1E0, 1.0f, 0);
         func_00277118(self, 0, turn);

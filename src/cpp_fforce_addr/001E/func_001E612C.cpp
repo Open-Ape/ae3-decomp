@@ -3,43 +3,37 @@
 
 namespace {
 /* matching device: -fforce-addr preserves the address calculations for the lists and packed constants. */
-/* Inferred from the record initialization and the copy into the glyph object. */
+
+/* A color: 8 bits for each part in one word; in the Japanese version the 64 bits of a GS register. */
 #ifdef VERSION_SCPS_15096
+typedef u64 Color;
+#else
+typedef u32 Color;
+#endif
+/* Inferred from the record initialization and the copy into the glyph object. */
 struct Record {
     char name[32];
     s32 index;
     f32 x, y, width, height, u, v, adjustment;
-    u64 color;
+    Color color;
     s32 alpha, field48, field4C;
     s16 mode;
     bool flag;
     f32 scaleX, scaleY;
-    u64 components[5];
+    Color components[5];
     u8 first, normal;
     s32 field74, field78, field7C, field80, field84, field88;
 };
-#else
-struct Record {
-    char name[32];
-    s32 index;
-    f32 x, y, width, height, u, v, adjustment;
-    s32 color, alpha, field48, field4C;
-    s16 mode;
-    bool flag;
-    f32 scaleX, scaleY;
-    u8 gap[0x14];
-    u8 first, normal;
-    s32 field74, field78, field7C, field80, field84, field88;
-};
-#endif
 struct List { s32 *begin, *end, *limit; };
 struct Metric { s32 right; s32 pad[3]; s32 advance, left; };
 struct Font { u8 pad[0x1C]; void *table; };
+/* The older glyph object has 32 bytes more in front of the flag, and its advance is not stored. */
 #ifdef VERSION_SCPS_15096
 struct Glyph { u8 pad[0x114]; bool active; };
 #else
 struct Glyph { u8 pad[0xF4]; bool active; u8 gap[0x3F]; f32 advance; };
 #endif
+/* The text panel that src/vu0/004C/func_004CAF28.cpp builds. */
 struct State {
     u8 pad00[0x1C];
     s32 index;
@@ -49,38 +43,30 @@ struct State {
     s32 count;
     u8 pad38[0x2C];
     List visible;
-#ifdef VERSION_SCPS_15096
     u8 pad70[0x30];
+#ifndef VERSION_SCPS_15096
+    List glyphs; /* not in the Japanese version */
+#endif
     List line;
-    u8 padAC[8];
-    s32 fieldC0;
-    u8 padB8[0x28];
-    union { u64 color; u8 rgba[8]; };
-    u8 padE8[12];
-    f32 x, y, width, height, spacing, leading, factorX, factorY, dx, dy;
-    u8 pad11C[12];
-#else
-    u8 pad70[0x30];
-    List glyphs, line;
     u8 padB8[8];
     s32 fieldC0;
-    u8 padC4[0x2C];
-    union { s32 color; u8 rgba[4]; };
-    u8 padF4[8];
-    f32 x, y, width, height, spacing, leading, factorX, factorY, dx, dy;
-    u8 pad124[4];
+    u8 padC4[0x1C];
+#ifndef VERSION_SCPS_15096
+    s32 frame;   /* not in the Japanese version */
 #endif
+    u8 padE4[12];
+    union { Color color; u8 rgba[sizeof(Color)]; };
+    Color fieldF4;
+    u8 padF8[4];
+    f32 x, y, width, height, spacing, leading, factorX, factorY, dx, dy;
+    Color field124;
     bool first;
     f32 scaleX, scaleY;
     u8 pad134[8];
     f32 offsetX, offsetY;
     u8 pad144[0x2C];
     s32 field170;
-#ifdef VERSION_SCPS_15096
     bool track;
-#else
-    u8 track;
-#endif
     u8 pad175[0x37];
     s32 field1AC, field1B0;
     u8 pad1B4[4];
@@ -104,11 +90,6 @@ extern "C" {
 void func_001E5DBC(Object *, bool);
 s32 *func_004CBF4C(s32 *, s32 *, s32 *, s32);
 void func_004CBF7C(s32 *, s32 *, s32);
-#ifdef VERSION_SCPS_15096
-s32 func_001DFC3C(s32);
-#else
-u16 func_001E5F60(Object *, s32);
-#endif
 void func_001E2BC8(Record *);
 u128 func_004CB644(State *);
 void func_001E5F48(Object *, u128);
@@ -119,11 +100,6 @@ unsigned long func_003B11D0(s32, s32, s32, s32, f32);
 void func_001E2CDC(Record *, s32);
 s32 func_001E4934(Object *);
 void *_Znwj(u32);
-#ifdef VERSION_SCPS_15096
-void func_001E2F5C(void *, s32, const Record *);
-#else
-void func_001E2F5C(void *, u16, const Record *);
-#endif
 s32 func_001EF4CC(Object *, void *);
 void func_004CA020(List *, s32 *, const s32 &);
 Glyph *func_003704E8(s32);
@@ -189,7 +165,12 @@ inline __attribute__((always_inline)) void clearLine(List &v)
 inline bool narrow(s32 code) { return (u32)code - 0xFFEB < 4; }
 }
 
+/* The Japanese version turns the code into its full-width form and knows no metrics: a glyph moves the position on by the
+   full width, a space by half of it. It does not keep a list of all glyphs either. */
 #ifdef VERSION_SCPS_15096
+extern "C" s32 func_001DFC3C(s32);
+extern "C" void func_001E2F5C(void *, s32, const Record *);
+
 extern "C" void func_001E612C(Object *self, u16 code, bool special)
 {
     if (code == 10) {
@@ -348,6 +329,9 @@ extern "C" void func_001E612C(Object *self, u16 code, bool special)
     ++self->state->index;
 }
 #else
+extern "C" u16 func_001E5F60(Object *, s32);
+extern "C" void func_001E2F5C(void *, u16, const Record *);
+
 extern "C" void func_001E612C(Object *self, u16 code, bool special)
 {
     if (code == 10) {

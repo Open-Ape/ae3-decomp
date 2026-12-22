@@ -1,7 +1,8 @@
 #include "common.h"
 
 // Constructor kept twice by retail: base-object copy (C2) at 0x001F03A4, complete-object copy (C1) at 0x001F0430.
-// The member at 0x10 is an empty std::string (GCC 3.2 libstdc++ shape, placeholder names); func_00626C70 = ~allocator.
+// The member at 0x10 (0x14 in the Japanese version) is an empty std::string (GCC 3.2 libstdc++ shape, placeholder
+// names); func_00626C70 = ~allocator.
 struct Alloc { char pad; } __attribute__((aligned(16)));
 struct Rep {
     int length;
@@ -35,7 +36,11 @@ struct String {
 struct B_001F03A4 {
     s32 owner;
     s32 f4;
+#ifdef VERSION_SCPS_15096
+    u64 color; /* the older class keeps all 64 bits of the packed color */
+#else
     s32 color;
+#endif
     s32 size;
     String text;
     B_001F03A4(s32);

@@ -13,6 +13,8 @@
 - Calls to C library functions the compiler knows as built-ins (`memcpy`, `strcpy`, ...) can compile differently once
   they carry the real name; where that breaks a match, the address name is kept.
 - Names from debug messages: the Sg2 sound engine passes the current function's name to its assert macro. A function
-  that refers to exactly one such name string, used by no other function, gets that name (14 so far, marked in
+  that refers to exactly one such name string, used by no other function, gets that name (22 functions, listed in
   `config/symbol_addrs.txt`). Names do not change the compiled bytes, so the build cannot confirm them: name a
   function this way only when the evidence is one-to-one.
+- Functions and data that only one version of the game has carry a tag and their address there: `func_JP_001E80D0`,
+  `D_PAL_006F7860` ([versions.md](../build/versions.md#names-and-addresses)).

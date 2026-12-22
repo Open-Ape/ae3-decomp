@@ -2,7 +2,7 @@
 // locale (GCC 3.2 libstdc++, config/locale/generic/monetary_members.cc), with a minimal copy of the COW
 // basic_string template. Out-of-line pieces: __throw_length_error, _M_replace_safe, assign(const string &),
 // _Rep::_M_dispose, _Rep::_M_destroy; data: _Rep::_S_max_size, _Rep::_S_terminal, _S_empty_rep_storage,
-// money_base::_S_default_pattern (see config/cpp_symbols_boot18_m57.txt).
+// money_base::_S_default_pattern (see config/cpp_symbols.txt).
 typedef unsigned int size_t;
 typedef int ptrdiff_t;
 extern "C" {

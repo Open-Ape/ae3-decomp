@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_ee_packed.h"
+#include "random_range.h"
 
 /* matching device: -mvu0-use-vf1-vf31 enables the vector arithmetic. Vectors travel as 128-bit integers and only
    become float vectors inside an operation. */
@@ -60,10 +61,8 @@ struct Name { s128 lo, hi; };
 struct Handle { u16 id, generation; };
 struct Control { u8 pad0[0x40]; s32 enabled; };
 struct Node { u8 pad0[0x140]; Control *control; };
-struct Random;
 
 extern "C" {
-extern Random D_00698E48;
 extern f32 D_00635484, D_00635488;
 extern const char D_0070D080[], D_0070D250[], D_0070D260[], D_0070D270[];
 extern const Handler D_0070D248;
@@ -72,7 +71,6 @@ void *func_00344DA0(Actor *);
 Node *func_0031AF8C(void *, Clip *, s32, f32);
 s128 func_003451A0(Actor *);
 void func_00355A50(s128 *, s128, f32);
-f32 func_0036F548(Random *, f32, f32);
 f32 func_0057F658(f32);
 s128 func_0047DACC(s128, f32);
 f32 func_0044C3A8(s128);
@@ -84,29 +82,6 @@ s32 func_00351218(Action *);
 }
 
 #ifdef VERSION_SCPS_15096
-/* A random number from 0 up to 1, drawn from the VU0 generator. */
-static inline f32 random_unit()
-{
-    typedef float Lanes __attribute__((vector_size(16)));
-    /* matching device: vf0 supplies the constant 1. */
-    register Lanes one asm("vf0");
-    Lanes drawn;
-    f32 value;
-    /* matching device: draw with an asm statement, so that the subtraction follows directly. The number is read as
-       well as written, which keeps its register free of the values before it. */
-    __asm__ volatile("vrnext.x %0,R" : "+j"(drawn));
-    drawn = __builtin_mips5900_vsubbc(1, drawn, one, 8, drawn);
-    /* matching device: read the low vector word as a float. */
-    __asm__("sll %0,%1,0" : "=r"(value) : "r"(drawn));
-    return value;
-}
-
-static inline f32 random_between(f32 low, f32 high)
-{
-    f32 unit = random_unit();
-    return low + (high - low) * unit;
-}
-
 /* Converts a count of 60 Hz frames to the current rate, rounded. */
 static inline s32 Frames(s32 count)
 {
@@ -244,25 +219,17 @@ extern "C" void func_00593D10(Action *self)
     f32 direction = Dot(velocity, across) < 0.0f ? -1.0f : 1.0f;
     self->framesLeft = Frames((s32)(200.0f / self->rate));
     side = direction;
-    func_00355A50(&actor->facing, Scale(across, self->side), 10.471973f);
-    self->tilt = random_between(-0.6981316f, 0.6981316f) * self->side;
 #else
     SetSide(self->side, Dot(velocity, across));
-    func_00355A50(&actor->facing, Scale(across, self->side), 10.471973f);
-    self->tilt = func_0036F548(&D_00698E48, -0.6981316f, 0.6981316f) * self->side;
 #endif
+    func_00355A50(&actor->facing, Scale(across, self->side), 10.471973f);
+    self->tilt = randomRange(-0.6981316f, 0.6981316f) * self->side;
     actor->unk7C8 = 0;
     SetLean(actor, self->side * -0.8726645f);
     actor->offset = Pack(0.0f, 4.0f, 0.0f, 0.0f);
-#ifdef VERSION_SCPS_15096
-    f32 angle = random_between(0.43633226f, 0.78539807f);
-    f32 duration = random_between(D_00635488 * 30.0f, D_00635488 * 90.0f);
+    f32 angle = randomRange(0.43633226f, 0.78539807f);
+    f32 duration = randomRange(D_00635488 * 30.0f, D_00635488 * 90.0f);
     TurnTo(actor, angle, func_0057F658, duration);
-#else
-    f32 angle = func_0036F548(&D_00698E48, 0.43633226f, 0.78539807f);
-    TurnTo(actor, angle, func_0057F658,
-           func_0036F548(&D_00698E48, D_00635488 * 30.0f, D_00635488 * 90.0f));
-#endif
     self->frames = (s32)(D_00635484 * 20.499998f * 0.016666666f);
     SetPosition(actor, self->link->position);
     self->unk6C = 0.0f;

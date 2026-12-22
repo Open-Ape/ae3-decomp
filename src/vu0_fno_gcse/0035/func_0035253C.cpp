@@ -2,6 +2,7 @@
 /* matching device: the folder's -fno-gcse keeps the second test of the answer. */
 #include "common.h"
 #include "m2c_ee_packed.h"
+#include "random_range.h"
 
 namespace {
 /* Layouts inferred from the hit message and the effect calls. */
@@ -42,26 +43,9 @@ struct Name {
     Name(const Name &other) { key[0] = other.key[0]; key[1] = other.key[1]; }
 };
 struct Handle { u16 id, generation; };
-struct Random;
 
 /* matching device: use VU0 and the unit W component of vf0. */
 register Vec unit asm("vf0");
-
-#ifdef VERSION_SCPS_15096
-/* A random number between the two limits. */
-static inline f32 range(f32 low, f32 high)
-{
-    Vec r;
-    f32 x;
-    /* matching device: the draw from the VU0 random number register (1.0 to 2.0) is volatile, so nothing moves
-       across it. */
-    asm volatile("vrnext.x %0,R" : "=j"(r));
-    r = __builtin_mips5900_vsubbc(1, r, unit, 8, r);
-    /* matching device: read the low word of the lanes as a float. */
-    asm("sll %0,%1,0" : "=r"(x) : "r"(r));
-    return low + (high - low) * x;
-}
-#endif
 
 static inline Vec flat(Vec v)
 {
@@ -88,10 +72,8 @@ static inline Vec sub(Vec a, Vec b) { return __builtin_mips5900_vsub(15, a, b, a
 extern "C" {
 extern s128 D_00713270, D_00713380;
 extern const Name D_00713390;
-extern Random D_00698E48;
 /* matching device: the argument is declared as a pointer; the definition takes it as s32. */
 s32 func_00221668(Target *);
-f32 func_0036F548(Random *, f32, f32);
 s32 func_0020C62C(void *, Vec, s128, f32, f32);
 void *func_00349680();
 s32 func_0036252C(const Name *, s128, s32, s32, s32, s32, s32, f32);
@@ -124,12 +106,7 @@ s32 func_0035253C(Attack *self, Target *target, s32 arg)
                 for (s32 i = 0; i < 2; ++i) {
                     void *part = parts[i];
                     if (part)
-#ifdef VERSION_SCPS_15096
-                        func_0020C62C(part, direction, point, range(0.06f, 0.1f),
-#else
-                        func_0020C62C(part, direction, point, func_0036F548(&D_00698E48, 0.06f, 0.1f),
-#endif
-                                      self->power * 0.099999994f);
+                        func_0020C62C(part, direction, point, randomRange(0.06f, 0.1f), self->power * 0.099999994f);
                 }
             }
             if ((answer ^ 1) == 0) {
@@ -139,12 +116,10 @@ s32 func_0035253C(Attack *self, Target *target, s32 arg)
                 Name sound = D_00713390;
                 func_0036252C(&sound, position, 64, 64, 0, 0, 0, 1.0f);
                 Handle handle;
+                f32 size = randomRange(1.3f, 1.5f);
 #ifdef VERSION_SCPS_15096
-                f32 size = range(1.3f, 1.5f);
                 /* matching device: the size goes through a general register before it is packed. */
                 asm("" : "+r"(size));
-#else
-                f32 size = func_0036F548(&D_00698E48, 1.3f, 1.5f);
 #endif
                 func_00165494(&handle, effect, point, m2c_ee_vec4_bits(size, size, size, 0.0f), direction);
             }

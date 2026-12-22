@@ -2,7 +2,7 @@
 // [_M_out_beg, _M_out_beg + max(_M_out_end - _M_out_beg, _M_string.size())), otherwise _M_string is copied.
 // string_c(char *, char *, const alloc_c &) = func_0050A4B4 (the out-of-line basic_string(_InIter, _InIter,
 // const allocator &)), string_c(const string_c &) = func_00626FB0 (basic_string copy ctor); both mapped in
-// config/cpp_symbols_boot7_s03.txt. Placeholder copies of std::allocator<char> / std::basic_string<char>.
+// config/cpp_symbols.txt. Placeholder copies of std::allocator<char> / std::basic_string<char>.
 namespace std {
 struct alloc_c { alloc_c() throw() {} alloc_c(const alloc_c &) throw() {} ~alloc_c() throw() {} };
 struct rep_c { unsigned int _M_length; unsigned int _M_capacity; int _M_references; };

@@ -8,7 +8,15 @@ struct Alloc { u8 pad[16]; };
 struct String;
 struct Buffer;
 struct Command { s32 kind, value; };
-struct Entry { u8 pad[12]; s32 value; u32 word; };
+struct Entry {
+#ifdef VERSION_SCPS_15096
+    u8 pad[16]; /* the color at 0x8 has 64 bits in the older class */
+#else
+    u8 pad[12];
+#endif
+    s32 value;
+    u32 word;
+};
 struct Object { u8 pad[0x18]; u8 *state; };
 
 extern "C" {
@@ -32,8 +40,13 @@ void func_001E2194(u16 *, const char *) throw();
 void func_001E5068(u8 *, const String &) throw();
 void func_001E4DEC(u8 *, Buffer *) throw();
 void func_001E4F50(u8 *, Buffer *) throw();
+#ifdef VERSION_SCPS_15096
+u32 func_001DFE0C(s32) throw();
+void func_001F04BC(Entry *, u64) throw();
+#else
 void func_001E689C(Object *) throw();
 void func_001E59AC(Object *, s32) throw();
+#endif
 void *_Znwj(u32) throw();
 void func_001F0430(Entry *, s32) throw();
 void func_004CBD84(u8 *, Entry *const &) throw();
@@ -92,9 +105,18 @@ inline bool closing(u16 c) { return c == '}' || c == 0xFF5D; }
 inline bool separator(u16 c) { return c == '|' || c == 0xFF5C; }
 inline void *lookup(Object *self) { return func_003704E8(*(s32 *)(self->state + 0x148)); }
 inline void queue(Object *self, Entry *const &cmd) {
+#ifdef VERSION_SCPS_15096
+    func_004CBD84(self->state + 0xC4, cmd);
+#else
     func_004CBD84(self->state + 0xD0, cmd);
+#endif
     func_004CBD84(self->state + 0x74, cmd);
 }
+#ifdef VERSION_SCPS_15096
+inline u32 swapRedBlue(u32 color) {
+    return (color & 0xFF00FF00) | (((color & 0xFF) << 16) + ((color >> 16) & 0xFF));
+}
+#endif
 inline Entry *create(s32 type) {
     Entry *cmd = (Entry *)_Znwj(sizeof(Entry));
     func_001F0430(cmd, type);
@@ -180,8 +202,10 @@ extern "C" void func_001E53D8(Object *self, u32 index)
                 tag.dispose(alloc);
             }
             func_001E2194(text, D_006DB8E8);
+#ifndef VERSION_SCPS_15096
             if (self->state[0x2A0])
                 func_001E689C(self);
+#endif
             break;
         }
         case 5: {
@@ -200,9 +224,24 @@ extern "C" void func_001E53D8(Object *self, u32 index)
             queue(self, entry);
             break;
         }
+#ifdef VERSION_SCPS_15096
+        /* US and PAL have this case in a function of its own, func_001E59AC. */
+        case 4: {
+            Entry *entry = create(4);
+            if (cmd->value == 0)
+                self->state[0x25] = 0;
+            else
+                self->state[0x25] = 1;
+            cmd->value = func_001DFE0C(cmd->value);
+            func_001F04BC(entry, swapRedBlue(cmd->value) | 0x80000000);
+            queue(self, entry);
+            break;
+        }
+#else
         case 4:
             func_001E59AC(self, cmd->value);
             break;
+#endif
         }
         ++cmd;
     } while (++i < *count);

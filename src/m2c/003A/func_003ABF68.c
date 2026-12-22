@@ -1,4 +1,3 @@
-/* Diagnostic draft only. See NOTE.md. */
 #include "common.h"
 
 typedef struct {

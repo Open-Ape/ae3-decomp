@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_ee_packed.h"
+#include "random_range.h"
 
 /* matching device: -mvu0-use-vf1-vf31 enables the VU0 vector operations. */
 typedef float Vec __attribute__((vector_size(16)));
@@ -61,31 +62,11 @@ static inline Vec scale(Vec a, f32 f) { return __builtin_mips5900_vmulf(15, a, f
 /* Moves from one vector towards another by a fraction of the distance. */
 static inline Vec approach(Vec from, Vec to, f32 rate) { return add(from, scale(sub(to, from), rate)); }
 
-#ifdef VERSION_SCPS_15096
-/* A random number between the two limits. */
-static inline f32 range(f32 low, f32 high)
-{
-    /* matching device: vf0 supplies the unit W lane. */
-    register Vec one asm("vf0");
-    Vec r;
-    f32 x;
-    /* matching device: the draw from the VU0 random number register (1.0 to 2.0) is volatile, so nothing moves
-       across it. */
-    asm volatile("vrnext.x %0,R" : "=j"(r));
-    r = __builtin_mips5900_vsubbc(1, r, one, 8, r);
-    /* matching device: read the low word of the lanes as a float. */
-    asm("sll %0,%1,0" : "=r"(x) : "r"(r));
-    return low + (high - low) * x;
-}
-#endif
-
 static inline Vec pointOf(const Body *body) { return (Vec)setY(body->position, body->height); }
 
 }
 
 extern "C" {
-extern u32 D_00698E48;
-f32 func_0036F548(void *, f32, f32);
 void func_00168968(f32, f32, f32);
 void func_00168AD8(f32, f32);
 void func_0020C0F8(f32, f32, f32, f32);
@@ -126,23 +107,12 @@ s32 func_0034F9A0(Action *self)
                     self->last = 1;
                 } else {
                     next++;
-#ifdef VERSION_SCPS_15096
                     self->focus = item->position;
                     self->next = next;
                     all->index = next;
-#else
-                    s128 place = item->position;
-                    self->next = next;
-                    all->index = next;
-                    self->focus = place;
-#endif
                     func_0020C0F8(-0.3f, 2.0f, 0.2f, 0.0f);
                     func_00168AD8(0.3f, 0.5f);
-#ifdef VERSION_SCPS_15096
-                    self->delay = (s32)range(8.0f, 20.0f);
-#else
-                    self->delay = (s32)func_0036F548(&D_00698E48, 8.0f, 20.0f);
-#endif
+                    self->delay = (s32)randomRange(8.0f, 20.0f);
                 }
             }
         }

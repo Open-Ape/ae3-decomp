@@ -51,6 +51,8 @@ B_005B29B0::~B_005B29B0()
     void *obj = D_006A331C;
     func_002B8354(obj, x, y);
     func_00344728(p);
+    /* The Japanese version does not change these two fields in func_005B1BB0, so it does not put them back. */
+#ifndef VERSION_SCPS_15096
     if (func_00350988() == 3) {
         Owner::Node::Link::Target *q = owner->node->link->target;
         if (q) q->flag = true;
@@ -59,6 +61,7 @@ B_005B29B0::~B_005B29B0()
         Owner::Node::Link::Target *q = owner->node->link->target;
         if (q) q->scale = 1.0f;
     }
+#endif
     p->ready = true;
     void **h = handle;
     p->value = -1.0f;

@@ -402,6 +402,11 @@ Found jr instruction at _chunk_34024.s line 9366, but the corresponding jump tab
 Please include it in the input .s file(s), or in an additional file.
 */
 
+#ifdef VERSION_SCPS_15096
+/* Does nothing in the Japanese version. */
+void func_00476C44(void *arg0) {
+}
+#else
 void func_00476C44(void *arg0) {
     M2C_UNK **temp_t7;
 
@@ -410,3 +415,4 @@ void func_00476C44(void *arg0) {
         func_001043E8(temp_t7, 5, 1);
     }
 }
+#endif

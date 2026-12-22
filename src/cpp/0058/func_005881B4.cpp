@@ -1,5 +1,8 @@
 #include "common.h"
 #include "m2c_ee_packed.h"
+/* matching device: this folder has no VU0 registers to allocate; the draws of the Japanese version name theirs. */
+#define RANDOM_RANGE_REGISTER "vf1"
+#include "random_range.h"
 
 namespace {
 
@@ -45,36 +48,14 @@ static inline s128 setY(s128 v, f32 y)
     return m2c_ee_pcpyld(m2c_ee_pcpyud(v, v), lo);
 }
 
-#ifdef VERSION_SCPS_15096
-typedef f32 Vec __attribute__((vector_size(16)));
-register Vec unit asm("vf0");
-
-/* The Japanese version draws its random numbers inline; this one is between 0 and 1. */
-static inline f32 randomUnit()
-{
-    /* matching device: name the vector register; this folder is built without the VU0 option. */
-    register Vec v asm("vf1");
-    /* matching device: draw the next number (1 to 2) from the VU0 random register, in statement order. */
-    asm volatile("vrnext.x %0,R" : "=j"(v));
-    v = __builtin_mips5900_vsubbc(1, v, unit, 8, v);
-    f32 x;
-    asm("sll %0,%1,0" : "=r"(x) : "r"(v));
-    return x;
-}
-
-static inline f32 randomBetween(f32 low, f32 high) { return randomUnit() * (high - low) + low; }
-#endif
-
 }
 
 extern "C" {
 extern const char D_0070AD28[], D_0070AA28[], D_0070AD38[], D_0070AD50[], D_0070AA10[], D_0070AD68[];
-extern u32 D_00698E48;
 extern u64 D_006A2F28;
 s32 func_00350FA8(s32, s32);
 void *func_00344DA0(void *);
 Track *func_0031AF8C(void *, Animation *, s32, f32);
-f32 func_0036F548(void *, f32, f32);
 Name func_0035AB88(const char *);
 void *func_00165518(void *, s128 *, s128, s128);
 void func_0020C0F8(f32, f32, f32, f32);
@@ -95,11 +76,7 @@ void func_005881B4(Action *self, u8 start)
         func_00350FA8((s32)&anim, (s32)D_0070AD28);
         func_0031AF8C(func_00344DA0(body), &anim, 0, 1.0f)->settings->active = 1;
     }
-#ifdef VERSION_SCPS_15096
-    f32 scale = self->count ? randomBetween(1.3f, 1.8f) : 1.75f;
-#else
-    f32 scale = self->count ? func_0036F548(&D_00698E48, 1.3f, 1.8f) : 1.75f;
-#endif
+    f32 scale = self->count ? randomRange(1.3f, 1.8f) : 1.75f;
     Handle handle;
     /* matching device: take the address of the handle before the name is built. */
     Handle *out = &handle;
@@ -130,11 +107,7 @@ void func_005881B4(Action *self, u8 start)
         func_0020C0F8(0.2f, 3.0f, 0.7f, 0.0f);
         func_00168AD8(0.4f, 0.1f);
         func_00168838(0.75f, 0.5f);
-#ifdef VERSION_SCPS_15096
-        const char *sound = randomUnit() * 2.0f != 0.0f ? D_0070AA10 : D_0070AD68;
-#else
-        const char *sound = func_0036F548(&D_00698E48, 0.0f, 2.0f) != 0.0f ? D_0070AA10 : D_0070AD68;
-#endif
+        const char *sound = randomUpTo(2.0f) != 0.0f ? D_0070AA10 : D_0070AD68;
         func_00349B50(&body->sound, sound);
     }
     void *target = body->link->item->target;

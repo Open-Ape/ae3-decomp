@@ -48,7 +48,6 @@ struct Menu {
 };
 
 extern "C" {
-extern bool D_00647930;
 extern void *D_0064943C;
 extern const char D_006F0A70[], D_006F0A88[], D_006F11C0[];
 void func_0029B0C8(Menu *);
@@ -74,9 +73,13 @@ inline void Curve::point(s32 index, f32 x, f32 y) { func_002A8238(data, index, x
 static inline f32 GetX(s128 v) { f32 f; __asm__("sll %0,%1,0" : "=r"(f) : "r"(v)); return f; }
 static inline f32 GetY(s128 v) { return GetX((s128)__builtin_mips5900_prot3w((v4si)v)); }
 
+/* Is this a demo disc? The Japanese version compares the language number, the later versions keep the answer in a flag. */
 #ifdef VERSION_SCPS_15096
-extern "C" s32 D_006354CC; /* language */
-static inline bool isLanguageOne(void) { return D_006354CC == 1; }
+extern "C" s32 D_006354CC;
+static inline bool isDemo() { return D_006354CC == 1; }
+#else
+extern "C" u8 D_00647930;
+static inline bool isDemo() { return D_00647930; }
 #endif
 
 extern "C" void func_0052BE30(Menu *self)
@@ -89,11 +92,7 @@ extern "C" void func_0052BE30(Menu *self)
         return;
     }
     if (!self->initialized) {
-#ifdef VERSION_SCPS_15096
-        if (isLanguageOne()) {
-#else
-        if (D_00647930) {
-#endif
+        if (isDemo()) {
             self->closing = true;
             return;
         }

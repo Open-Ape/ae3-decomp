@@ -251,17 +251,18 @@ Please include it in the input .s file(s), or in an additional file.
 #ifdef VERSION_SCPS_15096
 /* a new, empty std::vector; the later versions create a std::deque */
 void func_001E1D20(s32 ***arg0) {
+    /* matching device: stack space of the constructor's allocator argument; nothing uses it. */
     u8 localArea[16];
-    s32 **temp_v0;
+    s32 **v = func_0041B800(0xC);
 
-    temp_v0 = func_0041B800(0xC);
-    M2C_FIELD(temp_v0, s32 **, 0) = NULL;
-    M2C_FIELD(temp_v0, s32 *, 4) = 0;
-    M2C_FIELD(temp_v0, s32 *, 8) = 0;
-    *arg0 = temp_v0;
+    v[0] = NULL; /* begin */
+    v[1] = NULL; /* end */
+    v[2] = NULL; /* end of storage */
+    *arg0 = v;
 }
 #else
 void func_001E1D20(s32 ***arg0) {
+    /* matching device: stack space of the constructor's allocator argument; nothing uses it. */
     u8 localArea[16];
     s32 ***var_s0;
     s32 **temp_v0;

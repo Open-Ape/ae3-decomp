@@ -8,7 +8,6 @@ struct Obj {
 };
 
 extern "C" {
-extern u8 D_00647930;
 s32 func_00236674(void);
 s32 func_00236878(void);
 s32 func_002368C0(void);
@@ -16,9 +15,13 @@ s32 func_00236928(void);
 void func_0038F560(void *);
 void func_0038F5D4(void *, s32, f32);
 
+/* Is this a demo disc? The Japanese version compares the language number, the later versions keep the answer in a flag. */
 #ifdef VERSION_SCPS_15096
-extern s32 D_006354CC; /* language */
-static inline bool isLanguage(s32 language) { return D_006354CC == language; }
+extern s32 D_006354CC;
+static inline bool isDemo() { return D_006354CC == 1; }
+#else
+extern u8 D_00647930;
+static inline bool isDemo() { return D_00647930; }
 #endif
 
 void func_0053A330(Obj *self, f32 value) {
@@ -29,11 +32,7 @@ void func_0053A330(Obj *self, f32 value) {
         self->flag = false;
     }
 
-#ifdef VERSION_SCPS_15096
-    if (isLanguage(1) || func_00236928()) {
-#else
-    if (D_00647930 || func_00236928()) {
-#endif
+    if (isDemo() || func_00236928()) {
         func_0038F5D4(self->target, self->index, 4.0f);
     } else if (func_002368C0()) {
         func_0038F5D4(self->target, self->index, 2.0f);

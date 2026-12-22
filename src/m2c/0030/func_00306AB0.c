@@ -24,7 +24,7 @@ extern char D_00703FB0[];
 extern char D_00703FC0[];
 extern M2C_UNK D_00703FD0;
 extern M2C_UNK D_00703FE0;
-extern M2C_UNK D_00703FF0;
+extern M2C_UNK D_00703FF0; /* "???", in the Japanese version three full-width question marks */
 
 void func_00306AB0(void *arg, s32 index)
 {
@@ -33,9 +33,6 @@ void func_00306AB0(void *arg, s32 index)
     s128 v, lo;
     /* matching device: pack the upper pair in s0 for both calls. */
     register s128 hi asm("s0");
-#ifndef VERSION_SCPS_15096
-    f32 saved;
-#endif
     f32 position;
     f32 value;
     void *name;
@@ -45,9 +42,6 @@ void func_00306AB0(void *arg, s32 index)
     s32 y2;
     s32 base;
     s32 group;
-#ifndef VERSION_SCPS_15096
-    f32 unit;
-#endif
     s32 second;
     s32 first;
 #ifdef VERSION_SCPS_15096
@@ -56,6 +50,7 @@ void func_00306AB0(void *arg, s32 index)
     /* matching device: pass the new handle in a0 on both paths. */
     register s32 current asm("a0");
 #else
+    f32 unit;
     /* matching device: preserve the byte offset in s7. */
     register s32 offset asm("s7");
 #endif
@@ -134,19 +129,12 @@ void func_00306AB0(void *arg, s32 index)
     if (*M2C_FIELD(self, s32 **, 0x1C30) == 2) {
         coords2 = func_00256F00(self + 0x1BAC);
         M2C_FIELD(buffer, Pair *, 0x10) = *(Pair *)coords2;
-#ifndef VERSION_SCPS_15096
-        saved = unit;
-#endif
         x2 = M2C_FIELD(buffer, Pair *, 0x10).x;
         y2 = M2C_FIELD(buffer, Pair *, 0x10).y;
         second = (x2 * 4) + y2;
         position = (f32) second;
         second = x2 + (y2 * 2);
-#ifdef VERSION_SCPS_15096
         M2C_FIELD(self, f32 *, 0x4D4) = (f32) (position + 1.0f);
-#else
-        M2C_FIELD(self, f32 *, 0x4D4) = (f32) (position + saved);
-#endif
         if (func_0037052C(M2C_FIELD(slot, s32 *, 0x1C10)) & 0xFF) {
             func_001F0268(func_003704E8(M2C_FIELD(slot, s32 *, 0x1C10)));
         }

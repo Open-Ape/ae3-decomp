@@ -136,12 +136,14 @@ struct Name {
     }
 };
 struct Cell { s32 x, y; };
-union CellBits {
-    Cell c;
-#ifndef VERSION_SCPS_15096
-    s64 both;
+/* The key pressed last; -1 and -1 stand for none. */
+#ifdef VERSION_SCPS_15096
+union CellBits { Cell c; };
+#define IS_SET(cell) ((cell).c.x != -1 || (cell).c.y != -1)
+#else
+union CellBits { Cell c; s64 both; };
+#define IS_SET(cell) ((cell).both != -1)
 #endif
-};
 struct Input {
     s32 held, pressed, m8, mC, m10, m14;
     s32 hit(s32 mask) const { return pressed & mask; }
@@ -162,19 +164,18 @@ struct Icon {
 struct KeyPair { s32 from, to; };
 struct KeyPairs { KeyPair p[10]; };
 struct Grid { u8 pad[0x1C]; };
+/* The number of characters the panel has room for. */
 #ifdef VERSION_SCPS_15096
 enum { NAME_SLOTS = 32 };
-/* matching device: retain quadword alignment without the color vector. */
-struct __attribute__((aligned(16))) Panel {
 #else
 enum { NAME_SLOTS = 48 };
-struct Panel {
 #endif
+struct Panel {
     u8 pad0[0x238];
-#ifdef VERSION_SCPS_15096
     s32 side;
-#else
-    s32 side, height;
+#ifndef VERSION_SCPS_15096
+    /* These four members are not in the Japanese version. */
+    s32 height;
     f32 offset;
     u8 pad244[0xC];
     u128 color;
@@ -198,26 +199,17 @@ struct Panel {
     s32 mode, cursor;
 #ifndef VERSION_SCPS_15096
     u8 pad364[0xC];
-    Vec4 mark;
+    Vec4 mark; /* not in the Japanese version */
 #endif
     Grid keys;
     s32 tap;
     CellBits last;
     f32 hold, m3AC;
-#ifdef VERSION_SCPS_15096
-    u8 pad36C[0x100];
-#else
-    u8 pad3B0[0x180];
-#endif
+    u8 pad3B0[NAME_SLOTS][8]; /* unknown; the size follows the number of characters */
     char text[NAME_SLOTS][8];
     s32 label, sprite;
     bool active;
-#ifdef VERSION_SCPS_15096
-    u8 pad575[11];
-#else
-    u8 pad6B9[7];
-#endif
-    Grid choice;
+    Grid choice __attribute__((aligned(16))); /* the start of a menu object, which holds vectors */
     u8 pad6DC[0x74];
     f32 slide;
     u8 pad754[8];
@@ -287,12 +279,13 @@ void func_0038F560(Layout *, f32) throw();
 void func_0038F5D4(Layout *, s32, f32) throw();
 extern u8 D_006354D0;
 extern Input D_006496F8;
+/* The keys of each mode. The later versions choose between two lists by the language. */
 #ifdef VERSION_SCPS_15096
-extern Key *D_00691CB0[];
+extern Key *D_JP_00670AE0[];
 #else
 extern Key *D_00691FA0[], *D_00691FB0[];
 #endif
-extern const char D_00691FC0[];
+extern const char D_00691FC0[]; /* an empty place: a space, in the Japanese version a full-width one */
 extern Controls D_00699D38;
 extern const char D_006EEA18[];
 extern const NameWords D_006EF1D0, D_006EF240, D_006EF260;
@@ -308,6 +301,8 @@ static inline void Release(const s32 &sprite)
     if (func_0037052C(sprite) & 0xFF)
         func_001F0268(func_003704E8(sprite));
 }
+/* How long the text may get: the lines of the panel times the length of a line, which is always 10 in the Japanese
+   version. */
 #ifdef VERSION_SCPS_15096
 static inline s32 Capacity(Panel *self) { return self->side * 10 + 10; }
 #else
@@ -374,7 +369,7 @@ static inline void Advance(Panel *self)
 extern "C" void func_0028C16C(Panel *self, State *state)
 {
 #ifdef VERSION_SCPS_15096
-    Key *(&tables)[] = D_00691CB0;
+    Key *(&tables)[] = D_JP_00670AE0;
 #else
     Key **tables = D_006354D0 ? D_00691FB0 : D_00691FA0;
 #endif
@@ -555,11 +550,7 @@ extern "C" void func_0028C16C(Panel *self, State *state)
                         bool fits = true;
                         if (self->last.c.x != at.x || self->last.c.y != at.y) {
                             if (func_0028E5E4(self) < Capacity(self)) {
-#ifdef VERSION_SCPS_15096
-                                if (self->last.c.x != -1 || self->last.c.y != -1)
-#else
-                                if (self->last.both != -1)
-#endif
+                                if (IS_SET(self->last))
                                     Advance(self);
                                 if (self->cursor < Capacity(self) - 1) {
                                     for (column = self->cursor; column < NAME_SLOTS - 1; column++) {
@@ -619,12 +610,7 @@ extern "C" void func_0028C16C(Panel *self, State *state)
                     } else if (tables[self->mode][at.y * 3 + at.x].count == -2) {
                         if (func_0028E5E4(self) < Capacity(self)) {
                             Sound(D_006EF2C0);
-#ifdef VERSION_SCPS_15096
-                            if ((self->last.c.x != at.x || self->last.c.y != at.y) &&
-                                (self->last.c.x != -1 || self->last.c.y != -1))
-#else
-                            if ((self->last.c.x != at.x || self->last.c.y != at.y) && self->last.both != -1)
-#endif
+                            if ((self->last.c.x != at.x || self->last.c.y != at.y) && IS_SET(self->last))
                                 Advance(self);
                             for (column = self->cursor; column < NAME_SLOTS - 1; column++) {
                                 if (strcmp(self->text[column], D_00691FC0)) {

@@ -117,14 +117,21 @@ Please include it in the input .s file(s), or in an additional file.
 
 void func_001E95F8(void) {
 #ifdef VERSION_SCPS_15096
+    /* The Japanese version does not test the flag D_0063F924. */
     if (func_00284178() == 0) {
-#else
-    if ((D_0063F924 != 0) && (func_00284178() == 0)) {
-#endif
         func_001E9580();
         func_001E92A4(D_0063F920);
         func_001EB740();
         func_001F1FA8(D_0063F928);
         func_001DF35C(D_0063F930);
     }
+#else
+    if ((D_0063F924 != 0) && (func_00284178() == 0)) {
+        func_001E9580();
+        func_001E92A4(D_0063F920);
+        func_001EB740();
+        func_001F1FA8(D_0063F928);
+        func_001DF35C(D_0063F930);
+    }
+#endif
 }

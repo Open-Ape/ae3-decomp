@@ -1,11 +1,7 @@
-// STATUS: every instruction matches retail at -O2 -G0 (check with ../verify.py, which runs compare_obj with the
-// true function boundaries); tools/check_one.sh reports DIFFERS (size) only because the split merged the next
-// function(s) into this symbol. It needs those names declared in the split before check_one can report OK.
-// func_00415828: GCC 3.2 libstdc++ functexcept.cc. The split merged three functions into this one symbol
-// (352 bytes), so check_one reports a size difference although every instruction is the same as retail:
-//   0x00415828 std::__throw_logic_error(const char *)      (0x80 bytes, ends with a nop of padding)
-//   0x004158A8 std::__throw_domain_error(const char *)     (0x70 bytes, compared here as func_004158A8)
-//   0x00415918 std::__throw_invalid_argument(const char *) (0x70 bytes, compared here as func_00415918)
+// Three functions of GCC 3.2 libstdc++'s functexcept.cc:
+//   0x00415828 std::__throw_logic_error(const char *)
+//   0x004158A8 std::__throw_domain_error(const char *)
+//   0x00415918 std::__throw_invalid_argument(const char *)
 // Written with a minimal template copy of the COW basic_string: the first function inlines _Rep::_M_dispose
 // (__exchange_and_add + _M_destroy), after which GCC 3.2 marks the template member DECL_UNINLINABLE and the
 // later functions call it out of line (func_00626D48), exactly as retail. _M_destroy is nothrow, so the first

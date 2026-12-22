@@ -118,11 +118,13 @@ Please include it in the input .s file(s), or in an additional file.
 
 #ifdef VERSION_SCPS_15096
 /* size() of a std::vector of 32-byte records; the later versions keep them in a std::deque */
-u32 func_001E1A58(void **arg0)
+typedef struct { s128 lo, hi; } Name;
+typedef struct { Name *begin, *end, *limit; } Names;
+
+u32 func_001E1A58(void **owner)
 {
-  s32 *temp_t7;
-  temp_t7 = *arg0;
-  return (temp_t7[1] - temp_t7[0]) >> 5;
+    Names *v = *owner;
+    return v->end - v->begin;
 }
 #else
 u32 func_001E1A58(void **arg0)

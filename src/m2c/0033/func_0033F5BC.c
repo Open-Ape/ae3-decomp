@@ -135,7 +135,6 @@ s32 func_0033F5BC(void *arg0) {
         if (func_0033EC34(arg0) != 0) {
             return func_0033ECE4(arg0, 0);
         }
-        /* Duplicate return node #7. Try simplifying control flow for better match */
         return 0;
     }
     return 0;

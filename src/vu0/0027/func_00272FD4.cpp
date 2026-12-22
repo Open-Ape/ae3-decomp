@@ -70,20 +70,28 @@ static inline s32 position(Vec v)
 })
 #define XYZ(xy) (0xFFFF000000000000ULL | (xy))
 
-static const f32 farSort = 100000.0f;
+static inline void submitKey(void *ctx, Key &key, f32 sort)
+{
+    /* matching device: reserve t6 and t7 so the sort address uses t5.
+     * Save the texture returned in v0 before setting up the call. */
+    register s32 t6 asm("t6"), t7 asm("t7");
+    asm("" : "=r"(t6), "=r"(t7));
+    asm("" : "+f"(sort) : "r"(t6), "r"(t7) : "v0");
+    /* matching device: prepare a0 before the sort store in the call delay slot. */
+    register void *context asm("a0") = ctx;
+    asm("" : "+f"(sort) : "r"(context));
+    key.sort = sort;
+    key.data = 0;
+    key.count = 0;
+    func_003B76D0(ctx, func_003B7A00(context, &key));
+}
 
 extern "C" void func_00272FD4(void *ctx, const Vec *matrix, u64 color)
 {
     Key key;
     func_003AFC08(&key);
     s32 texture = func_0028A508(func_0028A31C(), D_006ED758);
-    /* matching device: hold the constant's address in t5 and keep it apart from the load. */
-    register const f32 *sort asm("t5") = &farSort;
-    asm("" : "+r"(sort));
-    key.sort = *sort;
-    key.data = 0;
-    key.count = 0;
-    func_003B76D0(ctx, func_003B7A00(ctx, &key));
+    submitKey(ctx, key, 100000.0f);
 
     /* matching device: hold the packet pointer in s8. */
     register s128 *p asm("$30") = func_003B7740(ctx, 0.0f);

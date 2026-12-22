@@ -63,16 +63,20 @@ template <class T> struct Vector {
 extern "C" {
 extern Vector<Line *> D_00646540;
 void func_004CFA74(Message *);
-#ifdef VERSION_SCPS_15096
-void *func_001E96BC(s32, String *);
-#else
-void *func_001E96BC(s32);
-#endif
 void func_001E2658(void *, f32, f32);
 void func_001E26AC(void *, f32, f32);
 void func_001E2664(void *, s32, s32, s32, s32, f32);
 }
 struct Board { Vector<Message *> *messages; };
+
+/* The glyph of a character. The Japanese version also passes the text it stands in. */
+#ifdef VERSION_SCPS_15096
+extern "C" void *func_001E96BC(s32, String *);
+static inline void *glyphOf(s32 code, String *text) { return func_001E96BC(code, text); }
+#else
+extern "C" void *func_001E96BC(s32);
+static inline void *glyphOf(s32 code, String *) { return func_001E96BC(code); }
+#endif
 
 /* Draws every message, then deletes the first finished one. */
 extern "C" void func_001F1708(Board *self)
@@ -83,24 +87,11 @@ extern "C" void func_001F1708(Board *self)
         func_004CFA74(m);
         f32 y = m->y;
         for (Vector<Line *>::iterator line = D_00646540.begin(); line != D_00646540.end(); ++line) {
-#ifdef VERSION_SCPS_15096
             u16 *text = (*line)->text;
             f32 scale = m->scale;
             f32 x = m->x;
             for (u32 i = 0; i < (*line)->size(); i++) {
-#else
-            /* matching device: the index is declared before the scale and position. */
-            u32 i = 0;
-            f32 scale = m->scale;
-            f32 x = m->x;
-            u16 *text = (*line)->text;
-            for (; i < (*line)->size(); i++) {
-#endif
-#ifdef VERSION_SCPS_15096
-                void *glyph = func_001E96BC(text[i], &m->text);
-#else
-                void *glyph = func_001E96BC(text[i]);
-#endif
+                void *glyph = glyphOf(text[i], &m->text);
                 func_001E2658(glyph, x, y);
                 func_001E26AC(glyph, scale, scale);
                 func_001E2664(glyph, 0x80, 0x80, 0x80, m->alpha, 1.0f);

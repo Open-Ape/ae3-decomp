@@ -1,232 +1,224 @@
 # Matching workflow
 
-1. Pick a function from `asm/` (after the split) and note its name, e.g. `func_0021AFB8`.
-2. Write C or C++ for it in a file under `src/`, keeping the function name `func_0021AFB8` for now.
-3. `bash tools/build.sh` and read the line for your function: `OK (matches)` or `DIFFERS (first difference at +0x..)`.
-4. Compare the instructions (`ee-gcc ... -S` output against the `asm/` listing) and adjust the C until it matches.
-   Typical causes: statement order, types (signed/unsigned, int/short), how a loop is written, a temporary variable.
-5. Only an `OK` counts as matched. Linking the matched code into a full executable comes later.
+Every function that was compiled from C or C++ has a source that gives the retail bytes, in all three versions of the
+game. What is left is to make these sources better while they keep matching
+([What is left to do](#what-is-left-to-do)). This page says how a change is checked, what counts as a match, how code
+that differs between the versions is written, and what we know about the code the compiler makes.
 
-## Drafting many functions with m2c
+## Changing a function
 
-`git clone https://github.com/matt-kempster/m2c toolchain/m2c`, then
-`python3 tools/m2c_batch.py <list of func names> build/m2c_out` writes one draft per function (m2c target
-`mipsee-gcc-c`, `--valid-syntax`, using `include/common.h` and `include/m2c_macros.h`), and
-`bash tools/build.sh build/m2c_out` checks them all. Drafts that match go to `src/m2c/<first 4 address digits>/`,
-one file per function; they still use m2c's placeholder names and types (`M2C_FIELD`, `arg0`, `temp_v0`), which are
-cleaned up by hand later.
+1. Set up the build once: [building.md](../build/building.md).
+2. Find the source: `git grep -n func_0021AFB8 src`. The retail code is in `asm/1000.s` after the split.
+3. Change the source and check it: `bash tools/check_one.sh src/m2c/0021/func_0021AFB8.c --diff`. This takes seconds.
+   `OK (matches)` with `0 unresolved` is a match. For everything else `--diff` shows the retail code beside the new
+   code.
+4. Check it for the other versions you have set up, for example
+   `VERSION=SCES_536.42 bash tools/check_one.sh src/m2c/0021/func_0021AFB8.c --diff`. A source with a version switch
+   has to match in all of them.
+5. Before a pull request: `bash tools/prepush.sh`. It checks the repository and builds every version that is set up.
 
-Two things to check after a drafting pass (both cost matches on 2026-12-01):
+Changing a header or a shared struct can change the code of every file that uses it: run the full build after that.
 
-- **Compile failures with one shared cause.** `grep -c "compile failed" build/<pass>.log`: if most drafts fail, look
-  for a common error first. m2c declares every global its input uses; since `asm/` is one large file per segment,
-  each draft carries hundreds of `extern` lines, and one undefined type in them (`s128` for 128-bit globals, now in
-  `include/common.h`) made almost every draft fail.
-- **Functions never drafted.** Compare the list of unmatched functions with the draft folders: functions that no pass
-  ever drafted are the cheapest matches. On 2026-12-01, 7,853 unmatched functions had never been drafted.
+## What counts as a match
 
-## Re-drafting with other m2c options
+`tools/compare_obj.py` compares one object with the executable, `tools/compare_all.py` all objects of a build. A
+function is matched when all of this is true:
 
-A draft that does not match can match when m2c writes it differently. `tools/m2c_batch.py --m2c-args "OPTIONS"`
-passes options to m2c; on this game these found extra matches, in this order of usefulness: `--no-andor` (no
-`&&`/`||` detection), `--reg-vars saved` (one variable per saved register), `--no-switches --no-andor`.
-`--void` and `--no-stack-spill` found nothing new. Check each variant with `tools/build.sh` as usual.
+- **Whole function, exact length.** Every byte from its first to its last instruction is the same. A shorter or longer
+  version is reported as `DIFFERS (size)`. The length comes from the split.
+- **Right section.** Code has to be in `.text`, and the data it uses in the section where retail has it.
+- **Every relocated field.** Call targets, the `%hi`/`%lo` halves of addresses and `$gp` offsets are filled in by the
+  linker's own rules and then compared. A `%hi` belongs to the next `%lo` in the relocation table. This works because
+  symbols are named after their retail address (`func_XXXXXXXX`, `D_XXXXXXXX`) or have a line in `config/`.
+- **The function's own data.** Strings, tables and constants that the source defines itself have no name with an
+  address. Their address is the one that the retail instructions load, and what lies there has to be the same: the
+  whole string, every entry of a jump table, the whole constant. One item can have only one address, and two items
+  cannot share bytes. Otherwise no linker could make the retail file from the object.
+- **The order of the constants.** The numbers a function loads from memory have to stand in the same order and at the
+  same distances as in retail. The compiler lists them in the order in which the source needs them, so another order
+  means that the original source was written in another way, even if all instructions are the same.
+- **Nothing unresolved.** A field that cannot be placed is counted as `unresolved`
+  (`tools/compare_obj.py --unresolved` lists them). A function with an unresolved field is not counted.
 
-## Copying the C of a function with the same shape
+Named data that a source defines (zlib's `z_errmsg`, a table called `D_XXXXXXXX`) is compared completely as well.
 
-Many functions repeat one pattern and differ only in the symbols they use and a few constants (table getters, thunks,
-small wrappers). `python3 tools/shape_transfer.py` finds, for each unmatched function, matched functions whose
-instructions are identical once symbols, call targets and immediates are set aside, and writes drafts to
-build/shape_out that reuse their C with the names and constants swapped. Check every draft with
-`tools/check_one.sh` (it compares relocation targets too) and keep only those that match. Run it again after new
-matches land: each new match can serve as a template for more.
+`tools/progress.py --complete` reads the whole `.text` section: it lists every function that is neither matched nor
+known assembly, and everything outside the functions that is not padding, and ends with an error if there is any.
 
-## C++: destructors
+What is not compared: the rest of the game's data (tables, models, text, VU microcode), which the sources refer to by
+address; and functions that the sources produce but the game does not have, such as unused library functions and extra
+copies of constructors. The build prints how many of these there are.
 
-The game is partly C++. A class's destructor stores the class's vtable pointer and calls the base class's
-destructor with `jal`, then returns normally; g++ never makes that call a tail jump inside a destructor, so C cannot
-give the same code (it emits `j`). `python3 tools/cpp_dtors.py --write` writes such destructors as C++ under
-src/cpp/ (one file per class) and their names to config/cpp_symbols.txt. Class names are placeholders made from the
-vtable address (`C_006A5C50`) or, when the base class's vtable is not known, from its destructor's address
-(`B_0036C308`). g++ emits a base-object (D2) and a complete-object (D1) destructor with the same code: where retail
-kept one copy both names point at it, where it kept two the first is D2. The deleting destructors (D0) are matched as
-C. config/cpp_symbols*.txt is read only by the comparison tools, never by splat, so these names do not rename asm/.
+## Code that differs between versions
 
-## Near misses: decomp-permuter
+`VERSION_SCES_53642` is defined for PAL and `VERSION_SCPS_15096` for the Japanese version. Without either, a source is
+compiled for NTSC-U. How names and addresses work is described in [versions.md](../build/versions.md).
 
-Drafts that compile but differ slightly can be searched with
-[decomp-permuter](https://github.com/simonlindholm/decomp-permuter) (in Linux / WSL; it needs `toml`, `Levenshtein`
-and a MIPS objdump: `sudo apt install python3-toml python3-levenshtein binutils-mips-linux-gnu`):
-`python3 tools/permute_setup.py <list> <draft dir> build/permjobs`, then
-`bash tools/permute_run.sh build/permjobs [seconds per function] [threads]`, then
-`python3 tools/permute_collect.py build/permjobs build/permout` and `bash tools/build.sh build/permout`.
-The permuter ignores which symbol a relocation points to, so only what build.sh reports OK counts.
+To add a function that differs in one version:
 
-## Near misses by hand
+1. Make sure that it is the same function. Small functions are often equal to others, so a name can sit at the wrong
+   place. Compare the callers in both splits (`asm/`, `build/<version>/asm/`).
+2. Give it its address in that version, in `config/<version>.symbol_addrs.txt`:
+   `func_00159BEC = 0x00159D10; // type:func`. Correct a wrong line there instead of writing the branch for another
+   function. If the split has the wrong borders, run `tools/version_symbols.py` and the split of that version again.
+3. If NTSC-U has no such function, it gets a tagged name (`func_JP_001E80D0`) and a source of its own in `src/jp/`.
+4. Write the branch, and check the file for every version.
 
-`bash tools/check_one.sh <file.c> --diff` compiles one file in its own temporary folder (several can run at once,
-next to tools/build.sh) and shows each differing function next to the retail code (`tools/diff_func.py`). Most m2c
-drafts that are 1-2 instructions off fail for one of a few reasons (on 2026-12-02, 1,048 of 1,136 such functions
-were fixed this way; `tools/near_scan.py` lists them from the compiled drafts):
+Rules for the branches:
 
-- **Calls through function pointers.** m2c types every function pointer as returning `int`. GCC loads the target
-  into `v0` for a pointer that returns a value and into `t7` for one that returns `void`: retail `lw t7,N(t7);
-  jalr t7` against `jalr v0` means the slot returns `void` (`M2C_FIELD(x, void (**)(void *), N)(x)`). Many small
-  game functions are null-checked virtual calls of this shape (`if (p->m) p->m->vt[3](p->m)`).
-- **Dropped parameters.** A wrapper that forwards its own arguments leaves those registers untouched, so m2c drops
-  them: retail `li a1,8` against `li a0,8` means `f(a0) { g(a0, 8); }`. The EE passes arguments 5-8 in `t0`-`t3`;
-  a `li t0,N` only retail has, or m2c's "unset register $t0", means a 5th argument.
-- **Scaled twice.** m2c writes byte offsets on typed pointers (`p + 0x10` on an `s32 *`, `p += 4` in a walk), which C
-  scales again: use `p[i]`, `p += 1` or a `(u8 *)` cast.
-- **Empty varargs functions.** A function that only stores `a1`-`a3` / `t0`-`t3` into a frame is `void f(s32 a0, ...)
-  {}` (a larger frame adds an unused local array: a compiled-out debug print).
+- **Only real differences.** Use the switch only where the retail code differs. Lines outside the branches have to
+  give the same code in all versions; if such a line had to change for one version, say why in a comment.
+- **Class layouts.** If a class lacks a member in one version, take the member out at its own place with one `#ifndef`
+  and a comment, in every file that defines the class, with the same name and the same condition. An offset that is
+  only known from one version is not written down for another.
+- **Names keep their meaning.** Never define one address name as another (`#define func_00168DF0 func_00359DE4`). If a
+  callee, a variable or a number differs, declare both under the switch and give them one neutral name there, such as
+  `randomUnit()` or `STRONG_HIT`. The shared code uses only that name.
+- **One difference, one switch.** If the same difference comes back in a file, put it into one `static inline` helper.
+  Look for an existing helper first, and use the same name and the same text in every file.
+- **Complete statements.** Braces balance inside every branch. If only the signature differs, only the signature lines
+  stand in the branch and the opening brace comes after `#endif`.
+- **Two clean versions.** If a function of up to about 15 lines needs more than one switch in its body, write it twice
+  in full, with one comment line above that says what differs.
+- **Devices are marked in each branch.** A matching device that only one version needs has its own comment there.
+
+## Matching devices
+
+When no plain C or C++ form gives the retail instruction order or registers, a source may use a matching device: a
+construct that steers the compiler and does nothing else. Typical ones are
+
+- an empty `asm` statement, which keeps instructions apart, or keeps a value in a register up to that point;
+- a register pin (`register s32 x asm("a2")`);
+- a `volatile` access that keeps a load or store in its place;
+- a declaration that differs from the definition (another return type, `weak` linkage), or a variable that only takes
+  part in the choice of registers;
+- `always_inline`, and a folder whose `build.flags` add a compiler option ([src/README.md](../../src/README.md)).
+
+Each one gets a comment that begins with `matching device:` and says what it does. More than 4,500 of the 21,100
+sources have such a comment. About 100 older sources still contain a pin or an empty `asm` without one, and others an
+`always_inline`: add the comment when you change such a file. A device must not change what the function does. The
+game's bytes written as data are never a match.
+
+A function without devices is better than one with them. Many were added while searching, and some turn out not to be
+needed once types or statement order are right.
+
+Inline assembly for VU0 and 128-bit instructions has its own page: [vu0_and_128bit.md](vu0_and_128bit.md).
+
+## Functions that were assembly in the original program
+
+`config/original_asm.txt` lists 192 functions that were written in assembly: the EE kernel call stubs, libmpeg's
+motion compensation, program entry, exception and thread switch code, `setjmp` and `longjmp`, and a few cache and
+timer routines of the SDK.
+
+- 164 of them have a source here, a C function around the instruction, and count as matched: 162 kernel call stubs,
+  `SetT2` and `_sceSDC` (`src/lib/sdk/`).
+- 28 (5,524 bytes) have none. The split (`asm/`) stands for them, and `tools/progress.py` reports them on their own
+  line.
+
+Add a function to the list only when its retail code shows that it was written by hand, by instructions or a use of
+registers that the compiler never produces, and say in the pull request what that is. 128-bit instructions alone show
+nothing: the string and memory routines of the C library stood on this list until December 2026 because of them, but
+they are compiled code and match from C.
+
+## What is left to do
+
+- **Names.** Most functions and variables are only known by their address. A name needs a reason that others can check
+  ([style.md](style.md)).
+- **Types.** About half of the sources still use the placeholder types of the decompiler (`M2C_FIELD`, `M2C_UNK`), and
+  prototypes differ between files: some calls leave out arguments that the callee reads, because the bytes are the
+  same either way. Shared headers with the real structs replace both.
+- **Devices.** Replace a matching device by the plain form that gives the same code, and take a function out of a
+  folder with an extra option if it matches without.
+- **Data.** The tables, strings and other data of the game are not in the sources. Defining them, in the order of the
+  original files, is the way to a complete executable that can be linked.
+- **Description.** What a system does and how its parts work together belongs in [docs/game/](../game/README.md).
+
+## What changes the generated code
+
+These patterns come from functions that were a few instructions off.
+
+- **Calls through function pointers.** GCC loads the target into `v0` for a pointer that returns a value and into `t7`
+  for one that returns `void`: retail `lw t7,N(t7); jalr t7` means that the slot returns `void`. Many small game
+  functions are null-checked virtual calls of this shape (`if (p->m) p->m->vt[3](p->m)`).
+- **Parameters that are passed on.** A wrapper that forwards its own arguments leaves those registers untouched, so a
+  decompiler drops them: retail `li a1,8` against `li a0,8` means `f(a0) { g(a0, 8); }`. The EE passes arguments 5 to
+  8 in `t0`-`t3`.
+- **Empty varargs functions.** A function that only stores `a1`-`a3` and `t0`-`t3` into a frame is
+  `void f(s32 a0, ...) {}`; a larger frame has an unused local array (a debug print that was compiled out).
 - **Operand order.** When retail adds base and index the other way round, an explicit `(u8 *)p + (i << n)` or a
-  separate element-pointer temp can flip it.
+  separate pointer to the element can turn it.
 - **Structs passed by value.** A struct larger than 8 bytes is copied to the caller's stack and passed by address:
-  retail `lq`/`sq` pairs into `0(sp)` and then `move a1,sp` before the call. m2c shows this as `f(sp, M2C_FIELD(b,
-  s128 *, 0), M2C_FIELD(b, s128 *, 0x10), ...)` with an undeclared `sp`. Pass a struct of that many quadwords instead,
-  through a local copy (`({ Blk2 t = *(Blk2 *)b; t; })`): passing `*(Blk2 *)b` directly lets GCC pass `b` without
-  copying. The caller's unchanged first argument usually goes first (`f(arg0, copy)`). 13 functions matched this
-  way on 2026-12-09 (e.g. `func_001E234C`, `func_00384324`).
-- **Struct copies in the caller.** A caller that copies two quadwords to its stack and passes the stack address may
-  be passing a 32-byte struct by value. In `func_00237ABC`, a local struct copy and a typed callee declaration
-  reproduce the retail copy and call. Verify both the copy instructions and the argument register for each caller.
-  When several branches pass the same stack address to a reference parameter, declare one local outside the branches.
-  In [the selection routines](../../src/m2c/0015/selection_updates.c), each branch assigns its own name to that
-  local and passes its address to `func_00362178`. For `func_00157078`, this reproduces the 64-byte retail frame.
-- **Other argument kinds.** `por aN,zero,aM` is a 128-bit move (the parameter is `s128`); a constant retail puts in
-  `$f12` (`mtc1 zero,$f12`) means the callee takes an `f32` there. m2c's undeclared `sp` / `sp0` is usually the
-  address of a local (`s128 v = f(); g(&v);`) or a local array of the frame's size.
-- **Store order and types.** m2c may list stores in emitted order with the targets swapped: reorder the statements.
-  Type-based aliasing also moves loads and stores: reading a field as `void *` instead of `s32` lets it move past an
-  `s32` store.
-- **Control-flow forms.** A ternary min/max can compile to a different compare than retail's `movn`
-  (`v = K; if (x < K) v = x;` instead); structured `for` loops with array indexing instead of m2c's `goto` loops; a
-  `ret` variable instead of a tail call.
-- **Argument order around a call.** Retail `move a0,sN; jal f; move a1,v0` where the C gives the reverse: declare
-  `f` as returning a value (`s32`), even when the result is ignored.
-- **Virtual calls through a static inline wrapper.** `static inline s32 call(Obj *o, ...) { return
-  o->vtbl->fn(o, ...); }` puts the vtable in `t6` as retail does; the same call written directly gives `t7`.
+  retail `lq`/`sq` pairs into the frame, then `move a1,sp`. Passing `*(Blk2 *)b` directly lets GCC pass `b` without a
+  copy, so make the copy a local (`func_001E234C`, `func_00384324`, `func_00237ABC`). When several branches pass the
+  same stack address to a reference parameter, declare one local outside the branches
+  ([selection_updates.c](../../src/m2c/0015/selection_updates.c)).
+- **Other kinds of argument.** `por aN,zero,aM` is a 128-bit move, so the parameter is an `s128`. A constant that
+  retail puts into `$f12` means that the callee takes an `f32` there.
+- **Store order and types.** The compiler may move a load past a store of another type. Reading a field as `void *`
+  instead of `s32`, or two fields as members of one struct instead of through casts, changes what it may move.
+- **Control flow.** A ternary minimum or maximum can compile to another comparison than retail's `movn`
+  (`v = K; if (x < K) v = x;` instead). `for` loops with array indexing, a `ret` variable instead of a direct
+  `return f();`, and the order of `switch` cases change the code too.
+- **Arguments around a call.** Retail `move a0,sN; jal f; move a1,v0` where the C gives the reverse: declare `f` as
+  returning a value, even when the result is ignored.
+- **Virtual calls through an inline wrapper.** `static inline s32 call(Obj *o) { return o->vtbl->fn(o); }` puts the
+  vtable into `t6`; the same call written directly gives `t7`.
 - **Function-local statics.** Guard byte, initialisation, guard = 1: a `*(volatile s8 *)&guard = 1` store keeps
-  retail's order. Independent stores of equal priority come out last-written-first, so write them in reverse.
-- **Vector packing (`ppacw`).** Retail building a 4-float vector in a 128-bit register with `ppacw` comes from
-  `__builtin_mips5900_ppacw` on `typedef int v4si __attribute__((vector_size(16)))` (floats need
-  `__asm__("ppacw %0,%1,%2" ...)` for the inner packs); see `func_00153C7C`.
-- **VU0 and 128-bit code** has its own page: [vu0_and_128bit.md](vu0_and_128bit.md).
-- **128-bit compares.** The compiler rejects `==` on 128-bit types; retail's `pceqw` / `ppach $zero` / `nor` comes
-  from `__builtin_mips5900_pceqw` plus a small asm for the pack and flag (see `func_0018D02C`, `func_001835E8`).
-- **VU0 macro instructions.** With `-mvu0-use-vf1-vf31` in a folder's build.flags, EE GCC 040921 offers VU0
-  builtins (`__builtin_mips5900_vadd`/`vsub`/`vmul` with a field mask, `vaddbc`/`vmulbc`, `vmulf`, ...; masks x=1, y=2,
-  z=4, w=8; `register v4sf z asm("vf0")` for vf0) that the scheduler can move like retail's (notes in
-  build history: `func_0016F64C` is one register swap away).
-- **Virtual calls whose result is ignored.** `lw t7,N(t7); jalr t7` in retail where the C gives `v0`: declare that
-  virtual `void`.
-- **Tail calls that retail does not take.** A one-call wrapper with `jal` + epilogue in retail where the C gives `j`:
-  declare the callee as returning a narrower type (`u8`) and `return callee();` from an `s32` function.
+  retail's order.
+- **Tail calls that retail does not take.** A wrapper with `jal` and an epilogue where the C gives `j`: the callee
+  returns a narrower type (`u8`), or the call stands in a destructor (g++ never makes a tail call there).
+- **Constants.** A constant enters the function's list when the source first needs it. A block that ends up last in
+  the executable can have come first in the source, and a statement that was written twice and merged later counts at
+  its first copy.
 - **C++.** Pointer-to-member calls (the virtual flag in the low bit of the delta) and libstdc++ templates such as
-  `std::vector::_M_insert_aux` appear; they match as C++ with minimal copies of the STL pieces (no STL headers ship
-  with the toolchain; placement `operator new` must be declared `throw()`). See `src/cpp/`.
+  `std::vector::_M_insert_aux` match as C++ with minimal copies of the STL pieces; placement `operator new` has to be
+  declared `throw()`. A destructor stores the vtable pointer and calls the destructor of the base class. g++ writes a
+  base-object (D2) and a complete-object (D1) copy with the same code. `config/cpp_symbols*.txt` lists where retail
+  has each copy; only the comparison tools read it.
+- **Weak symbols.** Declaring a shared pointer `weak` keeps the compiler from loading it early in the delay slot of a
+  branch (`func_001367A4`). This is a device; whether the original symbol was weak is not known.
+- **Vectors.** A vector of four floats built in a 128-bit register (`ppacw`), 128-bit comparisons (`pceqw`, `ppach`)
+  and VU0 instructions: [vu0_and_128bit.md](vu0_and_128bit.md).
 
-Solved: chained loads where retail uses two temporaries (`lw t6,8(a0); lw t7,24(t6)`) and our C reused one
-(`t7`) came from code built with `-O2`, not `-Os` (around 0x003A6000 and 0x0061A000; see `src/m2c_o2/`). If a
-near miss shows that pattern, try `CFLAGS="-O2 -G0" bash tools/check_one.sh <file.c>`. SDPR2 (0x003C6D9C-0x003CEF80)
-was built with another compiler, EE GCC 2.96 at `-O2 -G0` (solved 2026-12-06, `src/lib/sdpr2/`): retail allocates
-temporaries from v0/v1 upwards, multiplies by constants with shift/add sequences (`*44` as sll/addu/sll/subu/sll)
-and leaves every `jal` delay slot as `nop`, which neither EE GCC 3.2 build does with any -O level (both allocate from
-t7/t6 downwards and use the 3-operand `mult`). Also open: a
-branch-likely (`bnezl`) in retail where the C gives a plain `bnez` with the same delay-slot instruction, and single
-scheduling swaps of two independent instructions. Empty functions that only save `ra` in a frame (e.g.
-`func_00100088`) are crtstuff assembly stubs, and `func_00100388` is a kernel syscall stub (`li v1,35; syscall`).
+## Tools for drafts
 
-For the cinema handlers in `src/m2c/0011/cinema_text.c`, declaring the shared state pointer
-`D_006A5A98` weak reproduced two branch-likely instructions. With an ordinary external declaration,
-EE GCC speculatively loads the pointer in both delay slots. This is a matching technique for these
-handlers. The original symbol binding is unknown. For the 32-byte cinema name, form a pointer to the
-local copy before assigning through it. Direct initialization changes the order of the two quadword
-stores relative to the argument moves. Verify the full function after either change.
+These tools found and prepared most of the matches. They are still useful for a function that has to be written again,
+or as a second opinion on a source.
+
+- **m2c.** `git clone https://github.com/matt-kempster/m2c toolchain/m2c`, then
+  `python3 tools/m2c_batch.py <list of functions> build/m2c_out` writes one draft per function. `--m2c-args "OPTIONS"`
+  passes options on; `--no-andor`, `--reg-vars saved` and `--no-switches --no-andor` gave other shapes that matched.
+  m2c writes byte offsets on typed pointers (`p + 0x10` on an `s32 *`), which C scales again.
+- **Same shape.** `python3 tools/shape_transfer.py` reuses the C of a function whose instructions are the same apart
+  from symbols and constants.
+- **decomp-permuter.** Clone [decomp-permuter](https://github.com/simonlindholm/decomp-permuter) to
+  `~/decomp-permuter`, or set `PERMUTER_DIR`, and install what it needs with
+  `sudo apt install python3-toml python3-levenshtein binutils-mips-linux-gnu`. Then run
+  `python3 tools/permute_setup.py <list> <draft folder> build/permjobs`, `bash tools/permute_run.sh build/permjobs`
+  and `python3 tools/permute_collect.py build/permjobs build/permout`. It ignores which symbol a relocation points to,
+  so only the comparison decides.
+- **Whole folders of drafts.** `bash tools/build.sh build/m2c_out` compiles and compares every draft in a folder. This
+  replaces `build/matched.txt`: run `bash tools/build.sh` again before you use `tools/progress.py`.
+- **Lists.** `tools/rank_families.py`, `tools/near_scan.py` and `tools/reachability.py` sort functions that have no
+  matching source: by family, by distance from the retail code, by distance from the program entry.
+- **objdiff.** [objdiff](https://github.com/encounter/objdiff) shows a function beside the retail code and updates
+  while you edit. After a build, `python3 tools/objdiff_setup.py` writes `objdiff.json` and one retail object per
+  source file; open the repository folder in the objdiff app. The same data make the progress reports that ByteMatch
+  and decomp.dev read. The retail code is assembled with `-mabi=o64`, so that the 64-bit `ld` and `sd` stay single
+  instructions.
 
 ## Open-source libraries inside the game
 
-The game contains zlib 1.2.1, Lua 5.0 and expat 1.95.8. For these, the original source exists, so nothing has to be
-reconstructed: `python3 tools/match_library.py <source dir> "-O2 -G0" "-Os -G0" ...` compiles it with each flag set
-and lists the game functions it matches. Matched libraries go into `src/lib/<name-version>/` unmodified, with a
-`build.flags` file for their flags (zlib: `-O2 -G0`) and, if needed, a `build.skip` list of files that are only
-included by other files (expat's `xmltok_impl.c`), and their names into `config/symbol_addrs.txt`.
-For folders that require an earlier compiler with a different assembler, `build.compiler` selects the compiler toolchain and `build.assembler` selects the sibling toolchain that supplies `ee/bin/as`. Both the single-file check and full build use these settings.
+The game contains zlib 1.2.1, Lua 5.0, expat 1.95.8, newlib, libgcc, libstdc++ and libsupc++. Their original sources
+exist and are in `src/lib/<name>/`. Changes against the release are marked or listed in the README of the folder.
 
-`include/libc/` holds minimal standard headers for this (the compiler ships without any). They follow the game's C
-library where that shows in the code: it is newlib-based, so `ctype.h` has newlib's table macros (`isspace(c)` reads
-`(_ctype_ + 1)[c]`; the table at `0x0072A3FF` has exactly newlib's values). `setjmp.h`'s `jmp_buf` is 13 128-bit slots, as
-the game's code lays it out (the EE's registers are 128 bits wide). Fields that refer to the library's own
-data tables are reported as "unresolved" until those tables are mapped to their game addresses.
-
-Unresolved fields can often be checked after all:
-
-- `tools/compare_obj.py` follows an upper address half that the compiler kept in `hi`/`lo` (or `hi1`/`lo1`) between the
-  `lui` and the access, so such a pair is joined and checked like any other. A call, a multiply or a divide in between ends
-  the search and the field stays unresolved.
-- `tools/compare_obj.py` checks a `%hi`/`%lo` pair that points into the object's own data (a library table or string)
-  by its data: it takes the address the game's instructions point to and accepts it only if the game's bytes there
-  equal the object's bytes for that item. An item ends where the next item something refers to begins, after 16
-  bytes, or after a string's terminating zero (the linker may order a file's strings differently). A pointer stored
-  in the data (a switch jump table, a table of strings) is checked by where it points: to a known name, to the code
-  position here, or to data that is compared the same way.
-- A `$gp`-relative load into the object's own small data (expat's keyword strings with `-G8`) is checked the same
-  way, at the address the game's instruction computes (`$gp` + offset; for a local symbol the offset in our object
-  is relative to the object's own gp value in `.reginfo`).
-- `%hi` and `%lo` are paired by their instructions (the register the `lui` sets and the `%lo` instruction reads),
-  not by the order of the relocation entries, which the assembler sometimes writes the other way round; several
-  `%hi` loads may share one `%lo`.
-- `python3 tools/infer_callees.py build/obj/<library objects>.o --write` locates functions that matched code calls:
-  the game's own `jal` (or tail-call `j`) at that place gives the callee's address. A callee is accepted only if all
-  its call sites agree and the address is a function start. It is added to `config/symbol_addrs.txt` marked
-  `located-only`: its address is known, but its code does not have to match; `tools/build.sh` reports such a
-  function as "not matched yet (located only)" and counts it only if it matches. Run it again after each build until
-  it locates nothing new. If it reports "not a function start" for an address that starts with a function prologue,
-  the split merged that function into the one before it: add the name there by hand and re-split.
-  The other way round also happens: a `switch` case that the split took for a function start (`jlabel func_...` in
-  the split, no prologue, nothing calls it) shortens the function it belongs to. Declare it
-  `jtbl_label_XXXXXXXX = 0xXXXXXXXX; // type:jtbl_label` in `config/symbol_addrs.txt`; `tools/symbols.py` then counts
-  it as part of the function before it. (Tables of function pointers, as in expat, also show as `jlabel func_`; those
-  are real functions.)
-- When the split merged a run of small functions (expat's `xmlrole.c` state handlers: `doctype0`, `entity0`, ...),
-  their game addresses can be guessed from the layout of our object: within one file the functions keep their
-  order and, where the code matches, their spacing. Each guess is added as `located-only` and kept only if the
-  function then matches; a guess that does not match is removed again.
-- The same tool locates data defined in another file (for example Lua's `luaT_typenames`, used from `lapi.c`) from
-  the game's `%hi`/`%lo` instructions. When the file that defines a named table is built, `tools/compare_obj.py`
-  compares the whole table with the game ("data, N bytes: same as retail"), so a located table is checked too.
-
-As of 2026-12-01 this located 286 library functions and 4 data tables. Every field of every matched function is
-now checked except 3, in 2 expat functions (`initializeEncoding` and `processXmlDecl`). Their bytes match, but
-`tools/build.sh` counts a function as matched only when all its relocated fields resolve, so these two are left out
-of the totals until their remaining fields are located.
-
-A match of a very small library function whose only distinguishing field is unresolved (for example a 24-byte
-function that just calls a static helper) can be a coincidence: zlib's `gzopen` matched Lua's `expr` that way and was
-removed. Keep library matches only inside that library's block of the executable. Of the five small library matches
-that were kept on that basis, `f_call`, `luaX_error` and `expr` are now fully checked (their callees were located);
-`zError` and `zcalloc` read through tables of pointers, which cannot be compared byte for byte yet.
-
-## Functions that were assembly in the original
-
-Some functions were never C: the EE kernel call stubs (load a call number, `syscall`, return), the C library's
-string and memory routines written with 128-bit MMI instructions, a few Sony SDK routines (interrupt masking, cache
-operations) and the program entry code. They are listed in `config/original_asm.txt` with their kind. Do not wrap
-them in C with register variables and inline asm: they get no source file, the local split (`asm/`) stands for
-them, `tools/progress.py` reports them on their own line and `tools/reachability.py` leaves them off the to-do
-list. Add a function to the list only when its retail code shows it was hand-written (instructions or register use
-the compiler never produces), and say so in the pull request.
-
-## objdiff
-
-[objdiff](https://github.com/encounter/objdiff) shows a function next to the retail code and updates as you edit,
-and makes the progress reports that trackers such as ByteMatch and decomp.dev read. After `bash tools/build.sh`,
-`python3 tools/objdiff_setup.py` (Linux / WSL) writes `objdiff.json` and one retail "target" object per source file
-(the functions that file defines, from `asm/`; functions without source yet go into `nonmatching/` units), with our
-compiled objects as the "base". Open the project folder in the objdiff app, or make a report with
-`objdiff-cli report generate -p . -o build/report.json`. Its numbers agree with `tools/progress.py`.
-
-Retail assembly is assembled with `-mabi=o64`: it keeps the register names `splat` writes and assembles the EE's
-64-bit `ld`/`sd` as single instructions (the default 32-bit mode turns them into two-instruction macros, which made
-some decomp-permuter targets wrong before 2026-12-03).
+- `python3 tools/match_library.py <source folder> "-O2 -G0" "-O2 -G8"` compiles a library with each set of options and
+  lists the game functions it matches. The names go into `config/symbol_addrs.txt`.
+- `python3 tools/infer_callees.py build/obj/<file>.o --write` finds library functions and data that matched code calls
+  or uses. It accepts an address only if all uses agree. The names are marked `located-only`: the address is known,
+  the code does not have to match, and the function counts only if it does.
+- A tiny function that just calls another one can match by chance: zlib's `gzopen` once matched Lua's `expr`. Keep a
+  library match only inside the part of the executable where that library lies
+  ([memory-map.md](../game/memory-map.md)).
+- `include/libc/` holds minimal standard headers, because the compilers come without any. They follow the game's C
+  library where that shows in the code: `isspace(c)` reads newlib's table, and `jmp_buf` has 13 slots of 128 bits.

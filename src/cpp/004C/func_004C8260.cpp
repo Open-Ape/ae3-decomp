@@ -1,6 +1,6 @@
 // std::__unguarded_linear_insert<deque<T>::iterator, T> (GCC 3.2 libstdc++ sort), 32-byte elements ordered by
 // std::string(name) < std::string(name). func_004C8D8C = _Deque_iterator::operator-- (out-of-line member,
-// mangled name mapped in config/cpp_symbols_boot16_m05.txt),
+// mangled name mapped in config/cpp_symbols.txt),
 // func_00627128 = string(const char *, const allocator &), func_00627E60 = string::compare,
 // func_006271F8 = ~string, func_00626C70 = ~allocator.
 #include "common.h"

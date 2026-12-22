@@ -23,9 +23,6 @@ String &func_0049C0A4(String *, char *, char *, const char *, const char *);
 void func_00627128(String *, const char *, Alloc *);
 String &func_00627600(String *, const char *, u32);
 void func_00626FB0(String *, const String *);
-#ifdef VERSION_SCPS_15096
-void func_0049BF08(String *, const String *, const String *);
-#endif
 String &func_00627718(String *, const String *);
 String &func_00627550(String *, const String *);
 void func_00626D48(Rep *, Alloc *);
@@ -83,6 +80,15 @@ struct String {
     }
 };
 
+/* The stream object that func_0024BB00 builds; the older class is smaller. */
+#ifdef VERSION_SCPS_15096
+struct DemoStream { u8 pad[0x78]; };
+/* The sum of two strings; the later versions add to one string instead. */
+extern "C" void func_0049BF08(String *, const String *, const String *);
+#else
+struct DemoStream { u8 pad[0x188]; };
+#endif
+
 /* Fields inferred from the path construction and stream initialization. */
 struct Demo {
     DemoStream *stream;
@@ -94,6 +100,7 @@ struct Demo {
     u8 state[0x30];
     s128 offset;
 };
+/* The strings of the function; the last ones are destroyed with the allocator of lastAlloc(). */
 struct Work {
     String prefix __attribute__((aligned(16)));
     Alloc alloc __attribute__((aligned(16)));
@@ -103,9 +110,11 @@ struct Work {
     String combined __attribute__((aligned(16)));
     String localized __attribute__((aligned(16)));
     String root __attribute__((aligned(16)));
-    Alloc streamAlloc __attribute__((aligned(16)));
+    Alloc last __attribute__((aligned(16)));
+    Alloc *lastAlloc() { return &last; }
 #else
     String suffix;
+    Alloc *lastAlloc() { return &alloc; }
 #endif
 };
 
@@ -147,10 +156,10 @@ extern "C" void func_00279D14(Demo *self, const char *name, u8 kind)
     w.localized.append(language);
     func_0049BF08(&w.combined, &w.localized, &w.prefix);
     func_00626FB0(&w.path, &w.combined);
-    w.path.append(D_006ED8F0);
-    w.combined.destroy(&w.streamAlloc);
-    w.localized.destroy(&w.streamAlloc);
-    w.root.destroy(&w.streamAlloc);
+    w.path.append(".str");
+    w.combined.destroy(&w.last);
+    w.localized.destroy(&w.last);
+    w.root.destroy(&w.last);
 #else
     func_00627128(&w.path, D_006ED8E8, &w.alloc);
     w.path.append(D_006354D0 ? (D_00647930 ? D_006ED8F0 : "uk") : func_00159C20());
@@ -163,8 +172,6 @@ extern "C" void func_00279D14(Demo *self, const char *name, u8 kind)
 #ifdef VERSION_SCES_53642
     bool force = D_006354D0 && func_00627EB0(&self->name, "s016a_c") == 0;
     func_00289244(self->state, "/demo", name, force);
-#elif defined(VERSION_SCPS_15096)
-    func_00289244(self->state, D_006ED8F8, name);
 #else
     func_00289244(self->state, "/demo", name);
 #endif
@@ -174,21 +181,12 @@ extern "C" void func_00279D14(Demo *self, const char *name, u8 kind)
     s128 xy = m2c_ee_ppacw_bits(y, x);
     s128 zw = m2c_ee_ppacw_bits(0.0f, 0.0f);
     self->offset = m2c_ee_ppacw(zw, xy);
-#ifdef VERSION_SCPS_15096
-    DemoStream *stream = (DemoStream *)::operator new(0x78);
-#else
-    DemoStream *stream = (DemoStream *)::operator new(0x188);
-#endif
+    DemoStream *stream = (DemoStream *)::operator new(sizeof(DemoStream));
     func_0024BB00(stream);
     self->stream = stream;
     /* matching device: read the terminator after publishing the stream. */
     w.path.p[w.path.size()] = *(volatile char *)&D_0072BFB4;
     _ZN10DemoStream10initializeEPKcb(self->stream, w.path.p, false);
-#ifdef VERSION_SCPS_15096
-    w.path.destroy(&w.streamAlloc);
-    w.prefix.destroy(&w.streamAlloc);
-#else
-    w.path.destroy(&w.alloc);
-    w.prefix.destroy(&w.alloc);
-#endif
+    w.path.destroy(w.lastAlloc());
+    w.prefix.destroy(w.lastAlloc());
 }

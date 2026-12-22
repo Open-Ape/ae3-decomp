@@ -905,7 +905,7 @@ _ZTV19C_006B7560_0061A190 = 0x006B7560; // type:data
 _ZN19C_006B7560_0061A190D2Ev = 0x0061A190; // type:func
 _ZN19C_006B7560_0061A190D1Ev = 0x0061A190; // type:func
 
-// Names found while matching boot-chain functions (2026-12-06)
+// Names found while matching the boot code (2026-12-06)
 _ZN10B_0036C308C2Ev = 0x0036C1F8; // type:func
 _ZTV10B_0036C308 = 0x006B40C0; // type:data
 _ZTV10C_006B7620 = 0x006B7620; // type:data
@@ -931,7 +931,7 @@ _ZdaPv = 0x0041A3D8; // type:func
 _ZN10S_004CE0FCD2Ev = 0x004CE0FC; // type:func
 _ZTV10B_001661EC = 0x006A5EB0; // type:data
 
-// Names found while matching boot-chain functions, round 4 (2026-12-06)
+// More names from the boot code (2026-12-06)
 // func_0015AFB4: function-local statics (placeholder class names)
 _ZN3MgrC1Ev = 0x0049A688; // type:func
 _ZGVZN3Mgr8instanceEvE1s = 0x0072C7A0; // type:data
@@ -950,7 +950,7 @@ _ZN10C_006B1550C1Ev = 0x00572A8C; // type:func
 _ZN10C_006B1550D1Ev = 0x005729BC; // type:func
 _ZN4listIP10O_0015F580E5eraseE14_List_iteratorIS1_RS1_PS1_E = 0x0049D00C; // type:func
 
-// Names found while matching boot-chain functions, round 5 (2026-12-06)
+// More names from the boot code (2026-12-06)
 _ZTV10C_006B1550 = 0x006B1550; // type:data
 _Z6__copyIP1ES1_ET0_T_S3_S2_26random_access_iterator_tag = 0x004C6C60; // type:func
 _Z13__destroy_auxI17__normal_iteratorIP1EEEvT_S4_12__false_type = 0x004C6C90; // type:func

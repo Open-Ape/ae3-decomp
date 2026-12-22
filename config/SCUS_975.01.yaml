@@ -1,5 +1,6 @@
-# splat configuration for Ape Escape 3 (NTSC-U). Starting point: the layout is read from the executable's ELF headers
-# and splits cleanly with splat 0.50.1; .text is still one file, to be divided once the compiler is known.
+# splat configuration for Ape Escape 3 (NTSC-U), for splat 0.50.1. The layout is read from the executable's ELF headers.
+# .text is one file (asm/1000.s). Names, and the function starts that splat does not find by itself, come from
+# config/symbol_addrs.txt. The split is not committed.
 name: Ape Escape 3 (NTSC-U)
 sha1: 475f5225b1be4890e114063ece0578baa3dce89d
 options:

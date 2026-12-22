@@ -44,10 +44,8 @@ struct Loader {
     u8 pad08[8];
     s32 kind;
     s32 unk14;
-#ifdef VERSION_SCPS_15096
-    /* matching device: the getter keeps the two tests of the question separate. */
+    /* matching device: the getter keeps the tests of the question separate. */
     s32 question() const { return kind; }
-#endif
 };
 struct SaveData {
     u8 pad00[4];
@@ -168,13 +166,16 @@ struct Icons {
     }
 };
 
-/* The older version has no notice about the game mode of the save, so later states and questions have lower numbers. */
+/* The Japanese version has no notice about the game mode of the save (state 10 of the later versions) and only two
+   questions before saving, not four. The states and questions after them have lower numbers there. */
 #ifdef VERSION_SCPS_15096
 enum { STATE_FADE = 10, STATE_CLOSED = 11 };
 enum { ASK_LOAD = 4, ASK_QUIT = 5 };
+#define ASKS_TO_SAVE(kind) ((kind) == 3 || (kind) == 2)
 #else
-enum { STATE_FADE = 11, STATE_CLOSED = 12 };
+enum { STATE_MODE_NOTICE = 10, STATE_FADE = 11, STATE_CLOSED = 12 };
 enum { ASK_LOAD = 6, ASK_QUIT = 7 };
+#define ASKS_TO_SAVE(kind) ((kind) == 3 || (kind) == 4 || (kind) == 5 || (kind) == 2)
 #endif
 
 struct Menu {
@@ -210,8 +211,6 @@ struct Menu {
         icons.second->visible = false;
         func_002B5AB0(&icons.label);
     }
-    /* matching device: the getter keeps the result tests separate. */
-    s32 kind() const { return loader.kind; }
     bool showNext()
     {
         if (next) {
@@ -408,6 +407,7 @@ extern "C" void func_0052E5B0(Menu *self)
                 self->state = 4;
                 self->entered = true;
 #ifdef VERSION_SCPS_15096
+                /* matching device: open() is written out here; the call of it is one instruction shorter. */
                 func_005302A4(&self->loader, &self->cursor, &self->windows[5], saving ? (used ? 3 : 2) : ASK_LOAD);
 #else
                 if (saving) {
@@ -417,7 +417,7 @@ extern "C" void func_0052E5B0(Menu *self)
                             self->open(3);
                         } else {
                             self->next = current ? D_006F1DD0 : D_006F1DE8;
-                            self->state = 10;
+                            self->state = STATE_MODE_NOTICE;
                         }
                     } else {
                         self->open(2);
@@ -455,7 +455,7 @@ extern "C" void func_0052E5B0(Menu *self)
         }
         bool cancelled = false;
         if (finished(self->loader)) {
-            if (self->kind() == ASK_QUIT) {
+            if (self->loader.question() == ASK_QUIT) {
                 if (accepted(self->loader)) {
                     func_002B5AB0(&self->message);
                     self->hideIcons();
@@ -473,7 +473,7 @@ extern "C" void func_0052E5B0(Menu *self)
                     self->state = 2;
                 }
                 break;
-            } else if (self->kind() == 1) {
+            } else if (self->loader.question() == 1) {
                 if (accepted(self->loader)) {
                     func_002B5AB0(&self->message);
                     release(self->loader);
@@ -502,12 +502,7 @@ extern "C" void func_0052E5B0(Menu *self)
                 }
             } else {
                 cancelled = true;
-#ifdef VERSION_SCPS_15096
-                if (self->mode == 2 && (self->loader.question() == 3 || self->loader.question() == 2)) {
-#else
-                if (self->mode == 2 &&
-                    (self->kind() == 3 || self->kind() == 4 || self->kind() == 5 || self->kind() == 2)) {
-#endif
+                if (self->mode == 2 && ASKS_TO_SAVE(self->loader.question())) {
                     release(self->loader);
                     self->open(ASK_QUIT);
                     break;
@@ -533,7 +528,7 @@ extern "C" void func_0052E5B0(Menu *self)
             func_0038C444(&self->cursor, 1);
             self->state = 3;
         }
-        if (self->mode != 1 && card.status != 2 && self->kind() != ASK_QUIT) {
+        if (self->mode != 1 && card.status != 2 && self->loader.question() != ASK_QUIT) {
             func_002B5AB0(&self->message);
             release(self->loader);
             func_00530E54(&self->icons, 0);
@@ -652,7 +647,7 @@ extern "C" void func_0052E5B0(Menu *self)
         }
         break;
 #ifndef VERSION_SCPS_15096
-    case 10:
+    case STATE_MODE_NOTICE:
         if (self->next) {
             self->show(self->next);
             func_002B5AFC(&self->message, 1);

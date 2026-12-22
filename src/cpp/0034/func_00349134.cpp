@@ -1,4 +1,7 @@
 #include "common.h"
+/* matching device: this folder has no VU0 registers to allocate; the draws of the Japanese version name theirs. */
+#define RANDOM_RANGE_REGISTER "vf1"
+#include "random_range.h"
 
 /* Layouts inferred from the accesses below. */
 namespace {
@@ -15,7 +18,6 @@ struct Voice { Actor *actor; };
 }
 
 extern "C" {
-extern u32 D_00698E48;
 extern f32 D_00649918;
 extern const char D_00711FC0[], D_00711FD8[], D_00711FE8[], D_00711E50[];
 extern const char D_00712000[], D_00712018[], D_00712030[], D_00712048[];
@@ -26,26 +28,15 @@ void func_00349B2C(Voice *, const char *);
 void func_003497A8(Voice *, s32);
 void func_00349EC8(Voice *, s32, f32);
 void func_0020C0F8(f32, f32, f32, f32);
-f32 func_0036F548(void *, f32, f32);
 s32 func_00350988();
 s32 func_00343800(Actor *);
 
+/* The voice line for kind 3. The later versions have one more line before it in the table: in the Japanese version the
+   kinds 1 and 2 share theirs. */
 #ifdef VERSION_SCPS_15096
-/* The older code draws its random numbers from the VU0 generator, inline. */
-typedef float VuFloats __attribute__((vector_size(16)));
-static inline f32 Random(f32 low, f32 high)
-{
-    /* matching device: this file has no VU0 registers to allocate, so the two registers are named. */
-    register VuFloats one asm("vf0");
-    register VuFloats r asm("vf1");
-    f32 x;
-    /* matching device: the draw changes the generator, so nothing may move across it. */
-    asm volatile("vrnext.x %0,R" : "=j"(r));
-    r = __builtin_mips5900_vsubbc(1, r, one, 8, r);
-    /* matching device: move the low word to a scalar. */
-    asm("sll %0,%1,0" : "=r"(x) : "r"(r));
-    return x * (high - low) + low;
-}
+enum { KIND_3_LINE = 30 };
+#else
+enum { KIND_3_LINE = 31 };
 #endif
 
 void func_00349134(Voice *self, s32 kind, f32 scale)
@@ -60,13 +51,15 @@ void func_00349134(Voice *self, s32 kind, f32 scale)
     if (kind == 1) {
         effect = D_00711FD8;
         sound = D_00711FE8;
-common:
+    common:
         line = 29;
     } else if (kind == 2) {
         keep = 0;
         effect = D_00711E50;
         sound = D_00711FE8;
+        /* matching device: the line is set in one place, which decides its register. */
         goto common;
+    }
 #else
     if (kind == 1) {
         effect = D_00711FD8;
@@ -77,22 +70,15 @@ common:
         effect = D_00711E50;
         sound = D_00711FE8;
         line = 30;
+    }
 #endif
-    } else if (kind == 3) {
+    else if (kind == 3) {
         effect = D_00712000;
         sound = D_00712018;
-#ifdef VERSION_SCPS_15096
-        line = 30;
-#else
-        line = 31;
-#endif
+        line = KIND_3_LINE;
     } else {
         slot = 3;
-#ifdef VERSION_SCPS_15096
-        size = Random(1.3f, 1.5f) * scale;
-#else
-        size = func_0036F548(&D_00698E48, 1.3f, 1.5f) * scale;
-#endif
+        size = randomRange(1.3f, 1.5f) * scale;
         if (scale >= 1.0f) {
             sound = D_00712048;
             line = func_00350988() ? 24 : 25;

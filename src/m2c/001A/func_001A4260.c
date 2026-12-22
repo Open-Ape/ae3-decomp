@@ -3,17 +3,20 @@
 
 M2C_UNK func_0018B5E8(void *, M2C_UNK);
 extern M2C_UNK D_006ABF20;
+/* The guard byte of D_00734078. In the US and European versions it sits at the address $gp holds and has that name; in
+   the Japanese version the two are apart. */
 #ifdef VERSION_SCPS_15096
-/* In the US and European versions this guard byte sits at the address $gp holds. In the Japanese version the two are
-   apart, and D_00734070 is the $gp value there. */
-#define D_00734070 D_JP_00710560
-#endif
+extern s8 D_JP_00710560;
+#define GUARD D_JP_00710560
+#else
 extern s8 D_00734070;
+#define GUARD D_00734070
+#endif
 extern M2C_UNK *D_00734078;
 
 s32 func_001A4260(void *arg0) {
-    if (D_00734070 == 0) {
-        D_00734070 = 1;
+    if (GUARD == 0) {
+        GUARD = 1;
         D_00734078 = &D_006ABF20;
     }
     M2C_FIELD(arg0, f32 *, 0x5F4) = 0.1f;

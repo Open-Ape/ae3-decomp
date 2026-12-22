@@ -1,7 +1,7 @@
 #include "common.h"
 
 /* func_0050BDF0: release the node with the given id from an id-indexed pool (twin of func_0050ED94).
-   func_0050BE80 (merged into it by the split, after its jr) copies out the 32-byte data of every live node. */
+   func_0050BE80, right after it, copies out the 32-byte data of every live node. */
 
 typedef struct Data {
     u128 a;

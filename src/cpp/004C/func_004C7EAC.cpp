@@ -3,7 +3,7 @@
 // func_004C8D8C = operator--, func_004C8260 = __unguarded_linear_insert, func_00627128 = string(const char *,
 // const allocator &), func_00626C70 = ~allocator, func_00627E60 = string::compare, func_006271F8 = ~string.
 // The iterator copy constructor is inline (field assignments in its body) and is emitted out of line as
-// func_004C8C08 (config/cpp_symbols_boot17_l07.txt): GCC 3.2's inliner budget inlines it for the copies made at
+// func_004C8C08 (config/cpp_symbols.txt): GCC 3.2's inliner budget inlines it for the copies made at
 // the top level but refuses it inside the copy_backward expansion from the third argument copy on; the extra
 // typedef in copy_backward is the one statement that puts the budget over at exactly that point.
 // String declares a copy constructor so that it is a BLKmode object in a 16-byte stack slot like retail.

@@ -128,11 +128,6 @@ extern const char D_0071D050[], D_0071D200[], D_0071D210[], D_0071D220[], D_0071
     D_0071D350[];
 extern const f32 D_0071D36C;
 extern s32 D_00649910;
-#ifdef VERSION_SCPS_15096
-extern s32 D_006354CC;
-#else
-extern u8 D_00647930;
-#endif
 extern const char *D_00699CC0[][3];
 extern u8 D_00699D38[];
 extern void *D_006A3318, *D_006A331C;
@@ -179,8 +174,10 @@ void func_001E48FC(void *, Name);
 void func_001E611C(void *);
 #ifdef VERSION_SCPS_15096
 void func_001E7614(void *, s128);
+#define PLACE_LABEL(label, position) func_001E7614(label, position)
 #else
 void func_001E7614(void *, s128, s32);
+#define PLACE_LABEL(label, position) func_001E7614(label, position, 0)
 #endif
 void func_001E45A0(void *, s32);
 void func_001E45AC(void *, s32);
@@ -304,8 +301,13 @@ static inline void stopComment(Demo *self)
         func_001F0268(func_003704E8(self->comment));
 }
 
+/* Is this a demo disc? The Japanese version compares the language number, the later versions keep the answer in a flag. */
 #ifdef VERSION_SCPS_15096
-static inline bool IsMode(s32 mode) { return D_006354CC == mode; }
+extern "C" s32 D_006354CC;
+static inline bool isDemo() { return D_006354CC == 1; }
+#else
+extern "C" u8 D_00647930;
+static inline bool isDemo() { return D_00647930; }
 #endif
 
 extern "C" void func_00385E08(Demo *self)
@@ -409,11 +411,7 @@ extern "C" void func_00385E08(Demo *self)
         char text[64];
         Entry *entry = func_00385D18(&self->query);
         strcpy(text, entry->motion);
-#ifdef VERSION_SCPS_15096
-        if (IsMode(1) && strcmp(entry->motion, D_0071D050) == 0)
-#else
-        if (D_00647930 && strcmp(entry->motion, D_0071D050) == 0)
-#endif
+        if (isDemo() && strcmp(entry->motion, D_0071D050) == 0)
             strcpy(text, D_0071D258);
         if (self->query.type == 0 || self->query.type == 1) {
             char path[64];
@@ -439,18 +437,10 @@ extern "C" void func_00385E08(Demo *self)
             func_001E611C(func_003704E8(self->comment));
 #endif
             if (self->query.type == 2) {
-#ifdef VERSION_SCPS_15096
-                func_001E7614(func_003704E8(self->comment), vec4(42.0f, 300.0f, 1.0f, 1.0f));
-#else
-                func_001E7614(func_003704E8(self->comment), vec4(42.0f, 300.0f, 1.0f, 1.0f), 0);
-#endif
+                PLACE_LABEL(func_003704E8(self->comment), vec4(42.0f, 300.0f, 1.0f, 1.0f));
                 func_001E45A0(func_003704E8(self->comment), 1);
             } else {
-#ifdef VERSION_SCPS_15096
-                func_001E7614(func_003704E8(self->comment), vec4(42.0f, 300.0f, 1.0f, 1.0f));
-#else
-                func_001E7614(func_003704E8(self->comment), vec4(42.0f, 300.0f, 1.0f, 1.0f), 0);
-#endif
+                PLACE_LABEL(func_003704E8(self->comment), vec4(42.0f, 300.0f, 1.0f, 1.0f));
                 func_001E45A0(func_003704E8(self->comment), 0);
                 func_001E45AC(func_003704E8(self->comment), 0);
                 func_001E71C0(func_003704E8(self->comment));

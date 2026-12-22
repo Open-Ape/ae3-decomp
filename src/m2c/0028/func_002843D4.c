@@ -33,7 +33,7 @@ s32 func_002843D4(s32 cause) {
     return 0;
 }
 
-/* Not called directly, so the split did not find it: it sits inside func_002843D4's asm block (0x00284458). */
+/* The function after func_002843D4 (0x00284458). Nothing calls it directly. */
 void func_00284458(s32 a, s32 b, s32 c, s32 d) {
     Obj00284458 *o = D_0064ADF0;
     o->a0 = a;

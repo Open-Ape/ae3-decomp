@@ -196,7 +196,7 @@
 
 ### December 9, 2026
 
-The full Ubuntu EE GCC build at `e8f796ac` matched 16,413 functions. Checking its saved objects against retail identified 17 more functions (4,176 bytes) whose addresses were missing from the symbol maps.
+The full build of that day matched 16,413 functions. Checking its saved objects against retail identified 17 more functions (4,176 bytes) whose addresses were missing from the symbol maps.
 
 | Source | New functions | Retail bytes |
 |---|---:|---:|
@@ -217,6 +217,46 @@ The object checker now compares mapped functions in dedicated code sections as w
 
 The retail vtable entry at `0x006B7C50` points to `0x00626B00`. A fresh split moved the start of this routine past four bytes of leading padding. All other function starts and sizes stayed the same. Rechecking 12,276 saved EE objects retained all previous matches. The checker reported 13 additional symbol names, representing four previously uncounted addresses and 128 newly matched bytes. The updated total is **16,438 of 27,124 functions (60.60%)** and **1,397,448 of 5,399,248 bytes (25.88%)**.
 
-Two restored C sources account for another 936 bytes. The 164-byte file-write wrapper at `0x001DC87C` came from the archived `ua_big` build. The temporary compilation directory recorded in its EE object agrees with that build's log. Its old 236-byte split extended into the next routine at `0x001DC920`. The existing split now ends at that address, and all four relocations resolve. The 772-byte initializer at `0x0041A088` was restored from `1a094349` with its original `-O2 -G0` settings. Its saved EE object matches with all 72 relocations resolved.
+Two restored C sources account for another 936 bytes. The 164-byte file-write wrapper at `0x001DC87C` came from an earlier build. Its old 236-byte split extended into the next routine at `0x001DC920`. The existing split now ends at that address, and all four relocations resolve. The 772-byte initializer at `0x0041A088` was restored with its original `-O2 -G0` settings. Its saved object matches with all 72 relocations resolved.
 
-The checker passed all 12,278 distinct saved object paths and retained all previous matches. The new totals are **16,440 of 27,124 functions (60.61%)** and **1,398,384 of 5,399,248 bytes (25.90%)**. These results use the archived EE builds. A fresh compilation of the restored sources and the pending research candidates requires the Ubuntu toolchain.
+The checker passed all 12,278 distinct saved object paths and retained all previous matches. The new totals are **16,440 of 27,124 functions (60.61%)** and **1,398,384 of 5,399,248 bytes (25.90%)**.
+
+### December 10 to 21, 2026
+
+The daily steps up to December 12 are in [decomp-milestones.md](../decomp-milestones.md), with a table of the totals.
+
+- December 12: 18,874 of 27,121 functions (69.59 %, 34.36 % of code bytes). Sources that do not match were taken out
+  of the tree.
+- December 13: the PAL executable `SCES_536.42` is a second target of the same sources.
+- December 16: 23,103 of 27,127 functions (85.17 %, 52.62 % of code bytes) in both versions.
+- December 21: 26,039 of 27,162 functions (95.87 %, 80.41 % of code bytes). 35 more function starts that the split had
+  merged into their neighbours came to light.
+
+### December 22, 2026
+
+- NTSC-U and PAL: the last open functions, among them the largest ones. 27,120 of 27,161 functions (99.85 %, 99.83 %
+  of code bytes).
+- A review of the whole tree with a stricter comparison. Until then, a string, a table or a constant that a source
+  defines itself was compared over its first 16 bytes only, and its address was taken from the retail code without
+  checking that one item always gets the same address. Now the whole item is compared, it can have one address only,
+  it has to lie in the right section, and the numbers that a function loads have to stand in the order of retail
+  ([what counts as a match](../contributing/workflow.md#what-counts-as-a-match)). The review found, and all of it is
+  corrected:
+  - Three functions had been counted although their data was wrong: a jump table that sent four cases to the wrong
+    place (`func_004249C0`) and two texts that were cut off (`func_0022F058`, `func_003F8690`).
+  - One had got through by a loophole: `func_00459BB8` defined a second copy of a constant that retail has only once.
+  - Some functions had their constants in another order than retail, because their sources were written in another
+    order than the original.
+  - Four functions read a variable before it was set (`func_00224984`, `func_00225E28`, `func_002271BC`,
+    `func_0038AC18`). Their bytes were right, their C was not.
+  - Lua, zlib and a part of Sg2 were built with `-G8`, not with the options used here before.
+- 14 functions had been listed as assembly in the original although they are compiled code: `memchr`, `memcmp`,
+  `memcpy`, `memmove`, `memset`, `strcat`, `strchr`, `strcmp`, `strcpy`, `strlen`, `strncmp` and `strncpy` of the C
+  library, and `func_00100400` and `func_003BDBA0` of the game. They match from C now. `func_003709A4`, which the
+  split had taken for data, is a function and matches too, and an exception handler turned out to be two.
+- That makes 27,135 of 27,163 functions (99.90 % of functions and of code bytes) for NTSC-U and PAL. The other 28 were
+  assembly in the original program.
+- The Japanese version `SCPS_150.96` is the third target. It is half a year older than NTSC-U. About 26,000 of its
+  functions are equal apart from addresses; the others got their older code as a branch in the same source, and what
+  only this version has is in `src/jp/` ([versions.md](../build/versions.md#what-differs-in-the-japanese-version)).
+  26,957 of 26,985 functions match (99.90 %); the rest are the same 28.

@@ -131,6 +131,15 @@ static inline void fitHeight(Anim *s)
 #endif
 }
 
+/* The later versions show the day in front of the month in some languages. */
+static inline void orderField(s32 &field)
+{
+#ifndef VERSION_SCPS_15096
+    if (D_006354D0)
+        field = 1 - field;
+#endif
+}
+
 static inline void setUv(Anim *s, f32 left, f32 top, f32 right, f32 bottom)
 {
     s->left = left;
@@ -187,9 +196,11 @@ void Obj::SearchSigns(Step *step)
         }
         picture = func_00288684(4, "seiza_kennsaku_base");
 #ifdef VERSION_SCPS_15096
-#define places D_00646790
+        const Place *const places = D_00646790;
+        const s32 height = 36;
 #else
         const Place *places = D_006354D0 ? D_00646830 : D_00646790;
+        const s32 height = 35;
 #endif
         s32 place = 0;
         for (s32 i = 0; i < 2; ++i) {
@@ -208,11 +219,7 @@ void Obj::SearchSigns(Step *step)
         for (s32 i = 0; i < 2; ++i) {
             Anim *s = func_002886C0(4);
             setPosition(s, places[place].x, places[place].y);
-#ifdef VERSION_SCPS_15096
-            func_00288AB0(s, picture + places[place].picture, 30, 36);
-#else
-            func_00288AB0(s, picture + places[place].picture, 30, 35);
-#endif
+            func_00288AB0(s, picture + places[place].picture, 30, height);
             fitHeight(s);
             s->sign = i + 1;
             s->flags &= ~2;
@@ -267,10 +274,7 @@ void Obj::SearchSigns(Step *step)
         for (s32 i = 0; i < 31; ++i)
             func_00256F90(&fields[1], 0, i, i + 1);
         now = *func_00256F00(&side);
-#ifndef VERSION_SCPS_15096
-        if (D_006354D0)
-            now.a = 1 - now.a;
-#endif
+        orderField(now.a);
         for (s32 i = 0; i < 2; ++i) {
             if (i == now.a) {
                 func_00258758(pictures[i][2], 1);
@@ -299,10 +303,7 @@ void Obj::SearchSigns(Step *step)
         if (func_002570A0(&side, 0, 4, 0)) {
             play("COM3_NSYS_Cursor");
             now = *func_00256F00(&side);
-#ifndef VERSION_SCPS_15096
-            if (D_006354D0)
-                now.a = 1 - now.a;
-#endif
+            orderField(now.a);
             for (s32 i = 0; i < 2; ++i) {
                 if (i == now.a) {
                     func_00258994(pictures[i][2], 1, 0);
@@ -314,10 +315,7 @@ void Obj::SearchSigns(Step *step)
             }
         } else {
             s32 field = func_00256F00(&side)->a;
-#ifndef VERSION_SCPS_15096
-            if (D_006354D0)
-                field = 1 - field;
-#endif
+            orderField(field);
             if (func_002570A0(&fields[field], 0, 2, 0)) {
                 if (repeat > 0.045f) {
                     play("COM3_NSYS_Cursor");

@@ -21,6 +21,7 @@ struct Dev {
     s32 f15C;
 };
 
+/* The Japanese version has no t2 and t3, the two values the open method takes after the file mode. */
 #ifdef VERSION_SCPS_15096
 static inline bool doOpen(Obj *o, u32 *out, s32 a, s32 b, s32 c, s32 d)
 {

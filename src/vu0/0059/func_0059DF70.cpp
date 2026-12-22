@@ -1,6 +1,7 @@
 /* matching device: -mvu0-use-vf1-vf31 enables the VU0 vector operations. */
 #include "common.h"
 #include "m2c_ee_packed.h"
+#include "random_range.h"
 
 namespace {
 
@@ -71,7 +72,6 @@ struct Self {
 struct Motion { u8 pad[0x34]; f32 scale; };
 struct Node { u8 pad[0x148]; Motion *motion; };
 struct Handle { u8 pad[8]; Node *node; };
-struct Random;
 
 /* matching device: use the unit lane of vf0 for the reciprocal length. */
 register Vec unit asm("vf0");
@@ -108,31 +108,6 @@ static inline s128 pack(f32 x, f32 y, f32 z, f32 w)
     return m2c_ee_ppacw(zw, xy);
 }
 
-#ifdef VERSION_SCPS_15096
-/* A random number from 0 up to 1, drawn from the VU0 generator. */
-static inline f32 random_unit()
-{
-    typedef float Lanes __attribute__((vector_size(16)));
-    /* matching device: vf0 supplies the constant 1. */
-    register Lanes one asm("vf0");
-    Lanes drawn;
-    f32 value;
-    /* matching device: draw with an asm statement, so that the subtraction follows directly. The number is read as
-       well as written, which keeps its register free of the values before it. */
-    __asm__ volatile("vrnext.x %0,R" : "+j"(drawn));
-    drawn = __builtin_mips5900_vsubbc(1, drawn, one, 8, drawn);
-    /* matching device: read the low vector word as a float. */
-    __asm__("sll %0,%1,0" : "=r"(value) : "r"(drawn));
-    return value;
-}
-
-static inline f32 random_between(f32 low, f32 high)
-{
-    f32 unit = random_unit();
-    return low + (high - low) * unit;
-}
-#endif
-
 static inline bool reached(const f32 &duration, const f32 &time)
 {
     return duration <= time;
@@ -142,11 +117,9 @@ static inline bool reached(const f32 &duration, const f32 &time)
 
 extern "C" {
 extern f32 D_00635488;
-extern Random D_00698E48;
 extern u8 *D_00697208;
 Item *func_00352868(Item *);
 f32 func_00331948(Track *);
-f32 func_0036F548(Random *, f32, f32);
 s128 func_0047DACC(s128, f32);
 f32 func_0044C3A8(s128);
 f32 func_0057F64C(f32);
@@ -184,18 +157,14 @@ s32 func_0059DF70(Self *self)
     if (self->thrown) {
         if (!self->fallen && 0.2f <= settings->time) {
             self->fallen = 1;
-#ifdef VERSION_SCPS_15096
-            f32 height = random_between(130.0f, 180.0f);
-            f32 speed = random_between(-20.0f, 40.0f);
-#else
-            f32 height = func_0036F548(&D_00698E48, 130.0f, 180.0f);
-            f32 speed = func_0036F548(&D_00698E48, -20.0f, 40.0f);
-#endif
+            f32 height = randomRange(130.0f, 180.0f);
+            f32 speed = randomRange(-20.0f, 40.0f);
             Vec push = __builtin_mips5900_vmulf(15, direction, speed, direction);
-            /* matching device: keep the product as a separate VU0 value until the height is inserted. */
 #ifdef VERSION_SCPS_15096
+            /* matching device: keep the product as a separate VU0 value until the height is inserted. */
             asm("" : "=j"(push) : "0"(push));
 #else
+            /* matching device: the same, with the height loaded in front of it. */
             asm("" : "=j"(push) : "0"(push), "r"(height));
 #endif
             s128 v = setY((s128)push, height);
@@ -251,11 +220,7 @@ s32 func_0059DF70(Self *self)
         settings->rate = 0.0f;
         settings->fD8 = settings->fDC = settings->fD4 = 60.0f;
     } else {
-#ifdef VERSION_SCPS_15096
-        f32 scale = random_between(0.5f, 0.6f);
-#else
-        f32 scale = func_0036F548(&D_00698E48, 0.5f, 0.6f);
-#endif
+        f32 scale = randomRange(0.5f, 0.6f);
         f32 limit = settings->limit;
         if (self->action == 2)
             scale *= 0.7f;

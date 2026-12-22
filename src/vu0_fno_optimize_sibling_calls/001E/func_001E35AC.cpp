@@ -21,9 +21,50 @@ struct Target {
     s32 value;
     u8 pad04[12];
     Pair position, size;
+#ifdef VERSION_SCPS_15096
+    u8 pad20[0x1A];
+#else
     u8 pad20[0x12];
+#endif
     bool flags;
 };
+#ifdef VERSION_SCPS_15096
+/* The older glyph holds the name of its font and a 64-bit color. */
+struct Item {
+    u8 pad00[0x18];
+    u16 id;
+    u8 pad1A[6];
+    char font[0x20];
+    u8 pad40[4];
+    Pair position, size, scale;
+    u32 pad5C;
+    u64 color;
+    u8 pad68[12];
+    s16 depth;
+    Pair stretch;
+    u8 pad80[0x29];
+    u8 visible;
+    s32 mode, value;
+    u8 padB4[12];
+    s32 start;
+    u8 padC4[12];
+    f32 intensity;
+    Vec *begin, *end, *capacity;
+    bool flags;
+    u8 padE1[0x37];
+    void *child;
+    u8 active;
+    Pair offset;
+    s32 opacity;
+    u8 pad12C[0x14];
+    u128 bounds;
+    s32 frame;
+};
+
+struct Alloc { Alloc() {} char pad; } __attribute__((aligned(16)));
+struct Rep { s32 len, cap, ref; };
+struct String;
+#else
 struct Item {
     u8 pad00[0x18];
     u16 id;
@@ -51,17 +92,42 @@ struct Item {
     Vec bounds;
     s32 frame;
 };
+#endif
 
+/* None of them throws: the older version holds a string across these calls and has no cleanup code for it. */
 extern "C" {
-Child *func_001ECD78(void *);
+Child *func_001ECD78(void *) throw();
+f32 func_001E85C0() throw();
+void func_001E2658(Target *, f32, f32) throw();
+void func_001E26AC(Target *, f32, f32) throw();
+void func_001E26B8(Target *, f32, f32) throw();
+void func_001E26CC(Target *, s32) throw();
+#ifdef VERSION_SCPS_15096
+Target *func_001E96BC(s32, const String &) throw();
+void func_001E26A4(Target *, u64) throw();
+void func_00627128(String *, const char *, const Alloc *) throw();
+void func_00626D48(Rep *, Alloc *) throw();
+void func_00626C70(Alloc *) throw();
+void func_00626C68(String *) throw();
+#else
 Target *func_001E96BC(s32);
-f32 func_001E85C0();
-void func_001E2658(Target *, f32, f32);
-void func_001E26AC(Target *, f32, f32);
-void func_001E26B8(Target *, f32, f32);
 void func_001E26A4(Target *, u32);
-void func_001E26CC(Target *, s32);
+#endif
 }
+
+#ifdef VERSION_SCPS_15096
+struct String {
+    char *p;
+    String(const char *s, const Alloc &a = Alloc()) { func_00627128(this, s, &a); }
+    ~String()
+    {
+        Alloc a;
+        func_00626D48((Rep *)p - 1, &a);
+        func_00626C70(&a);
+        func_00626C68(this);
+    }
+} __attribute__((aligned(16)));
+#endif
 
 static inline Vec pack(f32 x, f32 y, f32 z = 0.0f, f32 w = 0.0f)
 {
@@ -111,6 +177,139 @@ static inline f32 centeredY(Vec v)
     return word;
 }
 
+#ifdef VERSION_SCPS_15096
+/* matching device: reserve t7 for the rotated Y lane so X goes through t6. */
+static inline f32 centerDeltaX(Vec v)
+{
+    f32 value;
+    asm("sll %0,%1,0" : "=r"(value) : "r"(v) : "t7");
+    return value;
+}
+
+/* matching device: leave t4 and t5 free for addresses while extracting X. */
+static inline f32 scaledDeltaX(Vec v)
+{
+    f32 value;
+    asm("sll %0,%1,0" : "=r"(value) : "r"(v) : "t4", "t5");
+    return value;
+}
+
+static inline __attribute__((always_inline)) void putCentered(Item *p, Target *target, Vec delta, f32 ratio, f32 edge)
+{
+    /* matching device: keep the Y transfer and the center address in each
+       case. The two cases share the code from the X position load onward. */
+    f32 k = edge;
+    register f32 dy asm("$f1") = y(delta);
+    register Target *t asm("a0") = target;
+    f32 py = p->position.y;
+    f32 inv = 1.0f - ratio;
+    register f32 px asm("$f12") = p->position.x;
+    asm("" : "+r"(t) : "f"(py), "r"(target));
+    f32 posY = py + dy;
+    /* matching device: the empty loops separate the subtraction, X lane
+       extraction and Y offset load for the instruction scheduler. */
+    while (0) {}
+    k = k - px;
+    f32 ox = p->offset.x;
+    while (0) {}
+    f32 dx = centerDeltaX(delta);
+    while (0) {}
+    f32 oy = p->offset.y;
+    func_001E2658(t, px + k * inv + dx + ox, posY + oy);
+}
+
+/* The older version finds the packet by the glyph's font, does not test the answer, and adds up plain floats. */
+extern "C" void func_001E35AC(Item *p)
+{
+    if (p->intensity == 0.0f)
+        return;
+
+    Vec delta = origin;
+    Iter it(p->begin);
+    Iter last(p->end);
+    Vec *cur = it.cur;
+    s32 id = p->id;
+    if (it != last) {
+        /* matching device: materialize the iterator before entering the loop. */
+        asm("" : : "m"(it));
+        delta = origin;
+        /* matching device: hold the advanced iterator in t5 across the loop edge. */
+        register Vec *next asm("t5");
+        do {
+            delta = add(delta, *cur);
+            next = cur + 1;
+            cur = next;
+        } while (next != last.cur);
+        /* matching device: take the final value from the induction register. */
+        asm("" : "+r"(next));
+        it.cur = next;
+    }
+    /* matching device: preserve the iterator store on loop exit. */
+    asm("" : : "m"(it));
+    if (!p->visible || p->frame < p->start || !(p->intensity > 0.0f) || p->depth <= 0 || !p->active)
+        return;
+
+    void *ptr = p->child;
+    Vec scale = pack(1.0f, 1.0f);
+    Vec offset = origin;
+    s32 alpha = 255;
+    if (ptr) {
+        Child *child = func_001ECD78(ptr);
+        scale = child->scale;
+        offset = child->offset;
+        alpha = (s32)(child->alpha * 255.0f);
+        alpha &= 255;
+    }
+    alpha = alpha * p->opacity >> 8;
+    alpha &= 255;
+    u64 color = p->color & ~(0xFFul << 24);
+    if (alpha <= 0)
+        return;
+
+    String font(p->font);
+    Target *target = func_001E96BC(id, font);
+    target->value = p->value;
+    target->flags = p->flags;
+    f32 ratio = func_001E85C0();
+    switch (p->mode) {
+    case 0:
+        func_001E2658(target, p->position.x + x(delta) + x(offset) + p->offset.x,
+                      p->position.y + y(delta) + y(offset) + p->offset.y);
+        func_001E26AC(target, p->size.x * p->scale.x * p->stretch.x, p->size.y * p->scale.y * p->stretch.y);
+        func_001E26B8(target, x(scale), y(scale));
+        break;
+    case 1: {
+        putCentered(p, target, delta, ratio, 256.0f);
+        func_001E26AC(target, p->size.x * p->stretch.x * (ratio * p->scale.x),
+                      p->size.y * p->scale.y * p->stretch.y);
+        break;
+    }
+    case 2: {
+        /* matching device: hold the offsets in f0 and f1 and transfer X to
+           f2 before loading the Y offset. The empty asms emit no code. */
+        f32 dx = scaledDeltaX(delta);
+        register f32 oy asm("$f0") = p->offset.y;
+        register f32 ox asm("$f1") = p->offset.x;
+        asm("" : "+f"(oy) : "f"(dx));
+        asm("" : "+f"(dx) : "f"(oy));
+        func_001E2658(target, p->position.x * ratio + dx + ox, p->position.y + y(delta) + oy);
+        func_001E26AC(target, p->size.x * p->stretch.x * (ratio * p->scale.x),
+                      p->size.y * p->scale.y * p->stretch.y);
+        break;
+    }
+    case 3: {
+        putCentered(p, target, delta, ratio, 512.0f);
+        func_001E26AC(target, p->size.x * p->stretch.x * (ratio * p->scale.x),
+                      p->size.y * p->scale.y * p->stretch.y);
+        break;
+    }
+    }
+    Vec bounds = pack(target->position.x, target->position.y, target->size.x, target->size.y);
+    p->bounds = (u128)bounds;
+    func_001E26A4(target, color | (alpha << 24));
+    func_001E26CC(target, p->depth);
+}
+#else
 extern "C" void func_001E35AC(Item *p)
 {
     if (p->intensity == 0.0f)
@@ -210,3 +409,4 @@ extern "C" void func_001E35AC(Item *p)
     func_001E26A4(target, color | ((u32)alpha << 24));
     func_001E26CC(target, p->depth);
 }
+#endif

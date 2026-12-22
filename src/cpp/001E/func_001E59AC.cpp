@@ -1,5 +1,7 @@
 #include "common.h"
 
+/* The Japanese version has this code inside func_001E53D8 and no separate function. */
+#ifndef VERSION_SCPS_15096
 struct Target { u8 pad[0x25]; bool flag; };
 struct Self { u8 pad[0x18]; u8 *target; };
 
@@ -31,3 +33,4 @@ extern "C" void func_001E59AC(Self *self, s32 mode)
     func_004CBD84(self->target + 0xD0, &ref);
     func_004CBD84(self->target + 0x74, &ref);
 }
+#endif

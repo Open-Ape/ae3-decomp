@@ -30,7 +30,7 @@ if ls "$dir"/*.h >/dev/null 2>&1; then cp "$dir"/*.h "$dir"/*.c "$STAGE/"; cp "$
 cp "$FILE" "$STAGE/"
 src="$STAGE/$(basename "$FILE")"
 (cd "$STAGE" && "$cc/bin/ee-gcc" -B"$lib" -B"$assembler_bin/" $flags $DEFINE -I"$STAGE/include" -I"$STAGE/include/libc" -I. \
-  -c -o "$src.o" "$src") || { echo "compile failed: $1"; exit 1; }
+  -c -o "$src.o" "$(basename "$src")") || { echo "compile failed: $1"; exit 1; }
 report="$(python3 "$ROOT/tools/compare_obj.py" "$src.o")"; status=$?
 echo "$report"
 if [ "$DIFF" = "--diff" ]; then

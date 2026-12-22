@@ -4,8 +4,9 @@ The game contains Lua 5.0 (its "Lua 5.0 Copyright (C) 1994-2003 Tecgraf, PUC-Rio
 are the core sources of the official Lua 5.0 release (lua.org, `lua-5.0.tar.gz`; `src/*.c`, `src/*.h` and
 `include/*.h` in one folder), under the MIT license (see `COPYRIGHT`). Compiled with EE GCC 3.2 build 030926
 (`build.compiler`) and `-O2 -G8 -ffast-math -DLUA_NUMBER=float` (`build.flags`: the game's Lua uses
-single-precision numbers; `-ffast-math`: see below), the functions listed in `config/symbol_addrs.txt` as Lua are byte-identical to the game's (found with
-`tools/match_library.py`, all within one block of the executable, checked by `tools/build.sh`).
+single-precision numbers; `-ffast-math`: see below), the functions listed in `config/symbol_addrs.txt` as Lua are
+byte-identical to the game's (found with `tools/match_library.py`, checked by `tools/build.sh`). That is all 399
+functions in the game's Lua block (0x003E5480-0x003F6118).
 
 Left out: `ltests.c` (internal tests) and the standard libraries in `src/lib`, which do not match the game, also with
 `float` numbers (it most likely uses its own bindings instead).
@@ -19,10 +20,8 @@ that matched before is lost, while making `long` itself 32 bits (`-mlong32`, or 
 dozens of others. In `lmem.c`, the game counts the bytes Lua has allocated:
 after each `l_realloc` it adds the size change to a global `int`, and a small function right after `luaM_growaux`
 returns it. Their original names are unknown, so they are named after their addresses (`D_0072C600`,
-`func_003EAF48`). The counter is read through `$gp`, and the short
-strings, the 8-byte `luaO_nilobject` and the pointer tables of up to 8 bytes lie in `.sdata`: Lua was built with `-G8`.
-Every change is marked `ae3-decomp:` in
-its file.
+`func_003EAF48`). The counter is read through `$gp`, and the short strings, the 8-byte `luaO_nilobject` and the pointer
+tables of up to 8 bytes lie in `.sdata`: Lua was built with `-G8`. Every change is marked `ae3-decomp:` in its file.
 
 The game's float divisions load the divisor before the dividend (`OP_DIV` in `luaV_execute`, and `Arith`): that is
 `-ffast-math`, with which the release's `lvm.c` is identical to the game's unchanged, and nothing that matched without

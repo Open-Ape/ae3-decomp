@@ -1,6 +1,7 @@
 /* matching device: the folder enables the VU0 vector registers. */
 #include "common.h"
 #include "m2c_ee_packed.h"
+#include "random_range.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 /* matching device: vf0.w provides the numerator for the reciprocal square root. */
@@ -94,21 +95,6 @@ static inline s128 setY(s128 v, f32 y)
     return m2c_ee_pcpyld(m2c_ee_pcpyud(v, v), lo);
 }
 
-#ifdef VERSION_SCPS_15096
-/* The older code draws its random numbers from the VU0 generator, inline. */
-static inline f32 Random(f32 low, f32 high)
-{
-    Vec r;
-    f32 x;
-    /* matching device: the draw changes the generator, so nothing may move across it. */
-    asm volatile("vrnext.x %0,R" : "=j"(r));
-    r = __builtin_mips5900_vsubbc(1, r, unit, 8, r);
-    /* matching device: move the low word to a scalar. */
-    asm("sll %0,%1,0" : "=r"(x) : "r"(r));
-    return x * (high - low) + low;
-}
-#endif
-
 static inline s32 frames(f32 count)
 {
     return (s32)(D_00635484 * count * 0.016666666f);
@@ -159,7 +145,6 @@ extern "C" {
 extern const s128 D_0070C9E0, D_0070C9F0, D_0070CA00;
 extern const char D_0070CA10[];
 extern f32 D_00635484;
-extern u32 D_00698E48;
 s32 func_002216C0(Source *);
 s32 func_0044BE58(History *, const Hit *);
 void func_0032AA58(Enemy *, f32);
@@ -167,7 +152,6 @@ f32 func_003317FC(f32);
 s128 func_0047DACC(s128, f32);
 void func_00355A50(s128 *, s128, f32);
 void func_003319A4(VecTween *, s128, Curve, f32);
-f32 func_0036F548(void *, f32, f32);
 void func_0035AB88(Name *, const char *);
 void *func_00165494(void *, s128 *, Vec, Vec, Vec);
 s32 func_00246370();
@@ -257,11 +241,7 @@ s32 func_0032CB3C(Enemy *self, Source *source, s32, const Hit *hit)
         func_003319A4(&self->push, 0, curve, 0.4f);
         Handle handle;
         Name name;
-#ifdef VERSION_SCPS_15096
-        f32 scale = Random(1.7f, 2.0f);
-#else
-        f32 scale = func_0036F548(&D_00698E48, 1.7f, 2.0f);
-#endif
+        f32 scale = randomRange(1.7f, 2.0f);
         func_0035AB88(&name, D_0070CA10);
         s128 low = m2c_ee_ppacw_bits(scale, scale);
         s128 high = m2c_ee_ppacw_bits(zero, scale);

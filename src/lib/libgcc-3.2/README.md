@@ -23,8 +23,10 @@ Two places differ from GCC 3.2, as in Sony's build:
 - `__pack_d` and `__unpack_d` are GCC 3.3's, built with `NO_DENORMALS` (the EE has no denormals): `fp-bit-3.3.c` and
   `fp-bit-3.3.h` are GCC 3.3's `fp-bit.c` / `fp-bit.h`, used only by `dp_pack_df.c` and `dp_unpack_df.c`.
 
-Other libgcc functions are elsewhere: `__fixunsdfdi` in `src/lib/libc/`, `__muldi3` in `src/m2c_o2/`, the 64-bit
-divisions in `src/lib/libc/divmod/`; the DWARF unwinder stays in `asm/`.
+Other libgcc functions are elsewhere: `__fixunsdfdi` in `src/lib/libc/`, `__muldi3`, `__pack_f` and `__unpack_f` in
+`src/m2c_o2/0042/`, the 64-bit divisions in `src/lib/libc/divmod/` (their short entry functions in `src/m2c_o2/0042/`
+and `src/lib/sdk/`), the DWARF unwinder in `src/lib/libc/`, `src/m2c_o2/0042/` and `src/m2c/0042/`.
 
-How the addresses were found: a separate project relinks the whole executable from these objects and reproduces its
-SHA-1, so each function's address comes from the link map.
+How the addresses were found: most by code hash (`tools/name_sdk_functions.py`), the others with the link map of
+AutoMoo's separate rebuild, which relinks the whole executable (pull requests 2 to 5). Each address is confirmed here,
+because the function compiles to the bytes at that address.

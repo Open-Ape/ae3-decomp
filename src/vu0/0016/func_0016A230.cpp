@@ -2,6 +2,7 @@
    three random scalar curves; the constant unit vector is built by a call. Field names are guesses. */
 /* matching device: -mvu0-use-vf1-vf31 enables the vector builtins. */
 #include "common.h"
+#include "effect_random.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 typedef int Words __attribute__((vector_size(16)));
@@ -41,24 +42,6 @@ s128 func_0044BD3C(f32, f32, f32, f32);
 /* matching device: the definition takes the result address and the range address as plain words. */
 VectorCurve func_0049E710(s128 from, s128 delta, const VectorRange *range);
 }
-
-/* The Japanese version has no generators of its own for the effects: it draws from the shared ones. */
-#ifdef VERSION_SCPS_15096
-extern "C" {
-extern u8 D_00698E48[];
-f32 func_0036F4D4(void *);
-Vec func_00359DE4();
-}
-static inline f32 randomUnit() { return func_0036F4D4(D_00698E48); }
-static inline Vec randomVector() { return func_00359DE4(); }
-#else
-extern "C" {
-f32 func_00168DAC();
-Vec func_00168DF0();
-}
-static inline f32 randomUnit() { return func_00168DAC(); }
-static inline Vec randomVector() { return func_00168DF0(); }
-#endif
 
 struct Settings {
     u8 pad[0x10];

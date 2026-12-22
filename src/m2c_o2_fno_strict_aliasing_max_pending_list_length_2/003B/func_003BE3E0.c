@@ -1,5 +1,4 @@
-/* Diagnostic draft only. See NOTE.md. */
-/* matching device: -O2 -G0 -fno-strict-aliasing --param max-pending-list-length=2 for the diagnostic schedule. */
+/* matching device: -O2 -G0 -fno-strict-aliasing --param max-pending-list-length=2 for the instruction order. */
 #include "common.h"
 
 typedef f32 Vec[4] __attribute__((aligned(16)));

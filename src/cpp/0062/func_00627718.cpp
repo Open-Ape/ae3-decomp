@@ -4,9 +4,7 @@
 // The allocator has user-written (empty) constructors and destructor, so the function gets an EH cleanup,
 // which also keeps sched2 from moving argument setup above the first branch; the allocator copy must be
 // nothrow (only _M_grab / _M_destroy can throw) for retail's register allocation.
-// STATUS: every instruction of retail's 176 bytes matches, but our object also carries the cleanup's
-// landing pad (jal _Unwind_Resume; nop), which the split cut off as func_006277C8 (8 bytes, identical).
-// It needs func_006277C8 declared part of func_00627718 in the split before check_one can report OK.
+// The cleanup's landing pad (jal _Unwind_Resume; nop, 8 bytes at 0x006277C8) is part of the function.
 struct Alloc { Alloc() {} Alloc(const Alloc &) {} ~Alloc() {} } __attribute__((aligned(16)));
 struct Rep;
 struct String;

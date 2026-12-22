@@ -4,6 +4,7 @@
 // f70/f90 are s128 (not v4sf): a vector-typed load has alias set 0 and would be held behind the fC0 store.
 // The T_1639D4 local is declared where it is filled so its stack slot comes after the returned matrix temporary.
 #include "common.h"
+#include "effect_random.h"
 
 typedef float v4sf __attribute__((vector_size(16)));
 typedef int v4si __attribute__((vector_size(16)));
@@ -62,24 +63,6 @@ s32 func_00163E44(S_1639D4 *, f32);
 s32 func_001643F4(S_1639D4 *);
 s32 func_0049E830(void *, f32);
 }
-
-/* The Japanese version has no generators of its own for the effects: it draws from the shared ones. */
-#ifdef VERSION_SCPS_15096
-extern "C" {
-extern u8 D_00698E48[];
-f32 func_0036F4D4(void *);
-v4sf func_00359DE4();
-}
-static inline f32 randomUnit() { return func_0036F4D4(D_00698E48); }
-static inline v4sf randomVector() { return func_00359DE4(); }
-#else
-extern "C" {
-f32 func_00168DAC();
-v4sf func_00168DF0();
-}
-static inline f32 randomUnit() { return func_00168DAC(); }
-static inline v4sf randomVector() { return func_00168DF0(); }
-#endif
 
 static inline v4sf Vec4_1639D4(f32 x, f32 y, f32 z, f32 w)
 {

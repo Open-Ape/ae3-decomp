@@ -645,7 +645,6 @@ void func_00468444(M2C_UNK **arg0) {
     case 1:
         if (func_00108314() != 0) {
             if (func_00108378(M2C_FIELD(arg0, s128 *, 0xF0)) == 0) {
-                /* Duplicate return node #19. Try simplifying control flow for better match */
                 func_00104470(arg0, 1);
                 return;
             }

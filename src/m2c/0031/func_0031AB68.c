@@ -176,6 +176,22 @@ extern M2C_UNK D_00772180;
 extern M2C_UNK func_00319DFC;
 extern M2C_UNK func_00319E04;
 
+#ifdef VERSION_SCPS_15096
+/* The Japanese version has one initialize function with the whole code in it, and gives the picture its full height. */
+void func_0031AB68(void **arg0, s32 arg1, s32 arg2, s8 *arg3) {
+    s8 name[0x20];
+
+    if (*arg0 == NULL) {
+        *arg0 = func_0036EDAC(func_0031A9D8(arg1, arg2), "tim2 buffer", "void Tim2::initialize(int, int, const char*)");
+        func_0031A9EC(*arg0, arg1, arg2);
+        if (arg3 == NULL) {
+            func_0042BDA0(name, sizeof(name), "tim2_%08x", *arg0);
+            arg3 = name;
+        }
+        arg0[1] = func_0028A3D0(func_0028A31C(), arg3, *arg0, 0);
+    }
+}
+#else
 void func_0031AB68(void **arg0, s32 arg1, s32 arg2, s8 *arg3) {
     void *temp_v0;
 
@@ -186,3 +202,4 @@ void func_0031AB68(void **arg0, s32 arg1, s32 arg2, s8 *arg3) {
         func_0031AA50(arg0, arg3);
     }
 }
+#endif

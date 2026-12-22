@@ -2,9 +2,10 @@
 
 usage: python3 tools/diff_func.py <object.o> <function>     (Linux / WSL: needs mips-linux-gnu-objdump)
 
-Left: retail (SCUS_975.01, or the version named in VERSION); right: the object. Lines that differ are marked with '|'; '<' / '>' mark instructions
-only one side has. Relocated fields in the object are shown with their relocation (the linker fills them in), so a
-call or %hi/%lo that only differs by its target value is not a real difference; tools/compare_obj.py decides that.
+Left: retail (SCUS_975.01, or the version named in VERSION); right: the object. Lines that differ are marked with '|';
+'<' / '>' mark instructions only one side has. Relocated fields in the object are shown with their relocation (the
+linker fills them in), so a call or %hi/%lo that only differs by its target value may still be right;
+tools/compare_obj.py decides that.
 """
 import difflib
 import pathlib

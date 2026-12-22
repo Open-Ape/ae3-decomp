@@ -17,14 +17,28 @@ inline C_006AF330 *GetD_0072D440()
 struct B_0024BA80 {
     s32 f0, f4, f8, fC;
     u8 pad10[4];
-    s32 f14, f18, f1C, f20, f24, f28;
+    s32 f14;
+#ifndef VERSION_SCPS_15096
+    s32 id18; /* the older class has no transfer number */
+#endif
+    s32 f1C;
+#ifndef VERSION_SCPS_15096
+    s32 map, iopBuffer; /* the older class has no map and no IOP buffer */
+#endif
+    s32 f28;
     u8 pad2C[0x24];
     s32 f50;
-    u8 pad54[0x28];
+    u8 pad54[0x10];
+#ifndef VERSION_SCPS_15096
+    s32 unk64; /* the older class has only one of the two times */
+#endif
+    u8 pad68[0x14];
     bool f7C;
     B_0024BA80();
 };
 
+/* The older class has no transfer number, no map and no IOP buffer to set. */
+#ifdef VERSION_SCPS_15096
 B_0024BA80::B_0024BA80()
 {
     f0 = 0;
@@ -32,12 +46,27 @@ B_0024BA80::B_0024BA80()
     f8 = 0;
     fC = -1;
     f14 = -1;
-    f18 = -1;
     f1C = 0;
-    f20 = 0;
-    f24 = 0;
     f28 = 0;
     f50 = 0;
     f7C = true;
     GetD_0072D440()->Add(this);
 }
+#else
+B_0024BA80::B_0024BA80()
+{
+    f0 = 0;
+    f4 = 0;
+    f8 = 0;
+    fC = -1;
+    f14 = -1;
+    id18 = -1;
+    f1C = 0;
+    map = 0;
+    iopBuffer = 0;
+    f28 = 0;
+    f50 = 0;
+    f7C = true;
+    GetD_0072D440()->Add(this);
+}
+#endif

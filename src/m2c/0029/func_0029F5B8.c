@@ -25,10 +25,13 @@ void func_00536F1C();
 void func_00537CAC(s32, f32);
 void func_00538558(void *, f32, f32);
 void func_0053A288(s32, f32);
+/* Is this a demo disc? The Japanese version compares the language number, the later versions keep the answer in a flag. */
 #ifdef VERSION_SCPS_15096
 extern s32 D_006354CC;
+static inline _Bool isDemo(void) { return D_006354CC == 1; }
 #else
 extern u8 D_00647930;
+static inline _Bool isDemo(void) { return D_00647930; }
 #endif
 extern void * D_006925C0;
 extern Task D_006925C8;
@@ -63,11 +66,7 @@ void func_0029F5B8(void) {
         func_002ABCA0(target, 1.0f, 0.08f);
         func_002B8354(D_006A331C, 1.0f, 0.08f);
         func_0027F7FC(func_00281994(func_00281870()), 0);
-#ifdef VERSION_SCPS_15096
-        if ((D_006354CC ^ 1) == 0) {
-#else
-        if (D_00647930) {
-#endif
+        if (isDemo()) {
             key = D_006F3440;
             func_002085B4(&key);
         } else if (func_00236928()) {

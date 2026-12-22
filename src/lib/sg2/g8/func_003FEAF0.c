@@ -1,6 +1,6 @@
 #include "common.h"
 
-/* Sg2 sound engine. The split merged two functions here: func_003FEAF0 and the one after it at 0x003FEB68
+/* Sg2 sound engine: func_003FEAF0 and the function after it, func_003FEB68
    (same shape: look up the current voice/track block, then set a field and the 0x80 "changed" flag). */
 
 s32 *func_00400920();

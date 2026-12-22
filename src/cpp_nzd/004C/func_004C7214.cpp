@@ -3,7 +3,7 @@
 // iterator::operator+=, func_004C8CD0 = operator++, func_004C8C08 = the iterator copy constructor (only the copy
 // passed to __unguarded_linear_insert inside the inlined __unguarded_insertion_sort is a call: the tree inliner's
 // budget for that nest runs out there), func_004C7EAC = __insertion_sort, func_004C8260 =
-// __unguarded_linear_insert (names in config/cpp_symbols_boot16_m52.txt). The copy constructor must be written
+// __unguarded_linear_insert (names in config/cpp_symbols.txt). The copy constructor must be written
 // with assignments in its body: with mem-initializers it is small enough to be inlined in the loop too.
 // No divide-by-zero trap (the deque code of this module is built with -mno-check-zero-division, as func_004C6F18).
 #include "common.h"

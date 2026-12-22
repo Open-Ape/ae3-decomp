@@ -31,6 +31,9 @@ struct B_00313714 {
 
 extern "C" {
 extern v4si D_00707810, D_00707820;
+#ifdef VERSION_SCPS_15096
+extern f32 D_00635488;
+#endif
 void *func_0025F0CC(void);
 void *func_0025F460(void *, s32, v4si);
 s32 func_0025F4C8(void *, s32);
@@ -44,6 +47,12 @@ f32 atoff(const char *);
 
 B_00313714::B_00313714(Body *body, void *name, f32 rate)
 {
+#ifdef VERSION_SCPS_15096
+    /* The older version takes the current frame time. */
+    f32 frameTime = D_00635488;
+#else
+    const f32 frameTime = 1.0f / 59.94f;
+#endif
     Key *key;
     s32 extra;
     this->body = body;
@@ -74,7 +83,7 @@ B_00313714::B_00313714(Body *body, void *name, f32 rate)
     for (i = 0; i < total; ++i) {
         func_0025F4F8(anims, index, i, &key, &extra);
         if (Eq128(key->name, D_00707820)) {
-            this->times[this->count++] = key->frame * (1.0f / 59.94f);
+            this->times[this->count++] = key->frame * frameTime;
             if (this->count == 6)
                 return;
         }

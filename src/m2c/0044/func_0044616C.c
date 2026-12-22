@@ -23,9 +23,9 @@ static inline f32 minimum(f32 a, f32 b)
     return result;
 }
 
-/* State, control and timer roles are inferred from the branch and call sites. */
-/* The controller starts at zero in Japan. The later parts also
- * lose 0x20 bytes before the extra models. */
+/* A field given by its place in the later class. The Japanese class starts with its body, which comes 0x10 bytes later
+   in the others, and does not keep the last two positions (0x190, 0x1A0). The two grid cells after them (0x1B0, 0x1B8)
+   are words there and follow the angle (0x180) directly, at 0x174. */
 #ifdef VERSION_SCPS_15096
 #define PART(offset) (self + ((offset) - ((offset) < 0x1B0 ? 0x10 : (offset) < 0x1C0 ? 0x3C : 0x30)))
 #else
@@ -33,6 +33,15 @@ static inline f32 minimum(f32 a, f32 b)
 #endif
 #define BOSS_FIELD(type, offset) M2C_FIELD(PART(offset), type, 0)
 
+/* Has the grid cell (0x1B8) changed since the last step (0x1B0)? The later versions compare its two words at once. */
+#ifdef VERSION_SCPS_15096
+#define CELL_CHANGED \
+    (BOSS_FIELD(s32 *, 0x1B0) != BOSS_FIELD(s32 *, 0x1B8) || BOSS_FIELD(s32 *, 0x1B4) != BOSS_FIELD(s32 *, 0x1BC))
+#else
+#define CELL_CHANGED (BOSS_FIELD(s64 *, 0x1B0) != BOSS_FIELD(s64 *, 0x1B8))
+#endif
+
+/* State, control and timer roles are inferred from the branch and call sites. */
 void func_0044616C(void *self)
 {
     f32 remaining;
@@ -85,12 +94,7 @@ void func_0044616C(void *self)
         }
         break;
     case 2:
-#ifdef VERSION_SCPS_15096
-        if (BOSS_FIELD(s32 *, 0x1B0) != BOSS_FIELD(s32 *, 0x1B8) ||
-            BOSS_FIELD(s32 *, 0x1B4) != BOSS_FIELD(s32 *, 0x1BC)) {
-#else
-        if (BOSS_FIELD(s64 *, 0x1B0) != BOSS_FIELD(s64 *, 0x1B8)) {
-#endif
+        if (CELL_CHANGED) {
             s32 a = BOSS_FIELD(s32 *, 0x1B8);
             if (a == 2 || BOSS_FIELD(s32 *, 0x1BC) == 2) {
                 _Bool left = a & 1;

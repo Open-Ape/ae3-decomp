@@ -103,6 +103,30 @@ static inline __attribute__((always_inline)) void startScale(void *text, f32 sca
     func_001E4BC4(object, channel, x, y, z, w, 0.0f);
 }
 
+/* Shows the new line, or hides it with the scale 0. The Japanese version has no such step.
+   matching device: always expanded, like the function above. */
+static inline __attribute__((always_inline)) void scaleLine(const TextHandle &slot, bool shown)
+{
+    f32 scale;
+    void *object;
+    if (shown) {
+        if (!slot.alive())
+            return;
+        s32 id = slot.id;
+        scale = 1.0f;
+        object = func_003704E8(id);
+        startScale(object, scale, true);
+    } else {
+        if (!slot.alive())
+            return;
+        s32 id = slot.id;
+        scale = 0.0f;
+        object = func_003704E8(id);
+        startScale(object, scale, false);
+    }
+    func_001E4A64(object, SCALE_CHANNEL, scale, scale, scale, scale, 0.0f);
+}
+
 extern "C" bool func_00289EB8(StaffRoll *self, f32 time)
 {
     if (self->group[0]) {
@@ -116,16 +140,14 @@ extern "C" bool func_00289EB8(StaffRoll *self, f32 time)
 
         s32 line = (s32)((f32)func_001E1A58(&self->script) * time / self->duration);
 #ifdef VERSION_SCPS_15096
-        if (self->last < line && line < (s32)func_001E1A58(&self->script)) {
+        if (self->last < line && line < (s32)func_001E1A58(&self->script))
 #else
-        if (self->last < line && line < (s32)func_001E1A58(&self->script) && self->shown) {
+        if (self->last < line && line < (s32)func_001E1A58(&self->script) && self->shown)
 #endif
+        {
             char text[0x100];
-            Key key;
-#ifdef VERSION_SCPS_15096
-            /* matching device: retain the second key slot before the temporary style. */
-            Key spare;
-#endif
+            /* matching device: the Japanese version does not use the name, but keeps its place on the stack. */
+            Key key, name;
             self->last = line;
             func_001E1AA8(&key, &self->script, line);
             func_001E8728(self->group, &key, text, sizeof(text));
@@ -136,7 +158,6 @@ extern "C" bool func_00289EB8(StaffRoll *self, f32 time)
                 func_001E1AA8(&key, &self->script, self->last);
                 slot.id = func_001E8BE8(self->group, &key, func_0035AB88(D_006EE640));
 #else
-                Key name;
                 key.set(D_006EE650);
                 func_001E1AA8(&name, &self->script, self->last);
                 slot.id = func_001E8BE8(self->group, &name, key);
@@ -147,29 +168,9 @@ extern "C" bool func_00289EB8(StaffRoll *self, f32 time)
                 func_001E7490(slot.get(), 0);
                 func_001E7708(slot.get(), self->color);
 #ifndef VERSION_SCPS_15096
-                f32 scale;
-                void *object;
-                if (self->shown) {
-                    if (!slot.alive())
-                        goto next;
-                    s32 id = slot.id;
-                    scale = 1.0f;
-                    object = func_003704E8(id);
-                    startScale(object, scale, true);
-                } else {
-                    if (!slot.alive())
-                        goto next;
-                    s32 id = slot.id;
-                    scale = 0.0f;
-                    object = func_003704E8(id);
-                    startScale(object, scale, false);
-                }
-                func_001E4A64(object, SCALE_CHANNEL, scale, scale, scale, scale, 0.0f);
+                scaleLine(slot, self->shown);
 #endif
             }
-#ifndef VERSION_SCPS_15096
-        next:;
-#endif
         }
 
         if (line < (s32)func_001E1A58(&self->script)) {

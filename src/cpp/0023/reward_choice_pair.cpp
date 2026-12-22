@@ -55,18 +55,21 @@ struct Game {
 extern "C" {
 extern Name D_006E89E0, D_006E8A00, D_006E8A20, D_006E8A40;
 extern Game D_00649910;
-#ifdef VERSION_SCPS_15096
-extern s32 D_006354CC;
-static inline bool useAlternate(void) { return D_006354CC == 1; }
-#else
-extern bool D_00647930;
-#endif
 s32 *func_002716BC();
 Name *func_003714A0(Name *, s32 *, const Name &);
 Record *func_00290F68(const Name *);
 void func_004F24E4(Output *, const char *);
 void func_004F2578(Output *, const char *);
 }
+
+/* Is this a demo disc? The Japanese version compares the language number, the later versions keep the answer in a flag. */
+#ifdef VERSION_SCPS_15096
+extern "C" s32 D_006354CC;
+static inline bool isDemo() { return D_006354CC == 1; }
+#else
+extern "C" u8 D_00647930;
+static inline bool isDemo() { return D_00647930; }
+#endif
 
 /* matching device: always inline the shared body, so that each routine keeps its own copy. */
 static inline void pickReward(Choice *, const Name *) __attribute__((always_inline));
@@ -94,11 +97,7 @@ static inline void pickReward(Choice *out, const Name *id)
         return;
     }
     Name *name = func_00290F68(id)->name;
-#ifdef VERSION_SCPS_15096
-    if (!useAlternate()) {
-#else
-    if (!D_00647930) {
-#endif
+    if (!isDemo()) {
         if (*name != current)
             return;
         func_003714A0(&next, table, key = D_006E8A40);

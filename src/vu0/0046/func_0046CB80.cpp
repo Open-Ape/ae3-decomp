@@ -300,6 +300,10 @@ extern "C" void func_0046CB80(u8 *self)
         func_0010CD14(AT(u8 *, 0x5F0) + 0x1F30);
     func_0010A744(self + 0x1380, 1);
     func_0010A73C(self + 0x1380, 1);
+#ifdef VERSION_SCPS_15096
+    AT(bool, 0x1A6) = true;
+#else
     AT(bool, 0x1A6) = false;
+#endif
     AT(bool, 0x1A3) = false;
 }

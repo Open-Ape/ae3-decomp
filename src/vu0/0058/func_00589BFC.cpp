@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_ee_packed.h"
+#include "random_range.h"
 
 /* -mvu0-use-vf1-vf31 enables the VU0 vector operations. */
 typedef float Vec __attribute__((vector_size(16)));
@@ -133,24 +134,9 @@ static inline Vec reverse(Vec dir)
     return __builtin_mips5900_vsub(15, zero, dir, zero);
 }
 
-#ifdef VERSION_SCPS_15096
-/* The Japanese version draws most of its random numbers inline. */
-static inline f32 randomBetween(f32 low, f32 high)
-{
-    /* matching device: vf0 supplies the one to subtract. */
-    register Vec unit asm("vf0");
-    Vec v;
-    /* matching device: draw the next number (1 to 2) from the VU0 random register, in statement order. */
-    asm volatile("vrnext.x %0,R" : "=j"(v));
-    v = __builtin_mips5900_vsubbc(1, v, unit, 8, v);
-    return getX((s128)v) * (high - low) + low;
-}
-#endif
-
 }
 
 extern "C" {
-extern u32 D_00698E48;
 extern f32 D_00635484, D_00635488;
 extern const char D_0070AEA8[], D_0070AEB8[], D_0070AED0[], D_0070AEE8[], D_0070A580[];
 void *func_00165494(void *, s128 *, s128, s128, s128);
@@ -179,8 +165,6 @@ void func_003555C4(Motion *);
 void func_0035AB88(Name *, const char *);
 f32 func_0036DA14(f32);
 f32 func_0036DBF4(f32);
-s32 func_0036F508(void *, s32, s32);
-f32 func_0036F548(void *, f32, f32);
 void func_00441F40(Matrix *);
 s128 func_0044BD3C(f32, f32, f32, f32);
 /* matching device: a quadword integer here; the definition takes a float vector. */
@@ -310,19 +294,9 @@ s32 func_00589BFC(Action *self)
             if (self->timer == 0) {
                 func_003555C4(main);
                 ++self->phase;
-#ifdef VERSION_SCPS_15096
-                f32 height = randomBetween(40.0f, 60.0f);
-                /* matching device: load the shortest time before the branch, outside the block of the draw. */
-                f32 shortest = 0.4f;
-#else
-                f32 height = func_0036F548(&D_00698E48, 40.0f, 60.0f);
-#endif
+                f32 height = randomRange(40.0f, 60.0f);
                 if (self->count >= count) {
-#ifdef VERSION_SCPS_15096
-                    f32 length = randomBetween(shortest, 0.45f);
-#else
-                    f32 length = func_0036F548(&D_00698E48, 0.4f, 0.45f);
-#endif
+                    f32 length = randomRange(0.4f, 0.45f);
                     f32 delay = length - 0.05f;
                     body->pitch.previous = body->pitch.current;
                     body->pitch.target = 3.05432582f;
@@ -374,11 +348,7 @@ s32 func_00589BFC(Action *self)
                     func_0020C0F8(0.4f, 2.0f, 0.4f, 0);
                     func_00168838(0.4f, 0.5f);
                 } else {
-#ifdef VERSION_SCPS_15096
-                    f32 length = randomBetween(0.1f, 0.4f);
-#else
-                    f32 length = func_0036F548(&D_00698E48, 0.1f, 0.4f);
-#endif
+                    f32 length = randomRange(0.1f, 0.4f);
                     body->lift.oldHeight = body->lift.height = 0;
                     body->lift.duration = length;
                     body->lift.time = 0;

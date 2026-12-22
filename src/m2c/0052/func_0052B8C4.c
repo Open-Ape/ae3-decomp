@@ -20,11 +20,19 @@ s32 func_0037052C();
 void func_00388780();
 s32 func_00388858();
 void func_0052C728();
-extern u8 D_00647930;
 extern void *D_0064943C;
 extern char D_006F0A70;
 extern char D_006F0A88;
 extern char D_006F11C0;
+
+/* Is this a demo disc? The Japanese version compares the language number, the later versions keep the answer in a flag. */
+#ifdef VERSION_SCPS_15096
+extern s32 D_006354CC;
+static inline _Bool isDemo(void) { return D_006354CC == 1; }
+#else
+extern u8 D_00647930;
+static inline _Bool isDemo(void) { return D_00647930; }
+#endif
 
 typedef int v4si __attribute__((vector_size(16)));
 static inline Vec Rotate(Vec a)
@@ -39,11 +47,6 @@ static inline f32 GetX(Vec a)
     __asm__("sll %0,%1,0" : "=r"(r) : "r"(a));
     return r;
 }
-
-#ifdef VERSION_SCPS_15096
-extern s32 D_006354CC; /* language */
-static inline _Bool isLanguageOne(void) { return D_006354CC == 1; }
-#endif
 
 void func_0052B8C4(void *self)
 {
@@ -62,11 +65,7 @@ void func_0052B8C4(void *self)
             return;
         }
         if (M2C_FIELD(self, u8 *, 0x1B4) == 0) {
-#ifdef VERSION_SCPS_15096
-            if (isLanguageOne() || M2C_FIELD(self, s32 *, 0x1B8) == 0) {
-#else
-            if (D_00647930 != 0 || M2C_FIELD(self, s32 *, 0x1B8) == 0) {
-#endif
+            if (isDemo() || M2C_FIELD(self, s32 *, 0x1B8) == 0) {
                 M2C_FIELD(self, _Bool *, 0x110) = 1;
                 return;
             }

@@ -37,21 +37,30 @@ struct Curve {
     s32 flags, closed;
     Curve(s128 start, s128 center, s128 end);
 };
+
+/* Without the doubleword, as in the Japanese version, a cell has the alignment of a word. */
 union Cell {
     struct { s32 x, z; } point;
 #ifndef VERSION_SCPS_15096
     s64 value;
 #endif
 };
+
+/* The later versions compare both numbers of a cell at once. */
+#ifdef VERSION_SCPS_15096
+#define DIFFERENT(a, b) ((a).point.x != (b).point.x || (a).point.z != (b).point.z)
+#else
+#define DIFFERENT(a, b) ((a).value != (b).value)
+#endif
+
 struct Node { u8 pad[0x10]; s32 exits[4]; };
 
 /* Field names follow the two position samples and the grid direction choices. */
 struct Grid {
-#ifdef VERSION_SCPS_15096
-    u8 pad00[0x70];
-#else
-    u8 pad00[0x80];
+#ifndef VERSION_SCPS_15096
+    u8 pad00[0x10]; /* the Japanese class starts with its body, which comes after this in the others */
 #endif
+    u8 pad10[0x70];
     f32 timer;
     u8 pad84[0x110-0x84];
     Vec direction;
@@ -62,7 +71,7 @@ struct Grid {
     u8 pad160[0x20];
     f32 angle;
 #ifndef VERSION_SCPS_15096
-    s128 last, older;
+    s128 last, older; /* the positions of the last two steps: not in the Japanese version */
 #endif
     Cell previous, current;
     Point front, next, back;
@@ -232,11 +241,7 @@ extern "C" void func_0044809C(Grid *p)
     p->previous.point = p->current.point;
     p->current.point.x = x;
     p->current.point.z = z;
-#ifdef VERSION_SCPS_15096
-    if (p->previous.point.x != x || p->previous.point.z != z) {
-#else
-    if (p->previous.value != p->current.value) {
-#endif
+    if (DIFFERENT(p->previous, p->current)) {
         u8 oddX = bool(x & 1);
         u8 oddZ = bool(z & 1);
         if (!oddX && !oddZ) {

@@ -4,10 +4,7 @@
 // 0x30-byte Obj, stores it in map[path], sets its name, loads "<prefix>name" (and for one group of names also
 // "<prefix>base") through the archive manager with the pool chosen by comparing the name against fixed strings,
 // assigns an id from the global counter and returns the object.
-// Remaining difference: retail ends with an unreachable `jr ra; nop` after the last branch (8 bytes, size
-// 0xAB0 vs 0xAA8 here); everything before it is identical. The same dead tail appears in 10 other unmatched
-// functions (e.g. func_0036F06C, whose code is otherwise reproduced exactly by a plain switch) and could not be
-// produced from source with this compiler.
+// The unreachable `jr ra; nop` after the last branch in retail is an empty function of its own (func_001EC40C).
 #include "common.h"
 typedef unsigned int size_t;
 
@@ -143,34 +140,26 @@ struct Glob {
     s32 p10;
     Obj *font; /* the only font; the older game keeps no map of them */
 };
-
-struct Obj {
-    u8 pad[0x1C];
-    s32 id;
-    s32 a;
-    s32 b;
-    struct NameField {
-        char *p;
-        NameField &operator=(const Str &o) { func_00627718((Str *)this, o); return *this; }
-    } name;
 #else
 struct Glob {
     s32 counter;
     Map m;
     s32 p10, p14, p18, p1C, p20, p24;
 };
+#endif
 
 struct Obj {
     u8 pad[0x1C];
-    s32 x;
-    s32 id;
+#ifndef VERSION_SCPS_15096
+    s32 f1C; /* not in the Japanese version: what follows is 4 bytes lower there */
+#endif
+    s32 id; /* serial number */
     s32 a;
     s32 b;
     struct NameField {
         char *p;
         NameField &operator=(const Str &o) { func_00627718((Str *)this, o); return *this; }
     } name;
-#endif
     Obj();
     static void *operator new(size_t n);
 };
@@ -178,10 +167,6 @@ struct Obj {
 extern "C" {
 extern Glob *D_0063F96C;
 extern char D_006DBF78[];
-#ifdef VERSION_SCPS_15096
-void func_001EAFEC(Obj *o) throw();
-void _ZdlPv(void *p) throw();
-#endif
 extern char D_006DBF88[];
 extern char D_006DBFA0[];
 extern char D_006DBFC0[];
@@ -198,6 +183,10 @@ extern char D_006DC0B8[];
 extern char D_006DC0D0[];
 void *func_0041B800(size_t) throw();
 void func_001EAEE4(Obj *o) throw();
+#ifdef VERSION_SCPS_15096
+void func_001EAFEC(Obj *o) throw();
+void _ZdlPv(void *p) throw();
+#endif
 void func_001EB2E4(Obj *o) throw();
 void func_001EAE68(Obj *o) throw();
 s32 func_00252E1C(void) throw();
@@ -268,7 +257,7 @@ extern "C" Obj *func_001EB964(const Str &arg)
         res = func_00252B3C(mgr, full.c_str(), D_0063F96C->p24, 0);
     }
     obj->b = res;
-    obj->x = x;
+    obj->f1C = x;
     obj->a = res;
     func_001EB2E4(obj);
     obj->id = D_0063F96C->counter++;
@@ -277,9 +266,9 @@ extern "C" Obj *func_001EB964(const Str &arg)
     return obj;
 }
 
-/* The 2 words after func_001EB964 in retail (0x001EC40C: jr ra; nop) are an empty function that nothing
-   references, so the split folded it into func_001EB964. */
+#endif
+
+/* An empty function that nothing refers to. */
 extern "C" void func_001EC40C(void)
 {
 }
-#endif

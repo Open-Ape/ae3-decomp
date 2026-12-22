@@ -64,11 +64,13 @@ struct Obj {
     u8 fA90;
 };
 extern "C" {
+/* Is this a demo disc? The Japanese version compares the language number, the later versions keep the answer in a flag. */
 #ifdef VERSION_SCPS_15096
 extern s32 D_006354CC;
-static inline bool useAlternate() { return D_006354CC == 1; }
+static inline bool isDemo() { return D_006354CC == 1; }
 #else
 extern u8 D_00647930;
+static inline bool isDemo() { return D_00647930; }
 #endif
 extern s32 D_006487D8[];
 extern Name D_006E8610;
@@ -111,18 +113,12 @@ void func_00232094(Obj *self, Step *step)
                 self->f23C.Set(i + 5, 0);
             }
         }
-#ifdef VERSION_SCPS_15096
-        if (useAlternate()) {
-#else
-        if (D_00647930) {
-#endif
+        if (isDemo()) {
             func_00256F90(&self->fA90, 0, 1, -3);
-#ifdef VERSION_SCPS_15096
             self->f23C.state[6] = 4;
+#ifdef VERSION_SCPS_15096
             func_00256F90(&self->fA90, 0, 3, -3);
             self->f23C.state[8] = 4;
-#else
-            self->f23C.state[6] = 4;
 #endif
         } else {
             void *p = func_00271668();

@@ -26,6 +26,11 @@ Player *func_00221644();
 
 static inline s64 nextSerial() { return D_006A2F28++; }
 
+/* Place 14 of the table: nothing to do. */
+extern "C" void func_JP_00463F08(void *self)
+{
+}
+
 extern "C" void func_JP_00463F10(void *self)
 {
     Player *player = func_00221644();

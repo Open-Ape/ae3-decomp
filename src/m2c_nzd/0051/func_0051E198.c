@@ -153,11 +153,13 @@ void func_0051E198(Disp *d)
         }
 #ifdef VERSION_SCPS_15096
         if ((u64)(now - D_0072D4A0) < FRAME_USUAL(d) * 2) {
-#else
-        if ((s32)(now - D_0072D4A0) < FRAME_WAIT(d) * 2) {
-#endif
             goto sync;
         }
+#else
+        if ((s32)(now - D_0072D4A0) < FRAME_WAIT(d) * 2) {
+            goto sync;
+        }
+#endif
 check:
         if (cfg->b0 != 0) {
 sync:

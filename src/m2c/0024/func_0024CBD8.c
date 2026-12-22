@@ -117,22 +117,20 @@ extern M2C_UNK *D_00741918;
 extern M2C_UNK D_00772180;
 extern M2C_UNK func_0031A3E8;
 
-
-
+/* The later versions have four more states before these. */
+#ifdef VERSION_SCPS_15096
+enum { STATE_READY = 3, STATE_PLAYING = 5 };
+#else
+enum { STATE_READY = 7, STATE_PLAYING = 9 };
+#endif
 
 s32 func_0024CBD8(void *arg0) {
     s32 var_v0;
 
     var_v0 = 0;
-#ifdef VERSION_SCPS_15096
-    if (M2C_FIELD(arg0, s32 *, 8) == 5) {
+    if (M2C_FIELD(arg0, s32 *, 8) == STATE_PLAYING) {
         var_v0 = 1;
-        M2C_FIELD(arg0, s32 *, 8) = 3;
-#else
-    if (M2C_FIELD(arg0, s32 *, 8) == 9) {
-        var_v0 = 1;
-        M2C_FIELD(arg0, s32 *, 8) = 7;
-#endif
+        M2C_FIELD(arg0, s32 *, 8) = STATE_READY;
     }
     return var_v0;
 }

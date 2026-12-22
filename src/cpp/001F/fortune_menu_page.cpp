@@ -138,12 +138,6 @@ s32 func_003713F8(void *, const Name &);
 s32 sprintf(char *, const char *, ...);
 extern u8 D_00699D38[];
 extern Place D_006474A0[], D_006474B8[], D_00647510[];
-#ifdef VERSION_SCPS_15096
-extern Place D_00647280[];
-void func_001E7614(void *, s128);
-#else
-extern Place D_00647280[][3];
-#endif
 /* matching device: a type of its own; as s32 its read would stay in front of the store of the cursor. */
 enum Language { LANGUAGE_0, LANGUAGE_1, LANGUAGE_2, LANGUAGE_3, LANGUAGE_4, LANGUAGE_5 };
 extern Language D_006354CC;
@@ -257,7 +251,24 @@ static inline s128 vec(f32 x, f32 y, f32 z, f32 w)
     return m2c_ee_ppacw(zw, xy);
 }
 
-/* Pictures are drawn for a screen of 448 lines. */
+/* The places of the mark at the chosen fortune: one row in the Japanese version, one for each language in the later
+   ones. PLACE_TEXT takes the pixels of a screen of 512 x 448; the later versions turn them into parts of the screen. */
+#ifdef VERSION_SCPS_15096
+extern "C" {
+extern Place D_00647280[];
+void func_001E7614(void *, s128);
+}
+#define MARK_PLACE(row) D_00647280[row]
+#define PLACE_TEXT(text, x, y) func_001E7614(text, vec(x, y, 1.0f, 1.0f))
+#define UNKNOWN_NAME "？？？"
+#else
+extern "C" Place D_00647280[][3];
+#define MARK_PLACE(row) D_00647280[D_006354CC][row]
+#define PLACE_TEXT(text, x, y) func_001E7510(text, vec((x) * (1.0f / 512.0f), (y) * (1.0f / 448.0f), 1.0f, 1.0f))
+#define UNKNOWN_NAME "???"
+#endif
+
+/* Pictures are drawn for a screen of 448 lines. The Japanese version does not fit them to other heights. */
 static inline void fitHeight(Anim *s)
 {
 #ifndef VERSION_SCPS_15096
@@ -424,11 +435,7 @@ void Obj::SelectFortune(Step *step)
             func_00258758(buttons[i * 2], on);
             func_00258758(buttons[i * 2 + 1], on);
         }
-#ifdef VERSION_SCPS_15096
-        moveItem(2, D_00647280[chosen.b].x, D_00647280[chosen.b].y);
-#else
-        moveItem(2, D_00647280[D_006354CC][chosen.b].x, D_00647280[D_006354CC][chosen.b].y);
-#endif
+        moveItem(2, MARK_PLACE(chosen.b).x, MARK_PLACE(chosen.b).y);
         cursor = 0;
         best = 0;
         for (;;) {
@@ -494,21 +501,18 @@ void Obj::SelectFortune(Step *step)
             text = func_001E8BE8("monkeytext", key, variant);
             state[3] = 4;
         } else {
-#ifdef VERSION_SCPS_15096
-            text = func_001E8D68("monkeytext", "？？？");
-#else
-            text = func_001E8D68("monkeytext", "???");
-#endif
+            text = func_001E8D68("monkeytext", UNKNOWN_NAME);
             func_0026B310(actor, vec(0.0f, 0.0f, 0.0f, 0.0f), 0.88f);
             state[3] = 2;
             moveItem(3, -0.28125f, -0.14285713f);
         }
 #ifdef VERSION_SCPS_15096
-        func_001E7614(func_003704E8(text), vec(36.0f, 349.0f, 1.0f, 1.0f));
+        PLACE_TEXT(func_003704E8(text), 36.0f, 349.0f);
         func_001E7708(func_003704E8(text), vec(0.73f, 0.82f, 1.0f, 1.0f));
 #else
+        /* Centred, in narrower letters. */
         func_001E7464(func_003704E8(text), 1);
-        func_001E7510(func_003704E8(text), vec(0.25f, 0.7790178f, 1.0f, 1.0f));
+        PLACE_TEXT(func_003704E8(text), 128.0f, 349.0f);
         func_001E7708(func_003704E8(text), vec(0.55f, 0.82f, 1.0f, 1.0f));
 #endif
         func_001E744C(func_003704E8(text), 1);
@@ -534,11 +538,7 @@ void Obj::SelectFortune(Step *step)
                     func_00258994(buttons[i * 2], 1, 0);
                     func_00258994(buttons[i * 2 + 1], 1, 0);
                     time[2] = 0.0f;
-#ifdef VERSION_SCPS_15096
-                    moveItem(2, D_00647280[i].x, D_00647280[i].y);
-#else
-                    moveItem(2, D_00647280[D_006354CC][i].x, D_00647280[D_006354CC][i].y);
-#endif
+                    moveItem(2, MARK_PLACE(i).x, MARK_PLACE(i).y);
                 } else {
                     func_00258994(buttons[i * 2], 0, 0);
                     func_00258994(buttons[i * 2 + 1], 0, 0);
@@ -587,7 +587,7 @@ void Obj::SelectFortune(Step *step)
             func_00288AB0(s, 0, -1, -1);
             fitHeight(s);
 #ifndef VERSION_SCPS_15096
-            setUv(s, 0.0f, 0.0f, 1.0f, 0.99f);
+            setUv(s, 0.0f, 0.0f, 1.0f, 0.99f); /* without the lowest edge of the picture */
 #endif
             s->flags &= ~2;
             func_00288BD4(s, 0, 1);
@@ -627,11 +627,7 @@ void Obj::SelectFortune(Step *step)
             *(NameWords *)&copy = *(const NameWords *)&D_006DD750;
             text = func_001E8BE8("fortune_text", texts[chosen.b], copy);
         }
-#ifdef VERSION_SCPS_15096
-        func_001E7614(func_003704E8(text), vec(40.0f, 318.0f, 1.0f, 1.0f));
-#else
-        func_001E7510(func_003704E8(text), vec(0.078125f, 0.70982134f, 1.0f, 1.0f));
-#endif
+        PLACE_TEXT(func_003704E8(text), 40.0f, 318.0f);
         func_001E74CC(func_003704E8(text), 0x69);
         func_001E744C(func_003704E8(text), 1);
         func_001E7484(func_003704E8(text), 1);

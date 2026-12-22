@@ -22,16 +22,19 @@ s32 func_0037052C();
 void func_00388780();
 s32 func_00388858();
 void func_0052C728();
-#ifdef VERSION_SCPS_15096
-extern s32 D_006354CC;
-static inline s32 IsModeOne(void) { return D_006354CC == 1; }
-#else
-extern u8 D_00647930;
-#endif
 extern void *D_0064943C;
 extern char D_006F0A70;
 extern char D_006F0A88;
 extern char D_006F11C0;
+
+/* Is this a demo disc? The Japanese version compares the language number, the later versions keep the answer in a flag. */
+#ifdef VERSION_SCPS_15096
+extern s32 D_006354CC;
+static inline _Bool isDemo(void) { return D_006354CC == 1; }
+#else
+extern u8 D_00647930;
+static inline _Bool isDemo(void) { return D_00647930; }
+#endif
 
 typedef int v4si __attribute__((vector_size(16)));
 static inline Vec Rotate(Vec a)
@@ -66,11 +69,7 @@ void func_0052B318(void *self)
             return;
         }
         if (M2C_FIELD(self, u8 *, 0x1B8) == 0) {
-#ifdef VERSION_SCPS_15096
-            if (IsModeOne() || M2C_FIELD(self, s32 *, 0x1BC) == 0) {
-#else
-            if (D_00647930 != 0 || M2C_FIELD(self, s32 *, 0x1BC) == 0) {
-#endif
+            if (isDemo() || M2C_FIELD(self, s32 *, 0x1BC) == 0) {
                 M2C_FIELD(self, u8 *, 0x110) = 1;
                 return;
             }

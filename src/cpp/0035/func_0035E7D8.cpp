@@ -2,7 +2,7 @@
 // manager; it creates its two SoundStream::Hndl objects (the name is in the allocation tag at 0x00713EE8).
 // (placeholder class names; see tools/cpp_dtors.py)
 #include "common.h"
-typedef unsigned int size_t;
+#include "gcc/stddef.h"
 
 void *operator new(size_t);
 
@@ -27,9 +27,13 @@ struct Hndl {
     s32 f374;
     bool f378;
     u8 pad379[0xB];
-    s32 f384;
-    s32 f388;
-    s32 f38C;
+#ifdef VERSION_SCPS_15096
+    s32 pad384; /* the older class has no start, end and file; it is 0x388 bytes long */
+#else
+    s32 start;
+    s32 end;
+    u8 file;
+#endif
     Hndl()
     {
         f000 = 0;
@@ -39,8 +43,10 @@ struct Hndl {
         f374 = 100;
         f371 = false;
         f378 = false;
-        f384 = 0;
-        f388 = 0;
+#ifndef VERSION_SCPS_15096
+        start = 0;
+        end = 0;
+#endif
         status = func_0036EDAC(0x80, D_00713F08, D_00713EE8);
         f010 = false;
     }
@@ -60,7 +66,9 @@ struct Config {
     bool f14;
     const char *path;
     s32 f1C;
-    u8 pad20[0x40];
+#ifndef VERSION_SCPS_15096
+    char archive[0x40]; /* the older class has no archive file */
+#endif
     HndlRef hndl[2];
     s32 f68;
 };
@@ -89,7 +97,7 @@ B_0035E7D8::B_0035E7D8()
     }
     for (s32 i = 0; i < 2; i++) {
         __asm__("" : "+r"(i)); /* matching device: barrier (no strength reduction) */
-        HndlRef *r = (HndlRef *)(i * 4 + (u32)&cfg + 0x60);
+        HndlRef *r = (HndlRef *)(i * 4 + (u32)&cfg + offsetof(Config, hndl));
         *r = new Hndl;
     }
     cfg.f14 = false;

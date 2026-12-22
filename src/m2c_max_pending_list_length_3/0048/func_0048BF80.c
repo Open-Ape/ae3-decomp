@@ -10,10 +10,14 @@ typedef struct { u8 pad[0x30]; v4si pos; u8 gap[0xF0]; f32 timer; } Object;
 typedef struct { u8 pad[0x70]; f32 amount; } Settings;
 
 extern Settings *D_00631638;
-extern const char D_006C2BC0[];
 Result *func_00165578(Result *, s128 *, v4si);
 void func_0020C0F8(f32, f32, f32, f32);
 Name func_0035AB88(const char *);
+
+static inline void shake(f32 duration, f32 power)
+{
+    func_0020C0F8(power, 30.0f, duration, 0.0f);
+}
 
 void func_0048BF80(Object *p, s32 mode)
 {
@@ -21,36 +25,22 @@ void func_0048BF80(Object *p, s32 mode)
     Name copy, name;
     f32 amount = D_00631638->amount;
     switch (mode) {
-    case 0: {
+    case 0:
         p->timer = 0.2f;
-        f32 duration = 1.5f;
-        f32 rate = 30.0f;
-        func_0020C0F8(amount, rate, duration, 0.0f);
+        shake(1.5f, amount);
         break;
-    }
-    case 3: {
-        f32 duration = 0.5f;
-        f32 start = 0.3f;
-        f32 rate = 30.0f;
-        func_0020C0F8(start, rate, duration, 0.0f);
-        break;
-    }
-    case 2: {
-        f32 duration = 0.5f;
-        f32 rate = 30.0f;
-        func_0020C0F8(0.5f, rate, duration, 0.0f);
-        break;
-    }
-    case 1: {
+    case 1:
         p->timer = 0.2f;
-        f32 duration = 1.0f;
-        f32 rate = 30.0f;
-        func_0020C0F8(amount, rate, duration, 0.0f);
-        name = func_0035AB88(D_006C2BC0);
-        copy.part[0] = name.part[0];
-        copy.part[1] = name.part[1];
+        shake(1.0f, amount);
+        name = func_0035AB88("fx_bs1_DrgFootStamp");
+        copy = name;
         func_00165578(&result, copy.part, p->pos);
         break;
-    }
+    case 2:
+        shake(0.5f, 0.5f);
+        break;
+    case 3:
+        shake(0.5f, 0.3f);
+        break;
     }
 }

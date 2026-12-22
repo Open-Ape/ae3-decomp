@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "random_range.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 typedef int Words __attribute__((vector_size(16)));
@@ -8,8 +9,6 @@ typedef long long Pair __attribute__((vector_size(16)));
 register Vec unit asm("vf0");
 
 void **func_0032161C(void);
-f32 func_0036F548(void *, f32, f32);
-extern s32 D_00698E48;
 typedef void (*Notify)(void **, s32, s128, f32);
 
 static inline Vec SetY(Words v, f32 y)
@@ -21,21 +20,6 @@ static inline Vec SetY(Words v, f32 y)
     hi = __builtin_mips5900_pcpyud((Pair)v, (Pair)v);
     return (Vec)__builtin_mips5900_pcpyld(hi, (Pair)lo);
 }
-
-#ifdef VERSION_SCPS_15096
-/* A random number from 0 to 1 out of the VU random register: its next value is in 1..2. */
-static inline f32 RandomUnit(void)
-{
-    Vec v;
-    f32 x;
-    /* matching device: step the random register just before the subtraction. */
-    asm volatile("vrnext.x %0,R" : "=j"(v));
-    v = __builtin_mips5900_vsubbc(1, v, unit, 8, v);
-    /* The low word of the vector as a float. */
-    asm("sll %0,%1,0" : "=r"(x) : "r"(v));
-    return x;
-}
-#endif
 
 void func_005B0DB4(void *p)
 {
@@ -57,9 +41,5 @@ void func_005B0DB4(void *p)
         void **receiver = func_0032161C();
         M2C_FIELD(*receiver, Notify *, 0xC)(receiver, 1, (s128)dir, 1.0471973f);
     }
-#ifdef VERSION_SCPS_15096
-    M2C_FIELD(p, f32 *, 0x60) = RandomUnit() * 30.0f + 40.0f;
-#else
-    M2C_FIELD(p, f32 *, 0x60) = func_0036F548(&D_00698E48, 40.0f, 70.0f);
-#endif
+    M2C_FIELD(p, f32 *, 0x60) = randomRange(40.0f, 70.0f);
 }

@@ -49,6 +49,8 @@ extern Vec4 D_00648890[5];
 
 extern "C" void func_002348E0(s32 init, s32 priority)
 {
+    /* The Japanese version has no tables of offsets: it constructs only the names and the positions. */
+#ifndef VERSION_SCPS_15096
     if (((priority ^ 65535) | (init ^ 1)) == 0) {
         Vec4 (*table)[4] = D_00647CB0;
         Vec4 (*row)[4] = table;
@@ -106,6 +108,7 @@ extern "C" void func_002348E0(s32 init, s32 priority)
         ROW2(45, 40)
         ROW2(16, 8)
     }
+#endif
     if (((priority ^ 65535) | (init ^ 1)) == 0) {
         Name *table = D_006487F0;
         Name *p = table;

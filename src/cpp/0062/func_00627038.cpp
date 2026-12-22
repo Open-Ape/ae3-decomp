@@ -1,9 +1,7 @@
 #include "common.h"
 
 /* std::string::basic_string(const string &str, size_type pos, size_type n)
- * NOTE: the 144 bytes are identical to retail, but retail's EH landing pad
- * (jal _Unwind_Resume) was split off as func_006270C8, so the checker reports
- * DIFFERS (size): the object function is 152 bytes. */
+ * The last 8 of its 152 bytes are the EH landing pad (jal _Unwind_Resume; nop). */
 
 struct allocator {
     allocator() {}

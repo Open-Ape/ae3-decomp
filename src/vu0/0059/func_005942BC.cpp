@@ -181,13 +181,14 @@ extern "C" s32 func_005942BC(Self *self)
         func_00349B50(sound, D_0070D308);
         func_003482C0(sound, 0, 9, D_0070D320, 1.0f);
     }
+    /* The run ends after a number of frames in the Japanese version, after a distance in the later ones. */
 #ifdef VERSION_SCPS_15096
-    if (--self->framesLeft == 0 || slipped || self->wall->contacts <= 0) {
+    bool ended = --self->framesLeft == 0;
 #else
     u128 moved = setY(bits(__builtin_mips5900_vsub(15, (Vec)position(actor), (Vec)self->origin, unit)), 0.0f);
-    bool far = length(moved) >= 200.0f;
-    if (far || slipped || self->wall->contacts <= 0) {
+    bool ended = length(moved) >= 200.0f;
 #endif
+    if (ended || slipped || self->wall->contacts <= 0) {
         self->next.fn = D_0070D300.fn;
         self->next.delta = D_0070D300.delta;
         return func_00351218(self);

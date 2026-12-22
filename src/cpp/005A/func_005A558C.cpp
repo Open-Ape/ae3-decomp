@@ -1,4 +1,7 @@
 #include "common.h"
+/* matching device: this folder has no VU0 registers to allocate; the draws of the Japanese version name theirs. */
+#define RANDOM_RANGE_REGISTER "vf1"
+#include "random_range.h"
 
 struct Part {
     u8 pad0[0x40];
@@ -51,8 +54,6 @@ struct Name {
     u8 data[0x30];
 };
 
-struct Random;
-
 extern "C" {
 s32 func_00325E2C(Body *);
 void *func_00326030(Body *);
@@ -68,29 +69,8 @@ s32 func_003439A0(Body *, s32);
 Scene *func_00344D90(Body *);
 void func_0031B15C(void *);
 void func_0033CBF0(Body *, s32);
-f32 func_0036F548(Random *, f32, f32);
 extern Game *D_00697CF4;
-extern Random D_00698E48;
 }
-
-#ifdef VERSION_SCPS_15096
-typedef float Vec4 __attribute__((vector_size(16)));
-
-/* A random number between two limits, drawn from the VU0 generator. */
-static inline f32 random_between(f32 low, f32 high)
-{
-    /* matching device: the constant and the drawn number have fixed VU registers. */
-    register Vec4 one asm("vf0");
-    register Vec4 drawn asm("vf1");
-    f32 unit;
-    /* matching device: draw with an asm statement, so that the subtraction follows directly. */
-    __asm__ volatile("vrnext.x %0,R" : "=j"(drawn));
-    drawn = __builtin_mips5900_vsubbc(1, drawn, one, 8, drawn);
-    /* matching device: read the low vector word as a float. */
-    __asm__("sll %0,%1,0" : "=r"(unit) : "r"(drawn));
-    return low + (high - low) * unit;
-}
-#endif
 
 /* Idle state: spawns the follow-up effect or reacts to a nearby event when one is pending; otherwise walks at a
  * speed set by the slope and, every 9 to 13 seconds, plays the idle motion once. */
@@ -128,11 +108,7 @@ extern "C" s32 func_005A558C(Self *self)
     } else if (func_00344E14(body) || !func_003439A0(body, 0)) {
         func_0031B15C(func_00344D90(body)->rig);
         func_0033CBF0(body, 10);
-#ifdef VERSION_SCPS_15096
-        f32 wait = random_between(9.0f, 13.0f);
-#else
-        f32 wait = func_0036F548(&D_00698E48, 9.0f, 13.0f);
-#endif
+        f32 wait = randomRange(9.0f, 13.0f);
         self->next = self->body->time + wait;
         func_00323938(body->model, 1);
         body->f8B8 = 0;

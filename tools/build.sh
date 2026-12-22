@@ -2,7 +2,8 @@
 # Compiles C/C++ sources with the original compiler settings and compares every function with a known address
 # (func_XXXXXXXX, or a name from config/symbol_addrs.txt) with retail.
 # Runs on Linux / WSL. usage: bash tools/build.sh [source dir, default src]
-#   EE_GCC_DIR  the EE GCC 3.2 installation (bin/, ee/bin/, lib/gcc-lib/ee/<version>/); default ~/ee-toolchains/x040921
+#   EE_GCC_DIR  EE GCC 3.2 build 040921 (bin/, ee/bin/, lib/gcc-lib/ee/<version>/); default ~/ee-toolchains/x040921.
+#               The other compilers, which some folders name in build.compiler, have to be next to it.
 #   CFLAGS      default: -Os -G0 (see docs/build/toolchain.md); a folder may override it with a build.flags file
 #   JOBS        files compiled at the same time; default: half of the processors
 #   VERSION     the game version to compare with: SCUS_975.01 (NTSC-U, default), SCES_536.42 (PAL) or SCPS_150.96
@@ -48,7 +49,8 @@ if [ "${1:-}" = "--one" ]; then
     staged="$sdir/$(basename "$file")"
     cp "$file" "$staged"
     rm -f "$obj"
-    if (cd "$sdir" && "$cc/bin/ee-gcc" -B"$lib" -B"$assembler_bin/" $flags $DEFINE -I"$STAGE/include" -I"$STAGE/include/libc" -I. -c -o "$staged.o" "$staged") > "$log.log" 2>&1; then
+    # Compiled by its bare name: assert messages hold __FILE__, which is "xmlparse.c" in the game.
+    if (cd "$sdir" && "$cc/bin/ee-gcc" -B"$lib" -B"$assembler_bin/" $flags $DEFINE -I"$STAGE/include" -I"$STAGE/include/libc" -I. -c -o "$staged.o" "$(basename "$staged")") > "$log.log" 2>&1; then
       cp "$staged.o" "$obj"
     else
       : > "$log.fail"

@@ -3,8 +3,9 @@
 usage: python3 tools/check_repo.py
 
 Fails on: game files (the executable, disc images), generated disassembly or extracted data, compiler binaries,
-binary files in general (images in docs/images/ excepted), files over 1 MB, and local paths or personal addresses in text files. Run it before every
-push (tools/prepush.sh does, together with the build).
+binary files in general (images in docs/images/ excepted), files over 1 MB, local paths or personal addresses in text
+files, and two sources with the same file name. Run it before every push (tools/prepush.sh does, together with the
+build).
 """
 import pathlib
 import re

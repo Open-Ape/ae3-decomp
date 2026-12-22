@@ -13,11 +13,8 @@ extern const char D_006C08C0[];
 
 static inline u8 active(void *p) { return M2C_FIELD(p, u32 *, 0x4C) < 2U; }
 
-#ifdef VERSION_SCPS_15096
+/* Only the Japanese version uses the part; the later versions pass on -1. */
 s32 func_00480594(void *self, void *event, s32 part, s32 value) {
-#else
-s32 func_00480594(void *self, void *event, u8 unused, s32 value) {
-#endif
     Name name, lookup;
     /* matching device: keep the default result in t5 across the initial tests. */
     register s32 handled asm("t5");

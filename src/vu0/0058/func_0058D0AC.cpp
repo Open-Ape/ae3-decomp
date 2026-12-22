@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_ee_packed.h"
+#include "random_range.h"
 
 namespace {
 typedef float Vec __attribute__((vector_size(16)));
@@ -32,17 +33,14 @@ struct Action {
 };
 struct Name { u128 data[2]; };
 struct Handle { u16 id, generation; };
-struct Random;
 
 /* matching device: vf0 minus itself supplies the zero vector. */
 register Vec unit asm("vf0");
 }
 
 extern "C" {
-extern Random D_00698E48;
 extern f32 D_00635484;
 extern const char D_0070BB98[], D_0070BBB0[];
-f32 func_0036F548(Random *, f32, f32);
 Vec *func_00344E88(Actor *);
 u128 func_0044BD3C(f32, f32, f32, f32);
 u128 func_00468E24(Vec *, u128);
@@ -81,24 +79,6 @@ static inline u128 pack(f32 x, f32 y, f32 z, f32 w)
     return m2c_ee_ppacw(zw, xy);
 }
 
-#ifdef VERSION_SCPS_15096
-/* The Japanese version draws its random numbers inline; this one is between 0 and 1. */
-static inline f32 randomUnit()
-{
-    Vec v;
-    /* matching device: draw the next number (1 to 2) from the VU0 random register, in statement order. */
-    asm volatile("vrnext.x %0,R" : "=j"(v));
-    v = __builtin_mips5900_vsubbc(1, v, unit, 8, v);
-    f32 x;
-    asm("sll %0,%1,0" : "=r"(x) : "r"(v));
-    return x;
-}
-
-static inline f32 between(f32 low, f32 high) { return randomUnit() * (high - low) + low; }
-#else
-static inline f32 between(f32 low, f32 high) { return func_0036F548(&D_00698E48, low, high); }
-#endif
-
 /* The point halfway between the hand, moved ahead by one step, and the target. */
 static inline u128 guardPoint(Actor *actor)
 {
@@ -120,11 +100,7 @@ extern "C" void func_0058D0AC(Action *self)
     Actor *actor = self->actor;
     if (self->kind == 1) {
         u128 direction = (u128)self->direction;
-#ifdef VERSION_SCPS_15096
-        f32 k = randomUnit() * 2.0f;
-#else
-        f32 k = between(0.0f, 2.0f);
-#endif
+        f32 k = randomUpTo(2.0f);
         actor->body->shake->offset = scaled(direction, k);
     }
     if (--self->delay <= 0) {
@@ -137,7 +113,7 @@ extern "C" void func_0058D0AC(Action *self)
         }
         if (self->kind == 1) {
             f32 push = func_003439A0(actor, 2) ? -10.0f : 0.0f;
-            f32 size = between(2.3f, 3.0f);
+            f32 size = randomRange(2.3f, 3.0f);
             {
                 Handle handle;
                 Name name = func_0035AB88(D_0070BBB0);
@@ -145,11 +121,11 @@ extern "C" void func_0058D0AC(Action *self)
                 offset = __builtin_mips5900_vsub(15, (Vec)point, offset, offset);
                 func_00165494(&handle, name, (u128)offset, pack(size, size, size, 0.0f), back);
             }
-            func_0020C0F8(between(0.2f, 0.5f), 3.0f, 0.8f, 0.0f);
+            func_0020C0F8(randomRange(0.2f, 0.5f), 3.0f, 0.8f, 0.0f);
             func_00168838(0.8f, 0.6f);
             func_00168AD8(0.8f, 0.3f);
             func_00168968(0.8f, 0.0f, -4.0f);
         }
-        self->delay = (s32)(between(1.0f, 2.0f) * D_00635484);
+        self->delay = (s32)(randomRange(1.0f, 2.0f) * D_00635484);
     }
 }

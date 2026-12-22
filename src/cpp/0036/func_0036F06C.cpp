@@ -3,11 +3,8 @@
 /* Release a buffer by kind: type 1 goes to func_0036EDE8, anything else is delete[] (operator delete[] =
  * _ZdaPv 0x0041A3D8, with g++'s null check, as a tail jump).
  *
- * The C below compiles to all 80 bytes of the real function. The split currently gives func_0036F06C 88 bytes:
- * the last 8 (0x0036F0BC: jr ra; nop) are unreachable after the final 'b' and are a separate empty function
- * that the split merged in, because a function ending in 'b' has no jr ra for the splitter to stop at
- * (build/hidden3.txt already lists 0x0036F0BC as a hidden function start). It is defined below as
- * func_0036F0BC; it needs "func_0036F0BC = 0x0036F0BC; // type:func" in config/symbol_addrs.txt and a re-split. */
+ * It ends in an unconditional 'b'. The unreachable 'jr ra; nop' after it is a separate empty function, func_0036F0BC,
+ * defined below. */
 
 extern "C" s32 func_0036EDE8(void *p);
 

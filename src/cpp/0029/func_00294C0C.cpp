@@ -25,7 +25,11 @@ extern "C" {
 extern char D_006AFF80[], D_006F0AC0[], D_006F0BB8[], D_006F0B30[], D_006F0A88[];
 extern u8 D_006354D0;
 extern s32 D_006354CC;
+#ifdef VERSION_SCPS_15096
+extern const s8 D_006F1400[]; /* read-only, so that the load may move ahead of the stores before it */
+#else
 extern s8 D_006F1400[], D_006F1418[];
+#endif
 extern char D_006F0B68[];
 void func_0052A338(void *, Host *, s32, s32, s32);
 char *strcpy(char *, const char *);
@@ -96,16 +100,22 @@ B_00294C0C::B_00294C0C(const char *label, s32 a, s32 b, s32 kind, Host *owner)
     f160 = 0;
     f14C = -1;
     f150 = -1;
+#ifdef VERSION_SCPS_15096
+    count = D_006F1400[kind];
+#else
     if (D_006354D0 || D_006354CC == 2)
         count = D_006F1418[kind];
     else
         count = D_006F1400[kind];
+#endif
     if (count >= 2) {
         part = func_002A91D8(page, D_006F0A88);
         if (part) {
             func_002A89E8(part, 0);
             part->f3C = true;
+#ifndef VERSION_SCPS_15096
             func_002A8930(part, 0);
+#endif
         }
     }
 }

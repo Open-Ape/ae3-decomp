@@ -58,9 +58,8 @@ extern u8 D_006310B8[], D_006310BC[], D_006310C0[];
 extern const char D_006BF9E0[];
 }
 
-/* matching device: the largest EE float is a stored constant, not a literal. It is defined after the function,
- * so its value is not folded and the literals come first in the read-only data. */
-struct Range { static const f32 limit; };
+/* The largest number of the EE's floating-point unit, 0x7FFFFFFF. */
+static inline f32 largest() { return 6.80564693e38f; }
 
 #define AT(type, off) (*(type *)(self + (off)))
 
@@ -170,7 +169,6 @@ extern "C" void func_00475DF8(u8 *self)
     u8 *shape = self + 0x2140;
     for (s32 i = 2; i != -1; --i, shape += 0x50) func_00443490(shape);
     func_004432CC(self + 0x2230);
-    f32 step = 0.1f;
     AT(s32, 0x24C0) = func_00208F2C(func_0035AB88("specter02"));
     func_00108EB0(self + 0x24D0);
     func_001094B8(self + 0x28E0);
@@ -227,9 +225,7 @@ extern "C" void func_00475DF8(u8 *self)
     func_00276320(AT(Effect *, 0xE0), func_0035AB88("mark_sp_waist"));
     AT(Effect *, 0xE0)->outer = 160.0f;
     AT(Effect *, 0xE0)->inner = 10.0f;
-    func_0010E024(self + 0x94, self, 0, "\xE8\x90\xBD\xE4\xB8\x8B\xE5\xBE\x85\xE3\x81\xA1", D_006310B8, step, -Range::limit, Range::limit);
-    func_0010E024(self + 0x94, self, 0, "\xE4\xBD\x93\xE5\xBD\x93\xE3\x81\x9F\xE3\x82\x8A\xE3\x81\xAE\xE9\x9A\x99", D_006310BC, step, -Range::limit, Range::limit);
-    func_0010E024(self + 0x94, self, 0, "\xE5\xBA\x8A\xE4\xB8\x8A\xE6\x98\x87", D_006310C0, step, -Range::limit, Range::limit);
+    func_0010E024(self + 0x94, self, 0, "\xE8\x90\xBD\xE4\xB8\x8B\xE5\xBE\x85\xE3\x81\xA1", D_006310B8, 0.1f, -largest(), largest());
+    func_0010E024(self + 0x94, self, 0, "\xE4\xBD\x93\xE5\xBD\x93\xE3\x81\x9F\xE3\x82\x8A\xE3\x81\xAE\xE9\x9A\x99", D_006310BC, 0.1f, -largest(), largest());
+    func_0010E024(self + 0x94, self, 0, "\xE5\xBA\x8A\xE4\xB8\x8A\xE6\x98\x87", D_006310C0, 0.1f, -largest(), largest());
 }
-
-const f32 Range::limit = 6.80564693e38f;

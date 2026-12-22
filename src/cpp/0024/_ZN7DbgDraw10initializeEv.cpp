@@ -1,6 +1,6 @@
 /* DbgDraw::initialize(): builds an identity matrix from vf0 with qmfc2/prot3w/pcpyud (MMI builtins, default
    -Os -G0), stores it in D_00649310 through a local Matrix (out-of-line ctor at 0x00441F40, named _ZN6MatrixC1Ev in
-   config/cpp_symbols_boot4_s11.txt) and a returned M44 copy, then allocates the 0x4000-byte primitive buffer.
+   config/cpp_symbols.txt) and a returned M44 copy, then allocates the 0x4000-byte primitive buffer.
    vf0 is a file-scope register variable (a local one is folded into the prot3w by combine). The rows are a union of
    v4si/v2di: rows 0-2 are written as v2di and row 3 as v4si, which gives r3 and r0 the mode-change copies retail had;
    these decide local-alloc's register choice (r3 in t7) and sched1's order (the global's row 0 stored last). */

@@ -1,4 +1,7 @@
 #include "common.h"
+/* matching device: this folder has no VU0 registers to allocate; the draws of the Japanese version name theirs. */
+#define RANDOM_RANGE_REGISTER "vf1"
+#include "random_range.h"
 
 typedef int Words __attribute__((vector_size(16)));
 typedef long Pair __attribute__((mode(V2DI)));
@@ -33,8 +36,6 @@ void func_003714F4(void *, const Name &, const Name &);
 void func_0033C2B4(Actor *);
 Motion *func_00354868(void *);
 const Name &func_00207F78();
-extern u8 D_00698E48[];
-f32 func_0036F548(void *, f32, f32);
 void func_00354AEC(void *, Words, Words, f32, f32, f32);
 Words func_003319C8(Motion *, f32);
 f32 func_003318E0(Height *, f32);
@@ -68,24 +69,6 @@ static inline Words PackPair(f32 x, f32 y)
     asm("ppacw %0,%1,%2" : "=r"(p) : "r"(y), "r"(x));
     return p;
 }
-
-#ifdef VERSION_SCPS_15096
-/* The older code draws its random numbers from the VU0 generator, inline. */
-typedef float VuFloats __attribute__((vector_size(16)));
-static inline f32 Random(f32 low, f32 high)
-{
-    /* matching device: this file has no VU0 registers to allocate, so the two registers are named. */
-    register VuFloats one asm("vf0");
-    register VuFloats r asm("vf1");
-    f32 x;
-    /* matching device: the draw changes the generator, so nothing may move across it. */
-    asm volatile("vrnext.x %0,R" : "=j"(r));
-    r = __builtin_mips5900_vsubbc(1, r, one, 8, r);
-    /* matching device: move the low word to a scalar. */
-    asm("sll %0,%1,0" : "=r"(x) : "r"(r));
-    return x * (high - low) + low;
-}
-#endif
 
 extern "C" bool func_00333260(Actor *self, Words start, Words end, bool instant, bool force)
 {
@@ -138,11 +121,7 @@ extern "C" bool func_00333260(Actor *self, Words start, Words end, bool instant,
         m->height.length = zero;
         m->height.time = zero;
     } else {
-#ifdef VERSION_SCPS_15096
-        f32 factor = Random(0.9f, 1.1f);
-#else
-        f32 factor = func_0036F548(D_00698E48, 0.9f, 1.1f);
-#endif
+        f32 factor = randomRange(0.9f, 1.1f);
         f32 time = factor * 1.4f;
         func_00354AEC(self->handle, self->start, self->point, time, factor * 30.0f, -200.0f);
         Motion *m = func_00354868(self->handle);
@@ -151,11 +130,7 @@ extern "C" bool func_00333260(Actor *self, Words start, Words end, bool instant,
         /* matching device: transfer the height to a general register before packing. */
         asm("" : "+r"(y));
         self->point = SetY(pos, y);
-#ifdef VERSION_SCPS_15096
-        func_00354A18(self->handle, Random(1.0f, 1.3f));
-#else
-        func_00354A18(self->handle, func_0036F548(D_00698E48, 1.0f, 1.3f));
-#endif
+        func_00354A18(self->handle, randomRange(1.0f, 1.3f));
         func_0035AB88(&value, D_0070E040);
         Words scale = __builtin_mips5900_ppacw(PackPair(0.8f, 0.0f), PackPair(0.8f, 0.8f));
         func_00165518(&handle, &value, self->start, scale);

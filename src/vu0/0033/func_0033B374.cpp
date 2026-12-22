@@ -1,6 +1,7 @@
 /* One step of a swinging chain: every link is pulled towards its rest pose, pushed out of its obstacle, kept near
    its parent, and the parent is turned towards it. */
 #include "common.h"
+#include "random_range.h"
 
 typedef float v4sf __attribute__((vector_size(16)));
 typedef int v4si __attribute__((vector_size(16)));
@@ -100,13 +101,11 @@ void func_00441F40(Matrix *);
 Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 Matrix *func_0023CE90(void *);
 f32 func_0036DEC8(f32);
-f32 func_0036F548(void *, f32, f32);
 f32 func_0036DA14(f32);
 f32 func_0036DBF4(f32);
 s128 func_0044C3C8(s128, f32);
 /* matching device: the matched definition takes the quaternion as four floats. */
 Matrix *func_00359E74(Matrix *, s128);
-extern u8 D_00698E48[];
 }
 
 /* The stride, parent links and pair of joint matrices suggest a chain. */
@@ -167,21 +166,6 @@ static inline Matrix &FromQuat(Matrix &work, s128 q)
     return *func_00359E74(&work, q);
 }
 
-#ifdef VERSION_SCPS_15096
-/* The older code draws its random numbers from the VU0 generator, inline. */
-static inline f32 Random(f32 low, f32 high)
-{
-    v4sf r;
-    f32 x;
-    /* matching device: the draw changes the generator, so nothing may move across it. */
-    asm volatile("vrnext.x %0,R" : "=j"(r));
-    r = __builtin_mips5900_vsubbc(1, r, vz, 8, r);
-    /* matching device: move the low word to a scalar. */
-    asm("sll %0,%1,0" : "=r"(x) : "r"(r));
-    return low + (high - low) * x;
-}
-#endif
-
 extern "C" void func_0033B374(Chain *self)
 {
     Matrix world, temp, current, result, rotation, buffer, copy, work;
@@ -237,18 +221,10 @@ extern "C" void func_0033B374(Chain *self)
         if (GetX(Dot(Normalize(step), self->axis)) < 0.1f)
             length = -length;
         parent.angle += self->gain * length;
-#ifdef VERSION_SCPS_15096
         v4sf along = Normalize(Sub(F(point), F(joint.w)));
         f32 cosine = GetX(Dot(F(bone), along));
-#else
-        f32 cosine = GetX(Dot(F(bone), Normalize(Sub(F(point), F(joint.w)))));
-#endif
         parent.angle = -func_0036DEC8(__builtin_sqrtf(1.0f - cosine * cosine) / cosine);
-#ifdef VERSION_SCPS_15096
-        parent.angle *= Random(low, high);
-#else
-        parent.angle *= func_0036F548(D_00698E48, low, high);
-#endif
+        parent.angle *= randomRange(low, high);
 
         v4sf axis = Normalize(Cross(F(outward), F(bone)));
         temp = joint;

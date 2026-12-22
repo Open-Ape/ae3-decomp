@@ -20,6 +20,7 @@ struct Dev {
     u8 f3ED;
 };
 
+/* The Japanese version has no t1 and t2, the two values the open method takes after the file mode. */
 #ifdef VERSION_SCPS_15096
 static inline bool doRead(Obj *o, u32 *out, s32 a, s32 b, s32 c)
 {

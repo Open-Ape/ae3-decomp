@@ -38,18 +38,17 @@ s32 func_0024BFF8(void *arg0) {
             func_001DB798(var_s1, M2C_FIELD(var_s0, s32 *, 0x10));
         }
 #ifdef VERSION_SCPS_15096
+        /* The Japanese version forms this address here already, for the call of func_001DB164 below. */
         s32 *id = var_s0 + 0xC;
-        temp_a1_2 = *id;
-        if (temp_a1_2 >= 0) {
-#else
+#endif
         temp_a1_2 = M2C_FIELD(var_s0, s32 *, 0xC);
         if (temp_a1_2 >= 0) {
-#endif
             func_001DA880(var_s1, temp_a1_2, 1, 0);
             func_001DB798(var_s1, M2C_FIELD(var_s0, s32 *, 0xC));
         }
         func_0024BFA8(var_s0);
 #ifdef VERSION_SCPS_15096
+        /* One object to release here, at 0x18; the later versions have four handles at 0x18 to 0x24. */
         temp_a0 = M2C_FIELD(var_s0, s32 *, 0x18);
         if (temp_a0 != 0) {
             func_0036EDE8(temp_a0);

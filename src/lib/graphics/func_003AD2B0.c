@@ -5,9 +5,6 @@
 // Built with 030926 at -O2 -G0 (build.compiler / build.flags): like the GS/DMA packet library, this -O2 module is a
 // prebuilt library. Its neighbours 0x3A6DD8-0x3AFF08 (src/m2c_o2/003A) match with both 3.2 builds; func_003AD4E0
 // only matches with 030926 (040921 puts the VIF DIRECT word's dsll32 in t4 instead of t5).
-// The split keeps func_003AD4E0 as an alabel inside func_003AD2B0, so check_one compares func_003AD2B0 against an
-// 852-byte retail function (both functions plus the nop padding between them) and reports DIFFERS (size); compared
-// as two functions (556 and 292 bytes) both are byte-identical to retail.
 #include "common.h"
 
 typedef unsigned long u_long;

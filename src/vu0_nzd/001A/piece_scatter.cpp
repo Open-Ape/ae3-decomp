@@ -62,14 +62,16 @@ static inline Vec horizontal(Vec v)
 
 static inline Vec normalized(Vec v)
 {
-    Vec d;
-    /* matching device: keep a second vector for the length while scaling the original. */
-    asm("qmtc2 %2,%0\n\tqmtc2 %2,%1" : "=j"(d), "=j"(v) : "r"(v));
+    /* matching device: keep the input in a vector register for the length calculation
+     * and transfer a second copy for the final scale. */
+    Vec direction;
+    asm("qmtc2 %1,%0" : "=j"(direction) : "r"(v), "j"(v));
+    Vec d = v;
     d = __builtin_mips5900_vmul(15, d, d, d);
     d = __builtin_mips5900_vaddbc(11, d, d, 2, d);
     d = __builtin_mips5900_vaddbc(15, d, d, 4, d);
     f32 inv = __builtin_mips5900_vwaitq(__builtin_mips5900_vrsqrt(unit, 8, d, 1));
-    return __builtin_mips5900_vmulf(15, v, inv, v);
+    return __builtin_mips5900_vmulf(15, direction, inv, direction);
 }
 
 static inline Vec upAxis(Vec v)
@@ -85,7 +87,6 @@ static inline Vec scale(Vec v, f32 k)
 }
 
 extern "C" {
-extern const f32 D_006D3254;
 extern const Name D_007336B0, D_007336D0, D_006D3230;
 extern const u8 D_006ABEF8[];
 extern s8 D_00733B70;
@@ -98,7 +99,6 @@ Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 void func_0019E4DC(void *);
 void func_00277D0C(Model *, const Name *, Matrix *);
 s32 func_0019DC14(Name *, Vec, f32);
-extern const f32 D_006D47F4;
 extern const Name D_00734230, D_006D47D0;
 extern const u8 D_006AC8B0[];
 extern s8 D_007349C0;
@@ -106,7 +106,6 @@ extern Handler D_007349F0;
 void func_0018887C(void *);
 void func_00275F78(Model *, Matrix *);
 s32 func_001A73CC(Name *, Vec, f32);
-extern const f32 D_006D5174;
 extern const Name D_00734BB0, D_00734BD0, D_006D5150;
 extern const u8 D_006ACC88[];
 extern s8 D_00735130;
@@ -255,10 +254,7 @@ extern "C" void func_001A19B8(void *, void *, Actor_001A19B8 *self)
             register s128 saved asm("s4") = scatterAxis(piece, self->pieces[i].center, m.pos, axis);
             f32 angle = -D_00635488;
             func_00441F40(&rotation);
-            /* matching device: address the half-angle factor through t6. */
-            register const f32 *half asm("t6") = &D_006D3254;
-            asm("" : "+r"(half));
-            angle *= *half;
+            angle *= 0.5f;
             Vec xyz = scale(axis, func_0036DA14(angle));
             Vec q = func_0044C3C8(xyz, func_0036DBF4(angle));
             func_00441F40(&temp);
@@ -337,10 +333,7 @@ extern "C" void func_001ADE20(void *, void *, Actor_001ADE20 *self)
             register s128 saved asm("s4") = scatterAxis(piece, self->pieces[i].center, m.pos, axis);
             f32 angle = -D_00635488;
             func_00441F40(&rotation);
-            /* matching device: address the half-angle factor through t5. */
-            register const f32 *half asm("t5") = &D_006D47F4;
-            asm("" : "+r"(half));
-            angle *= *half;
+            angle *= 0.5f;
             Vec xyz = scale(axis, func_0036DA14(angle));
             Vec q = func_0044C3C8(xyz, func_0036DBF4(angle));
             func_00441F40(&temp);
@@ -425,10 +418,7 @@ extern "C" void func_001B230C(void *, void *, Actor_001B230C *self)
             register s128 saved asm("s4") = scatterAxis(piece, self->pieces[i].center, m.pos, axis);
             f32 angle = -D_00635488;
             func_00441F40(&rotation);
-            /* matching device: address the half-angle factor through t6. */
-            register const f32 *half asm("t6") = &D_006D5174;
-            asm("" : "+r"(half));
-            angle *= *half;
+            angle *= 0.5f;
             Vec xyz = scale(axis, func_0036DA14(angle));
             Vec q = func_0044C3C8(xyz, func_0036DBF4(angle));
             func_00441F40(&temp);
@@ -507,7 +497,6 @@ struct Actor_0019818C {
 };
 
 extern "C" {
-extern const f32 D_006D237C;
 void func_0018503C(Point *, const Matrix *);
 s32 func_001858E4(ScatterPose *, ScatterPose *, s32, s32, s32);
 void func_00180668(Piece *);
@@ -607,10 +596,7 @@ extern "C" s32 func_0019818C(Actor_0019818C *self)
                 register s128 saved asm("s4") = scatterAxis(piece, self->pieces[i].center, temp.pos, axis);
                 f32 angle = -D_00635488;
                 func_00441F40(&rotation);
-                /* matching device: use t5 for the address of the half-angle factor. */
-                register const f32 *half asm("t5") = &D_006D237C;
-                asm("" : "+r"(half));
-                angle *= *half;
+                angle *= 0.5f;
                 Vec xyz = scale(axis, func_0036DA14(angle));
                 Vec q = func_0044C3C8(xyz, func_0036DBF4(angle));
                 func_00441F40(&product);

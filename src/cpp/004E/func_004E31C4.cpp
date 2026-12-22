@@ -50,6 +50,17 @@ struct DispatchScreen {
         return result;
     }
 
+    bool matches(const Name &n) const
+    {
+        return equalHalf(key.lo, n.lo) && equalHalf(key.hi, n.hi);
+    }
+
+    /* The next two forms are for one place each in the later versions. The Japanese version has the plain test there,
+       written out: a call of matches() from here gives other code. */
+#ifdef VERSION_SCPS_15096
+    bool matchesEarlyExit(const Name &n) const { return equalHalf(key.lo, n.lo) && equalHalf(key.hi, n.hi); }
+    bool matchesInRegister(const Name &n) const { return equalHalf(key.lo, n.lo) && equalHalf(key.hi, n.hi); }
+#else
     /* matching device: the early return starts a fresh low-half copy at the next test. */
     bool matchesEarlyExit(const Name &n) const
     {
@@ -72,11 +83,7 @@ struct DispatchScreen {
         register s32 flag asm("t7") = (u8)result;
         return flag;
     }
-
-    bool matches(const Name &n) const
-    {
-        return equalHalf(key.lo, n.lo) && equalHalf(key.hi, n.hi);
-    }
+#endif
 };
 
 extern "C" {
@@ -135,12 +142,11 @@ extern "C" void *func_004E31C4(DispatchScreen *self)
     }
     if (self->matchesDelayed(slots[0] = D_006E3910))
         return func_0021AEC0(slots[1] = D_006E3930, 0, 0);
-    if (self->matches(slots[1] = D_006E3950) || inGroup(self, slots) ||
-#ifdef VERSION_SCPS_15096
-        self->matchesDelayed(slots[5] = D_006E3A30))
-#else
-        self->matchesDelayed(slots[5] = D_006E3A30) || self->matches(slots[5] = D_006E3A50))
+    if (self->matches(slots[1] = D_006E3950) || inGroup(self, slots) || self->matchesDelayed(slots[5] = D_006E3A30)
+#ifndef VERSION_SCPS_15096
+        || self->matches(slots[5] = D_006E3A50) /* "demo_scene01" is new in the later versions */
 #endif
+    )
         return func_0022E32C();
     if (self->matches(slots[5] = D_006E3A70))
         return func_002072A0();
@@ -149,17 +155,9 @@ extern "C" void *func_004E31C4(DispatchScreen *self)
         slots[4] = D_006E3AB0;
         return func_0020C2F4(&slots[4], 0);
     }
-#ifdef VERSION_SCPS_15096
-    if (self->matches(slots[5] = D_006E3AD0))
-#else
     if (self->matchesEarlyExit(slots[5] = D_006E3AD0))
-#endif
         return func_0021AEC0(slots[4] = D_006E3AF0, 0, 0);
-#ifdef VERSION_SCPS_15096
-    if (self->matches(slots[5] = D_006E3B10)) {
-#else
     if (self->matchesInRegister(slots[5] = D_006E3B10)) {
-#endif
         setName(table, slots, D_006E3B30, D_006E3B50);
         slots[4] = D_006E3B70;
         return func_0022051C(&slots[4], 0);

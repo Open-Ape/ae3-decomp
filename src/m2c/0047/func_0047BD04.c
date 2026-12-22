@@ -50,7 +50,6 @@ void func_0047BD04(void *arg0) {
         func_001043E8(arg0, 0xB, 1);
         return;
     case 4:
-        /* Duplicate return node #11. Try simplifying control flow for better match */
         func_001043E8(arg0, 0xB, 1);
         return;
     }

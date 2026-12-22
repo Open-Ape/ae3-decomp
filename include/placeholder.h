@@ -7,7 +7,7 @@
 // members once the type is identified.
 #define FIELD(base, type, offset) (*(type*)((u8*)(base) + (offset)))
 
-// An entry of a vtable written out as data (tools/data_to_cpp.py).
+// An entry of a vtable written out as data.
 typedef void (*UnkVtableEntry)();
 
 // Stand-in for a polymorphic object whose class isn't known yet. A virtual call through

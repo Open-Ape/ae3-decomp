@@ -2,10 +2,6 @@
 // func_003F9158(id, cmd, val, val2): with interrupts disabled, looks up the sound object of id and applies one
 // parameter (cmd is one bit flag: 0x1/0x10000 set the 0x2C/0x30 pair, 0x100 derives 0x1C-0x28 from it, 0x1000 sets a mask, 0x2000/
 // 0x4000/0x8000 per-channel values, ...) to the object and to every active voice it owns (func_003FE070/FE108).
-// func_003F9830 has no glabel in asm/: the split merged it into func_003F9158 (retail block 1916 bytes =
-// 1748 + 4 bytes padding + 164). Both functions match byte for byte over their own extent; check_one reports
-// func_003F9158 as DIFFERS (size) until "func_003F9830 = 0x003F9830;" is added to config/symbol_addrs.txt and
-// the executable is re-split.
 #include "common.h"
 
 typedef struct Ch {
