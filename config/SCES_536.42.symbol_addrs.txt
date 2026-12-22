@@ -34,3 +34,6 @@ D_006E38D0 = 0x006E3C70; // type:data
 D_006E38F0 = 0x006E3C90; // type:data
 D_006E38F8 = 0x006E3C98; // type:data
 D_PAL_006E3BD0 = 0x006E3BD0; // type:data
+D_PAL_00631DC0 = 0x00631DC0; // type:data
+D_PAL_00631DE0 = 0x00631DE0; // type:data
+D_PAL_00631E18 = 0x00631E18; // type:data
