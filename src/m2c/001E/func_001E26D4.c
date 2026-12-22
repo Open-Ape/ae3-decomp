@@ -115,7 +115,14 @@ Found jr instruction at _chunk.s line 1480, but the corresponding jump table is 
 Please include it in the input .s file(s), or in an additional file.
 */
 
+/* An entry of the text list is larger in the Japanese version. */
+#ifdef VERSION_SCPS_15096
+#define ENTRY_SIZE 0x40
+#else
+#define ENTRY_SIZE 0x34
+#endif
+
 void func_001E26D4(s32 *arg0) {
-    *arg0 = func_0036EDAC(0xCB20, &D_006DB738, &D_006DB718);
+    *arg0 = func_0036EDAC(1000 * ENTRY_SIZE, &D_006DB738, &D_006DB718);
     func_001E2740(arg0);
 }

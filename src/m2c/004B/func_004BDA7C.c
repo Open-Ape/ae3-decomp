@@ -55,9 +55,5 @@ extern M2C_UNK *D_0072D2C8;
 
 void func_004BDA7C(void **arg0) {
     M2C_FIELD(*arg0, void (**)(), 4)();
-#ifdef VERSION_SCPS_15096
-    func_004AE184();
-#else
     func_004AEE10();
-#endif
 }

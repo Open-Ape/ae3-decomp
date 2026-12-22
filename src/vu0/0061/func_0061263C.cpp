@@ -107,14 +107,26 @@ extern "C" void func_0061263C(Task *self)
     func_0037A738(&self->timer, 1.0f);
     s32 index = 0;
     Sector **it = self->actor->first;
-    /* matching device: put the sector test after the event handling block. */
+    Actor *owner;
+    Sector *s;
+    /* matching device: enter the loop at the end test to keep the sector body out of line. */
+    goto scan;
+    do {
+        s = *it;
+        if (contains(s, owner)) {
+            self->actor->marker->position = func_006123D8(s);
+            /* matching device: finish writing the marker before reloading its owner. */
+            __asm__ volatile("" ::: "memory");
+            self->actor->marker->color = self->actor->color;
+            break;
+        }
+        ++index;
+        ++it;
 scan:
-    Actor *owner = self->actor;
-    Actor *a;
-    if (it != owner->last)
-        goto test;
-finish:
-    a = self->actor;
+        owner = self->actor;
+    } while (it != owner->last);
+
+    Actor *a = self->actor;
     if (it == a->last)
         index = -1;
     if (index != self->index) {
@@ -140,18 +152,4 @@ finish:
         func_0037A6DC(&e->timer, 0.0f);
         func_003781D0(self, e);
     }
-    return;
-
-test:
-    Sector *s = *it;
-    if (!contains(s, owner)) {
-        ++index;
-        ++it;
-        goto scan;
-    }
-    self->actor->marker->position = func_006123D8(s);
-    /* matching device: finish writing the marker before reloading its owner. */
-    __asm__ volatile("" ::: "memory");
-    self->actor->marker->color = self->actor->color;
-    goto finish;
 }

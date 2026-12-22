@@ -21,6 +21,9 @@ M2C_UNK func_001D92E8(M2C_UNK *);                   /* extern */
 M2C_UNK func_001D92F4(M2C_UNK *);                   /* extern */
 M2C_UNK func_001D9EBC(s32, void *);                 /* extern */
 M2C_UNK func_001DA1E8(s32);                         /* extern */
+#ifdef VERSION_SCPS_15096
+M2C_UNK _ZN10FileSystem9cacheFileEv(s32);           /* extern */
+#endif
 M2C_UNK func_001DD010(s32);                         /* extern */
 s32 func_002BB0D0();                                /* extern */
 s32 func_002BB0F4(s32);                             /* extern */
@@ -59,6 +62,10 @@ extern M2C_UNK D_00771CC0;
 
 s32 func_001DB83C(s32 arg0) {
     func_001D9EBC(arg0, func_001D9DE8());
+#ifdef VERSION_SCPS_15096
+    _ZN10FileSystem9cacheFileEv(arg0);
+#else
     func_001DA1E8(arg0);
+#endif
     return 1;
 }

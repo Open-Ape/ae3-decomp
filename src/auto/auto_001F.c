@@ -148,11 +148,11 @@ void func_001F0DE0(void) {
 
 #ifdef VERSION_SCPS_15096
 unsigned long func_003B11D0(int r, int g, int b, int a, float q);
-void func_0055D54C(int x, int y, int w, int h, unsigned long color, int arg5);
+int func_JP_001EC9DC(int x, int y, int w, int h, unsigned long color, int arg5);
 
 void func_001F11C4(char *p) {
     unsigned long color = func_003B11D0(200, 200, 200, 112, 1.0f);
-    func_0055D54C(*(int *)(p + 0x18), *(int *)(p + 0x1C), *(int *)(p + 0x20), *(int *)(p + 0x24), color, 0);
+    func_JP_001EC9DC(*(int *)(p + 0x18), *(int *)(p + 0x1C), *(int *)(p + 0x20), *(int *)(p + 0x24), color, 0);
 }
 #else
 void func_001F11C4(void) {

@@ -205,7 +205,7 @@ extern "C" void func_002BBBDC(Segment *out, State *s)
         func_0028FFB0(query, start, end, s->filter, radius, 4, 0);
         if (!center.hit) {
             f32 x = 8.0f;
-            for (s32 i = 0; i < 2; ++i, x -= 16.0f) {
+            for (s32 i = 0; i < 2; ++i) {
                 Vec shift = (Vec)m2c_ee_vec4_bits(x, 0, 0, 0);
                 func_0028FFB0(&side, start, add(start, shift), s->filter, 0.0f, 4, 0);
                 /* matching device: compute both shifted endpoints in vf2 and vf1 before testing the hit. */
@@ -213,8 +213,10 @@ extern "C" void func_002BBBDC(Segment *out, State *s)
                 register Vec shiftedEnd asm("vf1") = add(end, shift);
                 /* matching device: copy the end first and pass the start in the branch delay slot. */
                 asm("" : "+j"(shiftedStart) : "j"(shiftedEnd));
-                if (side.hit)
+                if (side.hit) {
+                    x -= 16.0f;
                     continue;
+                }
                 func_0028FFB0(&offset, shiftedStart, shiftedEnd, s->filter, 0.0f, 4, 0);
                 if (offset.hit) {
                     if (probeEdge(edge, buffer, &offset, 2.0f) > 5.0f) {
@@ -224,6 +226,7 @@ extern "C" void func_002BBBDC(Segment *out, State *s)
                     }
                     release(buffer);
                 }
+                x -= 16.0f;
             }
         } else {
             selected = query;

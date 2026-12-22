@@ -24,6 +24,10 @@ void func_004773B8(void *arg0) {
             return;
         }
         return;
+    case 1:                                         /* switch 1 */
+        func_00104470(arg0, 1);
+        M2C_FIELD(arg0, f32 *, 0x6C) = (f32) (2.0f);
+        break;
     case 2:                                         /* switch 1 */
         temp_a1 = M2C_FIELD(arg0, s32 *, 0x5C);
         switch (temp_a1) {                          /* switch 2 */
@@ -51,9 +55,5 @@ void func_004773B8(void *arg0) {
         }
         func_001043E8(arg0, var_a1, 1);
         return;
-    case 1:                                         /* switch 1 */
-        func_00104470(arg0, 1);
-        M2C_FIELD(arg0, f32 *, 0x6C) = (f32) (2.0f);
-        break;
     }
 }

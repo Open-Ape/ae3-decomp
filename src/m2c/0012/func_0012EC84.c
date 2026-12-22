@@ -97,9 +97,6 @@ void func_0012EC84(void)
                     func_00125F60(func_00497C90(0), 2, D_006C74D8, 0, -1.0f);
                 }
                 break;
-            case 0:
-                func_00125F60(func_00497C90(0), 2, D_006C74E8, 0, -2.0f);
-                break;
             case 1:
                 if (M2C_FIELD(func_001524C0(D_0072F338, 1), s32 *, 0x24) == 0) {
                     func_00125F60(func_00497C90(0), 2, D_006C74F8, 0, -1.0f);
@@ -123,6 +120,9 @@ void func_0012EC84(void)
                 } else {
                     func_00125F60(func_00497C90(0), 2, D_006C7548, 0, -2.0f);
                 }
+                break;
+            case 0:
+                func_00125F60(func_00497C90(0), 2, D_006C74E8, 0, -2.0f);
                 break;
             case 3:
                 func_00125F60(func_00497C90(0), 2, D_006C7558, 0, -1.0f);

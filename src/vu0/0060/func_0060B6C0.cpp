@@ -1,9 +1,6 @@
 /* matching device: -mvu0-use-vf1-vf31 enables the VU0 vector arithmetic. */
 #include "m2c_ee_packed.h"
 
-/* matching device: the helpers are inlined past the size limit of -Os. */
-#define INLINE static inline __attribute__((always_inline))
-
 typedef float Vec __attribute__((vector_size(16)));
 /* matching device: vf0 supplies the constant W unit vector. */
 register Vec unit asm("vf0");
@@ -12,7 +9,7 @@ struct Name { u128 lo, hi; };
 struct Matrix { u128 x, y, z, w; };
 struct Entry { u128 pos, dir, scale; Matrix matrix; };
 
-INLINE int Equal(u128 a, u128 b)
+static inline int Equal(u128 a, u128 b)
 {
     s128 packed = m2c_ee_ppach(0, m2c_ee_pceqw(a, b));
     int result;
@@ -21,7 +18,7 @@ INLINE int Equal(u128 a, u128 b)
     return result;
 }
 
-INLINE bool same(const Name &a, const Name &b)
+static inline bool same(const Name &a, const Name &b)
 {
     return Equal(a.lo, b.lo) && Equal(a.hi, b.hi);
 }
@@ -47,6 +44,39 @@ extern u128 D_0071C360;
 void _ZSt20__throw_out_of_rangePKc(const char *);
 }
 
+/* The parts of the compiler's std::vector that are inlined here. */
+template <class T>
+struct Iterator {
+    T *current;
+    explicit Iterator(T *const &p) : current(p) {}
+    T *const &base() const { return current; }
+    T &operator*() const { return *current; }
+    Iterator operator+(const int &n) const { return Iterator(current + n); }
+};
+
+template <class T>
+inline int operator-(const Iterator<T> &a, const Iterator<T> &b) { return a.base() - b.base(); }
+
+template <class T>
+struct Vector {
+    T *first, *last, *limit;
+
+    Iterator<T> begin() { return Iterator<T>(first); }
+    Iterator<T> end() { return Iterator<T>(last); }
+    u32 size() { return u32(end() - begin()); }
+    T &operator[](u32 n) { return *(begin() + n); }
+    void check(u32 n)
+    {
+        if (n >= size())
+            _ZSt20__throw_out_of_rangePKc(D_0071C218);
+    }
+    T &at(u32 n)
+    {
+        check(n);
+        return (*this)[n];
+    }
+};
+
 struct Self {
     u8 pad0[0x10];
     Name name;
@@ -54,8 +84,8 @@ struct Self {
     Name sound;
     u8 pad160[0x20];
     Entry start, end;
-    Segment **segmentBegin, **segmentEnd, **segmentLimit;
-    Point **pointBegin, **pointEnd, **pointLimit;
+    Vector<Segment *> segments;
+    Vector<Point *> points;
     u8 pad278[8];
     Listener *manager;
     u8 pad284[4];
@@ -75,18 +105,6 @@ struct Self {
     bool d0;
     u8 hideModel;
 
-    Segment *&segmentAt(u32 i)
-    {
-        if (i >= (u32)(segmentEnd - segmentBegin))
-            _ZSt20__throw_out_of_rangePKc(D_0071C218);
-        return segmentBegin[i];
-    }
-    Point *&pointAt(u32 i)
-    {
-        if (i >= (u32)(pointEnd - pointBegin))
-            _ZSt20__throw_out_of_rangePKc(D_0071C218);
-        return pointBegin[i];
-    }
     bool silent(u128 lo) { return Equal(lo, 0) && Equal(sound.hi, 0); }
 };
 
@@ -119,19 +137,19 @@ u128 func_0044BE04(u128);
 void func_0028572C(s32, u128, const Matrix &, u128, Owner *, s32);
 }
 
-INLINE u128 pack(f32 x, f32 y, f32 z, f32 w)
+static inline u128 pack(f32 x, f32 y, f32 z, f32 w)
 {
     u128 xy = m2c_ee_ppacw_bits(y, x);
     u128 zw = m2c_ee_ppacw_bits(w, z);
     return m2c_ee_ppacw(zw, xy);
 }
 
-INLINE u128 point(u128 v)
+static inline u128 point(u128 v)
 {
     return m2c_ee_pcpyld(m2c_ee_prot3w(m2c_ee_ppacw_bits(1.0f, v)), v);
 }
 
-INLINE Vec normalized(Vec v)
+static inline Vec normalized(Vec v)
 {
     Vec d = __builtin_mips5900_vmul(15, v, v, v);
     d = __builtin_mips5900_vaddbc(11, d, d, 2, d);
@@ -142,7 +160,7 @@ INLINE Vec normalized(Vec v)
 }
 
 /* The quaternion that turns one unit direction into another, given their dot product. */
-INLINE u128 arc(Vec a, Vec b, f32 dot)
+static inline u128 arc(Vec a, Vec b, f32 dot)
 {
     f32 s = dot + 1.0f;
     s = __builtin_sqrtf(s + s);
@@ -151,13 +169,13 @@ INLINE u128 arc(Vec a, Vec b, f32 dot)
     return func_0044C3C8((u128)axis, s * 0.5f);
 }
 
-INLINE void rotation(Matrix &out, Matrix &m, u128 q)
+static inline void rotation(Matrix &out, Matrix &m, u128 q)
 {
     func_00441F40(&m);
     out = *func_00359E74(&m, q);
 }
 
-INLINE void translation(Matrix &out, Matrix &copy, Matrix &m, u128 p)
+static inline void translation(Matrix &out, Matrix &copy, Matrix &m, u128 p)
 {
     func_00441F40(&m);
     u128 w = m2c_ee_pcpyud(0, m2c_ee_prot3w((u128)unit));
@@ -181,7 +199,7 @@ INLINE void translation(Matrix &out, Matrix &copy, Matrix &m, u128 p)
     *(Vec *)&out.w = t;
 }
 
-INLINE void scaling(Matrix &out, Matrix &m, u128 s)
+static inline void scaling(Matrix &out, Matrix &m, u128 s)
 {
     func_00441F40(&m);
     Vec v = (Vec)s;
@@ -198,7 +216,7 @@ INLINE void scaling(Matrix &out, Matrix &m, u128 s)
     *(Vec *)&out.y = y;
 }
 
-INLINE u128 world(Matrix &m, Segment *segment)
+static inline u128 world(Matrix &m, Segment *segment)
 {
     func_0060C088(&m, segment->owner);
     return func_00468E24(&m, func_0044C3C8(segment->pos, 1.0f));
@@ -245,100 +263,73 @@ extern "C" void func_0060B6C0(Self *self)
         }
         self->started = true;
     }
-    /* matching device: keep separate copies of the object pointer for the loop and for the last part. */
-    Self *owner;
-    asm("" : "=r"(owner) : "0"(self));
-    /* matching device: fixed registers for the index (here), the segment and its owner (at the loop body). */
-    register u32 i asm("$22") = 0;
-next:
-    if (i < (u32)(owner->segmentEnd - owner->segmentBegin) - 1)
-        goto body;
-    {
-        func_003785C8(owner->manager);
-        asm("" : "=r"(self) : "0"(owner));
-        owner->visible = false;
-        Vec a = (Vec)owner->start.pos;
-        Vec b = (Vec)owner->end.pos;
-        u128 total = point((u128)__builtin_mips5900_vadd(15, a, b, a));
-        u128 middle = (u128)__builtin_mips5900_vmulf(15, (Vec)total, 0.5f, (Vec)total);
-        Vec d = __builtin_mips5900_vsub(15, a, b, a);
-        f32 half = __builtin_sqrtf(func_004748AC((u128)d, (u128)d)) * 0.5f;
-        func_00285774(1, middle, owner, 0x78, half * 1.1f);
-        owner->extra = false;
-        func_00285774(1, middle, owner, 0x8C, half * 5.0f);
-        if (owner->model) {
-            owner->model->active = !owner->hideModel;
-            u128 scale = pack(0.8f, 0.8f, 0.8f, 0.0f);
-            u32 count = owner->pointEnd - owner->pointBegin;
-            func_00441F40(&base);
-            Listener *state = owner->manager;
-            s32 free = 0;
-            if ((func_00378974(&names[3], state), func_0035AB88(&names[2], D_0071C248), same(names[3], names[2])) ||
-                (func_00378974(&names[1], state), func_0035AB88(&names[0], D_0071C220), same(names[1], names[0])))
-                /* matching device: hide the value so that the test of the low bit stays. */
-                asm("" : "=r"(free) : "0"(1));
-            u128 to, from;
-            s32 bit = free;
-            bit &= 1;
-            if (bit) {
-                to = point(self->pointAt(count - 1)->pos);
-                from = point(self->pointAt(count - 2)->pos);
-                translation(base, placed, final, from);
-            } else {
-                to = self->end.pos;
-                Segment *segment = self->segmentAt(count - 2);
-                func_0060C088(&final, segment->owner);
-                from = func_00468E24(&final, point(segment->pos));
-                translation(base, final, placed, self->end.pos);
-            }
-            Vec direction = __builtin_mips5900_vsub(15, (Vec)to, (Vec)from, (Vec)to);
-            u128 up = pack(0.0f, 0.0f, 1.0f, 0.0f);
-            Vec ahead = normalized(direction);
-            u128 heading = (u128)ahead;
+    for (u32 i = 0; i < self->segments.size() - 1; ++i) {
+        Segment *segment = self->segments.at(i);
+        Owner *shown = segment->owner;
+        if (shown->visible) {
+            u128 size = func_0044BD3C(3.0f, 3.0f, func_0060D260(segment), 0);
+            u128 b = world(base, segment->next);
+            u128 a = world(base, segment);
+            Vec d = __builtin_mips5900_vsub(15, (Vec)b, (Vec)a, (Vec)b);
+            u128 up = func_0044BD3C(0, 0, 1.0f, 0);
+            u128 heading = func_0044BE04((u128)d);
             f32 dot = func_004748AC(up, heading);
-            rotation(turn, scaled, arc((Vec)up, (Vec)heading, dot));
-            func_00441F40(&placed);
-            func_00441F70(&placed, &base, &turn);
-            scaling(scaled, temp, scale);
-            func_00441F40(&final);
-            func_00441F70(&final, &placed, &scaled);
-            func_00267F8C(self->model, &final);
+            rotation(placed, base, arc((Vec)up, (Vec)heading, dot));
+            u128 p = world(base, segment);
+            u128 q = world(base, segment->next);
+            Vec sum = __builtin_mips5900_vadd(15, (Vec)p, (Vec)q, (Vec)p);
+            func_0028572C(1, (u128)__builtin_mips5900_vmulf(15, sum, 0.5f, sum), placed, size, shown, segment->index + 100);
         }
-        func_00379EF8(&self->start, pack(1.0f, 0.0f, 0.0f, 1.0f), 0);
-        func_00379EF8(&self->end, func_0044BD3C(0, 0, 1.0f, 1.0f), 0);
-        return;
     }
-body:
-    if (i >= (u32)(owner->segmentEnd - owner->segmentBegin))
-        _ZSt20__throw_out_of_rangePKc(D_0071C218);
-    /* matching device: a pointer that is moved in place fixes the operand order of the address sum. */
-    Segment **slot = owner->segmentBegin;
-    slot += i;
-    register Segment *segment asm("$21") = *slot;
-    register Owner *shown asm("$23") = segment->owner;
-    {
-        /* matching device: an empty statement that asks for a floating point scratch register; it only moves on the
-           choice of scratch registers for the constants below. */
-        register f32 unused asm("$15");
-        asm volatile("" : "=f"(unused));
-    }
-    if (shown->visible) {
-        u128 size = func_0044BD3C(3.0f, 3.0f, func_0060D260(segment), 0);
-        /* Written out for this segment: the helper would keep a second copy of the fixed register. */
-        u128 b = world(base, segment->next);
-        func_0060C088(&base, segment->owner);
-        u128 a = func_00468E24(&base, func_0044C3C8(segment->pos, 1.0f));
-        Vec d = __builtin_mips5900_vsub(15, (Vec)b, (Vec)a, (Vec)b);
-        u128 up = func_0044BD3C(0, 0, 1.0f, 0);
-        u128 heading = func_0044BE04((u128)d);
+    func_003785C8(self->manager);
+    self->visible = false;
+    Vec a = (Vec)self->start.pos;
+    Vec b = (Vec)self->end.pos;
+    u128 total = point((u128)__builtin_mips5900_vadd(15, a, b, a));
+    u128 middle = (u128)__builtin_mips5900_vmulf(15, (Vec)total, 0.5f, (Vec)total);
+    Vec d = __builtin_mips5900_vsub(15, a, b, a);
+    f32 half = __builtin_sqrtf(func_004748AC((u128)d, (u128)d)) * 0.5f;
+    func_00285774(1, middle, self, 0x78, half * 1.1f);
+    self->extra = false;
+    func_00285774(1, middle, self, 0x8C, half * 5.0f);
+    if (self->model) {
+        self->model->active = !self->hideModel;
+        u128 scale = pack(0.8f, 0.8f, 0.8f, 0.0f);
+        u32 count = self->points.size();
+        func_00441F40(&base);
+        Listener *state = self->manager;
+        s32 free = 0;
+        if ((func_00378974(&names[3], state), func_0035AB88(&names[2], D_0071C248), same(names[3], names[2])) ||
+            (func_00378974(&names[1], state), func_0035AB88(&names[0], D_0071C220), same(names[1], names[0])))
+            /* matching device: hide the value so that the test of the low bit stays. */
+            asm("" : "=r"(free) : "0"(1));
+        u128 to, from;
+        s32 bit = free;
+        bit &= 1;
+        if (bit) {
+            to = point(self->points.at(count - 1)->pos);
+            from = point(self->points.at(count - 2)->pos);
+            translation(base, placed, final, from);
+        } else {
+            to = self->end.pos;
+            Segment *segment = self->segments.at(count - 2);
+            func_0060C088(&final, segment->owner);
+            from = func_00468E24(&final, point(segment->pos));
+            translation(base, final, placed, self->end.pos);
+        }
+        Vec direction = __builtin_mips5900_vsub(15, (Vec)to, (Vec)from, (Vec)to);
+        u128 up = pack(0.0f, 0.0f, 1.0f, 0.0f);
+        Vec ahead = normalized(direction);
+        u128 heading = (u128)ahead;
         f32 dot = func_004748AC(up, heading);
-        rotation(placed, base, arc((Vec)up, (Vec)heading, dot));
-        func_0060C088(&base, segment->owner);
-        u128 p = func_00468E24(&base, func_0044C3C8(segment->pos, 1.0f));
-        u128 q = world(base, segment->next);
-        Vec sum = __builtin_mips5900_vadd(15, (Vec)p, (Vec)q, (Vec)p);
-        func_0028572C(1, (u128)__builtin_mips5900_vmulf(15, sum, 0.5f, sum), placed, size, shown, segment->index + 100);
+        rotation(turn, scaled, arc((Vec)up, (Vec)heading, dot));
+        func_00441F40(&placed);
+        func_00441F70(&placed, &base, &turn);
+        scaling(scaled, temp, scale);
+        func_00441F40(&final);
+        func_00441F70(&final, &placed, &scaled);
+        func_00267F8C(self->model, &final);
     }
-    ++i;
-    goto next;
+    func_00379EF8(&self->start, pack(1.0f, 0.0f, 0.0f, 1.0f), 0);
+    func_00379EF8(&self->end, func_0044BD3C(0, 0, 1.0f, 1.0f), 0);
 }

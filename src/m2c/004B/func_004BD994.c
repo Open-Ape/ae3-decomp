@@ -781,9 +781,5 @@ Please include it in the input .s file(s), or in an additional file.
 */
 
 void func_004BD994(s32 arg0, s32 arg1, void **arg2) {
-#ifdef VERSION_SCPS_15096
-    M2C_FIELD(*arg2, M2C_UNK (**)(void **), 0xA0)(arg2);
-#else
     M2C_FIELD(*arg2, M2C_UNK (**)(void **), 0xB4)(arg2);
-#endif
 }

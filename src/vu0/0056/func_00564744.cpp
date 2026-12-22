@@ -92,6 +92,14 @@ static inline f32 whole(f32 x)
     return x;
 }
 
+/* matching device: keep the two EE clamp instructions in the same register. */
+static inline f32 clamp(f32 value, f32 low, f32 high)
+{
+    asm("max.s %0,%0,%1" : "+f"(value) : "f"(low));
+    asm("min.s %0,%0,%1" : "+f"(value) : "f"(high));
+    return value;
+}
+
 extern "C" s32 func_00564744(Action *p, s32 flags)
 {
     /* The temporary curve and the pair of rotation matrices share storage. */
@@ -175,18 +183,9 @@ extern "C" s32 func_00564744(Action *p, s32 flags)
         angle = diff - pi;
     }
 
-    /* matching device: keep the bank in f20 and the limit and gain addresses in t4 and t5. */
-    register f32 bank asm("$f20") = angle * -30.0f;
-    f32 previous = p->roll * 0.92499995f;
-    static const f32 upper = 0.7853982f, gainValue = 0.075f;
-    register const f32 *hi asm("t4") = &upper;
-    register const f32 *weight asm("t5") = &gainValue;
-    f32 gain;
-    /* matching device: clamp in place, reusing the upper limit register for the gain. */
-    asm("max.s %0,%0,%1" : "+f"(bank) : "f"(-0.7853982f));
-    asm("lwc1 %1,0(%2)\n\tmin.s %0,%0,%1\n\tlwc1 %1,0(%3)"
-        : "+f"(bank), "=&f"(gain) : "r"(hi), "r"(weight));
-    f32 roll = previous + bank * gain;
+    f32 bank = clamp(angle * -30.0f, -0.7853982f, 0.7853982f);
+    const f32 gain = 0.075f;
+    f32 roll = p->roll * (1.0f - gain) + bank * gain;
     p->roll = roll;
 
     Matrix &m = work.matrices[1];

@@ -106,17 +106,6 @@ extern M2C_UNK D_0073A0E4;
 extern M2C_UNK D_0073A1F0;
 extern M2C_UNK D_00772900;
 
-#ifdef VERSION_SCPS_15096
-void func_001EA9E4(const char *);
-
-void func_001EA6F0(void) {
-    char **names = (char **)D_0063F968;
-    char *text = names[0];
-    text[((s32 *)text)[-3]] = D_0072BFB4;
-    func_001EA9E4(names[0]);
-}
-#else
 void func_001EA6F0(void) {
     func_001EA694(1, 0xFFFF);
 }
-#endif

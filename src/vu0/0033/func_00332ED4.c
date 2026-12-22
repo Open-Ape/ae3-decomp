@@ -15,7 +15,6 @@ typedef struct {
 void func_0029023C(Trace *, Words, Words, s32, s32, u8);
 Words func_003336D0(void *);
 s32 func_00344A38(void *, s32);
-extern const f32 D_0070E008; /* Distance threshold, 9.0f. */
 
 static inline Words WithHeight(Words point, s32 height)
 {
@@ -46,10 +45,10 @@ static inline Vec Offset(Words zw, s32 height)
 
 static inline f32 FirstLane(Vec v)
 {
-    union { s32 bits; f32 value; } x;
+    f32 x;
     /* matching device: extract X via a word shift before moving to the FPU. */
-    __asm__("sll %0,%1,0" : "=r"(x.bits) : "r"((s128)v));
-    return x.value;
+    __asm__("sll %0,%1,0" : "=r"(x) : "r"((s128)v));
+    return x;
 }
 
 void func_00332ED4(void *self)
@@ -66,15 +65,9 @@ void func_00332ED4(void *self)
         Words square = (Words) __builtin_mips5900_vmul(15, (Vec)delta, (Vec)delta, (Vec)delta);
         Vec xy = __builtin_mips5900_vaddbc(11, (Vec)square, (Vec)square, 2, (Vec)square);
         Vec xyz = __builtin_mips5900_vaddbc(15, xy, xy, 4, xy);
-        f32 sum = FirstLane(xyz);
-        f32 distance;
-        /* matching device: form the threshold address in t5 between the
-           scalar transfer and the two latency slots before sqrt.s. */
-        register const f32 *limit asm("t5");
-        __asm__("la %0,%1" : "=r"(limit) : "i"(&D_0070E008), "f"(sum));
-        __asm__("nop\n\tnop\n\tsqrt.s %0,%1" : "=f"(distance) : "f"(sum), "r"(limit) : "memory");
+        f32 distance = __builtin_sqrtf(FirstLane(xyz));
 
-        if (distance < *limit)
+        if (distance < 9.0f)
             active = 1;
         if (distance < 20.0f) {
             Words zw = Pair(0, 0);
@@ -85,7 +78,8 @@ void func_00332ED4(void *self)
             Vec pos = (Vec)func_003336D0(self);
             Vec end = __builtin_mips5900_vadd(15, pos, Offset(zw, 0x40A00000), pos); /* 5.0f */
             func_0029023C(&trace, from, (Words)end, 0, 0, 0);
-            active = trace.hit ? 1 : active;
+            if (trace.hit)
+                active = 1;
         }
         if (active)
             func_00344A38(other, M2C_FIELD(self, s32 *, 0xB4));

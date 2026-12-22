@@ -27,41 +27,38 @@ void func_00457B44(void *arg0) {
     Name sp;
     Name sp20;
     s128 sp40[4];
-    void *temp_v0;
-    s32 var_t6;
+    void *object;
+    s32 state = -1;
 
-    var_t6 = -1;
     if ((M2C_FIELD(arg0, u8 *, 0x78) == 0) && !(M2C_FIELD(arg0, f32 *, 0x6C) > 0.0f)) {
-        var_t6 = M2C_FIELD(arg0, s32 *, 0x60);
+        state = M2C_FIELD(arg0, s32 *, 0x60);
     }
-    switch (var_t6) {                               /* irregular */
+    switch (state) {
     case 0:
         func_0010BCD0();
         func_00104470(arg0, 1);
         break;
-    case 3:
-        sp20 = func_0035AB88((const char *)&D_006BB378);
-        sp = func_0035AB88((const char *)&D_006BB388);
-        func_002082CC(&sp20, &sp);
-        break;
-    case 2:
-        func_00104470(arg0, 1);
-        M2C_FIELD(arg0, f32 *, 0x6C) = 5.5f;
-        break;
     case 1:
-        temp_v0 = _Znwj(0xF0);
-        func_00107B3C(temp_v0, &D_006BB3A8, &D_006BB398);
-        M2C_FIELD(arg0, M2C_UNK ***, 0x124) = temp_v0;
+        object = _Znwj(0xF0);
+        func_00107B3C(object, &D_006BB3A8, &D_006BB398);
+        M2C_FIELD(arg0, M2C_UNK ***, 0x124) = object;
         func_00207F90(arg0 + 0x130);
         func_0010EFE0(M2C_FIELD(arg0, M2C_UNK ***, 0xE0), &D_006BAB60);
         func_00108990(&D_006BB048, 0.0f);
-        /* matching device: preserve the neighboring load and store order. */
-        __asm__ volatile("" ::: "memory");
         func_00104470(arg0, 1);
         func_0010CD64(arg0 + 0xC20, 0.0f);
         func_0010CD64(arg0 + 0xCA0, 3.0f);
         func_0010CD64(arg0 + 0xD20, 3.9f);
         func_0010CD64(arg0 + 0xDA0, 4.0f);
+        break;
+    case 2:
+        func_00104470(arg0, 1);
+        M2C_FIELD(arg0, f32 *, 0x6C) = 5.5f;
+        break;
+    case 3:
+        sp20 = func_0035AB88((const char *)&D_006BB378);
+        sp = func_0035AB88((const char *)&D_006BB388);
+        func_002082CC(&sp20, &sp);
         break;
     }
     func_00105710(sp40, func_0010F894(M2C_FIELD(arg0, M2C_UNK ***, 0xE0)), &D_006BB368);

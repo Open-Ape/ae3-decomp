@@ -65,7 +65,6 @@ static inline s128 setY(s128 pos, f32 y)
 }
 
 extern "C" {
-extern const f32 D_0070F2D0;
 extern const f32 D_0070F2A8;
 extern const f32 D_0070F2AC;
 extern const f32 D_0070F2B0;
@@ -159,32 +158,14 @@ void func_003386A4(Action *self)
     }
     if (dot(self->direction, self->heading.direction) < D_00741E48) {
         f32 weight = func_0034522C(body);
-        /* matching device: load the lower bound through t7 before the upper bound uses t6. */
-        register const f32 *boundPtr asm("t7") = &D_0070F2D0;
-        asm("" : "+r"(boundPtr));
-        /* matching device: release f1 after the maximum so the factor can reuse it. */
-        register f32 bound asm("$f1") = *boundPtr;
-        asm("" : "+f"(bound));
-        f32 lower = weight >? bound;
-        f32 y = 1.0f;
-        /* matching device: reuse f1 for the scale after clamping the lower bound. */
-        register f32 factor asm("$f1") = 0.8f;
-        /* matching device: clear the W lane after loading the factor. */
-        s32 zero;
-        asm("daddu %0,$0,$0" : "=r"(zero) : "f"(factor));
-        /* matching device: finish setting up the lanes before the upper clamp. */
-        asm("" : "+f"(lower) : "f"(factor), "r"(zero));
-        f32 scale = (lower <? y) * factor;
-        s128 zw;
-        /* matching device: pack ZW separately so X remains available. */
-        asm("ppacw %0,%1,%2" : "=&r"(zw) : "r"(zero), "r"(scale));
-        /* matching device: transfer Y after packing ZW. */
-        register s32 bits asm("t6");
-        asm("mfc1 %0,%1" : "=r"(bits) : "f"(y), "r"(zw));
-        s128 xy;
-        /* matching device: reuse the X register for the low pair. */
-        asm("ppacw %0,%1,%2" : "=r"(xy) : "r"(bits), "0"(scale));
-        func_00331BC4(&self->motion, m2c_ee_ppacw(zw, xy));
+        /* matching device: keep Y in f2 until the low pair is packed. */
+        register f32 y asm("$f2") = 1.0f;
+        const f32 minWeight = 0.5f;
+        /* matching device: clamp the weight in place before scaling X and Z. */
+        asm("max.s %0,%0,%1" : "+f"(weight) : "f"(minWeight));
+        asm("min.s %0,%0,%1" : "+f"(weight) : "f"(y));
+        f32 scale = weight * 0.8f;
+        func_00331BC4(&self->motion, m2c_ee_vec4_bits(scale, y, scale, 0.0f));
     }
     Vec v = self->motion.velocity;
     self->fast = __builtin_sqrtf(dot(v, v)) >= limit * 0.5f;
