@@ -1961,3 +1961,6 @@ _ZZ13func_0012FF24E4keys = 0x0072F400; // type:data
 _ZGVZ13func_0012FF24E4keys = 0x0072F3F8; // type:data
 _ZN10C_006A2E50C2EPK4Nameni = 0x00103AB0; // type:func
 _ZN10C_006A2E50C1EPK4Nameni = 0x00103BCC; // type:func
+_ZN10C_006B73B8C2EP6Params = 0x003A0E9C; // type:func
+_ZN10C_006B73B8C1EP6Params = 0x003A13B4; // type:func
+_ZTV10C_006B73B8 = 0x006B73B8; // type:data
