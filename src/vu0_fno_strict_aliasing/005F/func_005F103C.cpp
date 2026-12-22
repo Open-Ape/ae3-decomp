@@ -5,6 +5,8 @@ typedef float Vec __attribute__((vector_size(16)));
 
 /* Sound names are 32-byte buffers filled in place. */
 struct Name { char text[32]; } __attribute__((aligned(16)));
+/* matching device: retail holds this name twice; a type of its own gives the second use its own constant. */
+struct NameAgain { char text[32]; } __attribute__((aligned(16)));
 struct Talk { u8 pad[5]; bool busy; };
 
 /* Layout shared with func_005EFA74. Names inferred from the phone animation and sound calls. */
@@ -115,8 +117,8 @@ extern "C" void func_005F103C(Self *self)
     case 9: {
         f32 last = func_0037F008(self->animation) - 0.5333333f;
         if (func_0037EFCC(self->animation) <= last) {
-            Name name = {"COM3_NSYS_Keitai_Kaihei"};
-            func_0036252C(&name, self->position, 64, 64, 0, 0, 0, 1.0f);
+            NameAgain name = {"COM3_NSYS_Keitai_Kaihei"};
+            func_0036252C((const Name *)&name, self->position, 64, 64, 0, 0, 0, 1.0f);
             func_0037F0C0(self->animation, last, 0.0f);
             self->active = false;
             self->state = 3;

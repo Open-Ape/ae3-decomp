@@ -369,57 +369,74 @@ def is_text(data):
     return all(c >= 0x20 and c != 0x7F or c in b"\t\n\r\x1b" for c in data)
 
 
-def main():
-    arguments = [a for a in sys.argv[1:] if a != "--unresolved"]
-    if not arguments:
-        sys.exit(__doc__)
-    path, wanted = pathlib.Path(arguments[0]), set(arguments[1:])
+class Report:
+    """What the comparison of one object found: lines to print, names that match completely, and whether all is well."""
+
+    def __init__(self):
+        self.lines, self.matched, self.skipped, self.compared, self.ok = [], [], [], 0, True
+
+
+def compare(path, retail, wanted=(), show_unresolved=False):
     obj = Object(path.read_bytes())
-    comparison = Comparison(obj, Retail(BASEROM))
+    comparison = Comparison(obj, retail)
     sizes, open_functions = function_sizes(), located_only()
-    all_ok, compared = True, 0
+    report = Report()
+    say = report.lines.append
     for name, section in obj.misplaced:
-        print(f"{name}: code in section {section} is not compared: DIFFERS (section)")
-        all_ok = False
+        say(f"{name}: code in section {section} is not compared: DIFFERS (section)")
+        report.ok = False
     for index in sorted(obj.functions):
         for name, value, size, address in sorted(obj.functions[index], key=lambda f: f[1]):
             if wanted and name not in wanted:
                 continue
-            compared += 1
+            report.compared += 1
             is_open = name in open_functions  # its address is known, its code is not expected to match yet
             retail_size = sizes.get(address)
             if sizes and retail_size != size:
                 # The whole function must match: a shorter or longer version is not a match, whatever its bytes.
                 text = f"retail function is {retail_size} bytes" if retail_size else "no function starts at its address"
-                print(f"{name}: {size} bytes: not matched yet (located only, {text})" if is_open else
-                      f"{name}: {size} bytes, {text}: DIFFERS (size)")
-                all_ok &= is_open
+                say(f"{name}: {size} bytes: not matched yet (located only, {text})" if is_open else
+                    f"{name}: {size} bytes, {text}: DIFFERS (size)")
+                report.ok &= is_open
                 continue
             relocated, unresolved, difference = comparison.function(index, value, size, address)
             if difference and is_open:
-                print(f"{name}: {size} bytes: not matched yet (located only, {difference})")
+                say(f"{name}: {size} bytes: not matched yet (located only, {difference})")
                 continue
-            all_ok &= difference is None
-            print(f"{name}: {size} bytes, {relocated} relocated fields, {len(unresolved)} unresolved: "
-                  f"{'DIFFERS' if difference else 'OK'} ({difference or 'matches'})")
-            if "--unresolved" in sys.argv:
+            report.ok &= difference is None
+            say(f"{name}: {size} bytes, {relocated} relocated fields, {len(unresolved)} unresolved: "
+                f"{'DIFFERS' if difference else 'OK'} ({difference or 'matches'})")
+            if not difference and not unresolved:
+                report.matched.append(name)
+            if show_unresolved:
                 for offset, kind, sym in obj.relocations.get(index, ()):
                     if offset in unresolved:
                         target = obj.symbols[sym][0] or obj.sections[obj.symbols[sym][3]]["name"]
-                        print(f"    +0x{offset - value:X}: relocation type {kind} to {target}")
+                        say(f"    +0x{offset - value:X}: relocation type {kind} to {target}")
     # Named data defined in this object (zlib's z_errmsg, a table called D_XXXXXXXX) must have the retail contents.
     for name, value, kind, index, size, _ in obj.symbols if not wanted else ():
         if kind == STT_OBJECT and obj.has_data(index) and obj.contents(index) and address_of(name) is not None:
-            compared += 1
+            report.compared += 1
             problem = comparison.item_difference(index, value, address_of(name), size=size or None)
-            all_ok &= problem is None
-            print(f"{name}: data, {size} bytes: {f'DIFFERS ({problem})' if problem else 'same as retail'}")
-    if obj.skipped and not wanted:
-        print(f"{path.name}: not compared, no known address: {', '.join(obj.skipped)}")
-    if not compared:
+            report.ok &= problem is None
+            say(f"{name}: data, {size} bytes: {f'DIFFERS ({problem})' if problem else 'same as retail'}")
+    if not wanted:
+        report.skipped = obj.skipped
+        if obj.skipped:
+            say(f"{path.name}: not compared, no known address: {', '.join(obj.skipped)}")
+    if not report.compared:
         # e.g. a library file none of whose functions has been located in the game yet
-        print(f"{path.name}: no functions with a known address (nothing to compare)")
-    sys.exit(0 if all_ok else 1)
+        say(f"{path.name}: no functions with a known address (nothing to compare)")
+    return report
+
+
+def main():
+    arguments = [a for a in sys.argv[1:] if a != "--unresolved"]
+    if not arguments:
+        sys.exit(__doc__)
+    report = compare(pathlib.Path(arguments[0]), Retail(BASEROM), set(arguments[1:]), "--unresolved" in sys.argv)
+    print("\n".join(report.lines))
+    sys.exit(0 if report.ok else 1)
 
 
 if __name__ == "__main__":

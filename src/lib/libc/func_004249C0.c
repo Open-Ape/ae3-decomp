@@ -234,10 +234,6 @@ _Unwind_Word func_004249C0(const unsigned char *op_ptr, const unsigned char *op_
         case 0x1e:
         case 0x21:
         case 0x22:
-        case 0x24:
-        case 0x25:
-        case 0x26:
-        case 0x27:
         case 0x29:
         case 0x2a:
         case 0x2b:

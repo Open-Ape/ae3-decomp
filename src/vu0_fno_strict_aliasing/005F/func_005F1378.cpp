@@ -12,6 +12,8 @@ struct Actor {
 };
 struct Pad { u8 pad0[0x20]; Vec left; u8 pad30[0x60]; Vec right; };
 struct Speaker { u8 pad[5]; u8 busy; };
+/* matching device: retail holds this name twice; a type of its own gives the second use its own constant. */
+struct NameAgain { char text[32]; } __attribute__((aligned(16)));
 struct Self {
     u8 pad[0x30];
     s128 pos;
@@ -182,8 +184,8 @@ extern "C" void func_005F1378(Self *self)
     case 9: {
         f32 end = func_0037F008(self->model) - 0.5333333015f;
         if (func_0037EFCC(self->model) <= end) {
-            Name name = {"COM3_NSYS_Keitai_Kaihei"};
-            func_0036252C(&name, self->pos, 64, 64, 0, 0, 0, 1.0f);
+            NameAgain name = {"COM3_NSYS_Keitai_Kaihei"};
+            func_0036252C((const Name *)&name, self->pos, 64, 64, 0, 0, 0, 1.0f);
             func_0037F0C0(self->model, end, 0.0f);
             self->state = 3;
         }

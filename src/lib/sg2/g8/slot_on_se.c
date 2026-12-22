@@ -204,7 +204,7 @@ void func_003F8690(s32 arg0) {
     vc = func_00400B58(mod->f18);
     voice = func_00400890(vc);
     if (voice == -1) {
-        func_00403BA8("sg2mod.c", 0x426, "slot_on_se", "warning! There were no left slot");
+        func_00403BA8("sg2mod.c", 0x426, "slot_on_se", "warning! There were no left slots in Sg2SlotFreeSearch()\n");
         return;
     }
     func_003FE360(2, vc, mod->f4, mod->f0, slot->f40, ent->b1);

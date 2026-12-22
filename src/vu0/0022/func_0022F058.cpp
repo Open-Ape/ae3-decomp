@@ -941,7 +941,7 @@ void func_0022F058(Title *self, Step *step)
                 func_0025B208(step, 25, 0);
             } else if (!D_00647930 && input.down(0x400) && input.down(0x800) && input.down(0x2000)
                        && input.down(0x4000) && input.down(2)) {
-                sound("COM2_SYS_StageClear_Peac");
+                sound("COM2_SYS_StageClear_Peace");
                 func_0025B284(select, -1);
                 func_0025B284(step, 22);
             }
