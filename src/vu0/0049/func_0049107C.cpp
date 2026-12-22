@@ -1,0 +1,158 @@
+/* matching device: enable VU0 vector arithmetic with -mvu0-use-vf1-vf31. */
+#include "common.h"
+
+typedef float v4sf __attribute__((vector_size(16)));
+typedef int v4si __attribute__((vector_size(16)));
+typedef long long v2di __attribute__((vector_size(16)));
+
+/* matching device: vf0 supplies the constant lanes. */
+register v4sf vz asm("vf0");
+
+static inline u128 Q(v4sf a) { return (u128)a; }
+static inline u128 Q(v4si a) { return (u128)a; }
+static inline v4sf F(u128 a) { return (v4sf)a; }
+
+static inline u128 MakeVec4(f32 x, f32 y, f32 z, f32 w)
+{
+    v4si xy;
+    u128 zw;
+    /* matching device: pack the scalar lanes without a memory round trip. */
+    __asm__("ppacw %0,%1,%2" : "=r"(xy) : "r"(y), "r"(x));
+    __asm__("ppacw %0,%1,%2" : "=r"(zw) : "r"(w), "r"(z));
+    return Q(__builtin_mips5900_ppacw((v4si)zw, xy));
+}
+
+struct Vec4 {
+    u128 q;
+    Vec4() {}
+    Vec4(u128 a) { q = a; }
+};
+
+struct Matrix {
+    Vec4 r[4];
+    Matrix();
+};
+
+/* Position, rotation, scale and pitch of a part. Names are inferred from the matrix product. */
+struct Part {
+    u8 pad0[0xF0];
+    u128 position;
+    u128 rotation;
+    u128 scale;
+    u8 pad120[0x10];
+    f32 pitch;
+};
+
+extern "C" {
+s128 func_0044BD3C(f32, f32, f32, f32);
+f32 func_0036DA14(f32);
+f32 func_0036DBF4(f32);
+v4sf *func_00441F70(Matrix *, const Matrix *, const Matrix *);
+Matrix func_0010647C(u128);
+Matrix func_0049107C(const Part *self);
+}
+
+struct Rows {
+    u128 x;
+    v4si y;
+    u128 z;
+    v4sf w;
+    Rows() {}
+    Rows(const Rows &m) { x = m.x; y = m.y; z = m.z; w = m.w; }
+};
+extern "C" void func_00441F40(Rows *);
+
+static inline Rows Translate(u128 t)
+{
+    Rows m;
+    func_00441F40(&m);
+    v4sf w;
+    w = __builtin_mips5900_vmove(7, (v4sf)t, w);
+    w = __builtin_mips5900_vmove(8, vz, w);
+    v2di z = (v2di)(__int128_t)0;
+    /* The axis variable is reused for the Z row, as in func_003A1C70. */
+    u128 axis = (u128)vz;
+    v2di r3 = __builtin_mips5900_pcpyud(z, (v2di)__builtin_mips5900_prot3w((v4si)axis));
+    v2di r1 = __builtin_mips5900_pcpyud(r3, z);
+    u128 r0 = (u128)__builtin_mips5900_prot3w((v4si)r1);
+    axis = (u128)__builtin_mips5900_prot3w((v4si)r0);
+    m.w = w;
+    m.y = (v4si)r1;
+    m.x = r0;
+    m.z = axis;
+    return Rows(m);
+}
+
+struct M44 {
+    v4sf r0, r1, r2, r3;
+};
+
+struct ScaleMatrix {
+    v4sf r[4];
+    ScaleMatrix() {}
+    ScaleMatrix &scale(v4sf s)
+    {
+        v4sf z = __builtin_mips5900_vsub(11, s, s, s);
+        v4sf x = __builtin_mips5900_vsub(14, s, s, s);
+        s = __builtin_mips5900_vsub(13, s, s, s);
+        r[1] = s;
+        r[0] = x;
+        r[2] = z;
+        r[3] = vz;
+        return *this;
+    }
+};
+
+static inline M44 Scale(u128 v)
+{
+    ScaleMatrix m;
+    M44 t;
+    func_00441F40((Rows *)&m);
+    t.r3 = vz;
+    m.scale((v4sf)v);
+    t.r0 = m.r[0];
+    t.r1 = m.r[1];
+    t.r2 = m.r[2];
+    return t;
+}
+
+static inline Matrix operator*(const Matrix &a, const M44 &b)
+{
+    Matrix r;
+    func_00441F70(&r, &a, (const Matrix *)&b);
+    return r;
+}
+
+static inline Matrix operator*(const Rows &a, const Matrix &b)
+{
+    Matrix r;
+    func_00441F70(&r, (const Matrix *)&a, &b);
+    return r;
+}
+
+static inline Matrix operator*(const Matrix &a, const Matrix &b)
+{
+    Matrix r;
+    func_00441F70(&r, &a, &b);
+    return r;
+}
+
+static inline Matrix RotX(f32 a)
+{
+    Matrix m;
+    f32 s = func_0036DA14(a);
+    f32 c = func_0036DBF4(a);
+    u128 r0 = MakeVec4(1.0f, 0.0f, 0.0f, 0.0f), r1 = func_0044BD3C(0.0f, c, s, 0.0f),
+         r2 = func_0044BD3C(0.0f, -s, c, 0.0f), r3 = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
+    m.r[0].q = r0;
+    m.r[1].q = r1;
+    m.r[2].q = r2;
+    m.r[3].q = r3;
+    return Matrix(m);
+}
+
+/* The transform of a part: translation, rotation, pitch and scale. */
+Matrix func_0049107C(const Part *self)
+{
+    return Translate(self->position) * func_0010647C(self->rotation) * RotX(self->pitch) * Scale(self->scale);
+}

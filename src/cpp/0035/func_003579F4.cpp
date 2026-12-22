@@ -1,0 +1,92 @@
+#include "common.h"
+
+/* The game's copy of the GCC 3.2 reference-counted string. Only the parts used here. */
+struct Rep {
+    u32 length;
+    u32 capacity;
+    s32 references;
+};
+
+struct String;
+extern "C" void func_00626EF0(String *);
+
+struct String {
+    char *data;
+    Rep *rep() const { return (Rep *)data - 1; }
+    void leak()
+    {
+        if (rep()->references >= 0)
+            func_00626EF0(this);
+    }
+    char *begin()
+    {
+        leak();
+        return data;
+    }
+    char *end()
+    {
+        leak();
+        return data + rep()->length;
+    }
+};
+
+/* A packet for the debug host: a header followed by the text. */
+struct Packet {
+    u16 length;
+    u16 reserved;
+    u16 protocol;
+    u8 source;
+    u8 destination;
+    u32 extra;
+    char text[1];
+};
+
+/* The host interrupt handler is assumed to change the volatile fields. */
+struct Channel {
+    volatile u8 busy;
+    s32 socket;
+    volatile s32 length;
+    volatile s32 sent;
+    Packet *send;
+    void *receive;
+    volatile s32 received;
+};
+
+extern "C" {
+extern Channel D_00742308;
+extern u8 D_00742440[];
+extern u8 D_00742840[];
+u8 func_00436E30(s32, s32);
+}
+
+#define UNCACHED(p) ((u32)(p) | 0x20000000)
+
+/* Sends a line of text to the debug host. The narrow callee result keeps the last call from becoming a jump. */
+extern "C" s32 func_003579F4(void *, String *text)
+{
+    D_00742308.busy = 1;
+    D_00742308.length = 0;
+    D_00742308.sent = 0;
+    D_00742308.received = 0;
+    Packet *packet = (Packet *)UNCACHED(D_00742440);
+    D_00742308.receive = (void *)UNCACHED(D_00742840);
+    D_00742308.send = packet;
+
+    char *out = packet->text;
+    s32 count = 0;
+    for (char *in = text->begin(); in != text->end(); ++in) {
+        char *dst = out;
+        ++out;
+        ++count;
+        *dst = *in;
+    }
+    *out = 0;
+    D_00742308.length = count + 13;
+    packet->length = D_00742308.length;
+    packet->reserved = 0;
+    packet->protocol = 0xE000;
+    packet->source = 'E';
+    packet->destination = 'H';
+    packet->extra = 0;
+    return func_00436E30(D_00742308.socket, 'H');
+}
