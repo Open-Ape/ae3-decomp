@@ -23,7 +23,7 @@ experimental recompilation, is used alongside it as a research tool.
 
 The compiler is found: Sony EE GCC 3.2 with `-Os` reproduces the game's code byte for byte (see
 [docs/build/toolchain.md](docs/build/toolchain.md)); some parts were built with `-O2` instead (the Sg2 sound engine,
-the C library and SDK code, and a few other modules: `src/lib/sg2/`, `src/m2c_o2/`). splat finds 27,127 functions (5,399,368 bytes of code) in
+the C library and SDK code, and a few other modules: `src/lib/sg2/`, `src/m2c_o2/`). the split has 27,161 functions (5,399,284 bytes of code) in
 `.text` of the NTSC-U executable. Matched so far, per version ([ByteMatch](https://bytematch.dev/Open-Ape/ae3-decomp) tracks each update):
 
 | Version | Executable | Functions matched | Code bytes matched |
@@ -42,7 +42,7 @@ library functions carry their real names (identified by their code), 22 function
 named from its own assert messages, and the game's copies of zlib 1.2.1, Lua 5.0
 and expat 1.95.8 are built from their original sources (`src/lib/`: 48 zlib, 378 Lua and 152 expat functions
 located so far); everything else still uses
-placeholder names and types. 181 functions that were assembly in the original program (kernel call stubs, the C
+placeholder names and types. 182 functions that were assembly in the original program (kernel call stubs, the C
 library's MMI string routines, program entry) are listed in `config/original_asm.txt` and counted apart.
 `python3 tools/progress.py` prints the current numbers.
 
