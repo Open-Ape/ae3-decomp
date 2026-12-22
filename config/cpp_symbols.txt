@@ -1964,3 +1964,7 @@ _ZN10C_006A2E50C1EPK4Nameni = 0x00103BCC; // type:func
 _ZN10C_006B73B8C2EP6Params = 0x003A0E9C; // type:func
 _ZN10C_006B73B8C1EP6Params = 0x003A13B4; // type:func
 _ZTV10C_006B73B8 = 0x006B73B8; // type:data
+_ZGVZ13func_0016BAF0E6spline = 0x00731E20; // type:data
+_ZGVZ13func_0016BAF0E4last = 0x00731E28; // type:data
+_ZZ13func_0016BAF0E6spline = 0x00731E30; // type:data
+_ZZ13func_0016BAF0E4last = 0x00731E70; // type:data
