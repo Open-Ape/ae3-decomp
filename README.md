@@ -28,8 +28,8 @@ the C library and SDK code, and a few other modules: `src/lib/sg2/`, `src/m2c_o2
 
 | Version | Executable | Functions matched | Code bytes matched |
 |---|---|---|---|
-| NTSC-U | `SCUS_975.01` | 26,590 of 27,161 (97.90 %) | 86.20 % |
-| PAL | `SCES_536.42` | 26,590 of 27,161 (97.90 %) | 86.20 % |
+| NTSC-U | `SCUS_975.01` | 26,663 of 27,161 (98.17 %) | 86.59 % |
+| PAL | `SCES_536.42` | 26,663 of 27,161 (98.17 %) | 86.60 % |
 
 Both versions are built from the same source files: the PAL executable holds the same code at other addresses, and
 the few functions that differ carry their PAL lines in the same file ([docs/build/versions.md](docs/build/versions.md)).
@@ -42,7 +42,7 @@ library functions carry their real names (identified by their code), 22 function
 named from its own assert messages, and the game's copies of zlib 1.2.1, Lua 5.0
 and expat 1.95.8 are built from their original sources (`src/lib/`: 48 zlib, 378 Lua and 152 expat functions
 located so far); everything else still uses
-placeholder names and types. 182 functions that were assembly in the original program (kernel call stubs, the C
+placeholder names and types. 203 functions that were assembly in the original program (kernel call stubs, MPEG motion compensation, the C
 library's MMI string routines, program entry) are listed in `config/original_asm.txt` and counted apart.
 `python3 tools/progress.py` prints the current numbers.
 
