@@ -3734,3 +3734,4 @@ func_003FB818 = 0x003FB818; // type:func
 func_003FBC70 = 0x003FBC70; // type:func
 func_003FCDB8 = 0x003FCDB8; // type:func
 func_003FF530 = 0x003FF530; // type:func
+func_003B9258 = 0x003B9258; // type:func size:0x18
