@@ -1,0 +1,112 @@
+#include "common.h"
+
+struct Name { u128 lo, hi; };
+
+struct Arena {
+    u8 pad0[0x40];
+    s32 character;
+};
+
+struct Actor {
+    u8 pad0[0x2C0];
+    Arena *arena;
+    u8 pad2C4[0x2D2C - 0x2C4];
+    s32 voice;
+};
+
+extern "C" {
+extern const char D_00701A10[], D_00701A18[], D_00701A20[], D_00701A28[], D_00701A38[], D_00701A50[];
+extern const char D_00701A68[], D_00701A78[], D_00701A88[], D_00701A98[], D_00701AA8[], D_00701AB8[];
+extern const char D_00701AC8[], D_00701AE0[], D_00701AF8[], D_00701B08[], D_00701B20[], D_00701B38[];
+extern const char D_00701B50[], D_00701B68[], D_00701B80[], D_00701B90[], D_00701BA8[], D_00701BB8[];
+extern const char D_00701BD0[], D_00701BE8[];
+void func_0035AB88(Name *, const char *);
+s32 func_00362178(const Name &);
+s32 func_00364818(const Name &);
+}
+
+struct Cue : Name {
+    Cue() {}
+    Cue(const char *text) { func_0035AB88(this, text); }
+};
+
+extern "C" s32 func_002ED174(Actor *self, s32 voice)
+{
+    s32 result = 0;
+    Cue cue;
+    switch (voice) {
+    case 1:
+        result = func_00362178(Cue(D_00701A10));
+        break;
+    case 2:
+        func_0035AB88(&cue, D_00701A18);
+        result = func_00362178(cue);
+        break;
+    case 3:
+        func_0035AB88(&cue, D_00701A20);
+        result = func_00362178(cue);
+        break;
+    case 4:
+    case 5:
+        func_0035AB88(&cue, D_00701A28);
+        result = func_00364818(cue);
+        break;
+    case 6:
+        func_00362178(Cue(D_00701A38));
+        func_0035AB88(&cue, D_00701A50);
+        result = func_00364818(cue);
+        break;
+    case 7:
+        func_0035AB88(&cue, D_00701A68);
+        result = func_00364818(cue);
+        break;
+    case 8:
+        func_0035AB88(&cue, D_00701A78);
+        result = func_00364818(cue);
+        break;
+    case 9:
+        func_0035AB88(&cue, D_00701A88);
+        result = func_00364818(cue);
+        break;
+    case 10:
+        func_0035AB88(&cue, D_00701A98);
+        result = func_00364818(cue);
+        break;
+    case 11:
+        func_0035AB88(&cue, D_00701AA8);
+        result = func_00364818(cue);
+        break;
+    case 12:
+        func_0035AB88(&cue, D_00701AB8);
+        result = func_00364818(cue);
+        break;
+    case 13:
+        func_0035AB88(&cue, D_00701AC8);
+        result = func_00364818(cue);
+        break;
+    case 14:
+        func_0035AB88(&cue, D_00701AE0);
+        result = func_00364818(cue);
+        break;
+    case 15:
+        func_0035AB88(&cue, D_00701AF8);
+        result = func_00364818(cue);
+        break;
+    case 16: {
+        Cue cues[] = {D_00701B08, D_00701B20, D_00701B38, D_00701B50, D_00701B68};
+        result = func_00362178(cues[self->arena->character]);
+        break;
+    }
+    case 17: {
+        Cue cues[] = {D_00701B80, D_00701B90, D_00701BA8, D_00701BB8, D_00701BD0};
+        result = func_00362178(cues[self->arena->character]);
+        break;
+    }
+    case 18:
+        func_0035AB88(&cue, D_00701BE8);
+        result = func_00364818(cue);
+        break;
+    }
+    self->voice = voice;
+    return result;
+}
