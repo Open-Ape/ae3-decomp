@@ -1,0 +1,277 @@
+/* matching device: -mvu0-use-vf1-vf31 is the shared folder option. */
+#include "common.h"
+#include "m2c_ee_packed.h"
+
+struct Name { s128 lo, hi; };
+typedef void (*State)();
+
+/* A negative count is unused. A maximum of zero or less means unlimited. */
+struct Slot {
+    s16 count, maximum;
+    bool disabled;
+    u8 pad5;
+
+    bool ready() const { bool r; if (maximum <= 0 || (r = false, count > 0)) r = true; return r; }
+    bool blocked() const { return disabled; }
+};
+
+/* The player body, 0x70 bytes into the player. */
+struct Body {
+    u8 pad0[0x1D0];
+    Slot slots[4];
+    u8 pad1E8[0x28];
+    s128 position;
+    u8 pad220[0x4B4];
+    f32 speed;
+    u8 pad6D8[0x16];
+    s16 cameraDelay;
+    s16 timerA, timerB;
+    s32 flags;
+    u8 pad6F8[4];
+    s32 debug;
+    s32 mode;
+    u8 pad704[4];
+    s32 weapon;
+    u8 pad70C[0x10];
+    s32 step;
+    u8 pad720[0x20];
+    State state;
+    u8 pad744[0x10];
+    bool canClimb, canFall;
+    u8 pad756[0x2A];
+    s32 buzzer;
+};
+
+struct Player {
+    u8 pad0[0x70];
+    Body body;
+    u8 pad7F4[0x1C];
+};
+struct Buttons { s32 held, pressed; };
+struct Pad { u8 pad0[0x18]; Buttons buttons; };
+struct SaveState { u8 pad0[0x24]; s32 flags; };
+
+extern "C" {
+extern s32 D_00635470, D_00693A4C;
+extern f32 D_00635488;
+extern Pad D_006496F8;
+extern SaveState D_00693A28;
+extern const s128 D_00700BB0, D_00700BC0;
+extern Name D_00700BD0, D_00700BF0, D_00700C10, D_00700C30, D_00700C50, D_00700C70, D_00700C90;
+extern const char D_00700CB0[], D_00700CC8[];
+void func_002BC154(Body *, const Name *);
+void func_002BD378(const Name *, s32);
+void func_002BD3D8(const Name *, s32);
+void func_002BFDD4();
+s32 func_002BFE0C();
+void func_002E4D14(Body *, s32);
+s32 func_002E4E1C(Body *, s32);
+s32 func_002E4E2C(Body *, s32);
+void func_002E9D04(Body *);
+s32 func_002EA150(Body *);
+s32 func_002EA2A8(Body *);
+void func_002EA36C(Body *);
+void func_0035AB88(Name *, const char *);
+void func_00362178(const Name *);
+void func_0036252C(const Name *, s128, s32, s32, s32, s32, s32, f32);
+void func_002DEEB4();
+void func_002E2AA8();
+void func_002E2CA4();
+}
+
+#define FIELD(p, t, o) (*(t *)((u8 *)(p) + (o)))
+
+static inline f32 getY(s128 v)
+{
+    f32 y;
+    /* matching device: read the rotated Y lane as a float. */
+    asm("sll %0,%1,0" : "=r"(y) : "r"(m2c_ee_prot3w(v)));
+    return y;
+}
+
+#define REFILL(slot, amount) \
+    if (slot.count >= 0 && slot.maximum >= 0) { \
+        slot.count += amount; \
+        if (slot.maximum < slot.count) \
+            slot.count = slot.maximum; \
+    }
+
+static inline bool usable(Body *body, s32 slot)
+{
+    if (slot == 3)
+        return body->slots[3].ready() || func_002BFE0C();
+    return body->slots[slot].ready();
+}
+
+static inline void equip(Player *self, Body *body, s32 slot)
+{
+    Name name;
+    body->weapon = slot;
+    func_002E9D04(&self->body);
+    func_0035AB88(&name, D_00700CB0);
+    func_0036252C(&name, FIELD(self, s128, 0x280), 64, 64, 0, 0, 0, 1.0f);
+}
+
+static inline bool shouldFall(Body *body)
+{
+    bool fall = false;
+    if (getY(body->position) < -100.0f || (body->canFall && func_002EA2A8(body)))
+        fall = true;
+    return fall;
+}
+
+extern "C" void func_00551830(Player *self)
+{
+    Body *body = &self->body;
+    func_002EA36C(body);
+    FIELD(self, s128, 0x2A0) = FIELD(self, s128, 0x2B0);
+    FIELD(self, s128, 0x2B0) = D_00700BB0;
+    FIELD(self, s128, 0x2C0) = D_00700BC0;
+    self->body.flags &= 0xFFF80000;
+    if (self->body.flags & 0x2000000) {
+        self->body.flags |= 0x20;
+        FIELD(self, f32, 0x798) = 1.0f;
+    }
+    func_002E4D14(body, 0);
+    if (self->body.cameraDelay > 0)
+        self->body.cameraDelay--;
+    if (self->body.timerA > 0)
+        self->body.timerA--;
+    if (FIELD(self, f32, 0x740) >= 0.0f)
+        FIELD(self, f32, 0x740) -= D_00635488;
+    if (FIELD(self, f32, 0x798) >= 0.0f)
+        FIELD(self, f32, 0x798) -= D_00635488;
+
+    if (D_00635470 != 2) {
+        Pad *pad = &D_006496F8;
+        Buttons *buttons = &pad->buttons;
+        if ((pad->buttons.held & 0x4000) && (pad->buttons.pressed & 0x100)) {
+            if (self->body.debug & 4)
+                self->body.debug &= ~6;
+            else if (self->body.debug & 2)
+                self->body.debug |= 4;
+            else
+                self->body.debug |= 2;
+        }
+        if (((buttons->held & 0x4000) && (buttons->pressed & 0x40)) || ((buttons->pressed & 0x4000) && (buttons->held & 0x40))) {
+            s32 debug = body->debug;
+            body->debug = (u8)(debug & 1) ? debug & ~1 : debug | 1;
+        }
+        if ((buttons->held & 0x4000) && (buttons->pressed & 0x200)) {
+            REFILL(body->slots[1], 15)
+            REFILL(body->slots[2], 15)
+            REFILL(body->slots[3], 15)
+            D_00693A28.flags |= 1;
+        }
+    }
+    if (D_00635470 != 2 && func_002E4E1C(body, 13) && func_002E4E1C(body, 14)) {
+        body->step = 0;
+        body->state = func_002DEEB4;
+        body->flags |= 0x10;
+    }
+    {
+        Name name = D_00700BD0;
+        func_002BD3D8(&name, 2);
+    }
+    if (func_002E4E1C(body, 11) || func_002E4E1C(body, 10) || (body->flags & 0x40000000)) {
+        if (!(body->flags & 0x8000000)) {
+            if (!(body->flags & 0x800000)) {
+                body->flags |= 0x800000;
+                if (!(body->flags & 0x1000000)) {
+                    {
+                        Name name = D_00700BF0;
+                        func_002BD378(&name, 0);
+                    }
+                }
+                {
+                    Name name = D_00700C10;
+                    func_002BD378(&name, 0);
+                }
+                {
+                    Name name = D_00700C30;
+                    func_002BC154(&self->body, &name);
+                }
+                body->cameraDelay = 30;
+            }
+        } else if (func_002E4E2C(body, 11) || func_002E4E2C(body, 10)) {
+            if (body->buzzer < 0) {
+                Name name;
+                func_0035AB88(&name, D_00700CC8);
+                func_00362178(&name);
+                body->buzzer = 50;
+            }
+        }
+    }
+    if (body->buzzer >= 0)
+        body->buzzer--;
+    if (body->flags & 0x800000) {
+        if ((body->flags & 0x8000000) || (!func_002E4E1C(body, 11) && !func_002E4E1C(body, 10) && !(body->flags & 0x40000000))) {
+            body->flags &= ~0x800000;
+            /* matching device: read the name after the flag store. */
+            asm("" : "=m"(D_00700C50) : "m"(body->flags));
+            {
+                /* matching device: copy the halves by hand in t5 and t4; the asm lines are empty. */
+                register s128 lo asm("t5");
+                s128 hi;
+                lo = D_00700C50.lo;
+                hi = D_00700C50.hi;
+                asm("" : "+r"(lo) : : "t6", "t7");
+                asm("" : "+r"(hi) : : "t6", "t7");
+                Name name;
+                name.lo = lo;
+                name.hi = hi;
+                func_002BD3D8(&name, 2);
+            }
+            if (!(body->flags & 0x1000000)) {
+                {
+                    Name name = D_00700C70;
+                    func_002BD378(&name, 0);
+                }
+            }
+            {
+                Name name = D_00700C90;
+                func_002BC154(&self->body, &name);
+            }
+        }
+        if (body->cameraDelay > 0 && body->speed < 0.2f)
+            body->cameraDelay = -1;
+    }
+    if (!(body->flags & 0x80000)) {
+        s32 slot = -1;
+        if (func_002E4E2C(body, 6))
+            slot = 0;
+        else if (func_002E4E2C(body, 7))
+            slot = 1;
+        else if (func_002E4E2C(body, 9))
+            slot = 2;
+        else if (func_002E4E2C(body, 8))
+            slot = 3;
+        if (slot == 3) {
+            if ((body->slots[3].ready() || func_002BFE0C()) && !body->slots[slot].blocked())
+                equip(self, body, slot);
+        } else if (slot != -1) {
+            if (body->slots[slot].ready() && !body->slots[slot].blocked())
+                equip(self, body, slot);
+        }
+        if (body->weapon == 3) {
+            if (!body->slots[3].ready() && !func_002BFE0C())
+                equip(self, body, 0);
+        } else if (!body->slots[body->weapon].ready())
+            equip(self, body, 0);
+    }
+    body->flags |= 0x10000;
+    if (body->weapon == 3 && func_002E4E2C(body, 15)) {
+        if ((body->flags & 0x1000000) || (D_00693A4C & 1) == 0 || !func_002E4E1C(body, 12))
+            func_002BFDD4();
+    }
+    body->mode = 14;
+    if (body->canClimb && body->state != func_002E2AA8 && func_002EA150(body)) {
+        body->state = func_002E2AA8;
+        body->step = 0;
+        body->flags |= 0x200010;
+    } else if (body->state != func_002E2CA4 && shouldFall(body)) {
+        body->step = 0;
+        body->flags |= 0x200010;
+        body->state = func_002E2CA4;
+    }
+}
