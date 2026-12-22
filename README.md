@@ -1,15 +1,14 @@
 <p align="center"><img src="docs/images/open-ape-logo.png" alt="Open-Ape" width="160"></p>
 
-# ae3-decomp
+<h1 align="center">ae3-decomp</h1>
 
-[![NTSC-U](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Open-Ape/ae3-decomp/main/docs/progress.json)](docs/build/versions.md)
-[![PAL](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Open-Ape/ae3-decomp/main/docs/progress_SCES_536.42.json)](docs/build/versions.md)
-[![NTSC-J](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Open-Ape/ae3-decomp/main/docs/progress_SCPS_150.96.json)](docs/build/versions.md)
-[![NTSC-U code](https://bytematch.dev/Open-Ape/ae3-decomp.svg?mode=shield&label=NTSC-U%20code&measure=matched_code_percent&version=SCUS_975.01)](https://bytematch.dev/Open-Ape/ae3-decomp/SCUS_975.01)
-[![PAL code](https://bytematch.dev/Open-Ape/ae3-decomp.svg?mode=shield&label=PAL%20code&measure=matched_code_percent&version=SCES_536.42)](https://bytematch.dev/Open-Ape/ae3-decomp/SCES_536.42)
-[![NTSC-J code](https://bytematch.dev/Open-Ape/ae3-decomp.svg?mode=shield&label=NTSC-J%20code&measure=matched_code_percent&version=SCPS_150.96)](https://bytematch.dev/Open-Ape/ae3-decomp/SCPS_150.96)
-[![Repository check](https://github.com/Open-Ape/ae3-decomp/actions/workflows/check.yml/badge.svg)](https://github.com/Open-Ape/ae3-decomp/actions/workflows/check.yml)
-[![Discord](https://img.shields.io/badge/Discord-join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/NeUzz78wzC)
+<p align="center">
+<a href="https://bytematch.dev/Open-Ape/ae3-decomp/SCUS_975.01"><img src="https://bytematch.dev/Open-Ape/ae3-decomp.svg?mode=shield&label=NTSC-U&measure=matched_code_percent&version=SCUS_975.01" alt="NTSC-U: matched code"></a>
+<a href="https://bytematch.dev/Open-Ape/ae3-decomp/SCES_536.42"><img src="https://bytematch.dev/Open-Ape/ae3-decomp.svg?mode=shield&label=PAL&measure=matched_code_percent&version=SCES_536.42" alt="PAL: matched code"></a>
+<a href="https://bytematch.dev/Open-Ape/ae3-decomp/SCPS_150.96"><img src="https://bytematch.dev/Open-Ape/ae3-decomp.svg?mode=shield&label=NTSC-J&measure=matched_code_percent&version=SCPS_150.96" alt="NTSC-J: matched code"></a>
+<a href="https://github.com/Open-Ape/ae3-decomp/actions/workflows/check.yml"><img src="https://github.com/Open-Ape/ae3-decomp/actions/workflows/check.yml/badge.svg" alt="Repository check"></a>
+<a href="https://discord.gg/NeUzz78wzC"><img src="https://img.shields.io/badge/Discord-join%20us-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
+</p>
 
 A matching decompilation of **Ape Escape 3** for PlayStation 2: C and C++ source code that compiles to the same machine
 code as the game's executable. One source tree serves the American, the European and the Japanese version (*Saru! Get
