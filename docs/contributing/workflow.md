@@ -112,8 +112,11 @@ timer routines of the SDK.
 
 - 164 of them have a source here, a C function around the instruction, and count as matched: 162 kernel call stubs,
   `SetT2` and `_sceSDC` (`src/lib/sdk/`).
-- 28 (5,524 bytes) have none. The split (`asm/`) stands for them, and `tools/progress.py` reports them on their own
-  line.
+- 28 (5,524 bytes) have an assembly source in `src/asm/`, written by hand with names and comments. `include/asm.h` has
+  the register names and the `LEAF` and `END` macros. `tools/build.sh` compares them like every other function.
+
+Only functions on this list may have an assembly source: `tools/compare_all.py` fails otherwise. Compiled code needs a
+source in C or C++, and the game's bytes written as data are never a source, in assembly either.
 
 Add a function to the list only when its retail code shows that it was written by hand, by instructions or a use of
 registers that the compiler never produces, and say in the pull request what that is. 128-bit instructions alone show

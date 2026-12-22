@@ -31,7 +31,6 @@ void func_00447240(void *self) {
     s32 state;
     void *first;
 
-
     state = -1;
     if (BOSS_FIELD(u8 *, 0x88) == 0) {
         if (!(BOSS_FIELD(f32 *, 0x7C) > 0.0f)) {

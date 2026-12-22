@@ -5,7 +5,6 @@ s128 *func_001EFBA4();                /* extern */
 M2C_UNK func_001EFC78();                 /* extern */
 s32 func_003704E8();              /* extern */
 s32 func_0037052C();                          /* extern */
-void func_003755E0(s128 arg0, s128);                /* static */
 extern void *D_00697F10;
 extern M2C_UNK D_00714140;
 

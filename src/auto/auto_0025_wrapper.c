@@ -11,11 +11,11 @@ void func_00256C94() {
 }
 
 void func_0025D618();
-void func_0025D534() {
-    func_0025D618();
+void func_0025D534(void *arg0) {
+    func_0025D618(arg0);
 }
 
 void func_0025D618();
-void func_0025D548() {
-    func_0025D618();
+void func_0025D548(void *arg0) {
+    func_0025D618(arg0);
 }

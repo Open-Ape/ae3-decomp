@@ -1,5 +1,6 @@
 /* matching device: enable VU0 operations with -mvu0-use-vf1-vf31. */
 #include "common.h"
+#include "demo_disc.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 typedef int Words __attribute__((vector_size(16)));
@@ -244,14 +245,7 @@ extern Input D_006496F8;
 extern Pad D_00699D38[];
 extern u8 D_00698E48[];
 extern void *D_006981A8;
-/* Is this a demo disc? The Japanese version compares the language number, the later versions keep the answer in a flag. */
 extern s32 D_006354CC;
-#ifdef VERSION_SCPS_15096
-static inline bool isDemo() { return D_006354CC == 1; }
-#else
-extern bool D_00647930;
-static inline bool isDemo() { return D_00647930; }
-#endif
 extern s32 D_00635470;
 extern f32 D_00635488;
 extern const Vec D_00647CB0[], D_00648070[], D_00648340[], D_00648890[];

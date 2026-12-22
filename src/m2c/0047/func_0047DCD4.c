@@ -6,6 +6,6 @@ void func_0020AF68();
 void func_00103DD8();
 
 
-void func_0047DCD4() {
-    func_00103DD8();
+void func_0047DCD4(void *arg0) {
+    func_00103DD8(arg0);
 }

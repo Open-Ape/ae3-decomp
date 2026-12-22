@@ -3,27 +3,21 @@
 // _M_deallocate (func_004CDFC0). Named via config/cpp_symbols.txt (D1 and D2 share retail's one copy).
 typedef unsigned int size_t;
 struct Elem;
-extern "C" void func_0041A3B0(void *p) throw();
+extern "C" {
+void func_0041A3B0(void *p) throw();
+void func_004CD384(Elem *p) throw();
+void func_004CDFC0(Elem **p, size_t n) throw();
+void func_004CDFE0(void *p, size_t n) throw();
+}
 #ifdef VERSION_SCPS_15096
 // The Japanese elements are vectors instead of lists: the inline ~Elem only releases the storage.
-extern "C" {
-void func_004CDFE0(Elem **p, size_t n) throw();
-void func_004CE000(void **p, size_t n) throw();
-}
-inline void deallocateElements(Elem **p, size_t n) { func_004CDFE0(p, n); }
 struct Elem {
     void **_M_start;
     void **_M_finish;
     void **_M_end_of_storage;
-    void destroy() { func_004CE000(_M_start, _M_end_of_storage - _M_start); }
+    void destroy() { func_004CDFE0(_M_start, _M_end_of_storage - _M_start); }
 };
 #else
-extern "C" {
-void func_004CD384(Elem *p) throw();
-void func_004CDFE0(void *p, int n) throw();
-void func_004CDFC0(Elem **p, size_t n) throw();
-}
-inline void deallocateElements(Elem **p, size_t n) { func_004CDFC0(p, n); }
 struct Elem {
     void *f0;
     void destroy()
@@ -59,7 +53,7 @@ struct Vec {
     const_iterator end() const { return const_iterator(_M_finish); }
     size_t size() const { return size_t(end() - begin()); }
     Elem *&operator[](size_t n) { return *(begin() + n); }
-    ~Vec() { deallocateElements(_M_start, _M_end_of_storage - _M_start); }
+    ~Vec() { func_004CDFC0(_M_start, _M_end_of_storage - _M_start); }
 };
 struct M_004CDF24 : Vec {
     ~M_004CDF24();

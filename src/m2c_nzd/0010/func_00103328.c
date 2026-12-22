@@ -11,7 +11,7 @@ extern s32 D_0062F024;
 
 s32 func_003B2AE0(s32, s32, s32, s32, f32 *, f32 *, s32);
 
-void func_00103328(s32 arg0, s32 arg1, u16 *idx, Vtx16 *vtx, s32 arg4) {
+void * func_00103328(s32 arg0, s32 arg1, u16 *idx, Vtx16 *vtx, s32 arg4) {
     f32 v[4][4];
     f32 col[4];
     u32 w;
@@ -36,5 +36,5 @@ void func_00103328(s32 arg0, s32 arg1, u16 *idx, Vtx16 *vtx, s32 arg4) {
         v[i][1] = vtx[idx[i % 3]].y;
         v[i][2] = vtx[idx[i % 3]].z;
     }
-    func_003B2AE0(arg0, arg1, arg4, 4, col, &v[0][0], 0);
+    return func_003B2AE0(arg0, arg1, arg4, 4, col, &v[0][0], 0);
 }

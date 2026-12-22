@@ -245,15 +245,10 @@ extern "C" Action *func_0033D5B4(Action *self)
     Record *record = func_00208ECC(actor->hit.kind);
     f32 power = actor->hit.power;
     f32 volume = 1.0f;
-    /* matching device: make s2 the common result of the reaction branches. */
-#ifdef VERSION_SCPS_15096
-    /* matching device: keep the key in s3. */
+    /* matching device: keep the key in s3, which leaves s2 for the common result of the reaction branches. */
     register s128 held asm("s3") = key;
     asm("" : "=r"(key) : "0"(held));
     Action *next = 0;
-#else
-    register Action *next asm("s2") = 0;
-#endif
     if (func_00350784(actor->status)) {
         next = func_0033DF84(actor);
         actor->savedFacing = actor->facing;

@@ -117,7 +117,7 @@ struct Grid {
 
 extern "C" {
 /* matching device: no argument is set for this call, although the matched definition takes the grid. */
-Entry *func_001DE9D4(void) throw();
+Entry *func_001DE9D4(void *) throw();
 /* matching device: the first result is passed on as a plain word and the second is used as a byte pointer. */
 s32 func_0028A31C(void) throw();
 u8 *func_0028A4B0(s32, s32) throw();
@@ -134,7 +134,7 @@ static inline bool TestBit(u16 *mask, s32 i) { u16 *word = mask + (i >> 4); retu
 extern "C" Entry *func_001DEAF0(Grid *self, Desc *desc, s32 arg)
 {
     /* matching device: the reference keeps the pointer in a stack temporary, where push_back takes its address. */
-    Entry *const &entry = func_001DE9D4();
+    Entry *const &entry = func_001DE9D4(self);
     u8 *pixels = func_0028A4B0(func_0028A31C(), self->f141C);
     u32 bucket = desc->id % 100;
     entry->id = desc->id;

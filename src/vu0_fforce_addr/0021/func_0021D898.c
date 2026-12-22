@@ -36,14 +36,14 @@ static inline f32 InitialLength(v4sf d)
 }
 
 typedef struct { u16 count, indices[]; } Selection;
-Selection *func_004E3C14(Owner *);
+Selection *func_004E3C14();
 s32 func_0021B788(Entry *, s128, f32);
 
 Entry *func_0021D898(Table *table, s128 point)
 {
     Entry *result = 0;
     f32 best = 3.4028235e38f;
-    Selection *selection = func_004E3C14(table->owner);
+    Selection *selection = func_004E3C14(table->owner, point);
     int i;
     for (i = 0; i < selection->count; i++) {
         if (!(u8)func_0021B788(table->entries + selection->indices[i], point, 0.0f))

@@ -17,7 +17,7 @@ void func_004DEAF8(void *arg0) {
     s32 var_t6_3;
     void *var_t6;
 
-    func_0025B550();
+    func_0025B550(arg0);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_006ADEC8;
     func_0028E6A4(arg0 + 0x238);
     var_t6 = arg0 + 0x7D0;

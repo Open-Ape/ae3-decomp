@@ -9,7 +9,7 @@ extern "C" {
 s32 func_001E96DC(void) throw();
 s32 func_001DF43C(s32 a, s32 b, u32 c) throw();
 #ifdef VERSION_SCPS_15096
-void func_004CDFE0(void *p, unsigned int n) throw();
+void func_004CDFC0(void *p, unsigned int n) throw();
 #else
 void func_004CE000(void *p, unsigned int n) throw();
 #endif
@@ -77,7 +77,7 @@ struct Vector {
     typedef __normal_iterator<T> iterator;
     explicit Vector(const allocator &__a = allocator()) : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
 #ifdef VERSION_SCPS_15096
-    ~Vector() { func_004CDFE0(_M_start, _M_end_of_storage - _M_start); }
+    ~Vector() { func_004CDFC0(_M_start, _M_end_of_storage - _M_start); }
 #else
     ~Vector() { func_004CE000(_M_start, _M_end_of_storage - _M_start); }
 #endif

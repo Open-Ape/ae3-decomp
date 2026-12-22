@@ -22,7 +22,7 @@ releases of Sony's compiler:
 
 Most of the vector library libvu0 is in `src/vu0/0040/`, and some small functions are in `src/m2c/` and `src/m2c_o2/`.
 The routines that were assembly in the original program are listed in `config/original_asm.txt`: most of the kernel call
-stubs have a source here, libmpeg's motion compensation and the exception and thread switch code have none.
+stubs have a source here, libmpeg's motion compensation and the exception and thread switch code are in `src/asm/`.
 
 The sources under `ps2sdk/` adapt the public EE kernel routines from `sifrpc.c`, `glue.c`, and `timer.c`. The local
 copies retain the upstream notices and Academic Free License 2.0. They use the project types and the declarations needed

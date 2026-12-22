@@ -4,12 +4,12 @@
 s32 func_003FBCE8(s32, u32, u16, u16);
 s32 func_00400900(s32);
 u32 func_00400890(s32);
-u8 *func_00400920(void);
+u8 *func_00400920(s32);
 
 void func_003FEC18(s32 arg0, u16 arg1, u16 arg2) {
     u8 *p;
 
-    p = func_00400920();
+    p = func_00400920(arg0);
     if (func_00400900(arg0) != 0) {
         *(u16 *)(p + 0x6C) = arg1;
         *(u16 *)(p + 0x6E) = arg2;

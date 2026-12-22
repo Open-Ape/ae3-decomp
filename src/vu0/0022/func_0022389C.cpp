@@ -148,12 +148,10 @@ extern "C" void func_0022389C(Menu *m)
         void *pad = D_00699D38;
         s32 old = m->selected;
         s32 direction = func_0038AA78(pad, 4);
-#ifndef VERSION_SCPS_15096
         /* matching device: the two empty barriers lengthen the live range of pad, so it gets s6 and
-           the page copy in the row loop gets s5. */
+           the page copy in the row loop gets s5. Only the later versions need them. */
         asm("" : "+r"(direction));
         asm("" : "+r"(direction));
-#endif
         if (direction == 4 || direction == 8)
             ++m->selected;
         if (direction == 3 || direction == 7)

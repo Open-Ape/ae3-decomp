@@ -38,7 +38,7 @@ s128 func_0031F900(void *arg0) {
         temp_vf1_2 = EE_vaddy_xyw(temp_vf1, temp_vf1);
         var_vf1 = EE_vmulq_xyzw(temp_vf3, EE_vaddz_xyzw(temp_vf1_2, temp_vf1_2));
     } else {
-        var_vf1 = EE_qmtc2_ni(func_0031E088());
+        var_vf1 = EE_qmtc2_ni(func_0031E088(arg0));
     }
     return EE_qmfc2_ni(var_vf1);
 }

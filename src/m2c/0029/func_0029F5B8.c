@@ -1,4 +1,6 @@
 #include "common.h"
+#include "demo_disc.h"
+
 typedef struct { s128 lo, hi; } Key;
 typedef struct { void (*callback)(void); _Bool initialized; } Task;
 typedef struct { u8 pad[8]; float start, unused, end; } Gauge;
@@ -25,14 +27,6 @@ void func_00536F1C();
 void func_00537CAC(s32, f32);
 void func_00538558(void *, f32, f32);
 void func_0053A288(s32, f32);
-/* Is this a demo disc? The Japanese version compares the language number, the later versions keep the answer in a flag. */
-#ifdef VERSION_SCPS_15096
-extern s32 D_006354CC;
-static inline _Bool isDemo(void) { return D_006354CC == 1; }
-#else
-extern u8 D_00647930;
-static inline _Bool isDemo(void) { return D_00647930; }
-#endif
 extern void * D_006925C0;
 extern Task D_006925C8;
 extern Gauge *D_006925DC;

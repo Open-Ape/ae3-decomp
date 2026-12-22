@@ -28,7 +28,7 @@ static inline v4si Vec4One(f32 z, f32 w)
 extern v4si D_00699D90;
 extern v4si D_00699DA0;
 extern v4si D_00699DB0;
-void func_00391184(void);
+void func_00391184(f32);
 f32 func_0041D658(f32);
 f32 func_0036DA14(f32);
 f32 func_0036DBF4(f32);
@@ -37,7 +37,7 @@ void func_00390C10(f32 x)
 {
     f32 t;
 
-    func_00391184();
+    func_00391184(x);
     t = x * 0.1f;
     if (x < 0.5f) {
         t += (1.0f - func_0036DBF4(x * 6.2831855f)) * 0.25f;

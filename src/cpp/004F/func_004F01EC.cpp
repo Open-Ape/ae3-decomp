@@ -1,4 +1,5 @@
 #include "common.h"
+#include "demo_disc.h"
 
 struct Name { u128 a, b; };
 /* Partial layouts. Field names are placeholders. */
@@ -6,11 +7,6 @@ struct Stage { u8 pad[0x28]; void *field28; };
 
 extern "C" {
 extern f32 D_00635488;
-#ifdef VERSION_SCPS_15096
-extern s32 D_006354CC;
-#else
-extern bool D_00647930;
-#endif
 extern Stage *D_00649434;
 extern const Name D_006E6F10, D_006E6F30;
 extern const char D_006E6F50[], D_006E6F58[];
@@ -42,10 +38,6 @@ void *func_0029BB38(const Name &, bool);
 void *func_002BE028();
 void func_0035AB88(Name *, const char *);
 }
-
-#ifdef VERSION_SCPS_15096
-static inline bool IsModeOne() { return D_006354CC == 1; }
-#endif
 
 struct Scene {
     u8 pad[0x34];
@@ -103,11 +95,7 @@ extern "C" void *func_004F01EC(Scene *self)
         break;
     }
     if (self->state == 2) {
-#ifdef VERSION_SCPS_15096
-        if (IsModeOne())
-#else
-        if (D_00647930)
-#endif
+        if (isDemo())
             return func_00221CF4(D_006E6F50);
         switch (self->next) {
         default:

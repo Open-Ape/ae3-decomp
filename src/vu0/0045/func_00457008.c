@@ -21,7 +21,6 @@ typedef float v4sf __attribute__((vector_size(16)));
 #define EE_qmtc2_ni(a) ((s128)(a))
 static inline s128 EE_vadd_xyzw(s128 a, s128 b) { v4sf x = (v4sf)a, y = (v4sf)b; return (s128)__builtin_mips5900_vadd(15, x, y, x); }
 
-
 /* matching device: pack float pairs in the EE vector lanes. */
 static inline s128 MakeVector(f32 x, f32 y, f32 z, f32 w) {
     v4si xy, zw;

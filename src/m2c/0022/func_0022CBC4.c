@@ -1,4 +1,5 @@
 #include "common.h"
+#include "demo_disc.h"
 
 typedef struct {
     const char *name;
@@ -16,15 +17,6 @@ s32 strcmp(const char *, const char *);
 extern s32 D_00649910;
 extern const char D_006E6D10[], D_006E6D18[], D_006E6D20[], D_006E6D28[], D_006E6D30[];
 extern Entry D_006E7030[], D_006E7140[];
-
-/* Is this a demo disc? The Japanese version compares the language number, the later versions keep the answer in a flag. */
-#ifdef VERSION_SCPS_15096
-extern s32 D_006354CC;
-static inline _Bool isDemo(void) { return D_006354CC == 1; }
-#else
-extern u8 D_00647930;
-static inline _Bool isDemo(void) { return D_00647930; }
-#endif
 
 const char *func_0022CBC4(const char *key, u8 useSecond)
 {

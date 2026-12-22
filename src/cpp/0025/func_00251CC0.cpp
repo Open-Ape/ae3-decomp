@@ -56,7 +56,7 @@ void func_0024DD54(Dir *d);
 
 struct Scanner { String name; void *target; };
 extern "C" {
-s32 func_00251BC8();
+s32 func_00251BC8(void *);
 void func_00627128(String *, const char *, Alloc *);
 s32 func_0049BF08(String *, const String *, const String *);
 void func_0024E5BC(void *, const char *);
@@ -72,7 +72,7 @@ static inline void destroy(String *s, Alloc *a)
 
 extern "C" s32 func_00251CC0(Scanner *o,const char *path)
 {
-    if (!func_00251BC8()) return 0;
+    if (!func_00251BC8(o)) return 0;
     String s;
     Alloc a;
     String t1,t2;

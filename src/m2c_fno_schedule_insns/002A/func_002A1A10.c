@@ -7,7 +7,6 @@ void func_0038BE18(M2C_UNK *);
 extern M2C_UNK D_006925C8;
 extern u8 D_006925D8[4];
 
-
 void func_002A1A10(s32 arg0, s32 arg1) {
     s32 temp_s0;
 

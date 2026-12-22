@@ -1,5 +1,4 @@
 #include "common.h"
-#include "m2c_macros.h"
 
 f32 func_00256070(f32);                             /* extern */
 

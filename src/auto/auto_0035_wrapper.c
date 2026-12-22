@@ -8,6 +8,6 @@ void func_003506F8(void *self, s128 pos) {
 }
 
 void func_0020AF68();
-void func_003575FC() {
-    func_0020AF68();
+void func_003575FC(void *arg0) {
+    func_0020AF68(arg0);
 }

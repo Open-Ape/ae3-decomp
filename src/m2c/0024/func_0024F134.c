@@ -15,11 +15,11 @@ typedef struct {
     E_0024F134 *entries;
 } S_0024F134;
 
-s32 func_0024EFCC(S_0024F134 *p);
+s32 func_0024EFCC(u8 *, s32);
 
-u8 *func_0024F134(S_0024F134 *p)
+u8 *func_0024F134(S_0024F134 *p, s32 arg1)
 {
-    s32 i = func_0024EFCC(p);
+    s32 i = func_0024EFCC(p, arg1);
     u8 *r;
 
     if (i >= 0) {

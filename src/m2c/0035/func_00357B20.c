@@ -4,7 +4,7 @@
 M2C_UNK func_005B3320();
 M2C_UNK func_00626FB0();
 
-void func_00357B20(void *arg0)
+void func_00357B20(void *arg0, void *arg1)
 {
   void *new_var4;
   s32 *new_var3;
@@ -22,10 +22,10 @@ void func_00357B20(void *arg0)
   {
     if (temp_t5 != 0)
     {
-      func_00626FB0(temp_t5);
+      func_00626FB0(temp_t5, arg1);
     }
     *((s32 *) (arg0 + 0x40)) = (s32) ((*new_var) - 4);
     return;
   }
-  func_005B3320(new_var4);
+  func_005B3320(new_var4, arg1);
 }

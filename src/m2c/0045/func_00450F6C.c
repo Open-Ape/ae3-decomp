@@ -6,7 +6,7 @@ f32 func_0010F78C(void *, s32);
 f32 func_0010F7FC(void *, s32);
 s32 func_0010F818(void *, s32);
 void *func_0020B130(const void *);
-s32 func_00450C48(void);
+s32 func_00450C48(u8 *);
 int sprintf(char *, const char *, ...);
 extern char D_006BA018;
 extern char D_006BA2F0;
@@ -18,7 +18,7 @@ char *func_00450F6C(void *arg0, char *arg1) {
     s64 temp_s0;
     void *temp_s1;
 
-    s32 show = func_00450C48();
+    s32 show = func_00450C48(arg0);
     var_t7 = &D_006BA018;
     if (show != 0) {
         temp_s1 = M2C_FIELD(func_0020B130(arg0 + 0x10), void **, 0xE0);

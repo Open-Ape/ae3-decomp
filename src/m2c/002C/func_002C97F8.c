@@ -13,7 +13,7 @@ void func_002C97F8(void *arg0) {
         M2C_FIELD(arg0, f32 *, 0x22C) = 0.05f;
     }
     M2C_FIELD(arg0, f32 *, 0x23C) = (f32) (temp_f1 + D_00635488);
-    func_002C6484();
+    func_002C6484(arg0);
     func_002C773C(arg0, 0x03030303, 0.3f);
     if (M2C_FIELD(arg0, f32 *, 0x23C) > 1.0f) {
         M2C_FIELD(arg0, f32 *, 0x23C) = 0.0f;

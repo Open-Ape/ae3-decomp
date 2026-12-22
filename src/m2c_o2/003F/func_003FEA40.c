@@ -7,10 +7,10 @@
    li 12 / li 3. */
 
 s32 func_00400900(s32);
-s32 *func_00400920(void);
+s32 *func_00400920(s32);
 
 void func_003FEA40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    s32 *p = func_00400920();
+    s32 *p = func_00400920(arg0);
     if (func_00400900(arg0) != 0) {
         s32 x = 0;
         s32 a, b, c;

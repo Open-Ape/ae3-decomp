@@ -10,7 +10,7 @@ typedef struct {
 } Mgr;
 
 extern Mgr *D_006496D8;
-extern u32 func_00512970(void *);
+extern u32 func_00512970(void *, f32);
 extern u8 func_00512898(void *, void *, f32);
 
 u8 func_002664FC(void *self, f32 f)
@@ -22,7 +22,7 @@ u8 func_002664FC(void *self, f32 f)
         if (m->begin == m->end) {
             r = 0;
         } else {
-            u32 i = func_00512970(m->rng);
+            u32 i = func_00512970(m->rng, f);
             m->index = i;
             if (i < (u32)(m->end - m->begin)) {
                 u8 *e = (u8 *)m->begin + i * 4;

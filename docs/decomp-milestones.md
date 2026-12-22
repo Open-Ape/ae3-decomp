@@ -1,16 +1,16 @@
 # Decompilation milestones
 
-Every function that was compiled from C or C++ is matched, in all three versions of the game (December 22, 2026):
+Every function of the game is matched, in all three versions (December 22, 2026):
 
 | Version | Functions matched | Code bytes matched |
 |---|---:|---:|
-| NTSC-U `SCUS_975.01` | 27,135 of 27,163 (99.90 %) | 5,393,820 of 5,399,344 (99.90 %) |
-| PAL `SCES_536.42` | 27,135 of 27,163 (99.90 %) | 5,394,672 of 5,400,196 (99.90 %) |
-| NTSC-J `SCPS_150.96` | 26,957 of 26,985 (99.90 %) | 5,329,312 of 5,334,836 (99.90 %) |
+| NTSC-U `SCUS_975.01` | 27,163 of 27,163 (100.00 %) | 5,399,344 of 5,399,344 (100.00 %) |
+| PAL `SCES_536.42` | 27,163 of 27,163 (100.00 %) | 5,400,196 of 5,400,196 (100.00 %) |
+| NTSC-J `SCPS_150.96` | 26,985 of 26,985 (100.00 %) | 5,334,836 of 5,334,836 (100.00 %) |
 
-The other 28 functions (5,524 bytes) of each version were assembly in the original program and have no source
-(`config/original_asm.txt`). `python3 tools/progress.py --complete` prints the numbers and fails if a compiled function
-is not matched. They are about code: the game's data is not part of them, and no complete executable is linked yet.
+28 of the functions (5,524 bytes) were assembly in the original program and have assembly sources (`src/asm/`); all others
+are written in C or C++. `python3 tools/progress.py --complete` prints the numbers and fails if a function is not
+matched. They are about code: the game's data is not part of them, and no complete executable is linked yet.
 
 ## The checkpoints
 
@@ -40,7 +40,7 @@ Both shares over time, at the end of the day. The number of functions changed a 
 | December 18 | 24,333 of 27,127 | 89.70 % | 59.52 % |
 | December 20 | 25,135 of 27,127 | 92.66 % | 65.81 % |
 | December 21 | 26,039 of 27,162 | 95.87 % | 80.41 % |
-| December 22 | 27,135 of 27,163 | 99.90 % | 99.90 % |
+| December 22 | 27,163 of 27,163 | 100.00 % | 100.00 % |
 
 The byte share grew late because the large functions came last.
 

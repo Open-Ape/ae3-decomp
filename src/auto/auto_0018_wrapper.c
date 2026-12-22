@@ -6,6 +6,6 @@ void *func_00181598(void *prev) {
 }
 
 void func_00276780();
-void func_001881B0() {
-    func_00276780();
+void func_001881B0(int *arg0, const void *arg1) {
+    func_00276780(arg0, arg1);
 }

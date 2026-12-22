@@ -23,7 +23,6 @@ static inline f32 EE_sqrtt(f32 x) { f32 r; __asm__("nop\n\tnop\n\tsqrt.s %0,%1" 
 static inline s128 EE_vadd_xyzw(s128 a, s128 b) { v4sf x = (v4sf)a, y = (v4sf)b; return (s128)__builtin_mips5900_vadd(15, x, y, x); }
 static inline s128 EE_vsub_xyzw(s128 a, s128 b) { v4sf x = (v4sf)a, y = (v4sf)b; return (s128)__builtin_mips5900_vsub(15, x, y, x); }
 
-
 /* matching device: reduce the packed name comparison to a scalar. */
 static inline int Equal(s128 lhs, s128 rhs) {
     v4si eq = __builtin_mips5900_pceqw((v4si)lhs, (v4si)rhs);
@@ -54,7 +53,7 @@ void func_00475694(void *arg0) {
     void *candidate;
 
     if (M2C_FIELD(arg0, u8 *, 0x158) != 0) {
-        func_0020AF68();
+        func_0020AF68(arg0);
     } else {
         position = M2C_FIELD(arg0, s128 *, 0xF0);
         end = M2C_FIELD(arg0, s128 *, 0x130);

@@ -31,12 +31,12 @@ Everything runs on Linux, or on Windows in WSL (Ubuntu).
 5. Check one function: `bash tools/check_one.sh src/m2c/0010/func_00100B24.c --diff`. It takes seconds and shows your
    code next to retail where they differ.
 6. Before a pull request: `bash tools/prepush.sh`. It checks the repository, builds NTSC-U and every other version that
-   is set up, and fails if a function differs or a compiled function has no matching source. This takes a few minutes
-   with many processor cores.
+   is set up, and fails if a function differs or has no matching source. This takes a few minutes with many processor
+   cores.
 
 ## What there is to do
 
-Every compiled function matches. The work that is left is to make the sources better while they keep matching: real
+Every function matches. The work that is left is to make the sources better while they keep matching: real
 names and types, shared headers, fewer matching devices, the game's data, and descriptions of how things work. See
 [docs/contributing/workflow.md](docs/contributing/workflow.md#what-is-left-to-do) and
 [docs/ROADMAP.md](docs/ROADMAP.md).

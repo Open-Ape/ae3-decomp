@@ -25,7 +25,6 @@ void func_00275E64(void *, s32);
 Name func_0035AB88(const char *);
 void func_0037D93C(s32, const char *);
 s32 func_0044D5D0(void *);
-s32 sprintf(char *, const char *, ...);
 extern M2C_UNK D_00630260;
 extern void *D_00649D60;
 extern M2C_UNK D_006A34A0;

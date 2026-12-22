@@ -37,10 +37,9 @@ s32 func_0024BFF8(void *arg0) {
             func_001DA880(var_s1, temp_a1, 1, 0);
             func_001DB798(var_s1, M2C_FIELD(var_s0, s32 *, 0x10));
         }
-#ifdef VERSION_SCPS_15096
-        /* The Japanese version forms this address here already, for the call of func_001DB164 below. */
+        /* matching device: nothing uses this variable, but with it the Japanese version forms the address here already,
+           for the call of func_001DB164 below. */
         s32 *id = var_s0 + 0xC;
-#endif
         temp_a1_2 = M2C_FIELD(var_s0, s32 *, 0xC);
         if (temp_a1_2 >= 0) {
             func_001DA880(var_s1, temp_a1_2, 1, 0);
@@ -79,11 +78,7 @@ s32 func_0024BFF8(void *arg0) {
 #endif
         temp_a2 = M2C_FIELD(var_s0, s32 *, 0x14);
         if (temp_a2 >= 0) {
-#ifdef VERSION_SCPS_15096
-            func_001DB164(var_s1, id, temp_a2);
-#else
             func_001DB164(var_s1, var_s0 + 0xC, temp_a2);
-#endif
             func_001DA880(var_s1, M2C_FIELD(var_s0, s32 *, 0xC), 1, 0);
             func_001DB798(var_s1, M2C_FIELD(var_s0, s32 *, 0xC));
             M2C_FIELD(var_s0, s32 *, 0x14) = -1;

@@ -10,4 +10,4 @@ The functions here match with EE GCC 3.2 build 030926 at `-O2 -G0` (`build.compi
 the other prebuilt libraries in `src/lib/`. The string and memory routines (`memcpy`, `strlen`, `strcmp`, ...) use the
 r5900's 128-bit instructions and match with other compilers; they are in `src/lib/sdk/`, in `991111-no-gcse/`,
 `991111-no-gcse-align2/` and `040921-no-gcse-no-sched/`. `setjmp` and `longjmp` were assembly in the original program
-and have no source here (`config/original_asm.txt`).
+and are in `src/asm/setjmp.S`.

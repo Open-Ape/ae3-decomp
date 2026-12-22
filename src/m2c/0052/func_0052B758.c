@@ -1,4 +1,5 @@
 #include "common.h"
+#include "demo_disc.h"
 #include "m2c_macros.h"
 
 void func_0029AD68(void *, s32);
@@ -10,15 +11,6 @@ extern u8 D_00649910[];
 extern M2C_UNK D_006F1598;
 extern M2C_UNK D_006F15A0;
 extern M2C_UNK D_006F15C8;
-
-/* Is this a demo disc? The Japanese version compares the language number, the later versions keep the answer in a flag. */
-#ifdef VERSION_SCPS_15096
-extern s32 D_006354CC;
-static inline _Bool isDemo(void) { return D_006354CC == 1; }
-#else
-extern u8 D_00647930;
-static inline _Bool isDemo(void) { return D_00647930; }
-#endif
 
 /* Each 24-byte record indexes a run of flag bytes. */
 void func_0052B758(void *self)

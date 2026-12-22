@@ -4,11 +4,6 @@
 M2C_UNK func_001043E8();        /* extern */
 M2C_UNK func_0010AD6C();             /* extern */
 M2C_UNK func_0010CD9C();                      /* extern */
-s32 func_00451C14(void *arg0);                      /* static */
-/*
-Decompilation failure in function func_00485D64:
-Cannot find jtbl target jtbl_label_00485DC8
-*/
 
 void func_0046456C(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x58) != 0xD) {

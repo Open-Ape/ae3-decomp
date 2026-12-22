@@ -43,7 +43,6 @@ extern void func_0013FEA0(void);
 
 extern int func_0026CC60(void);
 
-
 extern char D_00699D38[];
 extern u8 D_00632748;
 extern void *D_006A59F8;

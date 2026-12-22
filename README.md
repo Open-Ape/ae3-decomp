@@ -22,18 +22,19 @@ the game's own code compiled for PC with its own renderer, no emulation.
 
 ## Status
 
-Every function that was compiled from C or C++ is matched, in all three versions.
+Every function of the game is matched, in all three versions.
 
 | Version | Executable | Functions matched | Code bytes matched |
 |---|---|---|---|
-| NTSC-U | `SCUS_975.01` | 27,135 of 27,163 (99.90 %) | 99.90 % |
-| PAL | `SCES_536.42` | 27,135 of 27,163 (99.90 %) | 99.90 % |
-| NTSC-J | `SCPS_150.96` | 26,957 of 26,985 (99.90 %) | 99.90 % |
+| NTSC-U | `SCUS_975.01` | 27,163 of 27,163 (100.00 %) | 100.00 % |
+| PAL | `SCES_536.42` | 27,163 of 27,163 (100.00 %) | 100.00 % |
+| NTSC-J | `SCPS_150.96` | 26,985 of 26,985 (100.00 %) | 100.00 % |
 
-The other 28 functions (5,524 bytes) were assembly in the original program and have no source here: MPEG motion
-compensation, program entry, exception and thread switching, `setjmp` and `longjmp`, a cache routine and a kernel call
-stub. Another 164, nearly all of them kernel call stubs, were assembly too; they are written as C functions around the
-instruction and count as matched. `config/original_asm.txt` lists both groups.
+The sources are C and C++, except for 28 functions (5,524 bytes) that were assembly in the original program and are
+assembly here too (`src/asm/`): MPEG motion compensation, program entry, exception and thread switching, `setjmp` and
+`longjmp`, a cache routine and a kernel call. Another 164, nearly all of them kernel call stubs, were assembly as well;
+they are written as C functions around the instruction. `config/original_asm.txt` lists both groups, and the build
+refuses an assembly source for any other function.
 
 **Matched** means that the compiled function is the same as in the executable, byte for byte and at its exact length.
 Addresses are filled in by the linker's rules and compared too, and so are the function's strings, constants and jump

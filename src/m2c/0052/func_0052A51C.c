@@ -1,4 +1,5 @@
 #include "common.h"
+#include "demo_disc.h"
 
 typedef struct { s128 a, b; } Key;
 #define AT(t, o) (*(t *)(self + (o)))
@@ -19,14 +20,6 @@ void func_001E7464(s32, int);
 void func_001E744C(s32, int);
 void func_0035AB88(Key *, const char *);
 s32 func_001E8BE8(const char *, const char *, const Key *);
-/* Is this a demo disc? The Japanese version compares the language number, the later versions keep the answer in a flag. */
-#ifdef VERSION_SCPS_15096
-extern s32 D_006354CC;
-static inline _Bool isDemo(void) { return D_006354CC == 1; }
-#else
-extern u8 D_00647930;
-static inline _Bool isDemo(void) { return D_00647930; }
-#endif
 extern const char *D_006F1078[];
 extern char D_006F0D90[];
 extern char D_006F0DC8[];

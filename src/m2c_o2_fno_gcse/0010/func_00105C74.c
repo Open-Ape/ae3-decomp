@@ -6,7 +6,7 @@ s32 func_001C55B4(void **, s32);
 f32 func_00105A18(s32, s32);
 s32 func_00105C24(f32 *, s32, f32);
 
-void func_00105C74(void **owner, s32 idx, f32 fparg0) {
+s32 func_00105C74(void **owner, s32 idx, f32 fparg0) {
     f32 sp[10];
     f32 *var_s1;
     f32 temp_f0;
@@ -22,5 +22,5 @@ void func_00105C74(void **owner, s32 idx, f32 fparg0) {
         *var_s1 = temp_f0 * M2C_FIELD(temp_s2, f32 *, 0x20);
         var_s1 += 1;
     } while (var_s0 < 0xA);
-    func_00105C24(sp, 0xA, fparg0);
+    return func_00105C24(sp, 0xA, fparg0);
 }

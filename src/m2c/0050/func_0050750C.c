@@ -12,7 +12,6 @@ extern M2C_UNK D_0073BE70;
 extern M2C_UNK D_0073BEB0;
 extern M2C_UNK D_0073BF50;
 
-
 s32 func_0050750C(u8 *self, s32 cursor) {
     /* matching device: align the two matrix copies and their shared work buffer. */
     u8 sp[0x120] __attribute__((aligned(16)));

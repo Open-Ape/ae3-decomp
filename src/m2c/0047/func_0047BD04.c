@@ -10,10 +10,6 @@ M2C_UNK func_0020C0F8(f32, f32, f32, f32);      /* extern */
 M2C_UNK func_0047E1C0();                         /* extern */
 extern M2C_UNK D_006BFC50;
 
-
-
-
-
 void func_0047BD04(void *arg0) {
     u32 var_t6;
 

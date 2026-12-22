@@ -15,7 +15,7 @@ struct Obj {
 
 extern Clock D_00693A28;
 extern f32 D_00635488;
-void func_00551830(void);
+void func_00551830(void *);
 void func_00552188(Obj *);
 
 void func_005516D0(Obj *p)
@@ -32,7 +32,7 @@ void func_005516D0(Obj *p)
             c->seconds = 0x57E3F;
         }
     }
-    func_00551830();
+    func_00551830(p);
     p->update(p->sub);
     func_00552188(p);
 }

@@ -1,14 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_003A73E8(M2C_UNK);                     /* extern */
-s32 func_003A8360(void *);                          /* extern */
-s32 memcmp(M2C_UNK *, M2C_UNK);              /* extern */
-s32 strcmp(s32, s32);                        /* extern */
-extern M2C_UNK D_00720138;
-extern M2C_UNK D_007201D0;
-extern M2C_UNK D_007201D8;
+s32 func_003A8360(void *, const char *);                          /* extern */
 
-s32 func_003A8EB0(void *arg0) {
-    return ~func_003A8360(M2C_FIELD(arg0, s32 *, 8) + 0x20) != 0;
+s32 func_003A8EB0(void *arg0, const char *arg1) {
+    return ~func_003A8360(M2C_FIELD(arg0, s32 *, 8) + 0x20, arg1) != 0;
 }

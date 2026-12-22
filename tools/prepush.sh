@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Run before every push: nothing forbidden is tracked, every function in src/ still matches retail, and no compiled
-# function of the game is without a matching source.
+# Run before every push: nothing forbidden is tracked, every function in src/ still matches retail, and no function of
+# the game is without a matching source.
 # Runs on Linux / WSL (the build needs the compiler, see docs/build/building.md).
 # NTSC-U (SCUS_975.01) is always checked. Every other version whose executable is in baserom/ and whose split exists
 # (build/<version>/asm) is checked after it; that pass compiles only the sources with a version switch and takes the

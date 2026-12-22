@@ -12,9 +12,9 @@ struct Params {
 };
 
 extern "C" void func_0035AB88(Name *self, const char *s) throw();
-extern "C" void func_001E155C(Params *p) throw();
+extern "C" s32 func_001E155C(Params *p) throw();
 
-extern "C" void func_001E1664(const char *s)
+extern "C" s32 func_001E1664(const char *s)
 {
     Params p;
     Name n;
@@ -33,5 +33,5 @@ extern "C" void func_001E1664(const char *s)
     p.name.b = 0;
     func_0035AB88(&n, s);
     p.name = n;
-    func_001E155C(&p);
+    return func_001E155C(&p);
 }

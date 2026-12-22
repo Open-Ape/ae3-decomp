@@ -4,8 +4,8 @@ usage: python3 tools/check_repo.py
 
 Fails on: game files (the executable, disc images), generated disassembly or extracted data, compiler binaries,
 binary files in general (images in docs/images/ excepted), files over 1 MB, local paths or personal addresses in text
-files, and two sources with the same file name. Run it before every push (tools/prepush.sh does, together with the
-build).
+files, two sources with the same file name, and assembly outside src/asm/ or with bytes written as data. Run it before
+every push (tools/prepush.sh does, together with the build).
 """
 import pathlib
 import re
@@ -15,6 +15,9 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FORBIDDEN_PATH = re.compile(r"^(asm/|assets/|build/|linker/|baserom/(?!README\.md$)|toolchain/(?!README\.md$))|"
                             r"(^|/)S[CL][UEP][SM]_\d{3}\.\d{2}$|\.(iso|bin|elf|o|a|exe|dll|s|S)$", re.I)
+# Assembly sources: only here, and written in instructions (which functions may have one: tools/compare_all.py).
+ASM_SOURCE = re.compile(r"^src/asm/\w+\.S$")
+ASM_DATA = re.compile(r"\.(byte|[248]byte|word|long|int|dword|quad|octa|incbin|ascii|asciz|string)\b")
 LOCAL_TEXT = re.compile(r"[A-Za-z]:[\\/](Users|Recomps)|/mnt/[a-z]/|/home/[a-z]+/|@(gmail|icloud|outlook|hotmail)\.",
                         re.I)
 MAX_SIZE = 1 << 20
@@ -32,7 +35,7 @@ def main():
     problems = []
     for rel in files:
         path = ROOT / rel
-        if FORBIDDEN_PATH.search(rel):
+        if FORBIDDEN_PATH.search(rel) and not ASM_SOURCE.match(rel):
             problems.append(f"{rel}: must not be committed (game file, generated output or binary)")
             continue
         if not path.exists():
@@ -48,6 +51,9 @@ def main():
         for number, line in enumerate(data.decode("utf-8", "replace").splitlines(), 1):
             if LOCAL_TEXT.search(line):
                 problems.append(f"{rel}:{number}: local path or personal address")
+                break
+            if ASM_SOURCE.match(rel) and ASM_DATA.search(line):
+                problems.append(f"{rel}:{number}: data in an assembly source")
                 break
     # tools/build.sh names an object after its source file alone, so two sources with one name would share an object.
     seen = {}

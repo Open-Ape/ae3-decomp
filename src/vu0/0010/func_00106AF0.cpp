@@ -39,8 +39,8 @@ extern "C" {
 s128 func_0044BD3C(f32 x, f32 y, f32 z, f32 w);
 f32 func_0036DA14(f32);
 f32 func_0036DBF4(f32);
-f32 func_00106E84(u128);
-u128 func_00106AF0(u128 v, f32 a);
+f32 func_00106E84(u128, u128);
+u128 func_00106AF0(u128 v, f32 a, u128 arg1);
 }
 
 /* The signs of the sine and cosine terms suggest a rotation about Y. */
@@ -76,14 +76,14 @@ static inline v4sf Normalized(v4sf v)
     return __builtin_mips5900_vmulf(15, v, inv, v);
 }
 
-u128 func_00106AF0(u128 v, f32 a)
+u128 func_00106AF0(u128 v, f32 a, u128 arg1)
 {
     /* matching device: keep both factors in saved floating-point registers. */
     register f32 step asm("$f20") = a;
     register f32 dt asm("$f21") = D_00635488;
     /* matching device: keep the load before the call. */
     asm("" : "+f"(dt));
-    f32 d = func_00106E84(v);
+    f32 d = func_00106E84(v, arg1);
     /* matching device: retain the scale register across the call. */
     asm("" : "+f"(dt));
     step *= dt;

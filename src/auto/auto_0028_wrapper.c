@@ -6,8 +6,8 @@ void func_00287460() {
 }
 
 void func_0036EDE8();
-void func_0028AC98() {
-    func_0036EDE8();
+void func_0028AC98(void *arg0) {
+    func_0036EDE8(arg0);
 }
 
 void func_0028F308();

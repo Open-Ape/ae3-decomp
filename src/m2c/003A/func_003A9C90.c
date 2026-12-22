@@ -1,8 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_003A8360(void *);                          /* extern */
-
 s32 func_003A9C90(void *arg0) {
     void *temp_t6;
 

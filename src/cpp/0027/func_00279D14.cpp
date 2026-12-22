@@ -125,10 +125,6 @@ extern "C" void func_00279D14(Demo *self, const char *name, u8 kind)
     func_00627128(&w.prefix, D_006ED8D8, &w.alloc);
     w.prefix.append(self->name.c_str());
     String *dest = &self->path;
-#ifndef VERSION_SCPS_15096
-    /* matching device: keep the path destination in a saved register across the copy. */
-    asm("" : "+r"(dest) : : "memory");
-#endif
     func_00626FB0(&w.path, &w.prefix);
     w.path.append(D_006ED8E0);
     func_00627718(dest, &w.path);

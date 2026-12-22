@@ -9,7 +9,7 @@ struct String { char *p; } __attribute__((aligned(16)));
 
 extern "C" {
 void *func_0041B800(size_t n) throw();
-void *func_001EF938(void *self) throw();
+void *func_001EF938(void *, void *) throw();
 void *func_003705AC(void) throw();
 void func_001EF084(void *p, void *q) throw();
 void *func_001EF4CC(void *self, void *p) throw();
@@ -30,7 +30,7 @@ static inline const char *c_str(String *s) { s->p[((Rep *)s->p - 1)->len] = D_00
 
 extern "C" void *func_001EF76C(void *self, String *s)
 {
-    void *it = func_001EF938(self);
+    void *it = func_001EF938(self, s);
     if (it != func_003705AC()) {
         return it;
     }

@@ -22,7 +22,7 @@ void func_002C6DA0(void *arg0) {
         var_s0 = arg0;
         var_s1 = arg0;
         M2C_FIELD(arg0, f32 *, 0x248) = (f32) (temp_f1 - D_00635488);
-        func_002C6BB0();
+        func_002C6BB0(arg0);
         var_t6 = 0;
 loop_2:
         temp_f1_2 = M2C_FIELD(var_s0, f32 *, 0x24C);

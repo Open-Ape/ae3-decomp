@@ -1,4 +1,5 @@
 #include "common.h"
+#include "demo_disc.h"
 
 // Negative steps handle the exit fade. Step zero starts the entrance fade
 // and immediately updates it on the same frame.
@@ -64,14 +65,6 @@ struct Obj {
     u8 fA90;
 };
 extern "C" {
-/* Is this a demo disc? The Japanese version compares the language number, the later versions keep the answer in a flag. */
-#ifdef VERSION_SCPS_15096
-extern s32 D_006354CC;
-static inline bool isDemo() { return D_006354CC == 1; }
-#else
-extern u8 D_00647930;
-static inline bool isDemo() { return D_00647930; }
-#endif
 extern s32 D_006487D8[];
 extern Name D_006E8610;
 extern u8 D_006E8630[];

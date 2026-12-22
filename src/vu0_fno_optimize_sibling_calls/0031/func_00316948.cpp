@@ -23,7 +23,7 @@ struct Target {
 };
 
 extern "C" {
-void func_00576358(Aim *aim);
+void func_00576358(void *, s128, s128);
 Target *func_003391EC(void);
 s32 func_003163FC(Target *target);
 void func_005760C0(Aim *aim, u128 from, u128 direction, Target *target, Vec point, s32 id);
@@ -61,7 +61,7 @@ extern "C" void func_00316948(Aim **self, u128 from, u128 direction) {
     aim->locked = 0;
     aim->tracked = 0;
     aim->count = 0;
-    func_00576358(aim);
+    func_00576358(aim, from, direction);
 
     Aim *current = *self;
     Target *target = func_003391EC();

@@ -26,7 +26,7 @@ void func_0010F1B0(void *arg0, s32 arg1) {
         func_0010EFE0(arg0, (const char *)arg1);
         return;
     }
-    temp_s3 = func_0010ECFC();
+    temp_s3 = func_0010ECFC(arg0, arg1);
     temp_s0 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), s32 *, 0xFC);
     temp_s2 = func_0023CAA4(temp_s0, 0);
     temp_s1 = func_0023CAA4(temp_s0, 1);

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "demo_disc.h"
 
 typedef int Words __attribute__((vector_size(16)));
 typedef short Halves __attribute__((vector_size(16)));
@@ -58,9 +59,6 @@ extern char D_006E6530[];
 extern State D_00649910;
 #ifdef VERSION_SCPS_15096
 extern const Name D_JP_006C3C40, D_JP_006C3CC0, D_JP_006C3CE0, D_JP_006C3D00;
-extern s32 D_006354CC;
-#else
-extern u8 D_00647930;
 #endif
 void *func_002716BC();
 void func_00270DA8();
@@ -121,7 +119,6 @@ static inline void copyName(volatile Name &dest, const volatile Name &src)
 /* One more slot for temporary names: the early names and the names of the places share it. */
 #define EARLY_NAME extra
 #define PLACE_NAME extra
-static inline bool IsModeOne() { return D_006354CC == 1; }
 #else
 #define EARLY_NAME last
 #define PLACE_NAME target
@@ -169,7 +166,7 @@ extern "C" void *func_004EE6B8(StageScreen *self)
 
     Stage *next = func_00291014(&current);
 #ifdef VERSION_SCPS_15096
-    if (IsModeOne()) {
+    if (isDemo()) {
         State *state = &D_00649910;
         s32 type = func_003713F8(table, EARLY_NAME = D_JP_006C3C40);
         if (!(stage->key == (EARLY_NAME = D_006E63D0))) {
@@ -191,7 +188,7 @@ extern "C" void *func_004EE6B8(StageScreen *self)
         }
     }
 #else
-    if (D_00647930) {
+    if (isDemo()) {
         State *state = &D_00649910;
         if (!(stage->key == (last = D_006E63D0))) {
             if (stage->key == (target = D_006E63F0))

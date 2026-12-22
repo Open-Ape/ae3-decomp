@@ -54,10 +54,10 @@ typedef struct {
     Sg2Track tracks[16];
 } Sg2Seq;
 
-Sg2Seq *func_00403410(void);
+Sg2Seq *func_00403410(s32);
 
 void func_003F7F58(s32 arg0) {
-    Sg2Seq *seq = func_00403410();
+    Sg2Seq *seq = func_00403410(arg0);
     Sg2Track *t;
     s32 i;
 

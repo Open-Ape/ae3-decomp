@@ -11,7 +11,6 @@ void func_00344534(void *, s32);
 s32 func_00350D00(s32, s32, s32);
 void func_003554D4(void *);
 void func_0035AB88(void *, const char *);
-void func_00593718(s32 *);
 
 extern s32 D_00697178;
 extern M2C_UNK D_006B2848;

@@ -1,7 +1,7 @@
 // Functions that were written in assembly in the original program, not compiled from C or C++: 192.
-// 164 of them have a source all the same: the kernel call stubs (all but one), SetT2 and _sceSDC are written in src/lib/sdk
-// as C functions around the instructions, and count as matched. The other 28 have none; tools/progress.py reports them on
-// a line of their own.
+// 164 of them are written in C all the same: the kernel call stubs (all but one), SetT2 and _sceSDC, in src/lib/sdk, as
+// functions around the instructions. The other 28 have assembly sources in src/asm. An assembly source for a function that is
+// not on this list is an error (tools/compare_all.py).
 //   syscall  EE kernel call stubs: load the call number, `syscall`, return (found by that exact shape)
 //   libc     setjmp and longjmp
 //   sdk      Sony SDK routines written in assembly (interrupt masking around a timer write, cache operations)

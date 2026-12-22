@@ -25,7 +25,6 @@ extern char D_00719368;
 extern char D_00719388;
 extern char D_00719398;
 
-
 void func_005E5B68(void *self)
 {
     /* matching device: align the local storage to a quadword. */

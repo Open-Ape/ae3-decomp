@@ -1,6 +1,7 @@
 /* Two copies of one routine. Each picks the reward named by a stored name, or the kind or variant that a record's own
  * name maps to. Names are inferred. */
 #include "common.h"
+#include "demo_disc.h"
 
 typedef int Words __attribute__((vector_size(16)));
 typedef short Halves __attribute__((vector_size(16)));
@@ -61,15 +62,6 @@ Record *func_00290F68(const Name *);
 void func_004F24E4(Output *, const char *);
 void func_004F2578(Output *, const char *);
 }
-
-/* Is this a demo disc? The Japanese version compares the language number, the later versions keep the answer in a flag. */
-#ifdef VERSION_SCPS_15096
-extern "C" s32 D_006354CC;
-static inline bool isDemo() { return D_006354CC == 1; }
-#else
-extern "C" u8 D_00647930;
-static inline bool isDemo() { return D_00647930; }
-#endif
 
 /* matching device: always inline the shared body, so that each routine keeps its own copy. */
 static inline void pickReward(Choice *, const Name *) __attribute__((always_inline));

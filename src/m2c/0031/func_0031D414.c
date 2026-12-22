@@ -6,8 +6,8 @@ M2C_UNK func_0057F6A0();                            /* extern */
 extern M2C_UNK D_006B19A8;
 extern M2C_UNK D_006B19E0;
 
-void func_0031D414(void *arg0) {
-    func_0057F6A0();
+void func_0031D414(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    func_0057F6A0(arg0, arg1, arg2, arg3);
     M2C_FIELD(arg0, s32 *, 0x428) = 0;
     M2C_FIELD(arg0, void **, 0x42C) = arg0;
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_006B19A8;

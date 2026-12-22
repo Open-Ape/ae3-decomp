@@ -28,11 +28,11 @@ static inline Vec dot3(Vec a, Vec b)
 }
 
 extern void **D_00630244;
-void func_00105C74(void **, s32, f32);
+s32 func_00105C74(void **, s32, f32);
 
-void func_00106668(Vec a, Vec b, s32 index)
+s32 func_00106668(Vec a, Vec b, s32 index)
 {
     Vec d;
     d = __builtin_mips5900_vsub(15, a, b, d);
-    func_00105C74(D_00630244, index, root(getX(dot3(d, d))));
+    return func_00105C74(D_00630244, index, root(getX(dot3(d, d))));
 }

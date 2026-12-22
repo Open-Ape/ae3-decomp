@@ -9,7 +9,7 @@ void *func_003F7018();                              /* extern */
 s32 func_00319720(s32 arg0, u32 arg1, s32 arg2) {
     register s32 result __asm__("t7");
     void *p;
-    p = func_003F7018();
+    p = func_003F7018(arg0);
     switch (arg1) {
     case 1:
         if (func_003195E8(p) != 0) { result = -1; break; }

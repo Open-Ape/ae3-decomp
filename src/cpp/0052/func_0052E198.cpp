@@ -7,7 +7,7 @@ extern s32 D_006B0150;
 extern "C" s32 func_002B5AB0(void *);
 extern "C" s32 func_0038C18C(void *);
 extern "C" s32 func_0038C7A0(void *);
-extern "C" s32 func_0052E310(...);
+extern "C" s32 func_0052E310(u8 *);
 extern "C" s32 func_0052F9DC(void *);
 extern s32 D_006AE568;
 extern "C" s32 func_002B4490(u8 *);
@@ -33,7 +33,7 @@ extern "C" void func_0052E198(u8 *arg0) {
     temp_20 = arg0 + 0x2F0;
     temp_21 = arg0 + 0x290;
     temp_22 = arg0 + 0x230;
-    func_0052E310();
+    func_0052E310(arg0);
     temp_30 = arg0 + 0x110;
     func_0038C7A0(arg0 + 0x530);
     func_0038C18C(arg0 + 0x4D0);

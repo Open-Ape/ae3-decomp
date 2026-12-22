@@ -21,7 +21,6 @@ extern int func_0038CC8C(CinemaChoice *);
 extern void func_0038CC98(CinemaChoice *);
 extern void func_0038CCB0(CinemaChoice *);
 extern M2C_UNK **func_00497C90(s32);
-extern void func_00125F60(void *, int, void *, int, float);
 extern void func_00125E90(void *, int);
 extern void *func_0038AA78(void *, int);
 extern s32 func_00362178(CinemaName *);
@@ -32,17 +31,9 @@ extern int D_007307C4, D_007308A0;
 extern void *D_006A5AA4;
 extern s128 D_00730890;
 extern void func_0013FFC8(int);
-extern int D_00730964;
-extern void *D_006A5AAC;
-extern s32 func_0012FB3C(void *);
-extern s128 func_00117AA0(void *, int);
-extern void func_001171B4(void *, int, int, int, s128, s128, s128);
-extern void func_00141CC8(void);
-extern void func_00146114(void);
 extern void func_0013FEA0(void);
 
 extern int func_0026CC60(void);
-
 
 typedef struct { int unk0; float step; int unk8; int frames; int unk10; int unk14; float unk18; } CinemaCamera;
 extern s128 func_00117A54(void *, int);

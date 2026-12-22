@@ -63,11 +63,11 @@ typedef struct Work {
     Ch ch[16];
 } Work;
 
-Work *func_00403410(void);
+Work *func_00403410(s32);
 
 void func_003F80A0(s32 arg0)
 {
-    Work *w = func_00403410();
+    Work *w = func_00403410(arg0);
     s32 i;
 
     w->x38 = 0;

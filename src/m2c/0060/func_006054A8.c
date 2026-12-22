@@ -6,7 +6,6 @@ void func_00378100();
 void func_003781D0();
 void func_0037A738(void *, f32);
 f32 func_0037A6E4(void *);
-extern f32 D_00635488;
 extern s32 D_006B6018;
 extern s32 D_0071B060;
 

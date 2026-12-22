@@ -117,10 +117,9 @@ s32 func_0035253C(Attack *self, Target *target, s32 arg)
                 func_0036252C(&sound, position, 64, 64, 0, 0, 0, 1.0f);
                 Handle handle;
                 f32 size = randomRange(1.3f, 1.5f);
-#ifdef VERSION_SCPS_15096
-                /* matching device: the size goes through a general register before it is packed. */
+                /* matching device: the size goes through a general register before it is packed. Only the Japanese
+                   version needs it. */
                 asm("" : "+r"(size));
-#endif
                 func_00165494(&handle, effect, point, m2c_ee_vec4_bits(size, size, size, 0.0f), direction);
             }
             self->finish(answer);

@@ -1,6 +1,8 @@
 /* matching device: -Os -G0 -fno-schedule-insns for instruction order and register allocation. */
 #include "common.h"
+#include "demo_disc.h"
 #include "m2c_macros.h"
+
 void func_0029AD68(void *, s32);
 s32 func_0038872C(s32, s32);
 void func_003887E8(M2C_UNK **, s32, s32);
@@ -10,15 +12,6 @@ extern M2C_UNK D_006F1598;
 extern M2C_UNK D_006F15A0;
 extern M2C_UNK D_006F15E0;
 extern M2C_UNK D_006F15F0;
-
-/* Is this a demo disc? The Japanese version compares the language number, the later versions keep the answer in a flag. */
-#ifdef VERSION_SCPS_15096
-extern s32 D_006354CC;
-static inline _Bool isDemo(void) { return D_006354CC == 1; }
-#else
-extern u8 D_00647930;
-static inline _Bool isDemo(void) { return D_00647930; }
-#endif
 
 void func_0052BCDC(void *arg0) {
     s32 var_t5;

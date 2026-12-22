@@ -180,7 +180,7 @@ static inline Vec Origin(Vec x, Vec y, Vec z, Vec w)
     return __builtin_mips5900_vmaddbc(15, t, w, unit, 8, t);
 }
 
-/* The sounds shortly before the warp. */
+/* Shortly before the warp: a camera shake and three sounds. */
 static inline void AnnounceWarp(Body *body)
 {
     func_0020C0F8(0.7f, 1.0f, 0.9f, 0.0f);
@@ -189,7 +189,7 @@ static inline void AnnounceWarp(Body *body)
     func_00349B50(body->sound, D_0070FEC8);
 }
 
-/* The warp: one more sound and the warp effect 30 units above the body. */
+/* The warp: one more sound, the warp effect 30 units above the body and a longer shake. */
 static inline void Warp(Body *body, Key *key, u16 *handle)
 {
     func_00349B50(body->sound, D_0070FED8);

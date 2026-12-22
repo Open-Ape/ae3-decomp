@@ -46,16 +46,12 @@ builtins, then the same `sll`. Other small helpers that retail repeats verbatim 
 `ppacw` pack, `pmaxw`/`pminw` clamps, and the square root `mtc1; nop; nop; sqrt.s` (fixed `$f1`).
 
 **Random numbers.** The VU0 has a random number generator (register `R`). In the Japanese version most random numbers
-are drawn in place, where the later versions call `func_0036F548`. The draw has to be `volatile`, because retail never
-moves anything across it (`src/vu0/0059/func_00593D10.cpp`):
+are drawn in place, where the later versions call `func_0036F548`. `include/random_range.h` has both forms behind one
+name; use `randomRange(low, high)` or `randomUpTo(high)` and put the source into a folder whose `build.flags` have
+`-mvu0-use-vf1-vf31` (`src/vu0/`), because without that flag the compiler has no VU0 register for the draw. Inside, the
+draw is a `volatile` asm statement, since retail never moves anything across it:
 
-    register v4sf one asm("vf0");
-    v4sf drawn;
-    f32 part;
     __asm__ volatile("vrnext.x %0,R" : "+j"(drawn));           /* a number from 1 to 2 */
-    drawn = __builtin_mips5900_vsubbc(1, drawn, one, 8, drawn);
-    __asm__("sll %0,%1,0" : "=r"(part) : "r"(drawn));
-    return low + (high - low) * part;
 
 Other patterns seen: a float constant read through `lui; addiu %lo(D_...); lwc1` is a float literal in .rodata, so
 write the literal; if retail moves a float to VU0 only after a later call, update the float parameter in place

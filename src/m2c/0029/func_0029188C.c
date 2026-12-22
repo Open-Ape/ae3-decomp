@@ -1,5 +1,4 @@
 #include "common.h"
-#include "m2c_macros.h"
 
 void *func_0052555C(s32);
 void func_002B0810(void *, s32, f32, f32);           /* extern */

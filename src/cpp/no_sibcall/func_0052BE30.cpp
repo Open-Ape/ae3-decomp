@@ -1,4 +1,5 @@
 #include "common.h"
+#include "demo_disc.h"
 
 /* matching device: -fno-optimize-sibling-calls keeps the first calls and the early return in retail order. */
 typedef int v4si __attribute__((vector_size(16)));
@@ -72,15 +73,6 @@ inline void Curve::point(s32 index, f32 x, f32 y) { func_002A8238(data, index, x
 /* matching device: the 32-bit shift moves the low lane out of the 128-bit register. */
 static inline f32 GetX(s128 v) { f32 f; __asm__("sll %0,%1,0" : "=r"(f) : "r"(v)); return f; }
 static inline f32 GetY(s128 v) { return GetX((s128)__builtin_mips5900_prot3w((v4si)v)); }
-
-/* Is this a demo disc? The Japanese version compares the language number, the later versions keep the answer in a flag. */
-#ifdef VERSION_SCPS_15096
-extern "C" s32 D_006354CC;
-static inline bool isDemo() { return D_006354CC == 1; }
-#else
-extern "C" u8 D_00647930;
-static inline bool isDemo() { return D_00647930; }
-#endif
 
 extern "C" void func_0052BE30(Menu *self)
 {

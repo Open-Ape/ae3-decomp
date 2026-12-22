@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-f32 func_003318A0(void *);
+f32 func_003318A0(void *, f32);
 f32 func_00331D18(f32, f32);
 
 static inline f32 Whole(f32 x)
@@ -12,7 +12,7 @@ static inline f32 Whole(f32 x)
     return x;
 }
 
-f32 func_00331F48(void *self)
+f32 func_00331F48(void *self, f32 argf0)
 {
     f32 (*curve)(f32);
     f32 progress;
@@ -26,7 +26,7 @@ f32 func_00331F48(void *self)
     if (curve == NULL) {
         result = M2C_FIELD(self, f32 *, 0x10);
     } else {
-        progress = func_003318A0(self);
+        progress = func_003318A0(self, argf0);
         if (M2C_FIELD(self, s32 *, 0xC) == 0) {
             delta = func_00331D18(M2C_FIELD(self, f32 *, 0x14), M2C_FIELD(self, f32 *, 0x18));
         } else {

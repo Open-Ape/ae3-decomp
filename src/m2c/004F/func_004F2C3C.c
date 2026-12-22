@@ -17,7 +17,7 @@ void func_004F2C3C(void *arg0) {
     void *temp_s0;
     void *temp_v0;
 
-    func_00244548();
+    func_00244548(arg0);
     temp_s0 = M2C_FIELD(arg0, void **, 4);
     if (temp_s0 != NULL) {
         func_0036F178(temp_s0);

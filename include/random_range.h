@@ -8,14 +8,8 @@
 
    The NTSC-U and PAL versions call the shared generator, func_0036F548. The Japanese version, which is older, draws the
    number in place from the random number register of the VU0. In some places it calls func_0036F548 as well: there the
-   sources call that function by its name.
-
-   Folders whose build.flags lack -mvu0-use-vf1-vf31 give the compiler no VU0 registers to choose from. The sources in
-   them name the register of the draw before they include this file:
-
-     #define RANDOM_RANGE_REGISTER "vf1"
-
-   randomRangeIn("vf2", low, high) names another one for a single draw. */
+   sources call that function by its name. The sources that use this file are in folders whose build.flags have
+   -mvu0-use-vf1-vf31: without it the compiler has no VU0 register for the draw. */
 
 #include "common.h"
 
@@ -33,11 +27,11 @@ f32 func_0036F548(struct Random *random, f32 low, f32 high);
 
 typedef float RandomLanes __attribute__((vector_size(16)));
 
-/* Draws a number from 0 up to 1 into the x lane of a vector. The argument is empty, or it names the register. */
-#define RANDOM_DRAW(place) __extension__ ({ \
+/* Draws a number from 0 up to 1 into the x lane of a vector. */
+#define RANDOM_DRAW() __extension__ ({ \
     /* matching device: vf0 supplies the constant 1. */ \
     register RandomLanes one __asm__("vf0"); \
-    register RandomLanes drawn place; \
+    RandomLanes drawn; \
     /* matching device: the draw (a number from 1 up to 2) is volatile, because nothing may move across it. The unset \
        vector is read as well as written, which keeps its register free of the values before it. */ \
     __asm__ volatile("vrnext.x %0,R" : "+j"(drawn)); \
@@ -54,27 +48,19 @@ static inline f32 randomLane(u128 lanes)
     return x;
 }
 /* The draw as a float: a number from 0 up to 1. */
-#define RANDOM_UNIT(place) __extension__ ({ RandomLanes lanes = RANDOM_DRAW(place); randomLane((u128)lanes); })
-
-#ifdef RANDOM_RANGE_REGISTER
-#define RANDOM_RANGE_PLACE __asm__(RANDOM_RANGE_REGISTER)
-#else
-#define RANDOM_RANGE_PLACE
-#endif
+#define RANDOM_UNIT() __extension__ ({ RandomLanes lanes = RANDOM_DRAW(); randomLane((u128)lanes); })
 
 /* matching device: a function, so that the limits are evaluated before the draw. */
 static inline f32 partOfRange(f32 low, f32 high, f32 part) { return low + (high - low) * part; }
 
-static inline f32 randomRange(f32 low, f32 high) { return partOfRange(low, high, RANDOM_UNIT(RANDOM_RANGE_PLACE)); }
+static inline f32 randomRange(f32 low, f32 high) { return partOfRange(low, high, RANDOM_UNIT()); }
 /* Not randomRange(0.0f, high): that would add the zero, and the retail code has no such addition. */
-static inline f32 randomUpTo(f32 high) { return RANDOM_UNIT(RANDOM_RANGE_PLACE) * high; }
-#define randomRangeIn(reg, low, high) partOfRange(low, high, RANDOM_UNIT(__asm__(reg)))
+static inline f32 randomUpTo(f32 high) { return RANDOM_UNIT() * high; }
 
 #else
 
 static inline f32 randomRange(f32 low, f32 high) { return func_0036F548(&D_00698E48, low, high); }
 static inline f32 randomUpTo(f32 high) { return func_0036F548(&D_00698E48, 0.0f, high); }
-#define randomRangeIn(reg, low, high) randomRange(low, high)
 
 #endif
 

@@ -8,7 +8,6 @@ s32 func_00177C60();                     /* extern */
 f32 func_0036F548(M2C_UNK *, f32, f32);         /* extern */
 extern M2C_UNK D_00698E48;
 
-
 s32 func_0017819C(void *arg0, s32 arg1) {
     f32 temp_f0;
     f32 upper;

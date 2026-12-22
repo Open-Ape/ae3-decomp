@@ -21,7 +21,7 @@ s32 func_00558460(void *arg0) {
     var_f20 = 0.0f;
     var_s1 = M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 0x14);
     if (M2C_FIELD(arg0, f32 *, 0x5C) < 0.0f) {
-        if (func_00276B68(var_s1, func_00558AB0(), 0, 0, 0.0f) != 0) {
+        if (func_00276B68(var_s1, func_00558AB0(arg0), 0, 0, 0.0f) != 0) {
             func_002767F4(var_s1);
         }
         temp_f0 = func_002773D4(var_s1, 0, 0);

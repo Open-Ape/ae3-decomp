@@ -23,7 +23,7 @@ s32 func_0025C794(void *arg0)
     void *temp_t5;
     void *temp_v0;
 
-    temp_s0 = func_00290F68();
+    temp_s0 = func_00290F68(arg0);
     if (D_0072D450 == 0) {
         func_0036D498(&D_0072D458);
         D_0072D450 = 1;

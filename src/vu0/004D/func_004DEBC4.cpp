@@ -1,5 +1,6 @@
 /* Game-over screen: builds the apes and the menu, moves the camera, then fades out. */
 #include "common.h"
+#include "demo_disc.h"
 #include "m2c_ee_packed.h"
 
 typedef float Vec __attribute__((vector_size(16)));
@@ -80,14 +81,6 @@ struct Scene {
 
 extern "C" {
 extern f32 D_00635488;
-/* Is this a demo disc? The Japanese version compares the language number, the later versions keep the answer in a flag. */
-#ifdef VERSION_SCPS_15096
-extern s32 D_006354CC;
-static inline bool isDemo() { return D_006354CC == 1; }
-#else
-extern u8 D_00647930;
-static inline bool isDemo() { return D_00647930; }
-#endif
 extern s32 D_00649910;
 extern u8 D_00698E48[], D_00699D38[];
 extern const char D_006E0450[], D_006E0460[];

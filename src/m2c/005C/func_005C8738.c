@@ -20,7 +20,7 @@ void func_005C8738(void *arg0) {
     switch (temp_t6) {                              /* irregular */
     case 2:
         M2C_FIELD(arg0, _Bool *, 0x46C) = 1U;
-        func_005C8B88();
+        func_005C8B88(arg0);
         break;
     case 4:
         M2C_FIELD(arg0, _Bool *, 0x46C) = 1U;
@@ -34,7 +34,7 @@ void func_005C8738(void *arg0) {
     case 3:
         M2C_FIELD(arg0, _Bool *, 0x46C) = 0U;
         if (M2C_FIELD(arg0, u8 *, 0x2B9) != 0) {
-            func_005C8DA4();
+            func_005C8DA4(arg0);
             M2C_FIELD(arg0, f32 *, 0x3B8) = 0.0f;
             M2C_FIELD(arg0, _Bool *, 0x46C) = 1U;
             temp_f12 = M2C_FIELD(arg0, f32 *, 0x3B8);

@@ -6,10 +6,8 @@ Counts the functions that the split found in .text (asm/*.s, from `splat split`)
 tools/build.sh reported as OK with no unresolved field (build/matched.txt). For another version, named in VERSION, both
 are read from build/<version>/. Prints counts and the share of code bytes. Run tools/build.sh first so that the list
 of matches is current.
-A function that was assembly in the original program (config/original_asm.txt) counts as matched if src/ has a source
-for it, as for most kernel call stubs. The others are reported on a line of their own and not counted as matched.
---complete fails, and lists what is missing, unless every function of the executable's .text is matched or is such an
-assembly function, and nothing but padding lies outside the functions (tools/prepush.sh asks for this).
+--complete fails, and lists what is missing, unless every function of the executable's .text is matched and nothing but
+padding lies outside the functions (tools/prepush.sh asks for this).
 --badge FILE also writes a shields.io "endpoint" JSON, labelled with the version (tools/build.sh writes the badges in
 docs/progress*.json).
 """
@@ -21,7 +19,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from compare_obj import Retail  # noqa: E402
-from symbols import ASM_DIR, BASEROM, BUILD_DIR, VERSION, address_of, function_sizes, original_asm  # noqa: E402
+from symbols import ASM_DIR, BASEROM, BUILD_DIR, VERSION, address_of, function_sizes  # noqa: E402
 
 LABELS = {"SCUS_975.01": "NTSC-U", "SCES_536.42": "PAL", "SCPS_150.96": "NTSC-J"}
 
@@ -62,7 +60,7 @@ def main():
     parser.add_argument("--badge", type=pathlib.Path, metavar="FILE")
     parser.add_argument("--largest-unmatched", type=int, metavar="N",
                         help="list the N largest unmatched function starts and their retail sizes")
-    parser.add_argument("--complete", action="store_true", help="fail unless every compiled function is matched")
+    parser.add_argument("--complete", action="store_true", help="fail unless every function is matched")
     args = parser.parse_args()
     if args.largest_unmatched is not None:
         if args.largest_unmatched < 1:
@@ -87,13 +85,8 @@ def main():
     else:
         print(f"functions: {len(done)} / {len(sizes)} matched ({100.0 * len(done) / max(1, len(sizes)):.2f} %)")
         print(f"code:      {done_bytes} / {total_bytes} bytes ({100.0 * done_bytes / max(1, total_bytes):.2f} %)")
-    # Functions that were assembly in the original program and have no source: listed apart.
-    asm = set(original_asm()) & set(sizes) - done
-    if asm and not args.markdown:
-        print(f"original assembly (config/original_asm.txt): {len(asm)} functions, "
-              f"{sum(sizes[a] for a in asm)} bytes, not counted above")
     if args.complete:
-        missing = sorted(sizes.keys() - done - set(original_asm()))
+        missing = sorted(sizes.keys() - done)
         for address in missing:
             print(f"not matched: 0x{address:08X}, {sizes[address]} bytes")
         stray = outside(sizes)
@@ -101,9 +94,9 @@ def main():
             print(f"in no function: 0x{address:08X}, {size} bytes")
         if missing or stray:
             sys.exit(1)
-        print(f"complete: every compiled function of {LABELS.get(VERSION, VERSION)} is matched")
+        print(f"complete: every function of {LABELS.get(VERSION, VERSION)} is matched")
     if args.largest_unmatched:
-        largest = sorted(sizes.keys() - done - set(original_asm()), key=lambda addr: (-sizes[addr], addr))[:args.largest_unmatched]
+        largest = sorted(sizes.keys() - done, key=lambda addr: (-sizes[addr], addr))[:args.largest_unmatched]
         print(f"\nLargest {len(largest)} unmatched functions ({sum(sizes[a] for a in largest):,} retail bytes)")
         if args.markdown:
             print("\n| Address | Retail bytes |\n|---|---:|")

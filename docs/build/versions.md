@@ -12,12 +12,12 @@ comparison results and progress numbers.
 | `.text` of the executable | NTSC-U | PAL | NTSC-J |
 |---|---:|---:|---:|
 | Functions | 27,163 | 27,163 | 26,985 |
-| of these with a matching source | 27,135 | 27,135 | 26,957 |
+| of these with a matching source | 27,163 | 27,163 | 26,985 |
 | Code bytes | 5,399,344 | 5,400,196 | 5,334,836 |
-| of these with a matching source | 5,393,820 | 5,394,672 | 5,329,312 |
+| of these with a matching source | 5,399,344 | 5,400,196 | 5,334,836 |
 
-The same 28 functions (5,524 bytes) have no source in any version: they were assembly in the original program
-(`config/original_asm.txt`). After a build, `VERSION=<version> python3 tools/progress.py --complete` prints these
+28 of the functions (5,524 bytes) were assembly in the original program and have assembly sources (`src/asm/`), the same
+for all versions. After a build, `VERSION=<version> python3 tools/progress.py --complete` prints these
 numbers.
 
 ## Names and addresses

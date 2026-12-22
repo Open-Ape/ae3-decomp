@@ -5,9 +5,6 @@ M2C_UNK func_001043E8();        /* extern */
 M2C_UNK func_00104470();             /* extern */
 s32 func_00477624();                          /* extern */
 
-
-
-
 void func_004773B8(void *arg0) {
     s32 temp_a1;
     s32 var_a1;

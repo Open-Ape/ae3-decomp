@@ -33,7 +33,7 @@ The rest of the C library has sources elsewhere:
   `src/m2c_o2/` and `src/m2c/`
 - the string and memory routines with 128-bit loops (`memcpy`, `strlen`, `strcmp`, ...) in `src/lib/sdk/`
 
-`setjmp` and `longjmp` were assembly in the original program and have no source here (`config/original_asm.txt`).
+`setjmp` and `longjmp` were assembly in the original program and are in `src/asm/setjmp.S`.
 
 Many addresses were found with the link map of AutoMoo's separate rebuild, which relinks the whole executable (pull
 requests 2 to 5). Each is confirmed here, because the function compiles to the bytes at that address. The math kernels were

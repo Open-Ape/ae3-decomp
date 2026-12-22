@@ -15,7 +15,7 @@ s32 func_0024F054(void *arg0, s32 arg1) {
     void *temp_t6;
 
     sp0 = arg1;
-    temp_v0 = func_0024EFCC();
+    temp_v0 = func_0024EFCC(arg0, arg1);
     var_s1 = temp_v0;
     if (temp_v0 < 0) {
         temp_v0_2 = func_0024F010(arg0);

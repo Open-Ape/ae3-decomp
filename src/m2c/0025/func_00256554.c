@@ -10,11 +10,11 @@ typedef struct {
     Obj_00256554 **arr;
 } Tbl_00256554;
 
-s32 func_00256444(Tbl_00256554 **p);
+s32 func_00256444(s32 *, const void *);
 
-u128 *func_00256554(Tbl_00256554 **p)
+u128 *func_00256554(Tbl_00256554 **p, const void *arg1)
 {
-    s32 i = func_00256444(p);
+    s32 i = func_00256444(p, arg1);
     Obj_00256554 **arr = (*p)->arr;
     arr += i;
     return &(*arr)->m;

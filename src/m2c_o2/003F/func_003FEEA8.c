@@ -7,7 +7,7 @@ void func_003FEEA8(s32 arg0, s32 arg1) {
     s32 *p;
     s32 v;
 
-    p = func_00400920();
+    p = func_00400920(arg0);
     if (func_00400900(arg0) != 0) {
         if (arg1 != 0) {
             v = arg1;

@@ -24,7 +24,7 @@ static inline f32 LengthSq(v4sf v)
 void func_003559C8(s128 *self, s128 dir, f32 (*curve)(f32));
 f32 func_0057F63C(f32);
 
-void func_00355A50(s128 *self, v4sf v)
+void func_00355A50(s128 *self, v4sf v, f32 argf0)
 {
     /* matching device: build the direction in the argument register of the call. */
     register s128 dir asm("a1");

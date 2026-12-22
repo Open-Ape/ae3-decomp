@@ -16,7 +16,7 @@ void func_0059D7F8(void *arg0) {
 
     temp_s1 = M2C_FIELD(arg0, void **, 0x20);
     if (M2C_FIELD(arg0, s8 *, 0x1D3) != 0) {
-        func_0034F1C8();
+        func_0034F1C8(arg0);
     }
     if ((func_0034AB70() == 0) && ((temp_t6 = M2C_FIELD(arg0, s32 *, 0x180), (temp_t6 == 2)) || (temp_t6 == 3))) {
         M2C_FIELD(temp_s1, s32 *, 0x820) = 0;

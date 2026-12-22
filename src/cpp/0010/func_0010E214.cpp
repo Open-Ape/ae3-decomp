@@ -15,7 +15,7 @@ struct Ev_0010E214 {
 extern "C" {
 extern const void *D_006A3AE8;
 extern const void *D_006A3638;
-void func_0020B2FC(Sub_0010E214 *s) throw();
+void func_0020B2FC(void *, void *) throw();
 void func_0020B350(Sub_0010E214 *s, Sub_0010E214 *o) throw();
 void func_0020B3B8(Sub_0010E214 *s) throw();
 void func_0015DC68(void *slot, Ev_0010E214 *ev) throw();
@@ -27,7 +27,7 @@ extern "C" void func_0010E214(List_0010E214 *self, void *a1, s32 idx, s32 value,
 {
     Ev_0010E214 ev;
     Sub_0010E214 tmp;
-    func_0020B2FC(&tmp);
+    func_0020B2FC(&tmp, a1);
     ev.value = value;
     ev.vt = &D_006A3AE8;
     func_0020B350(&ev.sub, &tmp);

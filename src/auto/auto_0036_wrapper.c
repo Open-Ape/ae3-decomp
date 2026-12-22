@@ -11,13 +11,13 @@ void func_00362840() {
 }
 
 void func_0036C0E8();
-void func_0036C1D4() {
-    func_0036C0E8();
+void func_0036C1D4(void *arg0) {
+    func_0036C0E8(arg0);
 }
 
 void func_0036C810();
-void func_0036CC44() {
-    func_0036C810();
+void func_0036CC44(unsigned char *arg0, int arg1, unsigned char *arg2, int arg3) {
+    func_0036C810(arg0, arg1, arg2, arg3);
 }
 
 void func_0036E8B8(void *);
@@ -26,8 +26,8 @@ void func_0036EDE8(void *ap) {
 }
 
 void func_0036E0A8();
-void func_0036EDFC() {
-    func_0036E0A8();
+void func_0036EDFC(unsigned int arg0) {
+    func_0036E0A8(arg0);
 }
 
 void func_0036E114();
@@ -46,51 +46,51 @@ void func_0036EE38() {
 }
 
 void func_0036E4A0();
-void func_0036EE74() {
-    func_0036E4A0();
+void func_0036EE74(void *arg0, unsigned int arg1) {
+    func_0036E4A0(arg0, arg1);
 }
 
-void func_0036E73C();
-void func_0036EE94() {
-    func_0036E73C();
+void * func_0036E73C();
+void * func_0036EE94(unsigned int arg0) {
+    return func_0036E73C(arg0);
 }
 
 void func_0036E7F4();
-void func_0036EEA8() {
-    func_0036E7F4();
+void func_0036EEA8(void *arg0) {
+    func_0036E7F4(arg0);
 }
 
-void func_0036EBC4();
-void func_0036EEBC() {
-    func_0036EBC4();
+int func_0036EBC4();
+int func_0036EEBC() {
+    return func_0036EBC4();
 }
 
-void func_0036EC30();
-void func_0036EED0() {
-    func_0036EC30();
+int func_0036EC30();
+int func_0036EED0() {
+    return func_0036EC30();
 }
 
-void func_0036ECA8();
-void func_0036EEE4() {
-    func_0036ECA8();
-}
-
-void func_0036F18C();
-void func_0036F164() {
-    func_0036F18C();
+int func_0036ECA8();
+int func_0036EEE4(void *arg0) {
+    return func_0036ECA8(arg0);
 }
 
 void func_0036F18C();
-void func_0036F178() {
-    func_0036F18C();
+void func_0036F164(void *arg0) {
+    func_0036F18C(arg0);
+}
+
+void func_0036F18C();
+void func_0036F178(void *arg0) {
+    func_0036F18C(arg0);
 }
 
 void func_0036F3C0();
-void func_0036F398() {
-    func_0036F3C0();
+void func_0036F398(unsigned int *arg0, unsigned int arg1) {
+    func_0036F3C0(arg0, arg1);
 }
 
 void func_0036F3C0();
-void func_0036F3AC() {
-    func_0036F3C0();
+void func_0036F3AC(unsigned int *arg0, unsigned int arg1) {
+    func_0036F3C0(arg0, arg1);
 }

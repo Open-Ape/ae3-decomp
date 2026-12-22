@@ -11,7 +11,6 @@ void func_0038D9CC(RecordState *, s32);
 void func_0038EFC8(RecordState *, f32);
 void func_0038D4FC(RecordState *);
 void _ZdlPv(void *);
-M2C_UNK **func_00497C90(s32);
 void func_00125F60(void *, s32, void *, s32, f32);
 void func_00125E90(void *, s32);
 void *func_0038AA78(void *, s32);

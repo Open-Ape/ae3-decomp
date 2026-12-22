@@ -11,15 +11,15 @@ typedef struct {
     f32 to;
 } Tween;
 
-f32 func_003318A0(Tween *t);
+f32 func_003318A0(void *, f32);
 
-f32 func_003318E0(Tween *t) {
+f32 func_003318E0(Tween *t, f32 argf0) {
     Ease ease = t->ease;
 
     if (ease == NULL)
         return t->value;
     {
-        f32 x = func_003318A0(t);
+        f32 x = func_003318A0(t, argf0);
         return t->from + (t->to - t->from) * ease(x);
     }
 }

@@ -9,8 +9,7 @@
   ([contributing/workflow.md](contributing/workflow.md)). When this comparison was introduced, a review of the whole
   tree found three functions that had been counted although a table or a string of theirs was wrong, one that had
   passed through a loophole, and 14 functions that had been listed as original assembly although they were compiled
-  code. All of them match now. `python3 tools/progress.py --complete` fails if a compiled function has no matching
-  source.
+  code. All of them match now. `python3 tools/progress.py --complete` fails if a function has no matching source.
 
 ## Next
 
@@ -28,9 +27,9 @@ as it is. The goals for this repository, in no fixed order except that the last 
    statement order.
 4. **Data.** The sources refer to the game's tables, strings and other data by address. The goal is definitions in the
    order of the original files, within the limits that [LEGAL.md](../LEGAL.md) sets.
-5. **A linked executable.** So far the functions are compared one by one. The goal is to link the objects, the data and
-   the 28 assembly functions into a file with the SHA-1 of the retail executable. That also checks what a comparison of
-   single functions cannot show: the order of the files and the space between them.
+5. **A linked executable.** So far the functions are compared one by one. The goal is to link the objects and the data
+   into a file with the SHA-1 of the retail executable. That also checks what a comparison of single functions cannot
+   show: the order of the files and the space between them.
 
 Alongside, [game/README.md](game/README.md) describes how the game works, as far as it is understood.
 

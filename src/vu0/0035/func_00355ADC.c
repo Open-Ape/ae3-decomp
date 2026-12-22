@@ -24,7 +24,7 @@ static inline s128 ClearY(s128 v)
     return (s128)__builtin_mips5900_pcpyld(__builtin_mips5900_pcpyud((v2di)v, (v2di)v), (v2di)lo);
 }
 
-s128 func_00355ADC(void *self, s128 point)
+s128 func_00355ADC(void *self, s128 point, f32 argf0)
 {
     s128 pos = M2C_FIELD(self, s128 *, 0x10);
     v4sf origin = (v4sf)WithY(pos, M2C_FIELD(self, s32 *, 0x4C));

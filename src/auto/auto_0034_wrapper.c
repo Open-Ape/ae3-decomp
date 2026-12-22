@@ -2,13 +2,13 @@
 #include "common.h"
 
 void func_003483CC();
-void func_00347F28() {
-    func_003483CC();
+void func_00347F28(s32 arg0) {
+    func_003483CC(arg0);
 }
 
 void func_003483CC();
-void func_00347F3C() {
-    func_003483CC();
+void func_00347F3C(s32 arg0) {
+    func_003483CC(arg0);
 }
 
 s32 func_00236508(void);

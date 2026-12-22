@@ -13,12 +13,12 @@ typedef struct {
     T_002A91D8 **t;
 } S_002A91D8;
 
-S_002A91D8 *func_002A8FFC(void);
+S_002A91D8 *func_002A8FFC(void *, const char *);
 void func_002A8930(S_002A91D8 *, s32);
 
-S_002A91D8 *func_002A91D8(void)
+S_002A91D8 *func_002A91D8(void *arg0, const char *arg1)
 {
-    S_002A91D8 *o = func_002A8FFC();
+    S_002A91D8 *o = func_002A8FFC(arg0, arg1);
 
     if (o != 0) {
         f32 k;

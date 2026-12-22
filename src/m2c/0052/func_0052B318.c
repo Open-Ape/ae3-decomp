@@ -1,5 +1,7 @@
 #include "common.h"
+#include "demo_disc.h"
 #include "m2c_macros.h"
+
 void func_001F0268();
 void func_002085B4();
 typedef float Vec __attribute__((vector_size(16)));
@@ -26,15 +28,6 @@ extern void *D_0064943C;
 extern char D_006F0A70;
 extern char D_006F0A88;
 extern char D_006F11C0;
-
-/* Is this a demo disc? The Japanese version compares the language number, the later versions keep the answer in a flag. */
-#ifdef VERSION_SCPS_15096
-extern s32 D_006354CC;
-static inline _Bool isDemo(void) { return D_006354CC == 1; }
-#else
-extern u8 D_00647930;
-static inline _Bool isDemo(void) { return D_00647930; }
-#endif
 
 typedef int v4si __attribute__((vector_size(16)));
 static inline Vec Rotate(Vec a)

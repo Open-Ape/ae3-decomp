@@ -14,8 +14,9 @@ templates, and library functions that the game does not use.
 | `cpp/` | C++: classes, constructors and destructors (`tools/cpp_dtors.py`), libstdc++ templates, pointer-to-member calls |
 | `vu0/` | C and C++ with VU0 macro code, built with `-mvu0-use-vf1-vf31`; see its README and docs/contributing/vu0_and_128bit.md |
 | `m2c_<options>/`, `cpp_<options>/`, `vu0_<options>/` | The same three kinds, built with other options than the rest (next section) |
-| `auto/` | The simplest functions (empty, return a constant, read or write one field), written by `tools/gen_trivial.py`; many functions per file |
+| `auto/` | The simplest functions (empty, return a constant, read or write one field), first written by `tools/gen_trivial.py`; many functions per file |
 | `jp/` | Functions that only the Japanese version has |
+| `asm/` | Assembly, only for functions that were assembly in the original program (28) |
 | `lib/` | The libraries inside the game (last section) |
 
 Below these, a folder named by four hex digits holds the functions whose address starts with them (`func_0045xxxx` in

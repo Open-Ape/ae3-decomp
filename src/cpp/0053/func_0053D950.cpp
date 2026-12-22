@@ -1,4 +1,6 @@
 #include "common.h"
+#include "demo_disc.h"
+
 typedef int v4si __attribute__((vector_size(16)));
 
 struct Name {
@@ -69,15 +71,6 @@ extern char D_006F7B10[];
 extern Entry D_0073FF50[];
 void func_0053D950(Menu *menu, f32 alpha);
 }
-
-/* Is this a demo disc? The Japanese version compares the language number, the later versions keep the answer in a flag. */
-#ifdef VERSION_SCPS_15096
-extern "C" s32 D_006354CC;
-static inline bool isDemo() { return D_006354CC == 1; }
-#else
-extern "C" u8 D_00647930;
-static inline bool isDemo() { return D_00647930; }
-#endif
 
 static inline Name Lookup(void *x, Name key) { return func_003714A0(x, key); }
 void func_0053D950(Menu *menu, f32 alpha) {

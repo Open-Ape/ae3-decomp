@@ -1,6 +1,8 @@
 """Writes C for the simplest function shapes (two or three instructions) found in the split assembly.
 
-usage: python3 tools/gen_trivial.py [output dir, default src/auto]
+usage: python3 tools/gen_trivial.py <output dir>
+
+src/auto/ began as the output of this script. Its files have been edited since, so write to another folder.
 
 Recognised shapes: empty functions, returning 0 or a constant, reading or writing one field through the first
 argument, reading a global or its address, and reading a field through a pointer field. Each recognised function
@@ -138,7 +140,9 @@ def generate(name, insns):
 
 
 def main():
-    out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "src" / "auto"
+    if len(sys.argv) != 2 or pathlib.Path(sys.argv[1]).resolve() == ROOT / "src" / "auto":
+        sys.exit(__doc__)
+    out = pathlib.Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
     groups = {}
     total = 0

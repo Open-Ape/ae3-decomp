@@ -3,8 +3,6 @@
 
 M2C_UNK func_00377E50(s32, void *, M2C_UNK);        /* extern */
 M2C_UNK func_0037D93C(s32, M2C_UNK *);              /* extern */
-void func_005CCDBC(void *arg0);                     /* static */
-s8 func_005CCE74(void *arg0);                       /* static */
 extern s128 D_0071A7D0;
 extern s128 D_0071A7E0;
 extern M2C_UNK D_0071A7F0;

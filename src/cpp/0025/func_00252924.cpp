@@ -15,7 +15,7 @@ extern const char D_006EB338[];
 extern const char D_006EB340[];
 void func_004159F8(const char *msg);
 void func_00415988(const char *msg);
-s32 func_002527A4(void);
+s32 func_002527A4(void *);
 }
 
 template <class T> struct less { bool operator()(const T &x, const T &y) const { return x < y; } };
@@ -61,14 +61,14 @@ extern "C" void func_00252924(Str *s)
     case 6:
     case 7:
     case 8:
-        if (!func_002527A4())
+        if (!func_002527A4(s))
             s->replace(6, 2, D_006EB338);
         break;
     case 10:
     case 11:
     case 12:
     case 13:
-        if (!func_002527A4())
+        if (!func_002527A4(s))
             func_00627930(s, 6, 3, D_006EB330, strlen(D_006EB330));
         break;
     }

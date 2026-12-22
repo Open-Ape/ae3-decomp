@@ -21,19 +21,20 @@ struct Vec {
     operator v4si() const { return v; }
 };
 
+/* The class of src/vu0_fforce_addr/0028/player_panel_setup.cpp. */
 typedef struct {
     u8 pad0[0x238];
-    s32 n238;
+    s32 side;
 #ifdef VERSION_SCPS_15096
     u8 pad23C[0x56C - 0x23C];
 #else
     u8 pad23C[4];
-    f32 f240;
+    f32 offset;
     u8 pad244[0xC];
-    v4si q250;
+    v4si letterSize;
     u8 pad260[0x450];
 #endif
-    s32 h6B0;
+    s32 label;
 } Self;
 
 extern "C" {
@@ -58,39 +59,40 @@ extern u8 D_006354D0;
 }
 
 #ifdef VERSION_SCPS_15096
+/* Makes the label that shows the name, one line for each side. */
 extern "C" void func_0028B2E4(Self *self)
 {
     f32 y;
-    if (func_0037052C(self->h6B0) & 0xFF)
-        func_001F0268(func_003704E8(self->h6B0));
-    self->h6B0 = func_001E8D68(D_006EEEC0, func_0028E500(self));
-    y = (1.0f - (f32)self->n238) * 20.0f + 54.0f;
-    func_001E7614(func_003704E8(self->h6B0), Vec(87.0f, y, 1.0f, 1.0f));
-    func_001E7708(func_003704E8(self->h6B0), Vec(1.0f, 0.9f, 1.0f, 1.0f));
-    func_001E744C(func_003704E8(self->h6B0), 1);
-    func_001E7484(func_003704E8(self->h6B0), 1);
-    func_001E7490(func_003704E8(self->h6B0), 0);
-    func_001E74CC(func_003704E8(self->h6B0), 0x69);
+    if (func_0037052C(self->label) & 0xFF)
+        func_001F0268(func_003704E8(self->label));
+    self->label = func_001E8D68(D_006EEEC0, func_0028E500(self));
+    y = (1.0f - (f32)self->side) * 20.0f + 54.0f;
+    func_001E7614(func_003704E8(self->label), Vec(87.0f, y, 1.0f, 1.0f));
+    func_001E7708(func_003704E8(self->label), Vec(1.0f, 0.9f, 1.0f, 1.0f));
+    func_001E744C(func_003704E8(self->label), 1);
+    func_001E7484(func_003704E8(self->label), 1);
+    func_001E7490(func_003704E8(self->label), 0);
+    func_001E74CC(func_003704E8(self->label), 0x69);
 }
 #else
 extern "C" void func_0028B2E4(Self *self)
 {
     f32 x;
-    if (func_0037052C(self->h6B0) & 0xFF)
-        func_001F0268(func_003704E8(self->h6B0));
+    if (func_0037052C(self->label) & 0xFF)
+        func_001F0268(func_003704E8(self->label));
     x = 54.0f;
-    self->h6B0 = func_001E8D68(D_006EEEC0, func_0028E500(self));
+    self->label = func_001E8D68(D_006EEEC0, func_0028E500(self));
     if (D_006354D0)
-        x = (1.0f - (f32)self->n238) * 14.0f + x + 6.0f;
+        x = (1.0f - (f32)self->side) * 14.0f + x + 6.0f;
     else
-        x = (1.0f - (f32)self->n238) * 20.0f + x;
-    func_001E5FCC(func_003704E8(self->h6B0), 32, 0.5f);
-    func_001E7510(func_003704E8(self->h6B0),
-                  Vec((self->f240 + 87.0f) * 0.001953125f, x * 0.002232142724096775f, 1.0f, 1.0f));
-    func_001E7708(func_003704E8(self->h6B0), self->q250);
-    func_001E744C(func_003704E8(self->h6B0), 1);
-    func_001E7484(func_003704E8(self->h6B0), 1);
-    func_001E7490(func_003704E8(self->h6B0), 0);
-    func_001E74CC(func_003704E8(self->h6B0), 0x69);
+        x = (1.0f - (f32)self->side) * 20.0f + x;
+    func_001E5FCC(func_003704E8(self->label), 32, 0.5f);
+    func_001E7510(func_003704E8(self->label),
+                  Vec((self->offset + 87.0f) * 0.001953125f, x * 0.002232142724096775f, 1.0f, 1.0f));
+    func_001E7708(func_003704E8(self->label), self->letterSize);
+    func_001E744C(func_003704E8(self->label), 1);
+    func_001E7484(func_003704E8(self->label), 1);
+    func_001E7490(func_003704E8(self->label), 0);
+    func_001E74CC(func_003704E8(self->label), 0x69);
 }
 #endif

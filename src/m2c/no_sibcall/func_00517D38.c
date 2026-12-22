@@ -5,11 +5,6 @@ M2C_UNK _ZdlPv(void *);                             /* extern */
 M2C_UNK func_001DDB60(void *);                      /* extern */
 M2C_UNK func_00517A90(void *);                      /* extern */
 M2C_UNK scePad2DeleteSocket(s32);                   /* extern */
-void func_004E1D44(void *arg0);                     /* static */
-/*
-Decompilation failure in function func_0051BEB8:
-Cannot find branch target func_0051BEB8
-*/
 
 void func_00517D38(void *arg0) {
     void *temp_s0;

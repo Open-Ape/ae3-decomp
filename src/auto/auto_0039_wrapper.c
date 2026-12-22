@@ -16,21 +16,21 @@ void func_00391134() {
 }
 
 void func_0039B708();
-void func_0039B75C() {
-    func_0039B708();
+void func_0039B75C(void *arg0) {
+    func_0039B708(arg0);
 }
 
 void func_0039B708();
-void func_0039B770() {
-    func_0039B708();
+void func_0039B770(void *arg0) {
+    func_0039B708(arg0);
 }
 
 void func_0039FE58();
-void func_0039FEA0() {
-    func_0039FE58();
+void func_0039FEA0(void *arg0) {
+    func_0039FE58(arg0);
 }
 
 void func_0039FE58();
-void func_0039FEB4() {
-    func_0039FE58();
+void func_0039FEB4(void *arg0) {
+    func_0039FE58(arg0);
 }

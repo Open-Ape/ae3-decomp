@@ -6,11 +6,11 @@ int func_003F64B8(int index) {
 }
 
 void func_003FFC48();
-void func_003F98D8() {
-    func_003FFC48();
+void func_003F98D8(int arg0) {
+    func_003FFC48(arg0);
 }
 
 void func_00400AB0();
-void func_003FDD20() {
-    func_00400AB0();
+void func_003FDD20(int arg0) {
+    func_00400AB0(arg0);
 }

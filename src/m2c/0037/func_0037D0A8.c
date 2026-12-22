@@ -1,0 +1,52 @@
+#include "common.h"
+#include "mmi.h"
+
+/* The stride and the six quadword copies imply a 96-byte entry. */
+typedef struct { u128 word[6]; } Entry;
+typedef struct { u128 lo, hi; } Key;
+typedef struct { Entry *begin, *end; } Range;
+typedef struct { u32 pad; Range *range; } Owner;
+
+s32 func_0037D0A8(Owner *owner, const Key *key, Entry *out)
+{
+    s32 result;
+    Key copy;
+    u32 i = 0;
+    u32 offset = 0;
+    copy.lo = key->lo;
+    /* matching device: set up both counters between the key loads. */
+    asm volatile("" : : "r"(i), "r"(offset));
+    copy.hi = key->hi;
+    /* matching device: reuse a1 for the local copy. */
+    register Key *local asm("a1") = &copy;
+
+    for (;;) {
+        Range *range = owner->range;
+        Entry *base = range->begin;
+        Entry *end = range->end;
+        /* matching device: finish the end pointer load before computing the length. */
+        asm("" : "+r"(end));
+        if (i >= (u32)(end - base)) {
+            /* matching device: keep the failure return ahead of the comparison. */
+            asm volatile("");
+            result = 0;
+            break;
+        }
+        /* matching device: keep the low key in t7 while computing the entry address. */
+        register u128 low asm("t7") = local->lo;
+        asm("" : "+r"(low));
+        Entry *entry = &base[i];
+        ++i;
+        s32 same = 0;
+        if (EQ128(low, entry->word[0]))
+            same = EQ128(local->hi, entry->word[1]) != 0;
+        if ((u8)same) {
+            Entry *src = (Entry *)((u8 *)base + offset);
+            *out = *src;
+            result = 1;
+            break;
+        }
+        offset += sizeof(Entry);
+    }
+    return result;
+}

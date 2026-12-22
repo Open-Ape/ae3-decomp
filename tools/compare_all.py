@@ -8,7 +8,8 @@ that match completely, with no unresolved field, to build/matched.txt (build/<ve
 compilation failed has a <name>.fail beside its compiler output <name>.log.
 
 Fails if a file did not compile, if a function or a named table differs, if two source files define a func_XXXXXXXX of the
-same name, or if an assembly source (.S) defines a function that is not in config/original_asm.txt. The rules of the comparison are in tools/compare_obj.py.
+same name, or if an assembly source (.S) defines a function that is not in config/original_asm.txt. The rules of the
+comparison are in tools/compare_obj.py.
 """
 import multiprocessing
 import os

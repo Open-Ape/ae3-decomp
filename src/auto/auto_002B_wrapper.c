@@ -2,13 +2,13 @@
 #include "common.h"
 
 void func_002B1848();
-void func_002B1654() {
-    func_002B1848();
+void func_002B1654(void *arg0) {
+    func_002B1848(arg0);
 }
 
 void func_002B1848();
-void func_002B1668() {
-    func_002B1848();
+void func_002B1668(void *arg0) {
+    func_002B1848(arg0);
 }
 
 void *func_002BFB58(s128, s128, u32, u32, s32, f32);
@@ -17,26 +17,26 @@ void *func_002BFC60(s128 a, s128 b, u32 c, u32 d, s32 e, f32 f) {
 }
 
 void func_002BFC40();
-void func_002BFC74() {
-    func_002BFC40();
+void func_002BFC74(s32 arg0) {
+    func_002BFC40(arg0);
 }
 
 void func_002BFB44();
-void func_002BFC88() {
-    func_002BFB44();
+void func_002BFC88(void *arg0, s128 arg1, s128 arg2, s32 arg3, s32 arg4) {
+    func_002BFB44(arg0, arg1, arg2, arg3, arg4);
 }
 
 void func_002BFB38();
-void func_002BFC9C() {
-    func_002BFB38();
+void func_002BFC9C(void *arg0, s128 arg1, s128 arg2) {
+    func_002BFB38(arg0, arg1, arg2);
 }
 
 void func_002BF978();
-void func_002BFCB0() {
-    func_002BF978();
+void func_002BFCB0(void *arg0) {
+    func_002BF978(arg0);
 }
 
 void func_002BFAE0();
-void func_002BFCC4() {
-    func_002BFAE0();
+void func_002BFCC4(void *arg0) {
+    func_002BFAE0(arg0);
 }

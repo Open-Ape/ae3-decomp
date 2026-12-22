@@ -17,7 +17,7 @@ struct Item;
 extern "C" {
 Obj *func_003704E8(SHandle *h) throw();
 int func_0037052C(SHandle *h) throw();
-s32 func_0035BB70(void) throw();
+s32 func_0035BB70(void *) throw();
 void func_0035AC6C(Item *p) throw();
 s32 func_0035C054(Obj *o) throw();
 s32 func_0035C5A8(Obj *o) throw();
@@ -164,7 +164,7 @@ struct Mgr {
 extern "C" void func_0035BD40(Mgr **self)
 {
     if (D_00697D48)
-        func_0035BB70();
+        func_0035BB70(self);
 
     __normal_iterator<Item **> it;
     for (it = (*self)->items.begin(); it != (*self)->items.end(); it++)

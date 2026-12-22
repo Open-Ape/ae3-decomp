@@ -9,15 +9,15 @@ typedef struct {
     E_00229254 *end;
 } Vec_00229254;
 
-void func_00228FF8(Vec_00229254 *v);
+void func_00228FF8(void *, s8 *);
 void func_004ECFA4(E_00229254 *e);
 
-void func_00229254(Vec_00229254 **p)
+void func_00229254(Vec_00229254 **p, s8 *arg1)
 {
     u32 i = 0;
     Vec_00229254 *v;
 
-    func_00228FF8(*p);
+    func_00228FF8(*p, arg1);
     v = *p;
     goto test;
 body:

@@ -178,15 +178,9 @@ void func_0054E398(void *arg0) {
             break;
         }
         /* Files that exist already are passed over; the others are written. */
-        s32 exists = ((u32) M2C_FIELD(temp_s0, u32 *, 0x80) >> temp_t6_2) & 1;
-#ifdef VERSION_SCPS_15096
-        /* matching device: the Japanese version has the code for a file that exists in front of the other. */
-        if (exists) {
+        if (((u32) M2C_FIELD(temp_s0, u32 *, 0x80) >> temp_t6_2) & 1) {
             M2C_FIELD(temp_s0, s32 *, 0x68)++;
-            break;
-        }
-#endif
-        if (!exists) {
+        } else {
             if (M2C_FIELD(temp_s0, void **, SAVE_BUFFER) == NULL) {
                 temp_v0 = (void *)func_0036EDAC(0x8000, &D_006FCE10, &D_006FCE38);
                 M2C_FIELD(temp_s0, void **, SAVE_BUFFER) = temp_v0;
@@ -199,8 +193,6 @@ void func_0054E398(void *arg0) {
             if (func_00256AD8(storage(), sp, temp_s2_3, 0x1000) & 0xFF) {
                 M2C_FIELD(temp_s0, s32 *, 0x60)++;
             }
-        } else {
-            M2C_FIELD(temp_s0, s32 *, 0x68)++;
         }
         break;
     case 5:

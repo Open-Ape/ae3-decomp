@@ -254,9 +254,15 @@ The daily steps up to December 12 are in [decomp-milestones.md](../decomp-milest
   `memcpy`, `memmove`, `memset`, `strcat`, `strchr`, `strcmp`, `strcpy`, `strlen`, `strncmp` and `strncpy` of the C
   library, and `func_00100400` and `func_003BDBA0` of the game. They match from C now. `func_003709A4`, which the
   split had taken for data, is a function and matches too, and an exception handler turned out to be two.
-- That makes 27,135 of 27,163 functions (99.90 % of functions and of code bytes) for NTSC-U and PAL. The other 28 were
-  assembly in the original program.
+- That made 27,135 of 27,163 functions for NTSC-U and PAL. The other 28 were assembly in the original program: libmpeg's
+  motion compensation, program entry, exception handlers, `setjmp`, `longjmp`, a cache routine and a kernel call. They
+  have assembly sources now, in `src/asm/`, which completes both versions.
 - The Japanese version `SCPS_150.96` is the third target. It is half a year older than NTSC-U. About 26,000 of its
   functions are equal apart from addresses; the others got their older code as a branch in the same source, and what
   only this version has is in `src/jp/` ([versions.md](../build/versions.md#what-differs-in-the-japanese-version)).
-  26,957 of 26,985 functions match (99.90 %); the rest are the same 28.
+  All 26,985 functions match.
+- Two clean-ups of all sources, each checked by comparing every object of the three versions before and after:
+  - About 1.5 million lines are gone: declarations that a file never used and notes of failed drafts, both left over
+    from the decompiler. 0.96 million lines remain.
+  - About 1,500 files left out an argument or a result, because the bytes are the same either way. Where the original
+    code shows the value, it is written down now.

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "demo_disc.h"
 #include "m2c_ee_packed.h"
 
 /* matching device: -mvu0-use-vf1-vf31, with vf0 supplying zero in XYZ and one in W. */
@@ -301,15 +302,6 @@ static inline void stopComment(Demo *self)
     if ((u8)func_0037052C(self->comment))
         func_001F0268(func_003704E8(self->comment));
 }
-
-/* Is this a demo disc? The Japanese version compares the language number, the later versions keep the answer in a flag. */
-#ifdef VERSION_SCPS_15096
-extern "C" s32 D_006354CC;
-static inline bool isDemo() { return D_006354CC == 1; }
-#else
-extern "C" u8 D_00647930;
-static inline bool isDemo() { return D_00647930; }
-#endif
 
 extern "C" void func_00385E08(Demo *self)
 {

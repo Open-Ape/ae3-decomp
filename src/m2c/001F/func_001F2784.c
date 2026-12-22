@@ -24,11 +24,11 @@ extern M2C_UNK D_006DC7A0;
 extern M2C_UNK D_006DC7B0;
 extern M2C_UNK D_006DC7C0;
 
-M2C_UNK *func_001F2784(void) {
+M2C_UNK *func_001F2784(void *arg0) {
     M2C_UNK *var_v0;
     s32 temp_t7;
 
-    temp_t7 = *func_001F273C();
+    temp_t7 = *func_001F273C(arg0);
     switch (temp_t7) {
     case 2:
         var_v0 = &D_006DC688;

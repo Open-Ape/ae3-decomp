@@ -16,9 +16,9 @@ struct Pose_00260000 {
 };
 
 extern "C" {
-s32 func_0025FF10(void *self, Pose_00260000 *out);
+s32 func_0025FF10(void *, void *, void *, f32);
 void func_00359E74(Matrix_00260000 *m, u128 q);
-s32 func_00260000(void *self, Matrix_00260000 *m);
+s32 func_00260000(void *self, Matrix_00260000 *m, void *arg2, f32 argf0);
 }
 
 static inline u128 WithW(u128 p, f32 w)
@@ -29,10 +29,10 @@ static inline u128 WithW(u128 p, f32 w)
     return (u128)__builtin_mips5900_pcpyld((v2di)t, (v2di)p);
 }
 
-s32 func_00260000(void *self, Matrix_00260000 *m)
+s32 func_00260000(void *self, Matrix_00260000 *m, void *arg2, f32 argf0)
 {
     Pose_00260000 p;
-    if (func_0025FF10(self, &p)) {
+    if (func_0025FF10(self, &p, arg2, argf0)) {
     func_00359E74(m, p.q);
     v4sf r0 = m->r[0];
     v4sf r1 = m->r[1];
