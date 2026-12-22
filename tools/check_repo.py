@@ -24,7 +24,7 @@ MAX_SIZE = 1 << 20
 
 
 def is_skipped(rel):
-    """True for a source its folder's build.skip lists (only included by other files, never compiled alone)."""
+    """True for a source its folder's build.skip lists (never compiled)."""
     skip = ROOT / pathlib.PurePosixPath(rel).parent / "build.skip"
     return skip.is_file() and pathlib.PurePosixPath(rel).name in skip.read_text(encoding="utf-8").split()
 

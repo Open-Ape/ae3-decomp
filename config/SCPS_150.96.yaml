@@ -23,6 +23,7 @@ options:
   symbol_name_format: JP_$VRAM  # what has no NTSC-U name: func_JP_XXXXXXXX, D_JP_XXXXXXXX (tools/symbols.py)
   symbol_name_format_no_rom: JP_$VRAM
   find_file_boundaries: True
+  disasm_unknown: True          # functions with an instruction that spimdisasm does not know as code too, not as data
   section_order: [".text", ".vutext", ".ctors", ".dtors", ".data", ".rodata", ".sdata", ".sbss", ".bss"]
 
 segments:

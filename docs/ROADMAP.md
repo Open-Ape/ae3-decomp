@@ -35,8 +35,9 @@ Alongside, [game/README.md](game/README.md) describes how the game works, as far
 
 ## The PC port
 
-A native PC port is planned as a project of its own that builds on this one: the decompiled code compiled as a normal
-PC program, the console's libraries replaced where the game calls them, and a renderer of its own. No emulation.
+A native PC port, [ae3-port](https://github.com/Open-Ape/ae3-port), is being built on this project: the decompiled code
+compiled as a normal PC program, the console's libraries replaced where the game calls them, and a renderer of its own. No
+emulation.
 OpenGOAL and OpenRAC brought their games to PC this way. [reape3](https://github.com/Open-Ape/reape3) serves as a
 research tool (traces, checks of how the real game behaves); the port does not build on it.
 

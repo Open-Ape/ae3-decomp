@@ -7,6 +7,7 @@
 [![NTSC-J](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Open-Ape/ae3-decomp/main/docs/progress_SCPS_150.96.json)](docs/build/versions.md)
 [![NTSC-U code](https://bytematch.dev/Open-Ape/ae3-decomp.svg?mode=shield&label=NTSC-U%20code&measure=matched_code_percent&version=SCUS_975.01)](https://bytematch.dev/Open-Ape/ae3-decomp/SCUS_975.01)
 [![PAL code](https://bytematch.dev/Open-Ape/ae3-decomp.svg?mode=shield&label=PAL%20code&measure=matched_code_percent&version=SCES_536.42)](https://bytematch.dev/Open-Ape/ae3-decomp/SCES_536.42)
+[![NTSC-J code](https://bytematch.dev/Open-Ape/ae3-decomp.svg?mode=shield&label=NTSC-J%20code&measure=matched_code_percent&version=SCPS_150.96)](https://bytematch.dev/Open-Ape/ae3-decomp/SCPS_150.96)
 [![Repository check](https://github.com/Open-Ape/ae3-decomp/actions/workflows/check.yml/badge.svg)](https://github.com/Open-Ape/ae3-decomp/actions/workflows/check.yml)
 [![Discord](https://img.shields.io/badge/Discord-join%20us-5865F2?logo=discord&logoColor=white)](https://discord.gg/NeUzz78wzC)
 
@@ -14,8 +15,8 @@ A matching decompilation of **Ape Escape 3** for PlayStation 2: C and C++ source
 code as the game's executable. One source tree serves the American, the European and the Japanese version (*Saru! Get
 You! 3*). Part of [Open-Ape](https://github.com/Open-Ape).
 
-The decompilation is the base for a native PC port, planned as a separate project in the style of OpenGOAL and OpenRAC:
-the game's own code compiled for PC with its own renderer, no emulation.
+The decompilation is the base for a native PC port, [ae3-port](https://github.com/Open-Ape/ae3-port), in the style of
+OpenGOAL and OpenRAC: the game's own code compiled for PC with its own renderer, no emulation. It is in early development.
 
 > **Warning.** This repository contains no game data, executables, disc images or proprietary toolchains. You need your
 > own copy of the game. Read [LEGAL.md](LEGAL.md) before contributing.
@@ -57,8 +58,8 @@ Most of the game's own code was built with Sony's EE GCC 3.2 at `-Os`, the libra
 `src/lib/`: Lua 5.0 (399 functions), expat 1.95.8 (261), newlib (161), zlib 1.2.1 (64) and GCC's libgcc, libsupc++ and
 libstdc++.
 
-`python3 tools/progress.py` prints the current numbers. [ByteMatch](https://bytematch.dev/Open-Ape/ae3-decomp) tracks
-NTSC-U and PAL.
+`python3 tools/progress.py` prints the current numbers. [ByteMatch](https://bytematch.dev/Open-Ape/ae3-decomp) tracks all
+three versions with a comparison of its own ([objdiff](https://github.com/encounter/objdiff)).
 
 ## Supported versions
 

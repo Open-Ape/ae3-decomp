@@ -27,7 +27,8 @@ A few folders are named after their content instead (`cpp/circular_list/`).
 
 Most of the game was built with `-Os -G0` and EE GCC 3.2, build 040921 (`x040921`); that is the default. A folder
 changes it with these files: `build.flags` holds its options, `build.compiler` names another compiler and
-`build.assembler` another assembler. `build.skip` lists files that are only included by others. The name of an option
+`build.assembler` another assembler. `build.skip` lists files that are not compiled: other
+files include them, or they are not in the game. The name of an option
 folder says which options differ:
 
 | In the name | Option |

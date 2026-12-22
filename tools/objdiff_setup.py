@@ -27,14 +27,15 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import progress  # noqa: E402
+from check_repo import is_skipped  # noqa: E402
 from symbols import ASM_DIR, BASEROM, BUILD_DIR, GLABEL, INSN, VERSION, address_of  # noqa: E402
 from version_map import sections  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = BUILD_DIR / "objdiff"
 HEADER = '.include "include/macro.inc"\n.set noat\n.set noreorder\n.section .text\n'
-LOCAL_BRANCH = re.compile(r"\.L([0-9A-F]{8})\s*$")
-DATA_REF = re.compile(r"%(?:hi|lo)\(D_([0-9A-F]+)\)")
+LOCAL_BRANCH = re.compile(r"\.L(?:[A-Z]+_)?([0-9A-F]{8})\s*$")  # .L00103820, or .LJP_00103820
+DATA_REF = re.compile(r"%(?:hi|lo)\(D_(?:[A-Z]+_)?([0-9A-F]+)\)")
 
 
 def asm_functions():
@@ -215,7 +216,8 @@ def main():
     # only files git tracks, so a report describes the commit and not uncommitted work in the folder
     tracked = subprocess.run(["git", "ls-files", "src"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
     sources = [(src, BUILD_DIR / "obj" / f"{src.stem}.o")
-               for src in sorted(ROOT / f for f in tracked.splitlines() if f.endswith((".c", ".cpp", ".S")))]
+               for src in sorted(ROOT / f for f in tracked.splitlines()
+                                 if f.endswith((".c", ".cpp", ".S")) and not is_skipped(f))]
     sources = [(src, base) for src, base in sources if base.exists()]
     defined = cached_defined_functions([base for _, base in sources])
 
