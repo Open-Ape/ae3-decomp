@@ -26,7 +26,7 @@ typedef _Bool TextFlag;
    argument into 0 or 1 first. */
 #define SET_TEXT_FLAG(flag, value) (*(u8 *)&(flag) = (value))
 
-/* A name of up to 32 characters, copied and compared as two quadwords. func_0035AB88 makes it from a string. */
+/* A name of up to 32 characters, copied and compared as two quadwords. Octaword_fromText makes it from a string. */
 typedef union TextName {
     struct { s128 lo, hi; };
     char text[32];

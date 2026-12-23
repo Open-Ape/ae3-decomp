@@ -11,7 +11,7 @@ typedef struct {
     Slot slots[2];
 } Object;
 extern void *_Znwj(unsigned);
-extern void func_0035AB88(Key *, int);
+extern void Octaword_fromText(Key *, int);
 extern void func_00274F94(Object *, void *, const Key *, Quad, Quad, int, const Key *, int);
 
 extern Key D_006ED7E0;
@@ -36,6 +36,6 @@ void func_00275344(Object *self, void *owner, Quad a, Quad b, int x, int y)
         self->slots[i].buffer = _Znwj(36);
     Key *p = &key;
     *p = D_006ED7E0;
-    func_0035AB88(&empty, 0);
+    Octaword_fromText(&empty, 0);
     func_00274F94(self, owner, p, a, b, x, &empty, y);
 }

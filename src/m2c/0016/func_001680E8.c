@@ -12,7 +12,7 @@ extern char D_006CDD10[];
 extern s32 D_0063D56C;
 extern s32 func_0042BF08(const char *, const char *, ...);
 extern Obj_001680E8 *func_0015FAF4(s32, char *, s32, s32);
-extern Name func_0035AB88(const char *);
+extern Name Octaword_fromText(const char *);
 
 void func_001680E8(s32 owner, char *data)
 {
@@ -35,7 +35,7 @@ void func_001680E8(s32 owner, char *data)
         o = func_0015FAF4(D_0063D56C, p, size, 0);
         if (o) {
             o->owner = owner;
-            n = func_0035AB88(name);
+            n = Octaword_fromText(name);
             o->name = n;
         }
         p++;

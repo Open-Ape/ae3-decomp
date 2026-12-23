@@ -55,8 +55,8 @@ void func_0026CD6C(f32);
 void func_00276234(void *, void *);
 void func_002540E4(s32, u128, u128, u128, f32);
 void func_00362178(Name *);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 void *func_0038AA78(void *, s32);
 void func_0038BE60(void *, void (*)(void));
 void func_0038D9CC(s32, s32);
@@ -137,8 +137,8 @@ static inline v4sf Lerp(v4sf from, v4sf to, f32 t) {
 #define UPDATECAM(n) \
     cam##n = D_006477F8; \
     target##n = &cam##n->target; \
-    s = -func_0036DA14(cam##n->angle); \
-    c = -func_0036DBF4(cam##n->angle); \
+    s = -fastSin(cam##n->angle); \
+    c = -fastCos(cam##n->angle); \
     d1##n.value = target##n; \
     d1##n.axis = 0; \
     func_0044BDCC(&a1##n, &cam##n->pos, 0); \

@@ -201,7 +201,7 @@ struct Decal {
 extern "C" {
 extern void *D_0064943C;
 extern f32 D_0064AEE0;
-Object *func_00221644();
+Object *getPlayer();
 Vec *func_002540CC(void *);
 Decal *func_00285E0C();
 void func_0029023C(Hit *, u128, Vec, Object *, s32, s32);
@@ -323,7 +323,7 @@ s32 func_00286EEC(Words position, Matrix *out, f32 *alpha, f32 depth)
 
 void func_00286558(Words from, Words to, f32 nearAlpha, f32 farAlpha, Object *owner, s32 color)
 {
-    if (func_00221644() != owner && tooFar(from))
+    if (getPlayer() != owner && tooFar(from))
         return;
 
     Words start = raised(from, 0.5f);
@@ -356,7 +356,7 @@ void func_00286558(Words from, Words to, f32 nearAlpha, f32 farAlpha, Object *ow
 
 void func_002861D8(Words position, f32 size, f32 depth, Object *owner, s32 color)
 {
-    if (func_00221644() != owner && tooFar(position))
+    if (getPlayer() != owner && tooFar(position))
         return;
 
     position = raised(position, 0.5f);

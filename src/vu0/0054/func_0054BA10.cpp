@@ -20,7 +20,7 @@ struct Focus { s128 position; bool active; };
 extern "C" {
 extern Focus D_00693E50;
 f32 func_004748AC(Vec, Vec);
-f32 func_0036DBF4(f32);
+f32 fastCos(f32);
 void func_0028FFB0(Hit *, s128, s128, s32, s32, s32, f32);
 void func_002EB0E8(s32);
 }
@@ -49,7 +49,7 @@ static inline Vec scale(Vec a, f32 f) { return __builtin_mips5900_vmulf(15, a, f
 static inline bool inCone(Camera *self, Vec direction)
 {
     f32 cosine = func_004748AC(self->direction, direction);
-    return func_0036DBF4(self->halfAngle * 0.0174532905f) < cosine;
+    return fastCos(self->halfAngle * 0.0174532905f) < cosine;
 }
 
 extern "C" void func_0054BA10(Camera *self, s128 target)

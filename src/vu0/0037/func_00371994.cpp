@@ -27,7 +27,7 @@ struct Translation {
     Translation(const Translation &m) { x = m.x; y = m.y; z = m.z; w = m.w; }
 };
 
-/* The layout is shared with the caller func_005BC354. */
+/* The layout is shared with the caller BarEntity_onTouch. */
 struct Swing {
     f32 value;
     s128 from;
@@ -40,8 +40,8 @@ void func_00441F40(void *);
 void *func_00441F70(void *, const void *, const void *);
 Matrix *func_00359E74(Matrix *, s128);
 s128 func_0044C3C8(s128, f32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 v4sf func_00371994(Swing *, f32, f32);
 }
 
@@ -187,8 +187,8 @@ v4sf func_00371994(Swing *self, f32 value, f32 angle)
     /* matching device: a copy taken past an empty asm raises the priority of the angle, so that it gets $f21. */
     f32 turned = angle;
     asm("" : "+f"(angle));
-    f32 c = func_0036DBF4(turned) * 2.0f;
-    f32 s = func_0036DA14(turned) * 2.0f;
+    f32 c = fastCos(turned) * 2.0f;
+    f32 s = fastSin(turned) * 2.0f;
     v4si arm = Vec4(c, s, 0.0f, 1.0f);
 
     /* The packed form is converted after the direction is known, which keeps the axis in a vector register. */

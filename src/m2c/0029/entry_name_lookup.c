@@ -3,13 +3,13 @@
 
 typedef struct { s128 low, high; } Name;
 typedef struct { const char *key; int data[5]; } Entry;
-extern void func_0035AB88(Name *, const char *);
+extern void Octaword_fromText(Name *, const char *);
 extern Entry D_00692030[];
 
 static inline __attribute__((always_inline)) unsigned char matches(Name *wanted, const char *key)
 {
     Name name;
-    func_0035AB88(&name, key);
+    Octaword_fromText(&name, key);
     register u128 low __asm__("t6") = wanted->low;
     int same = EQ128(name.low, low) && EQ128(name.high, wanted->high);
     __asm__("" : "+r"(same));

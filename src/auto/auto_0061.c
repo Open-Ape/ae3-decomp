@@ -9,16 +9,16 @@ void func_00610624(char *p, int v) {
     *(char *)(p + 20) = v;
 }
 
-void func_006107FC(void) {
+void VWaitingForTouchState_006B6D70_onPreDraw(void) {
 }
 
 void func_00611BB8(void) {
 }
 
-void func_00611E60(void) {
+void StationCameraEntity_interact(void) {
 }
 
-void func_00611EE8(void) {
+void StationCameraEntity_onTouch(void) {
 }
 
 extern char D_006A8A68[];
@@ -43,7 +43,7 @@ void func_006154A4(char *p, int v) {
     *(char *)(p + 20) = v;
 }
 
-void func_006155CC(void) {
+void SubCameraEntity_update(void) {
 }
 
 extern char D_006A8A68[];
@@ -51,59 +51,59 @@ void func_00615E18(char *p) {
     *(void **)(p + 0) = D_006A8A68;
 }
 
-extern char D_006ADF90[];
-void func_006173B4(char *p) {
-    *(void **)(p + 0) = D_006ADF90;
+extern char ScriptFunction_vtable[];
+void script_gw_set_flag_destruct(char *p) {
+    *(void **)(p + 0) = ScriptFunction_vtable;
 }
 
-extern char D_006ADF90[];
-void func_006173E4(char *p) {
-    *(void **)(p + 0) = D_006ADF90;
+extern char ScriptFunction_vtable[];
+void script_gw_get_flag_destruct(char *p) {
+    *(void **)(p + 0) = ScriptFunction_vtable;
 }
 
-extern char D_006ADF90[];
-void func_00617414(char *p) {
-    *(void **)(p + 0) = D_006ADF90;
+extern char ScriptFunction_vtable[];
+void script_gw_get_string_destruct(char *p) {
+    *(void **)(p + 0) = ScriptFunction_vtable;
 }
 
-extern char D_006ADF90[];
-void func_00617444(char *p) {
-    *(void **)(p + 0) = D_006ADF90;
+extern char ScriptFunction_vtable[];
+void script_stage_var_get_int_destruct(char *p) {
+    *(void **)(p + 0) = ScriptFunction_vtable;
 }
 
-extern char D_006ADF90[];
-void func_00617474(char *p) {
-    *(void **)(p + 0) = D_006ADF90;
+extern char ScriptFunction_vtable[];
+void script_lw_set_flag_destruct(char *p) {
+    *(void **)(p + 0) = ScriptFunction_vtable;
 }
 
-extern char D_006ADF90[];
-void func_006174A4(char *p) {
-    *(void **)(p + 0) = D_006ADF90;
+extern char ScriptFunction_vtable[];
+void script_lw_get_flag_destruct(char *p) {
+    *(void **)(p + 0) = ScriptFunction_vtable;
 }
 
-extern char D_006ADF90[];
-void func_006174D4(char *p) {
-    *(void **)(p + 0) = D_006ADF90;
+extern char ScriptFunction_vtable[];
+void script_area_set_flag_destruct(char *p) {
+    *(void **)(p + 0) = ScriptFunction_vtable;
 }
 
-extern char D_006ADF90[];
-void func_00617504(char *p) {
-    *(void **)(p + 0) = D_006ADF90;
+extern char ScriptFunction_vtable[];
+void script_area_get_flag_destruct(char *p) {
+    *(void **)(p + 0) = ScriptFunction_vtable;
 }
 
-extern char D_006ADF90[];
-void func_00617534(char *p) {
-    *(void **)(p + 0) = D_006ADF90;
+extern char ScriptFunction_vtable[];
+void script_is_survival_mode_destruct(char *p) {
+    *(void **)(p + 0) = ScriptFunction_vtable;
 }
 
-extern char D_006ADF90[];
-void func_00617564(char *p) {
-    *(void **)(p + 0) = D_006ADF90;
+extern char ScriptFunction_vtable[];
+void script_get_costume_possess_destruct(char *p) {
+    *(void **)(p + 0) = ScriptFunction_vtable;
 }
 
-extern char D_006ADF90[];
-void func_00617594(char *p) {
-    *(void **)(p + 0) = D_006ADF90;
+extern char ScriptFunction_vtable[];
+void script_get_costume_possess_ninja_destruct(char *p) {
+    *(void **)(p + 0) = ScriptFunction_vtable;
 }
 
 extern char D_006B7178[];

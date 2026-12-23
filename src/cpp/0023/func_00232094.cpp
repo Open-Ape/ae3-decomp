@@ -85,7 +85,7 @@ s32 func_0022EFE8(Obj *);
 void func_0022EFC4(Obj *, f32);
 void func_0025B284(Step *, s32);
 s32 func_00257614(void *, s32, s32, s32);
-void func_0035AB88(void *, void *);
+void Octaword_fromText(void *, void *);
 void func_00362178(Name *);
 s32 func_0038AA78(void *, s32);
 void func_00232094(Obj *, Step *);
@@ -193,7 +193,7 @@ void func_00232094(Obj *self, Step *step)
         if (func_00257614(&self->fA90, 0, 0, 0)) {
             self->fA6C = 0;
             func_0035E5FC(self->f760, 1);
-            func_0035AB88(&name, D_006E8630);
+            Octaword_fromText(&name, D_006E8630);
             func_00362178(&name);
             pair = *func_00256F00(&self->fA90);
             for (int i = 0; i < 4; i++) {
@@ -206,7 +206,7 @@ void func_00232094(Obj *self, Step *step)
         } else if (func_0038AA78(pad, 0) == 5 || func_0038AA78(pad, 0) == 9) {
             self->fA6C = 0;
             func_0035E5FC(self->f760, 1);
-            func_0035AB88(&name, D_006E8480);
+            Octaword_fromText(&name, D_006E8480);
             func_00362178(&name);
             self->f90C = 1;
             pair = *func_00256F00(&self->fA90);

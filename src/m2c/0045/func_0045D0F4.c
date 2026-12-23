@@ -8,7 +8,7 @@ int func_0010F894();
 int func_0023C194();
 s32 func_0023CDB4();
 typedef struct { s128 a, b; } Name;
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void func_00441F40();
 typedef struct { s32 e[12]; } Entries;
 extern Entries D_006BC340;
@@ -46,7 +46,7 @@ void func_0045D0F4(void *self)
 
         cursor += 4;
         target = M2C_FIELD(func_0010F894(M2C_FIELD(self, s32 *, 0xE0)), s32 *, 0xFC);
-        *(Name *)((sp + 0x100)) = func_0035AB88((const char *)key);
+        *(Name *)((sp + 0x100)) = Octaword_fromText((const char *)key);
         index = func_0023C194(target, (sp + 0x100), 0);
 
         matrix = (void *)(func_0023CDB4(target) + (index << 6));

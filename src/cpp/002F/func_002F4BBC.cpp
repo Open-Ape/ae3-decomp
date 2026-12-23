@@ -200,7 +200,7 @@ void func_002F2DBC(Obj *, u8);
 void func_002F4724(Obj *);
 void func_002F4788(Obj *);
 void func_002F48B4(Obj *);
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 s32 func_00362178(const Name &);
 void func_00362C94(s32);
 void func_00362D14(s32, u8);
@@ -223,7 +223,7 @@ static inline void Start(Snd *s)
 
 static inline void SetMotion(Model *m, const char *name)
 {
-    Name key = func_0035AB88(name);
+    Name key = Octaword_fromText(name);
 
     if (func_00276B68(m, key, 1, 0, 0.0f)) {
         func_002767F4(m);
@@ -234,7 +234,7 @@ static inline void SetMotion(Model *m, const char *name)
 /* As SetMotion, for the last motion of a block. */
 static inline void SetLastMotion(Model *m, const char *name)
 {
-    Name key = func_0035AB88(name);
+    Name key = Octaword_fromText(name);
 
     /* matching device: separate the argument moves from the call before them, so that they are ordered freely. */
     __asm__("");
@@ -262,7 +262,7 @@ void func_002F4BBC(Obj *self, Step *step)
             break;
         }
         if ((D_006496F8[i].pressed & 2) && func_0025B1E0(step) > 0 && func_0025B1E0(step) < 6) {
-            func_00362178(func_0035AB88("COM3_NSYS_OK"));
+            func_00362178(Octaword_fromText("COM3_NSYS_OK"));
             func_0025B208(step, 0x13, 0);
             break;
         }
@@ -272,7 +272,7 @@ void func_002F4BBC(Obj *self, Step *step)
     case 0: {
         f32 one = 1.0f;
 
-        self->time = D_00695440[func_003713F8(func_002716BC(), func_0035AB88("apefist_time"))];
+        self->time = D_00695440[func_003713F8(func_002716BC(), Octaword_fromText("apefist_time"))];
         func_002F4724(self);
         self->phase = 1;
         self->ui.slots.setTime(20, 0.0f);
@@ -308,7 +308,7 @@ void func_002F4BBC(Obj *self, Step *step)
         func_0025B208(step, 2, func_00370660(0.9f));
         break;
     case 3:
-        func_00364818(func_0035AB88("mini02_SYS_fight"));
+        func_00364818(Octaword_fromText("mini02_SYS_fight"));
         func_0025B2AC(step);
         break;
     case 4:
@@ -342,7 +342,7 @@ void func_002F4BBC(Obj *self, Step *step)
         func_0025B208(step, 0x80000000, func_00370660(0.4f));
         break;
     case 7:
-        func_00364818(func_0035AB88("mini02_SYS_ko"));
+        func_00364818(Octaword_fromText("mini02_SYS_ko"));
         func_0025B2AC(step);
         break;
     case 8:
@@ -480,10 +480,10 @@ void func_002F4BBC(Obj *self, Step *step)
         break;
     }
     case 15:
-        if (!(self->bgm->GetName() == func_0035AB88("s_28"))) {
+        if (!(self->bgm->GetName() == Octaword_fromText("s_28"))) {
             FadeOut(self->bgm, 2.0f);
         }
-        func_00364818(func_0035AB88("mini02_SYS_win"));
+        func_00364818(Octaword_fromText("mini02_SYS_win"));
         self->ui.slots.setTime(22, 0.0f);
         self->ui.slots.setState(22, 1);
         func_0025B2AC(step);
@@ -495,7 +495,7 @@ void func_002F4BBC(Obj *self, Step *step)
         break;
     case 17:
         FadeOut(self->bgm, 2.0f);
-        func_00364818(func_0035AB88("mini02_SYS_gameover"));
+        func_00364818(Octaword_fromText("mini02_SYS_gameover"));
         self->ui.slots.setTime(24, 0.0f);
         self->ui.slots.setState(24, 1);
         func_0025B2AC(step);
@@ -521,7 +521,7 @@ void func_002F4BBC(Obj *self, Step *step)
             Pair sel = *(Pair *)func_00256F00(&self->choice);
 
             if (sel.b == 0) {
-                if (self->bgm->GetName() == func_0035AB88("s_28")) {
+                if (self->bgm->GetName() == Octaword_fromText("s_28")) {
                     FadeOut(self->bgm, 0.25f);
                 }
                 func_0025B284(step, 0x20);
@@ -551,7 +551,7 @@ void func_002F4BBC(Obj *self, Step *step)
         func_0025B208(step, 0x80000000, func_00370660(0.3f));
         break;
     case 22:
-        func_00364818(func_0035AB88("mini02_SYS_timeup"));
+        func_00364818(Octaword_fromText("mini02_SYS_timeup"));
         func_0025B2AC(step);
         break;
     case 23:

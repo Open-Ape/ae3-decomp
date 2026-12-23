@@ -19,17 +19,17 @@ extern char D_006DAEA0[];
 extern char D_006DAEB0[];
 extern char D_006DAEC0[];
 extern char D_006DAED0[];
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 Name func_002BB3BC(void *x, const char *s, Name n) throw();
 f32 func_002BB1D0(void *x, const char *s, f32 def) throw();
 }
 
 extern "C" void func_001D788C(void *self, Out *out, void *x)
 {
-    out->n0 = func_002BB3BC(x, D_006DAE60, func_0035AB88(D_006DAE50));
-    out->n20 = func_002BB3BC(x, D_006DAE68, func_0035AB88(D_006DAE58));
-    out->n40 = func_002BB3BC(x, D_006DAE78, func_0035AB88(D_006DAE58));
-    out->n60 = func_002BB3BC(x, D_006DAE80, func_0035AB88(D_006DAE58));
+    out->n0 = func_002BB3BC(x, D_006DAE60, Octaword_fromText(D_006DAE50));
+    out->n20 = func_002BB3BC(x, D_006DAE68, Octaword_fromText(D_006DAE58));
+    out->n40 = func_002BB3BC(x, D_006DAE78, Octaword_fromText(D_006DAE58));
+    out->n60 = func_002BB3BC(x, D_006DAE80, Octaword_fromText(D_006DAE58));
     out->f80 = func_002BB1D0(x, D_006DAE88, 20.0f);
     out->f84 = func_002BB1D0(x, D_006DAE90, 1.0f);
     out->f88 = func_002BB1D0(x, D_006DAEA0, 60.0f);

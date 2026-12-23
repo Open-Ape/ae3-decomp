@@ -29,7 +29,7 @@ struct NameListOwner {
 };
 
 extern "C" {
-void *func_0020B150(const ListName &);
+void *entities_find_0020B150(const ListName &);
 void func_005CDDF8(void *, void **);
 
 void func_00606C70(NameListOwner *self)
@@ -47,7 +47,7 @@ void func_00606C70(NameListOwner *self)
         else
             name.hi = name.lo = 0;
         if (!name.empty()) {
-            void *item = func_0020B150(name);
+            void *item = entities_find_0020B150(name);
             func_005CDDF8(self->list, &item);
         }
     }

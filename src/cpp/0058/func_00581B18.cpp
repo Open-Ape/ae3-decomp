@@ -19,7 +19,7 @@ void func_00165220(u16 *);
 void func_00323938(void *, s32);
 s32 func_0032338C(void);
 void func_002464B0(void *, s32, f32, f32);
-void func_0035AB88(s128 *, const char *);
+void Octaword_fromText(s128 *, const char *);
 void *func_00165578(u16 *, s128 *, s128);
 void *func_0016533C(u16 *);
 void func_001653D0(u16 *);
@@ -89,7 +89,7 @@ extern "C" s32 func_00581B18(void *self)
         void *p = M2C_FIELD(M2C_FIELD(body, void **, 0x2E4), void **, 4);
         void *target = M2C_FIELD(p, void **, 8);
         func_002464B0(target, func_0032338C(), 1.0f, 1.0f);
-        func_0035AB88(key, D_00709EF0);
+        Octaword_fromText(key, D_00709EF0);
         func_00165578(handle, key, M2C_FIELD(body, s128 *, 0x600));
         M2C_FIELD(func_0016533C(handle), void **, 8) = position;
         void *effect = func_0016533C(handle);
@@ -99,7 +99,7 @@ extern "C" s32 func_00581B18(void *self)
         func_00168B04(0.4f, 0.8f);
         func_00349B2C(body + 0x3D0, D_00709F08);
         func_00350D00((s32)text, M2C_FIELD(self, s32 *, 0x38), 0);
-        func_0035AB88(key, text + 3);
+        Octaword_fromText(key, text + 3);
         func_00255284(D_00649674, key, 1);
         M2C_FIELD(self, bool *, 0x70) = true;
         void *handler = D_00709ED8.handler;

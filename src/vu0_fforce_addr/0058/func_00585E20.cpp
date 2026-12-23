@@ -123,7 +123,7 @@ void func_00349B50(void *, const char *);
 void *func_003513D0();
 void func_0035179C(Object *, void *, s64, f32, s32, Vec *, Vec *);
 void func_003555C4(Motion *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 f32 func_0044C3A8(Vec);
 s128 func_0047DACC(s128, f32);
 s32 func_00588C9C(Source *);
@@ -171,7 +171,7 @@ s32 func_00585E20(Action *self)
         if (self->timer == 0) {
             func_0020C0F8(0.4f, 3.0f, D_00635488 * 40.0f, 0.0f);
             Handle *out = self->handle;
-            func_0035AB88(&name, self->effect);
+            Octaword_fromText(&name, self->effect);
             Vec origin = self->source->origin;
             Vec up = (Vec)m2c_ee_vec4_bits(0, 13.0f, 0, 0);
             Vec point = __builtin_mips5900_vadd(15, origin, up, origin);
@@ -225,7 +225,7 @@ s32 func_00585E20(Action *self)
         Vec end = __builtin_mips5900_vadd(15, start, step, start);
         func_0029023C(&hit, start, end, 0, 0, 0);
         if (hit.valid) {
-            func_0035AB88(&name, D_0070AA28);
+            Octaword_fromText(&name, D_0070AA28);
             done = 1;
             s128 size = pack(1, 1, 1, 0);
             func_00165494(&handle, &name.lo, hit.point, size, hit.normal);

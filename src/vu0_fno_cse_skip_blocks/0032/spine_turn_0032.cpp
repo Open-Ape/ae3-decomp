@@ -75,8 +75,8 @@ void func_0033A404(void *, const Matrix &);
 void func_0033C3E0(Attachment *);
 void func_00353694(void *);
 s128 func_0044BD3C(f32, f32, f32, f32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 }
 
 static inline Matrix operator*(const Matrix &a, const Matrix &b)
@@ -89,8 +89,8 @@ static inline Matrix operator*(const Matrix &a, const Matrix &b)
 static inline Matrix RotY(f32 a)
 {
     Matrix m;
-    f32 s = func_0036DA14(a);
-    f32 c = func_0036DBF4(a);
+    f32 s = fastSin(a);
+    f32 c = fastCos(a);
     u128 r0 = Pack(c, 0.0f, -s, 0.0f);
     u128 r1 = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f);
     u128 r2 = func_0044BD3C(s, 0.0f, c, 0.0f);

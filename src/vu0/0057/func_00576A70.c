@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void *func_0020B3F4(void *, void *);
-s32 func_0020B470(void *);
+void *EntityHandle_assign(void *, void *);
+s32 EntityHandle_isValid(void *);
 float func_004748AC(s128, s128);
 
 typedef float v4sf __attribute__((vector_size(16)));
@@ -18,7 +18,7 @@ void func_00576A70(void *arg0, s128 arg1, s32 arg2, s128 arg3) {
     s32 var_t7;
 
     temp_s3 = arg0 + 0x14;
-    if (func_0020B470(temp_s3) != 0) {
+    if (EntityHandle_isValid(temp_s3) != 0) {
         temp_vf2 = EE_qmtc2_ni(arg3);
         if (M2C_FIELD(arg0, u8 *, 0x30) != 0) {
             temp_vf1 = EE_vsub_xyzw(temp_vf2, EE_qmtc2_ni(arg1));
@@ -36,7 +36,7 @@ void func_00576A70(void *arg0, s128 arg1, s32 arg2, s128 arg3) {
         }
     } else {
 block_6:
-        func_0020B3F4(temp_s3, (void *)arg2);
+        EntityHandle_assign(temp_s3, (void *)arg2);
         M2C_FIELD(arg0, s128 *, 0x20) = arg3;
         M2C_FIELD(arg0, _Bool *, 0x30) = 1U;
     }

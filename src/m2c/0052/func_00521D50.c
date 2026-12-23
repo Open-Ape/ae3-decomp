@@ -19,7 +19,7 @@ typedef struct Mgr {
 } Mgr;
 
 Node *func_0036F1EC(void *);
-void func_0035AB88(void *, const char *);
+void Octaword_fromText(void *, const char *);
 s32 func_00521648(Mgr *, Name *);
 s32 func_00522398(Mgr *, Ent *, Node *, s32);
 s32 func_005222B4(Mgr *, Node *, s32);
@@ -35,11 +35,11 @@ s32 func_00521D50(Mgr *self, const char *name, s32 arg, u8 flag)
     s32 ret;
 
     node = func_0036F1EC(self->list);
-    func_0035AB88(node, name);
+    Octaword_fromText(node, name);
     node->w28 = arg;
     node->idx = -1;
     node->w20 = 0;
-    func_0035AB88(&tmp, name);
+    Octaword_fromText(&tmp, name);
     ret = func_00521648(self, &tmp);
     if (ret < 0) {
         Ent *pe = &ent;

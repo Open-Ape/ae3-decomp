@@ -16,7 +16,7 @@ void func_0010CD64(void *, f32);
 void func_0010CD9C(void *);
 void func_0010EFE0(void *, const char *);
 void func_0020AD90(s32 *, s32, s32, s32, s32);
-void func_0020B0C4(s32);
+void entities_killKinds(s32);
 void func_0026CDE0(f32);
 void func_0026CE64(f32);
 extern const char D_006B8420[];
@@ -101,7 +101,7 @@ void func_00447C6C(u8 *p)
         func_0026CE64(0.5f);
         func_0010BC58();
         func_0020AD90(args, 4, 0, 0, 0);
-        func_0020B0C4(args[0]);
+        entities_killKinds(args[0]);
         func_00104470(PART(0x10), 1);
         break;
     }

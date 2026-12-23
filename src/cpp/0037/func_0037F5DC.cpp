@@ -48,7 +48,7 @@ Transform *func_0037A1CC(void *);
 void *_Znwj(unsigned);
 void func_005ED74C(Instance *);
 void ***func_00281870(void);
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 s32 func_0028197C(void ***, const Name &);
 Model *func_0027F8CC(s32, Name *, Transform *, s32);
 s32 func_00267F8C(void *, void *);
@@ -65,7 +65,7 @@ void func_0037F5DC(Self *self, Params *p)
     Instance *instance = (Instance *)_Znwj(sizeof(Instance));
     func_005ED74C(instance);
     self->instance = instance;
-    s32 h = func_0028197C(func_00281870(), func_0035AB88(D_0071A008));
+    s32 h = func_0028197C(func_00281870(), Octaword_fromText(D_0071A008));
     instance->model = func_0027F8CC(h, &self->params.key, &transform, 0);
     func_00267F8C(self->instance->model, &transform);
     self->instance->model->active = 0;

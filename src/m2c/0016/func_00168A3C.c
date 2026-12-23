@@ -18,7 +18,7 @@ typedef struct { s128 a, b; } Name;
 typedef struct { u16 index, tag; } Handle;
 typedef struct { u8 b0, b1; } Flags;
 extern char D_006CDDE0[];
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void *func_00165494(void *, s128 *, s128, s128, s128);
 void func_00165388(u16 *, s32, f32);
 void *func_001652F0(u16 *);
@@ -27,7 +27,7 @@ void func_00168A3C(void) {
     Handle handle;
     Name n;
     f32 zero;
-    func_0035AB88(&n, D_006CDDE0);
+    Octaword_fromText(&n, D_006CDDE0);
     zero = 0.0f;
     {
         /* matching device: hold the shared constants in t5 through t7 for the three packs. */

@@ -17,12 +17,12 @@ static inline u128 Pack(f32 x, f32 y, f32 z, f32 w)
     return (u128)__builtin_mips5900_ppacw(zw, xy);
 }
 
-f32 func_0036DA14(f32);
+f32 fastSin(f32);
 
 void func_0037A450(u128 *out, f32 t, f32 scale)
 {
     if (t < 0.15f)
-        *out = Pack(scale * func_0036DA14(t * 100.0f), 0.0f, 0.0f, 1.0f);
+        *out = Pack(scale * fastSin(t * 100.0f), 0.0f, 0.0f, 1.0f);
     else
         *out = Pack(0.0f, 0.0f, 0.0f, 1.0f);
 }

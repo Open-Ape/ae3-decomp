@@ -1,5 +1,5 @@
 /* matching device: compile with -Os -G0 -mvu0-use-vf1-vf31 -fforce-addr for the vector member loads. */
-#include "common.h"
+#include "game/entity/ForceEntity.h"
 #include "m2c_ee_packed.h"
 
 typedef float Vec __attribute__((vector_size(16)));
@@ -8,19 +8,7 @@ typedef long long v2di __attribute__((vector_size(16)));
 /* matching device: vf0 supplies the constant (0, 0, 0, 1). */
 register Vec unit asm("vf0");
 
-/* Layout inferred from the projection onto the path node and the name table of the sibling routines. Names are guesses. */
-struct Node {
-    Vec pos;
-    Vec direction;
-    u8 pad20[0x20];
-    f32 length;
-    u8 pad44[0xC];
-    f32 start;
-    f32 span;
-    s32 index;
-    u8 pad5C[0x44];
-    Vec probe;
-};
+typedef ForceEntitySegment Node;
 typedef unsigned int size_t;
 extern "C" {
 extern const char D_00718438[];
@@ -76,13 +64,6 @@ struct list {
     iterator end() { return _M_node; }
 };
 typedef list<u32> Links;
-struct Path {
-    u8 pad[0x5C];
-    Nodes nodes;
-    Links links;
-    u8 pad6C[0x8C];
-    f32 force;
-};
 
 struct Box;
 struct Matrix;
@@ -106,9 +87,6 @@ struct Matrix {
 struct Body;
 struct BodyMethods { void (*move)(Body *, const Matrix *, s32); };
 struct Body { BodyMethods *vt; };
-struct Registry;
-struct RegistryMethods { void *slots[2]; Body *(*find)(Registry *, s128); };
-struct Registry { RegistryMethods *vt; };
 
 extern "C" {
 extern const s128 D_00718440;
@@ -119,10 +97,10 @@ void func_00379EF8(Box *, s128, s32);
 void func_003794F8(Vec, s128, f32);
 void func_003791FC(s128, Vec, s128, s128);
 u32 fptoui(f32);
-Registry *func_00221644(void);
+Entity *getPlayer(void);
 s128 func_0037A948(void);
 s32 func_0037687C(void);
-void func_005DB04C(Path *self);
+void ForceEntity_interact(ForceEntity *self);
 }
 
 static inline Vec dot3(Vec a, Vec b)
@@ -177,13 +155,13 @@ static inline Matrix translation(Vec t)
     return Matrix(m);
 }
 
-void func_005DB04C(Path *self)
+void ForceEntity_interact(ForceEntity *self)
 {
     Nodes nearest;
-    func_005DBBF8(&self->links);
+    func_005DBBF8((Links *)&self->touched);
     s32 count = 0;
-    for (Links::iterator it = self->links.begin(); it != self->links.end(); ++it) {
-        Node *node = self->nodes.at(*it);
+    for (Links::iterator it = ((Links &)self->touched).begin(); it != ((Links &)self->touched).end(); ++it) {
+        Node *node = ((Nodes &)self->segments).at(*it);
         bool wanted = count < 2;
         ++count;
         if (wanted)
@@ -203,40 +181,40 @@ void func_005DB04C(Path *self)
         } else {
             index = nearest.at(0)->index;
         }
-        Node *node = self->nodes.at(index);
-        f32 distance = low(dot3(normalize(node->direction), __builtin_mips5900_vsub(15, node->probe, node->pos, node->probe)));
+        Node *node = ((Nodes &)self->segments).at(index);
+        f32 distance = low(dot3(normalize(node->forward), __builtin_mips5900_vsub(15, node->touch, node->center, node->touch)));
 
         Box origin;
-        origin.pos = (s128)node->pos;
+        origin.pos = (s128)node->center;
         origin.size = pack(8.0f, 8.0f, 8.0f, 1.0f);
         func_00379EF8(&origin, pack(1.0f, 1.0f, 0.0f, 1.0f), 0);
         Box probe;
-        probe.pos = (s128)node->probe;
+        probe.pos = (s128)node->touch;
         probe.size = pack(5.0f, 5.0f, 5.0f, 1.0f);
         func_00379EF8(&probe, pack(1.0f, 0.0f, 1.0f, 1.0f), 0);
         Box projected;
-        projected.pos = (s128)__builtin_mips5900_vadd(15, (Vec)origin.pos, __builtin_mips5900_vmulf(15, normalize(node->direction), distance, (Vec)origin.pos), node->direction);
+        projected.pos = (s128)__builtin_mips5900_vadd(15, (Vec)origin.pos, __builtin_mips5900_vmulf(15, normalize(node->forward), distance, (Vec)origin.pos), node->forward);
         projected.size = pack(7.0f, 7.0f, 7.0f, 1.0f);
         func_00379EF8(&projected, pack(0.0f, 0.0f, 1.0f, 1.0f), 0);
 
-        Vec delta = __builtin_mips5900_vsub(15, (Vec)projected.pos, node->pos, node->pos);
-        f32 offset = node->span * (__builtin_sqrtf(low(dot3(delta, delta))) / (node->length * 0.5f)) * 0.5f;
+        Vec delta = __builtin_mips5900_vsub(15, (Vec)projected.pos, node->center, node->center);
+        f32 offset = node->step * (__builtin_sqrtf(low(dot3(delta, delta))) / (node->length * 0.5f)) * 0.5f;
         f32 position;
         if (distance < 0.0f)
-            position = node->start + offset;
+            position = node->time + offset;
         else
-            position = node->start - offset;
+            position = node->time - offset;
         u32 place = fptoui(position);
-        if (place < self->nodes.size() - 1) {
-            Node *from = self->nodes.at(place);
-            Node *to = self->nodes.at(place + 1);
-            func_003794F8(from->pos, pack(0.0f, 1.0f, 0.0f, 1.0f), 10.0f);
-            func_003794F8(to->pos, pack(0.0f, 1.0f, 0.0f, 1.0f), 10.0f);
-            Vec step = __builtin_mips5900_vsub(15, to->pos, from->pos, to->pos);
-            Vec push = __builtin_mips5900_vmulf(15, step, self->force, step);
-            if (func_00221644()) {
-                Registry *registry = func_00221644();
-                Body *body = registry->vt->find(registry, D_00718440);
+        if (place < ((Nodes &)self->segments).size() - 1) {
+            Node *from = ((Nodes &)self->segments).at(place);
+            Node *to = ((Nodes &)self->segments).at(place + 1);
+            func_003794F8(from->center, pack(0.0f, 1.0f, 0.0f, 1.0f), 10.0f);
+            func_003794F8(to->center, pack(0.0f, 1.0f, 0.0f, 1.0f), 10.0f);
+            Vec step = __builtin_mips5900_vsub(15, to->center, from->center, to->center);
+            Vec push = __builtin_mips5900_vmulf(15, step, self->settings.force, step);
+            if (getPlayer()) {
+                Entity *player = getPlayer();
+                Body *body = (Body *)player->query((u128)D_00718440);
                 s128 start = func_0037A948();
                 s128 finish = func_0037A948();
                 Vec arrow = normalize(push);

@@ -7,7 +7,7 @@ typedef float Vec __attribute__((vector_size(16)));
 typedef void **(*Lookup)(void *, s128);
 typedef s32 (*GetState)(void *);
 
-int func_00221644(void);
+int getPlayer(void);
 extern s128 D_00708250;
 
 static inline f32 GetX(s128 v)
@@ -20,7 +20,7 @@ static inline f32 GetX(s128 v)
 
 s32 func_0031645C(s128 point)
 {
-    void *object = (void *)func_00221644();
+    void *object = (void *)getPlayer();
     void *table = M2C_FIELD(object, void **, 0);
     void **state = M2C_FIELD(table, Lookup *, 8)(object, D_00708250);
     if ((*(GetState *)*state)(state) != 3 && (*(GetState *)*state)(state) != 4)

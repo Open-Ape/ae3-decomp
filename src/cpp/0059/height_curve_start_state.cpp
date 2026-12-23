@@ -59,7 +59,7 @@ extern f32 D_00635484;
 extern s32 D_00697178;
 Timer *func_0016533C(Cue *);
 Node *func_0031AF8C(void *, void *, s32, f32);
-void func_0032DD38(s32, s32, s32, s32);
+void NinjaChildEntity_create(s32, s32, s32, s32);
 f32 func_003317FC(f32);
 void func_0033C35C(s32, s32);
 void *func_00344DA0(Actor *);
@@ -117,7 +117,7 @@ s32 func_00595C08(Action *self)
     timer->elapsed = 0;
     timer->frames = 0x1E;
     for (s32 i = 0; i < 2; i++)
-        func_0032DD38(self->target, i, 0, 0);
+        NinjaChildEntity_create(self->target, i, 0, 0);
     self->state = D_0070D4C8;
     return func_00351218(self);
 }

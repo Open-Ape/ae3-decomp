@@ -5,7 +5,7 @@ typedef int v4si __attribute__((vector_size(16)));
 #define EE_ppacw(x, y) __extension__ ({ s128 _out; __asm__("ppacw %0,%1,%2" : "=r"(_out) : "r"(x), "r"(y)); _out; })
 
 typedef struct { s128 first, second; } Name;
-void **func_00180F28();
+void **EnemyEntity_create();
 s128 func_001825E8();
 u128 func_00182624();
 s32 func_00194F8C(void *, s32);
@@ -35,7 +35,7 @@ void func_001955C0(void *arg0, void **arg1) {
     temp_s0_2 = (s128)__builtin_mips5900_ppacw((v4si)temp_s0, (v4si)temp_s0);
     asm("sq %1,%0" : "=m"(label.second) : "r"(b), "r"(temp_s0_2));
     temp_s1 = func_001825E8(arg1);
-    temp_v0 = func_00180F28(&label, member, &D_006D1E08, temp_s1, func_00182624(arg1), temp_s0_2);
+    temp_v0 = EnemyEntity_create(&label, member, &D_006D1E08, temp_s1, func_00182624(arg1), temp_s0_2);
     temp_v0_2 = M2C_FIELD(*temp_v0, void **(**)(void **, s128), 8)(temp_v0, D_006D1DD0);
     if (temp_v0_2 != NULL) {
         temp_a0 = M2C_FIELD(M2C_FIELD(arg0, void **, 4), void ***, 0x14);

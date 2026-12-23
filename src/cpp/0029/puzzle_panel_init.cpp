@@ -78,7 +78,7 @@ Widget *func_002A8F60(Manager *, const Name &);
 void func_002A8930(Widget *, s32);
 void func_002A89E8(Widget *, s32);
 /* matching device: returning the name by value gives both keys one stack slot. */
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s32 func_00292F10();
 void func_002A8298(Cursor *, s32, s32);
 s32 sprintf(char *, const char *, ...) throw();
@@ -141,11 +141,11 @@ PuzzlePanel::PuzzlePanel(s32 first, s32 count, const char *title, s32 kind, Scre
         func_002A8930(widget, 1);
         play(widget);
     }
-    widget = func_002A8F60(manager, func_0035AB88(D_006F0A70));
+    widget = func_002A8F60(manager, Octaword_fromText(D_006F0A70));
     func_002A8930(widget, 1);
     func_002A89E8(widget, 0);
     play(widget);
-    widget = func_002A8F60(manager, func_0035AB88(this->name));
+    widget = func_002A8F60(manager, Octaword_fromText(this->name));
     func_002A8930(widget, 1);
     widget->looping = false;
     func_002A89E8(widget, 7);

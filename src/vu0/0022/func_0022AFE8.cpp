@@ -94,7 +94,7 @@ void func_00278014(Actor *);
 void func_002782D0(Actor *);
 void func_002782E0(Actor *);
 Matrix *func_00359E74(Matrix *, Words);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 func_0035E404(const char *);
 void func_0035E474(s32);
 void func_0035E4AC(s32);
@@ -102,8 +102,8 @@ void func_0035E638(s32, s32);
 void func_0035E678(s32, s32);
 void func_00362178(Name *);
 f32 func_00367BF0(void *, f32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 s32 func_0036F508(void *, s32, s32);
 void func_00389540(s32, Actor *, s32);
 void func_0038BE60(State *, void (*)(void));
@@ -168,10 +168,10 @@ static inline Rows translate(Words t)
 static inline Words axisAngle(Words axis, f32 angle)
 {
     f32 half = angle * 0.5f;
-    f32 sn = func_0036DA14(half);
+    f32 sn = fastSin(half);
     Vec v = (Vec)axis;
     Vec out = __builtin_mips5900_vmulf(15, v, sn, __builtin_mips5900_vpromotef(sn));
-    return func_0044C3C8((Words)out, func_0036DBF4(half));
+    return func_0044C3C8((Words)out, fastCos(half));
 }
 
 static inline Words euler(Words angles)
@@ -249,14 +249,14 @@ void func_0022AFE8(void)
             Actor *actor = new Actor;
             Words direction = (Words)axisX();
             first = D_006E5E10;
-            func_0035AB88(&second, D_006E5D30);
+            Octaword_fromText(&second, D_006E5D30);
             func_00275460(actor, 0, D_0073B7D0, direction, first, second);
             D_0073B770 = actor;
         } else {
             Actor *actor = new Actor;
             Words direction = (Words)axisX();
             second = D_006E5E30;
-            func_0035AB88(&first, D_006E5D30);
+            Octaword_fromText(&first, D_006E5D30);
             func_00275460(actor, 0, D_0073B7E0, direction, second, first);
             D_0073B770 = actor;
         }

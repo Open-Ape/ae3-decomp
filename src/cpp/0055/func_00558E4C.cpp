@@ -1,6 +1,6 @@
 #include "common.h"
 
-/* Constructor. Layouts are inferred from the stores; the message is the 80-byte record of func_00462E24, as in the
+/* Constructor. Layouts are inferred from the stores; the message is the 80-byte record of boss_Manager_006A44A8_onDebugPad200, as in the
    sibling at func_005592AC. The state holds the function and adjustment of the first step. */
 struct State {
     s32 function;

@@ -10,29 +10,29 @@ extern void lua_pushstring(lua_State *, const char *);
 extern void lua_pushcclosure(lua_State *, int (*)(lua_State *), int);
 extern void lua_settable(lua_State *, int);
 extern char D_006EBF30[]; /* print */
-extern int func_0051143C(lua_State *);
+extern int script_print_0051143C(lua_State *);
 extern char D_006EBF38[]; /* push_all_lights */
-extern int func_00511444(lua_State *);
+extern int script_push_all_lights(lua_State *);
 extern char D_006EBF48[]; /* pop_all_lights */
-extern int func_00511590(lua_State *);
+extern int script_pop_all_lights(lua_State *);
 extern char D_006EBF58[]; /* create_object */
-extern int func_00511674(lua_State *);
+extern int script_create_object(lua_State *);
 extern char D_006EBF68[]; /* create_bg */
-extern int func_00511E24(lua_State *);
+extern int script_create_bg(lua_State *);
 extern char D_006EBF78[]; /* delete_object */
-extern int func_00511ED0(lua_State *);
+extern int script_delete_object(lua_State *);
 extern char D_006EBF88[]; /* object_display */
-extern int func_00511F30(lua_State *);
+extern int script_object_display(lua_State *);
 extern char D_006EBF98[]; /* set_player_weapon */
-extern int func_00512000(lua_State *);
+extern int script_set_player_weapon(lua_State *);
 extern char D_006EBFB0[]; /* set_black_in_time */
-extern int func_00511FD8(lua_State *);
+extern int script_set_black_in_time(lua_State *);
 extern char D_006EBFC8[]; /* set_white_out_time */
-extern int func_00511FB0(lua_State *);
+extern int script_set_white_out_time(lua_State *);
 extern char D_006EBFE0[]; /* set_bgm_start_time */
-extern int func_00512088(lua_State *);
+extern int script_set_bgm_start_time(lua_State *);
 extern char D_006EBFF8[]; /* is_gallery */
-extern int func_00511640(lua_State *);
+extern int script_is_gallery(lua_State *);
 
 #define BIND(key, callback) \
     lua_pushstring(state, key); \
@@ -55,19 +55,19 @@ void name(Script *script) \
     script->field04 = 0; \
     script->field05 = 0; \
     script->fields[0] = 0; \
-    BIND(D_006EBF30, func_0051143C); \
-    BIND(D_006EBF38, func_00511444); \
-    BIND(D_006EBF48, func_00511590); \
-    BIND(D_006EBF58, func_00511674); \
-    BIND(D_006EBF68, func_00511E24); \
-    BIND(D_006EBF78, func_00511ED0); \
-    BIND(D_006EBF88, func_00511F30); \
-    BIND(D_006EBF98, func_00512000); \
-    BIND(D_006EBFB0, func_00511FD8); \
-    BIND(D_006EBFC8, func_00511FB0); \
-    BIND(D_006EBFE0, func_00512088); \
+    BIND(D_006EBF30, script_print_0051143C); \
+    BIND(D_006EBF38, script_push_all_lights); \
+    BIND(D_006EBF48, script_pop_all_lights); \
+    BIND(D_006EBF58, script_create_object); \
+    BIND(D_006EBF68, script_create_bg); \
+    BIND(D_006EBF78, script_delete_object); \
+    BIND(D_006EBF88, script_object_display); \
+    BIND(D_006EBF98, script_set_player_weapon); \
+    BIND(D_006EBFB0, script_set_black_in_time); \
+    BIND(D_006EBFC8, script_set_white_out_time); \
+    BIND(D_006EBFE0, script_set_bgm_start_time); \
     lua_pushstring(state, D_006EBFF8); \
-    lua_pushcclosure(state, func_00511640, 0); \
+    lua_pushcclosure(state, script_is_gallery, 0); \
     __asm__ volatile(""); \
     lua_settable(state, -10001); \
     __asm__ volatile(""); \

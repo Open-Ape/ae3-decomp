@@ -1,4 +1,4 @@
-// func_0037AAF0: when debug drawing is on (func_0037A7AC or D_006999B8), draws the matrix in one colour.
+// func_0037AAF0: when debug drawing is on (isDebugDisplayOn or D_006999B8), draws the matrix in one colour.
 #include "common.h"
 
 typedef float v4sf __attribute__((vector_size(16)));
@@ -26,7 +26,7 @@ struct Scope {
 };
 
 struct Matrix;
-extern "C" s32 func_0037A7AC(void) throw();
+extern "C" s32 isDebugDisplayOn(void) throw();
 extern s32 D_006999B8;
 extern "C" void func_00248AF4(DbgDraw *, s32) throw();
 extern "C" void func_00248B10(DbgDraw *, s32) throw();
@@ -35,7 +35,7 @@ extern "C" void func_00247C1C(DbgDraw *, const Matrix *, v4si, s32) throw();
 extern "C" void func_0037AAF0(const Matrix *m, v4si color)
 {
     Scope scope;
-    if (func_0037A7AC() == 0 && D_006999B8 == 0)
+    if (isDebugDisplayOn() == 0 && D_006999B8 == 0)
         return;
     DbgDraw &d = GetD_0072C6E0();
     func_00248AF4(&d, 1);

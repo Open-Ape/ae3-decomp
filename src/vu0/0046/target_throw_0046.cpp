@@ -43,13 +43,13 @@ extern const s128 D_006BDF60;
 extern u8 D_006BD2E0[];
 extern Nodes *D_00649D60;
 s32 sprintf(char *, const char *, ...);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 Node *func_0027240C(Nodes *, const Name *);
 s128 func_0044BD80(s128, s32, f32);
 void func_00105E98(Throw *, s32);
-Item *func_00180F28(const Name *, const char *, void *, s128, s128, s128);
+Item *EnemyEntity_create(const Name *, const char *, void *, s128, s128, s128);
 void *_Znwj(u32);
-void func_0010B608(void *, Item *, s128, s128, const Throw *);
+void EnemyJumpMoveEntity_construct(void *, Item *, s128, s128, const Throw *);
 }
 
 inline Lane::operator f32() const
@@ -80,7 +80,7 @@ static inline Node *find(const char *text)
 {
     Nodes *nodes = D_00649D60;
     Name name;
-    func_0035AB88(&name, text);
+    Octaword_fromText(&name, text);
     return func_0027240C(nodes, &name);
 }
 
@@ -106,9 +106,9 @@ extern "C" void func_004695BC(void *, const char *name)
     s128 scale = m2c_ee_vec4_bits(1.0f, 1.0f, 1.0f, 0.0f);
     velocity[1] = 0.0f;
     Name key;
-    func_0035AB88(&key, name);
-    Item *item = func_00180F28(&key, D_006BDF88, D_006BD2E0, point.q, direction, scale);
+    Octaword_fromText(&key, name);
+    Item *item = EnemyEntity_create(&key, D_006BDF88, D_006BD2E0, point.q, direction, scale);
     Part *part = item->table->find(item, D_006BDF60);
     part->table->start(part);
-    func_0010B608(_Znwj(0xB0), item, point.q, velocity.q, &motion);
+    EnemyJumpMoveEntity_construct(_Znwj(0xB0), item, point.q, velocity.q, &motion);
 }

@@ -1,6 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
-void *func_0020B130();
+void *entities_find_0020B130();
 extern s128 D_007082E0;
 
 static inline f32 WordFloat(s32 x) { union { s32 i; f32 f; } u; u.i = x; return u.f; }
@@ -42,7 +42,7 @@ loop_2:
             temp_t7 = (void **)((var_s2 * 4) + M2C_FIELD(arg0, s32 *, 0x50));
             var_s2 += 1;
             temp_s3 = *temp_t7;
-            temp_v0 = func_0020B130(M2C_FIELD(arg0, s32 *, 0x48) + temp_t6);
+            temp_v0 = entities_find_0020B130(M2C_FIELD(arg0, s32 *, 0x48) + temp_t6);
             if (temp_v0 != NULL) {
                 temp_v0_2 = M2C_FIELD(*temp_v0, void *(**)(void **, s128), 8)(temp_v0, D_007082E0);
                 var_t7 = NULL;

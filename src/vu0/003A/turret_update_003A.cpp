@@ -26,7 +26,7 @@ struct Aim { u8 pad0[0x30]; s128 origin, target; };
 struct Model { u8 pad0[0x30]; bool visible; };
 
 /* Layout inferred from the model calls, the aim target, the two sparks and the effect handles. */
-struct Owner {
+struct VehicleEntity_tank {
     u8 pad0[0x30];
     s128 position;
     u8 pad40[0x1C];
@@ -62,12 +62,12 @@ void func_003A02D8(Motion *, Matrix *);
 Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 s32 func_00267F8C(void *, const Matrix *);
 void *func_00268A50(void *);
-s32 func_002460A0(void *, Owner *);
+s32 func_002460A0(void *, VehicleEntity_tank *);
 void *func_002689F8(void *);
 /* matching device: the object is passed as a pointer here; the definition takes an integer. */
-s32 func_00285C44(void *, Owner *, s32, s32);
+s32 func_00285C44(void *, VehicleEntity_tank *, s32, s32);
 extern const char D_0071FC80[], D_0071FC98[];
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 /* matching device: the object and name are passed by address here; the definition takes integers. */
 void func_0026B1E0(void *, const Name &, s32, s128);
 void func_0026B310(void *, s128, f32);
@@ -76,10 +76,10 @@ void func_0026B3A4(void *, s32);
 s32 func_003A62AC(void *);
 s32 func_003A62B8(void *, s128 *, f32 *);
 void func_003A07C8(void *);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 /* matching device: the object is passed here; the definition takes no arguments. */
-s32 func_003A6B24(Owner *);
+s32 func_003A6B24(VehicleEntity_tank *);
 s128 func_0044BD3C(f32, f32, f32, f32);
 s32 func_001651E4(Handle *);
 void *func_001652A8(Handle *);
@@ -142,8 +142,8 @@ static inline Matrix scaling(s128 factor)
 static inline Matrix rotateX(f32 angle)
 {
     Matrix m;
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     s128 x = vec4(1.0f, 0.0f, 0.0f, 0.0f);
     s128 y = func_0044BD3C(0.0f, c, s, 0.0f);
     s128 z = func_0044BD3C(0.0f, -s, c, 0.0f);
@@ -192,15 +192,15 @@ static inline void stop(Handle *effect, s32 mode)
         func_0016525C(effect, mode);
 }
 
-extern "C" void func_003A3BA8(Owner *self)
+extern "C" void VehicleEntity_tank_preDraw(VehicleEntity_tank *self)
 {
     Matrix joint;
     func_003A02D8(&self->motion, &joint);
     self->body = joint * translation(vec4(0.0f, 0.0f, 0.0f, 0.0f));
     joint = joint * translation(vec4(0.0f, -5.0f, 0.0f, 0.0f)) * scaling(vec4(1.25f, 1.25f, 1.25f, 0.0f));
     func_00267F8C(self->model, &joint);
-    func_0026B1E0(self->model, func_0035AB88(D_0071FC80), 0, vec4(0.0f, self->turn, 0.0f, 0.0f));
-    func_0026B1E0(self->model, func_0035AB88(D_0071FC98), 0, vec4(0.0f, self->pitch, 0.0f, 0.0f));
+    func_0026B1E0(self->model, Octaword_fromText(D_0071FC80), 0, vec4(0.0f, self->turn, 0.0f, 0.0f));
+    func_0026B1E0(self->model, Octaword_fromText(D_0071FC98), 0, vec4(0.0f, self->pitch, 0.0f, 0.0f));
     if (self->leftSpark) {
         Matrix m = joint * translation(vec4(8.0f, 0.0f, 0.0f, 1.0f));
         Handle *effect = &self->sparks[0];

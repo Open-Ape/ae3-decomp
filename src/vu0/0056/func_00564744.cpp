@@ -57,15 +57,15 @@ u8 func_00275ED4(Model *, s32);
 void *func_003167C8(void *);
 Matrix func_00277E6C(Model *, const Name *);
 s128 func_00468E24(const Matrix *, Vec);
-void func_00238F88(Name *, const char *, s128, s128, void *, s32);
+void MissileEntity_create(Name *, const char *, s128, s128, void *, s32);
 Vec func_0036F83C(Curve *);
 s128 func_0036F8C8(Curve *);
 f32 func_004748AC(Vec, Vec);
 s32 func_00316174(Action *, s32);
 f32 func_00359E48(s128);
 f32 func_00276580(Model *);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 s128 func_0044BD3C(f32, f32, f32, f32);
 void func_0030FDCC(Owner *, const Name *, Matrix *);
 void func_00276234(Model *, s128 *);
@@ -148,7 +148,7 @@ extern "C" s32 func_00564744(Action *p, s32 flags)
             new (&work.matrices[0]) Matrix(func_00277E6C(body, &joint));
             s128 point = func_00468E24(&work.matrices[0], unit);
             name.bits[1] = name.bits[0] = 0;
-            func_00238F88(key, effect, point, axis, func_003167C8(target), id);
+            MissileEntity_create(key, effect, point, axis, func_003167C8(target), id);
         }
         f32 *elapsed = &p->elapsed;
         bool ready = bool(p->curve.flags & 1);
@@ -192,8 +192,8 @@ extern "C" s32 func_00564744(Action *p, s32 flags)
 
     Matrix &m = work.matrices[1];
     func_00441F40(&m);
-    f32 sine = func_0036DA14(roll);
-    f32 cosine = func_0036DBF4(roll);
+    f32 sine = fastSin(roll);
+    f32 cosine = fastCos(roll);
     s128 x = func_0044BD3C(cosine, sine, 0, 0);
     s128 y = func_0044BD3C(-sine, cosine, 0, 0);
     s128 z = func_0044BD3C(0, 0, 1, 0);

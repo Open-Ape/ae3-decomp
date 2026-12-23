@@ -12,11 +12,11 @@ void func_0010CD14(void **);
 void func_0010CD64(void *, f32);
 void func_0010EFE0(u8 *, const char *);
 int func_0010F894(char *);
-int func_00221644(void);
-Name func_0035AB88(const char *);
+int getPlayer(void);
+Name Octaword_fromText(const char *);
 void func_00441F40(void *);
 u32 func_0048BC78(void *);
-u32 func_0048CAA0(void *, s128, s128, void *);
+u32 boss_FireBall_construct(void *, s128, s128, void *);
 extern const char *D_0063162C;
 extern M2C_UNK D_006C2690;
 extern M2C_UNK D_006C2900;
@@ -42,7 +42,7 @@ void func_00489F20(u8 *self)
         M2C_FIELD(self, f32 *, 0x6C) = 2.25f;
         func_0010CD64(self + 0x8C0, 1.5f);
         func_001089CC(sp + 0x40);
-        M2C_FIELD(sp, Name *, 0x60) = func_0035AB88(D_006C29E8);
+        M2C_FIELD(sp, Name *, 0x60) = Octaword_fromText(D_006C29E8);
         /* matching device: initialize the comparison after loading the first name half. */
         __asm__ volatile("move %0,$0" : "=r"(same) : "r"(M2C_FIELD(sp, s128 *, 0x60)));
         if (EQ128(M2C_FIELD(sp, s128 *, 0x40), M2C_FIELD(sp, s128 *, 0x60))) {
@@ -63,8 +63,8 @@ void func_00489F20(u8 *self)
         M2C_FIELD(sp, s128 *, 0x10) = M2C_FIELD(sp, s128 *, 0x90);
         M2C_FIELD(sp, s128 *, 0x20) = M2C_FIELD(sp, s128 *, 0xA0);
         M2C_FIELD(sp, s128 *, 0x30) = M2C_FIELD(sp, s128 *, 0xB0);
-        func_0048CAA0(_Znwj(0x4F0), M2C_FIELD(sp, s128 *, 0x30),
-                      M2C_FIELD(func_00221644(), s128 *, 0x30), self);
+        boss_FireBall_construct(_Znwj(0x4F0), M2C_FIELD(sp, s128 *, 0x30),
+                      M2C_FIELD(getPlayer(), s128 *, 0x30), self);
         func_0010CD14((void **)(self + 0x9A0));
         func_0010CD14((void **)(self + 0xCC0));
         func_00104470(self, 1);

@@ -11,7 +11,7 @@ typedef struct {
     Slot slots[2];
 } Object;
 extern void *_Znwj(unsigned);
-extern void func_0035AB88(Key *, int);
+extern void Octaword_fromText(Key *, int);
 extern void func_00274F94(Object *, void *, const Key *, Quad, Quad, int, const Key *, int);
 
 /* All overloads allocate the same two blocks and two 36-byte buffers.
@@ -41,7 +41,7 @@ void name(Object *obj, void *owner, const Key *key, Quad a, Quad b, int x, int a
     INIT_COMMON(); \
     __asm__("" : "+r"(y)); \
     for (i = 0; i < 2; i++) self->slots[i].buffer = _Znwj(36); \
-    func_0035AB88(&empty, 0); \
+    Octaword_fromText(&empty, 0); \
     func_00274F94(self, owner, key, a, b, x, &empty, y); \
 }
 

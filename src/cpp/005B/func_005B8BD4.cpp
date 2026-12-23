@@ -1,7 +1,7 @@
-// std::__push_heap(first, holeIndex, topIndex, value, comp) (GCC 3.2 libstdc++) on a vector<Obj *> with a key-at-offset-4
-// comparator; heap partner of func_005B8AA0 (sort_heap) and func_005B8B14 (__adjust_heap).
-// The comparator written with two returns (if (...) return true; return false;) leaves a label in the inlined
-// loop test, so the while loop is not rotated (no iterator spill) and reorg fills the delay slots like retail.
+// std::__push_heap(first, holeIndex, topIndex, value, comp) (GCC 3.2 libstdc++) on a vector<Obj *> with a
+// key-at-offset-4 comparator; heap partner of func_005B8AA0 (sort_heap) and func_005B8B14 (__adjust_heap). The
+// comparator written with two returns (if (...) return true; return false;) leaves a label in the inlined loop test,
+// so the while loop is not rotated (no iterator spill) and reorg fills the delay slots like retail.
 #include "common.h"
 typedef int ptrdiff_t;
 struct Obj {

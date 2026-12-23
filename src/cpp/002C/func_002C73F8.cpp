@@ -53,14 +53,14 @@ extern f32 D_00635488;
 extern s128 D_006FAD80;
 extern u8 D_00698E48[];
 s128 func_0044BD3C(f32 x, f32 y, f32 z, f32 w);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 f32 func_0036F548(void *, f32, f32);
 v4sf *func_00441F70(Matrix *, const Matrix *, const Matrix *);
-int func_00221644(void);
+int getPlayer(void);
 void *func_00268AA4(void *);
 s32 func_002564AC(void *, const Name &, Matrix *);
-void *func_002C9F7C(Name, s32, u128, u128, u128);
+void *MGSMMissileEntity_create(Name, s32, u128, u128, u128);
 s32 func_0036252C(Name, u128, s32, s32, s32, s32, s32, f32);
 void func_002C73F8(Self *self);
 }
@@ -80,7 +80,7 @@ void func_002C73F8(Self *self)
         return;
     self->life -= D_00635488;
     Matrix base, mark, launch;
-    ((Registry *)func_00221644())->getMatrix(D_006FAD80, &base);
+    ((Registry *)getPlayer())->getMatrix(D_006FAD80, &base);
     {
         Name name("mark_missile");
         void *model = func_00268AA4(self->f204);
@@ -91,8 +91,8 @@ void func_002C73F8(Self *self)
     self->timer -= D_00635488;
     if (self->timer < 0.0f) {
         f32 a = func_0036F548(D_00698E48, -1.0f, 1.0f) * 0.5235987306f;
-        f32 s = func_0036DA14(a);
-        f32 c = func_0036DBF4(a);
+        f32 s = fastSin(a);
+        f32 c = fastCos(a);
         u128 r0 = MakeVec4(c, 0.0f, -s, 0.0f), r1 = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f),
              r2 = func_0044BD3C(s, 0.0f, c, 0.0f), r3 = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
         launch.r[0].q = r0;
@@ -102,7 +102,7 @@ void func_002C73F8(Self *self)
         Matrix t;
         func_00441F70(&t, &mark, &launch);
         launch = t;
-        func_002C9F7C(Name("metal_miss"), self->f200, Row(mark, 3), Row(launch, 2), Row(base, 3));
+        MGSMMissileEntity_create(Name("metal_miss"), self->f200, Row(mark, 3), Row(launch, 2), Row(base, 3));
         func_0036252C(Name("MGS_ms_bomb01"), Row(mark, 3), 0x40, 0x40, 0, 0, 0, 1.0f);
         self->timer = 0.2f;
     }

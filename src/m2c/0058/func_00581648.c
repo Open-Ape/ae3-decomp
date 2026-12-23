@@ -32,7 +32,7 @@ void *func_00344E88(void *);
 s32 func_00350F54(s32, s32, void *);
 s32 func_00351218(void *);
 void func_00356708(void *, f32, f32);
-void func_0035AB88(void *, const char *);
+void Octaword_fromText(void *, const char *);
 extern const char D_00709DD0[], D_00709E50[], D_00709E60[];
 extern const State D_00709E40, D_00709E48;
 
@@ -57,7 +57,7 @@ s32 func_00581648(void *self)
         func_0031AF8C(node, &second, 2, 1.0f);
 
         if (!func_00323F70(M2C_FIELD(body, void **, 4))) {
-            func_0035AB88(key, D_00709E60);
+            Octaword_fromText(key, D_00709E60);
             s128 pos = SetY(M2C_FIELD(body, s128 *, 0x20), M2C_FIELD(body, f32 *, 0x5C));
             s128 size = m2c_ee_vec4_bits(1.0f, 1.0f, 1.0f, 0.0f);
             func_00165518(handle, key, pos, size);

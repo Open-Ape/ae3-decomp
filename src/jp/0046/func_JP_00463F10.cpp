@@ -1,4 +1,5 @@
-// A step of the dynamite actor, place 11 of its function table D_006A49C0: hits the player with an amount of 80.
+// A step of the dynamite actor, place 11 of its function table boss_Manager_006A49C0_vtable: hits the player with an
+// amount of 80.
 #ifdef VERSION_SCPS_15096
 #include "common.h"
 
@@ -21,7 +22,7 @@ struct Player {
 
 extern "C" {
 extern s64 D_006A2F28;
-Player *func_00221644();
+Player *getPlayer();
 }
 
 static inline s64 nextSerial() { return D_006A2F28++; }
@@ -33,7 +34,7 @@ extern "C" void func_JP_00463F08(void *self)
 
 extern "C" void func_JP_00463F10(void *self)
 {
-    Player *player = func_00221644();
+    Player *player = getPlayer();
     s64 serial = nextSerial();
     Hit hit;
 

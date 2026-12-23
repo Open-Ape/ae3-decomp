@@ -14,13 +14,13 @@ struct O {
 
 extern "C" {
 extern char D_006CDC10[];
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 
 void func_00165B60(O *o, s32 a)
 {
     Msg m;
     Name b;
-    func_0035AB88(&b, D_006CDC10);
+    Octaword_fromText(&b, D_006CDC10);
     m.b = b;
     m.h20 = a;
     m.h24 = 100;

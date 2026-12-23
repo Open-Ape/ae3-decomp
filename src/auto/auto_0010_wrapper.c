@@ -5,7 +5,7 @@ void func_00102C54(void *arg0) {
     func_001024CC(arg0);
 }
 
-void func_0020AF68(void *);
+void Entity_kill(void *);
 void func_00107FC0(void *arg0) {
-    func_0020AF68(arg0);
+    Entity_kill(arg0);
 }

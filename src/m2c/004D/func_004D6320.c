@@ -5,7 +5,7 @@ void func_00202DE8(f32, f32);
 void func_0020318C();
 void *func_00207C08();
 unsigned char func_00207F84(void);
-void func_0020B0E4();
+void entities_setRunningKinds();
 void func_0020C2D8();
 void func_0020C5CC();
 void func_0022E20C();
@@ -57,7 +57,7 @@ s32 func_004D6320(void *arg0) {
             /* matching device: constrain the lifetime of var_t7. */
             __asm__("" : "+r"(var_t7));
         } else {
-            func_0020B0E4(-1);
+            entities_setRunningKinds(-1);
             func_001656F4(0);
             func_0020C5CC(1);
             func_0022E20C();

@@ -32,7 +32,7 @@ extern Reg *D_00649680;
 void lua_pushstring(void *, const char *);
 void lua_pushcclosure(void *, s32 (*)(void *), s32);
 void lua_settable(void *, s32);
-s32 func_00255E30(void *);
+s32 script_bind(void *);
 }
 
 extern "C" void func_00255E98(void *L)
@@ -43,7 +43,7 @@ extern "C" void func_00255E98(void *L)
     for (it = r->begin(); it != r->end(); ++it) {
         lua_pushstring(r->L, (*it)->name);
         lua_pushstring(r->L, (*it)->name);
-        lua_pushcclosure(r->L, func_00255E30, 1);
+        lua_pushcclosure(r->L, script_bind, 1);
         lua_settable(r->L, -10001);
     }
 }

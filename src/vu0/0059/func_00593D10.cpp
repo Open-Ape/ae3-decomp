@@ -75,7 +75,7 @@ f32 func_0057F658(f32);
 s128 func_0047DACC(s128, f32);
 f32 func_0044C3A8(s128);
 void func_00349B50(void *, const char *);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void func_00165494(Handle *, const Name *, s128, s128, s128);
 void func_0020C0F8(f32, f32, f32, f32);
 s32 func_00351218(Action *);
@@ -238,7 +238,7 @@ extern "C" s32 func_00593D10(Action *self)
     func_00349B50(actor->voice, D_0070D270);
     {
         Handle handle;
-        Name name = func_0035AB88(D_0070D080);
+        Name name = Octaword_fromText(D_0070D080);
         func_00165494(&handle, &name, self->link->position, Pack(1.0f, 1.0f, 1.0f, 0.0f), self->link->direction);
     }
     func_0020C0F8(0.4f, 4.0f, 2.0f, 0.0f);

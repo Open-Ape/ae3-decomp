@@ -189,12 +189,12 @@ void func_005BA160(char *p, int v) {
     *(char *)(p + 20) = v;
 }
 
-void func_005BA61C(void) {
+void AntLionEntity_onTouch(void) {
 }
 
-extern char D_006A2E98[];
-void func_005BA624(char *p) {
-    *(void **)(p + 0) = D_006A2E98;
+extern char Entity_vtable[];
+void AntLionEntity_destruct(char *p) {
+    *(void **)(p + 0) = Entity_vtable;
 }
 
 extern char D_006A8A68[];
@@ -202,10 +202,10 @@ void func_005BAD80(char *p) {
     *(void **)(p + 0) = D_006A8A68;
 }
 
-void func_005BB024(void) {
+void AttrVolSwitchEntity_onTouch(void) {
 }
 
-int func_005BB02C(void) {
+int AttrVolSwitchEntity_getMatrix(void) {
     return 0;
 }
 
@@ -218,7 +218,7 @@ unsigned char func_005BB5A4(char *p) {
     return *(unsigned char *)(p + 8);
 }
 
-void func_005BB910(void) {
+void VInterpolate_onPreDraw(void) {
 }
 
 extern char D_006ADCD8[];
@@ -229,14 +229,14 @@ void func_005BC288(char *p) {
 void func_005BC2D0(void) {
 }
 
-int func_005BC618(void) {
+int BarEntity_onHit(void) {
     return 0;
 }
 
-void func_005BEE04(void) {
+void BehindCameraEntity_draw(void) {
 }
 
-void func_005BEE0C(void) {
+void BehindCameraEntity_onTouch(void) {
 }
 
 void func_005BEECC(void) {

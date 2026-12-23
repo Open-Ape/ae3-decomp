@@ -71,11 +71,11 @@ void func_0034C02C(Group *, s32, void *);
 void func_0034DD10(Action *);
 void func_0034D9D4(Action *);
 s32 func_00352868(void *);
-s32 func_00221644();
+s32 getPlayer();
 Owner *func_00344D90(Body *);
 f32 func_0036F548(void *, f32, f32);
 s32 func_0034ABE0();
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_00362178(Name *);
 void func_0020C0F8(f32, f32, f32, f32);
 s32 func_00351218(Action *);
@@ -106,7 +106,7 @@ s32 func_0034E318(Action *self)
     func_0034DD10(self);
     func_0034D9D4(self);
     s32 id = func_00352868(group->items[group->index]);
-    if (id != func_00221644()) {
+    if (id != getPlayer()) {
         func_00344D90(body)->item->flag->value = 0;
         body->state = 1;
         f32 limit = func_0036F548(&D_00698E48, 0.2f, 0.5f);
@@ -131,7 +131,7 @@ s32 func_0034E318(Action *self)
         up = __builtin_mips5900_vsub(13, unit, unit, up);
         up = __builtin_mips5900_vaddbc(2, unit, unit, 8, up);
         s128 dir = (s128)up;
-        func_0035AB88(&first, self->effect);
+        Octaword_fromText(&first, self->effect);
         s128 pos = self->position;
         f32 height = func_0036F548(&D_00698E48, -10.0f, 2.0f);
         s128 xy = m2c_ee_ppacw_bits(height, zero);
@@ -153,7 +153,7 @@ s32 func_0034E318(Action *self)
         name = D_00712DA0;
         func_00362178(&name);
         func_0020C0F8(-0.4f, 4.0f, 2.0f, 0.0f);
-        func_0035AB88(&name, D_00712800);
+        Octaword_fromText(&name, D_00712800);
         s128 size = m2c_ee_vec4_bits(1.5f, 1.5f, 1.5f, 0);
         func_00165518(&handle, &name.lo, self->position, size);
         attach(handle, &self->position);

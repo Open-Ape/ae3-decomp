@@ -29,7 +29,7 @@ void func_00313D6C(KeyTimes *, void *);
 int func_00318304(Actor *);
 Matrix func_00277E6C(Body *, const void *);
 void func_00277118(Body *, u32, f32);
-void *func_00239090(Name *, void *, s128, u128, void *);
+void *StoneEntity_006AEA10_create(Name *, void *, s128, u128, void *);
 
 int func_0057EC30(Action *p)
 {
@@ -72,7 +72,7 @@ int func_0057EC30(Action *p)
         t = __builtin_mips5900_vmaddbc(15, t, matrix.m[1], unit, 2, t);
         t = __builtin_mips5900_vmaddbc(15, t, matrix.m[2], unit, 4, t);
         t = __builtin_mips5900_vmaddbc(15, t, matrix.m[3], unit, 8, t);
-        func_00239090(&name, data, (s128)t, p->v20, receiver);
+        StoneEntity_006AEA10_create(&name, data, (s128)t, p->v20, receiver);
     }
     p->timer += dt;
     return p->end <= p->timer ? 2 : 0;

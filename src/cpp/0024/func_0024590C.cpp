@@ -1,6 +1,7 @@
-// func_0024590C: for (it = list.begin(); it != list.end(); it++) it->update(arg); list.clear();  (std::vector<Elem>, sizeof 0x80, virtual dtor slot 9)
-// Elem has an out-of-line copy assignment: the (dead) copy loop of erase() calls it, so the second end() load is not
-// CSE'd before the loop is removed, giving retail's separate last / destroy-end registers (s1/s3).
+// func_0024590C: for (it = list.begin(); it != list.end(); it++) it->update(arg); list.clear();  (std::vector<Elem>,
+// sizeof 0x80, virtual dtor slot 9) Elem has an out-of-line copy assignment: the (dead) copy loop of erase() calls
+// it, so the second end() load is not CSE'd before the loop is removed, giving retail's separate last / destroy-end
+// registers (s1/s3).
 #include "common.h"
 
 struct Elem;

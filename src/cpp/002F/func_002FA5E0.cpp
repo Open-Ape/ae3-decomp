@@ -177,7 +177,7 @@ void func_001E7708(void *, s128);
 /* matching device: the matched definition takes the name by value; it is passed by address either way. */
 s32 func_001E8BE8(const char *, const char *, const Name &);
 /* matching device: the matched definition returns the name by value; here the caller names its storage. */
-void func_0035AB88(Name *, const char *) throw();
+void Octaword_fromText(Name *, const char *) throw();
 s32 func_00362178(const Name &);
 s32 func_00362A4C(const char *, bool);
 void func_00362C1C(s32);
@@ -506,12 +506,12 @@ extern "C" void func_002FA5E0(Obj *self, Step *step)
         if ((u8)func_0037052C(s->handle)) {
             func_00362D14(s->handle, 0);
             func_00362C1C(s->handle);
-            func_0035AB88(&aux, "");
+            Octaword_fromText(&aux, "");
             s->name = aux;
         }
         s->playing = false;
         s->f44 = false;
-        func_0035AB88(&aux, bgm);
+        Octaword_fromText(&aux, bgm);
         s->name = aux;
         s->handle = func_00362A4C(bgm, true);
         s->volume = 1.0f;
@@ -530,7 +530,7 @@ extern "C" void func_002FA5E0(Obj *self, Step *step)
         self->ui.slots.time[1] = self->ui.slots.end[1];
         func_0028E758(&self->ui, 2, 4, "/minigame/apefist/static", "ui", "textbox_l");
         self->monitor.release();
-        func_0035AB88(&temp, "minigame_manual");
+        Octaword_fromText(&temp, "minigame_manual");
         self->monitor.id = func_001E8BE8("monitor", "apefist_opt", temp);
         PLACE_TEXT(self->monitor.text(), 49.0f, 88.0f);
         func_001E7708(self->monitor.text(), Vec4(0.73f, 0.82f, 1.0f, 1.0f));
@@ -552,11 +552,11 @@ extern "C" void func_002FA5E0(Obj *self, Step *step)
         for (s32 i = 0; i < 3; i++) {
             void *save = func_002716BC();
 
-            func_0035AB88(&temp, headings[i]);
+            Octaword_fromText(&temp, headings[i]);
             func_00256EE0(&self->choices[i], func_003713F8(save, temp), 0);
             s128 position = Vec4(0.0625f, LINE_PLACE(i * 48.0f + 144.0f), 0.0f, 0.0f);
             zero = Vec4(0.0f, 0.0f, 0.0f, 0.0f);
-            func_0035AB88(&temp, "default");
+            Octaword_fromText(&temp, "default");
             func_002579F8(&self->list, 0, i, position, zero, "monitor", headings[i], temp);
         }
 #ifndef VERSION_SCPS_15096
@@ -570,7 +570,7 @@ extern "C" void func_002FA5E0(Obj *self, Step *step)
                 Label &item = self->items[i][j];
                 item.release();
                 if (values[i][j]) {
-                    func_0035AB88(&aux, "default");
+                    Octaword_fromText(&aux, "default");
                     item.id = func_001E8BE8("monitor", values[i][j], aux);
                     func_001E744C(item.text(), 1);
                     func_001E7484(item.text(), 1);
@@ -597,14 +597,14 @@ extern "C" void func_002FA5E0(Obj *self, Step *step)
     case 1:
         for (s32 i = 0; i < 2; i++) {
             if (func_00257614(&self->list, i, 0, 0)) {
-                func_0035AB88(&temp, "COM3_NSYS_Cursor");
+                Octaword_fromText(&temp, "COM3_NSYS_Cursor");
                 func_00362178(temp);
                 break;
             }
             Pair sel = *(Pair *)func_00256F00(&self->list);
 
             if (func_002570A0(&self->choices[sel.b], i, 0, 0)) {
-                func_0035AB88(&temp, "COM3_NSYS_Cursor");
+                Octaword_fromText(&temp, "COM3_NSYS_Cursor");
                 func_00362178(temp);
                 s32 row = sel.b;
 
@@ -623,7 +623,7 @@ extern "C" void func_002FA5E0(Obj *self, Step *step)
             Pad *p = &D_00699D38[i];
 
             if ((s32)func_0038AA78(p, 0) == 5) {
-                func_0035AB88(&temp, "COM3_NSYS_OK");
+                Octaword_fromText(&temp, "COM3_NSYS_OK");
                 func_00362178(temp);
                 self->ui.slots.state[1] = -1;
                 for (s32 j = 0; j < 3; j++) {
@@ -631,14 +631,14 @@ extern "C" void func_002FA5E0(Obj *self, Step *step)
 
                     void *save = func_002716BC();
 
-                    func_0035AB88(&temp, headings[j]);
+                    Octaword_fromText(&temp, headings[j]);
                     func_00371424(save, temp, value.a);
                 }
                 func_0025B284(step, 2);
                 break;
             }
             if ((s32)func_0038AA78(p, 0) == 6) {
-                func_0035AB88(&temp, "COM3_NSYS_Cansel");
+                Octaword_fromText(&temp, "COM3_NSYS_Cansel");
                 func_00362178(temp);
                 f32 fade = 0.25f;
                 func_0025AB24(self->bgm, 0.0f, fade);
@@ -651,7 +651,7 @@ extern "C" void func_002FA5E0(Obj *self, Step *step)
     case 2:
         if (self->ui.slots.state[1] == 0) {
             self->monitor.release();
-            func_0035AB88(&aux, "default");
+            Octaword_fromText(&aux, "default");
             self->monitor.id = func_001E8BE8("monitor", "apefist_setup", aux);
             func_001E7510(self->monitor.text(), Vec4(0.5f, 0.5f, 1.0f, 0.0f));
             func_001E7708(self->monitor.text(), Vec4(0.73f, 0.82f, 1.0f, 1.0f));
@@ -673,7 +673,7 @@ extern "C" void func_002FA5E0(Obj *self, Step *step)
     case 3:
         for (s32 i = 0; i < 2; i++) {
             if ((s32)func_0038AA78(&D_00699D38[i], 0) == 5) {
-                func_0035AB88(&temp, "COM3_NSYS_OK");
+                Octaword_fromText(&temp, "COM3_NSYS_OK");
                 func_00362178(temp);
                 self->ui.slots.state[0] = -1;
                 f32 fade = 0.25f;

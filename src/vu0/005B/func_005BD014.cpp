@@ -23,8 +23,8 @@ struct Self {
 
 extern "C" {
 u128 func_0037A948();
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 s32 func_005BD230(Self *);
 void func_0020BD78(const Name *, s32, f32);
 void func_0020BC3C(s32, s32, f32);
@@ -58,9 +58,9 @@ void func_005BD014(Self *self)
     Vec4 center = func_0037A948();
     *(Vec4 *)&self->center = center;
     f32 angle = self->heading * 0.01745329052f;
-    f32 x = self->radius * func_0036DBF4(angle);
+    f32 x = self->radius * fastCos(angle);
     f32 y = self->height;
-    f32 z = self->radius * func_0036DA14(angle);
+    f32 z = self->radius * fastSin(angle);
     *(Vec4 *)&self->position = center + Vec4(x, y, z, 0.0f);
     switch (self->state) {
     case 0:

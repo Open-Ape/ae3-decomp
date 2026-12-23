@@ -6,7 +6,7 @@ void func_00165578(void *, const void *, s128);
 typedef struct {
     s128 a, b;
 } Name;
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s32 func_0036F508();
 extern M2C_UNK D_00698E48;
 extern M2C_UNK D_0070F018;
@@ -29,7 +29,7 @@ void func_0059F1E8(void *arg0, s32 arg1) {
     if (arg1 > 0) {
         cursor = arg0;
         do {
-            *(Name *)(sp + 0x10) = func_0035AB88((const char *)&D_0070F018);
+            *(Name *)(sp + 0x10) = Octaword_fromText((const char *)&D_0070F018);
             slot = cursor + 0xF0;
             func_00165578(sp, (sp + 0x10), M2C_FIELD(arg0, s128 *, 0x180));
             *(Effect *)(cursor + 0xF0) = *(Effect *)sp;

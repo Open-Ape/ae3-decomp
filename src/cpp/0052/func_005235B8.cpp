@@ -10,7 +10,7 @@ extern const char D_006EF7E8[]; /* "frameskip" */
 s32 strcmp(const char *, const char *);
 u32 strlen(const char *);
 char *strcpy(char *, const char *);
-WorldName func_0035AB88(const char *);
+WorldName Octaword_fromText(const char *);
 void func_0036D610(void **map, const WorldName *key, void *value); /* adds an entry */
 }
 
@@ -19,11 +19,11 @@ extern "C" void func_005235B8(WorldInfoParser *self, const char **attributes)
     WorldInfo *world = worldInfo();
     for (; *attributes; attributes += 2) {
         if (strcmp(attributes[0], D_006EF778) == 0) {
-            self->area->name = func_0035AB88(attributes[1]);
+            self->area->name = Octaword_fromText(attributes[1]);
         } else if (strcmp(attributes[0], D_006EF7D8) == 0) {
-            self->area->bgm = func_0035AB88(attributes[1]);
+            self->area->bgm = Octaword_fromText(attributes[1]);
         } else if (strcmp(attributes[0], D_006EF7E0) == 0) {
-            self->area->se = func_0035AB88(attributes[1]);
+            self->area->se = Octaword_fromText(attributes[1]);
         } else if (strcmp(attributes[0], D_006EF7E8) == 0) {
             self->area->frameskip = attributes[1][0] == 't';
         } else if (strcmp(attributes[0], D_006EF7C8) == 0) {

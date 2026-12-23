@@ -45,19 +45,19 @@ extern s128 D_007177F0;
 extern const char D_00717718[], D_00717800[], D_00717808[], D_00717810[], D_00717820[];
 extern const char D_00717840[], D_00717868[], D_00717878[], D_00717890[], D_007178A0[];
 extern const char D_007178B0[], D_007178C0[], D_007178E0[], D_007178E8[], D_007178F8[];
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 Point *func_0027240C(void *, const Name *);
-Actor *func_0020B130(const Name *);
+Actor *entities_find_0020B130(const Name *);
 void func_00441F40(Matrix *);
-Player *func_00221644();
-void *func_00238F88(Name *, const Name *, s128, Vec, Player *, s32);
-void *func_0023901C(Name *, const Name *, s128, s128);
-void *func_00238F04(Name *, const Name *, s128, Vec, void *);
-void *func_00239188(Name *, const char *, s128, s128, void *);
+Player *getPlayer();
+void *MissileEntity_create(Name *, const Name *, s128, Vec, Player *, s32);
+void *GrenadeEntity_create(Name *, const Name *, s128, s128);
+void *BulletEntity_006AEAB8_create(Name *, const Name *, s128, Vec, void *);
+void *BananaTrapEntity_create(Name *, const char *, s128, s128, void *);
 f32 func_004748AC(Vec, Vec);
 f32 func_0036F4D4(void *);
-f32 func_0036DBF4(f32);
-f32 func_0036DA14(f32);
+f32 fastCos(f32);
+f32 fastSin(f32);
 void *func_001E11E8(const char *);
 void *func_003704E8(void *);
 void func_001E0D74(void *, const char *, ...);
@@ -115,10 +115,10 @@ static inline f32 low(s128 v)
 
 static inline bool isDirected(Action *self, Work &work)
 {
-    return (func_0035AB88(&work.codes[1], D_00717878), self->isEffect(work.codes[1])) ||
-           (func_0035AB88(&work.codes[2], D_00717890), self->isEffect(work.codes[2])) ||
-           (func_0035AB88(&work.codes[3], D_007178A0), self->isEffect(work.codes[3])) ||
-           (func_0035AB88(&work.codes[4], D_007178B0), self->isEffect(work.codes[4]));
+    return (Octaword_fromText(&work.codes[1], D_00717878), self->isEffect(work.codes[1])) ||
+           (Octaword_fromText(&work.codes[2], D_00717890), self->isEffect(work.codes[2])) ||
+           (Octaword_fromText(&work.codes[3], D_007178A0), self->isEffect(work.codes[3])) ||
+           (Octaword_fromText(&work.codes[4], D_007178B0), self->isEffect(work.codes[4]));
 }
 
 extern "C" bool func_005D28C8(Action *self)
@@ -129,7 +129,7 @@ extern "C" bool func_005D28C8(Action *self)
     s128 start = (s128)unit;
     s128 end = (s128)unit;
     const Name *from = &self->from;
-    func_0035AB88(&work.key, D_00717800);
+    Octaword_fromText(&work.key, D_00717800);
     if (self->isFrom(work.key)) {
         start = (s128)unit;
     } else {
@@ -137,52 +137,52 @@ extern "C" bool func_005D28C8(Action *self)
         if (point) {
             start = point->position;
         } else {
-            Actor *actor = func_0020B130(from);
+            Actor *actor = entities_find_0020B130(from);
             if (actor)
                 start = actor->position;
         }
     }
 
     const Name *to = &self->to;
-    func_0035AB88(&work.key, D_00717808);
+    Octaword_fromText(&work.key, D_00717808);
     if (self->isTo(work.key)) {
         func_00441F40(&work.m);
-        func_00221644()->matrix(D_007177F0, &work.m);
+        getPlayer()->matrix(D_007177F0, &work.m);
         end = origin(work.m);
     } else {
         Point *point = func_0027240C(D_00649D60, to);
         if (point) {
             end = point->position;
         } else {
-            Actor *actor = func_0020B130(to);
+            Actor *actor = entities_find_0020B130(to);
             if (actor)
                 end = actor->position;
         }
     }
 
     void *effect = 0;
-    func_0035AB88(&work.key, D_00717810);
+    Octaword_fromText(&work.key, D_00717810);
     const Name *name = &self->effect;
     if (self->isEffect(work.key)) {
         Vec dir = normalize(delta(end, start));
-        effect = func_00238F88(&work.result, name, start, dir, func_00221644(), 0);
-    } else if ((func_0035AB88(&work.codes[0], D_00717868), self->isEffect(work.codes[0]))) {
-        effect = func_0023901C(&work.result, name, point(start), point(end));
+        effect = MissileEntity_create(&work.result, name, start, dir, getPlayer(), 0);
+    } else if ((Octaword_fromText(&work.codes[0], D_00717868), self->isEffect(work.codes[0]))) {
+        effect = GrenadeEntity_create(&work.result, name, point(start), point(end));
     } else {
         bool directed = isDirected(self, work);
         if (directed) {
             Vec dir = normalize(delta(end, start));
-            effect = func_00238F04(&work.result, name, start, dir, 0);
+            effect = BulletEntity_006AEAB8_create(&work.result, name, start, dir, 0);
             func_001E0D74(func_003704E8(func_001E11E8(D_00717718)), D_007178C0,
                           low(start), low(m2c_ee_prot3w(start)), low(m2c_ee_pcpyud(start, 0)));
-        } else if ((func_0035AB88(&work.codes[5], D_007178E0), self->isEffect(work.codes[5]))) {
+        } else if ((Octaword_fromText(&work.codes[5], D_007178E0), self->isEffect(work.codes[5]))) {
             f32 y = 10.0f;
             Vec d = delta(end, start);
             f32 radius = __builtin_sqrtf(func_004748AC(d, d));
             f32 angle = 2.0f * func_0036F4D4(D_00698E48) * 3.1415927f;
-            f32 x = radius * func_0036DBF4(angle);
-            f32 z = radius * func_0036DA14(angle);
-            effect = func_00239188(&work.result, D_007178E8, start, m2c_ee_vec4_bits(x, y, z, 0), 0);
+            f32 x = radius * fastCos(angle);
+            f32 z = radius * fastSin(angle);
+            effect = BananaTrapEntity_create(&work.result, D_007178E8, start, m2c_ee_vec4_bits(x, y, z, 0), 0);
             func_001E0D74(func_003704E8(func_001E11E8(D_00717718)), D_007178F8,
                           low(start), low(m2c_ee_prot3w(start)), low(m2c_ee_pcpyud(start, 0)));
         }

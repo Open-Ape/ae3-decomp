@@ -20,9 +20,9 @@ void func_00262C24(void *, f32);
 void func_00262EBC(void *, f32);
 int func_00266EB8(void);
 s32 func_00267F8C(void *, void *);
-void func_0035AB88(void *, const void *);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+void Octaword_fromText(void *, const void *);
+f32 fastSin(f32);
+f32 fastCos(f32);
 void func_00441F40(void *);
 void *func_00441F70();
 s128 func_0044BD3C(f32, f32, f32, f32);
@@ -69,7 +69,7 @@ void func_002616F0(void *self, f32 time)
         if (M2C_FIELD(self, void **, 0x44) != NULL) {
             firstBase = func_0023CE90(M2C_FIELD(M2C_FIELD(self, void **, 0x40), void **, 0xFC));
             firstTable = M2C_FIELD(M2C_FIELD(self, void **, 0x40), void **, 0xFC);
-            func_0035AB88(scratch + 0x40, &D_006EC378);
+            Octaword_fromText(scratch + 0x40, &D_006EC378);
             firstMatrix = (void *)firstBase + (func_0023C194(firstTable, scratch + 0x40, 0) << 6);
             func_00441F40(scratch + 0x60);
             func_00441F70(scratch + 0x60, scratch, firstMatrix);
@@ -78,7 +78,7 @@ void func_002616F0(void *self, f32 time)
             M2C_FIELD(scratch, s128 *, 0x20) = M2C_FIELD(scratch, s128 *, 0x80);
             M2C_FIELD(scratch, s128 *, 0x30) = M2C_FIELD(scratch, s128 *, 0x90);
             name = (void *)func_00266EB8();
-            func_0035AB88(scratch + 0x40, &D_006EC388);
+            Octaword_fromText(scratch + 0x40, &D_006EC388);
             sameName = 0;
             if (same((s128) M2C_FIELD(name, s128 *, 0), M2C_FIELD(scratch, s128 *, 0x40)) != 0) {
                 sameName = same((s128) M2C_FIELD(name, s128 *, 0x10), M2C_FIELD(scratch, s128 *, 0x50)) != 0;
@@ -86,7 +86,7 @@ void func_002616F0(void *self, f32 time)
             /* matching device: keep the name result out of the return register. */
             __asm__("" : : : "v0");
             if (sameName & 0xFF) {
-                func_0035AB88(scratch + 0xA0, &D_006EC198);
+                Octaword_fromText(scratch + 0xA0, &D_006EC198);
                 sameOwner = 0;
                 if (same((s128) M2C_FIELD(self, s128 *, 0x20), M2C_FIELD(scratch, s128 *, 0xA0)) != 0) {
                     sameOwner = same((s128) M2C_FIELD(self, s128 *, 0x30), M2C_FIELD(scratch, s128 *, 0xB0)) != 0;
@@ -97,8 +97,8 @@ void func_002616F0(void *self, f32 time)
                     f32 one = 1.0f;
                     s128 lo, hi;
                     func_00441F40(scratch + 0x100);
-                    sine = func_0036DA14(angle);
-                    cosine = func_0036DBF4(angle);
+                    sine = fastSin(angle);
+                    cosine = fastCos(angle);
                     lo = m2c_ee_ppacw_bits(zero, cosine);
                     hi = m2c_ee_ppacw_bits(zero, -sine);
                     row0 = m2c_ee_ppacw(hi, lo);
@@ -126,7 +126,7 @@ void func_002616F0(void *self, f32 time)
         } else if (M2C_FIELD(self, void **, 0x48) != NULL) {
             otherBase = func_0023CE90(M2C_FIELD(M2C_FIELD(self, void **, 0x40), void **, 0xFC));
             otherTable = M2C_FIELD(M2C_FIELD(self, void **, 0x40), void **, 0xFC);
-            func_0035AB88(scratch + 0xA0, &D_006EC390);
+            Octaword_fromText(scratch + 0xA0, &D_006EC390);
             otherMatrix = (void *)otherBase + (func_0023C194(otherTable, scratch + 0xA0, 0) << 6);
             func_00441F40(scratch + 0x100);
             func_00441F70(scratch + 0x100, scratch, otherMatrix);

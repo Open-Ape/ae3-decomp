@@ -13,7 +13,7 @@ extern Obj2 D_007725E0;
 
 void func_00428B80(void (*)());
 void func_00247384();
-void func_0035AB88(void *, void *);
+void Octaword_fromText(void *, void *);
 Pair *func_0036D6F4(void *, void *);
 void func_00505B90(void *);
 
@@ -34,7 +34,7 @@ s32 func_00246F88(void *arg0, s32 arg1) {
     Pair *p;
     Obj2 *o = get();
 
-    func_0035AB88(sp, arg0);
+    Octaword_fromText(sp, arg0);
     p = func_0036D6F4(&o->b, sp) ?: func_0036D6F4(&o->a, sp);
     return p ? p->b : 0;
 }

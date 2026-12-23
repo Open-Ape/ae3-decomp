@@ -1,4 +1,4 @@
-#include "common.h"
+#include "game/entity/TravelDemoManagerEntity_006B7120.h"
 #include "demo_disc.h"
 #include "m2c_ee_packed.h"
 #include "screen_layout.h"
@@ -23,7 +23,7 @@ struct Matrix {
         r[3] = m.r[3];
     }
 };
-struct Name { s128 lo, hi; };
+typedef simd::Octaword Name;
 
 /* One row of the training item table. */
 struct Entry {
@@ -79,13 +79,7 @@ struct Part {
 struct Page { void *parts; };
 struct Item { const char *name; s32 kind; s32 image; };
 
-struct Station;
 struct Npc;
-struct StationTable {
-    void *unused[2];
-    Npc *(*find)(Station *, s128);
-};
-struct Station { StationTable *table; };
 struct NpcTable {
     void (*start)(Npc *, const char *);
     void (*queue)(Npc *, const char *);
@@ -97,30 +91,6 @@ struct Npc { NpcTable *table; };
 struct Resource { u8 data[0x10]; } __attribute__((aligned(16)));
 struct Items { u8 data[0x10]; } __attribute__((aligned(16)));
 struct Dialog { void *data; };
-struct Spin { f32 frame; s32 pad4; f32 speed; s32 playing; u8 pad10[8]; f32 angleX, angleY; };
-
-/* Layout inferred from the state machine. */
-struct Demo {
-    u8 pad0[0x58];
-    Page page;
-    u8 pad5C[4];
-    Camera *camera, *previous;
-    Model *model, *propeller;
-    Spin spin;
-    s128 position;
-    s32 comment, wait;
-    u8 padA8[8];
-    Query query;
-    u8 padB8[0x28];
-    Dialog *dialog;
-    s32 state, frames;
-    bool active, closing, commented;
-    u8 padEF;
-    s32 answer, voice;
-    f32 volume;
-    u8 padFC[0x14];
-    u8 list[4];
-};
 
 extern "C" {
 extern const s128 D_0071D1F0;
@@ -139,16 +109,16 @@ char *strcpy(char *, const char *);
 char *strcat(char *, const char *);
 int strcmp(const char *, const char *);
 void func_002A7B3C(Dialog *);
-void func_002A7CF0(Spin *);
+void func_002A7CF0(TravelDemoTime *);
 void func_00255B34();
 void func_00288498(s32, s32, s32);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void func_0020B56C(Camera *, const Name &);
-void func_0020B8F0(Camera *);
-Camera *func_0020BA94();
+void func_0020B8F0(void *);
+void *func_0020BA94();
 /* matching device: this call passes more arguments than the matched definition takes. */
-void func_0020BC3C(Camera *, s32, f32);
-void func_0020B944(Camera *);
+void func_0020BC3C(void *, s32, f32);
+void func_0020B944(void *);
 void func_002ABCA0(void *, f32, f32);
 void func_002B8354(void *, f32, f32);
 void *func_00281870();
@@ -164,7 +134,7 @@ void *func_00252E1C();
 s32 func_00252C18(void *);
 void *func_00252B3C(void *, const char *, s32, s32);
 void func_00202DE8(f32, f32);
-Station *func_0020B130(const Name &);
+Entity *entities_find_0020B130(const Name &);
 void func_002A9174(Page *);
 s32 func_00252DE4(void *);
 void *func_002716BC();
@@ -290,22 +260,22 @@ static inline Dialog *openDialog()
     return dialog;
 }
 
-static inline void stopComment(Demo *self)
+static inline void stopComment(TravelDemoManagerEntity_006B7120 *self)
 {
     if ((u8)func_0037052C(self->comment))
         func_001F0268(func_003704E8(self->comment));
 }
 
-extern "C" void func_00385E08(Demo *self)
+extern "C" void TravelDemoManagerEntity_006B7120_update(TravelDemoManagerEntity_006B7120 *self)
 {
     if (self->dialog)
-        func_002A7B3C(self->dialog);
+        func_002A7B3C((Dialog *)self->dialog);
     if (self->wait > 0)
         self->wait--;
     if (self->model) {
-        func_002A7CF0(&self->spin);
-        self->spin.angleX += 0.006283183116f;
-        self->spin.angleY += 0.01361356303f;
+        func_002A7CF0(&self->motion);
+        self->pitch += 0.006283183116f;
+        self->yaw += 0.01361356303f;
     }
     if (!self->active)
         return;
@@ -315,46 +285,46 @@ extern "C" void func_00385E08(Demo *self)
         func_00255B34();
         func_00288498(25, 16, 32);
         Camera *camera = (Camera *)_Znwj(sizeof(Camera));
-        func_0020B56C(camera, func_0035AB88(D_0071D200));
+        func_0020B56C(camera, Octaword_fromText(D_0071D200));
         self->camera = camera;
         camera->position = vec4(30.6f, 18.6f, -59.9f, 0.0f);
-        if (self->query.type == 0)
+        if (self->item.type == 0)
             camera->target = vec4(85.8f, 17.6f, -196.1f, 0.0f);
         else
             camera->target = vec4(103.8f, 17.6f, -196.1f, 0.0f);
         func_0020B8F0(self->camera);
-        self->previous = func_0020BA94();
+        self->previousCamera = func_0020BA94();
         func_0020BC3C(self->camera, 0, 0.2f);
         self->state = 1;
         self->frames = 0;
-        if (self->query.type == 2) {
+        if (self->item.type == 2) {
             fadeLayers(0.0f, 0.08f);
         }
-        if (self->query.kind() == 1) {
-            self->model = func_0027F8CC(func_00281994(func_00281870()), func_0035AB88(D_0071D210), identity(), 0);
-        } else if (self->query.type == 0) {
-            Entry *entry = func_00385DBC(&self->query);
+        if (((Query &)self->item).kind() == 1) {
+            self->model = func_0027F8CC(func_00281994(func_00281870()), Octaword_fromText(D_0071D210), identity(), 0);
+        } else if (self->item.type == 0) {
+            Entry *entry = func_00385DBC((Query *)&self->item);
             if (entry) {
                 char name[64], motion[64];
                 strcpy(name, entry->name);
                 if (D_00649910)
                     name[3] = 0x67;
                 Matrix place = scaling(entry->scale);
-                Vec position = (Vec)self->position;
+                Vec position = (Vec)self->modelPosition;
                 Vec offset = (Vec)vec4(0.0f, 10.0f, 0.0f, 0.0f);
                 offset = __builtin_mips5900_vadd(15, position, offset, offset);
                 place.r[3].q = withW((s128)(Words)offset, 1.0f);
-                self->model = func_00240118(func_0035AB88(name), &place);
+                self->model = func_00240118(Octaword_fromText(name), &place);
                 func_0026B524(self->model, 14);
                 if (entry->motion) {
                     strcpy(motion, entry->motion);
                     if (D_00649910)
                         motion[3] = 0x67;
                     void *player = self->model->motion;
-                    func_0023C3D8(player, func_0035AB88(motion));
-                    self->spin.frame = 10.0f;
-                    self->spin.speed = 10.0f;
-                    self->spin.playing = 1;
+                    func_0023C3D8(player, Octaword_fromText(motion));
+                    self->motion.value = 10.0f;
+                    self->motion.target = 10.0f;
+                    self->motion.mode = 1;
                 }
                 if (entry->type == 6) {
                     strcpy(name, D_0071D230);
@@ -363,30 +333,30 @@ extern "C" void func_00385E08(Demo *self)
                         name[3] = 0x67;
                         motion[3] = 0x67;
                     }
-                    self->propeller = func_00240118(func_0035AB88(name), &place);
-                    func_0026B524(self->propeller, 14);
-                    void *player = self->propeller->motion;
-                    func_0023C3D8(player, func_0035AB88(motion));
+                    self->secondModel = func_00240118(Octaword_fromText(name), &place);
+                    func_0026B524(self->secondModel, 14);
+                    void *player = self->secondModel->motion;
+                    func_0023C3D8(player, Octaword_fromText(motion));
                 }
             }
         }
         void *files = func_00252E1C();
-        if (self->query.type == 0 || self->query.type == 1) {
-            s32 set = self->query.type != 0;
+        if (self->item.type == 0 || self->item.type == 1) {
+            s32 set = self->item.type != 0;
             for (s32 i = 0; i < 3; i++)
                 func_00252B3C(files, D_00699CC0[set][i], func_00252C18(files), 1);
             func_00202DE8(0.0f, 0.6f);
         }
-        Station *station = func_0020B130(func_0035AB88(D_0071D220));
+        Entity *station = entities_find_0020B130(Octaword_fromText(D_0071D220));
         if (station) {
-            Npc *npc = station->table->find(station, D_0071D1F0);
+            Npc *npc = (Npc *)station->query(D_0071D1F0);
             npc->table->idle(npc);
         }
         break;
     }
     case 1: {
         if (func_0020BA94() != self->camera) {
-            self->previous = func_0020BA94();
+            self->previousCamera = func_0020BA94();
             func_0020BC3C(self->camera, 0, 0.2f);
         }
         void *files = func_00252E1C();
@@ -395,34 +365,34 @@ extern "C" void func_00385E08(Demo *self)
         if (!func_00252DE4(files))
             break;
         char text[64];
-        Entry *entry = func_00385D18(&self->query);
+        Entry *entry = func_00385D18((Query *)&self->item);
         strcpy(text, entry->motion);
         if (isDemo() && strcmp(entry->motion, D_0071D050) == 0)
             strcpy(text, D_0071D258);
-        if (self->query.type == 0 || self->query.type == 1) {
+        if (self->item.type == 0 || self->item.type == 1) {
             char path[64];
             strcpy(path, D_0071D260);
             strcat(path, text);
             void *flags = func_002716BC();
-            if ((u8)func_003713F8(flags, func_0035AB88(path)) == 1)
+            if ((u8)func_003713F8(flags, Octaword_fromText(path)) == 1)
                 self->commented = true;
             else
-                func_00371424(flags, func_0035AB88(path), 1);
+                func_00371424(flags, Octaword_fromText(path), 1);
         }
-        if (self->query.type < 2)
+        if (self->item.type < 2)
             strcat(text, D_00649910 == 0 ? D_0071D278 : D_0071D270);
         if (!self->commented) {
             {
                 /* matching device: an unused name takes the newest stack slot during this call. */
                 Name spare;
-                self->comment = func_001E8BE8(D_0071D288, text, func_0035AB88(D_0071D280));
+                self->comment = func_001E8BE8(D_0071D288, text, Octaword_fromText(D_0071D280));
             }
             void *object = func_003704E8(self->comment);
-            func_001E48FC(object, func_0035AB88(D_0071D280));
+            func_001E48FC(object, Octaword_fromText(D_0071D280));
 #ifndef VERSION_SCPS_15096
             func_001E611C(func_003704E8(self->comment));
 #endif
-            if (self->query.type == 2) {
+            if (self->item.type == 2) {
                 PLACE_LABEL(func_003704E8(self->comment), vec4(42.0f, 300.0f, 1.0f, 1.0f));
                 func_001E45A0(func_003704E8(self->comment), 1);
             } else {
@@ -434,10 +404,10 @@ extern "C" void func_00385E08(Demo *self)
                 self->wait = 70;
             }
         }
-        if (self->query.type == 0 || self->query.type == 1) {
+        if (self->item.type == 0 || self->item.type == 1) {
             s32 &voice = self->voice;
             func_00203660(files);
-            voice = func_00362A4C(self->query.type == 0 ? D_0071D298 : D_0071D290, 1);
+            voice = func_00362A4C(self->item.type == 0 ? D_0071D298 : D_0071D290, 1);
             func_00362C94(self->voice);
             self->volume = 1.0f;
         }
@@ -449,28 +419,28 @@ extern "C" void func_00385E08(Demo *self)
         func_0026DF38(&resource, D_0071D2C0, &items);
         for (s32 i = 0; i < func_0026D120(&items); i++) {
             Item *item = at(&items, i);
-            Name key = func_0035AB88(item->name);
+            Name key = Octaword_fromText(item->name);
             if (!self->commented && strcmp(at(&items, i)->name, D_0071D2E8) == 0) {
-                func_002A8DF4(&self->page, key, at(&items, i)->image, 25);
-                slideIn(func_002A8F60(&self->page, key));
+                func_002A8DF4((Page *)&self->parts, key, at(&items, i)->image, 25);
+                slideIn(func_002A8F60((Page *)&self->parts, key));
             }
-            if (self->query.type == 0) {
+            if (self->item.type == 0) {
                 if (strcmp(at(&items, i)->name, D_0071D300) == 0) {
-                    slideIn(func_002A8DF4(&self->page, key, at(&items, i)->image, 25));
+                    slideIn(func_002A8DF4((Page *)&self->parts, key, at(&items, i)->image, 25));
                 } else if (strcmp(at(&items, i)->name, D_0071D310) == 0) {
-                    Part *part = func_002A8DF4(&self->page, key, at(&items, i)->image, 25);
+                    Part *part = func_002A8DF4((Page *)&self->parts, key, at(&items, i)->image, 25);
                     part->centred = false;
                     part->right = part->left = -0.474999994f;
                     part->placed = true;
                     part->bottom = part->top = 0.2f;
-                    part->toX = part->x = func_00385DBC(&self->query)->value;
+                    part->toX = part->x = func_00385DBC((Query *)&self->item)->value;
                 }
-            } else if (self->query.type == 1) {
+            } else if (self->item.type == 1) {
                 if (strcmp(at(&items, i)->name, D_0071D328) == 0) {
-                    Part *part = func_002A8DF4(&self->page, key, at(&items, i)->image, 25);
+                    Part *part = func_002A8DF4((Page *)&self->parts, key, at(&items, i)->image, 25);
                     part->centred = false;
                     part->right = part->left = D_0071D36C;
-                    part->toX = part->x = self->query.id - 1;
+                    part->toX = part->x = self->item.id - 1;
                     part->placed = true;
                 }
             }
@@ -492,7 +462,7 @@ extern "C" void func_00385E08(Demo *self)
         }
         bool pressed = func_0038AA78(D_00699D38, 0) == 9;
         if (func_001E497C(func_003704E8(self->comment)) || pressed) {
-            if (self->query.type == 2) {
+            if (self->item.type == 2) {
                 stopComment(self);
                 self->state = 4;
             } else {
@@ -500,26 +470,26 @@ extern "C" void func_00385E08(Demo *self)
                 stopComment(self);
                 self->state = 3;
             }
-            Station *station = func_0020B130(func_0035AB88(D_0071D220));
+            Entity *station = entities_find_0020B130(Octaword_fromText(D_0071D220));
             if (station) {
-                Npc *npc = station->table->find(station, D_0071D1F0);
+                Npc *npc = (Npc *)station->query(D_0071D1F0);
                 npc->table->start(npc, D_0071D340);
                 npc->table->queue(npc, D_0071D340);
             }
-            Part *part = func_002A8FFC(&self->page, D_0071D2E8);
+            Part *part = func_002A8FFC((Page *)&self->parts, D_0071D2E8);
             if (part)
                 part->visible = 0.0f;
         }
         break;
     }
     case 3:
-        if (func_002A7B6C(self->dialog)) {
-            if (!func_002A7B78(self->dialog))
+        if (func_002A7B6C((Dialog *)self->dialog)) {
+            if (!func_002A7B78((Dialog *)self->dialog))
                 self->answer = 0;
             else
                 self->answer = 1;
             self->state = 4;
-            Dialog *dialog = self->dialog;
+            Dialog *dialog = (Dialog *)self->dialog;
             if (dialog) {
                 func_002A7AF8(dialog);
                 _ZdlPv(dialog);
@@ -529,34 +499,34 @@ extern "C" void func_00385E08(Demo *self)
         break;
     case 4:
         if (!self->closing) {
-            func_0020BC3C(self->previous, 0, 0.2f);
+            func_0020BC3C(self->previousCamera, 0, 0.2f);
             func_0020B944(self->camera);
             self->closing = true;
-            if (self->query.type == 2) {
+            if (self->item.type == 2) {
                 fadeLayers(1.0f, 0.08f);
             }
             stopComment(self);
             if (self->model) {
-                if (self->query.type == 1) {
+                if (self->item.type == 1) {
                     func_002801EC(func_00281994(func_00281870()), self->model);
                 } else {
                     func_0024025C(self->model);
-                    if (self->propeller)
-                        func_0024025C(self->propeller);
+                    if (self->secondModel)
+                        func_0024025C(self->secondModel);
                 }
                 self->model = 0;
-                self->propeller = 0;
+                self->secondModel = 0;
             }
             void *files = func_00252E1C();
             Resource resource;
             func_0026DD4C(&resource, func_00252B3C(files, D_0071D2A0, func_00252C18(files), 0));
             func_0026DF68(&resource);
-            func_002A8D84(&self->page);
+            func_002A8D84((Page *)&self->parts);
             func_00288530(25);
             func_00252B8C(files, D_0071D350);
-            Station *station = func_0020B130(func_0035AB88(D_0071D220));
+            Entity *station = entities_find_0020B130(Octaword_fromText(D_0071D220));
             if (station) {
-                Npc *npc = station->table->find(station, D_0071D1F0);
+                Npc *npc = (Npc *)station->query(D_0071D1F0);
                 npc->table->start(npc, D_0071D340);
                 npc->table->queue(npc, D_0071D340);
                 npc->table->leave(npc);
@@ -577,5 +547,5 @@ extern "C" void func_00385E08(Demo *self)
         }
         break;
     }
-    func_002A9174(&self->page);
+    func_002A9174((Page *)&self->parts);
 }

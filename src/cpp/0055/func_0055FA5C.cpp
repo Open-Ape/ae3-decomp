@@ -21,7 +21,7 @@ struct Action {
 extern "C" {
 extern f32 D_00635488;
 int func_00314B14(void *);
-f32 func_0036DBF4(f32);
+f32 fastCos(f32);
 f32 func_00271EAC();
 /* matching device: the matched definition names only the first argument. */
 void func_00276240(Body *, s128, f32);
@@ -66,12 +66,12 @@ extern "C" int func_0055FA5C(Action *self, int arg)
             if (self->time < self->duration) {
                 f32 t = self->time / self->duration;
                 if (t < 0.5f) {
-                    f32 wave = func_0036DBF4(t * 12.566371f);
+                    f32 wave = fastCos(t * 12.566371f);
                     func_00276240(body, vector(4.0f, 4.0f, 4.0f, 1.0f), square((1.0f - wave) * 0.5f));
                 }
                 f32 one = 1.0f;
                 f32 w = 0.0f;
-                f32 fade = one - (one - func_0036DBF4(t * 3.14159274f)) * 0.5f;
+                f32 fade = one - (one - fastCos(t * 3.14159274f)) * 0.5f;
                 f32 scale = grow(self->weight, fade);
                 body->scale = vector(scale, scale, scale, w);
             } else {

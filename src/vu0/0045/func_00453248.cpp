@@ -58,14 +58,14 @@ extern "C" {
 extern const char D_006BA4D0[], D_006BA4C0[];
 Vec4 func_00108830();
 f32 func_001065E0(f32, f32, f32);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 Item *func_0020BAE8(const Name &);
 
 void func_00453248(Object *p)
 {
     f32 t = func_001065E0(func_00108830()[0], -200.0f, -100.0f);
-    Item *from = func_0020BAE8(func_0035AB88(D_006BA4D0));
-    Item *to = func_0020BAE8(func_0035AB88(D_006BA4C0));
+    Item *from = func_0020BAE8(Octaword_fromText(D_006BA4D0));
+    Item *to = func_0020BAE8(Octaword_fromText(D_006BA4C0));
     if (from && to) {
         Vec a = Blend(from->a, to->a, t);
         p->b = Blend(from->b, to->b, t);

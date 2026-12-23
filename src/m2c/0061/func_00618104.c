@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_0020B0E4();
-void **func_00221644();
+M2C_UNK entities_setRunningKinds();
+void **getPlayer();
 extern s128 D_0071D9E0;
 extern s128 D_0071DAB0;
 
@@ -22,8 +22,8 @@ s32 func_00618104(void *arg0) {
     }
     var_v0 = 1;
     if (var_s0 == 0) {
-        func_0020B0E4(-1);
-        temp_v0_2 = func_00221644();
+        entities_setRunningKinds(-1);
+        temp_v0_2 = getPlayer();
         temp_v0_3 = M2C_FIELD(*temp_v0_2, void **(**)(void **, s128), 8)(temp_v0_2, D_0071DAB0);
         M2C_FIELD(*temp_v0_3, void (**)(void **, M2C_UNK, M2C_UNK), 8)(temp_v0_3, 0, 0);
         var_v0 = 0;

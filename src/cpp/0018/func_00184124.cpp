@@ -57,7 +57,7 @@ extern const s128 D_006CFF30;
 s32 func_0017DB94(Track *, const s128 *);
 s32 func_0018A69C(const s128 *);
 s32 func_0018A6FC(const s128 *, Joint **, u8);
-Target *func_0020B130(const Name *);
+Target *entities_find_0020B130(const Name *);
 s32 func_004A0E70(const char *, const void *);
 }
 
@@ -100,7 +100,7 @@ extern "C" void func_00184124(Handler *self)
         self->chain->length = 0.0f;
     }
     if (!AreZero(self->chain->target.lo, self->chain->target.hi)) {
-        Target *target = func_0020B130(&self->chain->target);
+        Target *target = entities_find_0020B130(&self->chain->target);
         if (target)
             self->chain->result = target->ops->find(target, D_006CFF30);
     }

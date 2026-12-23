@@ -3,7 +3,7 @@
 
 M2C_UNK func_0020C0F8(f32, f32, f32, f32);
 f32 func_00344DC4(void *);
-f32 func_0036DA14(f32);
+f32 fastSin(f32);
 M2C_UNK func_003452F8(void *, s128, M2C_UNK *, f32, f32);
 extern void *D_00697154;
 extern M2C_UNK func_0057F64C;
@@ -19,7 +19,7 @@ s32 func_0058E848(void *arg0) {
         M2C_FIELD(arg0, u8 *, 0x16A) = 1U;
     }
     if ((temp_f20 >= 48.0f) && (temp_f20 <= 62.0f)) {
-        M2C_FIELD(arg0, f32 *, 0x16C) = (f32) (func_0036DA14(((temp_f20 - 48.0f) / 14.0f) * 6.2831855f) * 6.0f);
+        M2C_FIELD(arg0, f32 *, 0x16C) = (f32) (fastSin(((temp_f20 - 48.0f) / 14.0f) * 6.2831855f) * 6.0f);
     } else {
         M2C_FIELD(arg0, f32 *, 0x16C) = 0.0f;
     }

@@ -34,7 +34,7 @@ extern "C" {
 void func_0036F150(void *, s32, s32, s32) throw();
 void func_0036D498(void *) throw();
 void *func_0036F1EC(void *) throw();
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 /* matching device: the definition takes the three array addresses as integers. */
 void func_00558E04(Record *, const Name &, u128, u128, Name *, s32, Name *, s32, Record **, s32, s32) throw();
 /* matching device: the definition takes the record address as an integer value. */
@@ -78,12 +78,12 @@ extern "C" void func_00558B2C(Set *self, u8 *file)
     self->names.allocate(((FileHead *)file)->nameCount);
     self->links = new Record *[self->reader->head->linkCount];
     for (s32 i = 0; i < self->reader->head->nameCount; i++)
-        self->names.data[i] = func_0035AB88(self->reader->names[i]);
+        self->names.data[i] = Octaword_fromText(self->reader->names[i]);
     for (s32 i = 0; i < self->reader->head->recordCount; i++) {
         s32 *offsets = self->reader->head->recordOffset;
         FileRecord *source = (FileRecord *)(self->reader->base + offsets[i]);
         Record *record = (Record *)func_0036F1EC(&self->pool);
-        Name name = func_0035AB88(source->name);
+        Name name = Octaword_fromText(source->name);
         Record made;
         func_00558E04(&made, name, makeVector(source->from[0], source->from[1], source->from[2], 0.0f),
                       makeVector(source->to[0], source->to[1], source->to[2], 0.0f),

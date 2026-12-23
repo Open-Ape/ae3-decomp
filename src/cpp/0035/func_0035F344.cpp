@@ -7,7 +7,7 @@ extern "C" char D_00713FC0[];
 extern "C" char D_00713FC8[];
 extern "C" s32 func_001EE308(void *self);
 extern "C" s32 func_001EDFFC(void *self, char *name);
-extern "C" Key func_0035AB88(char *s);
+extern "C" Key Octaword_fromText(char *s);
 
 struct Obj {
     void *vt;
@@ -23,7 +23,7 @@ extern "C" void func_0035F344(Obj *self)
     func_001EE308(self);
     self->vt = D_006B3EF8;
     func_001EDFFC(self, D_00713FC0);
-    self->key = func_0035AB88(D_00713FC8);
+    self->key = Octaword_fromText(D_00713FC8);
     self->b34 = false;
     self->a30 = 0;
     self->a38 = 100;

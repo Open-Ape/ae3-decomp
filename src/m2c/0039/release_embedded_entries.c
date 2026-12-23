@@ -9,23 +9,23 @@ typedef struct {
     void *other, *buffer;
     char state[0xC0];
     Entry entries[7];
-} Object;
+} VehicleEntity_006B7328;
 
-extern char D_006B7328[];
+extern char VehicleEntity_006B7328_vtable[];
 extern void func_0020B944(void *);
 extern void func_00275C90(void *);
 extern void func_0039B0E4(void *);
 extern void func_0039B770(Entry *);
-extern void func_0020B3B8(void *);
-extern void func_003A6070(Object *);
+extern void EntityHandle_destruct(void *);
+extern void func_003A6070(VehicleEntity_006B7328 *);
 extern void _ZdlPv(void *);
 
-static inline __attribute__((always_inline)) void destroy(Object *p)
+static inline __attribute__((always_inline)) void destroy(VehicleEntity_006B7328 *p)
 {
     Entry *end;
     void *item;
 
-    p->vtable = D_006B7328;
+    p->vtable = VehicleEntity_006B7328_vtable;
     func_0020B944(p->handle);
     if ((item = p->resource)) {
         func_00275C90(item);
@@ -44,23 +44,23 @@ static inline __attribute__((always_inline)) void destroy(Object *p)
             func_0039B770(--end);
         }
     }
-    func_0020B3B8(p->state);
+    EntityHandle_destruct(p->state);
     func_003A6070(p);
     /* Keep the destructor epilogue after the last call. */
     __asm__ volatile ("" ::: "memory");
 }
 
-void func_0039C518(Object *p)
+void VehicleEntity_006B7328_destruct_base(VehicleEntity_006B7328 *p)
 {
     destroy(p);
 }
 
-void func_0039C5CC(Object *p)
+void VehicleEntity_006B7328_destruct(VehicleEntity_006B7328 *p)
 {
     destroy(p);
 }
 
-void func_0039C680(Object *p)
+void VehicleEntity_006B7328_delete(VehicleEntity_006B7328 *p)
 {
     destroy(p);
     _ZdlPv(p);

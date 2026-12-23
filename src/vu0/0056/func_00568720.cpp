@@ -12,8 +12,8 @@ extern "C" {
 void func_00441F40(Matrix *);
 Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 s128 func_0044BD3C(f32, f32, f32, f32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 }
 
 struct Matrix {
@@ -30,7 +30,7 @@ struct Matrix {
     }
 };
 
-/* The object layout follows func_0056805C, which calls this function while the object is idle. */
+/* The object layout follows DummyMonkeyEntity_update, which calls this function while the object is idle. */
 struct Model {
     u8 pad[0x40];
     s128 position, direction;
@@ -98,8 +98,8 @@ static inline Vec normalize(Vec v)
 static inline Matrix rotationX(f32 a)
 {
     Matrix m;
-    f32 s = func_0036DA14(a);
-    f32 c = func_0036DBF4(a);
+    f32 s = fastSin(a);
+    f32 c = fastCos(a);
     s128 x = pack(1.0f, 0.0f, 0.0f, 0.0f), y = func_0044BD3C(0.0f, c, s, 0.0f), z = func_0044BD3C(0.0f, -s, c, 0.0f),
          w = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
     m.x = x;
@@ -112,8 +112,8 @@ static inline Matrix rotationX(f32 a)
 static inline Matrix rotationZ(f32 a)
 {
     Matrix m;
-    f32 s = func_0036DA14(a);
-    f32 c = func_0036DBF4(a);
+    f32 s = fastSin(a);
+    f32 c = fastCos(a);
     s128 x = pack(c, s, 0.0f, 0.0f), y = func_0044BD3C(-s, c, 0.0f, 0.0f), z = func_0044BD3C(0.0f, 0.0f, 1.0f, 0.0f),
          w = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
     m.x = x;
@@ -150,7 +150,7 @@ extern "C" void func_00568720(Object *self)
 
     self->time += D_00635488;
     f32 ground = func_00317798(position);
-    position = setY(position, ground - (func_0036DA14(self->time * 3.1f) + 2.1f) * 1.3f);
+    position = setY(position, ground - (fastSin(self->time * 3.1f) + 2.1f) * 1.3f);
 
     Matrix pose;
     Vec up = unitY();
@@ -160,8 +160,8 @@ extern "C" void func_00568720(Object *self)
     pose.y = (s128)up;
     Vec side = normalize(cross(up, (Vec)front));
     pose.x = (s128)side;
-    pose = pose * rotationX(func_0036DA14(self->time * 2.9f) * 0.2f);
-    pose = pose * rotationZ(func_0036DA14(self->time * 2.1f) * 0.2f);
+    pose = pose * rotationX(fastSin(self->time * 2.9f) * 0.2f);
+    pose = pose * rotationZ(fastSin(self->time * 2.1f) * 0.2f);
 
     setPosition(model, position);
     self->model.active = 0;

@@ -11,12 +11,12 @@ static inline int wordEqual(s128 a, s128 b)
     return result;
 }
 
-typedef struct { char pad[0x14]; struct Owner *owner; } Context;
+typedef struct { char pad[0x14]; struct Owner *owner; } VBrokenState;
 typedef struct Owner { char pad[0x440]; Name key; } Owner;
 void func_005C2650(void *, void *);
 void func_005C2A40(void *, void *);
 
-void func_005C22F8(Context *self)
+void VBrokenState_onFirstPreDraw(VBrokenState *self)
 {
     Owner *owner = self->owner;
     register void *request asm("a1") = (char *)self + 0x48;

@@ -59,7 +59,7 @@ struct Script {
 
 extern "C" {
 extern const char D_0071CE00[], D_0071CE08[];
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 s32 func_00383B6C(Script **, s32);
 }
 
@@ -70,9 +70,9 @@ extern "C" s32 func_00383BEC(Script **self)
     switch ((*self)->state) {
     case Running: {
         const Name *line = (*self)->lines[(*self)->step];
-        if (*line == func_0035AB88(D_0071CE00)) {
+        if (*line == Octaword_fromText(D_0071CE00)) {
             (*self)->state = Finished;
-        } else if (*line == func_0035AB88(D_0071CE08)) {
+        } else if (*line == Octaword_fromText(D_0071CE08)) {
         } else if ((*self)->target) {
             func_00383B6C(self, (*self)->step);
         }

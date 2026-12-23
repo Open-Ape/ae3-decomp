@@ -31,7 +31,7 @@ extern const Name D_006D43A0;
 extern const char D_006D43C0[];
 extern const Name D_007347A0;
 s32 snprintf(char *, u32, const char *, ...);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s32 func_0023C8D0(void *, s32, s32, f32);
 void func_0023C3D8(void *, const Name *);
 void func_001AD10C(Grid *);
@@ -58,7 +58,7 @@ extern "C" void func_001AD16C(Grid *self, const char *clip)
         for (s32 i = 0; i < self->columns; ++i) {
             char text[32];
             snprintf(text, sizeof(text), D_006D43C0, clip);
-            Name name = func_0035AB88(text);
+            Name name = Octaword_fromText(text);
             for (s32 j = 0; j < self->rows; ++j, ++next) {
                 Model *item = self->items[next];
                 void *skeleton = item->skeleton;

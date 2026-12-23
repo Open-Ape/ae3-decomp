@@ -13,7 +13,7 @@ extern char D_006AFFB0[], D_006AFFC8[], D_006F0AC0[], D_006F0AD0[];
 extern int func_0037052C(void *);
 extern void *func_003704E8(void *);
 extern void func_001F0268(void *);
-extern void func_0035AB88(Key *, char *);
+extern void Octaword_fromText(Key *, char *);
 extern Widget *func_002A8F60(void *, Key *);
 extern void _ZdlPv(void *);
 
@@ -31,13 +31,13 @@ static inline __attribute__((always_inline)) void destroy(Object *p)
     gallery = p->parent->gallery;
     if (gallery) {
         float zero = 0.0f;
-        func_0035AB88(&key, D_006F0AC0);
+        Octaword_fromText(&key, D_006F0AC0);
         widget = func_002A8F60(gallery, &key);
         /* Both widget resets share a floating-point zero across calls. */
         __asm__("" : "+f"(zero));
         widget->value = zero;
         widget->active = 0;
-        func_0035AB88(&key, D_006F0AD0);
+        Octaword_fromText(&key, D_006F0AD0);
         func_002A8F60(gallery, &key)->value = zero;
     }
     p->vtable = D_006AFFC8;

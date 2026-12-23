@@ -12,7 +12,7 @@ typedef struct { u8 pad[0x70]; f32 amount; } Settings;
 extern Settings *D_00631638;
 Result *func_00165578(Result *, s128 *, v4si);
 void func_0020C0F8(f32, f32, f32, f32);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 
 static inline void shake(f32 duration, f32 power)
 {
@@ -32,7 +32,7 @@ void func_0048BF80(Object *p, s32 mode)
     case 1:
         p->timer = 0.2f;
         shake(1.0f, amount);
-        name = func_0035AB88("fx_bs1_DrgFootStamp");
+        name = Octaword_fromText("fx_bs1_DrgFootStamp");
         copy = name;
         func_00165578(&result, copy.part, p->pos);
         break;

@@ -4,7 +4,7 @@ typedef struct { s128 a, b; } Name;
 typedef struct { const char *key; const char *value; } Entry;
 
 int strcmp(const char *, const char *);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 extern char D_00708110[];
 
 typedef struct {
@@ -16,7 +16,7 @@ void func_00573154(Obj *self, Entry *e)
 {
     for (; e->key != NULL; e++) {
         if (strcmp(e->key, D_00708110) == 0) {
-            Name n = func_0035AB88(e->value);
+            Name n = Octaword_fromText(e->value);
             self->name = n;
         }
     }

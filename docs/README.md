@@ -19,6 +19,7 @@
 
 - [game/README.md](game/README.md): how the game works (filled in as code is understood)
 - [game/memory-map.md](game/memory-map.md): where the game code and the libraries are in the executable
+- [game/classes.md](game/classes.md): the classes of the game objects, with their functions
 - [game/cpp-classes.md](game/cpp-classes.md): C++ class names found in the executable's strings
 
 ## The project

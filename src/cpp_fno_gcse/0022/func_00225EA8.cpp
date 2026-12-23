@@ -66,7 +66,7 @@ Part *func_002A8F60(Page *, const Key *);
 void func_002A9030(Page *, const char *, u8);
 void func_002A9084(Page *, u8);
 void func_002A9174(Page *);
-void func_0035AB88(Key *, const char *);
+void Octaword_fromText(Key *, const char *);
 s32 func_00362178(const Key *);
 s32 func_003704E8(s32);
 s32 func_0037052C(s32);
@@ -151,7 +151,7 @@ extern "C" void func_00225EA8(Menu *m)
         for (s32 i = 0; i < 3; ++i) {
             Layout *base = D_006E57D8;
             s32 off = i * 20;
-            func_0035AB88(&partKey, ((Layout *)((u8 *)base + off))->name);
+            Octaword_fromText(&partKey, ((Layout *)((u8 *)base + off))->name);
             Part *part = func_002A8F60(page, &partKey);
 #ifdef VERSION_SCPS_15096
             /* matching device: hides the table base from cse, so the second address stays (base + off)
@@ -258,14 +258,14 @@ extern "C" void func_00225EA8(Menu *m)
                     m->delay = 30;
                 } else {
                     f32 one = 1.0f;
-                    func_0035AB88(&partKey, D_006E54A8);
+                    Octaword_fromText(&partKey, D_006E54A8);
                     Part *p = func_002A8F60(page, &partKey);
                     func_002A8930(p, 1);
                     func_002A88C0(p, D_006E54D0, 0);
                     f32 end = p->model->head->end - one;
                     p->x = one;
                     p->y = end;
-                    func_0035AB88(&partKey, D_006E54B8);
+                    Octaword_fromText(&partKey, D_006E54B8);
                     p = func_002A8F60(page, &partKey);
                     func_002A8930(p, 1);
                     end = p->model->head->end - one;

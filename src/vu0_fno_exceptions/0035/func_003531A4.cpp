@@ -76,7 +76,7 @@ void func_00352CA4(Group *) throw();
 void func_0035368C(Group *, Query *) throw();
 HitList func_0028552C(s128, f32, void *, s32) throw();
 /* matching device: the argument is declared as a pointer; the definition takes it as s32. */
-s32 func_00221668(Actor *) throw();
+s32 isPlayer(Actor *) throw();
 s32 func_002216C0(Actor *) throw();
 s32 func_00352D2C(Group *, Actor *) throw();
 void func_00352BFC(Group *, s32) throw();
@@ -146,7 +146,7 @@ extern "C" s32 func_003531A4(Group *self, Query *query, s32 wanted, u8 clear)
         }
         for (s32 i = 0; i < hits.count; ++i) {
             Actor *actor = hits.data[i].actor;
-            if (actor->state == 2 || func_00221668(actor) || func_002216C0(actor))
+            if (actor->state == 2 || isPlayer(actor) || func_002216C0(actor))
                 continue;
             if (contains(list, most, actor))
                 continue;

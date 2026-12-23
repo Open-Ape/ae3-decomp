@@ -49,8 +49,8 @@ void func_0010D1AC(Part *, const char *);
 void func_0010CD14(void *);
 void func_0010D6D4(Sound *, Actor *, const char *, u8);
 void func_00441F40(void *);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 s128 func_0044BD3C(f32, f32, f32, f32);
 }
 
@@ -66,8 +66,8 @@ static inline s128 xAxis()
 static inline void rotate(Matrix &out, Matrix &m)
 {
     func_00441F40(&m);
-    f32 s = func_0036DA14(-1.0f);
-    f32 c = func_0036DBF4(-1.0f);
+    f32 s = fastSin(-1.0f);
+    f32 c = fastCos(-1.0f);
     s128 x = xAxis();
     s128 y = func_0044BD3C(0, c, s, 0);
     s128 z = func_0044BD3C(0, -s, c, 0);

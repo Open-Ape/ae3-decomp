@@ -3,7 +3,7 @@
 
 s32 func_0025F0CC();
 M2C_UNK *func_0025F26C();
-M2C_UNK func_0035AB88();
+M2C_UNK Octaword_fromText();
 extern s8 D_0073F830;
 extern M2C_UNK D_0073F840;
 
@@ -13,7 +13,7 @@ M2C_UNK *func_00275D5C(s32 arg0, s32 arg1) {
 
     temp_s0 = M2C_FIELD(((arg1 * 0x4C) + arg0), s32 *, 0xFC);
     if (D_0073F830 == 0) {
-        func_0035AB88(&D_0073F840, NULL);
+        Octaword_fromText(&D_0073F840, NULL);
         D_0073F830 = 1;
     }
     if (temp_s0 >= 0) {

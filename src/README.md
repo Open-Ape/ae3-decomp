@@ -54,6 +54,7 @@ game's code. The other options say how the code can be reproduced, not that the 
 - `func_XXXXXXXX` and `D_XXXXXXXX` carry the NTSC-U address, in every version. Real names are in
   config/symbol_addrs.txt. A name with a tag belongs to one version and carries its address there
   (`func_JP_001E80D0`, `D_PAL_006F7860`).
+- Methods of game objects are called `<Class>_<method>` ([style.md](../docs/contributing/style.md#names)).
 - C++ placeholder names (`C_<vtable address>`, `B_<destructor address>`) and other C++ names are mapped to addresses in
   config/cpp_symbols*.txt, which only the comparison tools read. A constructor or destructor that the game holds in two
   or three copies (`C2`/`C1`, `D2`/`D1`/`D0`) is written once as a class member; those files list each copy.

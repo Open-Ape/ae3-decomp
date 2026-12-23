@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 typedef struct { s128 a, b; } Name;
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 extern const char D_006E3338[];
 extern const char D_006E3348[];
 
@@ -22,12 +22,12 @@ void func_004E0948(void *arg0) {
     M2C_FIELD(arg0, s128 *, 0x50) = zero;
     M2C_FIELD(arg0, s128 *, 0x20) = zero;
     M2C_FIELD(arg0, s128 *, 0x30) = zero;
-    name = func_0035AB88(D_006E3338);
+    name = Octaword_fromText(D_006E3338);
     M2C_FIELD(arg0, _Bool *, 0x8D) = 0;
     M2C_FIELD(arg0, s128 *, 0x60) = name.a;
     M2C_FIELD(arg0, s128 *, 0x70) = name.b;
     M2C_FIELD(arg0, _Bool *, 0x8C) = 1;
-    name = func_0035AB88(D_006E3348);
+    name = Octaword_fromText(D_006E3348);
     M2C_FIELD(arg0, s128 *, 0x90) = name.a;
     M2C_FIELD(arg0, s128 *, 0xA0) = name.b;
 }

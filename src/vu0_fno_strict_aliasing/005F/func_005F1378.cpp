@@ -63,7 +63,7 @@ void *func_002716BC();
 void func_00371424(void *, void *, s32);
 void func_005F193C(Self *);
 void func_00207F90(void *);
-Actor *func_00221644();
+Actor *getPlayer();
 s32 func_0020BA94();
 s32 func_0032176C();
 f32 func_0020BDBC();
@@ -135,7 +135,7 @@ extern "C" void func_005F1378(Self *self)
     case 16: {
         self->watching = true;
         s32 idle = 1;
-        Actor *player = func_00221644();
+        Actor *player = getPlayer();
         if (player) {
             Component *part = player->find(D_0071A2D0);
             if (part)
@@ -146,7 +146,7 @@ extern "C" void func_005F1378(Self *self)
                 idle = 0;
             if (anyInput().on)
                 idle = 0;
-            if (playerActive(func_00221644()))
+            if (playerActive(getPlayer()))
                 idle = 0;
         } else {
             idle = 0;

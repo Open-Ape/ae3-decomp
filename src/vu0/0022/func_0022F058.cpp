@@ -369,7 +369,7 @@ void func_002A4760(Options *);
 void func_002A51E4(Options *);
 void func_002A5CD0(Options *);
 void func_002A73B4(Options *);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s32 func_0035E404(const char *);
 s32 func_0035E474(u32);
 s32 func_0035E4AC(u32);
@@ -520,7 +520,7 @@ static inline void layTile(Title *self, s32 tile, const Matrix &start)
 
 static inline void sound(const char *key)
 {
-    Name name = func_0035AB88(key);
+    Name name = Octaword_fromText(key);
     func_00362178(name);
 }
 
@@ -622,7 +622,7 @@ void func_0022F058(Title *self, Step *step)
                 }
                 pos = mainMenuLine(pos, language, i);
                 Words scale = pack(0.8f, 0.8f, 1, 1);
-                func_002579F8(&self->menuList, 0, i, pos, scale, 0, 0, func_0035AB88("default"));
+                func_002579F8(&self->menuList, 0, i, pos, scale, 0, 0, Octaword_fromText("default"));
             } else {
                 func_0028E96C(&self->menu, i + 5, 4, names.name[i]);
                 self->menu.slots.set(i + 5, 4);
@@ -630,7 +630,7 @@ void func_0022F058(Title *self, Step *step)
                 u128 pos = add((Vec)pack(item->x, item->y, 0, 0), (Vec)pack(0.140625f, LINE_PLACE(4.0f), 0, 0));
                 pos = mainMenuLine(pos, language, i);
                 Words scale = pack(0.8f, 0.8f, 1, 1);
-                func_002579F8(&self->menuList, 0, i, pos, scale, 0, 0, func_0035AB88("default"));
+                func_002579F8(&self->menuList, 0, i, pos, scale, 0, 0, Octaword_fromText("default"));
             }
         }
         func_00257B88(&self->menuList, 1, pack(0, 0, 0, 0), 0.5f);
@@ -651,7 +651,7 @@ void func_0022F058(Title *self, Step *step)
             pos = add((Vec)pos, D_00648070[language * 3 + i]);
 #endif
             Words scale = pack(0.8f, 0.8f, 1, 1);
-            func_002579F8(continued, 0, i, pos, scale, 0, 0, func_0035AB88("default"));
+            func_002579F8(continued, 0, i, pos, scale, 0, 0, Octaword_fromText("default"));
         }
         func_00257B88(continued, 1, pack(0, 0, 0, 0), 0.5f);
         func_0028E758(&self->menu, 13, 3, "/etc/title", "ui_title", "ui_title_continue_help");
@@ -673,7 +673,7 @@ void func_0022F058(Title *self, Step *step)
             pos = add((Vec)pos, D_00648340[language * 2 + i]);
 #endif
             Words scale = pack(0.8f, 0.8f, 1, 1);
-            func_002579F8(survival, 0, i, pos, scale, 0, 0, func_0035AB88("default"));
+            func_002579F8(survival, 0, i, pos, scale, 0, 0, Octaword_fromText("default"));
         }
         func_00257B88(survival, 1, pack(0, 0, 0, 0), 0.5f);
         func_0028E96C(&self->menu, 15, 14, "wondow");
@@ -722,27 +722,27 @@ void func_0022F058(Title *self, Step *step)
             func_004F1C30(self, "Camera", &Title::Camera, 16);
 
             Actor *actor = new Actor;
-            func_00275688(actor, 0, func_0035AB88("default"), pack(0, 0, 0, 0), pack(0, 0, 0, 0),
-                          func_0035AB88("pl_b_nrm"), func_0035AB88(D_006E76B0));
+            func_00275688(actor, 0, Octaword_fromText("default"), pack(0, 0, 0, 0), pack(0, 0, 0, 0),
+                          Octaword_fromText("pl_b_nrm"), Octaword_fromText(D_006E76B0));
             self->player[0] = actor;
-            f32 length = startMotion(self->player[0], func_0035AB88("pl_b_nrm_run_title"));
+            f32 length = startMotion(self->player[0], Octaword_fromText("pl_b_nrm_run_title"));
             self->player[0]->time = length * func_0036F4D4(D_00698E48);
             self->player[0]->flagAC = false;
             {
                 const Matrix &start = identity();
                 self->net[0] = func_0027F8CC(func_0028197C(func_00281870(), D_006E80B0),
-                    func_0035AB88("gm_b_net"), start, 0);
+                    Octaword_fromText("gm_b_net"), start, 0);
             }
             self->playerPosition[0].q = packq(-7, 0, 0, 0);
             self->playerAngle[0] = 0.0f;
 
             actor = new Actor;
-            func_00275688(actor, 0, func_0035AB88("default"), pack(0, 0, 0, 0), pack(0, 0, 0, 0),
-                          func_0035AB88("pl_g_nrm"), func_0035AB88(D_006E76B0));
+            func_00275688(actor, 0, Octaword_fromText("default"), pack(0, 0, 0, 0), pack(0, 0, 0, 0),
+                          Octaword_fromText("pl_g_nrm"), Octaword_fromText(D_006E76B0));
             self->player[1] = actor;
             func_00276780(actor, D_006E80D0);
             actor = self->player[1];
-            if (func_00276B68(actor, func_0035AB88("pl_g_nrm_run_title"), 1, 0, 0.0f))
+            if (func_00276B68(actor, Octaword_fromText("pl_g_nrm_run_title"), 1, 0, 0.0f))
                 func_002767F4(actor);
             bool placed = true;
             length = func_002773D4(actor, 0, 0);
@@ -751,7 +751,7 @@ void func_0022F058(Title *self, Step *step)
             {
                 const Matrix &start = identity();
                 self->net[1] = func_0027F8CC(func_0028197C(func_00281870(), D_006E80F0),
-                    func_0035AB88("gm_g_clb"), start, 0);
+                    Octaword_fromText("gm_g_clb"), start, 0);
             }
             self->playerPosition[1].q = packq(7, 0, 0, 0);
             self->playerAngle[1] = 0.0f;
@@ -801,8 +801,8 @@ void func_0022F058(Title *self, Step *step)
                 Actor *ape = new Actor;
                 Words forward = (Words)axisZ();
                 Words foot = pack(0, 0, 0, 1);
-                func_00275688(ape, 0, func_0035AB88("default"), foot, forward,
-                              func_0035AB88(D_006488E0[self->stage][i][0]), func_0035AB88(D_006E76B0));
+                func_00275688(ape, 0, Octaword_fromText("default"), foot, forward,
+                              Octaword_fromText(D_006488E0[self->stage][i][0]), Octaword_fromText(D_006E76B0));
                 self->apeAt(i) = ape;
                 bool second = false;
                 for (s32 j = 1; j < 16; j++) {
@@ -814,7 +814,7 @@ void func_0022F058(Title *self, Step *step)
                             break;
                         second = true;
                     } else {
-                        func_00276780(self->apeAt(i), func_0035AB88(part));
+                        func_00276780(self->apeAt(i), Octaword_fromText(part));
                     }
                 }
                 func_00275DD8(self->apeAt(i), D_006E8110);
@@ -826,14 +826,14 @@ void func_0022F058(Title *self, Step *step)
                     self->apePosition[i].q = add(D_00648890[i], (Vec)centre);
                 self->apeAngle[i] = 0.0f;
                 if (self->variant == 0) {
-                    length = startMotion(self->apeAt(i), func_0035AB88("ape_nrm_run_b"));
+                    length = startMotion(self->apeAt(i), Octaword_fromText("ape_nrm_run_b"));
                     self->ape[i]->time = length * func_0036F4D4(D_00698E48);
                     func_00277138(self->apeAt(i), D_006E8150, D_006E8130);
                 } else {
                     if (i < 2) {
-                        length = startMotion(self->apeAt(i), func_0035AB88("ape_nrm_gmrun_b"));
+                        length = startMotion(self->apeAt(i), Octaword_fromText("ape_nrm_gmrun_b"));
                     } else {
-                        length = startMotion(self->apeAt(i), func_0035AB88("ape_nrm_run_b"));
+                        length = startMotion(self->apeAt(i), Octaword_fromText("ape_nrm_run_b"));
                     }
                     self->ape[i]->time = length * func_0036F4D4(D_00698E48);
                     func_00277138(self->apeAt(i), D_006E8190, D_006E8170);
@@ -1013,7 +1013,7 @@ void func_0022F058(Title *self, Step *step)
                 if (isDemo()) {
                     func_002707C8();
                     Table *table = func_002716BC();
-                    func_003714F4(table, D_006E8230, func_0035AB88(D_006E84D8));
+                    func_003714F4(table, D_006E8230, Octaword_fromText(D_006E84D8));
                     func_00208874();
                     leave(self, step, 1);
                 } else {
@@ -1048,7 +1048,7 @@ void func_0022F058(Title *self, Step *step)
                 func_002707C8();
                 func_00236B78();
                 Table *table = func_002716BC();
-                func_003714F4(table, D_006E8250, func_0035AB88(func_0028E500(self->dialog)));
+                func_003714F4(table, D_006E8250, Octaword_fromText(func_0028E500(self->dialog)));
                 leave(self, step, 1);
             } else {
                 func_0025B208(step, 8, 0);
@@ -1185,7 +1185,7 @@ void func_0022F058(Title *self, Step *step)
                 func_002707C8();
                 func_00236B78();
                 Table *table = func_002716BC();
-                func_003714F4(table, D_006E8280, func_0035AB88(func_0028E500(self->dialog)));
+                func_003714F4(table, D_006E8280, Octaword_fromText(func_0028E500(self->dialog)));
                 leave(self, step, 3);
             } else {
                 func_0025B208(step, 16, 0);
@@ -1249,9 +1249,9 @@ void func_0022F058(Title *self, Step *step)
             if (choice) {
                 Name key;
                 if (isDemo())
-                    key = func_0035AB88(D_006486F0[choice].key);
+                    key = Octaword_fromText(D_006486F0[choice].key);
                 else
-                    key = func_0035AB88(D_00648560[choice].key);
+                    key = Octaword_fromText(D_00648560[choice].key);
                 func_00371424(func_00271668(), key, 1);
             }
             func_0025B208(step, 8, 0);
@@ -1362,7 +1362,7 @@ void func_0022F058(Title *self, Step *step)
             if (self->variant == 0) {
                 Matrix *joints = func_0023CE90(func_00276148(self->player[i]));
                 void *skeleton = func_00276148(self->player[i]);
-                s32 hand = func_0023C194(skeleton, func_0035AB88("loc_handR"), 0);
+                s32 hand = func_0023C194(skeleton, Octaword_fromText("loc_handR"), 0);
                 Matrix local;
                 Matrix base(translate((Words)self->player[i]->position.q));
                 func_00441F40(&local);

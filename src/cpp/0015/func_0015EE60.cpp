@@ -7,7 +7,7 @@ extern s32 D_006A5CD8;
 extern f32 D_0063D55C;
 extern f32 func_0049C590(void) throw();
 extern void *func_0041B800(size_t) throw();
-extern s32 func_0035AB88(void *, const char *) throw();
+extern s32 Octaword_fromText(void *, const char *) throw();
 extern s32 func_0049C5CC(void *, const void *) throw();
 extern s32 func_0049C6D8(void *, const void *, void *, f32, f32, f32, f32) throw();
 extern s32 func_0049C930(void *, const void *, void *, f32, f32, f32, f32) throw();
@@ -18,7 +18,7 @@ struct Name {
     u8 buf[0x20];
 };
 
-static inline const Name &mk(Name &n, const char *s) { func_0035AB88(&n, s); return n; }
+static inline const Name &mk(Name &n, const char *s) { Octaword_fromText(&n, s); return n; }
 
 struct Param {
     void *vtbl;

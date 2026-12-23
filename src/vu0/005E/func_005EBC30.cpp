@@ -28,7 +28,7 @@ extern "C" {
 extern const char D_00719BA0[]; /* fx_com_SmokeRound */
 void func_00441F40(Matrix *);
 s32 func_00256490(void *, s32, Matrix *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_00165578(Handle *, const Name *, Vec4);
 s32 func_001651E4(Handle *);
 Effect *func_001652A8(Handle *);
@@ -60,7 +60,7 @@ extern "C" void func_005EBC30(Wheel *self)
     self->pos = p;
     self->delta = __builtin_mips5900_vsub(15, p, old, old);
     if (self->contact < 3 && !(self->frame & 3)) {
-        func_0035AB88(&name, D_00719BA0);
+        Octaword_fromText(&name, D_00719BA0);
         effect = name;
         func_00165578(&handle, &effect, *(Vec4 *)&self->pos);
         if (func_001651E4(&handle))

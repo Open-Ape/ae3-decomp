@@ -59,7 +59,7 @@ extern const char D_006FAEC0[]; /* fx_mgs_Ko_exp2 */
 void func_00165578(Handle *, const Name *, u128);
 void func_002C6108(Self *);
 void func_002CA28C(Self *, u128, f32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 f32 func_0036F548(void *, f32, f32);
 
 void func_002C7E84(Self *self)
@@ -73,7 +73,7 @@ void func_002C7E84(Self *self)
         Vec4 offset(x, y, func_0036F548(D_00698E48, -1.0f, 1.0f) * 60.0f, 0.0f);
         Handle handle;
         Name name;
-        func_0035AB88(&name, D_006FAEB0);
+        Octaword_fromText(&name, D_006FAEB0);
         func_00165578(&handle, &name, (self->position + offset).q);
         func_002CA28C(self, (-offset).q, 3.0f);
         self->blend = func_0036F548(D_00698E48, 0.4f, 0.8f);
@@ -83,7 +83,7 @@ void func_002C7E84(Self *self)
     if (frame == 240) {
         Handle handle;
         Name name;
-        func_0035AB88(&name, D_006FAEC0);
+        Octaword_fromText(&name, D_006FAEC0);
         func_00165578(&handle, &name, (self->position + Vec4(0, 10, -45, 0)).q);
         func_002CA28C(self, Vec4(5, 0, 45, 0).q, 15.0f);
         self->blend = 1.0f;

@@ -27,7 +27,7 @@ struct Object {
 
 extern "C" {
 extern const char D_00719FD0[], D_00719FE0[];
-s32 func_0037E060(void *, const char *);
+s32 MessagePipe_takeText(void *, const char *);
 void func_0037B08C(void **);
 Matrix *func_0037A1CC(void *);
 void func_00441F40(Matrix *);
@@ -52,9 +52,9 @@ static inline Matrix operator*(const Matrix &a, const Matrix &b)
 extern "C" void func_0037E9BC(Object *p)
 {
     if (p->owner->count > 0) {
-        if (func_0037E060(p->owner->names, D_00719FD0))
+        if (MessagePipe_takeText(p->owner->names, D_00719FD0))
             p->owner->model->visible = 0;
-        else if (func_0037E060(p->owner->names, D_00719FE0))
+        else if (MessagePipe_takeText(p->owner->names, D_00719FE0))
             p->owner->model->visible = 1;
     }
     func_0037B08C(&p->owner->controller);

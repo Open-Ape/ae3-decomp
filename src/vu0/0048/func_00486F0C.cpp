@@ -72,7 +72,7 @@ extern "C" {
 void func_00104470(Beam *, s32);
 f32 func_001044B8(Beam *, s32);
 void func_00103DD8(Beam *);
-void func_0020AF68(Beam *);
+void Entity_kill(Beam *);
 void func_0010CD14(Effect *);
 void func_0010CD9C(Effect *);
 void func_0010D0BC(Effect *, s128);
@@ -159,7 +159,7 @@ extern "C" void func_00486F0C(Beam *p)
             func_0010CD9C(&p->impact);
             p->scale = 0.0f;
             func_00103DD8(p);
-            func_0020AF68(p);
+            Entity_kill(p);
         }
         break;
     }

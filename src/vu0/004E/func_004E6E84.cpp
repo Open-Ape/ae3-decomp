@@ -17,7 +17,7 @@ s32 func_00276780(Model *, const Name &);
 s32 func_00276B68(Model *, const Name &, s32, s32, f32);
 void func_002767F4(Model *);
 f32 func_002773D4(Model *, s32, s32);
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 void func_00441F40(void *);
 f32 func_0044BD5C(s128, s32);
 s128 func_0044BD80(s128, s32, f32);
@@ -104,7 +104,7 @@ static inline s128 backward()
     return (s128)__builtin_mips5900_vsub(15, zero, v, zero);
 }
 
-static inline Name toName(const char *text) { return func_0035AB88(text); }
+static inline Name toName(const char *text) { return Octaword_fromText(text); }
 
 static inline Model *create(const Name &key)
 {

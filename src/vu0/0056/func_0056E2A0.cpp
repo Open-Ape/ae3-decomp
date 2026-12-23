@@ -13,7 +13,7 @@ struct Source {
 struct Handle { s32 id; };
 extern "C" {
 void func_00441F40(Matrix *);
-s32 func_0020B470(Handle *);
+s32 EntityHandle_isValid(Handle *);
 Source *func_0020B468(Handle *);
 void func_00276234(Model *, Vec *);
 void func_00276538(Model *, Vec);
@@ -61,7 +61,7 @@ void func_0056E2A0(Object *self)
     Handle *slot = &self->handle;
     if (self->src)
         self->src->get(&m);
-    else if (func_0020B470(slot))
+    else if (EntityHandle_isValid(slot))
         func_0020B468(slot)->lookup(D_00707730, &m);
     else
         return;

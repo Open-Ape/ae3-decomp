@@ -79,7 +79,7 @@ void func_002E9D04(Body *);
 s32 func_002EA150(Body *);
 s32 func_002EA2A8(Body *);
 void func_002EA36C(Body *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_00362178(const Name *);
 s32 func_0036252C(const Name *, s128, s32, s32, s32, s32, s32, f32);
 void func_002DEEB4();
@@ -116,7 +116,7 @@ static inline void equip(Player *self, Body *body, s32 slot)
     Name name;
     body->weapon = slot;
     func_002E9D04(&self->body);
-    func_0035AB88(&name, D_00700CB0);
+    Octaword_fromText(&name, D_00700CB0);
     func_0036252C(&name, FIELD(self, s128, 0x280), 64, 64, 0, 0, 0, 1.0f);
 }
 
@@ -204,7 +204,7 @@ extern "C" void func_00551830(Player *self)
         } else if (func_002E4E2C(body, 11) || func_002E4E2C(body, 10)) {
             if (body->buzzer < 0) {
                 Name name;
-                func_0035AB88(&name, D_00700CC8);
+                Octaword_fromText(&name, D_00700CC8);
                 func_00362178(&name);
                 body->buzzer = 50;
             }

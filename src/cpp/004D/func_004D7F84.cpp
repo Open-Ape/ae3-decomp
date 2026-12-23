@@ -42,7 +42,7 @@ struct X {
     Obj *obj;
     float timer;
 };
-extern "C" Stage *func_00221644(void);
+extern "C" Stage *getPlayer(void);
 extern "C" Obj *func_0038886C(void);
 extern "C" void *func_00207AB4(int, int);
 extern "C" float D_00635488;
@@ -53,8 +53,8 @@ extern "C" int func_004D7F84(X *self)
 {
     float zero = 0.0f;
     if (self->timer < zero) {
-        func_00221644()->Find(D_006DF2D0)->Show(1, 0);
-        Actor *a = func_00221644()->Find(D_006DF300);
+        getPlayer()->Find(D_006DF2D0)->Show(1, 0);
+        Actor *a = getPlayer()->Find(D_006DF300);
         if (a != 0)
             a->SetScale(2.0f);
         self->obj = func_0038886C();
@@ -71,6 +71,6 @@ extern "C" int func_004D7F84(X *self)
         self->fn = f;
         return (self->*self->fn)();
     }
-    func_00221644()->Find(D_006DF2D0)->Show(0, 0);
+    getPlayer()->Find(D_006DF2D0)->Show(0, 0);
     return (int)func_00207AB4(self->owner, 0);
 }

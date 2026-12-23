@@ -15,7 +15,7 @@ extern char D_006A5D60[];
 extern char D_006A5EC8[];
 extern char D_006CD608[];
 extern char D_006CD648[];
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 s32 func_0049C5CC(void *self, const Name *n) throw();
 s32 func_0049D170(void *self) throw();
 s32 func_0049D1E0(void *self) throw();
@@ -61,7 +61,7 @@ struct FParam : ParamData {
     FParam()
     {
         vt = D_006A5D98;
-        new (&name, Place()) Name(func_0035AB88(D_006CD608));
+        new (&name, Place()) Name(Octaword_fromText(D_006CD608));
         b30 = false;
         f34 = 0;
         vt = D_006A5CA0;
@@ -178,7 +178,7 @@ class TrackerParam : ParamGroup {
             u32 slot = (u32)this + i * 0x50;
             const Entry *table = D_0063D5B0;
             const char *name = (&D_0063D5B0->name)[i * 2];
-            ((TrackerParam *)slot)->copy(ZParam(func_0035AB88(name), target, table[i].idx, x, y, z, w));
+            ((TrackerParam *)slot)->copy(ZParam(Octaword_fromText(name), target, table[i].idx, x, y, z, w));
         }
     }
 
@@ -189,7 +189,7 @@ public:
 TrackerParam::TrackerParam(const Name &n, void *t, f32 x, f32 y, f32 z, f32 w) : ParamGroup(&n, (Target *)t, arr)
 {
     setValues((Target *)t, x, y, z, w);
-    Name name = func_0035AB88(D_006CD648);
+    Name name = Octaword_fromText(D_006CD648);
     BTempBuf buf;
     BTemp *tmp = (BTemp *)&buf;
     func_0049D384(tmp, &name, &((Target *)t)->p);

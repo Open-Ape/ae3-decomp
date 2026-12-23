@@ -11,8 +11,8 @@ extern u8 D_00698E48[];
 Vec func_00359D08(void);
 f32 func_0036F548(void *, f32, f32);
 void func_00441F40(Matrix *);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 s128 func_0044C3C8(s128, f32);
 Matrix *func_00359E74(Matrix *, Vec);
 
@@ -39,8 +39,8 @@ s128 func_00317CEC(s128 dir, f32 angle)
     f32 theta = func_0036F548(D_00698E48, 0.0f, angle);
     func_00441F40(&work[1]);
     theta *= 0.5f;
-    normal = __builtin_mips5900_vmulf(15, normal, func_0036DA14(theta), normal);
-    s128 q = func_0044C3C8((s128)normal, func_0036DBF4(theta));
+    normal = __builtin_mips5900_vmulf(15, normal, fastSin(theta), normal);
+    s128 q = func_0044C3C8((s128)normal, fastCos(theta));
     func_00441F40(&work[3]);
     Matrix *m = func_00359E74(&work[3], (Vec)q);
     /* matching device: put the direction in vf3 before fetching the rows. */

@@ -100,7 +100,7 @@ extern const Name D_006E3D90, D_006E3DB0, D_006E3DD0, D_006E3DF0;
 extern const char D_006E3E10[];
 void *func_002716BC();
 void *func_0015958C();
-Name *func_0035AB88(Name *, const char *);
+Name *Octaword_fromText(Name *, const char *);
 void *func_0029BB38(const Name *, s32);
 void *func_0021AEC0(const Name &, s32, s32);
 void *func_0022E32C();
@@ -137,7 +137,7 @@ extern "C" void *func_004E31C4(DispatchScreen *self)
     if (self->flag31)
         return func_0015958C();
     if (self->flag30) {
-        func_0035AB88(&slots[0], D_006E3E10);
+        Octaword_fromText(&slots[0], D_006E3E10);
         return func_0029BB38(&slots[0], 1);
     }
     if (self->matchesDelayed(slots[0] = D_006E3910))

@@ -14,7 +14,7 @@ struct Object { void *vt; Owner *owner; Settings *settings; };
 struct Name { u128 a, b; };
 
 extern "C" Matrix func_00277E6C(Model *, u128 *);
-extern "C" void func_00239188(Name *, u128 *, Vec, Vec, s32);
+extern "C" void BananaTrapEntity_create(Name *, u128 *, Vec, Vec, s32);
 
 extern "C" s32 func_0057D2B8(Object *self)
 {
@@ -33,7 +33,7 @@ extern "C" s32 func_0057D2B8(Object *self)
         Vec zero = __builtin_mips5900_vsub(15, unit, unit, unit);
         Vec dir = __builtin_mips5900_vsub(15, zero, model->dir, zero);
         name.b = name.a = 0;
-        func_00239188(&name, self->settings->next, (Vec)position, dir, owner->id);
+        BananaTrapEntity_create(&name, self->settings->next, (Vec)position, dir, owner->id);
     }
     return 2;
 }

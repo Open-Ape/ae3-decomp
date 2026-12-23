@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void **func_00221644();
+void **getPlayer();
 s32 (***func_0032161C())(M2C_UNK);
 s32 func_00350784();
 extern s64 D_006A2F28;
@@ -22,7 +22,7 @@ void func_00324D58(void *arg0) {
             M2C_FIELD(sp, f32 *, 32) = 10.0f;
             sp[3] = 0;
             M2C_FIELD(sp, s64 *, 64) = temp_t6;
-            temp_v0 = func_00221644();
+            temp_v0 = getPlayer();
             M2C_FIELD(*temp_v0, s32 (**)(void **, s32, s32, void *), 0x18)(temp_v0, 0, 0, sp);
         }
 

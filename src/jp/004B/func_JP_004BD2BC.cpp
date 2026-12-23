@@ -1,6 +1,7 @@
 // std::sort (GCC 3.2 libstdc++), all its parts, for a vector of 32-byte records that begin with their name and are ordered by it.
 #ifdef VERSION_SCPS_15096
-// The order is std::string(a.name) < std::string(b.name). func_001E1BB0 is the caller; in the later version it sorts a deque.
+// The order is std::string(a.name) < std::string(b.name). func_001E1BB0 is the caller; in the later version it sorts
+// a deque.
 #include "common.h"
 typedef int ptrdiff_t;
 

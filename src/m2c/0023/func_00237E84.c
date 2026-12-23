@@ -6,7 +6,7 @@ typedef struct { s128 a, b; } Name;
 typedef struct { u8 pad[0xE0]; Name suffix; } Surface;
 extern u8 D_006490A5[];
 extern char D_006490A0[];
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 func_0036252C(const Name *, s128, s32, s32, u8, s32, u8, f32);
 
 void func_00237E84(s128 pos, const Surface *surface, const u8 *prefix, const u8 *event)
@@ -43,6 +43,6 @@ void func_00237E84(s128 pos, const Surface *surface, const u8 *prefix, const u8 
         *p++ = *suffix++;
     *p = 0;
     Name name;
-    func_0035AB88(&name, D_006490A0);
+    Octaword_fromText(&name, D_006490A0);
     func_0036252C(&name, pos, 64, 64, 0, 0, 0, 1.0f);
 }

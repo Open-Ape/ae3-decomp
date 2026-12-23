@@ -46,7 +46,7 @@ struct Motion {
 };
 
 /* Layout inferred from the timers, the two weapons, the effect handles and the model calls. */
-struct Owner {
+struct VehicleEntity_tank {
     u8 pad0[0x5C];
     bool manual;
     f32 health, maximum;
@@ -80,26 +80,26 @@ extern const f32 D_00635488;
 extern const Name D_0071FB70, D_0071FB90, D_0071FBB0, D_0071FBD0, D_0071FBF0, D_0071FC10;
 extern const char D_0071FC30[], D_0071FC48[];
 /* matching device: this call passes more arguments than the matched definition takes. */
-void func_003A6AF0(Owner *);
+void func_003A6AF0(VehicleEntity_tank *);
 void func_003A6224(void *, f32);
 void func_003A640C(void *, f32);
 void func_003A6700(void *, f32);
-void func_003A60C8(Owner *);
+void func_003A60C8(VehicleEntity_tank *);
 void func_003A0028(Motion *);
 void func_003A02D8(Motion *, void *);
 void func_003A0670(Motion *, Vec, s128);
 void func_003A06F8(Motion *, Vec, s128);
 void func_003A0328(Motion *, f32);
 void func_003A05D0(Motion *, f32);
-void func_003A1ED4(Owner *);
-void func_003A2558(Owner *, f32);
+void func_003A1ED4(VehicleEntity_tank *);
+void func_003A2558(VehicleEntity_tank *, f32);
 void *func_003A5AC4();
 void *func_003A5AB8();
-void func_00238F04(void *, void *, s128, s128, Owner *);
+void BulletEntity_006AEAB8_create(void *, void *, s128, s128, VehicleEntity_tank *);
 void *func_00268AA4(void *);
 s32 func_002564AC(void *, const Name &, Matrix *);
 s32 func_00256490(void *, s32, Matrix *);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 Handle func_0016563C(const Name &, const Matrix *);
 Handle func_00165578(const Name &, s128);
 s32 func_001651E4(Handle *);
@@ -109,14 +109,14 @@ void func_0016525C(Handle *, s32);
 void func_00362178(const Name &);
 void func_0028FA34(s32, const Name &, f32, f32);
 void func_00619918(f32 *);
-f32 func_003A5E1C(Owner *);
+f32 func_003A5E1C(VehicleEntity_tank *);
 f32 func_003A5F8C(f32);
 f32 func_003A6694(void *);
 u8 func_003A668C(void *);
 void func_003A63F0(void *, s128, s128);
 void func_003A58E4(Params *, const void *);
-void func_003A4604(Params *);
-void func_0020AF68(Owner *);
+void VehicleEntity_tank_create(Params *);
+void Entity_kill(VehicleEntity_tank *);
 u8 func_003A6A90(void *);
 f32 func_003A69F4(void *);
 void func_0026B524(void *, s32);
@@ -129,8 +129,8 @@ Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 Matrix *func_00359E74(Matrix *, s128);
 s128 func_0044BD3C(f32, f32, f32, f32);
 s128 func_0044C3C8(Vec, f32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 }
 
 /* matching device: always_inline and const parameters load each constant where it is packed. */
@@ -225,8 +225,8 @@ static inline Matrix operator*(const Matrix &a, const Matrix &b)
 static inline Matrix rotateX(f32 angle)
 {
     Matrix m;
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     s128 x = vec4(1.0f, 0.0f, 0.0f, 0.0f);
     s128 y = func_0044BD3C(0.0f, c, s, 0.0f);
     s128 z = func_0044BD3C(0.0f, -s, c, 0.0f);
@@ -239,13 +239,13 @@ static inline Matrix rotateX(f32 angle)
 }
 
 /* Direction from the gun to a point above the aim target, and the frame that faces it. */
-static inline s128 aimDirection(Owner *b, const f32 height)
+static inline s128 aimDirection(VehicleEntity_tank *b, const f32 height)
 {
     return (s128)(Words)normalized(sub(add((Vec)vec4(0.0f, height, 0.0f, 0.0f), (Vec)withW(b->aim->target, 1.0f)),
                                        (Vec)withW(b->aim->origin, 1.0f)));
 }
 
-static inline Matrix facing(Owner *b, s128 direction)
+static inline Matrix facing(VehicleEntity_tank *b, s128 direction)
 {
     s128 rotation = between((Vec)vec4(0.0f, 0.0f, 1.0f, 0.0f), normalized((Vec)flat(direction)));
     Matrix m;
@@ -254,20 +254,20 @@ static inline Matrix facing(Owner *b, s128 direction)
     return m;
 }
 
-static inline void fire(Owner *b, const s128 &position, const s128 &direction)
+static inline void fire(VehicleEntity_tank *b, const s128 &position, const s128 &direction)
 {
     void *effect = func_003A5AC4();
-    func_00238F04(func_003A5AC4(), effect, position, direction, b);
+    BulletEntity_006AEAB8_create(func_003A5AC4(), effect, position, direction, b);
 }
 
-static inline void trail(Owner *b, Matrix &m, void *skeleton, s32 slot, const char *const key)
+static inline void trail(VehicleEntity_tank *b, Matrix &m, void *skeleton, s32 slot, const char *const key)
 {
     func_00256490(skeleton, b->joints[slot], &m);
     Handle *effect = &b->effects[slot];
     if (func_001651E4(effect))
         func_0015DF6C(func_001652A8(effect), &m);
     else
-        *effect = func_00165578(func_0035AB88(key), m.w);
+        *effect = func_00165578(Octaword_fromText(key), m.w);
 }
 
 static inline void stop(Handle *effect)
@@ -276,13 +276,13 @@ static inline void stop(Handle *effect)
         func_0016525C(effect, 1);
 }
 
-static inline void shade(Owner *b, f32 amount)
+static inline void shade(VehicleEntity_tank *b, f32 amount)
 {
     func_0026B524(b->model, 11);
     func_0026AEEC(b->model, vec4(0.5f, 0.5f, 0.5f, amount), 1.0f - amount);
 }
 
-extern "C" void func_003A2D98(Owner *b)
+extern "C" void VehicleEntity_tank_update(VehicleEntity_tank *b)
 {
     func_003A6AF0(b);
     f32 dt = D_00635488;
@@ -353,7 +353,7 @@ extern "C" void func_003A2D98(Owner *b)
                 Name sound = D_0071FBF0;
                 func_00362178(sound);
                 void *effect = func_003A5AB8();
-                func_00238F04(func_003A5AB8(), effect, pos, dir, b);
+                BulletEntity_006AEAB8_create(func_003A5AB8(), effect, pos, dir, b);
                 sound = D_0071FC10;
                 func_0028FA34(0, sound, 1.0f, 1.0f);
             }
@@ -384,8 +384,8 @@ extern "C" void func_003A2D98(Owner *b)
                     Params params;
                     func_003A58E4(&params, b->params);
                     params.raised = true;
-                    func_003A4604(&params);
-                    func_0020AF68(b);
+                    VehicleEntity_tank_create(&params);
+                    Entity_kill(b);
                 }
             } else {
                 func_003A63F0(b->fade, b->motion.position, vec4(1.0f, 1.0f, 1.0f, 0.0f));

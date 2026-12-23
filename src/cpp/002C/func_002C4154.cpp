@@ -12,10 +12,10 @@ struct Object {
 extern "C" {
 extern const char D_006FA2F0[]; /* "mgs_hstg_flag" */
 void *func_002716BC();
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 u32 func_003713F8(void *, const Name &);
 void *_Znwj(__SIZE_TYPE__);
-void func_00546E94(void *, const Name &, s32, s128, s128, s128, s128, s128, const Name &, const Name &, const Name &);
+void MGSHostageEntity_construct(void *, const Name &, s32, s128, s128, s128, s128, s128, const Name &, const Name &, const Name &);
 }
 
 /* Creates the object unless its bit in the saved flags is already set. */
@@ -24,11 +24,11 @@ extern "C" Object *func_002C4154(const Name &model, s32 index, s128 position, s1
 {
     /* matching device: the flag store and the new object share one variable, which keeps both in s0. */
     void *object = func_002716BC();
-    u32 found = (func_003713F8(object, func_0035AB88(D_006FA2F0)) >> index) & 1;
+    u32 found = (func_003713F8(object, Octaword_fromText(D_006FA2F0)) >> index) & 1;
     object = 0;
     if (!found) {
         object = _Znwj(sizeof(Object));
-        func_00546E94(object, model, index, position, a, b, c, d, first, second, third);
+        MGSHostageEntity_construct(object, model, index, position, a, b, c, d, first, second, third);
     }
     return (Object *)object;
 }

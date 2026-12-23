@@ -50,7 +50,7 @@ extern const EffectLabels D_006DEBF8;
 extern const KindTable D_006DEC10;
 extern const SoundLabels D_006DECB8;
 extern const KindTable D_006DECD0;
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void func_00165578(Effect *, const Name &, s128);
 void func_002078D8(const char *);
 s32 func_00271764();
@@ -64,7 +64,7 @@ struct Effect {
     Effect(const Name &name, s128 position) { func_00165578(this, name, position); }
 } __attribute__((aligned(16)));
 
-static inline Name toName(const char *text) { return func_0035AB88(text); }
+static inline Name toName(const char *text) { return Octaword_fromText(text); }
 
 static inline const char *effectLabel(s32 kind)
 {

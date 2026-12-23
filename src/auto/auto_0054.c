@@ -8,29 +8,29 @@ void func_00544858(char *p) {
     *(void **)(p + 0) = D_006A31D0;
 }
 
-void func_005453D0(void) {
+void MGSBossProcEntity_preDraw(void) {
 }
 
-extern char D_006A2E98[];
-void func_00546068(char *p) {
-    *(void **)(p + 0) = D_006A2E98;
+extern char Entity_vtable[];
+void MGSGenBombEntity_destruct(char *p) {
+    *(void **)(p + 0) = Entity_vtable;
 }
 
-void func_00546098(void) {
+void MGSGenBombEntity_preDraw(void) {
 }
 
-void func_005460A0(void) {
+void MGSGenBombEntity_interact(void) {
 }
 
-int func_00546E8C(void) {
+int MGSGrenadeEntity_onHit(void) {
     return 1;
 }
 
-int func_00547320(void) {
+int MGSHostageEntity_onHit(void) {
     return 1;
 }
 
-void func_00547CD0(void) {
+void MGSItemanEntity_interact(void) {
 }
 
 extern char D_006A31D0[];
@@ -43,7 +43,7 @@ void func_00548268(char *p) {
     *(void **)(p + 0) = D_006A31D0;
 }
 
-void func_00549198(void) {
+void MGSMetalEntity_draw(void) {
 }
 
 extern char D_006A3298[];
@@ -51,15 +51,15 @@ void func_00549948(char *p) {
     *(void **)(p + 0) = D_006A3298;
 }
 
-void func_0054A05C(void) {
+void MGSMMissileEntity_draw(void) {
 }
 
-extern char D_006A2E98[];
-void func_0054CA2C(char *p) {
-    *(void **)(p + 0) = D_006A2E98;
+extern char Entity_vtable[];
+void MGSRadarEntity_destruct(char *p) {
+    *(void **)(p + 0) = Entity_vtable;
 }
 
-void func_0054CA5C(void) {
+void MGSRadarEntity_preDraw(void) {
 }
 
 void func_0054F430(void) {

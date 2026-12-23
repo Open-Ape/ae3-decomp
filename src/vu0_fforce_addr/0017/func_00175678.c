@@ -13,8 +13,8 @@ s128 func_0044BD3C(f32, f32, f32, f32);
 
 void *func_0020B468(void *);
 void func_0017C39C(void *, s32);
-void *func_00221644(void);
-void *func_0020B3F4(void *, void *);
+void *getPlayer(void);
+void *EntityHandle_assign(void *, void *);
 void *func_00275FF8(void *);
 s32 func_0018BFA4(void *, void *);
 
@@ -34,7 +34,7 @@ s32 func_00175678(void *self, void *context)
     /* matching device: retain the low-byte test on the comparison result. */
     asm("" : "+r"(ok));
     if (!(u8)ok) {
-        func_0020B3F4(M2C_FIELD(self, void **, 8) + 0x168, func_00221644());
+        EntityHandle_assign(M2C_FIELD(self, void **, 8) + 0x168, getPlayer());
         func_0017C39C(context, 11);
         return 0;
     }

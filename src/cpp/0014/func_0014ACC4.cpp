@@ -68,7 +68,7 @@ s128 func_0044BD80(s128, s32, f32);
 Selection *func_001524C0(void *, s32);
 Save *func_0012FB3C(void *);
 int sprintf(char *, const char *, ...);
-CinemaName func_0035AB88(const char *);
+CinemaName Octaword_fromText(const char *);
 void func_0038BC98(MenuManager *, int, s128);
 void func_0038BC28(MenuManager *, int, s128);
 void func_0038B320(MenuManager *, int, const char *, const char *);
@@ -155,7 +155,7 @@ extern "C" void func_0014ACC4() {
         CinemaName id;
         sprintf((char *)&id, "ape_name%d", save->id[sel->index]);
         D_00730E0C = func_0038AE10(m, 5, 16);
-        func_0038B5C0(m, D_00730E0C, "monkeytext", (char *)&id, func_0035AB88("default"));
+        func_0038B5C0(m, D_00730E0C, "monkeytext", (char *)&id, Octaword_fromText("default"));
         func_0038B954(m, D_00730E0C, 1);
         func_0038BC98(m, D_00730E0C, Vec4(0.07f, 0.31f, 0, 0));
         func_0038BC28(m, D_00730E0C, Vec4(0.5f, 0.5f, 0, 0));
@@ -175,11 +175,11 @@ extern "C" void func_0014ACC4() {
             func_0038B320(m, D_00730E14, "monkeytext", func_0012FE40(saves(), save->id[sel->index]));
 #else
             func_0038B5C0(m, D_00730E14, "cinema_text", func_0012FE40(saves(), save->id[sel->index]),
-                          func_0035AB88("default"));
+                          Octaword_fromText("default"));
 #endif
         else
             func_0038B5C0(m, D_00730E14, "cinema_text", func_0012FEE8(saves(), save->code[sel->index]),
-                          func_0035AB88("default"));
+                          Octaword_fromText("default"));
         func_0038B954(m, D_00730E14, 1);
 #ifdef VERSION_SCPS_15096
         func_0038BC98(m, D_00730E14, Vec4(0.63f, 0.305f, 0, 0));

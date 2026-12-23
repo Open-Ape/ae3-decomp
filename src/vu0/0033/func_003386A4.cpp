@@ -86,7 +86,7 @@ void func_00331B0C(Motion *, s128, f32);
 void func_00338FF8(Action *);
 f32 func_0036F4D4(void *);
 void func_00165578(Handle *, const Name *, s128);
-f32 func_0036DBF4(f32);
+f32 fastCos(f32);
 void func_00331BC4(Motion *, s128);
 void func_003389B8(Action *);
 
@@ -153,7 +153,7 @@ void func_003386A4(Action *self)
     }
 
     if (!D_00741E40) {
-        D_00741E48 = func_0036DBF4(0.139626324f);
+        D_00741E48 = fastCos(0.139626324f);
         D_00741E40 = 1;
     }
     if (dot(self->direction, self->heading.direction) < D_00741E48) {

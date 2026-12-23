@@ -12,7 +12,7 @@ typedef struct {
 } Action;
 
 extern const char *D_006B1478[];
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 Timer func_003138C4(void *, Name *, f32);
 s32 func_00313A88(void **);
 void func_002EB0E8(int);
@@ -34,7 +34,7 @@ int func_0057098C(Action *p, int arg)
     if (!p->timer.obj) {
         Timer t;
         void *model = p->actor->model;
-        Name n = func_0035AB88(D_006B1478[p->idx]);
+        Name n = Octaword_fromText(D_006B1478[p->idx]);
         t = func_003138C4(model, &n, 1.0f);
         *timer = t;
         if (!D_006B1478[p->idx + 1])

@@ -30,8 +30,8 @@ typedef struct Obj {
 } Obj;
 
 extern "C" {
-Cam *func_00221644(void);
-Name func_0035AB88(const char *);
+Cam *getPlayer(void);
+Name Octaword_fromText(const char *);
 struct Ret16 {
     u128 v;
     Ret16(const Ret16 &o) : v(o.v) {}
@@ -47,6 +47,6 @@ static inline const Name &Ref(const Name &n)
 
 extern "C" void func_0044FCC8(Obj *self)
 {
-    v4sf pos = __builtin_mips5900_vadd(15, func_00221644()->pos, (v4sf)MakeVec4(0.0f, 20.0f, 20.0f, 0.0f), pos);
-    func_00165578(Ref(func_0035AB88(self->name)), pos);
+    v4sf pos = __builtin_mips5900_vadd(15, getPlayer()->pos, (v4sf)MakeVec4(0.0f, 20.0f, 20.0f, 0.0f), pos);
+    func_00165578(Ref(Octaword_fromText(self->name)), pos);
 }

@@ -27,7 +27,7 @@ struct Label {
 };
 extern "C" {
 void func_0037A598(s128, const char *, ...);
-s32 func_0037A7AC();
+s32 isDebugDisplayOn();
 u128 func_0037E7F4(Label *);
 f32 func_0037EFCC(Label *);
 f32 func_0037F008(Label *);
@@ -36,7 +36,7 @@ extern u8 D_0072BFB4;
 
 void func_0037E854(Label *p)
 {
-    if (func_0037A7AC() && p->owner->enabled) {
+    if (isDebugDisplayOn() && p->owner->enabled) {
         char *first = p->first;
         char *second = p->second;
         s128 pos = func_0037E7F4(p);

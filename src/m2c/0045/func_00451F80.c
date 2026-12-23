@@ -2,7 +2,7 @@
 
 extern char D_006BA3A8[];
 extern char D_006BA3C0[];
-s32 func_0020B470(void *);
+s32 EntityHandle_isValid(void *);
 int sprintf(char *, const char *, ...);
 
 typedef struct {
@@ -14,7 +14,7 @@ typedef struct {
 char *func_00451F80(Param *p, char *buf)
 {
     char *r;
-    int ok = func_0020B470(p->f8) != 0;
+    int ok = EntityHandle_isValid(p->f8) != 0;
 
     r = D_006BA3A8;
     if (ok) {

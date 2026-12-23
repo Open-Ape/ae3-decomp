@@ -9,7 +9,7 @@ typedef struct {
 } Object;
 
 extern char D_006AF400[], D_006EB940[];
-extern void func_0035AB88(Key *, char *);
+extern void Octaword_fromText(Key *, char *);
 extern int func_0037052C(void *);
 extern void func_00362D14(void *, int);
 extern void func_00362C1C(void *);
@@ -20,12 +20,12 @@ static inline __attribute__((always_inline)) void destroy(Object *p)
     Key empty;
 
     p->vtable = D_006AF400;
-    func_0035AB88(&empty, D_006EB940);
+    Octaword_fromText(&empty, D_006EB940);
     p->key = empty;
     if ((unsigned char)func_0037052C(p->handle)) {
         func_00362D14(p->handle, 0);
         func_00362C1C(p->handle);
-        func_0035AB88(&empty, D_006EB940);
+        Octaword_fromText(&empty, D_006EB940);
         p->key = empty;
     }
     p->ready = p->active = 0;

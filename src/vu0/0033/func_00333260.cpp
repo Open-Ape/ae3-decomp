@@ -39,7 +39,7 @@ Words func_003319C8(Motion *, f32);
 f32 func_003318E0(Height *, f32);
 void func_00354A18(void *, f32);
 extern const char D_0070E040[];
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void *func_00165518(s128 *, Name *, Words, Words);
 }
 
@@ -129,7 +129,7 @@ extern "C" bool func_00333260(Actor *self, Words start, Words end, bool instant,
         asm("" : "+r"(y));
         self->point = SetY(pos, y);
         func_00354A18(self->handle, randomRange(1.0f, 1.3f));
-        func_0035AB88(&value, D_0070E040);
+        Octaword_fromText(&value, D_0070E040);
         Words scale = __builtin_mips5900_ppacw(PackPair(0.8f, 0.0f), PackPair(0.8f, 0.8f));
         func_00165518(&handle, &value, self->start, scale);
     }

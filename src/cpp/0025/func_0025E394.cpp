@@ -25,7 +25,7 @@ extern s128 D_0073F770[5];
 extern const s128 D_006EBDC0, D_006EBDD0, D_006EBDE0, D_006EBDF0, D_006EBE00;
 extern const Key D_006EBE10;
 extern const char D_006EBE30[];
-Key func_0035AB88(const char *) throw();
+Key Octaword_fromText(const char *) throw();
 
 bool func_0025E394(Result *out, const Header *header, const Field *fields)
 {
@@ -79,10 +79,10 @@ bool func_0025E394(Result *out, const Header *header, const Field *fields)
         out->field[2] = key;
     }
     if (!(seen & 8)) {
-        out->field[3] = func_0035AB88(0);
+        out->field[3] = Octaword_fromText(0);
     }
     if (!(seen & 16)) {
-        out->field[4] = func_0035AB88(D_006EBE30);
+        out->field[4] = Octaword_fromText(D_006EBE30);
     }
     return (seen & 3) == 3;
 }

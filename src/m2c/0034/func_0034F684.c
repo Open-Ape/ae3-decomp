@@ -4,7 +4,7 @@
 M2C_UNK func_00165578();
 M2C_UNK func_0034DD10();
 M2C_UNK func_0034DF0C();
-void *func_0035AB88(void *, const void *);
+void *Octaword_fromText(void *, const void *);
 f32 func_0036F4D4();
 extern M2C_UNK D_00698E48;
 extern M2C_UNK D_00712F28;
@@ -21,7 +21,7 @@ s32 func_0034F684(void *arg0) {
     if (M2C_FIELD(var_s1, s32 *, 0x180) == 3) {
         if (func_0036F4D4(&D_00698E48) > 0.5f) {
             var_s0 = (void *)(sp + 0x10);
-            func_0035AB88(var_s0, &D_00712F28);
+            Octaword_fromText(var_s0, &D_00712F28);
             func_00165578(sp, var_s0, M2C_FIELD(var_s1, s128 *, 0x30));
         }
     }

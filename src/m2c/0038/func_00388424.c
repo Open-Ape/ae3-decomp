@@ -9,7 +9,7 @@ void func_001F0268(s32);
 void func_001E45B8(s32, int);
 void func_001E611C(s32);
 void func_001E48FC(s32, Key *);
-void func_0035AB88(Key *, const char *);
+void Octaword_fromText(Key *, const char *);
 s32 func_001E8BE8(const char *, const char *, const Key *);
 void func_002A9174(void *);
 void func_002A8C18(void *);
@@ -35,11 +35,11 @@ void func_00388424(u8 *self) {
             if (AT(s32, 0x9C) > 0) {
                 func_001F0268(func_003704E8(AT(s32, 0x18)));
                 AT(s32, 0x9C)--;
-                func_0035AB88(&keys[1], D_0071D280);
+                Octaword_fromText(&keys[1], D_0071D280);
                 entry = (char *)self + AT(s32, 0x9C) * 64;
                 AT(s32, 0x18) = func_001E8BE8(entry + 0x5C, entry + 0x7C, &keys[1]);
                 object = func_003704E8(AT(s32, 0x18));
-                func_0035AB88(&keys[1], D_0071D280);
+                Octaword_fromText(&keys[1], D_0071D280);
                 func_001E48FC(object, &keys[1]);
                 PLACE_LABEL(func_003704E8(AT(s32, 0x18)), AT(u128, 0));
                 func_001E45B8(func_003704E8(AT(s32, 0x18)), 1);

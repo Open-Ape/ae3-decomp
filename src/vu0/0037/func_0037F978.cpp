@@ -36,9 +36,9 @@ struct State {
     f32 time;
 };
 extern "C" {
-void func_0037A738(f32 *, f32);
+void Timer_advance(f32 *, f32);
 Matrix *func_00359F44(Matrix *, const void *);
-void func_00378728(void *);
+void EntityStateMachine_update(void *);
 Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 
 static inline Matrix Build(const void *p)
@@ -58,9 +58,9 @@ static inline Matrix Product(const Matrix &a, const Matrix &b)
 
 Matrix func_0037F978(State **self, const void *p)
 {
-    func_0037A738(&(*self)->time, 1.0f);
+    Timer_advance(&(*self)->time, 1.0f);
     Matrix local = Build(p);
-    func_00378728((*self)->model);
+    EntityStateMachine_update((*self)->model);
     State *s = *self;
     if (s->time > 0.2f)
         s->result = Product(s->base, local);

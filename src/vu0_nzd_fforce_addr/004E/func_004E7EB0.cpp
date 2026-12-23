@@ -139,10 +139,10 @@ u128 func_0020BC24();
 void *func_00253074();
 s32 func_00253260(void *, const Name *);
 s32 func_0027F8CC(s32, const Name *, const Matrix *, s32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 Matrix *func_00359E74(Matrix *, u128);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 f32 func_0036F548(void *, f32, f32);
 u128 func_0044BD3C(f32, f32, f32, f32);
 f32 func_0044C39C(u128);
@@ -172,8 +172,8 @@ static inline v4sf Transform(const Matrix &m, v4sf v)
 static inline Matrix RotateX(f32 angle)
 {
     Matrix m;
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     u128 x = Vec(1.0f, 0.0f, 0.0f, 0.0f);
     u128 y = func_0044BD3C(0.0f, c, s, 0.0f);
     u128 z = func_0044BD3C(0.0f, -s, c, 0.0f);
@@ -188,8 +188,8 @@ static inline Matrix RotateX(f32 angle)
 static inline Matrix RotateY(f32 angle)
 {
     Matrix m;
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     u128 x = Vec(c, 0.0f, -s, 0.0f);
     u128 y = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f);
     u128 z = func_0044BD3C(s, 0.0f, c, 0.0f);
@@ -216,10 +216,10 @@ static inline s32 Later(s32 i) { return i > 0; }
 static inline u128 AxisAngle(u128 axis, f32 angle)
 {
     f32 half = angle * 0.5f;
-    f32 s = func_0036DA14(half);
+    f32 s = fastSin(half);
     v4sf v = F(axis);
     u128 scaled = Q(__builtin_mips5900_vmulf(15, v, s, v));
-    return func_0044C3C8(scaled, func_0036DBF4(half));
+    return func_0044C3C8(scaled, fastCos(half));
 }
 
 static inline u128 Euler(u128 angles)
@@ -312,7 +312,7 @@ extern "C" void func_004E7EB0(Owner *p, Group *group, u128 center, u128 force)
         world.w = SetW(Q(Add(Add(Transform(frame, Mul(F(position), group->size)), F(up)), F(p->position))), 1.0f);
         part->matrix = world;
         Name name;
-        func_0035AB88(&name, text);
+        Octaword_fromText(&name, text);
         if (func_00253260(func_00253074(), &name) < 0) {
             part->handle = 0;
             continue;

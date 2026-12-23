@@ -88,8 +88,8 @@ struct Grid {
 
 extern "C" {
 extern Point D_006301E0[];
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 s32 func_0036F954(Curve *, f32);
 s128 func_0036F83C(Curve *);
 s32 func_001044D0();
@@ -188,15 +188,15 @@ extern "C" void func_0044809C(Grid *p)
     f32 speed = (p->targetSpeed - p->speed) * p->dt + p->speed;
     p->speed = speed;
 
-    f32 sx = func_0036DA14(p->angle);
-    f32 sz = func_0036DBF4(p->angle);
+    f32 sx = fastSin(p->angle);
+    f32 sz = fastCos(p->angle);
     s128 v1 = m2c_ee_vec4_bits(sx, 0, sz, 0);
     Vec tmp = scale((Vec)v1, 20.0f);
     s128 first = (s128)tmp;
     p->offset = (Vec)first;
 
-    f32 cx = func_0036DBF4(p->angle * 1.3f);
-    f32 cz = func_0036DA14(p->angle * 1.3f);
+    f32 cx = fastCos(p->angle * 1.3f);
+    f32 cz = fastSin(p->angle * 1.3f);
     /* matching device: pack the second offset in x then z order. */
     s128 xy = m2c_ee_ppacw_bits(0.0f, cx);
     s128 zw = m2c_ee_ppacw_bits(0.0f, cz);

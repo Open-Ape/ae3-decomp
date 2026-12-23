@@ -20,7 +20,7 @@ struct State {
 extern "C" {
 extern s128 D_0071AD90;
 extern const Name D_0071ADA0, D_0071ADC0, D_0071ADE0, D_0071AE00, D_0071AE20, D_0071AE40;
-s32 func_0037DFD8(List *, const Name &);
+s32 MessagePipe_take(List *, const Name &);
 
 void func_00381ACC(State **self)
 {
@@ -29,17 +29,17 @@ void func_00381ACC(State **self)
     List *list = p->vt->find(p, D_0071AD90);
     if (!list)
         return;
-    if (func_0037DFD8(list, Name(D_0071ADA0)))
+    if (MessagePipe_take(list, Name(D_0071ADA0)))
         (*self)->first = 1;
-    else if (func_0037DFD8(list, Name(D_0071ADC0)))
+    else if (MessagePipe_take(list, Name(D_0071ADC0)))
         (*self)->first = 0;
-    if (func_0037DFD8(list, Name(D_0071ADE0)))
+    if (MessagePipe_take(list, Name(D_0071ADE0)))
         (*self)->third = 1;
-    else if (func_0037DFD8(list, Name(D_0071AE00)))
+    else if (MessagePipe_take(list, Name(D_0071AE00)))
         (*self)->third = 0;
-    if (func_0037DFD8(list, Name(D_0071AE20)))
+    if (MessagePipe_take(list, Name(D_0071AE20)))
         (*self)->second = 1;
-    else if (func_0037DFD8(list, Name(D_0071AE40)))
+    else if (MessagePipe_take(list, Name(D_0071AE40)))
         (*self)->second = 0;
 }
 }

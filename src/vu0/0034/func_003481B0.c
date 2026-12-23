@@ -22,7 +22,7 @@ typedef struct Body {
     u8 pad30[44];
     f32 y;
 } Body;
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_00165578(u16 *, const Name *, u128);
 void *func_001652F0(u16 *);
 extern const char D_00711D50[];
@@ -41,7 +41,7 @@ void func_003481B0(Body **self, f32 offset)
     up = __builtin_mips5900_vaddbc(2, z, z, 8, up);
     up = __builtin_mips5900_vmulf(15, up, offset, up);
     Vec value = __builtin_mips5900_vadd(15, pos, up, pos);
-    func_0035AB88(&key, D_00711D50);
+    Octaword_fromText(&key, D_00711D50);
     func_00165578(handle, &key, (u128)value);
     ((u8 *)func_001652F0(handle))[1] = 1;
 }

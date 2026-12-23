@@ -7,7 +7,7 @@ void func_00189CAC();
 void func_001E9F78();
 u8 func_00207F84();
 void func_00209140();
-void func_0020B024();
+void EntityTable_destroy();
 void func_0020B86C();
 void func_0021ED94();
 void func_0021F940();
@@ -70,7 +70,7 @@ void func_0022DF48(void) {
     func_00287460();
     func_001656BC();
     func_00234EE0();
-    func_0020B024();
+    EntityTable_destroy();
     func_00209140();
     func_0020B86C();
     func_002A1694();

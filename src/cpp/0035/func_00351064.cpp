@@ -1,6 +1,6 @@
-// func_00351064: passes the table and a fixed name to func_003713F8 with the 32-byte name kept in a function-local static (guard D_0072D548, copy of D_007131F0).
-// The element-wise copy constructor of Name gives retail's guard store ahead of the two sq (a plain struct copy puts
-// the first sq before the sb).
+// func_00351064: passes the table and a fixed name to func_003713F8 with the 32-byte name kept in a function-local
+// static (guard D_0072D548, copy of D_007131F0). The element-wise copy constructor of Name gives retail's guard
+// store ahead of the two sq (a plain struct copy puts the first sq before the sb).
 #include "common.h"
 
 typedef int v4si __attribute__((vector_size(16)));

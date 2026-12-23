@@ -23,7 +23,7 @@ struct Manager {
 extern s128 D_00708940;
 extern const Name D_00708950, D_00708970;
 
-Manager *func_00221644(void);
+Manager *getPlayer(void);
 s32 *func_00271710(void);
 void func_00371424(s32 *, s32, s32);
 void *_Znwj(u32);
@@ -33,7 +33,7 @@ void func_00315464(void *, s32);
    it. */
 void *func_00317194(s32 id)
 {
-    Manager *manager = func_00221644();
+    Manager *manager = getPlayer();
     Handler *handler = manager->vt->find(manager, D_00708940);
     Name name;
     void *obj;

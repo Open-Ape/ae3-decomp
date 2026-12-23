@@ -23,7 +23,7 @@ struct B_0010E5AC;
 
 extern "C" {
 extern char D_006A3B50[];
-extern Name func_0035AB88(const char *) throw();
+extern Name Octaword_fromText(const char *) throw();
 extern void func_0010E734(B_0010E5AC *) throw();
 }
 
@@ -47,7 +47,7 @@ struct B_0010E5AC : B_00275344 {
 };
 
 B_0010E5AC::B_0010E5AC(void *owner, v4si a, v4si b, const Name &c, Info *i, s32 d)
-    : B_00275344(owner, a, b, c, func_0035AB88(i->name))
+    : B_00275344(owner, a, b, c, Octaword_fromText(i->name))
 {
     info = i;
     f1D8 = d;

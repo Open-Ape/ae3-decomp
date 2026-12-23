@@ -1,9 +1,9 @@
 #include "common.h"
 typedef unsigned int size_t;
 #ifdef VERSION_SCPS_15096
-extern "C" { void func_004CDED4(void *) throw(); s32 func_004CE128(void *) throw(); }
+extern "C" { void OnceAllocator_construct(void *) throw(); s32 func_004CE128(void *) throw(); }
 #else
-extern "C" { void func_004CDED4(void *, s32) throw(); s32 func_004CE128(void *) throw(); }
+extern "C" { void OnceAllocator_construct(void *, s32) throw(); s32 func_004CE128(void *) throw(); }
 #endif
 #include "common.h"
 typedef unsigned int size_t;
@@ -96,9 +96,9 @@ struct V {
 struct Pool {
     u8 pad[0x10];
 #ifdef VERSION_SCPS_15096
-    Pool() { func_004CDED4(this); }
+    Pool() { OnceAllocator_construct(this); }
 #else
-    Pool(s32 n) { func_004CDED4(this, n); }
+    Pool(s32 n) { OnceAllocator_construct(this, n); }
 #endif
     static void *operator new(size_t n) { return func_0041B800(n); }
 };

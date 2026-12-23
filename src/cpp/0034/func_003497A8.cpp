@@ -48,7 +48,7 @@ s32 func_00350970();
 s32 func_00350988();
 s32 func_0036A340(s32, const char *);
 void func_003622A8(s32, s32);
-void func_0035AB88(Name *, const u8 *);
+void Octaword_fromText(Name *, const u8 *);
 s32 func_00362178(const Name *);
 
 void func_003497A8(Voice *self, s32 line)
@@ -102,7 +102,7 @@ void func_003497A8(Voice *self, s32 line)
         func_003622A8(D_006975A0.id, 1);
         D_006975A0.id = 0;
         Name key;
-        func_0035AB88(&key, name);
+        Octaword_fromText(&key, name);
         D_006975A0.id = func_00362178(&key);
         now->rank = (Rank)rank;
         now->line = (Cue)line;

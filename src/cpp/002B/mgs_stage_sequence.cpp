@@ -43,7 +43,7 @@ extern const char D_006F91D0[];
 extern const Sequence D_006F9270;
 Name func_002BD5B4();
 EntryList *func_00290E3C(Name);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void func_002CF14C(const Name &, s32);
 s32 strcmp(const char *, const char *);
 }
@@ -73,11 +73,11 @@ extern "C" s32 func_002BD784()
     Sequence sequence = D_006F9270;
     if (func_002BD5B4().isEmpty()) {
         mode = 3;
-        next = func_0035AB88(sequence.rows[0][1]);
+        next = Octaword_fromText(sequence.rows[0][1]);
     }
     for (s32 i = 0; i < 11; i++) {
         if (strcmp(sequence.rows[i][0], current) == 0) {
-            next = func_0035AB88(sequence.rows[i][1]);
+            next = Octaword_fromText(sequence.rows[i][1]);
             break;
         }
     }

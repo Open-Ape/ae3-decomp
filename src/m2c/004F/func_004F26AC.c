@@ -3,8 +3,8 @@ void *_Znwj(u32);
 #include "m2c_macros.h"
 void func_0026CF50(f32);
 void func_0020AD90();
-void func_0020B0E4();
-int func_00221644(void);
+void entities_setRunningKinds();
+int getPlayer(void);
 s32 func_002B3630();
 void func_002B391C();
 extern s32 D_0069266C;
@@ -26,7 +26,7 @@ s32 func_004F26AC(void *arg0) {
         M2C_FIELD(arg0, s32 *, 4) = temp_t6;
         if (temp_t6 == 0) {
             func_0020AD90(buf, 1, 2, 5, 8);
-            func_0020B0E4(buf[0]);
+            entities_setRunningKinds(buf[0]);
             func_0026CF50(0.3f);
             if (D_0069266C == 0) {
 #ifdef VERSION_SCES_53642
@@ -44,8 +44,8 @@ s32 func_004F26AC(void *arg0) {
     temp_t7_2 = M2C_FIELD(arg0, s32 *, 8) - 1;
     M2C_FIELD(arg0, s32 *, 8) = temp_t7_2;
     if (temp_t7_2 == 0) {
-        func_0020B0E4(-1);
-        temp_v0_2 = (void **)func_00221644();
+        entities_setRunningKinds(-1);
+        temp_v0_2 = (void **)getPlayer();
         temp_v0_3 = M2C_FIELD(*temp_v0_2, void **(**)(void **, s128), 8)(temp_v0_2, D_006E8B40);
         M2C_FIELD(*temp_v0_3, void (**)(void **, M2C_UNK, M2C_UNK), 8)(temp_v0_3, 0, 0);
         var_v0 = 0;

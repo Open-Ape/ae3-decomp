@@ -4,13 +4,13 @@ typedef struct { u128 q[2]; } Name;
 typedef struct { u8 pad[0x20]; u128 q20; u8 pad2[0x10]; f32 f40; } X;
 typedef struct R { u128 a; u128 b; f32 f20; u8 pad[0xC]; u128 q30; s64 d40; } R;
 extern void *D_00630238;
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 func_001C4F5C(u8 **, Name *);
 
 R *func_00105998(R *out, const char *s, u128 a, u128 b, s64 d) {
     Name n;
     X *x;
-    func_0035AB88(&n, s);
+    Octaword_fromText(&n, s);
     x = (X *)func_001C4F5C((u8 **)D_00630238, &n);
     {
         X *y = x;

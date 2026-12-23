@@ -1,7 +1,7 @@
-// std::_Rb_tree<unsigned int, ...>::insert_unique(iterator hint, const value_type &v) (GCC 3.2 _Rb_tree), placeholder names.
-// func_0049C1E4 = _Rb_tree_base_iterator::_M_decrement,
-// func_004CCDEC = insert_unique(const value_type &), func_004CCCB0 = _M_insert(x, y, v).
-// The flag assignment inside the condition keeps the && result in a QImode temp (retail andi 0xff test).
+// std::_Rb_tree<unsigned int, ...>::insert_unique(iterator hint, const value_type &v) (GCC 3.2 _Rb_tree),
+// placeholder names. func_0049C1E4 = _Rb_tree_base_iterator::_M_decrement, func_004CCDEC = insert_unique(const
+// value_type &), func_004CCCB0 = _M_insert(x, y, v). The flag assignment inside the condition keeps the && result in
+// a QImode temp (retail andi 0xff test).
 typedef unsigned int Key;
 
 struct Less { bool operator()(const Key &a, const Key &b) const { return a < b; } };

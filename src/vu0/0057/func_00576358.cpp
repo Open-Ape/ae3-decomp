@@ -45,7 +45,7 @@ extern "C" {
 extern u8 D_006354E0, D_006354E7;
 extern f32 D_00635488;
 extern s128 D_00708250, D_007082B0;
-Player *func_00221644();
+Player *getPlayer();
 s32 func_00316448(void);
 Vec func_0031636C(Player *);
 s32 func_0031645C(s128);
@@ -106,7 +106,7 @@ static inline void lock(Aim *self)
 
 extern "C" void func_00576358(Aim *self, s128 from, s128 direction)
 {
-    Player *player = func_00221644();
+    Player *player = getPlayer();
     Part *body = player->vt->find(player, D_00708250);
     Part *head = player->vt->find(player, D_007082B0);
     s32 id = body->vt->id(body);

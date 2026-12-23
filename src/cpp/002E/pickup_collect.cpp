@@ -27,7 +27,7 @@ void func_002C4940();
 s32 func_002C4960(u128 position);
 u128 func_002C4998();
 u128 func_002C4A44();
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 func_0036252C(const Name *, u128, s32, s32, s32, s32, s32, f32);
 void func_0054F7A4(Player *, s32);
 }
@@ -98,7 +98,7 @@ extern "C" void func_002E30AC(Player *self)
         if (taken) {
             func_002C3330(func_002C4A44(), kind * 2);
             Name name;
-            func_0035AB88(&name, "MGS_ssk_vo_itemget");
+            Octaword_fromText(&name, "MGS_ssk_vo_itemget");
             func_0036252C(&name, self->position, 0x40, 0x40, 0, 0, 0, 1.0f);
         } else {
             func_002C3330(func_002C4998(), kind * 2 + 1);

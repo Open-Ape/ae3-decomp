@@ -44,7 +44,7 @@ struct Channel { u8 gap[0x80]; s128 value; };
 
 extern "C" {
 extern const char D_00719FE8[];
-void func_0037A738(f32 *, f32);
+void Timer_advance(f32 *, f32);
 void func_0037B064(void **);
 Channel *func_0037B2D4(void **, const char *);
 void func_0023C898(void *, f32);
@@ -57,7 +57,7 @@ void func_0038A5D0(Channel *, s128);
 void func_0037EB9C(Label *p)
 {
     ++p->owner->frame;
-    func_0037A738(&p->owner->time, 1.0f);
+    Timer_advance(&p->owner->time, 1.0f);
     if (p->owner->frame == 1)
         p->owner->model->visible = 1;
     func_0037B064(&p->owner->controller);

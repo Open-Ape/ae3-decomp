@@ -7,7 +7,7 @@ s32 func_0017C88C(void *, s32);
 s32 func_001807B8(void *);
 s32 func_0020C62C(void *, s128, s128, f32, f32);
 void func_0020D1B0(void **, s32, s32, s128, s128, s128);
-s32 func_00221668(s32);
+s32 isPlayer(s32);
 void *func_00275FF8(void *);
 s32 func_0044BE58(s32, void *);
 
@@ -41,7 +41,7 @@ s32 func_0019AF78(void *self, void *owner, void **source, s32 unused, Entry *rec
                 M2C_FIELD(actor, s8 *, 0xA1) = 0;
                 func_0020D1B0((void **)(self + 0x9A0), 0, 0, M2C_FIELD(func_00275FF8(actor), s128 *, 0x30),
                              origin, M2C_FIELD(self, s128 *, 0x70));
-                if (func_00221668((s32)source) == 0) {
+                if (isPlayer((s32)source) == 0) {
                     buffer = M2C_FIELD(self, void **, 0x9A0);
                     if (buffer != NULL) {
                         func_0020C62C(buffer, M2C_FIELD(record, s128 *, 0),

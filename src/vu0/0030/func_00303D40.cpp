@@ -66,8 +66,8 @@ struct Self {
 
 extern "C" {
 s128 func_0044BD3C(f32, f32, f32, f32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 v4sf *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 void func_00275F78(Part *, Matrix *);
 extern f32 D_00635484;
@@ -76,7 +76,7 @@ void func_0025B2AC(Step *);
 void func_0025B208(Step *, s32, s32);
 void func_0025B284(Step *, s32);
 void func_0025B2E0(Step *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 func_00276B68(Part *, const Name &, s32, s32, f32);
 void func_002767F4(Part *);
 f32 func_002773D4(Part *, s32, s32);
@@ -102,7 +102,7 @@ static inline Rows Translate(u128 t)
     w = __builtin_mips5900_vmove(7, (v4sf)t, w);
     w = __builtin_mips5900_vmove(8, vz, w);
     v2di z = (v2di)(__int128_t)0;
-    /* The axis variable is reused for the Z row, as in func_003A1C70. */
+    /* The axis variable is reused for the Z row, as in VehicleEntity_tank_virtual_30. */
     u128 axis = (u128)vz;
     v2di r3 = __builtin_mips5900_pcpyud(z, (v2di)__builtin_mips5900_prot3w((v4si)axis));
     v2di r1 = __builtin_mips5900_pcpyud(r3, z);
@@ -179,8 +179,8 @@ static inline Matrix operator*(const Matrix &a, const Matrix &b)
 static inline Matrix RotY(f32 a)
 {
     Matrix m;
-    f32 s = func_0036DA14(a);
-    f32 c = func_0036DBF4(a);
+    f32 s = fastSin(a);
+    f32 c = fastCos(a);
     u128 r0 = MakeVec4(c, 0.0f, -s, 0.0f), r1 = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f),
          r2 = func_0044BD3C(s, 0.0f, c, 0.0f), r3 = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
     m.r[0].q = r0;
@@ -195,7 +195,7 @@ static inline void Begin(Self *self, const char *name)
     s32 i = self->f1668;
     Part *p = self->part[i][0];
     Name key;
-    func_0035AB88(&key, name);
+    Octaword_fromText(&key, name);
     if (func_00276B68(p, key, 0, 0, 0.0f))
         func_002767F4(p);
     self->last[i][0] = func_002773D4(p, 0, 0);

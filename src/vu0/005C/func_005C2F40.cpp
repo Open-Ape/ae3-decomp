@@ -14,7 +14,7 @@ struct Self {
 
 extern "C" {
 extern const Name D_00716510;
-s32 func_0037E28C(void *, const Name &, Name *);
+s32 MessagePipe_takeName(void *, const Name &, Name *);
 void *func_00207574(Name *);
 s32 func_00371DE4(void *);
 /* The wrapper forwards the float argument to func_004D2DF4 in f12. */
@@ -25,7 +25,7 @@ void func_005C2F40(Self *self)
 {
     Name result;
     Name key = D_00716510;
-    if (func_0037E28C(self->query, key, &result)) {
+    if (MessagePipe_takeName(self->query, key, &result)) {
 #ifdef VERSION_SCPS_15096
         Vec offset = (Vec)m2c_ee_vec4_bits(0.0f, 10.0f, 0.0f, 1.0f);
         Vec pos = (Vec)self->pos;

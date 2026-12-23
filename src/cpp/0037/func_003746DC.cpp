@@ -66,10 +66,10 @@ struct Emitter {
 
 extern "C" {
 extern u128 D_00718190;
-Node *func_0020B130(const Name *);
-Node *func_0020B150(const u128 *);
+Node *entities_find_0020B130(const Name *);
+Node *entities_find_0020B150(const u128 *);
 void func_0037437C(Emitter *);
-void func_0037446C(Emitter *, Request *, Node *);
+void SeEntityHolder_kick(Emitter *, Request *, Node *);
 }
 
 extern "C" void func_003746DC(Emitter *arg)
@@ -84,7 +84,7 @@ extern "C" void func_003746DC(Emitter *arg)
 
         if (!events->named(i))
             continue;
-        Node *node = func_0020B150(events->event[i].part);
+        Node *node = entities_find_0020B150(events->event[i].part);
         if (!node)
             continue;
         Value *value = node->vt->get(node, D_00718190);
@@ -121,9 +121,9 @@ extern "C" void func_003746DC(Emitter *arg)
                 request.names.first.b = event.effect[1];
                 request.names.second.a = event.part[0];
                 request.names.second.b = event.part[1];
-                Node *owner = func_0020B130(&self->owner);
+                Node *owner = entities_find_0020B130(&self->owner);
                 if (owner)
-                    func_0037446C(self, &request, owner);
+                    SeEntityHolder_kick(self, &request, owner);
             }
         }
         event.last = now;

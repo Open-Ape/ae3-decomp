@@ -30,7 +30,7 @@ struct Entry {
 extern "C" {
 extern const char D_006C5070[];
 extern const Name D_006C5010, D_006C5030, D_006C5050;
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 /* matching device: the name is passed by value; the definition takes its address. */
 Model *func_0025DEA4(void *, void *, Name);
 /* matching device: the name is passed by value and the flag as s32; the definition uses a reference and u8. */
@@ -54,7 +54,7 @@ extern "C" void func_0011783C(Entry *entries, s32 index)
         return;
     /* matching device: a named zero is loaded straight into the argument register. */
     f32 start = 0.0f;
-    Model *model = func_0025DEA4(entries->owner, entries[index].data, func_0035AB88(D_006C5070));
+    Model *model = func_0025DEA4(entries->owner, entries[index].data, Octaword_fromText(D_006C5070));
     entries[index].state = 3;
     entries[index].model = model;
     if (func_00276B68(model, D_006C5010, 0, 0, start))

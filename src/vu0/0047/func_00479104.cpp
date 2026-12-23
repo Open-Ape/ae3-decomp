@@ -1,10 +1,12 @@
-#include "common.h"
+#include "game/entity/boss_bossBase.h"
 #include "m2c_ee_packed.h"
 
 /* matching device: -mvu0-use-vf1-vf31 enables VU0 arithmetic. */
 typedef float Vec __attribute__((vector_size(16)));
 /* matching device: the constant W lane supplies one to the reciprocal square root. */
 register Vec unit asm("vf0");
+
+static inline s128 &Bits(simd::Vector &v) { return *(s128 *)&v; }
 
 struct Point;
 struct Lane {
@@ -35,17 +37,7 @@ struct Matrix { s128 row[4]; };
 
 
 /* Names are inferred from the way the launch states use the fields. */
-struct Actor {
-    u8 gap0[0x60];
-    s32 state;
-    u8 gap64[8];
-    f32 delay;
-    u8 gap70[8];
-    u8 busy, gap79[0x77];
-    Point position;
-    s128 direction;
-    u8 gap110[0x10];
-    f32 dt;
+struct Actor : boss_bossBase {
     u8 gap124[0x1CC];
     s32 mode;
     u8 gap2F4[0x2C];
@@ -55,27 +47,26 @@ struct Actor {
     u8 gap350[0x1150];
     u8 effect[0x18D0];
     u8 part[4];
+
+    Actor();
 };
 
-struct Launcher {
-    const void *vtable;
-    u8 gap4[0xEC];
-    s128 position;
-    u8 gap100[0x24];
+struct boss_MissileLauncher : boss_bossBase {
     s32 count;
     f32 lifetime, time;
     Actor *owner;
-    u8 gap134[0xC];
+
+    boss_MissileLauncher();
 };
 
 extern "C" {
 
 extern u8 D_00698E48[];
-extern const u8 D_006A4FA0[];
+extern const u8 boss_MissileLauncher_vtable[];
 extern s8 D_0072C720, D_0072C748;
 extern f32 D_0072C710, D_0072C714, D_0072C718, D_0072C71C;
 extern Direction D_007714D0, D_007714E0;
-void func_00103AB0(void *, const Name &, s128, s32);
+void boss_bossBase_construct_base(void *, const Name &, s128, s32);
 void func_001043E8(Actor *, s32, s32);
 void func_00104434(Actor *, s32);
 void func_00104470(Actor *, s32);
@@ -88,11 +79,11 @@ void func_0010A73C(void *, s32);
 void func_0010A744(void *, s32);
 void func_0010CD14(void *);
 void func_0010CD9C(void *);
-Launcher *func_0020B130(const Name &);
-Name func_0035AB88(const char *);
+boss_MissileLauncher *entities_find_0020B130(const Name &);
+Name Octaword_fromText(const char *);
 s32 func_0036F508(void *, s32, s32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 void func_00441F40(Matrix *);
 void func_00441F70(Matrix *, const Matrix *, const Matrix *);
 s128 func_0044BD3C(f32, f32, f32, f32);
@@ -170,8 +161,8 @@ static inline void Rotation(Matrix &result, f32 angle)
 {
     Matrix m;
     func_00441F40(&m);
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     s128 x = Pack(c, 0.0f, -s, 0.0f);
     s128 y = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f);
     s128 z = func_0044BD3C(s, 0.0f, c, 0.0f);
@@ -183,7 +174,7 @@ static inline void Rotation(Matrix &result, f32 angle)
     result = m;
 }
 
-static inline Launcher *Find(const char *n) { return func_0020B130(func_0035AB88(n)); }
+static inline boss_MissileLauncher *Find(const char *n) { return entities_find_0020B130(Octaword_fromText(n)); }
 static inline bool Behind(Point &place)
 {
     f32 z = place[2];
@@ -195,14 +186,14 @@ static inline bool Behind(Point &place)
 static inline void Launch(Actor *p, s32 count)
 {
 
-    Launcher *missile = (Launcher *)operator new(sizeof(Launcher));
-    s128 position = p->position.q;
+    boss_MissileLauncher *missile = (boss_MissileLauncher *)operator new(sizeof(boss_MissileLauncher));
+    s128 position = Bits(p->origin);
     f32 lifetime = p->lifetime;
     s128 none = func_0044BD3C(0.0f, 0.0f, 0.0f, 0.0f);
-    func_00103AB0(missile, func_0035AB88("MissileLauncher"), none, 6);
+    boss_bossBase_construct_base(missile, Octaword_fromText("MissileLauncher"), none, 6);
     missile->time = 0.0f;
-    missile->vtable = D_006A4FA0;
-    missile->position = position;
+    *(const void **)missile = boss_MissileLauncher_vtable;
+    Bits(missile->origin) = position;
     missile->count = count;
     missile->lifetime = lifetime;
     missile->owner = p;
@@ -218,8 +209,8 @@ extern "C" void func_00479104(Actor *p)
     if (!D_0072C748)
         D_0072C748 = 1;
     s32 state = -1;
-    if (!p->busy && !(p->delay > 0.0f))
-        state = p->state;
+    if (!p->awaitsMotion && !(p->stepDelay > 0.0f))
+        state = p->step;
     switch (state) {
     case 0:
         D_0072C714 = 0.0f;
@@ -239,11 +230,11 @@ extern "C" void func_00479104(Actor *p)
         Rotation(turn, (f32)choice * 0.7853981853f);
         {
             Matrix look;
-            func_0010647C(&look, Q(Normalize((Vec)SetY(p->direction, 0.0f))));
+            func_0010647C(&look, Q(Normalize((Vec)SetY(Bits(p->direction), 0.0f))));
             func_00441F40(&both);
             func_00441F70(&both, &turn, &look);
         }
-        Point &place = p->position;
+        Point &place = *(Point *)&p->origin;
         Vec ahead = Transform(both, (Vec)Pack(0.0f, 0.0f, 1.0f, 1.0f));
         D_0072C71C = 120.0f;
         aim.v = Q(ahead);
@@ -268,11 +259,11 @@ extern "C" void func_00479104(Actor *p)
         f32 part = func_001044B8(p, 1) / D_0072C710;
         f32 speed = D_0072C71C;
         Vec step = Add(Scale(Scale((Vec)D_007714E0.v, speed), part), (Vec)D_007714D0.v);
-        s128 position = Q(Add((Vec)p->position.q, Scale(step, p->dt)));
-        p->position.q = position;
-        Launcher *missile = Find("MissileLauncher");
+        s128 position = Q(Add((Vec)Bits(p->origin), Scale(step, p->frameTime)));
+        Bits(p->origin) = position;
+        boss_MissileLauncher *missile = Find("MissileLauncher");
         if (missile)
-            missile->position = position;
+            Bits(missile->origin) = position;
         D_007714D0.v = Q(Scale((Vec)D_007714D0.v, 0.9f));
         if (func_001044B8(p, 1) > D_0072C710) {
             speed = D_0072C71C;

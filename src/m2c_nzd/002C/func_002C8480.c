@@ -5,7 +5,7 @@
 void func_002C6108();
 void func_002C773C(void *, s32, f32);
 s32 func_002C7CF8();
-M2C_UNK func_0035AB88();
+M2C_UNK Octaword_fromText();
 s32 func_0036252C(s128 *, s128, s32, s32, s32, s32, s32, f32);
 u32 func_0036F444();
 extern f32 D_00635488;
@@ -22,7 +22,7 @@ void func_002C8480(void *self)
 
     if (M2C_FIELD(self, s32 *, 0x294) == 0) {
         M2C_FIELD(self, s32 *, 0x294) = 1;
-        func_0035AB88(name, &D_006FB058);
+        Octaword_fromText(name, &D_006FB058);
         func_0036252C(name, M2C_FIELD(self, s128 *, 0), 0x40, 0x40, 0, 0, 0, 1.0f);
     }
     func_002C773C(self, 0x03030303, 0.3f);
@@ -35,7 +35,7 @@ void func_002C8480(void *self)
             names = D_006FB048;
             index = (func_0036F444(&D_00698E48) >> 16) % 3U;
             M2C_FIELD(self, f32 *, 0x23C) = (f32) (M2C_FIELD(self, f32 *, 0x23C) - 0.5f);
-            func_0035AB88(name, names.v[index]);
+            Octaword_fromText(name, names.v[index]);
             func_0036252C(name, M2C_FIELD(self, s128 *, 0), 0x40, 0x40, 0, 0, 0, 1.0f);
         }
         if (M2C_FIELD(self, f32 *, 0x224) >= 100.0f) {
@@ -49,7 +49,7 @@ void func_002C8480(void *self)
     }
     if (func_002C7CF8(self) != 0) {
         M2C_FIELD(self, f32 *, 0x23C) = 0.0f;
-        func_0035AB88(name, &D_006FB058);
+        Octaword_fromText(name, &D_006FB058);
         func_0036252C(name, M2C_FIELD(self, s128 *, 0), 0x40, 0x40, 0, 0, 0, 1.0f);
         M2C_FIELD(self, s32 *, 0x294) = 0;
     }

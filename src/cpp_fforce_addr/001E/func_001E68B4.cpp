@@ -24,7 +24,7 @@ void func_00626FB0(String *, const String *);
 void func_00626D48(Rep *, const Alloc &);
 void func_00626C70(Alloc *);
 void func_00626C68(String *);
-void func_0035AB88(TextName *, const char *);
+void Octaword_fromText(TextName *, const char *);
 void func_001E2384(void *, const TextName &);
 void func_001E234C(void *, const TextName &);
 void func_00362178(const TextName &);
@@ -174,7 +174,7 @@ extern "C" bool func_001E68B4(TextLabel *self)
             break;
         case 6:
             if (D_0063F90C) {
-                func_0035AB88(&name, copyText(local, cmd));
+                Octaword_fromText(&name, copyText(local, cmd));
                 func_001E2384(D_0063F90C, name);
                 dispose(local, alloc);
             }
@@ -215,7 +215,7 @@ extern "C" bool func_001E68B4(TextLabel *self)
         }
         case 8:
             if (D_0063F90C) {
-                func_0035AB88(&name, copyText(local, cmd));
+                Octaword_fromText(&name, copyText(local, cmd));
                 func_001E234C(D_0063F90C, name);
                 dispose(local, alloc);
             }

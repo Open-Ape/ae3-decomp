@@ -77,8 +77,8 @@ extern Vec4 D_00699DC0;
 extern u8 D_0071E220[];
 s128 func_0044BD3C(f32, f32, f32, f32);
 v4sf *func_00441F70(Matrix *dst, const Matrix *a, const Matrix *b);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 s32 func_0028A31C(void);
 s32 func_0028A508(s32, void *);
 s32 func_003B7A00(Ctx *ctx, const GsState *st);
@@ -124,8 +124,8 @@ static inline Vec4 operator+(const Vec4 &a, const Vec4 &b)
 static inline Matrix RotZ(f32 a)
 {
     Matrix m;
-    f32 s = func_0036DA14(a);
-    f32 c = func_0036DBF4(a);
+    f32 s = fastSin(a);
+    f32 c = fastCos(a);
     u128 r0 = MakeVec4(c, s, 0.0f, 0.0f), r1 = func_0044BD3C(-s, c, 0.0f, 0.0f),
          r2 = func_0044BD3C(0.0f, 0.0f, 1.0f, 0.0f), r3 = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
     m.r[0].q = r0;

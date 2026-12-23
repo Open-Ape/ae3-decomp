@@ -194,8 +194,8 @@ struct Self {
 
 extern "C" {
 s128 func_0044BD3C(f32, f32, f32, f32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 v4sf *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 void func_00441F40(Matrix *);
 void func_00276234(Part *, Vec4 *);
@@ -214,7 +214,7 @@ Step *func_0025B758(Self *, const char *);
 /* matching device: the definition returns the same address as an int. */
 void *func_0025B540(Step *);
 void func_0025B844(void *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 func_00276B68(Part *, const Name &, s32, s32, f32);
 void func_002767F4(Part *);
 f32 func_002773D4(Part *, s32, s32);
@@ -269,8 +269,8 @@ static inline Matrix operator*(const Matrix &a, const Matrix &b)
 static inline Matrix RotY(f32 a)
 {
     Matrix m;
-    f32 s = func_0036DA14(a);
-    f32 c = func_0036DBF4(a);
+    f32 s = fastSin(a);
+    f32 c = fastCos(a);
     u128 r0 = MakeVec4(c, 0.0f, -s, 0.0f), r1 = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f),
          r2 = func_0044BD3C(s, 0.0f, c, 0.0f), r3 = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
     m.r[0].q = r0;
@@ -283,8 +283,8 @@ static inline Matrix RotY(f32 a)
 static inline Matrix RotZ(f32 a)
 {
     Matrix m;
-    f32 s = func_0036DA14(a);
-    f32 c = func_0036DBF4(a);
+    f32 s = fastSin(a);
+    f32 c = fastCos(a);
     u128 r0 = MakeVec4(c, s, 0.0f, 0.0f), r1 = func_0044BD3C(-s, c, 0.0f, 0.0f),
          r2 = func_0044BD3C(0.0f, 0.0f, 1.0f, 0.0f), r3 = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
     m.r[0].q = r0;
@@ -339,7 +339,7 @@ static inline f32 absf(f32 x)
 static inline f32 Begin(Part *part, const char *name, s32 loop)
 {
     Name key;
-    func_0035AB88(&key, name);
+    Octaword_fromText(&key, name);
     if (func_00276B68(part, key, loop, 0, 0.0f))
         func_002767F4(part);
     return func_002773D4(part, 0, 0);
@@ -349,7 +349,7 @@ static inline f32 Begin(Part *part, const char *name, s32 loop)
 static inline void Restart(Part *part, const char *name)
 {
     Name key;
-    func_0035AB88(&key, name);
+    Octaword_fromText(&key, name);
     if (func_00276B68(part, key, 1, 0, 0.0f))
         func_002767F4(part);
     func_002773D4(part, 0, 0);
@@ -358,14 +358,14 @@ static inline void Restart(Part *part, const char *name)
 static inline void PlaySound(const char *name)
 {
     Name key;
-    func_0035AB88(&key, name);
+    Octaword_fromText(&key, name);
     func_00364818(key);
 }
 
 static inline void Rumble(Self *self, const char *name)
 {
     Name key;
-    func_0035AB88(&key, name);
+    Octaword_fromText(&key, name);
     func_0028FA34(self->set, key, 1.0f, 1.0f);
 }
 
@@ -432,7 +432,7 @@ extern "C" void func_002FEAB8(Self *self, Step *step)
         if ((D_006496F8[i].pressed & 2) && func_0025B1E0(step) >= 2 && func_0025B1E0(step) < 17) {
             func_003647B8();
             Name key;
-            func_0035AB88(&key, "COM3_NSYS_OK");
+            Octaword_fromText(&key, "COM3_NSYS_OK");
             func_00362178(key);
             func_0025B208(step, 17, 0);
             break;
@@ -562,7 +562,7 @@ extern "C" void func_002FEAB8(Self *self, Step *step)
             push = push + -0.03f - drag * 0.00019999998f;
             func_002FD92C(self, push, push, 0.7f);
         }
-        f32 speed = func_0036DA14(self->angle);
+        f32 speed = fastSin(self->angle);
         if (speed > 0.1f) {
             speed = 1.0f - speed * (1.0f - (0.4f - Tool(self).turnRate * 0.0009999999f));
         } else if (speed > -0.8f) {
@@ -595,7 +595,7 @@ extern "C" void func_002FEAB8(Self *self, Step *step)
             Begin(self->part[self->set][1], "ape_mng_humrot2l_b", 1);
         }
         self->lean = 0.8f;
-        self->tilt = (func_0036DBF4(AngleGap(self)) + 1.0f) * 0.5f;
+        self->tilt = (fastCos(AngleGap(self)) + 1.0f) * 0.5f;
         func_0025B2AC(step);
     case 7: {
         self->lean -= 0.05f;
@@ -616,7 +616,7 @@ extern "C" void func_002FEAB8(Self *self, Step *step)
             if (gap >= 3.1415927f)
                 gap = 6.2831855f - gap;
         }
-        self->tilt = (func_0036DBF4(gap) + 1.0f) * 0.5f;
+        self->tilt = (fastCos(gap) + 1.0f) * 0.5f;
         if (self->lean != floor)
             gap = 3.1415927f;
         if (gap < 0.78539819f || D_00649730[self->set].tilt >= 1.0f) {
@@ -645,14 +645,14 @@ extern "C" void func_002FEAB8(Self *self, Step *step)
         func_002FDAFC(self, false, self->lean, self->tilt);
         func_00274460(D_00649434->sound, (s32)(90.0f - self->lean * 90.0f), 0x808080, 1.0f);
         f32 gap = AngleGap(self);
-        self->tilt = (func_0036DBF4(gap) + 1.0f) * 0.5f;
+        self->tilt = (fastCos(gap) + 1.0f) * 0.5f;
         if (gap < 0.31415927f) {
             /* matching device: the shared constant is set before the calls. */
             s32 shown = 2;
             Matrix turn = RotY(self->rotation[1] - 1.5707964f) * RotZ(-self->rotation[0]);
             self->thrown = self->power;
             self->velocity = turn * Vec4(MakeVec4(self->power, 0.0f, 0.0f, 1.0f));
-            self->speed = self->thrown * func_0036DBF4(-self->rotation[0]);
+            self->speed = self->thrown * fastCos(-self->rotation[0]);
             self->gravity = 0.0f;
             func_005562D8(self, "ApeThrower", &Self::Throw, 16);
             func_005562D8(self, "FlyingApe", &Self::Fly, 16);

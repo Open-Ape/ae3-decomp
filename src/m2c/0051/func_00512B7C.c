@@ -1,6 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
-void func_0035AB88();
+void Octaword_fromText();
 void func_00512334();
 void func_005123FC();
 void func_00513A9C();
@@ -28,7 +28,7 @@ void func_00512B7C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     func_00513B74(arg0 + 0x68, (sp + 0x81));
     strcpy((char *)sp + 0x20, D_006ECCA0);
     strcat((char *)sp + 0x20, arg1);
-    func_0035AB88((sp + 0x60), (sp + 0x20));
+    Octaword_fromText((sp + 0x60), (sp + 0x20));
     M2C_FIELD(arg0, s128 *, 0) = M2C_FIELD(sp, s128 *, 0x60);
     M2C_FIELD(arg0, s128 *, 0x10) = M2C_FIELD(sp, s128 *, 0x70);
 }

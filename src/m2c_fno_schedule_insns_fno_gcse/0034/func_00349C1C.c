@@ -23,7 +23,7 @@ typedef struct {
     f32 y;
 } Body;
 
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s32 func_0036252C(const Name *, s128, s32, s32, u8, s32, u8, f32);
 void func_00347F6C(s32 *, s32);
 
@@ -53,7 +53,7 @@ void func_00349C1C(Body **self, const char *text, u128 pos, s32 index)
         pos = SetY(p->pos, p->y);
     }
     Name *n = &key;
-    *n = func_0035AB88(text);
+    *n = Octaword_fromText(text);
     handle = func_0036252C(n, (s128)pos, 64, 64, 1, 0, 0, 1.0f);
     func_00347F6C(&handle, saved);
 }

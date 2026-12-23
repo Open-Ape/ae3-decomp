@@ -51,15 +51,15 @@ struct Object {
 extern "C" {
 extern const char D_006BE248[];
 s32 sprintf(char *, const char *, ...);
-Name func_0035AB88(const char *);
-Object *func_0020B130(const Name &);
+Name Octaword_fromText(const char *);
+Object *entities_find_0020B130(const Name &);
 
 void func_0046B39C(Object *p)
 {
     char buf[32];
     for (s32 i = 0; i < 10; ++i) {
         sprintf(buf, D_006BE248, i);
-        Object *other = func_0020B130(func_0035AB88(buf));
+        Object *other = entities_find_0020B130(Octaword_fromText(buf));
         if (other && other != p) {
             Vec4 a = other->origin;
             Vec4 b = p->pos;

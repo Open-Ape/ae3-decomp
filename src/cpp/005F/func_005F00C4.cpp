@@ -22,7 +22,7 @@ struct Self {
 
 extern "C" {
 extern const char D_0071A3E8[], D_0071A3F8[]; /* receiver, transmitter */
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_005F103C(Self *);
 void func_005F1378(Self *);
 }
@@ -32,9 +32,9 @@ inline s32 Self::kind() const
 {
     s32 result;
     Name key;
-    if (func_0035AB88(&key, D_0071A3E8), is(key))
+    if (Octaword_fromText(&key, D_0071A3E8), is(key))
         result = 1;
-    else if (func_0035AB88(&key, D_0071A3F8), is(key))
+    else if (Octaword_fromText(&key, D_0071A3F8), is(key))
         result = 0;
     return result;
 }

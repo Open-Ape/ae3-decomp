@@ -4,13 +4,13 @@
 
 typedef int v4si __attribute__((vector_size(16)));
 
-extern "C" void func_0035AB88(struct Name *, const char *);
+extern "C" void Octaword_fromText(struct Name *, const char *);
 
 struct Name {
     u128 a, b;
 
     Name() {}
-    Name(const char *text) { func_0035AB88(this, text); }
+    Name(const char *text) { Octaword_fromText(this, text); }
     char *text() { return (char *)this; }
 };
 

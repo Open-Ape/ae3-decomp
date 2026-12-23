@@ -29,8 +29,8 @@ void func_00441F40(Matrix *);
 Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 void func_0044D264(Matrix *, u128, u128, u128, u128);
 u128 func_0044BD3C(f32, f32, f32, f32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 extern f32 D_0073F230;
 extern s32 D_0073F234, D_0073F238;
 extern s8 D_0072C6C8;
@@ -59,16 +59,16 @@ struct Matrix {
     void Set(u128 a, u128 b, u128 c, u128 d) { x = a; y = b; z = c; w = d; }
     void RotX(f32 angle)
     {
-        f32 s = func_0036DA14(angle);
-        f32 c = func_0036DBF4(angle);
+        f32 s = fastSin(angle);
+        f32 c = fastCos(angle);
         u128 r0 = MakeVec4(1.0f, 0.0f, 0.0f, 0.0f), r1 = func_0044BD3C(0.0f, c, s, 0.0f),
              r2 = func_0044BD3C(0.0f, -s, c, 0.0f), r3 = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
         Set(r0, r1, r2, r3);
     }
     void RotY(f32 angle)
     {
-        f32 s = func_0036DA14(angle);
-        f32 c = func_0036DBF4(angle);
+        f32 s = fastSin(angle);
+        f32 c = fastCos(angle);
         u128 r0 = MakeVec4(c, 0.0f, -s, 0.0f), r1 = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f),
              r2 = func_0044BD3C(s, 0.0f, c, 0.0f), r3 = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
         Set(r0, r1, r2, r3);

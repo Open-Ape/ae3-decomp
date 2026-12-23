@@ -15,7 +15,7 @@ struct Name {
 struct Scene;
 
 extern "C" {
-extern const u8 D_006A4438[], D_006A4470[], D_006A4508[];
+extern const u8 Scene_Ambient_vtable[], Scene_DirLight_vtable[], D_006A4508[];
 extern const Name D_006ED990, D_006ED9B0, D_006ED9D0; /* "ambient", "sun1", "sun2" */
 void func_0027D5E4(Scene *);
 }
@@ -31,12 +31,12 @@ struct Light {
 };
 
 struct AmbientLight : Light {
-    AmbientLight(const Name &n, u128 c) : Light(n, c) { vt = D_006A4438; }
+    AmbientLight(const Name &n, u128 c) : Light(n, c) { vt = Scene_Ambient_vtable; }
 };
 
 struct DirectionalLight : Light {
     u128 direction;
-    DirectionalLight(const Name &n, u128 d, u128 c) : Light(n, c), direction(d) { vt = D_006A4470; }
+    DirectionalLight(const Name &n, u128 d, u128 c) : Light(n, c), direction(d) { vt = Scene_DirLight_vtable; }
 };
 
 extern "C" {

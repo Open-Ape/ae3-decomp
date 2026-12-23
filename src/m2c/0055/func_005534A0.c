@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 void *func_00207F78(void);
-void func_0035AB88(void *, const char *);
+void Octaword_fromText(void *, const char *);
 s32 func_0035E404(const char *);
 s32 func_0035E474(u32);
 s32 func_0035E4AC(u32);
@@ -39,7 +39,7 @@ void func_005534A0(void *self, s32 index) {
             func_0035E4AC(handle);
             func_0035E678(M2C_FIELD(self, s32 *, 0x30), (s32) (func_00367E20(D_006981A8, 1.0f) * 100.0f));
             func_0035E5FC(M2C_FIELD(self, s32 *, 0x30), 1);
-            func_0035AB88((sp + 0x20), name);
+            Octaword_fromText((sp + 0x20), name);
             M2C_FIELD(self, s128 *, 0x10) = M2C_FIELD(sp, s128 *, 0x20);
             M2C_FIELD(self, s128 *, 0x20) = M2C_FIELD(sp, s128 *, 0x30);
         }

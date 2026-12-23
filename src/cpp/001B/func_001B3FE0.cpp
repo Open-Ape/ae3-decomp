@@ -36,7 +36,7 @@ extern "C" {
 /* matching device: the matched definition takes the history as an integer address. */
 s32 func_0044BE58(History *, Hit *);
 s32 func_001807B8(void *);
-s32 func_00221668(s32);
+s32 isPlayer(s32);
 s32 func_00275E14(void *);
 s32 func_001B8954(void *, void *, void *, s32, Hit *);
 /* matching device: the matched definition takes the object as an integer address. */
@@ -97,7 +97,7 @@ extern "C" s32 func_001B3FE0(Actor *p, void *owner, void *source, s32 part, Hit 
     s32 weak = first || second;
     Name name;
     if (!weak && !func_00207F84() &&
-        (func_00221668((s32)source) || func_002216C0(source)) && !D_0064991C) {
+        (isPlayer((s32)source) || func_002216C0(source)) && !D_0064991C) {
         s128 position = hit->position;
         name = D_006D55B0;
         func_001B35E4(&name, position, 1.0f);

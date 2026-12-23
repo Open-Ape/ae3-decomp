@@ -22,7 +22,7 @@ extern u8 D_006A3B50[];
 void func_00275344(Entity *, void *, s128, s128, Name *, Name *);
 void func_00441F40(void *);
 void func_0010E734(Entity *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 
 /* matching device: inline the shared initializer at both entry points. */
 static inline __attribute__((always_inline)) void initEntity(Entity *self, void *owner, const Name *key, Descriptor *desc, s32 index)
@@ -36,7 +36,7 @@ static inline __attribute__((always_inline)) void initEntity(Entity *self, void 
     s128 dir = m2c_ee_ppacw(zw, xy);
     copy.lo = key->lo;
     copy.hi = key->hi;
-    func_0035AB88(out, desc->name);
+    Octaword_fromText(out, desc->name);
     s128 zero = m2c_ee_ppacw(xy, xy);
     func_00275344(self, owner, zero, dir, &copy, out);
     func_00441F40(self->matrix);

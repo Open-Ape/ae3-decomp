@@ -32,7 +32,7 @@ struct Actor {
 extern "C" {
 s32 func_0044BE58(History *, Hit *);
 s32 func_001807B8(void *);
-s32 func_00221668(s32);
+s32 isPlayer(s32);
 extern s32 D_0064991C;
 extern Name D_00735340;
 const Name *func_00275E34(void *, s32);
@@ -69,7 +69,7 @@ extern "C" s32 func_001B8954(Actor *p, void *owner, void *source, s32 part, Hit 
     ring->entry[slot] = *hit;
     if (!func_001807B8(source))
         return 0;
-    if (func_00221668((s32)source) && !D_0064991C)
+    if (isPlayer((s32)source) && !D_0064991C)
         return 3;
 
     const Name *name = func_00275E34(p->model, part);

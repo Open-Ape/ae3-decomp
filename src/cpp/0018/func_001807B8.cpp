@@ -15,7 +15,7 @@ extern "C" {
 extern const s128 D_006CF230, D_006CF240, D_006CF250, D_006CF260;
 void func_00112248();
 void func_00112258();
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 const Name *func_002393A8(Entry *);
 const Name *func_002393C0(Entry *);
 const Name *func_002393DC(Entry *);
@@ -58,7 +58,7 @@ extern "C" s32 func_001807B8(Object *self)
     Entry *entry = self->find(D_006CF250);
     if (entry) {
         Name name;
-        func_0035AB88(&name, 0);
+        Octaword_fromText(&name, 0);
         switch (entry->type) {
         case 0: name = *func_002393A8(entry); break;
         case 1: name = *func_002393C0(entry); break;

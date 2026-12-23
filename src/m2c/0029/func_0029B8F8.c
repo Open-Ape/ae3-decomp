@@ -14,7 +14,7 @@ static inline _Bool Eq128(u128 a, u128 b)
     return r;
 }
 
-void func_0035AB88(void *, const void *);
+void Octaword_fromText(void *, const void *);
 extern u8 D_00692030[];
 extern u8 D_006920C0[];
 
@@ -32,7 +32,7 @@ void **func_0029B8F8(void *arg0) {
 loop_1:
     temp_s0 = (void **)(D_006920C0 + var_s2 * 0x18);
     var_s2 += 1;
-    func_0035AB88(sp, *temp_s0);
+    Octaword_fromText(sp, *temp_s0);
     var_v0 = temp_s0;
     var_t5 = 0;
     if (Eq128(sp[0], (s128) M2C_FIELD(arg0, s128 *, 0)) != 0) {
@@ -44,7 +44,7 @@ loop_1:
 loop_6:
             temp_s0_2 = (void **)(D_00692030 + var_s2_2 * 0x18);
             var_s2_2 += 1;
-            func_0035AB88(sp, *temp_s0_2);
+            Octaword_fromText(sp, *temp_s0_2);
             var_v0 = temp_s0_2;
             var_t5_2 = 0;
             if (Eq128(sp[0], (s128) M2C_FIELD(arg0, s128 *, 0)) != 0) {

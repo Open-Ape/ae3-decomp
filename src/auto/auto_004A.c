@@ -1285,34 +1285,34 @@ int func_004A6CA4(void) {
     return 0;
 }
 
-int func_004A747C(void) {
+int EnemyEntity_doQuery(void) {
     return 0;
 }
 
-void func_004A7484(void) {
+void EnemyEntity_doPreDraw(void) {
 }
 
-void func_004A748C(void) {
+void EnemyEntity_doInteract(void) {
 }
 
-void func_004A7494(void) {
+void EnemyEntity_doUpdate(void) {
 }
 
-int func_004A749C(void) {
+int EnemyEntity_doOnHit(void) {
     return 0;
 }
 
-void func_004A74A4(void) {
+void EnemyEntity_doOnTouch(void) {
 }
 
-int func_004A74AC(void) {
+int EnemyEntity_doGetMatrix(void) {
     return 0;
 }
 
-void func_004A74B4(void) {
+void EnemyEntity_doOnKill(void) {
 }
 
-int func_004A907C(void) {
+int EnemyEntity_test_query(void) {
     return 0;
 }
 

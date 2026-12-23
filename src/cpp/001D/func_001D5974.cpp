@@ -44,26 +44,26 @@ extern char D_006DAA18[];
 extern char D_006DAA28[];
 extern char D_006DAA30[];
 extern char D_006DAA40[];
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 Name func_002BB3BC(void *x, const char *s, Name n) throw();
 f32 func_002BB1D0(void *x, const char *s, f32 def) throw();
 }
 
 extern "C" void func_001D5974(void *self, Params *out, void *x)
 {
-    out->n[0] = func_002BB3BC(x, D_006DA918, func_0035AB88(D_006DA908));
-    out->n[1] = func_002BB3BC(x, D_006DA920, func_0035AB88(D_006DA910));
-    out->n[2] = func_002BB3BC(x, D_006DA930, func_0035AB88(D_006DA910));
-    out->n[3] = func_002BB3BC(x, D_006DA940, func_0035AB88(D_006DA910));
-    out->n[4] = func_002BB3BC(x, D_006DA950, func_0035AB88(D_006DA910));
-    out->n[5] = func_002BB3BC(x, D_006DA958, func_0035AB88(D_006DA910));
-    out->n[6] = func_002BB3BC(x, D_006DA968, func_0035AB88(D_006DA910));
-    out->n[7] = func_002BB3BC(x, D_006DA978, func_0035AB88(D_006DA910));
-    out->n[8] = func_002BB3BC(x, D_006DA988, func_0035AB88(D_006DA910));
-    out->n[9] = func_002BB3BC(x, D_006DA990, func_0035AB88(D_006DA910));
-    out->n[10] = func_002BB3BC(x, D_006DA9A0, func_0035AB88(D_006DA910));
-    out->n[11] = func_002BB3BC(x, D_006DA9A8, func_0035AB88(D_006DA910));
-    out->n[12] = func_002BB3BC(x, D_006DA9B0, func_0035AB88(D_006DA910));
+    out->n[0] = func_002BB3BC(x, D_006DA918, Octaword_fromText(D_006DA908));
+    out->n[1] = func_002BB3BC(x, D_006DA920, Octaword_fromText(D_006DA910));
+    out->n[2] = func_002BB3BC(x, D_006DA930, Octaword_fromText(D_006DA910));
+    out->n[3] = func_002BB3BC(x, D_006DA940, Octaword_fromText(D_006DA910));
+    out->n[4] = func_002BB3BC(x, D_006DA950, Octaword_fromText(D_006DA910));
+    out->n[5] = func_002BB3BC(x, D_006DA958, Octaword_fromText(D_006DA910));
+    out->n[6] = func_002BB3BC(x, D_006DA968, Octaword_fromText(D_006DA910));
+    out->n[7] = func_002BB3BC(x, D_006DA978, Octaword_fromText(D_006DA910));
+    out->n[8] = func_002BB3BC(x, D_006DA988, Octaword_fromText(D_006DA910));
+    out->n[9] = func_002BB3BC(x, D_006DA990, Octaword_fromText(D_006DA910));
+    out->n[10] = func_002BB3BC(x, D_006DA9A0, Octaword_fromText(D_006DA910));
+    out->n[11] = func_002BB3BC(x, D_006DA9A8, Octaword_fromText(D_006DA910));
+    out->n[12] = func_002BB3BC(x, D_006DA9B0, Octaword_fromText(D_006DA910));
     out->collision_radius = func_002BB1D0(x, D_006DA9B8, 1.0f);
     out->damage = func_002BB1D0(x, D_006DA9D0, 1.0f);
     out->damage_radius = func_002BB1D0(x, D_006DA9D8, 1.0f);

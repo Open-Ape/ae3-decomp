@@ -13,8 +13,8 @@ u64 func_003B11D0(s32, s32, s32, s32, f32);
 u64 *func_003B0A48(u64 *, u64, u64, u64);
 u64 *func_003B0B78(u64 *, u64, u64, u64, u64);
 void func_003B7798(s32, s32);
-f32 func_0036DBF4(f32);
-f32 func_0036DA14(f32);
+f32 fastCos(f32);
+f32 fastSin(f32);
 
 void func_005168CC(f32 *arg0) {
     u8 buf[32];
@@ -65,10 +65,10 @@ void func_005168CC(f32 *arg0) {
             r2 = next * 512.0f * 0.99399989843368530273f;
             ang1 = t * 12.566368103027344f;
             ang2 = next * 12.566368103027344f;
-            x1 = (s32)(func_0036DBF4(ang1) * r1);
-            y1 = (s32)(func_0036DA14(ang1) * r1);
-            x2 = (s32)(func_0036DBF4(ang2) * r2);
-            y2 = (s32)(func_0036DA14(ang2) * r2);
+            x1 = (s32)(fastCos(ang1) * r1);
+            y1 = (s32)(fastSin(ang1) * r1);
+            x2 = (s32)(fastCos(ang2) * r2);
+            y2 = (s32)(fastSin(ang2) * r2);
             alpha = 0x80;
             d = *arg0 - t;
             if (d < 0.099999994039535522f) {

@@ -69,20 +69,20 @@ struct Script {
 
 extern "C" {
 extern const char D_0071CDF0[], D_0071CDF8[];
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 }
 
 /* Handles the two built-in commands: a wait and a loop. Returns 0 when the script has to wait. */
 extern "C" s32 func_00383A00(Script **self, Name name, Vector value)
 {
-    Name waitName = func_0035AB88(D_0071CDF0);
+    Name waitName = Octaword_fromText(D_0071CDF0);
     if (name == waitName) {
         Script *script = *self;
         script->state = 1;
         script->wait = (s32)value.x();
         return 0;
     }
-    Name loopName = func_0035AB88(D_0071CDF8);
+    Name loopName = Octaword_fromText(D_0071CDF8);
     if (name == loopName) {
         s32 count = (s32)value.x();
         s32 start = (s32)value.y();

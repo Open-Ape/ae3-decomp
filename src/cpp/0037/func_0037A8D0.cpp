@@ -25,7 +25,7 @@ struct Obj {
 
 extern "C" {
 extern const char D_00719240[];
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 }
 
 extern "C" bool func_0037A8D0(Obj *o)
@@ -33,7 +33,7 @@ extern "C" bool func_0037A8D0(Obj *o)
     if (o == 0)
         return false;
     {
-        Name n = func_0035AB88(D_00719240);
+        Name n = Octaword_fromText(D_00719240);
         return o->IsNamed(n);
     }
 }

@@ -89,7 +89,7 @@ void func_001E744C(Handle *, s32) throw();
 void func_001E45AC(Handle *, s32) throw();
 void func_001E45B8(Handle *, s32) throw();
 void func_001E611C(Handle *) throw();
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 }
 
 struct Alloc { char unused; } __attribute__((aligned(16)));
@@ -223,10 +223,10 @@ extern "C" void func_0053AF98(Self *self)
     Manager *manager = D_006A5B08;
     self->layer = func_0038AE10(manager, 3, 3);
     func_001E222C();
-    func_0038B5C0(manager, self->layer, D_006F44F0, self->viewer, func_0035AB88(D_006F44E8));
+    func_0038B5C0(manager, self->layer, D_006F44F0, self->viewer, Octaword_fromText(D_006F44E8));
     func_001E85CC(D_006F44F8, self->viewer);
     self->camera = func_0038BB5C(manager, self->layer);
-    func_001E48FC(func_003704E8(self->camera), func_0035AB88(D_006F44E8));
+    func_001E48FC(func_003704E8(self->camera), Octaword_fromText(D_006F44E8));
     func_001E7484(func_003704E8(self->camera), 0);
     func_001E744C(func_003704E8(self->camera), 0);
     func_001E45AC(func_003704E8(self->camera), 1);

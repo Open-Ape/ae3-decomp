@@ -63,7 +63,7 @@ extern M2C_UNK *D_0072CC68;
     } while (0)
 
 /* Member offsets are inferred from the constructors and virtual calls.
- * func_004A7D48 passes the address of the current object pointer. */
+ * EnemyEntity_zak_gen_sky_construct passes the address of the current object pointer. */
 void func_004AB290(void *self, void **current)
 {
     void *memberC;

@@ -70,7 +70,7 @@ struct Object {
 extern "C" {
 extern const List D_006FAC58;
 extern u128 D_006FAC60;
-Registry *func_00221644();
+Registry *getPlayer();
 void func_00441F40(Matrix *);
 void *func_00268AA4(void *);
 s32 func_002564AC(void *, const Name &, Matrix *);
@@ -88,7 +88,7 @@ static inline v4si blend(v4sf from, v4sf to)
 /* matching device: the origin store and the registry table do not alias. */
 extern "C" void func_002C691C(Object *__restrict o)
 {
-    Registry *registry = func_00221644();
+    Registry *registry = getPlayer();
     Matrix target;
     func_00441F40(&target);
     o->origin = (v4sf)m2c_ee_vec4_bits(0, 0, 0, 0);

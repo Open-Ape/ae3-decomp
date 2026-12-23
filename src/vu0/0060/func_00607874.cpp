@@ -79,7 +79,7 @@ struct Node {
     Vec links;
 };
 
-extern "C" s32 func_0037A7AC(void) throw();
+extern "C" s32 isDebugDisplayOn(void) throw();
 extern "C" void func_00379EF8(void *, v4si, u8) throw();
 extern "C" void func_00247A9C(DbgDraw *, v4si, v4si, v4si, v4si) throw();
 
@@ -87,7 +87,7 @@ extern "C" void func_00607874(Node *self)
 {
     Scope scope;
     func_00379EF8(&self->pos, Vec4(1.0f, 0.0f, 1.0f, 1.0f), 0);
-    if (func_0037A7AC() == 0)
+    if (isDebugDisplayOn() == 0)
         return;
     for (iterator it = self->links.begin(); it != self->links.end(); ++it) {
         f32 one = 1.0f;

@@ -7,7 +7,7 @@ void func_00104470(void *, s32);
 f32 func_0010B0D4(s32, s32);
 void func_0010CD14(void **);
 void func_002082CC(const Name *, const Name *);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 extern const char D_006BC698[], D_006BC6A8[];
 
 void func_0045ECB0(void *self)
@@ -38,8 +38,8 @@ void func_0045ECB0(void *self)
         func_00104470(self, 1);
         break;
     case 2:
-        first = func_0035AB88(D_006BC698);
-        second = func_0035AB88(D_006BC6A8);
+        first = Octaword_fromText(D_006BC698);
+        second = Octaword_fromText(D_006BC6A8);
         func_002082CC(&first, &second);
         func_00104470(self, 1);
         break;

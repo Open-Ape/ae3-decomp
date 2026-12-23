@@ -14,8 +14,8 @@ void func_00441F40(Matrix *);
 Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 Matrix *func_00359E74(Matrix *, u128);
 u128 func_0044C3C8(u128, f32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 }
 
 struct Matrix {
@@ -81,10 +81,10 @@ static inline u128 Negate(u128 v)
 static inline u128 AxisAngle(u128 axis, f32 angle)
 {
     f32 half = angle * 0.5f;
-    f32 sine = func_0036DA14(half);
+    f32 sine = fastSin(half);
     Vec xyz = (Vec)axis;
     u128 scaled = (u128)__builtin_mips5900_vmulf(15, xyz, sine, xyz);
-    return func_0044C3C8(scaled, func_0036DBF4(half));
+    return func_0044C3C8(scaled, fastCos(half));
 }
 
 static inline Rows Translation(u128 t)

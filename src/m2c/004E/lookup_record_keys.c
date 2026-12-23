@@ -12,7 +12,7 @@ extern M2C_UNK D_006E34C0;
 M2C_UNK func_00387BF0(s128 *, s128 *, s128 *);
 M2C_UNK func_00387C60(s128 *, s128 *);
 
-s32 func_004E18B0(s32 arg0, s32 arg1) {
+s32 script_createFeatureLauncher(s32 arg0, s32 arg1) {
     s128 workspace[11];
 
     func_00255F4C(workspace, arg1);
@@ -33,7 +33,7 @@ s32 func_004E18B0(s32 arg0, s32 arg1) {
     return 0;
 }
 
-s32 func_004E19AC(s32 arg0, s32 arg1) {
+s32 script_createWarpGateLauncher(s32 arg0, s32 arg1) {
     s128 workspace[9];
 
     func_00255F4C(workspace, arg1);
@@ -51,7 +51,7 @@ s32 func_004E19AC(s32 arg0, s32 arg1) {
     return 0;
 }
 
-s32 func_004E1A74(s32 arg0, s32 arg1) {
+s32 script_createTutorialExit(s32 arg0, s32 arg1) {
     s128 workspace[7];
 
     func_00255F4C(workspace, arg1);

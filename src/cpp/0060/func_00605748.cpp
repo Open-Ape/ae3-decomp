@@ -32,8 +32,8 @@ struct Vtable {
     s32 (*fire)(Actor *, s32, s32, Hit *);
 };
 extern "C" {
-int func_00221644(void);
-Name func_0035AB88(const char *);
+int getPlayer(void);
+Name Octaword_fromText(const char *);
 f32 func_0037B960(const char *, f32);
 void func_0037C384(s32);
 extern s64 D_006A2F28;
@@ -48,11 +48,11 @@ extern "C" void func_00605748(s32 a, s32 b, const Name &key)
 {
     Name n = key;
     s128 value = (s128)__builtin_mips5900_ppacw((v4si)pair(0.0f, 0.0f), (v4si)pair(1.0f, 0.0f));
-    if (func_00221644()) {
+    if (getPlayer()) {
         func_0037C384(a);
         f32 scale = func_0037B960(D_0071BC10, 10.0f);
-        if (n == func_0035AB88(D_0071B5A0)) {
-            Actor *actor = (Actor *)func_00221644();
+        if (n == Octaword_fromText(D_0071B5A0)) {
+            Actor *actor = (Actor *)getPlayer();
             Hit hit;
             Hit *msg = &hit;
             s64 serial = D_006A2F28++;
@@ -62,8 +62,8 @@ extern "C" void func_00605748(s32 a, s32 b, const Name &key)
             hit.kind = D_0071BBF0;
             msg->serial = serial;
             actor->vt->fire(actor, a, b, msg);
-        } else if (n == func_0035AB88(D_0071B5B0)) {
-            Actor *actor = (Actor *)func_00221644();
+        } else if (n == Octaword_fromText(D_0071B5B0)) {
+            Actor *actor = (Actor *)getPlayer();
             Hit hit;
             Hit *msg = &hit;
             s64 serial = D_006A2F28++;

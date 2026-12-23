@@ -4,7 +4,7 @@
 M2C_UNK func_0015E554();
 M2C_UNK func_0015EE60();
 s32 func_0015FE90();
-M2C_UNK func_0035AB88();
+M2C_UNK Octaword_fromText();
 void *func_0041B800();
 M2C_UNK func_0049CEC8();
 extern M2C_UNK D_006CD608;
@@ -15,7 +15,7 @@ void func_0015F49C(void *arg0, s32 arg1) {
     s32 temp_v0;
     void *temp_v0_2;
 
-    func_0035AB88(arg0, &D_006CD608);
+    Octaword_fromText(arg0, &D_006CD608);
     func_0015E554(arg0 + 0x20);
     func_0015EE60(arg0 + 0x40);
     temp_v0 = func_0015FE90(&D_006CD610);

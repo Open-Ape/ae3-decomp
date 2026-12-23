@@ -4,10 +4,10 @@
 void _ZdlPv(void *);
 void *_Znwj(u32);
 void func_00104470(void *, s32);
-void func_00104558(void *);
+void boss_Blue2_create(void *);
 void func_00105378(void *);
 void func_00106094(s128, u8);
-void func_00107D28(void *, void *, s32, const void *);
+void boss_Util_MotionCamera_construct(void *, void *, s32, const void *);
 void func_00107E28(void *, s32);
 void func_00107FC0(void *);
 void func_0010857C(void);
@@ -24,7 +24,7 @@ void func_0010CD9C(void *);
 void func_0010DF0C(void *);
 void func_0010EFE0(void *, const void *);
 void func_00207F90(void *);
-void func_0020AF68(void *);
+void Entity_kill(void *);
 void func_0026CCF0(f32);
 void func_0026CD6C(f32);
 void func_0026CDE0(f32);
@@ -102,7 +102,7 @@ void func_004459D4(void *self)
         func_0010EFE0(M2C_FIELD(self, void **, AT(0x214)), &D_006B8610);
         func_0010BCD0();
         created = _Znwj(0xF0);
-        func_00107D28(created, &D_006A3238, 2, &D_006B9288);
+        boss_Util_MotionCamera_construct(created, &D_006A3238, 2, &D_006B9288);
         M2C_FIELD(self, void **, AT(0x2A8)) = created;
         func_00107E28(created, 1);
         func_00108990(&D_006B9298, 0);
@@ -146,9 +146,9 @@ void func_004459D4(void *self)
         func_0010DF0C(self + AT(0xA4));
         func_0010A3DC(self + AT(0x1C80));
         func_00107FC0(M2C_FIELD(self, void **, AT(0x2A8)));
-        func_00104558(M2C_FIELD(self, void **, AT(0x560)));
+        boss_Blue2_create(M2C_FIELD(self, void **, AT(0x560)));
         func_00105378(self + AT(0x240));
-        func_0020AF68(self + AT(0x10));
+        Entity_kill(self + AT(0x10));
         break;
     }
     if (func_0010BC3C() != 0) {
@@ -172,9 +172,9 @@ void func_004459D4(void *self)
             _ZdlPv(pending);
         }
         M2C_FIELD(self, void **, AT(0x560)) = NULL;
-        func_00104558(NULL);
+        boss_Blue2_create(NULL);
         func_00105378(self + AT(0x240));
         func_0026CE64(0.5f);
-        func_0020AF68(end);
+        Entity_kill(end);
     }
 }

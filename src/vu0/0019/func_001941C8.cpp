@@ -77,8 +77,8 @@ struct Actor {
 extern "C" {
 extern u8 D_00698E48[];
 s128 func_0044BD3C(f32 x, f32 y, f32 z, f32 w);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 f32 func_0036F4D4(void *);
 s128 func_00190900(const s128 *);
 void func_0017E988(void *, f32, f32, f32);
@@ -90,8 +90,8 @@ void func_001941C8(void *, void *, Actor *self);
 static inline Matrix rotateY(f32 a)
 {
     Matrix m;
-    f32 s = func_0036DA14(a);
-    f32 c = func_0036DBF4(a);
+    f32 s = fastSin(a);
+    f32 c = fastCos(a);
     s128 r0 = pack(c, 0.0f, -s, 0.0f), r1 = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f),
          r2 = func_0044BD3C(s, 0.0f, c, 0.0f), r3 = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
     m.r[0].q = r0;

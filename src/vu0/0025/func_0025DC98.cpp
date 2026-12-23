@@ -30,7 +30,7 @@ struct Model { u8 data[0x180]; };
 
 extern "C" {
 extern const char D_006EBD60[];
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_00275688(Model *, s32, const Name &, u128, u128, Entry *, const Name &);
 s32 func_00276780(Model *, Entry *);
 }
@@ -64,7 +64,7 @@ extern "C" Model *func_0025DC98(Slots *self, s32 index, const Name &key)
             u128 pos = m2c_ee_vec4_bits(0, 0, 0, 1.0f);
             u128 dir = (u128)forward;
             Entry *entry = func_0026E880(c, 0);
-            func_0035AB88(&name, D_006EBD60);
+            Octaword_fromText(&name, D_006EBD60);
             func_00275688(model, 0, key, pos, dir, entry, name);
             for (s32 i = 1; i < func_0026E85C(c); ++i)
                 func_00276780(model, func_0026E880(c, i));

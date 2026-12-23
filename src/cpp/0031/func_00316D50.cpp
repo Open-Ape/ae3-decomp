@@ -47,7 +47,7 @@ Name *func_00207F78(void) throw();
 Record *func_00290F68(Name *name) throw();
 void *func_002716BC(void) throw();
 s32 func_003713F8(void *table, const Name &name) throw();
-Name func_0035AB88(const char *text) throw();
+Name Octaword_fromText(const char *text) throw();
 s32 func_00370660(f32 seconds) throw();
 }
 void *operator new(unsigned size);
@@ -68,7 +68,7 @@ extern "C" void func_00316D50(void) {
     D_0072D528 = new List(record->key);
 
     D_00696D04 = func_003713F8(func_002716BC(), Name(D_00708910)) != 0;
-    D_00696D04 = D_00696D04 && *func_00207F78() != func_0035AB88(D_00708930);
+    D_00696D04 = D_00696D04 && *func_00207F78() != Octaword_fromText(D_00708930);
 
     startWait(D_00696CA0);
     startWait(D_00696CD0);

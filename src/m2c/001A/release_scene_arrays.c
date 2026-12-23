@@ -36,7 +36,7 @@ extern void func_001AC564(void *);
 extern void func_001ABF30(void *);
 extern void func_00188234(void *);
 extern void func_0017CD94(void *);
-extern void func_0020B3B8(void *);
+extern void EntityHandle_destruct(void *);
 extern void _ZdlPv(void *);
 
 static inline __attribute__((always_inline)) void destroy(Object *self, int deleting)
@@ -101,11 +101,11 @@ static inline __attribute__((always_inline)) void destroy(Object *self, int dele
         for (;;) {
             if (p->pair == small)
                 break;
-            func_0020B3B8(--small);
+            EntityHandle_destruct(--small);
         }
     }
-    func_0020B3B8(&p->single);
-    func_0020B3B8((char *)p + 0x77C);
+    EntityHandle_destruct(&p->single);
+    EntityHandle_destruct((char *)p + 0x77C);
     if (!deleting)
         p->vtable = D_006AC7F0;
     PTR(0x728) = D_006ABEB8;

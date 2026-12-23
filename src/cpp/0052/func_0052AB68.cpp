@@ -22,7 +22,7 @@ void func_002402CC();
 void func_0026CBC4();
 void func_00202CD4();
 s32 func_0044BDD8(s128 value, s128 pattern);
-Name func_0035AB88(const char *text);
+Name Octaword_fromText(const char *text);
 s32 func_0029BA28(Name *name);
 void *func_0021AEC0(const Name &name, s32, s32);
 void *func_0022D2B4(const Name &name, bool);
@@ -78,15 +78,15 @@ extern "C" void *func_0052AB68(MenuState *self) {
     }
 
     if (self->startsWith(Name(D_006F1340))) {
-        return func_0021AEC0(func_0035AB88(self->text(9)), 1, 0);
+        return func_0021AEC0(Octaword_fromText(self->text(9)), 1, 0);
     }
     if (self->startsWith(Name(D_006F1360))) {
-        return func_0022D2B4(func_0035AB88(self->text(8)), true);
+        return func_0022D2B4(Octaword_fromText(self->text(8)), true);
     }
 
-    Name stage = func_0035AB88(D_006F13A0);
+    Name stage = Octaword_fromText(D_006F13A0);
     if (func_0029BA28(&self->entry)) {
-        stage = func_0035AB88(D_006F13B0);
+        stage = Octaword_fromText(D_006F13B0);
     }
     return func_0020C3F8(Name(D_006F1380), stage);
 }

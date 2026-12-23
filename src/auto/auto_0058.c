@@ -71,10 +71,10 @@ void func_00584F28(void) {
 void func_00585778(void) {
 }
 
-void func_00585780(void) {
+void BulletEntity_006B3CE0_virtual_2C(void) {
 }
 
-void func_00585788(void) {
+void BulletEntity_006B3CE0_virtual_38(void) {
 }
 
 void func_005857F8(void) {

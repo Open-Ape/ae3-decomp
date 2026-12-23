@@ -40,7 +40,7 @@ void func_0026DF50(Reader *);
 s32 strcmp(const char *, const char *);
 /* matching device: the result is unused and declared void here; another caller tests it. */
 void func_00288498(s32, s32, s32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 Item *func_002A8DF4(Group *, const Name *, s32, s32);
 Item *func_002A8F60(Group *, const Name *);
 void func_002A8930(Item *, s32);
@@ -176,7 +176,7 @@ extern "C" void func_00222CF0(Owner *self, Input *input, s32 count)
             self->rows.reserve(self->count);
             for (s32 j = 0; j < self->count; ++j) {
                 Name key;
-                func_0035AB88(&key, input[j].name);
+                Octaword_fromText(&key, input[j].name);
                 func_002A8DF4(&self->group, &key, data, 24);
                 Item *item = func_002A8F60(&self->group, &key);
                 func_002A8930(item, 0);
@@ -186,7 +186,7 @@ extern "C" void func_00222CF0(Owner *self, Input *input, s32 count)
             }
         } else {
             Name key;
-            func_0035AB88(&key, func_0026D214(&list.l, i)->name);
+            Octaword_fromText(&key, func_0026D214(&list.l, i)->name);
             Item *item = func_002A8DF4(&self->group, &key, func_0026D214(&list.l, i)->value, 24);
             func_0038D280(item->resource);
             func_002A8930(item, 0);

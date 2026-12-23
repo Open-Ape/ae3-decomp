@@ -65,7 +65,7 @@ extern const char D_00712F60[];
 extern const State D_00712D10;
 void func_00168968(f32, f32, f32);
 void func_0020C0F8(f32, f32, f32, f32);
-void func_00239324(Name *, const char *, s128, s128, s32);
+void ExploadeEntity_create(Name *, const char *, s128, s128, s32);
 s32 func_00351218(Action *);
 
 /* Starts the release: sets the first delay, shakes the camera and plays the start effect. */
@@ -107,7 +107,7 @@ s32 func_0034F720(Action *self)
         asm("pextlw %0,%2,%1" : "=r"(low), "+r"(point) : "r"(height));
         Name name = D_00712F40;
         point = m2c_ee_pcpyud(point, point);
-        func_00239324(&name, D_00712F60, m2c_ee_pcpyld(point, low), (s128)up, D_00697CF0);
+        ExploadeEntity_create(&name, D_00712F60, m2c_ee_pcpyld(point, low), (s128)up, D_00697CF0);
     }
     __builtin_memcpy(&self->state, &D_00712D10, sizeof(State));
     return func_00351218(self);

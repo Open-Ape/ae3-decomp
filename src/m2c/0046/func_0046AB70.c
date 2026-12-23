@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 struct Entry;
-struct Entry *func_0020B130();
+struct Entry *entities_find_0020B130();
 typedef struct { s128 a, b; } Name;
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s32 func_0036F508();
 Name *func_004698FC();
 void ** func_0046AD38();
@@ -34,8 +34,8 @@ void func_0046AB70(void *self)
     /* matching device: retain the counter binding through loop entry. */
     __asm__("" : "+r"(index));
     do {
-        *(Name *)((sp + 0x30)) = func_0035AB88((const char *)*cursor);
-        entry = (void **)func_0020B130((sp + 0x30));
+        *(Name *)((sp + 0x30)) = Octaword_fromText((const char *)*cursor);
+        entry = (void **)entities_find_0020B130((sp + 0x30));
         if (entry != NULL) {
             old = M2C_FIELD(*entry, void **(**)(void **, s128), 8)(entry, D_006BDF60);
             if (old != NULL) {

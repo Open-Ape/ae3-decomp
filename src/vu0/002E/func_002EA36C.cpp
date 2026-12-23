@@ -28,7 +28,7 @@ struct Body {
 extern "C" {
 extern s32 D_00649098; /* number of entries */
 Entry *func_00235278(s32);
-Object *func_0020B130(const Name *);
+Object *entities_find_0020B130(const Name *);
 f32 func_004748AC(Vec, Vec); /* dot product */
 s32 func_002EA36C(Body *);
 }
@@ -80,7 +80,7 @@ s32 func_002EA36C(Body *self)
             continue;
 
         Name name = entry->name;
-        Vec other = func_0020B130(&name)->pos;
+        Vec other = entities_find_0020B130(&name)->pos;
         f32 otherY = getY(other);
         f32 y = getY(self->pos);
         if (__builtin_fabsf(otherY - y) > 10.0f)

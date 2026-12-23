@@ -73,7 +73,7 @@ f32 func_0036F4D4(void *);
 View *func_0032161C();
 void func_00349B2C(void *, const char *);
 f32 func_0036F548(void *, f32, f32);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void *func_00165518(void *, s128 *, s128, s128);
 void func_00168968(f32, f32, f32);
 void func_00168AD8(f32, f32);
@@ -110,7 +110,7 @@ s32 func_0034F3BC(Action *self)
 
         f32 scale = func_0036F548(&D_00698E48, 0.8f, 1.2f);
         Handle handle;
-        Name name = func_0035AB88(D_00712EE8);
+        Name name = Octaword_fromText(D_00712EE8);
         Vec size = (Vec)m2c_ee_vec4_bits(0.3f, 1.5f, 0.3f, 0.0f);
         size = __builtin_mips5900_vmulf(15, size, scale, size);
         func_00165518(&handle, &name.lo, (s128)self->target, (s128)size);

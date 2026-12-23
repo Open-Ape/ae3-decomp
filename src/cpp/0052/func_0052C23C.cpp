@@ -28,7 +28,7 @@ extern s32 D_006B00E0[];
 extern const char D_006F1600[], D_006F1618[], D_006F1630[], D_006F1648[];
 extern const char D_006F1660[], D_006F1678[], D_006F1690[], D_006F16A8[];
 extern const char D_006F16C0[], D_006F16D8[], D_006F16F0[];
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void func_003885BC(void *);
 void func_0052B048(Menu *);
 }
@@ -48,7 +48,7 @@ static inline s128 Join(v4si lo, v4si hi)
 
 static inline void Assign(Name &name, const char *text)
 {
-    name = func_0035AB88(text);
+    name = Octaword_fromText(text);
 }
 
 extern "C" void func_0052C23C(Menu *self)
@@ -69,15 +69,15 @@ extern "C" void func_0052C23C(Menu *self)
     self->scale = scale;
     self->count = 16;
     bool first = D_00649910 == 0;
-    self->n1C0 = func_0035AB88(D_006F1600);
-    self->n1E0 = func_0035AB88(D_006F1618);
-    self->n200 = func_0035AB88(D_006F1630);
-    self->n220 = func_0035AB88(D_006F1648);
-    self->n240 = func_0035AB88(D_006F1660);
+    self->n1C0 = Octaword_fromText(D_006F1600);
+    self->n1E0 = Octaword_fromText(D_006F1618);
+    self->n200 = Octaword_fromText(D_006F1630);
+    self->n220 = Octaword_fromText(D_006F1648);
+    self->n240 = Octaword_fromText(D_006F1660);
     Assign(self->lower, first ? D_006F1678 : D_006F16F0);
-    self->upper = func_0035AB88(D_006F1690);
-    self->n2A0 = func_0035AB88(D_006F16A8);
-    self->n2C0 = func_0035AB88(D_006F16C0);
-    self->n2E0 = func_0035AB88(D_006F16D8);
+    self->upper = Octaword_fromText(D_006F1690);
+    self->n2A0 = Octaword_fromText(D_006F16A8);
+    self->n2C0 = Octaword_fromText(D_006F16C0);
+    self->n2E0 = Octaword_fromText(D_006F16D8);
     self->twoRows = 0;
 }

@@ -20,7 +20,7 @@ struct Actor { u8 pad[0x50]; bool called; };
 extern "C" {
 extern const Name D_0071A6C0, D_0071A6E0; /* genie_jar_0, genie_jar_1 */
 Actor *func_0032D214();
-Actor *func_0020B130(const Name &);
+Actor *entities_find_0020B130(const Name &);
 void func_0037C384(void *);
 void func_0037BF20(Name *, const Name &, const Name &);
 
@@ -42,7 +42,7 @@ void func_005F193C(void *self)
         empty.lo = 0;
         empty.hi = 0;
         if (name.any()) {
-            actor = func_0020B130(name);
+            actor = entities_find_0020B130(name);
             if (actor)
                 actor->called = true;
         }

@@ -53,14 +53,14 @@ f32 func_0010F78C(Model *, s32);
 s32 func_00468528(Actor *);
 s32 func_00108314();
 s32 func_00108378(s128);
-Finder *func_00221644();
+Finder *getPlayer();
 s128 func_001063BC(s128);
 s128 func_0044BD3C(f32, f32, f32, f32);
-void func_0035AB88(Name *, const char *);
-void func_0023920C(Name *, const char *, s128, s128, Actor *);
+void Octaword_fromText(Name *, const char *);
+void ParalyzerEntity_create(Name *, const char *, s128, s128, Actor *);
 void func_00441F40(Matrix *);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 s128 func_00468E24(Matrix *, s128);
 }
 
@@ -73,16 +73,16 @@ static inline void Emit(Actor *p, Name *name, const char *effect, s128 direction
     s128 origin = p->position;
     origin = Add(origin, func_0044BD3C(0.0f, 10.0f, 0.0f, 0.0f));
     origin = Add(origin, Scale(direction, 10.0f));
-    func_0035AB88(name, D_006BDB78);
-    func_0023920C(name, effect, origin, direction, p);
+    Octaword_fromText(name, D_006BDB78);
+    ParalyzerEntity_create(name, effect, origin, direction, p);
 }
 
 /* Builds a rotation about the Y axis. */
 static inline void Turn(Matrix *out, Matrix *work, f32 angle)
 {
     func_00441F40(work);
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     s128 x = func_0044BD3C(c, 0.0f, -s, 0.0f);
     s128 y = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f);
     s128 z = func_0044BD3C(s, 0.0f, c, 0.0f);
@@ -120,7 +120,7 @@ extern "C" void func_004653BC(Actor *p)
     case 1:
         if (func_001044B8(p, 1) >= 0.5f) {
             func_00104470(p, 1);
-            Finder *finder = func_00221644();
+            Finder *finder = getPlayer();
             Found *found = finder->vt->find(finder, D_006BDB60);
             if (found && found->vt->type(found) != 0x1C && func_0036F508(D_00698E48, 0, 270) < 100) {
                 s128 direction = func_001063BC(p->position);

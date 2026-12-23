@@ -27,7 +27,7 @@ extern "C" {
 extern const char D_006FA890[];
 extern u8 D_00698E48[];
 s32 func_002EA53C(s32) throw();
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 s32 func_0036252C(const Name &, s128, s32, s32, s32, s32, s32, f32) throw();
 f32 func_0036F548(void *, f32, f32) throw();
 f32 func_004748AC(Vec, Vec) throw();
@@ -71,7 +71,7 @@ Node *func_00547D44(Node *self, s128 viewer)
         if (func_002EA53C(self->id)) {
             self->model->visible = 1;
             self->flags &= ~0x8000;
-            func_0036252C(func_0035AB88(D_006FA890), self->positionBits, 64, 64, 0, 0, 0, 1.0f);
+            func_0036252C(Octaword_fromText(D_006FA890), self->positionBits, 64, 64, 0, 0, 0, 1.0f);
         }
     } else {
         self->angle += 0.052359876f;

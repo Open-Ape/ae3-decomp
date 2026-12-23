@@ -64,9 +64,9 @@ s32 func_00350FA8(Clip *, const char *);
 void *func_00344DA0(Actor *);
 Node *func_0031AF8C(void *, Clip *, s32, f32);
 const char *func_0034367C(Actor *, const char *, s32);
-void func_00239324(const Name *, const char *, s128, Vec, void *);
+void ExploadeEntity_create(const Name *, const char *, s128, Vec, void *);
 void func_0020C0F8(f32, f32, f32, f32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void *func_00165578(Handle *, const Name *, s128);
 void func_001653D0(Handle *);
 void func_00349B50(void *, const char *);
@@ -105,12 +105,12 @@ s32 func_005826E4(Action *self)
         f32 height = actor->height;
         Name name(D_00709FF0);
         void *world = D_00697CF0;
-        func_00239324(&name, D_0070A090, setY(point, height), top, world);
+        ExploadeEntity_create(&name, D_0070A090, setY(point, height), top, world);
     }
     func_0020C0F8(0.6f, 2.0f, 0.333333f, 0.0f);
     Name effect;
     Handle handle;
-    func_0035AB88(&effect, D_0070A048);
+    Octaword_fromText(&effect, D_0070A048);
     func_00165578(&handle, &effect, setY(actor->position, actor->height));
     func_001653D0(&handle);
     func_00349B50(actor->sound, D_0070A060);

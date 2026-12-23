@@ -55,10 +55,10 @@ void *func_001C747C();
 s32 func_00246F88(const char *, void *);
 s32 func_00236878();
 s32 snprintf(char *, u32, const char *, ...);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 DropEntry *func_001C7438(s32, const Name *);
 DropEntry *func_001C7414(s32, s32);
-Player *func_00221644();
+Player *getPlayer();
 s32 func_0020A718(s32 *, s32);
 s32 func_0020A6D8(s32 *, s32, s32);
 s32 func_002369B4();
@@ -108,13 +108,13 @@ extern "C" void func_0020A7C8(s128 *position, s32 kind, s32 id, Tally *tally)
         s32 set = func_00246F88(D_006DFFD0, func_001C747C());
         char text[32];
         snprintf(text, 32, func_00236878() ? D_006DFFE8 : D_006DFFF8, id);
-        Name name = func_0035AB88(text);
+        Name name = Octaword_fromText(text);
         DropEntry *entry = func_001C7438(set, &name);
         if (!entry)
             entry = func_001C7414(set, 0);
 
         s128 dir = makeVec(0.0f, 0.0f, 1.0f, 1.0f);
-        Player *player = func_00221644();
+        Player *player = getPlayer();
         if (player) {
             v4sf d = direction(*(v4sf *)position, player->position);
             dir = (s128)d;

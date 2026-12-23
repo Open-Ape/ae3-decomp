@@ -131,8 +131,8 @@ struct Glow {
 extern "C" {
 s128 func_0044BD3C(f32, f32, f32, f32);
 Vec *func_00441F70(Matrix *, const Matrix *, const Matrix *);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 Matrix *func_00344E88(Body *);
 u128 func_00468E24(Matrix *, u128);
 u128 func_0047DACC(u128, f32);
@@ -151,8 +151,8 @@ static inline Matrix operator*(const Matrix &a, const Matrix &b)
 static inline Matrix RotY(f32 a)
 {
     Matrix m;
-    f32 s = func_0036DA14(a);
-    f32 c = func_0036DBF4(a);
+    f32 s = fastSin(a);
+    f32 c = fastCos(a);
     u128 r0 = Pack(c, 0.0f, -s, 0.0f);
     u128 r1 = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f);
     u128 r2 = func_0044BD3C(s, 0.0f, c, 0.0f);
@@ -167,8 +167,8 @@ static inline Matrix RotY(f32 a)
 static inline Matrix RotX(f32 a)
 {
     Matrix m;
-    f32 s = func_0036DA14(a);
-    f32 c = func_0036DBF4(a);
+    f32 s = fastSin(a);
+    f32 c = fastCos(a);
     u128 r0 = Pack(1.0f, 0.0f, 0.0f, 0.0f);
     u128 r1 = func_0044BD3C(0.0f, c, s, 0.0f);
     u128 r2 = func_0044BD3C(0.0f, -s, c, 0.0f);
@@ -209,7 +209,7 @@ static inline Vec Plus(Vec a, Vec b)
 extern "C" void func_003283D8(Glow *self)
 {
     GlowModel *model = self->model;
-    f32 size = self->size + func_0036DA14(self->time * 3.1415927f) * 0.1f;
+    f32 size = self->size + fastSin(self->time * 3.1415927f) * 0.1f;
     if (!self->owner->body->glowing)
         size = 0.0f;
     Matrix local = Scale(size, size, size) * RotX(-1.5707961f) * RotY(-1.5707961f);
@@ -223,6 +223,6 @@ extern "C" void func_003283D8(Glow *self)
     world.r[3].q = func_0044C3C8((u128)middle, 1.0f);
     func_0033A404(model, world);
 
-    f32 alpha = func_0036DA14(self->time * 4.712389f) * 0.5f + 0.7f;
+    f32 alpha = fastSin(self->time * 4.712389f) * 0.5f + 0.7f;
     func_0026AEEC(model->material, Pack(1.0f, 1.0f, 1.0f, alpha), 0.5f);
 }

@@ -138,7 +138,7 @@ s32 func_001651E4(void *);
 void func_00165220(void *);
 Handle func_00165578(const Name *, Vec);
 void *func_00221680();
-void func_00238F04(void *, const char *, Vec, Vec, s32);
+void BulletEntity_006AEAB8_create(void *, const char *, Vec, Vec, s32);
 s32 func_002564AC(void *, const Name *, Matrix *);
 void *func_00268AA4(void *);
 void func_00276234(Body *, const Vec *);
@@ -158,7 +158,7 @@ void func_002BCCAC(Body *, Name);
 void func_002BD268(const Vec *);
 Camera *func_002BD32C(Name);
 void func_002BFCC4(void *);
-void func_002C4048(void *, const char *, Player *, const Matrix *, Vec, f32);
+void MGSGrenadeEntity_create(void *, const char *, Player *, const Matrix *, Vec, f32);
 void func_002C5D6C(s32);
 void func_002E348C(Body *, f32);
 void func_002E3DB4(void *, Body *, Camera *, s32);
@@ -170,10 +170,10 @@ s32 func_002EB150();
 const Rows *func_00359E74(Matrix *, s128);
 void func_00359F44(Matrix *, void *);
 s128 func_0035A8D0(const s128 *, const Words *, f32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 func_0036252C(const Name *, Vec, s32, s32, s32, s32, s32, f32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 void *func_003BAF48(void *);
 s128 func_0044BD3C(f32, f32, f32, f32);
 f32 func_0044C39C(Vec);
@@ -239,9 +239,9 @@ static inline Vec row(s128 v) { return (Vec)v; }
 
 static inline s128 axisTurn(s128 axis, f32 half)
 {
-    f32 s = func_0036DA14(half);
+    f32 s = fastSin(half);
     Vec sized = __builtin_mips5900_vmulf(15, row(axis), s, __builtin_mips5900_vpromotef(s));
-    return func_0044C3C8(sized, func_0036DBF4(half));
+    return func_0044C3C8(sized, fastCos(half));
 }
 
 static inline Matrix rotation(Vec angles)
@@ -385,7 +385,7 @@ extern "C" void func_00552188(Player *player)
             if (hit.hit)
                 target.pos = bits(setW(add(row(hit.point), row(hit.normal)), 1.0f));
             void *effects = func_00221680();
-            func_002C4048(effects, D_00700ED0, player, &target, scale(direction, range), -1.0f);
+            MGSGrenadeEntity_create(effects, D_00700ED0, player, &target, scale(direction, range), -1.0f);
         } else if (self->mode == 1) {
             Matrix muzzle;
             if ((self->flags & 0x800000) || (self->flags & 0x1000000)) {
@@ -400,14 +400,14 @@ extern "C" void func_00552188(Player *player)
             if (hit.hit) {
                 {
                     Name name;
-                    func_0035AB88(&name, D_00700EE0);
+                    Octaword_fromText(&name, D_00700EE0);
                     func_00165578(&name, self->aimPoint);
                 }
                 Name name;
-                func_0035AB88(&name, D_00700EF8);
+                Octaword_fromText(&name, D_00700EF8);
                 func_0036252C(&name, self->aimPoint, 64, 64, 0, 0, 0, 1.0f);
             } else {
-                func_00238F04(func_00221680(), D_00700F10, self->aimPoint, self->aimDirection, self->sightColour);
+                BulletEntity_006AEAB8_create(func_00221680(), D_00700F10, self->aimPoint, self->aimDirection, self->sightColour);
             }
         }
     }

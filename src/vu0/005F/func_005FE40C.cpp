@@ -50,7 +50,7 @@ struct Owner {
 extern "C" {
 extern const Name D_0071B440;
 extern const s128 D_0071B460;
-s32 func_00221668(Source *);
+s32 isPlayer(Source *);
 void func_0037A7D0(const Name &);
 /* matching device: declared here on the local types; the definitions use their own names for the same data. */
 const Matrix *func_0037A1CC(void *);
@@ -107,7 +107,7 @@ static inline void Set(Placement *out, s128 point, s128 direction, const Pose &p
    Names are inferred; the third argument is unused. */
 extern "C" void func_005FE40C(Owner *self, Source *source, s32, s128 point)
 {
-    if (func_00221668(source)) {
+    if (isPlayer(source)) {
         Name name = D_0071B440;
         func_0037A7D0(name);
         Placement *out = source->vtable->find(source, D_0071B460);

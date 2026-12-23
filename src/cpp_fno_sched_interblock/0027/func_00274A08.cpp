@@ -2,7 +2,7 @@
 #include "common.h"
 
 struct Name { u128 a, b; };
-extern "C" Name func_0035AB88(const char *);
+extern "C" Name Octaword_fromText(const char *);
 
 extern "C" s32 func_00274A08(Name *out, const u8 *src)
 {
@@ -22,7 +22,7 @@ extern "C" s32 func_00274A08(Name *out, const u8 *src)
             ++src;
         } else {
             *dst = 0;
-            *out = func_0035AB88((const char *)buf);
+            *out = Octaword_fromText((const char *)buf);
             return 1;
         }
     }

@@ -1,7 +1,7 @@
 /* matching device: -fno-expensive-optimizations preserves the retail instruction order. */
 #include "common.h"
 typedef struct { u128 a, b; } Name;
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_00363C94(void *, Name *, s32);
 void func_00626C68(void *);
 void func_00626C70(void *);
@@ -34,7 +34,7 @@ void func_00363EF4(s32 initialize, s32 order) {
         D_00744CD8 = 0;
         D_00744CE0 = 0;
         func_00626C70(sp);
-        func_0035AB88((Name *)(sp + 0x30), D_00714618);
+        Octaword_fromText((Name *)(sp + 0x30), D_00714618);
         func_00363C94(D_00697FA0, (Name *)(sp + 0x30), 0);
     }
     if ((priority | initialize) == 0) {

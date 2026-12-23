@@ -1,5 +1,5 @@
 // Looks up an active handle (D_0063F8EC->active, a std::vector of handle entries) whose object's name key
-// (32 bytes at +0x10) equals func_0035AB88(name); if none is found, looks up the default name D_006DB678.
+// (32 bytes at +0x10) equals Octaword_fromText(name); if none is found, looks up the default name D_006DB678.
 #include "common.h"
 
 typedef int v4si __attribute__((vector_size(16)));
@@ -27,7 +27,7 @@ struct Obj {
 
 extern "C" {
 extern char D_006DB678[];
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 Obj *func_003704E8(SHandle *h) throw();
 }
 
@@ -78,7 +78,7 @@ static inline bool more(E *const &p, E *&cur)
 
 extern "C" SHandle *func_001E11E8(const char *name)
 {
-    Name n = func_0035AB88(name);
+    Name n = Octaword_fromText(name);
     E *cur;
     for (E *p = D_0063F8EC->active._M_start; more(p, cur); ++p) {
         Name m = func_003704E8(cur->h)->name;

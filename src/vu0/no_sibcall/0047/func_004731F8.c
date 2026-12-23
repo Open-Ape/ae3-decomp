@@ -15,7 +15,7 @@ _Bool func_0010E7F0();
 void func_0010EFE0();
 void func_00277118(s32, M2C_UNK, f32);
 s32 func_0047439C();
-M2C_UNK func_00474928(void *, s128, s128, void *, f32);
+M2C_UNK boss_Fart_construct(void *, s128, s128, void *, f32);
 extern M2C_UNK D_006BE418;
 extern M2C_UNK D_006BE450;
 
@@ -83,7 +83,7 @@ void func_004731F8(void *arg0) {
         func_0010CD14(M2C_FIELD(arg0, s32 *, 0x5F0) + 0x1430);
         func_0010CD14(M2C_FIELD(arg0, s32 *, 0x5F0) + 0x23B0);
         temp_v0 = _Znwj(0x6A0);
-        func_00474928(temp_v0, EE_qmfc2_ni(EE_vadd_xyzw((s128) M2C_FIELD(arg0, s128 *, 0xF0), EE_qmtc2_ni(MakeVector(0.0f, 11.0f, 0.0f, 0.0f)))), M2C_FIELD(arg0, s128 *, 0x100), arg0, 2.0f);
+        boss_Fart_construct(temp_v0, EE_qmfc2_ni(EE_vadd_xyzw((s128) M2C_FIELD(arg0, s128 *, 0xF0), EE_qmtc2_ni(MakeVector(0.0f, 11.0f, 0.0f, 0.0f)))), M2C_FIELD(arg0, s128 *, 0x100), arg0, 2.0f);
         M2C_FIELD(arg0, void **, 0x13E4) = temp_v0;
         M2C_FIELD(arg0, _Bool *, 0x1A1) = 1;
         break;

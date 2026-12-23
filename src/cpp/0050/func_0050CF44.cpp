@@ -24,7 +24,7 @@ extern const char D_006EBB00[], D_006EBB08[], D_006EBB10[], D_006EBB18[], D_006E
 s32 strcmp(const char *, const char *);
 s32 atoi(const char *);
 long strtol(const char *, char **, s32);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s32 func_0050D6D0(void *, const char *);
 void func_0050D388(void *, const Spawn &);
 }
@@ -49,7 +49,7 @@ extern "C" void func_0050CF44(SpawnReader *self, const char *tag, const char **f
             } else if (!strcmp(key, D_006EBB00)) {
                 spawn.color = func_0050D6D0(self, value);
             } else if (!strcmp(key, D_006EBB08)) {
-                spawn.ability = func_0035AB88(value);
+                spawn.ability = Octaword_fromText(value);
             } else if (!strcmp(key, D_006EBB10)) {
                 char *end;
                 spawn.birthFirst = strtol(value, &end, 10);
@@ -58,10 +58,10 @@ extern "C" void func_0050CF44(SpawnReader *self, const char *tag, const char **f
                 spawn.charm = !strcmp(value, D_006EBB20);
             } else if (self->forward) {
                 if (!strcmp(key, D_006EBB30))
-                    spawn.anim = func_0035AB88(value);
+                    spawn.anim = Octaword_fromText(value);
             } else {
                 if (!strcmp(key, D_006EBB28))
-                    spawn.anim = func_0035AB88(value);
+                    spawn.anim = Octaword_fromText(value);
             }
         }
         func_0050D388((u8 *)self + 0xC, spawn);

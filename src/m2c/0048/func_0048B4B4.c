@@ -11,8 +11,8 @@ void func_0010BC58(void);
 void func_0010BCD0(void);
 void func_0010CD14(void *);
 void func_0010CD64(void *, f32);
-int func_00221644(void);
-void func_00468E50(void *, void *, M2C_UNK, f32);
+int getPlayer(void);
+void boss_Drag_construct(void *, void *, M2C_UNK, f32);
 extern void *D_00631638;
 extern M2C_UNK D_006C1AE8, D_006C1AF8;
 
@@ -64,7 +64,7 @@ void func_0048B4B4(void *arg0) {
         M2C_FIELD(arg0, _Bool *, 0x143B) = 1;
         func_0010CD64(arg0 + 0x13C0, 0.4f);
         func_0010CD64(arg0 + 0x2240, 0.4f);
-        position = M2C_FIELD((void *)func_00221644(), s128 *, 0x30);
+        position = M2C_FIELD((void *)getPlayer(), s128 *, 0x30);
         lane.vec = &position;
         lane.axis = 2;
         distance = reference - read_lane(*lane.vec, lane.axis);
@@ -72,7 +72,7 @@ void func_0048B4B4(void *arg0) {
             /* matching device: pack the two scaled coordinates into Y and Z. */
             offset = m2c_ee_vec4_bits(0.0f, distance * 0.3333333f, distance * scale * 1.5f, 0.0f);
             child = _Znwj(0x90);
-            func_00468E50(child, (void *)func_00221644(), 0, 1.0f);
+            boss_Drag_construct(child, (void *)getPlayer(), 0, 1.0f);
             M2C_FIELD(child, s128 *, 0x70) = offset;
         }
         func_0010BCD0();

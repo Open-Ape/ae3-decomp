@@ -11,12 +11,12 @@ typedef long long v2di __attribute__((vector_size(16)));
 /* matching device: -mvu0-use-vf1-vf31 exposes the unit vector in vf0. */
 register v4sf vz asm("vf0");
 
-extern "C" void func_0035AB88(void *, const char *);
+extern "C" void Octaword_fromText(void *, const char *);
 
 struct Name {
     s128 a, b;
     Name() {}
-    Name(const char *text) { func_0035AB88(this, text); }
+    Name(const char *text) { Octaword_fromText(this, text); }
 };
 
 /* matching device: a name copied as vectors, which may alias any field, keeps the model load after the copies. */

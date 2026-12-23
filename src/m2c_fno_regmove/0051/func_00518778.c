@@ -2,7 +2,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_0035AB88(void *, const void *);
+void Octaword_fromText(void *, const void *);
 s32 func_003713F8(void *, const void *);
 int snprintf(char *, unsigned int, const char *, ...);
 extern s32 D_00691FD8;
@@ -17,7 +17,7 @@ void *func_00518778(void *arg0, s32 arg1) {
     if (D_00691FDC > 0) {
 loop_2:
         snprintf((char *)sp, 0x20, D_006ED5E8, D_00691FD8 + (var_s2 << 6));
-        func_0035AB88((sp + 0x20), sp);
+        Octaword_fromText((sp + 0x20), sp);
         var_s2 += 1;
         /* matching device: preserve argument preparation order. */
         register void *table asm("a0") = (void *)arg1;

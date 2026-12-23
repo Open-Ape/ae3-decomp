@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_0037A6DC(void *, f32);
+void Timer_set(void *, f32);
 extern char D_006B4298[];
 
 typedef struct {
@@ -26,7 +26,7 @@ void func_005BAD90(Obj *self, Owner *owner)
 {
     s128 *p;
     self->vt = D_006B4298;
-    func_0037A6DC(self->timer, 0.0f);
+    Timer_set(self->timer, 0.0f);
     p = owner->pose;
     self->owner = owner;
     self->active = 0;

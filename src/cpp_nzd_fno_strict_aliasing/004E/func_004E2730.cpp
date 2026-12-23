@@ -195,7 +195,7 @@ extern f32 D_00635488;
 int snprintf(char *, unsigned int, const char *, ...);
 void func_0021AF60();
 void func_002841B0(u8);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 const char *func_00159C20();
 void func_00289820(Credits *) throw();
 void func_00289B50(Credits *, const char *, const char *, f32);
@@ -272,7 +272,7 @@ extern "C" void *func_004E2730(Screen *self)
         if (self->differsCopied(slot, D_006E37E0)) {
             self->clip = 0;
             for (s32 i = 0; i < ClipCount; ++i) {
-                func_0035AB88(&name, D_006ADFC0[i].name);
+                Octaword_fromText(&name, D_006ADFC0[i].name);
                 if (self->matches(name)) {
                     self->clip = i;
                     break;
@@ -404,7 +404,7 @@ extern "C" void *func_004E2730(Screen *self)
         if (self->differsCopied(slot, D_006E37E0)) {
             self->clip = 0;
             for (s32 i = 0; i < ClipCount; ++i) {
-                func_0035AB88(&name, D_006ADFC0[i].name);
+                Octaword_fromText(&name, D_006ADFC0[i].name);
                 if (self->matches(name)) {
                     self->clip = i;
                     break;

@@ -51,7 +51,7 @@ void func_003714A0(Name *, void *, const Name &);
 void func_002B592C(TextMessage *, const Name &);
 void func_002B4EC4(CardPanel *, const char *, f32, f32, f32);
 s32 func_003713F8(void *, const Name &);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 strcmp(const char *, const char *);
 void func_0036EDE8(void *);
 s32 func_0025C8D0(const Name &, s32);
@@ -158,7 +158,7 @@ void DataSelect::updatePlayInfo()
         *stageKey = D_006F2090;
         func_003714A0(stageName, table, *stageKey);
         if (empty(w.third)) {
-            func_0035AB88(&w.fourth, D_006F19B0);
+            Octaword_fromText(&w.fourth, D_006F19B0);
             w.third = w.fourth;
         }
         for (s32 i = 0; i < 32; i++) {
@@ -175,7 +175,7 @@ void DataSelect::updatePlayInfo()
 #endif
         w.fourth = D_006F20B0;
         if (func_0025C8D0(w.fourth, 0)) {
-            func_0035AB88(&w.third, D_006F19B0);
+            Octaword_fromText(&w.third, D_006F19B0);
             w.second = w.third;
         }
         main->visible = true;

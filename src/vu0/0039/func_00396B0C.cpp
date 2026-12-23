@@ -220,7 +220,7 @@ struct Name { s128 q[2]; };
 struct Result { s16 first, second; };
 extern "C" {
 extern const char D_0071E9A8[];
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 /* matching device: caller types; the matched definition is "Result *func_00165578(Result *ret, s128 *a, v4si pos)". */
 Result *func_00165578(Result *, Name *, v4si);
 /* matching device: caller types; the matched definition is "s32 func_00394F9C(void *self, s32 kind)". */
@@ -396,7 +396,7 @@ extern "C" void func_00396B0C(Body *self)
                     if (speed > 30.0f) {
                         Result result;
                         Name name;
-                        func_0035AB88(&name, D_0071E9A8);
+                        Octaword_fromText(&name, D_0071E9A8);
                         Result *output = &result;
                         /* matching device: set up the result argument before the name argument. */
                         asm("" : "+r"(output));

@@ -100,7 +100,7 @@ void func_0021F8D0(void *, Manager *);
 void func_0030C798(Manager *, s32);
 void func_00238EF4();
 void func_00316D50();
-void func_0025BFE0(Archive *, s32, s32, s32);
+void MonkeyDB_construct(Archive *, s32, s32, s32);
 void func_00189CA4();
 void func_00366010();
 void func_002EAEA4();
@@ -114,7 +114,7 @@ Name *func_00207F78();
 void func_002A1010();
 void func_0020B7D0();
 void func_00209134();
-void func_0020AFB0();
+void EntityTable_create();
 void func_00234EA8();
 void func_00286EA4(s32);
 void func_001656F4(s32);
@@ -181,7 +181,7 @@ extern "C" void func_0022D7B4()
     s32 address = func_0024DC84(&f.file, D_006E73B8);
     s32 size = func_0024DC9C(&f.file, D_006E73B8);
     Archive *archive = new Archive;
-    func_0025BFE0(archive, address, size, 0);
+    MonkeyDB_construct(archive, address, size, 0);
     D_0064968C = archive;
     func_00189CA4();
     if (func_00207F84()) {
@@ -197,7 +197,7 @@ extern "C" void func_0022D7B4()
     func_002A1010();
     func_0020B7D0();
     func_00209134();
-    func_0020AFB0();
+    EntityTable_create();
     func_00234EA8();
 
     f.stage = *func_00207F78();

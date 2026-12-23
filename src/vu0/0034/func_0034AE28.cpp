@@ -74,10 +74,10 @@ extern const char D_007127E8[], D_00712800[], D_00712818[], D_00712838[];
 void *func_00165494(void *, s128 *, s128, s128, s128);
 void *func_001652F0(u16 *);
 void *func_00165578(void *, s128 *, s128);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 f32 func_00350108();
 s32 func_00343800(Body *);
-f32 func_0036DBF4(f32);
+f32 fastCos(f32);
 void func_0020C0F8(f32, f32, f32, f32);
 void func_00168968(f32, f32, f32);
 void func_00349B2C(void *, const char *);
@@ -91,7 +91,7 @@ void func_0034AE28(Impact *self, s128 dir, u8 shake, s128 axis)
     f32 scale = randomRange(0.7f, 0.85f);
     if (self->body->flags & 0x80)
         scale += func_00350108() * 0.3f;
-    func_0035AB88(&name, D_007127E8);
+    Octaword_fromText(&name, D_007127E8);
     s128 size = m2c_ee_vec4_bits(scale, scale, scale, 0);
     func_00165494(&handle, &name.lo, pos, size, dir);
     ((u8 *)func_001652F0(&handle.id))[1] = 1;
@@ -104,13 +104,13 @@ void func_0034AE28(Impact *self, s128 dir, u8 shake, s128 axis)
         Vec normal = normalize(delta);
         Vec dot = sumXYZ(__builtin_mips5900_vmul(15, (Vec)axis, normal, delta));
         f32 angle = getX((s128)dot);
-        if (angle > func_0036DBF4(1.04719734f)) {
+        if (angle > fastCos(1.04719734f)) {
             Effect *entry = (Effect *)func_001652F0(&handle.id);
             entry->scale = func_0036F548(&D_00698E48, 1.5f, 2.2f);
         }
     }
 
-    func_0035AB88(&name, D_00712800);
+    Octaword_fromText(&name, D_00712800);
     Vec up = (Vec)m2c_ee_vec4_bits(0, 4.0f, 0, 0);
     Vec point = __builtin_mips5900_vadd(15, (Vec)pos, up, up);
     func_00165578(&handle, &name.lo, (s128)point);

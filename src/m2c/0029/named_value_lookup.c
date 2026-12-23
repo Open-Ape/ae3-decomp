@@ -3,14 +3,14 @@
 
 typedef struct { s128 low, high; } Name;
 typedef struct { const char *key; int value; } Entry;
-extern void func_0035AB88(Name *, const char *);
+extern void Octaword_fromText(Name *, const char *);
 extern Entry D_006EF5B0[], D_006EF630[];
 
 static inline __attribute__((always_inline)) int lookup(Name *wanted, Entry *p)
 {
     for (; p->key; p++) {
         Name name;
-        func_0035AB88(&name, p->key);
+        Octaword_fromText(&name, p->key);
         register u128 low __asm__("t7") = wanted->low;
         int same = EQ128(low, name.low) && EQ128(wanted->high, name.high);
         __asm__("" : "+r"(same));

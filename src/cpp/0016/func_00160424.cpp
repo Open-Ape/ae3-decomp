@@ -63,7 +63,7 @@ struct Object {
 
 extern "C" {
 extern const Key D_006CD760, D_006CD780, D_006CD7A0;
-Key func_0035AB88(const char *);
+Key Octaword_fromText(const char *);
 /* matching device: the definition names its own list and entry types. */
 void func_0049CD3C(void *, Item *);
 void func_00166330(void *);
@@ -71,7 +71,7 @@ void func_00166330(void *);
 
 extern "C" void func_00160424(Object *self, const char *text)
 {
-    Key key = func_0035AB88(text);
+    Key key = Octaword_fromText(text);
     if (key == same(Key(D_006CD760)) && self->item) {
         self->item->stop();
         func_0049CD3C(self->owner->manager, self->item);

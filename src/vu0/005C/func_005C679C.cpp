@@ -60,7 +60,7 @@ struct Self {
 
 extern "C" {
 extern const Name D_007169B0;
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 void func_00165578(Handle *, const Name &, u128) throw();
 s32 func_001651E4(Handle *) throw();
 Effect *func_001652A8(Handle *) throw();
@@ -92,7 +92,7 @@ void func_005C679C(Self *self)
     const Name *key = &self->effect;
     Name empty;
     if (named(self, empty)) {
-        Name name = func_0035AB88((const char *)key);
+        Name name = Octaword_fromText((const char *)key);
         Handle handle;
         func_00165578(&handle, name, self->position.q);
         if (func_001651E4(&handle))

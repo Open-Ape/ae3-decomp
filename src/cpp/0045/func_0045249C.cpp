@@ -40,10 +40,10 @@ struct Param {
     s32 axis;
     f32 low, high, step;
 };
-extern "C" s32 func_0020B470(void *);
+extern "C" s32 EntityHandle_isValid(void *);
 extern "C" void func_0045249C(Param *p)
 {
-    if (func_0020B470(p->state)) {
+    if (EntityHandle_isValid(p->state)) {
         (*p->v)[p->axis] = (f32)(*p->v)[p->axis] - p->step;
         if ((*p->v)[p->axis] < p->low)
             (*p->v)[p->axis] = p->low;

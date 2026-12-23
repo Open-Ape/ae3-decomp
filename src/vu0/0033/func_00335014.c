@@ -18,8 +18,8 @@ void *func_0033A430();
 s32 func_0033C3B4();
 s128 func_0034526C();
 s32 func_00351630();
-void func_0035AB88(void *, const void *);
-f32 func_0036DA14(f32);
+void Octaword_fromText(void *, const void *);
+f32 fastSin(f32);
 extern f32 D_00635484;
 extern void *D_00697204;
 extern void *D_00697CF4;
@@ -115,7 +115,7 @@ void func_00335014(void *self)
     angle = M2C_FIELD(self, f32 *, 0x90) + 0.08726645f;
     wrapped = angle - (Trunc(angle / 6.2831855f) * 6.2831855f);
     M2C_FIELD(self, f32 *, 0x90) = wrapped;
-    y = func_0036DA14(wrapped) * 0.6f;
+    y = fastSin(wrapped) * 0.6f;
     v = 0;
     if (!FLAG_1000(owner)) {
         Vec pos = (Vec)func_0034526C(owner);
@@ -140,7 +140,7 @@ void func_00335014(void *self)
                     obj = func_0033A430(target);
                     first = obj;
                     position = obj + 0x30;
-                    func_0035AB88(scratch + 0x10, &D_0070E7F0);
+                    Octaword_fromText(scratch + 0x10, &D_0070E7F0);
                     func_00165518(scratch, scratch + 0x10, M2C_FIELD(first, s128 *, 0x30), m2c_ee_vec4_bits(1.5f, 1.5f, 1.5f, 0.0f));
                     record = func_0016533C(scratch);
                     M2C_FIELD(record, s32 *, 0) = -1;
@@ -148,7 +148,7 @@ void func_00335014(void *self)
                     M2C_FIELD(func_0016533C(scratch), s128 **, 8) = position;
                     second = func_0033A430(M2C_FIELD(self, void **, 4));
                     func_00165220(slot104);
-                    func_0035AB88(scratch + 0x10, &D_0070E800);
+                    Octaword_fromText(scratch + 0x10, &D_0070E800);
                     func_00165578(scratch + 0x30, scratch + 0x10, M2C_FIELD(second, s128 *, 0x30));
                     M2C_FIELD(self, Packed *, 0x104) = M2C_FIELD(scratch, Packed *, 0x30);
                     record2 = func_0016533C(slot104);
@@ -194,7 +194,7 @@ decrement:
         if (func_001651E4(slot100) == 0) {
             third = func_0033A430(M2C_FIELD(self, void **, 4));
             func_00165220(slot100);
-            func_0035AB88(scratch + 0x10, &D_0070E810);
+            Octaword_fromText(scratch + 0x10, &D_0070E810);
             func_00165578(scratch + 0x30, scratch + 0x10, M2C_FIELD(third, s128 *, 0x30));
             M2C_FIELD(self, Packed *, 0x100) = M2C_FIELD(scratch, Packed *, 0x30);
             record3 = func_0016533C(slot100);

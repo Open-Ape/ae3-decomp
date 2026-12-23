@@ -50,8 +50,8 @@ struct Matrix { s128 row[4]; };
 
 extern "C" {
 void func_00441F40(void *);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 s128 func_0044BD3C(f32, f32, f32, f32);
 }
 
@@ -60,8 +60,8 @@ static inline __attribute__((always_inline)) Matrix rotateY(f32 angle)
 {
     Matrix m;
     func_00441F40(&m);
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     s128 xy = m2c_ee_ppacw_bits(0.0f, c);
     s128 zw = m2c_ee_ppacw_bits(0.0f, -s);
     s128 x = m2c_ee_ppacw(zw, xy);
@@ -85,7 +85,7 @@ f32 func_003318A0(void *, f32);
 void *func_003287B4(Owner *);
 void *func_00328A90(s32);
 void *func_0033CD88(Actor *, s32);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void *func_00165518(void *, s128 *, s128, s128);
 Effect *func_0016533C(Handle *);
 void func_00168838(f32, f32);
@@ -126,7 +126,7 @@ void *func_0058E268(Action *self)
         state->active = false;
         *position = state->end->position;
         Handle handle;
-        Name name = func_0035AB88(D_0070B6C0);
+        Name name = Octaword_fromText(D_0070B6C0);
         /* matching device: keep both addresses and zero live while delaying the 0.2f load into f20. */
         asm("" : : "r"(&name.lo), "r"(&state->handle), "f"(0.0f) : "$f20");
         func_00165518(&handle, &name.lo, state->position, func_0044BD3C(1.25f, 1.25f, 1.25f, 0.0f));

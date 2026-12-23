@@ -51,10 +51,10 @@ s32 func_0044BE58(History *, Hit *);
 void func_001043E8(void *, s32, u8);
 void func_0010A590(void *, f32);
 s32 func_00208CE8(void *, Hit *);
-void func_0020AF68(Target *);
-Target *func_0020B130(Name *);
-void *func_00239324(Name *, const char *, s128, s128, Target *);
-void func_0035AB88(Name *, const char *);
+void Entity_kill(Target *);
+Target *entities_find_0020B130(Name *);
+void *ExploadeEntity_create(Name *, const char *, s128, s128, Target *);
+void Octaword_fromText(Name *, const char *);
 s32 func_0044BDD8(s128, s128);
 }
 
@@ -108,7 +108,7 @@ extern "C" s32 func_0044517C(Actor *p, Source *source, s32, Hit *hit)
     Name name, effect;
     if (!func_00108AB8())
         return 0;
-    func_0035AB88(&name, D_006B8408);
+    Octaword_fromText(&name, D_006B8408);
     if (matches(source, name))
         return 0;
     if (!ready(p))
@@ -138,13 +138,13 @@ extern "C" s32 func_0044517C(Actor *p, Source *source, s32, Hit *hit)
 
     name.lo = p->target.lo;
     name.hi = p->target.hi;
-    Target *target = func_0020B130(&name);
+    Target *target = entities_find_0020B130(&name);
     if (target) {
         /* matching device: pack the unit Y direction from the scalar bit patterns. */
         s128 direction = m2c_ee_vec4_bits(0.0f, 1.0f, 0.0f, 0.0f);
-        func_0035AB88(&effect, D_006B8408);
-        func_00239324(&effect, D_006B91D0, target->position, direction, target);
-        func_0020AF68(target);
+        Octaword_fromText(&effect, D_006B8408);
+        ExploadeEntity_create(&effect, D_006B91D0, target->position, direction, target);
+        Entity_kill(target);
     }
     return 1;
 }

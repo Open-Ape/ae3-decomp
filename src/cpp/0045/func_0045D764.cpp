@@ -1,7 +1,7 @@
-// func_0045D764: state 1 of the object that func_0045BFB0 updates. It resets the three part states and starts the
-// delayed effects, sets the frame range and shows the first effect once 24 seconds have passed, and leaves the state
-// when the playback reaches the start frame. Between 24.0 and 24.1 seconds it also fires the ray effect with a
-// message.
+// func_0045D764: state 1 of the object that boss_Goliac2_doUpdate updates. It resets the three part states and
+// starts the delayed effects, sets the frame range and shows the first effect once 24 seconds have passed, and
+// leaves the state when the playback reaches the start frame. Between 24.0 and 24.1 seconds it also fires the ray
+// effect with a message.
 #include "common.h"
 
 typedef int Vec __attribute__((vector_size(16)));

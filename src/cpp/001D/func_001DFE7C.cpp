@@ -19,7 +19,7 @@ void func_0041A3B0(void *) throw();
 s32 func_001CA5EC() throw();
 s32 func_00246F88(const char *, s32) throw();
 s32 func_001CA5A8(Db *, const Name &) throw();
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 u64 func_003B11D0(s32, s32, s32, s32, f32) throw();
 }
 
@@ -73,7 +73,7 @@ struct Palette {
         u32 buf;
         Ref *p = new (&buf) Ref(D_006DB630);
         Db *sdb = p->db;
-        Entry *e = (Entry *)func_001CA5A8(sdb, func_0035AB88(D_006DB640));
+        Entry *e = (Entry *)func_001CA5A8(sdb, Octaword_fromText(D_006DB640));
         shadow = func_003B11D0(e->b, e->g, e->r, 0x80, 1.0f);
     }
 };

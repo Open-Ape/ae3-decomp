@@ -21,7 +21,7 @@ extern "C" {
 void ***func_00281870();
 s32 func_00281994(void *);
 void func_00281168(void *);
-s32 func_00221644();
+s32 getPlayer();
 void func_00281180(void *, u128);
 s32 func_0020BA94();
 void func_00281198(void *);
@@ -33,7 +33,7 @@ extern "C" void func_004E0260()
 {
     void *r = (void *)func_00281994(func_00281870());
     func_00281168(r);
-    func_00281180(r, ((Pos_004E0260 *)func_00221644())->pos);
+    func_00281180(r, ((Pos_004E0260 *)getPlayer())->pos);
     Pos_004E0260 *c = (Pos_004E0260 *)func_0020BA94();
     if (c != 0) {
         func_00281180(r, SetW(c->pos, 1.0f));

@@ -17,8 +17,8 @@ struct Vehicle {
 
 extern "C" {
 s128 func_0044C3C8(Vec, f32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 f32 func_0036DEC8(f32);
 }
 
@@ -84,10 +84,10 @@ static inline s128 between(Vec a, Vec b)
 
 static inline s128 axisAngle(s128 axis, f32 half)
 {
-    f32 sine = func_0036DA14(half);
+    f32 sine = fastSin(half);
     Vec v = (Vec)axis;
     Vec xyz = __builtin_mips5900_vmulf(15, v, sine, v);
-    return func_0044C3C8(xyz, func_0036DBF4(half));
+    return func_0044C3C8(xyz, fastCos(half));
 }
 
 /* Quaternion product, the inline form of func_0044C3DC. */

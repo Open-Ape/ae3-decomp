@@ -28,7 +28,7 @@ struct Scope {
 
 struct Matrix;
 struct Obj;
-extern "C" s32 func_0037A7AC(void) throw();
+extern "C" s32 isDebugDisplayOn(void) throw();
 extern "C" void func_00248AF4(DbgDraw *, s32) throw();
 extern "C" void func_00248B10(DbgDraw *, s32) throw();
 extern "C" void func_00247C1C(DbgDraw *, const Matrix *, v4si, s32) throw();
@@ -44,7 +44,7 @@ static inline f32 reduce_period(f32 value, f32 period)
 extern "C" void func_00379FD0(Obj *obj, v4si color, f32 t)
 {
     Scope scope;
-    if (func_0037A7AC() == 0 || !(reduce_period(t * 60.0f, 60.0f) < 45.0f))
+    if (isDebugDisplayOn() == 0 || !(reduce_period(t * 60.0f, 60.0f) < 45.0f))
         return;
     DbgDraw &d = GetD_0072C6E0();
     func_00248AF4(&d, 1);

@@ -10,7 +10,7 @@ int func_001037E0(void) {
     return 2187;
 }
 
-void func_00103DD0(void) {
+void boss_bossBase_virtual_30(void) {
 }
 
 void func_00105378(char *p) {

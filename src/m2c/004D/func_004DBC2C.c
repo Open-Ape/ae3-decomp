@@ -6,8 +6,8 @@ typedef struct Vt { void *pad[2]; u8 *(*get)(void *, u128); } Vt;
 typedef struct Obj { Vt *vt; } Obj;
 
 extern u128 D_006DFED0;
-Obj *func_0020B150(void *);
-s32 func_00221668(s32);
+Obj *entities_find_0020B150(void *);
+s32 isPlayer(s32);
 
 s32 func_004DBC2C(u8 *in) {
     u8 *p = in;
@@ -21,14 +21,14 @@ s32 func_004DBC2C(u8 *in) {
             r = 0;
             if (p[0x430] != 0) {
                 r = *(s32 *)(p + 0x438);
-                s32 ok = func_00221668(r);
+                s32 ok = isPlayer(r);
                 r = 1;
                 if (!ok) r = 0;
             }
             break;
         case 1: {
             register s32 s asm("s0") = p[0x160];
-            Obj *o = func_0020B150(p + 0xE0);
+            Obj *o = entities_find_0020B150(p + 0xE0);
             s ^= o->vt->get(o, D_006DFED0)[4];
             /* matching device: keep the XOR in the saved byte register. */
             asm("" : "+r"(s));

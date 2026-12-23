@@ -32,7 +32,7 @@ s32 func_0025B1E0(void *);
 void func_0025B2AC(void *);
 s32 func_0035E4E4(s32, u8);
 s32 func_00370660(f32);
-f32 func_0036DA14(f32);
+f32 fastSin(f32);
 f32 func_0036F4D4(void *);
 extern u8 D_00698E48[];
 extern s32 D_00649DC4;
@@ -78,7 +78,7 @@ static inline f32 wrapAngle(f32 value)
 
 static inline f32 wave()
 {
-    return func_0036DA14(remaining * 3.1415927f / duration);
+    return fastSin(remaining * 3.1415927f / duration);
 }
 
 /* matching device: -mno-check-zero-division for the remainder by 300. */
@@ -143,7 +143,7 @@ extern "C" void func_002330FC(Title *self, void *step)
         }
         break;
     case 2: {
-        f32 t = func_0036DA14(angle);
+        f32 t = fastSin(angle);
         sx += t * 0.02f;
         sy = 0.9f - t * 0.4f;
         angle += 0.52359873f;
@@ -164,7 +164,7 @@ extern "C" void func_002330FC(Title *self, void *step)
             phase = 99;
 #endif
         } else {
-            f32 t = func_0036DA14(angle) * ((f32)remaining / duration);
+            f32 t = fastSin(angle) * ((f32)remaining / duration);
             sx += t * 0.03f;
             sy -= t * 0.05f;
             angle = wrapAngle(angle + 0.52359873f);
@@ -247,8 +247,8 @@ extern "C" void func_002330FC(Title *self, void *step)
             phase = 99;
         } else {
             f32 t = (f32)remaining / duration;
-            f32 a = func_0036DA14(angle) * t;
-            f32 b = func_0036DA14(angle * 0.5f) * t;
+            f32 a = fastSin(angle) * t;
+            f32 b = fastSin(angle * 0.5f) * t;
             sx += a * 0.09f;
             sy -= a * 0.04f;
             centerX = 0.5f;

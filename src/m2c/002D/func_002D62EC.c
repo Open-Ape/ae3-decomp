@@ -42,7 +42,7 @@ void func_0026CD6C(f32);
 void func_0026CCF0(f32);
 u8 *func_002D9818(s32);
 s32 func_0038AA78(void *, s32);
-void func_0035AB88(Key *, const char *);
+void Octaword_fromText(Key *, const char *);
 void func_00362178(Key *);
 extern char D_00699D38[];
 extern char D_006FD330[];
@@ -66,7 +66,7 @@ void func_002D62EC(Self *self)
         if (func_0038AA78(pad, 0) == 9) {
             if (self->mode & 0x8000) {
                 func_0026CCF0(3.0f);
-                func_0035AB88(&key, D_006FD330);
+                Octaword_fromText(&key, D_006FD330);
                 func_00362178(&key);
                 self->step++;
                 self->mode |= 0x4000;

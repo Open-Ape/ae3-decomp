@@ -10,7 +10,7 @@ extern const char D_0070C710[];
 s32 func_00246370(void);
 void func_002464B0(void *, s32, f32, f32);
 void func_00168AD8(f32, f32);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s128 func_0047DACC(s128, f32);
 void *func_00165518(void *, Name *, s128, s128);
 s32 func_00362178(Name *);
@@ -28,7 +28,7 @@ void func_0032A928(void *self)
 
     func_002464B0(target, func_00246370(), 1.0f, 1.0f);
     func_00168AD8(1.0f, 0.3f);
-    *key = func_0035AB88(D_0070C710);
+    *key = Octaword_fromText(D_0070C710);
     Vec point = (Vec)func_0047DACC(M2C_FIELD(self, s128 *, 0x80), M2C_FIELD(self, f32 *, 0xBC));
     Vec up = (Vec)m2c_ee_vec4_bits(zero, 6.0f, zero, zero);
     s128 xy = m2c_ee_ppacw_bits(1.5f, 1.5f);

@@ -1,6 +1,6 @@
-// func_002656D0: appends the value to the name list of entry `index` of the first list in the manager D_006496D8, when the manager
-// exists and the index is in range. The entry pointer goes through a temporary with an empty destructor, which
-// keeps the call a jal as in retail (a plain call becomes a tail jump).
+// func_002656D0: appends the value to the name list of entry `index` of the first list in the manager D_006496D8,
+// when the manager exists and the index is in range. The entry pointer goes through a temporary with an empty
+// destructor, which keeps the call a jal as in retail (a plain call becomes a tail jump).
 #include "common.h"
 
 struct String;

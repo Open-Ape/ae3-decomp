@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
-void *func_0020B130();
-void *func_0020B3F4();
+void *entities_find_0020B130();
+void *EntityHandle_assign();
 void **func_0020B468(s32);
-void func_0035AB88(void *, const char *);
+void Octaword_fromText(void *, const char *);
 int sprintf(char *, const char *, ...);
 extern s128 D_006B8BA0;
 extern const char D_006B8BB0[];
@@ -26,9 +26,9 @@ void func_00442274(s32 arg0) {
     var_s3 = 0;
     do {
         sprintf(text, D_006B8BB0, var_s3);
-        func_0035AB88(&key, text);
+        Octaword_fromText(&key, text);
         var_s3 += 1;
-        func_0020B3F4(var_s1, func_0020B130(&key));
+        EntityHandle_assign(var_s1, entities_find_0020B130(&key));
         *var_s2 = 0;
         temp_a0 = var_s1;
         var_s1 += 8;
@@ -42,7 +42,7 @@ void func_00442274(s32 arg0) {
     var_s1_2 = arg0 + 0x188;
 
     do {
-        func_0020B3F4(var_s1_2, 0);
+        EntityHandle_assign(var_s1_2, 0);
         var_s1_2 += 8;
         *var_s0 = 0;
         var_s2_2 -= 1;

@@ -3,7 +3,7 @@
 #include "m2c_macros.h"
 void free(void *);
 void func_00165220(void *);
-void func_0020B3B8(void *);
+void EntityHandle_destruct(void *);
 void func_00275C90(s128 *);
 void func_003122E0(s128 *);
 void func_003154D8(s128 *);
@@ -57,7 +57,7 @@ void func_0030FB0C(void *arg0) {
     func_0044BEC8(((u8 *)temp_s0_5 + 0xF0));
     func_005637CC((s32)((u8 *)temp_s0_5 + 0xE0));
 #endif
-    func_0020B3B8(((u8 *)temp_s0_5 + 0x70));
+    EntityHandle_destruct(((u8 *)temp_s0_5 + 0x70));
     items = (Array *)(temp_s0_5 + 1);
     end = M2C_FIELD(temp_s0_5, Item **, 0x14);
     p = M2C_FIELD(temp_s0_5, Item **, 0x10);

@@ -9,7 +9,7 @@ typedef struct {
 void *func_001652F0(void *);
 void *func_0016533C(void *);
 void *func_00165518(void *, Name *, s128, s128);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 
 typedef int v4si __attribute__((vector_size(16)));
 
@@ -45,7 +45,7 @@ void func_003482C0(u8 **self, Handle *out, s32 slot, const char *text, f32 scale
     Effect *effect;
     s128 *position;
 
-    func_0035AB88(&key, text);
+    Octaword_fromText(&key, text);
     position = (s128 *)(base + 0x4C0);
     func_00165518(&handle, &key, *position, scaleVector(scale));
     effect = func_0016533C(&handle);

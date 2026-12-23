@@ -12,12 +12,12 @@ static inline v4si ZeroBytes(v4si v)
 }
 
 struct Name;
-extern "C" void func_0035AB88(Name *, const char *);
+extern "C" void Octaword_fromText(Name *, const char *);
 
 struct Name {
     v4si q0;
     v4si q1;
-    Name(const char *s) { func_0035AB88(this, s); }
+    Name(const char *s) { Octaword_fromText(this, s); }
 };
 
 /* Layout inferred from the masked name test and the parallel table writes. */

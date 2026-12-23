@@ -1,5 +1,6 @@
-// GCC 3.2 libstdc++ __pad<char, char_traits<char> >::_S_pad (num_put field padding), built -O2 like the rest of libstdc++.
-// func_00416640 = locale copy ctor, func_00416420 = ~locale, func_00417998 = use_facet<ctype<char> >, vtable+0x28 = do_widen.
+// GCC 3.2 libstdc++ __pad<char, char_traits<char> >::_S_pad (num_put field padding), built -O2 like the rest of
+// libstdc++. func_00416640 = locale copy ctor, func_00416420 = ~locale, func_00417998 = use_facet<ctype<char> >,
+// vtable+0x28 = do_widen.
 typedef unsigned int size_t;
 extern "C" void *memset(void *, int, size_t);
 extern "C" void *memcpy(void *, const void *, size_t);

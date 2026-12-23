@@ -10,7 +10,7 @@ register Vec unit asm("vf0");
 
 extern "C" {
 f32 func_0035A704(f32, s32);
-f32 func_0036DA14(f32);
+f32 fastSin(f32);
 }
 
 static inline f32 GetX(Vec v)
@@ -62,9 +62,9 @@ extern "C" Vec func_0035A8D0(const Vec *from, const Vec *to, f32 t)
     }
     if (cosine < 0.95f) {
         f32 angle = func_0035A704(cosine, 1);
-        f32 sine = func_0036DA14(angle);
-        f32 b = func_0036DA14(angle * t);
-        f32 a = func_0036DA14(angle * (1.0f - t));
+        f32 sine = fastSin(angle);
+        f32 b = fastSin(angle * t);
+        f32 a = fastSin(angle * (1.0f - t));
         return Scale(Add(Scale(*from, a), Scale((Vec)q, b)), 1.0f / sine);
     }
     return Normalize(Add(Scale(*from, 1.0f - t), Scale((Vec)q, t)));

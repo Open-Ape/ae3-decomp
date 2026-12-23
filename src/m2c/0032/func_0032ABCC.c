@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 M2C_UNK func_00165220(s32);
-M2C_UNK func_0020AF68(void *);
+M2C_UNK Entity_kill(void *);
 s32 (***func_0032161C())(M2C_UNK);
 extern s32 *D_00697CF8;
 
@@ -17,5 +17,5 @@ void func_0032ABCC(void *arg0) {
         M2C_FIELD(arg0, void ***, 0x68) = NULL;
     }
     func_0031C390(D_00697CF8, arg0);
-    func_0020AF68(arg0);
+    Entity_kill(arg0);
 }

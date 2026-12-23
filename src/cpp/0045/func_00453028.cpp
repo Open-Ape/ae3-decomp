@@ -62,7 +62,7 @@ struct Target {
 };
 
 extern "C" {
-Target *func_00221644();
+Target *getPlayer();
 u128 func_0036F83C(Track *);
 u128 func_0044BD80(u128, s32, f32);
 void func_00453028(Object *self);
@@ -75,7 +75,7 @@ inline void ElemRef::operator=(f32 f) const
 
 void func_00453028(Object *self)
 {
-    Vec4 position = func_00221644()->position;
+    Vec4 position = getPlayer()->position;
     f32 x = position[0] + 120.0f;
     x *= 1.0f / 240.0f;
     f32 near = maxf(minf(x, 1.0f), 0.0f);

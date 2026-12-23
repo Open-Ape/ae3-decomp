@@ -10,8 +10,8 @@ struct Matrix;
 extern "C" {
 void func_00441F40(Matrix *);
 s128 func_0044C3C8(s128, f32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 Matrix *func_00359E74(Matrix *, s128);
 }
 
@@ -66,12 +66,12 @@ static inline Vec up()
 static inline s128 axisAngle(Vec axis, f32 angle)
 {
     f32 half = angle * 0.5f;
-    f32 sine = func_0036DA14(half);
+    f32 sine = fastSin(half);
     Vec scaled = __builtin_mips5900_vmulf(15, axis, sine, axis);
     /* matching device: keep the product in its own vector register before it moves to the argument. */
     asm("" : "=j"(scaled) : "0"(scaled));
     s128 xyz = (s128)scaled;
-    return func_0044C3C8(xyz, func_0036DBF4(half));
+    return func_0044C3C8(xyz, fastCos(half));
 }
 
 static inline Matrix toMatrix(s128 rotation)
@@ -98,7 +98,7 @@ static inline Vec rotate(const Matrix &m, Vec v)
 extern "C" Vec func_00187F68(const Vec &from, const Vec &to, f32 angle)
 {
     f32 cosine = dot(from, to);
-    if (func_0036DBF4(angle) < cosine)
+    if (fastCos(angle) < cosine)
         return to;
     // Opposite directions have no usable cross product, so turn around the Y axis.
     Vec axis;

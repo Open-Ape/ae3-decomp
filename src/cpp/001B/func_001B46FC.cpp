@@ -24,7 +24,7 @@ struct Name {
 };
 
 extern "C" {
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 extern Name D_006D56F0, D_006D5710, D_006D5730;
 extern char D_006D5560[];
 void *func_00181858(const Name *);
@@ -65,12 +65,12 @@ struct Owner001B46FC {
 extern "C" void func_001B46FC(Owner001B46FC *self, s32, const char **args)
 {
     Name key;
-    func_0035AB88(&key, args[0]);
+    Octaword_fromText(&key, args[0]);
     Name expected, other;
     expected = D_006D56F0;
     if (key == expected) {
         Model001B46FC *model = self->state;
-        func_0035AB88(&other, args[1]);
+        Octaword_fromText(&other, args[1]);
         model->first = func_00181858(&other);
         return;
     }
@@ -78,7 +78,7 @@ extern "C" void func_001B46FC(Owner001B46FC *self, s32, const char **args)
     if (key == other) {
         s32 table = func_00246F88(D_006D5560, func_001C8258());
         Model001B46FC *model = self->state;
-        func_0035AB88(&expected, args[1]);
+        Octaword_fromText(&expected, args[1]);
         model->second = func_001C8214((u8 **)table, expected);
         return;
     }
@@ -87,13 +87,13 @@ extern "C" void func_001B46FC(Owner001B46FC *self, s32, const char **args)
         Name local;
         Pose001B46FC *pose = self->state->pose;
         s128 left[3] = { pose->c, pose->b, pose->a };
-        func_0035AB88(&local, args[1]);
-        func_0035AB88(&expected, args[1]);
+        Octaword_fromText(&local, args[1]);
+        Octaword_fromText(&expected, args[1]);
         func_001B992C(self->state->left, self->state->handle, local, expected, left[2], left[1], left[0]);
         pose = self->state->pose;
         s128 right[3] = { pose->c, pose->b, pose->a };
-        func_0035AB88(&local, args[2]);
-        func_0035AB88(&expected, args[2]);
+        Octaword_fromText(&local, args[2]);
+        Octaword_fromText(&expected, args[2]);
         func_001B992C(self->state->right, self->state->handle, local, expected, right[2], right[1], right[0]);
         self->state->count += 2;
     }

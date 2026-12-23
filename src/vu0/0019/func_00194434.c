@@ -26,7 +26,7 @@ void func_0028552C(void *, s128, f32, void *, u8);
 void func_0044BE94(List *);
 extern const u128 D_006D1C70;
 typedef long long v2di __attribute__((vector_size(16)));
-int func_00221668(int);
+int isPlayer(int);
 int func_00191860(Owner *, u128, u128, int, int);
 
 static inline int is1(int h) { return h == 1; }
@@ -115,7 +115,7 @@ void func_00194434(Handler *self, Event *ev, Arg *args)
         delta = normalize(delta);
         f.msg.bits = (u128)delta;
         int hit = t->vt[6](t, self->owner->id, p->value, &f.msg);
-        if (!self->owner->done && is1(hit) && func_00221668((int)t)) {
+        if (!self->owner->done && is1(hit) && isPlayer((int)t)) {
             Transform *tr = &f.other;
             func_00441F40(tr);
             t->vt[3](t, D_006D1C70, tr);

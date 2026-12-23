@@ -6,8 +6,8 @@
 s128 func_001066C0(s128, s128, f32);
 s128 func_00108830(void);
 typedef struct { s128 a, b; } Name;
-void *func_0020B130(const Name *);
-Name func_0035AB88(const char *);
+void *entities_find_0020B130(const Name *);
+Name Octaword_fromText(const char *);
 extern const char D_006C0100[];
 
 typedef float v4sf __attribute__((vector_size(16)));
@@ -55,11 +55,11 @@ void func_0047D9E0(void *self) {
     s128 pair;
     s128 flat;
 
-    frame.key = func_0035AB88(D_006C0100);
-    if (func_0020B130(&frame.key) != NULL) {
+    frame.key = Octaword_fromText(D_006C0100);
+    if (entities_find_0020B130(&frame.key) != NULL) {
         sum = func_00108830();
-        frame.target = func_0035AB88(D_006C0100);
-        sum = EE_vadd_xyzw(sum, M2C_FIELD(func_0020B130(&frame.target), s128 *, 0x30));
+        frame.target = Octaword_fromText(D_006C0100);
+        sum = EE_vadd_xyzw(sum, M2C_FIELD(entities_find_0020B130(&frame.target), s128 *, 0x30));
         /* matching device: retain the vector sum before scaling. */
         __asm__("" : "+r"(sum));
         s32 halfBits = 0x3F000000;

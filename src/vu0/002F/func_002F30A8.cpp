@@ -248,7 +248,7 @@ s32 func_00362A4C(const char *, s32);
 void func_00362C94(s32);
 void func_00362DA4(s32, f32);
 /* matching device: throw() here and on func_002540E4 keeps exception tables out of the function. */
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 s32 func_00362178(const Name &);
 void *func_002716BC();
 s32 func_003713F8(void *, const Name &);
@@ -273,8 +273,8 @@ void func_002F2EAC(Obj *, s32);
 void func_002F2F78(Obj *);
 void func_002F2DBC(Obj *, u8);
 s128 func_0044BD3C(f32, f32, f32, f32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 v4sf *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 void func_002F30A8(Obj *self, Step *step);
 }
@@ -314,8 +314,8 @@ static inline Matrix Translate(Vec4 t)
 static inline Matrix RotY(f32 a)
 {
     Matrix m;
-    f32 s = func_0036DA14(a);
-    f32 c = func_0036DBF4(a);
+    f32 s = fastSin(a);
+    f32 c = fastCos(a);
     u128 r0 = MakeVec4(c, 0.0f, -s, 0.0f);
     u128 r1 = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f);
     u128 r2 = func_0044BD3C(s, 0.0f, c, 0.0f);
@@ -330,8 +330,8 @@ static inline Matrix RotY(f32 a)
 static inline Matrix RotX(f32 a)
 {
     Matrix m;
-    f32 s = func_0036DA14(a);
-    f32 c = func_0036DBF4(a);
+    f32 s = fastSin(a);
+    f32 c = fastCos(a);
     u128 r0 = MakeVec4(1.0f, 0.0f, 0.0f, 0.0f);
     u128 r1 = func_0044BD3C(0.0f, c, s, 0.0f);
     u128 r2 = func_0044BD3C(0.0f, -s, c, 0.0f);
@@ -346,8 +346,8 @@ static inline Matrix RotX(f32 a)
 static inline Matrix RotZ(f32 a)
 {
     Matrix m;
-    f32 s = func_0036DA14(a);
-    f32 c = func_0036DBF4(a);
+    f32 s = fastSin(a);
+    f32 c = fastCos(a);
     u128 r0 = MakeVec4(c, s, 0.0f, 0.0f);
     u128 r1 = func_0044BD3C(-s, c, 0.0f, 0.0f);
     u128 r2 = func_0044BD3C(0.0f, 0.0f, 1.0f, 0.0f);
@@ -387,7 +387,7 @@ static inline bool IsLocked(u8 value)
 }
 static inline void Unlock(const char *key)
 {
-    func_00371424(func_002716BC(), func_0035AB88(key), 1);
+    func_00371424(func_002716BC(), Octaword_fromText(key), 1);
 }
 
 // Replaces the background music without starting it.
@@ -396,7 +396,7 @@ static inline void Close(Snd *s)
     if ((u8)func_0037052C(s->handle)) {
         func_00362D14(s->handle, 0);
         func_00362C1C(s->handle);
-        s->name = func_0035AB88("");
+        s->name = Octaword_fromText("");
     }
 }
 
@@ -405,7 +405,7 @@ static inline void Load(Snd *s, const char *bgm)
     Close(s);
     s->playing = 0;
     s->f44 = 0;
-    s->name = func_0035AB88(bgm);
+    s->name = Octaword_fromText(bgm);
     s->handle = func_00362A4C(bgm, 1);
     s->volume = 1.0f;
 }
@@ -435,7 +435,7 @@ static inline void Show(Obj *self)
 {
     Drop(self->monitor);
     self->monitor =
-        func_001E8BE8("monitor", D_00695720[self->shot].scenes[self->page], func_0035AB88("minigame_manual"));
+        func_001E8BE8("monitor", D_00695720[self->shot].scenes[self->page], Octaword_fromText("minigame_manual"));
     func_001E744C(func_003704E8(self->monitor), 1);
     func_001E7484(func_003704E8(self->monitor), 1);
     func_001E7490(func_003704E8(self->monitor), 0);
@@ -447,7 +447,7 @@ void func_002F30A8(Obj *self, Step *step)
     switch (func_0025B1E0(step)) {
     case 0:
         self->finished = 0;
-        self->needed = D_00695450[func_003713F8(func_002716BC(), func_0035AB88("apefist_round"))];
+        self->needed = D_00695450[func_003713F8(func_002716BC(), Octaword_fromText("apefist_round"))];
         self->wins[0] = 0;
         self->wins[1] = 0;
         self->fD20 = 0;
@@ -596,7 +596,7 @@ void func_002F30A8(Obj *self, Step *step)
         self->fighters[0]->opponent = self->fighters[1];
         self->fighters[1]->opponent = self->fighters[0];
         {
-            f32 life = D_00695458[func_003713F8(func_002716BC(), func_0035AB88("apefist_life"))];
+            f32 life = D_00695458[func_003713F8(func_002716BC(), Octaword_fromText("apefist_life"))];
 
             self->fighters[0]->setLife(life);
             self->fighters[1]->life = life >? 0.0f;
@@ -625,7 +625,7 @@ void func_002F30A8(Obj *self, Step *step)
         if (self->wins[0] >= self->needed || self->wins[1] >= self->needed) {
             if (self->mode->players == 1) {
                 if (self->wins[0] >= self->needed && self->characters[1] == 11) {
-                    u8 value = func_003713F8(func_002716BC(), func_0035AB88("apefist_clear"));
+                    u8 value = func_003713F8(func_002716BC(), Octaword_fromText("apefist_clear"));
 
                     if (IsLocked(value)) {
                         func_0026FAC0(D_00649910, 1000);
@@ -667,7 +667,7 @@ void func_002F30A8(Obj *self, Step *step)
         const char *bgm = "s_28";
         Name name = self->snd->name;
 
-        if (name != func_0035AB88(bgm)) {
+        if (name != Octaword_fromText(bgm)) {
             Load(self->snd, bgm);
         }
         func_002F2EAC(self, D_00695720[self->shot].field);
@@ -729,7 +729,7 @@ void func_002F30A8(Obj *self, Step *step)
     case 6:
         if ((s32)func_0038AA78(&D_00699D38[0], 0) == 5 || (s32)func_0038AA78(&D_00699D38[0], 0) == 9) {
             self->page++;
-            func_00362178(func_0035AB88("COM3_NSYS_OK"));
+            func_00362178(Octaword_fromText("COM3_NSYS_OK"));
             if (D_00695720[self->shot].scenes[self->page]) {
                 Show(self);
             } else {

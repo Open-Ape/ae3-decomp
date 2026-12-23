@@ -45,8 +45,8 @@ inline void *operator new(__SIZE_TYPE__, void *place)
 
 #define BUILD_PAIR(pair, a, b)     \
     OLD_CONTENTS_DEAD();           \
-    func_0035AB88(&pair.first, a); \
-    func_0035AB88(&pair.second, b)
+    Octaword_fromText(&pair.first, a); \
+    Octaword_fromText(&pair.second, b)
 
 #define INITIALIZING (((priority ^ 0xFFFF) | (init ^ 1)) == 0)
 #define FINALIZING (((priority ^ 0xFFFF) | init) == 0)
@@ -54,7 +54,7 @@ inline void *operator new(__SIZE_TYPE__, void *place)
 struct Registry;
 
 extern "C" {
-void func_0035AB88(Name *name, const char *text);
+void Octaword_fromText(Name *name, const char *text);
 void func_00318880(Registry *registry);
 void func_00318968(Registry *registry);
 
@@ -135,31 +135,31 @@ void func_001AD3F0(s32 init, s32 priority)
     NamePair pair10, pair11, pair12, pair13, pair14, pair15, pair16, pair17, pair18, pair19;
 
     if (INITIALIZING) {
-        func_0035AB88(&D_00734130, D_006D3D08);
+        Octaword_fromText(&D_00734130, D_006D3D08);
     }
     if (INITIALIZING) {
-        func_0035AB88(&D_00734150, D_006D43D8);
+        Octaword_fromText(&D_00734150, D_006D43D8);
     }
     if (INITIALIZING) {
-        func_0035AB88(&D_00734170, D_006D43E8);
+        Octaword_fromText(&D_00734170, D_006D43E8);
     }
     if (INITIALIZING) {
-        func_0035AB88(&D_00734190, D_006D43F8);
+        Octaword_fromText(&D_00734190, D_006D43F8);
     }
     if (INITIALIZING) {
-        func_0035AB88(&D_007341B0, D_006D4408);
+        Octaword_fromText(&D_007341B0, D_006D4408);
     }
     if (INITIALIZING) {
-        func_0035AB88(&D_007341D0, D_006D4418);
+        Octaword_fromText(&D_007341D0, D_006D4418);
     }
     if (INITIALIZING) {
-        func_0035AB88(&D_007341F0, D_006D4428);
+        Octaword_fromText(&D_007341F0, D_006D4428);
     }
     if (INITIALIZING) {
-        func_0035AB88(&D_00734210, D_006D4438);
+        Octaword_fromText(&D_00734210, D_006D4438);
     }
     if (INITIALIZING) {
-        func_0035AB88(&D_00734230, D_006D4448);
+        Octaword_fromText(&D_00734230, D_006D4448);
     }
     if (INITIALIZING) {
         D_00734250.v = makeVec4(0.0f, 10000.0f, 0.0f, 1.0f);
@@ -241,16 +241,16 @@ void func_001AD3F0(s32 init, s32 priority)
         *entry++ = pair19;
     }
     if (INITIALIZING) {
-        func_0035AB88(&D_00734760, D_006D4700);
+        Octaword_fromText(&D_00734760, D_006D4700);
     }
     if (INITIALIZING) {
-        func_0035AB88(&D_00734780, D_006D4718);
+        Octaword_fromText(&D_00734780, D_006D4718);
     }
     if (INITIALIZING) {
-        func_0035AB88(&D_007347A0, D_006D4730);
+        Octaword_fromText(&D_007347A0, D_006D4730);
     }
     if (INITIALIZING) {
-        func_0035AB88(&D_007347C0, D_006D4740);
+        Octaword_fromText(&D_007347C0, D_006D4740);
     }
     if (INITIALIZING) {
         func_00318880(&D_0063F430);

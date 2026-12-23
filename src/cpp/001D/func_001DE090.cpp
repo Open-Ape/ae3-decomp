@@ -81,12 +81,12 @@ extern "C" {
 extern const char D_006DB430[], D_006DB448[], D_006DB450[], D_006DB458[];
 extern Selection D_00735B80;
 extern u8 D_00735B70;
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 }
 
 inline void select(const char *key, s16 code)
 {
-    D_00735B80.name = func_0035AB88(key);
+    D_00735B80.name = Octaword_fromText(key);
     D_00735B80.code = code;
 }
 }

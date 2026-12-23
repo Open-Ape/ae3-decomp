@@ -57,8 +57,8 @@ extern "C" {
 void func_00254094(s32, f32);
 void func_002540E4(s32, u128, u128, u128, f32);
 void func_00362178(Name *);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 void *func_0038AA78(void *, s32);
 void func_0038ADB4(void *);
 void func_0038B048(void *, s32);
@@ -158,8 +158,8 @@ void func_00204BB4(void) {
     func_004D1610(D_00647808);
     cam = D_006477F8;
     target = &cam->target;
-    s = -func_0036DA14(cam->angle);
-    c = -func_0036DBF4(cam->angle);
+    s = -fastSin(cam->angle);
+    c = -fastCos(cam->angle);
     d1.value = target;
     d1.axis = 0;
     At(&a1, &cam->pos, 0);

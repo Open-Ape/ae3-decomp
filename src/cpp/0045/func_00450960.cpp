@@ -13,7 +13,7 @@ extern int D_006A3A28, D_006A39F8, D_006A3938, D_006A3908, D_006A38D8;
 extern int D_006BA2A0, D_006BA2A8, D_006BA2B8;
 extern char D_006BA198[];
 /* matching device: throw() avoids exception cleanup code for temporary menu entries. */
-extern "C" void *func_0020B130(Name *) throw();
+extern "C" void *entities_find_0020B130(Name *) throw();
 extern "C" int func_0010F778(void *, int) throw();
 
 struct Entry {
@@ -69,7 +69,7 @@ struct Label : InlineOption {
 extern "C" void func_00450960(Owner *self)
 {
     if (func_00450C48(self)) {
-        void *source = *(void **)((u8 *)func_0020B130(&self->name) + 0xE0);
+        void *source = *(void **)((u8 *)entities_find_0020B130(&self->name) + 0xE0);
         Menu menu;
         Menu *m = &menu;
         func_0015DB9C(m);

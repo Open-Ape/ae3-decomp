@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 void func_001656F4();
-void func_0020B0E4();
+void entities_setRunningKinds();
 int func_0020BA94();
 void func_0020C2D8();
 void func_0020C5CC();
@@ -16,7 +16,7 @@ s32 func_004D8524(void *arg0) {
 
     if (M2C_FIELD(arg0, u8 *, 0xC0) != 0) {
         func_004D85D4(arg0);
-        func_0020B0E4(0);
+        entities_setRunningKinds(0);
         func_001656F4(1);
         func_0020C5CC(0);
         M2C_FIELD(arg0, _Bool *, 0xC0) = 0U;

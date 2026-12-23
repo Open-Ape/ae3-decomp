@@ -23,7 +23,7 @@ extern f32 D_00635484;
 extern u8 D_006354F6;
 extern s128 D_006F6F60;
 extern const Name D_006F7120, D_006F7140;
-Owner *func_00221644();
+Owner *getPlayer();
 void *func_00498A38(s32);
 void func_0038D0A8(void *, s32, f32, f32, f32, f32);
 s32 func_00362178(const Name &);
@@ -32,7 +32,7 @@ s32 func_00362178(const Name &);
 extern "C" void func_002B1258(WarningMeter *self)
 {
     bool hidden = false;
-    Owner *owner = func_00221644();
+    Owner *owner = getPlayer();
     if (owner)
         hidden = owner->find(D_006F6F60)->kind() == 15;
     if (self->shown) {

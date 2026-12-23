@@ -15,7 +15,7 @@ f32 atoff(const char *);
 s32 strcmp(const char *, const char *);
 u32 strlen(const char *);
 char *strcpy(char *, const char *);
-WorldName func_0035AB88(const char *);
+WorldName Octaword_fromText(const char *);
 void func_0036D610(void **map, const WorldName *key, void *value); /* adds an entry */
 }
 
@@ -24,7 +24,7 @@ extern "C" void func_00523374(WorldInfoParser *self, const char **attributes)
     WorldInfo *world = worldInfo();
     for (; *attributes; attributes += 2) {
         if (strcmp(attributes[0], D_006EF778) == 0) {
-            self->stage->name = func_0035AB88(attributes[1]);
+            self->stage->name = Octaword_fromText(attributes[1]);
         } else if (strcmp(attributes[0], D_006EF780) == 0) {
             self->stage->norma = atoi(attributes[1]);
         } else if (strcmp(attributes[0], D_006EF788) == 0) {

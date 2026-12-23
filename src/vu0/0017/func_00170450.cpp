@@ -106,7 +106,7 @@ extern "C" {
 extern const Name D_006CE2A0, D_006CE2C0, D_006CE2E0, D_006CE300, D_006CE320, D_006CE340, D_006CE360, D_006CE380,
     D_006CE3A0, D_006CE3C0, D_006CE3E0, D_006CE400, D_006CE420;
 extern char D_006CE440[], D_006CE448[], D_006CE450[], D_006CE458[];
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 s32 atoi(const char *);
 f32 atoff(const char *);
 s32 strcmp(const char *, const char *);
@@ -128,11 +128,11 @@ Pose func_0027641C(Model *, const Name &);
 s128 func_0017042C(u8 *);
 const Basis *func_00275FF8(Model *);
 /* matching device: the definitions take the name and the text as plain integers. */
-void *func_00239090(const Name &, const char *, u128, u128, s32);
-void *func_00238F04(const Name &, const char *, u128, u128, s32);
-void *func_00239290(const Name &, const char *, u128, u128, s32, s32);
-void *func_00238F88(const Name &, const char *, u128, u128, s32, s32);
-void *func_00239114(const Name &, const char *, u128, s32);
+void *StoneEntity_006AEA10_create(const Name &, const char *, u128, u128, s32);
+void *BulletEntity_006AEAB8_create(const Name &, const char *, u128, u128, s32);
+void *ReturnBulletEntity_create(const Name &, const char *, u128, u128, s32, s32);
+void *MissileEntity_create(const Name &, const char *, u128, u128, s32, s32);
+void *ShockWaveEntity_create(const Name &, const char *, u128, s32);
 }
 
 static inline u128 DirOf(Model *m) { return (u128)m->dir; }
@@ -140,7 +140,7 @@ static inline s32 Mode(Body *b) { return b->unk7F4; }
 
 extern "C" void func_00170450(Self *self, s32 a1, s32 a2, char **argv)
 {
-    Name cmd = func_0035AB88(argv[0]);
+    Name cmd = Octaword_fromText(argv[0]);
 
     if (cmd == Name(D_006CE2A0)) {
         if (strcmp(argv[2], D_006CE440) == 0) {
@@ -180,7 +180,7 @@ extern "C" void func_00170450(Self *self, s32 a1, s32 a2, char **argv)
         return;
     }
     if (cmd == Name(D_006CE300)) {
-        Pose p = func_00277E6C(self->body->model, func_0035AB88(argv[2]));
+        Pose p = func_00277E6C(self->body->model, Octaword_fromText(argv[2]));
         s128 r = func_0017042C(self->body->unk10);
         u128 pos = p.pos;
         Vec delta = __builtin_mips5900_vsub(15, (Vec)r, (Vec)pos, (Vec)r);
@@ -190,11 +190,11 @@ extern "C" void func_00170450(Self *self, s32 a1, s32 a2, char **argv)
         Vec dir = self->body->model->dir;
         dir = __builtin_mips5900_vmulf(15, dir, len, dir);
         Vec to = __builtin_mips5900_vadd(15, (Vec)pos, dir, dir);
-        func_00239090(Name(D_006CE320), argv[1], pos, SetY((u128)to, h), self->body->unk14);
+        StoneEntity_006AEA10_create(Name(D_006CE320), argv[1], pos, SetY((u128)to, h), self->body->unk14);
         return;
     }
     if (cmd == Name(D_006CE340)) {
-        Pose p = func_00277E6C(self->body->model, func_0035AB88(argv[2]));
+        Pose p = func_00277E6C(self->body->model, Octaword_fromText(argv[2]));
         const Basis *m = func_00275FF8(self->body->model);
         Vec v;
         /* matching device: reserve a scratch register without a move. The two masks overwrite X, Y, W and then Z
@@ -205,21 +205,21 @@ extern "C" void func_00170450(Self *self, s32 a1, s32 a2, char **argv)
         Vec o = __builtin_mips5900_vmulbc(15, m->x, v, 1, m->x);
         o = __builtin_mips5900_vmaddbc(15, o, m->y, v, 2, o);
         o = __builtin_mips5900_vmaddbc(15, o, m->z, v, 4, o);
-        func_00238F04(Name(D_006CE360), argv[1], p.pos, (u128)o, self->body->unk14);
+        BulletEntity_006AEAB8_create(Name(D_006CE360), argv[1], p.pos, (u128)o, self->body->unk14);
         return;
     }
     if (cmd == Name(D_006CE380)) {
-        Pose p = func_00277E6C(self->body->model, func_0035AB88(argv[2]));
-        func_00239290(Name(D_006CE3A0), argv[1], p.pos, DirOf(self->body->model), self->body->unk14, Mode(self->body));
+        Pose p = func_00277E6C(self->body->model, Octaword_fromText(argv[2]));
+        ReturnBulletEntity_create(Name(D_006CE3A0), argv[1], p.pos, DirOf(self->body->model), self->body->unk14, Mode(self->body));
         return;
     }
     if (cmd == Name(D_006CE3C0)) {
-        Pose p = func_00277E6C(self->body->model, func_0035AB88(argv[2]));
-        func_00238F88(Name(D_006CE3E0), argv[1], p.pos, DirOf(self->body->model), Mode(self->body), self->body->unk14);
+        Pose p = func_00277E6C(self->body->model, Octaword_fromText(argv[2]));
+        MissileEntity_create(Name(D_006CE3E0), argv[1], p.pos, DirOf(self->body->model), Mode(self->body), self->body->unk14);
         return;
     }
     if (cmd == Name(D_006CE400)) {
-        Pose p = func_0027641C(self->body->model, func_0035AB88(argv[2]));
-        func_00239114(Name(D_006CE420), argv[1], SetY(p.pos, GetY(self->body->model->pos)), self->body->unk14);
+        Pose p = func_0027641C(self->body->model, Octaword_fromText(argv[2]));
+        ShockWaveEntity_create(Name(D_006CE420), argv[1], SetY(p.pos, GetY(self->body->model->pos)), self->body->unk14);
     }
 }

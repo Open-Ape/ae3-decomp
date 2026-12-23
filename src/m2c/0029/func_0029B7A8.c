@@ -3,7 +3,7 @@
 s32 func_0020B944();
 s32 func_0020BAE8();
 void func_0020BD78(s32, s32, f32);
-s32 func_0035AB88();
+s32 Octaword_fromText();
 
 void func_0029B7A8(void *arg0)
 {
@@ -18,7 +18,7 @@ void func_0029B7A8(void *arg0)
         do {
             temp_t7 = (var_s1 * 0x18) + M2C_FIELD(arg0, s32 *, 4);
             var_s1 += 1;
-            func_0035AB88(sp, *temp_t7);
+            Octaword_fromText(sp, *temp_t7);
             temp_v0 = func_0020BAE8(sp);
             if (temp_v0 != 0) {
                 func_0020B944(temp_v0);

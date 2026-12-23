@@ -1,6 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
-void func_0037A6DC(void *, f32);
+void Timer_set(void *, f32);
 typedef s32 (*Callback)(void *, void *);
 extern f32 D_00635488;
 
@@ -20,17 +20,17 @@ s32 func_006066C8(void *arg0)
     owner = M2C_FIELD(arg0, void **, 0);
     self = arg0;
     if (owner != 0) {
-        func_0037A6DC(sp, (M2C_FIELD(owner, f32 *, 0x650)) + (M2C_FIELD(self, f32 *, 0xC)));
+        Timer_set(sp, (M2C_FIELD(owner, f32 *, 0x650)) + (M2C_FIELD(self, f32 *, 0xC)));
         next = M2C_FIELD(self, void **, 0);
         M2C_FIELD(owner, f32 *, 0x650) = M2C_FIELD(sp, f32 *, 0x0);
         if ((M2C_FIELD(next, f32 *, 0x650)) < 0.0f) {
-            func_0037A6DC(sp + 0x4, 0.0f);
+            Timer_set(sp + 0x4, 0.0f);
             M2C_FIELD(next, f32 *, 0x650) = M2C_FIELD(sp, f32 *, 0x4);
         }
         owner = M2C_FIELD(self, void **, 0);
         limit = M2C_FIELD(self, f32 *, 4);
         if (limit <= (M2C_FIELD(owner, f32 *, 0x650))) {
-            func_0037A6DC(sp + 0x8, limit);
+            Timer_set(sp + 0x8, limit);
             int flag = M2C_FIELD(self, _Bool *, 0x11);
             M2C_FIELD(owner, f32 *, 0x650) = M2C_FIELD(sp, f32 *, 0x8);
 

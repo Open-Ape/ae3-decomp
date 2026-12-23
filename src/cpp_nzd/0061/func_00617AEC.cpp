@@ -30,8 +30,8 @@ extern "C" {
 extern const char D_0071D220[], D_0071D168[], D_0071D9B0[], D_0071D9B8[], D_0071D9C8[];
 extern const s128 D_0071D1F0;
 extern s32 D_00635480;
-void func_0035AB88(Name *, const char *);
-Actor *func_0020B130(const Name &);
+void Octaword_fromText(Name *, const char *);
+Actor *entities_find_0020B130(const Name &);
 void func_00385740(Parser *, const char *);
 const char *func_00385790(Parser *);
 s32 strcmp(const char *, const char *);
@@ -43,8 +43,8 @@ s32 atoi(const char *);
 extern "C" s32 func_00617AEC(Self *self, const char *line)
 {
     Name name;
-    func_0035AB88(&name, D_0071D220);
-    Actor *actor = func_0020B130(name);
+    Octaword_fromText(&name, D_0071D220);
+    Actor *actor = entities_find_0020B130(name);
     if (!actor)
         return 1;
 

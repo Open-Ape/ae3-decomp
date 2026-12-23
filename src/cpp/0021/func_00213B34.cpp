@@ -30,7 +30,7 @@ struct Table {
 
 extern "C" {
 extern const Name D_006E1DA0, D_006E1DC0;
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void func_003A5988(Table *, const Name *, const Name *);
 s32 lua_gettop(lua_State *);
 s32 lua_next(lua_State *, s32);
@@ -47,7 +47,7 @@ extern "C" void func_00213B34(lua_State *state, Table *self)
     lua_pushnil(state);
     while (lua_next(state, 2)) {
         if (lua_type(state, -2) == 4) {
-            Name key = func_0035AB88(lua_tostring(state, -2));
+            Name key = Octaword_fromText(lua_tostring(state, -2));
             if (key == Name(D_006E1DA0)) {
                 s32 list = lua_gettop(state);
                 lua_pushnil(state);
@@ -57,11 +57,11 @@ extern "C" void func_00213B34(lua_State *state, Table *self)
                     lua_pushnil(state);
                     if (lua_next(state, pair)) {
                         if (lua_type(state, -1) == 4)
-                            first = func_0035AB88(lua_tostring(state, -1));
+                            first = Octaword_fromText(lua_tostring(state, -1));
                         lua_settop(state, -2);
                         if (lua_next(state, pair)) {
                             if (lua_type(state, -1) == 4) {
-                                second = func_0035AB88(lua_tostring(state, -1));
+                                second = Octaword_fromText(lua_tostring(state, -1));
                                 func_003A5988(self, &first, &second);
                             }
                             lua_settop(state, -2);

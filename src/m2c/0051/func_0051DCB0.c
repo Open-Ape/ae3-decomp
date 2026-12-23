@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_0051C564(s32, s32);
+M2C_UNK Scene_DirLight_copy_construct(s32, s32);
 
 s32 func_0051DCB0(s32 arg0, s32 arg1, s32 arg2)
 {
@@ -21,7 +21,7 @@ s32 func_0051DCB0(s32 arg0, s32 arg1, s32 arg2)
       {
         if (var_s0 != 0)
         {
-          func_0051C564(var_s0, var_s1);
+          Scene_DirLight_copy_construct(var_s0, var_s1);
         }
         var_s1 += 0x60;
         var_s0 += 0x60;

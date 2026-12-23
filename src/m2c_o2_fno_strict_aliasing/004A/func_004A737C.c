@@ -22,7 +22,7 @@ typedef struct Obj {
     _Bool active;
 } Obj;
 
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 extern u8 D_006AA828[];
 
 void func_004A737C(Obj *obj)
@@ -49,8 +49,8 @@ void func_004A737C(Obj *obj)
     self->values[2] = 0;
     self->values[3] = 0;
     self->values[4] = 0;
-    func_0035AB88(&obj->names[0], empty);
-    func_0035AB88(&self->names[1], NULL);
+    Octaword_fromText(&obj->names[0], empty);
+    Octaword_fromText(&self->names[1], NULL);
     self->enabled = 1;
     self->active = 1;
     self->vector = 0;

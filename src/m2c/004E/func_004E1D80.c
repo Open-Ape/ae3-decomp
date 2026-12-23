@@ -2,9 +2,9 @@
 #include "m2c_macros.h"
 
 M2C_UNK func_0041A3B0();
-extern M2C_UNK D_006ADF90;
+extern M2C_UNK ScriptFunction_vtable;
 
 void func_004E1D80(M2C_UNK **arg0) {
-    *arg0 = &D_006ADF90;
+    *arg0 = &ScriptFunction_vtable;
     func_0041A3B0(arg0);
 }

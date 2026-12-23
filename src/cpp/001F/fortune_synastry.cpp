@@ -45,7 +45,7 @@ void func_0028E758(Menu *, s32, s32, const char *, const char *, const char *);
 void func_0028E96C(Menu *, s32, s32, const char *);
 void func_0028EA44(Menu *);
 void func_0028ED00(Menu *);
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 s32 func_003713F8(void *, const Name &);
 void func_00371424(void *, const Name &, s32);
 void *func_004D10A8(FortuneSynastry *, const char *, Handler, s32);
@@ -58,12 +58,12 @@ extern "C" void func_001F8334(FortuneSynastry *self, Step *step)
         func_0026CCF0(0.0f);
         func_00288498(3, 0x20, 0x20);
         func_0028E758(&self->menu, 0, 3, "/fortune", "fortune", "ui_yesno");
-        if ((u8)func_003713F8(func_00271668(), func_0035AB88("fortune_synastry")) == 1) {
+        if ((u8)func_003713F8(func_00271668(), Octaword_fromText("fortune_synastry")) == 1) {
             self->menu.state[0] = 1;
         } else {
             self->menu.state[0] = 0;
             self->menu.time[0] = self->menu.duration[0];
-            func_00371424(func_00271668(), func_0035AB88("fortune_synastry"), 1);
+            func_00371424(func_00271668(), Octaword_fromText("fortune_synastry"), 1);
         }
         func_0028E758(&self->menu, 1, 3, "/fortune", "fortune", "maku");
         self->menu.state[1] = 4;

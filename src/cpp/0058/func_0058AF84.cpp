@@ -54,7 +54,7 @@ void func_00344534(void *, s32);
 void *_Znwj(u32);
 void func_0058DECC(void *, void *);
 s32 func_00350970();
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void func_0033BE88(Fade *, Name *, Name *, s32);
 
 static inline Fade *makeFade(Panel *panel, s32 shown)
@@ -64,7 +64,7 @@ static inline Fade *makeFade(Panel *panel, s32 shown)
     none.lo = 0;
     none.hi = 0;
     Name spare; /* unused stack slot */
-    Name name = func_0035AB88("gm_g_knt_grd");
+    Name name = Octaword_fromText("gm_g_knt_grd");
     /* matching device: set up the first argument ahead of the two names. */
     register Fade *target asm("a0") = fade;
     asm("" : "+r"(target));

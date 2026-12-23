@@ -20,7 +20,7 @@ struct Config {
 
 extern "C" {
 void func_00441F40(void *) throw();
-void func_0035AB88(Name *, const char *) throw();
+void Octaword_fromText(Name *, const char *) throw();
 s32 func_0023C168(void *, const Name *) throw();
 s32 sprintf(char *, const char *, ...) throw();
 extern const char D_0070FB60[];
@@ -76,7 +76,7 @@ extern "C" void func_0033AF20(Group *self, Resource **resource, Config *cfg, s32
     self->scale = 1.0f;
 #endif
 
-    func_0035AB88(&local.base, cfg->base);
+    Octaword_fromText(&local.base, cfg->base);
     self->base = func_0023C168(model, &local.base);
 
     for (s32 i = 0; i < cfg->count; i++) {
@@ -94,7 +94,7 @@ extern "C" void func_0033AF20(Group *self, Resource **resource, Config *cfg, s32
     for (s32 i = 0; i < cfg->count; i++) {
         Item *p = &self->items[i];
         sprintf(local.buf, D_0070FB60, self->config.prefix, self->config.specs[i].suffix);
-        func_0035AB88(&local.primary, local.buf);
+        Octaword_fromText(&local.primary, local.buf);
         s32 id = func_0023C168(model, &local.primary);
         if (id < 0)
             return;
@@ -108,7 +108,7 @@ extern "C" void func_0033AF20(Group *self, Resource **resource, Config *cfg, s32
         /* matching device: finish the indexed address calculation before the call. */
         asm("" : "+r"(p));
         entry = p;
-        func_0035AB88(&local.secondary, self->config.specs[i++].other);
+        Octaword_fromText(&local.secondary, self->config.specs[i++].other);
         /* matching device: keep the optional ID in s2 across the lookup. */
         register s32 id asm("s2") = -1;
         /* matching device: keep the secondary name in the second lookup argument. */

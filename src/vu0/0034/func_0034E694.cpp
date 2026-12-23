@@ -172,13 +172,13 @@ extern const char D_00712E18[];
 extern const Name D_00712DF0;
 extern const State D_00712E10;
 Tween *func_00349E7C(void *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void *func_00165518(void *, s128 *, s128, s128);
 void *func_001652F0(u16 *);
 void func_0034AE28(Item *, s128, u8, s128);
 void func_00332428(void *, s32);
 s32 func_00352868(void *);
-s32 func_00221668(s32);
+s32 isPlayer(s32);
 s32 func_0034AB70();
 s32 func_0034ABE0();
 void func_00349778(void *, s32, s32, f32);
@@ -246,7 +246,7 @@ s32 func_0034E694(Action *self)
         START_TWEEN(motion->fade, func_0057F63C, fadeFrom, 128.0f, fadeTime);
     }
     if (stage == 0 && ratio < motion->t74) {
-        func_0035AB88(&name, D_00712E18);
+        Octaword_fromText(&name, D_00712E18);
         Vec offset = (Vec)m2c_ee_vec4_bits(0.0f, 0.0f, 0.0f, 0.0f);
         Vec point = __builtin_mips5900_vadd(15, (Vec)origin, offset, offset);
         s128 size = m2c_ee_vec4_bits(4.0f, 4.0f, 4.0f, 0.0f);
@@ -316,7 +316,7 @@ s32 func_0034E694(Action *self)
         stage = 2;
     }
     if (stage == 2 && ratio < 0.03f) {
-        if (!func_00221668(func_00352868(item))) {
+        if (!isPlayer(func_00352868(item))) {
             s32 id = pickMotion(self);
             if (self->kind == 2) {
                 func_00349778(body->sound, id, 4, 0.155f);
@@ -348,7 +348,7 @@ s32 func_0034E694(Action *self)
         Event *event = self->motion.event;
         if (event->time < 0.0f || event->time < ratio)
             break;
-        if (!func_00221668(func_00352868(item))) {
+        if (!isPlayer(func_00352868(item))) {
             if (event->motion != -1)
                 func_003497A8(body->sound, event->motion);
         }

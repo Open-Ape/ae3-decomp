@@ -61,7 +61,7 @@ void func_003138C4(Timer *, Model *, const Name *, f32);
 Matrix func_00277E6C(Model *, const Name *);
 void *func_00165518(s128 *, Name *, Vec, s128);
 s32 func_0036252C(const Name *, Vec, s32, s32, u8, s32, u8, f32);
-s32 func_00221668(void *);
+s32 isPlayer(void *);
 void func_0020C0F8(f32, f32, f32, f32);
 s32 func_00313A88(Timer *);
 f32 func_00313B34(Timer *, s32);
@@ -90,7 +90,7 @@ s32 func_0056B688(Action *p, s32 flags)
         func_0036252C(&name, point, 64, 64, 0, 0, 0, 1.0f);
         name = D_00707280;
         func_0036252C(&name, point, 64, 64, 0, 0, 0, 1.0f);
-        if (func_00221668(p->object))
+        if (isPlayer(p->object))
             func_0020C0F8(0.2f, 2.0f, 0.3f, 0.0f);
     } else if (func_00313A88(timer)) {
         p->active = 0;

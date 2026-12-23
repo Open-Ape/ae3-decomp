@@ -18,7 +18,7 @@ struct X {
     int arg18;
 };
 extern "C" void *_Znwj(unsigned int);
-extern "C" int func_0020B130(int);
+extern "C" int entities_find_0020B130(int);
 extern "C" void func_0056D460(void *, void *, int, int, Info *, int, int);
 extern "C" int func_00316174(Obj *, int);
 
@@ -30,7 +30,7 @@ extern "C" int func_0056CCEC(X *self, int arg)
             Info *info = self->info;
             int id = 0;
             if (info->count > 0)
-                id = func_0020B130(info->id);
+                id = entities_find_0020B130(info->id);
             void *n = _Znwj(0x5C);
             func_0056D460(n, owner, id, 0, self->info, self->arg18, 1);
             delete self->task;

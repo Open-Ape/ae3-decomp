@@ -25,8 +25,8 @@ struct Vehicle {
 extern "C" {
 void func_003A02D8(const Body *, Matrix *);
 Vec func_0044C3C8(Vec, f32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 }
 
 static inline f32 low(Vec v)
@@ -102,10 +102,10 @@ static inline Vec between(Vec a, Vec b)
 
 static inline Vec axisAngle(s128 axis, f32 half)
 {
-    f32 sine = func_0036DA14(half);
+    f32 sine = fastSin(half);
     Vec v = (Vec)axis;
     Vec xyz = __builtin_mips5900_vmulf(15, v, sine, v);
-    return func_0044C3C8(xyz, func_0036DBF4(half));
+    return func_0044C3C8(xyz, fastCos(half));
 }
 
 /* Quaternion product, the inline form of func_0044C3DC. */
@@ -134,9 +134,9 @@ extern "C" void func_0039CACC(Vehicle *self)
     func_003A02D8(&self->body, &m);
     Quat q;
     q.v = between(normalized(m.z), to);
-    if (above(q[1], func_0036DA14(0.03490657359f)))
+    if (above(q[1], fastSin(0.03490657359f)))
         q.v = axisAngle(vec4(0.0f, 1.0f, 0.0f, 0.0f), 0.03490657359f);
-    else if (below(q[1], -func_0036DA14(0.03490657359f)))
+    else if (below(q[1], -fastSin(0.03490657359f)))
         q.v = axisAngle(vec4(0.0f, 1.0f, 0.0f, 0.0f), -0.03490657359f);
     self->body.rotation = compose(q.v, self->body.rotation);
 }

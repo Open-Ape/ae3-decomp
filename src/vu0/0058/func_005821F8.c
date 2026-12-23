@@ -43,7 +43,7 @@ void func_001653D0(u16 *);
 void *func_00165578(void *, s128 *, s128);
 s32 func_00323F70(void *);
 s128 func_003451A0(void *);
-void func_0035AB88(void *, const char *);
+void Octaword_fromText(void *, const char *);
 extern const char D_00709EE0[], D_00709F60[], D_00709F78[], D_00709F90[];
 extern const State D_00709F58;
 f32 func_0057F644(f32);
@@ -79,7 +79,7 @@ s32 func_005821F8(void *self)
     if (func_00350988() == 3) {
         u16 handle[2];
         s128 key[2];
-        func_0035AB88(key, D_00709F60);
+        Octaword_fromText(key, D_00709F60);
         v4sf pos = SetY(M2C_FIELD(body, v4sf *, 0x20), M2C_FIELD(body, f32 *, 0x5C));
         func_00165578(handle, key, (s128)pos);
         func_001653D0(handle);

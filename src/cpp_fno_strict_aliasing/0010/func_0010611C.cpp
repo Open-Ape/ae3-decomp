@@ -15,7 +15,7 @@ struct Manager {
     virtual Target *find(s128 name);
 };
 
-extern "C" Manager *func_00221644();
+extern "C" Manager *getPlayer();
 extern "C" void func_00441F40(Matrix *);
 extern s128 D_006B9850;
 extern s8 D_0072DBE8;
@@ -28,10 +28,10 @@ extern "C" void func_0010611C(Matrix m, u8 repeat)
         D_0072DBE8 = 1;
     }
     D_0072DBF0 = m;
-    Manager *manager = func_00221644();
+    Manager *manager = getPlayer();
     s128 name = D_006B9850;
     manager->find(name)->apply(0, D_0072DBF0);
-    func_00221644()->find(name)->apply(1, D_0072DBF0);
+    getPlayer()->find(name)->apply(1, D_0072DBF0);
     if (repeat)
-        func_00221644()->find(name)->apply(0, D_0072DBF0);
+        getPlayer()->find(name)->apply(0, D_0072DBF0);
 }

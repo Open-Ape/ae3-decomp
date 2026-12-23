@@ -1,15 +1,15 @@
 #include "common.h"
 
 void *_Znwj(u32);
-void func_00567AF8(void *, s32, s128, s128, s32);
+void DummyMonkeyEntity_construct(void *, s32, s128, s128, s32);
 void func_00574428(void *, s32, s32, u8, s32, s32, s32);
 void func_00574B70(void *, s32, s128, u8, u8);
 void func_0057BAF8(void *, s32, s32, s128, u8);
 
-void *func_00310FEC(s32 arg0, s128 arg1, s128 arg2, s32 arg3)
+void *DummyMonkeyEntity_create(s32 arg0, s128 arg1, s128 arg2, s32 arg3)
 {
     void *entry = _Znwj(0x530);
-    func_00567AF8(entry, arg0, arg1, arg2, arg3);
+    DummyMonkeyEntity_construct(entry, arg0, arg1, arg2, arg3);
     return entry;
 }
 

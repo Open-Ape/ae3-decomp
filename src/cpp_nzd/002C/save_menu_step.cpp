@@ -28,7 +28,7 @@ struct Menu {
 
 extern "C" {
 s32 sprintf(char *out, const char *format, ...);
-Name func_0035AB88(const char *text);
+Name Octaword_fromText(const char *text);
 s32 func_00362178(const Name &name);
 /* matching device: the definition returns this value as a pointer. */
 s32 func_0038AA78(Pad *pad, s32 mode);
@@ -102,7 +102,7 @@ extern "C" void func_002C14AC(Menu *menu)
                 func_002EB250();
             char text[16];
             sprintf(text, "mgs_h%02d", (menu->selected + menu->offset) % 18);
-            func_002CF14C(func_0035AB88(text), 1);
+            func_002CF14C(Octaword_fromText(text), 1);
             menu->state++;
         }
         break;
@@ -137,7 +137,7 @@ extern "C" void func_002C14AC(Menu *menu)
         if (func_0038AA78(&D_00699D38, 0) == 5 || func_0038AA78(&D_00699D38, 0) == 6) {
             menu->nextState = 1;
             menu->state++;
-            func_00362178(func_0035AB88("MGS_cansel"));
+            func_00362178(Octaword_fromText("MGS_cansel"));
         }
         break;
     case 9:

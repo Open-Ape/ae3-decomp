@@ -60,9 +60,9 @@ extern "C" {
 extern const char D_0070A4D0[], D_0070A4E0[];
 void func_0029023C(Trace *, s128, s128, s32, s32, s32);
 void *func_00221680(void);
-void *func_00221644(void);
-void func_00238F04(void *, const char *, s128, s128, void *);
-void func_0035AB88(Name *, const char *);
+void *getPlayer(void);
+void BulletEntity_006AEAB8_create(void *, const char *, s128, s128, void *);
+void Octaword_fromText(Name *, const char *);
 void func_00165494(Handle *, Name *, s128, s128, s128);
 Effect *func_0016533C(Handle *);
 }
@@ -114,14 +114,14 @@ extern "C" void func_00584BE8(Action *self, s128 *target, s128 aim)
 #endif
 
     void *shots = func_00221680();
-    func_00238F04(shots, D_0070A4D0, point, direction, func_00221644());
+    BulletEntity_006AEAB8_create(shots, D_0070A4D0, point, direction, getPlayer());
     f32 size = randomRange(0.8f, 1.2f);
     /* matching device: one-element arrays and pointers keep both addresses in saved registers. */
     Handle handles[1];
     Name names[1];
     Name *name = names;
     Handle *handle = handles;
-    func_0035AB88(name, D_0070A4E0);
+    Octaword_fromText(name, D_0070A4E0);
     func_00165494(handle, name, point, pack(size, size, size, 0.0f), direction);
     Effect *effect = func_0016533C(handle);
     effect->delay = 0;

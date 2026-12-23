@@ -7,7 +7,7 @@ typedef struct { s128 first, second; } Name;
 typedef struct { s128 value; } Effect;
 
 Effect *func_00165578(Effect *, Name *, s128);
-void **func_00180F28(Name *, u8 *, void *, s128, u128, s128);
+void **EnemyEntity_create(Name *, u8 *, void *, s128, u128, s128);
 s128 func_001825E8(s32);
 u128 func_00182624(u8 *);
 s32 func_00196A4C(void *, s32);
@@ -39,7 +39,7 @@ void func_00197C18(void *self, void **item)
     /* matching device: keep the scalar live until all four lanes are packed. */
     asm("" : "+r"(scale) : "r"(one));
     position = func_001825E8((s32)item);
-    object = func_00180F28(&label, member, &D_006D2320, position, func_00182624((u8 *)item), scale);
+    object = EnemyEntity_create(&label, member, &D_006D2320, position, func_00182624((u8 *)item), scale);
     child = M2C_FIELD(*object, void **(**)(void **, s128), 8)(object, D_006D22E0);
     if (child != NULL) {
         owner = M2C_FIELD(M2C_FIELD(self, void **, 4), void ***, 0x14);

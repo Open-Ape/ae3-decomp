@@ -86,7 +86,7 @@ void func_002EC0C0(Actor *);
 void func_002EB964(Actor *);
 f32 func_002EB8F0(Actor *);
 Handle func_002ECB58(Actor *, s32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_0028FA34(s32, Name *, f32, f32);
 }
 
@@ -111,7 +111,7 @@ extern "C" void func_002EDA5C(Actor *self, void *step)
         func_002EBF94(self, &D_00694470[self->index]);
         if (self->soundEnabled) {
             Name name;
-            func_0035AB88(&name, D_00701CC0);
+            Octaword_fromText(&name, D_00701CC0);
             func_0028FA34(self->sound, &name, 1.0f, 1.0f);
         }
         func_0025B2AC(step);
@@ -159,7 +159,7 @@ extern "C" void func_002EDA5C(Actor *self, void *step)
                         func_002ED174(self->other, reactions[self->index]);
                         if (self->soundEnabled) {
                             Name name;
-                            func_0035AB88(&name, D_00701CC8);
+                            Octaword_fromText(&name, D_00701CC8);
                             func_0028FA34(self->sound, &name, 1.0f, 1.0f);
                         }
                     } else {
@@ -171,7 +171,7 @@ extern "C" void func_002EDA5C(Actor *self, void *step)
                         if (remaining < 0.0f) {
                             if (self->soundEnabled) {
                                 Name name;
-                                func_0035AB88(&name, D_00701C50);
+                                Octaword_fromText(&name, D_00701C50);
                                 func_0028FA34(self->sound, &name, 1.0f, 1.0f);
                             }
                             self->other->next = self->index;
@@ -180,7 +180,7 @@ extern "C" void func_002EDA5C(Actor *self, void *step)
                         } else {
                             if (self->soundEnabled) {
                                 Name name;
-                                func_0035AB88(&name, D_00701C40);
+                                Octaword_fromText(&name, D_00701C40);
                                 func_0028FA34(self->sound, &name, 1.0f, 1.0f);
                             }
                             self->other->blocked = 1;

@@ -25,7 +25,7 @@ struct Dance {
 };
 
 extern "C" {
-void func_0035AB88(Name *, const char *) throw();
+void Octaword_fromText(Name *, const char *) throw();
 void func_002D53A4(void *, const void *);
 void func_002D54D4(void *, const void *);
 void func_002D566C(void *);
@@ -36,7 +36,7 @@ extern Dance D_00740F30[11];
 extern const char D_006FD398[], D_006FD440[], D_006FD450[], D_006FD468[], D_006FD480[], D_006FD490[], D_006FD4A8[], D_006FD4C0[], D_006FD4D0[], D_006FD4E0[], D_006FD4F8[], D_006FD508[], D_006FD520[], D_006FD538[], D_006FD548[], D_006FD558[], D_006FD570[], D_006FD588[], D_006FD5A0[], D_006FD5B8[];
 }
 
-inline Name::Name(const char *text) { func_0035AB88(this, text); }
+inline Name::Name(const char *text) { Octaword_fromText(this, text); }
 
 /* Constructs a table entry in place, as the initializer of a global array does. */
 inline void *operator new(__SIZE_TYPE__, void *p) { return p; }

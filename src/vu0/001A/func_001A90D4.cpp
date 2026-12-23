@@ -38,7 +38,7 @@ struct Item {
 };
 
 extern "C" {
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 atoi(const char *);
 f32 atoff(const char *);
 s32 strcmp(const char *, const char *);
@@ -117,7 +117,7 @@ extern s8 D_00734920;
 extern void *D_00734928;
 s128 func_001A8C78(void *);
 Matrix func_00277E6C(Model *, const Name &);
-void *func_00239090(const Name &, const char *, s128, s128, void *);
+void *StoneEntity_006AEA10_create(const Name &, const char *, s128, s128, void *);
 s128 func_00359D08();
 /* matching device: arguments typed as passed by this caller; the definition uses other types. */
 void func_001A8BC4(void *, Vec *, Vec *);
@@ -250,7 +250,7 @@ extern "C" void func_001A90D4(Owner *self, s32, s32 count, const char **args)
     u8 recordData[80] __attribute__((aligned(16)));
     Vec left, rightSide;
 
-    func_0035AB88(&key, args[0]);
+    Octaword_fromText(&key, args[0]);
     first = D_006D3E40;
     if (SAME(key, first)) {
         s32 index = atoi(args[1]);
@@ -295,7 +295,7 @@ extern "C" void func_001A90D4(Owner *self, s32, s32 count, const char **args)
                 end = useHeight(add(pos, step), end);
             }
             other.put(D_006D3E80);
-            func_00239090(other, D_006D4058, (s128)origin, end, self->state->owner);
+            StoneEntity_006AEA10_create(other, D_006D4058, (s128)origin, end, self->state->owner);
 
             new (&temp) Matrix(func_00277E6C(self->state->model, D_007341F0));
             Vec dir2;
@@ -322,7 +322,7 @@ extern "C" void func_001A90D4(Owner *self, s32, s32 count, const char **args)
                 end = useHeight(add(pos, step), end);
             }
             other.put(D_006D3EA0);
-            func_00239090(other, D_006D4058, (s128)origin, end, self->state->owner);
+            StoneEntity_006AEA10_create(other, D_006D4058, (s128)origin, end, self->state->owner);
             return;
         } else if (!strcmp(args[1], D_006D4048)) {
             func_00441F40(&temp);

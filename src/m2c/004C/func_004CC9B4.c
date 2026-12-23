@@ -8,7 +8,7 @@ void func_001F0268(void *);
 typedef struct {
     s128 a, b;
 } Name;
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s32 func_003704E8(s32);
 s32 func_0037052C(s32);
 extern M2C_UNK D_006DBE98;
@@ -31,7 +31,7 @@ void func_004CC9B4(void *arg0) {
     }
     key = M2C_FIELD(arg0, s32 *, 4);
 
-    name = func_0035AB88((const char *)&D_006DBE98);
+    name = Octaword_fromText((const char *)&D_006DBE98);
     id = func_001E8BE8(&D_006DBEA0, key, &name);
     {
         /* matching device: keep the store value in t7 until the address is ready. */

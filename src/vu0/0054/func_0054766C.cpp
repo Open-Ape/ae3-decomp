@@ -37,8 +37,8 @@ extern "C" {
 extern const Name D_006FA7F0;
 void func_0028FFB0(Ray *, Vec, Vec, f32, void *, s32, s32) throw();
 s128 func_0044BD3C(f32, f32, f32, f32) throw();
-f32 func_0036DA14(f32) throw();
-f32 func_0036DBF4(f32) throw();
+f32 fastSin(f32) throw();
+f32 fastCos(f32) throw();
 void *func_00281870() throw();
 void *func_0028197C(void *, Name) throw();
 Model *func_0027F8CC(void *, const Name &, const Matrix &, s32) throw();
@@ -77,8 +77,8 @@ static inline s128 row(f32 x, f32 y, f32 z, f32 w)
 /* Rotation about the Y axis. */
 static inline void setRotation(Matrix &m, f32 a)
 {
-    f32 s = func_0036DA14(a);
-    f32 c = func_0036DBF4(a);
+    f32 s = fastSin(a);
+    f32 c = fastCos(a);
     m2c_ee_v4si r0 = (m2c_ee_v4si)row(c, 0.0f, -s, 0.0f);
     m2c_ee_v4si r1 = (m2c_ee_v4si)func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f);
     m2c_ee_v4si r2 = (m2c_ee_v4si)func_0044BD3C(s, 0.0f, c, 0.0f);

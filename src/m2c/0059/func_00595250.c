@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_0032DD38(s32, s32, M2C_UNK, M2C_UNK);
+M2C_UNK NinjaChildEntity_create(s32, s32, M2C_UNK, M2C_UNK);
 s32 func_00350B0C(s32);
 
 void func_00595250(s32 arg0) {
@@ -15,7 +15,7 @@ void func_00595250(s32 arg0) {
         temp_a1 = var_s0;
         var_s0 += 1;
         if (temp_v0 != 0) {
-            func_0032DD38(arg0, temp_a1, 1, 0);
+            NinjaChildEntity_create(arg0, temp_a1, 1, 0);
         }
     } while (var_s0 < 2);
 }

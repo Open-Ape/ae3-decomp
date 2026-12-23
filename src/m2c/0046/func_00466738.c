@@ -27,7 +27,7 @@ int func_0010F894(char *);
 s32 func_001651E4(void *);
 void func_0016525C(u16 *, s32);
 void *func_00165518(void *, s128 *, s128, s128);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s128 func_0044BD3C(f32, f32, f32, f32);
 void func_0046884C(struct Self *);
 s128 func_00468A8C(void *, f32);
@@ -82,7 +82,7 @@ void func_00466738(void *self)
         func_00104470(self, 1);
         M2C_FIELD(self, s32 *, 0x2DCC) = 3;
         if (func_001651E4(self + 0x4FC) == 0) {
-            func_0035AB88(&name, D_006BCC08);
+            Octaword_fromText(&name, D_006BCC08);
             copy = name;
             func_00165518(&result, &copy.a, M2C_FIELD(self, s128 *, 0xF0), func_0044BD3C(0.5f, 0.5f, 0.5f, 0.0f));
             *(Handle *)(self + 0x4FC) = result;

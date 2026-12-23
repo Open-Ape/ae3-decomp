@@ -18,14 +18,14 @@ extern const Name D_006D2520, D_006D2550;
 extern const char D_006D2540[];
 /* matching device: typed arguments and an ignored result; the definition returns a pointer and takes the name and
    text as s32 and both vectors as s128. */
-void func_00239324(const Name &, const char *, u128, Vec, s32);
+void ExploadeEntity_create(const Name &, const char *, u128, Vec, s32);
 }
 
 /* Starts a named effect from a private copy of its name. */
 static inline void startEffect(const Name &name, const char *clip, u128 position, Vec direction, s32 owner)
 {
     Name copy = name;
-    func_00239324(copy, clip, position, direction, owner);
+    ExploadeEntity_create(copy, clip, position, direction, owner);
 }
 
 extern "C" {

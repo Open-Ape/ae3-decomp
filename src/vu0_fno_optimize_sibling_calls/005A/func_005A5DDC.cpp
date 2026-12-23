@@ -41,7 +41,7 @@ f32 func_005A63B8(Action *);
 f32 func_005A6330(Action *);
 s32 func_00344E14(Actor *);
 s32 func_003439A0(Actor *, s32);
-f32 func_0036DBF4(f32);
+f32 fastCos(f32);
 void func_00345570(Actor *, f32);
 void func_005A6444(Action *, Actor *);
 s32 func_00350988();
@@ -106,7 +106,7 @@ extern "C" s32 func_005A5DDC(Action *self)
     if (!OnGround(actor)) {
         f32 speed = Length((Vec)SetY(SetY(actor->velocity, actor->climb), 0.0f));
         f32 dot = Dot((Vec)func_003451A0(actor), actor->facing);
-        if (func_003439A0(actor, 2) && speed < 0.5f && dot < func_0036DBF4(0.3490658f)) {
+        if (func_003439A0(actor, 2) && speed < 0.5f && dot < fastCos(0.3490658f)) {
             func_00345570(actor, 0.8f);
             self->speed *= 0.6f;
             self->accel *= 0.6f;

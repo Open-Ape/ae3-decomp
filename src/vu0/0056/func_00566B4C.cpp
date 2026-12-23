@@ -53,7 +53,7 @@ s32 func_00317764(u128);
 f32 func_00317798(u128);
 s32 func_00317A3C(const Name &);
 void func_00317EB4(u128);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 func_0036252C(const Name &, u128, s32, s32, s32, s32, s32, f32);
 s32 func_00566B4C(Action *, s32);
 }
@@ -103,7 +103,7 @@ s32 func_00566B4C(Action *self, s32 arg)
             if (!func_003167B0(mover) && !func_00316814(mover))
                 func_00316848(mover, Sub((v4sf)body->position, Scale(body->direction, 50.0f)));
         }
-        func_0035AB88(&name, motion);
+        Octaword_fromText(&name, motion);
         SetTask(self, func_0030C280(actor, point, func_00317A3C(name)));
     }
     if (func_003161B8(&self->task, arg, 0, 0)) {

@@ -24,7 +24,7 @@ struct Name {
 };
 
 extern "C" {
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 func_0018B020(const char *, void *);
 f32 func_00428C18(const char *);
 extern Name D_006D16D0, D_006D16F0, D_006D1710, D_006D1730;
@@ -49,7 +49,7 @@ struct Owner { void *table; State *state; };
 extern "C" void func_001911A8(Owner *self, s32 count, const char **args)
 {
     Name key, expected, other;
-    func_0035AB88(&key, args[0]);
+    Octaword_fromText(&key, args[0]);
     expected = D_006D16D0;
     if (key == expected) {
         State *state = self->state;
@@ -69,7 +69,7 @@ extern "C" void func_001911A8(Owner *self, s32 count, const char **args)
     }
     expected = D_006D1730;
     if (key == expected) {
-        func_0035AB88(&other, args[1]);
+        Octaword_fromText(&other, args[1]);
         Point *p = func_0027240C(D_00649D60, &other);
         self->state->point = p->value;
     }

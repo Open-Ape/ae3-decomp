@@ -40,9 +40,9 @@ struct Self {
 
 extern "C" {
 s32 func_0018B5E8(void *, s32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 Handle *func_00165578(Handle *, s128 *, Words);
-s32 func_0020B470(void *);
+s32 EntityHandle_isValid(void *);
 State *func_0020B468(void *);
 s32 func_0017C39C(void *, s32);
 s32 strncmp(const char *, const char *, unsigned int);
@@ -56,12 +56,12 @@ extern "C" void func_0017C0E4(void *, void *ctx, Self *self)
     if (!self->actor->active) {
         Handle handle;
         Name key;
-        func_0035AB88(&key, D_006CF048);
+        Octaword_fromText(&key, D_006CF048);
         func_00165578(&handle, &key.lo, self->actor->model->position);
     }
     func_0018B5E8(self->second, 1);
 
-    if (func_0020B470(self->actor->state) && func_0020B468(self->actor->state)->ready()) {
+    if (EntityHandle_isValid(self->actor->state) && func_0020B468(self->actor->state)->ready()) {
         func_0017C39C(ctx, 11);
     } else if (self->actor->active) {
         func_0017C39C(ctx, 10);

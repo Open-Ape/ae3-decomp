@@ -46,7 +46,7 @@ u128 func_0044BD3C(f32, f32, f32, f32);
 u128 func_00468E24(Vec *, u128);
 u128 func_0047DACC(u128, f32);
 u128 func_0044C3C8(u128, f32);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void *func_00165494(Handle *, const Name &, u128, u128, u128);
 s32 func_003439A0(Actor *, s32);
 void func_0020C0F8(f32, f32, f32, f32);
@@ -108,7 +108,7 @@ extern "C" void func_0058D0AC(Action *self)
         u128 back = negate(self->direction);
         {
             Handle handle;
-            Name name = func_0035AB88(D_0070BB98);
+            Name name = Octaword_fromText(D_0070BB98);
             func_00165494(&handle, name, point, pack(2.0f, 2.0f, 2.0f, 0.0f), back);
         }
         if (self->kind == 1) {
@@ -116,7 +116,7 @@ extern "C" void func_0058D0AC(Action *self)
             f32 size = randomRange(2.3f, 3.0f);
             {
                 Handle handle;
-                Name name = func_0035AB88(D_0070BBB0);
+                Name name = Octaword_fromText(D_0070BBB0);
                 Vec offset = __builtin_mips5900_vmulf(15, (Vec)back, push, offset);
                 offset = __builtin_mips5900_vsub(15, (Vec)point, offset, offset);
                 func_00165494(&handle, name, (u128)offset, pack(size, size, size, 0.0f), back);

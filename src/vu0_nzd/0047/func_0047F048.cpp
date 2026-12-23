@@ -59,13 +59,13 @@ extern s32 D_0072C740;
 void func_0010CD14(void *);
 void func_00104470(Actor *, s32);
 void func_00104434(Actor *, s32);
-Name func_0035AB88(const char *);
-void func_00239114(const Name &, const char *, s128, Actor *);
+Name Octaword_fromText(const char *);
+void ShockWaveEntity_create(const Name &, const char *, s128, Actor *);
 void func_0020C0F8(f32, f32, f32, f32);
 f32 func_0010B0D4(s32, s32);
 f32 func_0036F548(void *, f32, f32);
 void func_00207650(s32, s128, s128, s32, s32, s32, f32);
-void func_0020AF68(Actor *);
+void Entity_kill(Actor *);
 }
 
 static inline void moveTo(Actor *p, s128 from, s128 target, f32 duration, f32 rate)
@@ -117,7 +117,7 @@ extern "C" void func_0047F048(Actor *p)
     case 3:
         if (--D_0072C740 >= 0) {
             func_00104434(p, 2);
-            func_00239114(func_0035AB88(D_006C0EB8), D_006C0EC0, pack(0, 0, 0, 0), p);
+            ShockWaveEntity_create(Octaword_fromText(D_006C0EB8), D_006C0EC0, pack(0, 0, 0, 0), p);
             func_0020C0F8(8, 8, 0.5f, 0);
             moveTo(p, p->motion.position, top, 1.2f, 0.83333325f);
             func_0010CD14(p->second);
@@ -147,7 +147,7 @@ extern "C" void func_0047F048(Actor *p)
         p->timer = 4.0f;
         break;
     case 6:
-        func_0020AF68(p);
+        Entity_kill(p);
         break;
     }
 }

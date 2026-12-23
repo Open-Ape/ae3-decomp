@@ -33,7 +33,7 @@ struct Item {
 };
 
 extern "C" {
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 atoi(const char *);
 f32 atoff(const char *);
 s32 strcmp(const char *, const char *);
@@ -111,8 +111,8 @@ void func_00181BB8(Settings **);
 Matrix func_00277E6C(Model *, Name *);
 f32 func_0036F548(void *, f32, f32);
 f32 func_0036F4D4(void *);
-f32 func_0036DBF4(f32);
-f32 func_0036DA14(f32);
+f32 fastCos(f32);
+f32 fastSin(f32);
 s128 func_00181BF0(const Vec *, const Vec *, f32);
 f32 func_00271EB8();
 void func_0018210C(Piece *, void *, const Vec *, const Vec *, const Name *, const Name *, void *, f32, f32);
@@ -136,7 +136,7 @@ extern "C" void func_001972AC(Owner *self, s32, s32, const char **args)
     Matrix matrix;
     Name a, b, c;
     Vec pos, velocity;
-    func_0035AB88(&key, args[0]);
+    Octaword_fromText(&key, args[0]);
     resource = D_006D2080;
     if (key == resource) {
         if (!strcmp(args[1], D_006D2260)) {
@@ -158,7 +158,7 @@ extern "C" void func_001972AC(Owner *self, s32, s32, const char **args)
     other = D_006D20E0;
     if (key == other) {
         Settings *settings = self->state->settings;
-        func_0035AB88(&resource, args[1]);
+        Octaword_fromText(&resource, args[1]);
         new (&matrix) Matrix(func_00277E6C(self->state->model, &resource));
         if (self->state->target) {
             /* matching device: copy the target position through a general register. */
@@ -168,8 +168,8 @@ extern "C" void func_001972AC(Owner *self, s32, s32, const char **args)
                 f32 low = -3.14159274f;
                 f32 angle = func_0036F548(D_00698E48, low, 3.14159274f);
                 f32 radius = settings->radius * func_0036F4D4(D_00698E48);
-                f32 x = func_0036DBF4(angle);
-                Vec dir = direction(x, zero, func_0036DA14(angle));
+                f32 x = fastCos(angle);
+                Vec dir = direction(x, zero, fastSin(angle));
                 Vec offset = __builtin_mips5900_vmulf(15, dir, radius, dir);
                 pos = __builtin_mips5900_vadd(15, pos, offset, pos);
             }

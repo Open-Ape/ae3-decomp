@@ -5,7 +5,7 @@
 void *_Znwj(u32);
 void func_0015A63C(void *);
 typedef struct { s128 lo, hi; } Name;
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void func_0052A978(void *, void *);
 extern M2C_UNK D_006AFE80;
 extern M2C_UNK D_006AFEA0;
@@ -19,7 +19,7 @@ void *func_0029BB38(void *arg0, _Bool arg1)
     void *temp_v0_2;
     void *var_v0;
 
-    name = func_0035AB88((const char *)&D_006F04C8);
+    name = Octaword_fromText((const char *)&D_006F04C8);
     var_t5 = 0;
 
     if (EQ128((s128) M2C_FIELD(arg0, s128 *, 0), name.lo) != 0) {

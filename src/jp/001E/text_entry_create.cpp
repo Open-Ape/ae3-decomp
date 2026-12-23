@@ -1,7 +1,7 @@
 // Adds an empty sprite for a letter in the font of the given name. A full list (1000 sprites) hands out a spare one.
 #ifdef VERSION_SCPS_15096
-// The Japanese form of the function in src/m2c/001E/func_001E2750.c, which has no font name and leaves out letters that it
-// has no picture for.
+// The Japanese form of the function in src/m2c/001E/func_001E2750.c, which has no font name and leaves out letters
+// that it has no picture for.
 #include "text_letter.h"
 
 struct Alloc { Alloc() {} char pad; } __attribute__((aligned(16)));

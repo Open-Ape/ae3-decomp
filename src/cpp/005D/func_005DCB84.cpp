@@ -26,7 +26,7 @@ struct Self {
 };
 
 extern "C" {
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 *func_00271764();
 void func_00371424(s32 *, void *, s32);
 void func_0037A788(bool *);
@@ -34,10 +34,10 @@ Entry *func_00377304(const Name &);
 s128 func_0037728C(s128);
 void func_00315A0C(void *, s128, s128, s32, const Name *, const Name *, const Name *);
 void func_0037A7D0(const Name &);
-void func_0020AF68(Self *);
+void Entity_kill(Self *);
 }
 
-inline Name::Name(const char *text) { func_0035AB88(this, text); }
+inline Name::Name(const char *text) { Octaword_fromText(this, text); }
 
 static inline bool equal(s128 a, s128 b)
 {
@@ -140,12 +140,12 @@ extern "C" void func_005DCB84(Self *self)
             func_00315A0C(self->spawn, entry->direction, func_0037728C(entry->position), self->count, first, second,
                           third);
             self->done = true;
-            func_0020AF68(self);
+            Entity_kill(self);
         } else if (isKind(self, Name("Enemy"))) {
         } else if (isKind(self, Name("se"))) {
             Name target = self->target;
             func_0037A7D0(target);
-            func_0020AF68(self);
+            Entity_kill(self);
         }
     }
 }

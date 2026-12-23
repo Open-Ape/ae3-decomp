@@ -51,7 +51,7 @@ struct String {
 
 typedef int v4si __attribute__((vector_size(16)));
 struct Name { v4si a, b; };
-extern "C" Name func_0035AB88(const char *) throw();
+extern "C" Name Octaword_fromText(const char *) throw();
 
 struct Loader {
     virtual void slot0();
@@ -68,7 +68,7 @@ extern "C" s32 func_0016D8EC(Loader *self, const char *name)
         String path(dir);
         path += name;
         path += D_006CE108;
-        s32 result = self->load(path.c_str(), func_0035AB88(name));
+        s32 result = self->load(path.c_str(), Octaword_fromText(name));
         if (!(result & 0x8000) || result == 0x8064)
             return 0;
     }

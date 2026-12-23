@@ -42,7 +42,7 @@ struct Self { void *vt; Actor *actor; };
 struct UnkHolder0027240C { u8 *unk0; };
 
 extern "C" {
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 extern const Name D_006CFB60, D_006CFB80, D_006CFBA0, D_006CFBC0;
 s32 *func_0018B020(const char *, s32 *);
 s128 func_0035A17C(const char *);
@@ -55,7 +55,7 @@ s32 func_0027240C(UnkHolder0027240C *, const Name &);
 extern "C" void func_004B31CC(Self *self, s32, const char **argv)
 {
     Name key;
-    func_0035AB88(&key, argv[0]);
+    Octaword_fromText(&key, argv[0]);
     Name first, other;
     first = D_006CFB60;
     if (key == first) {
@@ -65,7 +65,7 @@ extern "C" void func_004B31CC(Self *self, s32, const char **argv)
         /* matching device: delay the actor load until the destination is available. */
         asm("" : "+r"(self) : "r"(dest));
         Actor *actor = self->actor;
-        func_0035AB88(dest, text);
+        Octaword_fromText(dest, text);
         /* matching device: order the two argument moves so the name goes in the call delay slot. */
         while (0) {}
         func_00196B10(actor->data, other);
@@ -75,7 +75,7 @@ extern "C" void func_004B31CC(Self *self, s32, const char **argv)
     other = D_006CFB80;
     if (key == other) {
         Actor *actor = self->actor;
-        func_0035AB88(&first, argv[1]);
+        Octaword_fromText(&first, argv[1]);
         actor->result = func_0027240C(D_00649D60, first);
         return;
     }

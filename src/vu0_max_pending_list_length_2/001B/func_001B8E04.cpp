@@ -44,7 +44,7 @@ extern const Name D_006D5E60, D_00735320;
 extern const char D_006D5E80[], D_006D5E98[];
 void func_00276DF4(void *, void *, s32, s32);
 Matrix func_00277E6C(void *, const Name *);
-void func_00238F04(Name *, const char *, s128, Vec, void *);
+void BulletEntity_006AEAB8_create(Name *, const char *, s128, Vec, void *);
 void func_002782E0(void *);
 void func_001B9144(Gun *, s32);
 void func_0017D92C(void *);
@@ -67,7 +67,7 @@ s32 func_001B8E04(Gun *self)
             bullet.hi = hi;
             bullet.lo = lo;
             const char *effect = self->kind == 1 ? D_006D5E80 : D_006D5E98;
-            func_00238F04(&bullet, effect, pos, dir, self->owner);
+            BulletEntity_006AEAB8_create(&bullet, effect, pos, dir, self->owner);
             self->interval = 0.1f;
         }
         if (self->timer < 0.0f) {

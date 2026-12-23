@@ -12,8 +12,8 @@ typedef struct Obj {
 
 extern char D_006C08D0[];
 extern s32 sprintf(char *, const char *, ...);
-extern Name func_0035AB88(const char *);
-extern Obj *func_0020B130(Name *);
+extern Name Octaword_fromText(const char *);
+extern Obj *entities_find_0020B130(Name *);
 
 s32 func_0047EA84(void)
 {
@@ -25,8 +25,8 @@ s32 func_0047EA84(void)
         Obj *o;
 
         sprintf(buf, D_006C08D0, i);
-        n = func_0035AB88(buf);
-        o = func_0020B130(&n);
+        n = Octaword_fromText(buf);
+        o = entities_find_0020B130(&n);
         if (o != 0 && o->active != 0) {
             return i;
         }

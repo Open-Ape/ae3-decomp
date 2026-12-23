@@ -1,0 +1,73 @@
+#include "common.h"
+#include "m2c_macros.h"
+void *_Znwj(u32);
+void Entity_construct_base(void *, const void *, s32, const void *, s32);
+s32 func_0032C7C4(void *, s32);
+void func_0033BFB8(void *, void *, void *, s32);
+int func_00346A14(s32, s32);
+void func_00350C18(void *, const void *, s32, s32, const void *);
+void func_003554D4(void *);
+/* The first parameter holds the 32-byte name being constructed. */
+void Octaword_fromText(void *, const void *);
+void func_0037C868(void *);
+void func_00441F40(void *);
+void func_004432CC(void *);
+u128 func_0047DACC(u128, f32);
+extern M2C_UNK genieEntity_vtable;
+extern M2C_UNK D_006B2658;
+extern M2C_UNK D_0070C640;
+extern M2C_UNK D_0070C648;
+extern M2C_UNK D_0070C650;
+extern M2C_UNK D_0070C658;
+
+void genieEntity_construct(void *arg0, void *arg1, s32 arg2) {
+    u8 sp[0x40] __attribute__((aligned(16)));
+    M2C_UNK *item;
+    M2C_UNK *second;
+    s32 mode;
+    mode = arg2 & 0xFF;
+    second = &M2C_FIELD(sp, M2C_UNK *, 0x20);
+    Octaword_fromText(sp, &D_0070C640);
+    Entity_construct_base(arg0, &D_0070C640, 0x6D0, sp, 2);
+    M2C_FIELD(arg0, void **, 0x64) = arg1;
+    M2C_FIELD(arg0, void **, 0x60) = arg0;
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &genieEntity_vtable;
+    M2C_FIELD(arg0, M2C_UNK **, 0x58) = &D_006B2658;
+    item = _Znwj(0x70);
+    func_00350C18(second, &D_0070C650, 0, 4, &D_0070C648);
+    Octaword_fromText(sp, &D_0070C658);
+    func_0033BFB8(item, second, sp, 2);
+    M2C_FIELD(arg0, M2C_UNK **, 0x68) = item;
+    func_003554D4(arg0 + 0x70);
+    func_00441F40(arg0 + 0x340);
+    M2C_FIELD(arg0, s32 *, 0x3AC) = -1;
+    M2C_FIELD(arg0, s32 *, 0x390) = 0;
+    M2C_FIELD(arg0, s8 *, 0x3C8) = 1;
+    M2C_FIELD(arg0, s16 *, 0x3D8) = -1;
+    M2C_FIELD(arg0, s16 *, 0x3DA) = -1;
+    M2C_FIELD(arg0, s16 *, 0x3DC) = -1;
+    M2C_FIELD(arg0, s128 *, 0x380) = (s128)0;
+    M2C_FIELD(arg0, s16 *, 0x3DE) = -1;
+    M2C_FIELD(arg0, s32 *, 0x3A8) = 0;
+    M2C_FIELD(arg0, s32 *, 0x3B0) = 0;
+    M2C_FIELD(arg0, s32 *, 0x3B4) = 0;
+    M2C_FIELD(arg0, s32 *, 0x3B8) = 0;
+    M2C_FIELD(arg0, s32 *, 0x3C0) = 0;
+    M2C_FIELD(arg0, s32 *, 0x3C4) = 0;
+    M2C_FIELD(arg0, s8 *, 0x3C9) = 0;
+    M2C_FIELD(arg0, s8 *, 0x3CA) = 0;
+    M2C_FIELD(arg0, s8 *, 0x3CB) = 0;
+    M2C_FIELD(arg0, s8 *, 0x3CC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x3D0) = 0;
+    M2C_FIELD(arg0, s32 *, 0x3D4) = 0;
+    M2C_FIELD(arg0, s32 *, 0x400) = 0;
+    M2C_FIELD(arg0, s32 *, 0x404) = 0;
+    M2C_FIELD(arg0, s32 *, 0x408) = 0;
+    func_004432CC(arg0 + 0x410);
+    M2C_FIELD(arg0, s32 *, 0x6A0) = 0;
+    M2C_FIELD(arg0, s32 *, 0x6A4) = 0;
+    func_0037C868(arg0 + 0x6A8);
+    func_0032C7C4(arg0, mode);
+    M2C_FIELD(arg0, s128 *, 0x3E0) = func_0047DACC(M2C_FIELD(arg0, u128 *, 0x80), M2C_FIELD(arg0, f32 *, 0xBC));
+    M2C_FIELD(arg0, s8 *, 0x3CD) = func_00346A14(M2C_FIELD(arg1, s32 *, 4), 4);
+}

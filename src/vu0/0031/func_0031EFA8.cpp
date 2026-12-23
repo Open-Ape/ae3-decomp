@@ -128,8 +128,8 @@ s32 func_0020BA94();
 s32 func_003216BC();
 void func_00247A9C(DbgDraw *, s128, s128, s128, s128) throw();
 void func_00247D3C(DbgDraw *, s128, s128, s32, f32) throw();
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 s128 func_0044BD3C(f32, f32, f32, f32);
 }
@@ -155,8 +155,8 @@ static inline Matrix Translate(s128 t)
 static inline Matrix RotY(f32 a)
 {
     Matrix m;
-    f32 s = func_0036DA14(a);
-    f32 c = func_0036DBF4(a);
+    f32 s = fastSin(a);
+    f32 c = fastCos(a);
     s128 r0 = MakeVec4(c, 0.0f, -s, 0.0f), r1 = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f),
          r2 = func_0044BD3C(s, 0.0f, c, 0.0f), r3 = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
     m.x = r0;

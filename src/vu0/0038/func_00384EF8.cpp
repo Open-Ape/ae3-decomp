@@ -46,7 +46,7 @@ struct Body {
 
 extern "C" {
 extern const char D_0071CE90[], D_0071CEA0[];
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 void func_00285EEC(u128, s32, f32, f32);
 void func_00285FD4(u128, u128, s32, s32, f32, f32, f32);
 }
@@ -92,13 +92,13 @@ extern "C" void func_00384EF8(Body **self, const Matrix &world, s32 owner)
     Shape *shape = (*self)->shape;
     if (!shape)
         return;
-    if (shape->is(func_0035AB88(D_0071CE90))) {
+    if (shape->is(Octaword_fromText(D_0071CE90))) {
         v4sf a = world * F(MakeVec4(shape->x[1], shape->y[1], shape->z[1], 1));
         v4sf b = world * F(MakeVec4(shape->x[0], shape->y[0], shape->z[0], 1));
         u128 lift = MakeVec4(0, shape->lift, 0, 0);
         func_00285FD4(WithW(Add(a, lift), 1), WithW(Add(b, lift), 1), owner, 0, shape->power, shape->radius,
                       shape->blend);
-    } else if (shape->is(func_0035AB88(D_0071CEA0))) {
+    } else if (shape->is(Octaword_fromText(D_0071CEA0))) {
         v4sf a = world * F(MakeVec4(shape->x[1], shape->y[1], shape->z[1], 1));
         u128 lift = MakeVec4(0, shape->lift, 0, 0);
         func_00285EEC(WithW(Add(a, lift), 1), owner, shape->radius, shape->power);

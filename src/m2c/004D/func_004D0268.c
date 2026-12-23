@@ -22,7 +22,7 @@ void func_00255B34(void);
 void func_0027CE10(void *);
 void *func_00281870(void);
 void *func_002818B8(void *, Name *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_003648AC(Name *);
 void func_0036EDFC(const char *);
 void func_004D0600(void *);
@@ -38,12 +38,12 @@ void func_004D0268(Owner *self)
     s32 handle = D_0064943C;
 
     func_00254094(handle, 60.0f);
-    func_0035AB88(&name, D_006DC8F0);
+    Octaword_fromText(&name, D_006DC8F0);
     func_003648AC(&name);
     func_0036EDFC(D_006DC8F8);
     func_00255B34();
     func_00255718(D_006DC900);
-    func_0035AB88(&name, D_006DC8F0);
+    Octaword_fromText(&name, D_006DC8F0);
     func_001EA018(&name, 0, 0);
 
     void **files = func_00252E1C();

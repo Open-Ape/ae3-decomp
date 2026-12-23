@@ -75,10 +75,10 @@ Matrix *func_00359E74(Matrix *, s128);
 f32 func_004748AC(s128, s128);
 s128 func_0044C3C8(s128, f32);
 void func_00168838(f32, f32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 void func_00267F8C(Model *, const Matrix *);
-s32 func_0037A7AC();
+s32 isDebugDisplayOn();
 void func_003794F8(Vec, s128, f32);
 }
 
@@ -204,11 +204,11 @@ static inline Vec Times(Vec v, f32 f) { return __builtin_mips5900_vmulf(15, v, f
 
 static inline s128 spin(Vec axis, f32 angle)
 {
-    Vec product = Times(axis, func_0036DA14(angle));
+    Vec product = Times(axis, fastSin(angle));
     /* matching device: keep the axis live so the product takes the factor's register. */
     asm("" : "=j"(product) : "0"(product), "j"(axis));
     s128 scaled = Q(product);
-    return func_0044C3C8(scaled, func_0036DBF4(angle));
+    return func_0044C3C8(scaled, fastCos(angle));
 }
 
 static inline Vec origin(const Matrix &m)
@@ -264,7 +264,7 @@ extern "C" void func_005C3D10(Effect *self)
     func_00267F8C(self->model, &result);
     if (self->blink)
         self->model->visible = self->frame % self->period < self->onTime;
-    if (func_0037A7AC()) {
+    if (isDebugDisplayOn()) {
         /* matching device: pack the debug marker color. */
         s128 color = m2c_ee_vec4_bits(0, 1, 0, 1);
         func_003794F8(origin(world), color, 10.0f);

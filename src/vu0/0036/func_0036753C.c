@@ -17,7 +17,7 @@ typedef struct {
 } Target;
 
 extern v4sf D_00714CC0;
-Obj *func_00221644(void);
+Obj *getPlayer(void);
 void func_00441F40(v4sf *m);
 
 static inline s32 CallGetMatrix(Obj *o, v4sf arg, v4sf *m)
@@ -30,7 +30,7 @@ void func_0036753C(Target **dst)
     v4sf m[4];
     register v4sf z asm("vf0");
     v4sf t, r;
-    Obj *o = func_00221644();
+    Obj *o = getPlayer();
 
     if (o) {
         func_00441F40(m);

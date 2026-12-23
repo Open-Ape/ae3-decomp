@@ -50,7 +50,7 @@ struct Attack {
 };
 
 extern "C" {
-void func_0035AB88(Name *name, const char *text);
+void Octaword_fromText(Name *name, const char *text);
 extern s8 D_0073F4E8;   /* set once the table is filled */
 extern Name D_0073F4F0[18];
 extern const char D_006EB958[]; /* scratch */
@@ -76,23 +76,23 @@ extern "C" s32 func_0025BA90(const Attack *attack)
 {
     if (!D_0073F4E8) {
         Name *table = D_0073F4F0;
-        func_0035AB88(&table[0], D_006EB958);
-        func_0035AB88(&table[1], D_006EB968);
-        func_0035AB88(&table[2], D_006EB970);
-        func_0035AB88(&table[3], D_006EB988);
-        func_0035AB88(&table[4], D_006EB998);
-        func_0035AB88(&table[5], D_006EB9A8);
-        func_0035AB88(&table[6], D_006EB9B0);
-        func_0035AB88(&table[7], D_006EB9C0);
-        func_0035AB88(&table[8], D_006EB9D0);
-        func_0035AB88(&table[9], D_006EB9E8);
-        func_0035AB88(&table[10], D_006EB9F8);
-        func_0035AB88(&table[11], D_006EBA08);
-        func_0035AB88(&table[12], D_006EBA18);
-        func_0035AB88(&table[13], D_006EBA30);
-        func_0035AB88(&table[14], D_006EBA48);
-        func_0035AB88(&table[15], D_006EBA58);
-        func_0035AB88(&table[16], D_006EBA60);
+        Octaword_fromText(&table[0], D_006EB958);
+        Octaword_fromText(&table[1], D_006EB968);
+        Octaword_fromText(&table[2], D_006EB970);
+        Octaword_fromText(&table[3], D_006EB988);
+        Octaword_fromText(&table[4], D_006EB998);
+        Octaword_fromText(&table[5], D_006EB9A8);
+        Octaword_fromText(&table[6], D_006EB9B0);
+        Octaword_fromText(&table[7], D_006EB9C0);
+        Octaword_fromText(&table[8], D_006EB9D0);
+        Octaword_fromText(&table[9], D_006EB9E8);
+        Octaword_fromText(&table[10], D_006EB9F8);
+        Octaword_fromText(&table[11], D_006EBA08);
+        Octaword_fromText(&table[12], D_006EBA18);
+        Octaword_fromText(&table[13], D_006EBA30);
+        Octaword_fromText(&table[14], D_006EBA48);
+        Octaword_fromText(&table[15], D_006EBA58);
+        Octaword_fromText(&table[16], D_006EBA60);
         table[17].lo = 0;
         table[17].hi = 0;
         D_0073F4E8 = 1;

@@ -36,8 +36,8 @@ int func_00318304(Actor *);
 Matrix func_00277E6C(Body *, const void *);
 void func_00277118(Body *, u32, f32);
 int func_003167C8(char *);
-int func_00221644(void);
-void *func_00238F88(s32, s32, s128, s128, s32, s32);
+int getPlayer(void);
+void *MissileEntity_create(s32, s32, s128, s128, s32, s32);
 
 s32 func_0057D018(Action *p)
 {
@@ -84,12 +84,12 @@ s32 func_0057D018(Action *p)
             __asm__("" : "+j"(out) : : "vf1");
             s128 point = (s128)out;
             s32 address = (s32)&name;
-            s32 id = func_003167C8(handle) ? func_003167C8(handle) : func_00221644();
+            s32 id = func_003167C8(handle) ? func_003167C8(handle) : getPlayer();
             /* matching device: place the name address in a0 before the other call arguments. */
             register s32 key asm("a0") = address;
             /* matching device: preserve the name register through the barrier. */
             __asm__("" : "+r"(key));
-            func_00238F88(key, (s32)data, point, direction, id, owner);
+            MissileEntity_create(key, (s32)data, point, direction, id, owner);
         }
         p->frame++;
     }

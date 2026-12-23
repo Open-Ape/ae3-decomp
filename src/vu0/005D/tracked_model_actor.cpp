@@ -1,4 +1,5 @@
 /* matching device: -mvu0-use-vf1-vf31 supplies the identity matrix basis. */
+#include "game/entity/CounterSwitchEntity.h"
 #include "m2c_ee_packed.h"
 
 typedef float Vec __attribute__((vector_size(16)));
@@ -19,46 +20,13 @@ union Name {
 struct Timer { f32 value; };
 struct Matrix { u128 x, y, z, w; };
 struct Entry { u128 position, direction, scale; Matrix matrix; };
-struct Settings {
-    Name kind, actor, model, resource, spare, clip;
-    s32 id;
-    u8 padC4[4];
-    f32 duration;
-    Name track, palette;
-    f32 speed;
-    u8 pad114[0xC];
-};
 struct Model { u8 pad[0xFC]; void *animation; };
-struct Self {
-    const void *vt;
-    u8 pad4[0x30 - 0x4];
-    u128 position;
-    u8 pad40[0x58 - 0x40];
-    const void *switchVt;
-    bool active;
-    s32 on, off, ticks;
-    Model *model;
-    u8 pad70[4];
-    f32 rate;
-    bool done, playing;
-    s32 frame;
-    f32 current;
-    u8 pad84[4];
-    f32 duration, elapsed;
-    s32 state;
-    Entry entry;
-    Settings settings;
-    Timer timer, delay;
-    Entry other;
-    void *tracker;
-    Matrix firstMatrix, secondMatrix;
-};
 
 extern "C" {
 extern const char D_00717620[];
-extern const u8 D_006B4998[], D_006B49D0[];
+extern const u8 CounterSwitchEntity_vtable[], D_006B49D0[];
 extern const Name D_00717600;
-void func_0020AE70(Self *, const char *, s32, const Name *, s32);
+void Entity_construct_base(CounterSwitchEntity *, const char *, s32, const Name *, s32);
 /* matching device: the definition spells both pointers as s32. */
 void *func_0023C3D8(void *, const Name *);
 void func_0023C898(void *, f32);
@@ -73,7 +41,7 @@ void *func_0028197C(void *, const Name &);
 void func_00379864(Entry *);
 void func_00379B9C(Entry *, const Name &, s32);
 void func_0037A1CC(Entry *);
-void func_0037A6DC(Timer *, f32);
+void Timer_set(Timer *, f32);
 void func_003809E8(void *, const Name &, const Name &, const Name &, f32);
 void func_00441F40(Matrix *);
 }
@@ -103,76 +71,76 @@ static inline s32 equal(m2c_ee_v4si a, m2c_ee_v4si b)
 }
 
 /* The first half of the track name is already loaded. */
-static inline bool hasTrack(const Self *self, m2c_ee_v4si trackStart, const Name &blank)
+static inline bool hasTrack(const CounterSwitchEntity *self, m2c_ee_v4si trackStart, const Name &blank)
 {
-    bool same = equal(trackStart, blank.lanes[0]) && equal(self->settings.track.lanes[1], blank.lanes[1]);
+    bool same = equal(trackStart, blank.lanes[0]) && equal(((const Name *)&self->settings.path)->lanes[1], blank.lanes[1]);
     return !same;
 }
 
-extern "C" void func_005D0664(Self *self, const Settings *settings)
+extern "C" void CounterSwitchEntity_construct(CounterSwitchEntity *self, const CounterSwitchEntitySettings *settings)
 {
     Matrix copy, work;
     Entry entry;
     Name name, empty, track, palette;
     Timer delay;
 
-    func_0020AE70(self, D_00717620, sizeof(Self), &settings->actor, 5);
-    self->vt = D_006B4998;
-    self->switchVt = D_006B49D0;
-    self->active = false;
-    self->on = self->off = settings->id;
-    self->ticks = 0;
-    self->state = 0;
-    func_00379864(&self->entry);
+    Entity_construct_base(self, D_00717620, sizeof(CounterSwitchEntity), (const Name *)&settings->name, 5);
+    *(const void **)self = CounterSwitchEntity_vtable;
+    self->trigger.vtable = D_006B49D0;
+    self->trigger.on = false;
+    self->trigger.count = self->trigger.limit = settings->count;
+    self->trigger.f10 = 0;
+    self->frames = 0;
+    func_00379864((Entry *)&self->transform);
     self->settings = *settings;
-    func_0037A6DC(&self->timer, 0.0f);
-    func_0037A6DC(&self->delay, 0.0f);
-    func_00379864(&self->other);
-    self->tracker = 0;
-    func_00441F40(&self->firstMatrix);
-    func_00441F40(&self->secondMatrix);
+    Timer_set((Timer *)&self->hitTime, 0.0f);
+    Timer_set((Timer *)&self->swingTime, 0.0f);
+    func_00379864((Entry *)&self->local);
+    self->path = 0;
+    func_00441F40((Matrix *)self->drag);
+    func_00441F40((Matrix *)self->pathMatrix);
     func_00441F40(&work);
     identity(work);
     copy = work;
-    self->secondMatrix = copy;
-    self->firstMatrix = work;
+    *(Matrix *)self->pathMatrix = copy;
+    *(Matrix *)self->drag = work;
 
-    name.quads = self->settings.resource.quads;
+    name.quads = ((Name *)&self->settings.place)->quads;
     func_00379B9C(&entry, name, 1);
-    self->entry = entry;
-    func_0037A1CC(&self->entry);
-    self->position = self->entry.position;
+    *(Entry *)&self->transform = entry;
+    func_0037A1CC((Entry *)&self->transform);
+    (u128 &)self->position = (u128 &)self->transform.position;
     void *registry = func_00281870();
     name = D_00717600;
-    self->model = func_0027F8CC(func_0028197C(registry, name), &self->settings.model, &self->entry.matrix, 0);
+    self->model = func_0027F8CC(func_0028197C(registry, name), (const Name *)&self->settings.model, (Matrix *)self->transform.matrix, 0);
 /* matching device: the definition returns s32, which is unused here. */
-    func_00267F8C(self->model, &self->entry.matrix);
+    func_00267F8C((Model *)self->model, (Matrix *)self->transform.matrix);
 
-    void *animation = self->model->animation;
+    void *animation = ((Model *)self->model)->animation;
 /* matching device: the definition spells both pointers as s32. */
-    func_0023C3D8(animation, &self->settings.clip);
+    func_0023C3D8(animation, (const Name *)&self->settings.animation);
     f32 rate = func_0023CAE8(animation, 0);
-    self->rate = rate;
+    self->animationTime = rate;
     func_0023C898(animation, rate);
-    self->done = self->playing = false;
-    self->duration = self->settings.duration;
-    self->elapsed = 0.0f;
-    self->frame = 0;
-    self->current = 0.0f;
-    func_0037A6DC(&delay, 999.0f);
+    self->touched = self->hit = false;
+    self->prohibitTime = self->settings.prohibitTime;
+    self->waitTime = 0.0f;
+    self->phase = 0;
+    self->startTime = 0.0f;
+    Timer_set(&delay, 999.0f);
 
     name.clear();
     /* matching device: read the first half of the track name before the delay is stored. */
-    m2c_ee_v4si trackStart = self->settings.track.lanes[0];
-    self->delay = delay;
+    m2c_ee_v4si trackStart = ((const Name *)&self->settings.path)->lanes[0];
+    *(Timer *)&self->swingTime = delay;
     if (hasTrack(self, trackStart, name)) {
         void *tracker = ::operator new(0x30);
         empty.clear();
-        palette.quads = self->settings.palette.quads;
-        track.quads = self->settings.track.quads;
-        func_003809E8(tracker, palette, track, empty, self->settings.speed);
-        self->tracker = tracker;
+        palette.quads = ((Name *)&self->settings.tripBehavior)->quads;
+        track.quads = ((Name *)&self->settings.path)->quads;
+        func_003809E8(tracker, palette, track, empty, self->settings.startTime);
+        self->path = tracker;
     } else {
-        self->tracker = 0;
+        self->path = 0;
     }
 }

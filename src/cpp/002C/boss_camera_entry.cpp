@@ -33,7 +33,7 @@ void func_002C0038(Camera *, s32);
 void func_002BFFD0(Camera *, s32);
 void func_002BFE44(Camera *, Name);
 void func_002BD378(Name, s32);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void func_002EB344(Name);
 }
 
@@ -47,7 +47,7 @@ extern "C" void func_002C04D8(s32 id, Camera *camera)
     func_002C0038(camera, 0);
     func_002BFE44(camera, D_006F99C0);
     func_002BD378(D_006F99E0, 0);
-    func_002EB344(func_0035AB88(D_006F9990));
+    func_002EB344(Octaword_fromText(D_006F9990));
 }
 
 extern "C" void func_002C05F0(s32 id, Camera *camera)

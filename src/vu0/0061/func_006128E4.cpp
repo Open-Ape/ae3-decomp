@@ -65,7 +65,7 @@ extern s32 D_006999FC;
 extern Vec4 D_00745260;
 u128 func_0037A948();
 u128 func_0037A974();
-f32 func_0037A6E4(f32 *);
+f32 Timer_get(f32 *);
 }
 
 /* matching device: the VU constant register (0, 0, 0, 1). */
@@ -88,7 +88,7 @@ extern "C" void func_006128E4(Self *self)
     Vec4 position = self->position;
     Vec4 dir = normalize(position - eye());
     Vec4 point = self->position + dir * 10.0f;
-    if (func_0037A6E4(&self->timer) < 1.0f) {
+    if (Timer_get(&self->timer) < 1.0f) {
         self->point = point;
         self->target = eye();
     } else {

@@ -36,7 +36,7 @@ void func_00563CA0(void **, void *, s32);
 void func_00276274(void *, s128, f32);
 void func_002464D0(void *);
 void func_002762A0(void *);
-f32 func_0036DA14(f32);
+f32 fastSin(f32);
 void func_00276240(void *, Words, f32);
 s128 func_00468E24(Matrix *, Vec);
 void func_00165578(void *, Name *, s128);
@@ -120,7 +120,7 @@ extern "C" void func_00563A54(Object *self, void *model, s32 mode, bool visible)
     if (visible) {
         Words color = makeVector(1.0f, 0.0f, 0.0f, 1.0f);
         self->phase += step;
-        func_00276240(model, color, func_0036DA14(self->phase * 8.0f) * 0.3f + 0.5f);
+        func_00276240(model, color, fastSin(self->phase * 8.0f) * 0.3f + 0.5f);
         f32 phase = self->phase;
         if (phase - truncate(phase / 0.6f) * 0.6f < step) {
             /* The order of the locals sets their places on the stack. */

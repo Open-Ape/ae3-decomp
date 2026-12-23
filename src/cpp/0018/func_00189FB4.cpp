@@ -1,5 +1,6 @@
-// func_00189FB4: looks the handle up for key D_006D0830 and id func_001C8AE8(), stores it at manager offset 0x10, and if
-// func_001C8AA4 fails for the given name calls func_001C8A80(handle, 0). Returns the entry that was found, or 0.
+// func_00189FB4: looks the handle up for key D_006D0830 and id func_001C8AE8(), stores it at manager offset 0x10,
+// and if func_001C8AA4 fails for the given name calls func_001C8A80(handle, 0). Returns the entry that was found, or
+// 0.
 #include "common.h"
 
 struct Pair128 {

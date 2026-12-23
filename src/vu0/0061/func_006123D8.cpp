@@ -93,8 +93,8 @@ u128 func_0037A948();
 u128 func_0037A974();
 f32 func_00383384(f32, f32);
 f32 func_00383430(f32, f32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 f32 func_004748AC(u128, u128);
 }
 
@@ -117,16 +117,16 @@ extern "C" u128 func_006123D8(Sector *s)
         angle += func_00383430(angle, current) * s->rate;
         f32 radius = length(s->target - s->owner->position);
         Vec4 c = s->owner->position;
-        f32 x = radius * func_0036DBF4(angle);
-        f32 z = radius * func_0036DA14(angle);
+        f32 x = radius * fastCos(angle);
+        f32 z = radius * fastSin(angle);
         p = (c + Vec4(x, 0.0f, z, 0.0f)).withY(s->target.y());
     } else {
         f32 angle = (s->start + s->end) * 0.5f * 0.01745329052f + s->owner->heading * 0.01745329052f;
         f32 radius = s->owner->distance;
         f32 zero = 0.0f;
         Vec4 c = s->owner->position;
-        f32 x = func_0036DBF4(angle) * radius;
-        f32 z = func_0036DA14(angle) * radius;
+        f32 x = fastCos(angle) * radius;
+        f32 z = fastSin(angle) * radius;
         p = (c + Vec4(x, zero, z, zero)).withY(s->owner->height);
     }
     s32 id = s->owner->id;

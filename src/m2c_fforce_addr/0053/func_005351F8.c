@@ -16,7 +16,7 @@ s32 func_00252CF0();
 void * func_00252D10();
 void func_00252D28();
 void **func_00252E1C(void);
-M2C_UNK func_0025BFE0();
+M2C_UNK MonkeyDB_construct();
 void func_0026CD6C(f32);
 void func_0026DD4C();
 void func_0026DDC8();
@@ -67,7 +67,7 @@ void func_005351F8(void *arg0) {
         func_00252BC4(temp_s1, &sp10, &D_006F2C30, &D_006F2C70);
         temp_s4 = _Znwj(8);
         temp_s2 = func_0024DC84(&sp10, &D_006F2C40);
-        func_0025BFE0(temp_s4, temp_s2, func_0024DC9C(&sp10, (const char *)&D_006F2C40), 1);
+        MonkeyDB_construct(temp_s4, temp_s2, func_0024DC9C(&sp10, (const char *)&D_006F2C40), 1);
         M2C_FIELD(arg0, void **, 0x1C) = temp_s4;
         func_00252B8C(temp_s1, &D_006F2C88);
         func_00252B3C(temp_s1, &D_006F2CA8, func_00252C18(temp_s1), 0);

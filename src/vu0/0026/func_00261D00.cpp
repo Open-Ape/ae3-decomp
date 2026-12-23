@@ -58,7 +58,7 @@ struct Actor {
 
 extern "C" {
 extern const char D_006EC3C8[], D_006EC3D8[];
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 s32 func_001651E4(Handle *);
 void *func_001652A8(Handle *);
 void func_0015DF6C(void *, const Matrix *);
@@ -70,7 +70,7 @@ extern "C" void func_00261D00(Actor *self)
 {
     Matrix world = self->model->world;
     void *skel = self->model->skeleton;
-    s32 index = func_0023C168(skel, func_0035AB88(D_006EC3C8));
+    s32 index = func_0023C168(skel, Octaword_fromText(D_006EC3C8));
     if (index < 0)
         return;
 
@@ -82,7 +82,7 @@ extern "C" void func_00261D00(Actor *self)
         func_0015DF6C(func_001652A8(effect), &world);
     } else {
         Handle result;
-        Name name = func_0035AB88(D_006EC3D8);
+        Name name = Octaword_fromText(D_006EC3D8);
         Name copy = name;
         func_0016563C(&result, &copy, &world);
         *effect = result;

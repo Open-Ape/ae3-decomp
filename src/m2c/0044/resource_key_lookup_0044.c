@@ -13,7 +13,7 @@ void *func_00445428(void) {
     return func_001CEBC4(table, key);
 }
 
-void *func_0044A900(void) {
+void *boss_Blue2_virtual_4C(void) {
     QuadwordPair key = D_006B9620;
     void *table = func_00246F88(D_006B9200, func_001CEC08());
     return func_001CEBC4(table, key);

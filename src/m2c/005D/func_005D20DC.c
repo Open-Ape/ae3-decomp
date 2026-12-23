@@ -17,7 +17,7 @@ struct Query {
     QueryVtbl *vt;
 };
 
-Query *func_0020B150(void *);
+Query *entities_find_0020B150(void *);
 extern u128 D_007176B0;
 
 typedef struct {
@@ -31,7 +31,7 @@ typedef struct {
 void func_005D20DC(Object *self, s32 arg)
 {
     Item **cur = &self->current;
-    Query *q = func_0020B150(self->key);
+    Query *q = entities_find_0020B150(self->key);
     u8 *r = q->vt->find(q, D_007176B0);
     *cur = r[4] ? self->on : self->off;
     self->current->vt->apply(self->current, arg);

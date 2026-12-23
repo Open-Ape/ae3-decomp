@@ -73,7 +73,7 @@ void func_0010A744(void *, s32);
 void func_0010CD14(void *);
 void func_0010EFE0(void *, const char *);
 void func_00207F90(void *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s128 func_001063BC(s128);
 s128 func_0010694C(s128, s128, f32);
 void func_00107B3C(void *, const char *, const char *);
@@ -92,7 +92,7 @@ void func_00441F40(Matrix *);
 s128 func_0044BD3C(f32, f32, f32, f32);
 s128 func_0044BD80(s128, s32, f32);
 s32 func_00468528(Actor *);
-void func_00469CF8(Actor *, Actor *);
+void boss_Laser_006A48B8_construct(Actor *, Actor *);
 extern const char D_006BCC08[], D_006BCF30[], D_006BD2F8[], D_006BD4D0[];
 extern const char D_006BDD40[], D_006BDD50[], D_006BDD60[];
 extern s8 D_0072C6F0;
@@ -121,7 +121,7 @@ void func_00467254(Actor *p)
         func_00104470(p, 1);
         func_0010EFE0(p->model, D_006BCF30);
         if (!func_001651E4(base + 0x4FC)) {
-            func_0035AB88(&name, D_006BCC08);
+            Octaword_fromText(&name, D_006BCC08);
             copy = name;
             func_00165518(&handle, &copy, p->position, func_0044BD3C(0.5f, 0.5f, 0.5f, 0.0f));
             *(Handle *)(base + 0x4FC) = handle;
@@ -180,7 +180,7 @@ void func_00467254(Actor *p)
         p->busy = 0;
         p->active = 1;
         Actor *child = (Actor *)_Znwj(0x950);
-        func_00469CF8(child, p);
+        boss_Laser_006A48B8_construct(child, p);
         p->child = child;
         D_00771490 = (Vec)func_00108830();
         func_0010CD14(base + 0x2240);

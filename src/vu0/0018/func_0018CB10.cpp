@@ -58,7 +58,7 @@ struct Actor {
 extern "C" {
 s32 func_0044BE58(History *, Hit *);
 s32 func_001807B8(void *);
-s32 func_00221668(s32);
+s32 isPlayer(s32);
 Matrix *func_00275FF8(Body *);
 void func_0020D1B0(void **, s32, s32, s128, s128, s128);
 s32 func_0020C62C(void *, s128, s128, f32, f32);
@@ -127,7 +127,7 @@ static inline f32 dot(Vec a, Vec b)
 
 static inline void updateEffect(Actor *p, void *source, void **slot, const Hit *hit)
 {
-    if (func_00221668((s32)source))
+    if (isPlayer((s32)source))
         return;
     void *effect = *slot;
     if (effect) {

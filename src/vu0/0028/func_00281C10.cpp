@@ -58,8 +58,8 @@ s32 func_0028A53C(s32 *, const Name *);
 s32 func_003AFB68(s32, s32);
 u8 *func_003AFE00(u8 *, s32);
 f32 func_002542DC(Camera *);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 u128 func_0044BD80(u128, s32, f32);
 extern const Name D_006EDE90;
 extern Camera *D_0064943C;
@@ -195,8 +195,8 @@ extern "C" void func_00281C10(Context *ctx, s128 span, s32 count, s128 delta, s1
     for (s32 i = 0; i < 4; i++) {
         Vec4 wind(bits(0, 0, 0, 0));
         f32 angle = phase + i * 1.2f;
-        wind[0] = func_0036DA14(angle) * 0.005f;
-        wind[2].set(func_0036DBF4(angle) * 0.005f);
+        wind[0] = fastSin(angle) * 0.005f;
+        wind[2].set(fastCos(angle) * 0.005f);
         p = func_003AFD98(p, 19, 0x10, 0, 0, 0x6C128000);
         f32 t = i * 0.2f;
         *(Rows *)p = *(Rows *)&combined;

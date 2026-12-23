@@ -65,7 +65,7 @@ void *func_004D1258(void *, const char *, Handler, s32);
 void func_00256DA4(void *, s32, s32, s32, s32);
 u32 func_001F7B28(void *);
 void *func_00271668(void);
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 s32 func_003713F8(void *, const Name &);
 void func_00371424(void *, const Name &, s32);
 s32 func_0037052C(void *);
@@ -89,12 +89,12 @@ void func_001FE970(Obj *self, Step *step)
         func_00288498(0x21, 0x10, 0x20);
         func_00288498(3, 0x20, 0x20);
         func_0028E758(self->fDA8, 0, 3, "/fortune", "fortune", "ui_yesno");
-        if ((u8)func_003713F8(func_00271668(), func_0035AB88("fortune_today")) == 1) {
+        if ((u8)func_003713F8(func_00271668(), Octaword_fromText("fortune_today")) == 1) {
             self->fE2C[0] = 1;
         } else {
             self->fE2C[0] = 0;
             self->f102C[0] = self->f112C[0];
-            func_00371424(func_00271668(), func_0035AB88("fortune_today"), 1);
+            func_00371424(func_00271668(), Octaword_fromText("fortune_today"), 1);
         }
         func_0028E758(self->fDA8, 1, 3, "/fortune", "fortune", "star_botan");
         self->fE2C[1] = 2;

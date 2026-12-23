@@ -77,7 +77,7 @@ extern const Archives D_006FC410;
 extern const Titles D_006FC470;
 extern const char D_006FC480[], D_006FC490[], D_006FC4A0[], D_006FC4B0[], D_006FC4C0[], D_006FC4D0[], D_006FC4E0[],
     D_006FC4F0[], D_006FC500[], D_006FC518[];
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 func_0038FCC4(Loader *, const char *, const char *, const char *);
 void func_0038D2DC(Layout *, s32);
 void func_0038D610(Layout *, s32);
@@ -174,8 +174,8 @@ extern "C" s32 func_002CE7CC(Screen *self, s32 variant)
     key = D_006FC240;
     u128 rotation = MakeVec4(0.0f, 0.0f, 0.0f, 1.0f);
     u128 up = UnitZ();
-    func_0035AB88(&name, D_006FC480);
-    func_0035AB88(&target, D_006FC490);
+    Octaword_fromText(&name, D_006FC480);
+    Octaword_fromText(&target, D_006FC490);
     func_00275688(actor, 0, &key, rotation, up, &name, &target);
     self->actor = actor;
     name = D_006FC260;

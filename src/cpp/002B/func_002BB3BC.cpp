@@ -23,7 +23,7 @@ struct Map {
 
 extern "C" {
 extern Map D_007406DC;
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 s32 func_002BB1AC(const char *s) throw();
 void func_00627128(String *s, const char *str, Alloc *a) throw();
 void func_00626D48(Rep *r, Alloc *a) throw();
@@ -49,7 +49,7 @@ extern "C" Name func_002BB3BC(char *x, const char *s, Name def)
     it = find(&D_007406DC, key);
     if (!(it == end(&D_007406DC))) {
         char *obj = x + func_0054204C(&D_007406DC, key)->off;
-        Name tmp = func_0035AB88(obj);
+        Name tmp = Octaword_fromText(obj);
         if (func_002BB1AC(obj))
             return def;
         return tmp;

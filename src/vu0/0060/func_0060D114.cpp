@@ -62,8 +62,8 @@ struct Self {
 };
 
 extern "C" {
-void func_0037A738(f32 *, f32);
-void func_0037A6DC(f32 *, f32);
+void Timer_advance(f32 *, f32);
+void Timer_set(f32 *, f32);
 /* matching device: quadwords where the matched definition of this callee takes float vectors; same registers. */
 f32 func_004748AC(u128, u128);
 }
@@ -76,7 +76,7 @@ extern "C" void func_0060D114(Self *self)
         self->position = self->target;
         self->initialized = true;
     }
-    func_0037A738(&self->timer, 1.0f);
+    Timer_advance(&self->timer, 1.0f);
     f32 elapsed = self->elapsed;
     f32 divisor = self->params->divisor;
     for (s32 i = 0; i < 5; ++i) {
@@ -94,6 +94,6 @@ extern "C" void func_0060D114(Self *self)
         self->position = position.withW(1.0f);
     }
     f32 result;
-    func_0037A6DC(&result, elapsed);
+    Timer_set(&result, elapsed);
     self->elapsed = result;
 }

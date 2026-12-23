@@ -22,7 +22,7 @@ struct Table {
     s32 index;
 };
 
-extern "C" Name func_0035AB88(const char *);
+extern "C" Name Octaword_fromText(const char *);
 
 /* Looks up a string key in the table; returns its text as a name, or the fallback, which is passed by value. */
 extern "C" Name func_00255F6C(Table *table, const char *key, Name fallback)
@@ -32,7 +32,7 @@ extern "C" Name func_00255F6C(Table *table, const char *key, Name fallback)
         lua_pushnil(table->state);
         while (lua_next(table->state, index)) {
             if (lua_type(table->state, -2) == 4 && strcmp(lua_tostring(table->state, -2), key) == 0)
-                return func_0035AB88(lua_tostring(table->state, -1));
+                return Octaword_fromText(lua_tostring(table->state, -1));
             lua_settop(table->state, -2);
         }
     }

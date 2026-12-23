@@ -5,7 +5,7 @@ s32 func_001651E4(void *);
 void *func_00165578(void *, const void *, v4si);
 v4si func_003336D0(void *);
 void *func_003496FC(void);
-void func_0035AB88(void *, const void *);
+void Octaword_fromText(void *, const void *);
 extern f32 D_00635488;
 extern M2C_UNK D_0070E010;
 
@@ -24,7 +24,7 @@ void func_00333030(void *arg0) {
             } else {
                 var_v0 = &D_0070E010;
             }
-            func_0035AB88((void *)(sp + 0x10), var_v0);
+            Octaword_fromText((void *)(sp + 0x10), var_v0);
             func_00165578(sp, (void *)(sp + 16), func_003336D0(arg0));
             *(Packed *)((u8 *)arg0 + 0xE0) = *(Packed *)sp;
         }

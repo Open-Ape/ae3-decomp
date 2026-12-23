@@ -13,7 +13,7 @@ void func_00165220(u16 *);
 Data *func_0016533C(u16 *);
 void func_00165410(u16 *, f32);
 Handle *func_00165578(Handle *, Name *, Words);
-void func_0035AB88(Name *, u8 *);
+void Octaword_fromText(Name *, u8 *);
 s32 func_00362178(const Name *);
 
 void func_00356BB4(u8 *self, u8 enable)
@@ -30,7 +30,7 @@ void func_00356BB4(u8 *self, u8 enable)
             Name name;
             Words *position = (Words *)(self + 0x20);
 
-            func_0035AB88(&name, D_00713730);
+            Octaword_fromText(&name, D_00713730);
             func_00165578(&result, &name, *position);
             *handle = result;
 
@@ -40,7 +40,7 @@ void func_00356BB4(u8 *self, u8 enable)
             func_0016533C(ref)->position = position;
             func_00165410(ref, 6.0f);
 
-            func_0035AB88(&name, D_00713740);
+            Octaword_fromText(&name, D_00713740);
             func_00165578(&result, &name, *position);
             name = D_00713710;
             func_00362178(&name);

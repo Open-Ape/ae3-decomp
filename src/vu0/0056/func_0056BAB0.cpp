@@ -68,7 +68,7 @@ void *func_0030FFD0(Owner *, void *);
 Vec func_0056BEC8(Action *, f32);
 void *func_00165518(s128 *, Name *, s128, s128);
 s32 func_00362178(const Name &);
-f32 func_0036DBF4(f32);
+f32 fastCos(f32);
 void func_00276598(void *, f32);
 
 s32 func_0056BAB0(Action *p, s32 flags)
@@ -102,7 +102,7 @@ s32 func_0056BAB0(Action *p, s32 flags)
         func_00362178(work.name);
     }
     p->elapsed += D_00635488;
-    f32 t = -func_0036DBF4((p->elapsed * 3.333333f + 1.0f) * 1.5707964f);
+    f32 t = -fastCos((p->elapsed * 3.333333f + 1.0f) * 1.5707964f);
     func_00276598(model, t * 6.2831855f);
     Vec v = blend(p->start, p->end, t);
     u128 adjusted = func_0047DACC((u128)v, getY((Vec)model->pos));

@@ -28,7 +28,7 @@ extern const char D_006FAFA0[]; /* MGS_ms_enginestart02 */
 extern const char D_006FAFB8[]; /* MGS_ms_idoling_LP */
 void func_002C6108(Self *);
 void func_002C773C(Self *, s32, f32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 func_0036252C(const Name *, u128, s32, s32, s32, s32, s32, f32);
 
 void func_002C819C(Self *self)
@@ -40,13 +40,13 @@ void func_002C819C(Self *self)
     s32 count = ++self->count;
     if (count == 30 || count == 60) {
         Name name;
-        func_0035AB88(&name, D_006FAF60);
+        Octaword_fromText(&name, D_006FAF60);
         func_0036252C(&name, self->position, 0x40, 0x40, 0, 0, 0, 1.0f);
     } else if (count == 90) {
         Name name;
-        func_0035AB88(&name, D_006FAFA0);
+        Octaword_fromText(&name, D_006FAFA0);
         func_0036252C(&name, self->position, 0x40, 0x40, 0, 0, 0, 1.0f);
-        func_0035AB88(&name, D_006FAFB8);
+        Octaword_fromText(&name, D_006FAFB8);
         func_0036252C(&name, self->position, 0x40, 0x40, 0, 0, 0, 1.0f);
     }
 
@@ -58,10 +58,10 @@ void func_002C819C(Self *self)
         self->blendRate = 0.05f;
 
         Name flash;
-        func_0035AB88(&flash, D_006FAF78);
+        Octaword_fromText(&flash, D_006FAF78);
         func_0036252C(&flash, self->position, 0x40, 0x40, 0, 0, 0, 1.0f);
         Name drill;
-        func_0035AB88(&drill, D_006FAF88);
+        Octaword_fromText(&drill, D_006FAF88);
         self->loop = func_0036252C(&drill, self->position, 0x40, 0x40, 0, 0, 0, 1.0f);
         self->state = 3;
         self->timer = zero;

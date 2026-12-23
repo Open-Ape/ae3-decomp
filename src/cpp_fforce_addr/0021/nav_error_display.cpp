@@ -51,7 +51,7 @@ struct NavGraph {
 extern "C" {
 extern const char D_006E3EA0[], D_006E3EE0[];
 void *func_0036EDAC(u32, const char *, const char *) throw();
-Actor *func_00221644() throw();
+Actor *getPlayer() throw();
 Entry *func_0021D898(NavGraph *, s128) throw();
 void func_0021DB64(Entry *, s128, s32) throw();
 bool func_0021DFAC(Entry *, bool draw, s128 color) throw();
@@ -125,7 +125,7 @@ void NavGraph::dispErrNavigation(simd::Vector color, simd::Vector errorColor)
     if (errorCount > 0) {
         bool found = false;
         DbgDraw &d = GetD_0072C6E0();
-        Entry *here = func_0021D898(this, func_00221644()->position);
+        Entry *here = func_0021D898(this, getPlayer()->position);
         for (s32 i = 0; i < errorCount; ++i) {
             func_0021DB64(errors[i], color.q, 0);
             entry = errors[i];

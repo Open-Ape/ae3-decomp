@@ -28,7 +28,7 @@ struct Manager {
 };
 extern "C" {
 s32 func_00207F84(void);
-Manager *func_00221644(void);
+Manager *getPlayer(void);
 void func_0026CC74(u8);
 void func_0026CF50(f32);
 void func_002ABCA0(void *, f32, f32);
@@ -52,7 +52,7 @@ void func_004DA8C8(Object *self)
     }
     const bool enabled = true;
     func_0026CC74(enabled);
-    Target *target = func_00221644()->find(D_006DFE20);
+    Target *target = getPlayer()->find(D_006DFE20);
     target->set(1, 0);
     target->reset(0);
     Params params;

@@ -4,7 +4,7 @@ struct Name { u128 a, b; };
 
 extern "C" {
 s32 strcmp(const char *, const char *);
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 extern Name D_00635510;
 extern const char D_006CCE48[];
 extern const char D_006CCE60[];
@@ -116,7 +116,7 @@ extern "C" void func_0049A75C(const char *self, const char *key)
     else if (strcmp(key, D_006CD0A8) == 0)
         D_00635500 = strcmp(self + 8, D_006CCE48) == 0;
     else if (strcmp(key, D_006CD0B8) == 0)
-        D_00635510 = func_0035AB88(self + 8);
+        D_00635510 = Octaword_fromText(self + 8);
     else if (strcmp(key, D_006CD0D0) == 0)
         return;
     else if (strcmp(key, D_006CD0E8) == 0)

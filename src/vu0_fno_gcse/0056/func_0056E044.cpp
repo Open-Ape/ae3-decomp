@@ -59,7 +59,7 @@ f32 func_00313B34(Timer *, s32);
 f32 func_0036F548(void *, f32, f32);
 u8 func_00275ED4(Model *, s32);
 Matrix func_00277E6C(Model *, const Name *);
-void *func_00238F04(Name *, const Name *, Vec, Vec, s32);
+void *BulletEntity_006AEAB8_create(Name *, const Name *, Vec, Vec, s32);
 
 s32 func_0056E044(Action *p, s32 flags)
 {
@@ -91,7 +91,7 @@ s32 func_0056E044(Action *p, s32 flags)
                 Name name;
                 name.v[0] = 0;
                 name.v[1] = 0;
-                func_00238F04(&name, &p->param->effect, origin, forward, id);
+                BulletEntity_006AEAB8_create(&name, &p->param->effect, origin, forward, id);
             }
             ++p->emitted;
         }

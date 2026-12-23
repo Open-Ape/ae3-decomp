@@ -1,7 +1,7 @@
 /* func_002DD2D0: the bomb state of the player's gadget handler (func_002DD158 enters it). On entry it builds a frame
  * from the facing direction, 4 units ahead at the actor's height plus 2, and drops the bomb there when the place is
  * free; the gauge is lowered and the gadget put away when it is used up. The state ends after its duration. */
-#include "common.h"
+#include "game/entity/MGSPlayerEntity.h"
 
 /* matching device: use VU0 arithmetic and its constant vector. */
 typedef float Vec __attribute__((vector_size(16)));
@@ -20,46 +20,14 @@ struct Matrix {
     s128 side, up, forward, position;
 };
 
-/* Slot and state field names are inferred from the tests and offsets below. */
-struct Slot {
-    s16 amount, limit, pad;
-    bool ready() const
-    {
-        if (limit > 0) {
-            if (amount <= 0)
-                return false;
-        }
-        return true;
+static inline bool ready(const MGSPlayerSlot &slot)
+{
+    if (slot.limit > 0) {
+        if (slot.amount <= 0)
+            return false;
     }
-};
-
-struct Self {
-    u8 pad0[0x1D0];
-    Slot slots[4];
-    u8 pad1E8[0x28];
-    s128 position;
-    s128 forward;
-    u8 pad230[0x4C4];
-    s32 flags;
-    u8 pad6F8[0x10];
-    s32 selected;
-    u8 pad70C[0x10];
-    f32 timer;
-    u8 pad720[0xC];
-    f32 duration;
-    u8 pad730[8];
-    f32 height;
-    u8 pad73C[4];
-    void (*next)(Self *);
-#ifdef VERSION_SCPS_15096
-    u8 pad744[0x10];
-#else
-    u8 pad744[0x18];
-#endif
-    s32 child;
-    u8 pad760[4];
-    s32 f764;
-};
+    return true;
+}
 
 extern "C" {
 extern f32 D_00635488;
@@ -69,13 +37,13 @@ void func_00441F40(Matrix *);
 s32 func_002E9BD4(Vec *);
 s128 *func_00221680(void);
 /* matching device: the pointers are typed; the definition takes four words. */
-s32 func_002BFD48(s128 *, const char *, s32, Matrix *);
+s32 MGSBombEntity_create(s128 *, const char *, Entity *, Matrix *);
 /* matching device: the name is passed by value; the definitions take its address as a word. */
-s32 func_002767B8(Self *, Name, s32);
-s32 func_00268D10(s32, Name, s32);
-s32 func_002E1E20(Self *);
-void func_002DD880(Self *);
-void func_002DD2D0(Self *self);
+s32 func_002767B8(MGSPlayerBody *, Name, s32);
+s32 func_00268D10(void *, Name, s32);
+s32 func_002E1E20(MGSPlayerBody *);
+void func_002DD880(MGSPlayerBody *);
+void func_002DD2D0(MGSPlayerBody *self);
 }
 
 static inline s128 raw(Vec v) { return (s128)v; }
@@ -106,29 +74,29 @@ static inline Vec withY(s128 v, f32 y)
     return (Vec)__builtin_mips5900_pcpyld(zw, (Pair)xy);
 }
 
-void func_002DD2D0(Self *self)
+void func_002DD2D0(MGSPlayerBody *self)
 {
-    if (self->timer == 0) {
-        self->timer = D_00635488 * 15.5f;
+    if (self->stateTime == 0) {
+        self->stateTime = D_00635488 * 15.5f;
         Matrix frame;
         func_00441F40(&frame);
-        s128 forward = self->forward;
+        s128 forward = (s128)self->direction;
         Vec up = unitY();
         Vec side = cross(up, (Vec)forward);
         frame.side = raw(side);
         frame.up = raw(up);
         frame.forward = forward;
-        frame.position = raw(add(withY(self->position, self->height + 2.0f), scale((Vec)forward, 4.0f)));
+        frame.position = raw(add(withY((s128)self->position, self->height + 2.0f), scale((Vec)forward, 4.0f)));
         if (func_002E9BD4((Vec *)&frame.position)) {
-            if (func_002BFD48(func_00221680(), D_006FE3E0, self->f764, &frame)) {
+            if (MGSBombEntity_create(func_00221680(), D_006FE3E0, self->owner, &frame)) {
                 if (self->slots[3].limit >= 0) {
                     if (--self->slots[3].amount < 0)
                         self->slots[3].amount = 0;
                 }
             }
-            if (!self->slots[self->selected].ready()) {
+            if (!ready(self->slots[self->weapon])) {
                 func_002767B8(self, D_006FE3A0, 0);
-                func_00268D10(self->child, D_006FE3C0, 0);
+                func_00268D10(self->weaponModel, D_006FE3C0, 0);
             }
         }
     }
@@ -136,11 +104,11 @@ void func_002DD2D0(Self *self)
         self->flags |= 0x1008;
     if (func_002E1E20(self))
         return;
-    self->timer += D_00635488;
+    self->stateTime += D_00635488;
     self->flags |= 0x20;
-    if (self->duration <= self->timer) {
-        self->timer = 0;
+    if (self->stateDuration <= self->stateTime) {
+        self->stateTime = 0;
         self->flags |= 0x10;
-        self->next = func_002DD880;
+        self->state = func_002DD880;
     }
 }

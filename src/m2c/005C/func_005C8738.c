@@ -2,9 +2,9 @@
 #include "m2c_macros.h"
 
 void func_0037A450(void *, f32, f32);
-void func_0037A6EC(void *, f32);
-void func_0037A738(void *, f32);
-f32 func_0037A75C(f32 *, f32, f32);
+void Timer_subtract(void *, f32);
+void Timer_advance(void *, f32);
+f32 Timer_clamp(f32 *, f32, f32);
 void func_005C8B88();
 void func_005C8C08();
 void func_005C8DA4();
@@ -46,11 +46,11 @@ void func_005C8738(void *arg0) {
         break;
     }
     if (M2C_FIELD(arg0, u8 *, 0x46C) != 0) {
-        func_0037A738(arg0 + 0x468, 1.0f);
+        Timer_advance(arg0 + 0x468, 1.0f);
     } else {
-        func_0037A6EC(arg0 + 0x468, D_00635488);
+        Timer_subtract(arg0 + 0x468, D_00635488);
     }
-    func_0037A75C(arg0 + 0x468, 0.0f, 0.5666666f);
+    Timer_clamp(arg0 + 0x468, 0.0f, 0.5666666f);
     M2C_FIELD(arg0, u8 *, 0x254) = (u8) M2C_FIELD(arg0, u8 *, 0x264);
     func_005C8C08(arg0);
 }

@@ -5,7 +5,7 @@ M2C_UNK func_00104470();
 M2C_UNK func_0010EFE0();
 M2C_UNK *func_0041B800();
 struct Entry *func_0047EB04(s32);
-M2C_UNK func_0048C3BC();
+M2C_UNK boss_White_construct();
 extern s128 D_006C1FF8;
 
 void func_0048BBC0(M2C_UNK *arg0) {
@@ -20,7 +20,7 @@ void func_0048BBC0(M2C_UNK *arg0) {
     if (var_t6 != 0) {
         return;
     }
-    func_0048C3BC(func_0041B800(0x6F0));
+    boss_White_construct(func_0041B800(0x6F0));
     func_0010EFE0(M2C_FIELD(arg0, M2C_UNK **, 0xE0), &D_006C1FF8);
     func_0010EFE0(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1AC), M2C_UNK **, 0xE0), &D_006C1FF8);
     func_0010EFE0(M2C_FIELD(arg0, M2C_UNK **, 0xE0), &D_006C1FF8);

@@ -3,7 +3,7 @@
 
 void func_002464B0(void *, s32, f32, f32);
 int func_00350988(void);
-void func_0035AB88(void *, void *);
+void Octaword_fromText(void *, void *);
 M2C_UNK func_00237DF0(M2C_UNK *, void *);
 s32 func_00246218(void);
 M2C_UNK func_00324044(void *, f32);
@@ -53,7 +53,7 @@ void func_00324260(void *arg0, s32 arg1) {
     } else {
         var_a1 = &D_00709B70;
     }
-    func_0035AB88(sp, var_a1);
+    Octaword_fromText(sp, var_a1);
     func_00237DF0(&D_006970F0, sp);
     temp_s0 = M2C_FIELD(M2C_FIELD(M2C_FIELD(temp_s3, void **, 0x2E4), void **, 4), void **, 8);
     func_002464B0(temp_s0, func_00246218(), 1.0f, var_f21);

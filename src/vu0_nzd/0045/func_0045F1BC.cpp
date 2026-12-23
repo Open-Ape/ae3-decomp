@@ -49,8 +49,8 @@ extern s32 D_0072DDA8;
 s32 func_00105B30(s32 *, s32);
 v4sf func_00359D08();
 void *_Znwj(u32);
-/* matching device: this caller passes a direction quadword that the matched definition in src/m2c/0045/func_0045FEE4.c does not declare (it is unused there); the retail call sets up that argument. */
-void func_0045FEE4(void *, s128, s128, f32);
+/* matching device: this caller passes a direction quadword that the matched definition in src/m2c/0045/boss_Missile_006A4358_construct.c does not declare (it is unused there); the retail call sets up that argument. */
+void boss_Missile_006A4358_construct(void *, s128, s128, f32);
 
 void func_0045F1BC(Obj *p)
 {
@@ -73,7 +73,7 @@ void func_0045F1BC(Obj *p)
             v4sf at = MakeVec4(x, 0.0f, z, 0.0f);
             v4sf off = SetY(func_00359D08(), 0.0f);
             off = __builtin_mips5900_vmulf(15, off, 5.0f, off);
-            func_0045FEE4(o, (s128)__builtin_mips5900_vadd(15, at, off, at), (s128)dir, count++ * 0.2f);
+            boss_Missile_006A4358_construct(o, (s128)__builtin_mips5900_vadd(15, at, off, at), (s128)dir, count++ * 0.2f);
         }
     }
 }

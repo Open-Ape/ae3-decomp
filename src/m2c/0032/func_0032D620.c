@@ -10,7 +10,7 @@ void func_0033BE88(void *, const void *, const void *, s32);
 void func_00344534(void *, s32);
 s32 func_00350D00(s32, s32, s32);
 void func_003554D4(void *);
-void func_0035AB88(void *, const char *);
+void Octaword_fromText(void *, const char *);
 
 extern s32 D_00697178;
 extern M2C_UNK D_006B2848;
@@ -77,7 +77,7 @@ void func_0032D620(void *self, s32 owner) {
 
     secondChild = _Znwj(0xB0);
     func_00350D00((s32)(sp + 0xA0), 3, (s32)D_0070CF20);
-    func_0035AB88(sp + 0xC0, D_0070CF28);
+    Octaword_fromText(sp + 0xC0, D_0070CF28);
     func_0033BE88(secondChild, sp + 0xA0, sp + 0xC0, 1);
     M2C_FIELD(self, void **, 0x34) = secondChild;
     M2C_FIELD(secondChild, s32 *, 0xA0) = (s32)self;

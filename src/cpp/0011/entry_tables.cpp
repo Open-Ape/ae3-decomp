@@ -54,7 +54,7 @@ extern Entry D_00631418[27];
 extern Entry D_006315C8[2];
 extern Entry D_006315E8[4];
 extern Name D_0072DE00, D_0072DE20, D_0072DE40, D_0072DE60, D_0072DE80, D_0072DEA0;
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 extern const char D_006C1AF0[], D_006C1AF8[], D_006C1B00[], D_006C1CF0[];
 extern const char D_006C1CF8[], D_006C1D10[], D_006C1D28[], D_006C1D30[];
 extern const char D_006C1D48[], D_006C1D60[], D_006C1D78[], D_006C1DB0[];
@@ -233,12 +233,12 @@ extern "C" void func_00114100(s32 init, s32 priority)
         SET_ENTRY(entries3[2], D_006C2318, D_006C2320, 0, true);
         SET_ENTRY(entries3[3], D_006C2330, D_006C2338, D_006C2070, !D_006C2070);
 
-        func_0035AB88(&D_0072DE00, D_006C20D8);
-        func_0035AB88(&D_0072DE20, D_006C2348);
-        func_0035AB88(&D_0072DE40, D_006C2360);
-        func_0035AB88(&D_0072DE60, D_006C2108);
-        func_0035AB88(&D_0072DE80, D_006C1DE0);
-        func_0035AB88(&D_0072DEA0, D_006C2090);
+        Octaword_fromText(&D_0072DE00, D_006C20D8);
+        Octaword_fromText(&D_0072DE20, D_006C2348);
+        Octaword_fromText(&D_0072DE40, D_006C2360);
+        Octaword_fromText(&D_0072DE60, D_006C2108);
+        Octaword_fromText(&D_0072DE80, D_006C1DE0);
+        Octaword_fromText(&D_0072DEA0, D_006C2090);
     }
 }
 

@@ -39,7 +39,7 @@ extern "C" {
 extern const Name D_0073FD10;
 void func_0023C3D8(s32, s32);
 void func_0023C898(void *, f32);
-f32 func_0037A6E4(f32 *);
+f32 Timer_get(f32 *);
 
 void func_00524E64(Object *self)
 {
@@ -49,7 +49,7 @@ void func_00524E64(Object *self)
         self->key = D_0073FD10;
         if (!self->key.empty()) {
             func_0023C3D8(handle, (s32)&self->key);
-            func_0023C898((void *)handle, func_0037A6E4(&self->value));
+            func_0023C898((void *)handle, Timer_get(&self->value));
         }
     }
 }

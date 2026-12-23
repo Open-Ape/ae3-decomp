@@ -8,7 +8,7 @@ s128 func_00108830(void);
 s128 func_0010FC30(s32, s32);
 void func_0020B498(void *, const Name *);
 void func_0020B8F0(s32);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s128 func_0044BD3C(f32, f32, f32, f32);
 void func_00452AB8(void *);
 void func_00452B40(void *, s32, s32);
@@ -32,7 +32,7 @@ void func_00110334(void)
     void *last;
 
     owner = _Znwj(0xA0);
-    name = func_0035AB88(&D_006BA500);
+    name = Octaword_fromText(&D_006BA500);
     func_0020B498(owner, &name);
     M2C_FIELD(owner, char **, 0) = &D_006A3CF0;
     first = func_0010FC30((s32)&D_006BA500, (s32)&D_006BA4A8);

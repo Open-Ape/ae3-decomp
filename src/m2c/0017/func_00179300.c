@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 M2C_UNK func_0017CD94();
-M2C_UNK func_0020B3B8();
+M2C_UNK EntityHandle_destruct();
 M2C_UNK func_0020D160();
 struct Name;
 struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);
@@ -17,7 +17,7 @@ void func_00179300(M2C_UNK **arg0) {
     func_0020D160((u8 *)arg0 + 0x8C8);
     func_0017CD94(var_s0 + 0x2D0);
     func_0017CD94(var_s0 + 0x278);
-    func_0020B3B8(var_s0 + 0x168);
-    func_0020B3B8(var_s0 + 0x160);
+    EntityHandle_destruct(var_s0 + 0x168);
+    EntityHandle_destruct(var_s0 + 0x160);
     func_0041A3B0(var_s0);
 }

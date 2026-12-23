@@ -30,7 +30,7 @@ struct Receiver {
 
 extern "C" {
 /* matching device: the returned name is written through an explicit pointer. */
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 func_004A0F80(void *, s32);
 void func_00179E20(void *, s32, const char **);
 extern const Name D_006CE5D0;
@@ -39,7 +39,7 @@ extern const Name D_006CE5D0;
 extern "C" void func_00172A50(Receiver *self, s32, s32 count, const char **args)
 {
     Name name, expected;
-    func_0035AB88(&name, args[0]);
+    Octaword_fromText(&name, args[0]);
     expected = D_006CE5D0;
     if (name == expected)
         func_004A0F80(self->selected, 2);

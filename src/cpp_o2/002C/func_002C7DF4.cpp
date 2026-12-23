@@ -21,7 +21,7 @@ struct Obj2C7 {
 
 extern "C" {
 extern char D_006FAE90[];
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 int func_0036252C(const Name &, s128, int, int, int, int, int, f32);
 }
 
@@ -33,5 +33,5 @@ extern "C" void func_002C7DF4(Obj2C7 *self)
     self->f288 = 0x24;
     self->f210 = *(f32 *)&self->f23C;
     self->f214 = 0.001f;
-    self->f29C = func_0036252C(func_0035AB88(D_006FAE90), self->pos, 64, 64, 0, 0, 0, 1.0f);
+    self->f29C = func_0036252C(Octaword_fromText(D_006FAE90), self->pos, 64, 64, 0, 0, 0, 1.0f);
 }

@@ -1,7 +1,0 @@
-#include "common.h"
-
-extern f32 D_00635488;
-
-void func_0037A738(f32 *arg0, f32 fparg0) {
-    *arg0 += D_00635488 * fparg0;
-}

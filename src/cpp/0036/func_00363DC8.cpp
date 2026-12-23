@@ -15,7 +15,7 @@ extern "C" {
 Range *func_00363CE8(void) throw();
 f32 func_00363D38(Range *, u128) throw();
 void *func_002716BC(void) throw();
-s32 func_0035AB88(void *, const char *) throw();
+s32 Octaword_fromText(void *, const char *) throw();
 s32 func_003713F8(void *, const Name *) throw();
 }
 
@@ -58,7 +58,7 @@ extern "C" s32 func_00363DC8(Range *r, u128 pos)
         r = func_00363CE8();
     }
     obj = func_002716BC();
-    func_0035AB88(&n, "se_volume");
+    Octaword_fromText(&n, "se_volume");
     u.i = func_003713F8(obj, &n);
     vol = u.f;
     v = (s32)((vol * 128.0f >? 0.0f) <? 128.0f);

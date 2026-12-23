@@ -10,7 +10,7 @@ typedef struct {
 void *func_001652F0(u16 *);
 void *func_0016533C(u16 *);
 void *func_00165518(void *, Name *, s128, s128);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 extern char D_00711E38[];
 
 typedef int v4si __attribute__((vector_size(16)));
@@ -32,7 +32,7 @@ void func_0034884C(u8 **self, f32 scale)
     u8 *obj = *self;
     Effect *effect;
 
-    func_0035AB88(&key, D_00711E38);
+    Octaword_fromText(&key, D_00711E38);
     func_00165518(handle, &key, *(s128 *)(obj + 0x300), scaleVector(scale));
     effect = func_0016533C(handle);
     effect->duration = -1;

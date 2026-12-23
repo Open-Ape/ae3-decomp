@@ -1,6 +1,6 @@
 #include "common.h"
 
-/* Constructor. Layout inferred from the stores; the message is the 80-byte record of func_00462E24. The state holds
+/* Constructor. Layout inferred from the stores; the message is the 80-byte record of boss_Manager_006A44A8_onDebugPad200. The state holds
    the function and adjustment of the next step; the two words are always copied together. */
 struct State { s32 word[2]; };
 struct Actor { u8 pad[0x20]; void *control; u8 pad24[0x20]; f32 f44, f48, f4C; };

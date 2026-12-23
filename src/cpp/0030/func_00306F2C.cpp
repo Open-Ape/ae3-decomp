@@ -52,7 +52,7 @@ struct Self {
 extern "C" {
 Pair *func_00256F00(Cursor *);
 Item *func_0028EB48(Menu *, s32, s32);
-f32 func_0036DA14(f32);
+f32 fastSin(f32);
 u32 fptoui(f32);
 extern f32 D_00635484;
 extern f32 D_00696690[];
@@ -84,7 +84,7 @@ extern "C" void func_00306F2C(Self *self, s32 who, bool snap)
     self->phase += 6.2831855f / (D_00635484 * 0.5f);
     if (self->phase >= 6.2831855f)
         self->phase -= 6.2831855f;
-    u32 v = fptoui(128.0f - (func_0036DA14(self->phase) + 0.5f) * 24.0f);
+    u32 v = fptoui(128.0f - (fastSin(self->phase) + 0.5f) * 24.0f);
     u32 color = 0x80000000 | (v << 16) | (v << 8) | v;
 
     cell = *func_00256F00(&self->cursors[0]);

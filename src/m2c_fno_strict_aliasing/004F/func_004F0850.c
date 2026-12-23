@@ -2,7 +2,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 typedef struct { s128 a,b; } Name;
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 int sprintf(char *, const char *, ...);
 char *strcpy(char *, const char *);
 int strncmp(const char *, const char *, u32);
@@ -46,7 +46,7 @@ void func_004F0850(void *out, void *arg1) {
     var_t7 = D_006E7030[0].file;
 loop_1:
     if (var_t7 != 0) {
-        *(Name *)((sp + 0x0)) = func_0035AB88(var_s1->first);
+        *(Name *)((sp + 0x0)) = Octaword_fromText(var_s1->first);
         var_t5 = 0;
         if (Equal((s128) M2C_FIELD(arg1, s128 *, 0), M2C_FIELD(sp, s128 *, 0x0)) != 0) {
             var_t5 = Equal((s128) M2C_FIELD(arg1, s128 *, 0x10), M2C_FIELD(sp, s128 *, 0x10)) != 0;
@@ -65,17 +65,17 @@ loop_1:
                 __asm__("" : "+r"(fmt), "+r"(text));
                 sprintf((sp + 0x20), fmt, text);
             }
-            *(Name *)((sp + 0x40)) = func_0035AB88((const char *)(sp + 0x20));
+            *(Name *)((sp + 0x40)) = Octaword_fromText((const char *)(sp + 0x20));
             var_t6 = M2C_FIELD(sp, s128 *, 0x50);
             var_t7_2 = M2C_FIELD(sp, s128 *, 0x40);
             M2C_FIELD(arg0, s128 *, 0) = var_t7_2;
             M2C_FIELD(arg0, s128 *, 0x10) = var_t6;
-            *(Name *)((sp + 0x60)) = func_0035AB88((const char *)D_006E7250);
+            *(Name *)((sp + 0x60)) = Octaword_fromText((const char *)D_006E7250);
             var_t6 = M2C_FIELD(sp, s128 *, 0x70);
             var_t7_2 = M2C_FIELD(sp, s128 *, 0x60);
             goto block_10;
         }
-        *(Name *)((sp + 0x60)) = func_0035AB88(var_s1->second);
+        *(Name *)((sp + 0x60)) = Octaword_fromText(var_s1->second);
         var_t5_2 = 0;
         if (Equal((s128) M2C_FIELD(arg1, s128 *, 0), M2C_FIELD(sp, s128 *, 0x60)) != 0) {
             var_t5_2 = Equal((s128) M2C_FIELD(arg1, s128 *, 0x10), M2C_FIELD(sp, s128 *, 0x70)) != 0;
@@ -94,12 +94,12 @@ loop_1:
                 __asm__("" : "+r"(fmt), "+r"(text));
                 sprintf((sp + 0x40), fmt, text);
             }
-            *(Name *)((sp + 0x20)) = func_0035AB88((const char *)(sp + 0x40));
+            *(Name *)((sp + 0x20)) = Octaword_fromText((const char *)(sp + 0x40));
             var_t6 = M2C_FIELD(sp, s128 *, 0x30);
             var_t7_2 = M2C_FIELD(sp, s128 *, 0x20);
             M2C_FIELD(arg0, s128 *, 0) = var_t7_2;
             M2C_FIELD(arg0, s128 *, 0x10) = var_t6;
-            *(Name *)((sp + 0x0)) = func_0035AB88((const char *)D_006E7258);
+            *(Name *)((sp + 0x0)) = Octaword_fromText((const char *)D_006E7258);
             var_t6 = M2C_FIELD(sp, s128 *, 0x10);
             var_t7_2 = M2C_FIELD(sp, s128 *, 0x0);
 block_10:

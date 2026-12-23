@@ -64,7 +64,7 @@ void func_00246AD4(const char *stage)
             name = func_0026D214(&list, list.index)->name;
             data = func_0026D214(&list, list.index)->data;
             size = func_0026D214(&list, list.index)->size;
-            func_0035AB88(&key, name);
+            Octaword_fromText(&key, name);
             file = _Znwj(sizeof(ExdbFile));
             file->data = data;
             file->size = size;

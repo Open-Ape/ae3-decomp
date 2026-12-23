@@ -1,10 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_0020B470(void *);
+s32 EntityHandle_isValid(void *);
 int func_0020B468(void *);
 void _ZdlPv(void *);
-void func_0020B3B8(void *);
+void EntityHandle_destruct(void *);
 extern char D_006B12E0[];
 extern char D_006B0C40[];
 
@@ -18,11 +18,11 @@ void func_0056D0D0(void *arg0) {
 
     M2C_FIELD(arg0, void **, 0) = D_006B12E0;
     temp_s0 = (u8 *)arg0 + 0x30;
-    if (func_0020B470(temp_s0) != 0 && IsIdle(temp_s0)) {
+    if (EntityHandle_isValid(temp_s0) != 0 && IsIdle(temp_s0)) {
         temp_t7 = M2C_FIELD(arg0, void ***, 0x38);
         M2C_FIELD(*temp_t7, void (**)(void **), 4)(temp_t7);
     }
-    func_0020B3B8(temp_s0);
+    EntityHandle_destruct(temp_s0);
     temp_t7 = M2C_FIELD(arg0, void ***, 0x8);
     if (temp_t7 != NULL) {
         M2C_FIELD(*temp_t7, void (**)(void **), 4)(temp_t7);

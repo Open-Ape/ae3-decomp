@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_0020AF68();
+void Entity_kill();
 void func_0029023C();
 void func_0037A7D0();
 void func_0037BF20();
@@ -29,7 +29,7 @@ void func_005C66DC(void *arg0) {
         if (M2C_FIELD(sp, u8 *, 0x2C) != 0) {
             func_005C64EC(arg0);
             func_005C679C(arg0);
-            func_0020AF68(arg0);
+            Entity_kill(arg0);
             func_0037C0D8(&D_00716990);
             *(Name *)(sp + 0x50) = D_00716970;
             func_0037BF20((sp + 0x30), &D_00716998, (sp + 0x50));

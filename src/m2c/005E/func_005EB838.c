@@ -6,7 +6,7 @@ typedef struct { s128 a, b; } Name;
 typedef int Vec __attribute__((vector_size(16)));
 typedef long long Pair __attribute__((vector_size(16)));
 extern const char D_00719B60[];
-Name *func_0035AB88(Name *, const char *);
+Name *Octaword_fromText(Name *, const char *);
 Handle *func_00165578(Handle *, const Name *, s128);
 
 static inline s128 point(s128 v)
@@ -26,11 +26,11 @@ void func_005EB838(void *self)
     s32 frame = ++M2C_FIELD(self, s32 *, 0xC20);
     if (M2C_FIELD(self, u8 *, 0xC0C) && frame == 1) {
         s128 position = M2C_FIELD(self, s128 *, 0x30);
-        func_0035AB88(&name, D_00719B60);
+        Octaword_fromText(&name, D_00719B60);
         s128 pos = point(position);
         func_00165578(&handle, &name, pos);
         M2C_FIELD(self, Handle *, 0xC24) = handle;
-        func_0035AB88(&name, D_00719B60);
+        Octaword_fromText(&name, D_00719B60);
         func_00165578(&handle, &name, pos);
         M2C_FIELD(self, Handle *, 0xC28) = handle;
     }

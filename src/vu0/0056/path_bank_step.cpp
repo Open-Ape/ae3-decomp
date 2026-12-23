@@ -40,8 +40,8 @@ f32 func_00313B20(Timer *);
 f32 func_00313B34(Timer *, s32);
 s32 func_00316174(Action *, s32);
 f32 func_00359E48(s128);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 s128 func_0044BD3C(f32, f32, f32, f32);
 f32 func_004748AC(Vec, Vec);
 void func_005653D8(Action *);
@@ -73,8 +73,8 @@ static inline f32 Lerp(f32 a, f32 b, f32 t) { return a * (1.0f - t) + b * t; }
 static inline Matrix RotZ(f32 angle)
 {
     Matrix m;
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     s128 x = func_0044BD3C(c, s, 0.0f, 0.0f);
     s128 y = func_0044BD3C(-s, c, 0.0f, 0.0f);
     s128 z = func_0044BD3C(0.0f, 0.0f, 1.0f, 0.0f);

@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-struct Entry *func_0020B130(const void *);
-void func_0035AB88(void *, void *);
+struct Entry *entities_find_0020B130(const void *);
+void Octaword_fromText(void *, void *);
 #include <stdio.h>
 extern const char D_006C08D0[];
 
@@ -13,6 +13,6 @@ struct Entry *func_0047EB04(s32 arg0) {
     } local;
 
     sprintf(local.name, D_006C08D0, arg0);
-    func_0035AB88(local.key, local.name);
-    return func_0020B130(local.key);
+    Octaword_fromText(local.key, local.name);
+    return entities_find_0020B130(local.key);
 }

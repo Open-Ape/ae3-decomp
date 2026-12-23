@@ -35,7 +35,7 @@ struct Actor { ActorMethods *vt; };
 extern "C" {
 extern SelectionMenu D_00649910;
 extern const s128 D_006F6F60;
-Actor *func_00221644();
+Actor *getPlayer();
 s32 func_002A1988();
 }
 
@@ -64,7 +64,7 @@ extern "C" void func_002AF478(SelectionPanel *p)
     SelectionMenu *menu = &D_00649910;
     s32 blocked = 0;
     s32 skip = 0;
-    Actor *actor = func_00221644();
+    Actor *actor = getPlayer();
     if (actor) {
         Mode *mode = actor->vt->mode(actor, D_006F6F60);
         blocked = mode->vt->kind(mode) == 41;

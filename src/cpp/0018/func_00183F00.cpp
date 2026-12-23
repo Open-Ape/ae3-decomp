@@ -24,7 +24,7 @@ struct Name {
 };
 
 extern "C" {
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s128 func_0035A17C(const char *);
 extern Name D_006CFE90, D_006CFEB0, D_006CFED0, D_006CFEF0;
 struct Entry { u8 pad[0x20]; Name name; };
@@ -46,11 +46,11 @@ extern "C" void func_00183F00(Owner *self, s32 count, const char **args)
     Name key, expected, other;
     if (!count)
         return;
-    func_0035AB88(&key, args[0]);
+    Octaword_fromText(&key, args[0]);
     expected = D_006CFE90;
     if (key == expected) {
         State *state = self->state;
-        func_0035AB88(&other, args[1]);
+        Octaword_fromText(&other, args[1]);
         state->first = other;
         return;
     }
@@ -62,7 +62,7 @@ extern "C" void func_00183F00(Owner *self, s32 count, const char **args)
     other = D_006CFED0;
     if (key == other) {
         State *state = self->state;
-        func_0035AB88(&expected, args[1]);
+        Octaword_fromText(&expected, args[1]);
         state->entry = func_00181858(&expected);
         self->state->first = self->state->entry->name;
         return;
@@ -70,7 +70,7 @@ extern "C" void func_00183F00(Owner *self, s32 count, const char **args)
     other = D_006CFEF0;
     if (key == other) {
         State *state = self->state;
-        func_0035AB88(&expected, args[1]);
+        Octaword_fromText(&expected, args[1]);
         state->second = expected;
     }
 }

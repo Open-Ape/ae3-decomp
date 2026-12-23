@@ -11,7 +11,7 @@ extern u8 D_006D4A60[];
 s32 func_001CFAF4(u8 **, Name);
 s32 func_001CFB38(void);
 s32 func_00246F88(void *, s32);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 
 /* matching device: reduce all four EE equality lanes to a single result. */
 static inline s32 equal(v4si a, v4si b)
@@ -25,7 +25,7 @@ static inline s32 equal(v4si a, v4si b)
 void func_001AF4E0(Self *self, s32 unused, const char **args)
 {
     struct { Name key, cmp, result; } names;
-    names.key = func_0035AB88(args[0]);
+    names.key = Octaword_fromText(args[0]);
     s32 same = 0;
     /* matching device: form the stack destination before loading the comparison name. */
     Name *out = &names.cmp;
@@ -46,7 +46,7 @@ void func_001AF4E0(Self *self, s32 unused, const char **args)
     if (same & 0xFF) {
         u8 **table = (u8 **)func_00246F88(D_006D4A60, func_001CFB38());
         Data *data = self->data;
-        names.result = func_0035AB88(args[1]);
+        names.result = Octaword_fromText(args[1]);
         data->id = func_001CFAF4(table, names.result);
     }
 }

@@ -21,7 +21,7 @@ s32 strncmp(const char *, const char *, s32);
 s32 func_00350970();
 s32 func_00350988();
 Name func_00350C18(const char *, s32, s32, const char *);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s32 func_0031B7BC(Name);
 
 /* Finds the sound for a player action. Without one for the current costume, the common one is used. */
@@ -33,7 +33,7 @@ s32 func_00350D5C(Request *out, const char *action, const Position *at)
     u8 full = strncmp(action, "pl_", 3) == 0;
     Name name, made;
     if (full) {
-        made = func_0035AB88(action);
+        made = Octaword_fromText(action);
         name = made;
     }
     s32 tries = 1;

@@ -52,9 +52,9 @@ s32 sprintf(char *, const char *, ...);
 extern char D_0071A068[];
 extern u8 D_00698E48[];
 void func_005EE018(Record *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 func_0036F508(void *, s32, s32);
-s32 func_00371CDC(Record *);
+s32 BarrelEntity_create(Record *);
 s32 func_0037AB94(const Name &);
 
 s32 func_005EDE58(Self *self)
@@ -74,7 +74,7 @@ s32 func_005EDE58(Self *self)
     if ((u8)ready) {
         func_005EE018(&r);
         sprintf(buf, D_0071A068, self->count++);
-        func_0035AB88(&key, buf);
+        Octaword_fromText(&key, buf);
         r.name = key;
         Config *config = self->config;
         r.first = config->first;
@@ -101,7 +101,7 @@ s32 func_005EDE58(Self *self)
         else
             choice = &self->config->choices[0];
         r.choice = *choice;
-        return func_00371CDC(&r);
+        return BarrelEntity_create(&r);
     }
     return 0;
 }

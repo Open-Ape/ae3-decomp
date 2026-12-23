@@ -8,12 +8,12 @@ struct Registry {
     virtual void second() = 0;
     virtual Item *find(s128 key) = 0;
 };
-extern "C" int func_00221644();
+extern "C" int getPlayer();
 extern "C" s128 D_006B9850;
 
 extern "C" bool func_00108AB8()
 {
-    Registry *registry = (Registry *)func_00221644();
+    Registry *registry = (Registry *)getPlayer();
     {
         Item *item = registry->find(D_006B9850);
         if (item && item->kind() == 0xF)

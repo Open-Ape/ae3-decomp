@@ -57,7 +57,7 @@ extern "C" {
 extern u128 D_0071A0A0;
 /* matching device: the matched C definition spells the returned name as an explicit result pointer. */
 Name func_00380008(Holder *self);
-Entry *func_0020B150(const Name &name);
+Entry *entities_find_0020B150(const Name &name);
 }
 
 /* An unnamed holder counts as enabled; otherwise its entry must have the property switched on. */
@@ -67,7 +67,7 @@ extern "C" bool func_0038003C(Holder *self)
     bool enabled = true;
 
     if (!unnamed) {
-        Entry *entry = func_0020B150(func_00380008(self));
+        Entry *entry = entities_find_0020B150(func_00380008(self));
         if (entry) {
             Property *property = entry->find(D_0071A0A0);
             enabled = property ? property->enabled : false;

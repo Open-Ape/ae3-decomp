@@ -40,7 +40,7 @@ void func_0027242C(void *, void *);
 void func_004C28E8(void *);
 Name *func_0027219C(Name *);
 s32 func_0018A69C(const s128 *);
-void func_00292280(Object *, Vec, Vec, s128);
+void ConteLauncherEntity_create(Object *, Vec, Vec, s128);
 void *memcpy(void *, const void *, u32);
 }
 
@@ -185,7 +185,7 @@ extern "C" void func_0018A0EC()
             Vec pos = obj->pos;
             Vec dir = direction(obj->target, pos);
             s128 pair = m2c_ee_ppacw_bits(1.0f, 1.0f);
-            func_00292280(obj, pos, dir, m2c_ee_ppacw(pair, pair));
+            ConteLauncherEntity_create(obj, pos, dir, m2c_ee_ppacw(pair, pair));
         }
         find.table = D_006AAA58;
         func_004C28E8(&find);

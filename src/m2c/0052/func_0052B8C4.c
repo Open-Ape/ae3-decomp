@@ -16,7 +16,7 @@ struct Item_002A8F60 *func_002A8F60();
 struct S_002A91D8;
 struct S_002A91D8 *func_002A91D8();
 typedef struct { s128 a, b; } Name;
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s32 func_003704E8();
 s32 func_0037052C();
 void func_00388780();
@@ -81,7 +81,7 @@ void func_0052B8C4(void *self)
             (GetX(point) * 0.5f) + 0.5f,
             (GetX(Rotate(point)) * 0.5f) + 0.5f);
         if (M2C_FIELD(self, u8 *, 0x112) != 0) {
-            name = func_0035AB88((const char *)&D_006F11C0);
+            name = Octaword_fromText((const char *)&D_006F11C0);
             entry = func_002A8F60(M2C_FIELD(self, void **, 0x114), &name);
             if (entry != NULL) {
                 M2C_FIELD(entry, _Bool *, 0x25) = 0;
@@ -89,7 +89,7 @@ void func_0052B8C4(void *self)
             if (func_0037052C(M2C_FIELD(self, s32 *, 0x118)) & 0xFF) {
                 func_001F0268(func_003704E8(M2C_FIELD(self, s32 *, 0x118)));
             }
-            name = func_0035AB88((const char *)*M2C_FIELD(M2C_FIELD(self, void **, 0), const char **(**)(void *), 0x18)(self));
+            name = Octaword_fromText((const char *)*M2C_FIELD(M2C_FIELD(self, void **, 0), const char **(**)(void *), 0x18)(self));
             func_002085B4(&name);
             M2C_FIELD(self, _Bool *, 0x112) = 0U;
         }

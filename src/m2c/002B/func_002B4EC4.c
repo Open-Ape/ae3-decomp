@@ -9,7 +9,7 @@ typedef struct { u128 key, extra; } Name;
 
 u128 func_0035A17C(const char *);
 const char *func_0038E4E0(Group *, int);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_0038DEB0(Group *, int, u8, float, float, float);
 
 void func_002B4EC4(Group *group, const char *text, float x, float y, float z)
@@ -22,7 +22,7 @@ void func_002B4EC4(Group *group, const char *text, float x, float y, float z)
             /* matching device: set a1 before passing the stack destination in a0. */
             const char *slot = func_0038E4E0(group, i);
             asm("" :: "r"(slot));
-            func_0035AB88(&name, slot);
+            Octaword_fromText(&name, slot);
 
             u128 key = name.key;
             int old = i++;

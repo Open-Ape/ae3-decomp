@@ -10,7 +10,7 @@ void *func_0015C1E8(void);
 void func_0015DB9C(void **);
 void func_0015DC24(void *);
 void func_0015DC68(void *, void *);
-void *func_0020B130(const void *);
+void *entities_find_0020B130(const void *);
 void func_0044F1C8(void *);
 void func_0044F364(void *);
 void func_0044F434(void *);
@@ -34,7 +34,7 @@ void func_004519F4(void *self) {
     s32 *labels;
 
     key = self + 0x10;
-    if (func_0020B130(key) != NULL) {
+    if (entities_find_0020B130(key) != NULL) {
         func_0015DB9C((void **)(sp + 0xE0));
         M2C_FIELD(sp, void **, 0) = &D_006A3878;
         M2C_FIELD(sp, void **, 4) = key;
@@ -71,13 +71,13 @@ void func_004519F4(void *self) {
         M2C_FIELD(sp, void **, 0xA0) = &D_006A3788;
         M2C_FIELD(sp, s128 *, 0xC0) = second2;
         M2C_FIELD(sp, s32 *, 0xD4) = 0;
-        if (func_0020B130(sp + 0xB0) != NULL) {
-            M2C_FIELD(sp, s32 *, 0xD4) = M2C_FIELD(func_0020B130(sp + 0xB0), s32 *, 0x58);
+        if (entities_find_0020B130(sp + 0xB0) != NULL) {
+            M2C_FIELD(sp, s32 *, 0xD4) = M2C_FIELD(entities_find_0020B130(sp + 0xB0), s32 *, 0x58);
         }
         func_0015DC68(sp + 0xE0, final);
         func_0044F72C(final);
-        labels = func_0020B130(key) + 0x94;
-        func_0010E34C((u8 **)(func_0020B130(key) + 0x94), M2C_FIELD(self, s32 *, 0x34), sp + 0xE0);
+        labels = entities_find_0020B130(key) + 0x94;
+        func_0010E34C((u8 **)(entities_find_0020B130(key) + 0x94), M2C_FIELD(self, s32 *, 0x34), sp + 0xE0);
         func_0015C098(func_0015C1E8(), 0xA, 0x14, 0xA0, 0x17C, sp + 0xE0);
         func_0015C0B4(func_0015C1E8(), (const char *)func_0010E310(labels, M2C_FIELD(self, s32 *, 0x34)));
         func_0015C19C(func_0015C1E8(), 3);

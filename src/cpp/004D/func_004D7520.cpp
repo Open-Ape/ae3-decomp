@@ -36,9 +36,9 @@ struct X {
     float timer;
 };
 extern "C" void func_0020AD90(int *, int, int, int, int);
-extern "C" void func_0020B0C4(int);
-extern "C" void func_0020B0E4(int);
-extern "C" Stage *func_00221644(void);
+extern "C" void entities_killKinds(int);
+extern "C" void entities_setRunningKinds(int);
+extern "C" Stage *getPlayer(void);
 extern "C" void func_002559AC(const char *);
 extern "C" void func_0026CEDC(void);
 extern "C" float D_00635488;
@@ -51,10 +51,10 @@ extern "C" int func_004D7520(X *self)
         int m0, m1;
         self->timer = zero;
         func_0020AD90(&m0, 4, 3, 7, 8);
-        func_0020B0C4(m0);
+        entities_killKinds(m0);
         func_0020AD90(&m1, 1, 2, 0, 0);
-        func_0020B0E4(m1);
-        func_00221644()->Find(D_006DF300)->Clear();
+        entities_setRunningKinds(m1);
+        getPlayer()->Find(D_006DF300)->Clear();
         func_002559AC("/etc/stageclear");
     }
     self->timer += D_00635488;

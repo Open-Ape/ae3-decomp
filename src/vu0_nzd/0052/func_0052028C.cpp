@@ -110,8 +110,8 @@ void func_0024CF88(s32 list, s32 *ids, s32 count);
 void func_0024D030(s32 list, Quad *);
 void func_00288BD4(Sprite *, s32, u8);
 s128 func_0044BD3C(f32, f32, f32, f32);
-f32 func_0036DA14(f32); /* sine */
-f32 func_0036DBF4(f32); /* cosine */
+f32 fastSin(f32); /* sine */
+f32 fastCos(f32); /* cosine */
 /* matching device: the returned pointer decides the order of the row stores before the call. */
 Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 }
@@ -138,8 +138,8 @@ static inline u128 operator*(const Matrix &m, u128 q)
 static inline Matrix rotX(f32 angle)
 {
     Matrix m;
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     u128 r0 = makeVec4(1.0f, 0.0f, 0.0f, 0.0f), r1 = func_0044BD3C(0.0f, c, s, 0.0f),
          r2 = func_0044BD3C(0.0f, -s, c, 0.0f), r3 = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
     m.r[0] = r0;
@@ -152,8 +152,8 @@ static inline Matrix rotX(f32 angle)
 static inline Matrix rotY(f32 angle)
 {
     Matrix m;
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     u128 r0 = makeVec4(c, 0.0f, -s, 0.0f), r1 = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f),
          r2 = func_0044BD3C(s, 0.0f, c, 0.0f), r3 = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
     m.r[0] = r0;
@@ -166,8 +166,8 @@ static inline Matrix rotY(f32 angle)
 static inline Matrix rotZ(f32 angle)
 {
     Matrix m;
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     u128 r0 = makeVec4(c, s, 0.0f, 0.0f), r1 = func_0044BD3C(-s, c, 0.0f, 0.0f),
          r2 = func_0044BD3C(0.0f, 0.0f, 1.0f, 0.0f), r3 = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
     m.r[0] = r0;

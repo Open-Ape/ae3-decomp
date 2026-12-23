@@ -2,7 +2,7 @@
 
 typedef unsigned int size_t;
 struct Name { u128 first, second; };
-extern "C" Name func_0035AB88(const char *) throw();
+extern "C" Name Octaword_fromText(const char *) throw();
 
 struct Res_00107898 {
     virtual ~Res_00107898();
@@ -24,7 +24,7 @@ extern "C" s32 func_00107898(void *key, const char *name)
     void *src = func_0025F14C(func_0025F0CC(), key);
     Holder_00107898 *h = (Holder_00107898 *)operator new(sizeof(Holder_00107898));
     func_0025F5DC(h, src);
-    s32 r = h->p->find(func_0035AB88(name));
+    s32 r = h->p->find(Octaword_fromText(name));
     delete h;
     return r;
 }

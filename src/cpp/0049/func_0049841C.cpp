@@ -22,7 +22,7 @@ void func_0012FA8C(void *);
 void func_001309D0(void *);
 /* matching device: the definition takes no argument, the caller passes one. */
 void func_0011623C(void *);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void func_003648AC(Name);
 void func_00255B34();
 /* matching device: the definition takes no argument, the caller passes one. */
@@ -75,7 +75,7 @@ struct Game {
 /* Starts the game: allocation labels, subsystems and package list. */
 extern "C" void func_0049841C(Game *self)
 {
-    func_003648AC(func_0035AB88(D_006C5110));
+    func_003648AC(Octaword_fromText(D_006C5110));
     func_00255B34();
     func_0036EDFC(D_006C5118);
     func_00290630(0);
@@ -94,7 +94,7 @@ extern "C" void func_0049841C(Game *self)
     func_0015A708(self->list, (s32)self->second);
     func_0015A708(self->list, (s32)func_001683DC());
     func_0015A708(self->list, (s32)self->third);
-    func_001EA018(func_0035AB88(D_006C5110), 0, 0);
+    func_001EA018(Octaword_fromText(D_006C5110), 0, 0);
 #ifdef VERSION_SCPS_15096
     INSTALL(D_006318C0, D_006A59F8, 0x38, func_001324FC);
 #else

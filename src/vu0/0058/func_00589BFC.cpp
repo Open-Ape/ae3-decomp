@@ -162,9 +162,9 @@ void func_00351358(Action *);
 /* matching device: the definition returns an address; the call only tests it. */
 s32 func_00352868(Target *);
 void func_003555C4(Motion *);
-void func_0035AB88(Name *, const char *);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+void Octaword_fromText(Name *, const char *);
+f32 fastSin(f32);
+f32 fastCos(f32);
 void func_00441F40(Matrix *);
 s128 func_0044BD3C(f32, f32, f32, f32);
 /* matching device: a quadword integer here; the definition takes a float vector. */
@@ -195,8 +195,8 @@ static inline __attribute__((always_inline)) Vec rotate(Body *body, f32 angle)
 {
     Matrix m, local;
     func_00441F40(&local);
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     s128 xy = m2c_ee_ppacw_bits(0.0f, c);
     s128 zw = m2c_ee_ppacw_bits(0.0f, -s);
     s128 x = m2c_ee_ppacw(zw, xy);
@@ -255,7 +255,7 @@ s32 func_00589BFC(Action *self)
                 Vec diff = __builtin_mips5900_vsub(15, target->position, start, start);
                 node->control->enabled = 1;
                 setLift(body, (s128)diff);
-                func_0035AB88(&name, D_0070AEB8);
+                Octaword_fromText(&name, D_0070AEB8);
                 Vec up = (Vec)m2c_ee_vec4_bits(0.0f, 8.0f, 0.0f, 0.0f);
                 Vec point = __builtin_mips5900_vadd(15, self->origin, up, self->origin);
                 s128 low = m2c_ee_ppacw_bits(1.5f, 1.5f);
@@ -338,7 +338,7 @@ s32 func_00589BFC(Action *self)
                             dir = (s128)back;
                         }
                         Handle *out = &handle;
-                        func_0035AB88(&name, D_0070A580);
+                        Octaword_fromText(&name, D_0070A580);
                         s128 pos = setY(body->main.position, body->main.height);
                         s128 size = m2c_ee_vec4_bits(2.0f, 2.0f, 2.0f, 0.0f);
                         func_00165494(out, &name.lo, pos, size, dir);

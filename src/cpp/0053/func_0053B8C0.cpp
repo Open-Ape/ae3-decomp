@@ -49,7 +49,7 @@ struct WindowMap {
 extern "C" {
 extern const char D_006F4500[], D_006F4518[], D_006F4530[], D_006F4548[], D_006F4560[];
 extern const char D_006F45A0[], D_006F45A8[], D_006F45B0[], D_006F45C8[], D_006F45D0[], D_006F45D8[];
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 s32 func_00362178(const Name &) throw();
 void func_00627128(Str *s, const char *str, const Alloc *a) throw();
 void func_00626D48(Rep *r, Alloc *a) throw();
@@ -114,29 +114,29 @@ struct Screen {
 extern "C" void func_0053B8C0(Screen *self, Name state)
 {
     self->state = state;
-    if (self->is(func_0035AB88(D_006F45A0))) {
+    if (self->is(Octaword_fromText(D_006F45A0))) {
         self->show(D_006F4518, 0.0f, -2.0f);
         self->show(D_006F4560, 0.0f, -2.0f);
         self->show(D_006F4530, 0.0f, -2.0f);
         self->show(D_006F4500, 0.0f, -2.0f);
         self->show(D_006F4548, 0.0f, -2.0f);
-    } else if (self->is(func_0035AB88(D_006F45A8))) {
+    } else if (self->is(Octaword_fromText(D_006F45A8))) {
         self->show(D_006F4518, 1.0f, 0.0f);
         self->seek(D_006F4518, 0.0f);
         self->show(D_006F4560, 1.0f, 0.0f);
         self->seek(D_006F4560, 0.0f);
-        func_00362178(func_0035AB88(D_006F45B0));
-    } else if (self->is(func_0035AB88(D_006F45C8)) || self->is(func_0035AB88(D_006F45D0))) {
+        func_00362178(Octaword_fromText(D_006F45B0));
+    } else if (self->is(Octaword_fromText(D_006F45C8)) || self->is(Octaword_fromText(D_006F45D0))) {
         self->show(D_006F4530, 1.0f, 0.0f);
         self->seek(D_006F4530, 0.0f);
         self->show(D_006F4548, 1.0f, 0.0f);
         self->seek(D_006F4548, 0.0f);
-        func_00362178(func_0035AB88(D_006F45B0));
-    } else if (self->is(func_0035AB88(D_006F45D8))) {
+        func_00362178(Octaword_fromText(D_006F45B0));
+    } else if (self->is(Octaword_fromText(D_006F45D8))) {
         self->show(D_006F4500, 1.0f, 0.0f);
         self->seek(D_006F4500, 0.0f);
         self->show(D_006F4548, 1.0f, 0.0f);
         self->seek(D_006F4548, 0.0f);
-        func_00362178(func_0035AB88(D_006F45B0));
+        func_00362178(Octaword_fromText(D_006F45B0));
     }
 }

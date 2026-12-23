@@ -49,7 +49,7 @@ void func_0038DA5C(Model *, s32);
 void func_002D374C(Model *, void *);
 void func_002D37C0(Model *, void *);
 void *func_002716BC(void);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s32 func_003713F8(void *, const Name &);
 s32 sprintf(char *, const char *, ...);
 }
@@ -112,7 +112,7 @@ extern "C" s32 func_002D38AC(Display *d, s32 format)
     d->reward[0] = 0;
     d->reward[1] = 0;
     d->reward[2] = 0;
-    u32 value = func_003713F8(func_002716BC(), func_0035AB88(D_006FD1C8));
+    u32 value = func_003713F8(func_002716BC(), Octaword_fromText(D_006FD1C8));
     for (s32 i = 0; i < 32; i++) {
         u32 bit = (value >> i) & 1;
         if (bit)
@@ -130,7 +130,7 @@ extern "C" s32 func_002D38AC(Display *d, s32 format)
         /* matching device: the text buffer has the name type so that it takes over the stack slot of the first key. */
         Name text;
         sprintf((char *)&text, D_006FD1D8, i);
-        if ((u8)func_003713F8(func_002716BC(), func_0035AB88((char *)&text)))
+        if ((u8)func_003713F8(func_002716BC(), Octaword_fromText((char *)&text)))
             d->found++;
     }
     if (d->found == 30) {
@@ -143,6 +143,6 @@ extern "C" s32 func_002D38AC(Display *d, s32 format)
     }
     if (!rewards)
         d->reward[0] = D_00693CD0[0];
-    d->extra = func_003713F8(func_002716BC(), func_0035AB88(D_006FD1E8));
+    d->extra = func_003713F8(func_002716BC(), Octaword_fromText(D_006FD1E8));
     return 0;
 }

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "motion_time.h"
 
-/* The object of func_005B16F0. Layouts are inferred from both functions. */
+/* The object of BusterEntity_update. Layouts are inferred from both functions. */
 typedef struct {
     u8 pad[0x30];
     f32 time;
@@ -27,7 +27,7 @@ typedef struct {
     s32 countdown;
 } State;
 
-void func_0020AF68(State *);
+void Entity_kill(State *);
 extern State *D_00697C34;
 
 void func_0034C8D8(s32 arg0, u8 now)
@@ -35,7 +35,7 @@ void func_0034C8D8(s32 arg0, u8 now)
     State *self = D_00697C34;
     if (self) {
         if (now) {
-            func_0020AF68(self);
+            Entity_kill(self);
         } else {
             if (self->countdown <= 0 && !self->fading) {
                 self->fading = 1;

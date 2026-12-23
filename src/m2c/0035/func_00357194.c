@@ -13,8 +13,8 @@ typedef struct {
     u8 (*slots)[8];
 } Table;
 
-s32 func_0020B470(void *);
-void func_0020B3F4(void *, void *);
+s32 EntityHandle_isValid(void *);
+void EntityHandle_assign(void *, void *);
 void func_00352CA4(Table *);
 
 void func_00357194(Table *self, Factory *factory)
@@ -25,11 +25,11 @@ void func_00357194(Table *self, Factory *factory)
     for (i = 0; i < self->count; i++) {
         void *slot = self->slots[used];
 
-        if (!func_0020B470(slot)) {
+        if (!EntityHandle_isValid(slot)) {
             void *obj = factory->vtbl[0](factory, self->names[i]);
 
             if (obj) {
-                func_0020B3F4(slot, obj);
+                EntityHandle_assign(slot, obj);
                 used++;
             }
         }

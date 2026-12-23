@@ -143,7 +143,7 @@ void func_001169DC(Cast *cast, int slot, int frame) {
 }
 
 extern char D_006C40B8[], D_006C4090[], D_006C40A8[];
-extern void func_0035AB88(Name *, char *);
+extern void Octaword_fromText(Name *, char *);
 extern void *func_0041B800(int);
 extern void func_0025D4FC(void *);
 extern void func_0025D55C(void *, int, int);
@@ -163,7 +163,7 @@ void func_0011666C(Cast *cast) {
     for (j = 0; j < 4; ++j) {
         Name name;
         cast->tracks[j] = func_0036EDAC(sizeof(CastFrame) * D_006A59F8->frames, D_006C40A8, D_006C4090);
-        func_0035AB88(&name, D_006C40B8);
+        Octaword_fromText(&name, D_006C40B8);
         cast->names[j] = name;
     }
     func_00116860(cast);

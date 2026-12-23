@@ -26,7 +26,7 @@ void func_00287460();
 void func_00288530();
 void func_00290680();
 typedef struct { s128 a, b; } Name;
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void func_0036EE10();
 void func_0036EE38();
 M2C_UNK **func_00497C90();
@@ -99,7 +99,7 @@ s32 func_004987D8(void) {
         func_00126678(temp_s0_7);
         _ZdlPv(temp_s0_7);
     }
-    key = func_0035AB88((const char *)&D_006C51A0);
+    key = Octaword_fromText((const char *)&D_006C51A0);
     func_001E9F78(&key);
     func_00288530(8);
     func_00288530(0x1A);

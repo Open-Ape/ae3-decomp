@@ -29,7 +29,7 @@ s32 strcmp(const char *, const char *) throw();
 double atof(const char *) throw();
 /* matching device: the definition returns the text address as an integer. */
 const char *func_004FDD54(Attribute **, const char *) throw();
-void func_0035AB88(Name *, const char *) throw();
+void Octaword_fromText(Name *, const char *) throw();
 void func_00522694(ActuatorKeys *, Key *, const Key &) throw();
 /* matching device: the definition does not read the allocator that the constructor passes. */
 void func_00522B3C(HeavyKeys *, const KeyAllocator &) throw();
@@ -40,7 +40,7 @@ void func_00522BE8(HeavyKeys *, const Key &) throw();
 
 struct Name {
     u128 lo, hi;
-    Name(const char *s) { func_0035AB88(this, s); }
+    Name(const char *s) { Octaword_fromText(this, s); }
 };
 
 /* matching device: the size puts the allocator temporary below the key pair on the stack, as in retail. */

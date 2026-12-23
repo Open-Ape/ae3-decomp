@@ -1,11 +1,11 @@
 #include "common.h"
 
-s32 func_0037A7AC();
+s32 isDebugDisplayOn();
 extern s32 D_006496FC;
 
 s32 func_0037ACC4(void) {
     s32 v;
-    if (func_0037A7AC() != 0) {
+    if (isDebugDisplayOn() != 0) {
         v = D_006496FC & 0x200;
         return v != 0;
     }

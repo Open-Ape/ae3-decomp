@@ -66,18 +66,18 @@ void func_005FBFF8(char *p, int v) {
     *(char *)(p + 20) = v;
 }
 
-void func_005FC4E0(char *p) {
+void State_stg_sts_onPreDraw(char *p) {
     *(char *)(p + 64) = 0;
 }
 
-void func_005FC82C(char *p) {
+void State_waiting_for_inrange_onPreDraw(char *p) {
     *(char *)(p + 64) = 0;
 }
 
-void func_005FCF9C(void) {
+void State_eaves_onDraw(void) {
 }
 
-void func_005FD27C(void) {
+void State_eaves_single_onDraw(void) {
 }
 
 void func_005FE404(void) {
@@ -86,5 +86,5 @@ void func_005FE404(void) {
 void func_005FE564(void) {
 }
 
-void func_005FEB48(void) {
+void State_turnfloor_onTouch(void) {
 }

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 /* Name constructor with explicit destination storage. */
-void func_0035AB88(void *, const void *);
+void Octaword_fromText(void *, const void *);
 extern M2C_UNK D_006E32C0;
 
 void func_004E05F0(void *arg0) {
@@ -12,7 +12,7 @@ void func_004E05F0(void *arg0) {
     /* matching device: keep the first quadword clear before the constructor call. */
     M2C_FIELD(arg0, volatile s128 *, 0) = 0;
     M2C_FIELD(arg0, s128 *, 0x10) = 0;
-    func_0035AB88(&key, &D_006E32C0);
+    Octaword_fromText(&key, &D_006E32C0);
     M2C_FIELD(arg0, s128 *, 0x60) = 0;
     M2C_FIELD(arg0, f32 *, 0x84) = 10.0f;
     M2C_FIELD(arg0, s128 *, 0x40) = key.lo;

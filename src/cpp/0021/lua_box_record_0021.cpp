@@ -89,16 +89,16 @@ struct BoxConfig {
 };
 
 extern "C" {
-Key func_0035AB88(const char *) throw();
-Key func_0020D70C(lua_State *, s32, const char *, const char *);
-Key func_0020D7F4(lua_State *, s32, const char *, Key);
+Key Octaword_fromText(const char *) throw();
+Key script_getName(lua_State *, s32, const char *, const char *);
+Key script_getNameOr(lua_State *, s32, const char *, Key);
 /* matching device: the eight trigger lookups share one default key by address. */
-Key readTrigger(lua_State *, s32, const char *, const Key &) asm("func_0020D7F4");
-s32 func_0020D514(const Key &);
-f32 func_0020D9C8(lua_State *, s32, const char *, f32);
-u8 func_0020D8FC(lua_State *, s32, const char *, u8);
+Key readTrigger(lua_State *, s32, const char *, const Key &) asm("script_getNameOr");
+s32 script_findPlacement(const Key &);
+f32 script_getNumber(lua_State *, s32, const char *, f32);
+u8 script_getFlag(lua_State *, s32, const char *, u8);
 BoxConfig func_004E0F7C();
-void *func_00381F8C(const BoxConfig &, s32);
+void *RangeSwitchEntity_create(const BoxConfig &, s32);
 extern const char D_006E0A80[], D_006E0AB8[], D_006E0AC0[], D_006E0AE0[], D_006E0B40[];
 extern const char D_006E0C88[], D_006E1210[], D_006E1280[], D_006E12B8[], D_006E1350[];
 extern const char D_006E1360[], D_006E1378[], D_006E1388[], D_006E1398[], D_006E13A8[];
@@ -123,21 +123,21 @@ static inline Key check_name(const Key &key)
 {
     /* Stop constructing names on the first match. Every path returns the input key. */
     (void)(key.empty(Key()) ||
-        key == func_0035AB88(D_006E1350) ||
-        key == func_0035AB88(D_006E1360) ||
-        key == func_0035AB88(D_006E1378) ||
-        key == func_0035AB88(D_006E1388) ||
-        key == func_0035AB88(D_006E1398) ||
-        key == func_0035AB88(D_006E13A8) ||
-        key == func_0035AB88(D_006E13B8) ||
+        key == Octaword_fromText(D_006E1350) ||
+        key == Octaword_fromText(D_006E1360) ||
+        key == Octaword_fromText(D_006E1378) ||
+        key == Octaword_fromText(D_006E1388) ||
+        key == Octaword_fromText(D_006E1398) ||
+        key == Octaword_fromText(D_006E13A8) ||
+        key == Octaword_fromText(D_006E13B8) ||
 #ifndef VERSION_SCPS_15096
-        key == func_0035AB88(D_006E13C8) ||
+        key == Octaword_fromText(D_006E13C8) ||
 #endif
-        key == func_0035AB88(D_006E13D8));
+        key == Octaword_fromText(D_006E13D8));
     return key;
 }
 
-extern "C" void func_00211988(lua_State *state, const Key &, const Key &, const Key &, const Key &type)
+extern "C" void script_new_ent_RangeSwitch(lua_State *state, const Key &, const Key &, const Key &, const Key &type)
 {
     /* matching device: copy the two halves in order. */
     Key kind(0);
@@ -146,55 +146,55 @@ extern "C" void func_00211988(lua_State *state, const Key &, const Key &, const 
     /* matching device: the last three name tests read the copy through its address. */
     const Key *name = &kind;
 
-    Key box = func_0020D70C(state, 2, D_006E0C88, 0);
-    s32 handle = func_0020D514(box);
+    Key box = script_getName(state, 2, D_006E0C88, 0);
+    s32 handle = script_findPlacement(box);
     if (!handle)
         return;
     BoxConfig data = func_004E0F7C();
     data.box = box;
-    data.tag = func_0020D70C(state, 2, D_006E0AC0, 0);
-    data.name = func_0020D70C(state, 2, D_006E0AB8, 0);
-    data.className = func_0020D70C(state, 2, D_006E1210, 0);
-    data.type = func_0020D70C(state, 2, D_006E16E0, 0);
-    data.onlyYou = func_0020D7F4(state, 2, D_006E16F0, data.onlyYou);
-    if (kind == func_0035AB88(D_006E1700))
-        data.className = func_0035AB88(D_006E1708);
-    else if (kind == func_0035AB88(D_006E1A80))
-        data.className = func_0035AB88(D_006E1A90);
-    else if (kind == func_0035AB88(D_006E1AA0))
-        data.className = func_0035AB88(D_006E1AB0);
-    else if (kind == func_0035AB88(D_006E1AC0) || kind == func_0035AB88(D_006E1AD0))
-        data.className = func_0035AB88(D_006E1AE0);
-    else if (*name == func_0035AB88(D_006E1AF0))
-        data.className = func_0035AB88(D_006E1B00);
-    else if (*name == func_0035AB88(D_006E1B10))
-        data.className = func_0035AB88(D_006E1B20);
-    else if (*name == func_0035AB88(D_006E1B30))
-        data.className = func_0035AB88(D_006E1B40);
-    data.model = func_0020D70C(state, 2, D_006E0AE0, 0);
-    data.animation = func_0020D70C(state, 2, D_006E0A80, 0);
+    data.tag = script_getName(state, 2, D_006E0AC0, 0);
+    data.name = script_getName(state, 2, D_006E0AB8, 0);
+    data.className = script_getName(state, 2, D_006E1210, 0);
+    data.type = script_getName(state, 2, D_006E16E0, 0);
+    data.onlyYou = script_getNameOr(state, 2, D_006E16F0, data.onlyYou);
+    if (kind == Octaword_fromText(D_006E1700))
+        data.className = Octaword_fromText(D_006E1708);
+    else if (kind == Octaword_fromText(D_006E1A80))
+        data.className = Octaword_fromText(D_006E1A90);
+    else if (kind == Octaword_fromText(D_006E1AA0))
+        data.className = Octaword_fromText(D_006E1AB0);
+    else if (kind == Octaword_fromText(D_006E1AC0) || kind == Octaword_fromText(D_006E1AD0))
+        data.className = Octaword_fromText(D_006E1AE0);
+    else if (*name == Octaword_fromText(D_006E1AF0))
+        data.className = Octaword_fromText(D_006E1B00);
+    else if (*name == Octaword_fromText(D_006E1B10))
+        data.className = Octaword_fromText(D_006E1B20);
+    else if (*name == Octaword_fromText(D_006E1B30))
+        data.className = Octaword_fromText(D_006E1B40);
+    data.model = script_getName(state, 2, D_006E0AE0, 0);
+    data.animation = script_getName(state, 2, D_006E0A80, 0);
 
     s128 vector = data.parameter;
-    f32 lane = func_0020D9C8(state, 2, D_006E1710, 0.0f);
+    f32 lane = script_getNumber(state, 2, D_006E1710, 0.0f);
     s128 pair = m2c_ee_prot3w(extend_low(lane, vector));
     vector = m2c_ee_pcpyld(m2c_ee_pcpyud(vector, vector), pair);
     data.parameter = vector;
-    lane = func_0020D9C8(state, 2, D_006E1718, 0.0f);
+    lane = script_getNumber(state, 2, D_006E1718, 0.0f);
     vector = m2c_ee_pcpyld(m2c_ee_pcpyud(vector, vector), extend_low(lane, vector));
     data.parameter = vector;
-    lane = func_0020D9C8(state, 2, D_006E1720, 0.0f);
+    lane = script_getNumber(state, 2, D_006E1720, 0.0f);
     pair = m2c_ee_prot3w(extend_low(lane, m2c_ee_pcpyud(vector, vector)));
     vector = m2c_ee_pcpyld(pair, vector);
     data.parameter = vector;
-    lane = func_0020D9C8(state, 2, D_006E1728, 0.0f);
+    lane = script_getNumber(state, 2, D_006E1728, 0.0f);
     pair = m2c_ee_prot3w(m2c_ee_ppacw_bits(lane, vector));
     data.parameter = m2c_ee_pcpyld(pair, vector);
 
-    data.trigger = func_0020D70C(state, 2, D_006E1280, 0);
-    data.optionalTrigger = func_0020D70C(state, 2, D_006E1730, 0);
-    data.normalize = func_0020D8FC(state, 2, D_006E1748, 0);
-    data.translation = func_0020D9C8(state, 2, D_006E1760, 0.0f);
-    data.speed = func_0020D9C8(state, 2, D_006E0B40, data.speed);
+    data.trigger = script_getName(state, 2, D_006E1280, 0);
+    data.optionalTrigger = script_getName(state, 2, D_006E1730, 0);
+    data.normalize = script_getFlag(state, 2, D_006E1748, 0);
+    data.translation = script_getNumber(state, 2, D_006E1760, 0.0f);
+    data.speed = script_getNumber(state, 2, D_006E0B40, data.speed);
     const Key empty;
     data.multi[0] = readTrigger(state, 2, D_006E1770, empty);
     data.multi[1] = readTrigger(state, 2, D_006E1780, empty);
@@ -204,45 +204,45 @@ extern "C" void func_00211988(lua_State *state, const Key &, const Key &, const 
     data.multi[5] = readTrigger(state, 2, D_006E17C0, empty);
     data.multi[6] = readTrigger(state, 2, D_006E17D0, empty);
     data.multi[7] = readTrigger(state, 2, D_006E17E0, empty);
-    data.until = func_0020D70C(state, 2, D_006E17F0, 0);
-    data.openSound = func_0020D70C(state, 2, D_006E1808, 0);
-    data.closeSound = func_0020D70C(state, 2, D_006E1818, 0);
-    data.animationSpeed = func_0020D9C8(state, 2, D_006E1828, data.animationSpeed);
-    data.seesaw = func_0020D8FC(state, 2, D_006E1840, data.seesaw);
-    data.nearRatio = func_0020D9C8(state, 2, D_006E1848, data.speed);
-    data.gradient = func_0020D9C8(state, 2, D_006E1858, data.speed);
-    data.animations[0] = func_0020D70C(state, 2, D_006E1868, 0);
-    data.animations[1] = func_0020D70C(state, 2, D_006E1878, 0);
-    data.animations[2] = func_0020D70C(state, 2, D_006E1888, 0);
-    data.animations[3] = func_0020D70C(state, 2, D_006E1898, 0);
-    data.background = func_0020D8FC(state, 2, D_006E18A8, 0);
-    data.save = func_0020D8FC(state, 2, D_006E18B0, data.save);
-    data.globalSave = func_0020D8FC(state, 2, D_006E18C0, data.globalSave);
-    data.once = func_0020D8FC(state, 2, D_006E18D0, 0);
-    data.slip = func_0020D9C8(state, 2, D_006E18E0, data.slip);
-    data.border = func_0020D9C8(state, 2, D_006E18F0, data.border);
-    data.omen = func_0020D9C8(state, 2, D_006E1908, data.omen);
-    data.behavior = func_0020D7F4(state, 2, D_006E1918, data.behavior);
-    data.nextJar = func_0020D7F4(state, 2, D_006E1928, data.nextJar);
-    data.sensor = func_0020D7F4(state, 2, D_006E13E8, check_name(data.sensor));
-    data.sceneParticle = func_0020D7F4(state, 2, D_006E1940, data.sceneParticle);
-    data.count = func_0020D9C8(state, 2, D_006E1958, data.count);
-    data.speedX = func_0020D9C8(state, 2, D_006E1968, data.speedX);
-    data.speedY = func_0020D9C8(state, 2, D_006E1980, data.speedY);
-    data.speedZ = func_0020D9C8(state, 2, D_006E1998, data.speedZ);
-    data.nextBall[0] = func_0020D7F4(state, 2, D_006E19B0, data.nextBall[0]);
-    data.nextBall[1] = func_0020D7F4(state, 2, D_006E19C8, data.nextBall[1]);
-    data.nextBall[2] = func_0020D7F4(state, 2, D_006E19E0, data.nextBall[2]);
-    data.nextBall[3] = func_0020D7F4(state, 2, D_006E19F8, data.nextBall[3]);
-    data.forceTouch = func_0020D8FC(state, 2, D_006E1A10, 0);
-    data.snapTarget = func_0020D70C(state, 2, D_006E1A28, 0);
-    data.snapName = func_0020D70C(state, 2, D_006E1A38, 0);
-    data.watch = func_0020D7F4(state, 2, D_006E1400, data.watch);
-    data.optimize = func_0020D8FC(state, 2, D_006E1418, data.optimize);
-    data.slutName = func_0020D7F4(state, 2, D_006E12B8, data.slutName);
-    data.onlyApe = func_0020D8FC(state, 2, D_006E1A48, data.onlyApe);
-    data.ape = func_0020D7F4(state, 2, D_006E1520, data.ape);
-    data.defaultSensor = func_0020D8FC(state, 2, D_006E1A60, data.defaultSensor);
-    data.effect = func_0020D7F4(state, 2, D_006E1A70, data.effect);
-    func_00381F8C(data, handle);
+    data.until = script_getName(state, 2, D_006E17F0, 0);
+    data.openSound = script_getName(state, 2, D_006E1808, 0);
+    data.closeSound = script_getName(state, 2, D_006E1818, 0);
+    data.animationSpeed = script_getNumber(state, 2, D_006E1828, data.animationSpeed);
+    data.seesaw = script_getFlag(state, 2, D_006E1840, data.seesaw);
+    data.nearRatio = script_getNumber(state, 2, D_006E1848, data.speed);
+    data.gradient = script_getNumber(state, 2, D_006E1858, data.speed);
+    data.animations[0] = script_getName(state, 2, D_006E1868, 0);
+    data.animations[1] = script_getName(state, 2, D_006E1878, 0);
+    data.animations[2] = script_getName(state, 2, D_006E1888, 0);
+    data.animations[3] = script_getName(state, 2, D_006E1898, 0);
+    data.background = script_getFlag(state, 2, D_006E18A8, 0);
+    data.save = script_getFlag(state, 2, D_006E18B0, data.save);
+    data.globalSave = script_getFlag(state, 2, D_006E18C0, data.globalSave);
+    data.once = script_getFlag(state, 2, D_006E18D0, 0);
+    data.slip = script_getNumber(state, 2, D_006E18E0, data.slip);
+    data.border = script_getNumber(state, 2, D_006E18F0, data.border);
+    data.omen = script_getNumber(state, 2, D_006E1908, data.omen);
+    data.behavior = script_getNameOr(state, 2, D_006E1918, data.behavior);
+    data.nextJar = script_getNameOr(state, 2, D_006E1928, data.nextJar);
+    data.sensor = script_getNameOr(state, 2, D_006E13E8, check_name(data.sensor));
+    data.sceneParticle = script_getNameOr(state, 2, D_006E1940, data.sceneParticle);
+    data.count = script_getNumber(state, 2, D_006E1958, data.count);
+    data.speedX = script_getNumber(state, 2, D_006E1968, data.speedX);
+    data.speedY = script_getNumber(state, 2, D_006E1980, data.speedY);
+    data.speedZ = script_getNumber(state, 2, D_006E1998, data.speedZ);
+    data.nextBall[0] = script_getNameOr(state, 2, D_006E19B0, data.nextBall[0]);
+    data.nextBall[1] = script_getNameOr(state, 2, D_006E19C8, data.nextBall[1]);
+    data.nextBall[2] = script_getNameOr(state, 2, D_006E19E0, data.nextBall[2]);
+    data.nextBall[3] = script_getNameOr(state, 2, D_006E19F8, data.nextBall[3]);
+    data.forceTouch = script_getFlag(state, 2, D_006E1A10, 0);
+    data.snapTarget = script_getName(state, 2, D_006E1A28, 0);
+    data.snapName = script_getName(state, 2, D_006E1A38, 0);
+    data.watch = script_getNameOr(state, 2, D_006E1400, data.watch);
+    data.optimize = script_getFlag(state, 2, D_006E1418, data.optimize);
+    data.slutName = script_getNameOr(state, 2, D_006E12B8, data.slutName);
+    data.onlyApe = script_getFlag(state, 2, D_006E1A48, data.onlyApe);
+    data.ape = script_getNameOr(state, 2, D_006E1520, data.ape);
+    data.defaultSensor = script_getFlag(state, 2, D_006E1A60, data.defaultSensor);
+    data.effect = script_getNameOr(state, 2, D_006E1A70, data.effect);
+    RangeSwitchEntity_create(data, handle);
 }

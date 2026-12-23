@@ -30,7 +30,7 @@ struct Sight {
 
 extern "C" {
 Vec func_003528CC(Target *);
-f32 func_0036DBF4(f32);
+f32 fastCos(f32);
 f32 func_0035452C(f32, f32);
 }
 
@@ -129,7 +129,7 @@ static inline f32 wrapAngle(f32 a)
     return remainder(a + 3.1415927f, 6.2831855f) - 3.1415927f;
 }
 
-static inline bool outsideCone(const Range *range, f32 along) { return along < func_0036DBF4(range->angle); }
+static inline bool outsideCone(const Range *range, f32 along) { return along < fastCos(range->angle); }
 
 extern "C" s32 func_00352E0C(void *self, Target *target, const Range *range, Sight *sight, bool useBone)
 {

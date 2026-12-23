@@ -3,7 +3,7 @@
 
 s32 func_00165A70(void **, void *);
 typedef struct { s128 lo, hi; } Name;
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 extern char D_006CDC40[];
 extern s8 D_0072C808;
 extern Name D_00771DB0;
@@ -35,14 +35,14 @@ s32 func_00165F80(void **self, void *params) {
     if ((index > 0) && (index < count)) {
         previous = M2C_FIELD(*self, void **(**)(void **, s32), 0x1C)(self, index - 1);
         if (D_0072C808 == 0) {
-            func_0035AB88(&D_00771DB0, D_006CDC40);
+            Octaword_fromText(&D_00771DB0, D_006CDC40);
             D_0072C808 = 1;
         }
         source = M2C_FIELD(M2C_FIELD(*previous, void *(**)(void **, Name *), 8)(previous, &D_00771DB0), void **, 0x138);
         do {
             next = M2C_FIELD(*self, void **(**)(void **, s32), 0x1C)(self, index++);
             if (D_0072C808 == 0) {
-                func_0035AB88(&D_00771DB0, D_006CDC40);
+                Octaword_fromText(&D_00771DB0, D_006CDC40);
                 D_0072C808 = 1;
             }
             /* matching device: keep the second lookup after the guard check. */

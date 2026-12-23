@@ -55,7 +55,7 @@ extern Entry D_00633FE0[], D_00634130[];
 extern Params D_006CC000, D_006CC020;
 extern s32 D_00731224, D_00731228;
 extern char D_006CC040[], D_006CC050[], D_006CC058[], D_006CC068[];
-void func_0035AB88(Params *, const char *);
+void Octaword_fromText(Params *, const char *);
 
 void func_00154198(void *self)
 {
@@ -93,7 +93,7 @@ void func_00154198(void *self)
             func_0038B954(mgr, e->id, 1);
             func_0038B8E4(mgr, e->id, 1);
         } else {
-            func_0035AB88(name, D_006CC050);
+            Octaword_fromText(name, D_006CC050);
             func_0038B5C0(mgr, e->id, D_006CC058, e->name, name);
             func_001E7458((void *)func_003704E8(func_0038BB5C(mgr, e->id)), 1);
             func_0038BC28(mgr, e->id, m2c_ee_vec4_bits(.5f, .5f, 1, 1));

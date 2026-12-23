@@ -45,7 +45,7 @@ extern void func_0038BC28(MenuManager *, int, s128);
 extern void func_0038BC98(MenuManager *, int, s128);
 extern void *func_0038AA78(void *, s32);
 extern s32 func_00362178(CinemaName *);
-extern CinemaName func_0035AB88(const char *);
+extern CinemaName Octaword_fromText(const char *);
 extern void func_0037093C(char *, s32, s32);
 extern s32 func_003704E8(s32);
 extern void func_001E3F64(void *, s32);
@@ -247,7 +247,7 @@ void func_0014704C(void) {
                     void *view;
 
                     D_007309E0[D_00730D34] = func_0038AE10(m, 5, 0x10);
-                    name = func_0035AB88(D_006CAAF0);
+                    name = Octaword_fromText(D_006CAAF0);
                     func_0038B5C0(m, D_007309E0[D_00730D34], D_006CAAD0, label, &name);
                     func_0038B954(m, D_007309E0[D_00730D34], 1);
                     func_0038BC98(m, D_007309E0[D_00730D34], m2c_ee_vec4_bits(0.07f, 0.31f, 0, 0));
@@ -291,12 +291,12 @@ void func_0014704C(void) {
                                       (char *)func_0012FE40(D_006A5AAC, D_00730D30->entries[D_007309F8].id));
 #else
                         char *other = (char *)func_0012FE40(D_006A5AAC, D_00730D30->entries[D_007309F8].id);
-                        name = func_0035AB88(D_006CAAF0);
+                        name = Octaword_fromText(D_006CAAF0);
                         func_0038B5C0(m, D_007309F0[D_00730D34], D_006CA930, other, &name);
 #endif
                     } else {
                         char *other = (char *)func_0012FEE8((s32)D_006A5AAC, (void *)D_007309FC);
-                        name = func_0035AB88(D_006CAAF0);
+                        name = Octaword_fromText(D_006CAAF0);
                         func_0038B5C0(m, D_007309F0[D_00730D34], D_006CA930, other, &name);
                     }
                     func_0038B954(m, D_007309F0[D_00730D34], 1);

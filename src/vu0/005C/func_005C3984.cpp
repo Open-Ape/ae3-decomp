@@ -43,11 +43,11 @@ void func_00383BEC(void *);
 f32 func_004748AC(Vec, Vec);
 void func_0037A538(Vec *, f32);
 void func_0029023C(Hit *, Vec, Vec, s32, s32, s32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 Vec func_0044C3C8(Vec, f32);
 Rows *func_00359E74(Rows *, Vec);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_00165578(Handle *, const Name *, Vec);
 void func_00378BD4(Link *);
 }
@@ -88,9 +88,9 @@ static inline Vec rotation(Vec axis, f32 angle)
     s128 a = (s128)axis;
     /* matching device: keep the axis in an integer register across the call. */
     asm("" : "+r"(a));
-    f32 k = func_0036DA14(angle);
+    f32 k = fastSin(angle);
     Vec spin = scale((Vec)a, k);
-    return func_0044C3C8(spin, func_0036DBF4(angle));
+    return func_0044C3C8(spin, fastCos(angle));
 }
 
 static inline bool slow(Link *self)
@@ -152,7 +152,7 @@ extern "C" void func_005C3984(Link *self)
                 if (effects <= 0) {
                     Handle handle;
                     Name name;
-                    func_0035AB88(&name, D_00716610);
+                    Octaword_fromText(&name, D_00716610);
                     Handle *h = &handle;
                     /* matching device: compute the handle address before the call. */
                     asm("" : "+r"(h));

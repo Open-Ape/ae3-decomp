@@ -40,16 +40,16 @@ static inline Matrix Translate(u128 t)
     return Matrix(m);
 }
 
-extern "C" f32 func_0036DA14(f32);
-extern "C" f32 func_0037A6E4(f32 *);
+extern "C" f32 fastSin(f32);
+extern "C" f32 Timer_get(f32 *);
 extern "C" Matrix func_005F2570(u8 *self)
 {
-    f32 time = func_0037A6E4((f32 *)(self + 0xC));
+    f32 time = Timer_get((f32 *)(self + 0xC));
     f32 zero = 0.0f;
     v4si zw, xy;
-    /* matching device: preserve the zero pair across the call to func_0036DA14. */
+    /* matching device: preserve the zero pair across the call to fastSin. */
     __asm__("ppacw %0,%1,%2" : "=r"(zw) : "r"(zero), "r"(zero));
-    f32 y = func_0036DA14(time * 32.0f) * 3.0f;
+    f32 y = fastSin(time * 32.0f) * 3.0f;
     /* matching device: pack the vertical offset from the low scalar words. */
     __asm__("ppacw %0,%1,%2" : "=r"(xy) : "r"(y), "r"(zero));
     return Translate((u128)__builtin_mips5900_ppacw(zw, xy));

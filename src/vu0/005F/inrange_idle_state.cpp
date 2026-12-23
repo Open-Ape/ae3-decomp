@@ -1,5 +1,6 @@
-// func_005F9B60: idle state of an enemy. Without a target it restarts the idle state; with one it switches to the
-// "in range" state once the camera looks along the line between the two points by more than the tuned value.
+// VInrangeButNotAcute_onUpdate: idle state of an enemy. Without a target it restarts the idle state; with one it
+// switches to the "in range" state once the camera looks along the line between the two points by more than the
+// tuned value.
 /* matching device: -mvu0-use-vf1-vf31 enables the VU0 vector operations. */
 #include "common.h"
 
@@ -9,7 +10,7 @@ typedef long long Pair __attribute__((vector_size(16)));
 
 register Vec vz asm("vf0");
 
-/* Layouts inferred from the calls and field accesses, as in func_005F9E0C. Field names are guesses. */
+/* Layouts inferred from the calls and field accesses, as in VIdleState_006B5E68_create. Field names are guesses. */
 struct Name { s128 a, b; };
 struct Pose {
     u8 pad[0x30];
@@ -23,21 +24,21 @@ struct Owner {
 };
 struct State { const void *vt; u8 pad4[0x3C]; s32 f40; u8 pad44[0xC]; };
 struct TimedState { const void *vt; u8 pad4[0x3C]; f32 time; u8 pad44[0x1C]; };
-struct Self {
+struct VInrangeButNotAcute {
     u8 pad0[0x14];
     Owner *owner;
 };
 
 extern "C" {
 Pose *func_003216BC();
-Name func_0035AB88(const char *);
-void func_00378100(void *, const Name &);
-void func_003781D0(Self *, void *);
+Name Octaword_fromText(const char *);
+void EntityState_construct_base(void *, const Name &);
+void func_003781D0(VInrangeButNotAcute *, void *);
 s128 func_0037A948();
 f32 func_0037B960(const char *, f32);
 void func_0037C384(Owner *);
 void func_005F9D6C(Owner *, s128 *from, s128 *to);
-extern const u8 D_006B5E68[], D_006B5FA8[];
+extern const u8 VIdleState_006B5E68_vtable[], D_006B5FA8[];
 extern const char D_0071AE80[], D_0071AF70[], D_0071AF80[];
 }
 
@@ -81,14 +82,14 @@ static inline f32 dot(Vec a, Vec b)
     return f;
 }
 
-extern "C" void func_005F9B60(Self *self)
+extern "C" void VInrangeButNotAcute_onUpdate(VInrangeButNotAcute *self)
 {
     self->owner->f10F0 = func_0037A948();
     if (!self->owner->fF70) {
         State *next = (State *)operator new(sizeof(State));
-        func_00378100(next, func_0035AB88(D_0071AE80));
+        EntityState_construct_base(next, Octaword_fromText(D_0071AE80));
         next->f40 = 0;
-        next->vt = D_006B5E68;
+        next->vt = VIdleState_006B5E68_vtable;
         func_003781D0(self, next);
         return;
     }
@@ -101,7 +102,7 @@ extern "C" void func_005F9B60(Self *self)
     func_0037C384(self->owner);
     if (func_0037B960(D_0071AF70, 0.0f) < dot(direction, view)) {
         TimedState *next = (TimedState *)operator new(sizeof(TimedState));
-        func_00378100(next, func_0035AB88(D_0071AF80));
+        EntityState_construct_base(next, Octaword_fromText(D_0071AF80));
         next->time = 0.0f;
         next->vt = D_006B5FA8;
         func_003781D0(self, next);

@@ -8,11 +8,11 @@ typedef int Words __attribute__((vector_size(16)));
 register Vec unit asm("vf0");
 
 struct Name;
-extern "C" void func_0035AB88(Name *, const char *);
+extern "C" void Octaword_fromText(Name *, const char *);
 struct Name {
     Words v[2];
     Name(const Name &o) { v[0] = o.v[0]; v[1] = o.v[1]; }
-    Name(const char *text) { func_0035AB88(this, text); }
+    Name(const char *text) { Octaword_fromText(this, text); }
 };
 struct Matrix { u128 x, y, z, pos; };
 struct Handle { s32 value[4]; };
@@ -49,7 +49,7 @@ extern const Name D_006D1160, D_007327B0;
 void func_00441F40(Matrix *);
 const Name *func_004A06CC();
 s32 func_00277D0C(void *, const Name *, Matrix *);
-void func_00239324(const Name &, const char *, Vec, u128, s32);
+void ExploadeEntity_create(const Name &, const char *, Vec, u128, s32);
 void func_0018C3B8(const Name &, u128, f32);
 void func_0020C0F8(f32, f32, f32, f32);
 /* matching device: the definition returns a pointer, which is not used here. */
@@ -89,7 +89,7 @@ extern "C" void func_0018F10C(Self *self)
     func_00277D0C(self->model, func_004A06CC(), &m);
     if (self->mode == 2) {
         Vec up = upward();
-        func_00239324(Name(D_006D1160), D_006D1180, (Vec)m.pos, (u128)up, self->parent);
+        ExploadeEntity_create(Name(D_006D1160), D_006D1180, (Vec)m.pos, (u128)up, self->parent);
         u128 at = m.pos;
         func_0018C3B8(Name(self->entry->name), at, 1.0f);
         func_0020C0F8(0.5f, 7.0f, 1.0f, 0.0f);

@@ -3,7 +3,7 @@
 
 /* The letters of a text (text_panel.h), for C and C++:
 
-     TextLetter    the object of one letter; func_001E2F5C is its constructor
+     TextLetter    the object of one letter; CSpr_construct is its constructor
      LetterStyle   what the letter is made from. func_001E2BC8 sets the defaults, func_001E612C fills it in for the next
                    letter of a text.
      LetterSprite  the picture of a letter in one frame. func_001E96BC adds an empty one to the list of the frame and

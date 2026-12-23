@@ -60,8 +60,8 @@ s32 func_002885D8(s32, const char *);
 Anim *func_002886C0(s32);
 void func_00288AB0(Anim *, s32, s32, s32);
 void func_00288BD4(Anim *, s32, u8);
-void func_0035AB88(Name *, const char *);
-Name func_0035AB88_r(const char *) throw() __asm__("func_0035AB88");
+void Octaword_fromText(Name *, const char *);
+Name func_0035AB88_r(const char *) throw() __asm__("Octaword_fromText");
 /* matching device: the unused s32 result is dropped. */
 void func_00362178(const Name &);
 /* matching device: the unused result is dropped. */
@@ -213,14 +213,14 @@ static inline void setScale(Anim *s, f32 fade, f32 scale)
 static inline void play(const char *text)
 {
     Name name;
-    func_0035AB88(&name, text);
+    Octaword_fromText(&name, text);
     func_00362178(name);
 }
 
 static inline Name nameOf(const char *text)
 {
     Name name;
-    func_0035AB88(&name, text);
+    Octaword_fromText(&name, text);
     return name;
 }
 static inline s32 createRef(const char *scene, const char *key, const Name &variant)
@@ -237,7 +237,7 @@ static inline s32 createText(const char *scene, const char *key, const Name &var
 static inline void playJingle(const char *text)
 {
     Name name;
-    func_0035AB88(&name, text);
+    Octaword_fromText(&name, text);
     func_00364818(name);
 }
 
@@ -558,7 +558,7 @@ void Obj::ShowScore(Step *step)
             Name spare;
             Name name;
             sprintf((char *)&key, "fortune_result_%d%d%d", match->hundreds, match->tens, match->ones);
-            func_0035AB88(&name, "default");
+            Octaword_fromText(&name, "default");
             text = func_001E8BE8("fortune_synastry", (const char *)&key, name);
             PLACE_TEXT(func_003704E8(text), 68.0f, 328.0f);
             func_001E7708(func_003704E8(text), vec(0.5f, 0.82f, 1.0f, 1.0f));
@@ -611,7 +611,7 @@ void Obj::ShowScore(Step *step)
                 Name spare;
                 Name name;
                 sprintf((char *)&key, "fortune_result_%d%d%d", D_00646C58[2], D_00646C58[1], D_00646C58[0]);
-                func_0035AB88(&name, "default");
+                Octaword_fromText(&name, "default");
                 text = func_001E8BE8("fortune_synastry", (const char *)&key, name);
                 PLACE_TEXT(func_003704E8(text), 68.0f, 328.0f);
                 func_001E7708(func_003704E8(text), vec(0.5f, 0.82f, 1.0f, 1.0f));

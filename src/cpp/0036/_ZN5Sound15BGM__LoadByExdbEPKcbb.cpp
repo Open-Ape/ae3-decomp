@@ -33,7 +33,7 @@ extern char D_00714198[];
 extern char D_007141A0[];
 extern char D_007141A8[];
 extern char D_007141C0[];
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 void func_00627128(String *s, const char *str, const Alloc *a) throw();
 void func_00626FB0(String *s, const String *o) throw();
 void func_00626D48(Rep *r, Alloc *a) throw();
@@ -150,7 +150,7 @@ s32 Sound::BGM__LoadByExdb(const char *name, bool files, bool flag)
         extSize = 0;
         loop = false;
     }
-    Entry *e = func_001BB508(D_00697F10->db, func_0035AB88(name));
+    Entry *e = func_001BB508(D_00697F10->db, Octaword_fromText(name));
     String s20(e->name80);
     s32 r;
     s20 = func_001F2ED0(s20);

@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void *func_0020B130(const void *);
-void func_0035AB88(void *, const char *);
+void *entities_find_0020B130(const void *);
+void Octaword_fromText(void *, const char *);
 void func_005CDDF8(void *, void *const *);
 int sprintf(char *, const char *, ...);
 extern const char D_007172A8[];
@@ -20,9 +20,9 @@ void func_005CD880(void *arg0) {
     do {
         sprintf((char *)sp, D_007172A8, number);
         name = (sp + 0x20);
-        func_0035AB88(name, (char *)sp);
+        Octaword_fromText(name, (char *)sp);
         number += 1;
-        entry = func_0020B130(name);
+        entry = entities_find_0020B130(name);
         M2C_FIELD(sp, void **, 0x40) = entry;
         if (entry != NULL) {
             func_005CDDF8(self + 0x2D8, (void **)(sp + 0x40));

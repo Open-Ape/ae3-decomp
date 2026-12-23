@@ -40,14 +40,14 @@ extern "C" {
 extern World *D_00697CF0;
 extern Manager *D_00697CF8;
 extern const Name D_0070F2E0;
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 s32 func_0036252C(const Name &, u128, s32, s32, u8, s32, u8, f32);
 void func_0020C0F8(f32, f32, f32, f32);
-void func_00239324(const Name &, const char *, u128, Vec, World *);
+void ExploadeEntity_create(const Name &, const char *, u128, Vec, World *);
 void func_0033A950(Shadow **, u8);
 void func_0031C390(Manager *, Car *);
 void func_0033905C(Car *, u8);
-void func_0020AF68(Car *);
+void Entity_kill(Car *);
 void func_00338A04(Car *, bool);
 }
 
@@ -60,8 +60,8 @@ static inline Vec upward()
 
 static inline void startEffect(const char *effect, u128 position, Vec direction, World *world)
 {
-    Name name = func_0035AB88(effect);
-    func_00239324(name, effect, position, direction, world);
+    Name name = Octaword_fromText(effect);
+    ExploadeEntity_create(name, effect, position, direction, world);
 }
 
 void func_00338A04(Car *self, bool explode)
@@ -84,6 +84,6 @@ void func_00338A04(Car *self, bool explode)
         self->body->speed = 0;
         func_0031C390(D_00697CF8, self);
         func_0033905C(self, 0);
-        func_0020AF68(self);
+        Entity_kill(self);
     }
 }

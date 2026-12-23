@@ -43,7 +43,7 @@ struct Attachment {
 };
 
 extern "C" {
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s32 func_0023C194(Skeleton *, const Name &, s32);
 Matrix *func_0023CE90(Skeleton *);
 Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
@@ -112,7 +112,7 @@ extern "C" Matrix func_0010C9B0(Attachment *self)
     case 5: {
         out = self->owner->methods->matrix(self->owner);
         Skeleton *skeleton = self->owner->part->skeleton;
-        Name name = func_0035AB88(self->node);
+        Name name = Octaword_fromText(self->node);
         s32 index = func_0023C194(skeleton, name, 0);
         out = out * func_0023CE90(skeleton)[index];
         break;

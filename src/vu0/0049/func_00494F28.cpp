@@ -52,8 +52,8 @@ void func_0010CD14(void *);
 void func_0010CD64(void *, f32);
 void func_0010EFE0(u8 *, const char *);
 void func_0020AD90(s32 *, s32, s32, s32, s32);
-void func_0020AF68(void *);
-void func_0020B0C4(s32);
+void Entity_kill(void *);
+void entities_killKinds(s32);
 s32 func_0026CC60();
 void func_0026CDE0(f32);
 void func_0026CE64(f32);
@@ -87,7 +87,7 @@ void func_00494F28(Actor *p)
         func_0010CD14(base + 0x10C0);
         func_0010CD14(base + 0x1D70);
         if (p->handle) {
-            func_0020AF68(p->handle);
+            Entity_kill(p->handle);
             p->handle = 0;
         }
         func_0010CD64(base + 0x24F0, 0.5f);
@@ -109,7 +109,7 @@ void func_00494F28(Actor *p)
         register s32 bit asm("a1") = 4;
         asm("" : : "r"(bit));
         func_0020AD90(&mask, bit, 0, 0, 0);
-        func_0020B0C4(mask);
+        entities_killKinds(mask);
         func_00104470(p, 1);
         break;
     }

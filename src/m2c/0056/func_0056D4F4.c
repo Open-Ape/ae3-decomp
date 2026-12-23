@@ -19,7 +19,7 @@ typedef struct {
 } Action;
 
 extern const State D_00707638;
-int func_0020B470(void *);
+int EntityHandle_isValid(void *);
 void func_00276234(void *, u128 *);
 void func_00276538(void *, u128);
 int func_00316174(void *, int);
@@ -27,7 +27,7 @@ int func_00316174(void *, int);
 int func_0056D4F4(Action *p, int arg)
 {
     State tmp, next, copy;
-    if (p->f28 == 0 && !func_0020B470(p->sub) && p->target) {
+    if (p->f28 == 0 && !EntityHandle_isValid(p->sub) && p->target) {
         void *obj = *(void **)(p->actor + 0x14);
         u128 pos = p->target->a;
         func_00276234(obj, &pos);

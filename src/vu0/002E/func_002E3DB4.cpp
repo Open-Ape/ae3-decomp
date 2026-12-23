@@ -44,8 +44,8 @@ s32 func_00267F8C(Owner *, const Matrix *);
 const Name *func_0023C180(void *, s32);
 s32 func_0023C168(void *, const Name *);
 void func_0054C41C(u128 *, u128, u128);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 s128 func_0044BD3C(f32, f32, f32, f32);
 void func_0023CF80(void *);
 }
@@ -85,8 +85,8 @@ static inline f32 Low(u128 v)
 
 static inline void RotX(Matrix &m, f32 angle)
 {
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     u128 x = Pack(1.0f, 0.0f, 0.0f, 0.0f);
     u128 y = func_0044BD3C(0.0f, c, s, 0.0f);
     u128 z = func_0044BD3C(0.0f, -s, c, 0.0f);

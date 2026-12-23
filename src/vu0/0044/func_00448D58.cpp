@@ -77,7 +77,7 @@ void func_00105E98(Motion *, s32);
 f32 func_001062DC(u128);
 u128 func_00108830();
 void func_0010CD14(void *);
-Thrown *func_0020B130(Name *);
+Thrown *entities_find_0020B130(Name *);
 Hit func_0029023C(u128, u128, void *, s32, s32);
 u128 func_00359D08();
 s32 func_004496A8(Boss *);
@@ -136,7 +136,7 @@ extern "C" void func_00448D58(Boss *p)
     s128 second = p->held.part[1];
     name.part[0] = first;
     name.part[1] = second;
-    Thrown *o = func_0020B130(&name);
+    Thrown *o = entities_find_0020B130(&name);
     if (!o)
         return;
     /* matching device: hold the end point in s0 until the query. */

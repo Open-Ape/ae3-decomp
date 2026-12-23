@@ -16,7 +16,7 @@ extern Name D_0071F130;
 void func_0028552C(Hits *, s128, f32, Attacker *, u8);
 void func_00441F40(Matrix *);
 void func_003A02D8(void *, Matrix *);
-Target *func_00221644();
+Target *getPlayer();
 void func_0039F770(Attacker *);
 void func_0039F7A4(Attacker *);
 void func_0028FA34(s32, const Name &, f32, f32);
@@ -35,7 +35,7 @@ s32 func_0039C738(Attacker *a, const Matrix *pos, f32 radius, f32 strength)
 
     for (s32 i = 0; i < hits.count; ++i) {
         Target *target = hits.entries[i].target;
-        if (target == func_00221644())
+        if (target == getPlayer())
             continue;
 
         Event e;

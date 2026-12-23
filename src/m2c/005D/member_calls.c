@@ -9,8 +9,8 @@ static inline void dispatch(Owner *owner, unsigned offset, int value) {
     member->vtable[0](member, value);
 }
 
-void func_005D73B8(Owner *owner) { dispatch(owner, 0x58, 0); }
-void func_005D77C0(Owner *owner) { dispatch(owner, 0x58, 1); }
-void func_005F8558(Owner *owner) { dispatch(owner, 0xF74, 0); }
-void func_005F9B34(Owner *owner) { dispatch(owner, 0xF74, 0); }
-void func_0060A374(Owner *owner) { dispatch(owner, 0x284, 0); }
+void VBeginShaking_onPreDraw(Owner *owner) { dispatch(owner, 0x58, 0); }
+void VFalling_006B4EA0_onPreDraw(Owner *owner) { dispatch(owner, 0x58, 1); }
+void VIdleState_006B5E68_onPreDraw(Owner *owner) { dispatch(owner, 0xF74, 0); }
+void VInrangeButNotAcute_onPreDraw(Owner *owner) { dispatch(owner, 0xF74, 0); }
+void VWaitingForTouchState_006B6B10_onFirstUpdate(Owner *owner) { dispatch(owner, 0x284, 0); }

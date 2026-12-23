@@ -5,7 +5,7 @@
 typedef struct { u128 a, b; } Name;
 
 void *func_006175C4(void *);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void func_00371424(s32 *, s32, s32);
 extern void *D_00699A0C;
 
@@ -22,7 +22,7 @@ void func_0038545C(const char *text, s32 flag)
     register const char *src asm("a1");
     asm("move %0,%1" : "=r"(src) : "r"(text), "r"(table));
     asm("" : "+r"(key) : "r"(src));
-    *key = func_0035AB88(src);
+    *key = Octaword_fromText(src);
     /* matching device: load a full register so the mask fits in the call delay slot. */
     asm("lbu %0,%1" : "=r"(bits) : "m"(mode));
     func_00371424(table, (s32)key, bits & 1);

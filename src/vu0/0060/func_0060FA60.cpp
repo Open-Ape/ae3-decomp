@@ -79,7 +79,7 @@ struct Self {
     Source **source;
     v4sf matrix[4];
 };
-extern "C" Entry *func_0020B150(const Name *);
+extern "C" Entry *entities_find_0020B150(const Name *);
 extern "C" u128 D_0071C660;
 
 static inline v4sf point(u128 p)
@@ -100,7 +100,7 @@ static inline v4sf transform(Self *self, v4sf p)
 
 extern "C" void func_0060FA60(Self *self)
 {
-    Entry *entry = func_0020B150(&self->key);
+    Entry *entry = entities_find_0020B150(&self->key);
     if (!entry)
         return;
     Info *info = entry->vt[2](entry, D_0071C660);

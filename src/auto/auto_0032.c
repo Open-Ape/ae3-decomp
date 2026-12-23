@@ -5,10 +5,10 @@ void *func_003216DC(void) {
     return D_00697010;
 }
 
-void func_003221F0(void) {
+void AreaCameraEntity_interact(void) {
 }
 
-void func_003221F8(void) {
+void AreaCameraEntity_update(void) {
 }
 
 extern char D_006A5C10[];

@@ -63,13 +63,13 @@ extern "C" {
 extern const Name D_006D58C0, D_006D58E0, D_006D5900, D_006D5920, D_006D5940, D_006D5960, D_006D5980;
 extern Name D_00735260, D_00735280;
 extern char D_006D59A0[], D_006D59A8[], D_006D59C0[], D_006D59D0[], D_006D59D8[], D_006D59E0[], D_006D59F0[], D_006D5860[], D_006D5870[];
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 s32 atoi(const char *);
 f32 atoff(const char *);
 s32 strcmp(const char *, const char *);
 Matrix_00277E6C func_00277E6C(void *, const Name &);
-void func_00239324(const Name &, const char *, Vec, u128, s32);
-void func_00239114(const Name &, const char *, Vec, s32);
+void ExploadeEntity_create(const Name &, const char *, Vec, u128, s32);
+void ShockWaveEntity_create(const Name &, const char *, Vec, s32);
 void func_0020C0F8(f32, f32, f32, f32);
 void func_0017D1F0(void *, Model *, const char *, s32, void *);
 void func_0017DA00(void *, s32);
@@ -99,18 +99,18 @@ static inline Vec Lift(Vec v, v4si d)
 
 extern "C" void func_001B4EE0(Self *self, s32 a1, s32 a2, char **argv)
 {
-    Name cmd = func_0035AB88(argv[0]);
+    Name cmd = Octaword_fromText(argv[0]);
 
     if (cmd == Name(D_006D58C0)) {
-        func_00239324(Name(D_006D58E0), D_006D59A0, PosOf(func_00277E6C(self->body->model, D_00735260)), Up(), self->body->unk14);
-        func_00239324(Name(D_006D5900), D_006D59A0, PosOf(func_00277E6C(self->body->model, D_00735280)), Up(), self->body->unk14);
-        func_00239114(Name(D_006D5920), self->body->unk6DC == 1 ? D_006D59A8 : D_006D59F0,
+        ExploadeEntity_create(Name(D_006D58E0), D_006D59A0, PosOf(func_00277E6C(self->body->model, D_00735260)), Up(), self->body->unk14);
+        ExploadeEntity_create(Name(D_006D5900), D_006D59A0, PosOf(func_00277E6C(self->body->model, D_00735280)), Up(), self->body->unk14);
+        ShockWaveEntity_create(Name(D_006D5920), self->body->unk6DC == 1 ? D_006D59A8 : D_006D59F0,
                       Lift(Mid(PosOf(func_00277E6C(self->body->model, D_00735260)), PosOf(func_00277E6C(self->body->model, D_00735280))), Vec4(0.0f, 1.0f, 0.0f, 0.0f)),
                       self->body->unk14);
         func_0020C0F8(1.0f, 10.0f, 1.0f, 0.0f);
     }
     if (cmd == Name(D_006D5940)) {
-        func_00239114(Name(D_006D5960), self->body->unk6DC == 1 ? D_006D59C0 : D_006D59E0,
+        ShockWaveEntity_create(Name(D_006D5960), self->body->unk6DC == 1 ? D_006D59C0 : D_006D59E0,
                       Lift(Mid(PosOf(func_00277E6C(self->body->model, D_00735260)), PosOf(func_00277E6C(self->body->model, D_00735280))), Vec4(0.0f, 2.0f, 0.0f, 0.0f)),
                       self->body->unk14);
         func_0020C0F8(1.0f, 10.0f, 1.0f, 0.0f);

@@ -22,7 +22,7 @@ struct Matrix {
     Matrix(const Matrix &m) { x = m.x; y = m.y; z = m.z; w = m.w; }
 };
 
-struct Vehicle;
+struct VehicleEntity;
 struct Params { u8 pad0[0x20]; bool raised; };
 struct Actor { u8 pad0[0x20]; Vec pos; s128 rotation; };
 struct Model { u8 pad0[0xFC]; s32 parts; };
@@ -31,7 +31,7 @@ struct Camera {
     u8 pad4[0x88];
     void *listener;
     u8 pad90[4];
-    Vehicle *owner;
+    VehicleEntity *owner;
     bool active;
     u8 pad99[0x27];
 };
@@ -39,7 +39,7 @@ struct Pair { s16 a, b; };
 struct Effect { Name name; bool active; s32 handle; u8 pad28[8]; };
 
 /* Layout inferred from the constructor calls and stores. */
-struct Vehicle {
+struct VehicleEntity {
     void *vt;
     u8 pad4[0x79C];
     u8 sound[0x20];
@@ -65,7 +65,7 @@ struct Vehicle {
     s128 originA80, originA90;
     RawMatrix pose;
     void *listenerVt;
-    Vehicle *listenerOwner;
+    VehicleEntity *listenerOwner;
     u8 padAE8[8];
     Vec corners[4];
     u8 padB30[0x50];
@@ -98,14 +98,14 @@ extern Name D_0071E730, D_0071E750, D_0071E770;
 extern char D_0071E790[], D_0071E7A8[], D_0071E7B8[], D_0071E7D0[];
 extern char D_0071E7E8[], D_0071E800[], D_0071E818[], D_0071E828[];
 extern char D_0071E830[], D_0071E840[], D_0071E850[];
-extern char D_006B72A0[], D_006B72E0[], D_006B7300[];
+extern char VehicleEntity_car_vtable[], D_006B72E0[], D_006B7300[];
 extern s32 D_00649D60;
-void func_003A5AD0(Vehicle *, Params *, u32, const Name &, s32);
+void VehicleEntity_construct_base(VehicleEntity *, Params *, u32, const Name &, s32);
 void func_0039FF78(void *);
 void func_002A8A74(void *);
 void func_006196B4(void *);
 void func_003A5534(s32 *, s32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_003A0038(void *, f32, f32, f32, f32);
 void *func_00281870(void);
 /* matching device: the result is passed on as a pointer here; the definition returns s32. */
@@ -174,22 +174,22 @@ static inline Vec transform(const RawMatrix &m, s128 p)
 
 /* matching device: compile the two constructor entries separately; the second one
    calls the shared vector constructor instead of building the vector in place. */
-#define VEHICLE_CTOR func_00395084
+#define VEHICLE_CTOR VehicleEntity_car_construct_base
 #include "vehicle_ctor_0039.cpp"
 #undef VEHICLE_CTOR
-#define VEHICLE_CTOR func_00395894
+#define VEHICLE_CTOR VehicleEntity_car_construct
 #define CALL_ORIGIN
 #include "vehicle_ctor_0039.cpp"
 #undef VEHICLE_CTOR
 #undef CALL_ORIGIN
 #else
-extern "C" void VEHICLE_CTOR(Vehicle *self, Params *params)
+extern "C" void VEHICLE_CTOR(VehicleEntity *self, Params *params)
 {
     {
         Name key = D_0071E690;
-        func_003A5AD0(self, params, sizeof(Vehicle), key, 1);
+        VehicleEntity_construct_base(self, params, sizeof(VehicleEntity), key, 1);
     }
-    self->vt = D_006B72A0;
+    self->vt = VehicleEntity_car_vtable;
     func_0039FF78(&self->rotation);
     /* matching device: preserve the empty construction loops over the vectors. */
     {
@@ -316,23 +316,23 @@ extern "C" void VEHICLE_CTOR(Vehicle *self, Params *params)
     func_006196B4(contacts);
     func_003A5534(&self->fieldB84, 0x50);
     func_003A5534(&self->fieldB88, 0x50);
-    func_0035AB88(&self->nameBA0, D_0071E790);
-    func_0035AB88(&self->nameBC0, D_0071E7A8);
+    Octaword_fromText(&self->nameBA0, D_0071E790);
+    Octaword_fromText(&self->nameBC0, D_0071E7A8);
     self->indexBE0[0] = none;
     self->indexBE0[1] = none;
     self->indexBE0[2] = none;
     self->indexBE0[3] = none;
-    func_0035AB88(&self->nameBF0, D_0071E7B8);
+    Octaword_fromText(&self->nameBF0, D_0071E7B8);
     self->indexC10[0] = none;
     self->indexC10[1] = none;
     self->indexC10[2] = none;
     self->indexC10[3] = none;
-    func_0035AB88(&self->nameC20, D_0071E7D0);
+    Octaword_fromText(&self->nameC20, D_0071E7D0);
     self->indexC40[0] = none;
     self->indexC40[1] = none;
     self->indexC40[2] = none;
     self->indexC40[3] = none;
-    func_0035AB88(&self->nameC50, D_0071E7E8);
+    Octaword_fromText(&self->nameC50, D_0071E7E8);
     {
         Pair *p = self->pairsC70;
         s32 i = 3;
@@ -343,7 +343,7 @@ extern "C" void VEHICLE_CTOR(Vehicle *self, Params *params)
         } while (--i != -1);
     }
     none = 3;
-    func_0035AB88(&self->nameC80, D_0071E800);
+    Octaword_fromText(&self->nameC80, D_0071E800);
     OPAQUE(none);
     {
         Pair *p = self->pairsCA0;
@@ -361,7 +361,7 @@ extern "C" void VEHICLE_CTOR(Vehicle *self, Params *params)
         /* matching device: set up the text before the name address. */
         register const char *text asm("$5") = D_0071E818;  /* matching device: register pin */
         ORDER();
-        func_0035AB88(&self->nameCD0, text);
+        Octaword_fromText(&self->nameCD0, text);
         ORDER();
     }
     f32 one = 1.0f;
@@ -527,7 +527,7 @@ extern "C" void VEHICLE_CTOR(Vehicle *self, Params *params)
     {
         Name key;
         void *models = func_00281994(func_00281870());
-        func_0035AB88(&key, D_0071E828);
+        Octaword_fromText(&key, D_0071E828);
         /* matching device: set up the last two arguments first. */
         register s32 flags asm("$7") = 0;  /* matching device: register pin */
         register const RawMatrix *start asm("$6") = &pose;  /* matching device: register pin */
@@ -623,7 +623,7 @@ extern "C" void VEHICLE_CTOR(Vehicle *self, Params *params)
     Actor *line;
     {
         Name key;
-        func_0035AB88(&key, D_0071E850);
+        Octaword_fromText(&key, D_0071E850);
         line = func_0027240C(D_00649D60, &key);
     }
     if (line) {

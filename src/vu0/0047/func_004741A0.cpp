@@ -42,34 +42,34 @@ struct Actor {
 
 extern "C" {
 f32 func_001044B8(void *, s32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 void func_002762BC(Model *, s32);
 void func_00276598(Model *, f32);
-void func_0020AF68(void *);
+void Entity_kill(void *);
 
 void func_004741A0(Actor *self)
 {
     f32 time = func_001044B8(self, 0);
     if (time < 0.3f) {
-        f32 angle = func_0036DA14(time * 5.235987f) * 6.2831855f;
-        f32 x = 1.25f - func_0036DBF4(angle) * 0.25f;
-        f32 y = func_0036DBF4(angle) * 0.25f + 0.75f;
+        f32 angle = fastSin(time * 5.235987f) * 6.2831855f;
+        f32 x = 1.25f - fastCos(angle) * 0.25f;
+        f32 y = fastCos(angle) * 0.25f + 0.75f;
         self->scale = MakeVec4(x, y, x, 1.0f);
     } else if (time < 0.9f) {
         self->scale = Splat(1.0f);
     } else if (time < 1.3f) {
         func_002762BC(self->model, 11);
         f32 angle = (time - 0.9f) * 3.9269905f;
-        f32 side = func_0036DBF4(angle);
+        f32 side = fastCos(angle);
         f32 x = side * side * 0.5f;
-        f32 vertical = func_0036DBF4(angle);
+        f32 vertical = fastCos(angle);
         f32 y = 4.0f - vertical * vertical * 3.0f;
         self->scale = MakeVec4(x, y, x, 1.0f);
-        func_00276598(self->model, (1.0f - func_0036DBF4(angle)) * 25.132742f);
+        func_00276598(self->model, (1.0f - fastCos(angle)) * 25.132742f);
         self->position = self->model->position;
     } else {
-        func_0020AF68(self);
+        Entity_kill(self);
     }
 }
 }

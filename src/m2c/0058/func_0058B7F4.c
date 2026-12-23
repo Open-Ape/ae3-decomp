@@ -5,7 +5,7 @@ void *func_00344D90(void *);
 f32 func_00344DC4(void *);
 s32 func_00344E14(u8 *);
 s32 func_00351218(void *);
-f32 func_0036DA14(f32);
+f32 fastSin(f32);
 extern const s32 D_0070B840[2];
 
 s32 func_0058B7F4(void *self)
@@ -22,7 +22,7 @@ s32 func_0058B7F4(void *self)
     /* matching device: finish the conditional write before testing the frame range. */
     __asm__ volatile("" ::: "memory");
     if (frame >= 0.0f && frame <= 18.0f) {
-        f32 wave = func_0036DA14((frame / 18.0f) * 6.2831855f);
+        f32 wave = fastSin((frame / 18.0f) * 6.2831855f);
         M2C_FIELD(self, f32 *, 0x60) = (f32)M2C_FIELD(self, s32 *, 0x58) * wave * 7.0f;
     } else {
         M2C_FIELD(self, f32 *, 0x60) = 0.0f;

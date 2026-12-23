@@ -1,6 +1,6 @@
-// Sg2 (-O2): sound-object parameter setter (func_003F9158) and getter (func_003F9830).
-// func_003F9158(id, cmd, val, val2): with interrupts disabled, looks up the sound object of id and applies one
-// parameter (cmd is one bit flag: 0x1/0x10000 set the 0x2C/0x30 pair, 0x100 derives 0x1C-0x28 from it, 0x1000 sets a mask, 0x2000/
+// Sg2 (-O2): sound-object parameter setter (func_003F9158) and getter (func_003F9830). func_003F9158(id, cmd, val,
+// val2): with interrupts disabled, looks up the sound object of id and applies one parameter (cmd is one bit flag:
+// 0x1/0x10000 set the 0x2C/0x30 pair, 0x100 derives 0x1C-0x28 from it, 0x1000 sets a mask, 0x2000/
 // 0x4000/0x8000 per-channel values, ...) to the object and to every active voice it owns (func_003FE070/FE108).
 #include "common.h"
 

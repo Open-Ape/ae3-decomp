@@ -17,7 +17,7 @@ struct Light {
 };
 
 extern "C" {
-extern const u8 D_006A4438[], D_006A4470[];
+extern const u8 Scene_Ambient_vtable[], Scene_DirLight_vtable[];
 extern const char D_006BCD00[], D_006BCD08[], D_006BCD10[], D_006BCD18[];
 f32 func_0010B0D4(s32, s32);
 void func_002810C4(Scene *);
@@ -25,18 +25,18 @@ void *func_00281870();
 Scene *func_00281994(void *);
 s32 func_0027D194(Scene *, const Light &);
 s32 func_0027D2FC(Scene *, const Light &);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 }
 
 struct AmbientLight : Light {
-    AmbientLight(const Name &n, u128 c) : Light(n, c) { vt = D_006A4438; }
+    AmbientLight(const Name &n, u128 c) : Light(n, c) { vt = Scene_Ambient_vtable; }
 };
 
 struct DirectionalLight : Light {
     u128 direction;
     DirectionalLight(const Name &n, u128 c, u128 d) : Light(n, c)
     {
-        vt = D_006A4470;
+        vt = Scene_DirLight_vtable;
         direction = d;
     }
 };
@@ -67,16 +67,16 @@ extern "C" void func_00112270()
     u128 direct1 = color(3);
     Scene *scene = func_00281994(func_00281870());
 
-    AmbientLight first(func_0035AB88(D_006BCD00), ambient0);
-    AmbientLight second(func_0035AB88(D_006BCD08), ambient1);
+    AmbientLight first(Octaword_fromText(D_006BCD00), ambient0);
+    AmbientLight second(Octaword_fromText(D_006BCD08), ambient1);
     first.mask = 16;
     second.mask = 16;
     func_0027D2FC(scene, first);
     func_0027D2FC(scene, second);
 
     u128 forward = makeVec(0.0f, 0.0f, 1.0f, 0.0f);
-    DirectionalLight third(func_0035AB88(D_006BCD10), direct0, forward);
-    DirectionalLight fourth(func_0035AB88(D_006BCD18), direct1, forward);
+    DirectionalLight third(Octaword_fromText(D_006BCD10), direct0, forward);
+    DirectionalLight fourth(Octaword_fromText(D_006BCD18), direct1, forward);
     third.mask = 16;
     fourth.mask = 16;
     func_0027D194(scene, third);

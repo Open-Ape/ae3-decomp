@@ -47,18 +47,18 @@ struct State {
 
 extern "C" {
 extern const char D_00718FD0[], D_00718FE8[];
-extern char D_006B5550[];
+extern char BrokenState_vtable[];
 s128 func_0044BD3C(f32, f32, f32, f32);
 Hit func_0029023C(s128, s128, void *, s32, s32) throw();
 void func_0044BEC0(Hit *);
 void func_005E347C(Icicle *);
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 void func_00165578(Handle *, const Name *, s128);
 s32 func_001651E4(Handle *);
 Effect *func_001652A8(Handle *);
 s32 func_0036252C(const Name *, s128, s32, s32, u8, s32, u8, f32);
-void func_00378100(State *, const Name &);
-void func_0037A6DC(f32 *, f32);
+void EntityState_construct_base(State *, const Name &);
+void Timer_set(f32 *, f32);
 void func_003781D0(State *, State *);
 }
 
@@ -75,7 +75,7 @@ static inline bool nearGround(Icicle *icicle)
     return false;
 }
 
-extern "C" void func_005E326C(State *self)
+extern "C" void DropState_onUpdate(State *self)
 {
     if (!nearGround(self->owner))
         return;
@@ -83,7 +83,7 @@ extern "C" void func_005E326C(State *self)
     func_005E347C(self->owner);
     {
         Icicle *icicle = self->owner;
-        Name name = func_0035AB88(D_00718FD0);
+        Name name = Octaword_fromText(D_00718FD0);
         Handle handle;
         func_00165578(&handle, &name, icicle->position);
         if (func_001651E4(&handle))
@@ -91,9 +91,9 @@ extern "C" void func_005E326C(State *self)
     }
     func_0036252C(&self->owner->sound, self->owner->place, 64, 64, 0, 0, 0, 1.0f);
     State *next = new State;
-    func_00378100(next, func_0035AB88(D_00718FE8));
-    next->vptr = D_006B5550;
-    func_0037A6DC(&next->clock, 0.0f);
+    EntityState_construct_base(next, Octaword_fromText(D_00718FE8));
+    next->vptr = BrokenState_vtable;
+    Timer_set(&next->clock, 0.0f);
     func_003781D0(self, next);
     self->owner->body->active = false;
 }

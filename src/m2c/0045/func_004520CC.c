@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_0020B3B8();
+M2C_UNK EntityHandle_destruct();
 extern s128 D_006A3638;
 extern s128 D_006A3AB8;
 
@@ -10,7 +10,7 @@ void func_004520CC(s128 **arg0) {
 
     var_s0 = arg0;
     *var_s0 = &D_006A3AB8;
-    func_0020B3B8((u8 *)arg0 + 8);
+    EntityHandle_destruct((u8 *)arg0 + 8);
     *var_s0 = &D_006A3638;
     return;
 }

@@ -13,7 +13,7 @@ extern const State D_00707D38;
 extern char D_00707E08[];
 extern char D_00707E18[];
 int func_003167BC(void *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void *func_0030C15C(void *, Name *, f32, f32);
 int func_003161B8(void **, int, int, int);
 int func_00316174(void *, int);
@@ -24,7 +24,7 @@ int func_005710F0(Action *p, int arg)
     if (!p->task) {
         Name name;
         void *task;
-        func_0035AB88(&name, func_003167BC(*(void **)(actor + 0x20)) ? D_00707E08 : D_00707E18);
+        Octaword_fromText(&name, func_003167BC(*(void **)(actor + 0x20)) ? D_00707E08 : D_00707E18);
         task = func_0030C15C(actor, &name, 2.0f, 0.0f);
         {
             void *old = p->task;

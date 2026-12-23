@@ -1,7 +1,7 @@
 #include "quadword_pair.h"
 
 void *func_002716BC(void);
-void func_0035AB88(void *, const void *);
+void Octaword_fromText(void *, const void *);
 f32 func_0036721C(s32, const u8 *);
 s32 func_003713F8(void *, const QuadwordPair *);
 extern s32 D_006981A8;
@@ -23,7 +23,7 @@ static inline __attribute__((always_inline)) f32 lookup_factor(const void *name)
     QuadwordPair key;
     union { s32 word; f32 value; } factor;
 
-    func_0035AB88(&key, name);
+    Octaword_fromText(&key, name);
     factor.word = func_003713F8(table, &key);
     return factor.value;
 }

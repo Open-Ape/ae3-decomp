@@ -1,7 +1,7 @@
 #include "common.h"
 
 struct Model { u8 pad[0x114]; f32 blend; };
-struct Mark { u8 pad[0x5B0]; };
+struct boss_Beam { u8 pad[0x5B0]; };
 
 /* Inferred from the common timer test, the repeated part calls and the two counters. */
 struct Actor {
@@ -25,7 +25,7 @@ struct Actor {
     f32 current, level, maximum;
     u8 gap1AD0[0x7B4];
     s32 ticks, limit;
-    Mark *mark;
+    boss_Beam *mark;
 
     void pause()
     {
@@ -42,9 +42,9 @@ void func_0010CD64(void *, f32);
 void func_00104470(void *, s32);
 void func_001043E8(Actor *, s32, u8);
 s32 func_0010F894(Model *);
-void func_00485A80(Mark *, s32, const char *, Actor *);
+void boss_Beam_construct(boss_Beam *, s32, const char *, Actor *);
 f32 func_0010B138(const char *, s32);
-s32 func_0010A16C(const char *, u8, f32);
+s32 boss_Cutin_create(const char *, u8, f32);
 void func_0010EFE0(Model *, const char *);
 extern const char D_006C12B8[], D_006C12D0[], D_006C12E8[], D_006C1330[];
 extern const char D_006C18A8[], D_006C18B8[], D_006C18C8[];
@@ -60,8 +60,8 @@ void func_00484A24(Actor *p)
         func_0010CD14(p->mouth);
         if (p->mark)
             func_00104470(p->mark, 1);
-        Mark *mark = (Mark *)::operator new(sizeof(Mark));
-        func_00485A80(mark, func_0010F894(p->model), D_006C18A8, p);
+        boss_Beam *mark = (boss_Beam *)::operator new(sizeof(boss_Beam));
+        boss_Beam_construct(mark, func_0010F894(p->model), D_006C18A8, p);
         p->mark = mark;
         p->model->blend = 0.0f;
         f32 percent = p->ratio() * 100.0f;
@@ -71,7 +71,7 @@ void func_00484A24(Actor *p)
             func_0010EFE0(p->model, D_006C12E8);
         else
             func_0010EFE0(p->model, D_006C1330);
-        func_0010A16C(D_006C18C8, 0, 0.0f);
+        boss_Cutin_create(D_006C18C8, 0, 0.0f);
         func_00104470(p, 1);
         p->ticks = 0;
         f32 ratio = p->ratio();

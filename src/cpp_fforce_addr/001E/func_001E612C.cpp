@@ -101,7 +101,7 @@ inline bool isPicture(s32 code) { return (u32)code - 0xFFEB < 4; }
    the full width, a space by half of it. It does not keep a list of all letters either. */
 #ifdef VERSION_SCPS_15096
 extern "C" s32 func_001DFC3C(s32);
-extern "C" void func_001E2F5C(void *, s32, const LetterStyle *);
+extern "C" void CSpr_construct(void *, s32, const LetterStyle *);
 
 extern "C" void func_001E612C(TextLabel *self, u16 code, bool special)
 {
@@ -218,7 +218,7 @@ extern "C" void func_001E612C(TextLabel *self, u16 code, bool special)
         info.visible = 0;
 
     void *letter = _Znwj(sizeof(TextLetter));
-    func_001E2F5C(letter, fullCode, &info);
+    CSpr_construct(letter, fullCode, &info);
     s32 key;
     /* matching device: reserve the temporary key slot before the handle is created. */
     asm("" : "=m"(key));
@@ -261,7 +261,7 @@ extern "C" void func_001E612C(TextLabel *self, u16 code, bool special)
 }
 #else
 extern "C" u16 func_001E5F60(TextLabel *, s32);
-extern "C" void func_001E2F5C(void *, u16, const LetterStyle *);
+extern "C" void CSpr_construct(void *, u16, const LetterStyle *);
 
 extern "C" void func_001E612C(TextLabel *self, u16 code, bool special)
 {
@@ -364,7 +364,7 @@ extern "C" void func_001E612C(TextLabel *self, u16 code, bool special)
         info.visible = 0;
 
     void *letter = _Znwj(sizeof(TextLetter));
-    func_001E2F5C(letter, code, &info);
+    CSpr_construct(letter, code, &info);
     s32 id = func_001EF4CC(self, letter);
     s32 *slot = &id;
     TextPanel *owner = self->panel;

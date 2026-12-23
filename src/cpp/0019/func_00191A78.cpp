@@ -72,7 +72,7 @@ struct Self {
 
 extern "C" {
 extern const Name D_006D17F0, D_006D1810, D_006D1830, D_006D1850, D_006D1870;
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 s32 atoi(const char *);
 f32 atoff(const char *);
 s32 strcmp(const char *, const char *);
@@ -96,7 +96,7 @@ void func_0016563C(Handle *, const Name *, const Matrix *);
 
 extern "C" void func_00191A78(Self *self, s32, s32, char **argv)
 {
-    Name cmd = func_0035AB88(argv[0]);
+    Name cmd = Octaword_fromText(argv[0]);
     Name c;
 
     c = D_006D17F0;

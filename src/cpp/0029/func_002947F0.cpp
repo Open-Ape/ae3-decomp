@@ -28,7 +28,7 @@ extern "C" {
 extern char D_00699D38[];
 extern const char D_006F0B08[], D_006F0B98[];
 void func_002A7CF0(Tween *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 Item *func_002A8F60(void *, const Name *);
 Item *func_002A8FFC(void *, const char *);
 void func_002A8930(Item *, s32);
@@ -90,7 +90,7 @@ extern "C" void func_002947F0(Panel *self)
         bool right = func_00292F1C(self->base, self->count, self->index, 1) != self->index;
         func_00293330(self, left, right);
     }
-    func_0035AB88(&name, D_006F0B08);
+    Octaword_fromText(&name, D_006F0B08);
     item = func_002A8F60(group, &name);
     if (item) {
         f32 scale = self->scale.value;

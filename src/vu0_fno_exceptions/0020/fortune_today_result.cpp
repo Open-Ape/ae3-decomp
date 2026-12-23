@@ -62,7 +62,7 @@ void func_00288AB0(Anim *, s32, s32, s32);
 void func_00288BD4(Anim *, s32, u8);
 void func_0020050C(void *, s32, s32, const char *, f32, f32, f32, f32, s32);
 void func_00202488(void *, f32, f32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 /* matching device: the unused s32 result is dropped. */
 void func_00362178(const Name &);
 /* matching device: the flag is s32 here and bool in the definition. */
@@ -112,8 +112,8 @@ void func_001F7CCC(Calendar *, s32);
 s32 sprintf(char *, const char *, ...);
 s128 func_0044BD3C(f32, f32, f32, f32);
 s128 func_0044BD80(s128, s32, f32);
-f32 func_0036DA14(f32); /* sine */
-f32 func_0036DBF4(f32); /* cosine */
+f32 fastSin(f32); /* sine */
+f32 fastCos(f32); /* cosine */
 void func_00441F40(Matrix *);
 /* matching device: the unused result keeps the order of the stores after the call. */
 Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
@@ -139,9 +139,9 @@ struct Name {
     s128 a, b;
     Name(const Name &n) { a = n.a; b = n.b; }
     Name() {}
-    Name &set(const char *text) { func_0035AB88(this, text); return *this; }
+    Name &set(const char *text) { Octaword_fromText(this, text); return *this; }
     char *text() { return (char *)this; }
-    Name(const char *text) { func_0035AB88(this, text); }
+    Name(const char *text) { Octaword_fromText(this, text); }
 };
 extern "C" const Name D_006DDE20, D_006DDE40;
 /* matching device: a separate type for the animation name keeps its stack slot apart from the other names. */
@@ -257,8 +257,8 @@ static inline Matrix scaling(s128 v)
 static inline Matrix rotationX(f32 angle)
 {
     Matrix m;
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     s128 x = vec(1.0f, 0.0f, 0.0f, 0.0f), y = func_0044BD3C(0.0f, c, s, 0.0f), z = func_0044BD3C(0.0f, -s, c, 0.0f),
          w = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
     m.r[0] = x;
@@ -271,8 +271,8 @@ static inline Matrix rotationX(f32 angle)
 static inline Matrix rotationY(f32 angle)
 {
     Matrix m;
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     s128 x = vec(c, 0.0f, -s, 0.0f), y = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f), z = func_0044BD3C(s, 0.0f, c, 0.0f),
          w = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
     m.r[0] = x;
@@ -285,8 +285,8 @@ static inline Matrix rotationY(f32 angle)
 static inline Matrix rotationZ(f32 angle)
 {
     Matrix m;
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     s128 x = vec(c, s, 0.0f, 0.0f), y = func_0044BD3C(-s, c, 0.0f, 0.0f), z = func_0044BD3C(0.0f, 0.0f, 1.0f, 0.0f),
          w = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
     m.r[0] = x;

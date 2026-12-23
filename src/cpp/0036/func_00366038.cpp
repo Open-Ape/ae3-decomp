@@ -1,6 +1,6 @@
 // func_00366038: if the flag D_006981A4 is set, builds a COW std::string from the 32-byte name and looks for the
 // first string of the vector D_00698178 that is a prefix of it (find() == 0); on a hit returns
-// func_0035AB88((s += D_00714AB0).c_str()), otherwise (or with the flag clear) the name unchanged.
+// Octaword_fromText((s += D_00714AB0).c_str()), otherwise (or with the flag clear) the name unchanged.
 // Name must be a char buffer (not vector words) for the copy of the result to stay ahead of the string's dispose.
 #include "common.h"
 typedef int v4si __attribute__((vector_size(16)));
@@ -12,7 +12,7 @@ struct VStr { char *p; };
 struct String;
 
 extern "C" {
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 void func_00627128(String *s, const char *str, const Alloc &a) throw();
 void func_00626D48(Rep *r, const Alloc &a) throw();
 void func_00626C70(Alloc *a) throw();
@@ -60,7 +60,7 @@ extern "C" Name func_00366038(Name name)
     String::make(Alloc(), (const char *)&name, &s);
     for (normal_iterator<VStr> it(D_00698178.start); it != normal_iterator<VStr>(D_00698178.finish); ++it) {
         if (s.find(*it) == 0) {
-            Name r = func_0035AB88((s += D_00714AB0).c_str());
+            Name r = Octaword_fromText((s += D_00714AB0).c_str());
             return r;
         }
     }

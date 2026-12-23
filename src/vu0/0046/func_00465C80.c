@@ -17,7 +17,7 @@ void func_0010CD9C();
 void func_0010EFE0();
 void func_00168838(f32, f32);
 void func_0020AD90();
-void func_0020B0C4();
+void entities_killKinds();
 s32 func_00236878();
 s32 func_00236908();
 s32 func_00236928();
@@ -25,7 +25,7 @@ void func_0026CCF0(f32);
 void func_0026CDE0(f32);
 void func_0026CE64(f32);
 void func_0029023C(void *, s128, s128, void *, s32, s32);
-void func_0046A99C(void *);
+void boss_DemoProxy_construct(void *);
 extern M2C_UNK D_006BD1E0;
 
 typedef int v4si __attribute__((vector_size(16)));
@@ -104,7 +104,7 @@ void func_00465C80(void *arg0) {
         func_0026CE64(0.5f);
         func_00105634();
         func_0020AD90(&M2C_FIELD(sp, s32 *, 0x30), 4, 0, 0, 0);
-        func_0020B0C4(M2C_FIELD(sp, s32 *, 0x30));
+        entities_killKinds(M2C_FIELD(sp, s32 *, 0x30));
         func_00104470(arg0, 1);
         M2C_FIELD(arg0, f32 *, 0x6C) = 3.0f;
     }
@@ -123,7 +123,7 @@ void func_00465C80(void *arg0) {
         break;
     case 3:
         func_00105634();
-        func_0046A99C(_Znwj(0xD0));
+        boss_DemoProxy_construct(_Znwj(0xD0));
         break;
     }
 }

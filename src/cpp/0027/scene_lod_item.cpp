@@ -35,7 +35,7 @@ void *func_002689E8(SceneItem *, s32);
 s128 func_002536B0(void *);
 SceneName *func_0051C854(SceneSet *, const SceneName &);
 s32 func_00267F8C(SceneItem *, const SceneMatrix &);
-void func_0035AB88(SceneName *, const char *);
+void Octaword_fromText(SceneName *, const char *);
 s32 func_0026B660(SceneItem *);
 int sprintf(char *, const char *, ...);
 }
@@ -71,7 +71,7 @@ extern "C" SceneItem *func_0027FD74(SceneOwner *self, const SceneName &name, con
         char buffer[64];
         sprintf(buffer, D_006EDB90, &name, suffix++);
         SceneName result;
-        func_0035AB88(&result, buffer);
+        Octaword_fromText(&result, buffer);
         unique = result;
     }
     item->name = unique;

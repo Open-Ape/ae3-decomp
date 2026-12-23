@@ -12,7 +12,7 @@ extern void *func_0024DC84(void *, char *);
 extern s32 func_0024DC9C(void *, char *);
 extern void func_001E825C(void *, int, char *, int);
 extern void *func_0041B800(int);
-extern void func_0025BFE0(void *, void *, int, int);
+extern void MonkeyDB_construct(void *, void *, int, int);
 extern void func_0024DAC0(void *);
 
 static inline void load_book(u8 *flags) {
@@ -35,7 +35,7 @@ static inline void load_book(u8 *flags) {
     data = func_0024DC84(files, D_006C5210);
     size = func_0024DC9C(files, D_006C5210);
     db = func_0041B800(8);
-    func_0025BFE0(db, data, size, 2);
+    MonkeyDB_construct(db, data, size, 2);
     D_0064968C = db;
     func_0024DAC0(files);
 }

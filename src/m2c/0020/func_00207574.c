@@ -7,7 +7,7 @@ typedef struct { const char *key; s32 value; } Entry;
 typedef struct { Entry entries[12]; } Table;
 
 extern const Table D_006DE858;
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 
 s32 func_00207574(const Name *wanted)
 {
@@ -18,7 +18,7 @@ s32 func_00207574(const Name *wanted)
         asm("" : "+r"(p));
         do {
             Name name;
-            func_0035AB88(&name, p->key);
+            Octaword_fromText(&name, p->key);
             /* matching device: compare the low half in t7. */
             register u128 low asm("t7") = wanted->low;
             s32 same = EQ128(low, name.low) && EQ128(wanted->high, name.high);

@@ -44,7 +44,7 @@ extern "C" {
 extern char D_006EC540[], D_006EC430[], D_006EC440[], D_006EC550[];
 int func_00266EB8(void);
 int strncmp(const char *, const char *, unsigned int);
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 s32 func_0023C168(void *, const Name &);
 Matrix *func_0023CEF8(void *, s32);
 void func_00441F40(Matrix *);
@@ -70,9 +70,9 @@ static inline u128 add(u128 a, u128 b)
 extern "C" void func_00262914(Actor *self)
 {
     void *skeleton = self->model->skeleton;
-    s32 a = func_0023C168(skeleton, func_0035AB88(D_006EC540));
-    s32 b = func_0023C168(skeleton, func_0035AB88(D_006EC430));
-    s32 c = func_0023C168(skeleton, func_0035AB88(D_006EC440));
+    s32 a = func_0023C168(skeleton, Octaword_fromText(D_006EC540));
+    s32 b = func_0023C168(skeleton, Octaword_fromText(D_006EC430));
+    s32 c = func_0023C168(skeleton, Octaword_fromText(D_006EC440));
     if (a < 0)
         return;
 

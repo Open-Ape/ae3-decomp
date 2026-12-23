@@ -1,5 +1,5 @@
 // Constructor of a small object (vtable D_006A5D98) holding a 32-byte name: the name member is first built
-// from func_0035AB88(D_006CD608) (the empty name), then assigned from the argument; flag byte 0x30 and word
+// from Octaword_fromText(D_006CD608) (the empty name), then assigned from the argument; flag byte 0x30 and word
 // 0x34 cleared.
 #include "common.h"
 
@@ -8,7 +8,7 @@ struct Name { u128 a, b; };
 extern "C" {
 extern char D_006A5D98[];
 extern char D_006CD608[];
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 }
 
 struct Place {};
@@ -21,7 +21,7 @@ struct Obj {
     bool b30;
     u8 pad31[3];
     s32 f34;
-    Obj(const Name &n) : vt(D_006A5D98), name(func_0035AB88(D_006CD608))
+    Obj(const Name &n) : vt(D_006A5D98), name(Octaword_fromText(D_006CD608))
     {
         name = n;
         f34 = 0;

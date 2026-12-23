@@ -87,7 +87,7 @@ Anim *func_002886C0(s32);
 void func_00288AB0(Anim *, s32, s32, s32);
 void func_00288BD4(Anim *, s32, u8);
 void *func_004D0F84(void *, const char *, Handler, s32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 /* matching device: the unused s32 result is dropped. */
 void func_00362178(const Name &);
 /* matching device: the flag is s32 here and bool in the definition. */
@@ -169,7 +169,7 @@ static inline Anim *createAnim(s32 group)
 
 static inline void play(Name &name, const char *text)
 {
-    func_0035AB88(&name, text);
+    Octaword_fromText(&name, text);
     func_00362178(name);
 }
 

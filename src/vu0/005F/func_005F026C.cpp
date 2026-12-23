@@ -44,15 +44,15 @@ f32 func_0044C3A8(v4sf);
 f32 func_0044C3B8(v4sf);
 s128 func_0044C3C8(s128, f32);
 v4sf func_0044C3DC(v4sf, v4sf);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 }
 
 static inline u128 AxisQuat(u128 axis, f32 half)
 {
-    f32 s = func_0036DA14(half);
+    f32 s = fastSin(half);
     v4sf v = __builtin_mips5900_vmulf(15, F(axis), s, __builtin_mips5900_vpromotef(s));
-    return func_0044C3C8(Q(v), func_0036DBF4(half));
+    return func_0044C3C8(Q(v), fastCos(half));
 }
 
 static inline u128 Euler(u128 a)
@@ -182,7 +182,7 @@ struct Obj {
     f32 tilt, yaw;
 };
 extern "C" {
-Obj *func_00221644();
+Obj *getPlayer();
 f32 func_003814D0(f32,f32);
 Matrix *func_0037A1CC(u128 *);
 void func_0037EE30(void *,const Matrix *,s32);
@@ -244,17 +244,17 @@ extern "C" void func_005F026C(Obj *self)
     Matrix wave;
     f32 t = same96(self->phase * 0.3f);
     v4sf extent = mul(F(MakeVec4(3,5,5.5f,0)),0.4f);
-    f32 x = func_0036DA14(func_0036DBF4(t * 5.0f));
-    f32 y = func_0036DA14(t * 7.0f);
-    f32 z = func_0036DBF4(t * 13.0f);
+    f32 x = fastSin(fastCos(t * 5.0f));
+    f32 y = fastSin(t * 7.0f);
+    f32 z = fastCos(t * 13.0f);
     u128 offset = Q(product(extent,F(MakeVec4(x,y,z,0))));
-    f32 x2 = func_0036DA14(func_0036DBF4(t * 3.0f));
-    f32 y2 = func_0036DA14(t * 5.0f);
-    f32 z2 = func_0036DBF4(t * 11.0f);
+    f32 x2 = fastSin(fastCos(t * 3.0f));
+    f32 y2 = fastSin(t * 5.0f);
+    f32 z2 = fastCos(t * 11.0f);
     u128 angles = Q(product(F(MakeVec4(x2,y2,z2,0)),F(MakeVec4(0.07f,0.07f,0.14f,1))));
     wave = Translate(offset) * Rotation(Euler(angles));
     Matrix facing;
-    v4sf target = func_00221644()->position;
+    v4sf target = getPlayer()->position;
     v4si delta = (v4si)__builtin_mips5900_vsub(15,target,self->position,self->position);
     delta = setY(delta,0);
     f32 heading = 1.1780972480773926f - func_003814D0(lane(delta),getZ(delta));
@@ -263,7 +263,7 @@ extern "C" void func_005F026C(Obj *self)
     if (self->tilt == 0.0f || D_006999DC <= self->tilt)
         tilt = Identity();
     else
-        tilt = Rotation(Euler(MakeVec4(0,0,D_006999D8 * func_0036DBF4(self->tilt),0)));
+        tilt = Rotation(Euler(MakeVec4(0,0,D_006999D8 * fastCos(self->tilt),0)));
     Matrix push;
     f32 d = self->distance, speed = self->speed;
     for (s32 i = 1; i >= 0; --i) {

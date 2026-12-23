@@ -27,7 +27,7 @@ s32 func_00253680(Asset *);
 s32 func_0036EDAC(s32, void *, void *);
 s32 func_003AEEA8(Data *, Matrix *);
 const char *func_00253698(Asset *, s32);
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 s32 func_0023C194(void *, const Name &, s32);
 void func_0023D17C(void *, const Name &, const Name &, Matrix *);
 }
@@ -66,14 +66,14 @@ B_00268E7C::B_00268E7C(const Name &input, Model *model)
     func_003AEEA8(asset->data, matrices);
     Block *block = &asset->data->block;
     for (s32 i = 0; i < count; ++i) {
-        if (func_0023C194(skeleton, func_0035AB88(func_00253698(asset, i)), 0) < 0) {
+        if (func_0023C194(skeleton, Octaword_fromText(func_00253698(asset, i)), 0) < 0) {
             Record *row = (Record *)((s32)block->table->rows + (i << 4));
             Joint *joint = row->joint;
-            Name name = func_0035AB88(func_00253698(asset, i));
+            Name name = Octaword_fromText(func_00253698(asset, i));
             s32 index = joint->parent;
             Name parent = D_006ECE20;
             if (index > 0)
-                parent = func_0035AB88(func_00253698(asset, index));
+                parent = Octaword_fromText(func_00253698(asset, index));
             func_0023D17C(skeleton, name, parent, &world[i]);
         }
     }

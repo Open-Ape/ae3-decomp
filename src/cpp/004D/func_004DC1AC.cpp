@@ -33,7 +33,7 @@ inline s32 operator!=(const Name &a, const Name &b)
     asm("xori %0,%1,1" : "=r"(differs) : "r"(same));
     return differs;
 }
-extern "C" void func_0035AB88(Name *, const char *) throw();
+extern "C" void Octaword_fromText(Name *, const char *) throw();
 extern "C" void func_0037BDC8(Name *, const char *, const char *) throw();
 
 /* The string representation and the allocator temporaries follow the release calls. */
@@ -67,12 +67,12 @@ extern const char D_006DFE70[], D_006DFF00[], D_006DFF10[8], D_006DFF18[], D_006
 extern s128 D_006DFE20, D_006DFEF0;
 extern void *D_006A3318, *D_006A331C;
 void func_0020AD90(s32 *, s32, s32, s32, s32);
-void func_0020B0C4(s32);
+void entities_killKinds(s32);
 void func_0020AE18(s32 *, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_0020B0E4(s32);
-Finder *func_00221644();
+void entities_setRunningKinds(s32);
+Finder *getPlayer();
 Finder *func_0037D348();
-void func_0037D820(void *, const Name *);
+void MessagePipe_send(void *, const Name *);
 s32 func_00207F84();
 void func_002ABCA0(void *, f32, f32);
 void func_002B8354(void *, f32, f32);
@@ -136,15 +136,15 @@ extern "C" void func_004DC1AC(Self *self)
 
     self->started = 1;
     func_0020AD90(&first, 7, 0, 0, 0);
-    func_0020B0C4(first);
+    entities_killKinds(first);
     func_0020AE18(&second, 1, 2, 5, 6, 8, 0, 0, 0);
-    func_0020B0E4(second);
-    func_00221644()->find(D_006DFE20)->set(1, 0);
+    entities_setRunningKinds(second);
+    getPlayer()->find(D_006DFE20)->set(1, 0);
     {
         Target *pipe = func_0037D348()->find(D_006DFEF0);
         Name event;
-        func_0035AB88(&event, D_006DFF00);
-        func_0037D820(pipe, &event);
+        Octaword_fromText(&event, D_006DFF00);
+        MessagePipe_send(pipe, &event);
     }
     if (!func_00207F84()) {
         func_002ABCA0(D_006A3318, 0.0f, 0.083f);

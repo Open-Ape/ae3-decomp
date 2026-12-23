@@ -48,7 +48,7 @@ void func_0044BE94(List *);
 void func_00441F40(Matrix *);
 void func_0028FFB0(Ray *, Vec, Vec, f32, Target *, s32, s32);
 f32 func_004748AC(Vec, Vec);
-f32 func_0036DBF4(f32);
+f32 fastCos(f32);
 }
 
 static inline Vec add(Vec a, Vec b)
@@ -159,7 +159,7 @@ extern "C" void func_002E5A84(void *, Node *node)
         register Vec facing asm("vf1") = node->direction;
         Vec d = sub(m.pos, start);
         f32 alignment = low(products(facing, normalized(d)));
-        if (less(alignment, func_0036DBF4(1.04719746f)))
+        if (less(alignment, fastCos(1.04719746f)))
             continue;
         f32 distance = __builtin_sqrtf(low(products(d, d)));
         if (best < distance)

@@ -146,8 +146,8 @@ struct Self {
 };
 
 extern "C" {
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 f32 func_00304ED4(f32, f32);
 void func_00276234(Part *, Vec4 *);
 void func_00276598(Part *, f32);
@@ -166,7 +166,7 @@ void func_0025B208(Step *, s32, s32);
 void func_0025B284(Step *, s32);
 void func_0025B2E0(Step *);
 Step *func_0025B758(Self *, const char *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 func_00276B68(Part *, const Name &, s32, s32, f32);
 void func_002767F4(Part *);
 f32 func_002773D4(Part *, s32, s32);
@@ -206,7 +206,7 @@ static inline f32 LaneZ(u128 v) { return LaneX((u128)__builtin_mips5900_pcpyud((
 static inline f32 Begin(Part *part, const char *name, s32 loop)
 {
     Name key;
-    func_0035AB88(&key, name);
+    Octaword_fromText(&key, name);
     if (func_00276B68(part, key, loop, 0, 0.0f))
         func_002767F4(part);
     return func_002773D4(part, 0, 0);
@@ -216,7 +216,7 @@ static inline f32 Begin(Part *part, const char *name, s32 loop)
 static inline f32 BeginAfter(Part *part, const char *name, s32 loop)
 {
     Name key;
-    func_0035AB88(&key, name);
+    Octaword_fromText(&key, name);
     /* matching device: empty barrier, keeps the argument moves out of the group behind the call. */
     __asm__("");
     if (func_00276B68(part, key, loop, 0, 0.0f))
@@ -227,7 +227,7 @@ static inline f32 BeginAfter(Part *part, const char *name, s32 loop)
 static inline void PlaySound(const char *name)
 {
     Name key;
-    func_0035AB88(&key, name);
+    Octaword_fromText(&key, name);
     func_00364818(key);
 }
 
@@ -608,15 +608,15 @@ extern "C" void func_0030135C(Self *self, Step *step)
         to = self->part[self->set][1]->position;
         f32 angle = func_00304ED4(LaneX(to.q) - LaneX(from.q), LaneZ(to.q) - LaneZ(from.q));
         f32 distance = Length((to - from).q) + 100.0f;
-        self->eye = from + Vec4(MakeVec4(func_0036DBF4(angle) * distance, 30.0f, func_0036DA14(angle) * distance, 0.0f));
-        self->target = from + Vec4(MakeVec4(func_0036DBF4(angle) * distance * 0.5f, 0.0f, func_0036DA14(angle) * distance * 0.5f, 0.0f));
+        self->eye = from + Vec4(MakeVec4(fastCos(angle) * distance, 30.0f, fastSin(angle) * distance, 0.0f));
+        self->target = from + Vec4(MakeVec4(fastCos(angle) * distance * 0.5f, 0.0f, fastSin(angle) * distance * 0.5f, 0.0f));
         func_0025B284(func_0025B758(self, "Camera"), 0);
         if (to[2] > 0.0f)
             angle = -angle;
         else
             angle = 3.1415927f - angle;
         func_00276598(self->runner, angle);
-        from = to - Vec4(MakeVec4(func_0036DA14(angle) * 70.0f, 0.0f, func_0036DBF4(angle) * 70.0f, 0.0f));
+        from = to - Vec4(MakeVec4(fastSin(angle) * 70.0f, 0.0f, fastCos(angle) * 70.0f, 0.0f));
         from[1] = 0.0f;
         func_00276234(self->runner, &from);
         Begin(self->runner, "ape_nrm_run_b", 1);
@@ -628,7 +628,7 @@ extern "C" void func_0030135C(Self *self, Step *step)
         position = self->runner->position;
         goal = self->part[self->set][1]->position;
         f32 angle = func_00276580(self->runner);
-        position = position + Vec4(MakeVec4(func_0036DA14(angle), 0.0f, func_0036DBF4(angle), 0.0f));
+        position = position + Vec4(MakeVec4(fastSin(angle), 0.0f, fastCos(angle), 0.0f));
         func_00276234(self->runner, &position);
         if (Length((goal - position).q) < 35.0f) {
             self->runnerLast = Begin(self->runner, "ape_nrm_runstop_b", 0);
@@ -642,7 +642,7 @@ extern "C" void func_0030135C(Self *self, Step *step)
         position = self->runner->position;
         goal = self->part[self->set][1]->position;
         f32 angle = func_00276580(self->runner);
-        position = position + Vec4(MakeVec4(func_0036DA14(angle) * 0.5f, 0.0f, func_0036DBF4(angle) * 0.5f, 0.0f));
+        position = position + Vec4(MakeVec4(fastSin(angle) * 0.5f, 0.0f, fastCos(angle) * 0.5f, 0.0f));
         if (Length((goal - position).q) > 27.0f) {
             func_00276234(self->runner, &position);
         } else if (self->runnerLast == self->runner->length) {

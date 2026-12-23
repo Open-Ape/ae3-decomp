@@ -37,9 +37,9 @@ extern const Names D_006BC728;
 extern const char D_006BC740[], D_006BC750[], D_006BC760[];
 s32 func_0010F894(void *);
 Matrix func_00105710(s32, const char *);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 /* matching device: pass the point as a vector and the axis as a packed integer. */
-void *func_00111444(Name *, const char *, v4si, s128, Object *);
+void *BulletEntity_006A4030_create(Name *, const char *, v4si, s128, Object *);
 
 void func_0045EE14(Object *p, s32 index)
 {
@@ -56,7 +56,7 @@ void func_0045EE14(Object *p, s32 index)
     Vec origin = (Vec)Pack(0.0f, 0.0f, 0.0f, 1.0f);
     v4si axis = (v4si)Transform(&m, forward);
     v4si point = (v4si)Transform(&m, origin);
-    Name name = func_0035AB88(label);
-    func_00111444(&name, label, point, (s128)axis, p);
+    Name name = Octaword_fromText(label);
+    BulletEntity_006A4030_create(&name, label, point, (s128)axis, p);
 }
 }

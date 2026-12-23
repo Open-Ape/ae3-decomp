@@ -98,7 +98,7 @@ typedef struct {
 } ExdbEntry;
 
 extern s32 D_006EADA8[];
-s32 func_0035AB88(ExdbName *, const char *);
+s32 Octaword_fromText(ExdbName *, const char *);
 ExdbFile *func_0036D6F4(void *map, const ExdbName *);
 s32 func_0036D610(void *map, const ExdbName *, void *value);
 void *_Znwj(u32);
@@ -113,7 +113,7 @@ void *_Znwj(u32);
     void function(const char *name) \
     { \
         ExdbName key; \
-        func_0035AB88((exdbFiles(), &key), name); \
+        Octaword_fromText((exdbFiles(), &key), name); \
         ExdbFile *file = func_0036D6F4(D_0072D418, &key); \
         ExdbEntry *entry = _Znwj(sizeof(ExdbEntry)); \
         LocalExdbAllocator *allocator = exdbAllocator(); \
@@ -127,7 +127,7 @@ void *_Znwj(u32);
         entry->values = &entry->content; \
         entry->type = type; \
         ExdbTables *tables = exdbTables(); \
-        func_0035AB88(&key, name); \
+        Octaword_fromText(&key, name); \
         if (tables->gameComplete) \
             func_0036D610(&tables->stage, &key, entry); \
         else \

@@ -43,7 +43,7 @@ s32 func_001651E4(Handle *);
 void *func_001652A8(Handle *);
 void func_0020C0F8(f32, f32, f32, f32);
 void func_0028FA34(s32, const Name &, f32, f32);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s32 func_0036252C(const Name &, s128, s32, s32, s32, s32, s32, f32);
 s32 func_00373AE4(Item *);
 void func_00373D30(Item *);
@@ -88,7 +88,7 @@ extern "C" s32 func_005BE540(Self *self)
     bool dead = self->life < 1;
     if (finished || dead) {
         Name effect = func_0037BDC8(D_00715D98, D_00715D88);
-        Name key = func_0035AB88((const char *)&effect);
+        Name key = Octaword_fromText((const char *)&effect);
         Handle handle;
         func_00165578(&handle, &key, self->origin);
         {

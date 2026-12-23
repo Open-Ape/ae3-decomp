@@ -111,7 +111,7 @@ void func_0020C0F8(f32, f32, f32, f32);
 void func_00168838(f32, f32);
 void func_00168968(f32, f32, f32);
 f32 func_0057F658(f32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 /* matching device: the last vector is a float vector here and s128 in the definition. */
 void *func_00165494(Handle *, Name *, s128, s128, Vec);
 Effect *func_0016533C(Handle *);
@@ -161,11 +161,11 @@ s32 func_005A7490(Action *self)
             actor->pitch.end = 0.436332256f;
             Handle handle;
             Name name;
-            func_0035AB88(&name, D_007103B8);
+            Octaword_fromText(&name, D_007103B8);
             Vec back = negate(actor->facing);
             Vec position = add(setY(actor->position, actor->height), scale(actor->facing, 35.0f));
             func_00165494(&handle, &name, (s128)position, vector(1.0f, 1.0f, 1.0f, 0.0f), back);
-            func_0035AB88(&name, D_007103D0);
+            Octaword_fromText(&name, D_007103D0);
             s128 *foot = &actor->foot;
             func_00165494(&handle, &name, *foot, vector(0.5f, 0.5f, 0.5f, 0.0f), negate(actor->facing));
             func_0016533C(&handle)->position = foot;

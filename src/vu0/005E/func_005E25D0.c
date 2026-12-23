@@ -10,7 +10,7 @@ typedef struct Obj { u8 pad0[0x16C]; s32 table; } Obj;
 
 void func_00441F40(Mat *);
 void func_00379864(Vec *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 func_0037EF48(s32, Name *, Mat *);
 extern char D_00718D88[];
 
@@ -20,7 +20,7 @@ Vec *func_005E25D0(Vec *ret, Obj *o)
   Name name;
   func_00441F40(&m);
   func_00379864(ret);
-  func_0035AB88(&name, D_00718D88);
+  Octaword_fromText(&name, D_00718D88);
   /* matching device: keep the lookup result in t7 while returning the destination. */
   register s32 found asm("t7") = func_0037EF48(o->table, &name, &m);
 

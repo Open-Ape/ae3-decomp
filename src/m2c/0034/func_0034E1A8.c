@@ -5,7 +5,7 @@ void func_00168888(f32, f32);
 void func_0020C0F8(f32, f32, f32, f32);
 void func_00349B2C(void *, const char *);
 s32 func_0034ABE0();
-f32 func_0036DA14(f32);
+f32 fastSin(f32);
 extern const char D_00712960[];
 
 static inline s32 inline_fn(f32 arg0)
@@ -33,7 +33,7 @@ void func_0034E1A8(void *arg0, void *arg1)
     angle = 1.0f - ((*((f32 *) (new_var + 0xB8))) / (*((f32 *) (new_var + 0xB4))));
     angle *= 17.278759f;
     angle += 3.1415927f;
-    temp_f0 = func_0036DA14(angle);
+    temp_f0 = fastSin(angle);
     *((f32 *) (((s8 *) var_s1) + 0x224)) = zero;
     angle *= 0.21220659f;
     temp_f1 = inline_fn(angle);

@@ -52,11 +52,11 @@ struct Actor {
 };
 
 extern "C" {
-f32 func_0036DBF4(f32);
+f32 fastCos(f32);
 
 s32 func_003460EC(Actor *self, Vec point)
 {
-    f32 limit = func_0036DBF4(1.134463787f);
+    f32 limit = fastCos(1.134463787f);
     Vec view = add(scale(self->look, 0.5f), scale(self->facing, 0.5f));
     Vec eye = add(add(self->head, scale(self->forward, 1.0f)), scale(self->up, 2.0f));
     view = normalized(view);

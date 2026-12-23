@@ -27,7 +27,7 @@ struct Self {
 };
 
 extern "C" {
-f32 func_0036DBF4(f32);
+f32 fastCos(f32);
 }
 
 static inline bool Less(f32 a, f32 b)
@@ -111,7 +111,7 @@ extern "C" void func_002E4EA8(Self *self)
     v4sf in = self->worldInput;
     if (Dot(in, in) > zero) {
         f32 d = Dot(self->facing, in);
-        bool turn = Less(d, func_0036DBF4(s * 0.31415924f));
+        bool turn = Less(d, fastCos(s * 0.31415924f));
         /* matching device: up starts undefined in vf2 (its x/z/w lanes are written below) */
         register v4sf up asm("vf2");
         __asm__("" : "=j"(up));

@@ -10,9 +10,9 @@ typedef struct Obj {
 } Obj;
 
 s32 func_0038003C(void *);
-void func_0037A738(Timer *, f32);
+void Timer_advance(Timer *, f32);
 f32 func_0037FE68(void *);
-f32 func_0037A75C(Timer *, f32, f32);
+f32 Timer_clamp(Timer *, f32, f32);
 void func_0037FAF0(void *, f32);
 
 void func_005EE81C(Obj *p)
@@ -24,8 +24,8 @@ void func_005EE81C(Obj *p)
         }
         break;
     case 1:
-        func_0037A738(&p->timer, 1.0f);
-        func_0037A75C(&p->timer, 0.0f, func_0037FE68(p->target));
+        Timer_advance(&p->timer, 1.0f);
+        Timer_clamp(&p->timer, 0.0f, func_0037FE68(p->target));
         func_0037FAF0(p->target, p->timer.value);
         break;
     }

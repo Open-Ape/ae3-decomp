@@ -1,5 +1,5 @@
-// func_0026D24C: clears the result vector, then for every 16-byte table entry whose name (string table + entry.b) starts
-// with `name` followed by NUL or a space, pushes {strs+a, strs+b, data+c, d}; returns the result count.
+// func_0026D24C: clears the result vector, then for every 16-byte table entry whose name (string table + entry.b)
+// starts with `name` followed by NUL or a space, pushes {strs+a, strs+b, data+c, d}; returns the result count.
 #include "common.h"
 
 struct Entry { s32 a, b, c, d; };

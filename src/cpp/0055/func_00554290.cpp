@@ -33,7 +33,7 @@ void func_0025B550(void *);
 void func_0025A90C(void *);
 void func_0025D4FC(Resource *);
 void func_0025D55C(Resource *, s32, s32);
-void func_0025BFE0(Archive *, s32, s32, s32);
+void MonkeyDB_construct(Archive *, s32, s32, s32);
 }
 
 /* matching device: the callback pair can be loaded at word alignment. */
@@ -87,7 +87,7 @@ extern "C" void func_00554290(u8 *self)
        (an out-of-line constructor declared with an asm name gives the same bytes but leaves its symbol unresolved). */
     Archive **slot = &D_0064968C;
     Archive *archive = new Archive;
-    func_0025BFE0(archive, data, size, 2);
+    MonkeyDB_construct(archive, data, size, 2);
     *slot = archive;
     func_00252B8C(mgr, D_00701530);
     func_00252B3C(mgr, D_00701560, func_00252C18(mgr), 0);

@@ -38,8 +38,8 @@ void func_00268890(Model *, f32, f32, f32);
 void func_00268940(Model *, f32, f32, f32);
 void func_0026AEEC(Model *, u128, f32);
 void func_0026AF80(Model *, s32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 void func_005399F8(GadgetWheel *self, f32 scale);
 }
 
@@ -70,28 +70,28 @@ void func_005399F8(GadgetWheel *self, f32 scale)
 
     for (i = 0; i < 7; i++) {
         f32 angle = self->angle[i] + (3.14f - scale * 3.14f);
-        f32 x = -func_0036DA14(angle) * scale * 28.0f;
+        f32 x = -fastSin(angle) * scale * 28.0f;
         f32 turn = angle + 6.28f;
         /* matching device: name the offset here so that the later constant loads keep the retail order. */
         f32 rise = 2.0f;
         if (turn >= 3.14f)
             turn -= 6.28f;
-        f32 y = func_0036DA14(turn) * scale * 12.0f;
-        f32 lift = func_0036DBF4(turn) * scale * 10.0f;
+        f32 y = fastSin(turn) * scale * 12.0f;
+        f32 lift = fastCos(turn) * scale * 10.0f;
         turn = angle + 3.14f + 0.785f;
         if (turn >= 3.14f)
             turn -= 6.28f;
-        f32 depth = func_0036DBF4(turn) * scale * 280.0f;
+        f32 depth = fastCos(turn) * scale * 280.0f;
         f32 bob;
         if (i == self->selected) {
-            bob = func_0036DA14(self->phase[i]) * scale * 0.8f;
+            bob = fastSin(self->phase[i]) * scale * 0.8f;
             f32 phase = self->phase[i];
             if (phase >= 3.14f)
                 self->phase[i] = phase - 3.14f;
             else
                 self->phase[i] = phase + 0.12f;
         } else {
-            bob = func_0036DA14(self->phase[i]) * scale * 0.4f;
+            bob = fastSin(self->phase[i]) * scale * 0.4f;
             f32 phase = self->phase[i];
             if (phase >= 3.14f)
                 self->phase[i] = phase - 3.14f;

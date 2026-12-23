@@ -3,12 +3,12 @@
 
 struct Name;
 struct Object;
-extern "C" void func_0035AB88(Name *, const char *) throw();
+extern "C" void Octaword_fromText(Name *, const char *) throw();
 /* matching device: caller types; the matched definition is "void *func_00378974(void *arg0, void **arg1)". */
 extern "C" void func_00378974(Name *, const Object *) throw();
 struct Name {
     u128 lo, hi;
-    Name(const char *text) { func_0035AB88(this, text); }
+    Name(const char *text) { Octaword_fromText(this, text); }
     Name(const Object *object) { func_00378974(this, object); }
 };
 struct Matrix { u128 x, y, z, w; };

@@ -44,17 +44,17 @@ extern u8 D_006B9938[];
 extern Nodes *D_00649D60;
 s32 sprintf(char *, const char *, ...);
 /* matching device: the definition returns the name by value; the result address is spelled out here. */
-void func_0035AB88(Name *, const char *);
-void *func_0020B130(const Name *);
+void Octaword_fromText(Name *, const char *);
+void *entities_find_0020B130(const Name *);
 /* matching device: the definition names only the first argument; the name to find is passed on in a1. */
 Node *func_0027240C(Nodes *, const Name *);
 s128 func_0044BD80(s128, s32, f32);
 void func_00105E98(Throw *, s32);
 /* matching device: the definition takes the unused third argument as a word and the vectors as float
    vectors; here they are an address and 128-bit values in the same registers. */
-Item *func_00180F28(const Name *, const char *, void *, s128, s128, s128);
+Item *EnemyEntity_create(const Name *, const char *, void *, s128, s128, s128);
 void *_Znwj(u32);
-void func_0010B608(void *, Item *, s128, s128, const Throw *);
+void EnemyJumpMoveEntity_construct(void *, Item *, s128, s128, const Throw *);
 }
 
 inline Lane::operator f32() const
@@ -85,7 +85,7 @@ static inline Node *find(const char *text)
 {
     Nodes *nodes = D_00649D60;
     Name name;
-    func_0035AB88(&name, text);
+    Octaword_fromText(&name, text);
     return func_0027240C(nodes, &name);
 }
 
@@ -101,8 +101,8 @@ extern "C" void func_0010B974(const char *group, s32 count, const char *kind, f3
         sprintf(targetName, D_006B9C38, group, D_006B9C40);
         sprintf(pointName, D_006B9C38, group, D_006B9C48);
         Name key;
-        func_0035AB88(&key, name);
-        if (!func_0020B130(&key))
+        Octaword_fromText(&key, name);
+        if (!entities_find_0020B130(&key))
             break;
     }
     if (i == count)
@@ -123,9 +123,9 @@ extern "C" void func_0010B974(const char *group, s32 count, const char *kind, f3
     s128 scale = m2c_ee_vec4_bits(1.0f, 1.0f, 1.0f, 0.0f);
     velocity[1] = 0.0f;
     Name key;
-    func_0035AB88(&key, name);
-    Item *item = func_00180F28(&key, kind, D_006B9938, point.q, direction, scale);
+    Octaword_fromText(&key, name);
+    Item *item = EnemyEntity_create(&key, kind, D_006B9938, point.q, direction, scale);
     Part *part = item->table->find(item, D_006B9BF0);
     part->table->start(part);
-    func_0010B608(_Znwj(0xB0), item, point.q, velocity.q, &motion);
+    EnemyJumpMoveEntity_construct(_Znwj(0xB0), item, point.q, velocity.q, &motion);
 }

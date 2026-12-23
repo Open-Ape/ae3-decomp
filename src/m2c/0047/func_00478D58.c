@@ -1,6 +1,0 @@
-#include "common.h"
-#include "m2c_macros.h"
-
-void func_00478D58(void *arg0, s32 arg1, void *arg2) {
-    M2C_FIELD(arg0, s128 *, 0xF0) = (s128) M2C_FIELD(arg2, s128 *, 0x30);
-}

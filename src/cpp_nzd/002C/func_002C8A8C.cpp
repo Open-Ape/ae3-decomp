@@ -44,7 +44,7 @@ extern const SoundList D_006FB178;
 void func_002C66A4(Self *);
 void func_002C773C(Self *, s32, f32);
 void func_002CA28C(Self *, u128, f32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_003622A8(s32, s32);
 s32 func_0036252C(const Name *, u128, s32, s32, s32, s32, s32, f32);
 u32 func_0036F444(void *);
@@ -69,7 +69,7 @@ void func_002C8A8C(Self *self)
         u32 index = (func_0036F444(D_00698E48) >> 16) % 3;
         self->soundTimer -= 0.25f;
         Name name;
-        func_0035AB88(&name, list.names[index]);
+        Octaword_fromText(&name, list.names[index]);
         func_0036252C(&name, self->position, 0x40, 0x40, 0, 0, 0, 1.0f);
     }
 
@@ -92,9 +92,9 @@ void func_002C8A8C(Self *self)
             /* matching device: reserve the first name slot of the frame. */
             Name reserved;
             Name name;
-            func_0035AB88(&name, D_006FAF88);
+            Octaword_fromText(&name, D_006FAF88);
             self->loop = func_0036252C(&name, self->position, 0x40, 0x40, 0, 0, 0, 1.0f);
-            func_0035AB88(&name, D_006FB188);
+            Octaword_fromText(&name, D_006FB188);
             func_0036252C(&name, self->position, 0x40, 0x40, 0, 0, 0, 1.0f);
         }
     } else {

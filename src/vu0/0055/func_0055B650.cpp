@@ -40,7 +40,7 @@ struct Action {
     Vec start;
 };
 extern "C" {
-f32 func_0036DA14(f32);
+f32 fastSin(f32);
 Vec func_0047DACC(Vec, f32);
 struct Result { Vec point; void *object; };
 Words func_00312E68(Result *, Words);
@@ -57,7 +57,7 @@ s32 func_0055B650(Action *p)
         Vec start;
         asm("lqc2 %0,%1" : "=j"(start) : "m"(p->start));
         u128 target = p->target;
-        f32 t = func_0036DA14((p->elapsed - p->begin) / (p->end - p->begin) * 1.5707964f);
+        f32 t = fastSin((p->elapsed - p->begin) / (p->end - p->begin) * 1.5707964f);
         Vec v = blend(start, (Vec)target, t);
         f32 y;
         /* matching device: select the Y coordinate through the low word. */

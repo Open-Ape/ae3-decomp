@@ -60,7 +60,7 @@ struct Title {
 extern "C" {
 void *_Znwj(u32);
 s32 func_00288498(s32, s32, s32);
-void func_0035AB88(Name *, const char *) throw();
+void Octaword_fromText(Name *, const char *) throw();
 void func_00275460(Model *, void *, s128, s128, const Name *, const Name *) throw();
 void func_00277118(Model *, u32, f32);
 void func_0027651C(Model *, s32);
@@ -127,7 +127,7 @@ static inline Loader *GetLoader()
     return D_006A3320;
 }
 
-inline Name::Name(const char *text) { func_0035AB88(this, text); }
+inline Name::Name(const char *text) { Octaword_fromText(this, text); }
 
 extern "C" s32 func_002D6784(Title *self)
 {

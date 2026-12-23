@@ -1,7 +1,7 @@
 /* matching device: -O2 schedules the flag test before the output store. */
 #include "common.h"
 
-int func_00221644(void);
+int getPlayer(void);
 void func_0029023C(void *, s128, s128, s32, s32, s32);
 
 typedef float v4sf __attribute__((vector_size(16)));
@@ -18,7 +18,7 @@ void func_005F9D6C(u8 *self, s128 *start, s128 *end)
 
     *end = *(s128 *)(self + 0x1010);
     if (*(_Bool *)(self + 0x120)) {
-        origin = *(s128 *)((u8 *)func_00221644() + 0x30);
+        origin = *(s128 *)((u8 *)getPlayer() + 0x30);
         point = EE_vadd_xyzw(*(s128 *)(self + 0xF90),
                              EE_vsub_xyzw(origin, *(s128 *)(self + 0x10F0)));
         result = point;

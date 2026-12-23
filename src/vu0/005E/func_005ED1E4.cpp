@@ -21,7 +21,7 @@ struct Motion {
     virtual f32 duration() = 0;
     virtual void sample(Key *, s32, f32) = 0;
 };
-/* Layout shared with func_005EA54C. */
+/* Layout shared with SaruCar2Entity_update. */
 struct Self {
     u8 pad[0x1B4];
     Motion **motion;

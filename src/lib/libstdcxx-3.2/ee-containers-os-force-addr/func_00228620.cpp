@@ -33,7 +33,7 @@ struct PointState {
 extern "C" {
 s32 func_002282B4(s32);
 s32 func_0036F508(void *, s32, s32);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 extern PointState D_00649910;
 extern u8 D_00698E48[];
 }
@@ -87,7 +87,7 @@ extern "C" s32 func_00228620(PointGroup *group, Choice *choice)
 
     s32 pick = candidates[func_0036F508(D_00698E48, 0, candidates.size())];
     state->at(group->points[pick].index) = true;
-    choice->name = func_0035AB88(group->points[pick].name);
+    choice->name = Octaword_fromText(group->points[pick].name);
     choice->index = group->points[pick].index;
     choice->owner = group->owner;
     return 1;

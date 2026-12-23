@@ -57,8 +57,8 @@ extern f32 D_00635488;
 
 extern "C" {
 s128 func_0044BD3C(f32 x, f32 y, f32 z, f32 w);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 int func_003167B0(void *);
 void *func_0030FF80(void *);
 char *func_003112B4(void *);
@@ -78,8 +78,8 @@ int func_00569E7C(Self *self, int flags);
 static inline Matrix RotY(f32 a)
 {
     Matrix m;
-    f32 s = func_0036DA14(a);
-    f32 c = func_0036DBF4(a);
+    f32 s = fastSin(a);
+    f32 c = fastCos(a);
     u128 r0 = func_0044BD3C(c, 0.0f, -s, 0.0f), r1 = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f),
          r2 = func_0044BD3C(s, 0.0f, c, 0.0f), r3 = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
     m.r[0].q = r0;
@@ -146,7 +146,7 @@ int func_00569E7C(Self *self, int flags)
     void *o = self->owner;
     if (!self->link) {
         self->angle += D_00635488;
-        func_0030FDCC(o, D_00707010, RotY(func_0036DA14(self->angle * 2.3f) * 0.6f));
+        func_0030FDCC(o, D_00707010, RotY(fastSin(self->angle * 2.3f) * 0.6f));
     } else {
         self->angle = 0.0f;
     }

@@ -66,7 +66,7 @@ struct Name { u128 lo, hi; };
 
 extern "C" {
 extern const char D_0071CE18[];
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 s32 sscanf(const char *, const char *, ...) throw();
 u128 func_0044BD80(u128, s32, f32) throw();
 }
@@ -119,7 +119,7 @@ extern "C" void func_00383E0C(Table **table)
         Parts parts = func_001F28C4(text, ' ');
         if (parts.size() != 0) {
             if (parts.size() == 1) {
-                Name name = func_0035AB88(parts[0].c_str());
+                Name name = Octaword_fromText(parts[0].c_str());
                 out->entries[i].name.lo = name.lo;
                 out->entries[i].b.q = out->entries[i].a.q = m2c_ee_vec4_bits(0, 0, 0, 0);
                 out->entries[i].name.hi = name.hi;
@@ -133,7 +133,7 @@ extern "C" void func_00383E0C(Table **table)
                     /* matching device: preserve a separate lane reference for each vector. */
                     j < 4 ? a[j].setInline(value) : b[j - 4].setExternal(value);
                 }
-                Name name = func_0035AB88(parts.at(0).c_str());
+                Name name = Octaword_fromText(parts.at(0).c_str());
                 entry.name.lo = name.lo;
                 entry.a = a;
                 entry.b = b;

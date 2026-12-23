@@ -26,7 +26,7 @@ static inline bool AllEqual(v4si mask)
 /* The copied key and method slot are inferred from the lookup and indirect call. */
 struct Key { v4si a, b; };
 struct Entry { u8 *(**vt)(Entry *, s128); };
-extern "C" Entry *func_0020B130(const Key *);
+extern "C" Entry *entities_find_0020B130(const Key *);
 extern "C" s128 D_00719250;
 
 extern "C" s32 func_0037AB94(const Key *src)
@@ -53,7 +53,7 @@ extern "C" s32 func_0037AB94(const Key *src)
     /* matching device: reuse t6 after the packed test. */
     register s32 result asm("t6") = 0;
     if (!(empty & 0xff)) {
-        Entry *entry = func_0020B130(k);
+        Entry *entry = entities_find_0020B130(k);
         result = 0;
         /* matching device: keep the zero result live at the null check. */
         asm("" : : "r"(result));

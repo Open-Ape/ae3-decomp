@@ -25,7 +25,7 @@ s32 func_00350988();
 void *func_0029157C();
 void func_0029181C(void *, f32, f32);
 void func_00352CA4(void *);
-void func_005A0A0C(Action *);
+void BulletEntity_sling_bomb_create(Action *);
 extern const f32 D_00635484;
 extern u8 D_00697218;
 extern Gauge *D_0069721C;
@@ -57,7 +57,7 @@ s32 func_005A083C(Action *self)
     } else {
         if (self->stage >= 5) {
             if (self->falling < 10) {
-                func_005A0A0C(self);
+                BulletEntity_sling_bomb_create(self);
                 self->timer = (s32)(D_00635484 * 25.499998f * 0.016666666f);
             } else {
                 func_00349B2C(actor->sound, D_0070F590);

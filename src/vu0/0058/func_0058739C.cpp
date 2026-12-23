@@ -35,7 +35,7 @@ s32 func_00343800(Actor *);
 s32 func_00350FA8(Clip *, const char *);
 Node *func_00344DA0(Actor *);
 Node *func_0031AF8C(Node *, Clip *, s32, f32);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void *func_00165494(void *, s128 *, s128, s128, Vec);
 Effect *func_0016533C(Handle *);
 void func_00168AD8(f32, f32);
@@ -65,7 +65,7 @@ s32 func_0058739C(Action *self)
     }
 
     Handle handle;
-    Name name = func_0035AB88(D_0070AC10);
+    Name name = Octaword_fromText(D_0070AC10);
     func_00165494(&handle, name.key, 0, m2c_ee_vec4_bits(1.0f, 1.0f, 1.0f, 0.0f), self->direction);
     Effect *effect = func_0016533C(&handle);
     effect->duration = 10;

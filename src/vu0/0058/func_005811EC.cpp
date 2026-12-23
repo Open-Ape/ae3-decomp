@@ -101,7 +101,7 @@ void func_00344798(Actor *);
 bool func_00323FD4(void *);
 bool func_00323F70(void *);
 s32 func_00343800(Actor *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 /* matching device: the matched definition returns its two-halfword result through the first argument. */
 void *func_00165578(u16 *, Name *, Vec);
 u8 *func_001652F0(u16 *);
@@ -159,7 +159,7 @@ extern "C" s32 func_005811EC(Action *self)
         height = 4.0f;
         if (!func_00343800(actor))
             height = 14.0f;
-        func_0035AB88(&key, D_00709D50);
+        Octaword_fromText(&key, D_00709D50);
         Vec pos = (Vec)setY(actor->position, actor->height);
         Vec offset = (Vec)m2c_ee_vec4_bits(0.0f, 9.0f, 0.0f, 0.0f);
         func_00165578(handle, &key, __builtin_mips5900_vadd(15, pos, offset, pos));

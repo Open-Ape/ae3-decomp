@@ -1,5 +1,6 @@
-// func_00372534: turns an object by the analogue input (or eases its yaw toward a target angle), wraps the yaw, rebuilds
-// its rotation matrix and stores the transformed point (1, 0, 0). Field names are inferred from their use here.
+// func_00372534: turns an object by the analogue input (or eases its yaw toward a target angle), wraps the yaw,
+// rebuilds its rotation matrix and stores the transformed point (1, 0, 0). Field names are inferred from their use
+// here.
 #include "common.h"
 
 typedef float v4sf __attribute__((vector_size(16)));
@@ -38,8 +39,8 @@ s128 func_0044BD3C(f32, f32, f32, f32);
 f32 func_0044C39C(v2di);
 u128 func_0044C3C8(u128, f32);
 u128 func_0044C3DC(u128, u128);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 extern u128 D_006497C0;
 }
 
@@ -50,9 +51,9 @@ struct Matrix {
 
 static inline u128 AxisQuat(u128 axis, f32 half)
 {
-    f32 s = func_0036DA14(half);
+    f32 s = fastSin(half);
     v4sf v = __builtin_mips5900_vmulf(15, F(axis), s, __builtin_mips5900_vpromotef(s));
-    return func_0044C3C8(Q(v), func_0036DBF4(half));
+    return func_0044C3C8(Q(v), fastCos(half));
 }
 
 static inline u128 SetW(u128 v, f32 w)
@@ -70,9 +71,9 @@ static inline u128 Euler(u128 a)
     f32 half = func_0044C39C((v2di)a) * 0.5f;
     v4si y = __builtin_mips5900_prot3w((v4si)a);
     v2di z = __builtin_mips5900_pcpyud((v2di)a, (v2di)(__int128_t)0);
-    f32 s = func_0036DA14(half);
+    f32 s = fastSin(half);
     v4sf v = __builtin_mips5900_vmulf(15, F(axis), s, __builtin_mips5900_vpromotef(s));
-    u128 qx = SetW(Q(v), func_0036DBF4(half));
+    u128 qx = SetW(Q(v), fastCos(half));
     u128 qy = AxisQuat(func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f), LowWord((u128)y) * 0.5f);
     u128 qz = AxisQuat(func_0044BD3C(0.0f, 0.0f, 1.0f, 0.0f), LowWord((u128)z) * 0.5f);
     return func_0044C3DC(func_0044C3DC(qz, qy), qx);

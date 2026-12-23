@@ -54,7 +54,7 @@ Params *func_0018A028(const void *);
 Table *func_0018A844(const Name *, u8);
 Table *func_0018AADC(const Name *);
 Model *_Znwj(u32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 /* matching device: the last two arguments are pointers; the matched definition declares words. */
 void func_00275460(Model *, void *, s128, s128, void *, const Name *);
 /* matching device: the matched definition declares the second argument as a word. */
@@ -164,7 +164,7 @@ extern "C" void func_0019DF48(Actor *self, void *parent, const char *id, const v
     name.b = D_006D29A0.b;
     self->palettes = func_0018AADC(&name);
     Model *m = _Znwj(0x180);
-    func_0035AB88(&name, 0);
+    Octaword_fromText(&name, 0);
     func_00275460(m, parent, *a, *b, self->params->second, &name);
     m->position = *pos;
     self->model = m;
@@ -227,7 +227,7 @@ extern "C" void func_0019DF48(Actor *self, void *parent, const char *id, const v
     Name *output = &name;
     /* matching device: set up the text argument before the output name. */
     asm("" : "+r"(output));
-    func_0035AB88(output, temp.text);
+    Octaword_fromText(output, temp.text);
     self->name = name;
     if ((u8)func_003713F8(func_002716BC(), &self->name)) {
         func_0027651C(self->model, 0);

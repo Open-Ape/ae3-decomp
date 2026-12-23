@@ -170,7 +170,7 @@ struct Decal {
 extern "C" {
 extern void *D_0064943C;
 extern f32 D_0064AEE0;
-Object *func_00221644();
+Object *getPlayer();
 Vec *func_002540CC(void *);
 Decal *func_00285E0C();
 void func_0029023C(Hit *, u128, Vec, Object *, s32, s32);
@@ -215,7 +215,7 @@ static inline bool tooFar(Words position)
 
 void func_00286898(Words from, Words to, f32 depth, f32 width, f32 nearAlpha, f32 farAlpha, Object *owner, s32 color)
 {
-    if (func_00221644() != owner && tooFar(from))
+    if (getPlayer() != owner && tooFar(from))
         return;
 
     f32 half = 0.5f;

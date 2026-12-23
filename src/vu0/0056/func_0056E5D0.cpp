@@ -37,10 +37,10 @@ struct Handle { Entry *ptr; s32 generation; };
 struct Record { u8 pad[0x20]; u128 id; Handle handle; };
 extern "C" {
 void func_00441F40(Matrix *);
-s32 func_0020B470(Handle *);
+s32 EntityHandle_isValid(Handle *);
 Entry *func_0020B468(Handle *);
-Entry *func_0020B130(const Record *);
-void *func_0020B3F4(Handle *, Entry *);
+Entry *entities_find_0020B130(const Record *);
+void *EntityHandle_assign(Handle *, Entry *);
 }
 
 /* matching device: keep the identity and its returned copy in distinct slots. */
@@ -81,9 +81,9 @@ extern "C" Matrix func_0056E5D0(Record *self)
     /* matching device: keep the handle separate from the saved return address. */
     register Handle *slot asm("s1") = &self->handle;
     asm("" : "+r"(slot));
-    if (!func_0020B470(slot)) {
-        func_0020B3F4(slot, func_0020B130(self));
-        if (!func_0020B470(slot))
+    if (!EntityHandle_isValid(slot)) {
+        EntityHandle_assign(slot, entities_find_0020B130(self));
+        if (!EntityHandle_isValid(slot))
             return Identity();
     }
     Matrix m;

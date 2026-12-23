@@ -37,7 +37,7 @@ extern const char D_006ED430[], D_006ED440[], D_006ED450[], D_006ED460[];
 Table *func_002716BC();
 Table *func_00271710();
 void func_00371388(Table *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_00371424(Table *, const Name &, s32);
 void func_00517E14(void **, void **, void **);
 void func_00518328(void *);
@@ -73,7 +73,7 @@ extern "C" void func_00270B24(const char *stage, s32 mode)
     func_00371388(func_00271710());
 
     Table *table = func_00271710();
-    func_0035AB88(&key, D_006ED430);
+    Octaword_fromText(&key, D_006ED430);
     func_00371424(table, key, mode);
 
     if (!D_0072D478) {
@@ -100,13 +100,13 @@ extern "C" void func_00270B24(const char *stage, s32 mode)
     player->field0C = 0;
 
     table = func_00271710();
-    func_0035AB88(&key, D_006ED440);
+    Octaword_fromText(&key, D_006ED440);
     func_00371424(table, key, -1);
     table = func_00271710();
-    func_0035AB88(&key, D_006ED450);
+    Octaword_fromText(&key, D_006ED450);
     func_00371424(table, key, -1);
     table = func_00271710();
-    func_0035AB88(&key, D_006ED460);
+    Octaword_fromText(&key, D_006ED460);
     func_00371424(table, key, 2);
 
     delete backup->status;

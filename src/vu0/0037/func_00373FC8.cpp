@@ -22,13 +22,13 @@ void func_0037A0B8(Pose *) throw();
 Matrix *func_0037A1CC(Pose *) throw();
 void func_00441F40(Matrix *) throw();
 /* matching device: the last two arguments carry the struct names of this file; the definition names them differently. */
-void func_005D6660(void *, Settings *, Params *) throw();
+void DropableEntity_construct(void *, Settings *, Params *) throw();
 }
 
-/* The actor built by func_005D6660. */
+/* The actor built by DropableEntity_construct. */
 struct Actor {
     u8 data[0x430];
-    Actor(Settings *settings, Params *params) { func_005D6660(this, settings, params); }
+    Actor(Settings *settings, Params *params) { DropableEntity_construct(this, settings, params); }
 };
 
 static inline s32 equalHalf(s128 a, s128 b)

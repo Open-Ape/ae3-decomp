@@ -4,7 +4,7 @@ typedef float v4sf __attribute__((vector_size(16)));
 
 typedef struct { u8 pad[0x30]; v4sf pos; } Obj_1062DC;
 
-Obj_1062DC *func_00221644(void);
+Obj_1062DC *getPlayer(void);
 
 /* low word of a 128-bit value as float: qmfc2 (by the compiler), sll x,x,0, mtc1 */
 static inline f32 GetX_1062DC(v4sf v)
@@ -16,7 +16,7 @@ static inline f32 GetX_1062DC(v4sf v)
 
 f32 func_001062DC(v4sf a)
 {
-    Obj_1062DC *o = func_00221644();
+    Obj_1062DC *o = getPlayer();
     v4sf d;
     d = __builtin_mips5900_vsub(15, a, o->pos, d);
     d = __builtin_mips5900_vmul(15, d, d, d);

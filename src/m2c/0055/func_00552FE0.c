@@ -6,7 +6,7 @@ typedef struct { u128 a, b; } Name;
 extern const char *D_00693DA8[][4];
 extern const char D_007010E8[], D_00701118[];
 int strcmp(const char *, const char *);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s32 func_0036252C(Name *, s128, int, int, int, int, int, f32);
 void func_00362178(Name *);
 
@@ -28,15 +28,15 @@ void func_00552FE0(void *self, const char *text)
             break;
         if (!strcmp(*slot, D_007010E8)) {
             s128 pos = m2c_ee_vec4_bits(70.0f, 66.0f, 70.0f, 1.0f);
-            name = func_0035AB88(*slot);
+            name = Octaword_fromText(*slot);
             func_0036252C(&name, pos, 64, 64, 0, 0, 0, 1.0f);
         } else if (!strcmp(*slot, D_00701118)) {
             /* matching device: spill the second position across the name call. */
             volatile s128 pos = m2c_ee_vec4_bits(510.0f, 200.0f, 200.0f, 1.0f);
-            name = func_0035AB88(*slot);
+            name = Octaword_fromText(*slot);
             func_0036252C(&name, pos, 64, 64, 0, 0, 0, 1.0f);
         } else {
-            name = func_0035AB88(*slot);
+            name = Octaword_fromText(*slot);
             func_00362178(&name);
         }
     }

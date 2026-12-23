@@ -24,7 +24,7 @@ struct Name {
 };
 
 extern "C" {
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 char *strcpy(char *, const char *);
 s32 func_00187E30(char *, char **, s32);
 void func_00182D50(void *, s32);
@@ -64,7 +64,7 @@ extern "C" s32 func_00197D78(Owner *self, void *other)
                 strcpy(line, node->lines[j]);
                 if (func_00187E30(line, args, 32) > 0) {
                     Name key, expected;
-                    func_0035AB88(&key, args[0]);
+                    Octaword_fromText(&key, args[0]);
                     expected = D_006D2330;
                     if (key == expected)
                         self->flag = true;

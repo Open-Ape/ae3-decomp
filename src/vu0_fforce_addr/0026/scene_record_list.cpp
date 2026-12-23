@@ -90,7 +90,7 @@ static inline s32 HighBit(const u16 &type)
 }
 
 extern "C" {
-Name func_0035AB88(const char *text) throw();
+Name Octaword_fromText(const char *text) throw();
 
 s32 func_00265358(const Name &, const Name &, const Name &);
 s32 func_00265434(s32 id, const Name &);
@@ -139,22 +139,22 @@ void func_00265948(u8 *p, u8 build, u8 play)
             case 0x8001: {
                 NameTriple *r = (NameTriple *)p;
                 if (build)
-                    func_00265358(func_0035AB88(r->a), func_0035AB88(r->b), func_0035AB88(r->c));
+                    func_00265358(Octaword_fromText(r->a), Octaword_fromText(r->b), Octaword_fromText(r->c));
                 break;
             }
             case 0x8002: {
                 IdName *r = (IdName *)p;
                 if (build)
-                    func_00265434(r->id, func_0035AB88(r->name));
+                    func_00265434(r->id, Octaword_fromText(r->name));
                 break;
             }
             case 0x8003: {
                 Blob *r = (Blob *)(p + sizeof(Record));
                 u8 *data = r->Data();
                 if (build)
-                    func_002530BC(func_00253074(), func_0035AB88(r->name), data, 0.0f, 10000.0f);
+                    func_002530BC(func_00253074(), Octaword_fromText(r->name), data, 0.0f, 10000.0f);
                 else
-                    func_00253324(func_00253074(), func_0035AB88(r->name), data);
+                    func_00253324(func_00253074(), Octaword_fromText(r->name), data);
                 p = r->Next();
                 continue;
             }
@@ -171,13 +171,13 @@ void func_00265948(u8 *p, u8 build, u8 play)
             case 0x8005: {
                 NamePair *r = (NamePair *)(p + sizeof(Record));
                 if (build)
-                    func_002655F0(func_0035AB88(r->a), func_0035AB88(r->b), r->id);
+                    func_002655F0(Octaword_fromText(r->a), Octaword_fromText(r->b), r->id);
                 break;
             }
             case 0x8006: {
                 NamePair *r = (NamePair *)(p + sizeof(Record));
                 if (build)
-                    func_00266734(func_0035AB88(r->a), func_0035AB88(r->b));
+                    func_00266734(Octaword_fromText(r->a), Octaword_fromText(r->b));
                 break;
             }
             case 0x8007: {
@@ -192,7 +192,7 @@ void func_00265948(u8 *p, u8 build, u8 play)
                         kind = 2;
                         break;
                     }
-                    func_002657C0(func_0035AB88(r->name), r->id, kind);
+                    func_002657C0(Octaword_fromText(r->name), r->id, kind);
                 }
                 break;
             }
@@ -205,13 +205,13 @@ void func_00265948(u8 *p, u8 build, u8 play)
             case 0x8009: {
                 NameIds *r = (NameIds *)(p + sizeof(Record));
                 if (build)
-                    func_00266970(func_0035AB88(r->name), r->id);
+                    func_00266970(Octaword_fromText(r->name), r->id);
                 break;
             }
             case 0x800A: {
                 NameIds *r = (NameIds *)(p + sizeof(Record));
                 if (build)
-                    func_00266AAC(func_0035AB88(r->name));
+                    func_00266AAC(Octaword_fromText(r->name));
                 break;
             }
             case 0x800B:

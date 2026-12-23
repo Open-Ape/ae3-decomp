@@ -120,7 +120,7 @@ Params *func_0018A028(const void *);
 Table *func_0018A844(const Name *, u8);
 Table *func_0018AADC(const Name *);
 Model *_Znwj(u32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_00275460(Model *, void *, s128, s128, const Name *, const Name *);
 /* matching device: the definitions of the next two functions declare the pointer as s32. */
 void func_00275DD8(Model *, void *);
@@ -181,7 +181,7 @@ extern "C" void func_00190D48(Actor *self, void *parent, s32, const Name *key,
     self->motions = func_0018A844(&self->params->motionName, 1);
     self->palettes = func_0018AADC(&motions);
     Model *created = _Znwj(0x180);
-    func_0035AB88(&name, 0);
+    Octaword_fromText(&name, 0);
     func_00275460(created, parent, *a, *b, &self->params->attachment, &name);
     created->position = *position;
     self->model = created;

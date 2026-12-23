@@ -53,14 +53,14 @@ extern const char D_0071D738[], D_0071D740[], D_0071D758[], D_0071D770[], D_0071
 extern const char D_0071D7A8[], D_0071D7C8[], D_0071D7D0[], D_0071D7D8[], D_0071D7E0[], D_0071D7E8[];
 int strcmp(const char *, const char *);
 void *_Znwj(unsigned);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 Name *func_00207F78();
 Table *func_002716BC();
 Name func_003714A0(Table *, const Name &);
 s32 func_003713F8(Table *, const Name &);
 void func_00371424(Table *, const Name &, s32);
 s32 func_0025C8D0(const Name &, s32);
-Demo *func_00387CEC(const Name &, const Request &);
+Demo *TravelDemoManagerEntity_006B7120_create(const Name &, const Request &);
 s32 func_00221C50();
 s32 func_00236570();
 s32 func_002375B8();
@@ -94,7 +94,7 @@ static inline void markSeenKeepName(Table *table, const Name &name)
 
 static inline Comment *play(const Name &demo, s32 id)
 {
-    Demo *created = func_00387CEC(demo, Request(id));
+    Demo *created = TravelDemoManagerEntity_006B7120_create(demo, Request(id));
     return new Comment(created);
 }
 
@@ -103,95 +103,95 @@ static inline Name lookup(Table *table, const Name &key) { return func_003714A0(
 /* Picks the next commentary for the stage being travelled to, or none. */
 extern "C" Comment *func_0038886C()
 {
-    Name demo = func_0035AB88(D_0071D680);
-    if (*func_00207F78() != func_0035AB88(D_0071D690))
+    Name demo = Octaword_fromText(D_0071D680);
+    if (*func_00207F78() != Octaword_fromText(D_0071D690))
         return 0;
 
-    Name stage = func_003714A0(func_002716BC(), func_0035AB88(D_0071D6A0));
+    Name stage = func_003714A0(func_002716BC(), Octaword_fromText(D_0071D6A0));
     Table *table = func_002716BC();
     for (u32 i = 0; i < 7; i++) {
         if (isDemo() && D_0071DD58[i].id == 16)
             break;
         if (strcmp(D_0071DD58[i].stage, (const char *)&stage) == 0) {
-            Name flag = func_0035AB88(D_0071DD58[i].flag);
+            Name flag = Octaword_fromText(D_0071DD58[i].flag);
             if (!(u8)func_003713F8(table, flag)) {
-                Demo *created = func_00387CEC(demo, Request(D_0071DD58[i].id));
+                Demo *created = TravelDemoManagerEntity_006B7120_create(demo, Request(D_0071DD58[i].id));
                 func_00371424(table, flag, 1);
                 return new Comment(created);
             }
         }
     }
 
-    if (stage == func_0035AB88(D_0071D6B0)) {
-        if (func_0025C8D0(func_0035AB88(D_0071D6B8), 0) > 0) {
+    if (stage == Octaword_fromText(D_0071D6B0)) {
+        if (func_0025C8D0(Octaword_fromText(D_0071D6B8), 0) > 0) {
             const char *flag = D_0071D6C0;
-            if (isNew(table, func_0035AB88(flag))) {
-                markSeen(table, func_0035AB88(flag));
+            if (isNew(table, Octaword_fromText(flag))) {
+                markSeen(table, Octaword_fromText(flag));
                 return play(demo, 5);
             }
         }
-        if (func_0025C8D0(func_0035AB88(D_0071D6D8), 0) > 0) {
+        if (func_0025C8D0(Octaword_fromText(D_0071D6D8), 0) > 0) {
             const char *flag = D_0071D6E0;
-            if (isNew(table, func_0035AB88(flag))) {
-                markSeen(table, func_0035AB88(flag));
+            if (isNew(table, Octaword_fromText(flag))) {
+                markSeen(table, Octaword_fromText(flag));
                 return play(demo, 6);
             }
         }
-        if (func_0025C8D0(func_0035AB88(D_0071D6F8), 0) > 0) {
+        if (func_0025C8D0(Octaword_fromText(D_0071D6F8), 0) > 0) {
             const char *flag = D_0071D700;
-            if (isNew(table, func_0035AB88(flag))) {
-                markSeenKeepName(table, func_0035AB88(flag));
+            if (isNew(table, Octaword_fromText(flag))) {
+                markSeenKeepName(table, Octaword_fromText(flag));
                 return play(demo, 7);
             }
         }
-        if (func_0025C8D0(func_0035AB88(D_0071D718), 0) > 0) {
+        if (func_0025C8D0(Octaword_fromText(D_0071D718), 0) > 0) {
             const char *flag = D_0071D720;
-            if (isNew(table, func_0035AB88(flag))) {
-                markSeen(table, func_0035AB88(flag));
+            if (isNew(table, Octaword_fromText(flag))) {
+                markSeen(table, Octaword_fromText(flag));
                 return play(demo, 8);
             }
         }
-        if (func_0025C8D0(func_0035AB88(D_0071D738), 0) > 0) {
+        if (func_0025C8D0(Octaword_fromText(D_0071D738), 0) > 0) {
             const char *flag = D_0071D740;
-            if (isNew(table, func_0035AB88(flag))) {
+            if (isNew(table, Octaword_fromText(flag))) {
                 /* matching device: count one more use of the flag pointer. */
                 register const char *again asm("a1") = flag;
                 asm("" : : "r"(again));
-                markSeen(table, func_0035AB88(again));
+                markSeen(table, Octaword_fromText(again));
                 return play(demo, 9);
             }
         }
-        if (isNew(table, func_0035AB88(D_0071D758))) {
-            markSeen(table, func_0035AB88(D_0071D758));
+        if (isNew(table, Octaword_fromText(D_0071D758))) {
+            markSeen(table, Octaword_fromText(D_0071D758));
             return play(demo, 18);
         }
         const char *freePlay = D_0071D770;
-        if (isNew(table, func_0035AB88(freePlay))) {
+        if (isNew(table, Octaword_fromText(freePlay))) {
             if (func_00236570()) {
-                markSeen(table, func_0035AB88(freePlay));
+                markSeen(table, Octaword_fromText(freePlay));
                 return play(demo, 17);
             }
         }
     }
 
-    Name mecha = lookup(table, func_0035AB88(D_0071D788));
-    if (mecha == func_0035AB88(D_0071D7A0)) {
-        if (isNew(table, func_0035AB88(D_0071D7A8))) {
-            markSeen(table, func_0035AB88(D_0071D7A8));
+    Name mecha = lookup(table, Octaword_fromText(D_0071D788));
+    if (mecha == Octaword_fromText(D_0071D7A0)) {
+        if (isNew(table, Octaword_fromText(D_0071D7A8))) {
+            markSeen(table, Octaword_fromText(D_0071D7A8));
             return play(demo, 11);
         }
-    } else if (mecha == func_0035AB88(D_0071D7E0)) {
-        if (isNew(table, func_0035AB88(D_0071D7E8))) {
-            markSeen(table, func_0035AB88(D_0071D7E8));
+    } else if (mecha == Octaword_fromText(D_0071D7E0)) {
+        if (isNew(table, Octaword_fromText(D_0071D7E8))) {
+            markSeen(table, Octaword_fromText(D_0071D7E8));
             return play(demo, 12);
         }
     }
 
-    if (stage == func_0035AB88(D_0071D7C8))
+    if (stage == Octaword_fromText(D_0071D7C8))
         return 0;
-    if (stage == func_0035AB88(D_0071D7D0))
+    if (stage == Octaword_fromText(D_0071D7D0))
         return 0;
-    if (stage == func_0035AB88(D_0071D7D8))
+    if (stage == Octaword_fromText(D_0071D7D8))
         return 0;
 
     {
@@ -208,7 +208,7 @@ extern "C" Comment *func_0038886C()
     bool late = false;
     if (!func_002375B8())
         chance = 10;
-    if (stage == func_0035AB88(D_0071D6B0) && clears < 30)
+    if (stage == Octaword_fromText(D_0071D6B0) && clears < 30)
         late = true;
     if (late)
         chance = 10;
@@ -216,7 +216,7 @@ extern "C" Comment *func_0038886C()
         chance /= 2;
     if (chance > 0 && func_0036F508(&D_00698E48, 0, 100) < chance)
         return play(demo, 20);
-    if (stage != func_0035AB88(D_0071D6B0)) {
+    if (stage != Octaword_fromText(D_0071D6B0)) {
         s32 pick = func_0036F508(&D_00698E48, 0, 30);
         if (pick < 3)
             return play(demo, *(D_00699CD8 + pick));

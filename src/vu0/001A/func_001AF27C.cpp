@@ -72,13 +72,13 @@ extern const Name D_006D49C0;
 extern u128 D_006D49E0;
 extern s64 D_006A2F28;
 s32 func_0018B5E8(void *, s32);
-s32 func_00221668(Target *);
+s32 isPlayer(Target *);
 Result *func_00165578(Result *, Name *, u128);
 }
 
 extern "C" void func_001AF27C(Self *self, s32, Target *target, s32, s32, const u128 *point)
 {
-    if (func_00221668(target)) {
+    if (isPlayer(target)) {
 #ifndef VERSION_SCPS_15096
         if (self->mode != 3)
             return;

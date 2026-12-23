@@ -32,7 +32,7 @@ struct Actor_0019EB9C {
 #define BINDING(row) (*(BoneBinding *)((row) + offsetof(Actor_0019EB9C, entries[0].binding)))
 
 extern "C" {
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 func_00276380(void *, const Name *, s32);
 void func_00180114(void *, void *, s32 *, s32);
 extern const char *D_0063F388[];
@@ -73,7 +73,7 @@ extern "C" void func_0019EB9C(Actor_0019EB9C *self)
         void *model = self->model;
         /* matching device: the name occupies the second 32-byte stack slot. */
         Name temp[2];
-        func_0035AB88(&temp[1], D_0063F388[i]);
+        Octaword_fromText(&temp[1], D_0063F388[i]);
         s32 index = func_00276380(self->model, &temp[1], 0);
         const s128 *params = &D_00733980[i];
         if (index >= 0) {

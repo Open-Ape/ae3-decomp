@@ -20,7 +20,7 @@ struct Entry {
 };
 
 extern "C" {
-void *func_0020B130(Name *) throw();
+void *entities_find_0020B130(Name *) throw();
 void func_0015DB9C(Menu *) throw();
 void func_0015DC24(Menu *) throw();
 void func_0015DC68(Menu *, const Entry &) throw();
@@ -63,8 +63,8 @@ struct ItemB : Option {
 struct ItemC : Option {
     ItemC(Name key) : Option(&D_006BA170, &D_006A3788, key, true) {
         value = 0;
-        if (func_0020B130(&name)) {
-            value = *(int *)((u8 *)func_0020B130(&name) + 0x58);
+        if (entities_find_0020B130(&name)) {
+            value = *(int *)((u8 *)entities_find_0020B130(&name) + 0x58);
         }
     }
 };
@@ -92,7 +92,7 @@ struct Owner {
 };
 
 extern "C" void func_0044EC10(Owner *self) {
-    if (func_0020B130(&self->name)) {
+    if (entities_find_0020B130(&self->name)) {
         Menu menu;
         Menu *m = &menu;
         func_0015DB9C(m);

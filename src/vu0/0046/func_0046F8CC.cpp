@@ -73,7 +73,7 @@ void func_00104470(Actor *, s32);
 void func_00105378(void *);
 void func_00105FD4(s128);
 void func_00107B3C(Camera *, const char *, const char *);
-void func_00107D28(Camera *, const char **, s32, const char *);
+void boss_Util_MotionCamera_construct(Camera *, const char **, s32, const char *);
 void func_00107E28(Camera *, s32);
 void func_0010857C();
 void func_001085B4();
@@ -97,8 +97,8 @@ s32 func_00112CC4();
 void func_00202DE8(f32, f32);
 void func_00207F90(void *);
 void func_0020AD90(s32 *, s32, s32, s32, s32);
-void func_0020B0C4(s32);
-Object *func_0020B130(const Name &);
+void entities_killKinds(s32);
+Object *entities_find_0020B130(const Name &);
 void func_0026CC74(s32);
 void func_0026CCC0();
 void func_0026CCF0(f32);
@@ -108,34 +108,34 @@ f32 func_002773D4(void *, s32, s32);
 void func_0027F0BC(void *);
 void *func_00281870();
 void *func_00281994(void *);
-void func_0035AB88(Name *, const char *);
-void *func_00371950(const Request &);
-void func_0037D820(Pipe *, const Name &);
+void Octaword_fromText(Name *, const char *);
+void *BarEntity_create(const Request &);
+void MessagePipe_send(Pipe *, const Name &);
 void func_0037D93C(Pipe *, const char *);
 void func_004748D0(Request *);
 }
 
 static inline void Hide(Name &key, const char *name)
 {
-    func_0035AB88(&key, name);
-    if (Object *obj = func_0020B130(key))
+    Octaword_fromText(&key, name);
+    if (Object *obj = entities_find_0020B130(key))
         func_0037D93C(obj->find(D_006BF1A0), D_006BF290);
 }
 
 static inline void EnableWarp(Name &key, const char *name, Name &message)
 {
-    func_0035AB88(&key, name);
-    if (Object *obj = func_0020B130(key)) {
+    Octaword_fromText(&key, name);
+    if (Object *obj = entities_find_0020B130(key)) {
         if (Pipe *pipe = obj->find(D_006BF1A0)) {
             message = D_006BF1B0;
-            func_0037D820(pipe, message);
+            MessagePipe_send(pipe, message);
         }
     }
 }
 
 static inline void SetName(Name &dst, Name &key, const char *name)
 {
-    func_0035AB88(&key, name);
+    Octaword_fromText(&key, name);
     dst = key;
 }
 
@@ -163,7 +163,7 @@ static inline __attribute__((always_inline)) void Finish(Actor *p, Frame &f, boo
     SetName(f.request.names[1], f.key, D_006BF1D0);
     SetName(f.request.names[2], f.key, D_006BF1E8);
     SetName(f.request.names[3], f.key, D_006BEB90);
-    func_00371950(f.request);
+    BarEntity_create(f.request);
     if (skip) {
         func_0010B208();
         func_001085B4();
@@ -211,7 +211,7 @@ extern "C" void func_0046F8CC(Actor *p)
         }
         func_00104470(p, 1);
         func_0020AD90(&f.first, 4, 0, 0, 0);
-        func_0020B0C4(f.first);
+        entities_killKinds(f.first);
         break;
     case 2:
 #ifdef VERSION_SCPS_15096
@@ -228,7 +228,7 @@ extern "C" void func_0046F8CC(Actor *p)
         func_0026CD6C(0.5f);
         if (!p->child) {
             void *child = ::operator new(0x1F0);
-            func_0035AB88(&f.child, D_006BF1E8);
+            Octaword_fromText(&f.child, D_006BF1E8);
             func_0010E4CC(child, p, f.child, D_00630C68, 1);
             p->child = child;
             func_0010EFE0(child, D_006BE858);
@@ -247,7 +247,7 @@ extern "C" void func_0046F8CC(Actor *p)
         case 0: {
             func_0010BCD0();
             Camera *camera = (Camera *)::operator new(0xF0);
-            func_00107D28(camera, D_006A4BD8, 2, D_006BF218);
+            boss_Util_MotionCamera_construct(camera, D_006A4BD8, 2, D_006BF218);
             p->camera = camera;
             func_0010EFE0(p->model, D_006BE998);
             func_0010CD64(p->owner + 0xB60, 10.66f);
@@ -280,7 +280,7 @@ extern "C" void func_0046F8CC(Actor *p)
         }
         case 2: {
             Camera *camera = (Camera *)::operator new(0xF0);
-            func_00107D28(camera, D_006A4BE0, 3, D_006BF238);
+            boss_Util_MotionCamera_construct(camera, D_006A4BE0, 3, D_006BF238);
             p->camera = camera;
             func_0010EFE0(p->model, D_006BE9C8);
             p->delay = 7.5f;
@@ -295,7 +295,7 @@ extern "C" void func_0046F8CC(Actor *p)
         func_0026CC74(0);
         p->mode = 0;
         func_0020AD90(&f.second, 4, 0, 0, 0);
-        func_0020B0C4(f.second);
+        entities_killKinds(f.second);
         p->weight = 1;
         p->elapsed = 0;
         p->delta = -p->level;

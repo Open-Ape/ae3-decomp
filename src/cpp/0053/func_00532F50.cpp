@@ -19,7 +19,7 @@ void func_0026E704(Stream *, void *);
 void func_0026EA64(Stream *);
 s32 *func_0028A31C(void);
 const char *func_0026E8BC(Stream *, s32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_0025CC5C(Buffer *, const Name *);
 s32 func_0028A53C(s32 *, const void *);
 void func_0026E7D8(Stream *);
@@ -46,7 +46,7 @@ void func_00532F50(Request *self, bool reset)
             while (*src != '.' && *src)
                 *dst++ = *src++;
             *dst = 0;
-            func_0035AB88(&name, text);
+            Octaword_fromText(&name, text);
             self->name = name;
             Buffer *old = self->buffer;
             if (old) {

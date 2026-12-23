@@ -29,7 +29,7 @@ struct Name {
 };
 typedef float Vec __attribute__((vector_size(16)));
 extern "C" Vec func_00359D08();
-extern "C" Name func_0035AB88(const char *);
+extern "C" Name Octaword_fromText(const char *);
 extern "C" void func_00165578(u16 *, Name *, Vec);
 extern "C" s32 func_001651E4(u16 *);
 extern "C" void *func_001652A8(u16 *);
@@ -44,7 +44,7 @@ extern "C" void func_005C65E4(void *self)
         /* matching device: keep the second store after the first compare. */
         *(volatile s128 *)&zero.b = 0;
         if (key->nonempty()) {
-            Name copy = func_0035AB88((const char *)key);
+            Name copy = Octaword_fromText((const char *)key);
             u16 handle[2];
             Vec pos = M2C_FIELD(self, Vec *, 0x360);
             Vec offset = func_00359D08();

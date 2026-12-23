@@ -26,7 +26,7 @@ struct Vtable {
     s32 (*fire)(Actor *, s32, s32, Hit *);
 };
 extern "C" {
-int func_00221644(void);
+int getPlayer(void);
 f32 func_004748AC(v4sf, v4sf);
 extern s64 D_006A2F28;
 extern s128 D_00719000;
@@ -38,13 +38,13 @@ extern s128 D_00719000;
 /* Within 20 units of the target, sends it message D_00719000 with direction (0, 100, 0, 0), value 10 and a new serial. */
 extern "C" void func_005E347C(Self *self)
 {
-    if (func_00221644() == 0)
+    if (getPlayer() == 0)
         return;
-    Target *target = (Target *)func_00221644();
+    Target *target = (Target *)getPlayer();
     v4sf d = __builtin_mips5900_vsub(15, target->pos, self->pos, d);
     if (__builtin_sqrtf(func_004748AC(d, d)) < 20.0f) {
         s128 value = (s128)__builtin_mips5900_ppacw((v4si)pair(0.0f, 0.0f), (v4si)pair(100.0f, 0.0f));
-        Actor *actor = (Actor *)func_00221644();
+        Actor *actor = (Actor *)getPlayer();
         Hit hit;
         Hit *msg = &hit;
         s64 serial = D_006A2F28++;

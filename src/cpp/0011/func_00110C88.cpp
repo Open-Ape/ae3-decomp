@@ -4,7 +4,7 @@ struct Name { u128 a, b; };
 
 extern "C" {
 extern char D_006A3CF0[];
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 void func_0020B498(void *self, const Name &n) throw();
 s128 func_0010FC30(const char *, const char *) throw();
 void func_0020B8F0(void *self) throw();
@@ -30,7 +30,7 @@ struct Obj_110C88 {
 
 extern "C" void func_00110C88(void)
 {
-    Obj_110C88 *o = new Obj_110C88(func_0035AB88("antenna"));
+    Obj_110C88 *o = new Obj_110C88(Octaword_fromText("antenna"));
     func_0020B8F0(o);
     func_00108990("antenna", 0.0f);
 }

@@ -70,7 +70,7 @@ s32 func_003497A8(void *, s32);
 void func_00349B2C(void *, const char *);
 /* matching device: the definition uses plain words for the first two arguments. */
 void func_00350F54(Name *, const char *, Blend *);
-void func_0035AB88(Key *, const char *);
+void Octaword_fromText(Key *, const char *);
 s32 func_0036F508(void *, s32, s32);
 }
 
@@ -126,7 +126,7 @@ extern "C" s32 func_005A4094(Self *self)
         /* matching device: the unit value is loaded before the effect name is built. */
         f32 one = 1.0f;
         s128 position = WithY(actor->position, actor->height);
-        func_0035AB88(&key, D_0070FCB0);
+        Octaword_fromText(&key, D_0070FCB0);
         s128 offset = m2c_ee_vec4_bits(0.0f, 14.0f, 0.0f, 0.0f);
         s128 color = packLowFirst(one, one, one, 0.0f);
         s128 point = Add(position, offset);

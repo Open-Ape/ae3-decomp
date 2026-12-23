@@ -114,8 +114,8 @@ extern s32 D_00697CF0;
 Node *func_00352868(Action *);
 f32 func_0034B3C0(Body *, s32, f32);
 void func_00441F40(Matrix *);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 s128 func_0044BD3C(f32, f32, f32, f32);
 }
 
@@ -123,8 +123,8 @@ static inline Matrix rotateY(f32 angle)
 {
     Matrix m;
     func_00441F40(&m);
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     s128 r0 = m2c_ee_vec4_bits(c, 0.0f, -s, 0.0f);
     s128 r1 = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f);
     s128 r2 = func_0044BD3C(s, 0.0f, c, 0.0f);

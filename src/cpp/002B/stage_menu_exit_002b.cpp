@@ -40,7 +40,7 @@ extern const Name D_006F7870, D_006F78F0;
 extern const char D_006F7890[], D_006F78A0[];
 s32 sprintf(char *, const char *, ...) throw();
 void func_002559AC(const char *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_00208360(const Name &, s32);
 void func_002083E8(const Name &, s32);
 void func_00202DE8(f32, f32);
@@ -73,7 +73,7 @@ extern "C" void func_002B83B0()
         char text[32];
         Name temp;
         sprintf(text, D_006F78A0, &D_0073FF50[D_0073FF28]);
-        func_0035AB88(&temp, text);
+        Octaword_fromText(&temp, text);
         stage = temp;
         if (!D_00740650.isEmpty())
             func_002083E8(D_00740650, 1);
@@ -119,7 +119,7 @@ extern "C" void func_002B8930()
         char text[32];
         Name temp;
         sprintf(text, D_006F78A0, &D_0073FF50[D_0073FF28]);
-        func_0035AB88(&temp, text);
+        Octaword_fromText(&temp, text);
         stage = temp;
         if (!D_00740650.isEmpty())
             func_002083E8(D_00740650, 1);

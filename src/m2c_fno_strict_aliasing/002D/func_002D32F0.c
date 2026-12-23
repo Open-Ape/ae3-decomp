@@ -24,7 +24,7 @@ s32 func_003704E8(s32);
 void func_001F0268(void *);
 void func_001E45A0(void *, s32);
 void func_001E71C0(void *);
-void func_0035AB88(Key *, const char *);
+void Octaword_fromText(Key *, const char *);
 s32 func_001E8BE8(const char *, const char *, Key);
 void *func_0038AA78(void *, s32);
 s32 func_00362178(const Key *);
@@ -50,7 +50,7 @@ void func_002D32F0(Self *self)
             PLACE_LABEL(func_003704E8(self->handle), m2c_ee_vec4_bits(64, 232, 1, 1));
             func_001E71C0((void *)func_003704E8(self->handle));
             self->count++;
-            func_0035AB88(&key, D_006FD078);
+            Octaword_fromText(&key, D_006FD078);
             func_00362178(&key);
         } else {
             /* matching device: prepare the mode in t6 before loading the counter. */
@@ -65,7 +65,7 @@ void func_002D32F0(Self *self)
             self->counter = next;
 
             func_0026CCF0(0.3f);
-            func_0035AB88(&key, D_006FD088);
+            Octaword_fromText(&key, D_006FD088);
             func_00362178(&key);
             func_002D32A4(self);
         }

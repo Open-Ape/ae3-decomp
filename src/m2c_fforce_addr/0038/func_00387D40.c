@@ -15,7 +15,7 @@ void func_0026DF50();
 _Bool func_00288498();
 void *func_002A8DF4();
 void *func_002A8F60();
-void func_0035AB88();
+void Octaword_fromText();
 s32 strcmp();
 s32 strncmp();
 extern char D_0071D2A0;
@@ -46,7 +46,7 @@ void func_00387D40(void *arg0) {
     while (var_s3 < func_0026D120(sp + 0x30)) {
         if ((strcmp(*(char **)func_0026D214(sp + 0x30, var_s3), &D_0071D300) != 0) && (strncmp(*(char **)func_0026D214(sp + 0x30, var_s3), &D_0071D628, 0xB) != 0)) {
             temp_s1 = arg0 + 0x10;
-            func_0035AB88(sp + 0x10, *(char **)func_0026D214(sp + 0x30, var_s3));
+            Octaword_fromText(sp + 0x10, *(char **)func_0026D214(sp + 0x30, var_s3));
             s32 value = M2C_FIELD((void *)func_0026D214(sp + 0x30, var_s3), s32 *, 8);
             func_002A8DF4(temp_s1, sp + 0x10, value, 0x19);
             temp_v0_2 = func_002A8F60(temp_s1, sp + 0x10);

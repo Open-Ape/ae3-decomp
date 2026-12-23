@@ -32,7 +32,7 @@ extern const char D_006F39F8[]; /* "monitor" */
 
 void *_Znwj(u32);
 int strcmp(const char *, const char *);
-Name func_0035AB88(const char *text);
+Name Octaword_fromText(const char *text);
 void func_0038ADB4(LayoutManager *); /* constructor */
 s32 func_0038AE10(LayoutManager *, s32, s32);
 void func_0038B048(LayoutManager *, s32 handle);
@@ -82,7 +82,7 @@ void func_00536D48(PauseMenu *self, const char *image) {
         return;
     }
     monitor->handles[self->monitor.current] = func_0038AE10(manager, 5, 3);
-    func_0038B5C0(manager, monitor->handles[self->monitor.current], D_006F39F8, image, func_0035AB88(D_006F39E8));
+    func_0038B5C0(manager, monitor->handles[self->monitor.current], D_006F39F8, image, Octaword_fromText(D_006F39E8));
     func_001E3F64((void *)func_003704E8(func_0038BB5C(manager, monitor->handles[self->monitor.current])), 0);
     func_0038BC98(manager, monitor->handles[self->monitor.current], makeVec4(0.49f, 0.65f, 0.0f, 1.0f));
 }

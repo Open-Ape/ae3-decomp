@@ -51,7 +51,7 @@ void func_0026B310(void *, s128, f32);
 void func_0026B3A4(void *, s32);
 s32 func_0036252C(const Name *, s128, s32, s32, u8, s32, u8, f32);
 void func_00362178(const Name *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_00165578(Handle *, const Name *, Vec4);
 s32 func_001651E4(Handle *);
 Effect *func_001652A8(Handle *);
@@ -94,7 +94,7 @@ extern "C" void func_005EC584(Self *self)
     } else if (self->health < 2) {
         if (!self->smoking) {
             self->smoking = true;
-            func_0035AB88(&name, D_00719E00);
+            Octaword_fromText(&name, D_00719E00);
             Handle *smoke = &self->smoke;
             effect = name;
             func_00165578(&handle, &effect, self->pos);

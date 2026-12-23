@@ -42,7 +42,7 @@ Params_00194B50 *func_0018A028(const void *);
 Table *func_0018A844(const Name *, u8);
 Table *func_0018AADC(const Name *);
 Model_00194B50 *_Znwj(u32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_00275460(Model_00194B50 *, void *, s128, s128, void *, const Name *);
 void func_00275DD8(Model_00194B50 *, void *);
 void func_00275E64(Model_00194B50 *, void *);
@@ -93,7 +93,7 @@ extern "C" void func_00194B50(Actor_00194B50 *self, void *parent, s32, const voi
     Name name = D_006D1C80;
     self->palettes = func_0018AADC(&name);
     Model_00194B50 *m = _Znwj(0x180);
-    func_0035AB88(&name, 0);
+    Octaword_fromText(&name, 0);
     func_00275460(m, parent, *a, *b, self->params->second, &name);
     m->position = *pos;
     self->model = m;

@@ -12,7 +12,7 @@ struct Owner {
     u8 pad[0x170];
     void *model;
 };
-struct State {
+struct EntityState {
     void *vptr;
     u8 pad[0x10];
     Owner *owner;
@@ -20,7 +20,7 @@ struct State {
     f32 clock;
     u8 end[0xC];
 };
-struct Self {
+struct HandDownState {
     u8 pad[0x14];
     Owner *owner;
     u8 pad18[0x28];
@@ -32,7 +32,7 @@ extern "C" {
 extern const char D_00718B08[], D_00718BC0[], D_00718DB0[], D_00718DD8[], D_00718DE8[], D_00718DF8[], D_00718E08[],
     D_00718E18[], D_00718E28[], D_00718E38[], D_00718E50[], D_00718E68[], D_00718E80[], D_00718E98[], D_00718EA8[],
     D_00718EB8[], D_00718EC8[];
-extern char D_006B5458[];
+extern char HandUpState_vtable[];
 extern f32 D_00635488;
 void func_0037C0D8(const char *);
 s32 func_0037F044(void *);
@@ -45,12 +45,12 @@ void func_0037F2B8(void *, const Name &, const Name &);
 void func_00441F40(Matrix *);
 s32 func_0037EF48(void *, const Name &, Matrix *);
 s32 func_0036252C(const Name *, s128, s32, s32, u8, s32, u8, f32);
-void func_0037A738(f32 *, f32);
-f32 func_0037A6E4(f32 *);
-Name func_0035AB88(const char *) throw();
-void func_00378100(State *, const Name &);
-void func_0037A6DC(f32 *, f32);
-void func_003781D0(Self *, State *);
+void Timer_advance(f32 *, f32);
+f32 Timer_get(f32 *);
+Name Octaword_fromText(const char *) throw();
+void EntityState_construct_base(EntityState *, const Name &);
+void Timer_set(f32 *, f32);
+void func_003781D0(HandDownState *, EntityState *);
 }
 
 static inline Vec origin(const Matrix &m)
@@ -69,7 +69,7 @@ static inline Vec origin(const Matrix &m)
     return pos;
 }
 
-extern "C" void func_005E2098(Self *self)
+extern "C" void HandDownState_onUpdate(HandDownState *self)
 {
     func_0037C0D8(D_00718B08);
     if (self->landed == 0) {
@@ -111,12 +111,12 @@ extern "C" void func_005E2098(Self *self)
             func_0037C0D8(D_00718B08);
         }
     } else if (self->landed == 1) {
-        func_0037A738(&self->clock, 1.0f);
-        if (func_0037A6E4(&self->clock) > 1.5f) {
-            State *next = new State;
-            func_00378100(next, func_0035AB88(D_00718EC8));
-            next->vptr = D_006B5458;
-            func_0037A6DC(&next->clock, 0.0f);
+        Timer_advance(&self->clock, 1.0f);
+        if (Timer_get(&self->clock) > 1.5f) {
+            EntityState *next = new EntityState;
+            EntityState_construct_base(next, Octaword_fromText(D_00718EC8));
+            next->vptr = HandUpState_vtable;
+            Timer_set(&next->clock, 0.0f);
             func_003781D0(self, next);
         }
     }

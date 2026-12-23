@@ -69,7 +69,7 @@ void func_0028E758(void *, s32, s32, const char *, const char *, const char *);
 void func_0028E96C(void *, s32, s32, const char *);
 void func_0028EA44(void *);
 void func_0028ED00(void *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 /* matching device: the unused s32 result is dropped. */
 void func_00362178(const Name &);
 /* matching device: the flag is s32 here and bool in the definition. */
@@ -168,7 +168,7 @@ struct Music {
             func_00362D14(handle, 0);
             func_00362C1C(handle);
             Name empty;
-            func_0035AB88(&empty, "");
+            Octaword_fromText(&empty, "");
             name = empty;
         }
         playing = false;
@@ -179,7 +179,7 @@ struct Music {
         stop();
         fading = false;
         Name text;
-        func_0035AB88(&text, file);
+        Octaword_fromText(&text, file);
         name = text;
         handle = func_00362A4C(file, 1);
         volume = 1.0f;
@@ -294,7 +294,7 @@ static inline Anim *createAnim(s32 group)
 static inline void play(const char *text)
 {
     Name name;
-    func_0035AB88(&name, text);
+    Octaword_fromText(&name, text);
     func_00362178(name);
 }
 
@@ -439,7 +439,7 @@ void Obj::SelectFortune(Step *step)
         Actor *actor;
         {
             Name variant;
-            func_0035AB88(&variant, "default");
+            Octaword_fromText(&variant, "default");
             actor = func_0025DA0C(stage, shown, variant);
         }
         {
@@ -480,7 +480,7 @@ void Obj::SelectFortune(Step *step)
             Name spare;
             Name variant;
             sprintf(key, "ape_name%d", best->index);
-            func_0035AB88(&variant, "default");
+            Octaword_fromText(&variant, "default");
             text = func_001E8BE8("monkeytext", key, variant);
             state[3] = 4;
         } else {
@@ -541,7 +541,7 @@ void Obj::SelectFortune(Step *step)
             Pair chosen = *func_00256F00(&menu);
             void *table = func_00271668();
             Name name;
-            func_0035AB88(&name, texts[chosen.b]);
+            Octaword_fromText(&name, texts[chosen.b]);
             if ((u8)func_003713F8(table, name) == 1) {
                 result = 1;
                 func_0025B284(step, 10);

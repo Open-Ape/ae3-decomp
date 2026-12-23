@@ -35,7 +35,7 @@ struct Object {
 struct Name { s128 a, b; };
 extern "C" {
 Model *_Znwj(u32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_00275460(Model *, void *, s128, s128, Name *, Name *);
 void func_00275DD8(Model *, Name *);
 void func_00275EB8(Model *, s32);
@@ -57,7 +57,7 @@ extern "C" void func_001A5AF4(Object *self, void *parent, Name *mode, const void
     /* matching device: finish the allocation before creating the name. */
     asm("" : "+r"(m));
     Name name;
-    func_0035AB88(&name, 0);
+    Octaword_fromText(&name, 0);
     func_00275460(m, parent, *a, *b, mode, &name);
     m->flagBC = true;
     m->position = *pos;

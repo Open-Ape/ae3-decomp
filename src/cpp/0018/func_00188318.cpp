@@ -59,7 +59,7 @@ extern const char D_006D0240[], D_006D0258[];
 extern const Name D_006D01A0, D_006D01C0, D_006D01E0, D_006D0200, D_006D0220;
 Record *func_003177D0(const Name *);
 s32 snprintf(char *, u32, const char *, ...);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 Table *func_0018A844(const Name *, u8);
 s32 func_001CEC08();
 void *func_00246F88(const char *, s32);
@@ -105,13 +105,13 @@ extern "C" s32 func_00188318(Actor *self, void *parent, const Name *key, const N
     if (skip)
         return 0;
     snprintf(path, sizeof(path), D_006D0240);
-    func_0035AB88(&name, path);
+    Octaword_fromText(&name, path);
     self->clips = func_0018A844(&name, 1);
     void *db = func_00246F88(D_006D0258, func_001CEC08());
     name = *key;
     Profile *profile = func_001CEBC4(db, &name);
     Model *model = _Znwj(0x180);
-    func_0035AB88(&name, 0);
+    Octaword_fromText(&name, 0);
     func_00275460(model, parent, *a, *b, &profile->body, &name);
     model->position = *pos;
     self->model = model;

@@ -3,7 +3,7 @@
 typedef struct {
     s128 lo, hi;
 } Name;
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void func_00441F40(void *);
 extern M2C_UNK D_006AFF38;
 extern M2C_UNK D_006F0DB8;
@@ -24,9 +24,9 @@ void func_0052B048(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x118) = 0;
     M2C_FIELD(arg0, s32 *, 0x140) = 0;
     M2C_FIELD(arg0, s32 *, 0x144) = 0;
-    *(Name *)(arg0 + 0x150) = func_0035AB88((const char *)&D_006F12F8);
-    *(Name *)(arg0 + 0x170) = func_0035AB88((const char *)&D_006F1580);
-    *(Name *)(arg0 + 0x190) = func_0035AB88((const char *)&D_006F0DB8);
+    *(Name *)(arg0 + 0x150) = Octaword_fromText((const char *)&D_006F12F8);
+    *(Name *)(arg0 + 0x170) = Octaword_fromText((const char *)&D_006F1580);
+    *(Name *)(arg0 + 0x190) = Octaword_fromText((const char *)&D_006F0DB8);
     i = 0;
     do {
         entry = (void *)(i + (u32)arg0);

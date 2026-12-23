@@ -56,7 +56,7 @@ s32 func_00288684(s32, const char *);
 Anim *func_002886C0(s32);
 void func_00288AB0(Anim *, s32, s32, s32);
 void func_00288BD4(Anim *, s32, u8);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 /* matching device: the unused s32 result is dropped. */
 void func_00362178(const Name &);
 /* matching device: the flag is s32 here and bool in the definition. */
@@ -113,7 +113,7 @@ struct Music {
             func_00362D14(handle, 0);
             func_00362C1C(handle);
             Name empty;
-            func_0035AB88(&empty, "");
+            Octaword_fromText(&empty, "");
             name = empty;
         }
         playing = false;
@@ -123,7 +123,7 @@ struct Music {
         stop();
         fading = false;
         Name text;
-        func_0035AB88(&text, file);
+        Octaword_fromText(&text, file);
         name = text;
         handle = func_00362A4C(file, 1);
         volume = 1.0f;
@@ -220,7 +220,7 @@ static inline Anim *createAnim(s32 group)
 static inline void play(const char *text)
 {
     Name name;
-    func_0035AB88(&name, text);
+    Octaword_fromText(&name, text);
     func_00362178(name);
 }
 

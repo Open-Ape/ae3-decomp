@@ -2,7 +2,7 @@
 // (placeholder class names; see tools/cpp_dtors.py)
 #include "common.h"
 
-extern "C" void func_0020B3B8(void *);
+extern "C" void EntityHandle_destruct(void *);
 
 struct C_006B3BA0 {
     u8 pad004[0x5C];
@@ -13,5 +13,5 @@ struct C_006B3BA0 {
 
 C_006B3BA0::~C_006B3BA0()
 {
-    func_0020B3B8(&member60);
+    EntityHandle_destruct(&member60);
 }

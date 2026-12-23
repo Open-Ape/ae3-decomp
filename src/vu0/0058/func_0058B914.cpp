@@ -61,7 +61,7 @@ extern const char D_0070B720[], D_0070B888[], D_0070B898[], D_0070B8A8[], D_0070
 extern f32 D_00635488;
 extern Hud *D_00697154;
 extern void *D_00697CF0;
-void func_00239324(const Name &, const char *, u128, u128, void *);
+void ExploadeEntity_create(const Name &, const char *, u128, u128, void *);
 void func_00349B2C(void *, const char *);
 void func_003497A8(void *, s32);
 void func_00349EC8(void *, s32, f32);
@@ -82,7 +82,7 @@ s32 func_0058B914(Action *self)
     ahead = __builtin_mips5900_vadd(15, (Vec)withY(actor->position, actor->height), ahead, ahead);
     u128 normal = up();
     void *world = D_00697CF0;
-    func_00239324(Name(D_0070B860), effect, (u128)ahead, normal, world);
+    ExploadeEntity_create(Name(D_0070B860), effect, (u128)ahead, normal, world);
 
     void *sound = actor->sound;
     func_00349B2C(sound, D_0070B720);

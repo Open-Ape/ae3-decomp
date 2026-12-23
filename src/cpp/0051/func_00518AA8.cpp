@@ -55,7 +55,7 @@ struct Node;
 /* matching device: throw() leaves out the cleanup code of the new expressions. */
 extern "C" {
 extern const char D_006ED720[]; /* "_origin" */
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void func_0036F150(Pool *, s32 size, s32 count, s32 grow) throw();
 void *func_0036F1EC(Pool *) throw();
 void func_0036D498(Map *);
@@ -77,7 +77,7 @@ struct Node {
     Node(const char *n, u128 a, u128 b, u128 c, s32 count, s32 linked, s32 kind)
     {
         /* matching device: the name is passed as a temporary here, which gives it its own stack slot. */
-        func_00518E94(this, func_0035AB88(n), a, b, c, count, linked, kind);
+        func_00518E94(this, Octaword_fromText(n), a, b, c, count, linked, kind);
     }
     Node(const Entry *e)
     {
@@ -85,7 +85,7 @@ struct Node {
         u128 c = makeVec4(e->third[0], e->third[1], e->third[2], 0.0f);
         u128 b = makeVec4(e->second[0], e->second[1], e->second[2], e->second[3]);
         u128 a = makeVec4(e->first[0], e->first[1], e->first[2], e->first[3]);
-        Name key = func_0035AB88(e->name);
+        Name key = Octaword_fromText(e->name);
         func_00518E94(this, key, a, b, c, e->childCount, e->linked, e->kind);
     }
     void *operator new(__SIZE_TYPE__, Pool *pool) throw() { return func_0036F1EC(pool); }
@@ -106,7 +106,7 @@ extern "C" void func_00518AA8(Scene *self, const void *file)
     func_0036D498(map);
     Reader *reader = new Reader(file);
     self->pool = new Pool(sizeof(Node), reader->table->count + 1, 1);
-    insert(map, func_0035AB88(D_006ED720),
+    insert(map, Octaword_fromText(D_006ED720),
            new (self->pool) Node(D_006ED720, makeVec4(0.0f, 0.0f, 0.0f, 0.0f), makeVec4(0.0f, 0.0f, 0.0f, 0.0f),
                                  makeVec4(0.0f, 0.0f, 0.0f, 0.0f), 0, 0, 0));
     for (s32 i = 0; i < reader->table->count; i++) {
@@ -114,10 +114,10 @@ extern "C" void func_00518AA8(Scene *self, const void *file)
         Node *node = new (self->pool) Node(e);
         s32 j;
         for (j = 0; j < e->childCount; j++)
-            node->setChild(j, func_0035AB88(e->children[j]));
+            node->setChild(j, Octaword_fromText(e->children[j]));
         if (e->linked)
-            node->setChild(j, func_0035AB88(e->children[j]));
-        insert(map, func_0035AB88(e->name), node);
+            node->setChild(j, Octaword_fromText(e->children[j]));
+        insert(map, Octaword_fromText(e->name), node);
     }
     delete reader;
 }

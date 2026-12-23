@@ -34,11 +34,11 @@ extern const char D_006D4CA0[], D_006D4CB0[], D_006D4CC0[];
 s32 func_00275ED4(Model *, s32);
 Matrix func_00277E6C(Model *, const Name *);
 void func_0027641C(Matrix *, Model *, const Name *);
-void *func_0023920C(const Name *, const char *, Vec, Vec, void *);
-void *func_00238F88(const Name *, const char *, Vec, Vec, void *, s32);
-void *func_00239290(const Name *, const char *, Vec, Vec, s32, void *);
+void *ParalyzerEntity_create(const Name *, const char *, Vec, Vec, void *);
+void *MissileEntity_create(const Name *, const char *, Vec, Vec, void *, s32);
+void *ReturnBulletEntity_create(const Name *, const char *, Vec, Vec, s32, void *);
 s32 func_0023944C(void *, void *);
-void func_0020B3F4(void *, s32);
+void EntityHandle_assign(void *, s32);
 void func_00441F40(Matrix *);
 }
 
@@ -99,8 +99,8 @@ extern "C" void func_001B010C(Actor *self, s32 event)
         Vec direction = normalized(add(self->model->direction, pack(0.0f, -0.3f, 0.0f, 0.0f)));
         void *target = self->target;
         name = D_006D4BA0;
-        if (func_0023944C(func_0023920C(&name, D_006D4CA0, (Vec)m.pos, direction, target), &self->beam)) {
-            func_0020B3F4(&self->beam.handle, self->id);
+        if (func_0023944C(ParalyzerEntity_create(&name, D_006D4CA0, (Vec)m.pos, direction, target), &self->beam)) {
+            EntityHandle_assign(&self->beam.handle, self->id);
             self->beam.active = false;
         }
         break;
@@ -115,7 +115,7 @@ extern "C" void func_001B010C(Actor *self, s32 event)
         Vec direction = normalized(axis);
         Vec from = add((Vec)muzzle.pos, scale(unitVector(axis), 5.0f));
         name = D_006D4C80;
-        func_00239290(&name, D_006D4CB0, from, direction, self->id, target);
+        ReturnBulletEntity_create(&name, D_006D4CB0, from, direction, self->id, target);
         break;
     }
     case 1: {
@@ -133,8 +133,8 @@ extern "C" void func_001B010C(Actor *self, s32 event)
             m.pos = (s128)p;
             void *target = self->target;
             name = D_006D4BE0;
-            if (func_0023944C(func_00238F88(&name, D_006D4CC0, add(p, scale(z, 5.0f)), z, target, self->id), slot)) {
-                func_0020B3F4(&self->shots.handle, self->id);
+            if (func_0023944C(MissileEntity_create(&name, D_006D4CC0, add(p, scale(z, 5.0f)), z, target, self->id), slot)) {
+                EntityHandle_assign(&self->shots.handle, self->id);
                 ++self->shots.count;
             }
         }
@@ -148,8 +148,8 @@ extern "C" void func_001B010C(Actor *self, s32 event)
             m.pos = (s128)p;
             void *target = self->target;
             name = D_006D4C20;
-            if (func_0023944C(func_00238F88(&name, D_006D4CC0, add(p, scale(z, 5.0f)), z, target, self->id), slot)) {
-                func_0020B3F4(&self->shots.handle, self->id);
+            if (func_0023944C(MissileEntity_create(&name, D_006D4CC0, add(p, scale(z, 5.0f)), z, target, self->id), slot)) {
+                EntityHandle_assign(&self->shots.handle, self->id);
                 ++self->shots.count;
             }
         }

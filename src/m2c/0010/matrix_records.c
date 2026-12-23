@@ -3,7 +3,7 @@
 typedef struct { s128 data[4]; } Matrix;
 extern Matrix D_0072DD10;
 
-Matrix *func_0045D30C(Matrix *out) {
+Matrix *boss_Goliac2_getWorldMatrix(Matrix *out) {
     *out = D_0072DD10;
     return out;
 }

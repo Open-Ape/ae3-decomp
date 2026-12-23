@@ -14,8 +14,8 @@ typedef struct {
 
 /* matching device: vf0 supplies zero and one. */
 register Vec unit asm("vf0");
-void func_0032734C(void *, s32, s128, s128, s32, s32);
-void func_0020AF68(void *);
+void BulletEntity_hro_laser_create(void *, s32, s128, s128, s32, s32);
+void Entity_kill(void *);
 
 static inline Vec Dot(Vec v, Vec b)
 {
@@ -47,10 +47,10 @@ s32 func_0032744C(State *self, s128 dir, s128 normal, u8 force)
             Vec direction = __builtin_mips5900_vmulf(15, bounce, inv, bounce);
             Vec start = __builtin_mips5900_vsub(15, self->pos, v, self->pos);
             ++self->count;
-            func_0032734C(self->owner, 0, (s128)start, (s128)direction, self->limit, self->count);
+            BulletEntity_hro_laser_create(self->owner, 0, (s128)start, (s128)direction, self->limit, self->count);
             ok = 1;
         }
     }
-    func_0020AF68(self);
+    Entity_kill(self);
     return ok;
 }

@@ -12,7 +12,7 @@ void func_00352990(void *, s32);
 typedef struct {
     s128 a, b;
 } Name;
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void func_00584E28(s32 *);
 void func_00584F30();
 extern f32 D_00635488;
@@ -71,7 +71,7 @@ void func_00583460(void *arg0, s32 arg1) {
         func_00330AE8(arg0, 0);
         child = _Znwj(0xB0);
         func_00350D00((s32) & (M2C_FIELD(sp, M2C_UNK *, 0x80)), 2, (s32)&D_0070A1F8);
-        *((Name *)(&(M2C_FIELD(sp, M2C_UNK *, 0xA0)))) = func_0035AB88((const char *)(&D_0070A200));
+        *((Name *)(&(M2C_FIELD(sp, M2C_UNK *, 0xA0)))) = Octaword_fromText((const char *)(&D_0070A200));
         func_0033BE88(child, &(M2C_FIELD(sp, M2C_UNK *, 0x80)), &(M2C_FIELD(sp, M2C_UNK *, 0xA0)), 0);
         M2C_FIELD(child, M2C_UNK **, 0) = &D_006B1DF8;
         M2C_FIELD(child, void **, 0xA0) = arg0;

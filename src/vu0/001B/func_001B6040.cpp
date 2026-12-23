@@ -102,8 +102,8 @@ extern Name D_007353C0;
 
 extern "C" {
 s128 func_0044BD3C(f32 x, f32 y, f32 z, f32 w);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 v4sf *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 void func_001B5A98(void *, Model *);
 s32 func_0018BEDC(void *, Name *, Matrix *, s32);
@@ -123,8 +123,8 @@ static inline Matrix operator*(const Matrix &a, const Matrix &b)
 static inline Matrix RotX(f32 a)
 {
     Matrix m;
-    f32 s = func_0036DA14(a);
-    f32 c = func_0036DBF4(a);
+    f32 s = fastSin(a);
+    f32 c = fastCos(a);
     u128 r0 = MakeVec4(1.0f, 0.0f, 0.0f, 0.0f);
     u128 r1 = func_0044BD3C(0.0f, c, s, 0.0f);
     u128 r2 = func_0044BD3C(0.0f, -s, c, 0.0f);

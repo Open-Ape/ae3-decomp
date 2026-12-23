@@ -1,6 +1,7 @@
-// func_004FDFF4: unlinks the node whose 32-byte name equals *name from the singly linked list at self+0x10
-// (next pointer at node+0x64), then frees it with func_0036F274(self, node). Returns 1 if found, 0 otherwise.
-// The free call is written in both arms of the unlink; cross-jumping merges them, leaving the a0 copy in each arm like retail.
+// func_004FDFF4: unlinks the node whose 32-byte name equals *name from the singly linked list at self+0x10 (next
+// pointer at node+0x64), then frees it with func_0036F274(self, node). Returns 1 if found, 0 otherwise. The free
+// call is written in both arms of the unlink; cross-jumping merges them, leaving the a0 copy in each arm like
+// retail.
 #include "common.h"
 typedef int v4si __attribute__((vector_size(16)));
 

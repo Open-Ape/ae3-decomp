@@ -54,7 +54,7 @@ extern const Option D_0063F5E8, D_006D5CF8;
 extern const char D_006D5D20[];
 Object *func_00181598(Object *);
 Matrix func_00277E6C(Model *, const Name &);
-Object *func_00180F28(const Name &, const Name &, s32, Vec, Vec, Vec);
+Object *EnemyEntity_create(const Name &, const Name &, s32, Vec, Vec, Vec);
 s32 snprintf(char *, u32, const char *, ...);
 Vec func_00187254(void *, Vec);
 void *func_00271710();
@@ -98,7 +98,7 @@ extern "C" s32 func_001B7380(Spawner *self)
     Matrix m = func_00277E6C(body, D_00735240);
     union { Name name; char text[32]; } tmp;
     tmp.name = D_006D5CB0;
-    obj = func_00180F28(tmp.name, self->settings->type, 0, m.row[3], back, scale);
+    obj = EnemyEntity_create(tmp.name, self->settings->type, 0, m.row[3], back, scale);
     Effect *effect = obj->ops->lookup(obj, D_006D56D0);
     effect->ops->setOwner(effect, self->owner);
     effect->ops->configure(effect, 2, &D_0063F5E8);

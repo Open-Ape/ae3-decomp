@@ -53,12 +53,12 @@ void func_004F2D1C(char *p) {
     *(void **)(p + 0) = D_006A31D0;
 }
 
-void func_004FB90C(void) {
+void ExploadeEntity_onKill(void) {
 }
 
-extern char D_006A2E98[];
-void func_004FBD8C(char *p) {
-    *(void **)(p + 0) = D_006A2E98;
+extern char Entity_vtable[];
+void ExploadeEntity_destruct(char *p) {
+    *(void **)(p + 0) = Entity_vtable;
 }
 
 void func_004FC0EC(void) {

@@ -16,9 +16,9 @@ struct Ev_0010E10C {
 extern "C" {
 extern const void *D_006A3A88;
 extern const void *D_006A3638;
-void func_0020B2FC(Sub_0010E10C *s, void *obj) throw();
-void func_0020B350(Sub_0010E10C *s, Sub_0010E10C *o) throw();
-void func_0020B3B8(Sub_0010E10C *s) throw();
+void EntityHandle_constructOrEmpty(Sub_0010E10C *s, void *obj) throw();
+void EntityHandle_copy_construct(Sub_0010E10C *s, Sub_0010E10C *o) throw();
+void EntityHandle_destruct(Sub_0010E10C *s) throw();
 void func_0015DC68(void *slot, Ev_0010E10C *ev) throw();
 }
 
@@ -28,10 +28,10 @@ extern "C" void func_0010E10C(List_0010E10C *self, void *a1, s32 idx, s32 value,
 {
     Ev_0010E10C ev;
     Sub_0010E10C tmp;
-    func_0020B2FC(&tmp, a1);
+    EntityHandle_constructOrEmpty(&tmp, a1);
     ev.value = value;
     ev.vt = &D_006A3A88;
-    func_0020B350(&ev.sub, &tmp);
+    EntityHandle_copy_construct(&ev.sub, &tmp);
     ev.a = a;
     ev.b = b;
     ev.c = c;
@@ -40,7 +40,7 @@ extern "C" void func_0010E10C(List_0010E10C *self, void *a1, s32 idx, s32 value,
     ev.e = e;
     func_0015DC68(self->items + offset, &ev);
     ev.vt = &D_006A3A88;
-    func_0020B3B8(&ev.sub);
+    EntityHandle_destruct(&ev.sub);
     ev.vt = &D_006A3638;
-    func_0020B3B8(&tmp);
+    EntityHandle_destruct(&tmp);
 }

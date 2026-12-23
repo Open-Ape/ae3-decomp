@@ -1,7 +1,7 @@
-// func_004CDED4: <unnamed>::OnceAllocator::OnceAllocator(int) (name from the game's own debug text at 0x006DC138),
-// and the destructor of the class, func_004CE344. The allocator has one buffer and always gives out the same one, for
-// files that are read one after the other. In the game the class is in a nameless namespace. The names of the members
-// are inferred.
+// OnceAllocator_construct: <unnamed>::OnceAllocator::OnceAllocator(int) (name from the game's own debug text at
+// 0x006DC138), and the destructor of the class, OnceAllocator_destruct. The allocator has one buffer and always
+// gives out the same one, for files that are read one after the other. In the game the class is in a nameless
+// namespace. The names of the members are inferred.
 #include "common.h"
 
 /* The virtual tables are in the game's data. */
@@ -48,7 +48,7 @@ struct OnceAllocator : B_0024D358 {
 OnceAllocator::~OnceAllocator() { func_0036EDE8(buffer); }
 
 #ifdef VERSION_SCPS_15096
-extern "C" void func_004CDED4(void *place) { new (place) OnceAllocator; }
+extern "C" void OnceAllocator_construct(void *place) { new (place) OnceAllocator; }
 #else
-extern "C" void func_004CDED4(void *place, int size) { new (place) OnceAllocator(size); }
+extern "C" void OnceAllocator_construct(void *place, int size) { new (place) OnceAllocator(size); }
 #endif

@@ -1,5 +1,5 @@
 // Looks up D_00745168 + key in the global std::map<std::string, Entry *> D_00745158 and returns the Name built
-// from the entry's string (func_0035AB88), or from def when the key is missing.
+// from the entry's string (Octaword_fromText), or from def when the key is missing.
 // func_0049BF08 = operator+(const string &, const string &), func_005E6408 = map::find,
 // func_005E69A8 = map::operator[], func_00626FB0 = string copy ctor, D_0072BFB4 = string terminal (c_str).
 #include "common.h"
@@ -18,7 +18,7 @@ void func_00626FB0(String *d, const String *s) throw();
 void func_00626D48(Rep *r, Alloc *a) throw();
 void func_00626C70(Alloc *a) throw();
 void func_00626C68(String *s) throw();
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 }
 
 struct String {
@@ -73,7 +73,7 @@ extern "C" Name func_0037BDC8(const char *key, const char *def)
     String k = D_00745168 + String(key);
     if (D_00745158.find(k) != D_00745158.end()) {
         String s(D_00745158[k]->name);
-        return func_0035AB88(s.c_str());
+        return Octaword_fromText(s.c_str());
     }
-    return func_0035AB88(def);
+    return Octaword_fromText(def);
 }

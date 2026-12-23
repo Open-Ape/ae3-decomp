@@ -59,7 +59,7 @@ void func_0038B5C0(Display *, s32, const char *, const char *, Name);
 void func_0038B9C4(Display *, s32, s32);
 void func_0038BC28(Display *, s32, s128);
 void func_0038BC98(Display *, s32, s128);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s32 func_0012FAB8(FilmList *);
 Film *func_0012FAC8(FilmList *, s32);
 Film *func_0012FB3C(FilmList *);
@@ -138,7 +138,7 @@ extern "C" void func_00123F40(FilmMenu *self, u8 redraw)
             else if (film->kind == 2)
                 func_0038B320(panel, *(self->titles + i), "cinema_text", film->title);
             else
-                func_0038B5C0(panel, *(self->titles + i), "cinema_text", "cinema_add_002", func_0035AB88("default"));
+                func_0038B5C0(panel, *(self->titles + i), "cinema_text", "cinema_add_002", Octaword_fromText("default"));
 #endif
             func_0038BC28(panel, *(self->titles + i), Vec4(0.6f, 0.6f, 0.6f, 0.0f));
             func_0038BC98(panel, *(self->titles + i), Vec4(0.14999999f, i * 0.08f + 0.234f, 0.0f, 0.0f));
@@ -174,7 +174,7 @@ extern "C" void func_00123F40(FilmMenu *self, u8 redraw)
     if (film->kind >= 10)
         func_0038B320(panel, self->comment, "cinema_text", film->comment);
     else if (film->kind == 0)
-        func_0038B5C0(panel, self->comment, "cinema_text", film->comment, func_0035AB88("default"));
+        func_0038B5C0(panel, self->comment, "cinema_text", film->comment, Octaword_fromText("default"));
     else if (film->kind == 1)
         func_0038B320(panel, self->comment, "cinema_text", film->comment);
     else if (film->kind == 2)
@@ -192,7 +192,7 @@ extern "C" void func_00123F40(FilmMenu *self, u8 redraw)
                 *(self->apes + line) = func_0038AE10(panel, 5, self->layer);
                 Name text;
                 sprintf((char *)&text, "ape_name%d", *(film->apes + i));
-                func_0038B5C0(panel, *(self->apes + line), "monkeytext", (const char *)&text, func_0035AB88("default"));
+                func_0038B5C0(panel, *(self->apes + line), "monkeytext", (const char *)&text, Octaword_fromText("default"));
                 func_0038BC28(panel, *(self->apes + line), Vec4(0.5f, 0.5f, 1.0f, 0.0f));
                 func_0038BC98(panel, *(self->apes + line), Vec4(0.8f, line * 0.05f + 0.546f, 1.0f, 0.0f));
                 func_0038B9C4(panel, *(self->apes + line), 1);

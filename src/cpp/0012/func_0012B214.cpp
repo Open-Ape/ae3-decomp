@@ -58,7 +58,7 @@ void func_0026CCF0(f32);
 void func_0026CD6C(f32);
 /* matching device: the matched definition returns an untyped pointer. */
 Table *func_002716BC();
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s32 func_00362178(Name);
 /* matching device: the matched definition returns a s32. */
 void *func_003704E8(s32);
@@ -120,7 +120,7 @@ extern "C" void func_0012B214()
         sprintf(text, "\xe3\x81\x97\xe3\x82\x85\xe3\x81\xa4\xe3\x81\x88\xe3\x82\x93");
         D_0072F228[1].Set(func_001E8D68(D_006C68F0, text));
 #else
-        D_0072F228[1].Set(func_001E8BE8(D_006C68F0, D_006C69B8, func_0035AB88(D_006C69B0)));
+        D_0072F228[1].Set(func_001E8BE8(D_006C68F0, D_006C69B8, Octaword_fromText(D_006C69B0)));
 #endif
         Show(&D_0072F228[1]);
         Place(&D_0072F228[1], D_0072F258 + 144.0f);
@@ -129,7 +129,7 @@ extern "C" void func_0012B214()
             if (entry->lines[i] != -1) {
                 Name name;
                 sprintf((char *)&name, D_006C69C8, entry->lines[i]);
-                D_0072F228[slot].Set(func_001E8BE8(D_006C69D8, (char *)&name, func_0035AB88(D_006C69B0)));
+                D_0072F228[slot].Set(func_001E8BE8(D_006C69D8, (char *)&name, Octaword_fromText(D_006C69B0)));
                 Show(&D_0072F228[slot]);
                 Place(&D_0072F228[slot], (slot * 24 + 144) + D_0072F258);
                 ++slot;
@@ -140,7 +140,7 @@ extern "C" void func_0012B214()
         sprintf(text, "\xe3\x82\xab\xe3\x83\xb3\xe3\x83\x88\xe3\x82\xaf");
         D_0072F228[6].Set(func_001E8D68(D_006C68F0, text));
 #else
-        D_0072F228[6].Set(func_001E8BE8(D_006C68F0, D_006C69E8, func_0035AB88(D_006C69B0)));
+        D_0072F228[6].Set(func_001E8BE8(D_006C68F0, D_006C69E8, Octaword_fromText(D_006C69B0)));
 #endif
         Show(&D_0072F228[6]);
         Place(&D_0072F228[6], D_0072F258 + 384.0f);
@@ -148,7 +148,7 @@ extern "C" void func_0012B214()
         D_0072F228[7].Set(func_001E8D68(D_006C68F0, entry->label));
 #else
         if (!entry->useTitle)
-            D_0072F228[7].Set(func_001E8BE8(D_006C68F0, entry->label, func_0035AB88(D_006C69B0)));
+            D_0072F228[7].Set(func_001E8BE8(D_006C68F0, entry->label, Octaword_fromText(D_006C69B0)));
         else
             D_0072F228[7].Set(func_001E8D68(D_006C68F0, entry->label));
 #endif

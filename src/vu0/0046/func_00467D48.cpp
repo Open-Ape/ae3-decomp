@@ -1,4 +1,5 @@
-#include "common.h"
+#include "game/entity/boss_bossBase.h"
+#include "game/entity/boss_Drag.h"
 #include "m2c_ee_packed.h"
 
 /* matching device: -mvu0-use-vf1-vf31 enables VU0 arithmetic. */
@@ -36,18 +37,8 @@ struct Handle { u8 data[4]; };
 struct Matrix { s128 rows[4]; };
 
 /* Position, direction, timers and effect fields are inferred from the movement and effect calls. */
-struct Actor {
-    u8 gap0[0x60];
-    s32 state;
-    u8 gap64[8];
-    f32 delay;
-    u8 gap70[4];
-    s32 counter;
-    u8 busy, gap79[2], flag, gap7C[0x64];
-    void *model;
-    u8 gapE4[0xC];
-    s128 position; Vec direction;
-    u8 gap110[0x20];
+struct Actor : boss_bossBase {
+    u8 gap124[0x130 - 0x124];
     Vec offset;
     u8 gap140[4];
     u8 active; bool alternate; u8 gap146[2];
@@ -60,7 +51,7 @@ struct Actor {
     Handle effect;
     u8 gap500[0x620], fieldB20[0xE0], fieldC00[0xE0], fieldCE0[0x12E0];
     u8 field1FC0[0x80], field2040[0x100], field2140[0x700], field2840[0x1B0];
-    Vec origin;
+    Vec start;
     f32 travel;
     u8 gap2A04[0xC];
     Vec goal, velocity;
@@ -68,12 +59,8 @@ struct Actor {
     f32 value, duration, target, rate;
     u8 gap2A84[0x2E0];
     u8 field2D64[4];
-};
 
-struct Shot {
-    u8 gap0[0x70];
-    Vec offset;
-    u8 gap80[0x10];
+    Actor();
 };
 
 extern "C" {
@@ -107,10 +94,12 @@ s32 func_001651E4(Handle *);
 void func_0016525C(Handle *, s32);
 void func_00168838(f32, f32);
 void func_00207F90(void *);
-s32 func_00221644();
+Entity *getPlayer();
 void func_00462C7C(Actor *, s32);
-void func_00468E50(Shot *, s32, s32, f32);
+void boss_Drag_construct(boss_Drag *, Entity *, s32, f32);
 }
+
+static inline s128 &Bits(simd::Vector &v) { return *(s128 *)&v; }
 
 static inline Vec Pack(f32 x, f32 y, f32 z, f32 w)
 {
@@ -162,7 +151,7 @@ static inline s128 SetW(s128 v, f32 w)
 /* 1 when the first three words are equal. */
 static inline s64 IsAt(Actor *p, s128 place)
 {
-    s128 from = SetW(p->position, 0.0f);
+    s128 from = SetW(Bits(p->origin), 0.0f);
     s128 to = SetW(place, 0.0f);
     return m2c_ee_eq128(from, to);
 }
@@ -183,7 +172,7 @@ static inline void StopEffect(Actor *p)
 }
 
 /* matching device: the setter keeps this 1 apart from the later one, which would otherwise share a saved register. */
-static inline void Enable(Actor *p, s32 on) { p->flag = on; }
+static inline void Enable(Actor *p, s32 on) { *(u8 *)&p->f7B = on; }
 
 static inline void Show(void *part, s32 on)
 {
@@ -195,8 +184,8 @@ extern "C" void func_00467D48(Actor *p)
 {
     s128 home = m2c_ee_vec4_bits(0.0f, 13.0f, -250.0f, 1.0f);
     s32 state = -1;
-    if (!p->busy && !(p->delay > 0.0f))
-        state = p->state;
+    if (!p->awaitsMotion && !(p->stepDelay > 0.0f))
+        state = p->step;
     switch (state) {
     case -1:
         break;
@@ -207,12 +196,12 @@ extern "C" void func_00467D48(Actor *p)
             func_00104434(p, 4);
         } else {
             Show(p->field2D64, 0);
-            p->flag = 0;
+            p->f7B = 0;
             Track(p, p->fieldB20);
             func_0010CD14(p->fieldB20);
             func_0010CD14(p->field1FC0);
             func_00104470(p, 1);
-            p->delay = 0.3f;
+            p->stepDelay = 0.3f;
         }
         break;
     case 1:
@@ -221,15 +210,15 @@ extern "C" void func_00467D48(Actor *p)
         p->rate = -p->value / p->duration;
         func_0010AD6C(p->field150, 0);
         func_00104470(p, 1);
-        p->delay = 0.3f;
+        p->stepDelay = 0.3f;
         break;
     case 2:
-        p->position = home;
+        Bits(p->origin) = home;
         func_0010CD14(p->field2040);
         Track(p, p->fieldC00);
         func_0010CD3C(p->fieldC00, 1);
         func_00104470(p, 1);
-        p->delay = 0.3f;
+        p->stepDelay = 0.3f;
         break;
     case 3:
         p->target = 1.0f;
@@ -242,19 +231,19 @@ extern "C" void func_00467D48(Actor *p)
         p->direction = Pack(0.0f, 0.0f, 1.0f, 0.0f);
         p->offset = Pack(0.0f, 0.0f, 0.0f, 0.0f);
         func_00104470(p, 1);
-        p->counter = 0;
-        p->busy = 1;
+        p->awaitedMotion = 0;
+        p->awaitsMotion = 1;
         Show(p->field2D64, 0);
         break;
     case 4:
-        p->flag = 0;
+        p->f7B = 0;
         if (p->distance > 150.0f || !p->alternate)
             func_00104470(p, 1);
         break;
     case 5: {
         func_00105380(p->field410);
         func_0010CD64(p->fieldCE0, 0.8f);
-        Vec above = Add((Vec)p->position, Pack(0.0f, 25.0f, 0.0f, 0.0f));
+        Vec above = Add((Vec)Bits(p->origin), Pack(0.0f, 25.0f, 0.0f, 0.0f));
         func_0010D080(p->fieldCE0, (s128)above);
         Vec ahead = Normalize(Pack(0.0f, 0.0f, 1.0f, 0.0f));
         func_0010D0BC(p->fieldCE0, (s128)ahead);
@@ -263,28 +252,28 @@ extern "C" void func_00467D48(Actor *p)
         func_0010B1F0(0);
         func_0010EFE0(p->model, D_006BD210);
         p->stop = 0;
-        p->origin = (Vec)p->position;
+        p->start = (Vec)Bits(p->origin);
         p->goal = Pack(0.0f, 30.0f, -250.0f, 0.0f);
         p->travel = 4.0f;
-        p->velocity = Scale(Sub(p->goal, p->origin), 0.25f);
+        p->velocity = Scale(Sub(p->goal, p->start), 0.25f);
         func_00104470(p, 1);
-        p->delay = 0.8f;
+        p->stepDelay = 0.8f;
         break;
     }
     case 6: {
-        Shot *shot = (Shot *)operator new(sizeof(Shot));
-        func_00468E50(shot, func_00221644(), 0, 2.0f);
-        if (func_001062DC((s128)p->position) < 200.0f)
-            shot->offset = Pack(0.0f, 100.0f, 250.0f, 0.0f);
+        boss_Drag *shot = (boss_Drag *)operator new(sizeof(boss_Drag));
+        boss_Drag_construct(shot, getPlayer(), 0, 2.0f);
+        if (func_001062DC((s128)Bits(p->origin)) < 200.0f)
+            shot->velocity = Pack(0.0f, 100.0f, 250.0f, 0.0f);
         else
-            shot->offset = Pack(0.0f, 60.0f, 100.0f, 0.0f);
+            shot->velocity = Pack(0.0f, 60.0f, 100.0f, 0.0f);
         func_00168838(2.0f, 0.4f);
         func_00104470(p, 1);
         break;
     }
     case 7: {
         func_0010BCD0();
-        p->position = (s128)p->origin;
+        Bits(p->origin) = (s128)p->start;
         Point spot;
         spot.q = func_00108830();
         if (spot[2] > -20.0f)
@@ -297,25 +286,25 @@ extern "C" void func_00467D48(Actor *p)
         func_00108990(D_006BD2F8, 4.0f);
         func_001043E8(p->partner, 3, 1);
         func_00104470(p, 1);
-        p->delay = 2.0f;
+        p->stepDelay = 2.0f;
         break;
     case 9:
         func_00104470(p, 1);
-        p->delay = 0.5f;
+        p->stepDelay = 0.5f;
         break;
     case 10:
         func_00104470(p, 1);
         func_00105378(p->field410);
         func_0010BC58();
         func_0010B1F0(1);
-        p->delay = 0.2f;
+        p->stepDelay = 0.2f;
         break;
     case 11:
         p->alternate = 0;
-        p->position = D_0072DDD0;
+        Bits(p->origin) = D_0072DDD0;
         StopEffect(p);
         p->active = 0;
-        p->flag = 1;
+        p->f7B = 1;
         Show(p->field2D64, 1);
         func_00462C7C(p, 0);
         func_001043E8(p, 14, 1);

@@ -35,7 +35,7 @@ extern void *D_006477F8, *D_006477FC;
 extern bool D_0073B244;
 extern s32 D_0073B248;
 
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void func_003648AC(Name *);
 void func_0036EDFC(const char *);
 void *func_00281870();
@@ -98,7 +98,7 @@ static inline Track *createTrack(const char *name, const char *part, bool clearB
 
 extern "C" void func_004D1E38()
 {
-    Name name = func_0035AB88(D_006DE4F0);
+    Name name = Octaword_fromText(D_006DE4F0);
     func_003648AC(&name);
     func_0036EDFC(D_006DE500);
     name.hi = D_006DE4D0.hi;

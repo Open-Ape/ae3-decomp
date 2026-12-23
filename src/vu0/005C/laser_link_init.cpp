@@ -54,7 +54,7 @@ void *func_0027F8CC(void *, const Name *, const Matrix &, s32);
 void *func_00281870(void);
 /* matching device: the definition spells the pointers and the result with other types of the same size. */
 void *func_0028197C(void *, const Name *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 /* matching device: the definition returns a float vector. The quadword keeps the product in a general register. */
 s128 func_00359D08(void);
 /* matching device: the definition spells the second pointer as s32. */
@@ -167,7 +167,7 @@ extern "C" void func_005C35F4(Link *self, Name name, s32 effects, Name key)
     Matrix unit;
     Name text;
     identity(unit);
-    func_0035AB88(&text, D_00715F88);
+    Octaword_fromText(&text, D_00715F88);
     self->effect = text;
     self->bounces = 0;
     if (!key.empty()) {

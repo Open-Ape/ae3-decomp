@@ -7,14 +7,14 @@ typedef float Vec __attribute__((vector_size(16)));
 
 extern const char D_0071C6A8[];
 extern s32 D_006496FC;
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void *func_00207F78(void);
 u128 func_0037A948(void);
-void func_00382C14(s128);
+void tmpEntity_create(s128);
 
 void func_00382A6C(void)
 {
-    Name name = func_0035AB88(D_0071C6A8);
+    Name name = Octaword_fromText(D_0071C6A8);
     Name *current = func_00207F78();
     /* matching device: compare both packed halves with the EE name helper. */
     s32 match = 0;
@@ -26,6 +26,6 @@ void func_00382A6C(void)
         s128 xx = m2c_ee_ppacw_bits(0.0f, 0.0f);
         s128 yw = m2c_ee_ppacw_bits(0.0f, -20.0f);
         Vec delta = (Vec)m2c_ee_ppacw(yw, xx);
-        func_00382C14((s128)__builtin_mips5900_vadd(15, v, delta, v));
+        tmpEntity_create((s128)__builtin_mips5900_vadd(15, v, delta, v));
     }
 }

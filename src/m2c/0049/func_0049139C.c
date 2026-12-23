@@ -1,5 +1,5 @@
 #include "common.h"
 
 void func_0049139C(s32 arg0) {
-    func_0049136C(arg0 - 0x12C);
+    boss_Yellow_virtual_6C(arg0 - 0x12C);
 }

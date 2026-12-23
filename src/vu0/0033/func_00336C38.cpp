@@ -37,7 +37,7 @@ void func_00349C1C(void *, const char *, u128, s32);
 void func_00349D7C(void *, s32, f32);
 void func_00349CB8(void *, s32);
 void func_00165220(Handle *);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void *func_00165578(Handle *, const Name *, u128);
 Effect *func_0016533C(Handle *);
 }
@@ -68,7 +68,7 @@ static inline f32 atMost(f32 v, f32 high)
 static inline void setEffect(Handle &out, const char *text)
 {
     Handle handle;
-    Name name = func_0035AB88(text);
+    Name name = Octaword_fromText(text);
     func_00165578(&handle, &name, 0);
     out = handle;
 }

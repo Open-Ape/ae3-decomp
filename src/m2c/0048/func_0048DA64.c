@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_0048DA5C(s32);
+M2C_UNK boss_White_virtual_50(s32);
 
 void func_0048DA64(s32 arg0) {
-    func_0048DA5C(arg0 - 0x124);
+    boss_White_virtual_50(arg0 - 0x124);
 }

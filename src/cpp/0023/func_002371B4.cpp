@@ -38,11 +38,11 @@ extern const Name D_006E9170, D_006E9190, D_006E91B0, D_006E91D0, D_006E91F0, D_
 extern const StageNames D_006E9268;
 void *func_002716BC() throw();
 void func_003714F4(void *, const Name &, const Name &) throw();
-void func_0035AB88(Name *, const char *) throw();
+void Octaword_fromText(Name *, const char *) throw();
 void func_0025CC5C(EntryList *, const Name *) throw();
 }
 
-inline Name::Name(const char *text) { func_0035AB88(this, text); }
+inline Name::Name(const char *text) { Octaword_fromText(this, text); }
 inline EntryList::EntryList(const Name &name) { func_0025CC5C(this, &name); }
 
 /* The local copies alternate between two stack slots from one call to the next. */

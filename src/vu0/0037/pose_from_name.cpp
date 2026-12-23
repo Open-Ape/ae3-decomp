@@ -60,7 +60,7 @@ extern "C" {
 extern const char D_00719220[];
 extern const Name D_00719200;
 extern void *D_00649D60;
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 void func_00441F40(void *);
 const Record *func_0027240C(void *, const Name &);
 const Matrix *func_0037A1CC(Pose *);
@@ -92,7 +92,7 @@ static inline v4si MakeVec4(f32 x, f32 y, f32 z, f32 w)
 
 static inline bool IsNone(const Name &name)
 {
-    return name == func_0035AB88(D_00719220) || name.empty();
+    return name == Octaword_fromText(D_00719220) || name.empty();
 }
 
 static inline bool IsUnit(const Name &name)

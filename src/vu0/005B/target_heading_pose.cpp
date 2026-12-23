@@ -34,18 +34,18 @@ f32 func_0044C3A8(v4sf);
 f32 func_0044C3B8(v4sf);
 s128 func_0044C3C8(s128, f32);
 v4sf func_0044C3DC(v4sf, v4sf);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 Matrix *func_00359E74(Matrix *, v4sf);
 }
 
 static inline s128 AxisAngle(s128 axis, f32 rad)
 {
     f32 half = rad * 0.5f;
-    f32 sn = func_0036DA14(half);
+    f32 sn = fastSin(half);
     v4sf xyz = F(axis);
     s128 scaled = Q(__builtin_mips5900_vmulf(15, xyz, sn, xyz));
-    return func_0044C3C8(scaled, func_0036DBF4(half));
+    return func_0044C3C8(scaled, fastCos(half));
 }
 
 static inline s128 Euler(const volatile s128 &angle)
@@ -87,7 +87,7 @@ s32 func_005BD1AC();
 void func_0037C0D8(const char *);
 u8 func_0037BBAC(const char *);
 f32 func_004748AC(v4sf, v4sf);
-Stage *func_00221644();
+Stage *getPlayer();
 State *func_005BD168(Object *);
 void func_0028572C(s32, s128, const Matrix &, s128, Object *, s32);
 }
@@ -105,7 +105,7 @@ extern "C" void func_005BCD4C(Object *self)
     s128 size = MakeVec4(2.0f, length, 2.0f, 0.0f);
     f32 origin = 0.0f;
     s128 position = Q(self->position);
-    Stage *stage = func_00221644();
+    Stage *stage = getPlayer();
     State *state = 0;
     if (stage)
         state = stage->find(D_00715AD0);

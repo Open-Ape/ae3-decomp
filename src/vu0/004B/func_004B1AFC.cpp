@@ -105,7 +105,7 @@ struct Self { void *vt; Actor *actor; };
 extern "C" {
 void *_Znwj(u32);
 void *_Znaj(u32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_00275460(Model *, Actor *, s128, s128, void *, Name *);
 void func_00276DF4(Model *, s32, u32, s32);
 void func_00275DD8(Model *, void *);
@@ -149,7 +149,7 @@ extern "C" void func_004B1AFC(Self *self)
 
     Model *model = (Model *)_Znwj(sizeof(Model));
     s128 position = self->actor->position;
-    func_0035AB88(&name, 0);
+    Octaword_fromText(&name, 0);
     Actor *a = self->actor;
     func_00275460(model, a, position, a->direction, a->scale, &name);
     List *list = self->actor->list;
@@ -194,7 +194,7 @@ extern "C" void func_004B1AFC(Self *self)
             *target = self->actor->position;
             func_001863A0(self->actor->wallData, entry, target, 5.0f);
             Actor *c = self->actor;
-            func_0035AB88(&key, func_0021B500(entry));
+            Octaword_fromText(&key, func_0021B500(entry));
             c->place = key;
         }
     }

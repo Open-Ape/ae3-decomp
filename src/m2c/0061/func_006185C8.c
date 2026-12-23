@@ -2,14 +2,14 @@
 #include "m2c_macros.h"
 /* matching device: packed EE comparison of the two halves of a name. */
 #include "mmi.h"
-void func_0020B0E4(s32);
-void func_0020B114(void);
-void **func_00221644(void);
+void entities_setRunningKinds(s32);
+void entities_clearRunsAlways(void);
+void **getPlayer(void);
 void *func_002721C4(void *, void *);
 /* The wrapper forwards the second argument to the name lookup. */
 void *func_0027240C(void *, const void *);
 void *func_00359F44(void *, void *);
-void func_0035AB88(void *, const void *);
+void Octaword_fromText(void *, const void *);
 s32 func_00362178(const void *);
 void func_0037744C(void);
 void func_00388780(s32 **);
@@ -52,7 +52,7 @@ s32 func_006185C8(void *arg0) {
         return 1;
     }
     if (!M2C_FIELD(arg0, _Bool *, 0xD) && M2C_FIELD(M2C_FIELD(arg0, void **, 8), _Bool *, 5)) {
-        firstContext = func_00221644();
+        firstContext = getPlayer();
         playerObject = player(firstContext);
         M2C_FIELD(*playerObject, void (**)(void **, s32, s32), 8)(playerObject, 1, 0);
         func_0037744C();
@@ -61,9 +61,9 @@ s32 func_006185C8(void *arg0) {
     if (M2C_FIELD(arg0, u64 *, 0x10) < 2) {
         return 1;
     }
-    func_0020B0E4(-1);
-    func_0020B114();
-    secondContext = func_00221644();
+    entities_setRunningKinds(-1);
+    entities_clearRunsAlways();
+    secondContext = getPlayer();
     playerObject = player(secondContext);
     M2C_FIELD(*playerObject, void (**)(void **, s32, s32), 8)(playerObject, 0, 0);
     func_00618FF0(arg0);
@@ -81,19 +81,19 @@ s32 func_006185C8(void *arg0) {
         if (item != 0) {
             func_002721C4(sp, item);
             func_00441F40((sp + 0x40));
-            context = func_00221644();
+            context = getPlayer();
             M2C_FIELD(*context, M2C_UNK (**)(void **, s128, void *), 0xC)(context, D_0071DDD0, (sp + 0x40));
             func_00441F40((sp + 0x80));
             matrix = func_00359F44((sp + 0x80), (sp + 0x40));
             func_00441F40((sp + 0xC0));
             func_00441F70((sp + 0xC0), sp, matrix);
-            targetContext = func_00221644();
+            targetContext = getPlayer();
             target = M2C_FIELD(*targetContext, void **(**)(void **, s128), 8)(targetContext, D_0071DDE0);
             M2C_FIELD(*target, void (**)(void **, void *, s32), 8)(target, (sp + 0xC0), -1);
         }
     }
     if (M2C_FIELD(arg0, u8 *, 0xE) != 0) {
-        func_0035AB88((sp + 0x100), &D_0071DDF0);
+        Octaword_fromText((sp + 0x100), &D_0071DDF0);
         func_00362178((sp + 0x100));
     }
     return 0;

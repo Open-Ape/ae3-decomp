@@ -9,7 +9,7 @@ extern void func_0020C0F8(f32, f32, f32, f32);
 extern s32 func_0032968C(s32, s32);
 extern s32 func_00343800(void *);
 extern void func_00349B50(void *, const char *);
-extern void func_0035AB88(s128 *, const char *);
+extern void Octaword_fromText(s128 *, const char *);
 extern const char D_0070BDE0[], D_0070C038[], D_0070C050[], D_0070C068[];
 
 void func_003296F8(void *self)
@@ -39,7 +39,7 @@ void func_003296F8(void *self)
 
         /* matching device: prepare the name address in the branch delay slot. */
         __asm__("" : : "r"(name));
-        func_0035AB88(name, text);
+        Octaword_fromText(name, text);
         /* matching device: pack (1, 1, 1, 0) from scalar words before combining halves. */
         __asm__("ppacw %0,%1,%1" : "=r"(lo) : "r"(one));
         /* matching device: form the high pair with W cleared. */

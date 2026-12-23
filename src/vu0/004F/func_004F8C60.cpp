@@ -32,7 +32,7 @@ static inline V setY(V v, f32 y)
 
 /* Layout and field names inferred from the parameter copies and calls. */
 struct Obj;
-/* Byte-string pair as in func_004F9E48 (a u128 pair conflicts with the position load). The direction is a
+/* Byte-string pair as in BananaTrapEntity_interact (a u128 pair conflicts with the position load). The direction is a
    plain quadword: a vector field is alias set 0, and its load would hold the first copy store back. */
 struct Pair { u8 a[16], b[16]; } __attribute__((aligned(16)));
 struct Handle { u16 index, generation; };
@@ -66,7 +66,7 @@ struct Obj {
 extern "C" {
 Handle *func_00238C80(Handle *, u128, Pair *, V, f32);
 s32 func_00238D48(u128, Pair *);
-void func_0020AF68(Obj *);
+void Entity_kill(Obj *);
 
 void func_004F8C60(Obj *self, V normal)
 {
@@ -89,7 +89,7 @@ void func_004F8C60(Obj *self, V normal)
             func_00238D48(self->position, &pair);
             self->sent = true;
         }
-        func_0020AF68(self);
+        Entity_kill(self);
     } else {
         self->velocity = setY(self->velocity, y + 30.0f);
         self->factor = 1.0f;

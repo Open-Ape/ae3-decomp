@@ -42,7 +42,7 @@ struct Self {
 
 extern "C" {
 extern s32 D_00698E48;
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s128 func_0037A948();
 f32 func_004748AC(s128, s128);
 s128 func_0044BD3C(f32, f32, f32, f32);
@@ -54,7 +54,7 @@ Matrix *func_00359E74(Matrix *, s128);
 void func_005DC3FC(Flakes *, const Flake &);
 }
 
-inline Name::Name(const char *text) { func_0035AB88(this, text); }
+inline Name::Name(const char *text) { Octaword_fromText(this, text); }
 
 static inline bool equal(s128 a, s128 b)
 {

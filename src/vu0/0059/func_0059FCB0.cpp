@@ -1,12 +1,12 @@
-#include "common.h"
+#include "game/entity/RCCarEntity.h"
 #include "m2c_ee_packed.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 
 /* Layouts inferred from the calls and field accesses. Field names are guesses. */
-struct Name { s128 key[2]; };
+typedef simd::Octaword Name;
 struct Handle { s16 index, serial; };
-struct Hit {
+struct Wall {
     Vec point;
     u8 pad[0x1C];
     u8 hit;
@@ -21,12 +21,11 @@ struct Actor {
     u8 gapF0[0x3D0 - 0xF0];
     u8 sound[4];
 };
-struct Vehicle { u8 pad[0x440]; };
 struct Owner {
     u8 pad[0x6C];
     Actor *actor;
     u8 gap[0x80 - 0x70];
-    Vehicle *vehicle;
+    RCCarEntity *vehicle;
     s32 timer;
     Handle effects[2];
 };
@@ -35,11 +34,11 @@ extern "C" {
 void *_Znwj(u32) throw();
 void func_00165220(Handle *);
 void func_00165578(Handle *, const Name *, Vec);
-void func_0029023C(Hit *, Vec, Vec, s32, s32, s32);
-void func_00338A04(Vehicle *, s32);
+void func_0029023C(Wall *, Vec, Vec, s32, s32, s32);
+void func_00338A04(RCCarEntity *, s32);
 void func_00349B2C(void *, const char *);
-void func_0035AB88(Name *, const char *);
-void func_0059FE80(Vehicle *, Owner *, const Name *, Vec, s128);
+void Octaword_fromText(Name *, const char *);
+void RCCarEntity_construct(RCCarEntity *, Owner *, const Name *, Vec, s128);
 extern f32 D_00635484;
 extern const Name D_0070F420;
 extern const char D_0070F440[], D_0070F458[];
@@ -73,18 +72,18 @@ extern "C" s32 func_0059FCB0(Owner *self)
     s128 facing = actor->facing;
     Vec start = Add(base, (Vec)m2c_ee_vec4_bits(0.0f, 8.0f, 0.0f, 0.0f));
     Vec end = Add(start, Scale((Vec)facing, 4.0f));
-    Hit hit;
+    Wall hit;
     func_0029023C(&hit, start, end, 0, 0, 0);
     if (hit.hit)
         end = Sub(hit.point, Scale((Vec)facing, 5.0f));
 
-    Vehicle *vehicle = (Vehicle *)_Znwj(sizeof(Vehicle));
+    RCCarEntity *vehicle = (RCCarEntity *)_Znwj(sizeof(RCCarEntity));
     Name name;
     name = D_0070F420;
-    func_0059FE80(vehicle, self, &name, end, facing);
+    RCCarEntity_construct(vehicle, self, &name, end, facing);
     self->vehicle = vehicle;
 
-    func_0035AB88(&name, D_0070F440);
+    Octaword_fromText(&name, D_0070F440);
     Handle handle;
     Handle *out = &handle;
     const Name *key = &name;

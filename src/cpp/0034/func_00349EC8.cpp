@@ -3,7 +3,7 @@
 struct Name { u128 a, b; };
 struct Entry { const char *text; f32 value; };
 extern "C" Entry D_006975B0[];
-extern "C" Name func_0035AB88(const char *);
+extern "C" Name Octaword_fromText(const char *);
 extern "C" void func_0028FA34(s32, const Name &, f32, f32);
 
 typedef int v4si __attribute__((vector_size(16)));
@@ -34,5 +34,5 @@ static inline s32 GetXi(v4si v)
 extern "C" void func_00349EC8(void *, s32 index, f32 scale)
 {
     Entry *entry = &D_006975B0[GetXi(PMinW(GetXi(PMaxW(index, 0)), 17))];
-    func_0028FA34(0, func_0035AB88(entry->text), entry->value, scale);
+    func_0028FA34(0, Octaword_fromText(entry->text), entry->value, scale);
 }

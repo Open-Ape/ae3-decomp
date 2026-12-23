@@ -14,14 +14,14 @@ struct Target {
 typedef struct { u8 pad[0x10], key[0x24]; s32 mode; } Object;
 
 extern const char D_006BA018[], D_006BA260[], D_006BA268[], D_006BA278[];
-Target *func_0020B130(void *);
+Target *entities_find_0020B130(void *);
 s32 sprintf(char *, const char *, ...);
 
 const char *func_0044F4D8(Object *p, char *buffer)
 {
-    if (!func_0020B130(p->key))
+    if (!entities_find_0020B130(p->key))
         return D_006BA018;
-    Target *target = func_0020B130(p->key);
+    Target *target = entities_find_0020B130(p->key);
     switch (p->mode) {
     case 0: {
         s32 id = target->id;

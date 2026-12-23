@@ -61,7 +61,7 @@ struct Self {
 extern "C" {
 extern const Name D_006D1F90, D_006D1FB0, D_006D1FD0, D_006D1FF0;
 extern f32 D_00635488;
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 char *strcpy(char *, const char *);
 f32 atoff(const char *);
 s32 func_00187E30(char *, char **, s32);
@@ -105,7 +105,7 @@ extern "C" void func_00196C6C(Self *self, Script *script)
         strcpy(line, script->lines[i]);
         s32 count = func_00187E30(line, args, 32);
         if (count > 0) {
-            Name key = func_0035AB88(args[0]);
+            Name key = Octaword_fromText(args[0]);
             Name name;
             name = D_006D1F90;
             if (HasFirst(key, name, count)) {

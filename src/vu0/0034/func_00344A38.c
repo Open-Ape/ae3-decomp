@@ -15,7 +15,7 @@ void func_0033C35C(void *, s32);
 s32 func_003447D4(s32);
 void func_00349B2C(void *, const char *);
 s32 func_00350988(void);
-void func_0035AB88(s128 *, const char *);
+void Octaword_fromText(s128 *, const char *);
 void func_003714F4(s32 *, s128 *, void *);
 extern const char D_00711510[], D_00711528[];
 
@@ -37,7 +37,7 @@ s32 func_00344A38(void *self, s32 id) {
     slot = (void ***)((u32)id * sizeof(*slot) + (u32)items);
     object = *slot;
     if (object != NULL) {
-        func_0035AB88(storage + 1, D_00711510);
+        Octaword_fromText(storage + 1, D_00711510);
         s128 pos = func_003336D0(object);
         /* matching device: share t7 between the two vectors' zero lanes. */
         register s32 zero asm("t7") = 0;

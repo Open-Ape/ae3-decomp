@@ -77,7 +77,7 @@ struct Actor {
 extern "C" {
 s32 func_0044BE58(History *, Hit *);
 s32 func_001807B8(void *);
-s32 func_00221668(s32);
+s32 isPlayer(s32);
 Matrix *func_00275FF8(Body *);
 void func_0020D1B0(void **, s32, s32, s128, s128, s128);
 /* matching device: the caller also passes a position, which the definition does not name. */
@@ -258,7 +258,7 @@ extern "C" s32 func_0017956C(Actor *p, void *source, s32 part, Hit *hit)
             p->handler = &D_00732178;
             func_0017DA18(p->emitter);
         }
-        if (!func_00221668((s32)source)) {
+        if (!isPlayer((s32)source)) {
             for (s32 i = 0; i < 2; i++) {
                 void *effect = effects[i];
                 if (effect) {

@@ -12,8 +12,8 @@ struct Matrix {
 extern "C" {
 void func_00441F40(Matrix *);
 s128 func_0044BD3C(f32, f32, f32, f32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 }
 
@@ -42,8 +42,8 @@ static inline s128 Point(s128 v)
 static inline Matrix &RotY(Matrix &m, f32 angle)
 {
     func_00441F40(&m);
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     s128 x = Pack(c, 0.0f, -s, 0.0f);
     s128 y = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f);
     s128 z = func_0044BD3C(s, 0.0f, c, 0.0f);
@@ -58,8 +58,8 @@ static inline Matrix &RotY(Matrix &m, f32 angle)
 static inline Matrix &RotX(Matrix &m, f32 angle)
 {
     func_00441F40(&m);
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     s128 x = Pack(1.0f, 0.0f, 0.0f, 0.0f);
     s128 y = func_0044BD3C(0.0f, c, s, 0.0f);
     s128 z = func_0044BD3C(0.0f, -s, c, 0.0f);
@@ -114,7 +114,7 @@ struct Gallery {
 extern "C" {
 extern Layout D_006F1550[];
 extern char D_006F0E88[], D_006F0A70[];
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_0026AEEC(void *, s128, f32);
 void func_0029A2B8(Gallery *);
 Track *func_002A8FFC(void *, const char *);
@@ -167,7 +167,7 @@ extern "C" void func_0029A470(Gallery *self)
     }
 
     Name key;
-    func_0035AB88(&key, D_006F0ED8);
+    Octaword_fromText(&key, D_006F0ED8);
     func_00292FF8(&key, self->progress, self->progress);
 
     int target = self->index * 90;

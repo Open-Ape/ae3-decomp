@@ -2,7 +2,7 @@
 
 extern "C" void func_0020D160(void *);
 extern "C" void func_0017CD94(void *);
-extern "C" void func_0020B3B8(void *);
+extern "C" void EntityHandle_destruct(void *);
 
 struct C_006A6A68 {
     virtual ~C_006A6A68();
@@ -23,6 +23,6 @@ C_006A6A68::~C_006A6A68() {
     func_0020D160(&member_8C8);
     func_0017CD94(&member_2D0);
     func_0017CD94(&member_278);
-    func_0020B3B8(&member_168);
-    func_0020B3B8(&member_160);
+    EntityHandle_destruct(&member_168);
+    EntityHandle_destruct(&member_160);
 }

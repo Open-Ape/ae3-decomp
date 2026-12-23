@@ -1,4 +1,5 @@
 /* matching device: -mvu0-use-vf1-vf31 enables the vector math. */
+#include "game/entity/LimitCameraEntity.h"
 #include "m2c_ee_packed.h"
 
 typedef float Vec __attribute__((vector_size(16)));
@@ -17,32 +18,11 @@ struct View {
 struct Director;
 struct DirectorMethods { void *slots[6]; void (*release)(Director *); };
 struct Director { DirectorMethods *vt; };
-struct Self;
-struct SelfMethods { void *slots[2]; void *(*find)(Self *, s128); };
-/* Layout shared with func_005E595C. */
-struct Self {
-    SelfMethods *vt;
-    u8 pad[0x5C];
-    u8 settings[0x60];
-    s128 name[2];
-    f32 blendIn, blendOut;
-    u8 padE8[0x38];
-    f32 timer;
-    s32 state;
-    u8 active;
-    Camera *camera;
-    s128 focus;
-    Vec offset;
-    u8 pad150[0x10];
-    s128 place;
-    u8 pad170[0x69];
-    bool seen, started;
-};
 
 extern "C" {
 extern const s128 D_00719340;
 extern const char D_007193B8[], D_007193C0[], D_007193C8[];
-void func_005E623C(Self *, s128 *, s128 *);
+void func_005E623C(LimitCameraEntity *, s128 *, s128 *);
 View *func_003216BC();
 Director *func_0032161C();
 s128 func_0044C3C8(s128, f32);
@@ -50,10 +30,10 @@ s128 func_0037A948();
 f32 func_0037B6E4(f32);
 void func_0020BD78(void *, s32, f32);
 void func_0020BC3C(View *, s32, f32);
-f32 func_0037A6E4(f32 *);
-void func_0037A738(f32 *, f32);
-s32 func_0037E060(void *, const char *);
-void func_0037C384(Self *);
+f32 Timer_get(f32 *);
+void Timer_advance(f32 *, f32);
+s32 MessagePipe_takeText(void *, const char *);
+void func_0037C384(LimitCameraEntity *);
 f32 func_0037B960(const char *, f32);
 }
 
@@ -66,9 +46,9 @@ static inline s32 Zero(s128 n)
     return result;
 }
 
-static inline bool Empty(const Self *self)
+static inline bool Empty(const LimitCameraEntity *self)
 {
-    return Zero(self->name[0]) && Zero(self->name[1]);
+    return Zero(self->settings.place.lo) && Zero(self->settings.place.hi);
 }
 
 static inline s128 setW(s128 v, f32 w)
@@ -102,26 +82,26 @@ static inline f32 dot(Vec a, Vec b)
     return f;
 }
 
-static inline bool finish(Self *self)
+static inline bool finish(LimitCameraEntity *self)
 {
-    if (func_0037A6E4(&self->timer) > 0.1f || func_0037E060(self->vt->find(self, D_00719340), D_007193C0)) {
-        self->state = 0;
+    if (Timer_get(&self->touchTime) > 0.1f || MessagePipe_takeText(self->query((u128)D_00719340), D_007193C0)) {
+        self->step = 0;
         Director *director = func_0032161C();
         director->vt->release(director);
         View *view = func_003216BC();
-        func_0020BC3C(view, 0, func_0037B6E4(self->blendOut));
+        func_0020BC3C(view, 0, func_0037B6E4(self->settings.blendOut));
         return true;
     }
     return false;
 }
 
-extern "C" void func_005E5D78(Self *self)
+extern "C" void LimitCameraEntity_update(LimitCameraEntity *self)
 {
-    switch (self->state) {
+    switch (self->step) {
     case 0:
-        if (func_0037A6E4(&self->timer) < 0.1f || func_0037E060(self->vt->find(self, D_00719340), D_007193B8)) {
-            self->state = 1;
-            self->seen = false;
+        if (Timer_get(&self->touchTime) < 0.1f || MessagePipe_takeText(self->query((u128)D_00719340), D_007193B8)) {
+            self->step = 1;
+            self->alike = false;
         }
         break;
     case 1: {
@@ -134,9 +114,9 @@ extern "C" void func_005E5D78(Self *self)
         func_0037C384(self);
         f32 facing = dot(normalize(direction), normalize(toward));
         if (func_0037B960(D_007193C8, 0.0f) < facing) {
-            self->seen = true;
-            self->state = 2;
-            self->started = false;
+            self->alike = true;
+            self->step = 2;
+            self->placed = false;
             return;
         }
         if (finish(self))
@@ -146,29 +126,29 @@ extern "C" void func_005E5D78(Self *self)
     case 2: {
         s128 position, target;
         func_005E623C(self, &position, &target);
-        if (!self->started) {
+        if (!self->placed) {
             View *current = func_003216BC();
             if (current) {
-                self->camera->position = setW(current->position, 1.0f);
-                self->camera->target = func_0044C3C8(current->target, 1.0f);
-                self->camera->side = func_0044C3C8(current->side, 0.0f);
-                self->camera->up = func_0044C3C8(current->up, 0.0f);
+                ((Camera *)self->camera)->position = setW(current->position, 1.0f);
+                ((Camera *)self->camera)->target = func_0044C3C8(current->target, 1.0f);
+                ((Camera *)self->camera)->side = func_0044C3C8(current->side, 0.0f);
+                ((Camera *)self->camera)->up = func_0044C3C8(current->up, 0.0f);
             }
-            self->focus = func_0037A948();
+            (s128 &)self->origin = func_0037A948();
             View *latest = func_003216BC();
             if (Empty(self))
-                self->offset = sub((Vec)setW(latest->position, 1.0f), (Vec)self->focus);
+                self->offset = sub((Vec)setW(latest->position, 1.0f), self->origin);
             else
-                self->offset = sub((Vec)self->place, (Vec)self->focus);
-            func_0020BD78(self->settings, 0, func_0037B6E4(self->blendIn));
-            self->started = true;
+                self->offset = sub(self->place.position, self->origin);
+            func_0020BD78(&self->settings, 0, func_0037B6E4(self->settings.blendIn));
+            self->placed = true;
         }
-        self->camera->position = position;
-        self->camera->target = target;
+        ((Camera *)self->camera)->position = position;
+        ((Camera *)self->camera)->target = target;
         if (finish(self))
             return;
         break;
     }
     }
-    func_0037A738(&self->timer, 1.0f);
+    Timer_advance(&self->touchTime, 1.0f);
 }

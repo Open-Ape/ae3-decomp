@@ -15,7 +15,7 @@ void *** func_00281870();
 void *func_002818B8();
 void func_00286EA4();
 void func_00290630();
-void func_0035AB88();
+void Octaword_fromText();
 void func_003648AC();
 void func_0036EDFC();
 void func_00554290();
@@ -34,7 +34,7 @@ void func_00553F68(void *arg0) {
     s32 handle = D_0064943C;
     temp_s0 = arg0 + 8;
     func_00254094(handle, 60.0f);
-    func_0035AB88(sp, &D_00701450);
+    Octaword_fromText(sp, &D_00701450);
     func_003648AC(sp);
     func_0036EDFC(&D_00701458);
     func_00255B34();

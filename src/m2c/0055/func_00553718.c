@@ -4,7 +4,7 @@
 M2C_UNK func_001E9F78();
 M2C_UNK func_00255498();
 M2C_UNK func_00255838();
-M2C_UNK func_0035AB88();
+M2C_UNK Octaword_fromText();
 M2C_UNK func_0036EE10();
 M2C_UNK func_0041A3B0();
 extern s32 D_00649670;
@@ -16,7 +16,7 @@ extern M2C_UNK D_00701270;
 void func_00553718(M2C_UNK **arg0) {
     u8 sp[0x20];
     *arg0 = &D_006B08A8;
-    func_0035AB88(sp, &D_00701270);
+    Octaword_fromText(sp, &D_00701270);
     func_001E9F78(sp);
     func_00255838();
     func_00255498(D_00649670);

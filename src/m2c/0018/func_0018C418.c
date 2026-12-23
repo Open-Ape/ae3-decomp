@@ -5,7 +5,7 @@ M2C_UNK func_0017CD94();
 M2C_UNK func_0018AA4C();
 M2C_UNK func_0018AC68();
 M2C_UNK func_001A5A10();
-M2C_UNK func_0020B3B8();
+M2C_UNK EntityHandle_destruct();
 M2C_UNK func_0020D160();
 M2C_UNK func_0023F9A0();
 M2C_UNK func_00275C90();
@@ -48,7 +48,7 @@ block_6:
     func_0017CD94(var_s0 + 0xCE8);
     func_0017CD94(var_s0 + 0xC90);
     func_001A5A10(var_s0 + 0x8B0);
-    func_0020B3B8(var_s0 + 0x774);
+    EntityHandle_destruct(var_s0 + 0x774);
     M2C_FIELD(var_s0, M2C_UNK **, 0x708) = &D_006A65E8;
     M2C_FIELD(var_s0, M2C_UNK **, 0x6A0) = &D_006A65E8;
     M2C_FIELD(var_s0, M2C_UNK **, 0x650) = &D_006A65E8;

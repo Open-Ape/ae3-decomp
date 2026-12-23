@@ -122,11 +122,11 @@ void func_00239630(void *);
 s32 func_0023C194(void *, const Name &, s32);
 /* matching device: the definition returns the address as a plain word. */
 Matrix *func_0023CE90(void *);
-void func_0035AB88(void *, const char *);
+void Octaword_fromText(void *, const char *);
 v4sf *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 }
 
-inline Name::Name(const char *text) { func_0035AB88(this, text); }
+inline Name::Name(const char *text) { Octaword_fromText(this, text); }
 
 static inline Matrix operator*(const Matrix &a, const Matrix &b)
 {

@@ -41,8 +41,8 @@ extern u8 D_006AF178[]; /* vtable of the item base class */
 void func_00441F40(Matrix *);
 void func_00441F70(Matrix *, const Matrix *, const Matrix *);
 s128 func_0044BD3C(f32, f32, f32, f32);
-f32 func_0036DA14(f32); /* sine */
-f32 func_0036DBF4(f32); /* cosine */
+f32 fastSin(f32); /* sine */
+f32 fastCos(f32); /* cosine */
 Matrix *func_00359EF8(Matrix *, u128 eye, u128 target, u128 up);
 Matrix *func_00359F44(Matrix *, const Matrix *);
 f32 func_003C0A48(const u128 *, const u128 *); /* squared distance */
@@ -113,8 +113,8 @@ static inline Matrix operator*(const Matrix &a, const Matrix &b)
 static inline Matrix rotX(f32 angle)
 {
     Matrix m;
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     u128 r0 = makeVec4(1.0f, 0.0f, 0.0f, 0.0f), r1 = func_0044BD3C(0.0f, c, s, 0.0f),
          r2 = func_0044BD3C(0.0f, -s, c, 0.0f), r3 = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
     m.r[0].q = r0;

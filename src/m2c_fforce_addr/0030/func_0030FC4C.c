@@ -3,7 +3,7 @@
 #include "m2c_macros.h"
 void _ZdlPv(void *);
 void func_00165220();
-void func_0020B3B8();
+void EntityHandle_destruct();
 M2C_UNK func_00275C90(void *);
 void func_003122E0();
 void func_003154D8();
@@ -52,7 +52,7 @@ void func_0030FC4C(void *arg0) {
         func_0044BEC8(temp_s1 + 0xF0);
         func_005637CC(temp_s1 + 0xE0);
 #endif
-        func_0020B3B8(temp_s1 + 0x70);
+        EntityHandle_destruct(temp_s1 + 0x70);
         func_00563C90(M2C_FIELD(temp_s1, s32 *, 0x10), M2C_FIELD(temp_s1, s32 *, 0x14), 0);
         func_00563C40(temp_s1 + 0x10);
         _ZdlPv(temp_s1);

@@ -26,7 +26,7 @@ extern "C" {
 extern const char D_006C1480[];
 extern const char *D_00631218[];
 void *func_00281870();
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s32 func_0028197C(void *, const Name &);
 void func_00441F40(Matrix *);
 void *func_0027F8CC(s32, const Name &, const Matrix &, s32);
@@ -66,9 +66,9 @@ void func_00482174(List *list)
     list->limit = 0;
     for (s32 i = 0; i < 9; ++i) {
         void *manager = func_00281870();
-        const Name &key = func_0035AB88(D_006C1480);
+        const Name &key = Octaword_fromText(D_006C1480);
         s32 h = func_0028197C(manager, key);
-        const Name &name = func_0035AB88(D_00631218[i]);
+        const Name &name = Octaword_fromText(D_00631218[i]);
         void *item = func_0027F8CC(h, name, IdentityMatrix(), 0);
         func_0048546C(list, &item);
     }

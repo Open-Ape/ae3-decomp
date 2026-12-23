@@ -70,10 +70,10 @@ extern "C" {
 extern Name D_006DF080, D_006DF0A0, D_006DF0C0;
 extern f32 D_00635488;
 void func_0020AD90(s32 *, s32, s32, s32, s32);
-void func_0020B0E4(s32);
+void entities_setRunningKinds(s32);
 void func_0020C5CC(s32);
 void *func_00207AFC(void *);
-void func_0020B114();
+void entities_clearRunsAlways();
 s32 func_00236B44();
 void *func_00207CA0(void *, u8);
 void *func_0029157C();
@@ -94,7 +94,7 @@ extern "C" void *func_004D6464(Handler *self)
     Message &message = current();
     if (!self->started) {
         func_0020AD90(local.data, 2, 0, 0, 0);
-        func_0020B0E4(local.data[0]);
+        entities_setRunningKinds(local.data[0]);
         func_0020C5CC(0);
         self->started = 1;
         return 0;
@@ -103,8 +103,8 @@ extern "C" void *func_004D6464(Handler *self)
     if (message.key == load(local.key, &D_006DF0A0)) {
         if (message.state == 2) {
             self->time = 0.0f;
-            func_0020B0E4(-1);
-            func_0020B114();
+            entities_setRunningKinds(-1);
+            entities_clearRunsAlways();
             return 0;
         }
         if (message.state == 1) {
@@ -112,7 +112,7 @@ extern "C" void *func_004D6464(Handler *self)
             void *target = func_0029157C();
             func_0029169C(target, func_00236508());
         }
-        func_0020B114();
+        entities_clearRunsAlways();
         return func_00207AB4(self->owner, 0);
     }
     if (self->time >= 0.0f) {

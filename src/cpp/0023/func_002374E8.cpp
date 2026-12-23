@@ -24,11 +24,11 @@ extern "C" {
 extern Name D_006E9350;
 void *func_002716BC(void) throw();
 Name func_003714A0(void *x, const Name &n) throw();
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 }
 
 extern "C" bool func_002374E8(const char *s)
 {
     Name r = func_003714A0(func_002716BC(), Name(D_006E9350));
-    return r == func_0035AB88(s);
+    return r == Octaword_fromText(s);
 }

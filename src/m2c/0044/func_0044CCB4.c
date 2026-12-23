@@ -5,9 +5,9 @@
 f32 func_001044B8(void *, s32);
 s32 func_001651E4(void *);
 void func_00165220(u16 *);
-void func_0020AF68(void *);
-void *func_00239324(s32, s32, s128, s128, s32);
-void func_0035AB88(void *, const char *);
+void Entity_kill(void *);
+void *ExploadeEntity_create(s32, s32, s128, s128, s32);
+void Octaword_fromText(void *, const char *);
 extern char D_006B8408[];
 extern char D_006B91D0[];
 
@@ -29,8 +29,8 @@ void func_0044CCB4(void *self)
         s128 xy = m2c_ee_ppacw_bits(0x3F800000, 0);
         s128 zw = m2c_ee_ppacw_bits(0, 0);
         direction = m2c_ee_ppacw(zw, xy);
-        func_0035AB88(name, D_006B8408);
-        func_00239324((s32)name, (s32)D_006B91D0, M2C_FIELD(self, s128 *, 0xF0), direction, (s32)self);
-        func_0020AF68(self);
+        Octaword_fromText(name, D_006B8408);
+        ExploadeEntity_create((s32)name, (s32)D_006B91D0, M2C_FIELD(self, s128 *, 0xF0), direction, (s32)self);
+        Entity_kill(self);
     }
 }

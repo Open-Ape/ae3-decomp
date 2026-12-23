@@ -1,4 +1,5 @@
 /* matching device: -mvu0-use-vf1-vf31 enables the VU0 moves in the translation matrix. */
+#include "game/entity/RangeSwitchEntity.h"
 #include "m2c_ee_packed.h"
 
 typedef float Vec __attribute__((vector_size(16)));
@@ -10,21 +11,6 @@ struct Name { s128 lo, hi; };
 struct Key { s128 lo, hi; };
 struct Matrix {
     s128 x, y, z, w;
-};
-
-/* Layout inferred from the matrix copies and the model and child calls. Names are guesses. */
-struct Actor {
-    u8 pad[0x64C];
-    void *model;
-    u8 pad650[0x10];
-    u8 pose[0x10];
-    s128 rotation;
-    u8 pad680[0xA0];
-    Matrix dragged;
-    u8 pad760[0xC0];
-    Matrix base;
-    u8 pad860[0x64];
-    void *child;
 };
 
 extern "C" {
@@ -78,21 +64,21 @@ static inline s32 find(void *parts, const Key &key)
     return func_00256444(parts, (const Name &)name);
 }
 
-extern "C" s32 func_00602DC8(Actor *self, s128 key, Matrix *out)
+extern "C" s32 RangeSwitchEntity_getMatrix(RangeSwitchEntity *self, s128 key, Matrix *out)
 {
     if (m2c_ee_eq128(key, D_0071B830)) {
-        if (self->child)
-            return func_00382F0C(self->child, out);
-        *out = self->dragged;
+        if (self->snap)
+            return func_00382F0C(self->snap, out);
+        *out = *(Matrix *)self->change;
         return true;
     }
     if (m2c_ee_eq128(key, D_0071B840)) {
-        Matrix m = *func_0037A1CC(self->pose);
+        Matrix m = *func_0037A1CC(&self->transform);
         *out = m;
         return true;
     }
     if (m2c_ee_eq128(key, D_0071B850)) {
-        Matrix m = rotation(self->rotation);
+        Matrix m = rotation((s128)self->transform.rotation);
         *out = m;
         return true;
     }
@@ -103,7 +89,7 @@ extern "C" s32 func_00602DC8(Actor *self, s128 key, Matrix *out)
             return false;
         void *parts = func_00268AA4(self->model);
         if (!parts) {
-            Matrix m = self->base;
+            Matrix m = *(Matrix *)self->modelMatrix;
             *out = m;
             return true;
         }
@@ -119,7 +105,7 @@ extern "C" s32 func_00602DC8(Actor *self, s128 key, Matrix *out)
         s32 index = func_00256444(parts, name);
         if (index < 0) {
             Matrix result, base, offset, temp;
-            base = self->base;
+            base = *(Matrix *)self->modelMatrix;
             translate(offset, temp, m2c_ee_vec4_bits(0.0f, 30.0f, 0.0f, 0.0f));
             multiply(result, base, offset);
             *out = result;
@@ -137,7 +123,7 @@ extern "C" s32 func_00602DC8(Actor *self, s128 key, Matrix *out)
         void *parts = func_00268AA4(self->model);
         s32 index;
         if (!parts || (index = find(parts, D_0071B950)) < 0) {
-            Matrix base = self->base;
+            Matrix base = *(Matrix *)self->modelMatrix;
             *out = base;
             return true;
         }

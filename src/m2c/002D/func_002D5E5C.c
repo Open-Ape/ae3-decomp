@@ -50,8 +50,8 @@ extern u128 D_00649750;
 extern Mode D_00740F30[];
 extern s128 D_00740E30[][4];
 
-f32 func_0036DBF4(f32);
-f32 func_0036DA14(f32);
+f32 fastCos(f32);
+f32 fastSin(f32);
 void func_002D5018(s32, void *, s32, void *, s32, f32, f32, f32, f32);
 void func_00278014(s32);
 void func_002782E0(s32);
@@ -76,8 +76,8 @@ void func_002D5E5C(Obj *self) {
         a *= 0.000872664561f;
         a += a;
         a -= 3.14159274f;
-        c = func_0036DBF4(a);
-        s = func_0036DA14(a);
+        c = fastCos(a);
+        s = fastSin(a);
     }
     len = c * c + s * s;
     self->x = (c * 0.314159274f - self->x) * 0.003f + self->x;

@@ -4,7 +4,7 @@ typedef float Vec __attribute__((vector_size(16)));
 typedef struct { s128 a, b; } Name;
 extern const Name D_00707E30;
 s128 func_004C1B3C(void *, s128, s128, void *);
-void *func_002C39A4(const Name *, s128, s128, s32);
+void *MGSDogTagEntity_create(const Name *, s128, s128, s32);
 
 void func_0057122C(u8 *self)
 {
@@ -25,7 +25,7 @@ void func_0057122C(u8 *self)
         }
         name.a = D_00707E30.a;
         name.b = D_00707E30.b;
-        func_002C39A4(&name, (s128)start, end, *(s32 *)(*(u8 **)(owner + 8) + 0x3B8));
+        MGSDogTagEntity_create(&name, (s128)start, end, *(s32 *)(*(u8 **)(owner + 8) + 0x3B8));
         self[0xA0] = 0;
     }
 }

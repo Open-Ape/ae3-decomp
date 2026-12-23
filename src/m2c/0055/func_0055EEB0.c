@@ -22,7 +22,7 @@ extern const State D_00705348;
 extern char D_00705350[];
 extern char D_00705368[];
 void func_00276234(void *, u128 *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 int func_00276B68(void *, Name *, int, int, f32);
 void func_002767F4(void *);
 f32 func_002773D4(void *, int, int);
@@ -36,7 +36,7 @@ int func_0055EEB0(Action *p, int arg)
     u128 pos = p->node->pos;
     func_00276234(obj, &pos);
     p->node = (Node *)*p->node->next;
-    func_0035AB88(&name, p->flag ? D_00705350 : D_00705368);
+    Octaword_fromText(&name, p->flag ? D_00705350 : D_00705368);
     if (func_00276B68(obj, &name, 0, 0, 0.0f))
         func_002767F4(obj);
     func_002773D4(obj, 0, 0);

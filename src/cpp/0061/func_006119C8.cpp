@@ -1,5 +1,5 @@
-// func_006119C8: std::vector<T*>::_M_insert_aux(iterator, const T&) (GCC 3.2 libstdc++ shape, malloc_alloc + simple_alloc)
-// Same as func_0049AF20 except the copy_backward in the "room left" branch is an out-of-line
+// func_006119C8: std::vector<T*>::_M_insert_aux(iterator, const T&) (GCC 3.2 libstdc++ shape, malloc_alloc +
+// simple_alloc) Same as func_0049AF20 except the copy_backward in the "room left" branch is an out-of-line
 // __copy_backward instance (func_00611B20) instead of being inlined.
 typedef unsigned int size_t;
 typedef int ptrdiff_t;

@@ -126,7 +126,7 @@ void func_00362C1C(s32);
 s32 func_00362A4C(const char *, s32);
 void func_00362C94(s32);
 void func_00362DA4(s32, f32);
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 s32 func_00362178(const Name &);
 void func_00257800(List *, s32, s32, s32, s32);
 void func_002579F8(List *, s32, s32, s128, v4si, s32, s32, const Name &);
@@ -157,11 +157,11 @@ void func_0030887C(Obj *self, Step *step)
                 if ((u8)func_0037052C(s->handle)) {
                     func_00362D14(s->handle, 0);
                     func_00362C1C(s->handle);
-                    s->name = func_0035AB88("");
+                    s->name = Octaword_fromText("");
                 }
                 s->playing = 0;
                 s->f44 = 0;
-                s->name = func_0035AB88(bgm);
+                s->name = Octaword_fromText(bgm);
                 s->handle = func_00362A4C(bgm, 1);
                 s->volume = 1.0f;
                 {
@@ -218,7 +218,7 @@ void func_0030887C(Obj *self, Step *step)
             v4si scale = Vec4a(0.8f, 0.8f, 1.0f, 1.0f);
 #endif
 
-            func_002579F8(&self->f8E0, 0, i, pos, scale, 0, 0, func_0035AB88("default"));
+            func_002579F8(&self->f8E0, 0, i, pos, scale, 0, 0, Octaword_fromText("default"));
         }
         func_00257B88(&self->f8E0, 1, __builtin_mips5900_ppacw(zero, zero), 0.5f);
         func_00309560(self, 0);
@@ -244,7 +244,7 @@ void func_0030887C(Obj *self, Step *step)
 
         for (i = 0; i < 2; i++) {
             if (func_00257614(&self->f8E0, i, 1, 0)) {
-                func_00362178(func_0035AB88("COM3_NSYS_Cursor"));
+                func_00362178(Octaword_fromText("COM3_NSYS_Cursor"));
                 func_00309560(self, 0);
                 break;
             }
@@ -253,15 +253,15 @@ void func_0030887C(Obj *self, Step *step)
 
             if ((s32)func_0038AA78(p, 0) == 6 || ((s32)func_0038AA78(p, 0) == 5 && sel.b == 3)) {
                 if ((s32)func_0038AA78(p, 0) == 6) {
-                    func_00362178(func_0035AB88("COM3_NSYS_Cansel"));
+                    func_00362178(Octaword_fromText("COM3_NSYS_Cansel"));
                 } else {
-                    func_00362178(func_0035AB88("COM3_NSYS_OK"));
+                    func_00362178(Octaword_fromText("COM3_NSYS_OK"));
                 }
                 func_0025B284(step, 3);
                 break;
             }
             if ((s32)func_0038AA78(&D_00699D38[i], 0) == 5) {
-                func_00362178(func_0035AB88("COM3_NSYS_OK"));
+                func_00362178(Octaword_fromText("COM3_NSYS_OK"));
                 self->f8D0 = 1;
                 func_00309560(self, 1);
                 if (sel.b < 2) {

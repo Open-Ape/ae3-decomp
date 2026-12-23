@@ -1,6 +1,6 @@
 // Looks up an element by name in owner->list (a std::vector<Elem *>): builds std::string(name) (unused but
 // constructed/destroyed), walks the vector and returns the first element whose name key equals
-// func_0035AB88(name), else 0. GCC 3.2 libstdc++ shape, placeholder names.
+// Octaword_fromText(name), else 0. GCC 3.2 libstdc++ shape, placeholder names.
 // func_00627128 = string(const char *, const allocator &), func_00626D48 = _Rep::_M_dispose,
 // func_00626C70 = ~allocator, func_00626C68 = ~_Alloc_hider.
 #include "common.h"
@@ -36,7 +36,7 @@ void func_00626D48(Rep *r, Alloc *a) throw();
 void func_00626C70(Alloc *a) throw();
 void func_00626C68(String *s) throw();
 Name *func_0035AC84(Elem *e) throw();
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 }
 
 struct String {
@@ -84,7 +84,7 @@ extern "C" Elem *func_0035B79C(Owner *self, const char *name)
     String s(name);
     Iter it;
     for (it = self->v->begin(); it != self->v->end(); ++it) {
-        if (*func_0035AC84(*it) == func_0035AB88(name)) {
+        if (*func_0035AC84(*it) == Octaword_fromText(name)) {
             return *it;
         }
     }

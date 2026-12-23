@@ -11,12 +11,12 @@ void func_00441F40(void *);
 
 typedef s32 (*Method)(void *, s128, Matrix *);
 extern s128 D_0071C940;
-void **func_00221644(void);
+void **getPlayer(void);
 
 void func_00382E6C(s32 unused, Matrix *out)
 {
     struct { Matrix copy, tmp; } work;
-    Method **obj = (Method **)func_00221644();
+    Method **obj = (Method **)getPlayer();
     if (obj) {
         (*obj)[3](obj, D_0071C940, out);
     } else {

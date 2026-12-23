@@ -47,8 +47,8 @@ struct Curve {
 };
 
 extern "C" {
-Name func_0035AB88(const char *);
-void func_00103AB0(void *, const Name &, u128, s32);
+Name Octaword_fromText(const char *);
+void boss_bossBase_construct_base(void *, const Name &, u128, s32);
 s32 func_001043E8(void *, s32, s32);
 void func_00105300(void *);
 void func_001081A8(void *, void *, void *);
@@ -124,7 +124,7 @@ extern "C" void func_00442374(u8 *self)
     AT(void *, 4) = D_006A3188;
     AT(void *, 8) = D_006A3198;
 #endif
-    func_00103AB0(self + OFFSET(0x10), func_0035AB88(D_006B8BC8), Vec4(0, 0, 0, 0), 6);
+    boss_bossBase_construct_base(self + OFFSET(0x10), Octaword_fromText(D_006B8BC8), Vec4(0, 0, 0, 0), 6);
 #ifdef VERSION_SCPS_15096
     *(void **)self = D_006A3010;
     *(void **)(self + 0x124) = D_006A3010 + 0x84;
@@ -198,7 +198,7 @@ extern "C" void func_00442374(u8 *self)
     func_0010A6C8(self + OFFSET(0x1CE0));
     func_00443490(self + OFFSET(0x1D00));
     func_004432CC(self + OFFSET(0x1DE0));
-    AT(s32, 0x2070) = func_00208F2C(func_0035AB88(D_006B8BD0));
+    AT(s32, 0x2070) = func_00208F2C(Octaword_fromText(D_006B8BD0));
     func_0010B234(self + OFFSET(0x2074));
     func_00441F40(self + OFFSET(0x2090));
     func_00441F40(self + OFFSET(0x20D0));
@@ -213,7 +213,7 @@ extern "C" void func_00442374(u8 *self)
     Append(self, self + OFFSET(0x1D00));
 
     Entity *first = (Entity *)::operator new(0x1F0);
-    func_0010E4CC(first, self + OFFSET(0x10), func_0035AB88(D_006B8BD8), D_0062F900, 0x18);
+    func_0010E4CC(first, self + OFFSET(0x10), Octaword_fromText(D_006B8BD8), D_0062F900, 0x18);
     AT(Entity *, 0xF0) = first;
     func_0010EFE0(first, D_006B82F0);
     func_002773BC(AT(Entity *, 0xF0));
@@ -221,23 +221,23 @@ extern "C" void func_00442374(u8 *self)
     AT(s32, 0x1CD8) = func_0010F894(AT(Entity *, 0xF0));
 
     Entity *second = (Entity *)::operator new(0x1F0);
-    func_0010E4CC(second, self + OFFSET(0x10), func_0035AB88(D_006B8BE8), D_0062FBE0, 0x18);
+    func_0010E4CC(second, self + OFFSET(0x10), Octaword_fromText(D_006B8BE8), D_0062FBE0, 0x18);
     AT(Entity *, 0x210) = second;
     func_0010EFE0(second, D_006B82F0);
     AT(Entity *, 0x210)->visible = false;
 
     Entity *third = (Entity *)::operator new(0x1F0);
-    func_0010E4CC(third, self + OFFSET(0x10), func_0035AB88(D_006B8BF8), D_0062FD60, 0x17);
+    func_0010E4CC(third, self + OFFSET(0x10), Octaword_fromText(D_006B8BF8), D_0062FD60, 0x17);
     AT(Entity *, 0x214) = third;
     func_0010EFE0(third, D_006B82F0);
     AT(Entity *, 0x214)->unkAD = true;
     AT(Entity *, 0x214)->visible = true;
-    func_00276320(AT(Entity *, 0x214), func_0035AB88(D_006B8C08));
+    func_00276320(AT(Entity *, 0x214), Octaword_fromText(D_006B8C08));
     AT(Entity *, 0x214)->unkB0 = 12.0f;
     AT(Entity *, 0x214)->unkB4 = 200.0f;
-    func_00275DD8(AT(Entity *, 0xF0), func_0035AB88(D_006B8C20));
-    func_00275DD8(AT(Entity *, 0x210), func_0035AB88(D_006B8C30));
-    func_00275DD8(AT(Entity *, 0x214), func_0035AB88(D_006B8C40));
+    func_00275DD8(AT(Entity *, 0xF0), Octaword_fromText(D_006B8C20));
+    func_00275DD8(AT(Entity *, 0x210), Octaword_fromText(D_006B8C30));
+    func_00275DD8(AT(Entity *, 0x214), Octaword_fromText(D_006B8C40));
     func_0010A24C(self + OFFSET(0x1C80), D_006B8C50, !D_0072DBDC, AT(f32, 0x1D50));
     D_0072DBDC = false;
 
@@ -291,7 +291,7 @@ extern "C" void func_00442374(u8 *self)
     AT(f32, 0x2168) = zero;
     AT(f32, 0x2148) = zero;
     AT(u128, 0x100) = Add(Add(point, Q(AT(v4si, 0x150))), AT(u128, 0x160));
-    AT(Name, 0x220) = func_0035AB88(D_006B8C58);
+    AT(Name, 0x220) = Octaword_fromText(D_006B8C58);
     func_00443BBC(self);
     func_0010A73C(self + OFFSET(0x1CE0), 1);
     func_0010A744(self + OFFSET(0x1CE0), 1);

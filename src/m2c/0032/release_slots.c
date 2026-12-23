@@ -9,7 +9,7 @@ typedef struct {
 
 extern char D_006B2898[];
 extern void func_00350A30(int, int);
-extern void func_0020AF68(Slot *);
+extern void Entity_kill(Slot *);
 extern void func_00593740(int *);
 extern void func_00323730(Object *);
 extern void _ZdlPv(void *);
@@ -28,7 +28,7 @@ static inline __attribute__((always_inline)) void destroy(Object *p)
                 child->vtable[1](child);
                 slot->child = 0;
             }
-            func_0020AF68(slot);
+            Entity_kill(slot);
             p->slots[i] = 0;
         }
     }

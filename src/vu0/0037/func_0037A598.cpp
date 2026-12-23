@@ -20,7 +20,7 @@ extern "C" {
 extern s32 D_006999B8;
 extern s8 D_0072C6C8;
 extern char D_0072C6E0[];
-s32 func_0037A7AC();
+s32 isDebugDisplayOn();
 u128 func_0037A948();
 f32 func_004748AC(s128, s128);
 void func_001E1F5C(char *, u32);
@@ -31,7 +31,7 @@ void func_00247918(void *, s128, const char *, s32);
 void func_0037A598(s128 pos, const char *format, ...)
 {
     char text[1024];
-    if (func_0037A7AC() || D_006999B8) {
+    if (isDebugDisplayOn() || D_006999B8) {
         Vec here = (Vec)func_0037A948();
         Vec delta = __builtin_mips5900_vsub(15, (Vec)pos, here, here);
         if (__builtin_sqrtf(func_004748AC((s128)delta, (s128)delta)) < 800.0f) {

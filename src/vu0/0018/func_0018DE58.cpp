@@ -86,8 +86,8 @@ extern u8 D_00698E48[];
 
 extern "C" {
 u128 func_0044BD3C(f32 x, f32 y, f32 z, f32 w);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 f32 func_0036F4D4(void *);
 u128 func_0018C268(v4sf *);
 void func_0017E988(void *, f32, f32, f32);
@@ -108,8 +108,8 @@ static inline v4sf Apply(const Matrix &m, v4sf p)
 static inline Matrix RotY(f32 a)
 {
     Matrix m;
-    f32 s = func_0036DA14(a);
-    f32 c = func_0036DBF4(a);
+    f32 s = fastSin(a);
+    f32 c = fastCos(a);
     u128 r0 = m2c_ee_vec4_bits(c, 0.0f, -s, 0.0f), r1 = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f),
          r2 = func_0044BD3C(s, 0.0f, c, 0.0f), r3 = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
     m.r[0].q = r0;

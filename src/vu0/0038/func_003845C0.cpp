@@ -33,8 +33,8 @@ extern "C" {
 extern Vector D_00745290[];
 extern Vector D_00745690[];
 extern Vector D_00745A90[];
-f32 func_0036DBF4(f32 angle) throw();
-f32 func_0036DA14(f32 angle) throw();
+f32 fastCos(f32 angle) throw();
+f32 fastSin(f32 angle) throw();
 }
 
 extern "C" void func_003845C0()
@@ -42,8 +42,8 @@ extern "C" void func_003845C0()
     s32 index = 0;
     for (s32 step = 0; step < 9; step++) {
         f32 angle = step * 0.7853982f;
-        D_00745290[index] = Vector(func_0036DBF4(angle), 0.0f, func_0036DA14(angle), 1.0f);
-        D_00745290[index + 1] = Vector(func_0036DBF4(angle), 1.0f, func_0036DA14(angle), 1.0f);
+        D_00745290[index] = Vector(fastCos(angle), 0.0f, fastSin(angle), 1.0f);
+        D_00745290[index + 1] = Vector(fastCos(angle), 1.0f, fastSin(angle), 1.0f);
         index += 2;
     }
 

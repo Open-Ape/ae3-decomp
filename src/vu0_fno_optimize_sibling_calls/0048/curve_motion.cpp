@@ -127,9 +127,9 @@ struct Name { s128 lo, hi; };
 extern "C" {
 void func_0036F6DC(Curve *, s128, Vec, Vec, Vec, s32);
 void func_0010CD14(void *);
-void func_0020AF68(Object *);
-void func_0035AB88(Name *, const char *);
-void func_00239324(Name *, const char *, s128, s128, void *);
+void Entity_kill(Object *);
+void Octaword_fromText(Name *, const char *);
+void ExploadeEntity_create(Name *, const char *, s128, s128, void *);
 extern const char D_006C1048[], D_006C1058[];
 }
 
@@ -226,9 +226,9 @@ extern "C" void func_0048180C(Object *p)
             s128 up = m2c_ee_ppacw(zw, xy);
             /* matching device: the name occupies the second pair of quadwords. */
             Name name[2];
-            func_0035AB88(&name[1], D_006C1048);
-            func_00239324(&name[1], D_006C1058, p->position, up, p->attached.owner);
-            func_0020AF68(p);
+            Octaword_fromText(&name[1], D_006C1048);
+            ExploadeEntity_create(&name[1], D_006C1058, p->position, up, p->attached.owner);
+            Entity_kill(p);
         }
         break;
     case 2:

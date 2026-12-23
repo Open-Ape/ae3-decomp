@@ -19,7 +19,7 @@ static inline Vec Add(Vec a, Vec b) { return __builtin_mips5900_vadd(15, a, b, a
 /* matching device: the compiler rejects a direct cast of an inlined vector result. */
 static inline s128 Bits(Vec v) { return (s128)v; }
 
-struct Shell {
+struct boss_FTDEMO {
     u8 pad[0x190];
     u8 fired;
     u8 pad191[7];
@@ -37,7 +37,7 @@ struct Actor {
     u8 padE4[12];
     s128 position, direction;
     u8 pad110[0xB0];
-    Shell *shell;
+    boss_FTDEMO *shell;
     Actor *left, *right;
     u8 pad1CC[0x794];
     u8 smoke[0xE0];
@@ -62,7 +62,7 @@ s32 func_0010B37C(void *);
 void func_0010BCD0(void);
 s32 func_0036F508(void *, s32, s32);
 s128 func_00359D08(void);
-void func_00456648(Shell *);
+void boss_FTDEMO_construct(boss_FTDEMO *);
 }
 
 /* Drives the launcher: open, smoke, load a shell, eject it, wait. */
@@ -93,8 +93,8 @@ extern "C" void func_00455B6C(Actor *self)
             func_00104470(self, 1);
         break;
     case 2: {
-        Shell *shell = (Shell *)_Znwj(sizeof(Shell));
-        func_00456648(shell);
+        boss_FTDEMO *shell = (boss_FTDEMO *)_Znwj(sizeof(boss_FTDEMO));
+        boss_FTDEMO_construct(shell);
         self->shell = shell;
         func_00104470(self, 1);
         break;

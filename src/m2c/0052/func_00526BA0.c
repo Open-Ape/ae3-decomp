@@ -1,8 +1,0 @@
-#include "common.h"
-
-struct Name;
-struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);
-
-void func_00526BA0(void) {
-
-}

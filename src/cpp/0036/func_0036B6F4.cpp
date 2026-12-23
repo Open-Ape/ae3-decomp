@@ -13,7 +13,7 @@ struct Settings {
     Settings() : count(100), x(30), y(20), w(200), h(350), size(16), enabled(false), data(0) {}
 };
 
-extern "C" void func_0035AB88(Name *, const char *);
+extern "C" void Octaword_fromText(Name *, const char *);
 extern "C" char D_00715398[], D_00697F94[];
 extern "C" s32 D_00697F90;
 extern "C" s32 func_001E155C(Settings *);
@@ -26,7 +26,7 @@ extern "C" void func_0036B6F4(void)
     tmp.b = 0;
     settings.name.a = 0;
     settings.name.b = 0;
-    func_0035AB88(&tmp, D_00715398);
+    Octaword_fromText(&tmp, D_00715398);
     settings.name = tmp;
     settings.data = D_00697F94;
     D_00697F90 = func_001E155C(&settings);

@@ -57,7 +57,7 @@ extern f32 D_00635484;
 extern u8 D_006B1B70[];
 extern const char D_007099F0[], D_00709A00[], D_00709A18[];
 void func_0029023C(Trace *, Vec, Vec, s32, s32, s32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void *func_00165494(Handle *, Name *, Vec, Vec, s128);
 void func_0020C0F8(f32, f32, f32, f32);
 void func_00349B2C(void *, const char *);
@@ -113,7 +113,7 @@ extern "C" s32 func_00580668(Action *self)
         if (trace.hit) {
             Handle handle;
             Name name;
-            func_0035AB88(&name, D_007099F0);
+            Octaword_fromText(&name, D_007099F0);
             func_00165494(&handle, &name, start, vec(0.75f, 0.75f, 0.75f, 0.0f), dir);
             func_0020C0F8(0.05f, 2.0f, 0.2f, 0.0f);
             func_00349B2C(actor->sound, D_00709A00);

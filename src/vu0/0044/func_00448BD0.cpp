@@ -45,8 +45,8 @@ f32 func_00107000(s128, s128);
 void func_0010D080(void *, s128);
 void func_0010CD14(void *);
 s128 func_00359D08();
-Name func_0035AB88(const char *);
-void func_00238F04(Name *, const char *, s128, s128, void *);
+Name Octaword_fromText(const char *);
+void BulletEntity_006AEAB8_create(Name *, const char *, s128, s128, void *);
 void *func_00107118(s32, void *, void *, void *, void *, s32);
 
 void func_00448BD0(Object *p)
@@ -63,8 +63,8 @@ void func_00448BD0(Object *p)
         Vec delta = (Vec)func_00359D08();
         delta = __builtin_mips5900_vmulf(15, delta, p->scale, delta);
         Vec target = __builtin_mips5900_vadd(15, (Vec)dir, delta, delta);
-        Name name = func_0035AB88(D_006B9558);
-        func_00238F04(&name, D_006B9558, pos, (s128)target, p->owner);
+        Name name = Octaword_fromText(D_006B9558);
+        BulletEntity_006AEAB8_create(&name, D_006B9558, pos, (s128)target, p->owner);
     }
     func_0010CD14(func_00107118(0, p->first, p->first, p->first, p->last, 0));
     func_0010CD14(p->part);

@@ -28,7 +28,7 @@ f32 func_002773D4(Body *, int, int);
 void func_00313D6C(KeyTimes *, void *);
 int func_00318304(Actor *);
 Matrix func_00277E6C(Body *, const void *);
-void *func_0023901C(Name *, void *, s128, u128);
+void *GrenadeEntity_create(Name *, void *, s128, u128);
 
 int func_0057E7C0(Action *p)
 {
@@ -64,7 +64,7 @@ int func_0057E7C0(Action *p)
         t = __builtin_mips5900_vmaddbc(15, t, matrix.m[1], unit, 2, t);
         t = __builtin_mips5900_vmaddbc(15, t, matrix.m[2], unit, 4, t);
         t = __builtin_mips5900_vmaddbc(15, t, matrix.m[3], unit, 8, t);
-        func_0023901C(&name, data, (s128)t, p->v20);
+        GrenadeEntity_create(&name, data, (s128)t, p->v20);
     }
     p->timer += dt;
     return p->end <= p->timer ? 2 : 0;

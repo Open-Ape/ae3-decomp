@@ -24,7 +24,7 @@ extern u8 D_00647928;
 extern const char *D_JP_006BD440[5];
 
 void *func_00271668(void);
-void func_0035AB88(Name *out, const char *text);
+void Octaword_fromText(Name *out, const char *text);
 s32 func_003713F8(void *owner, Name *name);
 void func_00371424(void *owner, Name *name, s32 arg2);
 s32 sceCdReadClock(sceCdCLOCK *clock);
@@ -50,11 +50,11 @@ s32 func_JP_0020359C(void) {
     for (i = 0; names[i]; i++) {
         Name name;
 
-        func_0035AB88(&name, names[i]);
+        Octaword_fromText(&name, names[i]);
         if ((u8)func_003713F8(flags, &name)) {
             Name used;
 
-            func_0035AB88(&used, names[i]);
+            Octaword_fromText(&used, names[i]);
             func_00371424(flags, &used, 0);
             return i;
         }

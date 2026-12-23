@@ -111,17 +111,17 @@ extern const char *D_006CFE58;
 s32 func_00183E74(PointSpawner *);
 void func_0017DED0(Gate *);
 void func_0017DBA4(Gate *, f32);
-Transform *func_00221644();
+Transform *getPlayer();
 bool func_00254304(void *, Vec, s32 *);
 char *strcpy(char *, const char *);
 s32 strcmp(const char *, const char *);
 s32 func_00187E30(char *, char **, s32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 Point *func_0027240C(void *, const Name &);
 f32 func_0036F548(void *, f32, f32);
-f32 func_0036DBF4(f32);
-f32 func_0036DA14(f32);
-SpawnObject *func_00180F28(const Name &, const Name &, s32, Vec, Vec, Vec);
+f32 fastCos(f32);
+f32 fastSin(f32);
+SpawnObject *EnemyEntity_create(const Name &, const Name &, s32, Vec, Vec, Vec);
 s32 snprintf(char *, u32, const char *, ...);
 void *func_00271710();
 void func_003714F4(void *, const Name &, const Name &);
@@ -210,7 +210,7 @@ extern "C" void func_00183678(PointSpawner *self)
 
     /* Both scans start at the largest finite EE float, with all 31 magnitude bits set. */
     s32 index = -1;
-    Vec origin = func_00221644()->rows[3];
+    Vec origin = getPlayer()->rows[3];
     if (self->settings) {
         if (self->selected < 0) {
             f32 best = 6.8056469e38f;
@@ -271,7 +271,7 @@ extern "C" void func_00183678(PointSpawner *self)
             if (!frame.text[0] || func_00187E30(frame.text, frame.parts, 8) < 2 ||
                 strcmp(frame.parts[0], D_006CFE60) != 0)
                 continue;
-            func_0035AB88(&frame.name, frame.parts[1]);
+            Octaword_fromText(&frame.name, frame.parts[1]);
             Vec target = func_0027240C(D_00649D60, frame.name)->position;
             if (self->settings) {
                 f32 limit = self->settings->radius;
@@ -279,8 +279,8 @@ extern "C" void func_00183678(PointSpawner *self)
                 func_0036F548(D_00698E48, 0.0f, limit);
                 f32 radius = self->settings->radius;
                 f32 angle = func_0036F548(D_00698E48, 0.0f, 6.2831855f);
-                f32 x = func_0036DBF4(angle);
-                f32 z = func_0036DA14(angle);
+                f32 x = fastCos(angle);
+                f32 z = fastSin(angle);
                 Vec dir = (Vec)__builtin_mips5900_ppacw(Pack(z, 0.0f), Pack(x, 0.0f));
                 Vec offset = __builtin_mips5900_vmulf(15, dir, radius, dir);
                 /* matching device: reuse vf1 for the sum of target and offset. */
@@ -290,7 +290,7 @@ extern "C" void func_00183678(PointSpawner *self)
                 target = result;
             }
             self->target = target;
-            func_0035AB88(&frame.name, frame.parts[1]);
+            Octaword_fromText(&frame.name, frame.parts[1]);
             frame.target = frame.name;
             break;
         }
@@ -302,7 +302,7 @@ extern "C" void func_00183678(PointSpawner *self)
     Vec position = (Vec)self->position;
     Vec direction = Horizontal(__builtin_mips5900_vsub(15, origin, position, origin));
     frame.name = D_006CFDC0;
-    SpawnObject *obj = func_00180F28(frame.name, self->type, 0, position, direction, scale);
+    SpawnObject *obj = EnemyEntity_create(frame.name, self->type, 0, position, direction, scale);
     Spawned *effect = obj->ops->lookup(obj, D_006CFDE0);
     effect->ops->setOwner(effect, self->owner);
     switch (self->mode) {

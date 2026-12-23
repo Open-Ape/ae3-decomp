@@ -48,15 +48,15 @@ String *func_00627248(String *, const char *, u32);
 s32 func_0037A794(bool *);
 void func_0037EEF0(void *, s128);
 s128 func_0037E7F4(void *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_00362178(const Name &);
-void func_0037A738(f32 *, f32);
-Registry *func_00221644();
+void Timer_advance(f32 *, f32);
+Registry *getPlayer();
 s32 func_0037A6A8(f32, f32, f32);
-f32 func_0037A6E4(f32 *);
+f32 Timer_get(f32 *);
 Entry *func_00613718(Entry *, Actor *, f32);
-void func_0037A6DC(f32 *, f32);
-f32 func_0036DBF4(f32);
+void Timer_set(f32 *, f32);
+f32 fastCos(f32);
 void func_0037C384(Actor *);
 void func_0037BDC8(Name *, const char *, const char *);
 Result *func_00165578(Result *, const Name &, s128);
@@ -80,7 +80,7 @@ static inline bool targetPosition(Actor *self, s128 &pos)
 
 static inline void updateTarget(Actor *self)
 {
-    Registry *registry = func_00221644();
+    Registry *registry = getPlayer();
     if (registry) {
         Target *target = registry->vt[2](registry, D_0071CAE0);
         if (target)
@@ -90,7 +90,7 @@ static inline void updateTarget(Actor *self)
 
 static inline void sample(Actor *self, Entry &entry)
 {
-    func_00613718(&entry, self, func_0037A6E4(&self->time));
+    func_00613718(&entry, self, Timer_get(&self->time));
     func_0037EEF0(self->model, entry.position);
 }
 
@@ -225,7 +225,7 @@ extern "C" void func_0061441C(Actor *self)
             self->state = 1;
             self->frames = 0;
             if (self->count >= 31) {
-                func_0035AB88(&a, D_0071CBD0);
+                Octaword_fromText(&a, D_0071CBD0);
                 func_00362178(a);
             }
             return;
@@ -247,15 +247,15 @@ extern "C" void func_0061441C(Actor *self)
         Vec delta = __builtin_mips5900_vsub(15, self->pos, self->center, self->pos);
         Vec dir = normal(flat(delta, zero));
         f32 facing = xLane(dot(self->axis, dir));
-        f32 threshold = func_0036DBF4(0.3141592443f);
+        f32 threshold = fastCos(0.3141592443f);
         if (facing > threshold) {
-            if (func_0037A6E4(&self->time) < (*self->track)->vt[6](*self->track)) {
+            if (Timer_get(&self->time) < (*self->track)->vt[6](*self->track)) {
                 self->state = 2;
                 self->goal = self->time + 1.0f;
                 start(self, a, b, effect, forward, 1.0f, zero, false);
                 return;
             }
-        } else if (facing < -threshold && func_0037A6E4(&self->time) > zero) {
+        } else if (facing < -threshold && Timer_get(&self->time) > zero) {
             self->state = 2;
             self->goal = zero >? (self->time - 1.0f);
             start(self, b, a, effect, backward, 1.0f, zero, true);
@@ -264,28 +264,28 @@ extern "C" void func_0061441C(Actor *self)
         break;
     }
     case 2: {
-        func_0037A738(&self->elapsed, 1.0f);
+        Timer_advance(&self->elapsed, 1.0f);
         self->active = true;
         updateTarget(self);
         f32 step = self->time < self->goal ? 1.0f : -1.0f;
         if (self->elapsed > 0.3f)
-            func_0037A738(&self->time, step);
+            Timer_advance(&self->time, step);
         setLabel(self->label, D_0071CBF0);
         if (func_0037A6A8(self->elapsed, 0.35f, D_00635488)) {
-            func_0035AB88(&b, D_0071CC00);
+            Octaword_fromText(&b, D_0071CC00);
             func_00362178(b);
         }
         sample(self, first);
         if (!self->valid) {
             self->state = 0;
             if (self->count >= 31) {
-                func_0035AB88(&b, D_0071CC20);
+                Octaword_fromText(&b, D_0071CC20);
                 func_00362178(b);
             }
             return;
         }
-        if (absolute(func_0037A6E4(&self->time) - self->goal) < 0.04f) {
-            func_0037A6DC(&time, self->goal);
+        if (absolute(Timer_get(&self->time) - self->goal) < 0.04f) {
+            Timer_set(&time, self->goal);
             self->time = time;
             sample(self, second);
             self->frames = 0;

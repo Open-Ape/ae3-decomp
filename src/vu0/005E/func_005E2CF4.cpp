@@ -25,10 +25,10 @@ struct Self {
 
 extern "C" {
 extern char D_00718F60[];
-Target *func_00221644(void);
+Target *getPlayer(void);
 f32 func_004748AC(v4sf, v4sf);
-void func_0035AB88(Name *, const char *);
-s32 func_0037DFD8(void *, Name *);
+void Octaword_fromText(Name *, const char *);
+s32 MessagePipe_take(void *, Name *);
 }
 
 /* matching device: the y lane is replaced by zero with pextlw, as retail */
@@ -47,15 +47,15 @@ static inline bool IsNear(f32 dist, f32 radius)
 static inline s32 HasName(Self *self)
 {
     Name name;
-    func_0035AB88(&name, D_00718F60);
-    return func_0037DFD8(self->list, &name) != 0;
+    Octaword_fromText(&name, D_00718F60);
+    return MessagePipe_take(self->list, &name) != 0;
 }
 
 /* Mode 1: 0 without a target, 1 within the horizontal radius. Otherwise, or when farther: whether the list has the name. */
 extern "C" s32 func_005E2CF4(Self *self)
 {
     if (self->mode == 1) {
-        Target *target = func_00221644();
+        Target *target = getPlayer();
         if (target == NULL) {
             return 0;
         }

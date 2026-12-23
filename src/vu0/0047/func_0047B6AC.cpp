@@ -151,14 +151,14 @@ void func_0010CD64(void *, f32);
 void func_0010EFE0(void *, const char *);
 s32 func_0010F894(void *);
 void func_00168838(f32, f32);
-Actor *func_0020B130(const Name *);
+Actor *entities_find_0020B130(const Name *);
 void func_0026B160(s32, s32, s32, const Name *, s32);
 void func_0026CDE0(f32);
 void func_0026CE64(f32);
 void func_0027651C(void *, s32);
 void *func_0028A31C();
 s32 func_0028A508(void *, const char *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_00441F40(Matrix *);
 }
 
@@ -221,8 +221,8 @@ extern "C" void func_0047B6AC(Actor *p)
             func_00105618();
             /* matching device: the original reserves a second, unused text buffer here. */
             Name text, name;
-            func_0035AB88(&name, D_006C00F0);
-            Actor *a = func_0020B130(&name);
+            Octaword_fromText(&name, D_006C00F0);
+            Actor *a = entities_find_0020B130(&name);
             if (a)
                 func_001043E8(a, 8, 1);
         }
@@ -260,13 +260,13 @@ extern "C" void func_0047B6AC(Actor *p)
                 {
                     s32 model = func_0010F894(p->model);
                     Name name;
-                    func_0035AB88(&name, D_006C0AF0);
+                    Octaword_fromText(&name, D_006C0AF0);
                     func_0026B160(model, a, b, &name, 0);
                 }
                 {
                     s32 model = func_0010F894(p->model);
                     Name name;
-                    func_0035AB88(&name, D_006C0B08);
+                    Octaword_fromText(&name, D_006C0B08);
                     func_0026B160(model, a, b, &name, 0);
                 }
             } else {

@@ -31,8 +31,8 @@ struct WireSector {
 };
 
 extern "C" {
-f32 func_0036DA14(f32); /* sine */
-f32 func_0036DBF4(f32); /* cosine */
+f32 fastSin(f32); /* sine */
+f32 fastCos(f32); /* cosine */
 /* matching device: the matrix is declared by value here (its definition takes the same address as a pointer), which
    makes a new stack copy for each call. The fifth argument is the address of the colour. */
 u64 *func_002475E4(u64 *, Matrix, const u128 *, s32, const u128 *, bool);
@@ -46,8 +46,8 @@ extern "C" u64 *func_00507E64(WireSector *self, u64 *packet)
     for (s32 i = 0; i < 9; i++) {
         f32 angle = self->angle * i / 8.0f - self->angle * 0.5f;
         /* matching device: the zero is set before the cosine call. */
-        f32 x = func_0036DA14(angle), y = 0.0f;
-        u128 point = makeVec4(x, y, func_0036DBF4(angle), 1.0f);
+        f32 x = fastSin(angle), y = 0.0f;
+        u128 point = makeVec4(x, y, fastCos(angle), 1.0f);
         arc[i] = point;
         top[i] = add(point, up);
         bottom[i] = sub(point, up);

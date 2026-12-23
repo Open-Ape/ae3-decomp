@@ -50,7 +50,7 @@ extern const s128 D_007055F0;
 extern const State D_007055E0, D_00705690;
 extern const Texts D_00705680;
 void func_003103A8(Actor *, s32);
-Player *func_00221644();
+Player *getPlayer();
 /* matching device: the name goes by value, which makes the stack copy seen in retail. */
 Task *func_0030C15C(Actor *, Name, f32, f32);
 /* matching device: the definition narrows the last two arguments to bytes. */
@@ -58,7 +58,7 @@ s32 func_003161B8(Task **, s32, s32, s32);
 s32 func_00316174(Action *, s32);
 void func_00276538(Body *, s128);
 s32 func_0036F508(Random *, s32, s32);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s32 func_0036252C(const Name *, s128, s32, s32, s32, s32, s32, f32);
 }
 
@@ -111,7 +111,7 @@ static inline void playRandom(Body *body)
 {
     s128 position = body->position;
     Texts texts = D_00705680;
-    Name name = func_0035AB88(texts.text[func_0036F508(&D_00698E48, 0, 4)]);
+    Name name = Octaword_fromText(texts.text[func_0036F508(&D_00698E48, 0, 4)]);
     func_0036252C(&name, position, 64, 64, 0, 0, 0, 1.0f);
 }
 
@@ -123,12 +123,12 @@ extern "C" s32 func_0056191C(Action *self, s32 arg)
         self->index = D_0072D4F0;
         D_0072D4F0 = (D_0072D4F0 + 1) & 3;
         func_003103A8(actor, 0);
-        if (isKind(func_00221644()->find(D_007055F0), 4))
+        if (isKind(getPlayer()->find(D_007055F0), 4))
             setTask(self, func_0030C15C(actor, D_00705600, self->index * 0.12f + 0.6f, 0.0f));
         else
             setTask(self, func_0030C15C(actor, D_00705620, self->index * 0.13f + 0.5f, 0.0f));
     } else {
-        Vec direction = normalized(sub(func_00221644()->position, (Vec)body->position));
+        Vec direction = normalized(sub(getPlayer()->position, (Vec)body->position));
         Vec turned = blend(body->direction, direction, self->index * 0.02f + 0.24f);
         func_00276538(body, (s128)turned);
         if (passed(self, 0.2f))

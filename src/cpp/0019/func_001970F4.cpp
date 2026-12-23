@@ -63,7 +63,7 @@ struct Actor {
 inline void *operator new(__SIZE_TYPE__, void *p) { return p; }
 
 extern "C" {
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s32 func_00276380(void *, const Name &, s32);
 void func_00180114(void *, void *, s32 *, s32);
 extern const char *D_0063F328[];
@@ -87,7 +87,7 @@ extern "C" void func_001970F4(Actor *self)
         void *model = self->model;
         /* matching device: the name occupies the second 32-byte stack slot. */
         char slots[2][sizeof(Name)] __attribute__((aligned(16)));
-        const Name &name = *new (slots[1]) Name(func_0035AB88(D_0063F328[i]));
+        const Name &name = *new (slots[1]) Name(Octaword_fromText(D_0063F328[i]));
         s32 index = func_00276380(self->model, name, 0);
         const Vec4 *params = &table[i];
         if (index >= 0) {

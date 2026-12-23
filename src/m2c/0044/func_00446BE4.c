@@ -9,18 +9,18 @@ void func_001043E8(void *, s32, u8);
 void func_00104434(void *, s32);
 void func_00104470(void *, s32);
 f32 func_001044B8(void *, s32);
-s32 func_0010A16C(void *, u8, f32);
+s32 boss_Cutin_create(void *, u8, f32);
 void func_0010A73C(void *, s32);
 void func_0010A744(void *, s32);
 void func_0010CD14(void **);
 void func_0010CD64(void *, f32);
 void func_0010EFE0(u8 *, const char *);
 s32 func_0010F56C(s32, void *, const void *);
-Entry *func_0020B130(const Key *);
+Entry *entities_find_0020B130(const Key *);
 void func_0044809C(void *);
 void func_00448D58(void *);
 s32 func_004496A8(void *);
-void func_0044BF30(void *);
+void boss_Dinamite_construct(void *);
 extern _Bool D_006A3240;
 extern char D_006B8380[];
 extern char D_006B8408[];
@@ -74,7 +74,7 @@ void func_00446BE4(void *self)
         if (count == 3) {
             D_0072C6BC = 0;
             D_006A3240 = 1;
-            func_0010A16C(&D_006B93C0, 1, 1.5f);
+            boss_Cutin_create(&D_006B93C0, 1, 1.5f);
             func_0010CD64(PART(0x1440), 1.8f);
             BOSS_FIELD(s32 *, 0x2164) = count;
             BOSS_FIELD(f32 *, 0x8C) = 4.0f;
@@ -101,7 +101,7 @@ void func_00446BE4(void *self)
             func_0010EFE0(BOSS_FIELD(u8 **, 0x214), D_006B8380);
         }
         created = _Znwj(0x5C0);
-        func_0044BF30(created);
+        boss_Dinamite_construct(created);
         BOSS_FIELD(s128 *, 0x220) = (s128) (M2C_FIELD(created, s128 *, 0x10));
         M2C_FIELD(created, _Bool *, 0x1E0) = (_Bool) D_006A3240;
         BOSS_FIELD(s128 *, 0x230) = (s128) (M2C_FIELD(created, s128 *, 0x20));
@@ -110,7 +110,7 @@ void func_00446BE4(void *self)
 
     case 2:
         *(Key *)scratch = *(Key *)(PART(0x220));
-        entry = func_0020B130((Key *)scratch);
+        entry = entities_find_0020B130((Key *)scratch);
         if (entry != 0) {
             func_0010F56C((s32)(scratch + 0x20), BOSS_FIELD(void **, 0xF0), &D_006B93D0);
             s128 pos = M2C_FIELD(scratch, s128 *, 0x50);
@@ -126,7 +126,7 @@ void func_00446BE4(void *self)
 
     case 3:
         *(Key *)scratch = *(Key *)(PART(0x220));
-        if (func_0020B130((Key *)scratch) != 0) {
+        if (entities_find_0020B130((Key *)scratch) != 0) {
             func_00448D58(self);
             func_0010CD14(PART(0x1240));
         }

@@ -73,7 +73,7 @@ s32 func_002885D8(s32, const char *);
 Anim *func_002886C0(s32);
 void func_00288AB0(Anim *, s32, s32, s32);
 void func_00288BD4(Anim *, s32, u8);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 /* matching device: the unused s32 result is dropped. */
 void func_00362178(const Name &);
 /* matching device: the flag is s32 here and bool in the definition. */
@@ -219,14 +219,14 @@ static inline void setPosition(Anim *s, f32 x, f32 y)
 static inline void play(const char *text)
 {
     Name name;
-    func_0035AB88(&name, text);
+    Octaword_fromText(&name, text);
     func_00362178(name);
 }
 
 static inline Name nameOf(const char *text)
 {
     Name name;
-    func_0035AB88(&name, text);
+    Octaword_fromText(&name, text);
     return name;
 }
 static inline s32 createRef(const char *scene, const char *key, const Name &variant)
@@ -536,7 +536,7 @@ void Obj::EnterBirthdays(Step *step)
         s128 at = vec(0.1328125f, 0.7321428f, 0.0f, 0.0f);
 #endif
         Name name;
-        func_0035AB88(&name, "default");
+        Octaword_fromText(&name, "default");
         func_00257ED4(&menu, at, zero, "fortune_text", "fortune_confirm", name);
         func_0025B2AC(step);
         break;

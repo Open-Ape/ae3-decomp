@@ -6,7 +6,7 @@ void func_00165220(void *);
 void *func_0016533C(void *);
 void *func_00165578(void *, const void *, s128);
 s32 func_0033C3B4(void *);
-void func_0035AB88(void *, const char *);
+void Octaword_fromText(void *, const char *);
 extern const char D_0070F240[];
 extern const char D_0070F258[];
 
@@ -23,7 +23,7 @@ void func_00337F6C(void *arg0) {
         if (func_001651E4(temp_s3) == 0) {
             temp_s2 = arg0 + 0x88;
             if (func_001651E4(temp_s2) == 0) {
-                func_0035AB88((sp + 0x10), D_0070F240);
+                Octaword_fromText((sp + 0x10), D_0070F240);
                 func_00165578(sp, (sp + 0x10), (s128)0);
                 *(Packed *)(arg0 + 0x88) = *(Packed *)sp;
                 temp_v0 = func_0016533C(temp_s2);
@@ -31,7 +31,7 @@ void func_00337F6C(void *arg0) {
                 M2C_FIELD(temp_v0, s32 *, 0) = -1;
                 M2C_FIELD(func_0016533C(temp_s2), void **, 8) = (void *) (arg0 + 0x90);
             }
-            func_0035AB88((sp + 0x10), D_0070F258);
+            Octaword_fromText((sp + 0x10), D_0070F258);
             func_00165578(sp, (sp + 0x10), (s128)0);
             *(Packed *)(arg0 + 0x8C) = *(Packed *)sp;
             temp_v0_2 = func_0016533C(temp_s3);

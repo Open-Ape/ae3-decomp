@@ -9,7 +9,7 @@ extern "C" {
 extern char D_006BA660[];
 extern char D_006A3D48[];
 extern void *D_006302D0;
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 void func_0020B498(void *self, const Name &n) throw();
 }
 
@@ -27,7 +27,7 @@ struct Obj_00452AB8 {
 
 extern "C" void func_00452AB8(Obj_00452AB8 *self)
 {
-    func_0020B498(self, func_0035AB88(D_006BA660));
+    func_0020B498(self, Octaword_fromText(D_006BA660));
 
     /* matching device: share the scalar zero in t4 and its packed pair in t6. */
     register f32 zero asm("t4") = 0.0f;

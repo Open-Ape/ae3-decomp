@@ -8,7 +8,7 @@ struct Name {
 extern "C" {
 extern char D_006E3480[];
 extern char D_006E3490[];
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 }
 
 struct Obj {
@@ -20,8 +20,8 @@ struct Obj {
 
 extern "C" void func_004E16F4(Obj *self)
 {
-    self->n40 = func_0035AB88(D_006E3480); //F
-    self->n60 = func_0035AB88(D_006E3490); //F
+    self->n40 = Octaword_fromText(D_006E3480); //F
+    self->n60 = Octaword_fromText(D_006E3490); //F
     self->n20 = Name(); //M
     self->n0 = Name(); //M
 }

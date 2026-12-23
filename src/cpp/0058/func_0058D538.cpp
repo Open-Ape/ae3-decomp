@@ -32,7 +32,7 @@ struct Self {
 
 extern "C" {
 extern const char D_0070BC50[], D_0070B720[];
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 Result func_00165518(const Name &, s128, s128);
 void func_0020C0F8(f32, f32, f32, f32);
 void func_00349B50(Body **, const char *);
@@ -62,7 +62,7 @@ extern "C" s32 func_0058D538(Self *self)
     if (--self->soundTimer == 0) {
         f32 zero = 0.0f;
         f32 one = 1.0f;
-        func_00165518(func_0035AB88(D_0070BC50), SetY(body->pos, body->y), UnitXYZ(one, zero));
+        func_00165518(Octaword_fromText(D_0070BC50), SetY(body->pos, body->y), UnitXYZ(one, zero));
         func_0020C0F8(0.3f, 3.0f, one, zero);
         func_00349B50(&body->linked, D_0070B720);
     }

@@ -5,7 +5,7 @@ struct Self { u8 pad[0x40]; u8 f40[0xB8]; void *fF8; };
 
 extern "C" {
 extern char D_006CD608[];
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 s32 func_0036C3B4(void *self, void *buf, s32 size, s32 mode) throw();
 s32 func_00166330(void *p) throw();
 s32 func_0049CE4C(void *p) throw();
@@ -18,7 +18,7 @@ struct B_0036C308 {
     s32 f4;
 };
 struct C_006A5C50 : B_0036C308 {
-    C_006A5C50(Self *o) : owner(o), fC(0), name(func_0035AB88(D_006CD608))
+    C_006A5C50(Self *o) : owner(o), fC(0), name(Octaword_fromText(D_006CD608))
     {
         p = &flags;
         b34 = 0;

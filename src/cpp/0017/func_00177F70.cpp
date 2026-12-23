@@ -1,7 +1,7 @@
 #include "common.h"
 
 struct Name { u128 first, second; };
-extern "C" Name func_0035AB88(const char *) throw();
+extern "C" Name Octaword_fromText(const char *) throw();
 
 struct Pos_00177F70 {
     u8 pad0[0x40];
@@ -31,7 +31,7 @@ extern "C" void func_00177F70(Obj_00177F70 *self)
     void *r = func_0021D898(D_00647B84, self->unk8->unk14->unk40);
     if (r != 0) {
         Data_00177F70 *d = self->unk8;
-        Name n = func_0035AB88(func_0021B500(r));
+        Name n = Octaword_fromText(func_0021B500(r));
         Data_00177F70 *e = self->unk8;
         d->name.first = n.first;
         e->unk48 = r;

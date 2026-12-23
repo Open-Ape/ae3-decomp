@@ -60,8 +60,8 @@ extern u8 D_00699D38[];
 extern const u128 D_006F11B0;
 extern const char D_006F11C0[], D_006F0A70[];
 s32 func_0038AA78(void *, s32);
-Name func_0035AB88(const char *);
-Object *func_0020B130(const Name &);
+Name Octaword_fromText(const char *);
+Object *entities_find_0020B130(const Name &);
 void func_0020BD78(const Name &, s32, f32);
 void *func_002A8F60(void *, const Name &);
 void func_002A8930(void *, s32);
@@ -79,7 +79,7 @@ extern "C" void func_0029B2B4(Menu *m)
             if (m->dialog)
                 m->dialog->ops->destroy(m->dialog);
             m->dialog = 0;
-            void *item = func_002A8F60(m->root, func_0035AB88(D_006F11C0));
+            void *item = func_002A8F60(m->root, Octaword_fromText(D_006F11C0));
             if (item)
                 func_002A8930(item, 1);
             func_0052A51C(m);
@@ -117,7 +117,7 @@ extern "C" void func_0029B2B4(Menu *m)
     } while (!m->enabled[m->index]);
     if (m->shown != m->index) {
         if (m->shown >= 0) {
-            Object *object = func_0020B130(func_0035AB88(m->entries[m->shown].name));
+            Object *object = entities_find_0020B130(Octaword_fromText(m->entries[m->shown].name));
             if (object) {
                 Effect *effect = object->ops->lookup(object, D_006F11B0);
                 if (effect)
@@ -125,10 +125,10 @@ extern "C" void func_0029B2B4(Menu *m)
             }
             func_00362178(m->moveSound);
         }
-        func_0020BD78(func_0035AB88(m->entries[m->index].name), 0, 0.5f);
+        func_0020BD78(Octaword_fromText(m->entries[m->index].name), 0, 0.5f);
         func_0052A51C(m);
         m->shown = m->index;
-        Object *object = func_0020B130(func_0035AB88(m->entries[m->index].name));
+        Object *object = entities_find_0020B130(Octaword_fromText(m->entries[m->index].name));
         if (object) {
             Effect *effect = object->ops->lookup(object, D_006F11B0);
             if (effect) {
@@ -140,7 +140,7 @@ extern "C" void func_0029B2B4(Menu *m)
     if (func_0038AA78(pad, 0) == 5) {
         m->back = 1;
     } else if (func_0038AA78(pad, 0) == 6) {
-        Object *object = func_0020B130(func_0035AB88(m->entries[m->index].name));
+        Object *object = entities_find_0020B130(Octaword_fromText(m->entries[m->index].name));
         if (object) {
             Effect *effect = object->ops->lookup(object, D_006F11B0);
             if (effect)

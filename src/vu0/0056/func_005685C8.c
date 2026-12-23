@@ -20,10 +20,10 @@ typedef struct {
 } Object;
 
 extern s128 D_00706E90;
-void *func_0020B130(const u128 *);
-void *func_0020B3F4(void *, void *);
+void *entities_find_0020B130(const u128 *);
+void *EntityHandle_assign(void *, void *);
 Source *func_0020B468(void *);
-s32 func_0020B470(void *);
+s32 EntityHandle_isValid(void *);
 void func_00441F40(Matrix *);
 void func_00276234(void *, Vec *);
 void func_00276538(void *, Vec);
@@ -58,9 +58,9 @@ s32 func_005685C8(Object *self)
     result = 0;
     if (!(empty & 0xff)) {
         asm("" : "+r"(handle));
-        if (!func_0020B470(handle)) {
-            func_0020B3F4(slot, func_0020B130(name));
-            if (!func_0020B470(slot))
+        if (!EntityHandle_isValid(handle)) {
+            EntityHandle_assign(slot, entities_find_0020B130(name));
+            if (!EntityHandle_isValid(slot))
                 return 0;
         }
 

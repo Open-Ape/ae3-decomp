@@ -23,7 +23,7 @@ struct Task {
 };
 
 extern "C" {
-void func_0020B2FC(void *, void *);
+void EntityHandle_constructOrEmpty(void *, void *);
 extern u8 D_006B1340[];
 extern State D_00707630;
 }
@@ -44,7 +44,7 @@ extern "C" void func_0056D460(Task *self, s32 owner, void *name, s32 object, s32
     *(void **)&self->state.adjustment = (void *)adjustment;
     self->time = 0.0f;
     self->next = 0;
-    func_0020B2FC(self->handle, name);
+    EntityHandle_constructOrEmpty(self->handle, name);
     self->flag = flag;
     self->object = object;
     self->done = false;

@@ -100,7 +100,7 @@ void func_004537F4(void) {
 void func_00454394(void) {
 }
 
-int func_0045634C(void) {
+int boss_GoliacHead_virtual_40(void) {
     return 1;
 }
 

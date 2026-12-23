@@ -80,7 +80,7 @@ void func_002FA154(void *);
 s32 func_0037052C(void *);
 void func_00362D14(void *, s32);
 void func_00362C1C(void *);
-void func_0035AB88(void *, void *);
+void Octaword_fromText(void *, void *);
 void func_0026CD6C(f32);
 void func_0025B844(Obj *);
 void func_0025AB98(void *);
@@ -231,7 +231,7 @@ void func_005546D4(Obj *self, Step *step)
         if ((u8)func_0037052C(self->f290)) {
             func_00362D14(self->f290, 0);
             func_00362C1C(self->f290);
-            func_0035AB88(&name, D_007016C0);
+            Octaword_fromText(&name, D_007016C0);
             self->f270 = name;
         }
         self->f294 = 0;

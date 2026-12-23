@@ -76,7 +76,7 @@ struct Panel {
 extern "C" {
 extern f32 D_00635484; /* frames per second */
 extern f32 D_00635488; /* seconds per frame */
-f32 func_0036DA14(f32 angle); /* sine */
+f32 fastSin(f32 angle); /* sine */
 
 /* matching device: abs.s through asm, since __builtin_fabsf is scheduled differently. */
 static inline f32 Abs(f32 x)
@@ -99,7 +99,7 @@ static inline f32 Sin(const Lane &angle)
     f32 a;
     /* matching device: same read as Lane::operator f32, with source and result tied to one register. */
     asm("sll %0,%1,0" : "=r"(a) : "0"(LaneBits(angle)));
-    return func_0036DA14(a);
+    return fastSin(a);
 }
 
 bool func_00258E98(Panel *p, s32 k)

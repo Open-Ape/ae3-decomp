@@ -34,8 +34,8 @@ void func_00441F40(void *);
 void *func_00441F70(void *, const void *, const void *);
 Matrix *func_00359E74(Matrix *, s128);
 s128 func_0044C3C8(s128, f32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 Matrix func_0020CAB0(const Pose &);
 }
 
@@ -60,10 +60,10 @@ static inline Translation translation(v4sf offset)
 static inline s128 axisAngle(s128 axis, f32 angle)
 {
     f32 half = angle * 0.5f;
-    f32 sine = func_0036DA14(half);
+    f32 sine = fastSin(half);
     v4sf xyz = (v4sf)axis;
     s128 scaled = (s128)__builtin_mips5900_vmulf(15, xyz, sine, xyz);
-    return func_0044C3C8(scaled, func_0036DBF4(half));
+    return func_0044C3C8(scaled, fastCos(half));
 }
 
 static inline Matrix rotation(s128 axis, f32 angle)

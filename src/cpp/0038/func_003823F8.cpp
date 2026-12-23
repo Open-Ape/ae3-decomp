@@ -1,18 +1,17 @@
-#include "common.h"
+#include "game/entity/RollerHandleEntity.h"
 
 /* The two 32-byte records are passed to the initializer as local copies. */
-struct Name { u128 a, b; };
-struct Entry510 { u8 data[0x510]; };
+typedef simd::Octaword Name;
 
-extern "C" void func_00607A24(Entry510 *, s32, s32, s32, s32, u128, u128,
+extern "C" void RollerHandleEntity_construct(RollerHandleEntity *, s32, s32, s32, s32, u128, u128,
                               const Name &, const Name &, f32, f32, f32, f32);
 
-extern "C" Entry510 *func_003823F8(s32 a, s32 b, s32 c, s32 d, u128 u, u128 v,
+extern "C" RollerHandleEntity *func_003823F8(s32 a, s32 b, s32 c, s32 d, u128 u, u128 v,
                                     const Name &first, const Name &second, f32 x, f32 y, f32 z, f32 w)
 {
     Name n1 = first;
     Name n2 = second;
-    Entry510 *p = new Entry510;
-    func_00607A24(p, a, b, c, d, u, v, n1, n2, x, y, z, w);
+    RollerHandleEntity *p = (RollerHandleEntity *)::operator new(sizeof(RollerHandleEntity));
+    RollerHandleEntity_construct(p, a, b, c, d, u, v, n1, n2, x, y, z, w);
     return p;
 }

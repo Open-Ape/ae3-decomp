@@ -65,7 +65,7 @@ void *func_004D0F84(void *, const char *, Handler, s32);
 s32 func_001F6F88(Src *, Date *);
 void *func_00271668(void);
 void func_00371424(void *, const Name &, s32);
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 s32 func_0037052C(void *);
 void *func_003704E8(void *);
 void func_001F0268(void *);
@@ -116,7 +116,7 @@ void func_001F36F4(Obj *self, Step *step)
         }
         {
             void *t = func_00271668();
-            const Name &n = func_0035AB88("fortune_12signs");
+            const Name &n = Octaword_fromText("fortune_12signs");
             register void *table asm("$4") = t; /* matching device: register pin */
             s32 one = 1;
 

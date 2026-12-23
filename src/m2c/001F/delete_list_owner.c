@@ -7,7 +7,7 @@ typedef struct {
     char active;
 } Object;
 
-extern char D_006AD730[];
+extern char CBox_vtable[];
 extern void func_004CF00C(Node **, Node **, int);
 extern void func_004CF654(List *);
 extern void _ZdlPv(void *);
@@ -17,7 +17,7 @@ static inline __attribute__((always_inline)) void destroy(Object *p)
     struct { Node *node; int reserved[3]; } first, end;
     List *list;
 
-    p->vtable = D_006AD730;
+    p->vtable = CBox_vtable;
     p->active = 0;
     if ((list = p->list)) {
         Node *head = list->head;
@@ -29,7 +29,7 @@ static inline __attribute__((always_inline)) void destroy(Object *p)
     }
 }
 
-void func_001F0A6C(Object *p)
+void CBox_delete(Object *p)
 {
     destroy(p);
     _ZdlPv(p);

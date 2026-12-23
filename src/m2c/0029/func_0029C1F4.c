@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 s32 func_0029C104(u32);
-void func_0035AB88(void *, s32);
+void Octaword_fromText(void *, s32);
 s32 func_0025C8D0(void *, s32);
 extern s32 D_006924E8[];
 
@@ -15,7 +15,7 @@ s32 func_0029C1F4(u32 arg0) {
         if (func_0029C104(arg0) != 0) {
             ret = 1;
         } else {
-            func_0035AB88(sp, D_006924E8[arg0]);
+            Octaword_fromText(sp, D_006924E8[arg0]);
             ret = func_0025C8D0(sp, 0) != 0;
         }
     }

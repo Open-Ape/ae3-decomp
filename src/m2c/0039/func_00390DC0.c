@@ -29,8 +29,8 @@ extern v4si D_00699D90;
 extern v4si D_00699DA0;
 extern v4si D_00699DB0;
 void func_00391184(f32);
-f32 func_0036DBF4(f32);
-f32 func_0036DA14(f32);
+f32 fastCos(f32);
+f32 fastSin(f32);
 f32 func_0041D658(f32);
 
 void func_00390DC0(f32 t)
@@ -42,17 +42,17 @@ void func_00390DC0(f32 t)
     func_00391184(t);
     a = t * 0.1f;
     if (t < 0.5f) {
-        a += (1.0f - func_0036DBF4(t * 6.2831855f)) * 0.25f;
+        a += (1.0f - fastCos(t * 6.2831855f)) * 0.25f;
     } else {
-        a += 0.9f - func_0036DBF4((t - 0.5f) * 3.1415927f) * 0.4f;
+        a += 0.9f - fastCos((t - 0.5f) * 3.1415927f) * 0.4f;
     }
     D_00699DB0 = Vec4b(1.0f, 1.0f, func_0041D658(a * 8.0f) * 0.03f, 0.0f);
     if (0.5f < t) {
         f32 u = t - 0.5f;
         amp = 0.3f;
         D_00699DA0 = Vec4b(1.0f, 1.0f, u * 21.991148f, 0.0f);
-        x = func_0036DA14(u * 11.309733f) * amp;
+        x = fastSin(u * 11.309733f) * amp;
         u *= 10.681416f;
-        D_00699D90 = Vec4(x, func_0036DA14(u) * amp, 0.0f, 0.0f);
+        D_00699D90 = Vec4(x, fastSin(u) * amp, 0.0f, 0.0f);
     }
 }

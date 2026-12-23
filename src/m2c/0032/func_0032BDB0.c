@@ -8,7 +8,7 @@ void *func_0016533C(u16 *);
 Handle *func_00165578(Handle *, const Name *, u128);
 void func_00168838(f32, f32);
 void func_0032A458(void *, const char *, s32, s32, f32);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 u128 func_0047DACC(u128, f32);
 extern const s32 D_006499C0;
 extern const char D_0070C850[], D_0070C858[], D_0070C860[], D_0070C868[];
@@ -30,7 +30,7 @@ void func_0032BDB0(void *self)
         }
         ref = self + 0x3D8;
         func_0032A458(self, key, 6, 0, 1.2999998f);
-        name = func_0035AB88(D_0070C868);
+        name = Octaword_fromText(D_0070C868);
         func_00165578(&handle, &name, func_0047DACC(M2C_FIELD(self, u128 *, 0x80), M2C_FIELD(self, f32 *, 0xBC)));
         *(Handle *)ref = handle;
         obj = func_0016533C(ref);

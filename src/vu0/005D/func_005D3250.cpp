@@ -64,12 +64,12 @@ extern const Name D_00717AA0, D_00717AC0;
 extern const s128 D_00717730;
 extern const char D_00717718[], D_00717AE0[], D_00717B18[], D_00717B50[];
 void func_002C9E80();
-Actor *func_0020B130(const Name *);
+Actor *entities_find_0020B130(const Name *);
 void *func_001E11E8(const char *);
 void *func_003704E8(void *);
 void func_001E0D74(void *, const char *, ...);
-s32 func_0037D7DC(Clip *, const Name &);
-void func_0037D820(Clip *, const Name &);
+s32 MessagePipe_has(Clip *, const Name &);
+void MessagePipe_send(Clip *, const Name &);
 void func_0037DAA8(Clip *, const Name &, const Name &, const Name &);
 s32 func_005D3250(Action *self);
 }
@@ -82,20 +82,20 @@ s32 func_005D3250(Action *self)
         func_002C9E80();
         return 1;
     }
-    Actor *actor = func_0020B130(&self->actor);
+    Actor *actor = entities_find_0020B130(&self->actor);
     if (!actor) {
         func_001E0D74(func_003704E8(func_001E11E8(D_00717718)), D_00717AE0, &self->actor);
         return 0;
     }
     Clip *clip = actor->find(D_00717730);
     if (clip) {
-        if (self->once && (second = self->clip, func_0037D7DC(clip, second))) {
+        if (self->once && (second = self->clip, MessagePipe_has(clip, second))) {
             func_001E0D74(func_003704E8(func_001E11E8(D_00717718)), D_00717B18);
             return 0;
         }
         if (self->IsLast()) {
             second = self->clip;
-            func_0037D820(clip, second);
+            MessagePipe_send(clip, second);
         } else {
             third = self->clip;
             second = self->next;

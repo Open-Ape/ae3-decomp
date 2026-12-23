@@ -13,7 +13,7 @@ extern f32 D_00635488;
 extern SoundEntry D_00697240[];
 extern s32 D_006975AC;
 int func_00350970(void);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 func_00362178(const Name *);
 void func_00362730(s32, s32);
 
@@ -27,7 +27,7 @@ void func_00349A38(SoundState *state)
         state->timer -= D_00635488;
         if (state->timer <= 0.0f) {
             Name *name = &names[1];
-            func_0035AB88(name, D_00697240[func_00350970() * VOICE_LINES + state->line].name);
+            Octaword_fromText(name, D_00697240[func_00350970() * VOICE_LINES + state->line].name);
             func_00362730(func_00362178(name), (s32)(state->volume * 127.0f));
             state->remaining--;
             state->volume *= 0.5f;

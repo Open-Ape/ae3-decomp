@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 void *_Znwj(u32);
-int func_00221644(void);
+int getPlayer(void);
 void func_0034C9A8(void *, void *);
 int func_00352AF8(void *, void *);
 void func_00352CA4(void *);
@@ -38,7 +38,7 @@ s32 **func_0034C4F4(void *arg)
     func_005B0878(params, 8, (s128)pos, (s128)0, distance, angle, radius);
 
     item = _Znwj(0x80);
-    func_005B090C(item, func_00221644(), (s32)params, (s32)owner, 18, 1.0f);
+    func_005B090C(item, getPlayer(), (s32)params, (s32)owner, 18, 1.0f);
     *item = &D_006B3B00;
     func_00352AF8(list, item);
     return state;

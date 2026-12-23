@@ -23,7 +23,7 @@ s32 func_00105B30(s32 *, s32);
 void func_0048C0C0(Weights *, const s32 &);
 s32 func_0036F508(void *, s32, s32);
 s32 func_00105A28(void *, s32);
-void func_0048C674(void *, s32, s32);
+void boss_Rock_construct(void *, s32, s32);
 void func_0048C270(s32 *, s32);
 
 /* matching device: -mno-check-zero-division omits the redundant check on the constant divisor. */
@@ -51,7 +51,7 @@ void func_0048BD84(Object *p)
         s32 slot = (i + offset) % 3;
         s32 item = func_00105A28(row->data, slot) - 1;
         if ((slot ^ 1) | item)
-            func_0048C674(operator new(0x340), slot, item);
+            boss_Rock_construct(operator new(0x340), slot, item);
     }
     func_0048C270(weights.start, weights.limit - weights.start);
 }

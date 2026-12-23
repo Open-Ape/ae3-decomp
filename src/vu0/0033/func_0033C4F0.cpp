@@ -22,7 +22,7 @@ Matrix *func_0033A430(void **);
 s32 func_0033A508(void **, s32);
 Matrix func_0033A798(void **, s32);
 Matrix func_0033A8E0(void **);
-f32 func_0036DBF4(f32);
+f32 fastCos(f32);
 void func_0023CF80(void *);
 }
 
@@ -169,7 +169,7 @@ struct Aim {
 static inline u8 Within(Vec a, Vec b, f32 angle)
 {
     f32 alignment = GetX(Dot(a, b));
-    return alignment > func_0036DBF4(angle);
+    return alignment > fastCos(angle);
 }
 
 /* matching device: the empty asm statements emit nothing. They keep a value live or order two values; fixed

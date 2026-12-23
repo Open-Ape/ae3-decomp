@@ -148,7 +148,7 @@ extern const Name D_00704D30, D_00704D60, D_00704DA0;
 extern const char D_00704DC0[];
 Matrix func_00277E6C(Model *, const Name &) throw();
 HitList func_0028552C(Vec, f32, Actor *, s32) throw();
-Target *func_00221644() throw();
+Target *getPlayer() throw();
 s32 func_00276B68(Model *, const Name *, s32, s32, f32) throw();
 void func_002767F4(Model *) throw();
 f32 func_002773D4(Model *, s32, s32) throw();
@@ -156,7 +156,7 @@ s32 func_0036252C(const Name *, s128, s32, s32, s32, s32, s32, f32) throw();
 void func_00247D3C(DbgDraw *, Vec, s128, s32, f32) throw();
 void func_00441F40(Matrix *) throw();
 s128 func_00359D08() throw();
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 }
 
 static inline s128 bits(Vec v) { return (s128)v; }
@@ -224,7 +224,7 @@ extern "C" void func_0055AF90(Action *self)
             bool any = false;
             for (s32 i = 0; i < hits.count && !any; i++) {
                 Target *target = hits.data[i].target;
-                if (target == func_00221644()) {
+                if (target == getPlayer()) {
                     Target *hit = hits.data[i].target;
                     s32 part = hits.data[i].part;
                     Message msg(model->direction, 0, 0.0f, 0, D_006A2F28++);
@@ -232,7 +232,7 @@ extern "C" void func_0055AF90(Action *self)
                 }
             }
             if (any) {
-                func_00221644()->FindPart(D_00704D20)->Hold(1, 1, 0);
+                getPlayer()->FindPart(D_00704D20)->Hold(1, 1, 0);
                 self->elapsed = self->caught;
                 self->origin = model->position;
                 if (func_00276B68(model, &self->settings->motion, 1, 0, self->caught))
@@ -255,19 +255,19 @@ extern "C" void func_0055AF90(Action *self)
                 if (remainder(self->elapsed - self->caught, step * 24.0f) < step) {
                     Matrix chest;
                     func_00441F40(&chest);
-                    if ((u8)func_00221644()->FindJoint(D_00704D80, &chest)) {
+                    if ((u8)getPlayer()->FindJoint(D_00704D80, &chest)) {
                         Vec middle = scale(add(asVec(center), chest * unit), 0.5f);
                         Vec spot = add(middle, scale(asVec(func_00359D08()), 3.0f));
-                        Handle effect(func_0035AB88(D_00704DC0), spot);
+                        Handle effect(Octaword_fromText(D_00704DC0), spot);
                     }
                 }
             }
         } else if (!(self->elapsed < self->release)) {
             if (self->elapsed < self->release + step) {
-                func_00221644()->FindPart(D_00704D20)->Hold(0, 0, 0);
+                getPlayer()->FindPart(D_00704D20)->Hold(0, 0, 0);
             } else if (!(self->elapsed < self->release + (step + step)) && self->elapsed < self->release + step * 3.0f) {
                 Message msg(model->direction, center, self->settings->strength, D_00704D90, D_006A2F28++);
-                func_00221644()->OnHit(owner->actor, 0, &msg);
+                getPlayer()->OnHit(owner->actor, 0, &msg);
                 playSound(D_00704DA0, self->origin);
             }
         }

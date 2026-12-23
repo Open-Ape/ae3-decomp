@@ -22,7 +22,7 @@ extern "C" {
 extern const State D_00707CD0, D_00707D30, D_00707D20;
 void func_003167A4(int);
 void func_003103A8(Actor *, int);
-int func_00221668(int);
+int isPlayer(int);
 void func_0057122C(Action *);
 void func_003167E0(int, int);
 Obj *func_00310EC4(Actor *, f32);
@@ -42,7 +42,7 @@ int func_0057025C(Action *p, int arg)
     if (!p->task || p->restart) {
         func_003167A4(h);
         func_003103A8(actor, 2);
-        if (func_00221668(p->id) && p->distance >= 30.0f)
+        if (isPlayer(p->id) && p->distance >= 30.0f)
             func_0057122C(p);
         Obj *n;
         if (actor->amount <= 0.0f) {

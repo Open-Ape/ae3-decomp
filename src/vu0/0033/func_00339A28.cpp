@@ -61,7 +61,7 @@ void func_00344644(Actor *, Owner *, s32);
 Matrix *func_0033A430(Owner *);
 void func_0033A404(Owner *, Matrix *);
 Matrix *func_0023CE90(void *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 func_0023C168(void *, const Name *);
 extern const char D_0070F658[];
 }
@@ -88,7 +88,7 @@ extern "C" void func_00339A28(State *self)
     Matrix *matrices = func_0023CE90(animator);
     Actor *actor = self->actor;
     Name name;
-    func_0035AB88(&name, D_0070F658);
+    Octaword_fromText(&name, D_0070F658);
     Matrix *p = matrices + func_0023C168(animator, &name);
     v4sf point = Transform(actor, p->w);
     /* The point stays a vector across the constructor call inside Translate: the only register that keeps

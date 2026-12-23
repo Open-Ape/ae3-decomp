@@ -1,6 +1,6 @@
-// func_00378D5C: for every item of the owner's list (std::list-like: node base type distinct from the node type, iterator
-// with a user copy constructor, so the iterators live in memory as in retail), calls virtual slot 0 of the item
-// unless its done flag is set.
+// func_00378D5C: for every item of the owner's list (std::list-like: node base type distinct from the node type,
+// iterator with a user copy constructor, so the iterators live in memory as in retail), calls virtual slot 0 of the
+// item unless its done flag is set.
 #include "common.h"
 
 struct Item {

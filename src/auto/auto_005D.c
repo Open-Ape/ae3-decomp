@@ -9,7 +9,7 @@ void func_005D040C(char *p, int v) {
     *(char *)(p + 20) = v;
 }
 
-void func_005D0414(void) {
+void State_none_006B4948_onUpdate(void) {
 }
 
 extern char D_006A8A68[];
@@ -180,7 +180,7 @@ void func_005D4F74(char *p, int v) {
     *(char *)(p + 20) = v;
 }
 
-void func_005D50A4(void) {
+void VFix_onPreDraw(void) {
 }
 
 extern char D_006A8A68[];
@@ -192,7 +192,7 @@ void func_005D6A70(char *p, int v) {
     *(char *)(p + 20) = v;
 }
 
-void func_005D6A78(void) {
+void VWaitingIdle_006B4E18_onUpdate(void) {
 }
 
 void func_005D802C(char *p) {
@@ -265,7 +265,7 @@ void func_005DC90C(char *p, int v) {
     *(char *)(p + 20) = v;
 }
 
-void func_005DC914(void) {
+void GeneratorEntity_onTouch(void) {
 }
 
 extern char D_006A8A68[];
@@ -277,7 +277,7 @@ void func_005DD620(char *p, int v) {
     *(char *)(p + 20) = v;
 }
 
-void func_005DD818(void) {
+void VWaitingForTouchState_006B51C0_onPreDraw(void) {
 }
 
 extern char D_006A8A68[];

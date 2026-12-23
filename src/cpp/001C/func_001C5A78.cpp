@@ -21,14 +21,14 @@ extern char D_006D8020[];
 extern char D_006D8028[];
 extern char D_006D8030[];
 extern char D_006D8038[];
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 Name func_002BB3BC(void *x, const char *s, Name n) throw();
 f32 func_002BB1D0(void *x, const char *s, f32 def) throw();
 }
 
 extern "C" void func_001C5A78(void *self, Out *out, u8 *x)
 {
-    out->name = func_002BB3BC(x, D_006D7FD8, func_0035AB88(D_006D7FD0));
+    out->name = func_002BB3BC(x, D_006D7FD8, Octaword_fromText(D_006D7FD0));
     out->f20 = func_002BB1D0(x, D_006D7FE0, 1.0f);
     out->f24 = func_002BB1D0(x, D_006D7FE8, 0.0f);
     out->f28 = func_002BB1D0(x, D_006D7FF0, 0.0f);

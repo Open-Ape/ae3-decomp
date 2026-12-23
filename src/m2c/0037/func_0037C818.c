@@ -1,12 +1,12 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_0035AB88();
-M2C_UNK func_0037DFD8();
+M2C_UNK Octaword_fromText();
+M2C_UNK MessagePipe_take();
 extern M2C_UNK D_007194A8;
 
 s32 func_0037C818(s32 arg0) {
     u8 sp[0x20];
-    func_0035AB88(sp, &D_007194A8);
-    return func_0037DFD8(arg0, sp);
+    Octaword_fromText(sp, &D_007194A8);
+    return MessagePipe_take(arg0, sp);
 }

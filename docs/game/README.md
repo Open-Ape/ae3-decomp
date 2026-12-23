@@ -4,6 +4,7 @@ Filled in as code is understood. So far:
 
 - [memory-map.md](memory-map.md): where the game code, the open-source libraries and the Sony SDK libraries are in the
   executable
+- [classes.md](classes.md): the 205 classes of the game objects and 103 of their states, with their functions
 - [cpp-classes.md](cpp-classes.md): C++ class names found in its strings, and functions named from their own signatures
 
 How the PAL and the Japanese version differ from the NTSC-U one is described in

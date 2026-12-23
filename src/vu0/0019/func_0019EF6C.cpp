@@ -72,7 +72,7 @@ struct Self {
 extern "C" {
 extern const Name D_006D2C70, D_006D2C90, D_006D2CB0, D_006D2CD0;
 extern char D_006D2CF0[], D_006D2CF8[], D_006D2D00[], D_006D2D08[], D_006D2D10[], D_006D2D18[];
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 s32 atoi(const char *);
 f32 atoff(const char *);
 s32 strcmp(const char *, const char *);
@@ -94,7 +94,7 @@ static inline void Arm(Body *b, f32 t, f32 s, bool x, bool y)
 
 extern "C" void func_0019EF6C(Self *self, s32 a1, s32 a2, char **argv)
 {
-    Name cmd = func_0035AB88(argv[0]);
+    Name cmd = Octaword_fromText(argv[0]);
     Name c;
 
     c = D_006D2C70;

@@ -75,9 +75,9 @@ void func_00277118(Model *, s32, f32);
 void func_00313D6C(KeyTimes *, const NameData *);
 void func_00276538(Model *, Vec);
 Matrix func_00277E6C(Model *, const NameData *);
-Player *func_00221644();
+Player *getPlayer();
 Vec func_00359D80();
-void *func_00239090(NameData *, const NameData *, s128, Vec, s32);
+void *StoneEntity_006AEA10_create(NameData *, const NameData *, s128, Vec, s32);
 void func_00441F40(void *) throw();
 void func_00441F70(Matrix *, const void *, const void *) throw();
 void func_00247C1C(DbgDraw *, const Matrix *, s128, s32) throw();
@@ -195,7 +195,7 @@ extern "C" s32 func_0057ACC8(Action *self, s32 flags)
                 Vec center = (Vec)mark->position;
                 Vec low = sub(center, half);
                 Vec high = add(center, half);
-                const Player *player = func_00221644();
+                const Player *player = getPlayer();
                 /* matching device: reload the low corner before the player position. */
                 asm("" : "+r"(player) : "j"(low));
                 Vec goal = player->position;
@@ -204,7 +204,7 @@ extern "C" s32 func_0057ACC8(Action *self, s32 flags)
                 goal = add(goal, scale(func_00359D80(), 5.0f));
                 s32 id = owner->id;
                 clear(name);
-                func_00239090(&name, &D_007088B0, (s128)point, goal, id);
+                StoneEntity_006AEA10_create(&name, &D_007088B0, (s128)point, goal, id);
                 self->thrown = 1;
             }
         }

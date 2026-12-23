@@ -5,7 +5,7 @@
 
 extern "C" {
 void *_Znwj(unsigned);
-void *func_0020B130(void *);
+void *entities_find_0020B130(void *);
 void func_00312A88(void *);
 s32 func_00315ADC(void *, const void *, s128, s128, s32, const void *, const void *, const void *);
 s32 func_003161B8(void *, s32, u8, u8);
@@ -42,7 +42,7 @@ extern "C" s32 func_0056CE4C(void *self, s32 arg)
             info = M2C_FIELD(self, void **, 0x14);
             entry = 0;
             if (M2C_FIELD(info, s32 *, 0x4C) > 0) {
-                entry = func_0020B130(M2C_FIELD(info, void **, 0x48));
+                entry = entities_find_0020B130(M2C_FIELD(info, void **, 0x48));
             }
             task = (void **)_Znwj(0x5C);
             func_0056D460(task, M2C_FIELD(self, void **, 4), entry, 0,

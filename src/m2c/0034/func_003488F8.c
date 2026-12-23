@@ -24,7 +24,7 @@ typedef struct {
     u8 pad348[136];
     void *field3D0;
 } Body;
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_00165578(u16 *, const Name *, u128);
 void *func_001652F0(u16 *);
 void func_00349B50(void *, const char *);
@@ -37,7 +37,7 @@ void func_003488F8(Body **self)
     Body *p = *self;
     f32 height = p->height;
     void *target = &p->field3D0;
-    func_0035AB88(&key, D_00711E50);
+    Octaword_fromText(&key, D_00711E50);
     u128 pos = SetY(p->pos, p->y);
     func_00165578(handle, &key, SetY(pos, height));
     ((u8 *)func_001652F0(handle))[1] = 1;

@@ -23,8 +23,8 @@ void func_0025B550(void *);
 void func_0025A90C(void *);
 void func_0025D4FC(Resource *);
 void func_0025D55C(Resource *, s32, s32);
-void func_0025BFE0(Archive *, s32, s32, s32);
-void func_0035AB88(Name *, const char *);
+void MonkeyDB_construct(Archive *, s32, s32, s32);
+void Octaword_fromText(Name *, const char *);
 void *func_002716BC();
 /* matching device: the definition returns s32; the packed date is read as unsigned. */
 u32 func_003713F8(void *, const Name *);
@@ -116,7 +116,7 @@ extern "C" void func_004D0600(Object *self)
     s32 data = func_0024DC84(&file, name);
     s32 size = func_0024DC9C(&file, name);
     Archive *archive = new Archive;
-    func_0025BFE0(archive, data, size, 2);
+    MonkeyDB_construct(archive, data, size, 2);
     D_0064968C = archive;
     func_00252B8C(mgr, D_006DCA38);
     self->x = 0;
@@ -130,7 +130,7 @@ extern "C" void func_004D0600(Object *self)
     for (s32 i = 0; i < 2; ++i) {
         sprintf(buf, D_006DCA58, i + 1);
         void *table = func_002716BC();
-        func_0035AB88(&key, buf);
+        Octaword_fromText(&key, buf);
         /* Packed date: day in bits 0-7, month in 8-15, year in 16-29, flag in bit 30. */
         u32 flag;
         s32 year, month, day;

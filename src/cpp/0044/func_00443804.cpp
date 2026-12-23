@@ -35,14 +35,14 @@ struct Object {
 extern "C" {
 extern s128 D_006B8E10, D_006B8E20;
 void func_00441F40(Matrix *);
-Manager *func_00221644();
+Manager *getPlayer();
 s128 func_00107080();
 s128 func_001070FC();
 s128 func_001063EC(s128, s128);
 f32 func_00106E84(s128, s128);
-s32 func_0020B470(Handle *);
+s32 EntityHandle_isValid(Handle *);
 Target *func_0020B468(Handle *);
-void func_0020B3F4(Handle *, s32);
+void EntityHandle_assign(Handle *, s32);
 
 void func_00443804(Object *input)
 {
@@ -52,14 +52,14 @@ void func_00443804(Object *input)
     u8 *cursor = (u8 *)p;
     Matrix m;
     func_00441F40(&m);
-    Manager *manager = func_00221644();
+    Manager *manager = getPlayer();
     manager->vt->query(manager, D_006B8E10, &m);
     /* matching device: hold the direction in s4 through the handle loop. */
     register s128 dir asm("s4") = func_00107080();
     s32 count = 15;
     do {
         f32 &timer = *(f32 *)(cursor + 0x208);
-        if (func_0020B470(h)) {
+        if (EntityHandle_isValid(h)) {
             s128 pos = func_0020B468(h)->pos;
             f32 angle = func_00106E84(dir, func_001063EC(func_001070FC(), pos));
             if (angle < -p->limit || p->limit < angle) {
@@ -70,7 +70,7 @@ void func_00443804(Object *input)
                     Target *obj = func_0020B468(h);
                     Part *part = obj->vt->find(obj, D_006B8E20);
                     part->vt->set(part, 1);
-                    func_0020B3F4(h, 0);
+                    EntityHandle_assign(h, 0);
                 }
             }
         } else {

@@ -85,7 +85,7 @@ void func_002782D0(Model *);
 /* matching device: the matrix is passed by value (a hidden pointer); the definition takes that pointer and the body as
    s32, and the vectors as s128. */
 void func_0028572C(s32, u128, Matrix, u128, Body *, s32);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 /* matching device: the definition takes a void *. */
 void func_00441F40(Matrix *);
 }
@@ -133,7 +133,7 @@ static inline u128 Scale(u128 v, f32 f) { return (u128)__builtin_mips5900_vmulf(
 
 static inline void Effect(u128 at)
 {
-    Name name = func_0035AB88(D_006B9220);
+    Name name = Octaword_fromText(D_006B9220);
     func_00108710(at, &name);
 }
 

@@ -7,7 +7,7 @@ typedef struct {
 typedef int v4si __attribute__((vector_size(16)));
 typedef long v2di __attribute__((mode(V2DI)));
 
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 func_0036252C(Name *, u128, s32, s32, s32, s32, s32, f32);
 
 /* the game's lane-insert helper (see func_00359CE4): v with lane y replaced */
@@ -30,6 +30,6 @@ void func_00349B70(Body **self, const char *text, f32 alpha)
     Body *b = *self;
     v4si pos = SetY(b->pos, b->f5C);
     Name name;
-    func_0035AB88(&name, text);
+    Octaword_fromText(&name, text);
     func_0036252C(&name, (u128)pos, 0x40, 0x40, 0, 0, 0, alpha);
 }

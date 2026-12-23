@@ -56,7 +56,7 @@ struct State {
 extern "C" {
 extern const char D_006B8DE8[];
 /* matching device: the name builder is declared with its result pointer as the first argument. */
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 
 void func_00443378(State *self)
 {
@@ -67,7 +67,7 @@ void func_00443378(State *self)
     self->f244 = 6.0f;
     Name key;
     self->f220.clear();
-    func_0035AB88(&key, D_006B8DE8);
+    Octaword_fromText(&key, D_006B8DE8);
     self->f248 = false;
     self->f1A0 = key;
     self->f1E0.clear();

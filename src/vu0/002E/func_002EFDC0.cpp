@@ -38,7 +38,7 @@ struct Attack {
 };
 
 extern "C" {
-void func_0035AB88(Name *, const char *) throw();
+void Octaword_fromText(Name *, const char *) throw();
 extern Attack D_00693F30[1];
 extern Attack D_00693FF0[2];
 extern Attack D_00694170[2];
@@ -49,7 +49,7 @@ extern Attack D_00694830[5];
 extern Attack D_00694BF0[1];
 }
 
-inline Name::Name(const char *text) { func_0035AB88(this, text); }
+inline Name::Name(const char *text) { Octaword_fromText(this, text); }
 
 /* Constructs a table entry in place, as the initializer of a global array does. */
 inline void *operator new(__SIZE_TYPE__, void *p) { return p; }

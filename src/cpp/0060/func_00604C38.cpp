@@ -16,8 +16,8 @@ typedef struct {
     u8 *keys;
 } Object;
 
-extern "C" Entry *func_0020B130(const Key *);
-extern "C" Entry *func_0020B150(const Key *);
+extern "C" Entry *entities_find_0020B130(const Key *);
+extern "C" Entry *entities_find_0020B150(const Key *);
 extern s128 D_0071B200;
 
 extern "C" f32 func_00604C38(Object *self)
@@ -30,9 +30,9 @@ extern "C" f32 func_00604C38(Object *self)
     do {
         Entry *entry = NULL;
         if (index == 0)
-            entry = func_0020B150((const Key *)(self->keys + 0x180));
+            entry = entities_find_0020B150((const Key *)(self->keys + 0x180));
         else if (index == 1)
-            entry = func_0020B130((const Key *)(self->keys + 0x1A0));
+            entry = entities_find_0020B130((const Key *)(self->keys + 0x1A0));
         if (entry) {
             Result *result = entry->vt[2](entry, D_0071B200);
             if (result)

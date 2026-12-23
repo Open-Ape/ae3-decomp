@@ -46,7 +46,7 @@ extern const Name D_00734250;
 const char *func_00207F78();
 s32 snprintf(char *, u32, const char *, ...);
 void *func_002716BC();
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 func_003713F8(void *, const Name &);
 /* matching device: the definition returns s32 and types the fifth argument as a quadword pointer. */
 bool func_00188318(Rider *, void *, const Name *, const Name *, const Name *, const u128 *, const s128 *, s32);
@@ -96,7 +96,7 @@ extern "C" void func_001A87C8(Self *self)
     while (0) {}
     Name *key = &name;
     void *db = func_002716BC();
-    func_0035AB88(key, path);
+    Octaword_fromText(key, path);
     u8 known = func_003713F8(db, *key);
     Actor *actor = self->actor;
     Placement place;

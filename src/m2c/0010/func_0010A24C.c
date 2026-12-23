@@ -11,7 +11,7 @@ typedef struct {
 } Anim;
 
 void *func_00271764(void);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s32 func_003713F8(void *, Name *);
 
 void func_0010A24C(Anim *self, const char *name, u8 hold, f32 speed)
@@ -23,7 +23,7 @@ void func_0010A24C(Anim *self, const char *name, u8 hold, f32 speed)
     self->speed = speed;
     self->name = name;
     text = func_00271764();
-    key = func_0035AB88(name);
+    key = Octaword_fromText(name);
     len.i = func_003713F8(text, &key);
     *(s32 *)&self->length = len.i;
     {

@@ -3,7 +3,7 @@
 
 /* The two quadwords at 0xE0 receive the name built in the cleared temporary. */
 typedef struct { s128 a, b; } Name;
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 extern const char D_006E33C8[];
 
 void func_004E0B84(void *arg0)
@@ -34,7 +34,7 @@ void func_004E0B84(void *arg0)
     M2C_FIELD(arg0, s128 *, 0x50) = 0;
     M2C_FIELD(arg0, s128 *, 0x20) = 0;
     M2C_FIELD(arg0, s128 *, 0x30) = 0;
-    tmp = func_0035AB88(D_006E33C8);
+    tmp = Octaword_fromText(D_006E33C8);
     M2C_FIELD(arg0, f32 *, 0x154) = 1.0f;
     M2C_FIELD(arg0, f32 *, 0x180) = 1.0f;
     M2C_FIELD(arg0, s128 *, 0xE0) = tmp.a;

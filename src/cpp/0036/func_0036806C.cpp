@@ -7,7 +7,7 @@ extern const Name D_00714EB0, D_00714ED0, D_00714EF0, D_00714F10, D_00714F30;
 extern char D_00714F50[];
 extern const char D_0072BFB4;
 s32 func_004159F8(const char *) throw();
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 }
 
 struct Alloc { Alloc() {} char pad; } __attribute__((aligned(16)));
@@ -80,5 +80,5 @@ extern "C" Name func_0036806C(s32 kind)
     Vec v = func_001F28C4(s, '.');
     if (v.size() == 0)
         func_004159F8(D_00714F50);
-    return func_0035AB88(v[0].c_str());
+    return Octaword_fromText(v[0].c_str());
 }

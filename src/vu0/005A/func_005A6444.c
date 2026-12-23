@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 void func_00345570(void *, f32);
-f32 func_0036DBF4(f32);
+f32 fastCos(f32);
 
 static inline f32 WordFloat(s32 x) { union { s32 i; f32 f; } u; u.i = x; return u.f; }
 typedef float v4sf __attribute__((vector_size(16)));
@@ -29,7 +29,7 @@ void func_005A6444(void *arg0, void *arg1) {
     product = EE_vmul_xyzw((s128) M2C_FIELD(data, s128 *, 0x30), (s128) M2C_FIELD(data, s128 *, 0x20));
     xy = EE_vaddy_xyw(product, product);
     bits = EE_wordx(EE_qmfc2_ni(EE_vaddz_xyzw(xy, xy)));
-    threshold = func_0036DBF4(0.06981316f);
+    threshold = fastCos(0.06981316f);
     /* matching device: keep the extracted word in a GPR across the call. */
     __asm__("" : "+r"(bits) : "f"(threshold));
     if (WordFloat(bits) < threshold) {

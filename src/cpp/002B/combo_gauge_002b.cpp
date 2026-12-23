@@ -42,7 +42,7 @@ extern s32 D_00698E48[];
 extern void *D_006A3318;
 extern Fade *D_006A331C;
 extern s128 D_006F6F60, D_006F7270;
-Owner *func_00221644();
+Owner *getPlayer();
 s32 func_00292DDC();
 s32 func_0029D7E8();
 s32 func_002A1988();
@@ -78,10 +78,10 @@ extern "C" void func_002B20C0(ComboGauge *self)
         active = false;
     if (func_002B803C(D_006A331C))
         active = false;
-    if (!(u8)func_00221644()->find(D_006F7270)->ready())
+    if (!(u8)getPlayer()->find(D_006F7270)->ready())
         active = false;
 #ifndef VERSION_SCPS_15096
-    Mode *mode = func_00221644()->find(D_006F6F60);
+    Mode *mode = getPlayer()->find(D_006F6F60);
     if (mode->kind() == 1)
         active = false;
     if (mode->kind() == 24)

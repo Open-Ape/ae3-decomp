@@ -6,7 +6,7 @@ extern X *D_00691FE0;
 extern u8 D_00691FE4;
 extern L D_0073FD10;
 void func_0024025C(void *);
-void func_0020AF68(X *);
+void Entity_kill(X *);
 
 void func_00291218(void) {
     X *p = D_00691FE0;
@@ -14,7 +14,7 @@ void func_00291218(void) {
         L l;
         func_0024025C(p->h80);
         p->h80 = NULL;
-        func_0020AF68(p);
+        Entity_kill(p);
         D_00691FE0 = NULL;
         D_00691FE4 = 1;
         L *g = &D_0073FD10;

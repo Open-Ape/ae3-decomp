@@ -1,4 +1,5 @@
 /* matching device: -mvu0-use-vf1-vf31 enables the identity matrix basis. */
+#include "game/entity/ScalesEntity.h"
 #include "m2c_ee_packed.h"
 
 typedef float Vec __attribute__((vector_size(16)));
@@ -13,8 +14,8 @@ union Name {
 /* Field roles are inferred from the name lookups and the copies of the seven result quadwords. */
 struct Matrix { u128 x, y, z, w; };
 struct Entry { u128 position, direction, scale; Matrix matrix; };
-struct Settings { Name::Quads kind, actor, resource, spare; };
-struct Listener {
+typedef ScalesEntitySettings Settings;
+struct State {
     const void *vt;
     u8 pad4[0x40 - 0x4];
     f32 timer;
@@ -27,36 +28,13 @@ struct Model {
     u8 pad33[0xFC - 0x33];
     void *animation;
 };
-struct Self {
-    const void *vt;
-    u8 pad4[0x60 - 0x4];
-    Settings settings;
-    Entry current, original;
-    void *child;
-    f32 timer;
-    Matrix transform;
-    bool active;
-    void *manager;
-    const void *switchVt;
-    bool done;
-    s32 on, off;
-    f32 time;
-    bool running;
-    f32 delay;
-    Matrix start, end;
-    f32 x, y, z, w;
-    Self *owner;
-    Model *model;
-    Name clip, next;
-    f32 duration;
-};
 
 extern "C" {
 extern const char D_0071C830[], D_0071C838[], D_0071C850[], D_0071C858[], D_0071C868[], D_0071C878[];
-extern const u8 D_006B6D38[], D_006B6D70[], D_006B6DA8[];
+extern const u8 ScalesEntity_vtable[], VWaitingForTouchState_006B6D70_vtable[], D_006B6DA8[];
 /* matching device: not const, so the load stays after the stores before it. */
 extern Name D_0071C810;
-void func_0020AE70(Self *, const char *, s32, const Name::Quads *, s32);
+void Entity_construct_base(ScalesEntity *, const char *, s32, const Name::Quads *, s32);
 /* matching device: the definition spells both pointers as s32. */
 void *func_0023C3D8(void *, const Name *);
 void func_00240ADC(void *, void *, Matrix *);
@@ -67,13 +45,13 @@ Model *func_0027F8CC(void *, const Name *, Matrix *, s32);
 void *func_00281870(void);
 /* matching device: the definition spells the pointers and the result with other types of the same size. */
 void *func_0028197C(void *, const Name &);
-void func_0035AB88(Name *, const char *);
-void func_00378100(Listener *, const Name &);
-void func_00378820(void *, Listener *);
-void func_00378AEC(void *, Self *);
+void Octaword_fromText(Name *, const char *);
+void EntityState_construct_base(State *, const Name &);
+void EntityStateMachine_change(void *, State *);
+void func_00378AEC(void *, ScalesEntity *);
 void func_00379864(Entry *);
 void func_00379B9C(Entry *, const Name &, s32);
-void func_0037A6DC(f32 *, f32);
+void Timer_set(f32 *, f32);
 void func_00441F40(Matrix *);
 }
 
@@ -92,49 +70,49 @@ static inline void identity(Matrix &m)
     m.z = z;
 }
 
-extern "C" void func_00610110(Self *self, const Settings *settings)
+extern "C" void ScalesEntity_construct(ScalesEntity *self, const Settings *settings)
 {
     Matrix work;
     /* The placement matrices reuse the lookup result. */
     union { Entry entry; Matrix matrix; } result;
     Name name, key;
     /* matching device: form the address before the constructor calls. */
-    Name *next = &self->next;
+    Name *next = (Name *)&self->animationOff;
 
-    func_0020AE70(self, D_0071C830, sizeof(Self), &settings->actor, 5);
-    self->vt = D_006B6D38;
+    Entity_construct_base(self, D_0071C830, sizeof(ScalesEntity), (const Name::Quads *)&settings->name, 5);
+    *(const void **)self = ScalesEntity_vtable;
     self->settings = *settings;
-    func_00379864(&self->current);
-    func_00379864(&self->original);
-    self->child = 0;
-    func_0037A6DC(&self->timer, 0.0f);
+    func_00379864((Entry *)&self->transform);
+    func_00379864((Entry *)&self->original);
+    self->collision = 0;
+    Timer_set(&self->time, 0.0f);
     func_00441F40(&work);
     identity(work);
-    self->transform = work;
-    self->active = false;
-    self->done = false;
-    self->on = self->off = 9;
-    self->switchVt = D_006B6DA8;
-    self->time = 0.0f;
-    self->running = false;
-    func_0037A6DC(&self->delay, 0.0f);
+    *(Matrix *)self->world = work;
+    self->touched = false;
+    self->trigger.on = false;
+    self->trigger.f08 = self->trigger.f0C = 9;
+    self->trigger.vtable = D_006B6DA8;
+    self->trigger.time = 0.0f;
+    self->trigger.next = false;
+    Timer_set(&self->freeTime, 0.0f);
     func_00441F40(&work);
     identity(work);
-    self->start = work;
+    *(Matrix *)self->movement = work;
     func_00441F40(&work);
     identity(work);
-    self->end = work;
-    self->x = self->y = self->z = 0.0f;
-    self->w = 0.0f;
+    *(Matrix *)self->base = work;
+    self->height = self->velocity = self->acceleration = 0.0f;
+    self->targetHeight = 0.0f;
     self->owner = self;
     self->model = 0;
-    func_0037A6DC(&self->duration, 0.0f);
+    Timer_set(&self->animationTime, 0.0f);
 
-    name.quads = self->settings.resource;
+    (simd::Octaword &)name = self->settings.place;
     func_00379B9C(&result.entry, name, 1);
-    self->current = result.entry;
-    self->original = result.entry;
-    self->current.scale = m2c_ee_vec4_bits(20.0f, 3.0f, 15.0f, 1.0f);
+    (Entry &)self->transform = result.entry;
+    (Entry &)self->original = result.entry;
+    ((Entry &)self->transform).scale = m2c_ee_vec4_bits(20.0f, 3.0f, 15.0f, 1.0f);
 
     name = D_0071C810;
     void *resource = func_00241218(func_002410F8(), name);
@@ -143,33 +121,33 @@ extern "C" void func_00610110(Self *self, const Settings *settings)
     identity(result.matrix);
     work = result.matrix;
     func_00240ADC(child, resource, &work);
-    self->child = child;
+    self->collision = child;
 
     void *manager = ::operator new(4);
     func_00378AEC(manager, self);
-    self->manager = manager;
-    Listener *listener = new Listener;
-    func_0035AB88(&name, D_0071C838);
-    func_00378100(listener, name);
-    listener->vt = D_006B6D70;
-    func_0037A6DC(&listener->timer, 0.0f);
-    func_00378820(self->manager, listener);
+    self->states = manager;
+    State *listener = new State;
+    Octaword_fromText(&name, D_0071C838);
+    EntityState_construct_base(listener, name);
+    listener->vt = VWaitingForTouchState_006B6D70_vtable;
+    Timer_set(&listener->timer, 0.0f);
+    EntityStateMachine_change(self->states, listener);
 
     func_00441F40(&work);
     identity(work);
     result.matrix = work;
     void *registry = func_00281870();
-    func_0035AB88(&name, D_0071C850);
+    Octaword_fromText(&name, D_0071C850);
     void *handle = func_0028197C(registry, name);
-    func_0035AB88(&key, D_0071C858);
+    Octaword_fromText(&key, D_0071C858);
     self->model = func_0027F8CC(handle, &key, &result.matrix, 0);
     self->model->enabled = false;
     self->model->visible = false;
-    func_0035AB88(&key, D_0071C868);
-    self->clip = key;
-    func_0035AB88(&key, D_0071C878);
+    Octaword_fromText(&key, D_0071C868);
+    (Name &)self->animationOn = key;
+    Octaword_fromText(&key, D_0071C878);
     void *animation = self->model->animation;
-    self->next = key;
+    (Name &)self->animationOff = key;
 /* matching device: the definition spells both pointers as s32. */
     func_0023C3D8(animation, next);
 }

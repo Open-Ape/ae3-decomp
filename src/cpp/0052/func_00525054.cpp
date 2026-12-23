@@ -54,12 +54,12 @@ extern const char D_006EF8D0[], D_006EF8D8[];
 extern char D_0072BFB4;
 
 u32 strlen(const char *) throw();
-void *func_00291180() throw();
+void *TutoControllerEntity_create() throw();
 /* matching device: pass the returned name by address; the definition takes the same 32 bytes by value. */
 void func_002911F0(const Name &) throw();
 void func_00291218() throw();
 void func_0029128C(const Name &) throw();
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 void func_00627128(Str *, const char *, const Alloc *) throw();
 void func_00626FB0(Str *, const Str *) throw();
 Str &func_00627600(Str *, const char *, u32) throw();
@@ -101,7 +101,7 @@ extern "C" void func_00525054(void *, Name name)
 {
     Name open, close;
     if (name == (open = D_006EF890)) {
-        func_00291180();
+        TutoControllerEntity_create();
     } else if (name == (close = D_006EF8B0)) {
         func_00291218();
     } else {
@@ -110,7 +110,7 @@ extern "C" void func_00525054(void *, Name name)
             func_0029128C(name);
         } else {
             Str path = Str(D_006EF8D8) + (const char *)&name;
-            func_002911F0(func_0035AB88(path.c_str()));
+            func_002911F0(Octaword_fromText(path.c_str()));
         }
     }
 }

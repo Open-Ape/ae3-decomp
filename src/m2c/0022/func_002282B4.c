@@ -6,7 +6,7 @@
 s32 func_002364E8(const void *);
 s32 *func_002716BC(void);
 s32 func_00290EC4(s32);
-void func_0035AB88(QuadwordPair *, const char *);
+void Octaword_fromText(QuadwordPair *, const char *);
 s32 func_003713F8(void *, const QuadwordPair *);
 QuadwordPair *func_003714A0(QuadwordPair *, s32 *, void *);
 char *strcat(char *, const char *);
@@ -49,14 +49,14 @@ s32 func_002282B4(s32 code)
     work = func_002716BC();
     /* matching device: keep the owner across construction of the key. */
     __asm__("" : "+r"(work));
-    func_0035AB88(key, D_006E5988);
+    Octaword_fromText(key, D_006E5988);
     func_003714A0(&local.current, work, key);
     if (code & 0xFF000000) {
         const char *text = D_006E5B78[code >> 24].text;
         index = code & 15;
         /* matching device: reuse the selector register for the stack buffer address. */
         code = (s32)local.text;
-        func_0035AB88(key, text);
+        Octaword_fromText(key, text);
         s32 offset = func_00290EC4((s32)key) << 6;
         index *= 0x70;
         /* matching device: keep the item offset in a saved register across strcpy. */
@@ -72,7 +72,7 @@ s32 func_002282B4(s32 code)
         __asm__("" : "+r"(work));
         strcat((char *)code, work);
         work = func_002716BC();
-        func_0035AB88(key, (char *)code);
+        Octaword_fromText(key, (char *)code);
         found = func_003713F8(work, key);
         goto lowByte;
     }
@@ -83,23 +83,23 @@ s32 func_002282B4(s32 code)
         result = 1;
         break;
     case 2 ... 28:
-        func_0035AB88(key, D_006E59A0);
+        Octaword_fromText(key, D_006E59A0);
         int same = sameName(&local.current, &local.key);
         result = 1;
         if (!(same & 0xFF)) {
             work = &local.other;
             index = func_00290EC4((s32)&local.current);
-            func_0035AB88(work, D_006E5B78[code].text);
+            Octaword_fromText(work, D_006E5B78[code].text);
             result = func_00290EC4((s32)work) < index;
         }
         break;
     case 29:
         work = &local.other;
-        func_0035AB88(work, D_006E59A8);
+        Octaword_fromText(work, D_006E59A8);
         result = func_002364E8(work) == 0;
         break;
     case 30:
-        func_0035AB88(&local.other, D_006E59A0);
+        Octaword_fromText(&local.other, D_006E59A0);
         found = sameName(&local.current, &local.other);
 lowByte:
         result = found & 0xFF;

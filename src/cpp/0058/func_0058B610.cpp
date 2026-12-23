@@ -43,7 +43,7 @@ void *func_00344DA0(void *);
 Track *func_0031AF8C(void *, Animation *, s32, f32);
 void func_00168838(f32, f32);
 void func_00168AD8(f32, f32);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s128 func_0044BD3C(f32, f32, f32, f32);
 void *func_00165518(void *, s128 *, s128, s128);
 Effect *func_0016533C(Handle *);
@@ -66,7 +66,7 @@ s32 func_0058B610(Action *self)
     state->active = false;
     *position = *state->source;
     Handle handle;
-    Name name = func_0035AB88(D_0070B6C0);
+    Name name = Octaword_fromText(D_0070B6C0);
     func_00165518(&handle, &name.lo, state->position, func_0044BD3C(1.5f, 1.5f, 1.5f, 0.0f));
     state->handle = handle;
     func_0016533C(&state->handle)->position = position;

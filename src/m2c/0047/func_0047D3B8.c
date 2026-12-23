@@ -6,8 +6,8 @@ void func_00104470(void *, s32);
 void func_00108990(M2C_UNK *, f32);
 void func_0010CD14(void **);
 typedef struct { s128 a, b; } Name;
-void *func_0020B130(const Name *);
-Name func_0035AB88(const char *);
+void *entities_find_0020B130(const Name *);
+Name Octaword_fromText(const char *);
 extern M2C_UNK D_006C00D0;
 extern M2C_UNK D_006C0100;
 
@@ -40,10 +40,10 @@ void func_0047D3B8(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x828) = 0;
         func_001043E8(arg0, 3, 1);
         func_00108990(&D_006C00D0, 2.0f);
-        key = func_0035AB88((const char *)&D_006C0100);
-        if (M2C_FIELD(func_0020B130(&key), s32 *, 0x58) != 2) {
-            key = func_0035AB88((const char *)&D_006C0100);
-            func_001043E8(func_0020B130(&key), 1, 1);
+        key = Octaword_fromText((const char *)&D_006C0100);
+        if (M2C_FIELD(entities_find_0020B130(&key), s32 *, 0x58) != 2) {
+            key = Octaword_fromText((const char *)&D_006C0100);
+            func_001043E8(entities_find_0020B130(&key), 1, 1);
         }
         break;
     }

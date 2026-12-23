@@ -23,7 +23,7 @@ struct Self {
 };
 
 extern "C" {
-f32 func_0036DBF4(f32);
+f32 fastCos(f32);
 }
 
 static inline bool Less(f32 a, f32 b)
@@ -82,7 +82,7 @@ extern "C" void func_002E524C(Self *self)
     v4sf in = self->worldInput;
     if (Dot(in, in) > zero) {
         f32 d = Dot(self->facing, in);
-        bool turn = Less(d, func_0036DBF4(self->speed * 0.7853982f));
+        bool turn = Less(d, fastCos(self->speed * 0.7853982f));
         v4sf up = UnitY();
         if (turn) {
             v4sf c = __builtin_mips5900_vopmsub(__builtin_mips5900_vopmula(self->facing, self->worldInput), self->worldInput, self->facing);

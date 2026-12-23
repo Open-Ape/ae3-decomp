@@ -32,7 +32,7 @@ struct State {
 
 extern "C" {
 extern f32 D_00635488; /* subtracted from the timer in every call */
-f32 func_0036DBF4(f32);
+f32 fastCos(f32);
 void func_002E5424(State *self);
 }
 
@@ -122,7 +122,7 @@ void func_002E5424(State *self)
         /* matching device: compute the product again. */
         asm("" : "+j"(dir));
         f32 closeness = magnitude(dot(dir, goal));
-        bool turning = less(closeness, func_0036DBF4(speed * 0.785398185f));
+        bool turning = less(closeness, fastCos(speed * 0.785398185f));
         if (turning) {
             /* Too far apart to blend: turn at a fixed rate instead. */
             Vec up = unitY();

@@ -3,7 +3,7 @@
 
 typedef struct Entry Entry;
 typedef struct Key Key;
-Entry *func_0020B130(const Key *);
+Entry *entities_find_0020B130(const Key *);
 
 s32 func_0055F8C4(void *arg0, s32 arg1, s32 arg2) {
     s32 var_v0;
@@ -19,7 +19,7 @@ s32 func_0055F8C4(void *arg0, s32 arg1, s32 arg2) {
         }
     } else {
         if (M2C_FIELD(arg0, u8 *, 0x18) == 0) {
-            temp_v0 = (void **)func_0020B130((const Key *)(M2C_FIELD(M2C_FIELD(arg0, void **, 4), u8 **, 8) + 0x20));
+            temp_v0 = (void **)entities_find_0020B130((const Key *)(M2C_FIELD(M2C_FIELD(arg0, void **, 4), u8 **, 8) + 0x20));
             if (temp_v0 != NULL) {
                 M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32, M2C_UNK, s32), 0x18)(temp_v0, arg1, -1, arg2);
             }

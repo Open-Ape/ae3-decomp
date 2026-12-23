@@ -38,7 +38,7 @@ struct FaceParts {
 extern "C" {
 extern const FaceParts D_00699CE0[];
 MotionHandle func_0025F5DC(s32);
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 void *func_0036EDAC(s32, const char *, const char *);
 void func_0036EDE8(void *);
 void func_0027718C(Puppet *, const Name &, const Name &, const Name &);
@@ -64,21 +64,21 @@ void NpcFaceAnimManager::set(NpcType type, Puppet *puppet, s32 animation, f32 ti
     motion->sample(keys, 0, time);
     bool eye = parts & 1;
     if (eye) {
-        s32 track = findTrack(motion, func_0035AB88("eyeCtrl"));
+        s32 track = findTrack(motion, Octaword_fromText("eyeCtrl"));
         if (track >= 0) {
             sprintf(text, D_00699CE0[type].eye.format, (s32)(keys[track].texture + 0.5f));
-            Name material = func_0035AB88(D_00699CE0[type].eye.material);
-            Name texture = func_0035AB88(D_00699CE0[type].eye.texture);
-            func_0027718C(puppet, material, func_0035AB88(text), texture);
+            Name material = Octaword_fromText(D_00699CE0[type].eye.material);
+            Name texture = Octaword_fromText(D_00699CE0[type].eye.texture);
+            func_0027718C(puppet, material, Octaword_fromText(text), texture);
         }
     }
     if (parts & 2) {
-        s32 track = findTrack(motion, func_0035AB88("mouthCtrl"));
+        s32 track = findTrack(motion, Octaword_fromText("mouthCtrl"));
         if (track >= 0) {
             sprintf(text, D_00699CE0[type].mouth.format, (s32)(keys[track].texture + 0.5f));
-            Name material = func_0035AB88(D_00699CE0[type].mouth.material);
-            Name texture = func_0035AB88(D_00699CE0[type].mouth.texture);
-            func_0027718C(puppet, material, func_0035AB88(text), texture);
+            Name material = Octaword_fromText(D_00699CE0[type].mouth.material);
+            Name texture = Octaword_fromText(D_00699CE0[type].mouth.texture);
+            func_0027718C(puppet, material, Octaword_fromText(text), texture);
         }
     }
     func_0036EDE8(keys);

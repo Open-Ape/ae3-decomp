@@ -136,7 +136,7 @@ void func_00362C1C(s32);
 s32 func_00362A4C(const char *, bool);
 void func_00362C94(s32);
 void func_00362DA4(s32, f32);
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 s32 func_00362178(const Name &);
 void func_00257800(List *, s32, s32, s32, s32);
 void func_002579F8(List *, s32, s32, s128, v4si, s32, s32, const Name &);
@@ -155,14 +155,14 @@ void func_002F86B0(Obj *self, Step *step);
 }
 static inline void Se(const char *n)
 {
-    func_00362178(func_0035AB88(n));
+    func_00362178(Octaword_fromText(n));
 }
 static inline void Stop(Snd *s)
 {
     if ((u8)func_0037052C(s->handle)) {
         func_00362D14(s->handle, 0);
         func_00362C1C(s->handle);
-        s->name = func_0035AB88("");
+        s->name = Octaword_fromText("");
     }
     s->playing = 0;
 }
@@ -179,7 +179,7 @@ static inline void Play(Obj *self, const char *bgm)
     {
         Snd *u = s;
         u->f44 = 0;
-        u->name = func_0035AB88(bgm);
+        u->name = Octaword_fromText(bgm);
         u->handle = func_00362A4C(bgm, 1);
         u->volume = 1.0f;
     }
@@ -192,7 +192,7 @@ void func_002F86B0(Obj *self, Step *step)
     switch (func_0025B1E0(step)) {
     case 0:
         func_0055505C(self, "Camera", &Obj::Camera, 0x10);
-        if (!self->f9A0->playing || !(self->f9A0->GetName() == func_0035AB88("m_4"))) {
+        if (!self->f9A0->playing || !(self->f9A0->GetName() == Octaword_fromText("m_4"))) {
             Play(self, "m_4");
         }
         {
@@ -252,7 +252,7 @@ void func_002F86B0(Obj *self, Step *step)
             pos = Add((v4sf)pos, *row);
             v4si scale = Vec4a(0.8f, 0.8f, 1.0f, 1.0f);
 #endif
-            func_002579F8(&self->f8E0, 0, i, pos, scale, 0, 0, func_0035AB88("default"));
+            func_002579F8(&self->f8E0, 0, i, pos, scale, 0, 0, Octaword_fromText("default"));
         }
         func_00257B88(&self->f8E0, 1, __builtin_mips5900_ppacw(zero, zero), 0.5f);
         func_002F9478(self, 0);
@@ -285,15 +285,15 @@ void func_002F86B0(Obj *self, Step *step)
             Pad *p = &D_00699D38[i];
             if ((s32)func_0038AA78(p, 0) == 6 || ((s32)func_0038AA78(p, 0) == 5 && sel.b == 4)) {
                 if ((s32)func_0038AA78(p, 0) == 6) {
-                    func_00362178(func_0035AB88("COM3_NSYS_Cansel"));
+                    func_00362178(Octaword_fromText("COM3_NSYS_Cansel"));
                 } else {
-                    func_00362178(func_0035AB88("COM3_NSYS_OK"));
+                    func_00362178(Octaword_fromText("COM3_NSYS_OK"));
                 }
                 func_0025B284(step, 3);
                 break;
             }
             if ((s32)func_0038AA78(&D_00699D38[i], 0) == 5) {
-                func_00362178(func_0035AB88("COM3_NSYS_OK"));
+                func_00362178(Octaword_fromText("COM3_NSYS_OK"));
                 self->f8D0 = 1;
                 func_002F9478(self, 1);
                 Pair cur = *(Pair *)func_00256F00(&self->f8E0);

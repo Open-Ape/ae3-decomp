@@ -35,7 +35,7 @@ struct Key {
 };
 
 extern "C" {
-void func_0035AB88(Key *, const char *);
+void Octaword_fromText(Key *, const char *);
 extern const char D_006D59D0[], D_006D59D8[];
 extern const Key D_006D5E30;
 s32 strcmp(const char *, const char *);
@@ -58,7 +58,7 @@ struct Object { u8 pad[4]; Owner *owner; };
 extern "C" void func_001B8B54(Object *self, s32, s32, const char **args)
 {
     Key name, expected;
-    func_0035AB88(&name, args[0]);
+    Octaword_fromText(&name, args[0]);
     expected = D_006D5E30;
     if (name == expected) {
         if (!strcmp(args[2], D_006D59D0)) {

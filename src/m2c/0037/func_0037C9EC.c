@@ -1,7 +1,7 @@
 #include "common.h"
 
 typedef struct { u8 pad[0x84]; void **first, **last; } Table;
-void *func_00371E38(void *);
+void *BreakableEntity_create(void *);
 
 s32 func_0037C9EC(Table **arg)
 {
@@ -10,7 +10,7 @@ s32 func_0037C9EC(Table **arg)
 
     goto top;
 more:
-    func_00371E38(*p);
+    BreakableEntity_create(*p);
     ++count;
     ++p;
 top:

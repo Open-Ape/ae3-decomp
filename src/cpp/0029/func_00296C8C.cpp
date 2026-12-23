@@ -30,7 +30,7 @@ struct SelectionState {
 
 extern "C" {
 extern SelectionState D_00649910;
-Key func_0035AB88(const char *);
+Key Octaword_fromText(const char *);
 Widget *func_002A8F60(void *, const Key &);
 s32 sprintf(char *, const char *, ...);
 s32 func_0038E408(void *, const char *);
@@ -43,7 +43,7 @@ void func_0038DEB0(void *, s32, u8, f32, f32, f32);
 void func_00296C8C(Panel *self)
 {
     void *manager = self->parent->manager;
-    Widget *widget = func_002A8F60(manager, func_0035AB88(self->name));
+    Widget *widget = func_002A8F60(manager, Octaword_fromText(self->name));
     for (int i = 0; i < 50; ++i) {
         char name[64];
         sprintf(name, "p%02d", i + 1);

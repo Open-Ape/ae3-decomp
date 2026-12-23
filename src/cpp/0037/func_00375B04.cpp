@@ -25,7 +25,7 @@ extern "C" {
 extern s8 D_007450E8; /* guard of the names */
 extern Name D_007450F0[2];
 extern const char D_00718250[], D_00718260[]; /* "onDamage", "onTouch" */
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_00375B04(void *, Name);
 }
 
@@ -37,8 +37,8 @@ static inline bool same(const Name &a, const Name &b)
 void func_00375B04(void *, Name name)
 {
     if (!D_007450E8) {
-        func_0035AB88(&D_007450F0[0], D_00718250);
-        func_0035AB88(&D_007450F0[1], D_00718260);
+        Octaword_fromText(&D_007450F0[0], D_00718250);
+        Octaword_fromText(&D_007450F0[1], D_00718260);
         D_007450E8 = 1;
     }
     for (s32 i = 0; i < 2; i++) {

@@ -74,7 +74,7 @@ void func_002A8988(Part *, f32, f32, f32);
 Part *func_002A8F60(Page *, const Key *);
 Part *func_002A8FFC(Page *, const char *);
 void func_002A9084(Page *, u8);
-void func_0035AB88(Key *, const char *);
+void Octaword_fromText(Key *, const char *);
 s32 func_00362178(const Key *);
 s32 func_003704E8(s32);
 s32 func_0037052C(s32);
@@ -87,7 +87,7 @@ void *operator new(unsigned int);
 
 static inline Part *lookup(Page *page, const char *name, Key &key)
 {
-    func_0035AB88(&key, name);
+    Octaword_fromText(&key, name);
     return func_002A8F60(page, &key);
 }
 
@@ -206,7 +206,7 @@ extern "C" void func_00296DF4(Panel *p)
                 release(p->handle);
                 release(p->host->handle);
                 Key *target = &tmp;
-                func_0035AB88(target, p->part);
+                Octaword_fromText(target, p->part);
                 func_002A8930(func_002A8F60(page, target), 0);
                 resetPart(p, key);
                 break;
@@ -270,7 +270,7 @@ extern "C" void func_00296DF4(Panel *p)
                             tail = D_006F0CB8;
                         strcat(name, tail);
                     }
-                    func_0035AB88(&tmp, name);
+                    Octaword_fromText(&tmp, name);
                     {
                         /* matching device: the pins keep this copy in other registers than the copy in case 0, so the two
                            endings are only merged from the call on. */
@@ -289,7 +289,7 @@ extern "C" void func_00296DF4(Panel *p)
                     break;
                 case 0:
                     sprintf(name, D_006F0CC8, item->name);
-                    func_0035AB88(&tmp, name);
+                    Octaword_fromText(&tmp, name);
                     p->result = tmp;
                     func_0026CCF0(1.0f);
                     p->closing = 1;

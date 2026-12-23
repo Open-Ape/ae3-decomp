@@ -48,7 +48,7 @@ void *func_00268AA4(void *);
 s32 func_002564AC(void *, const Name &, Matrix *);
 s32 func_00277D0C(Owner *, const Name &, Matrix *);
 void *func_002716BC();
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s32 func_003713F8(void *, const Name &);
 void func_00441F70(Matrix *, const Matrix *, const Matrix *);
 Matrix *func_00359E74(Matrix *, s128);
@@ -58,8 +58,8 @@ f32 func_0044C3A8(s128);
 f32 func_0044C3B8(s128);
 s128 func_0044C3C8(s128, f32);
 s128 func_0044C3DC(s128, s128);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 }
 
 static inline s128 add(s128 a, s128 b)
@@ -124,8 +124,8 @@ static inline bool less(f32 a, f32 b) { return a < b; }
 
 static inline s128 axisQuat(s128 axis, f32 half)
 {
-    f32 s = func_0036DA14(half);
-    return func_0044C3C8(scale(axis, s), func_0036DBF4(half));
+    f32 s = fastSin(half);
+    return func_0044C3C8(scale(axis, s), fastCos(half));
 }
 
 static inline s128 eulerQuat(s128 a)
@@ -182,7 +182,7 @@ extern "C" void func_002BC434(Owner *self, s32 index)
     if (self->delay <= 0) {
         f32 sign = 1.0f;
         void *pad = func_002716BC();
-        if ((u8)func_003713F8(pad, func_0035AB88(D_006F8F60)))
+        if ((u8)func_003713F8(pad, Octaword_fromText(D_006F8F60)))
             sign = -1.0f;
         target->angles = add(target->angles, scale(scale(self->input, self->rate), sign));
     }

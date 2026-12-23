@@ -25,9 +25,9 @@ extern s128 D_006F78D0;
 extern char D_006F78E0[];
 extern s32 D_0073FF30;
 extern Name D_00740650;
-Object *func_0020B130(const Name *);
-Object *func_00387CEC(Name *, Request *);
-void func_0035AB88(Name *, const char *);
+Object *entities_find_0020B130(const Name *);
+Object *TravelDemoManagerEntity_006B7120_create(Name *, Request *);
+void Octaword_fromText(Name *, const char *);
 
 void func_002B861C(void)
 {
@@ -38,8 +38,8 @@ void func_002B861C(void)
 
     if (!s->init)
         s->init = 1;
-    func_0035AB88(&name, D_006F78E0);
-    obj = func_0020B130(&name);
+    Octaword_fromText(&name, D_006F78E0);
+    obj = entities_find_0020B130(&name);
     if (obj) {
         child = obj->vt->get(obj, D_006F78D0);
         if (child->vt->ready(child)) {
@@ -59,8 +59,8 @@ void func_002B861C(void)
         request.id = D_0073FF30;
         request.key.a = 0;
         request.key.b = 0;
-        func_0035AB88(&name, D_006F78E0);
-        obj = func_00387CEC(&name, &request);
+        Octaword_fromText(&name, D_006F78E0);
+        obj = TravelDemoManagerEntity_006B7120_create(&name, &request);
         child = obj->vt->get(obj, D_006F78D0);
         if (child)
             child->vt->start(child);

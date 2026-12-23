@@ -153,8 +153,8 @@ struct ActorC {
 extern "C" {
 extern const Name D_006CE4E0;
 s128 func_0044BD3C(f32 x, f32 y, f32 z, f32 w);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 s32 func_0018B5E8(void *, s32);
 void func_0017F138(void *, f32);
 void func_00276538(void *, u128);
@@ -203,8 +203,8 @@ static inline v4sf Up()
 static inline __attribute__((always_inline)) Matrix RotX(f32 a)
 {
     Matrix m;
-    f32 s = func_0036DA14(a);
-    f32 c = func_0036DBF4(a);
+    f32 s = fastSin(a);
+    f32 c = fastCos(a);
     u128 r0 = MakeVec4(1.0f, 0.0f, 0.0f, 0.0f);
     u128 r1 = func_0044BD3C(0.0f, c, s, 0.0f);
     u128 r2 = func_0044BD3C(0.0f, -s, c, 0.0f);

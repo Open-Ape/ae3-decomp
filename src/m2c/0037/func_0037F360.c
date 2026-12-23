@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_0035AB88(void *, void *);
+void Octaword_fromText(void *, void *);
 M2C_UNK func_003851B8(void *, void *);
 void *_Znwj(u32);
 extern M2C_UNK D_00719FF8;
@@ -15,7 +15,7 @@ void func_0037F360(void **arg0, void *arg1) {
     workspace[0] = M2C_FIELD(arg1, s128 *, 0);
     workspace[1] = M2C_FIELD(arg1, s128 *, 0x10);
     if (M2C_FIELD(*arg0, s32 *, 0x1B4) == 0) {
-        func_0035AB88(&workspace[4], &D_00719FF8);
+        Octaword_fromText(&workspace[4], &D_00719FF8);
         temp_s1 = *arg0;
         workspace[2] = workspace[0];
         workspace[3] = workspace[1];

@@ -39,7 +39,7 @@ extern const char D_00707CF0[];
 extern const State D_00707CD0, D_00707CD8, D_00707CE0, D_00707CE8;
 int sprintf(char *, const char *, ...);
 void *func_002716BC(void);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 func_003713F8(void *, Name *);
 void func_0056F734(Action *self, Actor *actor, void *target, void *f14, Mode mode);
 }
@@ -73,7 +73,7 @@ void func_0056F734(Action *self, Actor *actor, void *target, void *f14, Mode mod
         Name key;
         sprintf(text, D_00707CF0, actor->character->slot);
         void *table = func_002716BC();
-        func_0035AB88(&key, text);
+        Octaword_fromText(&key, text);
         result = (func_003713F8(table, &key) & 0xFF) ^ 1;
     }
     *missing = result;

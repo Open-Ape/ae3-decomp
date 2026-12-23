@@ -1,4 +1,4 @@
-// func_003791FC: when debug drawing is on (func_0037A7AC or D_006999B8), draws a shape placed at `to`, turned to the
+// func_003791FC: when debug drawing is on (isDebugDisplayOn or D_006999B8), draws a shape placed at `to`, turned to the
 // direction from `from` to `to`, stretched along Z by their distance and scaled by `size`, in one colour.
 #include "m2c_ee_packed.h"
 
@@ -49,7 +49,7 @@ struct Rows {
 
 extern "C" {
 extern s32 D_006999B8;
-s32 func_0037A7AC(void) throw();
+s32 isDebugDisplayOn(void) throw();
 void func_00441F40(void *) throw();
 void func_00441F70(Matrix *, const void *, const void *) throw();
 const Matrix *func_00359E74(Matrix *, s128) throw();
@@ -166,7 +166,7 @@ static inline s128 Arc(s128 a, s128 b)
 extern "C" void func_003791FC(s128 from, s128 to, s128 color, s128 size)
 {
     Scope scope;
-    if (func_0037A7AC() == 0 && D_006999B8 == 0)
+    if (isDebugDisplayOn() == 0 && D_006999B8 == 0)
         return;
     DbgDraw &d = GetD_0072C6E0();
     Matrix m = Translate((s128)to)

@@ -157,7 +157,7 @@ extern const char D_007147A8[], D_007147B0[];
 extern void *D_00697D4C;
 extern Map D_00744D18;
 extern Str D_00744D48, D_00744D68;
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 Parts func_001F28C4(Str, s32) throw();
 void func_0036602C() throw();
 void func_003645D8() throw();
@@ -182,7 +182,7 @@ void func_003648AC(Name name)
     Str stem;
     Str variant;
     func_0036602C();
-    if (name == func_0035AB88(D_00714660)) {
+    if (name == Octaword_fromText(D_00714660)) {
         stem = D_00714670;
         variant = Str((const char *)&name);
     } else {

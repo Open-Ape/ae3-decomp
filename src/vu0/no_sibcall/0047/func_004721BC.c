@@ -17,9 +17,9 @@ void func_0010CD14(void **);
 void func_0010D080(void *, s128);
 void func_0010D0BC(void *, s128);
 void func_0010EFE0(u8 *, const char *);
-void *func_0020B3F4(void *, void *);
+void *EntityHandle_assign(void *, void *);
 s32 func_0047439C(void *, s32);
-void func_00474B80(u8 *, s128, s128);
+void boss_HadouDan_construct(u8 *, s128, s128);
 extern const char D_006BE8E0[];
 
 static inline v4si pack(f32 high, f32 low)
@@ -100,9 +100,9 @@ void func_004721BC(void *self)
         break;
     case 3:
         created = _Znwj(0x300);
-        func_00474B80(created, raised(self), M2C_FIELD(self, s128 *, 0x100));
+        boss_HadouDan_construct(created, raised(self), M2C_FIELD(self, s128 *, 0x100));
         M2C_FIELD(self, void **, 0x143C) = created;
-        func_0020B3F4(self + 0x1440, created);
+        EntityHandle_assign(self + 0x1440, created);
         func_00104470(self, 1);
         func_0010CD14(M2C_FIELD(self, void **, 0x5F0) + 0x2330);
         func_0010CD14(M2C_FIELD(self, void **, 0x5F0) + 0x17B0);
@@ -111,10 +111,10 @@ void func_004721BC(void *self)
         child = M2C_FIELD(self, void **, 0x143C);
         handle = self + 0x1440;
         if (M2C_FIELD(child, u8 *, 0x128) != 0) {
-            func_0020B3F4(handle, NULL);
+            EntityHandle_assign(handle, NULL);
             func_001043E8(self, 0xA, 1);
         } else if (M2C_FIELD(child, u8 *, 0x129) != 0) {
-            func_0020B3F4(handle, NULL);
+            EntityHandle_assign(handle, NULL);
             func_00104470(self, 1);
         }
         break;

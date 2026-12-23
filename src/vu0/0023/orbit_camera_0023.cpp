@@ -64,8 +64,8 @@ s32 func_0025B1E0(Event *);
 s32 func_00370660(f32);
 u128 func_0044BD3C(f32, f32, f32, f32);
 u128 func_0044BD80(u128, s32, f32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 void func_0028FFB0(RayHit *, u128, u128, s32, f32, s32, s32);
 void func_002540E4(void *, u128, u128, u128, f32);
@@ -131,8 +131,8 @@ static inline v4sf Transform(const Matrix &m, v4sf v)
 static inline Matrix RotY(f32 a)
 {
     Matrix m;
-    f32 s = func_0036DA14(a);
-    f32 c = func_0036DBF4(a);
+    f32 s = fastSin(a);
+    f32 c = fastCos(a);
     u128 r0 = MakeVec4(c, 0.0f, -s, 0.0f), r1 = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f),
          r2 = func_0044BD3C(s, 0.0f, c, 0.0f), r3 = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
     m.row[0].q = r0;
@@ -145,8 +145,8 @@ static inline Matrix RotY(f32 a)
 static inline Matrix RotX(f32 a)
 {
     Matrix m;
-    f32 s = func_0036DA14(a);
-    f32 c = func_0036DBF4(a);
+    f32 s = fastSin(a);
+    f32 c = fastCos(a);
     u128 r0 = MakeVec4(1.0f, 0.0f, 0.0f, 0.0f), r1 = func_0044BD3C(0.0f, c, s, 0.0f),
          r2 = func_0044BD3C(0.0f, -s, c, 0.0f), r3 = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
     m.row[0].q = r0;
@@ -213,15 +213,15 @@ extern "C" void func_00233E4C(OrbitCamera *self, Event *event)
     middle.q = (u128)average;
 
     Matrix rot;
-    rot = RotY(self->look[1] + self->yaw + func_0036DA14(self->yaw + PI) * 0.7853982f);
-    f32 tilt = Abs(func_0036DA14(self->yaw)) * -0.3926991f;
+    rot = RotY(self->look[1] + self->yaw + fastSin(self->yaw + PI) * 0.7853982f);
+    f32 tilt = Abs(fastSin(self->yaw)) * -0.3926991f;
     rot = rot * RotX(self->look[0] + tilt);
 
-    f32 rise = Abs(func_0036DA14(self->yaw)) * 10.0f + 20.0f;
+    f32 rise = Abs(fastSin(self->yaw)) * 10.0f + 20.0f;
     v4sf target = Vf(middle.q);
     target = Add(target, Vf(MakeVec4(0.0f, rise, 0.0f, 0.0f)));
     self->target.q = (u128)target;
-    f32 back = self->distance + Abs(func_0036DA14(self->yaw)) * 40.0f;
+    f32 back = self->distance + Abs(fastSin(self->yaw)) * 40.0f;
     v4sf place = Add(target, Transform(rot, Vf(MakeVec4(0.0f, 0.0f, back, 0.0f))));
     self->eye.q = (u128)place;
 

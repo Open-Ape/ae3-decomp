@@ -115,7 +115,7 @@ void func_003319A4(void *, u128, Curve, f32);
 void func_00323938(void *, s32);
 Link *func_00344D90(void *);
 Vec func_00359D08();
-void func_0035AB88(Key *, const char *);
+void Octaword_fromText(Key *, const char *);
 void *func_00165518(u16 *, Key *, u128, Vec);
 void func_00332428(void *, s32);
 Item *func_0032D214();
@@ -196,7 +196,7 @@ static inline void Warp(Body *body, Key *key, u16 *handle)
     func_00349B50(body->sound, D_0070FED8);
     func_00168AD8(1.0f, 0.5f);
     func_00168838(0.5f, 0.6f);
-    func_0035AB88(key, D_0070FCB0);
+    Octaword_fromText(key, D_0070FCB0);
     Vec pos = SetY(body->position, body->height);
     Vec offset = MakeVec(0.0f, 30.0f, 0.0f, 0.0f);
     Vec size = MakeVec(2.0f, 2.0f, 2.0f, 0.0f);
@@ -279,7 +279,7 @@ extern "C" s32 func_005A4DCC(Self *self)
         /* matching device: these names give the order in which the arguments are formed. */
         register const char *effect asm("a1") = D_0070FE90;
         u16 *out = handle;
-        func_0035AB88(&key, effect);
+        Octaword_fromText(&key, effect);
         Key *effectName = &key;
         Vec size = MakeVec(scale, scale, scale, 0.0f);
         func_00165518(out, effectName, (u128)pos, size);
@@ -316,7 +316,7 @@ extern "C" s32 func_005A4DCC(Self *self)
             register Vec offset asm("vf1") = __builtin_mips5900_vmulf(15, v, reach, v);
             Vec pos = __builtin_mips5900_vadd(15, origin, offset, origin);
             f32 scale = randomRange(0.8f, 2.0f);
-            func_0035AB88(&key, D_0070FE90);
+            Octaword_fromText(&key, D_0070FE90);
             func_00165518(handle, &key, (u128)pos, MakeVec(scale, scale, scale, 0.0f));
             self->sparkDelay = (s32)(D_00635484 * 12.499998f * 0.016666666f);
         }

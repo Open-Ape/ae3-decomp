@@ -47,7 +47,7 @@ extern const char D_006C1F28[];
 extern s32 D_0072C790;
 extern u32 D_00698E48;
 s32 func_0036F508(void *, s32, s32);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 /* matching device: the definition returns the same register as a float vector. */
 s128 func_00359D08();
 void *func_00165518(Handle *, const Name *, s128, s128);
@@ -58,7 +58,7 @@ void func_0010CD14(void *);
 void func_00168838(f32, f32);
 s32 func_001651E4(Handle *);
 void func_00165220(Handle *);
-void func_0020AF68(Object *);
+void Entity_kill(Object *);
 void func_001043E8(Actor *, s32, u8);
 void func_0010CD64(void *, f32);
 
@@ -69,7 +69,7 @@ void func_0048AFE0(Actor *p)
     Handle handle;
     if (++D_0072C790 == 8) {
         Name name;
-        Name original = func_0035AB88(names.items[index]);
+        Name original = Octaword_fromText(names.items[index]);
         name = original;
         Vec position = (Vec)p->position;
         /* matching device: hold the random direction in vf3. */
@@ -107,7 +107,7 @@ void func_0048AFE0(Actor *p)
                 func_00165220(&object->handle);
             handle.generation = handle.id = -1;
             object->handle = handle;
-            func_0020AF68(object);
+            Entity_kill(object);
             p->object = 0;
         }
         break;

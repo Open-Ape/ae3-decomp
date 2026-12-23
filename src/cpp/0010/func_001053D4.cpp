@@ -25,8 +25,8 @@ extern u128 D_006B9850;
 extern s32 D_006A3318;
 extern void *D_006A331C;
 void func_0020AE18(s32 *, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_0020B0E4(s32);
-Source *func_00221644(void);
+void entities_setRunningKinds(s32);
+Source *getPlayer(void);
 void func_0026CC74(s32);
 void func_002ABCA0(s32, f32, f32);
 void func_002B8354(void *, f32, f32);
@@ -42,11 +42,11 @@ void func_001053D4(Owner *self)
     self->busy = 1;
     s32 *out = &handle;
     func_0020AE18(out, 2, 1, 5, 6, 8, 0, 0, 0);
-    func_0020B0E4(handle);
+    entities_setRunningKinds(handle);
     if (self->active) {
-        func_00221644()->find(D_006B9850)->set(1, self->data);
+        getPlayer()->find(D_006B9850)->set(1, self->data);
     } else {
-        func_00221644()->find(D_006B9850)->set(1, 0);
+        getPlayer()->find(D_006B9850)->set(1, 0);
     }
     func_002ABCA0(D_006A3318, 0.0f, 0.08f);
     func_002B8354(D_006A331C, 0.0f, 0.08f);

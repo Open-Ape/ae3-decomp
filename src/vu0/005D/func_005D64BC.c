@@ -13,7 +13,7 @@ typedef struct {
 /* The stack result has a position at 0 and a flag at 0x2C. */
 void func_0029023C(void *, s128, s128, s32, s32, s32);
 f32 func_004748AC(s128, s128);
-void func_0037A6DC(f32 *, f32);
+void Timer_set(f32 *, f32);
 
 static inline s128 Add(s128 a, s128 b)
 {
@@ -35,7 +35,7 @@ static inline s128 SetW(s128 v, f32 w)
     return m2c_ee_pcpyld(m2c_ee_prot3w(m2c_ee_ppacw_bits(w, v)), v);
 }
 
-/* Casts a ray 20 units down from the position; stores and returns func_0037A6DC of the hit distance (of 0 on a miss). */
+/* Casts a ray 20 units down from the position; stores and returns Timer_set of the hit distance (of 0 on a miss). */
 f32 func_005D64BC(Self *self)
 {
     u8 result[0x30] __attribute__((aligned(16)));
@@ -50,10 +50,10 @@ f32 func_005D64BC(Self *self)
     func_0029023C(result, SetW(pos, one), SetW(below, one), 0, 0, 0);
     if (result[0x2C]) {
         s128 d = Sub(self->pos, *(s128 *)result);
-        func_0037A6DC(&hit, __builtin_sqrtf(func_004748AC(d, d)));
+        Timer_set(&hit, __builtin_sqrtf(func_004748AC(d, d)));
         self->distance = hit;
     } else {
-        func_0037A6DC(&miss, zero);
+        Timer_set(&miss, zero);
         self->distance = miss;
     }
     return self->distance;

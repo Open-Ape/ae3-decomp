@@ -45,7 +45,7 @@ struct Camera {
 };
 extern "C" {
 void func_00441F40(Matrix *);
-Camera *func_00221644();
+Camera *getPlayer();
 extern u128 D_00707340;
 
 Vec func_0056BEC8(Self *self, f32 distance)
@@ -53,8 +53,8 @@ Vec func_0056BEC8(Self *self, f32 distance)
     u128 base = (u128)self->owner->model->pos;
     Matrix m;
     func_00441F40(&m);
-    func_00221644()->lookup(D_00707340, &m);
-    Vec pos = func_00221644()->pos;
+    getPlayer()->lookup(D_00707340, &m);
+    Vec pos = getPlayer()->pos;
     Vec forward = transform(m, axisZ());
     Vec d = __builtin_mips5900_vsub(15, pos, (Vec)base, (Vec)base);
     Words xy;

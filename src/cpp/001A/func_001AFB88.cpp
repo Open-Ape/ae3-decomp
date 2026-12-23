@@ -24,7 +24,7 @@ struct Name {
 };
 
 extern "C" {
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 atoi(const char *);
 f32 atoff(const char *);
 s32 strcmp(const char *, const char *);
@@ -61,7 +61,7 @@ extern "C" void func_001AFB88(Owner001AFB88 *owner, s32, s32, const char **args)
     /* matching device: keep the owner in s3 across the command lookups. */
     register Owner001AFB88 *self asm("s3") = owner;
     Name key;
-    func_0035AB88(&key, args[0]);
+    Octaword_fromText(&key, args[0]);
     Name expected;
     expected = D_006D4B00;
     if (key == expected) {

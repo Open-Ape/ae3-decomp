@@ -24,7 +24,7 @@ struct Name {
 };
 
 extern "C" {
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 f32 atoff(const char *);
 extern Name D_006CF1B0, D_006CF1D0;
 s32 func_0018B5E8(void *, int);
@@ -51,7 +51,7 @@ struct Owner {
 extern "C" void func_0017ED54(Owner *self, void *object, s32 count, const char **args)
 {
     Name key, expected;
-    func_0035AB88(&key, args[0]);
+    Octaword_fromText(&key, args[0]);
     expected = D_006CF1B0;
     if (key == expected) {
         func_0018B5E8(self->steps, 2);
@@ -63,7 +63,7 @@ extern "C" void func_0017ED54(Owner *self, void *object, s32 count, const char *
         f32 volume = count >= 3 ? atoff(args[2]) : 1.0f;
         s128 position = func_00275FF8(object)->position;
         Name name;
-        func_0035AB88(&name, args[1]);
+        Octaword_fromText(&name, args[1]);
         func_0036252C(&name, position, 64, 64, 0, 0, 0, volume);
     } else {
         Context *context = self->context;

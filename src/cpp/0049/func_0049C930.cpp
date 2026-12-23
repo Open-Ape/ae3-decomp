@@ -17,7 +17,7 @@ extern char D_006A5D60[];
 extern char D_006A5EC8[];
 extern char D_006CD608[];
 extern char D_006CD648[];
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 s32 func_0049C5CC(void *self, const Name *n) throw();
 s32 func_0049D170(void *self) throw();
 s32 func_0049D1E0(void *self) throw();
@@ -58,7 +58,7 @@ struct FParam {
     f32 f44;
     f32 f48;
     u8 pad4C[4];
-    FParam() : vt(D_006A5D98), name(func_0035AB88(D_006CD608))
+    FParam() : vt(D_006A5D98), name(Octaword_fromText(D_006CD608))
     {
         b30 = false;
         f34 = 0;
@@ -185,7 +185,7 @@ inline void Obj::init1(Target *t, f32 x, f32 y, f32 z, f32 w)
         }
         u32 slot = (u32)this + i * 0x50;
         const char *nm = (&D_0063D5D0->name)[i * 3];
-        ((Obj *)slot)->set0(ZParam(func_0035AB88(nm), t, D_0063D5D0[i].idx, a, b2, c, w));
+        ((Obj *)slot)->set0(ZParam(Octaword_fromText(nm), t, D_0063D5D0[i].idx, a, b2, c, w));
     }
 }
 
@@ -195,7 +195,7 @@ inline void Obj::init2(Target *t)
     for (i = 0; i < 4; i++) {
         BTempBuf buf;
         BTemp *tmp = (BTemp *)&buf;
-        func_0049D384(tmp, addrN(func_0035AB88(D_006CD648)), &t->p[i]);
+        func_0049D384(tmp, addrN(Octaword_fromText(D_006CD648)), &t->p[i]);
         func_0049D1F0(&b[i], tmp);
         tmp->destroy();
     }

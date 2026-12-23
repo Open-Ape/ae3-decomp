@@ -103,7 +103,7 @@ void *func_0015BDE0();
 s32 *func_0015BA58(void *, s32);
 void func_0015BE88(s32 *, s32, s32);
 void func_0015BE30(s32 *, const char *, ...);
-Player *func_00221644();
+Player *getPlayer();
 /* matching device: typed pointer for the definition's void * argument. */
 s32 func_0033D2A4(Body *, s32);
 /* matching device: the caller tests the whole word, so the result is s32; the definition returns u8. */
@@ -131,7 +131,7 @@ extern "C" void func_00347614()
         func_0015BE88(line, 12, 404);
         /* const matters: reads of the copy may then pass the stack argument stores. */
         const Digits digits = D_007118C8;
-        s32 index = func_00221644()->find(D_007118E0)->index();
+        s32 index = getPlayer()->find(D_007118E0)->index();
         Vec pos = setY(body->position, body->height);
         /* Both lanes are rotated down before the first float conversion call. */
         Vec yLane = rotateY(pos);

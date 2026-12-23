@@ -15,8 +15,8 @@ struct Entry { Methods *vt; };
 
 extern "C" {
 Object *func_0020BA94();
-Key func_0035AB88(const char *);
-Entry *func_0020B130(const Key &);
+Key Octaword_fromText(const char *);
+Entry *entities_find_0020B130(const Key &);
 void func_00441F40(Matrix *);
 void func_0020B498(Object *, const Key &);
 void func_0020B8F0(s32);
@@ -41,7 +41,7 @@ extern "C" void func_0029B620(State *self)
 {
     self->key = func_0020BA94()->key;
     for (s32 i = 0; i < self->count; ++i) {
-        Entry *entry = func_0020B130(func_0035AB88(self->rows[i].name));
+        Entry *entry = entities_find_0020B130(Octaword_fromText(self->rows[i].name));
         Matrix m;
         func_00441F40(&m);
         if (entry) {
@@ -55,7 +55,7 @@ extern "C" void func_0029B620(State *self)
             m = copy;
         }
         Object *obj = new Object;
-        func_0020B498(obj, func_0035AB88(self->rows[i].name));
+        func_0020B498(obj, Octaword_fromText(self->rows[i].name));
         obj->vt = D_006AFFE0;
         obj->origin = m.w;
         Vec z = (Vec)m.z;

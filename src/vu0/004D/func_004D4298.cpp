@@ -45,8 +45,8 @@ void func_00441F40(Matrix *);
 void func_00441F70(Matrix *, const Matrix *, const Matrix *);
 Matrix *func_00359E74(Matrix *, s128);
 Matrix *func_004585E0(Matrix *, s128);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 s128 func_0044C3C8(s128, f32);
 s128 func_0044BD3C(f32, f32, f32, f32);
 void func_00267F8C(Model *, Matrix *);
@@ -70,8 +70,8 @@ static inline s128 scaled(s128 v, f32 s)
 
 static inline s128 axisQuaternion(s128 axis, f32 half)
 {
-    s128 v = scaled(axis, func_0036DA14(half));
-    return func_0044C3C8(v, func_0036DBF4(half));
+    s128 v = scaled(axis, fastSin(half));
+    return func_0044C3C8(v, fastCos(half));
 }
 static inline Matrix quaternionMatrix(s128 q)
 {

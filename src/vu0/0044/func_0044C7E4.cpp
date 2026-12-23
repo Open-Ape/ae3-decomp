@@ -22,7 +22,7 @@ struct Motion {
 struct Ray { s128 point, normal; u8 pad[12]; u8 hit; };
 
 /* Inferred from the constructor at 0x0044BF30 and the timed effect at 0x0044C618. */
-struct Object {
+struct boss_Dinamite {
     u8 pad[0xDC];
     void *handle;
     u8 gapE0[0x10];
@@ -46,31 +46,31 @@ struct Object {
     u8 gap598[8];
     s128 velocity;
     u8 gap5B0[0x10];
-    Object() throw();
+    boss_Dinamite() throw();
 };
 
 extern "C" {
 extern const char D_006B81A0[], D_006B9800[];
-f32 func_001044B8(Object *, s32);
+f32 func_001044B8(boss_Dinamite *, s32);
 s32 func_001651E4(Handle *);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 Matrix func_00105710(void *, const char *);
 Handle *func_00165578(Handle *, Name *, s128);
 f32 func_0044BD5C(s128, s32);
 void func_00105E98(Motion *, s32);
 void func_0044BDCC(Lane *, s128 *, s32);
 s128 func_0044BD80(s128, s32, f32);
-void func_001043E8(Object *, s32, s32);
-void func_0044BF30(Object *) throw();
+void func_001043E8(boss_Dinamite *, s32, s32);
+void boss_Dinamite_construct(boss_Dinamite *) throw();
 s128 func_00108830();
 Vec func_00359D08();
-void func_0020AF68(Object *);
+void Entity_kill(boss_Dinamite *);
 void func_0028FFB0(Ray *, s128, s128, void *, f32, s32, s32);
 void func_00441F40(Matrix *);
 void func_00441F70(Matrix *, const Matrix *, const Matrix *);
 }
 
-inline Object::Object() throw() { func_0044BF30(this); }
+inline boss_Dinamite::boss_Dinamite() throw() { boss_Dinamite_construct(this); }
 
 /* matching device: the compiler rejects a direct cast of an inlined vector result. */
 static inline s128 Bits(Vec v) { return (s128)v; }
@@ -117,8 +117,8 @@ static inline Vec Dot(Vec a, Vec b)
 
 /* Launch from start towards dest, as the timed effect at 0x0044C618 does.
    matching device: always_inline here and below, because the bodies are over the size limit. */
-static inline void Throw(Object *p) __attribute__((always_inline));
-static inline void Throw(Object *p)
+static inline void Throw(boss_Dinamite *p) __attribute__((always_inline));
+static inline void Throw(boss_Dinamite *p)
 {
     s128 start = p->start;
     p->pos = start;
@@ -141,11 +141,11 @@ static inline void Throw(Object *p)
 }
 
 /* Replace the object with five smaller ones thrown to random places nearby. */
-static inline void Scatter(Object *p) __attribute__((always_inline));
-static inline void Scatter(Object *p)
+static inline void Scatter(boss_Dinamite *p) __attribute__((always_inline));
+static inline void Scatter(boss_Dinamite *p)
 {
     for (s32 i = 0; i < 5; i++) {
-        Object *o = new Object;
+        boss_Dinamite *o = new boss_Dinamite;
         o->timer = 0.0f;
         o->start = o->pos = p->pos;
         /* matching device: both branches share the base point, which keeps it apart from the sum. */
@@ -160,7 +160,7 @@ static inline void Scatter(Object *p)
         o->initial = Y(p->pos) + 10.0f;
         Throw(o);
     }
-    func_0020AF68(p);
+    Entity_kill(p);
 }
 
 static inline Matrix operator*(const Matrix &a, const Matrix &b)
@@ -172,12 +172,12 @@ static inline Matrix operator*(const Matrix &a, const Matrix &b)
 }
 
 /* matching device: -mvu0-use-vf1-vf31 enables the vector calculations. */
-extern "C" void func_0044C7E4(Object *p)
+extern "C" void func_0044C7E4(boss_Dinamite *p)
 {
     struct { Handle effect; Name name; } local;
     Handle *effect = &p->effect;
     if (!func_001651E4(effect)) {
-        local.name = func_0035AB88(D_006B81A0);
+        local.name = Octaword_fromText(D_006B81A0);
         s128 pos = !p->handle ? Pack(0.0f, 0.0f, 0.0f, 0.0f)
                               : func_00105710(p->handle, D_006B9800).row[3];
         func_00165578(&local.effect, &local.name, pos);

@@ -8,7 +8,7 @@ s32 func_00252B8C();
 void ** func_00252E1C();
 void *** func_00281870();
 void func_002819B0();
-void func_0035AB88();
+void Octaword_fromText();
 void func_0036E054();
 extern M2C_UNK D_006DC8F0;
 extern M2C_UNK D_006DC950;
@@ -27,7 +27,7 @@ s32 func_004D03F4(void *arg0) {
     func_0036E054();
     func_001E222C();
     func_001E8380(&D_006DC950);
-    func_0035AB88(sp, &D_006DC8F0);
+    Octaword_fromText(sp, &D_006DC8F0);
     func_001E9F78(sp);
     func_00252B8C(func_00252E1C(), &D_006DC980);
     *(Key *)sp = D_006DC960;

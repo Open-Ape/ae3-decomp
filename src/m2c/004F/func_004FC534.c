@@ -6,7 +6,7 @@ s32 func_001BEA74(s32, const void *);
 int func_001BEAB8(void);
 int func_0023C194(void *, void *, s32);
 s32 func_00246F88(void *, s32);
-void func_0035AB88(void *, const void *);
+void Octaword_fromText(void *, const void *);
 extern M2C_UNK D_006AEB18;
 extern M2C_UNK D_006EA440;
 extern M2C_UNK D_006EA458;
@@ -34,13 +34,13 @@ void func_004FC534(void *self, void *owner, const void *key, const void *name, s
     M2C_FIELD(self, s128 *, 0x10) = M2C_FIELD(key, const s128 *, 0);
     M2C_FIELD(self, M2C_UNK **, 0) = &D_006AEB18;
     M2C_FIELD(self, s128 *, 0x20) = M2C_FIELD(key, const s128 *, 0x10);
-    func_0035AB88(buffer, name);
+    Octaword_fromText(buffer, name);
     result = func_00246F88(&D_006EA440, func_001BEAB8());
     table = result;
     entry = (void *)func_001BEA74(result, buffer);
     if (!entry) {
         fallback = buffer + 0x40;
-        func_0035AB88(fallback, &D_006EA458);
+        Octaword_fromText(fallback, &D_006EA458);
         entry = (void *)func_001BEA74(table, fallback);
     }
     M2C_FIELD(record, f32 *, 0x40) = M2C_FIELD(entry, f32 *, 0x24);

@@ -29,7 +29,7 @@ extern const char D_006EE5D0[];
 void func_005210E0(Item_00289244 *);
 void func_00520EF8(Item_00289244 *, const char *, const char *);
 void *func_002716BC();
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s32 func_003713F8(void *, const Name &);
 void func_0028933C(State_00289244 *, u8);
 }
@@ -37,7 +37,7 @@ void func_0028933C(State_00289244 *, u8);
 static inline u8 lookupEnabled()
 {
     void *state = func_002716BC();
-    return (u8)func_003713F8(state, func_0035AB88(D_006EE5D0));
+    return (u8)func_003713F8(state, Octaword_fromText(D_006EE5D0));
 }
 
 #ifdef VERSION_SCES_53642
@@ -60,7 +60,7 @@ extern "C" void func_00289244(State_00289244 *self, const char *first, const cha
     self->field10 = -1;
 #ifdef VERSION_SCPS_15096
     void *state = func_002716BC();
-    self->enabled = func_003713F8(state, func_0035AB88(D_006EE5D0));
+    self->enabled = func_003713F8(state, Octaword_fromText(D_006EE5D0));
 #elif defined(VERSION_SCES_53642)
     func_0028933C(self, force || lookupEnabled());
 #else

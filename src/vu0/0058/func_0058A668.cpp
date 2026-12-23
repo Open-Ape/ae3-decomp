@@ -52,8 +52,8 @@ struct Matrix { s128 row[4]; };
 
 extern "C" {
 void func_00441F40(void *);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 s128 func_0044BD3C(f32, f32, f32, f32);
 
 extern const char D_0070AFA0[], D_0070AFB0[], D_0070AFC8[];
@@ -64,7 +64,7 @@ f32 func_0044C3A8(Vec);
 void func_00349B50(Body **, const char *);
 void func_0020C0F8(f32, f32, f32, f32);
 f32 func_0036F548(void *, f32, f32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void *func_00165518(void *, s128 *, s128, s128);
 void *func_001652F0(u16 *);
 s32 func_0036F508(void *, s32, s32);
@@ -77,8 +77,8 @@ static inline __attribute__((always_inline)) Vec rotateDirection(Action *self, f
     /* matching device: retain both rotation copies and use the live rows for the product. */
     Matrix m, local;
     func_00441F40(&local);
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     s128 xy = m2c_ee_ppacw_bits(0.0f, c);
     s128 zw = m2c_ee_ppacw_bits(0.0f, -s);
     s128 x = m2c_ee_ppacw(zw, xy);
@@ -120,7 +120,7 @@ void func_0058A668(Action *self)
         f32 scale = func_0036F548(&D_00698E48, 0.6f, 0.8f);
         Handle handle;
         Name name;
-        func_0035AB88(&name, D_0070AFB0);
+        Octaword_fromText(&name, D_0070AFB0);
         s128 pos = setY(body->position, body->height);
         s128 xy = m2c_ee_ppacw_bits(scale, scale);
         s128 zw = m2c_ee_ppacw_bits(0.0f, scale);
@@ -138,7 +138,7 @@ void func_0058A668(Action *self)
             register Vec source asm("vf3") = origin;
             Vec point = __builtin_mips5900_vadd(15, source, offset, origin);
             f32 radius = func_0036F548(&D_00698E48, 0.3f, 0.6f);
-            func_0035AB88(&name, D_0070AFC8);
+            Octaword_fromText(&name, D_0070AFC8);
             s128 extent = m2c_ee_vec4_bits(radius, radius * 12.0f, radius, 0.0f);
             func_00165518(&handle, &name.lo, (s128)point, extent);
             Effect *entry = (Effect *)func_001652F0(&handle.id);

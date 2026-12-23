@@ -151,11 +151,11 @@ void func_0028EBAC(f32, Menu *, s32, void *);
 void func_0028ED00(Menu *);
 /* matching device: typed result; the definition returns a quadword pointer. */
 Dialog *func_0029BE74(void);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s32 func_00362178(const Name &);
 void func_003622A8(s32, u8);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 f32 func_0036F4D4(void *);
 s32 func_0036F508(void *, s32, s32);
 s32 func_0037052C(s32);
@@ -243,13 +243,13 @@ extern "C" void func_004DEBC4(Scene *self, State *state)
             roll = Random();
             if (roll < 0.8f) {
                 Model *model = new Model;
-                func_00275688(model, 0, func_0035AB88(D_006E0760), Vec4(0.0f, 0.0f, 0.0f, 1.0f), Forward(), func_0035AB88(D_006E0768), func_0035AB88(D_006E0778));
+                func_00275688(model, 0, Octaword_fromText(D_006E0760), Vec4(0.0f, 0.0f, 0.0f, 1.0f), Forward(), Octaword_fromText(D_006E0768), Octaword_fromText(D_006E0778));
                 Ape(self, i) = model;
                 func_00276780(self->slots[i].model, Name(D_006E0610));
             } else {
                 s32 which = func_0036F508(D_00698E48, 0, 4);
                 Model *model = new Model;
-                func_00275688(model, 0, func_0035AB88(D_006E0760), Vec4(0.0f, 0.0f, 0.0f, 1.0f), Forward(), func_0035AB88(bodies[which]), func_0035AB88(D_006E0778));
+                func_00275688(model, 0, Octaword_fromText(D_006E0760), Vec4(0.0f, 0.0f, 0.0f, 1.0f), Forward(), Octaword_fromText(bodies[which]), Octaword_fromText(D_006E0778));
                 Ape(self, i) = model;
             }
             func_00276780(self->slots[i].model, Name(D_006E0630));
@@ -257,24 +257,24 @@ extern "C" void func_004DEBC4(Scene *self, State *state)
             func_00276780(self->slots[i].model, Name(D_006E0670));
             roll = Random();
             if (roll < 0.9f)
-                func_00276780(self->slots[i].model, func_0035AB88(hands[i]));
+                func_00276780(self->slots[i].model, Octaword_fromText(hands[i]));
             else
-                func_00276780(self->slots[i].model, func_0035AB88(extras[func_0036F508(D_00698E48, 0, 4)]));
+                func_00276780(self->slots[i].model, Octaword_fromText(extras[func_0036F508(D_00698E48, 0, 4)]));
             roll = Random();
             if (roll < 0.1f)
-                func_00276780(self->slots[i].model, func_0035AB88(hats[func_0036F508(D_00698E48, 0, 2)]));
+                func_00276780(self->slots[i].model, Octaword_fromText(hats[func_0036F508(D_00698E48, 0, 2)]));
             func_00275DD8(self->slots[i].model, Name(D_006E0690));
             func_002773BC(Ape(self, i));
             Model *ape = Ape(self, i);
             ape->looping = 0;
-            if (func_00276B68(ape, func_0035AB88(D_006E0780), 1, 0, 0.0f))
+            if (func_00276B68(ape, Octaword_fromText(D_006E0780), 1, 0, 0.0f))
                 func_002767F4(ape);
             f32 length = func_002773D4(ape, 0, 0);
             Ape(self, i)->frame = length * Random();
             func_00276598(Ape(self, i), -1.5707964f);
             self->angles[i] = i * 1.5707964f + 1.5707964f;
-            f32 x = func_0036DA14(self->angles[i]);
-            f32 z = func_0036DBF4(self->angles[i]) * 0.5f;
+            f32 x = fastSin(self->angles[i]);
+            f32 z = fastCos(self->angles[i]) * 0.5f;
             self->targets[i] = Scale(Vec4(x, 0.0f, z, 0.0f), 18.0f);
             s128 start = Vec4(i * 18.0f + 28.0f, 0.0f, 8.0f, 0.0f);
             func_00276234(Ape(self, i), &start);
@@ -314,11 +314,11 @@ extern "C" void func_004DEBC4(Scene *self, State *state)
         func_00288BD4(self->shade, 0, 1);
         void *stage = FindStage(Name(D_006E0720));
         if (D_00649910 == 0) {
-            func_00280190(stage, func_0035AB88(D_006E07C8))->hidden = visible;
-            func_00280190(stage, func_0035AB88(D_006E07D8))->hidden = 0;
+            func_00280190(stage, Octaword_fromText(D_006E07C8))->hidden = visible;
+            func_00280190(stage, Octaword_fromText(D_006E07D8))->hidden = 0;
         } else {
-            func_00280190(stage, func_0035AB88(D_006E07C8))->hidden = 0;
-            func_00280190(stage, func_0035AB88(D_006E07D8))->hidden = visible;
+            func_00280190(stage, Octaword_fromText(D_006E07C8))->hidden = 0;
+            func_00280190(stage, Octaword_fromText(D_006E07D8))->hidden = visible;
         }
         func_0025B2AC(state);
         Wait(state, 1.0f);
@@ -339,7 +339,7 @@ extern "C" void func_004DEBC4(Scene *self, State *state)
     case 2: {
         /* matching device: an unused local keeps the retail stack offset of the name. */
         Name spare;
-        Name name = func_0035AB88(D_006E07E8);
+        Name name = Octaword_fromText(D_006E07E8);
         self->voice = func_00362178(name);
         func_0025B2AC(state);
         break;
@@ -361,7 +361,7 @@ extern "C" void func_004DEBC4(Scene *self, State *state)
             self->timer -= D_00635488;
         if (func_0038AA78(pad, 0) == 5 || func_0038AA78(pad, 0) == 9 || self->timer < 0.0f) {
             if (self->timer >= 0.0f)
-                func_00362178(func_0035AB88(D_006E07F8));
+                func_00362178(Octaword_fromText(D_006E07F8));
             if ((u8)func_0037052C(self->voice))
                 func_003622A8(self->voice, 1);
             if (isDemo()) {

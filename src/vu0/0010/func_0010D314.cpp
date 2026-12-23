@@ -45,7 +45,7 @@ static inline u128 MakeVec4(f32 x, f32 y, f32 z, f32 w)
 }
 
 struct Name { u128 first, second; };
-extern "C" Name func_0035AB88(const char *) throw();
+extern "C" Name Octaword_fromText(const char *) throw();
 
 extern "C" void func_0010C6E4(void *);
 extern char D_006A3530[];
@@ -76,7 +76,7 @@ static inline void initialize(B_0010D314 *self)
     func_00441F40(&self->x);
     self->first = -1;
     self->second = -1;
-    self->name = func_0035AB88(D_006B9F98);
+    self->name = Octaword_fromText(D_006B9F98);
     Matrix result = Identity();
     self->x = result.x;
     self->y = result.y;

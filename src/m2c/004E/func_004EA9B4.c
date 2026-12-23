@@ -19,7 +19,7 @@ void *func_002886C0();
 void func_00288AB0();
 void func_00288BD4();
 typedef struct { s128 a, b; } Name;
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s32 func_0035E404();
 s32 func_0035E4AC();
 s32 func_0035E4E4();
@@ -100,9 +100,9 @@ void func_004EA9B4(void *arg0, s32 arg1) {
         if (func_0037052C(M2C_FIELD(arg0, s32 *, 0x254)) & 0xFF) {
             func_001F0268(func_003704E8(M2C_FIELD(arg0, s32 *, 0x254)));
         }
-        sound = func_0035AB88("COM3_Sword_Swing_Down1");
+        sound = Octaword_fromText("COM3_Sword_Swing_Down1");
         func_00362178(&sound);
-        key = func_0035AB88("tri_ending");
+        key = Octaword_fromText("tri_ending");
         M2C_FIELD(arg0, s32 *, 0x254) = func_001E8BE8((const char *)&D_006E4D40, "passwd_ape6", &key);
         func_001E744C(func_003704E8(M2C_FIELD(arg0, s32 *, 0x254)), 1);
         func_001E7484(func_003704E8(M2C_FIELD(arg0, s32 *, 0x254)), 1);
@@ -126,7 +126,7 @@ void func_004EA9B4(void *arg0, s32 arg1) {
                 }
             } else {
 block_12:
-                key = func_0035AB88((const char *)&D_006E4D50);
+                key = Octaword_fromText((const char *)&D_006E4D50);
                 func_00362178(&key);
                 goto block_13;
             }

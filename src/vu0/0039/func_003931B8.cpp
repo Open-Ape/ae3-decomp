@@ -102,8 +102,8 @@ Surface *func_00238BF8(V);
 void func_003A0670(void *, V, V);
 /* matching device: the vectors are passed as float vectors here; the definition takes s128. */
 void func_003A06F8(void *, V, V);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 }
 
 static inline V transform(Body *b, V p)
@@ -141,8 +141,8 @@ extern "C" void func_003931B8(Body *b)
         f32 z = low((u128)__builtin_mips5900_pcpyud((D)raw, (D)(__int128_t)0));
         f32 u = (x - (s32)(x * 0.08333333f) * 12.0f) * 0.16666666f;
         f32 v = (x - (s32)(z * 0.08333333f) * 12.0f) * 0.16666666f;
-        f32 wave = func_0036DA14((u + b->frame * 0.016666666f) * 3.141592f);
-        wave += func_0036DBF4((v + b->frame * 0.016666666f) * 3.141592f);
+        f32 wave = fastSin((u + b->frame * 0.016666666f) * 3.141592f);
+        wave += fastCos((v + b->frame * 0.016666666f) * 3.141592f);
         depth += wave * 0.1f;
         func_003A06F8(b->rigid, scale(up, depth * 400.0f), (V)p.v);
     }

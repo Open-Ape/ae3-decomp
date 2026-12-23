@@ -117,7 +117,7 @@ Params *func_0018A028(const void *);
 Table *func_0018A844(const Name *, u8);
 Table *func_0018AADC(const Name *);
 Model *_Znwj(u32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 /* matching device: the last two arguments are pointers; the matched definition declares words. */
 void func_00275460(Model *, void *, s128, s128, void *, const Name *);
 /* matching device: passes a pointer where the matched definition takes a word. */
@@ -225,7 +225,7 @@ extern "C" void func_001B3964(Actor *self, void *parent, s32, const Name *key,
     self->clips = func_0018A844(&self->params->key, 1);
     self->palettes = func_0018AADC(&self->params->key4);
     Model *m = _Znwj(0x180);
-    func_0035AB88(&name.name, 0);
+    Octaword_fromText(&name.name, 0);
     func_00275460(m, parent, *a, *b, self->params->second, &name.name);
     m->position = *pos;
     self->model = m;
@@ -289,7 +289,7 @@ extern "C" void func_001B3964(Actor *self, void *parent, s32, const Name *key,
     self->state = 0;
     snprintf(temp.text, sizeof(temp.text), D_006D55A0, func_00207F78());
     void *context = func_002716BC();
-    func_0035AB88(&name.name, temp.text);
+    Octaword_fromText(&name.name, temp.text);
     if ((u8)func_003713F8(context, &name.name)) {
         func_0027651C(self->model, 0);
         self->model->state = 0;

@@ -51,8 +51,8 @@ Pose func_00314640(Model *, s128, s128, f32);
 s32 func_003181E8(const NameData *);
 void func_0030FDCC(Actor *, const NameData *, const Matrix *);
 s128 func_00317CEC(s128, f32);
-void *func_0023920C(NameData *, const NameData *, s128, s128, s32);
-void *func_00238F04(NameData *, const NameData *, s128, s128, s32);
+void *ParalyzerEntity_create(NameData *, const NameData *, s128, s128, s32);
+void *BulletEntity_006AEAB8_create(NameData *, const NameData *, s128, s128, s32);
 }
 
 /* The stores go through a union with the text, so they stay behind the loads of the call's arguments. */
@@ -99,12 +99,12 @@ extern "C" s32 func_0057D8B4(Action *self)
                     NameData name;
                     s32 id = actor->id;
                     clear(name);
-                    func_0023920C(&name, &self->param->effect, point, dir, id);
+                    ParalyzerEntity_create(&name, &self->param->effect, point, dir, id);
                 } else {
                     NameData name;
                     s32 id = actor->id;
                     clear(name);
-                    func_00238F04(&name, &self->param->effect, point, dir, id);
+                    BulletEntity_006AEAB8_create(&name, &self->param->effect, point, dir, id);
                 }
             }
             self->shots++;

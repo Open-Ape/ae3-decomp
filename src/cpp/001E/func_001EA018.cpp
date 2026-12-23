@@ -13,7 +13,7 @@ extern char D_006DBD50[];
 extern char D_006DBD20[];
 extern char D_006DBD60[];
 extern char D_006DBD70[];
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 void func_00627128(String *s, const char *str, Alloc *a) throw();
 void func_00626D48(Rep *r, Alloc *a) throw();
 void func_00626C70(Alloc *a) throw();
@@ -58,18 +58,18 @@ extern "C" void func_001EA018(Name name, void *a1, void *a2)
     String s;
     Alloc a;
     func_00627128(&s, (const char *)&name, &a);
-    if (name == func_0035AB88(D_006DBC20)) {
+    if (name == Octaword_fromText(D_006DBC20)) {
         func_001E96E8();
-    } else if (name == func_0035AB88(D_006DBD48)) {
+    } else if (name == Octaword_fromText(D_006DBD48)) {
         func_001E9B24();
-    } else if (name == func_0035AB88(D_006DBD50)) {
+    } else if (name == Octaword_fromText(D_006DBD50)) {
         if (a1) {
             func_001E9F40(name, a1, a2);
         }
-    } else if (name == func_0035AB88(D_006DBD20)) {
+    } else if (name == Octaword_fromText(D_006DBD20)) {
         func_001E9DFC();
     } else if (~find(&s, D_006DBD60)) {
-        func_001E9E98(func_0035AB88(D_006DBD60));
+        func_001E9E98(Octaword_fromText(D_006DBD60));
     } else if (~find(&s, D_006DBD70)) {
         func_001E9CE8();
     }

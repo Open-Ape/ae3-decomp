@@ -5,9 +5,9 @@ typedef struct {
     s128 value;
 } Info;
 
-Info *func_00221644(void);
+Info *getPlayer(void);
 s128 func_001063EC(s128, s128);
 
 s128 func_001063BC(s128 a) {
-    return func_001063EC(a, func_00221644()->value);
+    return func_001063EC(a, getPlayer()->value);
 }

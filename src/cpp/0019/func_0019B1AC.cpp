@@ -27,7 +27,7 @@ struct Self { s32 pad0; Target *target; };
 
 extern "C" {
 extern const Name D_006D2600;
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 }
 
 static inline Name comparisonKey()
@@ -51,9 +51,9 @@ static inline Name comparisonKey()
 
 extern "C" void func_0019B1AC(Self *self, s32 mode, Ids *ids)
 {
-    Name current = func_0035AB88(ids->first);
+    Name current = Octaword_fromText(ids->first);
     Name key = comparisonKey();
     if (current == key && mode >= 2) {
-        self->target->name = func_0035AB88(ids->second);
+        self->target->name = Octaword_fromText(ids->second);
     }
 }

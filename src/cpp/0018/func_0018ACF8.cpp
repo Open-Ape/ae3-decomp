@@ -24,7 +24,7 @@ extern Table D_0063DD10;
 extern Entry D_0063E130[64];
 extern const char D_006D09D8[];
 s32 func_00189C04(char *, char **, int);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 strcmp(const char *, const char *);
 char *strcpy(char *, const char *);
 }
@@ -55,7 +55,7 @@ extern "C" void func_0018ACF8(Record *data)
                     /* matching device: hold the selected entry across the name conversion. */
                     register Entry *slot asm("s0") = &D_0063E130[i];
                     asm("" : "+r"(slot));
-                    func_0035AB88(&key, args[1]);
+                    Octaword_fromText(&key, args[1]);
                     slot->name.low = key.low;
                     slot->name.high = key.high;
                 }

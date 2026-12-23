@@ -15,7 +15,7 @@ extern void func_00275C90(void *);
 extern void func_0018AA4C(void *);
 extern void func_0018AC68(void *);
 extern void func_0017CD94(void *);
-extern void func_0020B3B8(void *);
+extern void EntityHandle_destruct(void *);
 extern void _ZdaPv(void *);
 extern void _ZdlPv(void *);
 
@@ -49,7 +49,7 @@ static inline __attribute__((always_inline)) void destroy(Object *p)
     func_0017CD94(base + 0x730);
     func_0017CD94(base + 0x6D8);
     func_0017CD94(base + 0x680);
-    func_0020B3B8(base + 0x4B0);
+    EntityHandle_destruct(base + 0x4B0);
     *(void **)(base + 0x47C) = D_006A65E8;
     *(void **)(base + 0x44C) = D_006A65E8;
     *(void **)(base + 0x400) = D_006A65E8;

@@ -42,7 +42,7 @@ extern "C" {
 Vec func_0031F900(Camera *);
 f32 func_003317FC(f32);
 void func_0031F994(Camera *, Vec, f32 (*)(f32), f32);
-f32 func_0036DBF4(f32);
+f32 fastCos(f32);
 f32 func_004748AC(Vec, Vec);
 
 /* matching device: -fno-optimize-sibling-calls keeps both paths on the shared call. */
@@ -54,7 +54,7 @@ void func_0057F810(Owner *p, bool check, Vec dir, f32 angle)
         Vec start = withY(cam->start, cam->startY);
         Vec delta = __builtin_mips5900_vsub(15, end, start, end);
         f32 dot = func_004748AC(dir, normalize(withY(delta, 0.0f)));
-        int apply = dot < func_0036DBF4(angle);
+        int apply = dot < fastCos(angle);
         if (apply & 0xFF)
             func_0031F994(p->camera, dir, func_003317FC, 0.45f);
     } else {

@@ -1,7 +1,7 @@
 #include "common.h"
 
 /* matching device: -mvu0-use-vf1-vf31 enables the vector builtins. */
-extern "C" void func_0035AB88(struct Name *, const char *);
+extern "C" void Octaword_fromText(struct Name *, const char *);
 
 namespace {
 /* Layout inferred from the motion track, name and effect calls. */
@@ -67,7 +67,7 @@ static inline f32 Min(f32 a, f32 b)
 
 struct Name {
     s128 key[2];
-    Name(const char *text) { func_0035AB88(this, text); }
+    Name(const char *text) { Octaword_fromText(this, text); }
 };
 
 extern "C" {

@@ -67,12 +67,12 @@ static inline f32 Smaller(f32 a, f32 b)
 struct Actor { u8 pad[0x30]; Vec4 position; };
 struct Camera { u8 pad[0x30]; Vec4 eye; };
 
-extern "C" Actor *func_00221644(void);
+extern "C" Actor *getPlayer(void);
 
 /* The camera follows the actor at a scaled distance. Depth is limited to the range 0 to 1 before scaling. */
 extern "C" void func_004537FC(Camera *self)
 {
-    Vec4 at = func_00221644()->position;
+    Vec4 at = getPlayer()->position;
     Vec4 out;
     f32 x = at[0];
     f32 z = at[2];

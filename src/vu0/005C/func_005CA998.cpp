@@ -26,8 +26,8 @@ struct Self {
 };
 
 extern "C" {
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 f32 func_004748AC(s128, s128);
 s128 func_0044C3C8(s128, f32);
 void func_00441F40(Matrix *);
@@ -108,8 +108,8 @@ static inline Matrix RotationMatrix(s128 rotation)
 static inline Matrix Pitch(const f32 &pitch)
 {
     s128 forward = packLowFirst(0.0f, 0.0f, 1.0f, 1.0f);
-    f32 y = func_0036DA14(pitch);
-    f32 z = func_0036DBF4(pitch);
+    f32 y = fastSin(pitch);
+    f32 z = fastCos(pitch);
     return RotationMatrix(Rotation(forward, packLowFirst(0.0f, y, z, 1.0f)));
 }
 

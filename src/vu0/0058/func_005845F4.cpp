@@ -123,15 +123,15 @@ s32 func_003439A0(Actor *, s32);
 s32 func_00343850(Actor *, const char *, s32);
 s32 func_00343800(Actor *);
 void func_00350FA8(void *, const char *);
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 void *func_0031B15C(void *);
 void *func_0031AF8C(void *, void *, s32, f32);
 s128 func_0034526C(Actor *);
 s128 func_003451A0(Actor *);
 void func_0034528C(Actor *, f32);
 void func_00441F40(Matrix *);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 s128 func_0044BD3C(f32, f32, f32, f32);
 }
 
@@ -160,8 +160,8 @@ static inline __attribute__((always_inline)) void rotateY(Matrix &out, f32 angle
 {
     Matrix m;
     func_00441F40(&m);
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     s128 xy = m2c_ee_ppacw_bits(0.0f, c);
     s128 zw = m2c_ee_ppacw_bits(0.0f, -s);
     s128 x = m2c_ee_ppacw(zw, xy);
@@ -250,7 +250,7 @@ extern "C" void func_005845F4(Action *self)
             changed = true;
         }
         if (changed) {
-            Name text = func_0035AB88(shoots.item[info->side].name[info->stance]);
+            Name text = Octaword_fromText(shoots.item[info->side].name[info->stance]);
             Clip clip;
             func_00350FA8(&clip, text.text);
             func_0031AF8C(func_0031B15C(handle->node->upper), &clip, blend, 1.5f);

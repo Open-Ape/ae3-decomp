@@ -87,7 +87,7 @@ struct Self {
 extern "C" {
 extern Name D_006D0E70, D_006D0E90, D_006D0EB0, D_006D0ED0, D_006D0EF0, D_006D0F10, D_006D0F30;
 extern u8 D_006D1580[];
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 s32 atoi(const char *);
 f32 atoff(const char *);
 s32 strcmp(const char *, const char *);
@@ -107,7 +107,7 @@ s32 func_0018B5E8(void *, s32);
 
 extern "C" void func_0018D480(Self *self, s32 a1, s32 a2, char **argv)
 {
-    Name cmd = func_0035AB88(argv[0]);
+    Name cmd = Octaword_fromText(argv[0]);
     Name c;
 
     c = D_006D0E70;
@@ -142,7 +142,7 @@ extern "C" void func_0018D480(Self *self, s32 a1, s32 a2, char **argv)
         if (strcmp(argv[1], "start") == 0) {
             f32 t = atoff(argv[2]);
             u128 pos = self->body->model->pos;
-            func_0018C3B8(func_0035AB88((*(Info **)((u8 *)self->body + 0xDA8))->start), pos, 1.0f);
+            func_0018C3B8(Octaword_fromText((*(Info **)((u8 *)self->body + 0xDA8))->start), pos, 1.0f);
             Handle h;
             func_0018BEDC(&h, Name(D_006D0EF0), func_00277E6C(self->body->model, Name(D_006D0ED0)), 1);
             func_0018BEDC(&h, Name(D_006D0F30), func_00277E6C(self->body->model, Name(D_006D0F10)), 1);
@@ -160,7 +160,7 @@ extern "C" void func_0018D480(Self *self, s32 a1, s32 a2, char **argv)
             func_0018B5E8(self->body->unk4E4, 3);
         } else if (strcmp(argv[1], "stop") == 0) {
             u128 pos = self->body->model->pos;
-            func_0018C3B8(func_0035AB88((*(Info **)((u8 *)self->body + 0xDA8))->stop), pos, 1.0f);
+            func_0018C3B8(Octaword_fromText((*(Info **)((u8 *)self->body + 0xDA8))->stop), pos, 1.0f);
             self->body->unk4D8 = 0;
             func_0018B5E8(self->body->unk4E4, 1);
         }

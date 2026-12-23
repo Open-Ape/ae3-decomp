@@ -12,7 +12,7 @@ typedef struct {
 } Self;
 
 s32 func_0038AA78(void *, s32);
-void func_0035AB88(Key *, const char *);
+void Octaword_fromText(Key *, const char *);
 void func_00362178(Key *);
 void func_0026CCF0(f32);
 extern char D_00699D38[];
@@ -30,7 +30,7 @@ void func_002C12F4(Self *self)
             if (++self->top == 13)
                 self->top = 12;
         }
-        func_0035AB88(&key, D_006F9BA8);
+        Octaword_fromText(&key, D_006F9BA8);
         func_00362178(&key);
     } else if (func_0038AA78(pad, 2) == 1) {
         if (--self->cur < 0) {
@@ -39,12 +39,12 @@ void func_002C12F4(Self *self)
             t = self->top - 1;
             self->top = t < 0 ? 0 : t;
         }
-        func_0035AB88(&key, D_006F9BA8);
+        Octaword_fromText(&key, D_006F9BA8);
         func_00362178(&key);
     }
     if (func_0038AA78(pad, 0) == 5) {
         s32 i = (self->cur + self->top) % 18;
-        func_0035AB88(&key, D_006F9BB8);
+        Octaword_fromText(&key, D_006F9BB8);
         func_00362178(&key);
         if (i == 0) {
             self->h19A = 7;
@@ -58,7 +58,7 @@ void func_002C12F4(Self *self)
         self->h198++;
         self->h19A = 10;
         func_0026CCF0(0.3f);
-        func_0035AB88(&key, D_006F9BC8);
+        Octaword_fromText(&key, D_006F9BC8);
         func_00362178(&key);
     }
 }

@@ -32,7 +32,7 @@ struct Action {
     f32 duration, elapsed;
 };
 extern "C" {
-f32 func_0036DBF4(f32);
+f32 fastCos(f32);
 s128 func_00312610(s128, s128, f32);
 void func_00276538(s32, s128);
 
@@ -50,7 +50,7 @@ s32 func_0056AD88(Action *p)
         s128 end = p->end;
         time /= duration;
         f32 angle = time * 3.1415927f;
-        f32 t = (1.0f - func_0036DBF4(angle)) * 0.5f;
+        f32 t = (1.0f - fastCos(angle)) * 0.5f;
         Vec point = blend(start, (Vec)end, t);
         func_00276234(model, (s128 *)&point);
         func_00276538((s32)model, func_00312610((s128)model->dir, (s128)p->dir, 0.1f));

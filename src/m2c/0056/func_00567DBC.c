@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 (***func_00221644())(M2C_UNK);
+s32 (***getPlayer())(M2C_UNK);
 struct Name;
 struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);
 s32 (***func_0030C21C(void *, M2C_UNK, M2C_UNK))(M2C_UNK);

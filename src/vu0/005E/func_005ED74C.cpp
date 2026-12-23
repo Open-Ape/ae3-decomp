@@ -42,7 +42,7 @@ extern "C" {
 extern StringRep D_00772900;
 extern const char D_00719FE8[];
 void func_00441F40(Matrix *);
-void func_0037A6DC(f32 *, f32);
+void Timer_set(f32 *, f32);
 void func_0037D5C0(void *);
 void func_0037B43C(Clip *);
 void func_00626C70(Allocator *);
@@ -72,7 +72,7 @@ static inline Matrix identity()
 extern "C" void func_005ED74C(Self *self)
 {
     Allocator allocator;
-    func_0037A6DC(&self->time, 0.0f);
+    Timer_set(&self->time, 0.0f);
     new (&self->current) Matrix;
     new (&self->previous) Matrix;
     new (self->parts) Parts;

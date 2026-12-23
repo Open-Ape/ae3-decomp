@@ -13,7 +13,7 @@ s32 func_001E8BE8();
 s32 func_001E8D68();
 void func_001F0268();
 void *func_00256F00();
-void func_0035AB88(void *, const void *);
+void Octaword_fromText(void *, const void *);
 s32 func_003704E8(s32);
 s32 func_0037052C(s32);
 int sprintf(char *, const char *, ...);
@@ -83,7 +83,7 @@ void func_00306AB0(void *arg, s32 index)
         s32 stride = group * 0x508;
         M2C_FIELD(self + stride, f32 *, 0x9CC) = (f32) (D_00696878[first] + 30.0f);
         sprintf(buffer, D_00703FB0, D_00696690[group][first].code);
-        func_0035AB88(name, D_00703FC0);
+        Octaword_fromText(name, D_00703FC0);
         M2C_FIELD(slot, s32 *, 0x1C08) = func_001E8BE8(&D_00703FD0, buffer, name);
 #ifdef VERSION_SCPS_15096
         current = M2C_FIELD(slot, s32 *, 0x1C08);
@@ -146,7 +146,7 @@ void func_00306AB0(void *arg, s32 index)
             s32 stride = group * 0x508;
             M2C_FIELD(self + stride, f32 *, 0x9E0) = (f32) (D_00696878[second] + 30.0f);
             sprintf(buffer, D_00703FB0, D_00696690[group][second].code);
-            func_0035AB88(name, D_00703FC0);
+            Octaword_fromText(name, D_00703FC0);
             M2C_FIELD(slot, s32 *, 0x1C10) = func_001E8BE8(&D_00703FD0, buffer, name);
         } else {
             s32 stride = group * 0x508;

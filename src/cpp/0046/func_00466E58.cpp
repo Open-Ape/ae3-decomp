@@ -45,7 +45,7 @@ void *_Znwj(u32);
 void func_001043E8(void *, s32, u8);
 void func_00104470(Actor *, s32);
 void func_00108990(const char *, f32);
-s32 func_0010A16C(const char *, u8, f32);
+s32 boss_Cutin_create(const char *, u8, f32);
 void func_0010A73C(void *, s32);
 void func_0010A744(void *, s32);
 void func_0010CD14(void *);
@@ -55,10 +55,10 @@ void func_0010EFE0(u8 *, const char *);
 s32 func_001651E4(Handle *);
 void func_0016525C(Handle *, s32);
 void *func_00165518(Handle *, Name *, s128, s128);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s128 func_0044BD3C(f32, f32, f32, f32);
 s32 func_00468528(void *);
-void func_00469ACC(void *, s128, Actor *);
+void boss_ThrowObject_006A4900_construct(void *, s128, Actor *);
 extern const char D_006BCC08[], D_006BCDD8[], D_006BCE40[], D_006BD2F8[], D_006BDCE8[], D_006BDCF0[];
 
 void func_00466E58(Actor *p)
@@ -88,7 +88,7 @@ void func_00466E58(Actor *p)
             /* matching device: keep the four-byte result below the two aligned names. */
             Handle h;
             Name name;
-            Name original = func_0035AB88(D_006BCC08);
+            Name original = Octaword_fromText(D_006BCC08);
             name = original;
             func_00165518(&h, &name, p->position, func_0044BD3C(0.5f, 0.5f, 0.5f, 0.0f));
             p->handle = h;
@@ -107,7 +107,7 @@ void func_00466E58(Actor *p)
         register f32 zero asm("$f20") = 0.0f;
         asm("" : "+f"(zero));
         p->duration = 3.0f;
-        func_0010A16C(D_006BDCF0, 1, 1.5f);
+        boss_Cutin_create(D_006BDCF0, 1, 1.5f);
         func_0010CD64(base + 0x17C0, 1.6f);
         Owner *owner = p->owner;
         func_0010CD14(owner->effect);
@@ -127,13 +127,13 @@ void func_00466E58(Actor *p)
         func_0010CD9C(base + 0x6C0);
         func_0010CD14(base + 0x1740);
         void *a = _Znwj(0x760);
-        func_00469ACC(a, m2c_ee_vec4_bits(-50.0f, 100.0f, -200.0f, 0.0f), p);
+        boss_ThrowObject_006A4900_construct(a, m2c_ee_vec4_bits(-50.0f, 100.0f, -200.0f, 0.0f), p);
         void *b = _Znwj(0x760);
-        func_00469ACC(b, m2c_ee_vec4_bits(-20.0f, 100.0f, -200.0f, 0.0f), p);
+        boss_ThrowObject_006A4900_construct(b, m2c_ee_vec4_bits(-20.0f, 100.0f, -200.0f, 0.0f), p);
         void *c = _Znwj(0x760);
-        func_00469ACC(c, m2c_ee_vec4_bits(20.0f, 100.0f, -200.0f, 0.0f), p);
+        boss_ThrowObject_006A4900_construct(c, m2c_ee_vec4_bits(20.0f, 100.0f, -200.0f, 0.0f), p);
         void *d = _Znwj(0x760);
-        func_00469ACC(d, m2c_ee_vec4_bits(50.0f, 100.0f, -200.0f, 0.0f), p);
+        boss_ThrowObject_006A4900_construct(d, m2c_ee_vec4_bits(50.0f, 100.0f, -200.0f, 0.0f), p);
         func_00104470(p, 1);
         p->delay = 0.5f;
         break;

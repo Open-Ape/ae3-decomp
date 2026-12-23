@@ -71,7 +71,7 @@ void func_0024B828(const char *);
 void func_004DD8DC(Shake *);
 void func_0020BE6C();
 extern u8 D_00635548;
-f32 func_0036DA14(f32);
+f32 fastSin(f32);
 Camera *func_0020BA94();
 }
 
@@ -215,7 +215,7 @@ void func_004DD8DC(Shake *self)
     f32 cycle = 6.2831855f;
     progress *= 0.5f;
     f32 envelope = (progress - progress * progress) * 4.0f;
-    f32 wave = func_0036DA14(wrapAngle(self->frequency * envelope * cycle));
+    f32 wave = fastSin(wrapAngle(self->frequency * envelope * cycle));
     f32 offset = wave * (self->amplitude * maximum(1.0f - envelope, 0.5f));
     Camera *camera = func_0020BA94();
     v4sf to = withW(camera->target, 1.0f);

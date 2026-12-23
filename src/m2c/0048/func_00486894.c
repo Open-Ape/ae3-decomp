@@ -8,12 +8,12 @@ void func_00108C44(void *, s128, void *, void *, f32);
 void func_0010CD14();
 void func_0010CD9C();
 void func_0010DF0C();
-void func_0020AF68();
+void Entity_kill();
 void func_002801EC();
 void ***func_00281870();
 s32 func_0028197C();
 typedef struct { s128 a,b; } Name;
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 extern M2C_UNK D_006C1480;
 extern M2C_UNK D_006C1960;
 
@@ -41,14 +41,14 @@ block_10:
         func_0010DF0C(arg0 + 0x94);
         func_00103DD8(arg0);
         temp_s1 = func_00281870();
-        *(Name *)(&M2C_FIELD(sp, M2C_UNK *, 0x50)) = func_0035AB88((const char *)&D_006C1480);
+        *(Name *)(&M2C_FIELD(sp, M2C_UNK *, 0x50)) = Octaword_fromText((const char *)&D_006C1480);
         func_002801EC(func_0028197C(temp_s1, &M2C_FIELD(sp, M2C_UNK *, 0x50)), M2C_FIELD(arg0, s32 *, 0x158));
         temp_s1_2 = func_00281870();
-        *(Name *)(&M2C_FIELD(sp, M2C_UNK *, 0x70)) = func_0035AB88((const char *)&D_006C1480);
+        *(Name *)(&M2C_FIELD(sp, M2C_UNK *, 0x70)) = Octaword_fromText((const char *)&D_006C1480);
         func_002801EC(func_0028197C(temp_s1_2, &M2C_FIELD(sp, M2C_UNK *, 0x70)), M2C_FIELD(arg0, s32 *, 0x15C));
         M2C_FIELD(arg0, s32 *, 0x158) = 0;
         M2C_FIELD(arg0, s32 *, 0x15C) = 0;
-        func_0020AF68(arg0);
+        Entity_kill(arg0);
         break;
     case 1:
         func_00105998(sp, (const char *)&D_006C1960, (s128)0, M2C_FIELD(arg0, s128 *, 0xF0), M2C_FIELD(arg0, s64 *, 0x150));

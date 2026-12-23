@@ -111,7 +111,7 @@ code, for example:
   Debug text is turned from UTF-8 into EUC-JP, with conversion tables for the JIS character sets (`func_JP_001EDC84`,
   `func_JP_001EF858`).
 - **Display.** Many sizes, positions and frame counts are constants for 448 lines and 60 Hz, where the later code
-  computes them from the display mode and the screen height (`func_005331A0`, `func_0054C6B0`, `func_0035F97C`).
+  computes them from the display mode and the screen height (`func_005331A0`, `MGSRadarEntity_construct`, `func_0035F97C`).
 - **Random numbers.** The later versions draw most of them with a function call (`func_0036F548`). The Japanese code
   draws them in place from the generator of the VU0: it has 141 `vrnext.x` instructions, NTSC-U has 12.
 - **Smaller objects.** The player takes 0x800 bytes instead of 0x810, a text dialog 0x620 instead of 0x760. The clock of
@@ -119,7 +119,7 @@ code, for example:
   second size there.
 - **Rules of the game.** A run along a wall ends after a number of frames, later after a distance (`func_005942BC`). The
   strong hit effect starts above 10 points of damage, later above 11 (`func_00174FE4`). The hit kind
-  `damage2player.fire` does not exist yet (`func_005CBA04`).
+  `damage2player.fire` does not exist yet (`CarEntity_onTouch`).
 - **Only here.** One of four password sets is chosen by a flag, by the start-up argument or by the week of the console's
   clock (`src/jp/0020/`). Pad recordings are written to a file and read back in blocks (`src/jp/0026/`, `src/jp/0050/`).
 

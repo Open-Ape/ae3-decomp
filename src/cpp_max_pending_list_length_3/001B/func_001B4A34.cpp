@@ -27,13 +27,13 @@ struct Obj_001B4A34 {
 };
 
 extern "C" const Name D_006D5750;
-extern "C" Name func_0035AB88(const char *) throw();
+extern "C" Name Octaword_fromText(const char *) throw();
 extern "C" void *func_00181858(const Name &) throw();
 
 extern "C" void func_001B4A34(Obj_001B4A34 *self, s32 argc, const char **argv)
 {
     if (argc != 0) {
-        Name n = func_0035AB88(argv[0]);
+        Name n = Octaword_fromText(argv[0]);
         /* matching device: keep the two literal loads on the same base register. */
         const Name *base = &D_006D5750;
         Name lit;
@@ -42,7 +42,7 @@ extern "C" void func_001B4A34(Obj_001B4A34 *self, s32 argc, const char **argv)
 
         if (n == lit) {
             Ent_001B4A34 *e = self->ent;
-            e->unk34 = func_00181858(func_0035AB88(argv[1]));
+            e->unk34 = func_00181858(Octaword_fromText(argv[1]));
         }
     }
 }

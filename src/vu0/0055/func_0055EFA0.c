@@ -5,7 +5,7 @@ f32 func_00276580(void *);
 void func_00276598(void *, f32);
 s32 func_00316174(void **, s32);
 f32 func_00359E48(u128);
-f32 func_0036DBF4(f32);
+f32 fastCos(f32);
 extern f32 D_00635488;
 extern u8 D_00649910[];
 typedef struct { s32 first, second; } State;
@@ -77,7 +77,7 @@ s32 func_0055EFA0(void *self, s32 arg)
     if (elapsed < limit) {
         from = M2C_FIELD(self, f32 *, 0x30);
         to = M2C_FIELD(self, f32 *, 0x34);
-        t = (1.0f - func_0036DBF4((elapsed / limit) * 3.1415927f)) * 0.5f;
+        t = (1.0f - fastCos((elapsed / limit) * 3.1415927f)) * 0.5f;
         func_00276598(actor, EE_maddd((f32) (from * (1.0f - t)), to, t));
         result = 0;
     } else {

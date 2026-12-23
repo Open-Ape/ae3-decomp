@@ -159,22 +159,22 @@ s32 lua_gettop(lua_State *) throw();
 void lua_settop(lua_State *, s32) throw();
 void lua_pushnil(lua_State *) throw();
 s32 lua_next(lua_State *, s32) throw();
-Key func_0035AB88(const char *) throw();
+Key Octaword_fromText(const char *) throw();
 /* matching device: the last argument is passed as an integer here (0 or 1). */
-Key func_0020D70C(lua_State *, s32, const char *, s32) throw();
-Key func_0020D7F4(lua_State *, s32, const char *, Key) throw();
-f32 func_0020D9C8(lua_State *, s32, const char *, f32) throw();
-u8 func_0020D8FC(lua_State *, s32, const char *, u8) throw();
-Placement *func_0020D514(const Key &) throw();
+Key script_getName(lua_State *, s32, const char *, s32) throw();
+Key script_getNameOr(lua_State *, s32, const char *, Key) throw();
+f32 script_getNumber(lua_State *, s32, const char *, f32) throw();
+u8 script_getFlag(lua_State *, s32, const char *, u8) throw();
+Placement *script_findPlacement(const Key &) throw();
 s128 func_0020D49C(s128) throw();
 void func_00315A0C(const Key &, s128, s128, s32, const char *, const char *, const char *) throw();
-void func_00310FEC(const Key &, s128, s128, const Key &) throw();
-void func_00180F28(const Key &, const Key &, const Key &, s128, s128, s128) throw();
+void DummyMonkeyEntity_create(const Key &, s128, s128, const Key &) throw();
+void EnemyEntity_create(const Key &, const Key &, const Key &, s128, s128, s128) throw();
 void func_00372A78(const Key &, Placement *, Placement *, const Key &, const Key &, const Key &, const Key &, u8) throw();
-void *func_0038209C(void *) throw();
+void *ReviveEntity_create(void *) throw();
 void *func_00382144(void *) throw();
-Manager *func_00376720(void *) throw();
-Manager *func_00375AC0(void *) throw();
+Manager *ReviveExEntity_create(void *) throw();
+Manager *EnvSeHolderEntity_create(void *) throw();
 void func_0038219C(void *, const Key &) throw();
 void func_003822B8(void *, const Key &) throw();
 void func_00376164(void *, const Key &) throw();
@@ -228,77 +228,77 @@ extern const char D_006E2908[], D_006E2910[], D_006E2918[], D_006E2928[], D_006E
 extern const char D_006E2948[], D_006E2960[], D_006E2968[], D_006E2978[], D_006E2988[];
 extern const char D_006E2998[], D_006E29A8[], D_006E29B8[], D_006E29C8[], D_006E29D8[];
 extern const char D_006E29E8[], D_006E29F8[], D_006E2A08[], D_006E2A10[], D_006E2A20[];
-void func_00111A8C(const char *) throw();
-void func_0020A47C(void *) throw();
+void boss_bossBase_006A43B8_create(const char *) throw();
+void DemoLauncherEntity_create(void *) throw();
 void func_0020A4E0(void *) throw();
-void func_0020DAA4(lua_State *, const char *, const char *, const char *) throw();
-void func_0020DB18(lua_State *, const char *, const char *, const char *) throw();
-void func_0020DB8C(lua_State *, const char *, const char *) throw();
-void func_0020DC00(lua_State *, const char *, const char *, const char *) throw();
-void func_0020DD88(lua_State *) throw();
-void func_0020DE58(lua_State *) throw();
-void func_0020DFFC(lua_State *) throw();
-void func_0020E22C(lua_State *) throw();
-void func_0020E388(lua_State *) throw();
-void func_0020E4C8(lua_State *) throw();
-void func_0020E5D8(lua_State *) throw();
-void func_0020E7C8(lua_State *) throw();
-void func_0020E958(lua_State *) throw();
-void func_0020EF04(lua_State *) throw();
-void func_0020F080(lua_State *) throw();
-void func_0020F230(lua_State *) throw();
-void func_0020F678(lua_State *) throw();
-void func_0020F988(lua_State *) throw();
-void func_0020FAC4(lua_State *) throw();
-void func_00210180(lua_State *) throw();
-void func_002103A8(lua_State *) throw();
-void func_002105A8(lua_State *) throw();
-void func_002106F8(lua_State *) throw();
-void func_00210D20(lua_State *, const char *, const char *, const char *, const char *) throw();
-void func_00210E68(lua_State *, const char *) throw();
-void func_00211310(lua_State *, const char *) throw();
-void func_00211504(lua_State *, const char *) throw();
-void func_002115B0(lua_State *, const char *) throw();
-void func_002115E4(lua_State *, const char *) throw();
-void func_002117C4(lua_State *, const char *) throw();
-void func_0021189C(lua_State *, const char *) throw();
-void func_002118E4(lua_State *, const char *) throw();
-void func_00211988(lua_State *, const Key &, const Key &, const Key &, const Key &) throw();
-void func_00212BA4(lua_State *, const char *, const char *, const char *) throw();
-void func_00213194(lua_State *, const char *, const char *, const char *) throw();
-void func_002133E8(lua_State *, const char *, const char *, const char *) throw();
-void func_002135A8(lua_State *, const char *, const char *, const char *) throw();
-void func_00213914(lua_State *, const char *, const char *, const char *) throw();
-void func_00213DB0(lua_State *) throw();
-void func_00213DE0(lua_State *) throw();
-void func_00213E70(lua_State *) throw();
-void func_00213EA8(lua_State *) throw();
-void func_00213FF4(lua_State *) throw();
-void func_002141DC(lua_State *) throw();
-void func_00214374(lua_State *) throw();
-void func_00214588(lua_State *, const char *) throw();
-void func_0022D144(void *) throw();
-void func_00371684(const Key &) throw();
-void func_00371820(void *) throw();
-void func_00371950(void *) throw();
-void func_00371EC8(void *) throw();
-void func_00373EFC(void *) throw();
+void script_new_ent_Player(lua_State *, const char *, const char *, const char *) throw();
+void script_new_ent_MGSPlayer(lua_State *, const char *, const char *, const char *) throw();
+void script_new_ent_MGSSnake(lua_State *, const char *, const char *) throw();
+void script_new_ent_Collidable(lua_State *, const char *, const char *, const char *) throw();
+void script_new_ent_Scales(lua_State *) throw();
+void script_new_ent_Hanger(lua_State *) throw();
+void script_new_ent_Rope(lua_State *) throw();
+void script_new_ent_Tie(lua_State *) throw();
+void script_new_ent_Antlion(lua_State *) throw();
+void script_new_ent_MagnetCamera(lua_State *) throw();
+void script_new_ent_ChopCamera(lua_State *) throw();
+void script_new_ent_BehindCamera(lua_State *) throw();
+void script_new_ent_StationCamera(lua_State *) throw();
+void script_new_ent_Punching(lua_State *) throw();
+void script_new_ent_Icicle(lua_State *) throw();
+void script_new_ent_Cannon(lua_State *) throw();
+void script_new_ent_Objspawn(lua_State *) throw();
+void script_new_ent_Force(lua_State *) throw();
+void script_new_ent_Platform(lua_State *) throw();
+void script_new_ent_HugeSpecter(lua_State *) throw();
+void script_new_ent_Stone(lua_State *) throw();
+void script_new_ent_Draggable(lua_State *) throw();
+void script_new_ent_Car(lua_State *) throw();
+void script_new_ent_Controller(lua_State *, const char *, const char *, const char *, const char *) throw();
+void script_new_ent_InfraredRaysEntity(lua_State *, const char *) throw();
+void script_new_ent_LightHandler(lua_State *, const char *) throw();
+void script_new_ent_KeepWatchOnEntity(lua_State *, const char *) throw();
+void script_new_ent_FogSelector(lua_State *, const char *) throw();
+void script_new_ent_FogHandler(lua_State *, const char *) throw();
+void script_new_ent_HeroSwitch(lua_State *, const char *) throw();
+void script_new_ent_Liq(lua_State *, const char *) throw();
+void script_new_ent_Guide(lua_State *, const char *) throw();
+void script_new_ent_RangeSwitch(lua_State *, const Key &, const Key &, const Key &, const Key &) throw();
+void script_new_ent_Breakable(lua_State *, const char *, const char *, const char *) throw();
+void script_new_ent_RollerHandle(lua_State *, const char *, const char *, const char *) throw();
+void script_new_ent_CountSwitch(lua_State *, const char *, const char *, const char *) throw();
+void script_new_ent_Button(lua_State *, const char *, const char *, const char *) throw();
+void script_new_ent_MatTrigger(lua_State *, const char *, const char *, const char *) throw();
+void script_new_ent_MGSDispUI_StageInfo(lua_State *) throw();
+void script_new_ent_MGSBossProc(lua_State *) throw();
+void script_new_ent_MGSMetal(lua_State *) throw();
+void script_new_ent_MGSMine(lua_State *) throw();
+void script_new_ent_MGSHostage(lua_State *) throw();
+void script_new_ent_MGSGenBomb(lua_State *) throw();
+void script_new_ent_MGSMonica(lua_State *) throw();
+void script_new_ent_MGSBullet(lua_State *, const char *) throw();
+void StrDemoLauncherEntity_create(void *) throw();
+void AlertTriggerEntity_create(const Key &) throw();
+void AttrVolSwitchEntity_create(void *) throw();
+void BarEntity_create(void *) throw();
+void BreathEntity_create(void *) throw();
+void DebugEntity_create(void *) throw();
 void func_00373FC8(void *) throw();
 void func_003756B4(void *) throw();
-void func_00377248(void *) throw();
-void func_00377364(void *) throw();
+void GalleryItemEntity_create(void *) throw();
+void GeneratorEntity_create(void *) throw();
 void func_00379864(void *) throw();
-void func_0037B724(void *) throw();
-void func_003813EC(void *) throw();
-void func_00381D98(void *) throw();
-void func_003828C0(void *) throw();
-void func_00382904(void *) throw();
+void LimitCameraEntity_create(void *) throw();
+void PersonalPhoneEntity_create(void *) throw();
+void RangeCameraEntity_create(void *) throw();
+void RoundCameraEntity_create(void *) throw();
+void RAfterCamEntity_create(void *) throw();
 void func_0038371C(void *) throw();
-void func_0038395C(void *) throw();
-void func_00394248(void *) throw();
-void func_0039A8E8(void *) throw();
-void func_0039F9CC(void *) throw();
-void func_003A4604(void *) throw();
+void SubCameraEntity_create(void *) throw();
+void VehicleEntity_boat_create(void *) throw();
+void VehicleEntity_car_create(void *) throw();
+void VehicleEntity_006B7328_create(void *) throw();
+void VehicleEntity_tank_create(void *) throw();
 void func_003A57F4(void *) throw();
 void func_004748D0(void *) throw();
 void func_004E0484(void *) throw();
@@ -336,44 +336,44 @@ static inline bool sameName(const Key &a, const NameCopy &b)
     return equalHalf(a.low, (s128)b.low) && equalHalf(a.high, (s128)b.high);
 }
 
-extern "C" s32 func_0021498C(lua_State *state)
+extern "C" s32 script_new_ent(lua_State *state)
 {
     Key name, model, tag;
-    Key type = func_0035AB88(lua_tostring(state, 1));
-    name = func_0020D70C(state, 2, D_006E0AB8, 0);
-    tag = func_0020D70C(state, 2, D_006E0AC0, 0);
-    model = func_0020D70C(state, 2, D_006E0AE0, 0);
+    Key type = Octaword_fromText(lua_tostring(state, 1));
+    name = script_getName(state, 2, D_006E0AB8, 0);
+    tag = script_getName(state, 2, D_006E0AC0, 0);
+    model = script_getName(state, 2, D_006E0AE0, 0);
 
     if (!strcmp(type.text(), D_006E1FF0)) {
-        func_0020DC00(state, name.text(), model.text(), tag.text());
+        script_new_ent_Collidable(state, name.text(), model.text(), tag.text());
     } else if (!strcmp(type.text(), D_006E2000)) {
-        func_0020FAC4(state);
+        script_new_ent_Platform(state);
     } else if (!strcmp(type.text(), D_006E2010)) {
-        func_0020E388(state);
+        script_new_ent_Antlion(state);
     } else if (!strcmp(type.text(), D_006E2018)) {
-        func_0020E22C(state);
+        script_new_ent_Tie(state);
     } else if (!strcmp(type.text(), D_006E2020)) {
-        func_0020DFFC(state);
+        script_new_ent_Rope(state);
     } else if (!strcmp(type.text(), D_006E2028)) {
-        func_0020DE58(state);
+        script_new_ent_Hanger(state);
     } else if (!strcmp(type.text(), D_006E2030)) {
-        func_0020E4C8(state);
+        script_new_ent_MagnetCamera(state);
     } else if (!strcmp(type.text(), D_006E2040)) {
-        func_0020E958(state);
+        script_new_ent_StationCamera(state);
     } else if (!strcmp(type.text(), D_006E2050)) {
-        func_00213FF4(state);
+        script_new_ent_MGSHostage(state);
     } else if (!strcmp(type.text(), D_006E2060)) {
-        func_00213EA8(state);
+        script_new_ent_MGSMine(state);
     } else if (!strcmp(type.text(), D_006E2068)) {
-        func_00213E70(state);
+        script_new_ent_MGSMetal(state);
     } else if (!strcmp(type.text(), D_006E2078)) {
-        func_00213DE0(state);
+        script_new_ent_MGSBossProc(state);
     } else if (!strcmp(type.text(), D_006E2088)) {
-        func_00214374(state);
+        script_new_ent_MGSMonica(state);
     } else if (!strcmp(type.text(), D_006E2098)) {
-        func_002141DC(state);
+        script_new_ent_MGSGenBomb(state);
     } else if (!strcmp(type.text(), D_006E20A8)) {
-        func_00213DB0(state);
+        script_new_ent_MGSDispUI_StageInfo(state);
     } else if (!strcmp(type.text(), D_006E1EE8) ||
                !strcmp(type.text(), D_006E1F30) ||
                !strcmp(type.text(), D_006E1F08) ||
@@ -383,76 +383,76 @@ extern "C" s32 func_0021498C(lua_State *state)
                !strcmp(type.text(), D_006E1F10) ||
                !strcmp(type.text(), D_006E1F70) ||
                !strcmp(type.text(), D_006E1F20)) {
-        func_00214588(state, type.text());
+        script_new_ent_MGSBullet(state, type.text());
     } else if (!strcmp(type.text(), D_006E20C0)) {
-        func_0020E7C8(state);
+        script_new_ent_BehindCamera(state);
     } else if (!strcmp(type.text(), D_006E20D0)) {
-        func_0020E5D8(state);
+        script_new_ent_ChopCamera(state);
     } else if (!strcmp(type.text(), D_006E20E0)) {
-        func_0020DD88(state);
+        script_new_ent_Scales(state);
     } else if (!strcmp(type.text(), D_006E20E8)) {
-        func_0020EF04(state);
+        script_new_ent_Punching(state);
     } else if (!strcmp(type.text(), D_006E20F8)) {
-        func_0020F080(state);
+        script_new_ent_Icicle(state);
     } else if (!strcmp(type.text(), D_006E2100)) {
-        func_0020F230(state);
+        script_new_ent_Cannon(state);
     } else if (!strcmp(type.text(), D_006E2108)) {
-        func_0020F678(state);
+        script_new_ent_Objspawn(state);
     } else if (!strcmp(type.text(), D_006E2118)) {
-        func_0020F988(state);
+        script_new_ent_Force(state);
     } else if (!strcmp(type.text(), D_006E2120)) {
-        func_002106F8(state);
+        script_new_ent_Car(state);
     } else if (!strcmp(type.text(), D_006E2128)) {
-        func_002105A8(state);
+        script_new_ent_Draggable(state);
     } else if (!strcmp(type.text(), D_006E2138)) {
-        func_002103A8(state);
+        script_new_ent_Stone(state);
     } else if (!strcmp(type.text(), D_006E2140)) {
-        func_00210180(state);
+        script_new_ent_HugeSpecter(state);
     } else if (!strcmp(type.text(), D_006E2150)) {
-        func_002135A8(state, name.text(), model.text(), tag.text());
+        script_new_ent_Button(state, name.text(), model.text(), tag.text());
     } else if (!strcmp(type.text(), D_006E2158)) {
-        func_002133E8(state, name.text(), model.text(), tag.text());
+        script_new_ent_CountSwitch(state, name.text(), model.text(), tag.text());
     } else if (!strcmp(type.text(), D_006E2168)) {
-        func_00213194(state, name.text(), model.text(), tag.text());
+        script_new_ent_RollerHandle(state, name.text(), model.text(), tag.text());
     } else if (!strcmp(type.text(), D_006E2178)) {
-        func_0020DAA4(state, name.text(), model.text(), tag.text());
+        script_new_ent_Player(state, name.text(), model.text(), tag.text());
     } else if (!strcmp(type.text(), D_006E2180)) {
-        func_0020DB18(state, name.text(), model.text(), tag.text());
+        script_new_ent_MGSPlayer(state, name.text(), model.text(), tag.text());
     } else if (!strcmp(type.text(), D_006E2190)) {
-        func_0020DB8C(state, name.text(), tag.text());
+        script_new_ent_MGSSnake(state, name.text(), tag.text());
     } else if (!strcmp(type.text(), D_006E21A0)) {
-        func_00213914(state, name.text(), model.text(), tag.text());
+        script_new_ent_MatTrigger(state, name.text(), model.text(), tag.text());
     } else if (!strcmp(type.text(), D_006E21B0)) {
-        Key source = func_0020D70C(state, 2, D_006E0AC0, 0);
-        Placement *p = func_0020D514(source);
-        Key a = func_0020D70C(state, 2, D_006E21C0, 0);
-        Key b = func_0020D70C(state, 2, D_006E21D0, 0);
-        Key c = func_0020D70C(state, 2, D_006E21E0, 0);
+        Key source = script_getName(state, 2, D_006E0AC0, 0);
+        Placement *p = script_findPlacement(source);
+        Key a = script_getName(state, 2, D_006E21C0, 0);
+        Key b = script_getName(state, 2, D_006E21D0, 0);
+        Key c = script_getName(state, 2, D_006E21E0, 0);
         const char *third = c.emptyLate() ? 0 : c.text();
         const char *second = b.emptyName() ? 0 : b.text();
         const char *first = a.emptyName() ? 0 : a.text();
         s128 rotation = func_0020D49C(p->rotation);
         s128 position = p->position;
-        Key target = func_0020D70C(state, 2, D_006E0AB8, 0);
-        s32 index = (s32)func_0020D9C8(state, 2, D_006E21E8, 0.0f);
+        Key target = script_getName(state, 2, D_006E0AB8, 0);
+        s32 index = (s32)script_getNumber(state, 2, D_006E21E8, 0.0f);
         func_00315A0C(target, position, rotation, index, first, second, third);
     } else if (!strcmp(type.text(), D_006E21B8)) {
-        Key source = func_0020D70C(state, 2, D_006E0AC0, 0);
-        Placement *p = func_0020D514(source);
+        Key source = script_getName(state, 2, D_006E0AC0, 0);
+        Placement *p = script_findPlacement(source);
         s128 rotation = func_0020D49C(p->rotation);
         s128 position = p->position;
-        Key target = func_0020D70C(state, 2, D_006E0AB8, 0);
-        Key snap = func_0020D70C(state, 2, D_006E1A28, 0);
-        func_00310FEC(target, position, rotation, snap);
+        Key target = script_getName(state, 2, D_006E0AB8, 0);
+        Key snap = script_getName(state, 2, D_006E1A28, 0);
+        DummyMonkeyEntity_create(target, position, rotation, snap);
     } else if (!strcmp(type.text(), D_006E21F0)) {
-        Key cls = func_0020D70C(state, 2, D_006E1210, 0);
-        Key option = func_0020D70C(state, 2, D_006E2208, 0);
-        Placement *p = func_0020D514(tag);
+        Key cls = script_getName(state, 2, D_006E1210, 0);
+        Key option = script_getName(state, 2, D_006E2208, 0);
+        Placement *p = script_findPlacement(tag);
         s128 scale = p->scale;
         s128 rotation = func_0020D49C(p->rotation);
-        func_00180F28(name, cls, option, p->position, rotation, scale);
+        EnemyEntity_create(name, cls, option, p->position, rotation, scale);
     } else if (!strcmp(type.text(), D_006E21F8)) {
-        func_00210D20(state, name.text(), model.text(), tag.text(), type.text());
+        script_new_ent_Controller(state, name.text(), model.text(), tag.text(), type.text());
     } else if (!strcmp(type.text(), D_006E2218) ||
                !strcmp(type.text(), D_006E2228) ||
                !strcmp(type.text(), D_006E1700) ||
@@ -464,17 +464,17 @@ extern "C" s32 func_0021498C(lua_State *state)
                !strcmp(type.text(), D_006E1AF0) ||
                !strcmp(type.text(), D_006E1B10) ||
                !strcmp(type.text(), D_006E1B30)) {
-        func_00211988(state, name, model, tag, type);
+        script_new_ent_RangeSwitch(state, name, model, tag, type);
     } else if (!strcmp(type.text(), D_006E2240)) {
-        func_002118E4(state, name.text());
+        script_new_ent_Guide(state, name.text());
     } else if (!strcmp(type.text(), D_006E2248)) {
-        func_0021189C(state, name.text());
+        script_new_ent_Liq(state, name.text());
     } else if (!strcmp(type.text(), D_006E2250)) {
-        func_00211504(state, name.text());
+        script_new_ent_KeepWatchOnEntity(state, name.text());
     } else if (!strcmp(type.text(), D_006E2268)) {
-        func_002115E4(state, name.text());
+        script_new_ent_FogHandler(state, name.text());
     } else if (!strcmp(type.text(), D_006E2278)) {
-        func_002115B0(state, name.text());
+        script_new_ent_FogSelector(state, name.text());
     } else if (!strcmp(type.text(), D_006E2288)) {
         Key alert;
         {
@@ -486,44 +486,44 @@ extern "C" s32 func_0021498C(lua_State *state)
             alert.high = zero;
             none.low = zero;
         }
-        alert = func_0020D70C(state, 2, D_006E0AB8, 0);
-        func_00371684(alert);
+        alert = script_getName(state, 2, D_006E0AB8, 0);
+        AlertTriggerEntity_create(alert);
     } else if (!strcmp(type.text(), D_006E2298)) {
-        func_00211310(state, name.text());
+        script_new_ent_LightHandler(state, name.text());
     } else if (!strcmp(type.text(), D_006E22A8)) {
-        func_002117C4(state, name.text());
+        script_new_ent_HeroSwitch(state, name.text());
     } else if (!strcmp(type.text(), D_006E22B8)) {
-        func_00210E68(state, name.text());
+        script_new_ent_InfraredRaysEntity(state, name.text());
     } else if (!strcmp(type.text(), D_006E22D0)) {
         struct Phone { Key name, tag, number, target; } record;
         func_004E16F4(&record);
-        record.name = func_0020D7F4(state, 2, D_006E0AB8, record.name);
-        record.tag = func_0020D7F4(state, 2, D_006E0AC0, record.tag);
+        record.name = script_getNameOr(state, 2, D_006E0AB8, record.name);
+        record.tag = script_getNameOr(state, 2, D_006E0AC0, record.tag);
         String prefix(D_006E22F0);
         if (!D_00649910)
             prefix = String(D_006E22F0);
         else if (D_00649910 == 1)
             prefix = String(D_006E2310);
-        String full = prefix + func_0020D7F4(state, 2, D_006E22F8, record.name).text();
-        record.number = func_0035AB88(full.text());
-        record.target = func_0020D7F4(state, 2, D_006E2300, record.target);
-        func_003813EC(&record);
+        String full = prefix + script_getNameOr(state, 2, D_006E22F8, record.name).text();
+        record.number = Octaword_fromText(full.text());
+        record.target = script_getNameOr(state, 2, D_006E2300, record.target);
+        PersonalPhoneEntity_create(&record);
     } else if (!strcmp(type.text(), D_006E22E0)) {
-        Key box = func_0020D70C(state, 2, D_006E0C88, 1);
-        Key other = func_0020D7F4(state, 2, D_006E2328, Key((s128)0));
-        Placement *start = func_0020D514(box);
-        Placement *end = other.empty() ? 0 : func_0020D514(other);
+        Key box = script_getName(state, 2, D_006E0C88, 1);
+        Key other = script_getNameOr(state, 2, D_006E2328, Key((s128)0));
+        Placement *start = script_findPlacement(box);
+        Placement *end = other.empty() ? 0 : script_findPlacement(other);
         if (start) {
-            Key a = func_0020D70C(state, 2, D_006E2340, 1);
-            Key b = func_0020D70C(state, 2, D_006E2350, 1);
-            Key c = func_0020D70C(state, 2, D_006E2360, 0);
-            Key until = func_0020D70C(state, 2, D_006E17F0, 0);
-            u8 flag = func_0020D8FC(state, 2, D_006E2370, 0);
-            Key target = func_0020D70C(state, 2, D_006E0AB8, 0);
+            Key a = script_getName(state, 2, D_006E2340, 1);
+            Key b = script_getName(state, 2, D_006E2350, 1);
+            Key c = script_getName(state, 2, D_006E2360, 0);
+            Key until = script_getName(state, 2, D_006E17F0, 0);
+            u8 flag = script_getFlag(state, 2, D_006E2370, 0);
+            Key target = script_getName(state, 2, D_006E0AB8, 0);
             func_00372A78(target, start, end, a, b, c, until, flag);
         }
     } else if (!strcmp(type.text(), D_006E2318)) {
-        func_00212BA4(state, name.text(), model.text(), tag.text());
+        script_new_ent_Breakable(state, name.text(), model.text(), tag.text());
     } else if (!strcmp(type.text(), D_006E2380)) {
         struct Record { s128 buf[11]; } record;
         u8 *data = (u8 *)&record;
@@ -532,124 +532,124 @@ extern "C" s32 func_0021498C(lua_State *state)
         FIELD(f32, 0x20) = FIELD(f32, 0x24) = FIELD(f32, 0x28) = FIELD(f32, 0x2C) =
             FIELD(f32, 0x30) = FIELD(f32, 0x34) = FIELD(f32, 0x38) = 0.0f;
         FIELD(Key, 0x0) = name;
-        FIELD(f32, 0x20) = func_0020D9C8(state, 2, D_006E23A0, 0.0f);
-        FIELD(f32, 0x24) = func_0020D9C8(state, 2, D_006E23B0, 0.0f);
-        FIELD(f32, 0x28) = func_0020D9C8(state, 2, D_006E23C0, 0.0f);
-        FIELD(f32, 0x2C) = func_0020D9C8(state, 2, D_006E23D0, 0.0f);
-        FIELD(f32, 0x30) = func_0020D9C8(state, 2, D_006E23E0, 0.0f);
-        FIELD(f32, 0x34) = func_0020D9C8(state, 2, D_006E23F8, 0.0f);
-        FIELD(f32, 0x38) = func_0020D9C8(state, 2, D_006E2410, 0.0f);
-        func_003828C0(data);
+        FIELD(f32, 0x20) = script_getNumber(state, 2, D_006E23A0, 0.0f);
+        FIELD(f32, 0x24) = script_getNumber(state, 2, D_006E23B0, 0.0f);
+        FIELD(f32, 0x28) = script_getNumber(state, 2, D_006E23C0, 0.0f);
+        FIELD(f32, 0x2C) = script_getNumber(state, 2, D_006E23D0, 0.0f);
+        FIELD(f32, 0x30) = script_getNumber(state, 2, D_006E23E0, 0.0f);
+        FIELD(f32, 0x34) = script_getNumber(state, 2, D_006E23F8, 0.0f);
+        FIELD(f32, 0x38) = script_getNumber(state, 2, D_006E2410, 0.0f);
+        RoundCameraEntity_create(data);
     } else if (!strcmp(type.text(), D_006E2390)) {
         struct Record { s128 buf[9]; } record;
         u8 *data = (u8 *)&record;
         func_004E126C(data);
         FIELD(Key, 0x0) = name;
-        FIELD(Key, 0x20) = func_0020D70C(state, 2, D_006E0C88, 0);
-        FIELD(u8, 0x40) = func_0020D8FC(state, 2, D_006E2440, FIELD(u8, 0x40));
-        FIELD(u8, 0x41) = func_0020D8FC(state, 2, D_006E2448, FIELD(u8, 0x41));
-        FIELD(u8, 0x42) = func_0020D8FC(state, 2, D_006E2450, FIELD(u8, 0x42));
-        FIELD(f32, 0x44) = func_0020D9C8(state, 2, D_006E0CB8, FIELD(f32, 0x44));
-        FIELD(f32, 0x48) = func_0020D9C8(state, 2, D_006E0CC8, FIELD(f32, 0x48));
-        FIELD(f32, 0x4C) = func_0020D9C8(state, 2, D_006E0CD8, FIELD(f32, 0x4C));
-        FIELD(f32, 0x50) = func_0020D9C8(state, 2, D_006E0CE8, FIELD(f32, 0x50));
-        FIELD(f32, 0x54) = func_0020D9C8(state, 2, D_006E0CF8, FIELD(f32, 0x54));
-        FIELD(f32, 0x58) = func_0020D9C8(state, 2, D_006E0D08, FIELD(f32, 0x58));
-        FIELD(Key, 0x60) = func_0020D7F4(state, 2, D_006E2458, FIELD(Key, 0x60));
-        FIELD(f32, 0x80) = func_0020D9C8(state, 2, D_006E0D18, FIELD(f32, 0x80));
-        FIELD(f32, 0x84) = func_0020D9C8(state, 2, D_006E0D28, FIELD(f32, 0x84));
-        func_0037B724(data);
+        FIELD(Key, 0x20) = script_getName(state, 2, D_006E0C88, 0);
+        FIELD(u8, 0x40) = script_getFlag(state, 2, D_006E2440, FIELD(u8, 0x40));
+        FIELD(u8, 0x41) = script_getFlag(state, 2, D_006E2448, FIELD(u8, 0x41));
+        FIELD(u8, 0x42) = script_getFlag(state, 2, D_006E2450, FIELD(u8, 0x42));
+        FIELD(f32, 0x44) = script_getNumber(state, 2, D_006E0CB8, FIELD(f32, 0x44));
+        FIELD(f32, 0x48) = script_getNumber(state, 2, D_006E0CC8, FIELD(f32, 0x48));
+        FIELD(f32, 0x4C) = script_getNumber(state, 2, D_006E0CD8, FIELD(f32, 0x4C));
+        FIELD(f32, 0x50) = script_getNumber(state, 2, D_006E0CE8, FIELD(f32, 0x50));
+        FIELD(f32, 0x54) = script_getNumber(state, 2, D_006E0CF8, FIELD(f32, 0x54));
+        FIELD(f32, 0x58) = script_getNumber(state, 2, D_006E0D08, FIELD(f32, 0x58));
+        FIELD(Key, 0x60) = script_getNameOr(state, 2, D_006E2458, FIELD(Key, 0x60));
+        FIELD(f32, 0x80) = script_getNumber(state, 2, D_006E0D18, FIELD(f32, 0x80));
+        FIELD(f32, 0x84) = script_getNumber(state, 2, D_006E0D28, FIELD(f32, 0x84));
+        LimitCameraEntity_create(data);
     } else if (!strcmp(type.text(), D_006E2428)) {
         struct Record { s128 buf[9]; } record;
         u8 *data = (u8 *)&record;
         func_004E1208(data);
         FIELD(Key, 0x0) = name;
-        FIELD(Key, 0x20) = func_0020D7F4(state, 2, D_006E0AD0, FIELD(Key, 0x20));
-        FIELD(Key, 0x40) = func_0020D7F4(state, 2, D_006E0B50, FIELD(Key, 0x40));
-        FIELD(f32, 0x60) = func_0020D9C8(state, 2, D_006E0D18, FIELD(f32, 0x60));
-        FIELD(f32, 0x64) = func_0020D9C8(state, 2, D_006E0D28, FIELD(f32, 0x64));
-        f32 x0 = func_0020D9C8(state, 2, D_006E2480, low(FIELD(s128, 0x70)));
-        f32 y0 = func_0020D9C8(state, 2, D_006E2490, low(m2c_ee_prot3w(FIELD(s128, 0x70))));
-        f32 z0 = func_0020D9C8(state, 2, D_006E24A0, low(m2c_ee_pcpyud(FIELD(s128, 0x70), 0)));
+        FIELD(Key, 0x20) = script_getNameOr(state, 2, D_006E0AD0, FIELD(Key, 0x20));
+        FIELD(Key, 0x40) = script_getNameOr(state, 2, D_006E0B50, FIELD(Key, 0x40));
+        FIELD(f32, 0x60) = script_getNumber(state, 2, D_006E0D18, FIELD(f32, 0x60));
+        FIELD(f32, 0x64) = script_getNumber(state, 2, D_006E0D28, FIELD(f32, 0x64));
+        f32 x0 = script_getNumber(state, 2, D_006E2480, low(FIELD(s128, 0x70)));
+        f32 y0 = script_getNumber(state, 2, D_006E2490, low(m2c_ee_prot3w(FIELD(s128, 0x70))));
+        f32 z0 = script_getNumber(state, 2, D_006E24A0, low(m2c_ee_pcpyud(FIELD(s128, 0x70), 0)));
         FIELD(s128, 0x70) = m2c_ee_vec4_bits(x0, y0, z0, 1.0f);
-        f32 x1 = func_0020D9C8(state, 2, D_006E24B0, low(FIELD(s128, 0x80)));
-        f32 y1 = func_0020D9C8(state, 2, D_006E24C0, low(m2c_ee_prot3w(FIELD(s128, 0x80))));
-        f32 z1 = func_0020D9C8(state, 2, D_006E24D0, low(m2c_ee_pcpyud(FIELD(s128, 0x80), 0)));
+        f32 x1 = script_getNumber(state, 2, D_006E24B0, low(FIELD(s128, 0x80)));
+        f32 y1 = script_getNumber(state, 2, D_006E24C0, low(m2c_ee_prot3w(FIELD(s128, 0x80))));
+        f32 z1 = script_getNumber(state, 2, D_006E24D0, low(m2c_ee_pcpyud(FIELD(s128, 0x80), 0)));
         FIELD(s128, 0x80) = packVector(x1, y1, z1, 1.0f);
-        func_00382904(data);
+        RAfterCamEntity_create(data);
     } else if (!strcmp(type.text(), D_006E2470)) {
         struct Record { s128 buf[238]; } record;
         u8 *data = (u8 *)&record;
         func_004E12D4(data);
         FIELD(Key, 0x20) = name;
-        FIELD(Key, 0x40) = func_0020D70C(state, 2, D_006E1210, 0);
-        FIELD(Key, 0x60) = func_0020D70C(state, 2, D_006E0C88, 0);
-        FIELD(Key, 0x80) = func_0020D70C(state, 2, D_006E1EB0, 0);
-        FIELD(Key, 0xA0) = func_0020D70C(state, 2, D_006E24F0, 0);
-        FIELD(u8, 0xC0) = func_0020D8FC(state, 2, D_006E2500, 0);
-        FIELD(f32, 0xC4) = func_0020D9C8(state, 2, D_006E1CF0, 0.1f);
-        FIELD(u8, 0xED0) = func_0020D8FC(state, 2, D_006E2518, FIELD(u8, 0xED0));
-        FIELD(f32, 0xED4) = func_0020D9C8(state, 2, D_006E0D18, FIELD(f32, 0xED4));
-        FIELD(f32, 0xED8) = func_0020D9C8(state, 2, D_006E0D28, FIELD(f32, 0xED8));
-        FIELD(Key, 0xC50) = func_0020D70C(state, 2, D_006E2530, 0);
-        FIELD(Key, 0xC70) = func_0020D70C(state, 2, D_006E2540, 0);
-        FIELD(Key, 0xC90) = func_0020D70C(state, 2, D_006E2558, 0);
-        FIELD(Key, 0xCB0) = func_0020D70C(state, 2, D_006E2570, 0);
-        FIELD(Key, 0xCD0) = func_0020D70C(state, 2, D_006E2588, 0);
-        FIELD(Key, 0xCF0) = func_0020D70C(state, 2, D_006E25A0, 0);
-        FIELD(Key, 0xD10) = func_0020D70C(state, 2, D_006E25B0, 0);
-        FIELD(Key, 0xD30) = func_0020D70C(state, 2, D_006E25C8, 0);
-        FIELD(Key, 0xD50) = func_0020D70C(state, 2, D_006E25E0, 0);
-        FIELD(Key, 0xD70) = func_0020D70C(state, 2, D_006E25F8, 0);
-        FIELD(Key, 0xD90) = func_0020D70C(state, 2, D_006E2610, 0);
-        FIELD(Key, 0xDB0) = func_0020D70C(state, 2, D_006E2620, 0);
-        FIELD(Key, 0xDD0) = func_0020D70C(state, 2, D_006E2638, 0);
-        FIELD(Key, 0xDF0) = func_0020D70C(state, 2, D_006E2650, 0);
-        FIELD(Key, 0xE10) = func_0020D70C(state, 2, D_006E2668, 0);
-        FIELD(Key, 0xE30) = func_0020D70C(state, 2, D_006E2680, 0);
-        FIELD(Key, 0xE50) = func_0020D70C(state, 2, D_006E2690, 0);
-        FIELD(Key, 0xE70) = func_0020D70C(state, 2, D_006E26A8, 0);
-        FIELD(Key, 0xE90) = func_0020D70C(state, 2, D_006E26C0, 0);
-        FIELD(Key, 0xEB0) = func_0020D70C(state, 2, D_006E26D8, 0);
-        func_00381D98(data);
+        FIELD(Key, 0x40) = script_getName(state, 2, D_006E1210, 0);
+        FIELD(Key, 0x60) = script_getName(state, 2, D_006E0C88, 0);
+        FIELD(Key, 0x80) = script_getName(state, 2, D_006E1EB0, 0);
+        FIELD(Key, 0xA0) = script_getName(state, 2, D_006E24F0, 0);
+        FIELD(u8, 0xC0) = script_getFlag(state, 2, D_006E2500, 0);
+        FIELD(f32, 0xC4) = script_getNumber(state, 2, D_006E1CF0, 0.1f);
+        FIELD(u8, 0xED0) = script_getFlag(state, 2, D_006E2518, FIELD(u8, 0xED0));
+        FIELD(f32, 0xED4) = script_getNumber(state, 2, D_006E0D18, FIELD(f32, 0xED4));
+        FIELD(f32, 0xED8) = script_getNumber(state, 2, D_006E0D28, FIELD(f32, 0xED8));
+        FIELD(Key, 0xC50) = script_getName(state, 2, D_006E2530, 0);
+        FIELD(Key, 0xC70) = script_getName(state, 2, D_006E2540, 0);
+        FIELD(Key, 0xC90) = script_getName(state, 2, D_006E2558, 0);
+        FIELD(Key, 0xCB0) = script_getName(state, 2, D_006E2570, 0);
+        FIELD(Key, 0xCD0) = script_getName(state, 2, D_006E2588, 0);
+        FIELD(Key, 0xCF0) = script_getName(state, 2, D_006E25A0, 0);
+        FIELD(Key, 0xD10) = script_getName(state, 2, D_006E25B0, 0);
+        FIELD(Key, 0xD30) = script_getName(state, 2, D_006E25C8, 0);
+        FIELD(Key, 0xD50) = script_getName(state, 2, D_006E25E0, 0);
+        FIELD(Key, 0xD70) = script_getName(state, 2, D_006E25F8, 0);
+        FIELD(Key, 0xD90) = script_getName(state, 2, D_006E2610, 0);
+        FIELD(Key, 0xDB0) = script_getName(state, 2, D_006E2620, 0);
+        FIELD(Key, 0xDD0) = script_getName(state, 2, D_006E2638, 0);
+        FIELD(Key, 0xDF0) = script_getName(state, 2, D_006E2650, 0);
+        FIELD(Key, 0xE10) = script_getName(state, 2, D_006E2668, 0);
+        FIELD(Key, 0xE30) = script_getName(state, 2, D_006E2680, 0);
+        FIELD(Key, 0xE50) = script_getName(state, 2, D_006E2690, 0);
+        FIELD(Key, 0xE70) = script_getName(state, 2, D_006E26A8, 0);
+        FIELD(Key, 0xE90) = script_getName(state, 2, D_006E26C0, 0);
+        FIELD(Key, 0xEB0) = script_getName(state, 2, D_006E26D8, 0);
+        RangeCameraEntity_create(data);
     } else if (!strcmp(type.text(), D_006E24E0)) {
-        func_00111A8C(name.text());
+        boss_bossBase_006A43B8_create(name.text());
     } else if (!strcmp(type.text(), D_006E26F0)) {
         struct Record { s128 buf[23]; } record;
         u8 *data = (u8 *)&record;
         func_004E16AC(data);
-        FIELD(Key, 0x0) = func_0020D70C(state, 2, D_006E0AB8, 0);
-        FIELD(Key, 0x20) = func_0020D70C(state, 2, D_006E2710, 0);
-        FIELD(Key, 0x40) = func_0020D70C(state, 2, D_006E2728, 0);
-        FIELD(u8, 0x60) = func_0020D8FC(state, 2, D_006E18B0, 0);
-        FIELD(u8, 0x90) = func_0020D8FC(state, 2, D_006E2730, FIELD(u8, 0x90));
-        if (FIELD(Key, 0x40) == func_0035AB88(D_006E21B0)) {
-            FIELD(Key, 0xA0) = func_0020D70C(state, 3, D_006E0AB8, 0);
-            FIELD(Key, 0xC0) = func_0020D70C(state, 3, D_006E0AC0, 0);
-            FIELD(s32, 0xE0) = (s32)func_0020D9C8(state, 3, D_006E21E8, 0.0f);
-            FIELD(Key, 0xF0) = func_0020D70C(state, 3, D_006E21C0, 0);
-            FIELD(Key, 0x110) = func_0020D70C(state, 3, D_006E21D0, 0);
-            FIELD(Key, 0x130) = func_0020D70C(state, 3, D_006E21E0, 0);
-        } else if (FIELD(Key, 0x40) == func_0035AB88(D_006E2740)) {
-            FIELD(Key, 0x70) = func_0020D70C(state, 3, D_006E1040, 0);
-        } else if (FIELD(Key, 0x40) == func_0035AB88(D_006E21F0)) {
-            FIELD(Key, 0x150) = func_0020D70C(state, 3, D_006E0AC0, 0);
+        FIELD(Key, 0x0) = script_getName(state, 2, D_006E0AB8, 0);
+        FIELD(Key, 0x20) = script_getName(state, 2, D_006E2710, 0);
+        FIELD(Key, 0x40) = script_getName(state, 2, D_006E2728, 0);
+        FIELD(u8, 0x60) = script_getFlag(state, 2, D_006E18B0, 0);
+        FIELD(u8, 0x90) = script_getFlag(state, 2, D_006E2730, FIELD(u8, 0x90));
+        if (FIELD(Key, 0x40) == Octaword_fromText(D_006E21B0)) {
+            FIELD(Key, 0xA0) = script_getName(state, 3, D_006E0AB8, 0);
+            FIELD(Key, 0xC0) = script_getName(state, 3, D_006E0AC0, 0);
+            FIELD(s32, 0xE0) = (s32)script_getNumber(state, 3, D_006E21E8, 0.0f);
+            FIELD(Key, 0xF0) = script_getName(state, 3, D_006E21C0, 0);
+            FIELD(Key, 0x110) = script_getName(state, 3, D_006E21D0, 0);
+            FIELD(Key, 0x130) = script_getName(state, 3, D_006E21E0, 0);
+        } else if (FIELD(Key, 0x40) == Octaword_fromText(D_006E2740)) {
+            FIELD(Key, 0x70) = script_getName(state, 3, D_006E1040, 0);
+        } else if (FIELD(Key, 0x40) == Octaword_fromText(D_006E21F0)) {
+            FIELD(Key, 0x150) = script_getName(state, 3, D_006E0AC0, 0);
         }
-        func_00377364(data);
+        GeneratorEntity_create(data);
     } else if (!strcmp(type.text(), D_006E2700)) {
         struct Record { s128 buf[21]; } record;
         u8 *data = (u8 *)&record;
         func_004E1418(data);
         FIELD(Key, 0x20) = name;
         FIELD(Key, 0x40) = tag;
-        FIELD(Key, 0xA0) = func_0020D70C(state, 2, D_006E2750, 0);
+        FIELD(Key, 0xA0) = script_getName(state, 2, D_006E2750, 0);
         FIELD(Key, 0x60) = model;
-        FIELD(Key, 0x80) = func_0020D70C(state, 2, D_006E1B50, 0);
-        FIELD(Key, 0xC0) = func_0020D7F4(state, 2, D_006E2760, FIELD(Key, 0xC0));
-        FIELD(Key, 0xE0) = func_0020D7F4(state, 2, D_006E2770, FIELD(Key, 0xE0));
-        FIELD(Key, 0x100) = func_0020D7F4(state, 2, D_006E2780, FIELD(Key, 0x100));
-        FIELD(Key, 0x120) = func_0020D7F4(state, 2, D_006E2790, FIELD(Key, 0x120));
-        FIELD(f32, 0x140) = func_0020D9C8(state, 2, D_006E27A0, FIELD(f32, 0x140));
+        FIELD(Key, 0x80) = script_getName(state, 2, D_006E1B50, 0);
+        FIELD(Key, 0xC0) = script_getNameOr(state, 2, D_006E2760, FIELD(Key, 0xC0));
+        FIELD(Key, 0xE0) = script_getNameOr(state, 2, D_006E2770, FIELD(Key, 0xE0));
+        FIELD(Key, 0x100) = script_getNameOr(state, 2, D_006E2780, FIELD(Key, 0x100));
+        FIELD(Key, 0x120) = script_getNameOr(state, 2, D_006E2790, FIELD(Key, 0x120));
+        FIELD(f32, 0x140) = script_getNumber(state, 2, D_006E27A0, FIELD(f32, 0x140));
         func_00373FC8(data);
     } else if (!strcmp(type.text(), D_006E2748)) {
         struct Record { s128 buf[19]; } record;
@@ -657,17 +657,17 @@ extern "C" s32 func_0021498C(lua_State *state)
         func_004E148C(data);
         FIELD(Key, 0x20) = name;
         FIELD(Key, 0x40) = model;
-        FIELD(Key, 0x60) = func_0020D70C(state, 2, D_006E1B50, 0);
-        FIELD(Key, 0x80) = func_0020D70C(state, 2, D_006E0AD0, 0);
-        FIELD(Key, 0xA0) = func_0020D70C(state, 2, D_006E27C0, 0);
-        FIELD(Key, 0xC0) = func_0020D70C(state, 2, D_006E27C8, 0);
-        FIELD(Key, 0xE0) = func_0020D70C(state, 2, D_006E27D0, 0);
-        FIELD(Key, 0x100) = func_0020D70C(state, 2, D_006E27D8, 0);
+        FIELD(Key, 0x60) = script_getName(state, 2, D_006E1B50, 0);
+        FIELD(Key, 0x80) = script_getName(state, 2, D_006E0AD0, 0);
+        FIELD(Key, 0xA0) = script_getName(state, 2, D_006E27C0, 0);
+        FIELD(Key, 0xC0) = script_getName(state, 2, D_006E27C8, 0);
+        FIELD(Key, 0xE0) = script_getName(state, 2, D_006E27D0, 0);
+        FIELD(Key, 0x100) = script_getName(state, 2, D_006E27D8, 0);
         FIELD(void *, 0x120) = lua_touserdata(state, 3);
-        FIELD(u8, 0x124) = func_0020D8FC(state, 2, D_006E27E8, 0);
-        FIELD(f32, 0x128) = func_0020D9C8(state, 2, D_006E27F8, FIELD(f32, 0x128));
-        FIELD(f32, 0x12C) = func_0020D9C8(state, 2, D_006E2808, FIELD(f32, 0x12C));
-        func_00371EC8(data);
+        FIELD(u8, 0x124) = script_getFlag(state, 2, D_006E27E8, 0);
+        FIELD(f32, 0x128) = script_getNumber(state, 2, D_006E27F8, FIELD(f32, 0x128));
+        FIELD(f32, 0x12C) = script_getNumber(state, 2, D_006E2808, FIELD(f32, 0x12C));
+        BreathEntity_create(data);
     } else if (!strcmp(type.text(), D_006E27B0)) {
         struct Record { s128 buf[27]; } record;
         u8 *data = (u8 *)&record;
@@ -675,41 +675,41 @@ extern "C" s32 func_0021498C(lua_State *state)
         FIELD(void *, 0x20) = lua_touserdata(state, 3);
         FIELD(Key, 0x30) = name;
         FIELD(Key, 0x70) = model;
-        FIELD(Key, 0x90) = func_0020D70C(state, 2, D_006E0A80, 0);
-        FIELD(Key, 0x50) = func_0020D70C(state, 2, D_006E2830, 0);
-        FIELD(Key, 0xB0) = func_0020D70C(state, 2, D_006E2840, 0);
-        FIELD(Key, 0xD0) = func_0020D70C(state, 2, D_006E2858, 0);
-        FIELD(u8, 0x170) = func_0020D8FC(state, 2, D_006E0F90, FIELD(u8, 0x170));
-        FIELD(Key, 0x180) = func_0020D70C(state, 2, D_006E2710, 0);
-        FIELD(Key, 0xF0) = func_0020D7F4(state, 2, D_006E2870, FIELD(Key, 0xF0));
-        FIELD(Key, 0x110) = func_0020D7F4(state, 2, D_006E2888, FIELD(Key, 0x110));
-        FIELD(Key, 0x130) = func_0020D7F4(state, 2, D_006E28A0, FIELD(Key, 0x130));
-        FIELD(Key, 0x150) = func_0020D7F4(state, 2, D_006E28B8, FIELD(Key, 0x150));
-        FIELD(f32, 0x1A0) = func_0020D9C8(state, 2, D_006E28D0, FIELD(f32, 0x1A0));
-        func_00371820(data);
+        FIELD(Key, 0x90) = script_getName(state, 2, D_006E0A80, 0);
+        FIELD(Key, 0x50) = script_getName(state, 2, D_006E2830, 0);
+        FIELD(Key, 0xB0) = script_getName(state, 2, D_006E2840, 0);
+        FIELD(Key, 0xD0) = script_getName(state, 2, D_006E2858, 0);
+        FIELD(u8, 0x170) = script_getFlag(state, 2, D_006E0F90, FIELD(u8, 0x170));
+        FIELD(Key, 0x180) = script_getName(state, 2, D_006E2710, 0);
+        FIELD(Key, 0xF0) = script_getNameOr(state, 2, D_006E2870, FIELD(Key, 0xF0));
+        FIELD(Key, 0x110) = script_getNameOr(state, 2, D_006E2888, FIELD(Key, 0x110));
+        FIELD(Key, 0x130) = script_getNameOr(state, 2, D_006E28A0, FIELD(Key, 0x130));
+        FIELD(Key, 0x150) = script_getNameOr(state, 2, D_006E28B8, FIELD(Key, 0x150));
+        FIELD(f32, 0x1A0) = script_getNumber(state, 2, D_006E28D0, FIELD(f32, 0x1A0));
+        AttrVolSwitchEntity_create(data);
     } else if (!strcmp(type.text(), D_006E2820)) {
         u8 data[0x330] __attribute__((aligned(16)));
         func_004E0484(data);
         FIELD(Key, 0x0) = name;
-        FIELD(Key, 0x20) = func_0020D70C(state, 2, D_006E0C88, 0);
-        FIELD(Key, 0x60) = func_0020D70C(state, 2, D_006E2710, 0);
-        FIELD(u8, 0xE0) = func_0020D8FC(state, 2, D_006E28F0, FIELD(u8, 0xE0));
-        FIELD(f32, 0x2F0) = func_0020D9C8(state, 2, D_006E0D18, FIELD(f32, 0x2F0));
-        FIELD(f32, 0x2F4) = func_0020D9C8(state, 2, D_006E0D28, FIELD(f32, 0x2F4));
-        FIELD(u8, 0x321) = func_0020D8FC(state, 2, D_006E28F8, FIELD(u8, 0x321));
-        FIELD(Key, 0x40) = func_0020D70C(state, 2, D_006E0AD0, 0);
-        FIELD(Key, 0x80) = func_0020D7F4(state, 2, D_006E2900, FIELD(Key, 0x80));
-        FIELD(Key, 0xA0) = func_0020D7F4(state, 2, D_006E2908, FIELD(Key, 0xA0));
-        FIELD(Key, 0xC0) = func_0020D7F4(state, 2, D_006E2910, FIELD(Key, 0xC0));
-        FIELD(u8, 0x2F8) = func_0020D8FC(state, 2, D_006E18C0, FIELD(u8, 0x2F8));
-        FIELD(Key, 0x300) = func_0020D7F4(state, 2, D_006E1040, FIELD(Key, 0));
-        FIELD(u8, 0x320) = func_0020D8FC(state, 2, D_006E2918, FIELD(u8, 0x320));
-        FIELD(u8, 0x322) = func_0020D8FC(state, 2, D_006E2928, FIELD(u8, 0x322));
+        FIELD(Key, 0x20) = script_getName(state, 2, D_006E0C88, 0);
+        FIELD(Key, 0x60) = script_getName(state, 2, D_006E2710, 0);
+        FIELD(u8, 0xE0) = script_getFlag(state, 2, D_006E28F0, FIELD(u8, 0xE0));
+        FIELD(f32, 0x2F0) = script_getNumber(state, 2, D_006E0D18, FIELD(f32, 0x2F0));
+        FIELD(f32, 0x2F4) = script_getNumber(state, 2, D_006E0D28, FIELD(f32, 0x2F4));
+        FIELD(u8, 0x321) = script_getFlag(state, 2, D_006E28F8, FIELD(u8, 0x321));
+        FIELD(Key, 0x40) = script_getName(state, 2, D_006E0AD0, 0);
+        FIELD(Key, 0x80) = script_getNameOr(state, 2, D_006E2900, FIELD(Key, 0x80));
+        FIELD(Key, 0xA0) = script_getNameOr(state, 2, D_006E2908, FIELD(Key, 0xA0));
+        FIELD(Key, 0xC0) = script_getNameOr(state, 2, D_006E2910, FIELD(Key, 0xC0));
+        FIELD(u8, 0x2F8) = script_getFlag(state, 2, D_006E18C0, FIELD(u8, 0x2F8));
+        FIELD(Key, 0x300) = script_getNameOr(state, 2, D_006E1040, FIELD(Key, 0));
+        FIELD(u8, 0x320) = script_getFlag(state, 2, D_006E2918, FIELD(u8, 0x320));
+        FIELD(u8, 0x322) = script_getFlag(state, 2, D_006E2928, FIELD(u8, 0x322));
         if (lua_gettop(state) >= 3) {
             lua_pushnil(state);
             while (lua_next(state, 3)) {
                 if (lua_type(state, -1) == 4) {
-                    Key value = func_0035AB88(lua_tostring(state, -1));
+                    Key value = Octaword_fromText(lua_tostring(state, -1));
                     Key &entry = FIELD(Key, 0xF0 + (FIELD(s32, 0xE4)++ << 5));
                     entry.high = value.high;
                     entry.low = value.low;
@@ -720,7 +720,7 @@ extern "C" s32 func_0021498C(lua_State *state)
         if (FIELD(u8, 0x321))
             func_0020A4E0(data);
         else
-            func_0020A47C(data);
+            DemoLauncherEntity_create(data);
     } else if (!strcmp(type.text(), D_006E28E8)) {
         s32 i;
         Pair keys;
@@ -733,7 +733,7 @@ extern "C" s32 func_0021498C(lua_State *state)
             COPY_HALF(keys.name.high, name.high);
             keys.zero.low = keys.zero.high = ZERO_HALF(3);
         }
-        void *object = func_00382144(func_0038209C(&keys));
+        void *object = func_00382144(ReviveEntity_create(&keys));
         /* matching device: the extra use gives the index the first saved register. */
         asm("" : "+r"(i));
         for (; i < lua_gettop(state) - 1; ++i) {
@@ -742,9 +742,9 @@ extern "C" s32 func_0021498C(lua_State *state)
             while (lua_next(state, i)) {
                 if (lua_type(state, -1) == 4) {
                     if (index == 0)
-                        func_0038219C(object, func_0035AB88(lua_tostring(state, -1)));
+                        func_0038219C(object, Octaword_fromText(lua_tostring(state, -1)));
                     else
-                        func_003822B8(object, func_0035AB88(lua_tostring(state, -1)));
+                        func_003822B8(object, Octaword_fromText(lua_tostring(state, -1)));
                     ++index;
                 }
                 lua_settop(state, -2);
@@ -764,16 +764,16 @@ extern "C" s32 func_0021498C(lua_State *state)
                 empty.high = last;
             }
         }
-        void *object = func_00376720(&keys)->get(D_006E1F90);
+        void *object = ReviveExEntity_create(&keys)->get(D_006E1F90);
         for (s32 i = 3; i < lua_gettop(state) - 1; ++i) {
             lua_pushnil(state);
             s32 index = 0;
             while (lua_next(state, i)) {
                 if (lua_type(state, -1) == 4) {
                     if (index == 0)
-                        func_00376164(object, func_0035AB88(lua_tostring(state, -1)));
+                        func_00376164(object, Octaword_fromText(lua_tostring(state, -1)));
                     else if (index > 0)
-                        func_00376220(object, func_0035AB88(lua_tostring(state, -1)));
+                        func_00376220(object, Octaword_fromText(lua_tostring(state, -1)));
                     ++index;
                 }
                 lua_settop(state, -2);
@@ -788,7 +788,7 @@ extern "C" s32 func_0021498C(lua_State *state)
             COPY_HALF(holder.high, name.high);
             empty.high = ZERO_HALF(2);
         }
-        void *object = func_00375AC0(&holder)->get(D_006E1FA0);
+        void *object = EnvSeHolderEntity_create(&holder)->get(D_006E1FA0);
         for (s32 i = 3; i < lua_gettop(state) - 1; ++i) {
             lua_pushnil(state);
             s32 index = 0;
@@ -803,9 +803,9 @@ extern "C" s32 func_0021498C(lua_State *state)
             func_003756B4(&record);
             while (lua_next(state, i)) {
                 if (index == 0)
-                    record.first = func_0035AB88(lua_tostring(state, -1));
+                    record.first = Octaword_fromText(lua_tostring(state, -1));
                 else if (index == 1)
-                    record.second = func_0035AB88(lua_tostring(state, -1));
+                    record.second = Octaword_fromText(lua_tostring(state, -1));
                 else if (index == 2)
                     record.index = (s32)lua_tonumber(state, -1);
                 else if (index == 3)
@@ -822,75 +822,75 @@ extern "C" s32 func_0021498C(lua_State *state)
         u8 *data = (u8 *)&record;
         func_004748D0(data);
         FIELD(Key, 0x20) = name;
-        FIELD(Key, 0x40) = func_0020D70C(state, 2, D_006E0C88, 0);
-        FIELD(Key, 0x60) = func_0020D70C(state, 2, D_006E0AE0, 0);
-        FIELD(Key, 0x80) = func_0020D7F4(state, 2, D_006E1280, FIELD(Key, 0x80));
-        FIELD(f32, 0xA0) = func_0020D9C8(state, 2, D_006E2978, FIELD(f32, 0xA0));
-        FIELD(f32, 0xA4) = func_0020D9C8(state, 2, D_006E2988, FIELD(f32, 0xA4));
-        FIELD(f32, 0xA8) = func_0020D9C8(state, 2, D_006E2998, FIELD(f32, 0xA8));
-        func_00371950(data);
+        FIELD(Key, 0x40) = script_getName(state, 2, D_006E0C88, 0);
+        FIELD(Key, 0x60) = script_getName(state, 2, D_006E0AE0, 0);
+        FIELD(Key, 0x80) = script_getNameOr(state, 2, D_006E1280, FIELD(Key, 0x80));
+        FIELD(f32, 0xA0) = script_getNumber(state, 2, D_006E2978, FIELD(f32, 0xA0));
+        FIELD(f32, 0xA4) = script_getNumber(state, 2, D_006E2988, FIELD(f32, 0xA4));
+        FIELD(f32, 0xA8) = script_getNumber(state, 2, D_006E2998, FIELD(f32, 0xA8));
+        BarEntity_create(data);
     } else if (!strcmp(type.text(), D_006E2968)) {
         u8 data[0x170] __attribute__((aligned(16)));
         func_0038371C(data);
         FIELD(Key, 0x10) = name;
         FIELD(Key, 0x30) = tag;
-        FIELD(Key, 0x50) = func_0020D70C(state, 2, D_006E29B8, 0);
+        FIELD(Key, 0x50) = script_getName(state, 2, D_006E29B8, 0);
         lua_pushnil(state);
         while (lua_next(state, 2)) {
             if (lua_type(state, -2) == 4) {
-                Key key = func_0035AB88(lua_tostring(state, -2));
+                Key key = Octaword_fromText(lua_tostring(state, -2));
                 if (sameName(key, NameCopy(D_006E1FB0))) {
                     s32 table = lua_gettop(state);
                     lua_pushnil(state);
                     while (lua_next(state, table)) {
-                        func_003837D8(data, func_0035AB88(lua_tostring(state, -1)));
+                        func_003837D8(data, Octaword_fromText(lua_tostring(state, -1)));
                         lua_settop(state, -2);
                     }
                 } else if (sameName(key, NameCopy(D_006E1FD0))) {
                     s32 table = lua_gettop(state);
                     lua_pushnil(state);
                     while (lua_next(state, table)) {
-                        func_00383800(data, func_0035AB88(lua_tostring(state, -1)));
+                        func_00383800(data, Octaword_fromText(lua_tostring(state, -1)));
                         lua_settop(state, -2);
                     }
                 }
             }
             lua_settop(state, -2);
         }
-        func_0038395C(data);
+        SubCameraEntity_create(data);
     } else if (!strcmp(type.text(), D_006E29A8)) {
         struct Record { s128 buf[4]; } record;
         u8 *data = (u8 *)&record;
         FIELD(Key, 0x0) = name;
-        func_0022D144(data);
+        StrDemoLauncherEntity_create(data);
     } else if (!strcmp(type.text(), D_006E29C8)) {
         Vehicle record;
         u8 *data = (u8 *)&record;
         func_003A57F4(data);
         FIELD(Key, 0x0) = tag;
         func_00213B34(state, data);
-        func_003A4604(data);
+        VehicleEntity_tank_create(data);
     } else if (!strcmp(type.text(), D_006E29D8)) {
         Vehicle record;
         u8 *data = (u8 *)&record;
         func_003A57F4(data);
         FIELD(Key, 0x0) = tag;
         func_00213B34(state, data);
-        func_0039A8E8(data);
+        VehicleEntity_car_create(data);
     } else if (!strcmp(type.text(), D_006E29E8)) {
         Vehicle record;
         u8 *data = (u8 *)&record;
         func_003A57F4(data);
         FIELD(Key, 0x0) = tag;
         func_00213B34(state, data);
-        func_00394248(data);
+        VehicleEntity_boat_create(data);
     } else if (!strcmp(type.text(), D_006E29F8)) {
         Vehicle record;
         u8 *data = (u8 *)&record;
         func_003A57F4(data);
         FIELD(Key, 0x0) = tag;
         func_00213B34(state, data);
-        func_0039F9CC(data);
+        VehicleEntity_006B7328_create(data);
     } else if (!strcmp(type.text(), D_006E2A08)) {
         struct Record { s128 buf[10]; } record;
         u8 *data = (u8 *)&record;
@@ -898,16 +898,16 @@ extern "C" s32 func_0021498C(lua_State *state)
         FIELD(Key, 0x0) = name;
         FIELD(Key, 0x40) = tag;
         FIELD(Key, 0x60) = model;
-        FIELD(Key, 0x80) = func_0020D70C(state, 2, D_006E1B50, 0);
-        FIELD(Key, 0x20) = func_0020D70C(state, 2, D_006E2A20, 0);
-        func_00373EFC(data);
+        FIELD(Key, 0x80) = script_getName(state, 2, D_006E1B50, 0);
+        FIELD(Key, 0x20) = script_getName(state, 2, D_006E2A20, 0);
+        DebugEntity_create(data);
     } else if (!strcmp(type.text(), D_006E2A10)) {
         struct Record { s128 buf[6]; } record;
         u8 *data = (u8 *)&record;
         FIELD(Key, 0x0) = name;
         FIELD(Key, 0x20) = tag;
-        FIELD(Key, 0x40) = func_0020D70C(state, 2, D_006E1E00, 0);
-        func_00377248(data);
+        FIELD(Key, 0x40) = script_getName(state, 2, D_006E1E00, 0);
+        GalleryItemEntity_create(data);
     }
     return 0;
 }

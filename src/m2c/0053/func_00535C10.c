@@ -6,7 +6,7 @@ M2C_UNK func_002B4558();
 void func_002B49C8(void *, M2C_UNK *, f32);
 void func_002B5588();
 /* Name constructor with explicit destination storage. */
-void func_0035AB88(void *, const void *);
+void Octaword_fromText(void *, const void *);
 s32 func_005355A4();
 void func_00535E1C();
 extern M2C_UNK D_006F2BB0;
@@ -39,7 +39,7 @@ void func_00535C10(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
                 M2C_FIELD(temp_s2, s32 *, 0x1C) = -1;
                 M2C_FIELD(temp_s2, s32 *, 0x20) = -1;
                 M2C_FIELD(temp_s2, s32 *, 0x18) = arg1;
-                func_0035AB88(sp, NULL);
+                Octaword_fromText(sp, NULL);
                 M2C_FIELD(temp_s2, _Bool *, 0x10) = 1;
                 M2C_FIELD(temp_s2, s128 *, 0x30) = M2C_FIELD(sp, s128 *, 0x0);
                 /* matching device: copy the two lanes through one register. */

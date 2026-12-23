@@ -59,7 +59,7 @@ extern const char D_006ED358[], D_006ED370[], D_006ED388[], D_006ED3A0[], D_006E
 extern const char D_006ED400[];
 Table *func_002716BC();
 Table *func_00271710();
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 func_003713F8(Table *, const Name &);
 void func_003714A0(Name *, Table *, const Name &);
 void func_003714F4(Table *, const Name &, const Name &);
@@ -91,15 +91,15 @@ static inline bool BasicMode(const Snapshot *snapshot)
 
 static inline bool IsStolen(Table *current, Frame &frame)
 {
-    return (func_0035AB88(&frame.first, D_006ED440), func_003713F8(current, frame.first) >= 0) ||
-           (func_0035AB88(&frame.second, D_006ED450), func_003713F8(current, frame.second) >= 0);
+    return (Octaword_fromText(&frame.first, D_006ED440), func_003713F8(current, frame.first) >= 0) ||
+           (Octaword_fromText(&frame.second, D_006ED450), func_003713F8(current, frame.second) >= 0);
 }
 
 static inline bool IsLost(Table *current, Frame &frame)
 {
-    return (func_0035AB88(&frame.first, D_006ED4E0),
+    return (Octaword_fromText(&frame.first, D_006ED4E0),
             func_003714A0(&frame.second, current, frame.first), !frame.second.empty()) ||
-           (func_0035AB88(&frame.key, D_006ED4F0),
+           (Octaword_fromText(&frame.key, D_006ED4F0),
             func_003714A0(&frame.costume, current, frame.key), !frame.costume.empty());
 }
 
@@ -116,16 +116,16 @@ extern "C" void func_00270DA8()
     Table *table = func_002716BC();
     Table *current = func_00271710();
     if (IsStolen(current, frame)) {
-        func_0035AB88(&frame.state, D_006ED4C0);
+        Octaword_fromText(&frame.state, D_006ED4C0);
     } else {
         if (IsLost(current, frame))
-            func_0035AB88(&frame.state, D_006ED500);
+            Octaword_fromText(&frame.state, D_006ED500);
         else {
             frame.state.lo = 0;
             frame.state.hi = 0;
         }
     }
-    func_0035AB88(&frame.key, D_006ED4C8);
+    Octaword_fromText(&frame.key, D_006ED4C8);
     func_003714F4(table, frame.key, frame.state);
     Snapshot *snapshot = backup->snapshot;
     if (snapshot) {
@@ -160,7 +160,7 @@ extern "C" void func_00270DA8()
     Options &saved = frame.saved;
     func_00518128(&saved, table);
 #ifndef VERSION_SCPS_15096
-    func_0035AB88(&frame.costume, D_006ED400);
+    Octaword_fromText(&frame.costume, D_006ED400);
     s32 type = func_003713F8(table, frame.costume);
 #endif
     func_00518778(&frame.costume, table);
@@ -172,36 +172,36 @@ extern "C" void func_00270DA8()
     }
     Name &key = frame.second;
     Name &value = frame.first;
-    func_0035AB88(&key, D_006ED2B8);
+    Octaword_fromText(&key, D_006ED2B8);
     func_00371424(table, key, SavedBit(saved.ruby));
-    func_0035AB88(&key, D_006ED2C8);
+    Octaword_fromText(&key, D_006ED2C8);
     func_00371424(table, key, SavedBit(saved.subtitles));
-    func_0035AB88(&key, D_006ED2D8);
+    Octaword_fromText(&key, D_006ED2D8);
     func_00371424(table, key, SavedBit(saved.vibration));
-    func_0035AB88(&key, D_006ED2E8);
+    Octaword_fromText(&key, D_006ED2E8);
     func_00371424(table, key, SavedBit(saved.quickCostume));
-    func_0035AB88(&key, D_006ED300);
+    Octaword_fromText(&key, D_006ED300);
     func_00371424(table, key, SavedBit(saved.quickMecha));
-    func_0035AB88(&key, D_006ED318);
+    Octaword_fromText(&key, D_006ED318);
     func_003714F4(table, key, saved.soundOutput);
-    func_0035AB88(&key, D_006ED338);
+    Octaword_fromText(&key, D_006ED338);
     func_00371424(table, key, saved.musicVolume);
-    func_0035AB88(&key, D_006ED348);
+    Octaword_fromText(&key, D_006ED348);
     func_00371424(table, key, saved.effectsVolume);
-    func_0035AB88(&key, D_006ED358);
+    Octaword_fromText(&key, D_006ED358);
     func_003714F4(table, key, saved.listenPoint);
-    func_0035AB88(&key, D_006ED370);
+    Octaword_fromText(&key, D_006ED370);
     func_00371424(table, key, SavedBit(saved.reverseY));
-    func_0035AB88(&key, D_006ED388);
+    Octaword_fromText(&key, D_006ED388);
     func_00371424(table, key, SavedBit(saved.wideScreen));
-    func_0035AB88(&key, D_006ED3A0);
+    Octaword_fromText(&key, D_006ED3A0);
     value.hi = 0;
     value.lo = saved.screenOffset;
     func_003714F4(table, key, value);
-    func_0035AB88(&key, D_006ED3B0);
+    Octaword_fromText(&key, D_006ED3B0);
     func_00371424(table, key, saved.brightness);
 #ifndef VERSION_SCPS_15096
-    func_0035AB88(&key, D_006ED400);
+    Octaword_fromText(&key, D_006ED400);
     func_00371424(table, key, type);
 #endif
 }

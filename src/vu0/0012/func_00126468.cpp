@@ -5,8 +5,8 @@ struct Vec4;
 
 extern "C" {
 f32 atan2f(f32, f32);
-f32 func_0036DA14(f32); /* sine */
-f32 func_0036DBF4(f32); /* cosine */
+f32 fastSin(f32); /* sine */
+f32 fastCos(f32); /* cosine */
 f32 func_0044BD5C(u128, s32);
 u128 func_0044BD80(u128, s32, f32);
 }
@@ -73,8 +73,8 @@ extern "C" u128 func_00126468(void *unused, u128 fromBits, u128 toBits)
     f32 tx = low(toXBits);
 
     f32 angle = atan2f(fx - tx, fz - tz);
-    f32 x = -func_0036DA14(angle);
-    f32 z = -func_0036DBF4(angle);
+    f32 x = -fastSin(angle);
+    f32 z = -fastCos(angle);
     point[0] = from[0] + x;
     point[1] = from[1].shared();
     point[2] = from[2] + z;

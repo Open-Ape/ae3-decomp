@@ -21,19 +21,19 @@ struct Work {
 };
 
 extern "C" {
-void func_0037A6DC(f32 *, f32);
-f32 func_0037A6E4(f32 *);
-f32 func_0037A75C(f32 *, f32, f32);
+void Timer_set(f32 *, f32);
+f32 Timer_get(f32 *);
+f32 Timer_clamp(f32 *, f32, f32);
 void func_0029023C(Hit *, s128, s128, s32, s32, u8);
 
 s128 func_005BD628(Owner *self, f32 startTime)
 {
     Work w;
-    func_0037A6DC(&w.timer, startTime);
+    Timer_set(&w.timer, startTime);
     Path *path = *self->path;
-    func_0037A75C(&w.timer, 0.0f, path->vt->duration(path));
+    Timer_clamp(&w.timer, 0.0f, path->vt->duration(path));
     Path **link = self->path;
-    f32 time = func_0037A6E4(&w.timer);
+    f32 time = Timer_get(&w.timer);
     path = *link;
     path->vt->sample(path, &w.frame, 0x111, time);
     Vec pos = w.frame.pos;

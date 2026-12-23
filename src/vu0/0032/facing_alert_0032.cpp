@@ -27,9 +27,9 @@ struct State { u8 pad0[0x20]; Actor *actor; u8 pad24[0x14]; Alert *alert; };
 extern "C" {
 extern s32 D_00649098;
 Entry *func_00235278(s32);
-f32 func_0036DBF4(f32);
+f32 fastCos(f32);
 const Name *func_00207F78();
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void func_00322F6C(Alert *, bool);
 }
 
@@ -111,14 +111,14 @@ extern "C" void func_00323114(State *self)
     bool found = false;
     for (s32 i = 0; i < D_00649098;) {
         Entry *entry = func_00235278(i);
-        f32 limit = func_0036DBF4(0.3490658f);
+        f32 limit = fastCos(0.3490658f);
         u128 point = entry->position;
         u128 offset = WithY(Sub(point, Position(actor)), 0.0f);
         u128 toward = Normalize(offset);
         /* matching device: count here, so the step is scheduled into the vector code. */
         i++;
         if (Within(toward, actor->facing, limit) && entry->kind == 5) {
-            if (*func_00207F78() == func_0035AB88("tb_saru"))
+            if (*func_00207F78() == Octaword_fromText("tb_saru"))
                 found = Length(Sub(point, Position(actor))) < 300.0f;
             else
                 found = true;

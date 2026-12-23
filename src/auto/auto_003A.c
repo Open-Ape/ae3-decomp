@@ -15,23 +15,23 @@ int func_003A5C28(void) {
     return D_0069A070;
 }
 
-extern char D_006A2E98[];
+extern char Entity_vtable[];
 void func_003A6070(char *p) {
-    *(void **)(p + 0) = D_006A2E98;
+    *(void **)(p + 0) = Entity_vtable;
 }
 
-extern char D_006A2E98[];
-void func_003A6080(char *p) {
-    *(void **)(p + 0) = D_006A2E98;
+extern char Entity_vtable[];
+void VehicleEntity_destruct(char *p) {
+    *(void **)(p + 0) = Entity_vtable;
 }
 
-void func_003A60B0(void) {
+void VehicleEntity_virtual_2C(void) {
 }
 
-void func_003A60B8(void) {
+void VehicleEntity_virtual_30(void) {
 }
 
-void func_003A60C0(void) {
+void VehicleEntity_virtual_34(void) {
 }
 
 void func_003A618C(char *p) {

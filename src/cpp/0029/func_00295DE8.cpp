@@ -26,7 +26,7 @@ struct Owner {
 extern "C" {
 char *strcpy(char *, const char *);
 u32 strlen(const char *);
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 void func_002A81D4(void *, s32);
 }
 struct B_0052A338 {
@@ -62,7 +62,7 @@ C_006AFF60::C_006AFF60(const char *text, s32 a, s32 b, s32 index, Owner *owner)
         char buf[0x40];
         strcpy(buf, (char *)&name);
         buf[strlen((char *)&name) - 2] = 0;
-        name = func_0035AB88(buf);
+        name = Octaword_fromText(buf);
         f144 = 0;
     } else {
         f144 = 1;

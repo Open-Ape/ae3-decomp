@@ -9,7 +9,7 @@ struct Name { char text[32]; } __attribute__((aligned(16)));
 struct NameAgain { char text[32]; } __attribute__((aligned(16)));
 struct Talk { u8 pad[5]; bool busy; };
 
-/* Layout shared with func_005EFA74. Names inferred from the phone animation and sound calls. */
+/* Layout shared with PersonalPhoneEntity_onHit. Names inferred from the phone animation and sound calls. */
 struct Self {
     u8 pad[0x30];
     s128 position;

@@ -80,8 +80,8 @@ f32 func_0044C3B8(v4sf v);
 f32 func_0049E974(v4si v);
 /* matching device: treat the s128 return as an unsigned packed vector. */
 u128 func_0044BD3C(f32 x, f32 y, f32 z, f32 w);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 /* matching device: use a matrix pointer for the four-row inputs and result. */
 Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 void func_00441F40(void *);
@@ -115,8 +115,8 @@ struct Tween {
 static inline void RotZ(Matrix &, f32) __attribute__((always_inline));
 static inline void RotZ(Matrix &m, f32 a)
 {
-    f32 s = func_0036DA14(a);
-    f32 c = func_0036DBF4(a);
+    f32 s = fastSin(a);
+    f32 c = fastCos(a);
     u128 r0 = MakeVec4(c, s, 0.0f, 0.0f);
     u128 r1 = func_0044BD3C(-s, c, 0.0f, 0.0f);
     u128 r2 = func_0044BD3C(0.0f, 0.0f, 1.0f, 0.0f);

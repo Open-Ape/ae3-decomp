@@ -19,7 +19,7 @@ struct Obj {
     s32 mode;
 };
 
-extern "C" Name func_0035AB88(const char *) throw();
+extern "C" Name Octaword_fromText(const char *) throw();
 extern "C" int strncmp(const char *, const char *, unsigned int) throw();
 
 extern "C" const Name *func_0034367C(Obj *obj, const char *str, s32 mode)
@@ -30,7 +30,7 @@ extern "C" const Name *func_0034367C(Obj *obj, const char *str, s32 mode)
     register s32 saved asm("s0") = mode;
 
     if (original == -1) saved = obj->mode;
-    s = func_0035AB88(str);
+    s = Octaword_fromText(str);
     if (saved == 2 && strncmp(str, "std", 3) != 0)
         saved = 0;
     /* matching device: keep ch in t6 across its uses. */

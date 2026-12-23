@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 void *_Znwj(u32);
-void *func_0020B130(const void *);
+void *entities_find_0020B130(const void *);
 extern M2C_UNK D_006A3788;
 extern M2C_UNK D_006BA170;
 
@@ -29,8 +29,8 @@ void *func_0044F73C(void *source) {
     M2C_FIELD(result, M2C_UNK **, 0) = &D_006A3788;
     M2C_FIELD(result, s128 *, 0x10) = low;
     M2C_FIELD(result, s128 *, 0x20) = b[1];
-    if (func_0020B130(key) != NULL) {
-        M2C_FIELD(result, s32 *, 0x34) = (s32) M2C_FIELD(func_0020B130(key), s32 *, 0x58);
+    if (entities_find_0020B130(key) != NULL) {
+        M2C_FIELD(result, s32 *, 0x34) = (s32) M2C_FIELD(entities_find_0020B130(key), s32 *, 0x58);
     }
     return result;
 }

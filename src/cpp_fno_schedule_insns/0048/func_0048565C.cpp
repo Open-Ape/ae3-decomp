@@ -13,7 +13,7 @@ struct Vec_0048565C {
 extern "C" {
 extern char D_006C1480[];
 void ***func_00281870();
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 func_0028197C(void ***, const Name *);
 void func_002801EC(void *, s32);
 void func_00485C84(void **, s32);
@@ -25,7 +25,7 @@ extern "C" void func_0048565C(Vec_0048565C *v)
     for (i = 0; i < 9; i++) {
         void ***mgr = func_00281870();
         Name n;
-        func_0035AB88(&n, D_006C1480);
+        Octaword_fromText(&n, D_006C1480);
         /* matching device: retain the vector base across the index shift. */
         s32 id = func_0028197C(mgr, &n);
         void **base = v->start;

@@ -177,8 +177,8 @@ extern "C" Mgr *D_0063F8EC;
 static inline bool more(E *p, E *e) { if (p == e) return false; return true; }
 
 // Handle manager update: move pending handles into the active list, update every active object, delete and kill
-// the objects queued for removal, then drop active handles whose object is gone (func_0037052C false) until none is left.
-// func_003704E8 = handle -> object, func_001E10F8 + func_0041A3B0 (operator delete) = delete of that object.
+// the objects queued for removal, then drop active handles whose object is gone (func_0037052C false) until none is
+// left. func_003704E8 = handle -> object, func_001E10F8 + func_0041A3B0 (operator delete) = delete of that object.
 extern "C" void func_001E1314(void)
 {
     for (E *p = D_0063F8EC->pending._M_start; more(p, D_0063F8EC->pending._M_finish); ++p)

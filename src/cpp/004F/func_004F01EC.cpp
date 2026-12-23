@@ -36,7 +36,7 @@ void func_002819FC(void *);
 void func_002874B4(void *);
 void *func_0029BB38(const Name &, bool);
 void *func_002BE028();
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 }
 
 struct Scene {
@@ -104,7 +104,7 @@ extern "C" void *func_004F01EC(Scene *self)
             return func_002BE028();
         case 3: {
             Name n;
-            func_0035AB88(&n, D_006E6F58);
+            Octaword_fromText(&n, D_006E6F58);
             return func_0029BB38(n, true);
         }
         case 2: {

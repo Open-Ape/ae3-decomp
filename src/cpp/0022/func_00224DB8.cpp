@@ -50,7 +50,7 @@ Part *func_002A8F60(Page *, const Key *);
 void func_002A9030(Page *, const char *, s32);
 void func_002A9084(Page *, s32);
 void func_002A9174(Page *);
-void func_0035AB88(Key *, const char *);
+void Octaword_fromText(Key *, const char *);
 s32 func_00362178(const Key *);
 s32 func_003704E8(s32);
 s32 func_0037052C(s32);
@@ -135,7 +135,7 @@ extern "C" void func_00224DB8(Menu *m)
         for (s32 i = 0; i < 3; ++i) {
             Layout *base = D_006E5780;
             s32 off = i * 20;
-            func_0035AB88(&partKey, ((Layout *)((u8 *)base + off))->name);
+            Octaword_fromText(&partKey, ((Layout *)((u8 *)base + off))->name);
             Part *part = func_002A8F60(page, &partKey);
 #ifdef VERSION_SCPS_15096
             /* matching device: hides the table base from cse, so the second address stays (base + off)

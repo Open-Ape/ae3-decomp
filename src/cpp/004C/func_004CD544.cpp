@@ -1,6 +1,7 @@
-// std::vector<T>::_M_insert_aux(iterator, const T &) (GCC 3.2 libstdc++ shape), T = 8-byte plain struct (GCC 3.2 __type_traits default to __false_type, so the empty _Destroy loop stays)
-// func_004CDA68 = __uninitialized_copy_aux(first, last, result, __false_type). The first construct goes through a
-// local pointer and __p[-1]: retail addresses the copy source as -8/-4 off _M_finish, not a shared finish-8 register.
+// std::vector<T>::_M_insert_aux(iterator, const T &) (GCC 3.2 libstdc++ shape), T = 8-byte plain struct (GCC 3.2
+// __type_traits default to __false_type, so the empty _Destroy loop stays) func_004CDA68 =
+// __uninitialized_copy_aux(first, last, result, __false_type). The first construct goes through a local pointer and
+// __p[-1]: retail addresses the copy source as -8/-4 off _M_finish, not a shared finish-8 register.
 typedef unsigned int size_t;
 typedef int ptrdiff_t;
 extern "C" {

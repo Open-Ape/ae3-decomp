@@ -146,7 +146,7 @@ void func_00257B88(List *, s32, v4si, f32);
 s32 func_00257614(List *, s32, s32, s32);
 void func_002578F0(List *);
 void *func_00256F00(List *);
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 s32 func_00362178(const Name &);
 void *func_0038AA78(Pad *, s32);
 s32 func_0037052C(s32);
@@ -168,7 +168,7 @@ static inline void showPage(Obj *self, const char **inst)
     if ((u8)func_0037052C(self->fE34)) {
         func_001F0268((void *)func_003704E8(self->fE34));
     }
-    self->fE34 = func_001E8BE8("monitor", inst[self->fE30], func_0035AB88("minigame_manual"));
+    self->fE34 = func_001E8BE8("monitor", inst[self->fE30], Octaword_fromText("minigame_manual"));
 #ifdef VERSION_SCPS_15096
     /* matching device: hold the place in s0 across the lookup, which keeps the store of the handle behind it. */
     register s128 place asm("s0") = Vec2(49.0f, 88.0f);
@@ -233,11 +233,11 @@ void func_002F5FA8(Obj *self, Step *step)
         self->fD70.f20 = __builtin_mips5900_ppacw(zero, xy);
         v4si scale = Vec4(0.8f, 0.8f, 1.0f, 1.0f);
         func_002579F8(&self->fD70, 0, 0, Pack(zero, 0.125f, 40.0f / D_00649DC4), scale, "monitor", "mini_pause_end",
-                      func_0035AB88("default"));
+                      Octaword_fromText("default"));
         func_002579F8(&self->fD70, 0, 1, Pack(zero, 0.125f, 88.0f / D_00649DC4), scale, "monitor", "mini_pause_inst",
-                      func_0035AB88("default"));
+                      Octaword_fromText("default"));
         func_002579F8(&self->fD70, 0, 2, Pack(zero, 0.125f, 136.0f / D_00649DC4), scale, "monitor", "mini_pause_return",
-                      func_0035AB88("default"));
+                      Octaword_fromText("default"));
         func_00257B88(&self->fD70, 1, __builtin_mips5900_ppacw(zero, zero), 0.5f);
 #else
         {
@@ -255,10 +255,10 @@ void func_002F5FA8(Obj *self, Step *step)
         __asm__("" : "+r"(stage) : "r"(panel));
         if (stage == 7) {
             func_002579F8(&self->fD70, 0, 0, Pack(zero, 0.125f, 0.089285709f), Vec4(0.45f, 0.8f, 1.0f, 1.0f), "monitor",
-                          "mini_pause_end", func_0035AB88("default"));
+                          "mini_pause_end", Octaword_fromText("default"));
         } else {
             func_002579F8(&self->fD70, 0, 0, Pack(zero, 0.125f, 0.089285709f), Vec4(0.5f, 0.8f, 1.0f, 1.0f), "monitor",
-                          "mini_pause_end", func_0035AB88("default"));
+                          "mini_pause_end", Octaword_fromText("default"));
         }
         {
             v4si z;
@@ -270,9 +270,9 @@ void func_002F5FA8(Obj *self, Step *step)
             f32 half = 0.5f;
             v4si scale = Vec4(half, 0.8f, 1.0f, 1.0f);
             func_002579F8(&self->fD70, 0, 1, Pack(z, width, 0.196428552f), scale, "monitor", "mini_pause_inst",
-                          func_0035AB88("default"));
+                          Octaword_fromText("default"));
             func_002579F8(&self->fD70, 0, 2, Pack(z, width, 0.303571403f), scale, "monitor", "mini_pause_return",
-                          func_0035AB88("default"));
+                          Octaword_fromText("default"));
             /* matching device: keep the zero pair live through the menu setup. */
             __asm__("" : "+f"(half) : "r"(z));
             func_00257B88(&self->fD70, 1, __builtin_mips5900_ppacw(z, z), half);
@@ -286,7 +286,7 @@ void func_002F5FA8(Obj *self, Step *step)
         s32 j;
         for (i = 0; i < *self->fCC4; i++) {
             if (func_00257614(&self->fD70, i, 2, 0)) {
-                func_00362178(func_0035AB88("COM3_NSYS_Cursor"));
+                func_00362178(Octaword_fromText("COM3_NSYS_Cursor"));
                 break;
             }
         }
@@ -295,7 +295,7 @@ void func_002F5FA8(Obj *self, Step *step)
             s32 four = 4;
 
             if ((s32)func_0038AA78(p, 0) == 5) {
-                func_00362178(func_0035AB88("COM3_NSYS_OK"));
+                func_00362178(Octaword_fromText("COM3_NSYS_OK"));
                 func_002578F0(&self->fD70);
                 self->f23C.set(31, four, 0.0f);
                 Pair sel = *(Pair *)func_00256F00(&self->fD70);
@@ -314,7 +314,7 @@ void func_002F5FA8(Obj *self, Step *step)
             }
             if ((s32)func_0038AA78(p, 0) == 9 || (s32)func_0038AA78(p, 0) == 6) {
                 func_002574D0(&self->fD70, 0, 2);
-                func_00362178(func_0035AB88("COM3_NSYS_Cansel"));
+                func_00362178(Octaword_fromText("COM3_NSYS_Cansel"));
                 func_002578F0(&self->fD70);
                 self->f23C.state[27] = -1;
                 self->f23C.set(31, four, 0.0f);
@@ -352,7 +352,7 @@ void func_002F5FA8(Obj *self, Step *step)
             s32 k = 3;
             if ((s32)func_0038AA78(p, 1) == k || (s32)func_0038AA78(p, 1) == 7) {
                 if (self->fE30 > 0) {
-                    func_00362178(func_0035AB88("COM3_NSYS_OK"));
+                    func_00362178(Octaword_fromText("COM3_NSYS_OK"));
                     self->fE30--;
                     if (self->fE30 == 0) {
                         self->f7CC = 4;
@@ -370,7 +370,7 @@ void func_002F5FA8(Obj *self, Step *step)
             k = 4;
             if ((s32)func_0038AA78(p, 1) == k || (s32)func_0038AA78(p, 1) == 8 || (s32)func_0038AA78(p, 0) == 5) {
                 if (self->fE30 < 7) {
-                    func_00362178(func_0035AB88("COM3_NSYS_OK"));
+                    func_00362178(Octaword_fromText("COM3_NSYS_OK"));
                     self->fE30++;
                     if (self->fE30 == 7) {
                         self->f7D4 = 4;
@@ -387,7 +387,7 @@ void func_002F5FA8(Obj *self, Step *step)
             }
             if ((s32)func_0038AA78(p, 0) == 9 || (s32)func_0038AA78(p, 0) == 6) {
                 func_002574D0(&self->fD70, 0, 2);
-                func_00362178(func_0035AB88("COM3_NSYS_Cansel"));
+                func_00362178(Octaword_fromText("COM3_NSYS_Cansel"));
                 if ((u8)func_0037052C(self->fE34)) {
                     func_001F0268((void *)func_003704E8(self->fE34));
                 }

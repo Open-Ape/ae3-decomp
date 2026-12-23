@@ -37,9 +37,9 @@ extern void *D_00649D60;
 extern Vec D_006BDF60;
 extern const char D_006BDF70[], D_006BDF78[], D_006BDF88[], D_006BD2E0[];
 int sprintf(char *, const char *, ...);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 Marker *func_0027240C(void *, const Name &);
-Effect *func_00180F28(const Name &, const char *, const char *, Vec, Vec, Vec);
+Effect *EnemyEntity_create(const Name &, const char *, const char *, Vec, Vec, Vec);
 Effect *func_0046AD38(Owner *, const char *);
 }
 
@@ -50,7 +50,7 @@ Effect *func_0046AD38(Owner *self, const char *name)
 
     sprintf(label, D_006BDF78, name, D_006BDF70);
     void *map = D_00649D60;
-    Marker *marker = func_0027240C(map, func_0035AB88(label));
+    Marker *marker = func_0027240C(map, Octaword_fromText(label));
     if (marker) {
         position = marker->position;
         self->direction = vec(0.0f, 0.0f, 1.0f, 0.0f);
@@ -59,7 +59,7 @@ Effect *func_0046AD38(Owner *self, const char *name)
         position = vec(0.0f, 0.0f, 0.0f, 0.0f);
     }
     /* The original reads scale before it is set when the marker is missing. */
-    Effect *effect = func_00180F28(func_0035AB88(name), D_006BDF88, D_006BD2E0, position, self->direction, scale);
+    Effect *effect = EnemyEntity_create(Octaword_fromText(name), D_006BDF88, D_006BD2E0, position, self->direction, scale);
     effect->path(D_006BDF60)->start();
     return effect;
 }

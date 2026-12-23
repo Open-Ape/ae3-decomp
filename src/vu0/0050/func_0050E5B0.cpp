@@ -40,15 +40,15 @@ f32 func_0044C3B8(v4sf);
 s128 func_0044C3C8(s128, f32);
 /* matching device: quadword integers here; the definition uses float vectors. */
 u128 func_0044C3DC(u128, u128);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 }
 
 static inline u128 AxisQuat(u128 axis, f32 half)
 {
-    f32 s = func_0036DA14(half);
+    f32 s = fastSin(half);
     v4sf v = __builtin_mips5900_vmulf(15, F(axis), s, __builtin_mips5900_vpromotef(s));
-    return func_0044C3C8(Q(v), func_0036DBF4(half));
+    return func_0044C3C8(Q(v), fastCos(half));
 }
 
 static inline u128 Euler(u128 a)

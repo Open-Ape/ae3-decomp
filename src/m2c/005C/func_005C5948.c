@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_003785C8(s32);
+M2C_UNK EntityStateMachine_preDraw(s32);
 
 void func_005C5948(void *arg0) {
-    func_003785C8(M2C_FIELD(arg0, s32 *, 0xC));
+    EntityStateMachine_preDraw(M2C_FIELD(arg0, s32 *, 0xC));
 }

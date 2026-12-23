@@ -1,4 +1,5 @@
 /* matching device: -mvu0-use-vf1-vf31 enables the vector math. */
+#include "game/entity/InfraredRaysEntity.h"
 #include "m2c_ee_packed.h"
 
 typedef float Vec __attribute__((vector_size(16)));
@@ -7,26 +8,11 @@ register Vec unit asm("vf0");
 
 struct Matrix { s128 r[4]; };
 struct Pose { Vec pos, rotation; s128 scale, data[4]; };
-/* A beam between two points. Field roles are inferred. */
-struct Beam {
-    u8 pad[0x160];
-    u8 ready;
-    u8 pad161[0xB];
-    void **firstModel, **lastModel;
-    s32 pad174;
-    void **firstPart, **lastPart;
-    s32 pad180;
-    void *model;
-    u8 pad188[0xC];
-    u8 previous;
-    u8 pad195[0xF];
-    u8 active;
-};
 
 extern "C" {
-void func_005E41E4(Beam *);
+void func_005E41E4(InfraredRaysEntity *);
 void func_00379864(Pose *);
-Vec func_005E4178(Beam *, s32);
+Vec func_005E4178(InfraredRaysEntity *, s32);
 s128 func_0044C3C8(s128, f32);
 void func_0037EEFC(void *, Pose *);
 void func_005DFC38(void **, void **, s32);
@@ -90,11 +76,11 @@ static inline Matrix quatMatrix(s128 q)
     return *func_00359E74(&m, q);
 }
 
-extern "C" void func_005E389C(Beam *self)
+extern "C" void InfraredRaysEntity_preDraw(InfraredRaysEntity *self)
 {
-    if (!self->ready)
+    if (!self->started)
         func_005E41E4(self);
-    self->previous = self->active;
+    self->trigger.on = self->trigger.next;
     Pose pose;
     func_00379864(&pose);
     {
@@ -114,13 +100,13 @@ extern "C" void func_005E389C(Beam *self)
     pose.scale = m2c_ee_vec4_bits(length * 0.016666666f, 1.0f, 1.0f, 0.0f);
     func_0037EEFC(model, &pose);
     {
-        void **last = self->lastModel;
-        void **first = self->firstModel;
+        void **last = self->modelsEnd;
+        void **first = self->models;
         func_005DFC38(first, last, 0);
     }
     {
-        void **last = self->lastPart;
-        void **first = self->firstPart;
+        void **last = self->partsEnd;
+        void **first = self->parts;
         func_005252B0(first, last, 0);
     }
     s128 xy = m2c_ee_ppacw_bits(0.25f, length);

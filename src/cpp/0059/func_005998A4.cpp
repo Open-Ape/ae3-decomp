@@ -29,7 +29,7 @@ extern Effect *D_006971E0;
 extern const char D_0070E678[];
 extern f32 D_00635484;
 void func_00165220(Handle *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 Handle *func_00165578(Handle *, Name *, s128);
 Record *func_0016533C(Handle *);
 void func_00349EC8(void *, s32, f32);
@@ -45,7 +45,7 @@ void func_005998A4(Self *self, f32 rate)
         Handle *h = &effect->handle;
         s128 *pos = &effect->pos;
         func_00165220(h);
-        func_0035AB88(&key, D_0070E678);
+        Octaword_fromText(&key, D_0070E678);
         func_00165578(&handle, &key, *pos);
         *h = handle;
         Record *r = func_0016533C(h);

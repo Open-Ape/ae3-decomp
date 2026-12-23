@@ -46,7 +46,7 @@ void *func_00246F88(const char *, s32);
 /* matching device: the definition takes the name by value, which the caller passes by address. */
 Profile *func_001CEBC4(void *, const Name *);
 Model *_Znwj(u32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 /* matching device: the definition takes the two names as plain words. */
 void func_00275460(Model *, void *, s128, s128, const Name *, const Name *);
 s32 func_00276780(Model *, const Name *);
@@ -75,7 +75,7 @@ extern "C" Model *func_00291F2C(const Name *key, const s128 *a, const s128 *b, c
     name = *key;
     Profile *profile = func_001CEBC4(db, &name);
     Model *model = _Znwj(0x180);
-    func_0035AB88(&name, 0);
+    Octaword_fromText(&name, 0);
     func_00275460(model, 0, *a, *b, &profile->body, &name);
     model->position = *position;
     model->flagAC = true;

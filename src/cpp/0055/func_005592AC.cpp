@@ -1,7 +1,7 @@
 #include "common.h"
 
 /* Constructor of the plain variant of the action at func_00558E4C. Layouts are inferred from the stores; the message is
-   the 80-byte record of func_00462E24. The state holds the function and adjustment of the first step. */
+   the 80-byte record of boss_Manager_006A44A8_onDebugPad200. The state holds the function and adjustment of the first step. */
 struct State { s32 function, adjustment; };
 /* matching device: reading the vector through a union orders the load against the stores around it. */
 union Vector { u128 q; f32 f[4]; };

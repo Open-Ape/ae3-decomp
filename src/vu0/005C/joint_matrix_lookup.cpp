@@ -1,23 +1,14 @@
 /* matching device: -mvu0-use-vf1-vf31 enables the VU0 moves in the translation matrix. */
+#include "game/entity/CarEntity.h"
 #include "m2c_ee_packed.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 /* matching device: vf0 supplies the homogeneous origin. */
 register Vec unit asm("vf0");
 
-struct Name { s128 lo, hi; };
+typedef simd::Octaword Name;
 struct Matrix {
     s128 x, y, z, w;
-};
-
-/* Layout inferred from the matrix copies and the model calls. Names are guesses. */
-struct Actor {
-    u8 pad[0x30];
-    s128 position;
-    u8 pad40[0x180];
-    void *model;
-    u8 pad1C4[0x8C];
-    Matrix pending;
 };
 
 extern "C" {
@@ -66,13 +57,13 @@ static inline s32 find(void *parts, const Name &key)
     return func_00256444(parts, name);
 }
 
-extern "C" s32 func_005CC05C(Actor *self, s128 key, Matrix *out)
+extern "C" s32 CarEntity_getMatrix(CarEntity *self, s128 key, Matrix *out)
 {
     if (m2c_ee_eq128(key, D_007171B0)) {
-        *out = self->pending;
+        *out = *(Matrix *)self->drag;
         Matrix copy, m;
         identity(copy, m);
-        self->pending = copy;
+        *(Matrix *)self->drag = copy;
         return true;
     }
     if (m2c_ee_eq128(key, D_007171C0)) {
@@ -80,7 +71,7 @@ extern "C" s32 func_005CC05C(Actor *self, s128 key, Matrix *out)
         s32 index;
         if (!self->model || !(parts = func_00268AA4(self->model)) || (index = find(parts, D_007171D0)) < 0) {
             Matrix copy, m;
-            translate(copy, m, self->position);
+            translate(copy, m, (s128)self->position);
             *out = copy;
             return true;
         }

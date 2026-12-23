@@ -25,7 +25,7 @@ extern "C" {
 extern char D_00699D38[];
 extern const char D_006F0AC0[], D_006F0C20[], D_006F0BE0[];
 void func_002A7CF0(f32 *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void *func_002A8F60(void *, const Name *);
 void func_002A88C0(void *, const char *, s32);
 void func_002A8988(void *, f32, f32, f32);
@@ -72,7 +72,7 @@ extern "C" void func_00295A84(Panel *self)
     Cursor next, old;
     void *group = self->owner->group;
     func_002A7CF0(&self->scale);
-    func_0035AB88(&name, D_006F0AC0);
+    Octaword_fromText(&name, D_006F0AC0);
     void *item = func_002A8F60(group, &name);
     if (item) {
         func_002A88C0(item, D_006F0C20, self->ready);

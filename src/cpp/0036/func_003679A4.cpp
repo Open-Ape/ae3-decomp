@@ -34,7 +34,7 @@ extern WeightName D_00714D80;
 extern char D_00714DA0[];
 void *func_00367988(void *, void **);
 void *func_002716BC(void);
-WeightName func_0035AB88(const char *) throw();
+WeightName Octaword_fromText(const char *) throw();
 s32 func_003713F8(void *, const QuadwordPair *);
 }
 
@@ -56,7 +56,7 @@ static inline f32 lookup()
 {
     union { s32 i; f32 f; } value;
     void *table = func_002716BC();
-    const WeightName &key = func_0035AB88(D_00714DA0);
+    const WeightName &key = Octaword_fromText(D_00714DA0);
     value.i = func_003713F8(table, &key);
     return value.f;
 }

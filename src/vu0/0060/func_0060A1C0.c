@@ -18,13 +18,13 @@ typedef struct {
     s32 f124;
 } Obj;
 
-void func_0037A6DC(void *, f32);
+void Timer_set(void *, f32);
 void func_00379864(void *);
 
 void func_0060A1C0(Obj *p, s32 a1, s32 a2)
 {
-    func_0037A6DC(&p->f24, 0.0f);
-    func_0037A6DC(&p->f28, 0.0f);
+    Timer_set(&p->f24, 0.0f);
+    Timer_set(&p->f28, 0.0f);
     p->f2C = a1;
     func_00379864(p->f30);
     func_00379864(p->fA0);

@@ -76,7 +76,7 @@ void func_0013AEB0();
 bool func_0026CC60();
 /* matching device: the matched definition returns an untyped pointer. */
 Table *func_002716BC();
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s32 func_003713F8(Table *, Name);
 /* matching device: the matched definition returns an untyped pointer. */
 s32 func_0038AA78(void *, s32);
@@ -200,7 +200,7 @@ extern "C" void func_00138A5C()
         if (input->y != 0.0f) {
             Table *table = func_002716BC();
             f32 rate = 0.1f;
-            u8 differs = func_003713F8(table, func_0035AB88(D_006C90F8));
+            u8 differs = func_003713F8(table, Octaword_fromText(D_006C90F8));
             differs ^= 1;
             if (differs)
                 rate = -0.1f;

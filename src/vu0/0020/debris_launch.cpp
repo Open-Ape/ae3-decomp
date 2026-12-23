@@ -65,7 +65,7 @@ f32 func_0036F548(void *, f32, f32);
 s32 func_0036F508(void *, s32, s32);
 Vec func_00359D08();
 void func_0020D244(Vec, Vec, f32, f32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_00165578(Handle *, const Name *, s128);
 void func_0020D07C(Debris *, Handle *, f32);
 Effect *func_001652F0(Handle *);
@@ -102,7 +102,7 @@ extern "C" void func_0020C62C(Debris *self, s128 direction, f32 duration, f32 st
         func_0020D244(self->position, (Vec)direction, strength, 1.0f);
         Handle handle;
         Name name;
-        func_0035AB88(&name, D_006E08B0);
+        Octaword_fromText(&name, D_006E08B0);
         func_00165578(&handle, &name, 0);
         func_0020D07C(self, &handle, gravity);
         func_001652F0(&handle)->scale = 1.25f;

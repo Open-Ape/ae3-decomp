@@ -37,7 +37,7 @@ extern s8 D_0072D3C8;
 extern Name D_006DF030; /* cancelDress */
 void func_004D6118(Name *);
 void func_0020AD90(s32 *, s32, s32, s32, s32);
-void func_0020B0E4(s32);
+void entities_setRunningKinds(s32);
 void func_0020C5CC(s32);
 void func_00292D64();
 void func_00292D74();
@@ -77,7 +77,7 @@ void *func_004D61F8(Handler *self)
     struct { Name key; s32 data[4]; } local;
     if (!self->started) {
         func_0020AD90(local.data, 2, 0, 0, 0);
-        func_0020B0E4(local.data[0]);
+        entities_setRunningKinds(local.data[0]);
         func_0020C5CC(0);
         func_00292D64();
         self->started = 1;

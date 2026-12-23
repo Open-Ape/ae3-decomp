@@ -15,8 +15,8 @@ s32 sprintf(char *, const char *, ...);
 s32 func_001E8D68(char *, char *);
 s32 func_003704E8(s32);
 s32 func_0038AA78(void *, s32);
-void func_0020B0E4(s32);
-void func_0020B114(void);
+void entities_setRunningKinds(s32);
+void entities_clearRunsAlways(void);
 void func_001F0268(s32);
 
 s32 func_004EF700(Obj *self) {
@@ -28,8 +28,8 @@ s32 func_004EF700(Obj *self) {
         PLACE_LABEL(func_003704E8(self->handle), m2c_ee_vec4_bits(64.0f, 200.0f, 1.0f, 1.0f));
         self->state++;
     } else if (func_0038AA78(D_00699D38, 0) == 5) {
-        func_0020B0E4(-1);
-        func_0020B114();
+        entities_setRunningKinds(-1);
+        entities_clearRunsAlways();
         func_001F0268(func_003704E8(self->handle));
         return 0;
     }

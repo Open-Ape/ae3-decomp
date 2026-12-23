@@ -67,12 +67,12 @@ Sprite *func_002886C0(s32);
 void func_00288AB0(Sprite *, s32, s32, s32);
 void func_00288BD4(Sprite *, s32, u8);
 void func_00288530(s32);
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 s32 func_00362178(const Name &);
 s32 func_00362A4C(const char *, bool);
 void func_00362C94(s32);
 void func_00362DA4(void *, f32);
-f32 func_0036DA14(f32);
+f32 fastSin(f32);
 s32 func_003704E8(s32);
 s32 func_00370660(f32);
 void *func_0038AA78(Pad *, s32);
@@ -154,7 +154,7 @@ extern "C" void func_004EA04C(Demo *self, Step *step)
         }
         void *mgr = manager();
         self->slot = func_0038AE10(mgr, 1, 33);
-        func_0038B5C0(mgr, self->slot, "monitor", "sample_end", func_0035AB88("default"));
+        func_0038B5C0(mgr, self->slot, "monitor", "sample_end", Octaword_fromText("default"));
         func_0038B954(mgr, self->slot, 0);
         func_001E45A0((void *)func_003704E8(func_0038BB5C(mgr, self->slot)), 0);
         func_0038BC98(mgr, self->slot, Vec4(0.078125f, 0.74999994f, 0.0f, 0.0f));
@@ -207,7 +207,7 @@ extern "C" void func_004EA04C(Demo *self, Step *step)
         if ((s32)func_0038AA78(pad, 0) == 5 || (s32)func_0038AA78(pad, 0) == 6 ||
             (s32)func_0038AA78(pad, 0) == 9 || self->timer < 0.0f) {
             if (self->timer >= 0.0f)
-                func_00362178(func_0035AB88("COM3_NSYS_OK"));
+                func_00362178(Octaword_fromText("COM3_NSYS_OK"));
             func_0025B284(step, 8);
             func_0025B208(step, 6, 0);
         }
@@ -235,7 +235,7 @@ extern "C" void func_004EA04C(Demo *self, Step *step)
     }
     Sprite *title = self->title;
     self->angle += 3.1415927f / D_00635484;
-    f32 offset = func_0036DA14(self->angle) * 8.0f;
+    f32 offset = fastSin(self->angle) * 8.0f;
     title->x = 0.0f;
     title->y = offset;
 }

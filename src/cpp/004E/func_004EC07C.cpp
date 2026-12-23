@@ -1,10 +1,10 @@
 // std::vector<T>::_M_insert_aux(iterator, const T &) (GCC 3.2 libstdc++ shape), T = { s32 key; std::vector<U> v; },
-// sizeof(U) = 44. func_004EC968 = __uninitialized_copy_aux for U, func_004EC9D8 = the same for T,
-// func_004EC750 = vector<U>::operator=, func_004ED37C = _Vector_base<U>(n, a), func_004ED00C = _Vector_alloc_base<U>(a),
-// func_004ED01C = ~_Vector_base<U>, func_004ED08C = __destroy_aux for U, func_004ED004 = ~allocator,
-// func_004ECE6C = ~T (out of line), func_0044E420 = the node allocator's allocate.
-// Retail inlines _Vector_base(n, a) only in the copy of *(finish - 1) and reads that element's size relative to
-// finish; Inner2 and the expanded first construction imitate that. The other two copies use T's own copy constructor.
+// sizeof(U) = 44. func_004EC968 = __uninitialized_copy_aux for U, func_004EC9D8 = the same for T, func_004EC750 =
+// vector<U>::operator=, func_004ED37C = _Vector_base<U>(n, a), func_004ED00C = _Vector_alloc_base<U>(a),
+// func_004ED01C = ~_Vector_base<U>, func_004ED08C = __destroy_aux for U, func_004ED004 = ~allocator, func_004ECE6C =
+// ~T (out of line), func_0044E420 = the node allocator's allocate. Retail inlines _Vector_base(n, a) only in the
+// copy of *(finish - 1) and reads that element's size relative to finish; Inner2 and the expanded first construction
+// imitate that. The other two copies use T's own copy constructor.
 #include "common.h"
 typedef unsigned int size_t;
 typedef int ptrdiff_t;

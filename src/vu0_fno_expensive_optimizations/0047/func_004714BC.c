@@ -15,7 +15,7 @@ void func_0010CD9C();
 void func_0010D080();
 _Bool func_0010E7F0();
 void func_0010EFE0();
-int func_00221644(void);
+int getPlayer(void);
 void func_00277118(void *, u32, f32);
 s32 func_0047439C();
 extern s64 D_006A2F28;
@@ -61,7 +61,7 @@ void func_004714BC(void *self)
     }
 
     case 1: {
-        void *target = (void *)func_00221644();
+        void *target = (void *)getPlayer();
         if (func_001062DC(M2C_FIELD(self, Vec *, 0xF0)) < 40.0f) {
             s64 serial = D_006A2F28++;
             func_00105998((R *)sp, (const char *)&D_006BF490, 0, 0, serial);

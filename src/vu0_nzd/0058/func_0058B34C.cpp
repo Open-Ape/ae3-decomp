@@ -80,7 +80,7 @@ s32 func_003439A0(Actor *, s32);
 void func_003451C0(Actor *, f32);
 s128 func_003451A0(Actor *);
 NodeHandle *func_00344D90(Actor *);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s128 func_0044BD3C(f32, f32, f32, f32);
 void *func_00165518(void *, const Name &, s128, s128);
 Effect *func_0016533C(Handle *);
@@ -98,7 +98,7 @@ static inline void startEffect(Blade *blade, f32 size)
     blade->active = false;
     *position = *blade->source;
     Handle handle;
-    Name name = func_0035AB88(D_0070B6C0);
+    Name name = Octaword_fromText(D_0070B6C0);
     func_00165518(&handle, name, blade->position, func_0044BD3C(size, size, size, 0.0f));
     blade->handle = handle;
     func_0016533C(&blade->handle)->position = position;

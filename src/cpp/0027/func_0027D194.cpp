@@ -17,7 +17,7 @@ struct Entry {
     int index, id;
 };
 extern "C" {
-void func_0051C564(Element *, const Element *);
+void Scene_DirLight_copy_construct(Element *, const Element *);
 void func_0051A980(Vector *, Element *, const Element *);
 void func_00441F40(void *);
 void func_0027B50C(Shared *, const Entry &);
@@ -27,7 +27,7 @@ int func_0027D194(Owner *self, const Element &val)
     Shared *shared = self->shared;
     if (shared->items.finish != shared->items.end) {
         if (shared->items.finish)
-            func_0051C564(shared->items.finish, &val);
+            Scene_DirLight_copy_construct(shared->items.finish, &val);
         ++shared->items.finish;
     } else {
         func_0051A980(&shared->items, shared->items.finish, &val);

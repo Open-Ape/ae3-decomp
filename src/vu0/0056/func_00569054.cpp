@@ -36,7 +36,7 @@ s32 func_00313A88(Timer *);
 s32 func_00316174(Action *, s32);
 f32 func_00313B20(Timer *);
 f32 func_00313B4C(Timer *);
-f32 func_0036DBF4(f32);
+f32 fastCos(f32);
 void func_00276598(Model *, f32);
 void func_00569594(Action *);
 void func_00569670(Action *);
@@ -69,7 +69,7 @@ s32 func_00569054(Action *p, s32 flags)
         f32 phase = func_00313B20(timer) / func_00313B4C(timer);
         f32 start = p->start;
         f32 end = p->end;
-        f32 t = (1.0f - func_0036DBF4(phase * 3.1415927f)) * 0.5f;
+        f32 t = (1.0f - fastCos(phase * 3.1415927f)) * 0.5f;
         func_00276598(actor->model, start * (1.0f - t) + end * t);
         func_00569594(p);
     } else {

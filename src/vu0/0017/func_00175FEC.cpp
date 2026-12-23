@@ -58,9 +58,9 @@ inline void *operator new(__SIZE_TYPE__, void *p) throw() { return p; }
 extern "C" {
 extern u8 D_006354E9, D_006354E0;
 extern const Name D_006CE750;
-s32 func_0020B470(Handle *);
-Part *func_00221644();
-void *func_0020B3F4(Handle *, Part *);
+s32 EntityHandle_isValid(Handle *);
+Part *getPlayer();
+void *EntityHandle_assign(Handle *, Part *);
 Part *func_0020B468(Handle *);
 s128 func_00235940(Part *, s128);
 Matrix func_00277E6C(Body *, const Name &);
@@ -107,11 +107,11 @@ extern "C" s32 func_00175FEC(Self *self, Context *ctx)
         union { Matrix scratch; Packed copy; };
     } frame;
 
-    if (!func_0020B470(&self->actor->track)) {
-        Part *part = func_00221644();
-        func_0020B3F4(&self->actor->track, part);
+    if (!EntityHandle_isValid(&self->actor->track)) {
+        Part *part = getPlayer();
+        EntityHandle_assign(&self->actor->track, part);
     }
-    if (func_0020B470(&self->actor->track)) {
+    if (EntityHandle_isValid(&self->actor->track)) {
         Actor *actor = self->actor;
         actor->target = func_00235940(actor->track.ptr, actor->body->position);
         Actor *next = self->actor;

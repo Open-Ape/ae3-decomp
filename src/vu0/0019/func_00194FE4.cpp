@@ -79,7 +79,7 @@ extern const Name D_006D1CE0, D_006D1D20;
 extern Name D_006D1D00;
 extern u8 D_00698E48[];
 extern f32 D_00635488;
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 s32 atoi(const char *);
 f32 atoff(const char *);
 s32 strcmp(const char *, const char *);
@@ -90,8 +90,8 @@ void func_0017DA10(void *, f32);
 Matrix func_00277E6C(Model *, const Name &) throw();
 f32 func_0036F548(void *, f32, f32);
 f32 func_0036F4D4(void *);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 /* matching device: vector types; the definition uses 128-bit integers. */
 Vec func_00181BF0(const Vec *, const Vec *, f32);
 void func_0018210C(Piece *, void *, const Vec *, const Vec *, const Name *, const Name *, void *, f32, f32);
@@ -131,13 +131,13 @@ static inline void Start(Piece *piece, State *state, const Vec &pos, const Vec &
 
 extern "C" void func_00194FE4(Self *self, s32, s32, char **argv)
 {
-    Name cmd = func_0035AB88(argv[0]);
+    Name cmd = Octaword_fromText(argv[0]);
     Name c;
 
     c = D_006D1CE0;
     if (cmd == c) {
         Launcher *launcher = self->state->launcher;
-        Matrix m = func_00277E6C(self->state->model, func_0035AB88(argv[1]));
+        Matrix m = func_00277E6C(self->state->model, Octaword_fromText(argv[1]));
         Vec velocity;
         Target *target = self->state->target;
         if (target) {
@@ -148,8 +148,8 @@ extern "C" void func_00194FE4(Self *self, s32, s32, char **argv)
                 f32 zero = 0.0f;
                 f32 angle = func_0036F548(D_00698E48, -3.1415927f, 3.1415927f);
                 f32 radius = launcher->spread * func_0036F4D4(D_00698E48);
-                f32 x = func_0036DBF4(angle);
-                f32 z = func_0036DA14(angle);
+                f32 x = fastCos(angle);
+                f32 z = fastSin(angle);
                 goal = __builtin_mips5900_vadd(15, goal, Scale(MakeVec(x, zero, z, 1.0f), radius), goal);
             }
             velocity = func_00181BF0(&m.pos, &goal, 50.0f);

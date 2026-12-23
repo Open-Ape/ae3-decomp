@@ -34,7 +34,7 @@ extern u8 D_00698E48[];
 extern const Names D_006FB110;
 void func_002C66A4(Self *);
 void func_002C773C(Self *, u32, f32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 func_0036252C(Name *, s128, s32, s32, s32, s32, s32, f32);
 u32 func_0036F444(void *);
 
@@ -51,7 +51,7 @@ void func_002C88E4(Self *self) {
             u32 pick = (func_0036F444(D_00698E48) >> 16) % 3;
 
             self->timer -= 0.5f;
-            func_0035AB88(&name, names.name[pick]);
+            Octaword_fromText(&name, names.name[pick]);
             func_0036252C(&name, self->position, 0x40, 0x40, 0, 0, 0, 1.0f);
         }
         if (self->height < -12.5f) self->height = -12.5f;

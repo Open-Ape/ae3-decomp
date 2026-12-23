@@ -24,7 +24,7 @@ s32 func_00313A88(Timer *);
 f32 func_00313B20(Timer *);
 f32 func_00313B4C(Timer *);
 s32 func_00316174(Action *, s32);
-f32 func_0036DBF4(f32);
+f32 fastCos(f32);
 extern const State D_00707F30;
 
 s32 func_00572084(Action *p, s32 arg)
@@ -52,7 +52,7 @@ s32 func_00572084(Action *p, s32 arg)
     f32 end;
     /* matching device: load the endpoint after the clamp and before reusing f0 for pi. */
     asm("lwc1 %0,%1" : "=f"(end) : "m"(p->end), "f"(t) : "$f0");
-    f32 weight = (1.0f - func_0036DBF4(t * 3.1415927f)) * 0.5f;
+    f32 weight = (1.0f - fastCos(t * 3.1415927f)) * 0.5f;
     func_00276598(p->owner->model, start * (1.0f - weight) + end * weight);
     if (func_00313A88(timer))
         p->owner->model->flag = true;

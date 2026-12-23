@@ -6,7 +6,7 @@ typedef struct { u128 a, b; } Name;
 s32 func_0037052C(s32);
 s32 func_003704E8(s32);
 void func_001F0268(void *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 func_001E8BE8(const char *, const char *, const Name *);
 void func_001E3F70(void *);
 void func_001E7708(void *, s128);
@@ -30,7 +30,7 @@ void func_002B5774(TextMessage *p, const char *a, const char *b)
     f32 level;
     if ((u8)func_0037052C(p->handle))
         func_001F0268(get(p));
-    func_0035AB88(&key, p->styleName);
+    Octaword_fromText(&key, p->styleName);
     level = 1.0f;
     p->handle = func_001E8BE8(a, b, &key);
     func_001E3F70(get(p));

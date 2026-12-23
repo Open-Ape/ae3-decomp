@@ -32,7 +32,7 @@ void func_002EC93C(Obj *, s32);
 void func_002ED3DC(Obj *, s32, void *);
 void func_002EC0C0(Obj *);
 void func_002EB964(Obj *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_0028FA34(s32, Name *, f32, f32);
 
 static inline f32 maximum(f32 a, f32 b)
@@ -62,7 +62,7 @@ void func_002ED8E4(Obj *self, void *arg1)
         __asm__ volatile("" : : "r"(self));
         if (self->active) {
             Name n;
-            func_0035AB88(&n, D_00701C50);
+            Octaword_fromText(&n, D_00701C50);
             func_0028FA34(self->handle, &n, 1.0f, 1.0f);
         }
         func_0025B2AC(arg1);

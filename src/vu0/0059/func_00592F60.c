@@ -30,7 +30,7 @@ typedef struct {
     void *target;
     s32 count;
 } Timer;
-u32 func_00329E88(void *, v4sf, v4sf);
+u32 BulletEntity_mgc_wave_create(void *, v4sf, v4sf);
 
 s32 func_00592F60(Timer *self)
 {
@@ -52,7 +52,7 @@ s32 func_00592F60(Timer *self)
         v4sf unit = __builtin_mips5900_vmulf(15, d, inv, squared);
         v4sf delta = __builtin_mips5900_vmulf(15, unit, 8.0f, unit);
         v4sf pos = __builtin_mips5900_vadd(15, m->position, delta, unit);
-        func_00329E88(self->target, pos, unit);
+        BulletEntity_mgc_wave_create(self->target, pos, unit);
     }
     return 0;
 }

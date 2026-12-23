@@ -7,7 +7,7 @@ void func_001AC620(void *);
 void *func_00207F78(void);
 s32 *func_002716BC(void);
 typedef struct { s128 lo, hi; } Name;
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void func_00371424(s32 *, Name *, s32);
 int snprintf(char *, u32, const char *, ...);
 extern M2C_UNK D_006AC4E8;
@@ -54,7 +54,7 @@ s32 func_001AB340(void *self)
 
     snprintf(buffer, 0x20, D_006D3CF0, func_00207F78());
     target = func_002716BC();
-    name = func_0035AB88(buffer);
+    name = Octaword_fromText(buffer);
     func_00371424(target, &name, 1);
     return 0;
 }

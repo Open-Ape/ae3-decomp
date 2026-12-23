@@ -93,7 +93,7 @@ void func_0010D080(void *, u128);
 s32 func_0010E7F0(void *, s32);
 void func_0010EFE0(void *, const char *);
 s32 func_00112CC4();
-Node *func_00221644();
+Node *getPlayer();
 /* matching device: null is passed as a word here; the definition takes a name. */
 s32 func_0047439C(Self *, s32);
 extern const char D_006BE938[], D_006BE958[], D_006BE978[], D_006BF418[];
@@ -113,7 +113,7 @@ static inline void flash(Self *self)
     if (self->emitter.active) {
         if (!self->fired) {
             self->fired = 1;
-            func_0010D080(self->model->bytes + 0x7E0, add(func_00221644()->position, vec(0.0f, 15.0f, 0.0f, 0.0f)));
+            func_0010D080(self->model->bytes + 0x7E0, add(getPlayer()->position, vec(0.0f, 15.0f, 0.0f, 0.0f)));
             func_0010CD14(self->model->bytes + 0x7E0);
         }
     }

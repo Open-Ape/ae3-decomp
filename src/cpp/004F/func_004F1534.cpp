@@ -27,7 +27,7 @@ s32 **func_0021AEC0(const Name &, s32, s32);
 void func_0023736C(void);
 void *func_00237FC0(void);
 s32 func_0025B980(Menu *);
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 
 void *func_004F1534(State *self)
 {
@@ -51,8 +51,8 @@ void *func_004F1534(State *self)
     cycle:
             if (D_00647930) {
                 Name names[] = {
-                    func_0035AB88(D_006E75F0), func_0035AB88(D_006E75F8),
-                    func_0035AB88(D_006E7600), func_0035AB88(D_006E7610)
+                    Octaword_fromText(D_006E75F0), Octaword_fromText(D_006E75F8),
+                    Octaword_fromText(D_006E7600), Octaword_fromText(D_006E7610)
                 };
                 s32 i = D_00647CAC++;
                 if (D_00647CAC >= 4)
@@ -62,12 +62,12 @@ void *func_004F1534(State *self)
 #endif
             {
                 Name names[] = {
-                    func_0035AB88(D_006E7620), func_0035AB88(D_006E7610),
-                    func_0035AB88(D_006E7628), func_0035AB88(D_006E7610),
-                    func_0035AB88(D_006E7630), func_0035AB88(D_006E7610),
-                    func_0035AB88(D_006E75F8), func_0035AB88(D_006E7610),
-                    func_0035AB88(D_006E75F0), func_0035AB88(D_006E7610),
-                    func_0035AB88(D_006E7638)
+                    Octaword_fromText(D_006E7620), Octaword_fromText(D_006E7610),
+                    Octaword_fromText(D_006E7628), Octaword_fromText(D_006E7610),
+                    Octaword_fromText(D_006E7630), Octaword_fromText(D_006E7610),
+                    Octaword_fromText(D_006E75F8), Octaword_fromText(D_006E7610),
+                    Octaword_fromText(D_006E75F0), Octaword_fromText(D_006E7610),
+                    Octaword_fromText(D_006E7638)
                 };
                 s32 i = D_00647CAC++;
                 if (D_00647CAC >= 11)

@@ -50,8 +50,8 @@ struct Machine {
 extern "C" {
 void func_00441F40(Matrix *);
 s128 func_0044BD3C(f32, f32, f32, f32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 
 extern Save D_00649910;
@@ -61,7 +61,7 @@ extern void *D_0064943C;
 extern s32 D_00649DC4;
 /* matching device: the matched definition takes the last argument as a word. */
 void func_0052A418(Machine *, s32, s32, const char *, s32, Screen *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void *func_00281870();
 void *func_002818B8(void *, const Name *);
 void func_0027CE10(void *);
@@ -106,8 +106,8 @@ static inline s128 Point(s128 v)
 static inline Matrix &RotY(Matrix &m, f32 angle)
 {
     func_00441F40(&m);
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     s128 x = Pack(c, 0.0f, -s, 0.0f);
     s128 y = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f);
     s128 z = func_0044BD3C(s, 0.0f, c, 0.0f);
@@ -122,8 +122,8 @@ static inline Matrix &RotY(Matrix &m, f32 angle)
 static inline Matrix &RotX(Matrix &m, f32 angle)
 {
     func_00441F40(&m);
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     s128 x = Pack(1.0f, 0.0f, 0.0f, 0.0f);
     s128 y = func_0044BD3C(0.0f, c, s, 0.0f);
     s128 z = func_0044BD3C(0.0f, -s, c, 0.0f);
@@ -183,7 +183,7 @@ extern "C" void func_00297A30(Machine *self, Screen *screen)
 
     Name name;
     void *manager = func_00281870();
-    func_0035AB88(&name, D_006F0DC8);
+    Octaword_fromText(&name, D_006F0DC8);
     void *set = func_002818B8(manager, &name);
     func_0027CE10(set);
 
@@ -235,7 +235,7 @@ extern "C" void func_00297A30(Machine *self, Screen *screen)
         tmp.row[3] = Point(at);
         world = tmp;
 
-        func_0035AB88(&name, ((const Layout *)(off + (int)base))->name);
+        Octaword_fromText(&name, ((const Layout *)(off + (int)base))->name);
         self->models[i] = func_0027F8CC(set, &name, &world, 0);
         func_0026AEEC(self->models[i], Pack(0.3f, 0.3f, 0.3f, 1.0f), 1.0f);
         if (!((u8 *)(i + (int)self))[0x160])
@@ -248,11 +248,11 @@ extern "C" void func_00297A30(Machine *self, Screen *screen)
         turn = RotY(tmp, 3.141592026f);
         world = Multiply(product, turn, world);
         world.row[3] = Point(Pack(0.0f, -0.5f, 10.0f, 0.0f));
-        func_0035AB88(&name, D_006F0DD0);
+        Octaword_fromText(&name, D_006F0DD0);
         self->hand = func_0027F8CC(set, &name, &world, 0);
     }
     void *motion = self->hand->motion;
-    func_0035AB88(&name, D_006F0DE0);
+    Octaword_fromText(&name, D_006F0DE0);
     func_0023C3D8(motion, &name);
     self->selected = -1;
 

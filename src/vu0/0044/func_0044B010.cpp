@@ -1,8 +1,11 @@
-#include "common.h"
+#include "game/entity/boss_bossBase.h"
+#include "game/entity/boss_Util_MotionCamera.h"
 
 typedef int Words __attribute__((vector_size(16)));
 typedef long long Pair __attribute__((vector_size(16)));
 typedef float Vec __attribute__((vector_size(16)));
+
+static inline s128 &Bits(simd::Vector &v) { return *(s128 *)&v; }
 
 /* matching device: pack scalar pairs in general registers before the final vector pack. */
 static inline s128 Pack(f32 x, f32 y, f32 z, f32 w)
@@ -14,24 +17,17 @@ static inline s128 Pack(f32 x, f32 y, f32 z, f32 w)
 }
 
 /* Inferred from camera flags, model calls, and the state dispatch. */
-struct Camera { u8 pad[0xD4], done, event; };
-struct Actor {
-    u8 pad[0x60];
-    s32 state;
-    u8 gap64[8];
-    f32 delay;
-    u8 gap70[8], paused, gap79[0x67];
-    void *model;
-    u8 gapE4[12];
-    s128 position, facing;
-    u8 gap110[0x30];
+struct Actor : boss_bossBase {
+    u8 gap124[0x110 + 0x30 - 0x124];
     void *other;
     u8 gap144[4];
     f32 timer;
-    Camera *camera;
+    boss_Util_MotionCamera *camera;
     u8 transform[0x310];
     void *resource;
     u8 gap464[0x1DC], fade[0x80];
+
+    Actor();
 };
 
 struct Matrix {
@@ -52,9 +48,9 @@ void func_00104470(Actor *, s32);
 void func_00105378(void *);
 void func_00105388(void *, Matrix);
 void func_00106094(s128, s32);
-void func_00107D28(Camera *, const char **, s32, const char *);
-void func_00107E28(Camera *, s32);
-void func_00107FC0(Camera *);
+void boss_Util_MotionCamera_construct(boss_Util_MotionCamera *, const char **, s32, const char *);
+void func_00107E28(boss_Util_MotionCamera *, s32);
+void func_00107FC0(boss_Util_MotionCamera *);
 void func_001085EC();
 void func_00108990(const char *, f32);
 void func_0010B334(void *);
@@ -91,8 +87,8 @@ static inline Matrix Translate(s128 t)
 /* matching device: inline both exit paths to retain their different call orders. */
 static inline __attribute__((always_inline)) void Finish(Actor *p, bool skip)
 {
-    p->facing = Pack(0, 0, -1, 0);
-    p->position = Pack(0, 0, 800, 0);
+    Bits(p->direction) = Pack(0, 0, -1, 0);
+    Bits(p->origin) = Pack(0, 0, 800, 0);
     func_0010EFE0(p->model, D_006B83F8);
     func_0010EFE0(skip ? p->model : p->other, D_006B83F8);
     func_0010EFE0(skip ? p->other : p->model, D_006B83F8);
@@ -100,7 +96,7 @@ static inline __attribute__((always_inline)) void Finish(Actor *p, bool skip)
     func_001043E8(p, 2, 1);
     if (skip && p->camera)
         func_00107FC0(p->camera);
-    p->delay = 3.0f;
+    p->stepDelay = 3.0f;
     func_00105378(p->transform);
     func_00108990(D_006B8D50, 0);
     p->timer = 0;
@@ -122,8 +118,8 @@ extern "C" void func_0044B010(Actor *p)
 {
     bool skip = false;
     s32 state = -1;
-    if (!p->paused && !(p->delay > 0.0f))
-        state = p->state;
+    if (!p->awaitsMotion && !(p->stepDelay > 0.0f))
+        state = p->step;
     switch (state) {
     case 0: {
         if (!p->resource) {
@@ -132,10 +128,10 @@ extern "C" void func_0044B010(Actor *p)
             break;
         }
         D_0072C6B8 = 0;
-        p->position = Pack(0, 0, 0, 0);
-        p->facing = Pack(0, 0, 1, 0);
-        Camera *cam = (Camera *)::operator new(0xF0);
-        func_00107D28(cam, D_006A3268, 4, D_006B9288);
+        Bits(p->origin) = Pack(0, 0, 0, 0);
+        Bits(p->direction) = Pack(0, 0, 1, 0);
+        boss_Util_MotionCamera *cam = (boss_Util_MotionCamera *)::operator new(sizeof(boss_Util_MotionCamera));
+        boss_Util_MotionCamera_construct(cam, D_006A3268, 4, D_006B9288);
         p->camera = cam;
         func_00107E28(cam, 1);
         func_00108990(D_006B9298, 0);
@@ -158,12 +154,12 @@ extern "C" void func_0044B010(Actor *p)
             func_0026CE64(0.2f);
             D_0072C6D0 = 0;
         }
-        if (p->camera->event) {
+        if (p->camera->advanced) {
             func_0026CDE0(0.00001f);
             D_0072C6D0 = 4;
             D_0072C6B8++;
         }
-        if (p->camera->done)
+        if (p->camera->ended)
             func_00104470(p, 1);
         break;
     case 3:

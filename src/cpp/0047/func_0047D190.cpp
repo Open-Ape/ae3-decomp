@@ -34,12 +34,12 @@ extern const char D_006C00D0[], D_006C0100[], D_006BFB40[];
 void func_00104470(Object *, s32);
 void func_0010CD64(void *, f32);
 void func_0010D080(void *, s128);
-Target *func_00221644();
+Target *getPlayer();
 void func_0010EFE0(void *, const char *);
 void func_00104434(Object *, s32);
 void func_00108990(const char *, f32);
-void func_0035AB88(Name *, const char *);
-Object *func_0020B130(const Name &);
+void Octaword_fromText(Name *, const char *);
+Object *entities_find_0020B130(const Name &);
 void func_001043E8(Object *, s32, u8);
 
 /* matching device: inline the post-increment to preserve the load and store order. */
@@ -64,7 +64,7 @@ void func_0047D190(Object *p)
         p->timer = 3.0f;
         break;
     case 2: {
-        Target *target = func_00221644();
+        Target *target = getPlayer();
         Params params;
         params.dir = 0;
         params.pos = 0;
@@ -85,10 +85,10 @@ void func_0047D190(Object *p)
         Name spare;
         Name key;
         func_00108990(D_006C00D0, 2.0f);
-        func_0035AB88(&key, D_006C0100);
-        if (func_0020B130(key)->state != 2) {
-            func_0035AB88(&key, D_006C0100);
-            func_001043E8(func_0020B130(key), 2, 1);
+        Octaword_fromText(&key, D_006C0100);
+        if (entities_find_0020B130(key)->state != 2) {
+            Octaword_fromText(&key, D_006C0100);
+            func_001043E8(entities_find_0020B130(key), 2, 1);
         }
         func_00104470(p, 1);
         break;

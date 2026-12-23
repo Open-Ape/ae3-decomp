@@ -20,7 +20,7 @@ struct Action {
 extern "C" {
 extern f32 D_00635488;
 extern s128 D_007176B0;
-Actor *func_0020B150(const char *);
+Actor *entities_find_0020B150(const char *);
 /* matching device: both arguments are pointers; the definition takes the same words as integers. */
 void func_0023C3D8(Motion *, const Name *);
 void func_0023C898(Motion *, f32);
@@ -84,7 +84,7 @@ s32 func_005D1624(Action *self, Owner *owner)
         func_0023C898(motion, t);
         func_00268B04(model, t);
     } else {
-        Actor *actor = func_0020B150(self->source);
+        Actor *actor = entities_find_0020B150(self->source);
         f32 rate = actor->vt->find(actor, D_007176B0)->number;
         Model *model = owner->model;
         Motion *motion = model->motion;

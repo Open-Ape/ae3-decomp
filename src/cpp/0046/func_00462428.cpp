@@ -38,7 +38,7 @@ struct Obj_00462428 {
 };
 
 extern "C" {
-void func_0035AB88(Name *, const char *) throw();
+void Octaword_fromText(Name *, const char *) throw();
 void func_00462E90(void *, Rec_00462428 *) throw();
 void func_00462EF0(void *, const v4si &) throw();
 }
@@ -47,7 +47,7 @@ extern "C" void func_00462428(Obj_00462428 *self, Rec_00462428 *rec)
 {
     v4si v = rec->name;
     Name n;
-    func_0035AB88(&n, self->label);
+    Octaword_fromText(&n, self->label);
     if (!Differs(v, n.q0)) {
         func_00462E90(self->list14, rec);
         v4si value = rec->value;

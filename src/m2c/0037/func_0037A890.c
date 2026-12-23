@@ -1,7 +1,7 @@
 #include "common.h"
 
-u8 func_00221668();
+u8 isPlayer();
 
 s32 func_0037A890(s32 arg0) {
-    return func_00221668(arg0);
+    return isPlayer(arg0);
 }

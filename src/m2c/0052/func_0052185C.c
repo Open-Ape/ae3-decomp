@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_0035AB88(void *, const char *);
+void Octaword_fromText(void *, const char *);
 s32 strcmp(const char *, const char *);
 extern char D_006EE7E8[];
 
@@ -23,7 +23,7 @@ loop_2:
         temp_t6 = var_s3 * 0x10;
         var_s3 += 1;
         temp_s0 = *(const char **)(M2C_FIELD(arg0, u8 **, 0) + temp_t6);
-        if ((strcmp(D_006EE7E8, temp_s0) == 0) || (var_s1 += 0x20, func_0035AB88(sp, temp_s0), var_s2 += 1, M2C_FIELD(var_s1, s128 *, -0x20) = M2C_FIELD(sp, s128 *, 0x0), M2C_FIELD(var_s1, s128 *, -0x10) = M2C_FIELD(sp, s128 *, 0x10), ((var_s2 < arg2) != 0))) {
+        if ((strcmp(D_006EE7E8, temp_s0) == 0) || (var_s1 += 0x20, Octaword_fromText(sp, temp_s0), var_s2 += 1, M2C_FIELD(var_s1, s128 *, -0x20) = M2C_FIELD(sp, s128 *, 0x0), M2C_FIELD(var_s1, s128 *, -0x10) = M2C_FIELD(sp, s128 *, 0x10), ((var_s2 < arg2) != 0))) {
             if (var_s3 < temp_s4) {
                 goto loop_2;
             }

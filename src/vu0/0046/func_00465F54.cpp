@@ -46,7 +46,7 @@ s128 func_001063BC(s128);
 void func_0010EFE0(void *, const char *);
 void func_00104470(Actor *, s32);
 s32 func_001651E4(Handle *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s128 func_0044BD3C(f32, f32, f32, f32);
 void func_00165518(Handle *, const Name *, s128, s128);
 void func_0010CD14(void *);
@@ -134,7 +134,7 @@ extern "C" void func_00465F54(Actor *p)
         p->duration = 0.0f;
         p->speed = 80.0f;
         if (!func_001651E4(&p->effect)) {
-            func_0035AB88(&name, D_006BCC08);
+            Octaword_fromText(&name, D_006BCC08);
             /* matching device: reserve s2 so the actor stays in s1 across the state handlers. */
             register s32 scratch asm("s2");
             asm volatile("" : "=r"(scratch));

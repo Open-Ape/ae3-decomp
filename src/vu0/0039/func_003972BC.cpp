@@ -71,8 +71,8 @@ void func_003A0670(void *, Vec, s128);
 void func_003969F0(Vehicle *, s32);
 void func_00395008(Vehicle *, s32);
 f32 func_0036DEC8(f32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 /* matching device: declared as this caller uses it; the definition is s128 (s128, f32). */
 s128 func_0044C3C8(Vec, f32);
 void func_00441F40(Matrix *);
@@ -179,10 +179,10 @@ static inline s128 between(Vec a, Vec b)
 
 static inline s128 axisAngle(s128 axis, f32 half)
 {
-    f32 sine = func_0036DA14(half);
+    f32 sine = fastSin(half);
     Vec v = vector(axis);
     Vec xyz = scale(v, sine);
-    return func_0044C3C8(xyz, func_0036DBF4(half));
+    return func_0044C3C8(xyz, fastCos(half));
 }
 
 /* Quaternion product. */

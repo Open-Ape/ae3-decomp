@@ -53,7 +53,7 @@ s32 func_003704E8(s32);
 void func_001F0268(void *);
 void func_0025B2AC(Step *);
 void func_0028EBAC(f32, void *, s32, void *);
-void func_0035AB88(QuadwordPair *, const char *);
+void Octaword_fromText(QuadwordPair *, const char *);
 s32 func_001E8BE8(const char *, const char *, QuadwordPair);
 Item *func_0028EB48(void *, s32, s32);
 void func_001E7510(void *, m2c_ee_v4si);
@@ -90,14 +90,14 @@ extern "C" void func_00232A68(Menu *self, Step *step)
         func_0028EBAC(self->fade, &self->field238, 14, 0);
         if (self->fade > 0.1f && !(u8)func_0037052C(self->handle)) {
 #ifdef VERSION_SCPS_15096
-            func_0035AB88(&name, D_006E8350);
+            Octaword_fromText(&name, D_006E8350);
             self->handle = func_001E8BE8(D_JP_006C4F40, D_006E8680, name);
 #else
             if (D_00647930) {
-                func_0035AB88(&name, D_006E8350);
+                Octaword_fromText(&name, D_006E8350);
                 self->handle = func_001E8BE8(D_006E7690, D_006E8680, name);
             } else {
-                func_0035AB88(&alternate, D_006E8350);
+                Octaword_fromText(&alternate, D_006E8350);
                 self->handle = func_001E8BE8(D_006E7690, D_006E8690, alternate);
             }
 #endif
@@ -122,7 +122,7 @@ extern "C" void func_00232A68(Menu *self, Step *step)
         break;
     case 2:
         if (func_00257614(self->list, 0, 0, 0)) {
-            func_0035AB88(&name, D_006E8630);
+            Octaword_fromText(&name, D_006E8630);
             func_00362178(&name);
             pair = *func_00256F00(self->list);
             for (s32 i = 0; i < 2; ++i) {
@@ -136,14 +136,14 @@ extern "C" void func_00232A68(Menu *self, Step *step)
             Grid *grid = &self->grid;
             func_0022EFC4(self, 0.14f);
             if (func_0038AA78(pad, 0) == 5 || func_0038AA78(pad, 0) == 9) {
-                func_0035AB88(&name, D_006E8480);
+                Octaword_fromText(&name, D_006E8480);
                 func_00362178(&name);
                 pair = *func_00256F00(self->list);
                 grid->set(pair.b + 16, 1);
                 self->accepted = pair.b == 0;
                 func_0025B2AC(step);
             } else if (func_0038AA78(pad, 0) == 6) {
-                func_0035AB88(&name, D_006E8490);
+                Octaword_fromText(&name, D_006E8490);
                 func_00362178(&name);
                 self->accepted = 0;
                 func_0025B2AC(step);

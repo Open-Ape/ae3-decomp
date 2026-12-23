@@ -42,7 +42,7 @@ extern "C" {
 char *strncpy(char *, const char *, u32);
 s32 strcmp(const char *, const char *);
 f32 atoff(const char *);
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 Matrix *func_00359E74(Matrix *, s128);
 /* matching device: the callers pass the value although the definition takes no arguments. */
 s32 func_0029C2D0(s128 *);
@@ -88,7 +88,7 @@ extern "C" void func_0029C4B4(Placement *self, const char *s, s32 len)
             self->kind = 0;
         } else if (strcmp(D_006F2690, p) == 0) {
             self->kind = 1;
-            self->name = func_0035AB88(0);
+            self->name = Octaword_fromText(0);
         } else {
             self->kind = -1;
         }
@@ -122,7 +122,7 @@ extern "C" void func_0029C4B4(Placement *self, const char *s, s32 len)
                 self->value = atoff(p);
         } else if (self->kind == 1) {
             if (self->column == 2)
-                self->name = func_0035AB88(p);
+                self->name = Octaword_fromText(p);
         }
         self->column++;
         break;

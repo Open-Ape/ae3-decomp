@@ -31,7 +31,7 @@ extern bool D_006354E0, D_006354E1, D_006354F6;
 extern const Table D_006E9A70, D_006E9AB0;
 extern const char D_006E9AC8[], D_006E9AE8[], D_006E9B00[];
 int snprintf(char *, u32, const char *, ...);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_002707C8();
 void func_002376B0();
 void func_00363A68();
@@ -45,7 +45,7 @@ void func_0036F584();
 void func_00359CE4();
 }
 
-inline Name::Name(const char *s) { func_0035AB88(this, s); }
+inline Name::Name(const char *s) { Octaword_fromText(this, s); }
 
 static inline void set(void *flags, const Name &name, s32 value)
 {

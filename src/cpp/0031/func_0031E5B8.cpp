@@ -43,7 +43,7 @@ struct Camera {
 extern "C" {
 extern f32 D_00741940;
 f32 func_0031DFAC(Camera *, f32);
-f32 func_0036DBF4(f32);
+f32 fastCos(f32);
 f32 func_00331860(f32);
 f32 func_0057F63C(f32);
 f32 func_0057F644(f32);
@@ -130,8 +130,8 @@ extern "C" void func_0031E5B8(Camera *self)
         SET_TWEEN(self->yaw, func_0057F63C, heading, time);
     } else {
         self->settling = false;
-        f32 front = func_0036DBF4(self->frontAngle * 0.01745329f);
-        f32 back = -func_0036DBF4(self->backAngle * 0.01745329f);
+        f32 front = fastCos(self->frontAngle * 0.01745329f);
+        f32 back = -fastCos(self->backAngle * 0.01745329f);
         HOLD(self->turnBias, 0.0f);
         if (self->facing < back)
             TURN_IN(self->backTime);

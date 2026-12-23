@@ -57,8 +57,8 @@ extern s32 D_006D51F0[];
 extern f32 D_006D51C0[];
 extern const Name D_006D4D00;
 s32 func_001AE5A0(s32 *, s32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 s128 func_0044BD3C(f32, f32, f32, f32);
 s32 func_0018B5E8(void *, s32);
 void func_0017F9C8(void *, const Vec *, f32);
@@ -91,8 +91,8 @@ static inline Matrix tableTurn(s32 pick, f32 one)
 {
     f32 angle = D_006D51C0[pick] * 3.1415927f;
     Matrix m;
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     u128 x = pack(c, 0.0f, -s, 0.0f);
     u128 y = (u128)func_0044BD3C(0.0f, one, 0.0f, 0.0f);
     u128 z = (u128)func_0044BD3C(s, 0.0f, c, 0.0f);

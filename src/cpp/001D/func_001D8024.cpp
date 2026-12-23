@@ -54,27 +54,27 @@ extern char D_006DB018[];
 extern char D_006DB020[];
 extern char D_006DB030[];
 extern char D_006DB040[];
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 Name func_002BB3BC(void *x, const char *s, Name n) throw();
 f32 func_002BB1D0(void *x, const char *s, f32 def) throw();
 }
 
 extern "C" void func_001D8024(void *self, Data *out, void *x)
 {
-    out->name = func_002BB3BC(x, D_006DAF18, func_0035AB88(D_006DAF08));
-    out->attribute = func_002BB3BC(x, D_006DAF20, func_0035AB88(D_006DAF10));
-    out->animation = func_002BB3BC(x, D_006DAF30, func_0035AB88(D_006DAF10));
-    out->damage_attrib = func_002BB3BC(x, D_006DAF40, func_0035AB88(D_006DAF10));
-    out->eff_collide = func_002BB3BC(x, D_006DAF50, func_0035AB88(D_006DAF10));
-    out->eff_destroy = func_002BB3BC(x, D_006DAF60, func_0035AB88(D_006DAF10));
-    out->eff_hit = func_002BB3BC(x, D_006DAF70, func_0035AB88(D_006DAF10));
-    out->eff_launch = func_002BB3BC(x, D_006DAF78, func_0035AB88(D_006DAF10));
-    out->eff_trail = func_002BB3BC(x, D_006DAF88, func_0035AB88(D_006DAF10));
-    out->model = func_002BB3BC(x, D_006DAF98, func_0035AB88(D_006DAF10));
-    out->se_collide = func_002BB3BC(x, D_006DAFA0, func_0035AB88(D_006DAF10));
-    out->se_destroy = func_002BB3BC(x, D_006DAFB0, func_0035AB88(D_006DAF10));
-    out->se_hit = func_002BB3BC(x, D_006DAFC0, func_0035AB88(D_006DAF10));
-    out->se_launch = func_002BB3BC(x, D_006DAFC8, func_0035AB88(D_006DAF10));
+    out->name = func_002BB3BC(x, D_006DAF18, Octaword_fromText(D_006DAF08));
+    out->attribute = func_002BB3BC(x, D_006DAF20, Octaword_fromText(D_006DAF10));
+    out->animation = func_002BB3BC(x, D_006DAF30, Octaword_fromText(D_006DAF10));
+    out->damage_attrib = func_002BB3BC(x, D_006DAF40, Octaword_fromText(D_006DAF10));
+    out->eff_collide = func_002BB3BC(x, D_006DAF50, Octaword_fromText(D_006DAF10));
+    out->eff_destroy = func_002BB3BC(x, D_006DAF60, Octaword_fromText(D_006DAF10));
+    out->eff_hit = func_002BB3BC(x, D_006DAF70, Octaword_fromText(D_006DAF10));
+    out->eff_launch = func_002BB3BC(x, D_006DAF78, Octaword_fromText(D_006DAF10));
+    out->eff_trail = func_002BB3BC(x, D_006DAF88, Octaword_fromText(D_006DAF10));
+    out->model = func_002BB3BC(x, D_006DAF98, Octaword_fromText(D_006DAF10));
+    out->se_collide = func_002BB3BC(x, D_006DAFA0, Octaword_fromText(D_006DAF10));
+    out->se_destroy = func_002BB3BC(x, D_006DAFB0, Octaword_fromText(D_006DAF10));
+    out->se_hit = func_002BB3BC(x, D_006DAFC0, Octaword_fromText(D_006DAF10));
+    out->se_launch = func_002BB3BC(x, D_006DAFC8, Octaword_fromText(D_006DAF10));
     out->collision_radius = func_002BB1D0(x, D_006DAFD8, 1.0f);
     out->damage = func_002BB1D0(x, D_006DAFF0, 1.0f);
     out->gravity = func_002BB1D0(x, D_006DAFF8, 1.0f);

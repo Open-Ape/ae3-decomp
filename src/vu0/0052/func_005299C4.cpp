@@ -21,8 +21,8 @@ extern bool D_00635548;
 extern Pad D_006496F8;
 extern f32 D_0072D4C0, D_0072D4C4;
 f32 atan2f(f32, f32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 void func_0038D9CC(void *, s32);
 void func_0038EBB8(void *, f32, f32);
 f32 func_004748AC(v4sf, v4sf);
@@ -148,8 +148,8 @@ s32 func_005299C4(StickCursor *self)
 
     f32 x, y;
     if (length >= 1.0f) {
-        f32 sine = func_0036DA14(angle);
-        f32 cosine = func_0036DBF4(angle);
+        f32 sine = fastSin(angle);
+        f32 cosine = fastCos(angle);
         x = sine * 0.21f;
         y = cosine * 0.28f;
     } else {

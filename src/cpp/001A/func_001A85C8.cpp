@@ -24,7 +24,7 @@ struct Name {
 };
 
 extern "C" {
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 atoi(const char *);
 extern Name D_006D3C90, D_006D3CB0, D_006D3CD0;
 u128 func_0035A17C(const char *);
@@ -49,7 +49,7 @@ struct Owner001A85C8 {
 extern "C" void func_001A85C8(Owner001A85C8 *self, s32 count, const char **args)
 {
     Name key;
-    func_0035AB88(&key, args[0]);
+    Octaword_fromText(&key, args[0]);
     Name expected, other;
     expected = D_006D3C90;
     if (key == expected) {
@@ -61,7 +61,7 @@ extern "C" void func_001A85C8(Owner001A85C8 *self, s32 count, const char **args)
     expected = D_006D3CB0;
     if (key == expected) {
         Model001A85C8 *model = self->state;
-        func_0035AB88(&other, args[1]);
+        Octaword_fromText(&other, args[1]);
         model->name = other;
         return;
     }
@@ -69,16 +69,16 @@ extern "C" void func_001A85C8(Owner001A85C8 *self, s32 count, const char **args)
     if (key == other) {
         {
             Model001A85C8 *model = self->state;
-            func_0035AB88(&expected, args[1]);
+            Octaword_fromText(&expected, args[1]);
             model->start = expected;
         }
         if (count >= 3) {
             Model001A85C8 *model = self->state;
-            func_0035AB88(&expected, args[2]);
+            Octaword_fromText(&expected, args[2]);
             model->end = expected;
         } else {
             Model001A85C8 *model = self->state;
-            func_0035AB88(&expected, args[1]);
+            Octaword_fromText(&expected, args[1]);
             model->end = expected;
         }
     }

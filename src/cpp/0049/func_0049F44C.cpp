@@ -1,6 +1,6 @@
-// std::__uninitialized_copy_aux(first, last, result, __false_type) for a 4-byte colour record (GCC 3.2 libstdc++ shape):
-// copy-constructs each element of [first, last) at result and returns the end of the copies. The same code is
-// instantiated twice (0x0049F44C and 0x005164DC).
+// std::__uninitialized_copy_aux(first, last, result, __false_type) for a 4-byte colour record (GCC 3.2 libstdc++
+// shape): copy-constructs each element of [first, last) at result and returns the end of the copies. The same code
+// is instantiated twice (0x0049F44C and 0x005164DC).
 #include "common.h"
 typedef unsigned int size_t;
 inline void *operator new(size_t, void *p) throw() { return p; }

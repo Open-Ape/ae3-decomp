@@ -8,7 +8,7 @@ struct Params1C0C6C {
 };
 
 extern "C" {
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 Name func_002BB3BC(char *x, const char *s, Name def) throw();
 f32 func_002BB1D0(u8 *self, const char *name, f32 def) throw();
 s32 func_002BB2B0(u8 *self, const char *name, s32 def) throw();
@@ -58,7 +58,7 @@ extern char D_006D7218[];
 
 extern "C" void func_001C0C6C(void *self, Params1C0C6C *out, u8 *x)
 {
-    out->names[0] = func_002BB3BC((char *)x, D_006D6F80, func_0035AB88(D_006D6F78));
+    out->names[0] = func_002BB3BC((char *)x, D_006D6F80, Octaword_fromText(D_006D6F78));
     out->values[0] = func_002BB1D0(x, D_006D6F88, 0.8f);
     out->values[1] = func_002BB1D0(x, D_006D6F98, 2.0f);
     out->values[2] = func_002BB1D0(x, D_006D6FA8, 100.0f);

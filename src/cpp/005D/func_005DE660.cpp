@@ -19,7 +19,7 @@ struct Entry {
 };
 
 extern u128 D_00718940;
-extern "C" Entry *func_0020B150(const Key *);
+extern "C" Entry *entities_find_0020B150(const Key *);
 
 extern "C" s32 func_005DE660(Obj *p)
 {
@@ -35,7 +35,7 @@ extern "C" s32 func_005DE660(Obj *p)
     if (empty & 0xFF)
         return 0;
 
-    Entry *entry = func_0020B150(key);
+    Entry *entry = entities_find_0020B150(key);
     if (entry)
         return entry->slot2(D_00718940);
     return 0;

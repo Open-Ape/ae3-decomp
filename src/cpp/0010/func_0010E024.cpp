@@ -15,9 +15,9 @@ struct Ev_0010E024 {
 extern "C" {
 extern const void *D_006A3AB8;
 extern const void *D_006A3638;
-void func_0020B2FC(void *, void *) throw();
-void func_0020B350(Sub_0010E024 *s, Sub_0010E024 *o) throw();
-void func_0020B3B8(Sub_0010E024 *s) throw();
+void EntityHandle_constructOrEmpty(void *, void *) throw();
+void EntityHandle_copy_construct(Sub_0010E024 *s, Sub_0010E024 *o) throw();
+void EntityHandle_destruct(Sub_0010E024 *s) throw();
 void func_0015DC68(void *slot, Ev_0010E024 *ev) throw();
 }
 
@@ -27,17 +27,17 @@ extern "C" void func_0010E024(List_0010E024 *self, f32 x, f32 y, f32 z, void *a1
 {
     Ev_0010E024 ev;
     Sub_0010E024 tmp;
-    func_0020B2FC(&tmp, a1);
+    EntityHandle_constructOrEmpty(&tmp, a1);
     ev.value = value;
     ev.vt = &D_006A3AB8;
-    func_0020B350(&ev.sub, &tmp);
+    EntityHandle_copy_construct(&ev.sub, &tmp);
     ev.kind = kind;
     ev.y = y;
     ev.z = z;
     ev.x = x;
     func_0015DC68(self->items + idx * 4, &ev);
     ev.vt = &D_006A3AB8;
-    func_0020B3B8(&ev.sub);
+    EntityHandle_destruct(&ev.sub);
     ev.vt = &D_006A3638;
-    func_0020B3B8(&tmp);
+    EntityHandle_destruct(&tmp);
 }

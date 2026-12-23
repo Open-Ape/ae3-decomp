@@ -35,7 +35,7 @@ struct SoundPlayer {
 extern "C" {
 extern const char D_006B9F98[];
 extern s32 D_00630270;
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s32 func_0037052C(s32);
 /* matching device: the second argument is s32; the definition uses u8. */
 void func_003622A8(s32, s32);
@@ -46,7 +46,7 @@ s32 func_00362178(const Name *);
 
 extern "C" void func_0010D748(SoundPlayer *self)
 {
-    Name silent = func_0035AB88(D_006B9F98);
+    Name silent = Octaword_fromText(D_006B9F98);
     if (self->named(silent))
         return;
     if (self->started == true)

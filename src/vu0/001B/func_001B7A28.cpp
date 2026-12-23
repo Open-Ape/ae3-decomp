@@ -86,8 +86,8 @@ s32 func_00277170(Model *, s32, s32);
 void func_0017D2D8(Component *);
 Matrix func_00277E6C(Model *, const Name &);
 Matrix *func_002764AC(Model *);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 s128 func_0044BD3C(f32, f32, f32, f32);
 Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 void func_002764C8(Model *);
@@ -106,8 +106,8 @@ void func_001BA154(void *);
 static inline __attribute__((always_inline)) Matrix rotationZ(f32 angle)
 {
     Matrix m;
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     s128 xy = m2c_ee_ppacw_bits(s, c);
     s128 zw = m2c_ee_ppacw_bits(0.0f, 0.0f);
     s128 x = m2c_ee_ppacw(zw, xy);

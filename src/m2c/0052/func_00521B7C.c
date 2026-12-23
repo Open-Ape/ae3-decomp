@@ -25,7 +25,7 @@ typedef struct Mgr {
 } Mgr;
 
 Node *func_0036F1EC(void *);
-void func_0035AB88(void *, const char *);
+void Octaword_fromText(void *, const char *);
 s32 func_00521648(Mgr *, Name *);
 s32 func_005222B4(Mgr *, Node *, s32);
 s32 func_0036F274(void *, Node *);
@@ -44,17 +44,17 @@ s32 func_00521B7C(Mgr *self, const char *name, const char *src, s32 arg)
     Body *b;
     Ent *pe;
 
-    func_0035AB88(&tmp, name);
+    Octaword_fromText(&tmp, name);
     ret = func_00521648(self, &tmp);
     if (ret >= 0) {
         return ret;
     }
     node = func_0036F1EC(self->list);
-    func_0035AB88(node, name);
+    Octaword_fromText(node, name);
     node->w28 = arg;
     node->idx = -1;
     node->w20 = 0;
-    func_0035AB88(&tmp, src);
+    Octaword_fromText(&tmp, src);
     p = func_0036D6F4(self->tree, &tmp);
     if (p == NULL) {
         func_0036F274(self->list, node);

@@ -36,7 +36,7 @@ struct Self {
 };
 
 extern "C" {
-Entry *func_0020B150(const Name *) throw();
+Entry *entities_find_0020B150(const Name *) throw();
 u128 func_0035A17C(const Name *) throw();
 void func_00441F40(Matrix *) throw();
 u128 func_0044BD3C(f32, f32, f32, f32) throw();
@@ -83,7 +83,7 @@ Matrix func_005C2DB8(Self *self)
 {
     const Name *key = &self->owner;
     if (!unnamed(self)) {
-        Entry *entry = func_0020B150(key);
+        Entry *entry = entities_find_0020B150(key);
         if (entry) {
             Matrix m;
             if ((u8)entry->vt[3](entry, func_0035A17C(&self->joint), &m))

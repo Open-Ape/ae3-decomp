@@ -177,7 +177,7 @@ void func_00117AC8(void *, int, int);
 void func_00117B8C(void *, int, CinemaName *, f32);
 void func_0026CD6C(f32);
 void *func_002716BC(void);
-CinemaName func_0035AB88(char *);
+CinemaName Octaword_fromText(char *);
 s32 func_003713F8(void *, CinemaName *);
 /* matching device: use the result as a pointer; the definition returns an integer. */
 void *func_0038FCC4(ResourceLoader *, char *, char *, char *);
@@ -349,7 +349,7 @@ extern "C" void func_0013794C(void)
             if (stick->y != 0.0f) {
                 void *settings = func_002716BC();
                 f32 rate = 0.1f;
-                CinemaName name = func_0035AB88(D_006C90F8);
+                CinemaName name = Octaword_fromText(D_006C90F8);
                 if (is_reversed(settings, &name))
                     rate = -0.1f;
                 D_007303EC += stick->y * rate;

@@ -9,7 +9,7 @@ struct Obj_004D6C94 {
 
 extern "C" {
 extern s32 D_006496FC;
-void func_0020B0E4(s32);
+void entities_setRunningKinds(s32);
 void func_001656F4(s32);
 void func_0020C5CC(s32);
 void func_002A1948(s32);
@@ -21,7 +21,7 @@ void *func_00207AB4(void *, s32);
 extern "C" void *func_004D6C94(Obj_004D6C94 *self)
 {
     if (!self->started) {
-        func_0020B0E4(0);
+        entities_setRunningKinds(0);
         func_001656F4(1);
         func_0020C5CC(0);
         if (D_006496FC & 2) {

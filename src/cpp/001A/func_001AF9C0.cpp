@@ -25,15 +25,15 @@ struct Owner {
 
 extern "C" {
 extern const u128 D_006D4AE0;
-s32 func_00221668(s32);
-void *func_0020B3F4(void *, void *);
+s32 isPlayer(s32);
+void *EntityHandle_assign(void *, void *);
 void func_001AF9C0(Owner *self, Ref ref);
 }
 
 void func_001AF9C0(Owner *self, Ref ref)
 {
-    if (func_00221668(ref.node->find(D_006D4AE0)->handle)) {
+    if (isPlayer(ref.node->find(D_006D4AE0)->handle)) {
         self->found = 1;
     }
-    func_0020B3F4(self->ref, NULL);
+    EntityHandle_assign(self->ref, NULL);
 }

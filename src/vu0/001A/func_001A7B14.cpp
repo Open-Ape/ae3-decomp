@@ -97,7 +97,7 @@ Params *func_0018A028(const Name &) throw();
 Table *func_0018A844(const Name *, u8) throw();
 Table *func_0018AADC(const Name *) throw();
 Model *_Znwj(u32) throw();
-void func_0035AB88(Name *, const char *) throw();
+void Octaword_fromText(Name *, const char *) throw();
 void func_00275460(Model *, Entity *, s128, s128, void *, const Name *) throw();
 void func_00275DD8(Model *, void *) throw();
 void func_00275E64(Model *, void *) throw();
@@ -281,7 +281,7 @@ void BaseProcess::initialize(Entity *owner, const simd::Octaword &, const simd::
     Name name = D_006D3B00;
     palettes = func_0018AADC(&name);
     Model *m = _Znwj(0x180);
-    func_0035AB88(&name, 0);
+    Octaword_fromText(&name, 0);
     func_00275460(m, owner, a.q, b.q, params->second, &name);
     model = m;
     m->flag11D = false;

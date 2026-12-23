@@ -1,5 +1,5 @@
-// func_0010C624: calls func_0010C948 with every item of the list behind D_00630278 (std::list-like: node base type distinct
-// from the node type, iterator with a user copy constructor, post-increment).
+// func_0010C624: calls func_0010C948 with every item of the list behind D_00630278 (std::list-like: node base type
+// distinct from the node type, iterator with a user copy constructor, post-increment).
 #include "common.h"
 
 struct Item;

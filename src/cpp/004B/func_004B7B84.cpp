@@ -1,6 +1,6 @@
 #pragma interface
 
-extern "C" void func_0020B3B8(void *);
+extern "C" void EntityHandle_destruct(void *);
 
 struct C_006A85F0 {
     virtual void slot_0();
@@ -13,5 +13,5 @@ struct C_006A85F0 {
 };
 
 C_006A85F0::~C_006A85F0() {
-    func_0020B3B8(&member_4);
+    EntityHandle_destruct(&member_4);
 }

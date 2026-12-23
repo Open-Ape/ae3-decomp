@@ -21,7 +21,7 @@ struct Obj_0017D1F0 {
 };
 
 extern "C" {
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 s32 func_00276380(void *m, Name *n, s32 flag) throw();
 Mtx_0017D1F0 *func_002764AC(void *m) throw();
 void func_00180114(void *link, void *m, s32 *index, s32 flag) throw();
@@ -31,7 +31,7 @@ extern "C" void func_0017D1F0(Obj_0017D1F0 *self, void *model, const char *name,
 {
     s32 *pi = &self->index;
     self->model = model;
-    Name n = func_0035AB88(name);
+    Name n = Octaword_fromText(name);
     *pi = func_00276380(model, &n, 0);
     if (*pi < 0) {
         self->model = 0;

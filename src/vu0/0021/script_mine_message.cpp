@@ -27,12 +27,12 @@ struct Tag {
 
 extern "C" {
 extern const char D_006E0AB8[], D_006E0AC0[], D_006E1E08[];
-Key func_0020D70C(void *, s32, const char *, const char *);
-Tag *func_0020D514(const Key *);
+Key script_getName(void *, s32, const char *, const char *);
+Tag *script_findPlacement(const Key *);
 void func_00441F40(void *);
 void func_00441F70(Matrix *, const Rows *, const Matrix *);
 Matrix *func_00359E74(Matrix *, s128);
-void func_002CA4A0(const Key *, const char *, const Matrix *);
+void MGSMineEntity_create(const Key *, const char *, const Matrix *);
 }
 
 static inline void Translate(Rows *out, s128 t)
@@ -65,11 +65,11 @@ static inline Matrix QuatMatrix(s128 q)
     return *func_00359E74(&m, q);
 }
 
-extern "C" void func_00213EA8(void *state)
+extern "C" void script_new_ent_MGSMine(void *state)
 {
-    Key name = func_0020D70C(state, 2, D_006E0AB8, 0);
-    Key tagName = func_0020D70C(state, 2, D_006E0AC0, 0);
-    Tag *tag = func_0020D514(&tagName);
+    Key name = script_getName(state, 2, D_006E0AB8, 0);
+    Key tagName = script_getName(state, 2, D_006E0AC0, 0);
+    Tag *tag = script_findPlacement(&tagName);
     Matrix placement;
     {
         Rows position;
@@ -78,5 +78,5 @@ extern "C" void func_00213EA8(void *state)
         func_00441F40(&placement);
         func_00441F70(&placement, &position, &rotation);
     }
-    func_002CA4A0(&name, D_006E1E08, &placement);
+    MGSMineEntity_create(&name, D_006E1E08, &placement);
 }

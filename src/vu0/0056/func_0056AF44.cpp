@@ -88,8 +88,8 @@ s32 func_0030FD54(Owner *, s128, Matrix *);
 void func_0030FDCC(Owner *, Name *, Matrix *);
 void func_003102D4(Owner *);
 void func_003103F0(Owner *);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 void func_00441F40(Matrix *);
 
 static inline void Start(Model *model, Name *name)
@@ -143,24 +143,24 @@ s32 func_0056AF44(Action *p)
     f32 time = p->time + D_00635488;
     p->time = time;
     if (time < 0.3f) {
-        f32 a = func_0036DA14(time * 5.23598719f) * 6.2831855f;
-        f32 x = 1.25f - func_0036DBF4(a) * 0.25f;
-        f32 y = func_0036DBF4(a) * 0.25f + 0.75f;
+        f32 a = fastSin(time * 5.23598719f) * 6.2831855f;
+        f32 x = 1.25f - fastCos(a) * 0.25f;
+        f32 y = fastCos(a) * 0.25f + 0.75f;
         model->scale = Pack(x, y, x, 1.0f);
     } else if (time < 0.9f) {
         model->scale = Pack(1.0f, 1.0f, 1.0f, 1.0f);
     } else if (time < 1.4f) {
         f32 a = (time - 0.9f) * 3.49065828f;
         /* matching device: keep the squared cosines in the return register. */
-        register f32 c asm("$f0") = func_0036DBF4(a);
+        register f32 c asm("$f0") = fastCos(a);
         c *= c;
         f32 x = c * 0.6f + 0.05f;
-        c = func_0036DBF4(a);
+        c = fastCos(a);
         c *= c;
         f32 y = 9.0f - c * 8.3f;
         model->scale = Pack(x, y, x, 1.0f);
         if (p->mode < 2)
-            func_00276598(model, p->heading + (1.0f - func_0036DBF4(a)) * 25.132742f);
+            func_00276598(model, p->heading + (1.0f - fastCos(a)) * 25.132742f);
         func_002762BC(model, 11);
         func_00276274(model, Pack(1.0f, 1.0f, 1.0f, 0.0f), a * a);
         func_003103F0(owner);

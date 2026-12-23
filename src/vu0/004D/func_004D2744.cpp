@@ -51,13 +51,13 @@ s32 func_00276B68(Model *, const Name &, s32, s32, f32);
 void func_002767F4(Model *);
 f32 func_002773D4(Model *, s32, s32);
 s128 func_0044BD80(s128, s32, f32);
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 void func_004D2744(Stage *self);
 }
 
 inline void Component::operator=(f32 f) const { vector->q = func_0044BD80(vector->q, axis, f); }
 
-static inline Name toName(const char *text) { return func_0035AB88(text); }
+static inline Name toName(const char *text) { return Octaword_fromText(text); }
 
 /* The unit x axis. */
 static inline s128 xAxis()

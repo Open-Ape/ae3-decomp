@@ -9,7 +9,7 @@ void func_001EF084(void *self, s32 a) throw();
 void *func_0041B800(s32 size) throw();
 void func_005B6250(void *p, s32 a) throw();
 void func_0035D538(void *self, f32 f) throw();
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 }
 
 struct Obj {
@@ -32,5 +32,5 @@ extern "C" void func_0035CAF8(Obj *self, s32 arg)
     func_005B6250(p, arg);
     self->p = p;
     func_0035D538(self, 1.0f);
-    self->name = func_0035AB88("noname-bgm");
+    self->name = Octaword_fromText("noname-bgm");
 }

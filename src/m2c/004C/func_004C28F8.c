@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 /* Name constructor with explicit destination storage. */
-void func_0035AB88(void *, const void *);
+void Octaword_fromText(void *, const void *);
 
 void func_004C28F8(void *arg0) {
     u8 sp[0x20] __attribute__((aligned(16)));
@@ -46,7 +46,7 @@ void func_004C28F8(void *arg0) {
     } while (var_t6_3 >= 0);
     var_s1 = 0;
     do {
-        func_0035AB88(sp, NULL);
+        Octaword_fromText(sp, NULL);
         temp_s0 = (void *)((var_s1 * 0x30) + (u32)arg0);
         var_s1 += 1;
         M2C_FIELD(temp_s0, s128 *, 0x420) = M2C_FIELD(sp, s128 *, 0x0);

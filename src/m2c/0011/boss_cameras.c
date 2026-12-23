@@ -16,7 +16,7 @@ extern void func_00452AB8(Camera *);
 extern void func_00452C14(Camera *, char *, int);
 extern s128 func_0044BD3C(f32, f32, f32, f32);
 extern char D_006BA4A8[], D_006BA4B0[], D_006A3CF0[];
-extern void func_0035AB88(void *, char *);
+extern void Octaword_fromText(void *, char *);
 extern void func_0020B498(Camera *, void *);
 extern s128 func_0010FC30(char *, char *);
 extern void func_0020B8F0(Camera *);
@@ -24,7 +24,7 @@ extern void func_0020B8F0(Camera *);
 extern char D_006BA5B8[], D_006BA5C0[];
 static inline void fixed_camera(s128 *name, char *key) {
     Camera *cam = func_0041B800(0xA0);
-    func_0035AB88(name, key);
+    Octaword_fromText(name, key);
     func_0020B498(cam, name);
     cam->vtable = D_006A3CF0;
     s128 eye = func_0010FC30(key, D_006BA4A8);
@@ -43,7 +43,7 @@ static inline void register_camera(void) {
 void func_00110494(void) {
     s128 name[2];
     Camera *cam = func_0041B800(0xD0);
-    func_0035AB88(name, D_006BA518);
+    Octaword_fromText(name, D_006BA518);
     func_0020B498(cam, name);
     cam->vtable = D_006A3C20;
     cam->vecA0 = func_0044BD3C(0, 0, 0, 0);
@@ -55,7 +55,7 @@ void func_00110494(void) {
     fixed_camera(name, D_006BA528);
 
     Camera *battle3 = func_0041B800(0xA0);
-    func_0035AB88(name, D_006BA538);
+    Octaword_fromText(name, D_006BA538);
     func_0020B498(battle3, name);
     battle3->vtable = D_006A3BF8;
     battle3->field98 = battle3->field94 = 0;
@@ -66,7 +66,7 @@ void func_00110494(void) {
     func_0020B8F0(battle2);
 
     Camera *red = func_0041B800(0xC0);
-    func_0035AB88(name, D_006BA518);
+    Octaword_fromText(name, D_006BA518);
     func_0020B498(red, name);
     red->vtable = D_006A3BD0;
     red->vecB0 = red->vecA0 = func_0044BD3C(0, 0, 1.0f, 0);
@@ -88,7 +88,7 @@ void func_0010FEDC(void) {
     Camera *duel;
     func_0010FCA0();
     duel = func_0041B800(0xA0);
-    func_0035AB88(name, D_006BA490);
+    Octaword_fromText(name, D_006BA490);
     func_0020B498(duel, name);
     duel->vtable = D_006A3BA8;
     duel->camera = m2c_ee_vec4_bits(0, 20, 0, 0);
@@ -123,7 +123,7 @@ static inline void battle_camera(void) {
 void func_00110018(void) {
     s128 name[2];
     JanetCamera *cam = func_0041B800(0x210);
-    func_0035AB88(name, D_006BA4C0);
+    Octaword_fromText(name, D_006BA4C0);
     func_0020B498(&cam->base, name);
     cam->base.vtable = D_006A3CA0;
     s128 a = func_0044BD3C(230, 100, 0, 0);
@@ -142,7 +142,7 @@ void func_00110018(void) {
     func_0020B8F0(&cam->base);
 
     Camera *janet3 = func_0041B800(0xA0);
-    func_0035AB88(name, D_006BA4C8);
+    Octaword_fromText(name, D_006BA4C8);
     func_0020B498(janet3, name);
     janet3->vtable = D_006A3C78;
     D_006302D4 = janet3;
@@ -171,7 +171,7 @@ void func_0011069C(void) {
     func_00452AB8(cam);
 
     LaneCamera *first = func_0041B800(0xE0);
-    func_0035AB88(name, D_006BA588);
+    Octaword_fromText(name, D_006BA588);
     func_0020B498(&first->base, name);
     first->base.vtable = D_006A3B80;
     func_001072A4(&first->base.vecA0, D_006BA570);
@@ -182,7 +182,7 @@ void func_0011069C(void) {
     func_0020B8F0(&first->base);
 
     LaneCamera *second = func_0041B800(0xE0);
-    func_0035AB88(name, D_006BA598);
+    Octaword_fromText(name, D_006BA598);
     func_0020B498(&second->base, name);
     second->base.vtable = D_006A3B80;
     func_001072A4(&second->base.vecA0, D_006BA570);

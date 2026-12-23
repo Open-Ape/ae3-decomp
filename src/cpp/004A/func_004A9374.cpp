@@ -10,7 +10,7 @@ void func_0017ECBC(void *);
 void func_0017F0E8(void *);
 void func_0017F5A4(void *);
 void func_0020D104(void *);
-void func_0035AB88(void *, const char *);
+void Octaword_fromText(void *, const char *);
 void func_00441F40(void *);
 void func_004432CC(void *);
 M2C_UNK **func_004A0EE0(void);
@@ -88,7 +88,7 @@ struct Owner {
 };
 
 /* Member offsets are inferred from the constructors and virtual calls.
- * func_004A86C0 passes the address of the current object pointer. */
+ * EnemyEntity_zak_kiz_cam_construct passes the address of the current object pointer. */
 extern "C" void func_004A9374(char *self, void **incoming_current)
 {
     f32 zero = 0.0f;
@@ -251,7 +251,7 @@ extern "C" void func_004A9374(char *self, void **incoming_current)
     cursor = self + 0x7F0;
     M2C_FIELD(self, M2C_UNK **, 0x750) = &D_006AB7E8;
     remaining = 0;
-    func_0035AB88(self + 0x790, NULL);
+    Octaword_fromText(self + 0x790, NULL);
     M2C_FIELD(self, s8 *, 0x7EC) = 1;
     do {
         remaining -= 1;

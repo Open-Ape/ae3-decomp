@@ -21,7 +21,7 @@ void func_0037C0D8(const char *);
 void func_00379864(Entry *);
 u128 func_0037A948();
 f32 func_0037B960(const char *, f32);
-void func_00238F04(Name *, const char *, s128, s128, s32);
+void BulletEntity_006AEAB8_create(Name *, const char *, s128, s128, s32);
 
 void func_005E1DE8(State *self)
 {
@@ -60,6 +60,6 @@ void func_005E1DE8(State *self)
     /* matching device: send the scaled direction to the call from vf1. */
     register Vec scale asm("vf1") = __builtin_mips5900_vpromotef((f32)count);
     Vec vel = __builtin_mips5900_vmulbc(15, direction, scale, 1, scale);
-    func_00238F04(&w.name, D_00718D98, start, (s128)vel, 0);
+    BulletEntity_006AEAB8_create(&w.name, D_00718D98, start, (s128)vel, 0);
 }
 }

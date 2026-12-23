@@ -11,7 +11,7 @@ void func_002782E0(void *);
 s128 func_0044BD3C(f32, f32, f32, f32);
 
 void *func_0020B468(void *);
-s32 func_0020B470(void *);
+s32 EntityHandle_isValid(void *);
 void func_0017C39C(void *, s32);
 extern f32 D_00635488;
 f32 func_00187ED0(f32, f32, f32);
@@ -78,7 +78,7 @@ s32 func_00175DA8(void *self, void *context)
 #ifdef VERSION_SCPS_15096
         func_0017C39C(context, 17);
 #else
-        if (func_0020B470((u8 *)done + 0x160) && entryReady(self))
+        if (EntityHandle_isValid((u8 *)done + 0x160) && entryReady(self))
             func_0017C39C(context, 11);
         else
             func_0017C39C(context, 17);

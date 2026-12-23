@@ -1,4 +1,5 @@
-// std::vector<T *>::_M_insert_aux(iterator, const T &) (GCC 3.2 libstdc++, malloc_alloc) for the glyph lists of func_001EACDC.
+// std::vector<T *>::_M_insert_aux(iterator, const T &) (GCC 3.2 libstdc++, malloc_alloc) for the glyph lists of
+// func_001EACDC.
 #ifdef VERSION_SCPS_15096
 // The placement new must be throw() (null check after construct) and __new_start must be a __normal_iterator object
 // (it lives on the stack because base() returns a reference).

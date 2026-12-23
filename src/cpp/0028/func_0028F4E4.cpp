@@ -48,7 +48,7 @@ struct Self {
 
 extern "C" {
 void *func_002716BC(void) throw();
-s32 func_0035AB88(void *, const char *) throw();
+s32 Octaword_fromText(void *, const char *) throw();
 s32 func_003713F8(void *, const Name *) throw();
 s32 func_0028F224(Item *, f32 *, f32 *) throw();
 s32 func_0026ED5C(s32, s32, f32) throw();
@@ -63,7 +63,7 @@ extern "C" void func_0028F4E4(Self *self)
     u8 flag;
 
     obj = func_002716BC();
-    func_0035AB88(&n, "vibration_flag");
+    Octaword_fromText(&n, "vibration_flag");
     flag = func_003713F8(obj, &n);
     for (iterator it = self->items.begin(); it != self->items.end(); ++it) {
         f32 a, b;

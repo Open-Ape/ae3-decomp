@@ -37,38 +37,38 @@ void func_00377EF0(char *p, int v) {
     *(int *)(p + 48) = v;
 }
 
-extern char D_006B5648[];
+extern char EntityState_vtable[];
 void func_00378190(char *p) {
-    *(void **)(p + 0) = D_006B5648;
+    *(void **)(p + 0) = EntityState_vtable;
 }
 
-extern char D_006B5648[];
-void func_003781A0(char *p) {
-    *(void **)(p + 0) = D_006B5648;
+extern char EntityState_vtable[];
+void EntityState_destruct(char *p) {
+    *(void **)(p + 0) = EntityState_vtable;
 }
 
-void func_00378218(void) {
+void EntityState_onFirstPreDraw(void) {
 }
 
-void func_00378220(void) {
+void EntityState_onPreDraw(void) {
 }
 
-void func_00378228(void) {
+void EntityState_onFirstUpdate(void) {
 }
 
-void func_00378230(void) {
+void EntityState_onUpdate(void) {
 }
 
-void func_00378238(void) {
+void EntityState_onDraw(void) {
 }
 
-void func_00378240(void) {
+void EntityState_onInteract(void) {
 }
 
-void func_00378248(void) {
+void EntityState_virtual_1C(void) {
 }
 
-void func_00378250(void) {
+void EntityState_onTouch(void) {
 }
 
 void func_00378570(void) {

@@ -10,7 +10,7 @@ extern "C" {
 extern char D_006AD688[];
 extern char D_006DC398[];
 extern Rep D_00772900;
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 void *func_0041B800(s32 size) throw();
 void func_00626C70(Alloc *a) throw();
 }
@@ -36,7 +36,7 @@ extern "C" void func_001EE394(Obj *self)
     Holder *h;
 
     self->vt = D_006AD688;
-    self->name = func_0035AB88(D_006DC398);
+    self->name = Octaword_fromText(D_006DC398);
     h = (Holder *)func_0041B800(8);
     init_string(&h->s);
     h->flag = false;

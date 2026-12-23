@@ -11,7 +11,7 @@ s32 func_0020BA94(void);
 void func_0020BC3C(void *, s32, f32);
 void func_00222CF0(void *, const char *, s32);
 s32 *func_002716BC(void);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void func_00371424(s32 *, s32, s32);
 s32 func_0038872C(s32, s32);
 void func_003887E8(s32 **, s32, s32);
@@ -34,7 +34,7 @@ void func_00224C48(void *self)
 
     M2C_FIELD(self, s32 *, 4) = 1;
     s32 *manager = func_002716BC();
-    name = func_0035AB88(D_006E53C0);
+    name = Octaword_fromText(D_006E53C0);
     func_00371424(manager, (s32)&name, 1);
 
     /* matching device: share the Y component between the two positions. */
@@ -60,7 +60,7 @@ void func_00224C48(void *self)
     M2C_FIELD(self, s128 *, 0x190) = first;
 
     void *object = _Znwj(0xA0);
-    objectName = func_0035AB88(D_006E5200);
+    objectName = Octaword_fromText(D_006E5200);
     func_0020B56C(object, &objectName);
     M2C_FIELD(self, void **, 0x180) = object;
     M2C_FIELD(object, s128 *, 0x30) = M2C_FIELD(self, s128 *, 0x190);

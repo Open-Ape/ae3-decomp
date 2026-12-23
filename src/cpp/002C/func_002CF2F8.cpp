@@ -76,7 +76,7 @@ void *func_003704E8(s32);
 s32 func_0037052C(s32);
 void func_002C3EC4();
 /* matching device: declared throw() so that no exception table is made for the temporary name. */
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 s32 func_00362178(const Name &);
 /* matching device: the definition returns void *; the value is compared with small numbers here. */
 s32 func_0038AA78(Pad *, s32);
@@ -145,7 +145,7 @@ static inline void CheckOption(Screen *self)
 static inline s32 Dismissed()
 {
     if (func_0038AA78(D_00699D38, 0) == 5 || func_0038AA78(D_00699D38, 0) == 6) {
-        func_00362178(func_0035AB88(D_006FC8E8));
+        func_00362178(Octaword_fromText(D_006FC8E8));
         return 1;
     }
     return 0;

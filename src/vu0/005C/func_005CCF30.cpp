@@ -55,7 +55,7 @@ extern void *D_00699A00;
 extern char D_00717248[], D_00717260[];
 /* matching device: declared as bool because the caller stores the flag without a compare; the definition returns s32. */
 bool func_0037AB94(Name *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 Handle *func_00165578(Handle *, Name *, s128);
 Particle *func_001652A8(Handle *);
 void func_005CD880(Self *);
@@ -79,8 +79,8 @@ f32 func_0044C3A8(s128);
 f32 func_0044C3B8(s128);
 s128 func_0044C3C8(s128, f32);
 s128 func_0044C3DC(s128, s128);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 
 static inline s128 Pack(f32 x, f32 y, f32 z, f32 w)
 {
@@ -117,9 +117,9 @@ static inline f32 GetZ(s128 v)
 
 static inline s128 Turn(s128 axis, f32 half)
 {
-    f32 s = func_0036DA14(half);
+    f32 s = fastSin(half);
     s128 v = Scale(s, axis);
-    return func_0044C3C8(v, func_0036DBF4(half));
+    return func_0044C3C8(v, fastCos(half));
 }
 
 static inline s128 Euler(s128 a)
@@ -173,7 +173,7 @@ void func_005CCF30(Self *self)
     if (self->state != 3 && self->active && !(self->frame & 15)) {
         Name n;
         Handle h;
-        func_0035AB88(&n, D_00717248);
+        Octaword_fromText(&n, D_00717248);
         func_00165578(&h, &n, self->pos);
         func_001652A8(&h)->size = Pack(3, 3, 3, 1);
     }
@@ -188,7 +188,7 @@ void func_005CCF30(Self *self)
         self->started = 1;
     }
     func_005CD924(self);
-    self->height = func_003843F8(D_00699A00, D_00717260) * func_0036DA14(self->angle);
+    self->height = func_003843F8(D_00699A00, D_00717260) * fastSin(self->angle);
     Matrix path;
     func_005CD530(self, &path, self->time);
     path.row[3] = point(Add(func_00468E24(&path, (s128)unit), Scale(self->height, func_0044BE04(path.row[3]))));

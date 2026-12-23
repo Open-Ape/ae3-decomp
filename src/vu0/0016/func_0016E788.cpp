@@ -44,8 +44,8 @@ f32 func_0044C3B8(s128);
 f32 func_0049E974(s128);
 s128 func_0044BD3C(f32, f32, f32, f32);
 s128 func_0044C3C8(s128, f32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 /* matching device: the definitions take the matrices as plain vector or void pointers. */
 Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 void func_00441F40(Matrix *);
@@ -126,8 +126,8 @@ struct Placement {
 
 static inline void rotateX(Matrix &m, f32 a)
 {
-    f32 s = func_0036DA14(a);
-    f32 c = func_0036DBF4(a);
+    f32 s = fastSin(a);
+    f32 c = fastCos(a);
     s128 r0 = vec4(1.0f, 0.0f, 0.0f, 0.0f), r1 = func_0044BD3C(0.0f, c, s, 0.0f),
          r2 = func_0044BD3C(0.0f, -s, c, 0.0f), r3 = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
     m.r[0] = r0;
@@ -138,8 +138,8 @@ static inline void rotateX(Matrix &m, f32 a)
 
 static inline void rotateY(Matrix &m, f32 a)
 {
-    f32 s = func_0036DA14(a);
-    f32 c = func_0036DBF4(a);
+    f32 s = fastSin(a);
+    f32 c = fastCos(a);
     s128 r0 = vec4(c, 0.0f, -s, 0.0f), r1 = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f),
          r2 = func_0044BD3C(s, 0.0f, c, 0.0f), r3 = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
     m.r[0] = r0;
@@ -150,8 +150,8 @@ static inline void rotateY(Matrix &m, f32 a)
 
 static inline void rotateZ(Matrix &m, f32 a)
 {
-    f32 s = func_0036DA14(a);
-    f32 c = func_0036DBF4(a);
+    f32 s = fastSin(a);
+    f32 c = fastCos(a);
     s128 r0 = vec4(c, s, 0.0f, 0.0f), r1 = func_0044BD3C(-s, c, 0.0f, 0.0f),
          r2 = func_0044BD3C(0.0f, 0.0f, 1.0f, 0.0f), r3 = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
     m.r[0] = r0;

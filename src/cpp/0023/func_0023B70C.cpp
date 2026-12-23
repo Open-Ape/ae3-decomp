@@ -44,7 +44,7 @@ void func_00441F40(void *) throw();
 void func_0023B58C(void *);
 Handle *func_002689E8(void *, s32);
 s32 func_00253680(Handle *);
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 const char *func_003A74F0(Model *, s32);
 void func_0023BEA8(void *, s32);
 }
@@ -103,7 +103,7 @@ B_0023B70C::B_0023B70C(void *data)
     Body *body = &m->body;
     for (s32 i = 0; i < n; ++i) {
         s16 *index = body->Index(i);
-        nodes.items[i].name = func_0035AB88(func_003A74F0(m, i));
+        nodes.items[i].name = Octaword_fromText(func_003A74F0(m, i));
         nodes.items[i].index = *index;
     }
     func_0023BEA8(this, n + 1);

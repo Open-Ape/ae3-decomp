@@ -2,14 +2,14 @@
 #include "m2c_macros.h"
 
 M2C_UNK func_001043E8(void *, s32, M2C_UNK);
-void *func_0020B130(s32);
+void *entities_find_0020B130(s32);
 extern void (*D_006A3568)(void);
 
 void func_0044F7E0(void *arg0) {
     s32 temp_s0;
 
     temp_s0 = arg0 + 0x10;
-    if (func_0020B130(temp_s0) != NULL) {
-        func_001043E8(func_0020B130(temp_s0), M2C_FIELD(arg0, s32 *, 0x34), 1);
+    if (entities_find_0020B130(temp_s0) != NULL) {
+        func_001043E8(entities_find_0020B130(temp_s0), M2C_FIELD(arg0, s32 *, 0x34), 1);
     }
 }

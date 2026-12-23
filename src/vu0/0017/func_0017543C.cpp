@@ -84,7 +84,7 @@ struct Self {
 
 extern "C" {
 extern const Name D_006CE710;
-s32 func_0020B470(Handle *);
+s32 EntityHandle_isValid(Handle *);
 Source *func_0020B468(Handle *);
 void func_00184520(void *, const s128 *, const s128 *, const s128 *);
 s128 func_00174998(Self *, Vec *, f32);
@@ -103,7 +103,7 @@ s32 func_0017543C(Self *self)
     Step *primary = &self->primary;
     Part *part = primary->action;
     part->vt->start(part, primary);
-    if (!func_0020B470(&self->actor->source) || !func_0020B468(&self->actor->source)->valid()) {
+    if (!EntityHandle_isValid(&self->actor->source) || !func_0020B468(&self->actor->source)->valid()) {
         Actor *actor = self->actor;
         direction = actor->body->direction;
         s128 *target = &actor->target;

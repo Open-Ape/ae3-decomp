@@ -39,7 +39,7 @@ extern "C" {
 extern const char D_006BD448[];
 f32 func_0044BD5C(s128, s32);
 s128 func_0044BD80(s128, s32, f32);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void *func_00281870();
 void *func_0028197C(void *, const Name &);
 void func_0027D0D4(void *, s32, bool);
@@ -66,7 +66,7 @@ static inline void scale(Vec4 &out, const Vec4 &in, f32 weight)
 
 void func_0046C3A0(Object *self)
 {
-    void *set = func_0028197C(func_00281870(), func_0035AB88(D_006BD448));
+    void *set = func_0028197C(func_00281870(), Octaword_fromText(D_006BD448));
     Vec4 v;
     for (s32 i = 0; (f32)i < self->count; ++i) {
         const Item &item = self->items[i];

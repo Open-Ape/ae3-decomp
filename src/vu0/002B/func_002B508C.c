@@ -6,7 +6,7 @@ typedef struct { List *list; int pad[6]; u8 enabled; } Group;
 typedef struct { u128 key, extra; } Name;
 u128 func_0035A17C(const char *);
 s32 func_0038E4E0(Group *, int);
-void func_0035AB88(Name *, void *);
+void Octaword_fromText(Name *, void *);
 /* Keep the MMI operations separate so GCC can schedule the loop between them.
  * Zero bytes in the pattern are wildcards. */
 static inline int matches(u128 key, u128 pattern)
@@ -36,7 +36,7 @@ u128 func_002B508C(Group *group, const char *text, int slot)
         int i;
         for (i = 0; i < group->list->count; ++i) {
             Name name;
-            func_0035AB88(&name, (void *)func_0038E4E0(group, i));
+            Octaword_fromText(&name, (void *)func_0038E4E0(group, i));
             if (matches(name.key, pattern))
                 goto found;
         }

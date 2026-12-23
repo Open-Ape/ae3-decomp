@@ -80,7 +80,7 @@ s32 func_002384A8();
 void func_0032BD54(Follower *, s32);
 void func_0032C100(Follower *);
 void func_003319A4(void *, u128, f32 (*)(f32), f32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_00355A50(void *, u128, f32);
 void func_00362178(Name *);
 u128 func_0047DACC(u128, f32);
@@ -121,7 +121,7 @@ void func_0032BED4(Follower *self)
             Handle effect;
             {
                 Name name;
-                func_0035AB88(&name, "fx_pl_mgc_genie_dance_wave");
+                Octaword_fromText(&name, "fx_pl_mgc_genie_dance_wave");
                 func_00165578(&effect, &name, worldPosition(self));
             }
             {

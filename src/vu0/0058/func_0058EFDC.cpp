@@ -72,10 +72,10 @@ extern "C" {
 extern s128 D_0070C0E0, D_0070C0F0;
 extern const char D_0070C050[], D_0070C100[], D_0070C110[], D_0070C128[];
 extern void *D_00697CF0;
-s32 func_00221668(s32);
+s32 isPlayer(s32);
 Vec func_003518D8(Action *, Vec, Vec, f32);
 s32 func_0020C62C(void *, Vec, Vec, f32, f32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void *func_00165494(Handle *, Name *, s128, s128, Vec);
 void func_0020D07C(void *, Handle *, f32);
 void func_00168A3C();
@@ -92,7 +92,7 @@ f32 func_0044C3A8(s128);
 
 s32 func_0058EFDC(Action *self, Target *target, s32 arg)
 {
-    if (func_00221668((s32)target))
+    if (isPlayer((s32)target))
         return 0;
     Message message;
     Handle handle;
@@ -147,7 +147,7 @@ s32 func_0058EFDC(Action *self, Target *target, s32 arg)
             f32 t = randomRange(0.06f, 0.1f);
             func_0020C62C(part, dir, point, t, self->power * 0.099999994f);
             if (strong) {
-                func_0035AB88(&name, D_0070C050);
+                Octaword_fromText(&name, D_0070C050);
                 s128 xy = m2c_ee_ppacw_bits(0.7f, 0.7f);
                 s128 size = m2c_ee_ppacw(m2c_ee_ppacw_bits(0.0f, 0.7f), xy);
                 func_00165494(&handle, &name, 0, size, dir);
@@ -198,7 +198,7 @@ s32 func_0058EFDC(Action *self, Target *target, s32 arg)
     register f32 zero asm("t7") = 0.0f;
     s128 zw = m2c_ee_ppacw_bits(zero, scale);
     s128 extent = m2c_ee_ppacw(zw, xy);
-    func_0035AB88(keyPtr, effect);
+    Octaword_fromText(keyPtr, effect);
     Handle *out = &handle;
     Name *nameArg;
     /* matching device: retain the contact point in fp until the second effect call. */

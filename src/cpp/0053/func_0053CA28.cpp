@@ -95,7 +95,7 @@ extern Display *D_006A5B08 __attribute__((weak));
 extern QuadwordPair D_006F62D0;
 extern const char D_006F62F0[], D_006F6308[], D_006F6320[], D_006F6330[];
 extern const char D_006F6350[], D_006F6358[], D_006F6368[], D_006F6378[], D_006F6380[], D_006F6388[];
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_0038F10C(Group *, f32);
 void func_0038ADB4(Display *);
 s32 func_0038AE10(Display *, s32, s32);
@@ -137,17 +137,17 @@ static inline void setupGroup(Group *&slot, const char *name)
 
 extern "C" void func_0053CA28(Selection *self, const char *name, const char *key, s32 id, bool first, u8 extra)
 {
-    func_0035AB88(&self->name, name);
-    func_0035AB88(&self->key, key);
+    Octaword_fromText(&self->name, name);
+    Octaword_fromText(&self->key, key);
     self->id = id;
     self->first = first;
     self->extra = 0;
     self->canCancel = true;
     self->counter = 0;
-    func_0035AB88(&self->open, D_006F62F0);
-    func_0035AB88(&self->change, D_006F6308);
-    func_0035AB88(&self->confirm, D_006F6320);
-    func_0035AB88(&self->cancel, D_006F6330);
+    Octaword_fromText(&self->open, D_006F62F0);
+    Octaword_fromText(&self->change, D_006F6308);
+    Octaword_fromText(&self->confirm, D_006F6320);
+    Octaword_fromText(&self->cancel, D_006F6330);
 
     setupGroup(self->group, D_006F6368);
     func_0038EBB8(self->group, 0, 0);

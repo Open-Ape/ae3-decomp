@@ -5,12 +5,12 @@
 typedef float Vec __attribute__((vector_size(16)));
 struct Name { s128 lo, hi; };
 struct Matrix { s128 x, y, z, w; };
-struct Owner;
-struct Link { char *vt; Owner *owner; };
+struct VehicleEntity;
+struct Link { char *vt; VehicleEntity *owner; };
 struct Camera {
     void *vt;
     u8 pad4[0x90];
-    Owner *owner;
+    VehicleEntity *owner;
     bool active;
     s32 state;
     u8 padA0[0x20];
@@ -47,7 +47,7 @@ struct Motion {
 };
 
 /* Layout inferred from the constructor calls and groups of three aligned names. */
-struct Owner {
+struct VehicleEntity {
     void *vt;
     u8 pad4[0x5C];
     f32 count, initial;
@@ -86,24 +86,24 @@ extern Name D_0071EF70, D_0071EF90, D_0071EFB0;
 extern Name D_0071EFD0, D_0071EFF0, D_0071F010;
 extern Name D_0071F030, D_0071F050, D_0071F070;
 extern Name D_0071F090, D_0071F0B0, D_0071F0D0;
-extern char D_006B7328[], D_006B7380[], D_006B7398[], D_0071F0F0[];
+extern char VehicleEntity_006B7328_vtable[], D_006B7380[], D_006B7398[], D_0071F0F0[];
 extern Name D_00699E10;
 extern s32 D_00649D60;
-void func_003A5AD0(Owner *, Params *, u32, const Name &, s32);
+void VehicleEntity_construct_base(VehicleEntity *, Params *, u32, const Name &, s32);
 void func_0039FF78(Motion *);
 void func_00441F40(Matrix *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_00619890(Record *);
 void func_003A0038(Motion *, f32, f32, f32, f32);
 s32 func_003A59C0(Params *);
 Actor *func_0027240C(s32, s32);
 Matrix *func_00359E74(Matrix *, s128);
-void func_00275460(Model *, Owner *, s128, s128, const Name &, const Name &);
+void func_00275460(Model *, VehicleEntity *, s128, s128, const Name &, const Name &);
 void func_00275DD8(Model *, const Name &);
 f32 func_003A5F8C(f32);
-Info *func_003A5EA8(Owner *);
+Info *func_003A5EA8(VehicleEntity *);
 void func_003A69E4(void *, s128);
-void func_0039D108(Owner *, s32);
+void func_0039D108(VehicleEntity *, s32);
 void func_0020B498(Camera *, const Name &);
 void func_0020B8F0(Camera *);
 }
@@ -118,26 +118,26 @@ static inline Name readName(const Name &src) { return src; }
 
 /* matching device: compile the two constructor entries separately so they share
    source without inlining their local copies into a wrapper. */
-#define CAMERA_OWNER_CTOR func_0039B8C0
+#define CAMERA_OWNER_CTOR VehicleEntity_006B7328_construct_base
 #include "camera_owner_0039.cpp"
 #undef CAMERA_OWNER_CTOR
-#define CAMERA_OWNER_CTOR func_0039BEEC
+#define CAMERA_OWNER_CTOR VehicleEntity_006B7328_construct
 #include "camera_owner_0039.cpp"
 #undef CAMERA_OWNER_CTOR
 #else
-extern "C" void CAMERA_OWNER_CTOR(Owner *self, Params *params)
+extern "C" void CAMERA_OWNER_CTOR(VehicleEntity *self, Params *params)
 {
     /* matching device: end the key lifetime before copying the record names. */
     {
         Name key = D_0071EDD0;
-        func_003A5AD0(self, params, sizeof(Owner), key, 3);
-        self->vt = D_006B7328;
+        VehicleEntity_construct_base(self, params, sizeof(VehicleEntity), key, 3);
+        self->vt = VehicleEntity_006B7328_vtable;
         func_0039FF78(&self->motion);
         func_00441F40(&self->first);
         func_00441F40(&self->second);
         self->field998 = 0;
         self->field9A0 = 0;
-        func_0035AB88(&self->name, D_0071F0F0);
+        Octaword_fromText(&self->name, D_0071F0F0);
         self->lastIndex = self->firstIndex = -1;
         /* matching device: preserve the empty construction loop over the six axes. */
         s32 left = 5;

@@ -22,7 +22,7 @@ struct Manager {
 
 extern s128 D_00708940;
 extern const Name D_00708990, D_007089B0;
-Manager *func_00221644(void);
+Manager *getPlayer(void);
 s32 *func_00271710(void);
 void func_00371424(s32 *, s32, s32);
 void func_003154D8(void *);
@@ -30,7 +30,7 @@ void _ZdlPv(void *);
 
 void func_003172F0(s32 *self, s128 first, s128 second)
 {
-    Manager *manager = func_00221644();
+    Manager *manager = getPlayer();
     Handler *handler = manager->vt->find(manager, D_00708940);
     Name name;
     s32 mode;

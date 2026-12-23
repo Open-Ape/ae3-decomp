@@ -31,8 +31,8 @@ struct Matrix {
 
 extern "C" {
 s128 func_0044BD3C(f32, f32, f32, f32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 }
 struct Curve {
     f32 (*evaluate)(f32);
@@ -70,8 +70,8 @@ extern "C" void func_00167618(Object *self, Matrix *out, f32 t)
 
     f32 angle = (base + scale * result) * 3.14159274f * 2.0f;
     angle -= truncFloat(angle / 6.28318548f) * 6.28318548f;
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     u128 r0 = MakeVec4(c, s, 0.0f, 0.0f);
     u128 r1 = func_0044BD3C(-s, c, 0.0f, 0.0f);
     u128 r2 = func_0044BD3C(0.0f, 0.0f, 1.0f, 0.0f);

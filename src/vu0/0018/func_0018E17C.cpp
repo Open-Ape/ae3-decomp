@@ -25,7 +25,7 @@ extern "C" int func_0018B5E8(void *, int);
 typedef float v4sf __attribute__((vector_size(16)));
 
 struct Name { u128 first, second; };
-extern "C" Name func_0035AB88(const char *) throw();
+extern "C" Name Octaword_fromText(const char *) throw();
 
 struct Body {
     u8 pad[0x40];
@@ -62,7 +62,7 @@ extern "C" int func_0018E17C(Self *self)
 {
     static Handler handler;
     u128 pos = self->body->pos;
-    Name name = func_0035AB88(self->info->name);
+    Name name = Octaword_fromText(self->info->name);
     func_0018C3B8(name, pos, 1.0f);
     State *state = &self->state;
     state->item = self->table->get(5);

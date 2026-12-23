@@ -4,7 +4,7 @@
 M2C_UNK func_0017CD94();
 M2C_UNK func_0018AA4C();
 M2C_UNK func_0018AC68();
-M2C_UNK func_0020B3B8();
+M2C_UNK EntityHandle_destruct();
 M2C_UNK func_0020D160();
 M2C_UNK func_00275C90();
 struct Name;
@@ -43,8 +43,8 @@ block_4:
 block_6:
     func_0017CD94((u8 *)var_s0 + 0x958);
     func_0017CD94((u8 *)var_s0 + 0x900);
-    func_0020B3B8((u8 *)var_s0 + 0x7EC);
-    func_0020B3B8((u8 *)var_s0 + 0x7E4);
+    EntityHandle_destruct((u8 *)var_s0 + 0x7EC);
+    EntityHandle_destruct((u8 *)var_s0 + 0x7E4);
     M2C_FIELD(var_s0, M2C_UNK **, 0x778) = &D_006A65E8;
     M2C_FIELD(var_s0, M2C_UNK **, 0x710) = &D_006A65E8;
     M2C_FIELD(var_s0, M2C_UNK **, 0x6C0) = &D_006A65E8;

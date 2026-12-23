@@ -1,6 +1,6 @@
-// func_0049AF20: std::vector<T*>::_M_insert_aux(iterator, const T&) (GCC 3.2 libstdc++ shape, malloc_alloc + simple_alloc)
-// The placement new must be throw() (null check after construct) and __new_start must be a __normal_iterator object
-// (it lives on the stack because base() returns a reference).
+// func_0049AF20: std::vector<T*>::_M_insert_aux(iterator, const T&) (GCC 3.2 libstdc++ shape, malloc_alloc +
+// simple_alloc) The placement new must be throw() (null check after construct) and __new_start must be a
+// __normal_iterator object (it lives on the stack because base() returns a reference).
 typedef unsigned int size_t;
 typedef int ptrdiff_t;
 extern "C" {

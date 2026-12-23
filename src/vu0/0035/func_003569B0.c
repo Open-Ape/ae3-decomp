@@ -28,9 +28,9 @@ typedef struct { u8 pad[48]; Vec position; } Target;
 
 void **func_00352868(void *);
 void *func_00221680(void);
-s32 func_00221644(void);
-void *func_00238F04(void *, const char *, s128, s128, s32);
-void *func_00238F88(void *, const char *, s128, s128, Target *, s32);
+s32 getPlayer(void);
+void *BulletEntity_006AEAB8_create(void *, const char *, s128, s128, s32);
+void *MissileEntity_create(void *, const char *, s128, s128, Target *, s32);
 
 void *func_003569B0(Source *self, void *handle)
 {
@@ -51,9 +51,9 @@ void *func_003569B0(Source *self, void *handle)
     void *manager = func_00221680();
     if (self->mode == 1) {
         if (target)
-            result = func_00238F88(manager, self->name, (s128)self->position, (s128)direction, target, func_00221644());
+            result = MissileEntity_create(manager, self->name, (s128)self->position, (s128)direction, target, getPlayer());
     } else {
-        result = func_00238F04(manager, self->name, (s128)self->position, (s128)direction, func_00221644());
+        result = BulletEntity_006AEAB8_create(manager, self->name, (s128)self->position, (s128)direction, getPlayer());
     }
     return result;
 }

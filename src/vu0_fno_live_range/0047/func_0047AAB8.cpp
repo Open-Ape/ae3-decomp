@@ -95,32 +95,32 @@ void func_0010CD9C(void *);
 void func_0010D080(void *, s128);
 void func_0010EFE0(void *, const char *);
 void func_00207F90(void *);
-Actor *func_0020B130(const Name &);
-Manager *func_00221644();
+Actor *entities_find_0020B130(const Name &);
+Manager *getPlayer();
 void func_0027651C(void *, s32);
-void func_0035AB88(Name *, const char *);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+void Octaword_fromText(Name *, const char *);
+f32 fastSin(f32);
+f32 fastCos(f32);
 f32 func_0036F548(void *, f32, f32);
 void func_00441F40(Matrix *);
 s128 func_0044BD3C(f32, f32, f32, f32);
 s128 func_00468E24(const Matrix *, s128);
 s128 func_0047DACC(s128, f32);
-void func_0047E7AC(void *, s32, s32);
+void boss_FakeSpecter_construct(void *, s32, s32);
 int sprintf(char *, const char *, ...);
 }
 
 static inline Actor *Find(Name &name, const char *text)
 {
-    func_0035AB88(&name, text);
-    return func_0020B130(name);
+    Octaword_fromText(&name, text);
+    return entities_find_0020B130(name);
 }
 
 static inline void RotateY(Matrix &out, Matrix &m, f32 angle)
 {
     func_00441F40(&m);
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     s128 x = func_0044BD3C(c, 0, -s, 0);
     s128 y = func_0044BD3C(0, 1, 0, 0);
     s128 z = func_0044BD3C(s, 0, c, 0);
@@ -148,7 +148,7 @@ extern "C" void func_0047AAB8(Actor *p)
         p->delay = 0.1f;
         break;
     case 1: {
-        func_00221644()->find(D_006C0940)->set(1, 0);
+        getPlayer()->find(D_006C0940)->set(1, 0);
         func_00207F90(p->transform);
         func_0010BCD0();
         Camera *cam = (Camera *)::operator new(0xF0);
@@ -223,7 +223,7 @@ extern "C" void func_0047AAB8(Actor *p)
     case 5:
         p->position = p->track[0].start;
         for (s32 i = 0; i < 3; ++i) {
-            func_0047E7AC(::operator new(0x740), i, i == 0);
+            boss_FakeSpecter_construct(::operator new(0x740), i, i == 0);
             Track *track = &p->track[i];
             s128 pos = track->start;
             sprintf(frame.buffer, D_006C08D0, i);

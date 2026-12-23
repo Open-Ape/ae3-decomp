@@ -15,7 +15,7 @@ struct Entry {
 };
 
 extern s128 D_00707750;
-Object *func_0020B130(const Name *);
+Object *entities_find_0020B130(const Name *);
 f32 func_004748AC(Vec, Vec);
 
 Object *func_00312ADC(s128 point, List *list)
@@ -30,7 +30,7 @@ Object *func_00312ADC(s128 point, List *list)
         /* matching device: keep the name index in s7 across both calls. */
         register s32 i asm("s7") = 0;
         do {
-            Object *o = objects[i] = func_0020B130(&list->names[i]);
+            Object *o = objects[i] = entities_find_0020B130(&list->names[i]);
             if (o) {
                 Vec v = __builtin_mips5900_vsub(15, o->pos, (Vec)point, o->pos);
                 distance[i] = __builtin_sqrtf(func_004748AC(v, v));

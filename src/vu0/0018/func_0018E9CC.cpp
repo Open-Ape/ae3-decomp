@@ -49,7 +49,7 @@ const Matrix *func_00275FF8(Model *);
 s32 func_0018BFA4(Handle *, const Matrix *);
 void func_00441F40(Matrix *);
 Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 void func_0018C3B8(const Name &, u128, f32);
 void func_0017CFE8(void *, void *);
 }
@@ -106,11 +106,11 @@ extern "C" s32 func_0018E9CC(Self *self)
     self->time += D_00635488;
     if (early && self->time >= first) {
         u128 pos = self->model->pos;
-        func_0018C3B8(func_0035AB88(self->info->names[0]), pos, first);
+        func_0018C3B8(Octaword_fromText(self->info->names[0]), pos, first);
     }
     if (late && self->time >= 2.0f) {
         u128 pos = self->model->pos;
-        func_0018C3B8(func_0035AB88(self->info->names[1]), pos, 1.0f);
+        func_0018C3B8(Octaword_fromText(self->info->names[1]), pos, 1.0f);
     }
     f32 end = 3.0f;
     if (self->time > end) {

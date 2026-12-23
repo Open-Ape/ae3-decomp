@@ -83,7 +83,7 @@ void func_002ED3DC(Obj *, s32, void *);
 void func_002EC0C0(Obj *);
 void func_002EB964(Obj *);
 void func_00168A3C(void);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_0028FA34(s32, Name *, f32, f32);
 void func_002EE278(Obj *self, void *arg1);
 }
@@ -100,7 +100,7 @@ void func_002EE278(Obj *self, void *arg1)
         }
         if (self->b2D30 != 0) {
             Name n;
-            func_0035AB88(&n, D_00701CC8);
+            Octaword_fromText(&n, D_00701CC8);
             func_0028FA34(self->h238, &n, 1.0f, 1.0f);
         }
         func_002EC93C(self, 2);

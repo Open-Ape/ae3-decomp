@@ -32,8 +32,8 @@ struct Item {
 
 extern "C" {
 extern f32 D_00635484;
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 void func_00441F70(Matrix *, const Matrix *, const Matrix *);
 Matrix *func_00359E74(Matrix *, s128);
 void func_00267F8C(Model *, const Matrix *);
@@ -47,9 +47,9 @@ static inline s128 setW(s128 v, f32 w)
 
 static inline s128 axisTurn(s128 axis, f32 half)
 {
-    f32 s = func_0036DA14(half);
+    f32 s = fastSin(half);
     Vec v = __builtin_mips5900_vmulf(15, (Vec)axis, s, (Vec)axis);
-    return setW((s128)v, func_0036DBF4(half));
+    return setW((s128)v, fastCos(half));
 }
 
 static inline Matrix turnMatrix(s128 q)

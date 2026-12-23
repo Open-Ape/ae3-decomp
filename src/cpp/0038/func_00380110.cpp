@@ -34,14 +34,14 @@ extern "C" {
 extern char D_0071A0B0[], D_0071A0C0[], D_0071A0D8[], D_0071A0E8[], D_0071A0F8[], D_0071A108[], D_0071A118[];
 extern char D_0071A130[], D_0071A140[], D_0071A158[], D_0071A178[], D_0071A188[], D_0071A1A0[], D_0071A1A8[];
 extern char D_0071A1B8[], D_0071A1D0[], D_0071A1D8[], D_0071A1E8[], D_0071A1F8[], D_0071A210[], D_0071A220[];
-extern void *D_006B5BD8[], *D_006B5B30[], *D_006B5AF8[], *D_006B5A88[], *D_006B5AC0[], *D_006B5A50[];
-extern void *D_006B59E0[], *D_006B5A18[], *D_006B59A8[], *D_006B5B68[], *D_006B5BA0[], *D_006B5970[];
+extern void *RoundTripPathBehavior_vtable[], *LoopTrip_vtable[], *D_006B5AF8[], *DragPathBehavior_vtable[], *IdleState_006B5AC0_vtable[], *RollerHandlePathBehavior_vtable[];
+extern void *TriggerPathBehavior_vtable[], *VStop_006B5A18_vtable[], *BreathPathBehavior_vtable[], *CosPathBehavior_vtable[], *BoatPathBehavior_vtable[], *D_006B5970[];
 void *_Znwj(unsigned) throw();
-Name func_0035AB88(const char *s) throw();
-void func_005EED70(Root *, Obj *) throw();
-void func_00378100(void *, const Name &) throw();
-void func_0037A6DC(void *, f32) throw();
-void func_00378820(Group *, void *) throw();
+Name Octaword_fromText(const char *s) throw();
+void IdlePathBehavior_create(Root *, Obj *) throw();
+void EntityState_construct_base(void *, const Name &) throw();
+void Timer_set(void *, f32) throw();
+void EntityStateMachine_change(Group *, void *) throw();
 void func_00378AEC(s32 **, s32) throw();
 void *func_0025F0CC(void) throw();
 s32 func_0025F14C(void *, Name *) throw();
@@ -62,98 +62,98 @@ extern "C" void func_00380110(Obj *self, Name type, Name second, Name third, f32
     self->flag = 0;
     self->name = third;
     Root *root = (Root *)_Znwj(0x130);
-    func_005EED70(root, self);
+    IdlePathBehavior_create(root, self);
     self->root = root;
-    if (type == func_0035AB88(D_0071A0B0)) {
+    if (type == Octaword_fromText(D_0071A0B0)) {
         NodeA *n = (NodeA *)_Znwj(0x60);
-        func_00378100(n, func_0035AB88(D_0071A0C0));
-        n->vtbl = D_006B5BD8;
-        func_0037A6DC(&n->v44, 0.0f);
-        func_0037A6DC(&n->v48, 0.0f);
+        EntityState_construct_base(n, Octaword_fromText(D_0071A0C0));
+        n->vtbl = RoundTripPathBehavior_vtable;
+        Timer_set(&n->v44, 0.0f);
+        Timer_set(&n->v48, 0.0f);
         n->f4C = 0.0f;
-        func_0037A6DC(&n->v50, f);
+        Timer_set(&n->v50, f);
         n->f40 = 0;
-        func_00378820(self->root->group, n);
-    } else if (type == func_0035AB88(D_0071A0D8)) {
+        EntityStateMachine_change(self->root->group, n);
+    } else if (type == Octaword_fromText(D_0071A0D8)) {
         NodeB *n = (NodeB *)_Znwj(0x50);
-        func_00378100(n, func_0035AB88(D_0071A0D8));
-        n->vtbl = D_006B5B30;
-        func_0037A6DC(&n->v40, f);
+        EntityState_construct_base(n, Octaword_fromText(D_0071A0D8));
+        n->vtbl = LoopTrip_vtable;
+        Timer_set(&n->v40, f);
         n->f44 = 0;
-        func_00378820(self->root->group, n);
-    } else if (type == func_0035AB88(D_0071A0E8)) {
+        EntityStateMachine_change(self->root->group, n);
+    } else if (type == Octaword_fromText(D_0071A0E8)) {
         NodeB *n = (NodeB *)_Znwj(0x50);
-        func_00378100(n, func_0035AB88(D_0071A0E8));
+        EntityState_construct_base(n, Octaword_fromText(D_0071A0E8));
         n->vtbl = D_006B5AF8;
-        func_0037A6DC(&n->v40, f);
+        Timer_set(&n->v40, f);
         n->f44 = 0;
-        func_00378820(self->root->group, n);
-    } else if (type == func_0035AB88(D_0071A0F8)) {
+        EntityStateMachine_change(self->root->group, n);
+    } else if (type == Octaword_fromText(D_0071A0F8)) {
         ok = false;
-    } else if (type == func_0035AB88(D_0071A108)) {
-        func_00378820(self->root->group, ({
+    } else if (type == Octaword_fromText(D_0071A108)) {
+        EntityStateMachine_change(self->root->group, ({
             NodeC *n = (NodeC *)_Znwj(0x50);
-            func_00378100(n, func_0035AB88(D_0071A118));
-            n->vtbl = D_006B5A88;
-            func_0037A6DC(&n->v40, 0.0f);
-            func_0037A6DC(&n->v44, 0.0f);
-            func_0037A6DC(&n->v48, f);
+            EntityState_construct_base(n, Octaword_fromText(D_0071A118));
+            n->vtbl = DragPathBehavior_vtable;
+            Timer_set(&n->v40, 0.0f);
+            Timer_set(&n->v44, 0.0f);
+            Timer_set(&n->v48, f);
             Group *g = (Group *)_Znwj(sizeof(Group));
             func_00378AEC((s32 **)g, (s32)n);
             n->group = g;
             NodeB *c = (NodeB *)_Znwj(0x50);
-            func_00378100(c, func_0035AB88(D_0071A130));
-            c->vtbl = D_006B5AC0;
-            func_0037A6DC(&c->v40, 0.0f);
-            func_00378820(n->group, c);
+            EntityState_construct_base(c, Octaword_fromText(D_0071A130));
+            c->vtbl = IdleState_006B5AC0_vtable;
+            Timer_set(&c->v40, 0.0f);
+            EntityStateMachine_change(n->group, c);
             n;
         }));
-    } else if (type == func_0035AB88(D_0071A140)) {
+    } else if (type == Octaword_fromText(D_0071A140)) {
         NodeB *n = (NodeB *)_Znwj(0x50);
-        func_00378100(n, func_0035AB88(D_0071A158));
-        n->vtbl = D_006B5A50;
-        func_0037A6DC(&n->v40, f);
-        func_00378820(self->root->group, n);
-    } else if (type == func_0035AB88(D_0071A178)) {
-        func_00378820(self->root->group, ({
+        EntityState_construct_base(n, Octaword_fromText(D_0071A158));
+        n->vtbl = RollerHandlePathBehavior_vtable;
+        Timer_set(&n->v40, f);
+        EntityStateMachine_change(self->root->group, n);
+    } else if (type == Octaword_fromText(D_0071A178)) {
+        EntityStateMachine_change(self->root->group, ({
             NodeD *n = (NodeD *)_Znwj(0x50);
-            func_00378100(n, func_0035AB88(D_0071A188));
-            n->vtbl = D_006B59E0;
-            func_0037A6DC(&n->v40, f);
+            EntityState_construct_base(n, Octaword_fromText(D_0071A188));
+            n->vtbl = TriggerPathBehavior_vtable;
+            Timer_set(&n->v40, f);
             Group *g = (Group *)_Znwj(sizeof(Group));
             func_00378AEC((s32 **)g, (s32)n);
             n->group = g;
             Node *c = (Node *)_Znwj(0x40);
-            func_00378100(c, func_0035AB88(D_0071A1A0));
-            c->vtbl = D_006B5A18;
-            func_00378820(n->group, c);
+            EntityState_construct_base(c, Octaword_fromText(D_0071A1A0));
+            c->vtbl = VStop_006B5A18_vtable;
+            EntityStateMachine_change(n->group, c);
             n;
         }));
-    } else if (type == func_0035AB88(D_0071A1A8)) {
+    } else if (type == Octaword_fromText(D_0071A1A8)) {
         Node *n = (Node *)_Znwj(0x40);
-        func_00378100(n, func_0035AB88(D_0071A1B8));
-        n->vtbl = D_006B59A8;
-        func_00378820(self->root->group, n);
-    } else if (type == func_0035AB88(D_0071A1D0)) {
+        EntityState_construct_base(n, Octaword_fromText(D_0071A1B8));
+        n->vtbl = BreathPathBehavior_vtable;
+        EntityStateMachine_change(self->root->group, n);
+    } else if (type == Octaword_fromText(D_0071A1D0)) {
         NodeE *n = (NodeE *)_Znwj(0x50);
-        func_00378100(n, func_0035AB88(D_0071A1D8));
-        n->vtbl = D_006B5B68;
-        func_0037A6DC(&n->v40, 0.0f);
-        func_0037A6DC(&n->v44, f);
+        EntityState_construct_base(n, Octaword_fromText(D_0071A1D8));
+        n->vtbl = CosPathBehavior_vtable;
+        Timer_set(&n->v40, 0.0f);
+        Timer_set(&n->v44, f);
         n->f48 = 0.0f;
-        func_00378820(self->root->group, n);
-    } else if (type == func_0035AB88(D_0071A1E8)) {
+        EntityStateMachine_change(self->root->group, n);
+    } else if (type == Octaword_fromText(D_0071A1E8)) {
         NodeF *n = (NodeF *)_Znwj(0x50);
-        func_00378100(n, func_0035AB88(D_0071A1F8));
-        n->vtbl = D_006B5BA0;
+        EntityState_construct_base(n, Octaword_fromText(D_0071A1F8));
+        n->vtbl = BoatPathBehavior_vtable;
         n->f40 = f;
         n->f44 = 0;
-        func_00378820(self->root->group, n);
-    } else if (type == func_0035AB88(D_0071A210)) {
+        EntityStateMachine_change(self->root->group, n);
+    } else if (type == Octaword_fromText(D_0071A210)) {
         Node *n = (Node *)_Znwj(0x40);
-        func_00378100(n, func_0035AB88(D_0071A220));
+        EntityState_construct_base(n, Octaword_fromText(D_0071A220));
         n->vtbl = D_006B5970;
-        func_00378820(self->root->group, n);
+        EntityStateMachine_change(self->root->group, n);
     } else {
         Name none;
         none.a = 0;
@@ -164,7 +164,7 @@ extern "C" void func_00380110(Obj *self, Name type, Name second, Name third, f32
         r->name = second;
         r->id = func_0025F14C(func_0025F0CC(), &self->root->name);
         Value v;
-        func_0037A6DC(&v, 0.0f);
+        Timer_set(&v, 0.0f);
         func_0037FAF0(self, v.v);
     }
 }

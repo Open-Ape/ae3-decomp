@@ -48,7 +48,7 @@ extern const char D_006D2ED0[];
 extern Name D_00733650, D_00733670, D_00733930;
 s32 func_0018B5E8(void *, s32);
 Vec func_0019EDF4(void *);
-void func_00238F04(const Name *, const char *, u128, Vec, s32);
+void BulletEntity_006AEAB8_create(const Name *, const char *, u128, Vec, s32);
 s32 func_00275ED4(Model *, s32);
 Matrix *func_00275FF8(Model *);
 Matrix *func_002764E4(Model *);
@@ -167,7 +167,7 @@ extern "C" s32 func_001A072C(Turret *self, void *task)
                 const Name *key = &D_006D2E90;
                 Name bullet = *key;
                 Vec dir = rotate(muzzle, right());
-                func_00238F04(&bullet, D_006D2ED0, pos, dir, self->owner->id);
+                BulletEntity_006AEAB8_create(&bullet, D_006D2ED0, pos, dir, self->owner->id);
             } else {
                 Matrix frame = func_00277E6C(self->owner->model, &D_00733670);
                 muzzle = frame;
@@ -175,7 +175,7 @@ extern "C" s32 func_001A072C(Turret *self, void *task)
                 const Name *key = &D_006D2EB0;
                 Name bullet = *key;
                 Vec dir = rotate(muzzle, negated(right()));
-                func_00238F04(&bullet, D_006D2ED0, muzzle.pos.q, dir, self->owner->id);
+                BulletEntity_006AEAB8_create(&bullet, D_006D2ED0, muzzle.pos.q, dir, self->owner->id);
             }
             self->side ^= 1;
         }

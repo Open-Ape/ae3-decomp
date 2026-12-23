@@ -13,8 +13,8 @@ typedef struct {
 
 void func_001656F4(s32);
 void func_0020AD90(s32 *, s32, s32, s32, s32);
-void func_0020B0C4(s32);
-void func_0020B0E4(s32);
+void entities_killKinds(s32);
+void entities_setRunningKinds(s32);
 void func_0020C5CC(s32);
 void func_00255B34(void);
 void func_0026CF50(f32);
@@ -40,9 +40,9 @@ void func_004EF7DC(State *self)
     self->timer = 0;
     func_00255B34();
     func_0020AD90(&first, 7, 0, 0, 0);
-    func_0020B0C4(first);
+    entities_killKinds(first);
     func_0020AD90(&second, 1, 5, 0, 0);
-    func_0020B0E4(second);
+    entities_setRunningKinds(second);
     *(s64 *)(func_00281994((void ****)func_00281870()) + 0x58) = 2;
     func_0020C5CC(1);
     func_002ABCA0(D_006A3318, 0.0f, 0.08f);

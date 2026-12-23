@@ -244,7 +244,7 @@ The daily steps up to December 12 are in [decomp-milestones.md](../decomp-milest
   corrected:
   - Three functions had been counted although their data was wrong: a jump table that sent four cases to the wrong
     place (`execute_stack_op`) and two texts that were cut off (`func_0022F058`, `func_003F8690`).
-  - One had got through by a loophole: `func_00459BB8` defined a second copy of a constant that retail has only once.
+  - One had got through by a loophole: `BulletEntity_006A4030_update` defined a second copy of a constant that retail has only once.
   - Some functions had their constants in another order than retail, because their sources were written in another
     order than the original.
   - Four functions read a variable before it was set (`func_00224984`, `func_00225E28`, `func_002271BC`,

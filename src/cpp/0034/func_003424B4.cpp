@@ -56,7 +56,7 @@ s32 func_00236780();
 s32 func_002369B4();
 s32 func_002368C0();
 s32 func_00236878();
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 
 void func_003424B4(Owner *p) {
     s32 a = func_00236674();
@@ -73,7 +73,7 @@ void func_003424B4(Owner *p) {
         p->flags |= 0x18;
     else
         p->flags |= 0x40;
-    if (func_0035AB88(D_00711320) == current)
+    if (Octaword_fromText(D_00711320) == current)
         p->flags |= 0x20;
     if (matches(current.a, D_00711300) || matches(current.a, D_00711310))
         p->flags |= 0x80;

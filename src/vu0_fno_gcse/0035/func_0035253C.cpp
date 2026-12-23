@@ -73,7 +73,7 @@ extern "C" {
 extern s128 D_00713270, D_00713380;
 extern const Name D_00713390;
 /* matching device: the argument is declared as a pointer; the definition takes it as s32. */
-s32 func_00221668(Target *);
+s32 isPlayer(Target *);
 s32 func_0020C62C(void *, Vec, s128, f32, f32);
 void *func_00349680();
 s32 func_0036252C(const Name *, s128, s32, s32, s32, s32, s32, f32);
@@ -83,7 +83,7 @@ void *func_00165494(Handle *, void *, s128, s128, Vec);
 s32 func_0035253C(Attack *self, Target *target, s32 arg)
 {
     if (target) {
-        if (target == self->owner || func_00221668(target))
+        if (target == self->owner || isPlayer(target))
             return 0;
         Vec sum = add(add(scaled(*self->source, 0.5f), scaled((Vec)target->position, 0.5f)),
                         (Vec)m2c_ee_vec4_bits(0.0f, 4.0f, 0.0f, 0.0f));

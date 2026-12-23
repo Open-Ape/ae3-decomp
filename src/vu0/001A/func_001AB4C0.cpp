@@ -101,8 +101,8 @@ s32 func_00277170(Model *, s32, s32);
 Matrix *func_002764AC(Model *);
 /* matching device: typed pointers here; the matched definition uses other pointer types. */
 Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 s128 func_0044BD3C(f32, f32, f32, f32);
 void func_0017D2D8(void *);
 void func_001AC350(void *);
@@ -119,15 +119,15 @@ void func_001AC74C(void *, const Matrix &);
 /* matching device: the tag and the matrix are typed pointers here; the matched definition uses quadword pointers. */
 void func_00234FEC(s32, void *, const Matrix &);
 /* matching device: the definition returns the same address as an int. */
-Target *func_00221644();
+Target *getPlayer();
 /* matching device: typed pointers here; the matched definition uses other pointer types. */
-s32 func_0020B470(Handle *);
+s32 EntityHandle_isValid(Handle *);
 /* matching device: the definition returns the same address as an int. */
 Target *func_0020B468(Handle *);
 /* matching device: typed pointers here; the matched definition uses other pointer types. */
-void func_0020B170(Ref *);
+void entities_forEach_0020B170(Ref *);
 /* matching device: the returned pointer is not used here. */
-void func_0020B3F4(Handle *, void *);
+void EntityHandle_assign(Handle *, void *);
 void *func_00268A50(void *);
 /* matching device: typed pointers here; the matched definition uses other pointer types. */
 s32 func_002460A0(void *, void *);
@@ -159,8 +159,8 @@ static inline u128 pack(f32 x, f32 y, f32 z, f32 w)
 static inline Matrix rotationX(f32 angle)
 {
     Matrix m;
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     u128 x = pack(1.0f, 0.0f, 0.0f, 0.0f), y = func_0044BD3C(0.0f, c, s, 0.0f),
          z = func_0044BD3C(0.0f, -s, c, 0.0f), w = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
     m.x = x;
@@ -265,19 +265,19 @@ extern "C" s32 func_001AB4C0(Actor *self, Context *ctx)
         func_00234FEC(2, self->tag, self->transform);
     }
     u128 a, b;
-    a = b = func_00221644()->position;
+    a = b = getPlayer()->position;
     Vec4 pair[2];
     pair[0].q = pair[1].q = b;
     Handle *handle = &self->target;
-    if (!func_0020B470(handle) || !func_0020B468(handle)->valid()) {
+    if (!EntityHandle_isValid(handle) || !func_0020B468(handle)->valid()) {
         Ref ref;
         ref.target = 0;
         ref.table = D_006AC4D0;
-        func_0020B170(&ref);
-        func_0020B3F4(handle, ref.target);
+        entities_forEach_0020B170(&ref);
+        EntityHandle_assign(handle, ref.target);
         ref.table = D_006AC898;
     }
-    if (func_0020B470(handle) && func_0020B468(handle)->valid())
+    if (EntityHandle_isValid(handle) && func_0020B468(handle)->valid())
         a = func_0020B468(handle)->position;
     bool all = !self->active || ctx->state->ops->kind(ctx->state) == 8;
     f32 limit = 0.0f;

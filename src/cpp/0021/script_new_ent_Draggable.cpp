@@ -1,0 +1,45 @@
+#include "common.h"
+
+struct Key {
+    s128 low, high;
+
+    Key() {}
+    Key(const Key &rhs) { low = rhs.low; high = rhs.high; }
+    Key &operator=(const Key &rhs) {
+        low = rhs.low;
+        high = rhs.high;
+        return *this;
+    }
+};
+
+#define FIELD(type, off) (*(type *)(data + (off)))
+
+extern "C" {
+Key script_getName(void *, int, const char *, const char *);
+Key script_getNameOr(void *, int, const char *, Key);
+u8 script_getFlag(void *, int, const char *, u8);
+f32 script_getNumber(void *, int, const char *, f32);
+void func_004E0DE4(void *);
+void * DraggableEntity_create(void *);
+extern char D_006E0A80[];
+extern char D_006E0AB8[];
+extern char D_006E0AD0[];
+extern char D_006E0AE0[];
+extern char D_006E0AF0[];
+extern char D_006E12F0[];
+extern char D_006E14D8[];
+
+void script_new_ent_Draggable(void *state)
+{
+    u8 data[0xD0];
+    func_004E0DE4(data);
+    FIELD(Key, 0x20) = script_getName(state, 2, D_006E0AB8, 0);
+    FIELD(Key, 0x40) = script_getName(state, 2, D_006E0AE0, 0);
+    FIELD(Key, 0x60) = script_getName(state, 2, D_006E0A80, 0);
+    FIELD(Key, 0x80) = script_getName(state, 2, D_006E0AD0, 0);
+    FIELD(Key, 0xA0) = script_getName(state, 2, D_006E12F0, 0);
+    FIELD(f32, 0xC0) = script_getNumber(state, 2, D_006E0AF0, 0);
+    FIELD(u8, 0xC4) = script_getFlag(state, 2, D_006E14D8, FIELD(u8, 0xC4));
+    DraggableEntity_create(data);
+}
+}

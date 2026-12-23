@@ -122,14 +122,14 @@ struct Layout {
     s32 f4, f8, fC, f10, f14, f18;
 };
 struct NameWords { u128 q[2]; };
-extern "C" void func_0035AB88(void *, const char *) throw();
+extern "C" void Octaword_fromText(void *, const char *) throw();
 /* matching device: the text member of the union keeps the name copy in order with the loads after it. */
 struct Name {
     union {
         char text[32];
         u128 q[2];
     };
-    Name(const char *s) { func_0035AB88(this, s); }
+    Name(const char *s) { Octaword_fromText(this, s); }
     Name(const NameWords &o)
     {
         q[0] = o.q[0];

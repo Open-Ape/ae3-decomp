@@ -27,8 +27,8 @@ struct Point {
 
 extern "C" {
 s32 func_00112CC4();
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 f32 func_001062DC(s128);
 
 s128 func_004745E0()
@@ -46,8 +46,8 @@ s128 func_004745E0()
     asm("" : : "r"(best));
     for (i = 0, point = points; i < 8; ++i) {
         f32 angle = step * i;
-        f32 x = func_0036DA14(angle) * radius;
-        f32 z = func_0036DBF4(angle) * radius;
+        f32 x = fastSin(angle) * radius;
+        f32 z = fastCos(angle) * radius;
         point->q = pack(x, 0.0f, z, 0.0f);
         f32 distance = func_001062DC(point->q);
         ++point;

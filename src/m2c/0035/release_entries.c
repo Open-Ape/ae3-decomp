@@ -6,7 +6,7 @@ typedef struct {
 } Object;
 
 extern char D_006B3D28[], D_006B3D70[];
-extern void func_0020B3B8(Entry *);
+extern void EntityHandle_destruct(Entry *);
 extern void func_00352A28(Object *);
 extern void _ZdaPv(void *);
 extern void _ZdlPv(void *);
@@ -21,7 +21,7 @@ static inline __attribute__((always_inline)) void destroy(Object *p)
         for (;;) {
             if (p->entries == end)
                 break;
-            func_0020B3B8(--end);
+            EntityHandle_destruct(--end);
         }
         _ZdaPv((int *)p->entries - 1);
     }

@@ -1,20 +1,12 @@
 /* matching device: -mvu0-use-vf1-vf31 enables the vector math. */
-#include "common.h"
+#include "game/entity/LightHandlerEntity.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 
-struct Name { u128 lo, hi; };
-/* One 80-byte record of the holder's list. */
-struct Setting {
-    Name name;
-    s128 color, direction, extra;
-};
+typedef simd::Octaword Name;
 /* Only the second name of each pair is passed on. */
 struct Lookup { Name unused, key; };
 struct Holder;
-struct Registry;
-struct RegistryMethods { void *slots[2]; Holder *(*find)(Registry *, u128); };
-struct Registry { RegistryMethods *vt; };
 struct Light;
 struct LightMethods { void *slots[2]; void (*aim)(Light *, Vec); };
 struct Light {
@@ -22,27 +14,14 @@ struct Light {
     u8 pad[0x2C];
     s128 color;
 };
-struct Self {
-    u8 pad[0x80];
-    Name keys[4];
-    Name lights[2];
-    u8 pad140[0x10];
-    u8 ready;
-    u8 pad151[0xF];
-    Setting settings[4];
-    Light *first, *second;
-    u8 pad2A8[8];
-    u8 blend[0x80];
-    Vec value;
-};
 
 extern "C" {
 extern const u128 D_007192F0;
 extern const char D_00719300[];
-Registry *func_0037D348();
-s32 func_0037CDCC(Holder *, const Name *, Setting *);
+Entity *func_0037D348();
+s32 func_0037CDCC(Holder *, const Name *, LightHandlerEntityColor *);
 void *func_00281870();
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 void *func_0028197C(void *, const Name &);
 Light *func_0027CDB0(void *, const Name *);
 void func_0038A42C(void *);
@@ -50,8 +29,7 @@ void func_0038A42C(void *);
 
 static inline Holder *findHolder()
 {
-    Registry *registry = func_0037D348();
-    return registry->vt->find(registry, D_007192F0);
+    return (Holder *)func_0037D348()->query(D_007192F0);
 }
 
 /* matching device: read the low word of a quadword register as a float. */
@@ -71,43 +49,43 @@ static inline Vec mix(s128 from, s128 to, f32 t)
     return __builtin_mips5900_vadd(15, a, b, a);
 }
 
-extern "C" void func_005E55F8(Self *self)
+extern "C" void LightHandlerEntity_preDraw(LightHandlerEntity *self)
 {
-    if (!self->ready) {
+    if (!self->started) {
         Lookup lookup[4];
         Holder *holder;
         holder = findHolder();
-        lookup[0].key = self->keys[0];
-        func_0037CDCC(holder, &lookup[0].key, &self->settings[0]);
+        lookup[0].key = self->settings.colors[0];
+        func_0037CDCC(holder, &lookup[0].key, &self->firstColors[0]);
         holder = findHolder();
-        lookup[1].key = self->keys[1];
-        func_0037CDCC(holder, &lookup[1].key, &self->settings[1]);
+        lookup[1].key = self->settings.colors[1];
+        func_0037CDCC(holder, &lookup[1].key, &self->firstColors[1]);
         holder = findHolder();
-        lookup[2].key = self->keys[2];
-        func_0037CDCC(holder, &lookup[2].key, &self->settings[2]);
+        lookup[2].key = self->settings.colors[2];
+        func_0037CDCC(holder, &lookup[2].key, &self->secondColors[0]);
         holder = findHolder();
-        lookup[3].key = self->keys[3];
-        func_0037CDCC(holder, &lookup[3].key, &self->settings[3]);
+        lookup[3].key = self->settings.colors[3];
+        func_0037CDCC(holder, &lookup[3].key, &self->secondColors[1]);
         void *factory0 = func_00281870();
-        Name first = func_0035AB88(D_00719300);
-        self->first = func_0027CDB0(func_0028197C(factory0, first), &self->lights[0]);
+        Name first = Octaword_fromText(D_00719300);
+        self->first = func_0027CDB0(func_0028197C(factory0, first), &self->settings.lights[0]);
         void *factory1 = func_00281870();
-        Name second = func_0035AB88(D_00719300);
-        self->second = func_0027CDB0(func_0028197C(factory1, second), &self->lights[1]);
-        self->ready = 1;
+        Name second = Octaword_fromText(D_00719300);
+        self->second = func_0027CDB0(func_0028197C(factory1, second), &self->settings.lights[1]);
+        self->started = 1;
     }
-    func_0038A42C(self->blend);
-    f32 t = low(self->value);
-    Light *light = self->first;
+    func_0038A42C(&self->blend);
+    f32 t = low(self->blend.value);
+    Light *light = (Light *)self->first;
     if (light) {
         void (*aim)(Light *, Vec) = light->vt->aim;
-        Vec color = mix(self->settings[0].color, self->settings[1].color, t);
+        Vec color = mix((s128 &)self->firstColors[0].color, (s128 &)self->firstColors[1].color, t);
         light->color = (s128)color;
-        aim(light, mix(self->settings[0].direction, self->settings[1].direction, t));
+        aim(light, mix((s128 &)self->firstColors[0].direction, (s128 &)self->firstColors[1].direction, t));
     }
-    Light *other = self->second;
+    Light *other = (Light *)self->second;
     if (other) {
-        Vec color = mix(self->settings[2].color, self->settings[3].color, t);
+        Vec color = mix((s128 &)self->secondColors[0].color, (s128 &)self->secondColors[1].color, t);
         other->color = (s128)color;
     }
 }

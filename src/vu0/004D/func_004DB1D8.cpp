@@ -80,7 +80,7 @@ String *func_0020A3EC(String *, s32);
 String *func_00627550(String *, const String *);
 void func_006271F8(String *);
 const char *func_00627C48(String *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_0020B498(Child *, const Name &);
 void func_00379864(Pose *);
 void func_0020B8F0(Child *);
@@ -137,7 +137,7 @@ void func_004DB1D8(Self *self, const Settings *settings)
     func_0020A3EC(&w.number, D_006ADBF8++);
     func_00627550(&w.label, &w.number);
     func_006271F8(&w.number);
-    func_0035AB88(&w.name, func_00627C48(&w.label));
+    Octaword_fromText(&w.name, func_00627C48(&w.label));
     func_006271F8(&w.label);
 
     Child *child = (Child *)::operator new(sizeof(Child));

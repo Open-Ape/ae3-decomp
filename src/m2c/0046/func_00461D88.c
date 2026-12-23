@@ -3,7 +3,7 @@
 
 void func_00104470(void *, s32);
 void func_0010D040(s32);
-void func_0020AF68(void *);
+void Entity_kill(void *);
 
 void func_00461D88(void *arg0) {
     f32 remaining;
@@ -26,7 +26,7 @@ void func_00461D88(void *arg0) {
             M2C_FIELD(arg0, f32 *, 0x128) = remaining;
             if (!(remaining <= 0.0f)) break;
         }
-        func_0020AF68(arg0);
+        Entity_kill(arg0);
         break;
     case 1:
         func_00104470(arg0, 1);

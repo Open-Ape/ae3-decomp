@@ -1,14 +1,14 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_0020B470();
+s32 EntityHandle_isValid();
 
 void func_00452220(void *arg0) {
     f32 *temp_t7;
     f32 temp_f0;
     f32 temp_f1;
 
-    if (func_0020B470(arg0 + 8) != 0) {
+    if (EntityHandle_isValid(arg0 + 8) != 0) {
         temp_t7 = M2C_FIELD(arg0, f32 **, 0x10);
         temp_f0 = *temp_t7 - M2C_FIELD(arg0, f32 *, 0x1C);
         *temp_t7 = temp_f0;

@@ -1,5 +1,6 @@
-// func_004FBBC8: one target reached by a growing blast (called from func_004FB990). Tells the target about the hit
-// and, if it accepts, starts the blast's hit effect above it and its sound. Names are inferred from this use.
+// func_004FBBC8: one target reached by a growing blast (called from ExploadeEntity_interact). Tells the target about
+// the hit and, if it accepts, starts the blast's hit effect above it and its sound. Names are inferred from this
+// use.
 #include "common.h"
 
 /* matching device: -mvu0-use-vf1-vf31 enables the VU0 vector builtins. */

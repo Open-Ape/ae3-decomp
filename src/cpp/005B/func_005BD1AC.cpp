@@ -9,11 +9,11 @@ struct Stage {
     virtual void v04();
     virtual Actor *Find(u128 name);
 };
-extern "C" Stage *func_00221644(void);
+extern "C" Stage *getPlayer(void);
 extern const u128 D_00715B70;
 extern "C" int func_005BD1AC(void)
 {
-    Stage *stage = func_00221644();
+    Stage *stage = getPlayer();
     if (stage) {
         Actor *a = stage->Find(D_00715B70);
         if (a) {

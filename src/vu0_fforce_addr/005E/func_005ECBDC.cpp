@@ -13,10 +13,10 @@ static inline s32 same(s128 a, s128 b)
     return result;
 }
 struct Name;
-extern "C" void func_0035AB88(Name *, const char *);
+extern "C" void Octaword_fromText(Name *, const char *);
 struct Name {
     s128 lo, hi;
-    Name(const char *text) { func_0035AB88(this, text); }
+    Name(const char *text) { Octaword_fromText(this, text); }
     bool empty() const { return same(lo, 0) && same(hi, 0); }
 };
 struct Handle { s16 id, generation; } __attribute__((aligned(16)));
@@ -29,7 +29,7 @@ struct Actor {
     virtual void b() = 0;
     virtual Trigger *find(s128 name) = 0;
 };
-/* Layout shared with func_005EA54C. Names inferred from the effect and sound calls. */
+/* Layout shared with SaruCar2Entity_update. Names inferred from the effect and sound calls. */
 struct Self {
     u8 pad[0x30];
     s128 position;
@@ -59,12 +59,12 @@ f32 func_0036F548(void *, f32, f32);
 void func_00165578(Handle *, const Name *, s128);
 Effect *func_001652A8(Handle *);
 s32 func_00362178(const Name &);
-Actor *func_0020B130(void *);
+Actor *entities_find_0020B130(void *);
 Model *func_0037F3E4(void *);
 void func_0028FA34(s32, const Name &, f32, f32);
 void func_00165220(void *);
-f32 func_0036DBF4(f32);
-f32 func_0036DA14(f32);
+f32 fastCos(f32);
+f32 fastSin(f32);
 void *func_00315A0C(const Name *, s128, s128, s32, s32, s32, s32);
 void func_00377EE0(void *);
 }
@@ -105,7 +105,7 @@ extern "C" void func_005ECBDC(Self *self)
         sound(D_00719E80);
     }
     if (self->time > 4.0f) {
-        Actor *actor = func_0020B130(self->target);
+        Actor *actor = entities_find_0020B130(self->target);
         u8 on;
         if (actor) {
             Trigger *trigger = actor->find(D_007199D0);
@@ -145,7 +145,7 @@ extern "C" void func_005ECBDC(Self *self)
             func_00165220(self->fire);
             if (!self->spawn.empty()) {
                 f32 angle = func_0036F548(D_00698E48, -3.14159265f, 3.14159265f);
-                func_00315A0C(&self->spawn, self->position, vec4(func_0036DBF4(angle), 0.0f, func_0036DA14(angle), 1.0f), 0, 0, 0, 0);
+                func_00315A0C(&self->spawn, self->position, vec4(fastCos(angle), 0.0f, fastSin(angle), 1.0f), 0, 0, 0, 0);
                 func_00377EE0(self->lights);
             }
             self->exploded = 1;

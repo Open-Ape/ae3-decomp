@@ -47,7 +47,7 @@ void func_0022EFC4(Menu *, f32);
 s32 func_0022EFE8(Menu *);
 f32 func_0022EFF0(Menu *);
 void func_0028EBAC(f32, void *, s32, void *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_00362178(Name *);
 void func_0035E638(s32, s32);
 void func_0035E678(s32, s32);
@@ -89,7 +89,7 @@ extern "C" void func_00232664(Menu *self, Step *step)
     }
     case 2:
         if (func_00257614(self->list, 0, 0, 0)) {
-            func_0035AB88(&name, D_006E8630);
+            Octaword_fromText(&name, D_006E8630);
             func_00362178(&name);
             pair = *func_00256F00(self->list);
             for (s32 i = 0; i < 3; ++i) {
@@ -100,13 +100,13 @@ extern "C" void func_00232664(Menu *self, Step *step)
             }
         } else if (func_0038AA78(pad, 0) == 5 || func_0038AA78(pad, 0) == 9 || func_0038AA78(pad, 0) == 6) {
             if (func_0038AA78(pad, 0) == 5 || func_0038AA78(pad, 0) == 9) {
-                func_0035AB88(&name, D_006E8480);
+                Octaword_fromText(&name, D_006E8480);
                 func_00362178(&name);
                 pair = *func_00256F00(self->list);
                 self->grid.set(pair.b + 10, 1);
                 self->accepted = 1;
             } else if (func_0038AA78(pad, 0) == 6) {
-                func_0035AB88(&name, D_006E8490);
+                Octaword_fromText(&name, D_006E8490);
                 func_00362178(&name);
                 self->accepted = 0;
             }

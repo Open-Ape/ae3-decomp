@@ -31,8 +31,8 @@ struct Obj {
     } *vt;
 };
 
-Obj *func_0020B130(Name *);
-void func_0035AB88(Name *, const char *);
+Obj *entities_find_0020B130(Name *);
+void Octaword_fromText(Name *, const char *);
 void func_00285774(s32, s128, f32, s32, s32);
 extern s128 D_006D2790;
 
@@ -51,9 +51,9 @@ s32 func_0019CB18(u8 *self)
     if (lo)
         empty = EQ128_ZERO(M2C_FIELD(self, s128 *, 0x7A0)) != 0;
     if (!(empty & 0xFF)) {
-        Obj *o = func_0020B130(name);
+        Obj *o = entities_find_0020B130(name);
         M2C_FIELD(self, s32 *, 0x10) = o->vt->lookup(o, D_006D2790);
-        func_0035AB88(&cleared, 0);
+        Octaword_fromText(&cleared, 0);
         M2C_FIELD(self, Name *, 0x790) = cleared;
     }
 

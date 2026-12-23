@@ -54,7 +54,7 @@ s32 func_00267F8C(SceneItem *, const SceneMatrix &);
 s32 func_00253500(SceneTable *, s32, const SceneName &, SceneName &);
 void func_002815E8(SceneOwner *, const SceneName &, const SceneName &, const SceneName &);
 void func_0028165C(SceneOwner *, const SceneName &, const SceneName &, const SceneName &, s32, const SceneName &, s32, s32);
-void func_0035AB88(SceneName *, const char *);
+void Octaword_fromText(SceneName *, const char *);
 s32 func_0026B660(SceneItem *);
 void func_004854C4(SceneVector *, SceneItem **, SceneItem *const &);
 void func_0048546C(SceneVector *, SceneItem *const &);
@@ -97,7 +97,7 @@ extern "C" SceneItem *func_0027F8CC(SceneOwner *self, const SceneName &name, con
     unique.hi = hi;
     while (func_0051C854(self->items, unique)) {
         sprintf(buffer, D_006EDB90, name.text(), suffix++);
-        func_0035AB88(&result, buffer);
+        Octaword_fromText(&result, buffer);
         unique = result;
     }
     item->name = unique;
@@ -114,24 +114,24 @@ extern "C" SceneItem *func_0027F8CC(SceneOwner *self, const SceneName &name, con
 
     for (s32 i = 0; ; ++i) {
         sprintf(buffer, D_006EDB98, i);
-        func_0035AB88(&query, buffer);
+        Octaword_fromText(&query, buffer);
         if (!func_00253500(table, index, query, target))
             break;
         sprintf(buffer, D_006EDBB0, i);
-        func_0035AB88(&key2, buffer);
+        Octaword_fromText(&key2, buffer);
         if (!func_00253500(table, index, key2, key))
             continue;
         sprintf(buffer, D_006EDBC0, i);
-        func_0035AB88(&key3, buffer);
+        Octaword_fromText(&key3, buffer);
         if (!func_00253500(table, index, key3, number))
             continue;
         s32 a = 0, b = 0;
         sprintf(buffer, D_006EDBD8, i);
-        func_0035AB88(&key4, buffer);
+        Octaword_fromText(&key4, buffer);
         if (func_00253500(table, index, key4, option))
             a = atoi(option.text());
         sprintf(buffer, D_006EDBF0, i);
-        func_0035AB88(&key4, buffer);
+        Octaword_fromText(&key4, buffer);
         if (func_00253500(table, index, key4, option))
             b = atoi(option.text());
         func_0028165C(self, unique, unique, key, atoi(number.text()), target, a, b);

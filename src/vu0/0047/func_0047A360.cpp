@@ -160,13 +160,13 @@ extern const char D_006BFA08[], D_006BF9E0[], D_006C0830[];
 void func_0010EFE0(void *, const char *);
 void func_0010CD14(void *);
 void func_0010CD64(void *, f32);
-void func_0035AB88(Name *, const char *);
-Actor *func_0020B130(const Name *);
+void Octaword_fromText(Name *, const char *);
+Actor *entities_find_0020B130(const Name *);
 void func_001043E8(Actor *, s32, s32);
 void func_00104434(Actor *, s32);
 void func_00104470(Actor *, s32);
 f32 func_001044B8(Actor *, s32);
-void *func_0047E678(void *);
+void *boss_ShildSp_construct(void *);
 s128 func_001063BC(s128);
 s128 func_0010670C(s128, s128, f32);
 s32 func_0010E7F0(void *, s32);
@@ -189,8 +189,8 @@ static inline bool below(f32 a, f32 b) { return a < b; }
 static inline Actor *findActor(const char *text)
 {
     Name unused, name;
-    func_0035AB88(&name, text);
-    return func_0020B130(&name);
+    Octaword_fromText(&name, text);
+    return entities_find_0020B130(&name);
 }
 
 static inline void stopShadow()
@@ -226,7 +226,7 @@ extern "C" void func_0047A360(Actor *p)
         if (a)
             func_001043E8(a, 1, 1);
         else
-            func_0047E678(::operator new(0x230));
+            boss_ShildSp_construct(::operator new(0x230));
         func_0010CD14(p->at(0x1EA0));
         func_00104470(p, 1);
         break;

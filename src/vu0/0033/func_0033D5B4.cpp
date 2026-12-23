@@ -149,7 +149,7 @@ s32 func_003460EC(Actor *, Vec);
 Action *func_0033DB70(Action *, f32);
 /* matching device: the direction is passed in a2 although the callee does not read it. */
 void func_00349134(void *, s32, s128, f32);
-Manager *func_00221644();
+Manager *getPlayer();
 }
 
 static inline Action *NewReaction(Actor *actor, bool flag)
@@ -288,7 +288,7 @@ extern "C" Action *func_0033D5B4(Action *self)
             next = replacement;
             old->vt[1](old);
         } else if (!(actor->flags & 0x80) && randomUpTo(100.0f) < record->chance) {
-            Manager *manager = func_00221644();
+            Manager *manager = getPlayer();
             Effect *effect = manager->vt[2](manager, D_00710530);
             effect->vt[8](effect);
         }

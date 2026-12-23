@@ -3,7 +3,7 @@
 
 void func_002BE08C(void);
 void func_002BE0A8(void);
-void func_0035AB88(void *, void *);
+void Octaword_fromText(void *, void *);
 s32 func_00362178(void *);
 void *func_0038AA78(void *, s32);
 M2C_UNK func_0038DA38(s32, s32, M2C_UNK);
@@ -30,12 +30,12 @@ void func_002BE974(void *arg0, s32 arg1, void *arg2) {
         func_0038DA38(arg1, M2C_FIELD(arg2, s32 *, 0x20), 8);
         if (func_0038AA78(&D_00699D38, 0) == (void *)3) {
             M2C_FIELD(arg0, s32 *, 0x68) = 0;
-            func_0035AB88(sp, &D_006F96F8);
+            Octaword_fromText(sp, &D_006F96F8);
             func_00362178(sp);
         }
         if (func_0038AA78(&D_00699D38, 0) == (void *)4) {
             M2C_FIELD(arg0, s32 *, 0x68) = 1;
-            func_0035AB88(sp, &D_006F96F8);
+            Octaword_fromText(sp, &D_006F96F8);
             func_00362178(sp);
         }
         if ((func_0038AA78(&D_00699D38, 0) == (void *)5) || (func_0038AA78(&D_00699D38, 0) == (void *)9)) {
@@ -44,7 +44,7 @@ void func_002BE974(void *arg0, s32 arg1, void *arg2) {
             } else {
                 func_002BE0A8();
             }
-            func_0035AB88(sp, &D_006F9708);
+            Octaword_fromText(sp, &D_006F9708);
             func_00362178(sp);
         }
     }

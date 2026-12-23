@@ -30,8 +30,8 @@ struct Swing {
 
 extern "C" {
 extern f32 D_00635488;
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 u128 func_0044C3C8(u128, f32);
 Matrix *func_00359E74(Matrix *, u128);
 Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
@@ -54,8 +54,8 @@ static inline u128 Point(u128 v)
 
 static inline u128 AxisTurn(u128 axis, f32 half)
 {
-    u128 xyz = Mul(axis, func_0036DA14(half));
-    return func_0044C3C8(xyz, func_0036DBF4(half));
+    u128 xyz = Mul(axis, fastSin(half));
+    return func_0044C3C8(xyz, fastCos(half));
 }
 
 static inline Matrix TurnMatrix(u128 q)

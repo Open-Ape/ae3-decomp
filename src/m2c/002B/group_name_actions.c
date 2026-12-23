@@ -6,7 +6,7 @@ typedef struct { List *list; int pad[6]; u8 enabled; } Group;
 typedef struct { u128 key, extra; } Name;
 u128 func_0035A17C(const char *);
 void *func_0038E4E0(Group *, int);
-void func_0035AB88(Name *, void *);
+void Octaword_fromText(Name *, void *);
 void func_0038F5D4(Group *, int, float);
 extern const float D_006F7538[];
 void func_0038F8EC(Group *, int, float, float, float);
@@ -40,7 +40,7 @@ void func_002B4904(Group *group, const char *text, float x)
         int i;
         for (i = 0; i < group->list->count; ++i) {
             Name name;
-            func_0035AB88(&name, func_0038E4E0(group, i));
+            Octaword_fromText(&name, func_0038E4E0(group, i));
             if (matches(name.key, pattern)) {
                 func_0038F5D4(group, i, x);
                 return;
@@ -56,7 +56,7 @@ void func_002B4A98(Group *group, const char *text, float x)
         int i;
         for (i = 0; i < group->list->count; ++i) {
             Name name;
-            func_0035AB88(&name, func_0038E4E0(group, i));
+            Octaword_fromText(&name, func_0038E4E0(group, i));
             if (matches(name.key, pattern)) {
                 register const float *ptr asm("t7") = D_006F7538;
                 __asm__("" : "+r"(ptr));
@@ -74,7 +74,7 @@ void func_002B4C38(Group *group, const char *text, float x, float y)
         int i;
         for (i = 0; i < group->list->count; ++i) {
             Name name;
-            func_0035AB88(&name, func_0038E4E0(group, i));
+            Octaword_fromText(&name, func_0038E4E0(group, i));
             if (matches(name.key, pattern)) {
                 func_0038E2C8(group, i, x, y);
                 return;
@@ -90,7 +90,7 @@ void func_002B4D0C(Group *group, const char *text, float x, float y)
         int i;
         for (i = 0; i < group->list->count; ++i) {
             Name name;
-            func_0035AB88(&name, func_0038E4E0(group, i));
+            Octaword_fromText(&name, func_0038E4E0(group, i));
             if (matches(name.key, pattern)) {
                 func_0038F998(group, i, x, y);
                 return;
@@ -106,7 +106,7 @@ void func_002B4DE0(Group *group, const char *text, float x, float y, float z)
         int i;
         for (i = 0; i < group->list->count; ++i) {
             Name name;
-            func_0035AB88(&name, func_0038E4E0(group, i));
+            Octaword_fromText(&name, func_0038E4E0(group, i));
             if (matches(name.key, pattern)) {
                 func_0038DEB0(group, i, 1, x, y, z);
                 return;
@@ -122,7 +122,7 @@ void func_002B4FB8(Group *group, const char *text, float x, float y)
         int i;
         for (i = 0; i < group->list->count; ++i) {
             Name name;
-            func_0035AB88(&name, func_0038E4E0(group, i));
+            Octaword_fromText(&name, func_0038E4E0(group, i));
             if (matches(name.key, pattern)) {
                 func_0038EC34(group, i, x, y);
                 return;
@@ -138,7 +138,7 @@ void func_002B5158(Group *group, const char *text, float x, float y, float z, fl
         int i;
         for (i = 0; i < group->list->count; ++i) {
             Name name;
-            func_0035AB88(&name, func_0038E4E0(group, i));
+            Octaword_fromText(&name, func_0038E4E0(group, i));
             if (matches(name.key, pattern)) {
                 func_0038EDF4(group, i, x, y, z, w);
                 return;
@@ -154,7 +154,7 @@ void func_002B49C8(Group *group, const char *text, float x)
         int i;
         for (i = 0; i < group->list->count; ++i) {
             Name name;
-            func_0035AB88(&name, func_0038E4E0(group, i));
+            Octaword_fromText(&name, func_0038E4E0(group, i));
             int hit = matches(name.key, pattern);
             __asm__("" : "+r"(hit) : "r"(i));
             if (hit) {
@@ -171,7 +171,7 @@ void func_002B4B68(Group *group, const char *text, float x)
         int i;
         for (i = 0; i < group->list->count; ++i) {
             Name name;
-            func_0035AB88(&name, func_0038E4E0(group, i));
+            Octaword_fromText(&name, func_0038E4E0(group, i));
             int hit = matches(name.key, pattern);
             __asm__("" : "+r"(hit) : "r"(i));
             if (hit) {

@@ -84,7 +84,7 @@ void func_003626D8();
 void *func_00364818(const Name &);
 void func_003652F8(void *, s32);
 void func_0037A7D0(const Name &);
-Actor *func_0020B130(const Name *);
+Actor *entities_find_0020B130(const Name *);
 void func_003669B4(const Name &);
 s32 func_0036484C(const Text &, s128, s32, f32);
 s32 func_0036252C(const Name *, s128, s32, s32, s32, s32, s32, f32);
@@ -116,7 +116,7 @@ s32 func_005D190C(Action *self)
         }
         return 1;
     }
-    Actor *actor = func_0020B130(target);
+    Actor *actor = entities_find_0020B130(target);
     if (!actor)
         return 1;
     const Name *name = &self->sound;

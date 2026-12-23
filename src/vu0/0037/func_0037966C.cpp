@@ -1,5 +1,5 @@
-// func_0037966C: when debug drawing is on (func_0037A7AC or D_006999B8), draws the axes of a matrix of the given size at pos
-// (w set to 1) in one colour.
+// func_0037966C: when debug drawing is on (isDebugDisplayOn or D_006999B8), draws the axes of a matrix of the given
+// size at pos (w set to 1) in one colour.
 #include "common.h"
 
 typedef float v4sf __attribute__((vector_size(16)));
@@ -47,7 +47,7 @@ struct Matrix {
 extern "C" {
 Matrix *func_00441F70(Matrix *dst, const Matrix *a, const Matrix *b) throw();
 s128 func_0044BD3C(f32, f32, f32, f32) throw();
-s32 func_0037A7AC(void) throw();
+s32 isDebugDisplayOn(void) throw();
 void func_00247C1C(DbgDraw *, const Matrix *, v4si, s32) throw();
 }
 extern s32 D_006999B8;
@@ -93,7 +93,7 @@ static inline Matrix operator*(const Matrix &a, const Matrix &b)
 extern "C" void func_0037966C(v4si pos, v4si color, f32 size)
 {
     Scope scope;
-    if (func_0037A7AC() == 0 && D_006999B8 == 0)
+    if (isDebugDisplayOn() == 0 && D_006999B8 == 0)
         return;
     Matrix m = Translate(SetW1(pos)) * Scale(size);
     func_00247C1C(&GetD_0072C6E0(), &m, color, 0);

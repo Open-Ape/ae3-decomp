@@ -114,8 +114,8 @@ s32 func_002BB9F8(Segment *, s32);
 Matrix *func_00359F44(Matrix *, const Basis *);
 /* matching device: the product returns the destination row pointer as a basis address. */
 Basis *func_00441F70(Basis *, Basis *, Matrix *);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 s128 func_0044BD3C(f32, f32, f32, f32);
 }
 
@@ -144,8 +144,8 @@ static inline Matrix rotate_y(f32 angle)
 {
     Matrix tmp;
     func_00441F40(&tmp);
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     u128 x = pack(c, 0, -s, 0);
     u128 y = func_0044BD3C(0, 1, 0, 0);
     u128 z = func_0044BD3C(s, 0, c, 0);

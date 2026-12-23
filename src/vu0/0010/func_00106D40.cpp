@@ -24,8 +24,8 @@ struct Matrix {
 
 extern "C" {
 void func_00441F40(Matrix *) throw();
-f32 func_0036DA14(f32) throw();        /* sine */
-f32 func_0036DBF4(f32) throw();        /* cosine */
+f32 fastSin(f32) throw();        /* sine */
+f32 fastCos(f32) throw();        /* cosine */
 u128 func_0044C3C8(u128, f32) throw(); /* the vector with another w */
 Matrix *func_00359E74(Matrix *, u128) throw(); /* the matrix of a quaternion */
 v4sf func_00106D40(u128 from, u128 to, f32 angle);
@@ -91,8 +91,8 @@ static inline Matrix AxisAngle(v4sf axis, f32 angle)
 {
     Matrix m;
     f32 half = angle * 0.5f;
-    v4sf v = __builtin_mips5900_vmulf(15, axis, func_0036DA14(half), axis);
-    u128 q = func_0044C3C8((u128)v, func_0036DBF4(half));
+    v4sf v = __builtin_mips5900_vmulf(15, axis, fastSin(half), axis);
+    u128 q = func_0044C3C8((u128)v, fastCos(half));
     m = QuatMatrix(q);
     return Matrix(m);
 }

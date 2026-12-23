@@ -62,7 +62,7 @@ extern "C" {
 Table *func_0018A844(const Name *, u8);
 Table *func_0018AADC(const Name *);
 Model *_Znwj(u32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_00275460(Model *, void *, s128, s128, const Name *, const Name *);
 /* matching device: the name is passed as a pointer where the matched definition takes a word. */
 void func_00275DD8(Model *, const Name *);
@@ -136,12 +136,12 @@ extern "C" void func_001B8638(Turret *self, void *parent, const Name *key, const
         self->variant = 1;
     snprintf(temp.text, sizeof(temp.text), D_006D5E00, D_006D5E08);
     NameBuffer name;
-    func_0035AB88(&name.name, temp.text);
+    Octaword_fromText(&name.name, temp.text);
     self->clips = func_0018A844(&name.name, 1);
     name.name = D_006D5D80;
     self->palettes = func_0018AADC(&name.name);
     Model *m = _Znwj(0x180);
-    func_0035AB88(&name.name, 0);
+    Octaword_fromText(&name.name, 0);
     s128 first = *a;
     /* matching device: lengthen the first vector pointer's live range by one instruction. */
     asm("" : "+r"(first));

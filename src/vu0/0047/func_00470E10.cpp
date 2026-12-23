@@ -119,7 +119,7 @@ u128 func_001063BC(u128);
 u128 func_0010694C(u128, u128, f32);
 void *func_00107118(s32, void *, void *, void *, s32, s32);
 void func_00108C44(Trail *, u128, Actor *, Attack, f32);
-void func_0010A16C(const char *, s32, f32);
+void boss_Cutin_create(const char *, s32, f32);
 void func_0010A73C(void *, s32);
 void func_0010A744(void *, s32);
 void func_0010CD14(void *);
@@ -129,7 +129,7 @@ void func_0010D080(void *, u128);
 bool func_0010E7F0(void *, s32);
 void func_0010EFE0(void *, const char *);
 void func_00112CC4();
-Player *func_00221644();
+Player *getPlayer();
 s32 func_0047439C(Actor *, s32);
 }
 
@@ -158,7 +158,7 @@ extern "C" void func_00470E10(Actor *p)
         func_0010CD14(p->effects->e540);
         func_0010CD14(p->effects->e620);
         p->fadeTo(4.0f, 2.0f);
-        func_0010A16C(D_006BF400, 1, 0.4f);
+        boss_Cutin_create(D_006BF400, 1, 0.4f);
         func_0010CD64(p->effects->e2730, 0.7f);
         p->field7C = 1.0f;
         p->serial = nextSerial();
@@ -190,7 +190,7 @@ extern "C" void func_00470E10(Actor *p)
             func_00104470(p, 1);
         if (p->trail.hit && !p->hitShown) {
             p->hitShown = true;
-            func_0010D080(p->effects->e7E0, Add(func_00221644()->position, Pack(0.0f, 15.0f, 0.0f, 0.0f)));
+            func_0010D080(p->effects->e7E0, Add(getPlayer()->position, Pack(0.0f, 15.0f, 0.0f, 0.0f)));
             func_0010CD14(p->effects->e7E0);
             func_0010CD14(p->effects->e1260);
         }
@@ -240,7 +240,7 @@ extern "C" void func_00470E10(Actor *p)
         }
         if (p->trail.hit && !p->hitShown) {
             p->hitShown = true;
-            func_0010D080(p->effects->e7E0, Add(func_00221644()->position, offset));
+            func_0010D080(p->effects->e7E0, Add(getPlayer()->position, offset));
             func_0010CD14(p->effects->e7E0);
         }
         break;

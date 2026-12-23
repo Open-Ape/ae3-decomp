@@ -3,7 +3,7 @@
 
 void func_00104470(void *, s32);
 void func_0010CD9C(void *);
-void func_0020AF68(void *);
+void Entity_kill(void *);
 
 void func_004802C0(void *arg0) {
     s32 var_t6;
@@ -29,7 +29,7 @@ void func_004802C0(void *arg0) {
         return;
     } else {
         func_00104470(var_s0, 1);
-        func_0020AF68(var_s0);
+        Entity_kill(var_s0);
         return;
     }
 }

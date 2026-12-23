@@ -62,13 +62,13 @@ extern const char D_0071CB30[], D_0071CB48[], D_0071CB50[], D_0071CB60[];
 void func_00379864(Entry *);
 void func_0037EEFC(void *, Entry *);
 s32 func_0037A794(bool *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_00362178(const Name &);
-void func_0037A738(f32 *, f32);
+void Timer_advance(f32 *, f32);
 s32 func_00614D14(Actor *);
-Registry *func_00221644();
+Registry *getPlayer();
 s32 func_0037A6A8(f32, f32, f32);
-f32 func_0037A6E4(f32 *);
+f32 Timer_get(f32 *);
 void func_0037C384(Actor *);
 void func_0037BDC8(Name *, const char *, const char *);
 Result *func_00165578(Result *, const Name &, s128);
@@ -85,7 +85,7 @@ void func_0020C0F8(f32, f32, f32, f32);
 
 static inline void updateTarget(Actor *self)
 {
-    Registry *registry = func_00221644();
+    Registry *registry = getPlayer();
     if (registry) {
         Target *target = registry->vt[2](registry, D_0071CAE0);
         if (target)
@@ -176,7 +176,7 @@ static inline f32 yLane(Vec v)
 
 static inline bool inRange(Actor *self)
 {
-    Registry *r = func_00221644();
+    Registry *r = getPlayer();
     return absolute(yLane((Vec)r->position) - yLane(self->pos)) < self->height * 0.5f;
 }
 
@@ -268,7 +268,7 @@ extern "C" void func_006139F4(Actor *self)
         } else {
             self->active = false;
         }
-        func_0037A738(&self->idleTime, 1.0f);
+        Timer_advance(&self->idleTime, 1.0f);
         self->elapsed = 0.0f;
         if (func_00614D14(self))
             self->timer += D_00635488;
@@ -313,7 +313,7 @@ extern "C" void func_006139F4(Actor *self)
             if (nearEnd((s128)self->pos, self, 0.0f))
                 break;
             self->state = 2;
-            Registry *registry = func_00221644();
+            Registry *registry = getPlayer();
             if (registry) {
                 Target *target = registry->vt[2](registry, D_0071CAE0);
                 /* matching device: keep a0 live on the non-null path for the branch-likely delay slot. */
@@ -355,7 +355,7 @@ extern "C" void func_006139F4(Actor *self)
         self->active = false;
         if ((u8)func_0037052C(self->sound))
             func_0035C5A0(func_003704E8(self->sound));
-        func_0037A738(&self->elapsed, 1.0f);
+        Timer_advance(&self->elapsed, 1.0f);
         /* matching device: carry all four position components across the calls in s2. */
         register Vec pos asm("s2") = self->pos;
         if (self->elapsed > 0.2f) {
@@ -387,8 +387,8 @@ extern "C" void func_006139F4(Actor *self)
         /* matching device: retain the integer register at the end of the conditional movement. */
         asm("" : "+r"(pos));
         f32 frame = D_00635488;
-        if (func_0037A6A8(func_0037A6E4(&self->elapsed), 0.2f, frame)) {
-            func_0035AB88(&b, D_0071CB50);
+        if (func_0037A6A8(Timer_get(&self->elapsed), 0.2f, frame)) {
+            Octaword_fromText(&b, D_0071CB50);
             func_00362178(b);
         }
         updateTarget(self);
@@ -421,7 +421,7 @@ extern "C" void func_006139F4(Actor *self)
     case 3: {
         self->slot.vt[0](&self->slot, 1);
         self->active = false;
-        func_0037A738(&self->fallTime, 1.0f);
+        Timer_advance(&self->fallTime, 1.0f);
         f32 speed = -self->fallTime;
         Vec drop = (Vec)m2c_ee_vec4_bits(0.0f, speed + speed, 0.0f, 0.0f);
         Vec pos = __builtin_mips5900_vadd(15, self->pos, drop, drop);

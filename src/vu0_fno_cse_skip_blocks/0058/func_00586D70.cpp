@@ -72,7 +72,7 @@ struct Handle { u16 id, generation; };
 struct Effect { s32 duration, frame; s128 *position; };
 extern const char D_0070AB60[], D_0070AB70[];
 f32 func_00345160(Actor *);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void *func_00165494(void *, s128 *, s128, s128, Vec);
 Effect *func_0016533C(Handle *);
 
@@ -129,7 +129,7 @@ s32 func_00586D70(Action *self)
     f32 scale = func_0036F548(&D_00698E48, 0.75f, 1.1f);
     Handle handle;
     s128 *position = &actor->position;
-    Name name = func_0035AB88(D_0070AB70);
+    Name name = Octaword_fromText(D_0070AB70);
     Vec size = (Vec)m2c_ee_vec4_bits(1.0f, 1.0f, 1.0f, 0.0f);
     size = __builtin_mips5900_vmulf(15, size, scale, size);
     func_00165494(&handle, name.key, *position, (s128)size, direction);

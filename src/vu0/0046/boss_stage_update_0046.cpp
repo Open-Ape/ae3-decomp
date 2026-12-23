@@ -23,7 +23,7 @@ struct Node { u8 pad[0x30]; s128 position; };
 struct Stage { u8 pad[0x10A0]; u8 first[0xE0]; u8 second[0xE0]; };
 
 /* Field names are inferred from the calls. */
-struct Boss {
+struct boss_Red {
     u8 pad[0xE0];
     Model *model;
     u8 gapE4[12];
@@ -55,8 +55,8 @@ void func_00109514(void *);
 void func_00276234(Model *, void *);
 void func_00276538(Model *, s128);
 s32 func_00112CC4();
-void func_0035AB88(Name *, const char *);
-Node *func_0020B130(const Name *);
+void Octaword_fromText(Name *, const char *);
+Node *entities_find_0020B130(const Name *);
 void func_0010D080(void *, s128);
 void *func_0010F894(Model *);
 void func_00105710(Matrix *, void *, const char *);
@@ -99,7 +99,7 @@ static inline Matrix identity()
     return Matrix(m);
 }
 
-extern "C" void func_0046EE4C(Boss *self)
+extern "C" void boss_Red_doPreDraw(boss_Red *self)
 {
     func_00246604(self->field800);
     if (self->arena) {
@@ -122,10 +122,10 @@ extern "C" void func_0046EE4C(Boss *self)
     }
     if (func_00112CC4() == 1) {
         Name second, first;
-        func_0035AB88(&first, D_006BF050);
-        s128 position = func_0020B130(&first)->position;
-        func_0035AB88(&second, D_006BF068);
-        s128 next = func_0020B130(&second)->position;
+        Octaword_fromText(&first, D_006BF050);
+        s128 position = entities_find_0020B130(&first)->position;
+        Octaword_fromText(&second, D_006BF068);
+        s128 next = entities_find_0020B130(&second)->position;
         func_0010D080(self->stage->first, position);
         func_0010D080(self->stage->second, next);
     }
@@ -135,7 +135,7 @@ extern "C" void func_0046EE4C(Boss *self)
         func_00105710(&center, func_0010F894(self->model), D_006BEAD8);
         s128 position = center.w;
         Name name;
-        func_0035AB88(&name, D_006BF080);
+        Octaword_fromText(&name, D_006BF080);
         func_00108710(position, &name);
     }
 #else
@@ -145,12 +145,12 @@ extern "C" void func_0046EE4C(Boss *self)
         s128 position = center.w;
         if (!self->hidden) {
             Name name;
-            func_0035AB88(&name, D_006BF080);
+            Octaword_fromText(&name, D_006BF080);
             func_00108710(position, &name);
         } else {
             s128 offset = m2c_ee_vec4_bits(0.0f, 60.0f, 0.0f, 0.0f);
             Name name;
-            func_0035AB88(&name, D_006BF080);
+            Octaword_fromText(&name, D_006BF080);
             func_001087A0(offset, &name);
         }
     }

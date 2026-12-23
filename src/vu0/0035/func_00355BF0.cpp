@@ -82,8 +82,8 @@ u128 func_0047DACC(u128, f32);
 u128 func_0044BD3C(f32, f32, f32, f32);
 u128 func_0044C3C8(u128, f32);
 u128 func_0044C3DC(u128, u128);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 Matrix *func_00359E74(Matrix *, u128);
 v4sf *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 void func_00355BF0(Camera *self, u128 offset);
@@ -156,10 +156,10 @@ static inline u128 AxisY()
 static inline u128 AxisAngle(u128 axis, f32 rad)
 {
     f32 half = rad * 0.5f;
-    f32 sn = func_0036DA14(half);
+    f32 sn = fastSin(half);
     v4sf xyz = F(axis);
     u128 scaled = Q(__builtin_mips5900_vmulf(15, xyz, sn, xyz));
-    return func_0044C3C8(scaled, func_0036DBF4(half));
+    return func_0044C3C8(scaled, fastCos(half));
 }
 
 static inline u128 Euler(u128 angle)

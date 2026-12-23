@@ -27,7 +27,7 @@ static inline s32 FloatBits(f32 f)
 }
 
 extern "C" {
-void func_0035AB88(Name *, const char *s) throw();
+void Octaword_fromText(Name *, const char *s) throw();
 s32 *func_002716BC(void);
 void func_00371424(void *, const Name *, s32);
 void func_003714F4(void *, const Name *, const Name *);
@@ -48,9 +48,9 @@ void func_002705AC(void)
 {
     Name first, second;
     void *ctx = func_002716BC();
-    func_0035AB88(&first, D_006ED2B8);
+    Octaword_fromText(&first, D_006ED2B8);
     Set(ctx, &first, 1);
-    func_0035AB88(&first, D_006ED2C8);
+    Octaword_fromText(&first, D_006ED2C8);
 #ifdef VERSION_SCPS_15096
     Set(ctx, &first, 1);
 #else
@@ -59,31 +59,31 @@ void func_002705AC(void)
     __asm__("" : "+r"(flag));
     func_00371424(ctx, &first, (flag ^ 1U) & 1U);
 #endif
-    func_0035AB88(&first, D_006ED2D8);
+    Octaword_fromText(&first, D_006ED2D8);
     Set(ctx, &first, 1);
-    func_0035AB88(&first, D_006ED2E8);
+    Octaword_fromText(&first, D_006ED2E8);
     Set(ctx, &first, 0);
-    func_0035AB88(&first, D_006ED300);
+    Octaword_fromText(&first, D_006ED300);
     func_00371424(ctx, &first, 1);
-    func_0035AB88(&first, D_006ED318);
-    func_0035AB88(&second, D_006ED330);
+    Octaword_fromText(&first, D_006ED318);
+    Octaword_fromText(&second, D_006ED330);
     func_003714F4(ctx, &first, &second);
-    func_0035AB88(&second, D_006ED338);
+    Octaword_fromText(&second, D_006ED338);
     func_00371424(ctx, &second, FloatBits(0.7f));
-    func_0035AB88(&second, D_006ED348);
+    Octaword_fromText(&second, D_006ED348);
     func_00371424(ctx, &second, FloatBits(0.7f));
-    func_0035AB88(&second, D_006ED358);
-    func_0035AB88(&first, D_006ED368);
+    Octaword_fromText(&second, D_006ED358);
+    Octaword_fromText(&first, D_006ED368);
     func_003714F4(ctx, &second, &first);
-    func_0035AB88(&second, D_006ED370);
+    Octaword_fromText(&second, D_006ED370);
     Set(ctx, &second, 0);
-    func_0035AB88(&second, D_006ED388);
+    Octaword_fromText(&second, D_006ED388);
     Set(ctx, &second, 0);
-    func_0035AB88(&second, D_006ED3A0);
+    Octaword_fromText(&second, D_006ED3A0);
     first.a = Splat(0.0f);
     first.b = 0;
     func_003714F4(ctx, &second, &first);
-    func_0035AB88(&second, D_006ED3B0);
+    Octaword_fromText(&second, D_006ED3B0);
     func_00371424(ctx, &second, FloatBits(1.0f));
 }
 }

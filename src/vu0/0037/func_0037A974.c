@@ -13,7 +13,7 @@ static inline Words Pair(f32 x, f32 y)
 
 /* Inferred from the hit byte at offset 44 and the returned quadword. */
 typedef struct { u128 point; u8 pad[28]; u8 hit; } Result;
-u128 *func_00221644(void);
+u128 *getPlayer(void);
 u128 func_0037A948(void);
 void func_0029023C(Result *, u128, u128, s32, s32, s32);
 
@@ -24,7 +24,7 @@ u128 func_0037A974(void)
     Result r;
     /* matching device: both fallback paths write directly to the return register. */
     register u128 result asm("v0");
-    if (func_00221644()) {
+    if (getPlayer()) {
         Vec pos = (Vec)func_0037A948();
         f32 zero = 0.0f;
         /* matching device: share the upper two lanes in t6 for both offsets. */

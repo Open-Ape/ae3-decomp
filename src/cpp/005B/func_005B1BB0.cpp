@@ -83,7 +83,7 @@ s32 func_00350970();
 s32 func_00350988();
 s32 func_00351218(Action *);
 /* matching device: the definition returns the name by value; an explicit result pointer keeps it first in the frame. */
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 }
 
 static inline void start(void *target, Clip &clip, s32 blend, f32 speed)
@@ -117,7 +117,7 @@ extern "C" s32 func_005B1BB0(Action *self)
     func_00344760(actor);
     switch (self->vehicle->state) {
     case 0: {
-        func_0035AB88(&loaded, !func_00350970() ? D_007134A8 : D_00713490);
+        Octaword_fromText(&loaded, !func_00350970() ? D_007134A8 : D_00713490);
         name0 = loaded;
         func_0031AD78(&playback, 0.0f);
         func_0031AE68(&clip0, &name0, &playback);
@@ -125,7 +125,7 @@ extern "C" s32 func_005B1BB0(Action *self)
         break;
     }
     case 3: {
-        func_0035AB88(&loaded, !func_00350970() ? D_007134D8 : D_007134C0);
+        Octaword_fromText(&loaded, !func_00350970() ? D_007134D8 : D_007134C0);
         name3 = loaded;
         func_0031AD78(&playback3, 0.0f);
         func_0031AE68(&clip3, &name3, &playback3);
@@ -134,22 +134,22 @@ extern "C" s32 func_005B1BB0(Action *self)
     }
     case 2:
         if (!func_00350970()) {
-            func_0035AB88(&loaded, D_00713508);
+            Octaword_fromText(&loaded, D_00713508);
             self->idle = loaded;
-            func_0035AB88(&loaded, D_00713520);
+            Octaword_fromText(&loaded, D_00713520);
             self->drive = loaded;
-            func_0035AB88(&loaded, D_00713538);
+            Octaword_fromText(&loaded, D_00713538);
             self->forward = loaded;
-            func_0035AB88(&loaded, D_00713550);
+            Octaword_fromText(&loaded, D_00713550);
             self->turn = loaded;
         } else {
-            func_0035AB88(&loaded, D_007134F0);
+            Octaword_fromText(&loaded, D_007134F0);
             self->idle = loaded;
-            func_0035AB88(&loaded, D_00713568);
+            Octaword_fromText(&loaded, D_00713568);
             self->drive = loaded;
-            func_0035AB88(&loaded, D_00713580);
+            Octaword_fromText(&loaded, D_00713580);
             self->forward = loaded;
-            func_0035AB88(&loaded, D_00713598);
+            Octaword_fromText(&loaded, D_00713598);
             self->turn = loaded;
         }
 #ifndef VERSION_SCPS_15096
@@ -161,7 +161,7 @@ extern "C" s32 func_005B1BB0(Action *self)
 #endif
         break;
     case 1: {
-        func_0035AB88(&loaded, !func_00350970() ? D_007135C8 : D_007135B0);
+        Octaword_fromText(&loaded, !func_00350970() ? D_007135C8 : D_007135B0);
         name1 = loaded;
         func_0031AE0C(&playback, 0.0f, 26.0f, 26.0f);
         func_0031AE68(&clip1, &name1, &playback);

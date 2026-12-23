@@ -197,7 +197,7 @@ s32 func_003460EC(Actor *, s128);
 /* matching device: pointer types of this caller. */
 void func_00332428(Emotion *, s32);
 s32 func_00350970();
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 /* matching device: the caller uses the result through its own type. */
 void func_00165578(u16 *, const Name *, s128);
 /* matching device: pointer types of this caller. */
@@ -406,10 +406,10 @@ extern "C" void func_00345838(Actor *self)
             Vec origin = Add(Add(Scale(self->origin, 0.9f), shift), offset);
             u16 handle[2];
             Name effect, sound;
-            func_0035AB88(&effect, D_007115B0);
+            Octaword_fromText(&effect, D_007115B0);
             Vec step = Scale(Scale(self->Velocity(), self->elapsed), 6.0f);
             func_00165578(handle, &effect, Packed(Add(origin, step)));
-            func_0035AB88(&sound, D_007115D0);
+            Octaword_fromText(&sound, D_007115D0);
             func_003627D4(func_0036252C(&sound, self->point, 64, 64, 0, 0, 0, 0.6f), 0x2000);
         }
         History *history = &self->history;

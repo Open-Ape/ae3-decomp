@@ -86,7 +86,7 @@ struct Settings {
 
 extern "C" {
 extern const char D_006E1C28[], D_006E3400[], D_006E3410[];
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 }
 
 extern "C" void func_004E0F7C(Settings *self)
@@ -116,7 +116,7 @@ extern "C" void func_004E0F7C(Settings *self)
     self->f0E0.clear();
     self->f0C0.clear();
     self->f3E0.clear();
-    func_0035AB88(&key, D_006E1C28);
+    Octaword_fromText(&key, D_006E1C28);
     self->f100 = 1.0f;
     self->f290 = 0;
     self->f080 = key;
@@ -146,9 +146,9 @@ extern "C" void func_004E0F7C(Settings *self)
     self->f310.clear();
     self->f2F0.clear();
     self->f374 = zero;
-    func_0035AB88(&key, D_006E3400);
+    Octaword_fromText(&key, D_006E3400);
     self->f380 = key;
-    func_0035AB88(&key, D_006E3410);
+    Octaword_fromText(&key, D_006E3410);
     self->f404 = zero;
     self->f3A0.clear();
     self->f470.clear();

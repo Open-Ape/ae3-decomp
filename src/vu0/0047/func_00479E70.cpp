@@ -70,14 +70,14 @@ void func_0010A744(void *, s32);
 void func_0010CD14(void *);
 void func_0010EFE0(void *, const char *);
 void func_00207F90(void *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_00105380(void *);
-s32 func_0010A16C(const char *, u8, f32);
+s32 boss_Cutin_create(const char *, u8, f32);
 void func_0010BC58(void);
-Actor *func_0020B130(const Name *);
-Index *func_00221644(void);
-void func_0047DB24(void *);
-void func_0047E678(void *);
+Actor *entities_find_0020B130(const Name *);
+Index *getPlayer(void);
+void boss_ThrowObject_006A5110_construct(void *);
+void boss_ShildSp_construct(void *);
 extern const char D_006BFAA0[], D_006C00D0[], D_006C00F0[], D_006C0830[];
 extern const char D_006C09A8[], D_006C09B8[], D_006C09C8[], D_006C09D8[];
 extern s128 D_006C0940;
@@ -85,7 +85,7 @@ extern u8 *D_0072C750;
 
 static inline void setEntry(const s128 &key, bool enabled)
 {
-    Index *index = func_00221644();
+    Index *index = getPlayer();
     Entry *entry = index->vt->lookup(index, key);
     entry->vt->set(entry, enabled, 0);
 }
@@ -113,29 +113,29 @@ void func_00479E70(Actor *p)
         D_0072C750 = 0;
         p->time = 1.0f;
         func_00104470(p, 1);
-        func_0035AB88(&initial, D_006C0830);
-        other = func_0020B130(&initial);
+        Octaword_fromText(&initial, D_006C0830);
+        other = entities_find_0020B130(&initial);
         if (other)
             func_001043E8(other, 1, 1);
         else
-            func_0047E678(_Znwj(0x230));
+            boss_ShildSp_construct(_Znwj(0x230));
         break;
     }
     case 1:
         p->position = p->start;
         if (func_001044B8(p, 1) >= 1.5f) {
-            func_0035AB88(&name, D_006C00F0);
-            other = func_0020B130(&name);
+            Octaword_fromText(&name, D_006C00F0);
+            other = entities_find_0020B130(&name);
             if (other)
                 func_001043E8(other, 8, 1);
         }
         if (func_001044B8(p, 1) >= 2.0f) {
-            Index *list = func_00221644();
+            Index *list = getPlayer();
             s128 key = D_006C0940;
             Entry *entry = list->vt->lookup(list, key);
             entry->vt->set(entry, true, 0);
             setEntry(key, false);
-            func_0010A16C(D_006C09A8, 1, 0.05f);
+            boss_Cutin_create(D_006C09A8, 1, 0.05f);
             func_0010CD14(base + 0x1420);
             func_00104470(p, 1);
             p->delay = 0.1f;
@@ -154,7 +154,7 @@ void func_00479E70(Actor *p)
         p->blocked = 1;
         p->pending = 0;
         u8 *effect = (u8 *)_Znwj(0x360);
-        func_0047DB24(effect);
+        boss_ThrowObject_006A5110_construct(effect);
         D_0072C750 = effect;
         func_00104470(p, 1);
         p->delay = 2.0f;
@@ -172,8 +172,8 @@ void func_00479E70(Actor *p)
             func_00108990(D_006C09D8, 0.0f);
         func_00105378(base + 0x140);
         func_0010BC58();
-        func_0035AB88(&name, D_006C00F0);
-        other = func_0020B130(&name);
+        Octaword_fromText(&name, D_006C00F0);
+        other = entities_find_0020B130(&name);
         if (other)
             func_001043E8(other, 9, 1);
         func_00104470(p, 1);
@@ -185,8 +185,8 @@ void func_00479E70(Actor *p)
         }
         break;
     case 5:
-        func_0035AB88(&name, D_006C0830);
-        other = func_0020B130(&name);
+        Octaword_fromText(&name, D_006C0830);
+        other = entities_find_0020B130(&name);
         if (other)
             func_001043E8(other, 2, 1);
         func_0010A73C(base + 0x2D70, 1);

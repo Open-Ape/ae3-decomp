@@ -11,7 +11,7 @@ struct ActionPair {
 };
 
 extern "C" {
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 extern const char D_006D5F88[], D_006D5F98[], D_006D5FA8[], D_006D5FB8[];
 extern const char D_006D5FC8[], D_006D5FD8[], D_006D5FE8[], D_006D5FF8[];
 extern const char D_006D6010[], D_006D6028[], D_006D6038[], D_006D6048[];
@@ -61,8 +61,8 @@ extern struct {
 
 inline ActionPair::ActionPair(const char *clip, const char *script)
 {
-    func_0035AB88(&animation, clip);
-    func_0035AB88(&command, script);
+    Octaword_fromText(&animation, clip);
+    Octaword_fromText(&command, script);
 }
 
 extern "C" void func_001BA25C(s32 init, s32 priority)
@@ -71,31 +71,31 @@ extern "C" void func_001BA25C(s32 init, s32 priority)
     s32 otherMode = init ^ 1;
     s32 skip = otherPriority | otherMode;
     if (!skip) {
-        func_0035AB88(&D_00735200, D_006D5F88);
-        func_0035AB88(&D_00735220, D_006D5F98);
-        func_0035AB88(&D_00735240, D_006D5FA8);
-        func_0035AB88(&D_00735260, D_006D5FB8);
-        func_0035AB88(&D_00735280, D_006D5FC8);
-        func_0035AB88(&D_007352A0, D_006D5FD8);
-        func_0035AB88(&D_007352C0, D_006D5FE8);
-        func_0035AB88(&D_007352E0, D_006D5FF8);
-        func_0035AB88(&D_00735300, D_006D6010);
-        func_0035AB88(&D_00735320, D_006D6028);
+        Octaword_fromText(&D_00735200, D_006D5F88);
+        Octaword_fromText(&D_00735220, D_006D5F98);
+        Octaword_fromText(&D_00735240, D_006D5FA8);
+        Octaword_fromText(&D_00735260, D_006D5FB8);
+        Octaword_fromText(&D_00735280, D_006D5FC8);
+        Octaword_fromText(&D_007352A0, D_006D5FD8);
+        Octaword_fromText(&D_007352C0, D_006D5FE8);
+        Octaword_fromText(&D_007352E0, D_006D5FF8);
+        Octaword_fromText(&D_00735300, D_006D6010);
+        Octaword_fromText(&D_00735320, D_006D6028);
 
         /* matching device: preserve the separate initialization guards. */
         asm("" : "+r"(skip));
     }
 
     if (!skip) {
-        func_0035AB88(&D_00735340, D_006D6038);
-        func_0035AB88(&D_00735360, D_006D6048);
-        func_0035AB88(&D_00735380, D_006D6058);
-        func_0035AB88(&D_007353A0, D_006D6068);
-        func_0035AB88(&D_007353C0, D_006D6080);
-        func_0035AB88(&D_007353E0, D_006D6098);
-        func_0035AB88(&D_00735400, D_006D60B0);
-        func_0035AB88(&D_00735420, D_006D60C8);
-        func_0035AB88(&D_00735440, D_006D60E0);
+        Octaword_fromText(&D_00735340, D_006D6038);
+        Octaword_fromText(&D_00735360, D_006D6048);
+        Octaword_fromText(&D_00735380, D_006D6058);
+        Octaword_fromText(&D_007353A0, D_006D6068);
+        Octaword_fromText(&D_007353C0, D_006D6080);
+        Octaword_fromText(&D_007353E0, D_006D6098);
+        Octaword_fromText(&D_00735400, D_006D60B0);
+        Octaword_fromText(&D_00735420, D_006D60C8);
+        Octaword_fromText(&D_00735440, D_006D60E0);
 
         /* matching device: pack the two lane pairs before combining them. */
         s128 xy = m2c_ee_ppacw_bits(0.0f, 0.0f);
@@ -116,20 +116,20 @@ extern "C" void func_001BA25C(s32 init, s32 priority)
         /* matching device: initialize the first three pairs one name at a time
            so the repeated clip and command addresses share a register. */
         ActionPair pair0;
-        func_0035AB88(&pair0.animation, D_006D60F8);
-        func_0035AB88(&pair0.command, D_006D6128);
+        Octaword_fromText(&pair0.animation, D_006D60F8);
+        Octaword_fromText(&pair0.command, D_006D6128);
         anger[0] = pair0;
         ActionPair pair1;
         const char *quake = D_006D6138;
-        func_0035AB88(&pair1.animation, D_006D6110);
+        Octaword_fromText(&pair1.animation, D_006D6110);
         /* matching device: finish loading the command in the call delay slot. */
         register const char *key asm("a1") = quake;
         asm("" : "+r"(key));
-        func_0035AB88(&pair1.command, key);
+        Octaword_fromText(&pair1.command, key);
         anger[1] = pair1;
         ActionPair pair2;
-        func_0035AB88(&pair2.animation, D_006D6110);
-        func_0035AB88(&pair2.command, D_006D6150);
+        Octaword_fromText(&pair2.animation, D_006D6110);
+        Octaword_fromText(&pair2.command, D_006D6150);
         anger[2] = pair2;
 
         ActionPair pair3(D_006D6160, D_006D6188);
@@ -160,7 +160,7 @@ extern "C" void func_001BA25C(s32 init, s32 priority)
         ActionPair pair14(D_006D6270, D_006D6150);
         rush[1] = pair14;
 
-        func_0035AB88(&D_00735830, D_006D62C8);
+        Octaword_fromText(&D_00735830, D_006D62C8);
 
         D_0063F570.vtable = D_006AD478;
         D_0063F570.name = D_006D62D8;

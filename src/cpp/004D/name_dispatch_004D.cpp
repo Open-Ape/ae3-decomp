@@ -90,7 +90,7 @@ void func_00208928();
 s32 func_00236928();
 void func_00271360();
 void *func_0022E32C();
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void *func_0021AEC0(const Name &, s32, s32);
 void *func_0022D2B4(Name *, s32);
 void *func_00237FC0();
@@ -159,11 +159,11 @@ extern "C" void *func_004D8BBC(Dispatch *self)
     }
 
     if (self->matchesPattern(key = D_006DF840)) {
-        func_0035AB88(&value, (const char *)&self->key + 9);
+        Octaword_fromText(&value, (const char *)&self->key + 9);
         return func_0021AEC0(value, 1, 0);
     }
     if (self->matchesPattern(value = D_006DF860)) {
-        func_0035AB88(&key, (const char *)&self->key + 8);
+        Octaword_fromText(&key, (const char *)&self->key + 8);
         return func_0022D2B4(&key, 1);
     }
     return func_00237FC0();

@@ -43,7 +43,7 @@ Model *func_0027F8CC(s32, const Name *, const Matrix &, s32);
 void **func_0023F4A0();
 s32 func_0023F6C4(void **, const Name *, Model *);
 int sprintf(char *, const char *, ...);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void func_0033A950(Self *, u8);
 void *_Znwj(unsigned int);
 void func_0031B6B8(s32 *, s32);
@@ -75,7 +75,7 @@ void func_0033A270(Self *self, const Name *name, const Name *fallback, s32 count
         func_0023F6C4(func_0023F4A0(), fallback, self->model);
     sprintf(tmp.buf, D_0070FB50, (const char *)name);
     void **manager = func_0023F4A0();
-    const Name &id = func_0035AB88(tmp.buf);
+    const Name &id = Octaword_fromText(tmp.buf);
     func_0023F6C4(manager, &id, self->model);
     func_0033A950(self, 0);
     if (count > 0) {

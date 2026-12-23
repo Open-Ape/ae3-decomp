@@ -42,7 +42,7 @@ void func_004CA8B0(TextStyle *, const TextStyle *);
 void func_001E3F04(TextStyle *);
 /* matching device: the definition is empty and takes no argument. */
 void func_001E3A4C(TextStyle *);
-void func_0035AB88(TextName *, const char *);
+void Octaword_fromText(TextName *, const char *);
 /* matching device: the definition ignores the second argument, an empty object. */
 void func_004CC5B4(void **, const Tag *);
 void func_004CC5F4(void **);
@@ -129,7 +129,7 @@ extern "C" void func_004CAF28(TextPanel *self, TextLabel *label, const TextStyle
     self->nextPage = 0;
     self->nextPageTime = 0;
     *(Vec *)&self->box = unit;
-    func_0035AB88(&self->listener, D_006DBBA8);
+    Octaword_fromText(&self->listener, D_006DBBA8);
     self->showsNextPage = 1;
     self->canHurry = 0;
     self->hurries = 0;

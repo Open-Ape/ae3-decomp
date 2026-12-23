@@ -43,8 +43,8 @@ void func_00441F40(void *);
 s128 func_0044BD3C(f32, f32, f32, f32);
 Vec func_00359D08();
 f32 func_0036F548(void *, f32, f32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 s128 func_0044C3C8(s128, f32);
 s128 *func_00359E74(Matrix *, s128);
 Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
@@ -136,11 +136,11 @@ static inline Matrix Rotation(s128 q)
 
 static inline s128 AxisQuat(Vec axis, f32 half)
 {
-    Vec part = scale(axis, func_0036DA14(half));
+    Vec part = scale(axis, fastSin(half));
     /* matching device: keep the scaled axis in its own vector register before it is saved across the call. */
     asm("" : "+j"(part));
     s128 v = (s128)part;
-    return func_0044C3C8(v, func_0036DBF4(half));
+    return func_0044C3C8(v, fastCos(half));
 }
 
 static inline Matrix AxisAngle(Vec axis, f32 angle)

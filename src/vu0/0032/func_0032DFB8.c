@@ -31,7 +31,7 @@ static inline Vec Scale(Vec a, f32 s)
     return __builtin_mips5900_vmulf(15, a, s, a);
 }
 
-void func_0032DD38(u8 *, s32, u8, u8);
+void NinjaChildEntity_create(u8 *, s32, u8, u8);
 void func_0029023C(Hit *, s128, s128, s32, s32, s32);
 void func_00352944(void *);
 
@@ -41,7 +41,7 @@ void func_0032DFB8(void *self)
     void *owner = M2C_FIELD(self, void **, 4);
     s32 i;
     for (i = 0; i < 2; i++)
-        func_0032DD38(self, i, 1, 1);
+        NinjaChildEntity_create(self, i, 1, 1);
 
     s128 orig = M2C_FIELD(owner, s128 *, 0x20);
     s128 pos = SetY(orig, M2C_FIELD(owner, f32 *, 0x5C));

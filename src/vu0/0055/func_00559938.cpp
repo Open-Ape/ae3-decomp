@@ -68,7 +68,7 @@ s128 func_003167D4(void **);
 void func_00276538(s32, s128);
 void *func_0030FFD0(Owner *, void *);
 s32 func_0036252C(const Name *, s128, s32, s32, u8, s32, u8, f32);
-f32 func_0036DA14(f32);
+f32 fastSin(f32);
 s32 func_00316174(void **, s32);
 
 s32 func_00559938(Action *p, s32 arg)
@@ -112,7 +112,7 @@ s32 func_00559938(Action *p, s32 arg)
     if (p->elapsed < p->end) {
         Vec start = (Vec)p->start;
         u128 target = p->target;
-        f32 t = func_0036DA14((p->elapsed - p->begin) / (p->end - p->begin) * 1.5707964f);
+        f32 t = fastSin((p->elapsed - p->begin) / (p->end - p->begin) * 1.5707964f);
         Vec v = blend(start, (Vec)target, t);
         u128 adjusted = func_0047DACC((u128)v, getY((Vec)model->pos));
         point = (s128)func_00312E68(&result, (Words)adjusted);

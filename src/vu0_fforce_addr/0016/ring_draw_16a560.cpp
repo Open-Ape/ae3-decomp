@@ -71,8 +71,8 @@ f32 func_0044C3B8(v4sf v);
 f32 func_0049E974(v4si v);
 /* matching device: view the packed s128 return as four lanes so the color stores use v0 directly. */
 v4si func_0044BD3C(f32 x, f32 y, f32 z, f32 w);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 void func_00441F40(void *);
 }
 
@@ -128,8 +128,8 @@ struct Tween {
 static inline void RotY(Matrix &m, f32 a)
 {
     func_00441F40(&m);
-    f32 s = func_0036DA14(a);
-    f32 c = func_0036DBF4(a);
+    f32 s = fastSin(a);
+    f32 c = fastCos(a);
     v4si r0 = (v4si)MakeVec4(c, 0.0f, -s, 0.0f), r1 = (v4si)func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f),
          r2 = (v4si)func_0044BD3C(s, 0.0f, c, 0.0f), r3 = (v4si)func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
     m.r[0].q = (u128)r0;

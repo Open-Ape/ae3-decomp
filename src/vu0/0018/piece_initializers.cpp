@@ -46,8 +46,8 @@ void func_00441F40(Matrix *);
 Vec func_0044BD3C(f32, f32, f32, f32);
 Vec func_00359D08();
 f32 func_0036F548(void *, f32, f32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 Vec func_0044C3C8(Vec, f32);
 Matrix *func_00359E74(Matrix *, Vec);
 Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
@@ -164,8 +164,8 @@ void initPiece(PieceObject *self, void *context, const u128 *pos, const Vec *vel
     register f32 angle asm("$f20") = func_0036F548(D_00698E48, -3.1415927f, 3.1415927f) * half;
     func_00441F40(&rotation);
     /* matching device: reuse s0 for the axis and the resulting quaternion. */
-    register Vec xyz asm("s0") = sineScale(axis, func_0036DA14(angle));
-    register Vec q asm("s0") = func_0044C3C8(xyz, func_0036DBF4(angle));
+    register Vec xyz asm("s0") = sineScale(axis, fastSin(angle));
+    register Vec q asm("s0") = func_0044C3C8(xyz, fastCos(angle));
     func_00441F40(&temp);
     copy = *func_00359E74(&temp, q);
     rotation = copy;
@@ -189,12 +189,12 @@ void initPiece(PieceObject *self, void *context, const u128 *pos, const Vec *vel
     asm("" : "+m"(savedNormal) : "j"(side));
     angle = D_00635488 * -50.265484f * half;
     func_00441F40(&copy);
-    f32 sine = func_0036DA14(angle);
+    f32 sine = fastSin(angle);
     /* matching device: reload the axis in vf2 and keep the product live across cosine. */
     register Vec normal asm("vf2") = savedNormal;
     Vec spin = __builtin_mips5900_vmulf(15, normal, sine, normal);
     asm("" : "+r"(spin));
-    q = func_0044C3C8(spin, func_0036DBF4(angle));
+    q = func_0044C3C8(spin, fastCos(angle));
     func_00441F40(&basis);
     rotation = *func_00359E74(&basis, q);
     copy = rotation;

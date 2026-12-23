@@ -21,8 +21,8 @@ extern f32 D_00635484;
 void func_00276234(void *, s128 *);
 f32 func_00276580(Model *);
 void func_00276598(Model *, f32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 f32 func_004E00BC(Group *, s128, Vec, f32, f32);
 
 static inline Vec Direction(f32 x, f32 z)
@@ -50,8 +50,8 @@ void func_004DFEC4(Group *p)
         if (angle <= -3.1415927f)
             angle += 6.2831855f;
 
-        f32 targetX = func_0036DA14(angle);
-        f32 targetZ = func_0036DBF4(angle) * 0.5f;
+        f32 targetX = fastSin(angle);
+        f32 targetZ = fastCos(angle) * 0.5f;
         Vec target = Direction(targetX, targetZ);
         p->targets[i] = __builtin_mips5900_vmulf(15, target, 18.0f, target);
         f32 heading = func_00276580(p->models[i]);
@@ -62,8 +62,8 @@ void func_004DFEC4(Group *p)
         s128 origin = p->models[i]->pos;
         /* matching device: copy the starting point to the output slot before both calls. */
         s128 pos = origin;
-        f32 forwardX = func_0036DA14(heading);
-        f32 forwardZ = func_0036DBF4(heading);
+        f32 forwardX = fastSin(heading);
+        f32 forwardZ = fastCos(heading);
         Vec step = Direction(forwardX, forwardZ);
         step = __builtin_mips5900_vmulf(15, step, 0.35f, step);
         pos = (s128)__builtin_mips5900_vadd(15, (Vec)origin, step, step);

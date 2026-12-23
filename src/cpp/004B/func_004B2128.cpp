@@ -20,8 +20,8 @@ struct Self { s32 field; Actor *actor; };
 extern "C" {
 extern Name D_006CF980;
 extern char D_006CF9A0[];
-void *func_0020B3F4(void *, void *) throw();
-Name func_0035AB88(const char *) throw();
+void *EntityHandle_assign(void *, void *) throw();
+Name Octaword_fromText(const char *) throw();
 Matrix_00277E6C func_00277E6C(void *, const Name &);
 void *func_0027F8CC(void *, const Name &, s128 *, int) throw();
 void **func_0023F4A0() throw();
@@ -30,9 +30,9 @@ void func_0023F6C4(void **, const Name &, void *) throw();
 
 extern "C" void func_004B2128(Self *self, void *arg)
 {
-    func_0020B3F4(&self->actor->ref, arg);
+    EntityHandle_assign(&self->actor->ref, arg);
     Model *model = self->actor->model;
-    Name name = func_0035AB88(D_006CF9A0);
+    Name name = Octaword_fromText(D_006CF9A0);
     Actor *actor = self->actor;
     Matrix_00277E6C matrix = func_00277E6C(model, Name(D_006CF980));
     actor->item = func_0027F8CC(model->node, name, matrix.r, 0);

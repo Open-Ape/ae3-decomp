@@ -106,7 +106,7 @@ void func_0018BFA4(void *, const Matrix *);
 Vec func_001A8C78(Actor *);
 void func_001AA1E8(Actor *);
 void func_001ACCD8(Tracker *);
-Entry *func_00221644();
+Entry *getPlayer();
 const Name *func_00275D5C(Model *, s32);
 const Matrix *func_00275FF8(Model *);
 void func_00276234(Model *, const Vector *);
@@ -115,8 +115,8 @@ Matrix func_00277E6C(Model *, const Name *);
 void func_0029023C(Hit *, Vec, u128, s32, s32, s32);
 f32 func_00359E48(u128);
 Matrix *func_00359F44(Matrix *, const Matrix *);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 s128 func_0044BD3C(f32, f32, f32, f32);
 }
 
@@ -208,8 +208,8 @@ static inline Matrix inverse(const Matrix &m)
 static inline Matrix rotationY(f32 angle)
 {
     Matrix m;
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     u128 x = pack(c, 0.0f, -s, 0.0f);
     u128 y = (u128)func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f);
     u128 z = (u128)func_0044BD3C(s, 0.0f, c, 0.0f);
@@ -257,7 +257,7 @@ extern "C" s32 func_001AA38C(Actor *self)
 {
     bool inside = false;
     if (self->area) {
-        Point point = func_00221644()->position;
+        Point point = getPlayer()->position;
         inside = func_0018B2C4(self->area, &point) != 0;
     }
     bool stunned = self->brain->ops->mode(self->brain) == 0x29;

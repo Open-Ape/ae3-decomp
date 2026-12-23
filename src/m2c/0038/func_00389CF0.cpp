@@ -31,7 +31,7 @@ struct Entry {
 
 extern "C" {
 extern s128 D_0071DED0;
-Entry *func_0020B130(const Key *);
+Entry *entities_find_0020B130(const Key *);
 
 void func_00389CF0(Obj *self)
 {
@@ -47,7 +47,7 @@ void func_00389CF0(Obj *self)
     s32 test;
     asm("xori %0,%1,1" : "=r"(test) : "r"(empty), "r"(key));
     if (test) {
-        Entry *entry = func_0020B130(key);
+        Entry *entry = entities_find_0020B130(key);
         if (entry) {
             void *item = entry->vt[2](entry, D_0071DED0);
             if (item) {

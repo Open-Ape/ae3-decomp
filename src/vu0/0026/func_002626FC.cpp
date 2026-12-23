@@ -19,7 +19,7 @@ struct Item { u8 pad[0x30]; bool visible; };
 
 extern "C" {
 extern const char D_006EC510[], D_006EC520[], D_006EC530[];
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 /* matching device: declared with the arguments passed here; the definition elsewhere uses plain words. */
 s32 func_00266A80(const Name &, s32 *, f32);
 /* matching device: untyped pointers; the definitions elsewhere use other pointer or word types. */
@@ -54,9 +54,9 @@ struct IdentityMatrix : Matrix {
 extern "C" void func_002626FC(f32 time)
 {
     s32 mode = 0;
-    Name first = func_0035AB88(D_006EC510);
-    Name second = func_0035AB88(D_006EC520);
-    if (func_00266A80(func_0035AB88(D_006EC530), &mode, time)) {
+    Name first = Octaword_fromText(D_006EC510);
+    Name second = Octaword_fromText(D_006EC520);
+    if (func_00266A80(Octaword_fromText(D_006EC530), &mode, time)) {
         void *list = func_00281994(func_00281870());
         if (!func_00280190(list, first))
             func_0027F8CC(list, first, IdentityMatrix(), 0);

@@ -32,7 +32,7 @@ void func_001E7490(void *, s32);
 f32 func_001E74AC(void *, f32);
 void func_001E7708(void *, s128);
 s32 func_001E8BE8(const char *, const char *, QuadwordPair);
-QuadwordPair func_0035AB88(const char *);
+QuadwordPair Octaword_fromText(const char *);
 s32 func_003704E8(s32);
 s32 func_0037052C(s32);
 void func_00534930(void *);
@@ -65,10 +65,10 @@ void func_005349B0(Panel *self)
             Row *line = &self->rows[row];
             if (self->show || D_00649910[id + 0xCC]) {
                 sprintf(text, D_006F2A00, id);
-                alt = func_0035AB88(D_006F2B70);
+                alt = Octaword_fromText(D_006F2B70);
                 line->first = func_001E8BE8(D_006F27B8, text, alt);
             } else {
-                key = func_0035AB88(D_006F2B70);
+                key = Octaword_fromText(D_006F2B70);
                 line->first = func_001E8BE8(D_006F2B90, D_006F2B98, key);
             }
             if (func_0037052C(line->first) & 0xFF) {
@@ -82,7 +82,7 @@ void func_005349B0(Panel *self)
                 func_001E74AC((void *)func_003704E8(line->first), 0.0f);
             }
             sprintf(text, D_006F2B80, id);
-            key = func_0035AB88(D_006F2B70);
+            key = Octaword_fromText(D_006F2B70);
             line->second = func_001E8BE8(D_006F27B8, text, key);
             if (func_0037052C(line->second) & 0xFF) {
                 func_001E7708((void *)func_003704E8(line->second),

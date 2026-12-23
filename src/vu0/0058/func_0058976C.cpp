@@ -85,7 +85,7 @@ void func_00168838(f32, f32);
 void func_003497A8(void *, s32);
 /* matching device: the matched definition declares no arguments; this call passes two. */
 void func_00168888(f32, f32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 /* matching device: the matched definitions declare these pointers as s32. */
 void *func_003277E4(void *, Params *, s128, s128, void *);
 void func_00351324(Action *, void *);
@@ -124,7 +124,7 @@ void func_0058976C(Action *self)
     func_003497A8(body->sound, VOICE_LINE(48));
     /* matching device: hold the direction in a saved register across the call above. */
     asm("" : "+r"(direction));
-    func_0035AB88(&name, D_0070AC10);
+    Octaword_fromText(&name, D_0070AC10);
     Vec up = (Vec)m2c_ee_vec4_bits(0, 8.0f, 0, 0);
     Vec point = __builtin_mips5900_vadd(15, (Vec)pos, up, (Vec)pos);
     s128 size = m2c_ee_vec4_bits(1, 1, 1, 0);

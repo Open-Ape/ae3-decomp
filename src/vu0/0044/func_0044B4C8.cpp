@@ -48,8 +48,8 @@ void func_0010CD14(void *);
 void func_0010CD9C(void *);
 void func_0010D080(void *, u128);
 void func_0010F074(Model *, const char *, const char *);
-s32 func_00238F04(Name *, const char *, u128, u128, Boss *);
-Name func_0035AB88(const char *);
+s32 BulletEntity_006AEAB8_create(Name *, const char *, u128, u128, Boss *);
+Name Octaword_fromText(const char *);
 u128 func_00359D08();
 u128 func_0044BE04(u128);
 }
@@ -108,8 +108,8 @@ extern "C" void func_0044B4C8(Boss *p)
         Vec4 sum = from + Vec4(func_00359D08()) * spread;
         Vec4 dir = Vec4(func_0044BE04((u128)(p->target - sum).q));
         Vec4 start = muzzle + dir * 10.0f;
-        Name name = func_0035AB88(D_006B9558);
-        func_00238F04(&name, D_006B96D0, (u128)start.q, (u128)dir.q, p);
+        Name name = Octaword_fromText(D_006B9558);
+        BulletEntity_006AEAB8_create(&name, D_006B96D0, (u128)start.q, (u128)dir.q, p);
         func_0010D080(p->shot, (u128)(muzzle + dir * 10.0f).q);
         func_0010CD14(p->shot);
         if (func_001044B8(p, 0) > 5.0f) {

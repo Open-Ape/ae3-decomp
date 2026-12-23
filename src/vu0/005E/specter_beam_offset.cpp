@@ -32,7 +32,7 @@ struct Rows {
 };
 
 struct Model;
-/* Layout shared with func_005E091C. */
+/* Layout shared with HugeSpecterEntity_update. */
 struct Obj {
     u8 pad[0x16C];
     Model *a, *b, *c;
@@ -50,9 +50,9 @@ extern "C" {
 extern const char D_00718B08[], D_00718BB0[], D_00718C90[], D_00718CA0[];
 void func_0037C0D8(const char *);
 Name func_00378974(void *) throw();
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 f32 func_0037B960(const char *, f32);
-f32 func_0036DA14(f32);
+f32 fastSin(f32);
 void func_00441F40(Rows *);
 void func_00441F70(Rows *, const Rows *, const Rows *);
 s32 func_0037EE30(Model *, Rows *, s32);
@@ -88,7 +88,7 @@ static inline Rows operator*(const Rows &a, const Rows &b)
 extern "C" void func_005E13EC(Obj *self)
 {
     func_0037C0D8(D_00718B08);
-    if (func_00378974(self->state) == func_0035AB88(D_00718BB0)) {
+    if (func_00378974(self->state) == Octaword_fromText(D_00718BB0)) {
         self->lift += 1.0f;
         if (func_0037B960(D_00718C90, 0.0f) < self->lift)
             self->lift = func_0037B960(D_00718C90, 0.0f);
@@ -97,7 +97,7 @@ extern "C" void func_005E13EC(Obj *self)
         if (self->lift < 0.0f)
             self->lift = 0.0f;
     }
-    f32 wave = func_0037B960(D_00718CA0, 0.0f) * func_0036DA14(self->phase);
+    f32 wave = func_0037B960(D_00718CA0, 0.0f) * fastSin(self->phase);
     Rows m = Translate(m2c_ee_vec4_bits(0.0f, self->lift, 0.0f, 1.0f)) * Translate((u128)self->offset)
         * Translate(m2c_ee_vec4_bits(0.0f, wave, 0.0f, 0.0f));
     func_0037EE30(self->a, &m, 2);

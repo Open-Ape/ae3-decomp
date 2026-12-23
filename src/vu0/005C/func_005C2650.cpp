@@ -95,12 +95,12 @@ extern const s128 D_00716430;
 extern const char D_00716440[], D_007160F8[], D_00716450[], D_00716460[], D_00716470[];
 extern const char D_00716480[], D_007162B0[], D_00716490[], D_007164A0[], D_007164B0[];
 extern s32 D_0064991C;
-Target *func_00221644();
+Target *getPlayer();
 void func_0037C27C(const Name &);
 void func_0037BDC8(Name *, const char *, const char *);
 s32 func_0037BA5C(const char *, s32);
 f32 func_0037B960(const char *, f32);
-void *func_002215E0(const Params *, s128, s128);
+void *PieceEntity_create(const Params *, s128, s128);
 }
 
 /* Replace the W lane by one and keep XYZ. */
@@ -112,7 +112,7 @@ static inline s128 Point(s128 v)
 
 extern "C" void func_005C2650(Entity *self)
 {
-    if (!func_00221644())
+    if (!getPlayer())
         return;
 
     {
@@ -152,11 +152,11 @@ extern "C" void func_005C2650(Entity *self)
 
     Matrix target;
     func_00441F40(&target);
-    func_00221644()->matrix(D_00716430, &target);
+    getPlayer()->matrix(D_00716430, &target);
     s128 origin = Point(Add(self->position, m2c_ee_vec4_bits(0.0f, height, 0.0f, 0.0f)));
     s128 start = Add(Mul(origin, 0.3f), Mul(target.row[3], 0.7f));
     s128 velocity = Mul(Unit(Sub(origin, start)), speed * factor);
     Name *names[3] = { &a, &b, &c };
     Params params(variant, kind, names, value, self->transform * Scale(scale));
-    func_002215E0(&params, start, velocity);
+    PieceEntity_create(&params, start, velocity);
 }

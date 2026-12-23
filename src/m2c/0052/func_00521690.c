@@ -21,7 +21,7 @@ typedef struct Mgr {
 
 extern u8 D_006EE7E8[];
 
-void func_0035AB88(void *, const char *);
+void Octaword_fromText(void *, const char *);
 Node *func_0036D6F4(void *, Name *);
 s32 func_0036D7C8(void *, Node *);
 s32 func_0036D610(void *, Node *, Node *);
@@ -64,7 +64,7 @@ void func_00521690(Mgr *self, const char *name, s32 arg)
     Node *n;
     Node *next;
 
-    func_0035AB88(&tmp, name);
+    Octaword_fromText(&tmp, name);
     n = node = func_0036D6F4(self->hash, &tmp);
     if (node == 0) {
         return;

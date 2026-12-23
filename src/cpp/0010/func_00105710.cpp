@@ -44,7 +44,7 @@ struct M44 {
 struct Name { u128 a, b; };
 
 extern "C" {
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 void *func_00268AA4(void *o) throw();
 s32 func_002564AC(void *node, Name *n, Matrix *m) throw();
 }
@@ -54,7 +54,7 @@ extern "C" M44 func_00105710(void *obj, const char *name)
     Matrix m;
     M44 t;
     void *node = func_00268AA4(obj);
-    Name n = func_0035AB88(name);
+    Name n = Octaword_fromText(name);
     if (func_002564AC(node, &n, &m)) {
         t.r0 = m.r[0].d;
         t.r1 = m.r[1].d;

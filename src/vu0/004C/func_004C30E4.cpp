@@ -72,7 +72,7 @@ s32 func_003713F8(s32, void *);
 Matrix *func_00359E74(Matrix *, Vec);
 void func_0018ACF8(Record *);
 /* matching device: the definition takes the third argument as s32; the caller passes a string address. */
-Entity *func_00180F28(const Name &, const Name &, const char *, Vec, Vec, Vec);
+Entity *EnemyEntity_create(const Name &, const Name &, const char *, Vec, Vec, Vec);
 s32 func_00189C04(char *, char **, int);
 char *strcpy(char *, const char *);
 }
@@ -114,7 +114,7 @@ extern "C" void func_004C30E4(void *, Record *record)
         }
     }
     Vec scale = record->scale;
-    Entity *entity = func_00180F28(record->name, *(Name *)lines[0], D_006D0A40, record->pos, dir, scale);
+    Entity *entity = EnemyEntity_create(record->name, *(Name *)lines[0], D_006D0A40, record->pos, dir, scale);
     if (Manager *manager = (Manager *)entity->find(D_006D0A20)) {
         for (s32 i = 1; i < record->count;) {
             char line[32];

@@ -11,7 +11,7 @@ typedef struct Node {
 } Node;
 
 u8 *func_002C37F0(s32, s32, f32);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 u32 func_0036F444(void *);
 extern Node *D_00693A20;
 extern u8 D_00698E48[];
@@ -33,7 +33,7 @@ void func_002C38D8(s32 index)
     s32 base = index * 3;
     s32 value = base + (func_0036F444(D_00698E48) >> 4) % 3;
 
-    other = func_0035AB88(D_006FA098);
-    name = func_0035AB88(D_006FA0A8);
+    other = Octaword_fromText(D_006FA098);
+    name = Octaword_fromText(D_006FA0A8);
     D_00693A20 = (Node *)func_002C37F0((s32)&other, (s32)&name, (f32)value);
 }

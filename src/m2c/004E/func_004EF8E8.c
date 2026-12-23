@@ -1,10 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_0020B0E4(s32);
-void func_0020B114(void);
+void entities_setRunningKinds(s32);
+void entities_clearRunsAlways(void);
 int func_0020BA94(void);
-int func_00221644(void);
+int getPlayer(void);
 s32 func_0022C810(void);
 void func_00254094(void *, f32);
 void func_002540E4(void *, s128, s128, s128, f32);
@@ -56,7 +56,7 @@ typedef struct {
 
 static inline void toggle(int on)
 {
-    Object *obj = (Object *)func_00221644();
+    Object *obj = (Object *)getPlayer();
     if (obj) {
         Object *item = obj->vt->find(obj, D_006E6E60);
         if (item)
@@ -128,8 +128,8 @@ s32 func_004EF8E8(Action *p)
                   withW(second, 1.0f), M2C_FIELD(data, s128 *, 0x50), 0.0f);
     func_00254094(D_0064943C, M2C_FIELD(data, f32 *, 0x84));
     func_00254280(D_0064943C);
-    func_0020B0E4(-1);
-    func_0020B114();
+    entities_setRunningKinds(-1);
+    entities_clearRunsAlways();
     func_002ABCA0(D_006A3318, 1.0f, 0.08f);
     func_002B8354(D_006A331C, 1.0f, 0.08f);
     func_0026CCC0();

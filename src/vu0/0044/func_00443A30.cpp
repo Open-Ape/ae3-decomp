@@ -35,7 +35,7 @@ extern "C" {
 extern s128 D_006B8E30;
 extern const f32 D_006B8E40;
 void func_00441F40(Matrix *);
-Manager *func_00221644();
+Manager *getPlayer();
 s128 func_00107080();
 s128 func_001070FC();
 s128 func_001063EC(s128, s128);
@@ -46,7 +46,7 @@ s32 func_00443A30(Object *p)
 {
     Matrix m;
     func_00441F40(&m);
-    Manager *manager = func_00221644();
+    Manager *manager = getPlayer();
     manager->vt->query(manager, D_006B8E30, &m);
     s128 dir = func_00107080();
     f32 closest = D_006B8E40;

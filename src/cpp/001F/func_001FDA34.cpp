@@ -151,7 +151,7 @@ T5 func_00288BD4(Sprite *, s32, u8);
 T1 func_00257FD8(Menu *, s32, s32, v4si) throw();
 T2 func_00257ED4(Menu *, v4si, v4si, const char *, const char *, const Name &) throw();
 s32 func_00257DA0(Menu *, s32, s32, s32, s32);
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 void func_00362178(const Name &);
 void *func_00256F00(Menu *);
 void *func_0038AA78(Pad *, s32);
@@ -510,9 +510,9 @@ void func_001FDA34(Obj *self, Step *step)
                 void *mon;
 
                 if ((s32)func_0038AA78(p, 0) == 6) {
-                    func_00362178(func_0035AB88("COM3_NSYS_Cansel"));
+                    func_00362178(Octaword_fromText("COM3_NSYS_Cansel"));
                 } else {
-                    func_00362178(func_0035AB88("COM3_NSYS_OK"));
+                    func_00362178(Octaword_fromText("COM3_NSYS_OK"));
                 }
                 self->f2D4 = -1;
                 self->f740 = 0;
@@ -583,7 +583,7 @@ void func_001FDA34(Obj *self, Step *step)
             if ((s32)func_0038AA78(&D_00699D38[i], 0) == 5) {
                 void *mon;
 
-                func_00362178(func_0035AB88("COM3_NSYS_OK"));
+                func_00362178(Octaword_fromText("COM3_NSYS_OK"));
                 func_00288BD4(self->f764, 9, 1);
 #if M == 2
         ColourR(func_003704E8(self->f858), 1.0f, 1.0f, 1.0f, 1.0f, 0.0f);
@@ -758,6 +758,6 @@ void func_001FDA34(Obj *self, Step *step)
         return;
     }
     if (self->f768 && (func_00257DA0(&self->f770, 0, 0, 1, 0) || func_00257DA0(&self->f770, 1, 0, 0, 0))) {
-        func_00362178(func_0035AB88("COM3_NSYS_Cursor"));
+        func_00362178(Octaword_fromText("COM3_NSYS_Cursor"));
     }
 }

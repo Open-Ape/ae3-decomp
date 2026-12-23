@@ -22,7 +22,7 @@ extern Entry D_0069A080[];
 extern f32 D_0071FEE8;
 extern f32 D_0071FEEC;
 extern f32 D_0071FEF0;
-f32 func_0036DA14(f32 x);
+f32 fastSin(f32 x);
 s32 func_003A62B8(Fade *fade, s128 *out, f32 *scale);
 }
 
@@ -45,7 +45,7 @@ s32 func_003A62B8(Fade *fade, s128 *out, f32 *scale) {
             break;
         case 1:
             *out = MakeVec4(1.0f, 0.0f, 0.0f, 1.0f);
-            *scale = fade->scale * (func_0036DA14(fade->time / fade->duration * 6.283184f + -1.570796f) + 1.0f) * 0.5f;
+            *scale = fade->scale * (fastSin(fade->time / fade->duration * 6.283184f + -1.570796f) + 1.0f) * 0.5f;
             active = 1;
             break;
         }

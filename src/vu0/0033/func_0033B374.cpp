@@ -101,8 +101,8 @@ void func_00441F40(Matrix *);
 Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 Matrix *func_0023CE90(void *);
 f32 func_0036DEC8(f32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 s128 func_0044C3C8(s128, f32);
 /* matching device: the matched definition takes the quaternion as four floats. */
 Matrix *func_00359E74(Matrix *, s128);
@@ -231,8 +231,8 @@ extern "C" void func_0033B374(Chain *self)
         temp.w = (u128)vz;
         f32 half = parent.angle * 0.5f;
         func_00441F40(&buffer);
-        v4sf xyz = Scale(axis, func_0036DA14(half));
-        copy = FromQuat(work, func_0044C3C8((s128)xyz, func_0036DBF4(half)));
+        v4sf xyz = Scale(axis, fastSin(half));
+        copy = FromQuat(work, func_0044C3C8((s128)xyz, fastCos(half)));
         buffer = copy;
         rotation = buffer;
         Multiply(result, rotation, temp);

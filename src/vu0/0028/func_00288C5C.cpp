@@ -71,8 +71,8 @@ extern s32 D_0064943C;
 extern Pad D_006496F8;
 FreeCamera *func_0020BA94();
 Matrix *func_002540C0(s32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 s128 func_0044BD3C(f32, f32, f32, f32);
 s128 func_0044C3C8(s128, f32);
 }
@@ -145,9 +145,9 @@ static inline Matrix rotateAxis(Vec axis, f32 angle)
 {
     Matrix m;
     angle *= 0.5f;
-    f32 s = func_0036DA14(angle);
+    f32 s = fastSin(angle);
     axis = scale(axis, s);
-    f32 c = func_0036DBF4(angle);
+    f32 c = fastCos(angle);
     m = fromQuat(func_0044C3C8((s128)axis, c));
     return Matrix(m);
 }
@@ -155,8 +155,8 @@ static inline Matrix rotateAxis(Vec axis, f32 angle)
 static inline Matrix rotateY(f32 angle)
 {
     Matrix m;
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     s128 x = vec4(c, 0.0f, -s, 0.0f);
     s128 y = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f);
     s128 z = func_0044BD3C(s, 0.0f, c, 0.0f);

@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 M2C_UNK func_001EA018();
-M2C_UNK func_0035AB88();
+M2C_UNK Octaword_fromText();
 void *func_0041B800();
 M2C_UNK func_0054F438();
 extern void *D_00693D24;
@@ -15,6 +15,6 @@ void func_002D99EC(void) {
     temp_v0 = func_0041B800(0x20);
     func_0054F438(temp_v0);
     D_00693D24 = temp_v0;
-    func_0035AB88(sp, &D_006FD850);
+    Octaword_fromText(sp, &D_006FD850);
     func_001EA018(sp, 0, 0);
 }

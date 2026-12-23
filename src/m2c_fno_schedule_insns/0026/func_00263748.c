@@ -3,7 +3,7 @@
 #include "m2c_macros.h"
 M2C_UNK func_0024B864();
 M2C_UNK func_0025FA0C();
-void func_0035AB88(void *, const char *);
+void Octaword_fromText(void *, const char *);
 void func_005137D4();
 extern M2C_UNK D_006AF558;
 
@@ -12,7 +12,7 @@ void func_00263748(void *arg0, const char *text) {
     u8 scratch[0x70];
     s8 sp70;
 
-    func_0035AB88(arg0, text);
+    Octaword_fromText(arg0, text);
     M2C_FIELD(arg0, s32 *, 0x20) = 0;
     M2C_FIELD(arg0, s32 *, 0x24) = 0;
     M2C_FIELD(arg0, s32 *, 0x28) = 0;

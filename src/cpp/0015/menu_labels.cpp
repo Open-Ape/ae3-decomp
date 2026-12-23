@@ -14,7 +14,7 @@ extern Entry D_00633FE0[];
 extern Params D_006CC080;
 extern char D_006CC040[], D_006CC050[], D_006CC058[], D_006CC068[];
 /* The first argument is the result buffer for the pair of quadwords. */
-void func_0035AB88(Params *, const char *);
+void Octaword_fromText(Params *, const char *);
 extern void *D_006A5AAC, *D_006A5B08;
 extern char D_006CBDC0[], D_006CC350[], D_006CC360[];
 extern Entry D_00634918[];
@@ -198,7 +198,7 @@ extern "C" void func_00154760(Menu *menu)
             func_0038B954(mgr, e->id, 1);
             func_0038B8E4(mgr, e->id, 1);
         } else {
-            func_0035AB88(name, D_006CC050);
+            Octaword_fromText(name, D_006CC050);
             Entry *e = &D_00633FE0[i];
             func_0038B5C0(mgr, e->id, D_006CC058, e->name, name);
             func_001E7458(func_003704E8(func_0038BB5C(mgr, e->id)), 1);

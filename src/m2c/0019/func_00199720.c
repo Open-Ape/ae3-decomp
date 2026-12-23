@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 s32 func_00276380();
-M2C_UNK func_0035AB88();
+M2C_UNK Octaword_fromText();
 
 typedef struct { s32 a; s32 b; s8 c; s32 d; s32 e; s32 f; s32 g; } S199720;
 void func_00199720(S199720 *arg0, s32 arg1, s32 arg2) {
@@ -10,7 +10,7 @@ void func_00199720(S199720 *arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
 
     arg0->a = arg1;
-    func_0035AB88(sp, arg2);
+    Octaword_fromText(sp, arg2);
     temp_v0 = func_00276380(arg1, sp, 0);
     arg0->b = temp_v0;
     if (temp_v0 < 0) {

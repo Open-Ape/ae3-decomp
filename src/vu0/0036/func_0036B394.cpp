@@ -13,7 +13,7 @@ struct Actor { u8 pad00[0x30]; s128 pos; };
 struct Range;
 
 extern "C" {
-Actor *func_00221644(void) throw();
+Actor *getPlayer(void) throw();
 Actor *func_003391EC(void) throw();
 s32 func_0036252C(const Name *, s128, s32, s32, s32, Range *, s32, f32) throw();
 u8 *func_00363CDC(void) throw();
@@ -52,7 +52,7 @@ extern "C" void func_0036B394(void)
         D_00744DA0 = Vec4(0.0f, 0.0f, 0.0f, 1.0f);
         *(volatile s8 *)&D_00744D90 = 1;
     }
-    if (!func_00221644()) {
+    if (!getPlayer()) {
         D_006981EC = 0;
         /* matching device: empty barrier that keeps this store before the load of 1.0f. */
         __asm__ volatile("");
@@ -61,7 +61,7 @@ extern "C" void func_0036B394(void)
         D_006981F0 = 0.0f;
     }
     if (*func_00363CDC()) {
-        Actor *actor = func_00221644();
+        Actor *actor = getPlayer();
         if (actor && (D_006496FC & 0x400)) {
             s128 pos = actor->pos;
             Actor *target = func_003391EC();

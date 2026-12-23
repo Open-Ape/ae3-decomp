@@ -18,7 +18,7 @@ static inline u128 Pack(f32 x, f32 y, f32 z, f32 w)
     return (u128)__builtin_mips5900_ppacw(zw, xy);
 }
 
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void *func_001652F0(u16 *);
 /* The fourth argument carries a complete scale vector. The callee ignores it. */
 void *func_00165494(void *, Name *, s128, s128, s128);
@@ -36,7 +36,7 @@ void func_003494F4(u8 **self, s128 point, s128 axis)
     Name key;
     func_0020C0F8(0.3f, -1.5f, 0.4f, 0.0f);
     func_00349B50(self, D_007120E0);
-    func_0035AB88(&key, D_00712078);
+    Octaword_fromText(&key, D_00712078);
     s128 scale = (s128)Pack(1, 1, 1, 0);
     func_00165494(handle, &key, point, scale, axis);
     ((u8 *)func_001652F0(handle))[1] = 1;

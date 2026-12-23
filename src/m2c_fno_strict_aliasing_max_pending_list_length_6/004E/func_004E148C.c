@@ -5,7 +5,7 @@ typedef struct {
 } Name;
 
 extern const char D_006E3458[];
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 
 /* The two names are 32 bytes each, with the second starting at offset 0x100. */
 typedef struct {
@@ -31,7 +31,7 @@ void func_004E148C(Obj *self)
     self->n0.b = 0;
     self->f120 = 0;
     self->b124 = 0;
-    tmp = func_0035AB88(D_006E3458);
+    tmp = Octaword_fromText(D_006E3458);
     self->f128 = 1.0f;
     self->n100 = tmp;
     self->f12C = 1.0f;

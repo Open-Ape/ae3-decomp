@@ -111,7 +111,7 @@ struct SourceName { Words lo, hi; };
 extern const SourceName D_00704CD0, D_00704CF0;
 void *func_0030FFD0(Owner *, void *) throw();
 Handle func_00165518(const Name &, s128, s128) throw();
-f32 func_0036DBF4(f32) throw();
+f32 fastCos(f32) throw();
 void func_00276598(void *, f32) throw();
 
 extern s64 D_006A2F28;
@@ -180,7 +180,7 @@ s32 func_0055AB00(Action *p, s32 flags)
         p->sound = playSound(D_00704CF0, (s128)p->start);
         return 0;
     }
-    f32 t = -func_0036DBF4((p->elapsed / p->settings->duration + 1.0f) * 1.5707964f);
+    f32 t = -fastCos((p->elapsed / p->settings->duration + 1.0f) * 1.5707964f);
     func_00276598(model, p->settings->duration * t * 37.699112f);
     Vec v = blend(p->start, p->end, t);
     u128 adjusted = func_0047DACC((u128)v, getY((Vec)model->pos));

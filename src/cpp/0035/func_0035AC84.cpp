@@ -4,7 +4,7 @@ struct Name { u128 a, b; };
 
 extern "C" {
 extern u8 D_0072BFB4;
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 }
 
 struct Inner {
@@ -22,6 +22,6 @@ extern "C" Name *func_0035AC84(Outer *o)
     Inner *in = o->p;
 
     in->str[((s32 *)in->str)[-3]] = D_0072BFB4;
-    in->name = func_0035AB88(in->str);
+    in->name = Octaword_fromText(in->str);
     return &o->p->name;
 }

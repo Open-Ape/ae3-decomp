@@ -20,14 +20,14 @@ struct Vec4 {
 struct Name;
 
 extern "C" {
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 extern const char D_006E8940[], D_006E8958[], D_006E8970[], D_006E8988[], D_006E89A0[];
 }
 
 struct Name {
     s128 words[2];
 
-    Name(const char *text) { func_0035AB88(this, text); }
+    Name(const char *text) { Octaword_fromText(this, text); }
 };
 
 extern "C" {

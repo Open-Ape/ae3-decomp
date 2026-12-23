@@ -31,7 +31,7 @@ void func_0033C35C(void *, s32);
 void func_0033C2B4(void *);
 void func_00344760(void *);
 void *func_00354868(void *);
-void func_0035AB88(Name *, u8 *);
+void Octaword_fromText(Name *, u8 *);
 Handle *func_00165578(Handle *, Name *, Words);
 void func_0020C0F8(f32, f32, f32, f32);
 void func_00349B2C(void *, const char *);
@@ -58,7 +58,7 @@ void func_0032F744(u8 *self)
 
             void *p = func_00354868(M2C_FIELD(obj, void **, 8));
             s128 pos = SetY(M2C_FIELD(p, s128 *, 0x10), M2C_FIELD(p, f32 *, 0x4C));
-            func_0035AB88(&name, D_0070D080);
+            Octaword_fromText(&name, D_0070D080);
             func_00165578(&result, &name, (Words)SetW(pos));
             func_0020C0F8(0.25f, 2.0f, 0.65f, 0.0f);
             func_00349B2C(owner + 0x3D0, D_0070D070);

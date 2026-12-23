@@ -87,9 +87,9 @@ extern s128 D_006CE780;
 extern u8 D_006354E9, D_006354E0;
 extern f32 D_00635488;
 void func_0017FEA0(void *, const s128 *);
-Part *func_0020B130(const Name *);
-void *func_0020B3F4(Handle *, Part *);
-s32 func_0020B470(Handle *);
+Part *entities_find_0020B130(const Name *);
+void *EntityHandle_assign(Handle *, Part *);
+s32 EntityHandle_isValid(Handle *);
 Part *func_0020B468(Handle *);
 void func_00174CB0(Self *);
 Matrix *func_00275FF8(Body *);
@@ -106,8 +106,8 @@ s32 func_00176524(Self *self, Context *ctx)
         Name *key = &actor->key;
         if (!actor->keyEmpty()) {
             Handle *source = &self->source;
-            func_0020B3F4(source, func_0020B130(key));
-            if (func_0020B470(source)) {
+            EntityHandle_assign(source, entities_find_0020B130(key));
+            if (EntityHandle_isValid(source)) {
                 s128 pos = self->actor->body->position;
                 Vec origin = func_0020B468(source)->position;
                 Item *existing = self->actor->items;

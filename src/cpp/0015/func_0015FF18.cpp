@@ -60,48 +60,48 @@ struct Handler {
 extern "C" {
 extern Name D_006CD660, D_006CD680, D_006CD6A0, D_006CD6C0;
 extern Name D_006CD6E0, D_006CD700, D_006CD720, D_006CD740;
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 func_0015FE90(const char *);
-void func_0016CA58(void *, const Name &);
-void func_0016B218(void *, const Name &);
-void func_00169B2C(void *, const Name &);
+void SpriteEmitter_construct(void *, const Name &);
+void PolylineEmitter_construct(void *, const Name &);
+void CylinderEmitter_construct(void *, const Name &);
 }
 
 extern "C" void func_0015FF18(Handler *self, const char *tag, const char **args)
 {
     /* matching device: reuse the same stack slots for tag, argument and constant copies. */
     Name tmp[10];
-    func_0035AB88(&tmp[0], tag);
+    Octaword_fromText(&tmp[0], tag);
     self->tag = tmp[0];
     s128 high = tmp[0].hi;
     tmp[1] = D_006CD660; /* Element */
     tmp[0] = tmp[1];
     if (matches(self->tag.lo, self->tag.hi, tmp[0])) {
-        func_0035AB88(&tmp[2], args[3]);
+        Octaword_fromText(&tmp[2], args[3]);
         tmp[4] = D_006CD680; /* SpriteEmitter */
         tmp[3] = tmp[4];
         if (tmp[2] == tmp[3]) {
             void *p = ::operator new(0x390);
-            func_0035AB88(&tmp[5], args[1]);
-            func_0016CA58(p, tmp[5]);
+            Octaword_fromText(&tmp[5], args[1]);
+            SpriteEmitter_construct(p, tmp[5]);
             self->emitter = p;
         }
-        func_0035AB88(&tmp[5], args[3]);
+        Octaword_fromText(&tmp[5], args[3]);
         tmp[3] = D_006CD6A0; /* PolylineEmitter */
         tmp[4] = tmp[3];
         if (tmp[5] == tmp[4]) {
             void *p = ::operator new(0x400);
-            func_0035AB88(&tmp[2], args[1]);
-            func_0016B218(p, tmp[2]);
+            Octaword_fromText(&tmp[2], args[1]);
+            PolylineEmitter_construct(p, tmp[2]);
             self->emitter = p;
         } else {
-            func_0035AB88(&tmp[2], args[3]);
+            Octaword_fromText(&tmp[2], args[3]);
             tmp[7] = D_006CD6C0; /* CylinderEmitter */
             tmp[6] = tmp[7];
             if (tmp[2] == tmp[6]) {
                 void *p = ::operator new(0x440);
-                func_0035AB88(&tmp[8], args[1]);
-                func_00169B2C(p, tmp[8]);
+                Octaword_fromText(&tmp[8], args[1]);
+                CylinderEmitter_construct(p, tmp[8]);
                 self->emitter = p;
             }
         }
@@ -112,7 +112,7 @@ extern "C" void func_0015FF18(Handler *self, const char *tag, const char **args)
     tmp[8] = tmp[7];
     if (matches(self->tag.lo, high, tmp[8])) {
         Effect *effect = self->effect;
-        func_0035AB88(&tmp[6], args[1]);
+        Octaword_fromText(&tmp[6], args[1]);
         effect->name = tmp[6];
         self->emitter = 0;
         return;

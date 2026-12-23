@@ -46,7 +46,7 @@ Texture *func_002885D8(s32, const char *);
 Image *func_002886C0(s32);
 void func_00288AB0(Image *, Texture *, s32, s32);
 void func_00288BD4(Image *, s32, u8);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 func_00362178(const Name &);
 Item *func_003704E8(s32);
 /* The result is a word in the definition; the caller tests its low byte. */
@@ -65,7 +65,7 @@ void func_001E71C0(Item *);
 void func_001F0268(Item *);
 }
 
-inline Name::Name(const char *text) { func_0035AB88(this, text); }
+inline Name::Name(const char *text) { Octaword_fromText(this, text); }
 
 /* matching device: one ppacw joins the low words of two floats without a conversion. */
 static inline s128 pair(f32 high, f32 low)

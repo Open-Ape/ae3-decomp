@@ -20,7 +20,7 @@ struct Manager {
 extern s32 D_00647B80;
 extern s128 D_00708940;
 s32 func_0021D898(s32, s128);
-Manager *func_00221644(void);
+Manager *getPlayer(void);
 
 /* Looks a gadget up, unless this has been done already. */
 void func_0057BA00(DroppedGadget *self)
@@ -29,7 +29,7 @@ void func_0057BA00(DroppedGadget *self)
         self->lies = 0;
         self->known = 1;
         if (!self->waits) {
-            Manager *manager = func_00221644();
+            Manager *manager = getPlayer();
             Handler *handler = manager->vt->find(manager, D_00708940);
             if (handler != NULL) {
                 if ((u8)handler->vt->find(handler, self->gadget, &self->unk20, &self->position))

@@ -13,7 +13,7 @@ typedef struct {
 } Request;
 
 void func_004E16AC(Request *);
-void *func_00377364(Request *);
+void *GeneratorEntity_create(Request *);
 extern Name D_00708CB0;
 
 void func_00318148(const Name *a, const Name *b, const Name *c)
@@ -26,5 +26,5 @@ void func_00318148(const Name *a, const Name *b, const Name *c)
     r.second = *b;
     r.third = *c;
     r.enabled = 1;
-    func_00377364(&r);
+    GeneratorEntity_create(&r);
 }

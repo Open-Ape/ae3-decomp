@@ -19,7 +19,7 @@ struct Switch {
 };
 
 extern s128 D_0071B200;
-Entry *func_0020B150(const Key *);
+Entry *entities_find_0020B150(const Key *);
 
 /* An empty key leaves the input at its default value. */
 /* matching device: reuse one zero key and widen the comparison before the byte test. */
@@ -33,7 +33,7 @@ Entry *func_0020B150(const Key *);
         eq = m2c_ee_eq128(key->low, blank.low) &&                       \
              m2c_ee_eq128(key->high, blank.high);                       \
         if ((eq ^ 1) & 0xFF) {                                          \
-            Entry *item = func_0020B150(key);                           \
+            Entry *item = entities_find_0020B150(key);                           \
             (flag) = item->vt->get(item, D_0071B200)->active;           \
         }                                                               \
     } while (0)

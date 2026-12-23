@@ -42,7 +42,7 @@ void func_0026DD4C(Reader *, s32);
 /* matching device: the matched definition returns bool, which is ignored here. */
 void func_00288498(s32, s32, s32);
 Item *func_002A8DF4(Group *, const Name *, s32, s32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 strcmp(const char *, const char *);
 char *strcpy(char *, const char *);
 char *strcat(char *, const char *);
@@ -102,7 +102,7 @@ extern "C" void func_0029AD68(Owner *self, s32 index)
         const char *suffix = name + strlen(name) - 2;
         if (!strcmp(suffix, D_006F1160) && !first) continue;
         if (!strcmp(suffix, D_006F1168) && first) continue;
-        func_0035AB88(&key, name);
+        Octaword_fromText(&key, name);
         func_002A8DF4(self->group, &key, list.at(i)->value, 24);
         Item *item = func_002A8F60(self->group, &key);
         func_002A8930(item, 0);

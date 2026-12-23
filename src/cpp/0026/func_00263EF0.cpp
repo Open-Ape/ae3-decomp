@@ -38,7 +38,7 @@ extern char D_006EC768[], D_006EC778[], D_006EC790[], D_006EC7A0[], D_006EC7B0[]
 extern char D_006EC7F8[], D_006EC810[], D_006EC828[], D_006EC838[], D_006EC850[], D_006EC868[], D_006EC878[];
 extern char D_006EC890[], D_006EC8A0[], D_006EC8B0[], D_006EC8C0[], D_006EC8D8[];
 extern void *D_006496D8;
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 void func_00512438(void *, const Empty &);
 s32 func_005136FC(void *, const char *);
 int strncmp(const char *, const char *, unsigned);
@@ -62,41 +62,41 @@ extern "C" void func_00263EF0(Obj *self, const Name *first, const Name *second)
     } else if (strncmp((const char *)second, D_006EC658, 7) == 0) {
         self->f84 = func_005136FC(D_006496D8, D_006EC8D8);
     }
-    if (*second == func_0035AB88(D_006EC660)) {
-        self->n2 = func_0035AB88(D_006EC690);
-        self->n1 = func_0035AB88(D_006EC6A8);
-        self->n3 = func_0035AB88(D_006EC6C0);
-    } else if (*second == func_0035AB88(D_006EC678)) {
-        self->n2 = func_0035AB88(D_006EC6F0);
-        self->n1 = func_0035AB88(D_006EC708);
-        self->n3 = func_0035AB88(D_006EC720);
-    } else if (*second == func_0035AB88(D_006EC6D8)) {
-        self->n2 = func_0035AB88(D_006EC690);
-        self->n1 = func_0035AB88(D_006EC6A8);
-        self->n3 = func_0035AB88(D_006EC750);
-    } else if (*second == func_0035AB88(D_006EC738)) {
-        self->n2 = func_0035AB88(D_006EC6F0);
-        self->n1 = func_0035AB88(D_006EC708);
-        self->n3 = func_0035AB88(D_006EC778);
-    } else if (*second == func_0035AB88(D_006EC768)) {
-        self->n2 = func_0035AB88(D_006EC7A0);
-        self->n3 = func_0035AB88(D_006EC7B0);
-    } else if (*second == func_0035AB88(D_006EC790)) {
-        self->n2 = func_0035AB88(D_006EC7A0);
-        self->n3 = func_0035AB88(D_006EC7E0);
-    } else if (*second == func_0035AB88(D_006EC7C8)) {
-        self->n2 = func_0035AB88(D_006EC810);
-        self->n3 = func_0035AB88(D_006EC828);
-    } else if (*second == func_0035AB88(D_006EC7F8)) {
-        self->n2 = func_0035AB88(D_006EC850);
-        self->n3 = func_0035AB88(D_006EC868);
-    } else if (*second == func_0035AB88(D_006EC838)) {
-        self->n2 = func_0035AB88(D_006EC890);
-        self->n1 = func_0035AB88(D_006EC8A0);
-        self->n3 = func_0035AB88(D_006EC8B0);
-    } else if (*second == func_0035AB88(D_006EC878)) {
-        self->n2 = func_0035AB88(D_006EC890);
-        self->n1 = func_0035AB88(D_006EC8A0);
-        self->n3 = func_0035AB88(D_006EC8C0);
+    if (*second == Octaword_fromText(D_006EC660)) {
+        self->n2 = Octaword_fromText(D_006EC690);
+        self->n1 = Octaword_fromText(D_006EC6A8);
+        self->n3 = Octaword_fromText(D_006EC6C0);
+    } else if (*second == Octaword_fromText(D_006EC678)) {
+        self->n2 = Octaword_fromText(D_006EC6F0);
+        self->n1 = Octaword_fromText(D_006EC708);
+        self->n3 = Octaword_fromText(D_006EC720);
+    } else if (*second == Octaword_fromText(D_006EC6D8)) {
+        self->n2 = Octaword_fromText(D_006EC690);
+        self->n1 = Octaword_fromText(D_006EC6A8);
+        self->n3 = Octaword_fromText(D_006EC750);
+    } else if (*second == Octaword_fromText(D_006EC738)) {
+        self->n2 = Octaword_fromText(D_006EC6F0);
+        self->n1 = Octaword_fromText(D_006EC708);
+        self->n3 = Octaword_fromText(D_006EC778);
+    } else if (*second == Octaword_fromText(D_006EC768)) {
+        self->n2 = Octaword_fromText(D_006EC7A0);
+        self->n3 = Octaword_fromText(D_006EC7B0);
+    } else if (*second == Octaword_fromText(D_006EC790)) {
+        self->n2 = Octaword_fromText(D_006EC7A0);
+        self->n3 = Octaword_fromText(D_006EC7E0);
+    } else if (*second == Octaword_fromText(D_006EC7C8)) {
+        self->n2 = Octaword_fromText(D_006EC810);
+        self->n3 = Octaword_fromText(D_006EC828);
+    } else if (*second == Octaword_fromText(D_006EC7F8)) {
+        self->n2 = Octaword_fromText(D_006EC850);
+        self->n3 = Octaword_fromText(D_006EC868);
+    } else if (*second == Octaword_fromText(D_006EC838)) {
+        self->n2 = Octaword_fromText(D_006EC890);
+        self->n1 = Octaword_fromText(D_006EC8A0);
+        self->n3 = Octaword_fromText(D_006EC8B0);
+    } else if (*second == Octaword_fromText(D_006EC878)) {
+        self->n2 = Octaword_fromText(D_006EC890);
+        self->n1 = Octaword_fromText(D_006EC8A0);
+        self->n3 = Octaword_fromText(D_006EC8C0);
     }
 }

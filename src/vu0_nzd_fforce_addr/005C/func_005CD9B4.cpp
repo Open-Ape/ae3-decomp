@@ -48,13 +48,13 @@ struct Object {
 extern "C" {
 extern char D_00717198[], D_00717248[];
 extern u8 D_00698E48[];
-void func_0037A738(f32 *, f32);
+void Timer_advance(f32 *, f32);
 s32 func_005CDE50(Object *, f32 *);
 f32 func_0036F548(void *, f32, f32);
 f32 func_0036F4D4(void *);
-f32 func_0036DBF4(f32);
-f32 func_0036DA14(f32);
-void func_0035AB88(Name *, const char *);
+f32 fastCos(f32);
+f32 fastSin(f32);
+void Octaword_fromText(Name *, const char *);
 Vec func_00359D08();
 void func_00165578(u16 *, const Name *, Vec);
 Effect *func_001652A8(u16 *);
@@ -68,14 +68,14 @@ extern "C" void func_005CD9B4(Object *p)
     Name name;
     if (p->reset) {
         p->reset = false;
-        func_0037A738(&p->time, 1.4f);
+        Timer_advance(&p->time, 1.4f);
     } else {
-        func_0037A738(&p->time, p->speed);
+        Timer_advance(&p->time, p->speed);
     }
     if (p->boost && p->remaining > 0)
         p->speed *= 4.0f;
     if (!p->reset)
-        func_0037A738(&p->phase, p->step);
+        Timer_advance(&p->phase, p->step);
 
     switch (p->state) {
     case 0:
@@ -99,7 +99,7 @@ extern "C" void func_005CD9B4(Object *p)
         if (func_0036F4D4(D_00698E48) < 0.01f)
             p->flash = 0.3f;
         if (p->height > 2.0f && !(p->ticks & 127)) {
-            func_0035AB88(&name, D_00717248);
+            Octaword_fromText(&name, D_00717248);
             func_00165578(handle, &name, p->position);
             func_001652A8(handle)->scale = m2c_ee_vec4_bits(5, 5, 5, 1);
         }
@@ -111,7 +111,7 @@ extern "C" void func_005CD9B4(Object *p)
     case 2:
         p->delay++;
         if (p->delay > 30 && p->delay < 200 && !(p->delay & 15)) {
-            func_0035AB88(&name, D_00717198);
+            Octaword_fromText(&name, D_00717198);
             /* Keep the position packed across the random offset call. */
             s128 point = (s128)p->position;
             Vec offset = func_00359D08();
@@ -122,7 +122,7 @@ extern "C" void func_005CD9B4(Object *p)
             func_001652A8(handle)->scale = m2c_ee_vec4_bits(2, 2, 2, 1);
         }
         if (p->delay == 230) {
-            func_0035AB88(&name, D_00717198);
+            Octaword_fromText(&name, D_00717198);
             func_00165578(handle, &name, p->position);
             func_001652A8(handle)->scale = m2c_ee_vec4_bits(5, 5, 5, 1);
             p->state = 3;
@@ -131,8 +131,8 @@ extern "C" void func_005CD9B4(Object *p)
     case 3:
         if (!p->child && !p->spawn.empty()) {
             f32 y = 0.0f;
-            f32 x = func_0036DBF4(p->angle);
-            f32 z = func_0036DA14(p->angle);
+            f32 x = fastCos(p->angle);
+            f32 z = fastSin(p->angle);
             p->child = func_00315A0C(&p->spawn, p->position, m2c_ee_vec4_bits(x, y, z, 1), 0, 0, 0, 0);
             func_00377EE0(&p->status);
         }

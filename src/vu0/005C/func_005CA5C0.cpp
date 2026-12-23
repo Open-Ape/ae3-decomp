@@ -42,10 +42,10 @@ void func_0037C0D8(const char *);
 void func_0037BF20(Name *, const char *, const Name &);
 void func_0037A7D0(const Name &);
 void func_005CAD1C(Shot *, const void *);
-void *func_00371F0C(Shot *);
+void *BulletEntity_006B4688_create(Shot *);
 s128 func_00371F50();
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 f32 func_004748AC(s128, s128);
 s128 func_0044C3C8(s128, f32);
 void func_00441F40(Matrix *);
@@ -142,14 +142,14 @@ extern "C" void func_005CA5C0(Self *self, s128 target)
     func_005CAD1C(&shot, self->data);
     shot.position = self->muzzle;
     s128 forward = packLowFirst(0.0f, 0.0f, 1.0f, 1.0f);
-    f32 x = func_0036DBF4(self->yaw);
-    f32 z = func_0036DA14(self->yaw);
+    f32 x = fastCos(self->yaw);
+    f32 z = fastSin(self->yaw);
     s128 aimed = packLowFirst(x, 0.0f, z, 1.0f);
     /* matching device: an extra use of the forward vector keeps it in s1. */
     asm("" : "+r"(aimed) : "r"(forward));
     s128 turn = Rotation(forward, aimed);
-    f32 y = func_0036DA14(self->pitch);
-    z = func_0036DBF4(self->pitch);
+    f32 y = fastSin(self->pitch);
+    z = fastCos(self->pitch);
     s128 raise = Rotation(forward, packLowFirst(0.0f, y, z, 1.0f));
     Matrix aim = RotationMatrix(Compose(turn, raise));
     Vec velocity = Transform(aim, (Vec)packLowFirst(0.0f, 0.0f, 120.0f, 1.0f));
@@ -166,6 +166,6 @@ extern "C" void func_005CA5C0(Self *self, s128 target)
     f32 ratio = distance / (Length(level) * time);
     *(Vec *)&shot.velocity = Mul((Vec)shot.velocity, (Vec)packLowFirst(ratio, 1.0f, ratio, 1.0f));
     func_003794F8(self->muzzle, Color(0.0f, 1.0f, 0.0f), 10.0f);
-    func_00371F0C(&shot);
+    BulletEntity_006B4688_create(&shot);
     self->reload = 0.0f;
 }

@@ -61,7 +61,7 @@ s32 func_0018B5E8(void *, s32);
 s32 func_001A2190(const Name *, Vec, f32);
 /* matching device: the points and directions of these calls stay in vector registers here. */
 Vec func_00235940(void *, Vec);
-void *func_00238F04(const Name *, const char *, u128, Vec, s32);
+void *BulletEntity_006AEAB8_create(const Name *, const char *, u128, Vec, s32);
 s32 func_00275ED4(Model *, s32);
 /* matching device: both arms build the returned matrix in one shared frame. */
 Frame func_00277E6C(Model *, const Name *);
@@ -172,7 +172,7 @@ extern "C" s32 func_001A44D4(Turret *self, void *task)
                 new (&frame) Frame(func_00277E6C(self->owner->model, &D_00733C90));
                 assign(muzzle, frame);
                 name = D_006D3520;
-                func_00238F04(&name, D_006D35C0, muzzle.pos.q, rotate(muzzle, negated(forward())), self->owner->id);
+                BulletEntity_006AEAB8_create(&name, D_006D35C0, muzzle.pos.q, rotate(muzzle, negated(forward())), self->owner->id);
                 name = D_006D3540;
                 right = name;
                 func_0016563C(&result, &right, &muzzle);
@@ -180,7 +180,7 @@ extern "C" s32 func_001A44D4(Turret *self, void *task)
                 new (&frame) Frame(func_00277E6C(self->owner->model, &D_00733CB0));
                 assign(muzzle, frame);
                 name = D_006D3560;
-                func_00238F04(&name, D_006D35C0, muzzle.pos.q, rotate(muzzle, negated(forward())), self->owner->id);
+                BulletEntity_006AEAB8_create(&name, D_006D35C0, muzzle.pos.q, rotate(muzzle, negated(forward())), self->owner->id);
                 name = D_006D3580;
                 left = name;
                 func_0016563C(&result, &left, &muzzle);

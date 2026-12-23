@@ -32,7 +32,7 @@ static inline f32 LengthX(Vec v)
 #define FIELD(type, base, off) (*(type *)((u8 *)(base) + (off)))
 
 void func_0032F1B0(void *, f32, f32);
-void func_0020AF68(void *);
+void Entity_kill(void *);
 u128 func_0032DDF4(void *, s32, f32);
 void func_003563C8(void *, u128, f32, f32);
 void func_0026B524(s32, s32);
@@ -50,7 +50,7 @@ void func_0032F288(u8 *self)
                 ((void (*)(void *))(*item)[1])(item);
                 FIELD(void ***, child, 0x5C) = 0;
             }
-            func_0020AF68(child);
+            Entity_kill(child);
             FIELD(u8 *, slot, 0x3C) = 0;
         }
     } else {

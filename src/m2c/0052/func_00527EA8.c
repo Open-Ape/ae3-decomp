@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 void func_00202DE8(f32, f32);
 M2C_UNK func_0020BC3C(s32, s32, f32);
-s32 func_00221644(void);
+s32 getPlayer(void);
 s32 func_00252B3C(void **, void *, s32, s32);
 s32 func_00252B8C(void **, void *);
 s32 func_00252C18(void **);
@@ -62,9 +62,9 @@ void func_00527EA8(void *arg0) {
     func_002B8354(D_006A331C, 1.0f, 0.03f);
     M2C_FIELD(func_00281994(func_00281870()), s64 *, 0x58) = (s64) M2C_FIELD(var_s3, s64 *, 0x10);
     func_00441F40(var_s1);
-    temp_v0_2 = (void **)func_00221644();
+    temp_v0_2 = (void **)getPlayer();
     M2C_FIELD(*temp_v0_2, M2C_UNK (**)(void **, s128, void *), 0xC)(temp_v0_2, D_006EFE50, var_s1);
-    temp_v0_3 = (void **)func_00221644();
+    temp_v0_3 = (void **)getPlayer();
     var_s0 = M2C_FIELD(*temp_v0_3, void **(**)(void **, s128), 8)(temp_v0_3, D_006EFE60);
     func_00441F40(var_s4);
     temp_v0_4 = func_00359F44(var_s4, var_s1);

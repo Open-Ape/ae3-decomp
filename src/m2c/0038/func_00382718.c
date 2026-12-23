@@ -8,12 +8,12 @@ struct Item {
 struct Service {
     struct { void *pad[2]; Item *(*find)(Service *, s128); } *vt;
 };
-int func_00221644(void);
+int getPlayer(void);
 extern s128 D_0071C140;
 
 s32 func_00382718(void)
 {
-    Service *service = (Service *)func_00221644();
+    Service *service = (Service *)getPlayer();
     Item *item;
     s32 result;
     if (service && (item = service->vt->find(service, D_0071C140))) {

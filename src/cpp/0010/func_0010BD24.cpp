@@ -44,7 +44,7 @@ void func_003714A0(Name *out, s32 id, Name *prefix);
 Target *func_00290F68(Name *name);
 /* matching device: the two quadwords are vector types; the definition uses s128. */
 s32 func_0044BDD8(v2di subject, v2di pattern);
-void func_0044D2AC(void *task);
+void boss_Antenna_construct(void *task);
 }
 
 void *operator new(unsigned int size);
@@ -108,6 +108,6 @@ extern "C" s32 func_0010BD24(void)
         return 0;
 
     Task *task = (Task *)operator new(0x1760);
-    func_0044D2AC(task);
+    boss_Antenna_construct(task);
     return task->result;
 }

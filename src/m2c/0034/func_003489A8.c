@@ -30,7 +30,7 @@ static inline u128 SetY(u128 value, f32 y)
 
 #define FIELD(type, base, off) (*(type *)((u8 *)(base) + (off)))
 
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void *func_00165518(void *, s128 *, s128, s128);
 void *func_001652F0(u16 *);
 extern const char D_00711E90[];
@@ -43,7 +43,7 @@ void func_003489A8(u8 **self)
     u8 *p = *self;
     u128 point = SetY(FIELD(u128, p, 0x20), FIELD(f32, p, 0x5C));
     point = SetY(point, FIELD(f32, p, 0x344) - 5.0f);
-    func_0035AB88(&key, D_00711E90);
+    Octaword_fromText(&key, D_00711E90);
     func_00165518(handle, key, (s128)point, (s128)Pack(scale, 0.7f, scale, 0));
     ((u8 *)func_001652F0(handle))[1] = 1;
 }

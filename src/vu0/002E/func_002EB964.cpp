@@ -104,8 +104,8 @@ extern const Name D_007017B0;
 s128 func_0044BD3C(f32, f32, f32, f32);
 /* matching device: matrix pointers instead of vector pointers. */
 v4sf *func_00441F70(Matrix *, const Matrix *, const Matrix *);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 void func_00277118(Model *, u32, f32);
 /* matching device: the position is passed by reference. */
 void func_00276234(Model *, const Vec4 &);
@@ -140,8 +140,8 @@ static inline Vec4 operator*(const Matrix &m, Vec4 p)
 static inline Matrix RotY(f32 a)
 {
     Matrix m;
-    f32 s = func_0036DA14(a);
-    f32 c = func_0036DBF4(a);
+    f32 s = fastSin(a);
+    f32 c = fastCos(a);
     u128 r0 = MakeVec4(c, 0.0f, -s, 0.0f);
     u128 r1 = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f);
     u128 r2 = func_0044BD3C(s, 0.0f, c, 0.0f);
@@ -156,8 +156,8 @@ static inline Matrix RotY(f32 a)
 static inline Matrix RotX(f32 a)
 {
     Matrix m;
-    f32 s = func_0036DA14(a);
-    f32 c = func_0036DBF4(a);
+    f32 s = fastSin(a);
+    f32 c = fastCos(a);
     u128 r0 = MakeVec4(1.0f, 0.0f, 0.0f, 0.0f);
     u128 r1 = func_0044BD3C(0.0f, c, s, 0.0f);
     u128 r2 = func_0044BD3C(0.0f, -s, c, 0.0f);
@@ -172,8 +172,8 @@ static inline Matrix RotX(f32 a)
 static inline Matrix RotZ(f32 a)
 {
     Matrix m;
-    f32 s = func_0036DA14(a);
-    f32 c = func_0036DBF4(a);
+    f32 s = fastSin(a);
+    f32 c = fastCos(a);
     u128 r0 = MakeVec4(c, s, 0.0f, 0.0f);
     u128 r1 = func_0044BD3C(-s, c, 0.0f, 0.0f);
     u128 r2 = func_0044BD3C(0.0f, 0.0f, 1.0f, 0.0f);

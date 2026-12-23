@@ -8,7 +8,7 @@ typedef struct Entry Entry;
 struct Entry { void *(**vt)(Entry *, s128); };
 typedef struct Source Source;
 struct Source { f32 (**vt)(Source *); };
-Entry *func_0020B150(const Key *);
+Entry *entities_find_0020B150(const Key *);
 f32 func_0023CAE8(s32, s32);
 void func_0038A460(void *, f32, f32);
 extern s128 D_0071ACB0;
@@ -23,7 +23,7 @@ void func_005F7528(void *self)
 
     void *left = NULL;
     if (!(empty & 0xFF)) {
-        Entry *entry = func_0020B150(first);
+        Entry *entry = entities_find_0020B150(first);
         if (entry)
             left = entry->vt[2](entry, D_0071ACB0);
     }
@@ -41,7 +41,7 @@ void func_005F7528(void *self)
     /* matching device: preserve the second result across the handle call. */
     register void *right asm("s0") = NULL;
     if (!(otherEmpty & 0xFF)) {
-        Entry *entry = func_0020B150(second);
+        Entry *entry = entities_find_0020B150(second);
         if (entry)
             right = entry->vt[2](entry, D_0071ACB0);
     }

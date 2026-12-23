@@ -25,7 +25,7 @@ Table *func_002716BC();
 void func_00371424(Table *, Name, s32);
 Name func_003714A0(Table *, Name);
 void func_003714F4(Table *, Name, Name);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 u32 strlen(const Name &);
 extern s32 D_006A5AB4;
 extern s32 D_006496F8;
@@ -62,7 +62,7 @@ extern "C" void func_0012C010()
         func_00371424(table, D_006C6AD0, CINEMA_PHASE);
         if (strlen(func_003714A0(func_002716BC(), D_006C6AF0)) == 0) {
             table = func_002716BC();
-            func_003714F4(table, D_006C6B10, func_0035AB88(DEFAULT_NAME));
+            func_003714F4(table, D_006C6B10, Octaword_fromText(DEFAULT_NAME));
         }
         func_00237728();
         SetFlag(func_002716BC(), D_006C6B30);

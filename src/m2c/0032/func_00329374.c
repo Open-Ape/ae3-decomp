@@ -8,7 +8,7 @@ void func_0023CF94(void *);
 void func_00332B90(void *);
 void func_0033AAEC(void *);
 void func_0033C35C(void *, s32);
-void func_0035AB88(s128 *, const char *);
+void Octaword_fromText(s128 *, const char *);
 extern char D_0070BDC8[];
 extern char D_0070BDE0[];
 extern char D_0070BDF8[];
@@ -58,7 +58,7 @@ void func_00329374(void *self, s32 on, u8 alternate) {
             }
             s128 *position = (s128 *)(self + 0x120);
             i += 1;
-            func_0035AB88(key, text);
+            Octaword_fromText(key, text);
             func_00165578(&temp, key, *position);
             copyHandle(&h, &temp);
             effect = func_0016533C(&h);

@@ -85,10 +85,10 @@ void func_00526770(void) {
 void func_00526778(void) {
 }
 
-void func_00526E20(void) {
+void ConteLauncherEntity_onTouch(void) {
 }
 
-int func_00526E28(void) {
+int ConteLauncherEntity_getMatrix(void) {
     return 0;
 }
 

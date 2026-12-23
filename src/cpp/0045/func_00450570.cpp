@@ -42,7 +42,7 @@ struct Actor {
 };
 
 extern "C" {
-Actor *func_0020B130(Name *) throw();
+Actor *entities_find_0020B130(Name *) throw();
 void func_0044E654(void *) throw();
 void func_0044F1C8(void *) throw();
 void func_0044F434(void *) throw();
@@ -88,8 +88,8 @@ struct ItemB : Option {
 struct ItemC : Option {
     ItemC(Name key) : Option(&D_006BA170, &D_006A3788, key, true) {
         value = 0;
-        if (func_0020B130(&name)) {
-            value = func_0020B130(&name)->state;
+        if (entities_find_0020B130(&name)) {
+            value = entities_find_0020B130(&name)->state;
         }
     }
     ~ItemC() { func_0044F72C(this); }
@@ -105,13 +105,13 @@ struct Owner {
 
 static inline int *GetChoice(Name *n, int i)
 {
-    Actor *a = func_0020B130(n);
+    Actor *a = entities_find_0020B130(n);
     return a->table->choice(a, i);
 }
 
 extern "C" void func_00450570(Owner *self)
 {
-    if (func_0020B130(&self->name)) {
+    if (entities_find_0020B130(&self->name)) {
         Menu menu;
         menu.Add(Title(&self->name));
         menu.Add(ItemA(self->name, 0));

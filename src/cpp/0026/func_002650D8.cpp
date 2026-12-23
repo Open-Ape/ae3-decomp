@@ -35,7 +35,7 @@ extern "C" {
 extern const char D_006EC648[], D_006EC650[], D_006EC658[], D_006EC7B0[], D_006EC8D8[], D_006EC8E0[], D_006EC8E8[];
 extern const char D_006EC900[], D_006EC910[], D_006EC918[];
 extern Clips *D_006496D8;
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 /* matching device: untyped list pointers in place of the types used at the definitions. */
 s32 func_005136FC(void *, const char *);
 s32 func_002601BC(void *, s32 *, f32);
@@ -61,10 +61,10 @@ extern "C" void func_002650D8(Obj *self, f32 time)
             self->index = func_005136FC(D_006496D8, D_006EC8D8);
             if (self->index < 0) {
                 self->index = func_005136FC(D_006496D8, base);
-                if (self->EndsAt(func_0035AB88(D_006EC7B0)))
-                    self->n2 = func_0035AB88(D_006EC900);
+                if (self->EndsAt(Octaword_fromText(D_006EC7B0)))
+                    self->n2 = Octaword_fromText(D_006EC900);
                 else
-                    self->n2 = func_0035AB88(D_006EC8E8);
+                    self->n2 = Octaword_fromText(D_006EC8E8);
             }
         } else { const char *other = D_006EC8E0; if (strncmp(name, other, 7) == 0) {
             self->index = func_005136FC(D_006496D8, other);
@@ -80,7 +80,7 @@ extern "C" void func_002650D8(Obj *self, f32 time)
             char text[64];
             sprintf(text, D_006EC910, &self->n1, value);
             Clip *clip = D_006496D8->At(self->index);
-            clip->Play(self->n2, func_0035AB88(text), self->n3);
+            clip->Play(self->n2, Octaword_fromText(text), self->n3);
         }
     } else if (self->frames <= 0) {
         self->frames++;

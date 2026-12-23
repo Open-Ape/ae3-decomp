@@ -2,7 +2,7 @@
 extern "C" {
 extern char D_006BA3A8[];
 extern char D_006BA3C8[];
-s32 func_0020B470(void *);
+s32 EntityHandle_isValid(void *);
 int sprintf(char *, const char *, ...);
 }
 
@@ -41,7 +41,7 @@ struct Param {
 extern "C" char *func_00452408(Param *p, char *buf)
 {
   char *r;
-  if (!func_0020B470(p->f8))
+  if (!EntityHandle_isValid(p->f8))
   {
     r = D_006BA3A8;
   }

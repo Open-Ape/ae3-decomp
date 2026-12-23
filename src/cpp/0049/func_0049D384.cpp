@@ -18,7 +18,7 @@ extern char D_006CD648[];
 extern char D_006CD7C0[];
 extern char D_006CD7C8[];
 extern char D_006CD7D0[];
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 }
 
 struct Place {};
@@ -28,7 +28,7 @@ struct C_006A5D90 {
     Name name;
     bool b30;
     s32 f34;
-    C_006A5D90() : name(func_0035AB88(D_006CD608))
+    C_006A5D90() : name(Octaword_fromText(D_006CD608))
     {
         b30 = 0;
         f34 = 0;
@@ -76,12 +76,12 @@ struct C_006A5EC0 : C_006A5D90 {
     }
 };
 
-inline C_006A5EC0::C_006A5EC0(const Name &n, Owner *o) : C_006A5D90(n), link(func_0035AB88(D_006CD648))
+inline C_006A5EC0::C_006A5EC0(const Name &n, Owner *o) : C_006A5D90(n), link(Octaword_fromText(D_006CD648))
 {
     link.owner = o;
-    set<0>(C_006A5CD0(func_0035AB88(D_006CD7C0), &o->b4));
-    set<1>(C_006A5CD0(func_0035AB88(D_006CD7C8), &o->b5));
-    set<2>(C_006A5CD0(func_0035AB88(D_006CD7D0), &o->b6));
+    set<0>(C_006A5CD0(Octaword_fromText(D_006CD7C0), &o->b4));
+    set<1>(C_006A5CD0(Octaword_fromText(D_006CD7C8), &o->b5));
+    set<2>(C_006A5CD0(Octaword_fromText(D_006CD7D0), &o->b6));
 }
 
 extern "C" void func_0049D384(C_006A5EC0 *self, const Name *n, Owner *o)

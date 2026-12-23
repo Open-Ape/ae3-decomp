@@ -30,9 +30,9 @@ extern const char D_00715E78[], D_00715E88[], D_00715E98[], D_00715EA8[];
 Handle *func_00165578(Handle *, const Name *, s128);
 s32 func_001651E4(Handle *);
 void *func_001652A8(Handle *);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s32 func_0036252C(const Name &, s128, s32, s32, s32, s32, s32, f32);
-f32 func_0037A6E4(f32 *);
+f32 Timer_get(f32 *);
 f32 func_0037B960(const char *, f32);
 s32 func_0037BA5C(const char *, s32);
 Name func_0037BDC8(const char *, const char *);
@@ -77,7 +77,7 @@ static inline f32 Abs(f32 v)
 
 static inline f32 Height(Self *self)
 {
-    return GetY(func_005BD628(self, func_0037A6E4(&self->counter))) + self->radius;
+    return GetY(func_005BD628(self, Timer_get(&self->counter))) + self->radius;
 }
 
 static inline void Spawn(Self *self, const Name &key, const char *scaleName)
@@ -99,7 +99,7 @@ extern "C" void func_005BE7C8(Self *self)
     if (self->hits < func_0037BA5C(D_00715E08, 3)) {
         if (Abs(self->speed) > func_0037B960(D_00715E18, 0.3f)) {
             Name effect = func_0037BDC8(D_00715E48, D_00715E30);
-            Name key = func_0035AB88((const char *)&effect);
+            Name key = Octaword_fromText((const char *)&effect);
             Spawn(self, key, D_00715E60);
             Name sound = func_0037BDC8(D_00715E78, D_00715DC8);
             func_0036252C(sound, self->origin, 64, 64, 0, 0, 0, 1.0f);
@@ -108,7 +108,7 @@ extern "C" void func_005BE7C8(Self *self)
     } else if (Abs(self->speed) < func_0037B960(D_00715E18, 0.3f)) {
         if (self->hits % (s32)func_0037B960(D_00715E88, 4.0f) == 0) {
             Name effect = func_0037BDC8(D_00715E98, D_00715E30);
-            Name key = func_0035AB88((const char *)&effect);
+            Name key = Octaword_fromText((const char *)&effect);
             Spawn(self, key, D_00715EA8);
         }
         self->hits++;

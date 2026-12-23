@@ -43,8 +43,8 @@ extern "C" {
 extern u128 D_006EFA80;
 extern Pair D_006EFA90;
 void func_0020AD90(Handle *, s32, s32, s32, s32);
-void func_0020B0E4(s32);
-Scene *func_00221644(void);
+void entities_setRunningKinds(s32);
+Scene *getPlayer(void);
 void func_00527B30(Actor *, u8, u8, void *);
 void func_0020BD78(Pair *, s32, f32);
 void func_001656E8(s32);
@@ -55,8 +55,8 @@ void func_0052659C(Obj *self) {
     Handle h;
 
     func_0020AD90(&h, 1, 2, 5, 0);
-    func_0020B0E4(h.id);
-    func_00221644()->find(D_006EFA80)->set(1, 0);
+    entities_setRunningKinds(h.id);
+    getPlayer()->find(D_006EFA80)->set(1, 0);
     func_00527B30(self->actor, self->b9, self->bA, self->data10);
     self->actor->setActive(1);
 

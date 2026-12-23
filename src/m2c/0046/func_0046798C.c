@@ -23,7 +23,7 @@ void func_0016525C(void *, s32);
 void *func_00165518(void *, s128 *, s128, s128);
 void func_00207F90(void *);
 typedef struct { s128 a, b; } Name;
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s128 func_0044BD3C(f32, f32, f32, f32);
 void func_00462C7C(void *, s32);
 s32 func_00468528(void *);
@@ -57,7 +57,7 @@ void func_0046798C(void *self)
         func_00104470(self, 1);
         M2C_FIELD(self, s128 *, 0xF0) = m2c_ee_vec4_bits(0.0f, 13.0f, -250.0f, 0.0f);
         if (func_001651E4(self + 0x4FC) == 0) {
-            name = func_0035AB88((const char *)&D_006BCC08);
+            name = Octaword_fromText((const char *)&D_006BCC08);
             copy = name;
             func_00165518(&result, &copy.a, M2C_FIELD(self, s128 *, 0xF0), func_0044BD3C(0.5f, 0.5f, 0.5f, 0));
             *(Handle *)(self + 0x4FC) = result;

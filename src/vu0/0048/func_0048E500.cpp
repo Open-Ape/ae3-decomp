@@ -58,7 +58,7 @@ struct Object {
 
 extern "C" {
 extern Settings *D_00631638;
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 Handle func_00165578(const Name &, s128);
 Hit func_0029023C(s128, s128, Object *, s32, s32);
 void func_0010CD14(void *);
@@ -95,7 +95,7 @@ extern "C" void func_0048E500(Object *p)
     if (hit.hit) {
         p->position.q = hit.point;
         func_001043E8(p, 1, 1);
-        func_00165578(func_0035AB88("fx_bs1_DrgStoneLanding"), p->position.q);
+        func_00165578(Octaword_fromText("fx_bs1_DrgStoneLanding"), p->position.q);
         func_0010CD14(p->sound);
     } else {
         f32 dt = p->dt;

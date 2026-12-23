@@ -59,7 +59,7 @@ extern Name D_00705A30, D_00705A50, D_00705A70, D_00705A90, D_00705AB0, D_00705A
 extern Name D_00705AF0, D_00705B10, D_00705B30, D_00705B50, D_00705B70, D_00705B90;
 extern Name D_00705BB0, D_00705BD0, D_00705BF0, D_00705C10, D_00705C30, D_00705C50;
 extern Name D_00705C70, D_00705C90;
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s32 func_0044BDD8(u128, u128);
 void *func_0030CACC(void *, s32, s32, s32, s32);
 void *func_00312A34(void *, s32);
@@ -142,7 +142,7 @@ extern "C" void *func_0030D35C(const Name &name, const Source *source, void *own
     if (key == D_00705990)
         return func_0030CD1C(owner, a, b, c);
     if (startsWith(key, D_007059B0)) {
-        Name part = func_0035AB88(key.suffix());
+        Name part = Octaword_fromText(key.suffix());
         return func_0030CC24(owner, part, a, b, c);
     }
     if (key.matches(D_007059D0))

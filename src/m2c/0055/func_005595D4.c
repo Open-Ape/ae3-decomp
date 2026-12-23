@@ -15,7 +15,7 @@ typedef struct { const char *name; f32 time; const char *sound; } Step;
 extern const Step D_006B0C58[];
 s32 func_00313A88(void **);
 f32 func_00313B20(void *);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 Timer func_003138C4(void *, Name *, f32);
 s32 func_00362178(const Name *);
 
@@ -33,12 +33,12 @@ s32 func_005595D4(Action *self)
     const Step *step = &D_006B0C58[self->index];
     if (!self->timer.obj) {
         void *model = self->actor->model;
-        name = func_0035AB88(step->name);
+        name = Octaword_fromText(step->name);
         tmp = func_003138C4(model, &name, step->time);
         *timer = tmp;
         self->played = 0;
     } else if (step->sound && !self->played && func_00313B20(timer) > 0.2f) {
-        name = func_0035AB88(step->sound);
+        name = Octaword_fromText(step->sound);
         func_00362178(&name);
         self->played = 1;
     }

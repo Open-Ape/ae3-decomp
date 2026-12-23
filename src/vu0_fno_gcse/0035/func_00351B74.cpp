@@ -98,10 +98,10 @@ extern "C" {
 extern s128 D_00713260, D_00713270;
 extern const char D_00713280[], D_00713298[], D_007132B0[], D_007132C8[];
 extern const char D_007132D8[], D_007132E8[], D_007132F8[], D_00713310[];
-s32 func_00221668(s32);
+s32 isPlayer(s32);
 /* matching device: the point and the center are declared as s128; the definition takes and returns float vectors. */
 s128 func_003518D8(Action *, Vec, s128, f32);
-void *func_00221644();
+void *getPlayer();
 void func_0028565C(Hits *, Vec, Vec, f32, void *, s32);
 void func_0044BE94(Hits *);
 s32 func_0020C62C(void *, Vec, s128, f32, f32);
@@ -121,7 +121,7 @@ void func_003452F8(Actor *, Vec, f32 (*)(f32), f32, f32);
 const char *func_00349680();
 void func_00349B50(void *, const char *);
 void func_00349B70(void *, const char *, f32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 /* matching device: the last vector is declared as a float vector; the definition takes it as s128. */
 void *func_00165494(Handle *, Name *, s128, s128, Vec);
 void func_0020C0F8(f32, f32, f32, f32);
@@ -136,7 +136,7 @@ s32 func_00351B74(Action *self, Target *target, s32 arg)
     Name name;
 
     Actor *actor = self->actor;
-    if (!target || func_00221668((s32)target))
+    if (!target || isPlayer((s32)target))
         return 0;
 
     Vec a = self->start->pos, b = self->end->pos;
@@ -171,7 +171,7 @@ s32 func_00351B74(Action *self, Target *target, s32 arg)
         f32 radius = self->start->radius;
         Vec first = self->start->pos;
         Vec second = self->end->pos;
-        func_0028565C(&hits, first, second, radius, func_00221644(), 8);
+        func_0028565C(&hits, first, second, radius, getPlayer(), 8);
         s32 outcome = 2;
         if (result < hits.count)
             outcome = 0;
@@ -274,7 +274,7 @@ s32 func_00351B74(Action *self, Target *target, s32 arg)
                     base = 0.05f;
                 }
             }
-            func_0035AB88(&name, effect);
+            Octaword_fromText(&name, effect);
             func_00165494(&handle, &name, point, pack(size, size, size, 0.0f), dir);
             func_0020C0F8(base + weight * 0.1f + speed * 0.02f, 2.0f, 0.3f, 0.0f);
         }

@@ -18,7 +18,7 @@ struct Entry {
     int index, id;
 };
 extern "C" {
-void func_0051C5E4(Element *, const Element *);
+void Scene_HemiSphLight_copy_construct(Element *, const Element *);
 void func_0051B10C(Vector *, Element *, const Element *);
 void func_00441F40(void *);
 void func_0027B50C(Shared *, const Entry &);
@@ -28,7 +28,7 @@ int func_0027D3C4(Owner *self, const Element &val)
     Shared *shared = self->shared;
     if (shared->items.finish != shared->items.end) {
         if (shared->items.finish)
-            func_0051C5E4(shared->items.finish, &val);
+            Scene_HemiSphLight_copy_construct(shared->items.finish, &val);
         ++shared->items.finish;
     } else {
         func_0051B10C(&shared->items, shared->items.finish, &val);

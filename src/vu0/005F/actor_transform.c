@@ -11,7 +11,7 @@ typedef struct { s128 pos, rot, size; } Transform;
 typedef struct { int unused[3], altFlags, pad; char *data; int reserved[10]; int flags; } Actor;
 extern signed char D_0072C6C8;
 extern char D_0072C6E0[];
-int func_0037A7AC(Actor *);
+int isDebugDisplayOn(Actor *);
 void func_00441F40(Matrix *);
 Matrix *func_00359E74(Matrix *, s128);
 void func_002478EC(char *);
@@ -37,7 +37,7 @@ static inline s128 red(void)
 void fn(Actor *p) \
 { \
     Matrix rot, result, partial, translate, work, scale; \
-    if (!func_0037A7AC(p) || !(enabled)) return; \
+    if (!isDebugDisplayOn(p) || !(enabled)) return; \
     Transform *tr = (Transform *)(p->data + offset); \
     s128 angle = tr->rot; \
     func_00441F40(&result); \
@@ -96,9 +96,9 @@ void fn(Actor *p) \
     func_00247C1C(D_0072C6E0, &result, color, 0); \
 }
 
-DEFINE_TRANSFORM(func_005F8230, 0xF40, (p->flags >> 3) & 3, red())
-DEFINE_TRANSFORM(func_005F9948, 0xF40, (p->flags >> 3) & 3, red())
+DEFINE_TRANSFORM(WaitingForComeInState_onDraw, 0xF40, (p->flags >> 3) & 3, red())
+DEFINE_TRANSFORM(WaitingForGetOut_onDraw, 0xF40, (p->flags >> 3) & 3, red())
 DEFINE_TRANSFORM(func_005FA18C, 0xF40, (p->altFlags >> 3) & 3, red())
-DEFINE_TRANSFORM(func_005F8584, 0xF40, 1, m2c_ee_vec4_bits(1,0,1,1))
-DEFINE_TRANSFORM(func_005FEE14, 0x610, 1, m2c_ee_vec4_bits(0,1,0,1))
-DEFINE_TRANSFORM(func_00605578, 0x610, 1, white())
+DEFINE_TRANSFORM(VIdleState_006B5E68_onDraw, 0xF40, 1, m2c_ee_vec4_bits(1,0,1,1))
+DEFINE_TRANSFORM(VWaitingForTouchState_006B6018_onPreDraw, 0x610, 1, m2c_ee_vec4_bits(0,1,0,1))
+DEFINE_TRANSFORM(VWaitingForEscape_006B65B0_onPreDraw, 0x610, 1, white())

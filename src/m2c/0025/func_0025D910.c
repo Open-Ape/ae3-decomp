@@ -6,7 +6,7 @@ void func_0026E704();
 void func_0026E7D8();
 s32 func_0026E8F0();
 s32 func_0026E914();
-void func_0035AB88(s128 *, const u8 *);
+void Octaword_fromText(s128 *, const u8 *);
 extern u8 D_006EBD60;
 
 s128 *func_0025D910(s128 *arg0, s32 *arg1, s32 arg2, s32 arg3) {
@@ -49,7 +49,7 @@ s128 *func_0025D910(s128 *arg0, s32 *arg1, s32 arg2, s32 arg3) {
         }
     } else {
 block_6:
-        func_0035AB88(var_s3, &D_006EBD60);
+        Octaword_fromText(var_s3, &D_006EBD60);
     }
     return var_s3;
 }

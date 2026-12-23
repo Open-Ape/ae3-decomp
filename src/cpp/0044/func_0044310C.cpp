@@ -51,40 +51,40 @@ extern const u128 D_006B8D60;
 extern const char D_006B8C58[], D_006B8D70[], D_006B8D80[], D_006B8D90[];
 extern const char D_006B8DA8[], D_006B8DC0[], D_006B8DD8[];
 /* matching device: the name is passed by reference; the definition takes the same address as a pointer. */
-void *func_0020B130(const Name &);
+void *entities_find_0020B130(const Name &);
 void func_00443378(Params *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 /* matching device: the returned pointer is not used here. */
-void func_00371E38(Params *);
+void BreakableEntity_create(Params *);
 }
 
 extern "C" void func_0044310C(void *, const Name &key)
 {
-    if (matches(key.lo, D_006B8D60) && !func_0020B130(key)) {
+    if (matches(key.lo, D_006B8D60) && !entities_find_0020B130(key)) {
         Params params;
         Name part;
         func_00443378(&params);
-        func_0035AB88(&part, D_006B8D70);
+        Octaword_fromText(&part, D_006B8D70);
         params.slots[2] = part;
         params.slots[3] = key;
         params.kind = 12;
-        func_0035AB88(&part, D_006B8C58);
+        Octaword_fromText(&part, D_006B8C58);
         params.extra = part;
-        func_0035AB88(&part, D_006B8D80);
+        Octaword_fromText(&part, D_006B8D80);
         params.slots[6] = part;
-        func_0035AB88(&part, D_006B8D90);
+        Octaword_fromText(&part, D_006B8D90);
         params.slots[10] = part;
-        func_0035AB88(&part, D_006B8DA8);
+        Octaword_fromText(&part, D_006B8DA8);
         params.slots[11] = part;
-        func_0035AB88(&part, D_006B8DC0);
+        Octaword_fromText(&part, D_006B8DC0);
         params.slots[12] = part;
-        func_0035AB88(&part, D_006B8DD8);
+        Octaword_fromText(&part, D_006B8DD8);
         params.last = part;
-        func_0035AB88(&part, D_006B8C58);
+        Octaword_fromText(&part, D_006B8C58);
         params.slots[4] = part;
-        func_0035AB88(&part, D_006B8C58);
+        Octaword_fromText(&part, D_006B8C58);
         params.slots[5] = part;
         params.count = 250;
-        func_00371E38(&params);
+        BreakableEntity_create(&params);
     }
 }

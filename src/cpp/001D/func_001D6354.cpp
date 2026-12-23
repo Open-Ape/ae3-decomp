@@ -31,7 +31,7 @@ extern char D_006DABC8[];
 extern char D_006DABD8[];
 extern char D_006DABE8[];
 extern char D_006DABF8[];
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 Name func_002BB3BC(void *x, const char *s, Name n) throw();
 f32 func_002BB1D0(void *x, const char *s, f32 def) throw();
 }
@@ -67,18 +67,18 @@ struct Params {
 
 extern "C" void func_001D6354(void *self, Params *out, void *x)
 {
-    out->name = func_002BB3BC(x, D_006DAA98, func_0035AB88(D_006DAA88));
-    out->animation = func_002BB3BC(x, D_006DAAA0, func_0035AB88(D_006DAA90));
-    out->damage_attrib = func_002BB3BC(x, D_006DAAB0, func_0035AB88(D_006DAA90));
-    out->eff_hit = func_002BB3BC(x, D_006DAAC0, func_0035AB88(D_006DAA90));
-    out->eff_launch = func_002BB3BC(x, D_006DAAC8, func_0035AB88(D_006DAA90));
-    out->eff_miss = func_002BB3BC(x, D_006DAAD8, func_0035AB88(D_006DAA90));
-    out->eff_trail = func_002BB3BC(x, D_006DAAE8, func_0035AB88(D_006DAA90));
-    out->model = func_002BB3BC(x, D_006DAAF8, func_0035AB88(D_006DAA90));
-    out->se_hit = func_002BB3BC(x, D_006DAB00, func_0035AB88(D_006DAA90));
-    out->se_launch = func_002BB3BC(x, D_006DAB08, func_0035AB88(D_006DAA90));
-    out->se_miss = func_002BB3BC(x, D_006DAB18, func_0035AB88(D_006DAA90));
-    out->se_trail = func_002BB3BC(x, D_006DAB20, func_0035AB88(D_006DAA90));
+    out->name = func_002BB3BC(x, D_006DAA98, Octaword_fromText(D_006DAA88));
+    out->animation = func_002BB3BC(x, D_006DAAA0, Octaword_fromText(D_006DAA90));
+    out->damage_attrib = func_002BB3BC(x, D_006DAAB0, Octaword_fromText(D_006DAA90));
+    out->eff_hit = func_002BB3BC(x, D_006DAAC0, Octaword_fromText(D_006DAA90));
+    out->eff_launch = func_002BB3BC(x, D_006DAAC8, Octaword_fromText(D_006DAA90));
+    out->eff_miss = func_002BB3BC(x, D_006DAAD8, Octaword_fromText(D_006DAA90));
+    out->eff_trail = func_002BB3BC(x, D_006DAAE8, Octaword_fromText(D_006DAA90));
+    out->model = func_002BB3BC(x, D_006DAAF8, Octaword_fromText(D_006DAA90));
+    out->se_hit = func_002BB3BC(x, D_006DAB00, Octaword_fromText(D_006DAA90));
+    out->se_launch = func_002BB3BC(x, D_006DAB08, Octaword_fromText(D_006DAA90));
+    out->se_miss = func_002BB3BC(x, D_006DAB18, Octaword_fromText(D_006DAA90));
+    out->se_trail = func_002BB3BC(x, D_006DAB20, Octaword_fromText(D_006DAA90));
     out->collision_radius = func_002BB1D0(x, D_006DAB30, 1.0f);
     out->damage = func_002BB1D0(x, D_006DAB48, 1.0f);
     out->guide_close = func_002BB1D0(x, D_006DAB50, 40.0f);

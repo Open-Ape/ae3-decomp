@@ -59,8 +59,8 @@ struct Actor {
 };
 
 extern "C" {
-Name func_0035AB88(const char *);
-Actor *func_0020B130(const Name *);
+Name Octaword_fromText(const char *);
+Actor *entities_find_0020B130(const Name *);
 Actor *func_0032D214(void);
 s32 func_001083C4(const char *name);
 }
@@ -68,8 +68,8 @@ s32 func_001083C4(const char *name);
 /* Whether the player is within 20 units of the named object and more than 5 units higher than it. */
 s32 func_001083C4(const char *name)
 {
-    Name key = func_0035AB88(name);
-    Actor *object = func_0020B130(&key);
+    Name key = Octaword_fromText(name);
+    Actor *object = entities_find_0020B130(&key);
     if (object == 0) {
         return 0;
     }

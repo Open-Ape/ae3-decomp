@@ -42,8 +42,8 @@ struct Name {
 
 extern "C" {
 void *_Znwj(u32);
-void func_0061798C(void *, const Name *, const Name *, void *, const char *, const Name *);
-void func_00617D90(void *, const Name *);
+void ScreenLauncherEntity_construct(void *, const Name *, const Name *, void *, const char *, const Name *);
+void TravelDemoManagerEntity_006B7198_construct(void *, const Name *);
 void *func_002A7C5C(const char *, const char *, void (*)(), s32);
 void func_003895F0();
 void func_0038962C();
@@ -51,7 +51,7 @@ void *func_00228230(s32);
 void *func_0029C2D8();
 void *func_0029BAD4(s32);
 void *func_0029BE0C();
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 func_0038864C(const char *);
 extern char D_0071D288[], D_0071D590[], D_0071D5A0[], D_0071D5B8[], D_0071D5C8[], D_0071D5D8[], D_0071D220[];
 extern char D_0071D5F0[];
@@ -63,7 +63,7 @@ struct Emitter {
     u8 data[0x120];
     Emitter(const Name *a, const Name *b, void *f, const char *n, const Name *d)
     {
-        func_0061798C(this, a, b, f, n, d);
+        ScreenLauncherEntity_construct(this, a, b, f, n, d);
     }
 };
 struct Plain {
@@ -124,8 +124,8 @@ extern "C" void *func_003874E4(const Name *a, const Name *b, const Name *kind, c
     if (*kind == key12) {
         Plain *p = (Plain *)_Znwj(0xB0);
         Name name;
-        func_0035AB88(&name, D_0071D220);
-        func_00617D90(p, &name);
+        Octaword_fromText(&name, D_0071D220);
+        TravelDemoManagerEntity_006B7198_construct(p, &name);
         return p;
     }
     Name key13(D_0071D570);

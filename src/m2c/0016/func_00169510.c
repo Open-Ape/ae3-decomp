@@ -3,7 +3,7 @@
 
 void *_Znwj(u32);
 M2C_UNK func_0016D84C(void *, void *);
-void func_0035AB88(void *, const char *);
+void Octaword_fromText(void *, const char *);
 extern M2C_UNK D_006A6018;
 extern M2C_UNK D_006A6030;
 extern const char D_006CDE88[];
@@ -13,7 +13,7 @@ void *func_00169510(void *arg0) {
 
     temp_v0 = _Znwj(0x50);
     M2C_FIELD(temp_v0, M2C_UNK **, 0) = &D_006A6030;
-    func_0035AB88(temp_v0 + 0x10, D_006CDE88);
+    Octaword_fromText(temp_v0 + 0x10, D_006CDE88);
     M2C_FIELD(temp_v0, s8 *, 0x34) = 0;
     M2C_FIELD(temp_v0, s8 *, 0x35) = 0;
     M2C_FIELD(temp_v0, s32 *, 0x30) = 0;

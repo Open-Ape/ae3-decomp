@@ -5,7 +5,7 @@ typedef struct {
 } Name;
 
 void *func_00281870(void);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_002818B8(void *, Name *);
 void func_0026CB18(void);
 void func_0026CAE0(void);
@@ -32,7 +32,7 @@ void func_0052ADDC(Object *self)
     Name name;
     void *p = func_00281870();
     Result *r;
-    func_0035AB88(&name, D_006F0DC8);
+    Octaword_fromText(&name, D_006F0DC8);
     func_002818B8(p, &name);
     func_0026CB18();
     func_0026CAE0();

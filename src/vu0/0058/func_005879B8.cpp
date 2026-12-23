@@ -89,7 +89,7 @@ void func_002464B0(void *, s32, f32, f32);
 void func_003497A8(void *, s32);
 void func_00168968(f32, f32, f32);
 void func_0020C0F8(f32, f32, f32, f32);
-void func_0032734C(Owner *, Targets *, s128, s128, s32, s32);
+void BulletEntity_hro_laser_create(Owner *, Targets *, s128, s128, s32, s32);
 
 void func_005879B8(Action *self)
 {
@@ -153,6 +153,6 @@ void func_005879B8(Action *self)
     func_003497A8(actor->sound, airborne ? VOICE_LINE(46) : VOICE_LINE(44));
     func_00168968(0.2f, 0.5f, 1.0f);
     func_0020C0F8(0.2f, 2.0f, 0.5f, 0.0f);
-    func_0032734C(self->owner, targets, self->muzzle, self->direction, 3, 0);
+    BulletEntity_hro_laser_create(self->owner, targets, self->muzzle, self->direction, 3, 0);
 }
 }

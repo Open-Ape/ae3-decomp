@@ -86,7 +86,7 @@ void func_0028E96C(Menu *, s32, s32, const char *);
 void func_0028EA44(Menu *);
 void func_0028ED00(Menu *);
 Item *func_0028EB48(Menu *, s32, s32);
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 s32 func_00362178(const Name &);
 s32 func_00362A4C(const char *, bool);
 void func_00362C94(s32);
@@ -177,7 +177,7 @@ extern "C" void func_00305A2C(Obj *self, Step *step)
             func_0028E96C(&self->menu, base, 1, text);
             for (s32 j = 0; j < 2; ++j) {
                 sprintf(text, "ape_name%d", D_00696690[j][row->pair[j]].id);
-                self->RowOf(i)->ColOf(j)->names[0][0] = func_001E8BE8("monkeytext", text, func_0035AB88("default"));
+                self->RowOf(i)->ColOf(j)->names[0][0] = func_001E8BE8("monkeytext", text, Octaword_fromText("default"));
                 if (self->table->lit[i])
                     func_001E4BC4(func_003704E8(self->RowOf(i)->ColOf(j)->names[0][0]), 1.0f, 1.0f, 0.0f, 1.0f, 0.0f, 0);
                 func_001E7708(func_003704E8(self->RowOf(i)->ColOf(j)->names[0][0]), Vec4(0.6f, 0.6f, 1.0f, 1.0f));
@@ -220,11 +220,11 @@ extern "C" void func_00305A2C(Obj *self, Step *step)
             if ((u8)func_0037052C(s->handle)) {
                 func_00362D14(s->handle, 0);
                 func_00362C1C(s->handle);
-                s->name = func_0035AB88("");
+                s->name = Octaword_fromText("");
             }
             s->playing = false;
             s->flag = false;
-            s->name = func_0035AB88(bgm);
+            s->name = Octaword_fromText(bgm);
             s->handle = func_00362A4C(bgm, true);
             s->volume = 1.0f;
             Sound *t = self->sound;
@@ -239,7 +239,7 @@ extern "C" void func_00305A2C(Obj *self, Step *step)
     case 1:
         if (func_0038AA78(D_00699D38, 0) == 5 || self->timer <= 0) {
             if (self->timer > 0)
-                func_00362178(func_0035AB88("COM3_NSYS_OK"));
+                func_00362178(Octaword_fromText("COM3_NSYS_OK"));
             f32 time = 0.25f;
             func_0025AB24(self->sound, 0.0f, time);
             func_0025B284(step, 5);

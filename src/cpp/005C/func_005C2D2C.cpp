@@ -13,8 +13,8 @@ struct Obj {
 extern "C" {
 extern const Name D_007164E0;
 extern const char D_00716500[];
-int func_0037E28C(void *, const Name &, u128 *);
-int func_0037E060(void *, const char *);
+int MessagePipe_takeName(void *, const Name &, u128 *);
+int MessagePipe_takeText(void *, const char *);
 void func_00462E90(void *, u128 *);
 }
 
@@ -22,9 +22,9 @@ extern "C" void func_005C2D2C(Obj *p)
 {
     u128 out[2];
     Name name = D_007164E0;
-    if (func_0037E28C(p->table, name, out)) {
+    if (MessagePipe_takeName(p->table, name, out)) {
         func_00462E90(p->target, out);
-    } else if (func_0037E060(p->table, D_00716500)) {
+    } else if (MessagePipe_takeText(p->table, D_00716500)) {
         p->f68C = 0;
         p->flag = true;
     }

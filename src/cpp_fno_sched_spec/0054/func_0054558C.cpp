@@ -29,12 +29,12 @@ struct Obj_0054558C {
 };
 
 extern "C" u128 D_006F9B70;
-extern "C" Target_0054558C *func_0020B130(const Name *);
-extern "C" void func_0020AF68(void *);
+extern "C" Target_0054558C *entities_find_0020B130(const Name *);
+extern "C" void Entity_kill(void *);
 
 extern "C" s32 func_0054558C(Obj_0054558C *self)
 {
-    self->target = func_0020B130(&self->name);
+    self->target = entities_find_0020B130(&self->name);
     /* matching device: prepare a0 for cleanup on the null edge and after the virtual call. */
     register Obj_0054558C *cleanup asm("a0") = self;
     if (self->target != 0) {
@@ -49,7 +49,7 @@ extern "C" s32 func_0054558C(Obj_0054558C *self)
         }
         cleanup = self;
     }
-    func_0020AF68(cleanup);
+    Entity_kill(cleanup);
     return 0;
 ok:
     return 1;

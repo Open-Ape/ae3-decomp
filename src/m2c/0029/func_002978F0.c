@@ -6,7 +6,7 @@ void func_002A7B3C(void *);
 void func_002A7B54(void *);
 unsigned char func_002A7B6C(void *);
 int func_002A7B78(void *);
-void func_0035AB88(void *, void *);
+void Octaword_fromText(void *, void *);
 s32 func_00362178(void *);
 void func_0036825C(u32);
 M2C_UNK _ZdlPv(void *);
@@ -35,16 +35,16 @@ void func_002978F0(void *arg0) {
                 temp_t6 = M2C_FIELD(arg0, s32 *, 0x134);
                 switch (temp_t6) {                  /* irregular */
                 case 0:
-                    func_0035AB88(sp, D_00692390[M2C_FIELD(arg0, u32 *, 0x138)]);
+                    Octaword_fromText(sp, D_00692390[M2C_FIELD(arg0, u32 *, 0x138)]);
                     func_002085B4(sp);
                     break;
                 case 2:
-                    func_0035AB88(sp, &D_006F0DB8);
+                    Octaword_fromText(sp, &D_006F0DB8);
                     func_00362178(sp);
                     func_0036825C(M2C_FIELD(arg0, u32 *, 0x138));
                     break;
                 case 1:
-                    func_0035AB88(sp, D_00692288[M2C_FIELD(arg0, u32 *, 0x138)].name);
+                    Octaword_fromText(sp, D_00692288[M2C_FIELD(arg0, u32 *, 0x138)].name);
                     func_002083E8(sp, 2);
                     break;
                 }

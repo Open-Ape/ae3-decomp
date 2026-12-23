@@ -6,7 +6,7 @@ M2C_UNK func_002A83B4();
 M2C_UNK func_002A8930();
 s32 func_002A8F60();
 s32 func_002A8FFC();
-M2C_UNK func_0035AB88();
+M2C_UNK Octaword_fromText();
 s32 func_003704E8();
 s32 func_0037052C();
 M2C_UNK func_0052A4E0();
@@ -24,7 +24,7 @@ void func_00296A08(M2C_UNK *arg0) {
     }
     temp_s0 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0x114);
     if (temp_s0 != NULL) {
-        func_0035AB88(sp, M2C_FIELD(arg0, M2C_UNK **, 0x138));
+        Octaword_fromText(sp, M2C_FIELD(arg0, M2C_UNK **, 0x138));
         func_002A8930(func_002A8F60(temp_s0, sp), 0);
         func_002A8930(func_002A8FFC(temp_s0, &D_006F0C50), 0);
         func_002A8930(func_002A8FFC(temp_s0, &D_006F0A70), 0);

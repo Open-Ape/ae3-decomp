@@ -17,7 +17,7 @@ struct Status {
 extern "C" {
 void func_00371290(Table *);
 void func_0037132C(Table *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 Name *func_0026F9A0(Name *, const char *, s32);
 s32 func_003713C8(Table *, u8 *);
 void func_00371424(Table *, const Name &, s32);
@@ -54,19 +54,19 @@ extern "C" s32 func_0026FCF0(Status *self, u8 *buffer)
     /* matching device: keep the table pointer live throughout serialization */
     asm("" : "+r"(t) : "r"(self));
     func_00371290(t);
-    func_0035AB88(&key, D_006ED148);
+    Octaword_fromText(&key, D_006ED148);
     func_00371424(t, key, self->type);
-    func_0035AB88(&key, D_006ED158);
+    Octaword_fromText(&key, D_006ED158);
     func_00371424(t, key, self->left);
-    func_0035AB88(&key, D_006ED168);
+    Octaword_fromText(&key, D_006ED168);
     func_00371424(t, key, self->lifeBits);
-    func_0035AB88(&key, D_006ED178);
+    Octaword_fromText(&key, D_006ED178);
     func_00371424(t, key, self->gear.costume);
-    func_0035AB88(&key, D_006ED188);
+    Octaword_fromText(&key, D_006ED188);
     func_00371424(t, key, self->gear.energyBits);
-    func_0035AB88(&key, D_006ED198);
+    Octaword_fromText(&key, D_006ED198);
     func_00371424(t, key, self->gear.capacityBits);
-    func_0035AB88(&key, D_006ED1B0);
+    Octaword_fromText(&key, D_006ED1B0);
     func_00371424(t, key, self->gear.timer);
     for (s32 x = 0; x < 8; ++x) {
         func_0026F9A0(&key, D_006ED1C0, x);
@@ -84,9 +84,9 @@ extern "C" s32 func_0026FCF0(Status *self, u8 *buffer)
         func_0026F9A0(&key, D_006ED1E0, x);
         func_00371424(t, key, ((s32 *)(gear + 96))[x]);
     }
-    func_0035AB88(&key, D_006ED1F0);
+    Octaword_fromText(&key, D_006ED1F0);
     func_00371424(t, key, self->current);
-    func_0035AB88(&key, D_006ED208);
+    Octaword_fromText(&key, D_006ED208);
     func_00371424(t, key, self->ammoType);
     for (s32 x = 0; x < 3; ++x) {
         func_0026F9A0(&key, D_006ED218, x);
@@ -96,13 +96,13 @@ extern "C" s32 func_0026FCF0(Status *self, u8 *buffer)
         func_0026F9A0(&key, D_006ED228, x);
         func_00371424(t, key, self->ammoMax[x]);
     }
-    func_0035AB88(&key, D_006ED238);
+    Octaword_fromText(&key, D_006ED238);
     func_00371424(t, key, self->car);
     for (s32 x = 0; x < 4; ++x) {
         func_0026F9A0(&key, D_006ED248, x);
         func_00371424(t, key, self->cars[x]);
     }
-    func_0035AB88(&key, D_006ED258);
+    Octaword_fromText(&key, D_006ED258);
     func_00371424(t, key, self->dance);
     for (s32 x = 0; x < 4; ++x) {
         func_0026F9A0(&key, D_006ED268, x);
@@ -111,9 +111,9 @@ extern "C" s32 func_0026FCF0(Status *self, u8 *buffer)
         asm("" : "+r"(slot));
         func_00371424(t, key, *(s32 *)(slot + 180));
     }
-    func_0035AB88(&key, D_006ED278);
+    Octaword_fromText(&key, D_006ED278);
     func_00371424(t, key, self->chips);
-    func_0035AB88(&key, D_006ED288);
+    Octaword_fromText(&key, D_006ED288);
     func_00371424(t, key, self->maxChips);
     for (s32 x = 0; x < 570; ++x) {
         func_0026F9A0(&key, D_006ED298, x);

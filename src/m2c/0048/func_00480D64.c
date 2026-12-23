@@ -6,7 +6,7 @@ void func_00104470(void *, s32);
 void func_0010CD14(void **);
 void func_0010CD9C(void *);
 void func_0010D080(void *, s128);
-void func_0020AF68(void *);
+void Entity_kill(void *);
 void func_0027651C(void *, s32);
 extern f32 D_006C1028;
 extern f32 D_006C102C;
@@ -48,7 +48,7 @@ set_timer:
         duration = &D_006C1028;
         goto set_timer;
     case 2:
-        func_0020AF68(self);
+        Entity_kill(self);
         return;
     }
 }

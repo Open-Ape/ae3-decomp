@@ -4,7 +4,7 @@ extern "C" {
 void func_0027651C(void *arg0, s32 arg1) throw();
 s32 func_00271764(void) throw();
 void func_00371424(s32 *arg0, s32 arg1, s32 arg2) throw();
-void func_0020AF68(void *arg0) throw();
+void Entity_kill(void *arg0) throw();
 }
 
 struct Child {
@@ -40,6 +40,6 @@ extern "C" void func_004B1ECC(S_4B1ECC *self, bool arg1)
         child->vfunc01();
     }
     if (arg1) {
-        func_0020AF68(self->owner);
+        Entity_kill(self->owner);
     }
 }

@@ -10,8 +10,8 @@ typedef struct {
 } Record;
 
 Record *_Znwj(u32);
-void func_0020B350(void *, void **);
-void func_0020B3B8(void **);
+void EntityHandle_copy_construct(void *, void **);
+void EntityHandle_destruct(void **);
 extern s32 D_006A3A88;
 
 Record *func_0045234C(Record *src)
@@ -23,7 +23,7 @@ Record *func_0045234C(Record *src)
     f32 x, y, z;
 
     dst = _Znwj(sizeof(*dst));
-    func_0020B350(handle, src->handle);
+    EntityHandle_copy_construct(handle, src->handle);
     y = src->y;
     dst->id = src->id;
     word10 = src->word10;
@@ -32,12 +32,12 @@ Record *func_0045234C(Record *src)
     x = src->x;
     /* matching device: load the second word separately to preserve the order of the float loads. */
     word14 = *((s32 *)&src->word14);
-    func_0020B350(dst->handle, handle);
+    EntityHandle_copy_construct(dst->handle, handle);
     dst->word10 = word10;
     dst->word14 = word14;
     dst->x = x;
     dst->y = y;
     dst->z = z;
-    func_0020B3B8(handle);
+    EntityHandle_destruct(handle);
     return dst;
 }

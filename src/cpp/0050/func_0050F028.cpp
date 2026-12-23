@@ -11,7 +11,7 @@ struct Src;
 
 extern "C" {
 void *func_0041B800(size_t n) throw();
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 s32 func_003A7680(Src *s) throw();
 s32 func_003A7860(Src *s) throw();
 const char *func_003A7898(Src *s, u16 i) throw();
@@ -71,7 +71,7 @@ extern "C" s32 func_0050F028(Obj *self, const Name *key, Src *src)
     m->count = n;
     for (s32 i = 0; i < n; i++) {
         Name *d = &m->data[i];
-        *d = func_0035AB88(func_003A7898(src, i));
+        *d = Octaword_fromText(func_003A7898(src, i));
     }
     it->w34 = func_0025EE38(self->x34, m);
     return func_0050F65C(self, key, it);

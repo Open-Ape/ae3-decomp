@@ -54,12 +54,12 @@ struct Random;
 extern "C" {
 extern Random D_00698E48;
 extern const char D_006F90F8[];
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void func_005434C8(Camera *);
 f32 func_004748AC(Vec, Vec);
 f32 func_0036F548(Random *, f32, f32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 s128 func_0044C3C8(s128, f32);
 Matrix *func_00359E74(Matrix *, s128);
 }
@@ -152,9 +152,9 @@ static inline bool same(const Name &a, const Name &b)
 
 static inline s128 axisTurn(Vec axis, f32 half)
 {
-    f32 s = func_0036DA14(half);
+    f32 s = fastSin(half);
     Vec v = __builtin_mips5900_vmulf(15, axis, s, __builtin_mips5900_vpromotef(s));
-    return func_0044C3C8((s128)v, func_0036DBF4(half));
+    return func_0044C3C8((s128)v, fastCos(half));
 }
 
 static inline Matrix turnMatrix(s128 q)
@@ -228,7 +228,7 @@ extern "C" void func_00542F40(Camera *self)
         break;
     }
 
-    if (same(shot->name, func_0035AB88(D_006F90F8)))
+    if (same(shot->name, Octaword_fromText(D_006F90F8)))
         func_005434C8(self);
 
     Vec view = sub(self->target, self->eye);

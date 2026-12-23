@@ -43,7 +43,7 @@ struct Manager {
 }
 
 extern "C" {
-Manager *func_00221644();
+Manager *getPlayer();
 void func_0028419C();
 void func_0029DAF0();
 void func_0029DD88();
@@ -212,6 +212,6 @@ extern "C" void func_0029DF8C()
         key = D_006F3160;
         func_00362178(key);
         assignGadget(pad, choice + 1);
-        func_00221644()->find(D_006F3180)->refresh();
+        getPlayer()->find(D_006F3180)->refresh();
     }
 }

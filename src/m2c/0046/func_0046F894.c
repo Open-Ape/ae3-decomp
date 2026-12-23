@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_0046F88C(s32);
+M2C_UNK boss_Red_virtual_74(s32);
 
 void func_0046F894(s32 arg0) {
-    func_0046F88C(arg0 - 0x124);
+    boss_Red_virtual_74(arg0 - 0x124);
 }

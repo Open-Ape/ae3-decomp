@@ -4,14 +4,14 @@
 M2C_UNK (***func_00108280())(M2C_UNK, M2C_UNK);
 void func_00109174(s32, void *, s32);
 s32 func_0023C168();
-M2C_UNK func_0035AB88();
+M2C_UNK Octaword_fromText();
 
 s32 func_001092E0(s32 arg0, void *arg1, M2C_UNK *arg2) {
     u8 sp[0x20];
     s32 temp_s0;
 
     temp_s0 = M2C_FIELD(arg1, s32 *, 0xFC);
-    func_0035AB88(sp, arg2);
+    Octaword_fromText(sp, arg2);
     func_00109174(arg0, arg1, func_0023C168(temp_s0, sp));
     return arg0;
 }

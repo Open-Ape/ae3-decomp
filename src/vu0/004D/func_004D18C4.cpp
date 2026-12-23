@@ -1,5 +1,6 @@
 // func_004D18C4: places the two models at 0x40/0x44: translate(pos[i]) * rotation(Euler angles rot[i]), then
-// refreshes them (func_002782D0/E0), registers them (func_00389540(i + 1, model, 3)) and calls func_00285E60(m, 5, 0.4).
+// refreshes them (func_002782D0/E0), registers them (func_00389540(i + 1, model, 3)) and calls func_00285E60(m, 5,
+// 0.4).
 #include "common.h"
 
 typedef float v4sf __attribute__((vector_size(16)));
@@ -47,8 +48,8 @@ f32 func_0044C3A8(u128);
 f32 func_0044C3B8(u128);
 u128 func_0044C3C8(u128, f32);
 u128 func_0044C3DC(u128, u128);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 }
 
 static inline Rows Translate(u128 t)
@@ -80,9 +81,9 @@ static inline Matrix operator*(const Rows &a, const Matrix &b)
 
 static inline u128 AxisQuat(u128 axis, f32 half)
 {
-    f32 s = func_0036DA14(half);
+    f32 s = fastSin(half);
     v4sf v = __builtin_mips5900_vmulf(15, F(axis), s, __builtin_mips5900_vpromotef(s));
-    return func_0044C3C8(Q(v), func_0036DBF4(half));
+    return func_0044C3C8(Q(v), fastCos(half));
 }
 
 static inline u128 EulerQuat(u128 a)

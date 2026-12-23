@@ -73,8 +73,8 @@ struct CameraWork {
 
 extern "C" {
 s128 func_00108830();
-Name func_0035AB88(const char *);
-Actor *func_0020B130(const Name *);
+Name Octaword_fromText(const char *);
+Actor *entities_find_0020B130(const Name *);
 s128 func_001063BC(s128);
 s128 func_00106D40(s128, s128, f32);
 extern f32 D_00635488;
@@ -84,8 +84,8 @@ extern f32 D_00635488;
 extern "C" void func_004533A4(CameraWork *self)
 {
     s128 player = func_00108830();
-    Name name = func_0035AB88("Red");
-    Actor *actor = func_0020B130(&name);
+    Name name = Octaword_fromText("Red");
+    Actor *actor = entities_find_0020B130(&name);
     if (!actor)
         return;
     Vec position = actor->position;

@@ -1,7 +1,7 @@
 // func_0035B9D4: if the owner holds an entry named `name`, find it in the owner's vector<T*>, delete it and
 // erase it (GCC 3.2 libstdc++ vector::erase shape, COW std::string temporary); placeholder names.
 // func_0035B79C = Owner::has(name), func_0035AC84 = T::name(), func_0035AEDC = T::~T,
-// func_0035AB88 = Name::Name(const char *), func_0041A3B0 = operator delete.
+// Octaword_fromText = Name::Name(const char *), func_0041A3B0 = operator delete.
 #include "common.h"
 typedef unsigned int size_t;
 typedef int ptrdiff_t;
@@ -19,7 +19,7 @@ struct T {
 
 extern "C" {
 void *memmove(void *, const void *, size_t) throw();
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 void func_00627128(String *s, const char *str, Alloc *a) throw();
 void func_00626D48(Rep *r, Alloc *a) throw();
 void func_00626C70(Alloc *a) throw();
@@ -117,7 +117,7 @@ extern "C" void func_0035B9D4(Owner *self, const char *name)
         func_00627128(&s, name, &a);
         vector<T *>::iterator it;
         for (it = self->list->begin(); it != self->list->end(); ++it) {
-            if ((*it)->name() == func_0035AB88(name)) {
+            if ((*it)->name() == Octaword_fromText(name)) {
                 delete *it;
                 self->list->erase(it);
                 destroy(&s, &a);

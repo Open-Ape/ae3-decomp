@@ -18,7 +18,7 @@ void func_0010CD9C(void *);
 void func_0010D080(void *, s128);
 void func_0010EFE0(void *, const char *);
 s32 func_0047439C(void *, s32);
-void func_00474CFC(void *, s128, s128);
+void boss_FireWave_construct(void *, s128, s128);
 extern const char D_006BE510[];
 
 static inline s128 offset(u8 *self, f32 distance)
@@ -74,7 +74,7 @@ void func_004737D0(u8 *self) {
         M2C_FIELD(self, f32 *, 0x7F0) = (f32) (-M2C_FIELD(self, f32 *, 0x7E4) / duration);
         func_0010D080(M2C_FIELD(self, u8 **, 0x5F0) + 0xA80, offset(self, 10.0f));
         func_0010CD14(M2C_FIELD(self, u8 **, 0x5F0) + 0xA80);
-        func_00474CFC(_Znwj(0x400), offset(self, 30.0f), (s128)M2C_FIELD(self, v4sf *, 0x100));
+        boss_FireWave_construct(_Znwj(0x400), offset(self, 30.0f), (s128)M2C_FIELD(self, v4sf *, 0x100));
         func_0010CD14(M2C_FIELD(self, u8 **, 0x5F0) + 0x1260);
         func_0010CD14(M2C_FIELD(self, u8 **, 0x5F0) + 0x1DB0);
         func_0010CD14(M2C_FIELD(self, u8 **, 0x5F0) + 0x2630);

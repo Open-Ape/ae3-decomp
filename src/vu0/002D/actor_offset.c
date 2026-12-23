@@ -32,7 +32,7 @@ extern const float D_006FE780[], D_006FE784[];
 extern float D_00635488;
 extern char D_006FE720[];
 float func_0054F6A4(Actor *, Name *, float, float);
-void func_0035AB88(Name *, char *);
+void Octaword_fromText(Name *, char *);
 s32 func_0036252C(Name *, u128, int, int, int, int, int, float);
 void func_002DD880(Actor *);
 
@@ -63,7 +63,7 @@ void func_002DE940(Actor *p)
         p->scale = scale;
         p->flags |= 0x8000000;
         p->duration = length - D_00635488;
-        func_0035AB88(&name, D_006FE720);
+        Octaword_fromText(&name, D_006FE720);
         func_0036252C(&name, p->position, 64, 64, 0, 0, 0, scale);
     }
     register float diff asm("$f1") = p->time / p->duration - scalar(D_006FE784);

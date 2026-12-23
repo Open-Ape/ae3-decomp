@@ -34,7 +34,7 @@ struct Object {
 
 extern "C" {
 extern char D_006CD840[];
-Key func_0035AB88(const char *);
+Key Octaword_fromText(const char *);
 s32 func_00161ED0(Object *);
 Entry *func_0016DB9C(const Key &);
 }
@@ -44,10 +44,10 @@ extern "C" s32 func_00161DD8(Object *self)
     Key key = self->key;
     if (self->entry)
         func_00161ED0(self);
-    if (!(key == func_0035AB88(D_006CD840))) {
+    if (!(key == Octaword_fromText(D_006CD840))) {
         Entry *entry = func_0016DB9C(key);
         if (!entry) {
-            self->key = func_0035AB88(D_006CD840);
+            self->key = Octaword_fromText(D_006CD840);
             return 0x8000;
         }
         self->entry = entry;

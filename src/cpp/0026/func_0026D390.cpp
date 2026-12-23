@@ -74,7 +74,7 @@ int strncmp(const char *, const char *, unsigned int) throw();
 int sprintf(char *, const char *, ...) throw();
 double func_00428C30(Name) throw();
 s32 func_00428C48(Name) throw();
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 s32 func_0026DDF4(Ctx *, const char *) throw();
 Name func_0026DEA0(Ctx *, const char *) throw();
 s32 func_0028A31C(void) throw();
@@ -134,34 +134,34 @@ extern "C" void func_0026D390(Loader *self)
             if (func_0026DDF4(&ctx, "start") && func_0026DDF4(&ctx, "end")) {
                 f32 x = func_00428C30(func_0026DEA0(&ctx, "start"));
                 f32 y = func_00428C30(func_0026DEA0(&ctx, "end"));
-                o = func_002530BC(m, func_0035AB88(ctx.name), ctx.data, x, y);
+                o = func_002530BC(m, Octaword_fromText(ctx.name), ctx.data, x, y);
             } else {
-                o = func_002530BC(m, func_0035AB88(ctx.name), ctx.data, 0.0f, 10000.0f);
+                o = func_002530BC(m, Octaword_fromText(ctx.name), ctx.data, 0.0f, 10000.0f);
             }
             if (func_0026DDF4(&ctx, "auto_animation")) {
-                func_002534CC(m, o, func_0035AB88("auto_animation"), func_0026DEA0(&ctx, "auto_animation"));
+                func_002534CC(m, o, Octaword_fromText("auto_animation"), func_0026DEA0(&ctx, "auto_animation"));
             }
             for (j = 0;; j++) {
                 Name buf;
                 sprintf(buf.s, "anim_tex_node_%d", j);
                 if (!func_0026DDF4(&ctx, buf.s))
                     break;
-                func_002534CC(m, o, func_0035AB88(buf.s), func_0026DEA0(&ctx, buf.s));
+                func_002534CC(m, o, Octaword_fromText(buf.s), func_0026DEA0(&ctx, buf.s));
                 sprintf(buf.s, "anim_tex_mat_%d", j);
                 if (func_0026DDF4(&ctx, buf.s)) {
-                    func_002534CC(m, o, func_0035AB88(buf.s), func_0026DEA0(&ctx, buf.s));
+                    func_002534CC(m, o, Octaword_fromText(buf.s), func_0026DEA0(&ctx, buf.s));
                 }
                 sprintf(buf.s, "anim_tex_layer_%d", j);
                 if (func_0026DDF4(&ctx, buf.s)) {
-                    func_002534CC(m, o, func_0035AB88(buf.s), func_0026DEA0(&ctx, buf.s));
+                    func_002534CC(m, o, Octaword_fromText(buf.s), func_0026DEA0(&ctx, buf.s));
                 }
                 sprintf(buf.s, "anim_tex_mod_u_%d", j);
                 if (func_0026DDF4(&ctx, buf.s)) {
-                    func_002534CC(m, o, func_0035AB88(buf.s), func_0026DEA0(&ctx, buf.s));
+                    func_002534CC(m, o, Octaword_fromText(buf.s), func_0026DEA0(&ctx, buf.s));
                 }
                 sprintf(buf.s, "anim_tex_mod_v_%d", j);
                 if (func_0026DDF4(&ctx, buf.s)) {
-                    func_002534CC(m, o, func_0035AB88(buf.s), func_0026DEA0(&ctx, buf.s));
+                    func_002534CC(m, o, Octaword_fromText(buf.s), func_0026DEA0(&ctx, buf.s));
                 }
             }
             if (func_0026DDF4(&ctx, "fog")) {
@@ -173,21 +173,21 @@ extern "C" void func_0026D390(Loader *self)
             }
         } else if (strncmp(type, "i3m", 3) == 0) {
             s32 m = func_0025F0CC();
-            Name n = func_0035AB88(ctx.name);
+            Name n = Octaword_fromText(ctx.name);
             func_0025F11C(m, &n, ctx.data);
         } else if (strncmp(type, "chx", 3) == 0 || strncmp(type, "chb", 3) == 0) {
             s32 m = func_0023F4A0();
-            Name n = func_0035AB88(ctx.name);
+            Name n = Octaword_fromText(ctx.name);
             func_0023F4E8(m, &n, (char *)(self->data + c->data), c->size);
         } else if (strncmp(type, "i3c", 3) == 0) {
             if (func_0026DDF4(&ctx, "geom")) {
                 Name a = func_0026DEA0(&ctx, "geom");
                 if (func_0026DDF4(&ctx, "parent")) {
                     Name b = func_0026DEA0(&ctx, "parent");
-                    func_00241140(func_002410F8(), func_0035AB88(ctx.name), a, b, ctx.data);
+                    func_00241140(func_002410F8(), Octaword_fromText(ctx.name), a, b, ctx.data);
                 }
             } else {
-                func_00241140(func_002410F8(), func_0035AB88(ctx.name), zeroName(), zeroName(), ctx.data);
+                func_00241140(func_002410F8(), Octaword_fromText(ctx.name), zeroName(), zeroName(), ctx.data);
             }
         } else if (strncmp(type, "anx", 3) == 0) {
             func_0025F320(func_0025F0CC(), ctx.data);

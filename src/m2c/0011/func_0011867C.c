@@ -9,7 +9,7 @@ typedef struct {
 
 extern char D_006C40B8[];
 s32 strcmp(const char *, const char *);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void func_00118754(Self *, s32, Name *);
 void func_00276780(void *, Name *);
 
@@ -23,7 +23,7 @@ void func_0011867C(Self *self, s32 i, Name *name)
         x = self->names[i].b;
         tmp.b = x;
         func_00118754(self, i, &tmp);
-        tmp = func_0035AB88(D_006C40B8);
+        tmp = Octaword_fromText(D_006C40B8);
         self->names[i].a = tmp.a;
         self->names[i].b = tmp.b;
     }

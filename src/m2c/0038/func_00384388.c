@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 void *func_001D2144();
-M2C_UNK func_0035AB88();
+M2C_UNK Octaword_fromText();
 s32 func_0038435C();
 
 void *func_00384388(void *arg0, s32 arg1, M2C_UNK *arg2) {
@@ -11,7 +11,7 @@ void *func_00384388(void *arg0, s32 arg1, M2C_UNK *arg2) {
     void *temp_v0;
 
     temp_s0 = func_0038435C(arg1);
-    func_0035AB88(sp, arg2);
+    Octaword_fromText(sp, arg2);
     temp_v0 = func_001D2144(temp_s0, sp);
     M2C_FIELD(arg0, s128 *, 0) = (s128) M2C_FIELD(temp_v0, s128 *, 0x20);
     M2C_FIELD(arg0, s128 *, 0x10) = (s128) M2C_FIELD(temp_v0, s128 *, 0x30);

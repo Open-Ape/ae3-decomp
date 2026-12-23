@@ -1,5 +1,5 @@
-// Destructor of an object registered in the shared list D_0072D530 (created on first use): removes itself from the list,
-// then destroys its link. Retail keeps both destructor copies: the base-object one (D2) at 0x00318904 and the
+// Destructor of an object registered in the shared list D_0072D530 (created on first use): removes itself from the
+// list, then destroys its link. Retail keeps both destructor copies: the base-object one (D2) at 0x00318904 and the
 // complete-object one (D1) at 0x00318968.
 #include "common.h"
 

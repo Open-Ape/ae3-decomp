@@ -7,7 +7,7 @@ void func_003506F8(void *self, s128 pos) {
     func_0035070C(self, pos);
 }
 
-void func_0020AF68();
+void Entity_kill();
 void func_003575FC(void *arg0) {
-    func_0020AF68(arg0);
+    Entity_kill(arg0);
 }

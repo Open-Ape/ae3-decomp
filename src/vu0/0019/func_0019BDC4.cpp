@@ -37,10 +37,10 @@ extern "C" {
 extern u8 D_006354E9, D_006354E0;
 extern s32 D_00649098;
 Entry *func_0020B468(Handle *);
-s32 func_0020B470(Handle *);
-Entry *func_0020B130(const Candidate *);
-void *func_0020B3F4(Handle *, Entry *);
-void func_0020B3B8(Handle *);
+s32 EntityHandle_isValid(Handle *);
+Entry *entities_find_0020B130(const Candidate *);
+void *EntityHandle_assign(Handle *, Entry *);
+void EntityHandle_destruct(Handle *);
 void func_00184520(State *, const Point &, const Point &, const u128 *);
 Candidate *func_00235278(s32);
 s32 func_0017C88C(void *, s32);
@@ -91,15 +91,15 @@ extern "C" s32 func_0019BDC4(Actor *self, void *task)
     if (best) {
         Handle &h = frame.h;
         h.ptr = 0;
-        func_0020B3F4(&h, func_0020B130(best));
-        if (func_0020B470(&h) && func_0020B468(&h)->valid()) {
+        EntityHandle_assign(&h, entities_find_0020B130(best));
+        if (EntityHandle_isValid(&h) && func_0020B468(&h)->valid()) {
             Handle *target = &self->target;
             if (target->ptr != h.ptr && func_0017C88C(task, 3)) {
-                func_0020B3F4(target, h.ptr);
+                EntityHandle_assign(target, h.ptr);
                 self->timer = 8.0f;
             }
         }
-        func_0020B3B8(&h);
+        EntityHandle_destruct(&h);
     }
     return 0;
 }

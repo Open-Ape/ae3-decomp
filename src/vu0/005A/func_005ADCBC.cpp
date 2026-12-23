@@ -46,7 +46,7 @@ struct B_005ADCBC {
 extern "C" {
 extern v4si D_00710FB0, D_00710E20;
 extern char D_006B3750[], D_006B1BC0[];
-void func_0037A6DC(f32 *, f32) throw();
+void Timer_set(f32 *, f32) throw();
 s128 func_0044BD3C(f32, f32, f32, f32) throw();
 void func_00441F40(Matrix *) throw();
 int func_0037D348() throw();
@@ -75,7 +75,7 @@ B_005ADCBC::~B_005ADCBC() throw()
     if (data) {
         f32 *v = data->table->get(D_00710FB0);
         f32 tmp;
-        func_0037A6DC(&tmp, v[1]);
+        Timer_set(&tmp, v[1]);
         v[0] = tmp;
     }
     Reset *p = state;

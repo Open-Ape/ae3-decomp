@@ -97,7 +97,7 @@ struct State {
 
 extern "C" {
 extern const char D_0070BDB0[];
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 void func_00344644(Actor *, Owner *, s32);
 void func_0033A9D8(Owner *);
 void func_0033A980(Owner *, s32);
@@ -116,7 +116,7 @@ extern "C" void func_00329090(State *self)
 
         Skeleton *skel = self->second.model->skeleton;
         Matrix *base = func_0023CE90(skel);
-        Name name = func_0035AB88(D_0070BDB0);
+        Name name = Octaword_fromText(D_0070BDB0);
         s32 index = func_0023C168(skel, &name);
         Matrix joint = base[index];
         f32 scale = self->large ? 3.0f : 2.0f;

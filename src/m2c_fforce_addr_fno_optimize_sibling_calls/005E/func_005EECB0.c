@@ -3,7 +3,7 @@
 #include "mmi.h"
 typedef struct Entry Entry;
 typedef struct Key Key;
-Entry *func_0020B150(const Key *);
+Entry *entities_find_0020B150(const Key *);
 void func_0037F93C(void *, f32);
 f32 func_0037F96C(void *);
 void func_0037FAF0(void *, f32);
@@ -30,7 +30,7 @@ void func_005EECB0(void *arg0) {
         var_t7 = (EQ128_ZERO((s128) M2C_FIELD(temp_t6, s128 *, 0x20)) != 0) & 0xFF;
     }
     if ((u8)var_t7 == 0) {
-        temp_v0 = (void **)func_0020B150(temp_t6 + 0x10);
+        temp_v0 = (void **)entities_find_0020B150(temp_t6 + 0x10);
         if (temp_v0 != NULL) {
             temp_v0_2 = M2C_FIELD(*temp_v0, void *(**)(void **, s128), 8)(temp_v0, D_0071A280);
             if (temp_v0_2 != NULL) {

@@ -76,7 +76,7 @@ void func_0029023C(Ray *, V, V, void *, s32, s32);
 void func_003A0670(void *, V, V);
 /* matching device: the quadword type here differs from the definition; the register use is the same. */
 void func_003A06F8(void *, V, V);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 }
 
 /* Eight probes span the support points. Offsets follow the two input paths. */
@@ -202,7 +202,7 @@ extern "C" void func_003A2558(Body *b, f32 dt)
 #else
                 void *manager = func_002716BC();
                 Name name;
-                func_0035AB88(&name, D_0071FB28);
+                Octaword_fromText(&name, D_0071FB28);
                 f32 sign = (u8)func_003713F8(manager, &name) ? -1.0f : 1.0f;
                 b->angle -= sign * D_00635488 * pad->ly * 0.62831837f;
 #endif

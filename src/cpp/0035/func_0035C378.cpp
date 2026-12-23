@@ -9,7 +9,7 @@ extern void *D_006981A8;
 s32 func_00403808(s32 h) throw();
 f32 func_00367B04(void *p) throw();
 void *func_002716BC(void) throw();
-void func_0035AB88(Name *, const char *s) throw();
+void Octaword_fromText(Name *, const char *s) throw();
 s32 func_003713F8(void *, const Name *) throw();
 s32 Sg2SepSetParam(s32, s32, s32, s32) throw();
 }
@@ -37,7 +37,7 @@ extern "C" void func_0035C378(Obj *self, s32 vol)
         self->vol = vol;
         g = func_00367B04(D_006981A8);
         obj = func_002716BC();
-        func_0035AB88(&n, "se_volume");
+        Octaword_fromText(&n, "se_volume");
         u.i = func_003713F8(obj, &n);
         f32 s = u.f;
         g *= s;

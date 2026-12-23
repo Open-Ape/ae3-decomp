@@ -24,13 +24,13 @@ typedef struct Object { VTable *vt; } Object;
 extern v4si D_00719270;
 /* matching device: the second routine returns an object pointer; its definition returns the same value as an int. */
 void func_00441F40(Matrix *);
-Object *func_00221644(void);
+Object *getPlayer(void);
 
 /* Returns the normalised forward direction of the current object, or +Z when there is none. */
 v4sf func_0037ACFC(void)
 {
     Matrix m;
-    Object *object = func_00221644();
+    Object *object = getPlayer();
     if (object) {
         v4sf forward, t, out, d;
         f32 inv;

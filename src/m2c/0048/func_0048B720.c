@@ -16,14 +16,14 @@ void func_0010CD9C(void *);
 void func_0010EFE0(void *, const char *);
 int func_0010F894(char *);
 void func_0020AD90(s32 *, s32, s32, s32, s32);
-void func_0020B0C4(s32);
+void entities_killKinds(s32);
 void func_0026B3FC(s32, s32, s32);
 void func_0026CDE0(f32);
 void func_0026CE64(f32);
 void func_0027651C(void *, s32);
 typedef struct { s128 a,b; } Name;
-Name func_0035AB88(const char *);
-void func_0048C3BC(void *);
+Name Octaword_fromText(const char *);
+void boss_White_construct(void *);
 extern s8 D_00631690;
 extern M2C_UNK D_006C1FF8;
 extern M2C_UNK D_006C2B58;
@@ -68,7 +68,7 @@ void func_0048B720(void *arg0) {
         }
         break;
     case 2:
-        func_0048C3BC(_Znwj(0x6F0));
+        boss_White_construct(_Znwj(0x6F0));
         func_0010EFE0(M2C_FIELD(arg0, void **, 0xE0), (const char *)&D_006C1FF8);
         func_0010EFE0(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1AC), void **, 0xE0), (const char *)&D_006C1FF8);
         func_0010EFE0(M2C_FIELD(arg0, void **, 0xE0), (const char *)&D_006C1FF8);
@@ -99,11 +99,11 @@ block_13:
         break;
     case 3:
         temp_s0 = func_0010F894(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1AC), void **, 0xE0));
-        *(Name *)(sp) = func_0035AB88((const char *)&D_006C2B58);
+        *(Name *)(sp) = Octaword_fromText((const char *)&D_006C2B58);
         func_0026B3FC(temp_s0, (s32)sp, 0);
         func_0026CE64(0.5f);
         func_0020AD90(&sp20, 4, 0, 0, 0);
-        func_0020B0C4(sp20);
+        entities_killKinds(sp20);
         func_0010BC58();
         func_00104470(arg0, 1);
         var_t7 = &D_006C2B78;

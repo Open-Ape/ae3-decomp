@@ -16,7 +16,7 @@ struct Name {
 
 extern "C" {
 extern const char *D_0063F8F0[4];
-s32 func_0035AB88(Name *n, const char *s) throw();
+s32 Octaword_fromText(Name *n, const char *s) throw();
 s32 func_001E155C(void *p) throw();
 }
 
@@ -49,7 +49,7 @@ extern "C" void func_001E1728(void)
         p.name[1] = 0;
         p.f3C = 350;
         p.f40 = 16;
-        func_0035AB88(&n, D_0063F8F0[i]);
+        Octaword_fromText(&n, D_0063F8F0[i]);
         p.name[0] = n.a.v;
         p.name[1] = n.b.v;
         func_001E155C(&p);

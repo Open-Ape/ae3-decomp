@@ -27,7 +27,7 @@ struct Component {
 
 extern "C" {
 extern const u128 D_006B98F0;
-Component *func_00221644();
+Component *getPlayer();
 }
 
 static inline Matrix Translate(Vec t)
@@ -51,7 +51,7 @@ static inline Matrix Translate(Vec t)
 
 extern "C" void func_00105FD4(u128 point)
 {
-    Component *player = func_00221644();
+    Component *player = getPlayer();
     /* the last operand only fills the unused lanes; all four are written */
     Vec delta;
     delta = __builtin_mips5900_vsub(15, (Vec)point, player->position, delta);

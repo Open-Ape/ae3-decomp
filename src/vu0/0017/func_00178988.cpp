@@ -97,7 +97,7 @@ s128 func_0044BD3C(f32, f32, f32, f32);
 s128 func_00174998(Self *, Vec *, f32);
 f32 func_0044C3A8(Vec);
 void func_001788E0(Self *, f32 *, f32 *, f32 *);
-s32 func_0020B470(Handle *);
+s32 EntityHandle_isValid(Handle *);
 Part *func_0020B468(Handle *);
 s32 func_0018BEDC(void *, const Name *, void *, s32);
 s32 func_00178864(Self *, void *, s32);
@@ -131,7 +131,7 @@ s32 func_00178988(Self *self, void *ctx)
     Actor *current = self->actor;
     current->counter = 0;
     if (current->delay <= 0.0f) {
-        if (func_0020B470(&current->source) && func_0020B468(&self->actor->source)->valid()) {
+        if (EntityHandle_isValid(&current->source) && func_0020B468(&self->actor->source)->valid()) {
             Part *part = func_0020B468(&self->actor->source);
             s32 (*send)(Part *, s32, s32, Message *) = part->vt->send;
             s32 id = self->actor->id;

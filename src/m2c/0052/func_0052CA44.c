@@ -17,7 +17,7 @@ void func_0020B498(void *, Name *);
 void func_0020B8F0(s32);
 Source *func_0020BA94(void);
 void func_0020BD78(void *, s32, f32);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 extern Method D_006AFFE0[];
 extern const char D_006F17A0[];
 
@@ -29,7 +29,7 @@ void func_0052CA44(Receiver *self)
     self->second = src->second;
 
     Object *obj = _Znwj(0xC0);
-    name = func_0035AB88(D_006F17A0);
+    name = Octaword_fromText(D_006F17A0);
     func_0020B498(obj, &name);
     obj->vt = D_006AFFE0;
     func_0020B8F0((s32)obj);
@@ -56,6 +56,6 @@ void func_0052CA44(Receiver *self)
     obj->second = (s128)__builtin_mips5900_ppacw(last, xy);
     obj->vt[4](obj);
 
-    name = func_0035AB88(D_006F17A0);
+    name = Octaword_fromText(D_006F17A0);
     func_0020BD78(&name, 0, 0.3f);
 }

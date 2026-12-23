@@ -1,5 +1,5 @@
 typedef struct { unsigned int data[8]; } Name;
-extern void func_0035AB88(Name *, const char *);
+extern void Octaword_fromText(Name *, const char *);
 extern void func_002767D8(void *, Name *, int);
 extern const char D_006BD378[];
 extern const char D_006BD388[];
@@ -18,14 +18,14 @@ void func_00462C7C(void **self, int mode)
     int special = 0;
     unsigned i;
 
-    func_0035AB88(next++, D_006BD378);
-    func_0035AB88(next++, D_006BD388);
-    func_0035AB88(next++, D_006BD398);
-    func_0035AB88(next++, D_006BD3B0);
-    func_0035AB88(&right[0], D_006BD3C0);
-    func_0035AB88(&right[1], D_006BD3D0);
-    func_0035AB88(&right[2], D_006BD3E0);
-    func_0035AB88(&right[3], D_006BD3F8);
+    Octaword_fromText(next++, D_006BD378);
+    Octaword_fromText(next++, D_006BD388);
+    Octaword_fromText(next++, D_006BD398);
+    Octaword_fromText(next++, D_006BD3B0);
+    Octaword_fromText(&right[0], D_006BD3C0);
+    Octaword_fromText(&right[1], D_006BD3D0);
+    Octaword_fromText(&right[2], D_006BD3E0);
+    Octaword_fromText(&right[3], D_006BD3F8);
     if (mode == 2) {
         special = 1;
         mode = 0;

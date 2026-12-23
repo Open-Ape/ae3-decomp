@@ -19,7 +19,7 @@ struct Obj_002CC1D0 {
 };
 
 extern const char D_006FBA10[];
-extern "C" Name func_0035AB88(const char *) throw();
+extern "C" Name Octaword_fromText(const char *) throw();
 extern "C" s32 func_00362178(const Name &);
 extern "C" void func_002CB13C(Sub_002CC1D0 *, f32, f32);
 
@@ -31,5 +31,5 @@ extern "C" void func_002CC1D0(Obj_002CC1D0 *o)
     o->y1A0 = -2.35f;
     o->m1A4 = 0;
     func_002CB13C(o->p180, o->x19C, o->y1A0);
-    func_00362178(func_0035AB88(D_006FBA10));
+    func_00362178(Octaword_fromText(D_006FBA10));
 }

@@ -46,8 +46,8 @@ struct Matrix {
 
 extern "C" {
 s128 func_0044BD3C(f32, f32, f32, f32) throw();
-f32 func_0036DA14(f32) throw();
-f32 func_0036DBF4(f32) throw();
+f32 fastSin(f32) throw();
+f32 fastCos(f32) throw();
 v4sf *func_00441F70(Matrix *, const Matrix *, const Matrix *) throw();
 Matrix func_00277DA8(void *, s32) throw();
 void func_0018BFA4(void *, Matrix *) throw();
@@ -65,8 +65,8 @@ static inline bool DebugShown()
 static inline Matrix RotZ(f32 a, f32 zero, f32 one)
 {
     Matrix m;
-    f32 s = func_0036DA14(a);
-    f32 c = func_0036DBF4(a);
+    f32 s = fastSin(a);
+    f32 c = fastCos(a);
     u128 r0 = MakeVec4(c, s, zero, zero), r1 = func_0044BD3C(-s, c, zero, zero),
          r2 = func_0044BD3C(zero, zero, one, zero), r3 = func_0044BD3C(zero, zero, zero, one);
     m.r[0].q = r0;

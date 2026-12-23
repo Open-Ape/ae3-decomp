@@ -12,7 +12,7 @@ M2C_UNK func_0051A050(void *, M2C_UNK);
 M2C_UNK (***func_0051BEFC(M2C_UNK (***)(M2C_UNK), M2C_UNK (***)(M2C_UNK), M2C_UNK (***)(M2C_UNK), M2C_UNK))(M2C_UNK);
 M2C_UNK (***func_0051C050(M2C_UNK (***)(M2C_UNK), M2C_UNK (***)(M2C_UNK), s32, M2C_UNK))(M2C_UNK);
 M2C_UNK (***func_0051DB6C(M2C_UNK (***)(M2C_UNK), void *))(M2C_UNK);
-extern M2C_UNK (*D_006A4438)(M2C_UNK **);
+extern M2C_UNK (*Scene_Ambient_vtable)(M2C_UNK **);
 
 void func_00519BA8(void *arg0) {
     u8 sp[0x20];

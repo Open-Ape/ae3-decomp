@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void **func_00221644();
+void **getPlayer();
 
 s128 func_00108830(void) {
-    return M2C_FIELD(func_00221644(), s128 *, 0x30);
+    return M2C_FIELD(getPlayer(), s128 *, 0x30);
 }

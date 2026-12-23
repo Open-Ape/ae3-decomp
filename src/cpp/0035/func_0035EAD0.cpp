@@ -42,7 +42,7 @@ struct Options;
 extern "C" {
 extern Options *D_006981A8;
 extern const char D_00713F30[], D_00713F38[], D_00713F40[], D_00713F48[], D_00713F50[], D_00713F58[], D_00713F68[];
-Name *func_0035AB88(Name *self, const char *text) throw();
+Name *Octaword_fromText(Name *self, const char *text) throw();
 f32 func_00367B10(Options *o, f32 base) throw();
 f32 func_00367B80(Options *o, f32 base) throw();
 f32 func_00367BF0(Options *o, f32 base) throw();
@@ -53,7 +53,7 @@ f32 func_00367DB0(Options *o, f32 base) throw();
 }
 
 inline Name::Name(const char *text) throw() {
-    func_0035AB88(this, text);
+    Octaword_fromText(this, text);
 }
 
 /* Store the category name and its option volume in percent. */

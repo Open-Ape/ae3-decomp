@@ -82,7 +82,7 @@ void func_00288BD4(Sprite *, s32, u8);
 void func_00257FD8(Menu *, s32, s32, v4si) throw();
 void func_00257ED4(Menu *, v4si, v4si, const char *, const char *, const Name &) throw();
 s32 func_00257DA0(Menu *, s32, s32, s32, s32);
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 s32 func_00362178(const Name &);
 void *func_00256F00(Menu *);
 void *func_0038AA78(Pad *, s32);
@@ -130,11 +130,11 @@ void func_002F8F04(Obj *self, Step *step)
         /* matching device: finish the pack after reading the display height. */
         __asm__("" : "+r"(origin) : : "memory");
         func_00257ED4(&self->f840, pos, origin, "monitor", "apefist_exit",
-                      func_0035AB88("minigame_manual"));
+                      Octaword_fromText("minigame_manual"));
 #else
         func_00257FD8(&self->f840, 1, 1, Vec2(0.0f, -24.0f / 448.0f));
         func_00257ED4(&self->f840, Vec2(49.0f / 512.0f, 0.20535712f), Zero(), "monitor", "apefist_exit",
-                      func_0035AB88("minigame_manual"));
+                      Octaword_fromText("minigame_manual"));
 #endif
         func_0025B2AC(step);
         func_0025B208(step, 3, 0);
@@ -152,9 +152,9 @@ void func_002F8F04(Obj *self, Step *step)
 
             if ((s32)func_0038AA78(p, 0) == 6 || ((s32)func_0038AA78(p, 0) == 5 && sel.a == 1)) {
                 if ((s32)func_0038AA78(p, 0) == 6) {
-                    func_00362178(func_0035AB88("COM3_NSYS_Cansel"));
+                    func_00362178(Octaword_fromText("COM3_NSYS_Cansel"));
                 } else {
-                    func_00362178(func_0035AB88("COM3_NSYS_OK"));
+                    func_00362178(Octaword_fromText("COM3_NSYS_OK"));
                 }
                 self->f73C = 0;
                 self->f2D8 = 4;
@@ -167,7 +167,7 @@ void func_002F8F04(Obj *self, Step *step)
                 break;
             }
             if ((s32)func_0038AA78(&D_00699D38[i], 0) == 5) {
-                func_00362178(func_0035AB88("COM3_NSYS_OK"));
+                func_00362178(Octaword_fromText("COM3_NSYS_OK"));
                 self->f830 = 0;
                 self->f2D8 = 4;
                 self->f2DC = -1;
@@ -232,6 +232,6 @@ void func_002F8F04(Obj *self, Step *step)
         return;
     }
     if (self->f830 && (func_00257DA0(&self->f840, 0, 0, 1, 0) || func_00257DA0(&self->f840, 1, 0, 0, 0))) {
-        func_00362178(func_0035AB88("COM3_NSYS_Cursor"));
+        func_00362178(Octaword_fromText("COM3_NSYS_Cursor"));
     }
 }

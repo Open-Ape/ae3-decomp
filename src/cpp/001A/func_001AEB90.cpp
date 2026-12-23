@@ -51,7 +51,7 @@ Params_001AEB90 *func_0018A028(const void *);
 Table *func_0018A844(const Name *, u8);
 Table *func_0018AADC(const Name *);
 Model_001AEB90 *_Znwj(u32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_00275460(Model_001AEB90 *, void *, s128, s128, void *, const Name *);
 void func_00275DD8(Model_001AEB90 *, void *);
 void func_00275E64(Model_001AEB90 *, void *);
@@ -158,7 +158,7 @@ extern "C" void func_001AEB90(Actor_001AEB90 *self, void *parent, const char *id
     self->palettes = func_0018AADC(&self->params->key4);
     Name name;
     Model_001AEB90 *m = _Znwj(0x180);
-    func_0035AB88(&name, 0);
+    Octaword_fromText(&name, 0);
     func_00275460(m, parent, *a, *b, self->params->second, &name);
     self->model = m;
     m->flag11D = false;
@@ -227,7 +227,7 @@ extern "C" void func_001AEB90(Actor_001AEB90 *self, void *parent, const char *id
     Name *output = &name;
     /* matching device: set up the text argument before the output name. */
     asm("" : "+r"(output));
-    func_0035AB88(output, temp.text);
+    Octaword_fromText(output, temp.text);
     self->name = name;
     if ((u8)func_003713F8(func_002716BC(), &self->name)) {
         func_0027651C(self->model, 0);

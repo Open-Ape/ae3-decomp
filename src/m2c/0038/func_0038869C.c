@@ -4,7 +4,7 @@ void _ZdlPv(void *);
 void *_Znwj(unsigned);
 void func_0038822C(u8 *, const char *);
 s32 *func_002716BC(void);
-void func_0035AB88(void *, const char *);
+void Octaword_fromText(void *, const char *);
 void func_00371424(s32 *, s32, s32);
 
 void func_0038869C(u8 **slot, const char *name)
@@ -22,7 +22,7 @@ void func_0038869C(u8 **slot, const char *name)
     func_0038822C(p, name);
     *slot = p;
     registry = func_002716BC();
-    func_0035AB88(key, name);
+    Octaword_fromText(key, name);
 
     s32 *owner = registry;
     /* matching device: reserve a2 for the flag and keep the receiver live until the key is ready. */

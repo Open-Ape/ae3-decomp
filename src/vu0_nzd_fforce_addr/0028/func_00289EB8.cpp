@@ -25,7 +25,7 @@ struct Script {
 extern "C" {
 #ifdef VERSION_SCPS_15096
 extern const char D_006EE640[];
-Key func_0035AB88(const char *);
+Key Octaword_fromText(const char *);
 #else
 extern const Key D_006EE650;
 #endif
@@ -160,7 +160,7 @@ extern "C" bool func_00289EB8(StaffRoll *self, f32 time)
             if (text[0]) {
 #ifdef VERSION_SCPS_15096
                 func_001E1AA8(&key, &self->script, self->last);
-                slot.id = func_001E8BE8(self->group, &key, func_0035AB88(D_006EE640));
+                slot.id = func_001E8BE8(self->group, &key, Octaword_fromText(D_006EE640));
 #else
                 key.set(D_006EE650);
                 func_001E1AA8(&name, &self->script, self->last);

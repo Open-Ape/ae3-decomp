@@ -1,4 +1,5 @@
-// func_00379150: when debug drawing is on (func_0037A7AC or D_006999B8), draws the line a->b (w set to 1) in one colour.
+// func_00379150: when debug drawing is on (isDebugDisplayOn or D_006999B8), draws the line a->b (w set to 1) in one
+// colour.
 #include "common.h"
 
 typedef float v4sf __attribute__((vector_size(16)));
@@ -34,14 +35,14 @@ static inline v4si SetW1(v4si v)
     return (v4si)__builtin_mips5900_pcpyld((v2di)u, (v2di)v);
 }
 
-extern "C" s32 func_0037A7AC(void) throw();
+extern "C" s32 isDebugDisplayOn(void) throw();
 extern s32 D_006999B8;
 extern "C" void func_00247A9C(DbgDraw *, v4si, v4si, v4si, v4si) throw();
 
 extern "C" void func_00379150(v4sf a, v4si b, v4sf color)
 {
     Scope scope;
-    if (func_0037A7AC() == 0 && D_006999B8 == 0)
+    if (isDebugDisplayOn() == 0 && D_006999B8 == 0)
         return;
     DbgDraw &d = GetD_0072C6E0();
     v4si to = SetW1(b);

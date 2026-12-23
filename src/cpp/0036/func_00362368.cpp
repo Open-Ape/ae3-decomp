@@ -1,5 +1,5 @@
 // func_00362368: builds std::string from the name, prefixes it with D_00714380 / D_00714378 when the sound mode
-// D_00697F8C is 1 / 2, converts the result back to a Name (func_0035AB88) and looks it up with func_0035B0A8.
+// D_00697F8C is 1 / 2, converts the result back to a Name (Octaword_fromText) and looks it up with func_0035B0A8.
 // func_0049BF08 = operator+(const string &, const string &), func_00627718 = string::operator=.
 #include "common.h"
 
@@ -20,7 +20,7 @@ void func_00626D48(Rep *r, Alloc *a) throw();
 void func_00626C70(Alloc *a) throw();
 void func_00626C68(String *s) throw();
 String *func_00627718(String *s, const String *o) throw();
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 s32 func_0035B0A8(s32 a, Name n) throw();
 }
 
@@ -51,5 +51,5 @@ extern "C" s32 func_00362368(const Name &n)
         s = func_0049BF08(String(D_00714378), s);
         break;
     }
-    return func_0035B0A8(D_00697D4C, func_0035AB88(s.c_str()));
+    return func_0035B0A8(D_00697D4C, Octaword_fromText(s.c_str()));
 }

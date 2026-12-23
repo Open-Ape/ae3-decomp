@@ -20,7 +20,7 @@ s32 func_00281994(void ****);
 M2C_UNK func_003199F8();
 M2C_UNK func_00319B50();
 void *func_00319C38();
-void func_0035AB88(void *, const void *);
+void Octaword_fromText(void *, const void *);
 extern char D_006F8558[];
 extern char D_006F8568[];
 extern char D_006F8570[];
@@ -60,11 +60,11 @@ void func_0053F828(void *self)
                 if (i == M2C_FIELD(self, s32 *, 0x7C)) {
                     text = self + 0x54;
                     root = func_00281994((void ****)func_00281870());
-                    func_0035AB88(names, D_006F8558);
+                    Octaword_fromText(names, D_006F8558);
                     selected = func_00280190((void *)root, names);
                     sprintf(text, D_006F8568, func_00319C38(entry));
-                    func_0035AB88(names + 0x20, D_006F8570);
-                    func_0035AB88(names, text);
+                    Octaword_fromText(names + 0x20, D_006F8570);
+                    Octaword_fromText(names, text);
                     func_0026AFD8(selected, names + 0x20, names);
                     /* matching device: share the white channel bits with the opacity. */
                     union { s32 i; f32 f; } one;
@@ -76,11 +76,11 @@ void func_0053F828(void *self)
                 } else {
                     otherText = self + 0x54;
                     otherRoot = func_00281994((void ****)func_00281870());
-                    func_0035AB88(names + 0x20, D_006F8588);
+                    Octaword_fromText(names + 0x20, D_006F8588);
                     other = func_00280190((void *)otherRoot, names + 0x20);
                     sprintf(otherText, D_006F8568, func_00319C38(entry));
-                    func_0035AB88(names + 0x20, D_006F8598);
-                    func_0035AB88(names, otherText);
+                    Octaword_fromText(names + 0x20, D_006F8598);
+                    Octaword_fromText(names, otherText);
                     func_0026AFD8(other, names + 0x20, names);
                     func_0026AEEC(other, Gray(1.0f), 1.0f);
                     item = other;
@@ -100,7 +100,7 @@ void func_0053F828(void *self)
                 timer = M2C_FIELD(self, s32 *, 0x78);
                 if ((f32) timer >= 150.0f) {
                     fadeRoot = func_00281994((void ****)func_00281870());
-                    func_0035AB88(names + 0x20, D_006F8558);
+                    Octaword_fromText(names + 0x20, D_006F8558);
                     fading = func_00280190((void *)fadeRoot, names + 0x20);
                     alpha = M2C_FIELD(self, f32 *, 0x84) - 0.08f;
                     M2C_FIELD(self, f32 *, 0x84) = alpha;
@@ -120,11 +120,11 @@ void func_0053F828(void *self)
                 nextText = self + 0x54;
                 M2C_FIELD(self, s32 *, 0x7C) = (s32) (M2C_FIELD(self, s32 *, 0x7C) ^ 1);
                 nextRoot = func_00281994((void ****)func_00281870());
-                func_0035AB88(names + 0x20, D_006F8558);
+                Octaword_fromText(names + 0x20, D_006F8558);
                 current = func_00280190((void *)nextRoot, names + 0x20);
                 sprintf(nextText, D_006F8568, func_00319C38(self + (M2C_FIELD(self, s32 *, 0x7C) * 0x18)));
-                func_0035AB88(names + 0x20, D_006F8570);
-                func_0035AB88(names, nextText);
+                Octaword_fromText(names + 0x20, D_006F8570);
+                Octaword_fromText(names, nextText);
                 func_0026AFD8(current, names + 0x20, names);
                 func_0026AEEC(current, Gray(1.0f), 1.0f);
                 func_0026AF80(current, 1);

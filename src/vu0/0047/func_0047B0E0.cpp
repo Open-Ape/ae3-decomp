@@ -63,12 +63,12 @@ extern "C" {
 extern f32 D_00635488;
 extern const char D_006C08D0[], D_006BF9E0[];
 int sprintf(char *, const char *, ...);
-void func_0035AB88(Name *, const char *);
-Actor *func_0020B130(const Name *);
+void Octaword_fromText(Name *, const char *);
+Actor *entities_find_0020B130(const Name *);
 void func_001043E8(Actor *, s32, s32);
 void func_00104470(Actor *, s32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 s128 func_0044BD3C(f32, f32, f32, f32);
 s128 func_00468E24(const Matrix *, s128);
 s128 func_0047DACC(s128, f32);
@@ -86,8 +86,8 @@ static inline Actor *findDouble(s32 index)
 {
     Name name, text;
     sprintf(text.chars, D_006C08D0, index);
-    func_0035AB88(&name, text.chars);
-    return func_0020B130(&name);
+    Octaword_fromText(&name, text.chars);
+    return entities_find_0020B130(&name);
 }
 
 static inline void startDouble(s32 index, f32 delay, s32 count)
@@ -102,8 +102,8 @@ static inline void startDouble(s32 index, f32 delay, s32 count)
 
 static inline Matrix &setRotationY(Matrix &m, f32 angle)
 {
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     s128 x = func_0044BD3C(c, 0.0f, -s, 0.0f);
     s128 y = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f);
     s128 z = func_0044BD3C(s, 0.0f, c, 0.0f);

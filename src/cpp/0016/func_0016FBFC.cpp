@@ -22,8 +22,8 @@ static inline s32 IsZero(Words value)
 }
 
 extern "C" {
-void *func_0020B130(Name *);
-void *func_0020B3F4(void *, void *);
+void *entities_find_0020B130(Name *);
+void *EntityHandle_assign(void *, void *);
 
 void func_0016FBFC(Object *self)
 {
@@ -42,7 +42,7 @@ void func_0016FBFC(Object *self)
     Name *key = &self->name;
     s32 empty = lowEmpty && IsZero(base->name.hi);
     if (!(u8)empty) {
-        func_0020B3F4(slot, func_0020B130(key));
+        EntityHandle_assign(slot, entities_find_0020B130(key));
     }
 }
 }

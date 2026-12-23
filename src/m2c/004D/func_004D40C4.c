@@ -3,7 +3,7 @@
 typedef struct {
     s128 a, b;
 } Name;
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s32 func_00362178(const void *);
 extern M2C_UNK D_006DEAF8;
 void func_004D40C4(void *arg0) {
@@ -15,7 +15,7 @@ void func_004D40C4(void *arg0) {
     void *entry;
     M2C_FIELD(arg0, s32 *, 0x6C) = (step = (M2C_FIELD(arg0, s32 *, 0x6C)) + 1);
     if (step == 5) {
-        name = func_0035AB88((const char *)&D_006DEAF8);
+        name = Octaword_fromText((const char *)&D_006DEAF8);
         func_00362178(&name);
     }
     count = M2C_FIELD(arg0, s32 *, 0x7C);

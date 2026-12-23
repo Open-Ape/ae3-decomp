@@ -21,7 +21,7 @@ typedef struct { void *f0; void *f4; void *f8; s32 (*fC)(struct O *, v4si, M *);
 typedef struct O { VT *vt; } O;
 extern v4si D_006B9900;
 void func_00441F40(M *);
-int func_00221644(void);
+int getPlayer(void);
 
 v4sf func_00106328(void) {
     M m;
@@ -29,7 +29,7 @@ v4sf func_00106328(void) {
     v4sf p, t, d, o2;
     f32 inv;
     func_00441F40(&m);
-    o = (O *)func_00221644();
+    o = (O *)getPlayer();
     {
         VT *vt = o->vt;
         s32 (*fn)(O *, v4si, M *) = vt->fC;

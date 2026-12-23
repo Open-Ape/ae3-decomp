@@ -43,8 +43,8 @@ struct CapsuleShape {
 extern "C" {
 u128 func_0044BD3C(f32, f32, f32, f32);
 u128 func_0044BD80(u128, s32, f32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 Matrix *func_00359EF8(Matrix *, u128, u128, u128);
 Matrix *func_00359F44(Matrix *, const Matrix *);
@@ -159,8 +159,8 @@ static inline Matrix Inverse(const Matrix &a)
 static inline Matrix RotX(f32 a, f32 one, u128 none)
 {
     Matrix m;
-    f32 s = func_0036DA14(a);
-    f32 c = func_0036DBF4(a);
+    f32 s = fastSin(a);
+    f32 c = fastCos(a);
     u128 r0 = Join(Pair(one, 0.0f), none), r1 = func_0044BD3C(0.0f, c, s, 0.0f),
          r2 = func_0044BD3C(0.0f, -s, c, 0.0f), r3 = func_0044BD3C(0.0f, 0.0f, 0.0f, one);
     m.row[0].q = r0;

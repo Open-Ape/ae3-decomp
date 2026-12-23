@@ -27,7 +27,7 @@ struct Motion { s128 direction, position; };
 struct Foot { s32 joint, target; };
 
 /* Layout inferred from the model calls, the two joints and the effect handles. */
-struct Owner {
+struct VehicleEntity_boat {
     u8 pad0[0x30];
     s128 position;
     u8 pad40[0x780];
@@ -56,20 +56,20 @@ void func_003A02D8(Motion *, Matrix *);
 Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 s32 func_00267F8C(void *, const Matrix *);
 void *func_00268A50(void *);
-s32 func_002460A0(void *, Owner *);
+s32 func_002460A0(void *, VehicleEntity_boat *);
 void *func_002689F8(void *);
 /* matching device: the object is passed as a pointer here; the definition takes an integer. */
-s32 func_00285C44(void *, Owner *, s32, s32);
+s32 func_00285C44(void *, VehicleEntity_boat *, s32, s32);
 void *func_00268AA4(void *);
 s32 func_00256490(void *, s32, Matrix *);
 /* matching device: the result is an integer here; the definition returns a pointer. */
 s32 func_00238BF8(s128);
 /* matching device: the object is a pointer and the ground an integer here; the definition has the types reversed. */
-s32 func_00393198(Owner *, s32);
+s32 func_00393198(VehicleEntity_boat *, s32);
 /* matching device: the state is a full word here; the definition takes a byte. */
-void func_003921C0(Owner *, s32, s128);
+void func_003921C0(VehicleEntity_boat *, s32, s128);
 /* matching device: the object is passed here; the definition takes no arguments. */
-s32 func_003A6B24(Owner *);
+s32 func_003A6B24(VehicleEntity_boat *);
 s128 func_0044BD3C(f32, f32, f32, f32);
 s32 func_001651E4(Handle *);
 void *func_001652A8(Handle *);
@@ -157,7 +157,7 @@ static inline s128 transform(const Vec &x, const Vec &y, const Vec &z, const Vec
     return (s128)(Words)__builtin_mips5900_vmaddbc(15, a, w, v, 8, v);
 }
 
-extern "C" void func_003939E4(Owner *self)
+extern "C" void VehicleEntity_boat_preDraw(VehicleEntity_boat *self)
 {
     Matrix joint, target;
     func_003A02D8(&self->motion, &joint);

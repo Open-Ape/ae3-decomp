@@ -81,9 +81,9 @@ s128 func_0044BD80(s128, s32, f32);
 s128 func_0044BD3C(f32, f32, f32, f32);
 void func_0010CD14(void *);
 void func_00104470(void *, s32);
-void func_0020AF68(Obj *);
-Name func_0035AB88(const char *);
-void func_00239324(const Name *, const char *, s128, s128, Obj *);
+void Entity_kill(Obj *);
+Name Octaword_fromText(const char *);
+void ExploadeEntity_create(const Name *, const char *, s128, s128, Obj *);
 void func_0020C0F8(f32, f32, f32, f32);
 }
 
@@ -126,15 +126,15 @@ extern "C" void func_0046111C(Obj *p)
         p->pos[1] = p->pos[1] + p->speed * p->step;
         p->scale = Max(0.5f, p->scale - p->step * 0.5f);
         if (p->pos[1] <= 24.3f) {
-            func_0020AF68(p);
+            Entity_kill(p);
             s128 up = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f);
             v4sf rise = MakeVec4(0.0f, 10.0f, 0.0f, 0.0f);
             v4sf base = (v4sf)p->pos.q;
             s128 pos = (s128)__builtin_mips5900_vsub(15, base, rise, base);
             /* matching device: two unused vectors fill the frame below the name. */
             Vec4 unused[2];
-            Name name = func_0035AB88(D_006BC460);
-            func_00239324(&name, D_006BC9D0, pos, up, p);
+            Name name = Octaword_fromText(D_006BC460);
+            ExploadeEntity_create(&name, D_006BC9D0, pos, up, p);
             func_0020C0F8(0.5f, 5.0f, 0.5f, 0.0f);
             func_0010CD14(p->land);
         }

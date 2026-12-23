@@ -52,7 +52,7 @@ struct Actor {
 extern "C" {
 s32 func_0044BE58(History *, Hit *);
 s32 func_001807B8(void *);
-s32 func_00221668(s32);
+s32 isPlayer(s32);
 extern s32 D_0064991C, D_0063F498[];
 extern const s128 D_006D3C10;
 extern const Name D_006D3C20;
@@ -105,7 +105,7 @@ extern "C" s32 func_001A81A0(Actor *p, Owner *owner, Source *source, s32 part, H
         return 0;
 
     s32 vehicle = source->find(D_006D3C10) != 0;
-    s32 player = func_00221668((s32)source) || func_002216C0(source);
+    s32 player = isPlayer((s32)source) || func_002216C0(source);
     s32 weak = part == 0xB8 && dot(p->body->facing, normalized((Vec)hit->direction)) > 0.0f;
     if (vehicle && p->handler->get() == 41)
         weak = dot(p->body->facing, normalized((Vec)hit->direction)) > 0.0f;

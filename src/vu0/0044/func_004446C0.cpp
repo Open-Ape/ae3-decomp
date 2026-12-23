@@ -1,6 +1,6 @@
 /* matching device: -mvu0-use-vf1-vf31 enables the vector arithmetic on VU0. */
 // func_004446C0: while the attack is active, looks for objects in front of the actor and sends each of them a hit
-// message. A target accepted by func_00221668 also starts the cooldown; a new hit serial is drawn when it runs out.
+// message. A target accepted by isPlayer also starts the cooldown; a new hit serial is drawn when it runs out.
 // Field names are inferred.
 #include "common.h"
 
@@ -67,9 +67,9 @@ extern "C" {
 extern s64 D_006A2F28;
 extern const u128 D_006B90E0, D_006B90F0;
 /* matching device: throw() on the callees keeps an exception cleanup block for the hit list out of the function. The
-   parameter types also differ from the definitions: void ** in func_0010CD14, s32 in func_00221668. */
+   parameter types also differ from the definitions: void ** in func_0010CD14, s32 in isPlayer. */
 void func_0010CD14(void *) throw();
-s32 func_00221668(Target *) throw();
+s32 isPlayer(Target *) throw();
 HitList func_0028552C(u128, f32, Body *, s32) throw();
 /* matching device: the definition takes an s32 *; throw() as above. */
 void func_0044BE94(HitList *) throw();
@@ -105,7 +105,7 @@ extern "C" void func_004446C0(Actor *p)
         if (hits.active) {
             for (s32 i = 0; i < hits.count; i++) {
                 Target *target = hits.data[i].target;
-                if (func_00221668(target)) {
+                if (isPlayer(target)) {
                     Message message(p->body.facing, Add(target->position, Pack(0.0f, 1.0f, 0.0f, 0.0f)), 20.0f, D_006B90E0, p->serial);
                     Send(hits, i, &p->body, &message);
                     func_0010CD14(p->effect);

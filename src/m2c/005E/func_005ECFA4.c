@@ -6,7 +6,7 @@ typedef struct Entry {
     void *vtable;
 } Entry;
 
-Entry *func_0020B130(const Key *);
+Entry *entities_find_0020B130(const Key *);
 extern s128 D_007199D0;
 
 /* matching device: use the EE maximum instruction for a single-precision clamp. */
@@ -30,7 +30,7 @@ void func_005ECFA4(void *self)
     } else {
         step = M2C_FIELD(self, f32 *, 0x1B0);
     }
-    entry = func_0020B130((const Key *)((u8 *)self + 0x150));
+    entry = entities_find_0020B130((const Key *)((u8 *)self + 0x150));
     if (entry) {
         void *item = M2C_FIELD(entry->vtable, void *(**)(Entry *, s128), 8)(entry, D_007199D0);
         if (item) {

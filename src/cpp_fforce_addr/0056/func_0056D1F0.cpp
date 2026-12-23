@@ -66,10 +66,10 @@ extern "C" {
 extern Key D_007075C0, D_007075F0, D_00707610;
 extern s128 D_007075E0;
 extern u8 D_007075B0[];
-Entry *func_0020B130(const Key *);
-void *func_0020B3F4(void *, void *);
+Entry *entities_find_0020B130(const Key *);
+void *EntityHandle_assign(void *, void *);
 s32 func_0020B468(char *);
-s32 func_0020B470(void *);
+s32 EntityHandle_isValid(void *);
 s32 func_00315ADC(s32, s32, s128, s128, s32, s32, s32, s32);
 s32 func_003161B8(void *, s32, u8, u8);
 void *_Znwj(u32);
@@ -85,8 +85,8 @@ extern "C" s32 func_0056D1F0(Step *self, s32 arg)
         return 0;
     if (!self->task) {
         char *handle = self->handle;
-        func_0020B3F4(handle, func_0020B130(&self->key));
-        if (!func_0020B470(handle)) {
+        EntityHandle_assign(handle, entities_find_0020B130(&self->key));
+        if (!EntityHandle_isValid(handle)) {
             s128 b = data->b;
             s128 a = data->a;
             Key next;

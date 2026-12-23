@@ -44,7 +44,7 @@ struct Actor {
 
 extern "C" {
 extern char D_006EC3F0[], D_006EC430[], D_006EC440[];
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 s32 func_0023C168(void *, const Name &);
 Matrix *func_0023CEF8(void *, s32);
 void func_00441F40(Matrix *);
@@ -71,9 +71,9 @@ extern "C" void func_00262370(Actor *self)
 {
     self->flag = true;
     void *skeleton = self->model->skeleton;
-    s32 a = func_0023C168(skeleton, func_0035AB88(D_006EC3F0));
-    s32 b = func_0023C168(skeleton, func_0035AB88(D_006EC430));
-    s32 c = func_0023C168(skeleton, func_0035AB88(D_006EC440));
+    s32 a = func_0023C168(skeleton, Octaword_fromText(D_006EC3F0));
+    s32 b = func_0023C168(skeleton, Octaword_fromText(D_006EC430));
+    s32 c = func_0023C168(skeleton, Octaword_fromText(D_006EC440));
     if (a < 0)
         return;
 

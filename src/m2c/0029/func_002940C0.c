@@ -17,7 +17,7 @@ M2C_UNK func_002A81D4(s32, M2C_UNK);
 M2C_UNK func_002A8930(M2C_UNK *, M2C_UNK);
 M2C_UNK *func_002A8F60(s128 *, s128 *);
 M2C_UNK *func_002A8FFC(s128 *, M2C_UNK *);
-M2C_UNK func_0035AB88(s128 *, s32);
+M2C_UNK Octaword_fromText(s128 *, s32);
 s128 *func_003704E8(s32);
 s32 func_0037052C(s32);
 extern s32 (**D_006A331C)(M2C_UNK *);
@@ -57,7 +57,7 @@ void func_002940C0(void *arg0) {
         M2C_FIELD(func_002A8FFC(obj, &D_006F0B30), f32 *, 0x30) = var_f20;
         M2C_FIELD(func_002A8FFC(obj, &D_006F0AD0), f32 *, 0x30) = var_f20;
         M2C_FIELD(func_002A8FFC(obj, &D_006F0B48), f32 *, 0x30) = var_f20;
-        func_0035AB88(sp, &D_006F0A88);
+        Octaword_fromText(sp, &D_006F0A88);
         func_002A8930(func_002A8F60(obj, sp), 0);
         func_002A81D4(M2C_FIELD(obj, s32 *, 4), 1);
     }

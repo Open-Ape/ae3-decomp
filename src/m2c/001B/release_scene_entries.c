@@ -18,7 +18,7 @@ extern void func_0018AC68(void *);
 extern void func_001BA044(void *);
 extern void func_001B84DC(void *);
 extern void func_0017CD94(void *);
-extern void func_0020B3B8(void *);
+extern void EntityHandle_destruct(void *);
 extern void _ZdaPv(void *);
 extern void _ZdlPv(void *);
 
@@ -52,7 +52,7 @@ static inline __attribute__((always_inline)) void destroy(Object *p, int deletin
     func_0017CD94(base + 0x910);
     if (p->storage)
         _ZdaPv(p->storage);
-    func_0020B3B8(base + 0x670);
+    EntityHandle_destruct(base + 0x670);
     /* The deleting variant restores the embedded table first. */
     if (deleting)
         *(void **)(base + 0x65C) = D_006ABEB8;

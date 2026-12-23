@@ -61,7 +61,7 @@ extern const Event D_00697C80[];
 extern const Motions D_00712C38;
 void func_00168968(f32, f32, f32);
 s32 func_00352868(void *);
-s32 func_00221668(s32);
+s32 isPlayer(s32);
 s32 func_0034AB70();
 s32 func_00350988();
 void func_003497A8(void *, s32);
@@ -87,7 +87,7 @@ void func_0034D9D4(Action *self)
     self->stage = 0;
     self->effect = D_00712C88;
     self->event = D_00697C80;
-    if (func_00221668(func_00352868(body->group->items[body->group->index]))) {
+    if (isPlayer(func_00352868(body->group->items[body->group->index]))) {
         func_003497A8(body->sound, VOICE_LINE(33));
         return;
     }

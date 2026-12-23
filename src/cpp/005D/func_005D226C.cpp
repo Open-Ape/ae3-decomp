@@ -19,14 +19,14 @@ struct Obj {
 };
 extern "C" {
 extern const u128 D_00717760;
-Finder *func_0020B150(void *);
+Finder *entities_find_0020B150(void *);
 void func_00375BF4(Target *, Name, bool *);
 }
 
 extern "C" bool func_005D226C(Obj *p)
 {
     if (!p->started) {
-        Finder *f = func_0020B150(p->list);
+        Finder *f = entities_find_0020B150(p->list);
         if (f) {
             Target *t = f->Find(D_00717760);
             if (t) {

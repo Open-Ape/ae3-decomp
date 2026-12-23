@@ -63,7 +63,7 @@ struct Actor_001B992C {
 extern "C" {
 extern const char D_006D5EE0[], D_006D5EF8[];
 s32 snprintf(char *, u32, const char *, ...);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 ClipTable *func_0018A844(const Name *, u8);
 s32 func_001CEC08();
 s32 func_00246F88(const char *, s32);
@@ -93,14 +93,14 @@ extern "C" void func_001B992C(Actor_001B992C *self, s32 handle, const Name &key,
     self->key = key;
     self->name = name;
     snprintf(buffer, sizeof(buffer), D_006D5EE0);
-    func_0035AB88(&temp, buffer);
+    Octaword_fromText(&temp, buffer);
     self->clips = func_0018A844(&temp, 1);
 
     s32 table = func_00246F88(D_006D5EF8, func_001CEC08());
     temp = key;
     Profile *profile = func_001CEBC4(table, &temp);
     Model_001B992C *model = new Model_001B992C;
-    func_0035AB88(&temp, 0);
+    Octaword_fromText(&temp, 0);
     func_00275460(model, handle, a, b, &profile->model, &temp);
     model->position = position;
     self->model = model;

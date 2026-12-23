@@ -18,7 +18,7 @@ struct Timer {
     void *target;
     int count;
 };
-extern "C" void func_00329E88(void *, v4sf, v4sf);
+extern "C" void BulletEntity_mgc_wave_create(void *, v4sf, v4sf);
 
 extern "C" int func_005922C0(Timer *self)
 {
@@ -27,7 +27,7 @@ extern "C" int func_005922C0(Timer *self)
         v4sf d = m->direction;
         v4sf delta = __builtin_mips5900_vmulf(15, d, 6.0f, d);
         v4sf p = __builtin_mips5900_vadd(15, m->position, delta, delta);
-        func_00329E88(self->target, p, d);
+        BulletEntity_mgc_wave_create(self->target, p, d);
     }
     return 0;
 }

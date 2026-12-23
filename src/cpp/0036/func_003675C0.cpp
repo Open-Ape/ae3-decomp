@@ -12,7 +12,7 @@ extern char D_00714CF0[];
 extern char D_00714CF8[];
 void *func_002716BC(void) throw();
 Name func_003714A0(void *x, Name n) throw();
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 }
 
 static inline bool Eq128(v4si a, v4si b)
@@ -31,9 +31,9 @@ static inline bool operator==(const Name &x, const Name &y)
 extern "C" void func_003675C0(Self *self)
 {
     Name r = func_003714A0(func_002716BC(), D_00714CD0);
-    if (r == func_0035AB88(D_00714CF0)) {
+    if (r == Octaword_fromText(D_00714CF0)) {
         self->p->f20 = 0;
-    } else if (r == func_0035AB88(D_00714CF8)) {
+    } else if (r == Octaword_fromText(D_00714CF8)) {
         self->p->f20 = 1;
     }
 }

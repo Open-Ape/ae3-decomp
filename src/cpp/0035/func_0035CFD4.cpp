@@ -34,7 +34,7 @@ extern s32 D_00697F10;
 void *func_0041B800(s32);
 s32 func_00361AD4(void *);
 s32 func_0035FE34(void *);
-Name func_0035AB88(const char *s);
+Name Octaword_fromText(const char *s);
 void func_0035CCD0(Obj *self, Name n);
 s32 strcmp(const char *, const char *);
 s32 func_003628E4(void);
@@ -66,7 +66,7 @@ extern "C" void func_0035CFD4(Obj *self, void *a1, void *a2, void *a3, void *t0,
 {
     s32 flag;
 
-    func_0035CCD0(self, func_0035AB88(name));
+    func_0035CCD0(self, Octaword_fromText(name));
     flag = 0;
     if (strcmp(name, D_00713D80) == 0) {
         Track *t = self->p;

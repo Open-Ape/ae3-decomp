@@ -25,7 +25,7 @@ s32 func_0026D120(List *);
 Entry *func_0026D214(List *, s32);
 void func_0026D0D0(List *);
 void func_0026DDC8(Reader *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 }
 
 #include "m2c_ee_packed.h"
@@ -137,7 +137,7 @@ extern "C" void func_0026706C(const char *path)
         for (s32 i = 0; i < func_0026D120(&f.list); ++i) {
             if (func_0026DDF4(func_0026D214(&f.list, i), D_006ECD78)) {
                 s32 flag = func_0026DDF4(func_0026D214(&f.list, i), D_006ECD80) != 0;
-                func_0035AB88(&f.name, func_0026D214(&f.list, i)->name);
+                Octaword_fromText(&f.name, func_0026D214(&f.list, i)->name);
                 makeIdentity(f.first, f.second);
                 Handle *p = func_0027F8CC(group, &f.name, &f.second, flag);
                 p->active = 1;
@@ -149,7 +149,7 @@ extern "C" void func_0026706C(const char *path)
         }
         func_0026DF38(&f.reader, D_006ECD48, &f.list);
         for (s32 i = 0; i < func_0026D120(&f.list); ++i) {
-            func_0035AB88(&f.name, func_0026D214(&f.list, i)->name);
+            Octaword_fromText(&f.name, func_0026D214(&f.list, i)->name);
             func_0027FF84(group, &f.name, func_0026D214(&f.list, i)->value);
         }
         func_0026DF38(&f.reader, D_006ECD50, &f.list);

@@ -94,7 +94,7 @@ void func_004DBE54(char *p) {
 void func_004DBE9C(void) {
 }
 
-void func_004DC9BC(void) {
+void VDemoState_onUpdate(void) {
 }
 
 extern char D_006ADCD8[];

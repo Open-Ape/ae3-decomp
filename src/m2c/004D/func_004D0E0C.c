@@ -10,7 +10,7 @@ void func_0025C26C(void *);
 void func_0025D548(void *);
 void func_0025D618(void *);
 s32 *func_002716BC(void);
-void func_0035AB88(void *, const char *);
+void Octaword_fromText(void *, const char *);
 void func_00371424(s32 *, s32, s32);
 int sprintf(char *, const char *, ...);
 extern void *D_0064968C;
@@ -48,7 +48,7 @@ void func_004D0E0C(u8 *arg0) {
                  (((M2C_FIELD(record, u32 *, 0x26C) << 8) & 0xFF00) |
                   ((M2C_FIELD(record, u32 *, 0x268) << 0x10) & 0x3FFF0000));
         manager = func_002716BC();
-        func_0035AB88(&name, buffer);
+        Octaword_fromText(&name, buffer);
         func_00371424(manager, (s32)&name, packed);
     } while (index < 2);
     child = M2C_FIELD(arg0, void ***, 0x238);

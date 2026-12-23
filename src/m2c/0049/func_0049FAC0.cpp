@@ -58,14 +58,14 @@ struct Obj {
 extern "C" {
 extern u8 D_006A5DC0[];
 extern u8 D_006CDF18[];
-void func_0035AB88(void *, void *);
+void Octaword_fromText(void *, void *);
 void func_00160918(void *);
 
 void func_0049FAC0(Obj *self, const Obj *src) {
     /* matching device: hold the source in s1 across both initializers. */
     register const Obj *other asm("s1") = src;
     self->vtable = D_006A5DC0;
-    func_0035AB88(&self->p, D_006CDF18);
+    Octaword_fromText(&self->p, D_006CDF18);
     func_00160918(&self->sub);
     *self = *other;
 }

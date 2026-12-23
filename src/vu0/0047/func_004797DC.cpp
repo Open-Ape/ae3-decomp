@@ -1,5 +1,5 @@
 /* matching device: -mvu0-use-vf1-vf31 enables the vector arithmetic on VU0. */
-#include "common.h"
+#include "game/entity/boss_bossBase.h"
 
 typedef float v4sf __attribute__((vector_size(16)));
 typedef int v4si __attribute__((vector_size(16)));
@@ -12,6 +12,8 @@ register v4sf vz asm("vf0");
 struct Vec4 {
     u128 q;
 };
+
+static inline u128 &Bits(simd::Vector &v) { return *(u128 *)&v; }
 
 /* matching device: pack each pair of scalar words before combining the halves. */
 static inline u128 Pack(f32 x, f32 y, f32 z, f32 w)
@@ -74,54 +76,30 @@ struct Motion {
 struct Actor;
 
 /* The two objects this actor creates: a shell with its owner and the beam with its end points. */
-struct Shell {
-    const void *vtable;
-    u8 pad04[0xEC];
-    u128 position;
-    u8 pad100[0x24];
+struct boss_MissileLauncher : boss_bossBase {
     s32 kind;
     f32 life, speed;
     Actor *owner;
-    u8 pad134[0xC];
+
+    boss_MissileLauncher();
 };
-struct Beam {
-    u8 pad00[0xF0];
-    u128 position, direction;
-    u8 pad110[0x20];
+struct boss_Laser_006A50C8 : boss_bossBase {
+    u8 pad124[0x130 - 0x124];
     u128 start;
-    u8 pad140[0x400];
+    u8 pad140[0x540 - 0x140];
+
+    boss_Laser_006A50C8();
 };
 
-/* The scene interface reached through func_00221644. */
-struct Scene;
-struct SceneTable {
-    u8 pad[8];
-    void *(*call)();
-};
-struct Scene { SceneTable *vt; };
-typedef Scene *(*FindPart)(Scene *, u128);
-typedef void (*ShowPart)(Scene *, s32, s32);
+typedef void (*ShowPart)(void *, s32, s32);
 
 /* Layout inferred from the state dispatch, the flight and the effect parts. */
-struct Actor {
-    u8 pad00[0x60];
-    s32 step;
-    u8 pad64[8];
-    f32 timer;
-    u8 pad70[4];
-    s32 field74;
-    bool disabled;
-    u8 pad79[0x67];
-    void *model;
-    u8 padE4[0xC];
-    Vec4 position, direction;
-    u8 pad110[0x10];
-    f32 delta;
+struct Actor : boss_bossBase {
     u8 pad124[0xC];
     void *shadow;
     u8 pad134[0xC];
     u8 camera[0x90];
-    Beam *beam;
+    boss_Laser_006A50C8 *beam;
     u8 pad1D4[0xC];
     u128 aim;
     u8 pad1F0[0x100];
@@ -144,13 +122,7 @@ struct Actor {
     u8 part[0x24];
     void *event;
 
-    s32 activeStep() const
-    {
-        s32 value = -1;
-        if (!disabled && !(timer > 0.0f))
-            value = step;
-        return value;
-    }
+    Actor();
 };
 
 void *operator new(__SIZE_TYPE__);
@@ -159,8 +131,8 @@ extern "C" {
 extern const char D_006BFA68[], D_006BFA88[], D_006C00C8[], D_006C00D0[], D_006C00F0[], D_006C03F8[], D_006C0828[],
     D_006C0830[], D_006C0910[], D_006C0950[], D_006C0960[];
 extern const u128 D_006C0940;
-extern const u8 D_006A4FA0[];
-void func_00103AB0(Shell *, const Name *, u128, s32);
+extern const u8 boss_MissileLauncher_vtable[];
+void boss_bossBase_construct_base(boss_bossBase *, const Name *, u128, s32);
 void func_001043E8(void *, s32, s32);
 void func_00104470(Actor *, s32);
 f32 func_001044B8(Actor *, s32);
@@ -182,21 +154,21 @@ void func_0010CD9C(void *);
 void func_0010EFE0(void *, const char *);
 s32 func_0010F894(void *);
 void func_00207F90(void *);
-void *func_0020B130(const Name *);
-Scene *func_00221644();
-void func_0035AB88(Name *, const char *);
+void *entities_find_0020B130(const Name *);
+Entity *getPlayer();
+void Octaword_fromText(Name *, const char *);
 u128 func_0044BD3C(f32, f32, f32, f32);
 f32 func_004748AC(u128, u128);
 s32 func_0047C514(Actor *);
-void func_0047DF38(Beam *, Actor *);
-void func_0047E678(void *);
+void boss_Laser_006A50C8_construct(boss_Laser_006A50C8 *, Actor *);
+void boss_ShildSp_construct(void *);
 }
 
 static inline void *Find(const char *key)
 {
     Name name;
-    func_0035AB88(&name, key);
-    return func_0020B130(&name);
+    Octaword_fromText(&name, key);
+    return entities_find_0020B130(&name);
 }
 
 static inline Matrix Translate(u128 t)
@@ -229,7 +201,7 @@ extern "C" void func_004797DC(Actor *p)
         p->count = 2;
         f32 speed = p->speed;
         p->motion.time = 0.0f;
-        p->motion.pos = p->position.q;
+        p->motion.pos = Bits(p->origin);
         u128 target = Pack(0.0f, p->height, -180.0f, 0.0f);
         p->motion.target = target;
         u128 offset = Sub(p->motion.pos, target);
@@ -241,17 +213,17 @@ extern "C" void func_004797DC(Actor *p)
            so its slot is not reused. */
         Name unused;
         struct Key { s128 part[2]; } key;
-        func_0035AB88((Name *)&key, D_006C0830);
-        void *a = func_0020B130((Name *)&key);
+        Octaword_fromText((Name *)&key, D_006C0830);
+        void *a = entities_find_0020B130((Name *)&key);
         if (a)
             func_001043E8(a, 1, 1);
         else
-            func_0047E678(operator new(0x230));
+            boss_ShildSp_construct(operator new(0x230));
         break;
     }
     case 1:
-        p->position.q = p->motion.pos;
-        if (Equal(p->position.q, Pack(0.0f, p->height, -180.0f, 0.0f))) {
+        Bits(p->origin) = p->motion.pos;
+        if (Equal(Bits(p->origin), Pack(0.0f, p->height, -180.0f, 0.0f))) {
             func_00104470(p, 1);
             func_0010CD9C(p->effect14A0);
             func_0010CD14(p->effect1AA0);
@@ -263,18 +235,17 @@ extern "C" void func_004797DC(Actor *p)
         func_0010EFE0(p->shadow, D_006BFA68);
         func_0010CD64(p->effectC20, 0.1f);
         func_00104470(p, 1);
-        p->timer = 1.9f;
+        p->stepDelay = 1.9f;
         func_0010CD14(p->effectA60);
-        Scene *scene = func_00221644();
-        Scene *node = ((FindPart)scene->vt->call)(scene, D_006C0940);
-        ((ShowPart)node->vt->call)(node, 1, 0);
+        void *node = getPlayer()->query(D_006C0940);
+        (*(ShowPart **)node)[2](node, 1, 0);
         func_00207F90(p->camera);
         func_0010BCD0();
         void *event = operator new(0xF0);
         func_00107B3C(event, D_006C0960, D_006C0950);
         p->event = event;
         func_00107E28(event, 1);
-        Matrix place = Translate(p->position.q);
+        Matrix place = Translate(Bits(p->origin));
         func_00107FDC(p->event, &place);
         func_00108990(D_006C00C8, 0.0f);
         break;
@@ -288,30 +259,30 @@ extern "C" void func_004797DC(Actor *p)
         func_00108990(D_006C00D0, 0.5f);
         func_00107FC0(p->event);
         func_00104470(p, 1);
-        p->timer = 0.1f;
+        p->stepDelay = 0.1f;
         break;
     }
     case 4: {
         func_0010CD9C(p->effect1AA0);
         func_0010CD9C(p->effect1B20);
         func_0010CD9C(p->effectA60);
-        Shell *shell = (Shell *)operator new(sizeof(Shell));
+        boss_MissileLauncher *shell = (boss_MissileLauncher *)operator new(sizeof(boss_MissileLauncher));
         s32 kind = p->shellKind;
-        u128 position = Add(p->position.q, Pack(0.0f, 20.0f, 0.0f, 0.0f));
+        u128 position = Add(Bits(p->origin), Pack(0.0f, 20.0f, 0.0f, 0.0f));
         f32 speed = p->shellSpeed;
         f32 life = p->shellLife;
         u128 zero = func_0044BD3C(0.0f, 0.0f, 0.0f, 0.0f);
         Name name;
-        func_0035AB88(&name, D_006C0910);
-        func_00103AB0(shell, &name, zero, 6);
+        Octaword_fromText(&name, D_006C0910);
+        boss_bossBase_construct_base(shell, &name, zero, 6);
         shell->speed = speed;
-        shell->position = position;
-        shell->vtable = D_006A4FA0;
+        Bits(shell->origin) = position;
+        *(const void **)shell = boss_MissileLauncher_vtable;
         shell->kind = kind;
         shell->life = life;
         shell->owner = p;
-        Beam *beam = (Beam *)operator new(sizeof(Beam));
-        func_0047DF38(beam, p);
+        boss_Laser_006A50C8 *beam = (boss_Laser_006A50C8 *)operator new(sizeof(boss_Laser_006A50C8));
+        boss_Laser_006A50C8_construct(beam, p);
         p->beam = beam;
         func_0010CD14(p->effect1520);
         func_00104470(p, 1);
@@ -320,10 +291,10 @@ extern "C" void func_004797DC(Actor *p)
     }
     case 5: {
         pose = func_00105710(func_0010F894(p->model), D_006C03F8);
-        p->beam->start = p->beam->position = pose.r[3];
+        p->beam->start = Bits(p->beam->origin) = pose.r[3];
         u128 target = func_00108830();
-        p->aim = Add(p->aim, Scale(Scale(Sub(target, p->aim), p->aimRate), p->delta));
-        p->beam->direction = Normalize(Sub(Add(p->aim, Pack(0.0f, 5.0f, 0.0f, 0.0f)), pose.r[3]));
+        p->aim = Add(p->aim, Scale(Scale(Sub(target, p->aim), p->aimRate), p->frameTime));
+        Bits(p->beam->direction) = Normalize(Sub(Add(p->aim, Pack(0.0f, 5.0f, 0.0f, 0.0f)), pose.r[3]));
         if (func_001044B8(p, 1) >= p->beamTime)
             func_00104470(p, 1);
         break;
@@ -336,8 +307,8 @@ extern "C" void func_004797DC(Actor *p)
         if (a)
             func_001043E8(a, 2, 1);
         func_00104470(p, 1);
-        p->field74 = 0;
-        p->disabled = true;
+        p->awaitedMotion = 0;
+        p->awaitsMotion = true;
         a = Find(D_006C0830);
         if (a)
             func_001043E8(a, 2, 1);

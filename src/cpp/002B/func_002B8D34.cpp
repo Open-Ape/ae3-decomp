@@ -54,7 +54,7 @@ void func_003714F4(void *, const Name *, const Name *);
 s32 strcmp(const char *, const char *) throw();
 s32 sprintf(char *, const char *, ...) throw();
 s32 func_00362178(const Name &);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_00235560(Request *, const Name *);
 void func_0023579C(Request *);
 void func_0038BE60(State *, void (*)());
@@ -176,7 +176,7 @@ extern "C" void func_002B8D34()
         key.lo = D_006F79E0.lo;
         func_00362178(key);
         sprintf((char *)&result, D_006F78A0, &D_0073FF50[D_0073FF28]);
-        func_0035AB88(&temp, (char *)&result);
+        Octaword_fromText(&temp, (char *)&result);
         key = temp;
         func_00235560(&request, &key);
         if (request.first) {

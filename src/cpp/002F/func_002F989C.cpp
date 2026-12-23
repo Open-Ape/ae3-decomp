@@ -66,7 +66,7 @@ void func_0028ED00(Menu *);
 s32 func_0037052C(s32);
 void *func_003704E8(s32);
 void func_001F0268(void *);
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 s32 func_00362178(const Name &);
 s32 func_001E8BE8(const char *, const char *, const Name &);
 void func_001E7708(void *, s128);
@@ -90,7 +90,7 @@ static inline void Show(Obj *self, const char **inst)
     if ((u8)func_0037052C(self->f760)) {
         func_001F0268(func_003704E8(self->f760));
     }
-    self->f760 = func_001E8BE8("monitor", inst[self->f764], func_0035AB88("minigame_manual"));
+    self->f760 = func_001E8BE8("monitor", inst[self->f764], Octaword_fromText("minigame_manual"));
 #ifdef VERSION_SCPS_15096
     /* matching device: hold the place in s0 across the lookup, which keeps the store of the handle behind it. */
     register s128 place asm("s0") = Vec2(49.0f, 88.0f);
@@ -148,7 +148,7 @@ void func_002F989C(Obj *self, Step *step)
 
             if ((s32)func_0038AA78(p, 1) == 3 || (s32)func_0038AA78(p, 1) == 7) {
                 if (self->f764 > 0) {
-                    func_00362178(func_0035AB88("COM3_NSYS_OK"));
+                    func_00362178(Octaword_fromText("COM3_NSYS_OK"));
                     self->f764--;
                     if (self->f764 == 0) {
                         self->f238.f2C8 = 4;
@@ -165,7 +165,7 @@ void func_002F989C(Obj *self, Step *step)
             } else if ((s32)func_0038AA78(p, 1) == 4 || (s32)func_0038AA78(p, 1) == 8 ||
                        (s32)func_0038AA78(p, 0) == 5) {
                 if (self->f764 < 7) {
-                    func_00362178(func_0035AB88("COM3_NSYS_OK"));
+                    func_00362178(Octaword_fromText("COM3_NSYS_OK"));
                     self->f764++;
                     func_0025B284(step, 1);
                     if (self->f764 == 7) {
@@ -180,7 +180,7 @@ void func_002F989C(Obj *self, Step *step)
                 }
                 break;
             } else if ((s32)func_0038AA78(p, 0) == 6) {
-                func_00362178(func_0035AB88("COM3_NSYS_Cansel"));
+                func_00362178(Octaword_fromText("COM3_NSYS_Cansel"));
                 func_0025B284(step, 6);
                 func_0025B208(step, 4, 0);
                 break;

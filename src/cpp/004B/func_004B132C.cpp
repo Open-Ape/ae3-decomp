@@ -84,7 +84,7 @@ extern Name D_006CF760, D_006CF780, D_006CF7A0, D_006CF7C0, D_006CF7E0, D_006CF8
 extern Name D_006CF870, D_006CF890, D_006CF8B0, D_006CF8D0, D_006CF8F0, D_006CF910;
 extern const char *D_006A6644;
 extern void *D_00649D60;
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void func_0017948C(void *, const char *);
 void func_001794BC(void *, const char *);
 s32 *func_0018B020(const char *, s32 *);
@@ -114,7 +114,7 @@ struct Configurator {
 
 extern "C" void func_004B132C(Configurator *self, s32 count, const Option *option)
 {
-    Name key = func_0035AB88(option->name);
+    Name key = Octaword_fromText(option->name);
     /* The option count only drives an empty loop. */
     for (s32 i = 0; i < count; ++i) {}
     if (key.isFirst(Name(D_006CF760))) {
@@ -139,12 +139,12 @@ extern "C" void func_004B132C(Configurator *self, s32 count, const Option *optio
     }
     if (key == Name(D_006CF800)) {
         Settings *settings = self->settings();
-        settings->ambush = func_0035AB88(option->value);
-        settings->reaction = func_0035AB88(D_006A6644);
+        settings->ambush = Octaword_fromText(option->value);
+        settings->reaction = Octaword_fromText(D_006A6644);
         return;
     }
     if (key == Name(D_006CF850)) {
-        Target *target = func_0027240C(D_00649D60, func_0035AB88(option->value));
+        Target *target = func_0027240C(D_00649D60, Octaword_fromText(option->value));
         self->actor->target = target->position;
         return;
     }
@@ -161,19 +161,19 @@ extern "C" void func_004B132C(Configurator *self, s32 count, const Option *optio
         return;
     }
     if (key == Name(D_006CF8B0)) {
-        self->actor->monkey = func_0035AB88(option->value);
+        self->actor->monkey = Octaword_fromText(option->value);
         return;
     }
     if (key == Name(D_006CF8D0)) {
-        self->actor->root = func_0035AB88(option->value);
+        self->actor->root = Octaword_fromText(option->value);
         self->actor->hasRoot = 1;
         return;
     }
     if (key == Name(D_006CF8F0)) {
-        self->actor->leader = func_0035AB88(option->value);
+        self->actor->leader = Octaword_fromText(option->value);
         return;
     }
     if (key == Name(D_006CF910)) {
-        self->actor->model = func_0035AB88(option->value);
+        self->actor->model = Octaword_fromText(option->value);
     }
 }

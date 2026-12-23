@@ -1,6 +1,6 @@
-// func_001E85CC: builds std::string(D_006DBA80) + name, looks it up through func_001EFA94 on the current object
-// and, if found, passes func_003704E8(result) and arg to func_001E7B80, returning whether both succeeded. The early return (not an if-body) is what
-// lets the scheduler hoist the argument copies like retail.
+// func_001E85CC: builds std::string(D_006DBA80) + name, looks it up through func_001EFA94 on the current object and,
+// if found, passes func_003704E8(result) and arg to func_001E7B80, returning whether both succeeded. The early
+// return (not an if-body) is what lets the scheduler hoist the argument copies like retail.
 #include "common.h"
 
 struct Alloc { Alloc() {} char pad; } __attribute__((aligned(16)));

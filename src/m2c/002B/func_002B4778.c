@@ -5,7 +5,7 @@ typedef struct { List *list; int pad[6]; u8 enabled; u8 pad1D[0x23]; u64 mask[2]
 typedef struct { u128 key, extra; } Name;
 u128 func_0035A17C(const char *);
 s32 func_0038E4E0(Group *, int);
-void func_0035AB88(Name *, s32);
+void Octaword_fromText(Name *, s32);
 
 /* matching device: separate packed-name comparisons allow interleaved loop instructions. */
 /* Keep the MMI operations separate so GCC can schedule the loop between them.
@@ -35,7 +35,7 @@ void func_002B4778(Group *group, const char *text)
         int i;
         for (i = 0; i < group->list->count; ++i) {
             Name name;
-            func_0035AB88(&name, func_0038E4E0(group, i));
+            Octaword_fromText(&name, func_0038E4E0(group, i));
             u64 bit;
             int hit = matches(name.key, pattern, i, &bit);
             /* matching device: keep the loop operand live through the name test. */

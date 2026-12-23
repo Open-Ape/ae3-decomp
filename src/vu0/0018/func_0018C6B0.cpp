@@ -92,7 +92,7 @@ Params *func_0018A028(const void *);
 Table *func_0018A844(const Name *, u8);
 Table *func_0018AADC(const Name *);
 Model *_Znwj(u32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 /* matching device: both directions travel as quadwords and the last two arguments are pointers here. */
 void func_00275460(Model *, void *, s128, s128, void *, const Name *);
 /* matching device: the names are passed by address; the definition takes a word. */
@@ -198,7 +198,7 @@ extern "C" void func_0018C6B0(Actor *self, void *parent, s32, const Name *key,
     name = D_006D0C90;
     self->palettes = func_0018AADC(&name);
     Model *m = _Znwj(0x180);
-    func_0035AB88(&name, 0);
+    Octaword_fromText(&name, 0);
     func_00275460(m, parent, *a, *b, self->params->second, &name);
     m->position = *pos;
     self->model = m;

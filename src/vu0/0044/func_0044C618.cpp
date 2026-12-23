@@ -50,7 +50,7 @@ extern "C" {
 extern const char D_006B81A0[], D_006B9800[];
 f32 func_001044B8(Object *, s32);
 s32 func_001651E4(Handle *);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 Matrix func_00105710(void *, const char *);
 Handle *func_00165578(Handle *, Name *, s128);
 f32 func_0044BD5C(s128, s32);
@@ -67,7 +67,7 @@ void func_0044C618(Object *p)
         /* matching device: keep the handle in s0 from the first test to the copy. */
         register Handle *effect asm("s0") = &p->effect;
         if (!func_001651E4(effect)) {
-            local.name = func_0035AB88(D_006B81A0);
+            local.name = Octaword_fromText(D_006B81A0);
             s128 pos = !p->handle ? Pack(0.0f, 0.0f, 0.0f, 0.0f)
                                   : func_00105710(p->handle, D_006B9800).row[3];
             func_00165578(&local.effect, &local.name, pos);

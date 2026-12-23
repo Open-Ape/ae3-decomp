@@ -11,7 +11,7 @@ s32 func_00281994();
 _Bool func_00288498();
 void *func_002C5D4C();
 u8 *func_002CF078();
-void func_0035AB88();
+void Octaword_fromText();
 void func_0036EDFC();
 typedef struct { s128 a, b; } Name;
 extern const Name D_006F92D0;
@@ -26,7 +26,7 @@ void func_0054374C(void *arg0) {
 
     func_0036EDFC(&D_006F9310);
     func_00255718(&D_006F9320);
-    func_0035AB88(&name, &D_006F9338);
+    Octaword_fromText(&name, &D_006F9338);
     s128 second = name.b;
     s128 first = name.a;
     M2C_FIELD(arg0, s128 *, 0x20) = first;

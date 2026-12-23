@@ -55,7 +55,7 @@ extern u64 D_006A2F28;
 s32 func_00350FA8(s32, s32);
 void *func_00344DA0(void *);
 Track *func_0031AF8C(void *, Animation *, s32, f32);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void *func_00165518(void *, s128 *, s128, s128);
 void func_0020C0F8(f32, f32, f32, f32);
 void func_00168968(f32, f32, f32);
@@ -79,7 +79,7 @@ void func_005881B4(Action *self, u8 start)
     Handle handle;
     /* matching device: take the address of the handle before the name is built. */
     Handle *out = &handle;
-    Name name = func_0035AB88(D_0070AA28);
+    Name name = Octaword_fromText(D_0070AA28);
     s128 pos = setY(body->position, body->height);
     s128 xy = m2c_ee_ppacw_bits(scale, scale);
     s128 zw = m2c_ee_ppacw_bits(0.0f, scale);

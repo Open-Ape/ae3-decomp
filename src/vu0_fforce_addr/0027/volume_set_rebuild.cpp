@@ -91,9 +91,9 @@ void func_00519E34(Names *, NameIter, NameIter);
 void func_00519F2C(Entries *, Entries::iterator, Entries::iterator);
 void func_00279438(Set *);
 s32 func_002789F8(struct Owner *, const Name &, const Matrix &, Vec4);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 }
-inline Name::Name(const char *text) { func_0035AB88(this, text); }
+inline Name::Name(const char *text) { Octaword_fromText(this, text); }
 
 struct Owner {
     Names names;

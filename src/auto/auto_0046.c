@@ -13,7 +13,7 @@ void func_00461EF0(void) {
 }
 
 extern char D_006A4508[];
-void func_00461F00(char *p) {
+void Scene_DirLight_destruct(char *p) {
     *(void **)(p + 0) = D_006A4508;
 }
 
@@ -22,7 +22,7 @@ int func_00461F40(void) {
 }
 
 extern char D_006A4508[];
-void func_00461F48(char *p) {
+void Scene_Ambient_destruct(char *p) {
     *(void **)(p + 0) = D_006A4508;
 }
 
@@ -53,18 +53,18 @@ void func_004622E4(char *p) {
     *(void **)(p + 0) = D_006A4508;
 }
 
-int func_00464AC4(void) {
+int boss_Pink_virtual_60(void) {
     return 2;
 }
 
-void func_00464B34(void) {
+void boss_Pink_virtual_6C(void) {
 }
 
-int func_00464B54(void) {
+int boss_Pink_virtual_70(void) {
     return 0;
 }
 
-void func_00464B74(void) {
+void boss_Pink_virtual_74(void) {
 }
 
 extern char D_006A4990[];
@@ -72,7 +72,7 @@ void func_00468EF0(char *p) {
     *(void **)(p + 0) = D_006A4990;
 }
 
-void func_0046925C(void) {
+void boss_Curtain_doUpdate(void) {
 }
 
 extern char D_006A31D0[];
@@ -84,16 +84,16 @@ int func_0046D354(void) {
     return 3;
 }
 
-void func_0046F190(void) {
+void boss_Red_virtual_58(void) {
 }
 
-int func_0046F81C(void) {
+int boss_Red_virtual_68(void) {
     return 2;
 }
 
-void func_0046F88C(void) {
+void boss_Red_virtual_74(void) {
 }
 
-int func_0046F8AC(void) {
+int boss_Red_virtual_78(void) {
     return 0;
 }

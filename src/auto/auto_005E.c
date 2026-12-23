@@ -5,26 +5,26 @@ void func_005E2BD4(char *p) {
     *(void **)(p + 0) = D_006A8A68;
 }
 
-void func_005E2BE4(void) {
+void PrepareState_onPreDraw(void) {
 }
 
-void func_005E3008(void) {
+void IcicleEntity_interact(void) {
 }
 
-void func_005E305C(void) {
+void IcicleEntity_onTouch(void) {
 }
 
 void func_005E3064(char *p, int v) {
     *(char *)(p + 20) = v;
 }
 
-void func_005E3254(void) {
+void DropState_onPreDraw(void) {
 }
 
-void func_005E35BC(void) {
+void BrokenState_onPreDraw(void) {
 }
 
-void func_005E35C4(void) {
+void BrokenState_onFirstUpdate(void) {
 }
 
 extern char D_006A8A68[];
@@ -63,10 +63,10 @@ void func_005E69A0(char *p, int v) {
     *(int *)(p + 0) = v;
 }
 
-void func_005E6E8C(void) {
+void VWaitingForTouchState_006B5750_onPreDraw(void) {
 }
 
-void func_005E713C(void) {
+void MagnetCameraEntity_interact(void) {
 }
 
 void func_005E74B0(void) {
@@ -90,7 +90,7 @@ void func_005E8308(char *p) {
     *(int *)(p + 8) = 0;
 }
 
-void func_005E8640(void) {
+void TrapSingleEntity_draw(void) {
 }
 
 extern char D_006A8A68[];
@@ -102,23 +102,23 @@ void func_005E8EE4(char *p, int v) {
     *(char *)(p + 20) = v;
 }
 
-void func_005EE714(void) {
+void CosPathBehavior_onPreDraw(void) {
 }
 
-void func_005EE990(void) {
+void IdleState_006B5AC0_onPreDraw(void) {
 }
 
-void func_005EEAE0(void) {
+void RollerHandlePathBehavior_onPreDraw(void) {
 }
 
-void func_005EEC70(void) {
+void TriggerPathBehavior_onPreDraw(void) {
 }
 
-void func_005EECA8(void) {
+void BreathPathBehavior_onPreDraw(void) {
 }
 
-void func_005EF068(void) {
+void IdlePathBehavior_onUpdate(void) {
 }
 
-void func_005EF070(void) {
+void IdlePathBehavior_onPreDraw(void) {
 }

@@ -36,13 +36,13 @@ void func_00108990(const char *, f32);
 s32 func_0010BC3C();
 void func_0010E974(void *);
 void *func_0010F894(void *);
-void func_0020AF68(Object *);
-void func_00475DF8(void *);
+void Entity_kill(Object *);
+void boss_Specter_construct(void *);
 
 static inline void Finish(Object *p)
 {
-    func_0020AF68(p);
-    func_00475DF8(::operator new(0x2DE0));
+    Entity_kill(p);
+    boss_Specter_construct(::operator new(0x2DE0));
     func_00107FC0(p->child);
     func_00108990(D_006C00D0, 0.0f);
     func_00105FD4(Pack(0.0f, 0.0f, 100.0f, 0.0f));

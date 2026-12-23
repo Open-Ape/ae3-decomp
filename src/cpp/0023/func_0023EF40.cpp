@@ -32,7 +32,7 @@ extern "C" {
 s32 strcmp(const char *, const char *) throw();
 char *strrchr(const char *, int) throw();
 const char *func_004FDD54(Attribute **, const char *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_00441F40(Matrix *);
 void func_004FD6A4(Joints *, Joint *, const Joint &);
 void func_004FDDFC(Joints *, const Joint &);
@@ -48,7 +48,7 @@ struct AttributeList {
 };
 
 struct NewJoint : Joint {
-    NewJoint(const char *n) { func_0035AB88(&name, n); func_00441F40(&matrix); }
+    NewJoint(const char *n) { Octaword_fromText(&name, n); func_00441F40(&matrix); }
 };
 
 /* The parent name without its namespace prefix. */
@@ -59,7 +59,7 @@ static inline Name BaseName(AttributeList &a)
     const char *base = s + 1;
     if (!s)
         base = a.get("parent");
-    func_0035AB88(&n, base);
+    Octaword_fromText(&n, base);
     return n;
 }
 

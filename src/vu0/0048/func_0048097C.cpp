@@ -35,19 +35,19 @@ void func_00104470(Actor *, s32);
 void func_00104434(Actor *, s32);
 void func_001043E8(Actor *, s32, u8);
 s128 func_0044BD3C(f32, f32, f32, f32);
-void func_0035AB88(Name *, const char *);
-void *func_00238F04(Name *, const char *, s128, s128, Actor *);
+void Octaword_fromText(Name *, const char *);
+void *BulletEntity_006AEAB8_create(Name *, const char *, s128, s128, Actor *);
 void func_00441F40(Matrix *);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 s128 func_00468E24(Matrix *, s128);
 }
 
 static inline void rotate(Matrix &result, Matrix &m, f32 angle)
 {
     func_00441F40(&m);
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     s128 x = func_0044BD3C(c, 0, -s, 0);
     s128 y = func_0044BD3C(0, 1, 0, 0);
     s128 z = func_0044BD3C(s, 0, c, 0);
@@ -64,8 +64,8 @@ static inline void rotate(Matrix &result, Matrix &m, f32 angle)
 
 static inline void spawn(Actor *p, Name &name, s128 pos, const s128 &dir)
 {
-    func_0035AB88(&name, D_006C08C0);
-    func_00238F04(&name, D_006C08C0, pos, dir, p);
+    Octaword_fromText(&name, D_006C08C0);
+    BulletEntity_006AEAB8_create(&name, D_006C08C0, pos, dir, p);
 }
 
 extern "C" void func_0048097C(Actor *p)

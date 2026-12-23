@@ -1,7 +1,7 @@
 #include "common.h"
 
 struct Name { u128 first, second; };
-extern "C" Name func_0035AB88(const char *) throw();
+extern "C" Name Octaword_fromText(const char *) throw();
 
 extern char D_006B9938[];
 
@@ -12,7 +12,7 @@ struct Item {
 };
 
 extern "C" void func_001072E4(Item *p) {
-    p->name = func_0035AB88(D_006B9938);
+    p->name = Octaword_fromText(D_006B9938);
     p->count = 0;
     p->active = false;
 }

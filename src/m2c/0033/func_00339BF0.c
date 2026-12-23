@@ -2,7 +2,7 @@
 
 typedef int Word4 __attribute__((vector_size(16)));
 s32 func_00350754(void *);
-f32 func_0036DBF4(f32);
+f32 fastCos(f32);
 
 /* matching device: rotate Y into the low word before extraction. */
 static inline f32 getY(Word4 x)
@@ -26,7 +26,7 @@ s32 func_00339BF0(u8 *self, f32 margin)
     if (func_00350754(self + 0x300)) {
         f32 y = getY(*(Word4 *)(self + 0x320));
         f32 h = *(f32 *)(self + 0x344);
-        f32 limit = func_0036DBF4(0.78539807f);
+        f32 limit = fastCos(0.78539807f);
         s32 inside = 1;
         if (!(y < limit))
             inside = 0;

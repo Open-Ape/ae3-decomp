@@ -1,15 +1,15 @@
 // func_001F1930: two edge-triggered state machines; state 3 sets colour 1.0 / scale 0.3 on object D_0073B1F0 through
-// the func_001E4BC4 / func_001E4A64 pair. Default game compiler, -Os -G0, plain C.
-// The colour setters take the object first, then the five floats, then the index: (Obj *, f32 x4, f32 s, u32 idx).
-// With idx second, the `li a1,2` move sits between `move a0` and the float moves after the first call, which ends
-// sched1's post-call group, and the dying 1.0/0.3 values then let sched1 hoist the $f16 move (retail keeps
-// f12,a0,f13,a1,f14,f15,jal,f16). With idx last all the float moves stay in the group, as in retail. Both setters
-// (src/cpp/001E/func_001E4A64.cpp, func_001E4BC4.cpp) still match with this parameter order, and so does the smaller
-// caller func_00289D6C with the same two calls, which did not match with idx second either.
-// D_006DC5A0 is the 32-byte, 16-aligned constant { "p7_1" } (a Name) that state 2 copies to the stack. It is declared
-// extern so the object's .rodata holds only the float literals: with it in the file, the section is padded to 16
-// bytes and the 0.3f literal (last in the section; in retail the next function's "monitor" follows it) cannot be checked.
-// buf[0x130] stands in for retail's 0x130 bytes of unused frame (frame 0x180).
+// the func_001E4BC4 / func_001E4A64 pair. Default game compiler, -Os -G0, plain C. The colour setters take the
+// object first, then the five floats, then the index: (Obj *, f32 x4, f32 s, u32 idx). With idx second, the `li
+// a1,2` move sits between `move a0` and the float moves after the first call, which ends sched1's post-call group,
+// and the dying 1.0/0.3 values then let sched1 hoist the $f16 move (retail keeps f12,a0,f13,a1,f14,f15,jal,f16).
+// With idx last all the float moves stay in the group, as in retail. Both setters (src/cpp/001E/func_001E4A64.cpp,
+// func_001E4BC4.cpp) still match with this parameter order, and so does the smaller caller func_00289D6C with the
+// same two calls, which did not match with idx second either. D_006DC5A0 is the 32-byte, 16-aligned constant {
+// "p7_1" } (a Name) that state 2 copies to the stack. It is declared extern so the object's .rodata holds only the
+// float literals: with it in the file, the section is padded to 16 bytes and the 0.3f literal (last in the section;
+// in retail the next function's "monitor" follows it) cannot be checked. buf[0x130] stands in for retail's 0x130
+// bytes of unused frame (frame 0x180).
 #include "common.h"
 
 typedef int v4si __attribute__((vector_size(16)));

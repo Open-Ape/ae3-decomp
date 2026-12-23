@@ -14,7 +14,7 @@ typedef struct {
 void func_0027242C();
 void *func_002BD548();
 Matrix *func_00359E74();
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void func_00441F40();
 void func_00548208();
 char *strrchr(const char *, int);
@@ -92,7 +92,7 @@ void func_00548094(s32 unused, Volume *volume)
             Vec product = __builtin_mips5900_vmaddbc(15, (Vec)maddZ(maddY(mulX(x, extent), y, extent), z, extent), (Vec)w, (Vec)extent, 8, (Vec)extent);
             /* matching device: keep the product out of vf1. */
             asm("" : "+j"(product) : : "vf1");
-            *(Name *)(sp + 0x140) = func_0035AB88(suffix);
+            *(Name *)(sp + 0x140) = Octaword_fromText(suffix);
             Vec middle;
             /* matching device: the registers retail uses for the halved size and its factor. */
             register Vec half asm("vf1");

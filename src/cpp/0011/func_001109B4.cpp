@@ -17,7 +17,7 @@ extern "C" {
 extern char D_006BA5F0[], D_006BA600[], D_006BA610[], D_006BA628[], D_006BA638[], D_006BA648[];
 extern char D_006BA4A8[], D_006BA4B0[], D_006A3CF0[], D_006A3CC8[];
 extern Name D_006BA5D0;
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_0020B498(Camera *, const Name &);
 void func_0020B8F0(Camera *);
 s128 func_0010FC30(const char *, const char *);
@@ -30,7 +30,7 @@ s32 func_0044BDD8(Words, Words);
 static inline void fixedCamera(Name &name, const char *key, bool keepKey = false)
 {
     Camera *cam = new Camera;
-    func_0035AB88(&name, key);
+    Octaword_fromText(&name, key);
     func_0020B498(cam, name);
     if (keepKey)
         /* matching device: keep the optional camera key live independently of its temporary name. */
@@ -58,7 +58,7 @@ extern "C" void func_001109B4()
     func_0020B8F0(other);
 
     ExtendedCamera *cam = new ExtendedCamera;
-    func_0035AB88(&name, D_006BA638);
+    Octaword_fromText(&name, D_006BA638);
     func_0020B498(cam, name);
     cam->vt = D_006A3CC8;
     cam->secondEye = func_0010FC30(D_006BA638, D_006BA4A8);

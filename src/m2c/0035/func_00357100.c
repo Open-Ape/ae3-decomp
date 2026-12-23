@@ -1,7 +1,7 @@
 #include "common.h"
 
 void **func_0020B468(void *);
-s32 func_0020B470(s32);
+s32 EntityHandle_isValid(s32);
 
 s32 func_00357100(void *arg0)
 {
@@ -19,7 +19,7 @@ s32 func_00357100(void *arg0)
     {
       temp_s0 = var_s1 * 8;
       var_s1 += 1;
-      if (func_0020B470((*((s32 *) (((s8 *) arg0) + 0x18))) + temp_s0) != 0)
+      if (EntityHandle_isValid((*((s32 *) (((s8 *) arg0) + 0x18))) + temp_s0) != 0)
       {
         var_s3 += ((u32) (*((u32 *) (((s8 *) func_0020B468((*((s32 *) (((s8 *) arg0) + 0x18))) + temp_s0)) + 0x4C)))) < 2U;
       }

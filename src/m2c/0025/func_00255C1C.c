@@ -11,8 +11,8 @@ typedef struct Obj {
     Key key;
 } Obj;
 
-extern u8 D_006ADF90[];
-void func_0035AB88(Key *k, const char *s);
+extern u8 ScriptFunction_vtable[];
+void Octaword_fromText(Key *k, const char *s);
 
 
 
@@ -20,7 +20,7 @@ void func_0035AB88(Key *k, const char *s);
 void func_00255C1C(Obj *o, const char *s) {
     Key k;
 
-    o->vtbl = D_006ADF90;
-    func_0035AB88(&k, s);
+    o->vtbl = ScriptFunction_vtable;
+    Octaword_fromText(&k, s);
     o->key = k;
 }

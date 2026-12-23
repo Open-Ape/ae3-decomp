@@ -15,8 +15,8 @@ extern "C" {
 void func_00441F40(void *) throw();
 Matrix *func_00441F70(Matrix *, const void *, const void *) throw();
 Matrix *func_00359E74(Matrix *, s128) throw();
-f32 func_0036DA14(f32) throw();
-f32 func_0036DBF4(f32) throw();
+f32 fastSin(f32) throw();
+f32 fastCos(f32) throw();
 s128 func_0044BD3C(f32, f32, f32, f32) throw();
 s128 func_0044C3C8(s128, f32) throw();
 s128 func_0044C3DC(s128, s128) throw();
@@ -120,15 +120,15 @@ struct Model {
 static inline s128 Turned(s128 axis, f32 angle)
 {
     f32 half = angle * 0.5f;
-    s128 v = Times(axis, func_0036DA14(half));
-    return func_0044C3C8(v, func_0036DBF4(half));
+    s128 v = Times(axis, fastSin(half));
+    return func_0044C3C8(v, fastCos(half));
 }
 /* matching device: the same with the W lane set inline. */
 static inline s128 TurnedInline(s128 axis, f32 angle)
 {
     f32 half = angle * 0.5f;
-    s128 v = Times(axis, func_0036DA14(half));
-    return SetW(v, func_0036DBF4(half));
+    s128 v = Times(axis, fastSin(half));
+    return SetW(v, fastCos(half));
 }
 
 extern "C" void func_00267FDC(Model *self)

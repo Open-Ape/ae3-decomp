@@ -15,7 +15,7 @@ s32 func_0025D6A4();
 M2C_UNK func_0025D738();
 M2C_UNK func_0025D878();
 s32 func_0025DEA4();
-M2C_UNK func_0035AB88();
+M2C_UNK Octaword_fromText();
 s32 func_003704E8();
 s32 func_0037052C();
 M2C_UNK sprintf();
@@ -40,13 +40,13 @@ void func_002F4A04(void *arg0, s32 arg1) {
     temp_v0 = func_0025D6A4(M2C_FIELD(arg0, void **, 0xCC0), *(s32 *)(D_006957E0 + M2C_FIELD(temp_s1, s32 *, 4) * 0x88));
     M2C_FIELD(temp_s2, s32 *, 0xCA0) = temp_v0;
     func_0025D878(M2C_FIELD(arg0, void **, 0xCC0), temp_v0, 1);
-    func_0035AB88(sp, &D_007023F0);
+    Octaword_fromText(sp, &D_007023F0);
     M2C_FIELD(temp_s2, s32 *, 0xCA8) = func_0025DEA4(M2C_FIELD(arg0, void **, 0xCC0), M2C_FIELD(temp_s2, s32 *, 0xCA0), sp);
     if (func_0037052C(M2C_FIELD(temp_s2, s32 *, 0xCB8)) & 0xFF) {
         func_001F0268(func_003704E8(M2C_FIELD(temp_s2, s32 *, 0xCB8)));
     }
     sprintf(&M2C_FIELD(sp, s8 *, 0x20), &D_007023F8, *(s32 *)(D_006957E0 + M2C_FIELD(temp_s1, s32 *, 4) * 0x88));
-    func_0035AB88(&M2C_FIELD(sp, s128 *, 0x30), &D_007023F0);
+    Octaword_fromText(&M2C_FIELD(sp, s128 *, 0x30), &D_007023F0);
     temp_v0_2 = func_001E8BE8(&D_00702408, &M2C_FIELD(sp, s8 *, 0x20), &M2C_FIELD(sp, s128 *, 0x30));
     M2C_FIELD(temp_s2, s32 *, 0xCB8) = temp_v0_2;
     /* matching device: load 0.6f in t7 before packing the first two lanes. */

@@ -58,7 +58,7 @@ extern "C" String D_00745168;
 
 
 struct Name { s128 a, b; };
-extern "C" Name func_0035AB88(const char *) throw();
+extern "C" Name Octaword_fromText(const char *) throw();
 extern "C" Name func_0037BF20(const char *key, const Name &fallback)
 {
     Name local = fallback;
@@ -66,7 +66,7 @@ extern "C" Name func_0037BF20(const char *key, const Name &fallback)
     if (D_00745158.find(k) != D_00745158.end()) {
         String value(*(const String *)((char *)D_00745158[k] + 12));
         value.p[((Rep *)value.p)[-1].len] = D_0072BFB4;
-        return func_0035AB88(value.p);
+        return Octaword_fromText(value.p);
     }
     return local;
 }

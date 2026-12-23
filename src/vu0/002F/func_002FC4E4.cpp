@@ -150,7 +150,7 @@ void func_0028EA44(Menu *);
 void func_0028ED00(Menu *);
 void func_00300E5C(Obj *, s32, s32, f32);
 f32 func_0030104C(Obj *, s32, s32);
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 s32 func_00362A4C(const char *, s32);
 void func_00362C1C(s32);
 void func_00362D14(s32, s32);
@@ -187,15 +187,15 @@ void func_002FC4E4(Obj *self, Step *step)
             if ((u8)func_0037052C(s->handle)) {
                 func_00362D14(s->handle, 0);
                 func_00362C1C(s->handle);
-                s->name = func_0035AB88("");
+                s->name = Octaword_fromText("");
             }
             s->playing = 0;
             s->f44 = 0;
-            s->name = func_0035AB88(bgm);
+            s->name = Octaword_fromText(bgm);
             s->handle = func_00362A4C(bgm, 1);
             s->volume = 1.0f;
         }
-        func_00364818(func_0035AB88("mini01_cheer_mid"));
+        func_00364818(Octaword_fromText("mini01_cheer_mid"));
         func_005562D8(self, "Camera", &Obj::Camera, 0x10);
         func_0025D55C(self->models, 0, 4);
         for (s32 i = 0; i < self->players->count; i++) {
@@ -204,7 +204,7 @@ void func_002FC4E4(Obj *self, Step *step)
 
                 self->ids[n] = func_0025D6A4(self->models, D_00696690[j][self->players->kind[i][j]].id);
                 func_0025D878(self->models, self->ids[n], 1);
-                self->apes[n] = func_0025DEA4(self->models, self->ids[n], func_0035AB88("default"));
+                self->apes[n] = func_0025DEA4(self->models, self->ids[n], Octaword_fromText("default"));
                 func_00275DD8(self->apes[n], Name(D_00703000));
                 func_00276234(self->apes[n], Vec4(-520.0f, 0.0f, 0.0f, 1.0f));
                 self->apes[n]->scale = Vec4(2.0f, 2.0f, 2.0f, 1.0f);
@@ -219,8 +219,8 @@ void func_002FC4E4(Obj *self, Step *step)
             }
         }
 
-        self->left = new Model(0, Vec4(-490.0f, 0.0f, 50.0f, 1.0f), UnitX(), func_0035AB88("ape_slm_body_c"),
-                               func_0035AB88("ape_nrm_std_b"));
+        self->left = new Model(0, Vec4(-490.0f, 0.0f, 50.0f, 1.0f), UnitX(), Octaword_fromText("ape_slm_body_c"),
+                               Octaword_fromText("ape_nrm_std_b"));
         func_00275DD8(self->left, Name(D_00703060));
         func_00276780(self->left, Name(D_00703080));
         func_00276780(self->left, Name(D_007030A0));
@@ -236,8 +236,8 @@ void func_002FC4E4(Obj *self, Step *step)
             func_00277138(self->left, to, from);
         }
 
-        self->right = new Model(0, Vec4(490.0f, 0.0f, -50.0f, 1.0f), UnitX(), func_0035AB88("ape_slm_body_c"),
-                                func_0035AB88("ape_nrm_std_b"));
+        self->right = new Model(0, Vec4(490.0f, 0.0f, -50.0f, 1.0f), UnitX(), Octaword_fromText("ape_slm_body_c"),
+                                Octaword_fromText("ape_nrm_std_b"));
         func_00275DD8(self->right, Name(D_00703160));
         func_00276780(self->right, Name(D_00703180));
         func_00276780(self->right, Name(D_007031A0));
@@ -254,7 +254,7 @@ void func_002FC4E4(Obj *self, Step *step)
         }
 
         self->indicator = new Model(0, Vec4(-520.0f, 1.0f, 0.0f, 1.0f), UnitX(),
-                                    func_0035AB88("apethrow_indicator"), func_0035AB88(""));
+                                    Octaword_fromText("apethrow_indicator"), Octaword_fromText(""));
         self->indicator->scale = Vec4(2.0f, 2.0f, 2.0f, 1.0f);
         self->indicator->fA1 = false;
 

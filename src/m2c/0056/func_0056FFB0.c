@@ -21,7 +21,7 @@ int func_003161B8(void **, int, int, int);
 int func_00316174(void *, int);
 int func_003167BC(void *);
 void *func_003167C8(void *);
-int func_00221668(void *);
+int isPlayer(void *);
 void func_002EB0E8(int);
 
 int func_0056FFB0(Action *p, int arg)
@@ -64,7 +64,7 @@ int func_0056FFB0(Action *p, int arg)
         return func_00316174(p, arg);
     }
     if (func_003167BC(target)) {
-        if (func_00221668(func_003167C8(target)))
+        if (isPlayer(func_003167C8(target)))
             func_002EB0E8(1);
     }
     return 0;

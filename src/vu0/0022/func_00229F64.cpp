@@ -92,15 +92,15 @@ void func_00278014(Actor *);
 void func_002782D0(Actor *);
 void func_002782E0(Actor *);
 Matrix *func_00359E74(Matrix *, Words);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 func_0035E404(const char *);
 void func_0035E474(s32);
 void func_0035E4AC(s32);
 void func_0035E638(s32, s32);
 void func_0035E678(s32, s32);
 f32 func_00367BF0(void *, f32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 void func_00389540(s32, Actor *, s32);
 void func_0038BE60(State *, void (*)(void));
 void func_0038D9CC(void *, s32);
@@ -203,11 +203,11 @@ static inline f32 low(Words v)
 static inline __attribute__((always_inline)) Words axisAngle(Words axis, f32 angle, bool first)
 {
     f32 half = angle * 0.5f;
-    f32 sn = func_0036DA14(half);
+    f32 sn = fastSin(half);
     Vec v = (Vec)axis;
     Vec out = __builtin_mips5900_vmulf(15, v, sn, __builtin_mips5900_vpromotef(sn));
     Words xyz = (Words)out;
-    f32 w = func_0036DBF4(half);
+    f32 w = fastCos(half);
     if (first)
         return withW(xyz, w);
     return func_0044C3C8(xyz, w);
@@ -289,7 +289,7 @@ void func_00229F64(void)
         right = __builtin_mips5900_vaddbc(1, unit, unit, 8, right);
         Words direction = (Words)right;
         name = D_006E5C90;
-        func_0035AB88(&scratch, D_006E5D30);
+        Octaword_fromText(&scratch, D_006E5D30);
         func_00275460(actor, 0, pos, direction, name, scratch);
         D_0073B720 = actor;
         func_00276538(actor, pack(0, 0, 1, 0));

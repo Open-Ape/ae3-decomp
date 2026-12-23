@@ -3,13 +3,13 @@
 // (placeholder class names; see tools/cpp_dtors.py)
 #include "common.h"
 
-extern "C" void func_0020B3B8(void *);
+extern "C" void EntityHandle_destruct(void *);
 
 struct C_006B3BA0 {
     u8 pad004[0x5C];
     u8 member60;
     virtual void key();
-    virtual ~C_006B3BA0() { func_0020B3B8(&member60); }
+    virtual ~C_006B3BA0() { EntityHandle_destruct(&member60); }
 };
 
 struct C_006B3B30 : C_006B3BA0 { virtual void key(); virtual ~C_006B3B30(); };

@@ -43,7 +43,7 @@ extern "C" {
 void func_00182FC8(void *, int);
 void *func_00207F78();
 s32 *func_002716BC();
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_00371424(s32 *, Name *, s32);
 int snprintf(char *, u32, const char *, ...);
 extern char D_006D55A0[];
@@ -88,7 +88,7 @@ int func_001B7838(u8 *p)
     func_00182FC8(p + 0xEF0, 2);
     snprintf(buffer, 32, D_006D55A0, func_00207F78());
     s32 *target = func_002716BC();
-    func_0035AB88(dest, buffer);
+    Octaword_fromText(dest, buffer);
     func_00371424(target, dest, 1);
     return 0;
 }

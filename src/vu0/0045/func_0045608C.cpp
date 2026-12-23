@@ -63,8 +63,8 @@ void func_0010CD14(void *);
 void *func_0010F894(void *);
 Matrix func_001092E0(void *, const char *);
 s128 func_00108830();
-Name func_0035AB88(const char *);
-void *func_00238F04(const Name &, const char *, s128, s128, void *);
+Name Octaword_fromText(const char *);
+void *BulletEntity_006AEAB8_create(const Name &, const char *, s128, s128, void *);
 s128 func_001063BC(s128);
 s128 func_00106AF0(s128, s128, f32);
 s128 func_0010694C(s128, s128, f32);
@@ -105,11 +105,11 @@ extern "C" void func_0045608C(Tank *self)
             Matrix right = func_001092E0(func_0010F894(self->model), "jnt_head_gunR");
             s128 aim = Bits(Normalize(Sub((Vec)func_00108830(), right.row[3])));
             s128 muzzle = Bits(Add(right.row[3], Scale((Vec)self->direction, 20.0f)));
-            func_00238F04(func_0035AB88("goli_cannon"), "goli_cannon2", muzzle, aim, self);
+            BulletEntity_006AEAB8_create(Octaword_fromText("goli_cannon"), "goli_cannon2", muzzle, aim, self);
             Matrix left = func_001092E0(func_0010F894(self->model), "jnt_head_gunL");
             aim = Bits(Normalize(Sub((Vec)func_00108830(), left.row[3])));
             muzzle = Bits(Add(left.row[3], Scale((Vec)self->direction, 20.0f)));
-            func_00238F04(func_0035AB88("goli_cannon"), "goli_cannon2", muzzle, aim, self);
+            BulletEntity_006AEAB8_create(Octaword_fromText("goli_cannon"), "goli_cannon2", muzzle, aim, self);
             self->reload = self->interval;
             if (!self->fired)
                 self->fired = 1;

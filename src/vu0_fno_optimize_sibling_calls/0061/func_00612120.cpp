@@ -67,8 +67,8 @@ static inline bool contains(Sector *s, Actor *a)
 }
 
 extern "C" {
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 void func_00379150(Vec, Vec, Words);
 void func_003794F8(Words, Words, f32);
 }
@@ -99,8 +99,8 @@ static inline void edge(Sector *s, Words p, const f32 &angle, Words color, Words
 {
     /* matching device: compute the two start arguments on opposite sides of the trig calls. */
     Vec start = origin(p, unitW);
-    f32 x = func_0036DBF4(angle * 0.01745329052f);
-    f32 z = func_0036DA14(angle * 0.01745329052f);
+    f32 x = fastCos(angle * 0.01745329052f);
+    f32 z = fastSin(angle * 0.01745329052f);
     Vec axis = (Vec)makeVec(x, 0, z, 0);
     Vec offset = __builtin_mips5900_vmulf(15, axis, s->owner->radius, axis);
     Vec end = __builtin_mips5900_vadd(15, start, offset, start);

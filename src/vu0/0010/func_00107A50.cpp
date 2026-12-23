@@ -35,7 +35,7 @@ static inline Matrix Identity()
 }
 
 struct Name { u128 first, second; };
-extern "C" Name func_0035AB88(const char *) throw();
+extern "C" Name Octaword_fromText(const char *) throw();
 
 struct Item {
     Name name;
@@ -43,8 +43,8 @@ struct Item {
     int count;
 };
 
-extern char D_006A3400[];
-extern "C" void func_0020AE70(void *, const char *, int, const Name &, int);
+extern char boss_Util_MotionCamera_vtable[];
+extern "C" void Entity_construct_base(void *, const char *, int, const Name &, int);
 extern "C" void *func_00107898(Item *, void *);
 extern "C" void func_001072A4(Item *, const char *);
 
@@ -63,8 +63,8 @@ struct B_00107A50 {
 
 B_00107A50::B_00107A50(const char *s, void *arg)
 {
-    func_0020AE70(this, "boss::Util::MotionCamera", 0xF0, func_0035AB88("MotionCamera"), 1);
-    table = D_006A3400;
+    Entity_construct_base(this, "boss::Util::MotionCamera", 0xF0, Octaword_fromText("MotionCamera"), 1);
+    table = boss_Util_MotionCamera_vtable;
     func_001072A4(&item, s);
     func_00441F40(&x);
     handle = func_00107898(&item, arg);

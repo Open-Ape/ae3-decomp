@@ -55,7 +55,7 @@ s32 func_00229238(void *, const char *, ShopLabel *);
 void func_002271BC(HobbyShop *);
 void func_002228EC(char *, u32);
 /* matching device: pass the 32-byte result slot directly to avoid a second copy. */
-void func_0035AB88(QuadwordPair *, const char *);
+void Octaword_fromText(QuadwordPair *, const char *);
 extern char D_006E52B8[];
 s32 func_00362178(const QuadwordPair &);
 void *func_002A8FFC(void *, const char *);
@@ -162,7 +162,7 @@ extern "C" void func_00227DB8(HobbyShop *menu, s32 index)
     menu->id = label.id;
     menu->name = label.name;
     if ((u32)menu->selection - 1 < 3)
-        func_0035AB88(&scratch, D_006E52B8);
+        Octaword_fromText(&scratch, D_006E52B8);
     else
         scratch = menu->sound;
     func_00362178(scratch);

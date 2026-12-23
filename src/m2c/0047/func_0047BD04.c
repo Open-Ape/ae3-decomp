@@ -7,7 +7,7 @@ M2C_UNK func_00104470();
 M2C_UNK func_0010CD14();
 M2C_UNK func_0010EFE0();
 M2C_UNK func_0020C0F8(f32, f32, f32, f32);
-M2C_UNK func_0047E1C0();
+M2C_UNK boss_Explosion_construct();
 extern M2C_UNK D_006BFC50;
 
 void func_0047BD04(void *arg0) {
@@ -29,7 +29,7 @@ void func_0047BD04(void *arg0) {
     case 1:
         func_00104470(arg0, 1);
         func_0010CD14(arg0 + 0x1820);
-        func_0047E1C0(_Znwj(0x250));
+        boss_Explosion_construct(_Znwj(0x250));
         M2C_FIELD(arg0, s8 *, 0x7B) = 0;
         M2C_FIELD(arg0, f32 *, 0x6C) = (f32) (0.200000003f);
         /* fallthrough */

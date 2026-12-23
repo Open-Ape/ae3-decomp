@@ -13,8 +13,8 @@ void func_00441F40(Matrix *);
 Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 s128 func_0044BD3C(f32, f32, f32, f32);
 s128 func_0044C3C8(s128, f32);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 }
 
 /* matching device: integer rows and a float last row fix the store order and register choice. */
@@ -88,8 +88,8 @@ static inline Matrix Translate(v4sf t)
 static inline Matrix RotX(f32 a)
 {
     Matrix m;
-    f32 s = func_0036DA14(a);
-    f32 c = func_0036DBF4(a);
+    f32 s = fastSin(a);
+    f32 c = fastCos(a);
     s128 r0 = AsBits(Pack(1.0f, 0.0f, 0.0f, 0.0f));
     s128 r1 = func_0044BD3C(0.0f, c, s, 0.0f);
     s128 r2 = func_0044BD3C(0.0f, -s, c, 0.0f);

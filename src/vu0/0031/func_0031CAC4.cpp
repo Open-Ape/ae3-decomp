@@ -122,7 +122,7 @@ extern f32 D_00635488;
 extern View *D_0064943C;
 void func_0031CFA0(Camera *, bool);
 Target *func_003467DC(Actor *);
-f32 func_0036DBF4(f32);
+f32 fastCos(f32);
 const Matrix *func_003BAF48(s32);
 }
 
@@ -139,7 +139,7 @@ extern "C" void func_0031CAC4(Camera *self)
         self->step = self->body->actor->step;
         f32 distance = Length(F(delta));
         f32 turn = GetX(Q(Dot(F(facing), self->lastFacing)));
-        if (!self->anchored && (distance >= 1.0f || turn < func_0036DBF4(0.0017453290f))) {
+        if (!self->anchored && (distance >= 1.0f || turn < fastCos(0.0017453290f))) {
             self->resting = 0.0f;
             self->moving = (self->moving + dt) <? 3.0f;
         } else {

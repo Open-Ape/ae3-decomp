@@ -101,7 +101,7 @@ struct Camera {
 extern "C" {
 extern bool D_00635548;
 extern f32 D_00635488;
-Actor *func_00221644(void);
+Actor *getPlayer(void);
 /* matching device: declared as not throwing, unlike the matched definition. */
 Vec func_00359D08() throw();
 }
@@ -122,7 +122,7 @@ extern "C" void func_004535C0(Camera *self)
     Vec nearEye = Join(height, none);
     Vec nearTarget = Join(none, ahead);
     Vec farTarget = Join(none, none);
-    Vec4 at = func_00221644()->position;
+    Vec4 at = getPlayer()->position;
     f32 t = 1.0f - (at[2] + 100.0f) * 0.005f;
     t = Smaller(Larger(0.0f, t), 1.0f);
     self->eye = Lerp(nearEye, farEye, t);

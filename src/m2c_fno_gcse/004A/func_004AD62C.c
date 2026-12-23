@@ -53,7 +53,7 @@ extern M2C_UNK *D_0072CBE0;
 extern M2C_UNK *D_0072CC60;
 extern M2C_UNK *D_0072CC68;
 
-/* The current pointer follows the call in func_004A81DC. The link names are provisional.
+/* The current pointer follows the call in EnemyEntity_zak_shi_nrm_construct. The link names are provisional.
  * Each member receives the address of its link through the virtual call at offset 0x34. */
 /* matching device: -fno-gcse keeps the spilled member pointers in their original stack slots. */
 void func_004AD62C(void *self, void **current)

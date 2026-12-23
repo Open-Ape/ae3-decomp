@@ -56,7 +56,7 @@ void func_00441F40(Matrix *);
 /* matching device: the rotation is passed as a one-field struct; the matched definition takes a float vector. */
 Matrix *func_00359E74(Matrix *, Vector);
 /* matching device: the text is a pointer and the vectors are one-field structs; the matched definition takes a word and float vectors. */
-Entity *func_00180F28(const Name &, const Name &, const char *, Vector, Vector, Vector);
+Entity *EnemyEntity_create(const Name &, const Name &, const char *, Vector, Vector, Vector);
 void func_006045D8(Spawner *);
 int snprintf(char *, u32, const char *, ...);
 }
@@ -103,7 +103,7 @@ extern "C" void func_006042E0(Self *self, s32, const Name &kind)
         Vector scale = point->scale;
         Vector position = point->position;
         Name name = D_0071BB00;
-        Entity *entity = func_00180F28(name, kind, D_0071B4C0, position, direction, scale);
+        Entity *entity = EnemyEntity_create(name, kind, D_0071B4C0, position, direction, scale);
         Enemy *enemy = entity->table[2](entity, D_0071BB20);
         if (enemy) {
             enemy->table[3](enemy, self->spawner->event);

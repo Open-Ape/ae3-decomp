@@ -35,7 +35,7 @@ void func_00183240(Link *, s32);
 void func_001991A0(void *);
 void func_001A6914(void *);
 /* matching device: the returned pointer is not used here. */
-void func_0020B3F4(void *, void *);
+void EntityHandle_assign(void *, void *);
 void func_00441F40(void *);
 /* matching device: the matched definition takes two character pointers. */
 s32 func_004A0E70(const void *, s32);
@@ -240,7 +240,7 @@ extern "C" void func_00173304(Actor *self, Owner *o)
     self->z640 = (Default *)&self->t644;
     func_00183240(&self->link4BC, 1);
     self->z654 = 0;
-    func_0020B3F4(&self->z658, 0);
+    EntityHandle_assign(&self->z658, 0);
     /* matching device: store the constant unit vector. */
     asm("sqc2 $vf0,%0" : "=m"(self->unit570));
     self->last = self->first = self->head.owner->base + 0x1A0;

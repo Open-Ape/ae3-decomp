@@ -202,10 +202,10 @@ void func_00344798(Body *);
 /* matching device: caller-side types; the definition uses its own names or result type for the same registers. */
 s128 func_0034526C(Body *);
 const Name *func_00207F78();
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 /* matching device: caller-side types; the definition uses its own names or result type for the same registers. */
 Candidate *func_00235278(s32);
-f32 func_0036DBF4(f32);
+f32 fastCos(f32);
 /* matching device: caller-side types; the definition uses its own names or result type for the same registers. */
 void func_00333760(Name *, s32);
 /* matching device: caller-side types; the definition uses its own names or result type for the same registers. */
@@ -257,7 +257,7 @@ void func_00336ECC(Action *self)
         bool radar;
         {
             Name tag;
-            func_0035AB88(&tag, D_0070F140);
+            Octaword_fromText(&tag, D_0070F140);
             radar = *active == tag;
         }
         f32 minimum = 99999.0f;
@@ -290,7 +290,7 @@ void func_00336ECC(Action *self)
                 if (radar && length > 500.0f)
                     continue;
                 f32 distance = length * 0.00033333333f;
-                f32 gate = func_0036DBF4(0.34906581f);
+                f32 gate = fastCos(0.34906581f);
                 f32 cosine = x((Vec)dotVector(planar, (Vec)self->direction));
                 if (gate <= cosine) {
                     f32 angle = (1.0f - cosine) / (1.0f - gate);

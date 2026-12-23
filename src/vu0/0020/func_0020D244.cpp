@@ -18,7 +18,7 @@ extern "C" {
 extern u8 D_00698E48[];
 extern const Name D_006E0990, D_006E09B0;
 f32 func_0036F548(void *, f32, f32);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void *func_00165494(Handle *, const Name *, s128, s128, s128);
 s32 func_0036252C(const Name *, s128, s32, s32, s32, s32, s32, f32);
 void func_00168D84();
@@ -67,7 +67,7 @@ void func_0020D244(s128 position, s128 direction, f32 power, f32 size)
     {
         v4sf offset = makeVec(0.0f, func_0036F548(D_00698E48, 5.0f, 9.0f), 0.0f, 0.0f);
         Handle effect;
-        Name name = func_0035AB88("fx_com_weak_hit");
+        Name name = Octaword_fromText("fx_com_weak_hit");
         s128 at = add((v4sf)position, offset);
         s128 scaling = scale(makeVec(1.0f, 1.0f, 1.0f, 0.0f), size);
         func_00165494(&effect, &name, at, scaling, negate((v4sf)direction));

@@ -9,7 +9,7 @@ void func_0015F580(O_0015F580 *self) throw();
 }
 
 struct Name { u128 a, b; };
-extern "C" Name func_0035AB88(const char *) throw();
+extern "C" Name Octaword_fromText(const char *) throw();
 extern "C" char D_006CD618[];
 struct O_0015F580 {
     Name name;
@@ -81,7 +81,7 @@ struct Owner {
 extern "C" O_0015F580 *func_0015FA3C(Owner *self)
 {
     O_0015F580 *p = new O_0015F580(0);
-    p->name = func_0035AB88(D_006CD618);
+    p->name = Octaword_fromText(D_006CD618);
     self->mgr->objs.push_back(p);
     /* matching device: reload the result from the local passed to push_back. */
     return *(O_0015F580 *volatile *)&p;

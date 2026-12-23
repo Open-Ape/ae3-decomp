@@ -17,14 +17,14 @@ struct Name {
 
 extern "C" {
 extern char D_006DBD48[];
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 void func_001E9C74(void) throw();
 void func_001E8380(const Name &) throw();
 void func_001EEFE4(void) throw();
 }
 extern "C" void func_001E9F78(Name n)
 {
-    if (n == func_0035AB88(D_006DBD48)) {
+    if (n == Octaword_fromText(D_006DBD48)) {
         func_001E9C74();
     } else {
         func_001E8380(n);

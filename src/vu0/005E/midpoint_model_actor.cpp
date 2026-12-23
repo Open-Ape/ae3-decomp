@@ -26,7 +26,7 @@ struct Object {
 };
 
 extern "C" {
-Target *func_0020B130(const Name *);
+Target *entities_find_0020B130(const Name *);
 void func_0037E7A8(Config *, Object *);
 s128 func_005E4178(Object *, s32);
 void func_0037F5DC(Model *, Config *);
@@ -76,11 +76,11 @@ static inline s128 scale(Vec v, f32 s)
 extern "C" void func_005E41E4(Object *self)
 {
     if (!beginEmpty(self, self->firstTarget.lo, self->firstTarget.hi))
-        self->first = func_0020B130(&self->firstTarget);
+        self->first = entities_find_0020B130(&self->firstTarget);
     else
         self->first = 0;
     if (!same(self->secondTarget.lo, self->secondTarget.hi))
-        self->second = func_0020B130(&self->secondTarget);
+        self->second = entities_find_0020B130(&self->secondTarget);
     else
         self->second = 0;
     Config config;

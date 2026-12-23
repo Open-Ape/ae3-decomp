@@ -1,8 +1,11 @@
-#include "common.h"
+#include "game/entity/boss_bossBase.h"
+#include "game/entity/boss_Util_MotionCamera.h"
 
 typedef int Words __attribute__((vector_size(16)));
 typedef long long Pair __attribute__((vector_size(16)));
 typedef float Vec __attribute__((vector_size(16)));
+
+static inline s128 &Bits(simd::Vector &v) { return *(s128 *)&v; }
 
 /* matching device: pack scalar pairs in general registers before the final vector pack. */
 static inline s128 Pack(f32 x, f32 y, f32 z, f32 w)
@@ -16,27 +19,20 @@ static inline s128 Pack(f32 x, f32 y, f32 z, f32 w)
 /* Layout inferred from the state dispatch, names, transform and camera calls. */
 struct Name { u128 lo, hi; };
 struct Part { u8 pad[0x30]; bool enabled; };
-struct Camera { u8 pad[0xD4], done; };
-struct Actor {
-    u8 pad[0x60];
-    s32 state;
-    u8 gap64[8];
-    f32 delay;
-    u8 gap70[8], paused, gap79[0x67];
-    void *model;
-    u8 gapE4[12];
-    s128 position, facing;
-    u8 gap110[0x20], transform[0x6C];
+struct Actor : boss_bossBase {
+    u8 gap124[0x110 + 0x20 - 0x124], transform[0x6C];
     s32 mode;
     u8 gap1A0[5], flag, gap1A6[0x2BA], control[0x130];
     void *wall;
     u8 gap594[12];
     s128 offset;
-    Camera *camera;
+    boss_Util_MotionCamera *camera;
     u8 gap5B4[12], effect[0x30];
     u8 *owner;
     u8 gap5F4[0x1F0];
     f32 start, weight, elapsed, delta;
+
+    Actor();
 };
 struct Matrix {
     u128 x;
@@ -63,8 +59,8 @@ void func_00105FD4(s128);
 void func_0010611C(const Matrix &, u8);
 Matrix *func_0010647C(Matrix *, s128);
 void func_00107374(void *, const char *);
-void func_00107D28(Camera *, const char **, s32, const char *);
-void func_00107E28(Camera *, s32);
+void boss_Util_MotionCamera_construct(boss_Util_MotionCamera *, const char **, s32, const char *);
+void func_00107E28(boss_Util_MotionCamera *, s32);
 void func_001085EC();
 void func_00108990(const char *, f32);
 s32 func_00108AB8();
@@ -79,13 +75,13 @@ void func_0010EFE0(void *, const char *);
 void func_00202DE8(f32, f32);
 void func_00207F90(void *);
 void func_0020AD90(s32 *, s32, s32, s32, s32);
-void func_0020B0C4(s32);
+void entities_killKinds(s32);
 void func_0026CC74(s32);
 void func_0026CE64(f32);
 Part *func_00280190(void *, const Name &);
 void *func_00281870();
 void *func_00281994(void *);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 void func_00441F40(Matrix *);
 void func_00441F70(Matrix *, const Matrix *, const Matrix *);
 }
@@ -93,7 +89,7 @@ void func_00441F70(Matrix *, const Matrix *, const Matrix *);
 static inline void SetPart(Name &key, const char *text, bool enabled)
 {
     void *table = func_00281994(func_00281870());
-    func_0035AB88(&key, text);
+    Octaword_fromText(&key, text);
     func_00280190(table, key)->enabled = enabled;
 }
 
@@ -135,7 +131,7 @@ static inline __attribute__((always_inline)) void Finish(Actor *p, Frame &frame,
     func_0010611C(out, 1);
     func_00108990(D_006BF1D8, 0);
     func_001085EC();
-    p->position = Pack(0, -632, 400, 0);
+    Bits(p->origin) = Pack(0, -632, 400, 0);
     func_001043E8(p, 19, 1);
     func_0010CD14(p->owner + 0x28B0);
     if (skip)
@@ -149,8 +145,8 @@ extern "C" void func_004703BC(Actor *p)
 {
     Frame frame;
     s32 state = -1;
-    if (!p->paused && !(p->delay > 0.0f))
-        state = p->state;
+    if (!p->awaitsMotion && !(p->stepDelay > 0.0f))
+        state = p->step;
     switch (state) {
     case 0: {
         if (!func_00108AB8()) {
@@ -158,7 +154,7 @@ extern "C" void func_004703BC(Actor *p)
             return;
         }
         void *table = func_00281994(func_00281870());
-        func_0035AB88(&frame.first, D_006BF380);
+        Octaword_fromText(&frame.first, D_006BF380);
         func_00280190(table, frame.first)->enabled = false;
         SetPart(frame.name, D_006BF390, false);
         SetPart(frame.name, D_006BEB28, true);
@@ -166,28 +162,28 @@ extern "C" void func_004703BC(Actor *p)
         func_00107374(p->effect, D_006BF3A8);
         p->offset = Pack(0, 0, 0, 0);
         void *wall = ::operator new(0x1F0);
-        func_0035AB88(&frame.first, D_006BF3B8);
+        Octaword_fromText(&frame.first, D_006BF3B8);
         func_0010E4CC(wall, p, frame.first, D_00630C78, 1);
         p->wall = wall;
         func_0010EFE0(wall, D_006BE858);
         func_00202DE8(0.4f, 0.33f);
         func_00104470(p, 1);
         func_0010BCD0();
-        Camera *cam = (Camera *)::operator new(0xF0);
-        func_00107D28(cam, D_006A4BF0, 3, D_006BF238);
+        boss_Util_MotionCamera *cam = (boss_Util_MotionCamera *)::operator new(sizeof(boss_Util_MotionCamera));
+        boss_Util_MotionCamera_construct(cam, D_006A4BF0, 3, D_006BF238);
         p->camera = cam;
         func_0010EFE0(p->model, D_006BE9C8);
-        p->delay = 7.5f;
+        p->stepDelay = 7.5f;
         func_00107E28(p->camera, 1);
         func_00108990(D_006BF210, 0);
-        p->position = Pack(0, 0, 0, 0);
-        p->facing = Pack(0, 0, 1, 0);
+        Bits(p->origin) = Pack(0, 0, 0, 0);
+        Bits(p->direction) = Pack(0, 0, 1, 0);
         func_00105FD4(Pack(0, 0, 80, 0));
         func_0026CC74(0);
         func_00207F90(p->transform);
         p->mode = 0;
         func_0020AD90(&frame.handle, 4, 0, 0, 0);
-        func_0020B0C4(frame.handle);
+        entities_killKinds(frame.handle);
         p->flag = 0;
         func_0010CD14(p->owner + 0x27B0);
         p->weight = 1;
@@ -203,7 +199,7 @@ extern "C" void func_004703BC(Actor *p)
         break;
     }
     case 1:
-        if (p->camera->done)
+        if (p->camera->ended)
             func_00104470(p, 1);
         break;
     case 2:

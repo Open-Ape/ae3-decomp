@@ -21,11 +21,11 @@ struct Candidate { u8 pad[32]; s128 pos; s32 id; };
 extern "C" {
 extern Camera D_00693E50;
 extern Candidate D_00693E90;
-s32 func_00221668(s32);
-void *func_00221644();
+s32 isPlayer(s32);
+void *getPlayer();
 s32 func_002EB150();
-s32 func_0020B470(void *);
-void *func_0020B3F4(void *, void *);
+s32 EntityHandle_isValid(void *);
+void *EntityHandle_assign(void *, void *);
 f32 func_004748AC(s128, s128);
 f32 func_00575F18(void *, s32);
 }
@@ -39,14 +39,14 @@ static inline f32 distance2(s128 a, s128 b)
 static inline void consider(Tracker *self, s128 query, s128 candidate)
 {
     void **slot = &self->slot;
-    if (func_0020B470(slot) && self->active) {
+    if (EntityHandle_isValid(slot) && self->active) {
         f32 d = distance2(candidate, query);
         f32 other = distance2(self->pos, query);
         s32 hit = d < other;
         if (!(hit & 0xFF))
             return;
     }
-    func_0020B3F4(slot, 0);
+    EntityHandle_assign(slot, 0);
     self->pos = candidate;
     self->active = 1;
 }
@@ -56,7 +56,7 @@ extern "C" void func_00576790(Tracker *self, s128 query)
     Candidate *entry = &D_00693E90;
     Camera *camera = &D_00693E50;
     if (self->active) {
-        if (self->kind == 1 && func_00221668((s32)self->slot)) {
+        if (self->kind == 1 && isPlayer((s32)self->slot)) {
             camera->tracked = self->pos;
             camera->active = 1;
         }
@@ -64,7 +64,7 @@ extern "C" void func_00576790(Tracker *self, s128 query)
     }
     if (func_002EB150() == 2 || func_002EB150() == 3) {
         if (camera->valid) {
-            func_0020B3F4(&self->slot, func_00221644());
+            EntityHandle_assign(&self->slot, getPlayer());
             self->pos = camera->pos;
         }
     } else if (entry->id >= 0) {

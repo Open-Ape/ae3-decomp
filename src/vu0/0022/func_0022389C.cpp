@@ -72,7 +72,7 @@ Part *func_002A8F60(Page *, const Key *);
 void func_002A9030(Page *, const char *, u8);
 void func_002A9084(Page *, u8);
 void func_002A9174(Page *);
-void func_0035AB88(Key *, const char *);
+void Octaword_fromText(Key *, const char *);
 s32 func_00362178(const Key *);
 s32 func_003704E8(s32);
 s32 func_0037052C(s32);
@@ -173,7 +173,7 @@ extern "C" void func_0022389C(Menu *m)
         for (s32 i = 0; i < 8; ++i) {
             Layout *base = D_006E56B8;
             s32 off = i * 20;
-            func_0035AB88(&partKey, ((Layout *)((u8 *)base + off))->name);
+            Octaword_fromText(&partKey, ((Layout *)((u8 *)base + off))->name);
             Part *part = func_002A8F60(page, &partKey);
             /* matching device: hides the table base from cse, so the second address stays (base + off)
                and takes the base register. */
@@ -259,7 +259,7 @@ extern "C" void func_0022389C(Menu *m)
             m->first = func_001E8BE8(D_006E5160, name, &key);
             PLACE_LABEL(func_003704E8(m->first), m->position);
             m->phase = 1;
-            func_0035AB88(&partKey, !func_00222340(detail) ? D_006E52C8 : D_006E52B8);
+            Octaword_fromText(&partKey, !func_00222340(detail) ? D_006E52C8 : D_006E52B8);
             func_00362178(&partKey);
             break;
         }

@@ -22,7 +22,7 @@ struct Entry {
 struct Owner;
 
 extern "C" {
-void *func_0020B130(Name *) throw();
+void *entities_find_0020B130(Name *) throw();
 void func_0015DB9C(Menu *) throw();
 void func_0015DC24(Menu *) throw();
 void func_0015DC68(Menu *, const Entry &) throw();
@@ -78,8 +78,8 @@ struct ItemB : Option {
 struct ItemC : Option {
     ItemC(Name key) : Option(&D_006BA170, &D_006A3788, key, true) {
         value = 0;
-        if (func_0020B130(&name)) {
-            value = *(int *)((u8 *)func_0020B130(&name) + 0x58);
+        if (entities_find_0020B130(&name)) {
+            value = *(int *)((u8 *)entities_find_0020B130(&name) + 0x58);
         }
     }
     ~ItemC() { func_0044F72C(this); }
@@ -108,7 +108,7 @@ struct Owner {
 };
 
 extern "C" void func_0044FDD8(Owner *self) {
-    if (func_0020B130(&self->name)) {
+    if (entities_find_0020B130(&self->name)) {
         Menu menu;
         Menu *m = &menu;
         register Menu *m2 asm("s2"); /* matching device: register pin */
@@ -137,7 +137,7 @@ extern "C" void func_0044FDD8(Owner *self) {
             func_0015DC68(m2, c);
         }
         if (func_00450C48(self)) {
-            int v = *(int *)(*(u8 **)((u8 *)func_0020B130(&self->name) + 0xE0) + 0x1D8);
+            int v = *(int *)(*(u8 **)((u8 *)entities_find_0020B130(&self->name) + 0xE0) + 0x1D8);
             func_0015DC68(m2, ItemV(self->name, v));
         }
         func_0015DC68(m2, Gap());

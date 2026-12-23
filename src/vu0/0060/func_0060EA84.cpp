@@ -17,7 +17,7 @@ typedef struct {
     v4sf pos;
 } Self;
 
-extern "C" Target *func_00221644(void);
+extern "C" Target *getPlayer(void);
 
 /* matching device: sign-extend the low word in one shift, as retail */
 static inline f32 GetX(v4sf v)
@@ -57,7 +57,7 @@ static inline bool IsNear(f32 dist, f32 radius)
 /* Whether the target is within the horizontal radius and between 0 and height above this object. */
 extern "C" s32 func_0060EA84(Self *self)
 {
-    Target *target = func_00221644();
+    Target *target = getPlayer();
     v4sf to = target->pos;
     v4sf from = self->pos;
     v4sf d = __builtin_mips5900_vsub(15, FlattenY(from), FlattenY(to), d);

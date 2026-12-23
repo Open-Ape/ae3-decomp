@@ -19,7 +19,7 @@ struct Config {
 
 extern "C" {
 extern char D_006E3360[], D_006E3378[], D_006E3390[], D_006E33A0[];
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 
 void func_004E09FC(Config *p)
 {
@@ -45,14 +45,14 @@ void func_004E09FC(Config *p)
     p->list[7] = temp;
     p->list[6] = temp;
 
-    func_0035AB88(&temp, D_006E3360);
+    Octaword_fromText(&temp, D_006E3360);
     p->text[0] = temp;
-    func_0035AB88(&temp, D_006E3378);
+    Octaword_fromText(&temp, D_006E3378);
     p->text[1] = temp;
-    func_0035AB88(&temp, D_006E3390);
+    Octaword_fromText(&temp, D_006E3390);
     p->text[2] = temp;
     p->limit = -10000.0f;
-    func_0035AB88(&temp, D_006E33A0);
+    Octaword_fromText(&temp, D_006E33A0);
     p->last = temp;
     p->flag = false;
 }

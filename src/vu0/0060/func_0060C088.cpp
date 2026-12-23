@@ -20,8 +20,8 @@ struct Joint {
 };
 
 extern "C" {
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 f32 func_004748AC(s128, s128);
 s128 func_0044BD3C(f32, f32, f32, f32);
 f32 func_0044C39C(s128);
@@ -62,9 +62,9 @@ static inline s128 Rotation(s128 from, s128 to)
 static inline s128 AxisAngle(s128 axis, f32 angle)
 {
     f32 half = angle * 0.5f;
-    f32 s = func_0036DA14(half);
+    f32 s = fastSin(half);
     s128 scaled = raw(Scale((Vec)axis, s));
-    return func_0044C3C8(scaled, func_0036DBF4(half));
+    return func_0044C3C8(scaled, fastCos(half));
 }
 
 static inline s128 Euler(s128 angle)

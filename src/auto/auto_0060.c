@@ -10,39 +10,39 @@ void func_00603860(char *p) {
     *(void **)(p + 0) = D_006B6810;
 }
 
-void func_006038AC(char *p) {
+void State_warpout_onTouch(char *p) {
     *(int *)(p + 68) = 0;
 }
 
-void func_0060406C(void) {
+void State_in_006B6718_onTouch(void) {
 }
 
-void func_00604124(void) {
+void State_omen_onFirstPreDraw(void) {
 }
 
-void func_0060412C(void) {
+void State_omen_onTouch(void) {
 }
 
 int func_0060429C(char *p) {
     return *(int *)(*(char **)(p + 4) + 104);
 }
 
-void func_00604984(void) {
+void State_spawn_item_onFirstPreDraw(void) {
 }
 
-void func_00605128(void) {
+void State_dash_ball_onInteract(void) {
 }
 
-void func_00606628(void) {
+void State_falling_onFirstPreDraw(void) {
 }
 
-void func_00606630(void) {
+void State_falling_onTouch(void) {
 }
 
-void func_00606E04(void) {
+void State_in_006B6860_onTouch(void) {
 }
 
-void func_00607640(void) {
+void ReviveEntity_update(void) {
 }
 
 extern char D_006A8A68[];
@@ -59,10 +59,10 @@ void func_0060A184(char *p) {
     *(void **)(p + 0) = D_006A8A68;
 }
 
-void func_0060A43C(void) {
+void VWaitingForTouchState_006B6B10_onPreDraw(void) {
 }
 
-void func_0060C3DC(void) {
+void RopeEntity_draw(void) {
 }
 
 extern char D_006A8A68[];
@@ -70,23 +70,23 @@ void func_0060E9A4(char *p) {
     *(void **)(p + 0) = D_006A8A68;
 }
 
-void func_0060EA64(void) {
+void VWaitingForTouchState_006B6C20_onPreDraw(void) {
 }
 
-void func_0060EA6C(void) {
+void VWaitingForTouchState_006B6C20_onDraw(void) {
 }
 
 void func_0060EA74(char *p, int v) {
     *(char *)(p + 20) = v;
 }
 
-void func_0060EA7C(void) {
+void RoundCameraEntity_preDraw(void) {
 }
 
-void func_0060EB70(void) {
+void RoundCameraEntity_interact(void) {
 }
 
-void func_0060F514(void) {
+void VWorking_onDraw(void) {
 }
 
 void func_0060F8DC(void) {
@@ -95,7 +95,7 @@ void func_0060F8DC(void) {
 void func_0060FA00(void) {
 }
 
-extern char D_006A2E98[];
-void func_0060FC70(char *p) {
-    *(void **)(p + 0) = D_006A2E98;
+extern char Entity_vtable[];
+void tmpEntity_destruct(char *p) {
+    *(void **)(p + 0) = Entity_vtable;
 }

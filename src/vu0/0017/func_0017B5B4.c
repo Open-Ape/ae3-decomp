@@ -40,7 +40,7 @@ static inline int different(u128 a, u128 b)
 extern u128 D_006CEFA0, D_006CEFB0, D_006CEFC0, D_007321C0[];
 extern signed char D_007320B0;
 extern long D_006A2F28;
-int func_00221668(Target *);
+int isPlayer(Target *);
 
 
 static inline void send(Target *t, int id, int value, Message *m, u128 bits, float amount)
@@ -90,7 +90,7 @@ void func_0017B5B4(Handler *self, Event *ev, Arg *args)
     int k;
     for (k = 0; k < f.list.count; ++k) {
         Target *t = ((Pair *)(sizeof(Pair)*k + (unsigned)f.list.pairs))->obj;
-        if (func_00221668(t)) {
+        if (isPlayer(t)) {
             send(t, self->owner->id, ((Pair *)(sizeof(Pair)*k + (unsigned)f.list.pairs))->value, &f.msg, self->owner->slots[3]->aim, data->value);
             break;
         }

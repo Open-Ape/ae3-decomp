@@ -1,4 +1,5 @@
-// A step of the dynamite actor, place 12 of its function table D_006A49C0: sets state 0 of its model and starts the blue effect.
+// A step of the dynamite actor, place 12 of its function table boss_Manager_006A49C0_vtable: sets state 0 of its
+// model and starts the blue effect.
 #ifdef VERSION_SCPS_15096
 #include "common.h"
 
@@ -7,10 +8,10 @@ typedef int v4si __attribute__((vector_size(16)));
 
 /* A 32-byte effect name. */
 struct Name;
-extern "C" void func_0035AB88(Name *, const char *);
+extern "C" void Octaword_fromText(Name *, const char *);
 struct Name {
     s128 key[2];
-    Name(const char *text) { func_0035AB88(this, text); }
+    Name(const char *text) { Octaword_fromText(this, text); }
 };
 
 struct Actor {
@@ -21,7 +22,7 @@ struct Actor {
 extern "C" {
 void func_001043E8(void *model, s32 state, u8 reset);
 s128 func_00108830();
-void func_00239324(const Name &, const char *, s128 position, s128 direction, Actor *owner);
+void ExploadeEntity_create(const Name &, const char *, s128 position, s128 direction, Actor *owner);
 }
 
 static inline v4si Pair(f32 x, f32 y)
@@ -41,6 +42,6 @@ static inline s128 Vec4(f32 x, f32 y, f32 z, f32 w)
 extern "C" void func_JP_00463F8C(Actor *self)
 {
     func_001043E8(self->model, 0, 1);
-    func_00239324(Name("Dinamite"), "blue_dinamite", func_00108830(), Vec4(0.0f, 1.0f, 0.0f, 0.0f), self);
+    ExploadeEntity_create(Name("Dinamite"), "blue_dinamite", func_00108830(), Vec4(0.0f, 1.0f, 0.0f, 0.0f), self);
 }
 #endif

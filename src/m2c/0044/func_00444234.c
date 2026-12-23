@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_00103CE8(void *);
+void boss_bossBase_destruct_base(void *);
 M2C_UNK func_0010A360();
 M2C_UNK func_0010C83C();
 M2C_UNK func_0010CE28();
@@ -88,7 +88,7 @@ loop_2:
     func_0010CE28(arg0 + AT(0x2C0));
     M2C_FIELD(arg0, M2C_UNK **, AT(0x240)) = &D_006A32A8;
     {
-        void (*fp)(void *) = func_00103CE8;
+        void (*fp)(void *) = boss_bossBase_destruct_base;
         fp(arg0 + AT(0x10));
     }
 }

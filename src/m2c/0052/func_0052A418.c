@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_0035AB88();
+M2C_UNK Octaword_fromText();
 char *strncpy(char *, const char *, unsigned int);
 extern M2C_UNK D_006B00C8;
 extern s8 D_006F0DB8;
@@ -23,10 +23,10 @@ void func_0052A418(S52A *arg0, s32 arg1, s32 arg2, const char *arg3, s32 arg4, s
     arg0->f8 = 0;
     arg0->f10 = 0;
     arg0->f5C = 0;
-    func_0035AB88(arg0->c90, &D_006F12F8);
-    func_0035AB88(arg0->cB0, &D_006F1250);
-    func_0035AB88(arg0->cD0, &D_006F0DB8);
-    func_0035AB88(arg0->cF0, &D_006F1310);
-    func_0035AB88(arg0->c110, &D_006F12B8);
+    Octaword_fromText(arg0->c90, &D_006F12F8);
+    Octaword_fromText(arg0->cB0, &D_006F1250);
+    Octaword_fromText(arg0->cD0, &D_006F0DB8);
+    Octaword_fromText(arg0->cF0, &D_006F1310);
+    Octaword_fromText(arg0->c110, &D_006F12B8);
     strncpy(arg0->name, arg3, 0x40);
 }

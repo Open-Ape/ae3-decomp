@@ -13,7 +13,7 @@ s32 func_0026FAC0(Status *, s32);
 s32 func_0029157C(void);
 void func_002915EC(s32, s32);
 void func_0029161C(s32, s32);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 s32 func_00362178(const Name *);
 
 void func_00222824(s32 *self, s32 delta)
@@ -27,7 +27,7 @@ void func_00222824(s32 *self, s32 delta)
     func_0029161C(display, delta);
     func_0022235C(self, 300, 0);
     if (delta > 0) {
-        Name name = func_0035AB88(D_006E4FD0);
+        Name name = Octaword_fromText(D_006E4FD0);
         func_00362178(&name);
     }
     if (D_006AE478)

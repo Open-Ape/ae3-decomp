@@ -86,7 +86,7 @@ s32 func_0036252C(const Name *, s128, s32, s32, s32, s32, s32, f32) throw();
 void func_00441F40(void *) throw();
 void func_00441F70(Matrix *, const void *, const void *) throw();
 s128 func_0044BD3C(f32, f32, f32, f32) throw();
-void func_002215E0(const Throw *, s128, s128) throw();
+void PieceEntity_create(const Throw *, s128, s128) throw();
 }
 
 static inline s128 bits(Vec v) { return (s128)v; }
@@ -269,6 +269,6 @@ extern "C" void func_0055DB80(Decoy *self, s128 position)
         Throw params(1, 8, parts, 17.0f, frame);
         s128 aim = withW(normalized(asVec(self->direction)), 0.0f);
         Vec back = scale(asVec(aim), 9.0f);
-        func_002215E0(&params, withW(sub(asVec(from), back), 1.0f), aim);
+        PieceEntity_create(&params, withW(sub(asVec(from), back), 1.0f), aim);
     }
 }

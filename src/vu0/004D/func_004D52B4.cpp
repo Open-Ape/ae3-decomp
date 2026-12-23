@@ -80,7 +80,7 @@ const CamMtx *func_003BAF58(Camera *);
 const CamMtx *func_003BAF68(Camera *);
 void func_00441F40(Matrix *);
 Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
-f32 func_0036DA14(f32);
+f32 fastSin(f32);
 void func_004D5BD8(Marker *, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 void func_004D5DBC(Marker *, f32, f32, f32, f32, f32, f32, f32, f32, s32);
 }
@@ -195,14 +195,14 @@ extern "C" void func_004D52B4(Marker *self)
     f32 spacing = height;
     if (t < 0.25f) {
         lift = t * 4.0f;
-        lift += func_0036DA14(lift * 3.1415927f) * 0.5f;
+        lift += fastSin(lift * 3.1415927f) * 0.5f;
         width *= lift;
         height *= lift;
     } else if (t > 0.9f) {
         lift = (t - 0.9f) * 10.0f;
         lift *= lift;
         width *= lift * 3.0f + 1.0f;
-        height *= 1.0f - func_0036DA14(lift * 1.5707964f);
+        height *= 1.0f - fastSin(lift * 1.5707964f);
     }
 
     if (x + width < -128.0f || x - width > 640.0f ||

@@ -10,7 +10,7 @@ s32 func_003704E8(s32);
 void func_001F0268(s32);
 void func_001E7464(s32, int);
 void func_001E744C(s32, int);
-void func_0035AB88(Key *, const char *);
+void Octaword_fromText(Key *, const char *);
 s32 func_001E8BE8(const char *, const char *, const Key *);
 int sprintf(char *, const char *, ...);
 char *strcat(char *, const char *);
@@ -40,7 +40,7 @@ void func_0029A2B8(u8 *self) {
     func_001E7464(func_003704E8(AT(s32, 0x130)), 1);
     func_001E744C(func_003704E8(AT(s32, 0x130)), 1);
     strcat(name, D_006F0B00);
-    func_0035AB88(&k2, D_006F0ED0);
+    Octaword_fromText(&k2, D_006F0ED0);
     AT(s32, 0x134) = func_001E8BE8(D_006F0AF0, name, &k2);
     PLACE_LABEL(func_003704E8(AT(s32, 0x134)), m2c_ee_vec4_bits(64, 280, 1, 1));
     func_001E744C(func_003704E8(AT(s32, 0x134)), 1);

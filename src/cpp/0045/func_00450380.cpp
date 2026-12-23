@@ -15,7 +15,7 @@ struct Entry {
 
 extern "C" {
 extern u8 D_006A3608[], D_006A38A8[];
-Owner *func_0020B130(const Name *);
+Owner *entities_find_0020B130(const Name *);
 void func_0015DB9C(List *);
 s32 func_0010E344(void *);
 s32 func_0010E324(void *, s32);
@@ -40,7 +40,7 @@ static inline void Init(Entry *entry, s32 value, const Name &name, s32 index)
 
 void func_00450380(Object *p)
 {
-    if (!func_0020B130(&p->name))
+    if (!entities_find_0020B130(&p->name))
         return;
     Entry entry;
     Name name;
@@ -48,7 +48,7 @@ void func_00450380(Object *p)
     Name argument;
     List list;
     func_0015DB9C(&list);
-    void *items = func_0020B130(&p->name)->items;
+    void *items = entities_find_0020B130(&p->name)->items;
     s32 count = func_0010E344(items);
     for (s32 i = 0; i < count; ++i) {
         if (func_0010E324(items, i)) {

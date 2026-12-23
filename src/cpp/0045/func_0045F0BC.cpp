@@ -20,9 +20,9 @@ extern "C" {
 extern const char D_006BC7F0[], D_006BC800[], D_006BC808[], D_006BC818[];
 s32 func_0010F894(void *);
 Matrix func_00105710(s32, const char *);
-Name func_0035AB88(const char *);
-void *func_00221644();
-void *func_00239290(const Name *, const char *, s128, s128, Object *, void *);
+Name Octaword_fromText(const char *);
+void *getPlayer();
+void *ReturnBulletEntity_create(const Name *, const char *, s128, s128, Object *, void *);
 
 /* matching device: inline the shared setup with a signed X lane for each case. */
 static inline void Spawn(Object *self, s128 position, f32 x)
@@ -32,8 +32,8 @@ static inline void Spawn(Object *self, s128 position, f32 x)
     /* matching device: prepare the zero lane with the name address. */
     asm("" : "+r"(label) : "r"(zero));
     s128 direction = Pack(x, zero, zero, zero);
-    Name name = func_0035AB88(label);
-    func_00239290(&name, D_006BC808, position, direction, self, func_00221644());
+    Name name = Octaword_fromText(label);
+    ReturnBulletEntity_create(&name, D_006BC808, position, direction, self, getPlayer());
 }
 
 void func_0045F0BC(Object *self)

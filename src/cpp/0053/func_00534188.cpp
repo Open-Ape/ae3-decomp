@@ -83,7 +83,7 @@ void *func_0025C298(void *, s32);
 void func_005339F0(Panel *);
 void func_005349B0(State *);
 Model *func_0025DEE4(void *, s32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 Model *func_0025DC98(void *, s32, const Name &);
 void func_0025D910(Name *, void *, s32, s32);
 s32 func_00276B68(Model *, const Name &, u8, u32, f32);
@@ -177,7 +177,7 @@ extern "C" void func_00534188(State *s)
                 Model *model = func_0025DEE4(s->loader, s->handle);
                 if (!model) {
                     if (!s->extra) {
-                        func_0035AB88(&w.name, D_006F2B70);
+                        Octaword_fromText(&w.name, D_006F2B70);
                         Model *extra = func_0025DC98(s->loader, s->handle, w.name);
                         s->extra = extra;
                         extra->flag176 = false;

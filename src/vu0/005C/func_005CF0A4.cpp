@@ -17,17 +17,17 @@ struct Self {
     f32 height;
 };
 extern "C" {
-Obj *func_00221644();
-Obj *func_0020B130(void *);
+Obj *getPlayer();
+Obj *entities_find_0020B130(void *);
 
 void func_005CF0A4(Self *self)
 {
-    s128 pos = func_00221644()->pos;
+    s128 pos = getPlayer()->pos;
     /* matching device: replace the Y component via pextlw. */
     s128 lo;
     __asm__("pextlw %0,%1,%2" : "=r"(lo) : "r"(self->height), "r"(pos));
     pos = m2c_ee_pcpyld(m2c_ee_pcpyud(pos, pos), lo);
-    Obj *obj = func_0020B130(self->link);
+    Obj *obj = entities_find_0020B130(self->link);
     Vec base = (Vec)obj->pos;
     /* matching device: build the point from two packed pairs of float words. */
     f32 destX = self->dest.x;

@@ -4,10 +4,10 @@
 
 typedef struct Key Key;
 typedef struct Entry Entry;
-Entry *func_0020B130(const Key *);
-void *func_0020B3F4(void *, void *);
+Entry *entities_find_0020B130(const Key *);
+void *EntityHandle_assign(void *, void *);
 int func_0020B468(char *);
-s32 func_0020B470(void *);
+s32 EntityHandle_isValid(void *);
 extern s128 D_00707740;
 
 s32 func_0056E4FC(void *self)
@@ -31,9 +31,9 @@ s32 func_0056E4FC(void *self)
     if (!(empty & 0xFF)) {
         /* matching device: retain the argument in a0 until the handle check. */
         __asm__("" : "+r"(handle));
-        if (!func_0020B470(handle)) {
-            func_0020B3F4(slot, func_0020B130(self));
-            if (!func_0020B470(slot))
+        if (!EntityHandle_isValid(handle)) {
+            EntityHandle_assign(slot, entities_find_0020B130(self));
+            if (!EntityHandle_isValid(slot))
                 return 0;
         }
         entry = (void **)func_0020B468(slot);

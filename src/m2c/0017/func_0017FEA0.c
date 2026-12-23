@@ -35,10 +35,10 @@ struct State {
     Receiver *receiver;
 };
 
-extern s32 func_0020B470(void *);
+extern s32 EntityHandle_isValid(void *);
 extern Source *func_0020B468(void *);
 extern Source *func_0032D214(void);
-extern void *func_0020B3F4(void *, void *);
+extern void *EntityHandle_assign(void *, void *);
 extern s128 D_006CF210;
 extern f32 D_0070C5B8;
 
@@ -59,7 +59,7 @@ static inline u8 valid(Source *source)
 
 void func_0017FEA0(State *s, const s128 *position)
 {
-    if (!func_0020B470(s) || !valid(func_0020B468(s))) {
+    if (!EntityHandle_isValid(s) || !valid(func_0020B468(s))) {
         Source *source = func_0032D214();
         if (source) {
             s->target = source->lookup->get(source, D_006CF210);
@@ -71,7 +71,7 @@ void func_0017FEA0(State *s, const s128 *position)
                 s->previous = 0;
             }
         }
-        func_0020B3F4(s, source);
+        EntityHandle_assign(s, source);
     }
 
     if (s->target) {

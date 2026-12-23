@@ -50,8 +50,8 @@ extern "C" {
 extern const u128 D_00717770, D_00717780;
 extern const char D_00717790[], D_00717798[], D_007177A0[], D_007177B0[];
 extern const char D_007177B8[], D_007177C8[], D_007177D0[], D_007177E0[];
-Finder *func_0020B150(Name *);
-Name func_0035AB88(const char *);
+Finder *entities_find_0020B150(Name *);
+Name Octaword_fromText(const char *);
 void func_0038A5D0(Target *, s128);
 void func_0038A5E8(Target *, s128, f32);
 void func_0038A548(Target *, s128);
@@ -85,18 +85,18 @@ static inline f32 getX(s128 v)
 
 extern "C" bool func_005D233C(Action *p)
 {
-    Finder *owner = func_0020B150(&p->owner);
+    Finder *owner = entities_find_0020B150(&p->owner);
     if (owner) {
         Target *target = owner->find(D_00717770);
-        if (p->matches(func_0035AB88(D_00717790))) {
+        if (p->matches(Octaword_fromText(D_00717790))) {
             func_0038A5D0(target, p->position);
-        } else if (p->matches(func_0035AB88(D_00717798))) {
+        } else if (p->matches(Octaword_fromText(D_00717798))) {
             func_0038A5E8(target, p->position, getX(p->direction));
-        } else if (p->matches(func_0035AB88(D_007177A0))) {
+        } else if (p->matches(Octaword_fromText(D_007177A0))) {
             func_0038A548(target, p->position);
-        } else if (p->matches(func_0035AB88(D_007177B0))) {
+        } else if (p->matches(Octaword_fromText(D_007177B0))) {
             func_0038A43C(target, p->position, p->direction);
-        } else if (p->matches(func_0035AB88(D_007177B8))) {
+        } else if (p->matches(Octaword_fromText(D_007177B8))) {
             if (p->hasDefaultKey()) {
                 Record data;
                 func_0037AE24(&data);
@@ -113,9 +113,9 @@ extern "C" bool func_005D233C(Action *p)
                     return true;
                 attach(target, data);
             }
-        } else if (p->matches(func_0035AB88(D_007177C8))) {
+        } else if (p->matches(Octaword_fromText(D_007177C8))) {
             func_0038A450(target, p->position);
-        } else if (p->matches(func_0035AB88(D_007177D0))) {
+        } else if (p->matches(Octaword_fromText(D_007177D0))) {
             /* Capture all six halves before writing the three outgoing copies. */
             Name third, second, first;
             s128 firstLo = p->first.a;
@@ -135,7 +135,7 @@ extern "C" bool func_005D233C(Action *p)
             third.a = thirdLo;
             third.b = thirdHi;
             func_0038A6D8(target, first, second, third, flag, duration);
-        } else if (p->matches(func_0035AB88(D_007177E0))) {
+        } else if (p->matches(Octaword_fromText(D_007177E0))) {
             func_0038A6B8(target, p->last);
         }
     }

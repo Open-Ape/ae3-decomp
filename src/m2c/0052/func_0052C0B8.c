@@ -26,11 +26,11 @@ typedef struct Model Model;
 struct Model { s32 (**vt)(Model *, u128, Matrix *); };
 
 void *_Znwj(u32);
-Model *func_0020B150(Name *);
+Model *entities_find_0020B150(Name *);
 void func_0020B498(Object *, Name *);
 void func_0020B8F0(Object *);
 Context *func_0020BA94(void);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void func_00441F40(Matrix *);
 extern char D_006AFFE0[];
 
@@ -48,12 +48,12 @@ void func_0052C0B8(List *self)
             u32 offset = i * 24;
             Record *record = (Record *)(offset + (u32)self->records);
             ++i;
-            name = func_0035AB88(record->label);
-            Model *model = func_0020B150(&name);
+            name = Octaword_fromText(record->label);
+            Model *model = entities_find_0020B150(&name);
             func_00441F40(&matrix);
             model->vt[3](model, 0, &matrix);
             Object *obj = _Znwj(sizeof(Object));
-            name = func_0035AB88(((Record *)(offset + (u32)self->records))->label);
+            name = Octaword_fromText(((Record *)(offset + (u32)self->records))->label);
             func_0020B498(obj, &name);
             obj->vt = D_006AFFE0;
             obj->b = vector(-121.5f, 21.9f, -38.6f, 1.0f);

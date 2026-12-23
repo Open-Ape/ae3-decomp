@@ -42,7 +42,7 @@ M2C_UNK func_002CD658();
 void func_002CD830();
 void func_002CD888();
 void func_002CD92C();
-void func_0035AB88(void *, const void *);
+void Octaword_fromText(void *, const void *);
 s32 func_00362178(const Name *);
 M2C_UNK func_003622A8();
 s32 func_003704E8(s32);
@@ -96,7 +96,7 @@ void func_002CD984(void *arg)
                 if (func_0037052C(M2C_FIELD(self, s32 *, 0x60)) & 0xFF) {
                     func_001F0268(func_003704E8(M2C_FIELD(self, s32 *, 0x60)));
                 }
-                func_0035AB88(&names[0], &D_006FC000);
+                Octaword_fromText(&names[0], &D_006FC000);
                 func_00362178(&names[0]);
             }
         }
@@ -144,7 +144,7 @@ void func_002CD984(void *arg)
             M2C_FIELD(self, f32 *, 0x2BC) = timer;
             M2C_FIELD(self, f32 *, 0x2C0) = remaining;
             if (timer < 0.0f) {
-                func_0035AB88(&names[1], &D_006FC010);
+                Octaword_fromText(&names[1], &D_006FC010);
                 M2C_FIELD(self, s32 *, 0x2C8) = func_00362178(&names[1]);
                 M2C_FIELD(self, f32 *, 0x2BC) = 4.0f;
             }
@@ -164,7 +164,7 @@ void func_002CD984(void *arg)
                 if (func_0037052C(M2C_FIELD(self, s32 *, 0x2C8)) & 0xFF) {
                     func_003622A8(M2C_FIELD(self, s32 *, 0x2C8), 1);
                 }
-                func_0035AB88(&names[1], &D_006FC020);
+                Octaword_fromText(&names[1], &D_006FC020);
                 func_00362178(&names[1]);
             }
             break;
@@ -187,7 +187,7 @@ create_item:
                 M2C_FIELD(self, s32 *, 0x60) = handle;
                 if (func_0037052C(handle) & 0xFF) {
                     obj = func_003704E8(M2C_FIELD(self, s32 *, 0x60));
-                    func_0035AB88(name, &D_006FC048);
+                    Octaword_fromText(name, &D_006FC048);
                     func_001E48FC(obj, name);
                     func_001E45A0(func_003704E8(M2C_FIELD(self, s32 *, 0x60)), 0);
                     /* matching device: reuse t7 for the packed 280.0f and 1.0f lanes. */
@@ -203,7 +203,7 @@ create_item:
                     func_001E7470(func_003704E8(M2C_FIELD(self, s32 *, 0x60)));
                     func_001E4594(func_003704E8(M2C_FIELD(self, s32 *, 0x60)), 0);
                 }
-                func_0035AB88(name, &D_006FC038);
+                Octaword_fromText(name, &D_006FC038);
                 func_00362178(name);
             }
             break;
@@ -228,7 +228,7 @@ create_item:
                 if (M2C_FIELD(self, s32 *, 0x2A4) & 4) {
                     M2C_FIELD(self, u16 *, 0x29C) = 9U;
                 }
-                func_0035AB88(&names[1], &D_006FC000);
+                Octaword_fromText(&names[1], &D_006FC000);
                 func_00362178(&names[1]);
             }
             break;

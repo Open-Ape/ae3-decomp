@@ -66,7 +66,7 @@ u8 func_00275ED4(Model *, s32);
 s32 func_00313C08(Timer *);
 s128 func_00317CEC(s128, f32);
 Matrix func_00277E6C(Model *, const Name *);
-void *func_00238F04(Name *, const Name *, Vec, s128, s32);
+void *BulletEntity_006AEAB8_create(Name *, const Name *, Vec, s128, s32);
 
 s32 func_0056A368(Action *p, s32 flags)
 {
@@ -102,7 +102,7 @@ s32 func_0056A368(Action *p, s32 flags)
         Matrix m = func_00277E6C(model, &p->param->bone);
         name.v[0] = 0;
         name.v[1] = 0;
-        func_00238F04(&name, &p->param->effect, transform(m, unit), direction, id);
+        BulletEntity_006AEAB8_create(&name, &p->param->effect, transform(m, unit), direction, id);
     }
     return 0;
 }

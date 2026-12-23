@@ -1,6 +1,6 @@
 #include "common.h"
 
-/* Returns self when the 32-byte name matches the lazily built static name (func_0035AB88 builds it on first use).
+/* Returns self when the 32-byte name matches the lazily built static name (Octaword_fromText builds it on first use).
  * Two 16-byte compares: pceqw/ppach as builtins, nor/sltiu as asm so the second result is tested with sltu != 0. */
 typedef int v4si __attribute__((vector_size(16)));
 typedef short v8hi __attribute__((vector_size(16)));
@@ -14,12 +14,12 @@ extern s8 D_0072C810;      /* guard */
 extern Name32 D_00771D30;  /* static name */
 extern char D_006CD640[];  /* its string */
 
-s32 func_0035AB88(Name32 *, char *);
+s32 Octaword_fromText(Name32 *, char *);
 
 static inline Name32 *getRef(void)
 {
     if (!D_0072C810) {
-        func_0035AB88(&D_00771D30, D_006CD640);
+        Octaword_fromText(&D_00771D30, D_006CD640);
         D_0072C810 = 1;
     }
     return &D_00771D30;

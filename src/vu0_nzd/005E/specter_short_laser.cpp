@@ -33,12 +33,12 @@ Vec func_0037A948();
 s128 func_0044C3C8(s128, f32);
 void func_00441F40(Matrix *);
 Matrix *func_00359E74(Matrix *, s128);
-f32 func_0037A6E4(f32 *);
-f32 func_0036DBF4(f32);
-f32 func_0036DA14(f32);
-void func_0035AB88(Name *, const char *);
+f32 Timer_get(f32 *);
+f32 fastCos(f32);
+f32 fastSin(f32);
+void Octaword_fromText(Name *, const char *);
 s32 func_0037EF48(void *, const Name *, Matrix *);
-void func_00238F04(Name *, const char *, s128, s128, void *);
+void BulletEntity_006AEAB8_create(Name *, const char *, s128, s128, void *);
 }
 
 static inline Vec sum(Vec v)
@@ -117,16 +117,16 @@ extern "C" void func_005E1B04(State *self)
     Matrix aim = *func_00359E74(&space.matrix, rotation);
     func_0037B960(D_00718D60, 0.0f);
     func_0037B960(D_00718D70, 0.0f);
-    func_0037A6E4(&self->clock);
-    f32 angle = func_0037A6E4(&self->clock) * func_0037B960(D_00718D78, 0.0f);
-    func_0036DBF4(angle);
-    func_0036DA14(angle);
+    Timer_get(&self->clock);
+    f32 angle = Timer_get(&self->clock) * func_0037B960(D_00718D78, 0.0f);
+    fastCos(angle);
+    fastSin(angle);
     func_00441F40(&space.matrix);
     void *model = self->actor->model;
     Name snap;
-    func_0035AB88(&snap, D_00718D88);
+    Octaword_fromText(&snap, D_00718D88);
     func_0037EF48(model, &snap, &space.matrix);
     self->count++;
     Vec direction = transform(space.matrix, (Vec)m2c_ee_vec4_bits(0.0f, 0.0f, 1.0f, 0.0f));
-    func_00238F04(&key, D_00718D98, start, (s128)direction, self->actor);
+    BulletEntity_006AEAB8_create(&key, D_00718D98, start, (s128)direction, self->actor);
 }

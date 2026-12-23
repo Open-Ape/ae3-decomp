@@ -26,7 +26,7 @@ static inline v4si Vec4(f32 x, f32 y, f32 z, f32 w)
 extern "C" {
 extern Name D_00699DF0;
 extern v4si D_00699DC0;
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 }
 
 extern "C" void func_00391184(f32 x)
@@ -34,21 +34,21 @@ extern "C" void func_00391184(f32 x)
     f32 t = 1.0f - x;
     f32 t2 = t * t;
     t = t2 * t2;
-    if (D_00699DF0 == func_0035AB88("zero") || D_00699DF0 == func_0035AB88("travel")) {
+    if (D_00699DF0 == Octaword_fromText("zero") || D_00699DF0 == Octaword_fromText("travel")) {
         D_00699DC0 = Vec4(0.0f, t * 2.0f, 0.0f, 0.0f);
-    } else if (D_00699DF0 == func_0035AB88("boss1")) {
+    } else if (D_00699DF0 == Octaword_fromText("boss1")) {
         D_00699DC0 = Vec4(0.0f, t * 1.8f, 0.0f, 0.0f);
-    } else if (D_00699DF0 == func_0035AB88("boss2")) {
+    } else if (D_00699DF0 == Octaword_fromText("boss2")) {
         D_00699DC0 = Vec4(0.0f, t * -4.5f, 0.0f, 0.0f);
-    } else if (D_00699DF0 == func_0035AB88("boss3")) {
+    } else if (D_00699DF0 == Octaword_fromText("boss3")) {
         D_00699DC0 = Vec4(0.0f, t * -4.5f, 0.0f, 0.0f);
-    } else if (D_00699DF0 == func_0035AB88("boss4")) {
+    } else if (D_00699DF0 == Octaword_fromText("boss4")) {
         D_00699DC0 = Vec4(0.0f, t * 2.5f, 0.0f, 0.0f);
-    } else if (D_00699DF0 == func_0035AB88("boss5")) {
+    } else if (D_00699DF0 == Octaword_fromText("boss5")) {
         D_00699DC0 = Vec4(0.0f, 0.0f, 0.0f, 0.0f);
-    } else if (D_00699DF0 == func_0035AB88("boss6")) {
+    } else if (D_00699DF0 == Octaword_fromText("boss6")) {
         D_00699DC0 = Vec4(0.0f, t * 4.0f, 0.0f, 0.0f);
-    } else if (D_00699DF0 == func_0035AB88("specter1") || D_00699DF0 == func_0035AB88("specter1")) {
+    } else if (D_00699DF0 == Octaword_fromText("specter1") || D_00699DF0 == Octaword_fromText("specter1")) {
         D_00699DC0 = Vec4(0.0f, 0.0f, 0.0f, 0.0f);
     } else {
         D_00699DC0 = Vec4(0.0f, t * -2.5f, 0.0f, 0.0f);

@@ -28,7 +28,7 @@ struct Scope {
 
 struct Matrix;
 struct Obj;
-extern "C" s32 func_0037A7AC(void) throw();
+extern "C" s32 isDebugDisplayOn(void) throw();
 extern s32 D_006999B8;
 extern "C" void func_00248AF4(DbgDraw *, s32) throw();
 extern "C" void func_00248B10(DbgDraw *, s32) throw();
@@ -38,7 +38,7 @@ extern "C" const Matrix *func_0037A1CC(Obj *) throw();
 extern "C" void func_00379EF8(Obj *obj, v4si color, u8 local)
 {
     Scope scope;
-    if (func_0037A7AC() == 0 && D_006999B8 == 0)
+    if (isDebugDisplayOn() == 0 && D_006999B8 == 0)
         return;
     DbgDraw &d = GetD_0072C6E0();
     func_00248AF4(&d, 1);

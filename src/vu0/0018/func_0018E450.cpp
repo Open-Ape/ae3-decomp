@@ -88,15 +88,15 @@ extern s128 D_006D1010;
 extern Name D_006D0FD0, D_006D0FF0, D_006D1020, D_006D1040, D_006D1060, D_006D1080;
 extern u8 D_00732930[], D_007327F0[], D_006D1580[];
 s128 func_0044BD3C(f32 x, f32 y, f32 z, f32 w);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 f32 func_0036F4D4(void *);
 void func_0017E988(void *, f32, f32, f32);
 s32 func_0018B5E8(void *, s32);
 Matrix *func_00275FF8(Model *);
 s32 func_0018BEDC(void *, const Name &, const Matrix &, s32);
 s128 func_0018C268(const s128 *);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void func_0018C3B8(const Name &, s128, f32);
 void func_0027639C(Matrix *, Model *, s32);
 void func_00441F40(Matrix *);
@@ -109,8 +109,8 @@ s32 func_0018E450(Self *self);
 static inline void rotateY(Matrix &m, f32 a)
 {
     func_00441F40(&m);
-    f32 s = func_0036DA14(a);
-    f32 c = func_0036DBF4(a);
+    f32 s = fastSin(a);
+    f32 c = fastCos(a);
     s128 r0 = m2c_ee_vec4_bits(c, 0.0f, -s, 0.0f), r1 = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f),
          r2 = func_0044BD3C(s, 0.0f, c, 0.0f), r3 = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
     m.r[0].q = r0;
@@ -191,7 +191,7 @@ s32 func_0018E450(Self *self)
         func_00441F70(&world, &base, &offset);
         func_0018BEDC(&self->effects[1], Name(D_006D0FD0), world, 3);
         s128 pos = (s128)self->model->pos;
-        func_0018C3B8(func_0035AB88(self->info->names[0]), pos, 1.0f);
+        func_0018C3B8(Octaword_fromText(self->info->names[0]), pos, 1.0f);
         {
             Name joint(D_006D0FF0);
             func_0018BEDC(&self->effects[0], joint, *func_00275FF8(self->model), 3);
@@ -205,7 +205,7 @@ s32 func_0018E450(Self *self)
         func_0018B5E8(self->steps, 1);
         self->handler = &D_00732BB8;
         s128 pos = self->model->pos;
-        func_0018C3B8(func_0035AB88(self->info->names[4]), pos, 1.0f);
+        func_0018C3B8(Octaword_fromText(self->info->names[4]), pos, 1.0f);
         self->message = Message(0, 0, 10.0f, D_006D1010, D_006A2F28++);
         select(self, D_007327F0);
         /* matching device: the joint matrices reuse the slot of the effect matrix. */

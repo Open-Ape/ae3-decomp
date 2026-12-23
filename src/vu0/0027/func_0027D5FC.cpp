@@ -44,7 +44,7 @@ struct Record {
 };
 struct Owner { u8 pad[0x28]; void *shared; };
 
-extern "C" u8 D_006A4438[], D_006A4470[], D_006A4B48[], D_006AF7F0[], D_006A4508[];
+extern "C" u8 Scene_Ambient_vtable[], Scene_DirLight_vtable[], Scene_PointLight_vtable[], Scene_HemiSphLight_vtable[], D_006A4508[];
 
 static inline u128 scale(u128 v, f32 factor)
 {
@@ -76,7 +76,7 @@ inline Element0::Element0(const Record *r)
     active = 0;
     mask = 15;
     b.q = load(r->b);
-    table.functions = D_006A4438;
+    table.functions = Scene_Ambient_vtable;
 }
 
 struct Element1 {
@@ -101,7 +101,7 @@ inline Element1::Element1(const Record *r)
     active = 0;
     mask = 15;
     store(d, dv);
-    table.functions = D_006A4470;
+    table.functions = Scene_DirLight_vtable;
 }
 
 struct Element2 {
@@ -126,7 +126,7 @@ inline Element2::Element2(const Record *r, u128 dv)
     b.q = bv;
     d.q = dv;
     mask = 15;
-    table.functions = D_006A4B48;
+    table.functions = Scene_PointLight_vtable;
 }
 
 struct Element3 {
@@ -152,7 +152,7 @@ inline Element3::Element3(const Record *r, u128 dv)
     u128 ev = load(r->d);
     store(e, ev);
     store(b, bv);
-    table.functions = D_006AF7F0;
+    table.functions = Scene_HemiSphLight_vtable;
 }
 
 struct Entry {

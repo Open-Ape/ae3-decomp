@@ -102,7 +102,7 @@ void func_0031AD24(Playback *);
 void func_0031AE68(CameraClip *, const Name *, const Playback *);
 void *func_0031B15C(void *);
 f32 func_0057F64C(f32);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void func_00165518(Handle *, const Name *, s128, s128);
 void func_00349B50(void *, const char *);
 s32 func_00351218(Action *);
@@ -167,7 +167,7 @@ extern "C" s32 func_005A29A4(Action *self)
     new (&self->shake[1].range, Place()) Range(zero, 1.0f);
     s128 surface = WithY((s128)point, actor->surface);
     Handle handle;
-    Name name = func_0035AB88(D_0070F978);
+    Name name = Octaword_fromText(D_0070F978);
     func_00165518(&handle, &name, surface, Pack(1.0f, 1.0f, 1.0f, 0.0f));
     func_00349B50(actor->sound, D_0070F988);
     self->next = D_0070F950;

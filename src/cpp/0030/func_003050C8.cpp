@@ -16,7 +16,7 @@ extern char D_006B0AC0[];
 extern volatile Record D_00696850[5];
 int sprintf(char *, const char *, ...);
 void *func_002716BC(void);
-QuadwordPair func_0035AB88(const char *);
+QuadwordPair Octaword_fromText(const char *);
 s32 func_003713F8(void *, const QuadwordPair *);
 }
 
@@ -47,12 +47,12 @@ void ThrowRecords::initComplete()
         } value;
 
         sprintf(key, "apethrow_rec%d", i + 1);
-        value.bits = lookup(func_002716BC(), func_0035AB88(key));
+        value.bits = lookup(func_002716BC(), Octaword_fromText(key));
         f32 time = value.time;
         flag[i] = false;
         if (time > 0.0f) {
             sprintf(key, "apethrow_team%d", i + 1);
-            u32 team = lookup(func_002716BC(), func_0035AB88(key));
+            u32 team = lookup(func_002716BC(), Octaword_fromText(key));
             Record *base = records;
             base[i].time = time;
             records[i].team.first = team;

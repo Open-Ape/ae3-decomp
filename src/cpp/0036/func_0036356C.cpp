@@ -30,7 +30,7 @@ s32 func_00361AD4(Manager *) throw();
 s32 func_0035FE34(Manager *) throw();
 void func_0036352C(void) throw();
 void func_003639AC(void) throw();
-Name func_0035AB88(const char *) throw();
+Name Octaword_fromText(const char *) throw();
 Info *func_0035FB08(Manager *, const Name &) throw();
 Bank *func_0035FAF8(Manager *) throw();
 Info *func_001BB508(Bank *, const Name &) throw();
@@ -135,7 +135,7 @@ extern "C" void func_0036356C(s32 kind, bool silent)
     }
     bool changed = name != D_00744CE8;
     if (changed) func_00255B34();
-    func_003641C8(func_0035FB08(getManager(), func_0035AB88(name.c_str()))->name);
+    func_003641C8(func_0035FB08(getManager(), Octaword_fromText(name.c_str()))->name);
     func_003628C8();
     D_00744CD8 = func_00362A4C(name.c_str(), changed);
     func_003628D8();
@@ -143,7 +143,7 @@ extern "C" void func_0036356C(s32 kind, bool silent)
         func_0036590C(name.c_str());
         if (!silent) {
             Bank *bank = func_0035FAF8(getManager());
-            String path(func_001BB508(bank, func_0035AB88(name.c_str()))->name);
+            String path(func_001BB508(bank, Octaword_fromText(name.c_str()))->name);
             for (s32 i = 0; i < 3; i++) path.erase(path.end() - 1);
             func_0036A098(D_006981D8, path.c_str(), D_00697F3C, D_00714180, D_00714520, 0);
         }

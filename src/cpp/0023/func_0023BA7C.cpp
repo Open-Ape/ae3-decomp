@@ -31,7 +31,7 @@ void *func_002689E8(void *, s32) throw();
 s32 func_00253680(void *) throw();
 void func_0023B460(Animator::LodHndl *, s32) throw();
 const char *func_00253698(void *, s32) throw();
-Key func_0035AB88(const char *) throw();
+Key Octaword_fromText(const char *) throw();
 s32 func_0023C194(Animator *, const Key &, s32) throw();
 
 void func_0023BA7C(Animator *self, s32 level)
@@ -53,7 +53,7 @@ void func_0023BA7C(Animator *self, s32 level)
     s16 *index = self->levels[level - 1].indices;
     for (s32 i = 0; i < n; ++i, ++index) {
         *index = -1;
-        s32 id = func_0023C194(self, func_0035AB88(func_00253698(model, i)), 0);
+        s32 id = func_0023C194(self, Octaword_fromText(func_00253698(model, i)), 0);
         if (id >= 0)
             *index = id;
     }

@@ -48,7 +48,7 @@ struct Matrix {
     Matrix();
 };
 
-/* Layout shared with func_005EA54C. Names inferred from the effect calls. */
+/* Layout shared with SaruCar2Entity_update. Names inferred from the effect calls. */
 struct Self {
     u8 pad[0xB54];
     void *model;

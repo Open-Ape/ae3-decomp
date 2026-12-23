@@ -39,7 +39,7 @@ struct Name {
 };
 
 extern "C" {
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 extern Name D_006D2AE0, D_006D2B00;
 extern char D_006D2B20[];
 void *func_001D0A14();
@@ -54,14 +54,14 @@ struct Obj { u8 pad[4]; Data *state; };
 extern "C" void func_0019E8B4(Obj *self, s32, const char **args)
 {
     Name key;
-    func_0035AB88(&key, args[0]);
+    Octaword_fromText(&key, args[0]);
     Name first;
     first = D_006D2AE0;
     if (key == first) {
         void *item = func_00246F88(D_006D2B20, func_001D0A14());
         Data *d = self->state;
         Name name;
-        func_0035AB88(&name, args[1]);
+        Octaword_fromText(&name, args[1]);
         d->id = func_001D09D0(item, &name);
     } else {
         Name second;

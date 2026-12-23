@@ -13,7 +13,7 @@ struct Matrix { u128 x, y, z, w; };
 
 extern "C" {
 /* Vtables of the light classes and of their base. */
-extern u8 D_006A4438[], D_006A4470[], D_006A4B48[], D_006AF7B8[], D_006A4508[];
+extern u8 Scene_Ambient_vtable[], Scene_DirLight_vtable[], Scene_PointLight_vtable[], Scene_SpotLight_vtable[], D_006A4508[];
 u128 func_0044BD80(u128, s32, f32) throw();
 void func_00441F40(Matrix *) throw();
 }
@@ -82,15 +82,15 @@ struct Light {
     ~Light() { vt = D_006A4508; }
 };
 struct AmbientLight : Light {
-    AmbientLight(const Name &n) : Light(n) { vt = D_006A4438; }
+    AmbientLight(const Name &n) : Light(n) { vt = Scene_Ambient_vtable; }
 };
 struct DirectionalLight : Light {
     u128 direction;
-    DirectionalLight(const Name &n) : Light(n), direction(0) { vt = D_006A4470; }
+    DirectionalLight(const Name &n) : Light(n), direction(0) { vt = Scene_DirLight_vtable; }
 };
 struct PointLight : Light {
     u128 position;
-    PointLight(const Name &n) : Light(n), position(0) { vt = D_006A4B48; }
+    PointLight(const Name &n) : Light(n), position(0) { vt = Scene_PointLight_vtable; }
 };
 struct SpotLight : Light {
     u128 position, direction;
@@ -105,7 +105,7 @@ struct SpotLight : Light {
         direction = zero;
         color = zero;
         mask = 15;
-        vt = D_006AF7B8;
+        vt = Scene_SpotLight_vtable;
     }
 };
 

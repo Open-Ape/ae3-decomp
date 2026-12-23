@@ -9,8 +9,8 @@ struct Actor_0047EB4C {
 
 extern "C" char D_006C08D0[];
 extern "C" int sprintf(char *, const char *, ...);
-extern "C" void func_0035AB88(Name *, const char *) throw();
-extern "C" Actor_0047EB4C *func_0020B130(const Name *) throw();
+extern "C" void Octaword_fromText(Name *, const char *) throw();
+extern "C" Actor_0047EB4C *entities_find_0020B130(const Name *) throw();
 
 extern "C" bool func_0047EB4C()
 {
@@ -19,8 +19,8 @@ extern "C" bool func_0047EB4C()
     s32 i = 0;
     do {
         sprintf(buf, D_006C08D0, i++);
-        func_0035AB88(&name, buf);
-        Actor_0047EB4C *a = func_0020B130(&name);
+        Octaword_fromText(&name, buf);
+        Actor_0047EB4C *a = entities_find_0020B130(&name);
         if (a != 0 && a->state != 3) {
             return false;
         }

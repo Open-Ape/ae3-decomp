@@ -43,7 +43,7 @@ Handle *func_00344D90(Actor *);
 void func_00349B2C(void *, const char *);
 f32 func_003317FC(f32);
 void func_003452F8(Actor *, s128, f32 (*)(f32), f32, f32);
-f32 func_0036DA14(f32);
+f32 fastSin(f32);
 void func_0020C0F8(f32, f32, f32, f32);
 s32 func_003439A0(Actor *, s32);
 void *func_003287B4(Owner *);
@@ -76,7 +76,7 @@ void *func_0058BE6C(State *self)
     }
 
     if (frame >= 21.0f && frame <= 34.0f)
-        self->wave = func_0036DA14(((frame - 21.0f) / 13.0f) * 6.2831855f) * 10.0f;
+        self->wave = fastSin(((frame - 21.0f) / 13.0f) * 6.2831855f) * 10.0f;
     else
         self->wave = 0.0f;
     if (frame > 28.0f && !self->faded) {

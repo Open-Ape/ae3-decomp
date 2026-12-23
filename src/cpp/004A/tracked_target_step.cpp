@@ -82,7 +82,7 @@ struct Self { void *vt; Action *action; };
 extern "C" {
 extern const Name D_006CEF10, D_006CEF30;
 extern const s128 D_006CE780;
-s32 func_0020B470(Handle *);
+s32 EntityHandle_isValid(Handle *);
 Part *func_0020B468(Handle *);
 s32 func_00183240(void *, s32);
 s32 func_0017C39C(void *, s32);
@@ -96,7 +96,7 @@ s32 func_004A197C(Self *self, void *ctx)
     Header *header = action->actor->header;
     name = D_006CEF30;
     if (header->matches(name)) {
-        if (func_0020B470(&action->source)) {
+        if (EntityHandle_isValid(&action->source)) {
             if (func_0020B468(&self->action->source)->valid()) {
                 Part *part = func_0020B468(&self->action->source);
                 Part *child = part->vt->find(part, D_006CE780);

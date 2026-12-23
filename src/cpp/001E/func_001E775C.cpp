@@ -49,7 +49,7 @@ struct Owner {
 };
 
 extern "C" {
-Name func_0035AB88(const char *s) throw();
+Name Octaword_fromText(const char *s) throw();
 s32 func_001E19E8(void *a, const Name &n) throw();
 s32 func_001E1BB0(void *a) throw();
 }
@@ -57,7 +57,7 @@ s32 func_001E1BB0(void *a) throw();
 extern "C" void func_001E775C(Owner *self, void *arg)
 {
     for (Iter it = self->tree->begin(); it != self->tree->end(); ++it) {
-        func_001E19E8(arg, func_0035AB88(it->first.c_str()));
+        func_001E19E8(arg, Octaword_fromText(it->first.c_str()));
     }
     func_001E1BB0(arg);
 }

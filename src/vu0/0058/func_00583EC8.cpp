@@ -97,7 +97,7 @@ void func_00357194(Targets *, Factory *);
 void func_00349B50(Body **, const char *);
 void func_003497A8(Body **, s32);
 s32 func_00350970();
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void *func_00165494(Handle *, s128 *, s128, s128, s128);
 void func_0020C0F8(f32, f32, f32, f32);
 void func_00349EC8(Body **, s32, f32);
@@ -186,7 +186,7 @@ extern "C" s32 func_00583EC8(State *self, u8 fire, u8 aim, s32 kind, Factory *fa
             position = (s128)__builtin_mips5900_vadd(15, (Vec)position, drop, drop);
         }
         Handle handle;
-        Name effect = func_0035AB88(D_0070A330);
+        Name effect = Octaword_fromText(D_0070A330);
         /* matching device: build the uniform effect scale with a zero W lane. */
         s128 size = m2c_ee_vec4_bits(1.5f, 1.5f, 1.5f, zero);
         func_00165494(&handle, &effect.lo, position, size, (s128)body->direction);

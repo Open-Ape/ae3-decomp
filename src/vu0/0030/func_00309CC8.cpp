@@ -130,9 +130,9 @@ void func_0028EA44(Menu *);
 void func_0028ED00(Menu *);
 Item *func_0028EB48(Menu *, s32, s32);
 /* matching device: the matched definition returns the name by value; here the caller names its storage. */
-void func_0035AB88(Name *, const char *) throw();
+void Octaword_fromText(Name *, const char *) throw();
 /* matching device: the same function by value, for names that are built in place. */
-Name MakeName(const char *) throw() asm("func_0035AB88");
+Name MakeName(const char *) throw() asm("Octaword_fromText");
 s32 func_00362178(const Name &);
 s32 func_00362A4C(const char *, bool);
 void func_00362C94(s32);
@@ -198,12 +198,12 @@ extern "C" void func_00309CC8(Obj *self, Step *step)
         if ((u8)func_0037052C(s->handle)) {
             func_00362D14(s->handle, 0);
             func_00362C1C(s->handle);
-            func_0035AB88(&aux, "");
+            Octaword_fromText(&aux, "");
             s->name = aux;
         }
         s->playing = false;
         s->flag = false;
-        func_0035AB88(&aux, bgm);
+        Octaword_fromText(&aux, bgm);
         s->name = aux;
         s->handle = func_00362A4C(bgm, true);
         s->volume = 1.0f;
@@ -239,7 +239,7 @@ extern "C" void func_00309CC8(Obj *self, Step *step)
                 self->menu.slots.set(slot, D_00696C60[self->team->id[i][j]]);
                 self->names[i][j].release();
                 sprintf(text, "ape_name%d", D_00696690[j][self->team->id[i][j]].id);
-                func_0035AB88(&temp, "default");
+                Octaword_fromText(&temp, "default");
                 self->names[i][j].set(func_001E8BE8("monkeytext", text, temp));
                 func_001E7708(self->names[i][j].text(), Vec4(0.6f, 0.6f, 1.0f, 1.0f));
                 func_001E744C(self->names[i][j].text(), 1);
@@ -263,7 +263,7 @@ extern "C" void func_00309CC8(Obj *self, Step *step)
             for (s32 j = 0; j < 2; ++j) {
                 self->slot[i][j] = func_0025D6A4(self->models, D_00696690[j][self->team->id[i][j]].id);
                 func_0025D878(self->models, self->slot[i][j], 1);
-                func_0035AB88(&temp, "default");
+                Octaword_fromText(&temp, "default");
                 self->actor[i][j] = func_0025DEA4(self->models, self->slot[i][j], temp);
                 temp.a = D_00704650.a;
                 temp.b = D_00704650.b;
@@ -292,7 +292,7 @@ extern "C" void func_00309CC8(Obj *self, Step *step)
         for (s32 i = 0; i < 2; ++i) {
             if (func_0038AA78(&D_00699D38[i], 0) == 5) {
                 Name temp;
-                func_0035AB88(&temp, "COM3_NSYS_OK");
+                Octaword_fromText(&temp, "COM3_NSYS_OK");
                 func_00362178(temp);
                 self->menu.slots.state[0] = -1;
                 func_0025B284(step, 5);

@@ -75,11 +75,11 @@ struct Target {
 
 extern const Name D_007192B0;
 extern "C" {
-void func_0035AB88(Name *, const char *) throw();
+void Octaword_fromText(Name *, const char *) throw();
 s32 func_0037E32C(void *node, const Name &key, char *text, Name *id) throw();
 Handle *func_00165578(Handle *, const Name &, v4si) throw();
 Handle *func_0016563C(Handle *, const Name &, const Matrix *) throw();
-s32 func_0037A7AC(void) throw();
+s32 isDebugDisplayOn(void) throw();
 void func_00247FC8(DbgDraw *, const Matrix *, v4si) throw();
 }
 
@@ -99,16 +99,16 @@ extern "C" void func_0037B540(Target *t, void *node)
         Matrix m;
         u8 ok = t->GetMatrix(id.v[0], &m);
         if (ok) {
-            func_0035AB88(slot, text);
+            Octaword_fromText(slot, text);
             /* matching device: prepare the result address before the name argument. */
             Handle *dest = &result;
             asm("" : "+r"(dest));
             func_0016563C(dest, *slot, &m);
-            if (func_0037A7AC())
+            if (isDebugDisplayOn())
                 func_00247FC8(&GetD_0072C6E0(), &m, MakeVec4(1.0f, 0.0f, 0.0f, 1.0f));
             return;
         }
     }
-    func_0035AB88(slot, text);
+    Octaword_fromText(slot, text);
     func_00165578(&result, *slot, t->pos);
 }

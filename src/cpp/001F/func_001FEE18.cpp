@@ -41,7 +41,7 @@ void func_001E74CC(void *, s32);
 void func_001E3F58(void *, s32);
 void func_001E7708(void *, m2c_ee_v4si);
 Record *func_0025C2FC(void *, s32, s32, s32 *);
-void func_0035AB88(QuadwordPair *, const char *);
+void Octaword_fromText(QuadwordPair *, const char *);
 s32 func_001F6F88(void *, Selection *);
 }
 
@@ -101,7 +101,7 @@ extern "C" void func_001FEE18(Panel *self, u32 index, Selection *choice)
         ROW->icon[0] = func_001E8D68(D_006DDC88, (s32)D_006DDCA8);
     } else {
         sprintf(key, D_006DDCB0, best->id);
-        func_0035AB88(&desc, D_006DDCC0);
+        Octaword_fromText(&desc, D_006DDCC0);
         ROW->icon[0] = func_001E8BE8(D_006DDCC8, key, desc);
     }
 #ifdef VERSION_SCPS_15096

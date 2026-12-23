@@ -13,8 +13,8 @@ void func_0010BCD0();
 void func_0010CD14();
 void func_0010DF0C();
 void func_0020AD90();
-void func_0020AF68();
-void func_0020B0C4(s32);
+void Entity_kill();
+void entities_killKinds(s32);
 void func_0026CCF0(f32);
 void func_0026CD6C(f32);
 void func_00442374();
@@ -48,11 +48,11 @@ void func_0044BBC0(void *arg0) {
 #endif
         func_0026CD6C(0.5f);
         func_0010DF0C(arg0 + 0x94);
-        func_0020AF68(arg0);
+        Entity_kill(arg0);
         func_00108A08(0.0f);
         func_001085EC();
         func_0020AD90(sp, 7, 0, 0, 0);
-        func_0020B0C4(M2C_FIELD(sp, s32 *, 0x0));
+        entities_killKinds(M2C_FIELD(sp, s32 *, 0x0));
         func_00105634();
         break;
 

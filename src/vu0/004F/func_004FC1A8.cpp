@@ -116,7 +116,7 @@ extern "C" {
 extern u8 D_006AEB48[];
 s32 func_001BEAB8();
 s32 func_00246F88(const char *, s32);
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 Settings *func_001BEA74(s32, const Name *);
 s32 func_0023C194(Model *, const Name *, s32);
 }
@@ -143,10 +143,10 @@ extern "C" void func_004FC1A8(Obj *self, Model *model, const Name *name, const c
 
     s32 table = func_00246F88("animsimSpring.exdb", func_001BEAB8());
     Name key;
-    func_0035AB88(&key, settingsName);
+    Octaword_fromText(&key, settingsName);
     Settings *settings = func_001BEA74(table, &key);
     if (!settings) {
-        func_0035AB88(&key, "chief");
+        Octaword_fromText(&key, "chief");
         settings = func_001BEA74(table, &key);
     }
 

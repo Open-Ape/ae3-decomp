@@ -38,8 +38,8 @@ void func_00275F78(Model *, const Matrix *);
 void func_00276234(Model *, const Vector *);
 s32 func_00277D0C(Model *, const Name *, Matrix *);
 Matrix *func_00359E74(Matrix *, Vec);
-f32 func_0036DA14(f32);
-f32 func_0036DBF4(f32);
+f32 fastSin(f32);
+f32 fastCos(f32);
 Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 s128 func_0044BD3C(f32, f32, f32, f32);
 const Name *func_004A06CC();
@@ -137,8 +137,8 @@ static inline Matrix toMatrix(Vec q)
 static inline Matrix rotationY(f32 angle)
 {
     Matrix m;
-    f32 s = func_0036DA14(angle);
-    f32 c = func_0036DBF4(angle);
+    f32 s = fastSin(angle);
+    f32 c = fastCos(angle);
     u128 x = pack(c, 0.0f, -s, 0.0f);
     u128 y = (u128)func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f);
     u128 z = (u128)func_0044BD3C(s, 0.0f, c, 0.0f);

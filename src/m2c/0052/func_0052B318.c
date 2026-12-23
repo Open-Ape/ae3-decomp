@@ -16,7 +16,7 @@ struct Item_002A8F60 *func_002A8F60();
 struct S_002A91D8;
 struct S_002A91D8 *func_002A91D8();
 typedef struct { s128 a, b; } Name;
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void func_003634D8();
 void func_003639AC();
 s32 func_003704E8();
@@ -85,7 +85,7 @@ void func_0052B318(void *self)
             (GetX(Rotate(point)) * 0.5f) + 0.5f);
         if (M2C_FIELD(self, u8 *, 0x112) != 0) {
             M2C_FIELD(self, _Bool *, 0x112) = 0U;
-            name = func_0035AB88((const char *)&D_006F11C0);
+            name = Octaword_fromText((const char *)&D_006F11C0);
             entry = func_002A8F60(M2C_FIELD(self, void **, 0x114), &name);
             if (entry != NULL) {
                 M2C_FIELD(entry, _Bool *, 0x25) = 0;
@@ -102,7 +102,7 @@ void func_0052B318(void *self)
                     func_003634D8();
                 }
             }
-            name = func_0035AB88((const char *)M2C_FIELD(info, const char **, 0));
+            name = Octaword_fromText((const char *)M2C_FIELD(info, const char **, 0));
             func_002085B4(&name);
         }
     }

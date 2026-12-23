@@ -6,7 +6,7 @@ typedef struct { N *h0; } L;
 typedef struct { u8 pad[0xF0]; s32 hF0; s32 hF4; L *hF8; } T;
 extern char D_006CD608[];
 extern s8 D_006CD610[];
-void func_0035AB88(T *, const char *);
+void Octaword_fromText(T *, const char *);
 void func_0015E554(void *);
 void func_0015EE60(void *);
 s32 func_0015FE90(s8 *);
@@ -18,7 +18,7 @@ void func_0015F40C(T *p, s32 v) {
     u8 tmp[16]; /* matching device: retail reserves 16 unused stack bytes */
     L *l;
     N *n;
-    func_0035AB88(p, D_006CD608);
+    Octaword_fromText(p, D_006CD608);
     func_0015E554((u8 *)p + 0x20);
     func_0015EE60((u8 *)p + 0x40);
     p->hF0 = func_0015FE90(D_006CD610);

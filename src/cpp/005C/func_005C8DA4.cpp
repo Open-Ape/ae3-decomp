@@ -41,11 +41,11 @@ extern "C" {
 void *func_002716BC();
 /* matching device: the matched definition returns the address as s32. */
 void *func_00271764();
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 /* matching device: the matched definition declares the name address as s32. */
 void func_00371424(void *, void *, s32);
 void func_0037A7D0(const Name &);
-void func_0037D820(void *, const Name &);
+void MessagePipe_send(void *, const Name &);
 extern Name D_00716D80, D_00716DA0, D_00716DC0, D_00716DE0;
 extern char D_00716E00[];
 
@@ -62,8 +62,8 @@ void func_005C8DA4(Self *self)
     bool on = !self->toggle.enabled;
     Switch *toggle = &self->toggle;
     toggle->set(on);
-    func_0035AB88(&key, D_00716E00);
-    func_0037D820(self->target, key);
+    Octaword_fromText(&key, D_00716E00);
+    MessagePipe_send(self->target, key);
     if (self->visible) {
         key = D_00716D80;
         func_0037A7D0(key);

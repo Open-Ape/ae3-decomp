@@ -6,7 +6,7 @@
 typedef float Vec __attribute__((vector_size(16)));
 /* The two packed comparisons cover the same 32 bytes as the name constructor. */
 typedef struct { s128 lo, hi; } Name;
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 u128 func_0037A948(void);
 f32 func_004748AC(Vec, Vec);
 extern const char D_0071B1D8[];
@@ -20,7 +20,7 @@ s32 func_006058FC(void *obj)
     /* matching device: establish the default result before testing the count. */
     __asm__("" : "+r"(result), "+r"(self));
     if (M2C_FIELD(self, s32 *, 0x8B0) >= 3) {
-        Name key = func_0035AB88(D_0071B1D8);
+        Name key = Octaword_fromText(D_0071B1D8);
         s32 same = 0;
         result = 1;
         /* matching device: compare each half with the packed EE equality helper. */

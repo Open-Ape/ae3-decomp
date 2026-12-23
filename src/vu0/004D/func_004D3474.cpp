@@ -42,12 +42,12 @@ extern const char D_006DEAA0[]; /* itm_1up_girl */
 void func_002465D0(Sound *);
 void func_00267DC0(Model *, s32, f32, f32);
 Model *func_0027F8CC(void *, const Name &, const Rows &, s32);
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 void func_00441F40(Rows *);
 void func_004D3474(Pickup *self, u32 kind);
 }
 
-static inline Name toName(const char *text) { return func_0035AB88(text); }
+static inline Name toName(const char *text) { return Octaword_fromText(text); }
 
 /* matching device: the scratch matrix is a default argument, so its stack slot stays reserved
  * until the caller's expression ends. */

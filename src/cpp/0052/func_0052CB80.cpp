@@ -43,7 +43,7 @@ struct Pad { u8 pad[4]; };
 extern "C" {
 extern Pad D_00699D38;
 extern const char D_006F11C0[];
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 Item *func_002A8F60(void *, const Name &);
 void func_002A8930(Item *, s32);
 s32 func_0038AA78(Pad *, s32);
@@ -59,7 +59,7 @@ extern "C" void func_0052CB80(Menu *self)
             if (self->dialog)
                 self->dialog->vt->destroy(self->dialog);
             self->dialog = 0;
-            Item *p = func_002A8F60(self->page, func_0035AB88(D_006F11C0));
+            Item *p = func_002A8F60(self->page, Octaword_fromText(D_006F11C0));
             if (p)
                 func_002A8930(p, 1);
             p = func_002A8F60(self->page, self->n220);

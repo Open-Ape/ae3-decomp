@@ -63,7 +63,7 @@ struct Item {
 };
 
 extern "C" {
-void func_0035AB88(Name *, const char *);
+void Octaword_fromText(Name *, const char *);
 s32 atoi(const char *);
 f32 atoff(const char *);
 s32 strcmp(const char *, const char *);
@@ -205,12 +205,12 @@ void func_0019A110(Toggle *, s32);
 s32 func_00275ED4(Model *, s32);
 Matrix func_00277E6C(Model *, Name *);
 void func_0027641C(Matrix *, Model *, Name *);
-void *func_00239090(Name *, const char *, s128, s128, void *);
+void *StoneEntity_006AEA10_create(Name *, const char *, s128, s128, void *);
 s32 func_0023944C(void *, void **);
-void func_00238F88(Name *, const char *, s128, s128, void *, void *);
-void func_00239290(Name *, const char *, s128, s128, void *, void *);
-void func_00238F04(Name *, const char *, s128, s128, void *);
-void func_00239114(Name *, const char *, s128, void *);
+void MissileEntity_create(Name *, const char *, s128, s128, void *, void *);
+void ReturnBulletEntity_create(Name *, const char *, s128, s128, void *, void *);
+void BulletEntity_006AEAB8_create(Name *, const char *, s128, s128, void *);
+void ShockWaveEntity_create(Name *, const char *, s128, void *);
 }
 
 static inline void attach(Channel &channel, Slot &slot)
@@ -275,12 +275,12 @@ extern "C" void func_00179E20(Actor *self, s32 count, const char **args)
     Matrix matrix;
     Vec difference;
     s128 facing, nearPoint, farPoint;
-    func_0035AB88(&key, args[0]);
+    Octaword_fromText(&key, args[0]);
     name = D_006CEA30;
     if (key.firstMatch(name)) {
         f32 scale = count >= 3 ? atoff(args[2]) : 1.0f;
         s128 pos = func_00275FF8(self->model)->pos;
-        func_0035AB88(&other, args[1]);
+        Octaword_fromText(&other, args[1]);
         func_0036252C(&other, pos, 64, 64, 0, 0, 0, scale);
         return;
     }
@@ -288,13 +288,13 @@ extern "C" void func_00179E20(Actor *self, s32 count, const char **args)
     if (key == other) {
         f32 scale = count >= 3 ? atoff(args[2]) : 1.0f;
         s128 *pos = &func_00275FF8(self->model)->pos;
-        func_0035AB88(&name, args[1]);
+        Octaword_fromText(&name, args[1]);
         func_0018C12C(&self->sound, &name, pos, scale);
         return;
     }
     other = D_006CEA70;
     if (key == other) {
-        func_0035AB88(&name, args[1]);
+        Octaword_fromText(&name, args[1]);
         self->name = name;
         self->amount = count >= 3 ? atoff(args[2]) : 0.0f;
         return;
@@ -306,7 +306,7 @@ extern "C" void func_00179E20(Actor *self, s32 count, const char **args)
     }
     other = D_006CEAB0;
     if (key == other) {
-        func_0035AB88(&name, args[1]);
+        Octaword_fromText(&name, args[1]);
         func_0018BEDC(&self->effect, &name, func_00275FF8(self->model), args[2][0] == 'k' ? 3 : 1);
         return;
     }
@@ -545,20 +545,20 @@ extern "C" void func_00179E20(Actor *self, s32 count, const char **args)
         return;
     other = D_006CECB0;
     if (key.firstMatch(other)) {
-        func_0035AB88(&name, args[2]);
+        Octaword_fromText(&name, args[2]);
         new (&matrix) Matrix(func_00277E6C(self->model, &name));
         s128 end = project(self->target, matrix.pos, (Vec)self->model->forward);
         block = D_006CECD0;
-        func_00239090(&block.value, args[1], matrix.pos, end, self->owner);
+        StoneEntity_006AEA10_create(&block.value, args[1], matrix.pos, end, self->owner);
         return;
     }
     other = D_006CECF0;
     if (key == other) {
-        func_0035AB88(&name, args[2]);
+        Octaword_fromText(&name, args[2]);
         new (&matrix) Matrix(func_00277E6C(self->model, &name));
         s128 end = project(self->target, matrix.pos, (Vec)self->model->forward);
         block = D_006CED10;
-        void *effect = func_00239090(&block.value, args[1], matrix.pos, end, self->owner);
+        void *effect = StoneEntity_006AEA10_create(&block.value, args[1], matrix.pos, end, self->owner);
         if (!D_0072C838) {
             D_0072CA38 = D_006AB6E0;
             D_0072C838 = 1;
@@ -568,7 +568,7 @@ extern "C" void func_00179E20(Actor *self, s32 count, const char **args)
     }
     other = D_006CED30;
     if (key == other) {
-        func_0035AB88(&name, args[2]);
+        Octaword_fromText(&name, args[2]);
         new (&matrix) Matrix(func_00277E6C(self->model, &name));
         /* matching device: stage the direction and parameter around the name copy. */
         s128 forward;
@@ -576,12 +576,12 @@ extern "C" void func_00179E20(Actor *self, s32 count, const char **args)
         name = D_006CED50;
         void *param;
         __builtin_memcpy(&param, &self->param, sizeof(param));
-        func_00238F88(&name, args[1], matrix.pos, forward, param, self->owner);
+        MissileEntity_create(&name, args[1], matrix.pos, forward, param, self->owner);
         return;
     }
     other = D_006CED70;
     if (key == other) {
-        func_0035AB88(&name, args[2]);
+        Octaword_fromText(&name, args[2]);
         new (&matrix) Matrix(func_00277E6C(self->model, &name));
         /* matching device: stage the direction and parameter around the name copy. */
         s128 forward;
@@ -589,21 +589,21 @@ extern "C" void func_00179E20(Actor *self, s32 count, const char **args)
         name = D_006CED90;
         void *param;
         __builtin_memcpy(&param, &self->param, sizeof(param));
-        func_00239290(&name, args[1], matrix.pos, forward, self->owner, param);
+        ReturnBulletEntity_create(&name, args[1], matrix.pos, forward, self->owner, param);
         return;
     }
     other = D_006CEDB0;
     if (key == other) {
-        func_0035AB88(&name, args[2]);
+        Octaword_fromText(&name, args[2]);
         new (&matrix) Matrix(func_00277E6C(self->model, &name));
         s128 dir = forwardAxis(*func_00275FF8(self->model));
         block = D_006CEDD0;
-        func_00238F04(&block.value, args[1], matrix.pos, dir, self->owner);
+        BulletEntity_006AEAB8_create(&block.value, args[1], matrix.pos, dir, self->owner);
         return;
     }
     other = D_006CEDF0;
     if (key == other) {
-        func_0035AB88(&name, args[2]);
+        Octaword_fromText(&name, args[2]);
         func_0027641C(&matrix, self->model, &name);
         /* matching device: load the model pointer before the effect name address. */
         Model *model;
@@ -611,6 +611,6 @@ extern "C" void func_00179E20(Actor *self, s32 count, const char **args)
         s128 source = model->pos;
         s128 pos = setY(matrix.pos, getY(source));
         block = D_006CEE10;
-        func_00239114(&block.value, args[1], pos, self->owner);
+        ShockWaveEntity_create(&block.value, args[1], pos, self->owner);
     }
 }

@@ -49,12 +49,12 @@ static inline bool equalCopy(const Name &key, Name &copy, const Name &name)
 
 extern "C" {
 extern const Name D_0071BAC0, D_0071BAE0;
-Name func_0035AB88(const char *);
+Name Octaword_fromText(const char *);
 }
 
 extern "C" void func_006041F0(void *, void *, const char **text)
 {
-    Name name = func_0035AB88(*text);
+    Name name = Octaword_fromText(*text);
     Name copy;
     if (!equalCopy(name, copy, D_0071BAC0))
         copy = D_0071BAE0; /* The second comparison is unused, only its copy remains. */

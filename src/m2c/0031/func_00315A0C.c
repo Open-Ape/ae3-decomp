@@ -4,7 +4,7 @@
 void *_Znwj(u32);
 s32 func_00316F6C(void *);
 void *func_003177D0(const void *);
-void func_005714B0(void *, s32, s32, s128, s128, s32, s32, s32, s32);
+void MonkeyEntity_construct(void *, s32, s32, s128, s128, s32, s32, s32, s32);
 
 void *func_00315A0C(const void *owner, s128 arg1, s128 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6)
 {
@@ -25,7 +25,7 @@ void *func_00315A0C(const void *owner, s128 arg1, s128 arg2, s32 arg3, s32 arg4,
         volatile s128 *ptr = key;
         /* matching device: hold the first packed argument until the key pointer is ready. */
         asm("" : "+r"(left));
-        func_005714B0(object, (s32)parent, (s32)ptr, left, right, arg3, arg4, arg5, arg6);
+        MonkeyEntity_construct(object, (s32)parent, (s32)ptr, left, right, arg3, arg4, arg5, arg6);
         return object;
     }
     return 0;
