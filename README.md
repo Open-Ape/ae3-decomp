@@ -6,6 +6,7 @@
 <a href="https://bytematch.dev/Open-Ape/ae3-decomp/SCUS_975.01"><img src="https://bytematch.dev/Open-Ape/ae3-decomp.svg?mode=shield&label=NTSC-U&measure=matched_code_percent&version=SCUS_975.01" alt="NTSC-U: matched code"></a>
 <a href="https://bytematch.dev/Open-Ape/ae3-decomp/SCES_536.42"><img src="https://bytematch.dev/Open-Ape/ae3-decomp.svg?mode=shield&label=PAL&measure=matched_code_percent&version=SCES_536.42" alt="PAL: matched code"></a>
 <a href="https://bytematch.dev/Open-Ape/ae3-decomp/SCPS_150.96"><img src="https://bytematch.dev/Open-Ape/ae3-decomp.svg?mode=shield&label=NTSC-J&measure=matched_code_percent&version=SCPS_150.96" alt="NTSC-J: matched code"></a>
+<a href="#names"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FOpen-Ape%2Fae3-decomp%2Fmain%2Fdocs%2Fprogress%2Fnames.json" alt="Functions with a real name"></a>
 <a href="https://github.com/Open-Ape/ae3-decomp/actions/workflows/check.yml"><img src="https://github.com/Open-Ape/ae3-decomp/actions/workflows/check.yml/badge.svg" alt="Repository check"></a>
 <a href="https://discord.gg/NeUzz78wzC"><img src="https://img.shields.io/badge/Discord-join%20us-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
 </p>
@@ -30,6 +31,22 @@ Every function of the game is matched, in all three versions.
 | PAL | `SCES_536.42` | 27,163 of 27,163 (100.00 %) | 100.00 % |
 | NTSC-J | `SCPS_150.96` | 26,985 of 26,985 (100.00 %) | 100.00 % |
 
+### Names
+
+Matching is done; giving the functions real names is the main work now. A function without one is called after its NTSC-U
+address (`func_0021AFB8`).
+
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="docs/progress/names-dark.svg">
+<img src="docs/progress/names-light.svg" width="680" alt="How many functions have a real name: all, the game's own code, the libraries">
+</picture>
+
+The names come from the game itself where it shows them: 310 classes are called what the original program calls them
+([docs/game/classes.md](docs/game/classes.md) gives the reason for each). The others say what a function does.
+[docs/contributing/style.md](docs/contributing/style.md#names) explains how to add one.
+
+### What the numbers mean
+
 The sources are C and C++, except for 28 functions (5,524 bytes) that were assembly in the original program and are
 assembly here too (`src/asm/`): MPEG motion compensation, program entry, exception and thread switching, `setjmp` and
 `longjmp`, a cache routine and a kernel call. Another 164, nearly all of them kernel call stubs, were assembly as well;
@@ -45,10 +62,8 @@ What the numbers do not say:
 - **Data.** The game's tables, models, text and VU microcode are not in this repository. The sources refer to them by
   address.
 - **Linking.** No complete executable is linked yet. The functions are compared one by one.
-- **Names.** 4,486 of the 27,163 functions have a real name, and 310 classes of the game are called after what the
-  original program calls them; [docs/game/classes.md](docs/game/classes.md) gives the reason for each. The other functions
-  are named after their NTSC-U address (`func_0021AFB8`), and many types are placeholders. Making the sources readable is
-  the main work now ([docs/ROADMAP.md](docs/ROADMAP.md)).
+- **Types.** Many structs and variables still have the placeholders of the decompiler. Making the sources readable is the
+  goal of the present work ([docs/ROADMAP.md](docs/ROADMAP.md)).
 - **Help for the compiler.** Many functions match only with a *matching device* in the source (a register pin, an empty
   asm statement, a volatile access; marked in about 4,500 of 21,100 source files) or with an extra compiler option for
   their folder (about 1,350 functions). Some vector routines are one asm block that follows the retail instructions. See

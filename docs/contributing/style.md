@@ -8,6 +8,8 @@
 - Give a new name with `python3 tools/rename.py OLD NEW "reason"` (`--write` does it, a list in a file does many at once). It
   changes sources, headers, documents, file names and the lists in `config/` for all three versions, and refuses a name that is
   taken. Then build and compare what was touched ([workflow.md](workflow.md)).
+- `python3 tools/names_progress.py` counts the functions that have a real name; `--write` brings the picture and the badge in
+  the README up to date.
 - `config/symbol_addrs.txt` holds known names. 811 Sony SDK / C library functions were named by
   `tools/name_sdk_functions.py`: 466 long ones by their code hash in PS2Recomp's symbol database alone, 345 short ones
   (`--short`) by hash, SDK release and place among the functions of the same library. Where that left two names or more,
