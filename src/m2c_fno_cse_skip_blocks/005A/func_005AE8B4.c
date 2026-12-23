@@ -13,7 +13,7 @@ typedef struct Obj { u8 pad0[0x20]; Body *body; } Obj;
 extern f32 D_00649920;
 int func_00350988(void);
 s32 func_00326194(Body *, s32, s32, f32);
-void func_0035127C(Obj *, s32);
+s32 func_0035127C(Obj *, s32);
 void func_00344D30(Body *);
 void func_00342690(s32);
 

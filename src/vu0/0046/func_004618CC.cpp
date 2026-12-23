@@ -67,7 +67,7 @@ void func_0010CD14(void *);
 void func_0010D080(void *, s128);
 void func_0010D0BC(void *, s128);
 s32 func_00221668(Target *);
-void func_0028565C(Results *, s128, s128, Object *, s32, f32);
+void func_0028565C(Results *, s128, s128, f32, Object *, s32);
 void func_0044BE94(Results *);
 void func_004618CC(Object *self);
 }
@@ -83,7 +83,7 @@ void func_004618CC(Object *self)
     Vec from = D_0072DD10 * self->position;
     Vec to = D_0072DD10 * end;
     Results hits;
-    func_0028565C(&hits, (s128)from, (s128)to, self, 4, 5.0f);
+    func_0028565C(&hits, (s128)from, (s128)to, 5.0f, self, 4);
     Object *owner = self;
     for (s32 i = 0; i < hits.count; ++i) {
         Target *target = hits.items[i].target;

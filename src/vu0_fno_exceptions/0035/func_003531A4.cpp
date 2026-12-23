@@ -74,7 +74,6 @@ struct Group {
 extern "C" {
 void func_00352CA4(Group *) throw();
 void func_0035368C(Group *, Query *) throw();
-/* matching device: the radius comes second here, which orders the two argument loads; other callers declare it last. The registers are the same. */
 HitList func_0028552C(s128, f32, void *, s32) throw();
 /* matching device: the argument is declared as a pointer; the definition takes it as s32. */
 s32 func_00221668(Actor *) throw();
@@ -86,8 +85,7 @@ s32 func_00352AF8(Group *, Item *) throw();
 s32 func_00346D54(s32) throw();
 /* matching device: the fourth argument is declared as s32; the definition takes it as u8. */
 void func_003475C0(s32, s128, s128, s32, f32, f32, f32) throw();
-/* matching device: the flag is an s32 ahead of the radius; the definition takes it last, as u8. The registers are the same. */
-void func_00347580(s32, s128, s32, f32) throw();
+void func_00347580(s32, s128, f32, u8) throw();
 }
 
 static inline s32 lesser(s32 a, s32 b)
@@ -181,7 +179,7 @@ extern "C" s32 func_003531A4(Group *self, Query *query, s32 wanted, u8 clear)
     if (func_00346D54(1)) {
         func_003475C0(1, query->center, query->direction, 0, query->radius, query->nearRange, query->farRange);
         for (s32 i = 0; i < self->count; ++i)
-            func_00347580(1, self->items[i]->position, 0, 5.0f);
+            func_00347580(1, self->items[i]->position, 5.0f, 0);
     }
     return added;
 }

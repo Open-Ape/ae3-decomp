@@ -8,7 +8,7 @@ struct GetyouOwner {
 };
 
 struct B_0034C9A8;
-typedef void (B_0034C9A8::*Handler)();
+typedef s32 (B_0034C9A8::*Handler)();
 
 extern "C" {
 extern char D_006B3A68[];

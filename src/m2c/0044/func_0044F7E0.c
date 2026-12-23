@@ -3,7 +3,7 @@
 
 M2C_UNK func_001043E8(void *, s32, M2C_UNK);
 void *func_0020B130(s32);
-extern M2C_UNK (*D_006A3568)();
+extern void (*D_006A3568)(void);
 
 void func_0044F7E0(void *arg0) {
     s32 temp_s0;

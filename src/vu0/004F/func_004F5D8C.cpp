@@ -115,9 +115,9 @@ void func_00238C80(Handle *, u128, Pair, u128, f32);
 s32 func_00238D48(u128, Pair);
 void func_00239494(void *, u32, Message);
 void func_0020AF68(Obj *);
-void func_0028552C(SphereList *, u128, Obj *, s32, f32);
+void func_0028552C(SphereList *, u128, f32, Obj *, s32);
 void func_002855C4(LineList *, u128, u128, Obj *, s32);
-void func_0028565C(CapsuleList *, u128, u128, Obj *, s32, f32);
+void func_0028565C(CapsuleList *, u128, u128, f32, Obj *, s32);
 void func_0044BE94(void *);
 s32 func_00207F84();
 extern Impact D_00693E90;
@@ -207,7 +207,7 @@ void func_004F5D8C(Obj *self)
         switch (self->mode) {
         case 0: {
             SphereList list;
-            func_0028552C(&list, self->position, self->source, 4, self->params->radius);
+            func_0028552C(&list, self->position, self->params->radius, self->source, 4);
             for (s32 i = 0; i < list.count; ++i) {
                 Hit hit;
                 Obj *target = list.entries[i].target;
@@ -257,7 +257,7 @@ void func_004F5D8C(Obj *self)
         }
         case 2: {
             CapsuleList list;
-            func_0028565C(&list, self->previous, self->position, self->source, 4, self->params->radius);
+            func_0028565C(&list, self->previous, self->position, self->params->radius, self->source, 4);
             for (s32 i = 0; i < list.count; ++i) {
                 Hit hit;
                 Obj *target = list.entries[i].target;

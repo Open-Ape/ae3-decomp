@@ -37,7 +37,7 @@ s32 func_00316174(Action *, s32);
 f32 func_00313B20(Timer *);
 f32 func_00313B4C(Timer *);
 f32 func_0036DBF4(f32);
-u8 func_00276598(Model *, f32);
+void func_00276598(Model *, f32);
 void func_00569594(Action *);
 void func_00569670(Action *);
 /* The first argument is the return buffer for the 40-byte timer. */

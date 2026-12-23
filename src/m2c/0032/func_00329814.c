@@ -4,7 +4,7 @@
 void func_0031BD94(void *, f32, f32);
 void func_0031C314(s32, void *);
 s32 (***func_0032161C())(M2C_UNK);
-void func_0035179C(void *, s32, s64, void *, s32, s32, f32);
+void func_0035179C(void *, s32, s64, f32, void *, s32, s32);
 M2C_UNK **func_0041B800();
 extern s32 D_00697CF8;
 extern M2C_UNK D_006B2350;
@@ -26,7 +26,7 @@ void func_00329814(void *arg0, s64 arg1, f32 x, f32 y, f32 fparg2)
   temp_v0 = func_0041B800(0x70);
   var_s0 = temp_v0;
   new_var = *((s32 *) (((s8 *) var_s1) + 0x80));
-  func_0035179C(temp_v0, *((s32 *) (((s8 *) var_s1) + 4)), var_s2, sp, new_var, *((s32 *) (((s8 *) var_s1) + 0x84)), var_f20);
+  func_0035179C(temp_v0, *((s32 *) (((s8 *) var_s1) + 4)), var_s2, var_f20, sp, new_var, *((s32 *) (((s8 *) var_s1) + 0x84)));
   *((void **) (((s8 *) var_s0) + 0x60)) = var_s1;
   manager = D_00697CF8;
   *((M2C_UNK **) (((s8 *) var_s0) + 0)) = &D_006B2350;

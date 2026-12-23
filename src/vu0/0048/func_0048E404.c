@@ -16,7 +16,7 @@ typedef struct {
 typedef struct { List list; Message message; } Work;
 typedef s32 (*Send)(void *, void *, s32, Message *);
 
-void func_0028552C(void *, s128, void *, u8, f32);
+void func_0028552C(void *, s128, f32, void *, u8);
 void func_0044BE94(s32 *);
 extern u64 D_006A2F28;
 
@@ -37,7 +37,7 @@ void func_0048E404(void *self)
     s32 i;
 
     if (M2C_FIELD(self, s32 *, 0x58) == 0) {
-        func_0028552C(&work.list, M2C_FIELD(self, s128 *, 0xF0), self, 4, 10.0f);
+        func_0028552C(&work.list, M2C_FIELD(self, s128 *, 0xF0), 10.0f, self, 4);
         i = 0;
         if (work.list.count > 0) {
             do {

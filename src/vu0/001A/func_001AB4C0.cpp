@@ -134,7 +134,7 @@ s32 func_002460A0(void *, void *);
 /* matching device: returned by value here; the definition takes the result pointer as its first argument. */
 Matrix func_0027641C(Model *, Name *);
 /* matching device: the position is an unsigned quadword and the owner a pointer here; the matched definition uses s128 and s32. */
-void func_00285774(s32, u128, void *, s32, f32);
+void func_00285774(s32, u128, f32, void *, s32);
 /* matching device: the definition uses only the object; this caller also passes a position and a scale. */
 void func_0018C1CC(void *, Vec4 *, f32);
 }
@@ -292,14 +292,14 @@ extern "C" s32 func_001AB4C0(Actor *self, Context *ctx)
         Matrix m;
         name = D_006D4260;
         m = func_0027641C(self->model, &name) * translation(pack(0.0f, 15.0f, 0.0f, 1.0f));
-        func_00285774(4, m.w, self->owner, 999, 18.0f);
+        func_00285774(4, m.w, 18.0f, self->owner, 999);
         name = D_006D4280;
         m = func_0027641C(self->model, &name) * translation(pack(0.0f, 0.0f, -3.0f, 1.0f));
         Vec dir = self->model->direction;
         dir = __builtin_mips5900_vmulf(15, dir, 5.0f, dir);
         u128 end = m.w;
         end = (u128)__builtin_mips5900_vsub(15, (Vec)end, dir, (Vec)end);
-        func_00285774(4, end, self->owner, 184, 12.0f);
+        func_00285774(4, end, 12.0f, self->owner, 184);
     }
     Vec4 saved;
     saved.q = self->model->position;

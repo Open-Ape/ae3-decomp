@@ -83,7 +83,7 @@ struct Obj {
 static inline bool Is(s32 value, s32 wanted) { return value == wanted; }
 
 extern "C" {
-void func_0028552C(List *, u128, void *, u8, f32);
+void func_0028552C(List *, u128, f32, void *, u8);
 void func_0044BE94(List *);
 /* matching device: the direction is passed as a float vector; the definition takes u128. */
 Handle *func_00238C80(Handle *, u128, Pair *, V, f32);
@@ -99,7 +99,7 @@ void func_004FAC40(Obj *self)
     List list;
     Hit hit;
     Target *owner = self->owner;
-    func_0028552C(&list, self->position, owner, 4, self->params->radius);
+    func_0028552C(&list, self->position, self->params->radius, owner, 4);
     for (s32 i = 0; i < list.count; ++i) {
         Target *target = list.entries[i].target;
         if (target == (Target *)self || target == self->owner || target->kind == 7)

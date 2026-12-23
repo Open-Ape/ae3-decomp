@@ -34,7 +34,7 @@ struct Transform { Vec rows[4]; };
 extern "C" {
 extern s128 D_006D24D0;
 void func_00277DA8(Transform *, Model *, s32);
-void func_0028565C(Results *, Vec, Vec, void *, s32, f32);
+void func_0028565C(Results *, Vec, Vec, f32, void *, s32);
 void func_0044BE94(Results *);
 }
 
@@ -49,7 +49,7 @@ extern "C" void func_0019A388(Source *self)
     Vec start = m.rows[3];
     Vec size = __builtin_mips5900_vmulf(15, m.rows[0], 18.0f, m.rows[0]);
     Vec end = __builtin_mips5900_vsub(15, start, size, start);
-    func_0028565C(&hits, start, end, self->model->owner, 4, 3.0f);
+    func_0028565C(&hits, start, end, 3.0f, self->model->owner, 4);
 
     Message msg;
     /* matching device: retain the serial through the key and strength stores. */

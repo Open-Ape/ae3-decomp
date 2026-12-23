@@ -16,7 +16,7 @@ extern State *D_006477E8;
 extern s32 D_006981D0;
 s32 func_002029AC(void);
 s32 func_00202DE8(f32, f32);
-s32 func_00362CD4(s32);
+void func_00362CD4(s32);
 s32 func_00363924(void);
 s32 func_003695E4(s32);
 

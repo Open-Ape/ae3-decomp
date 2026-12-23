@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 FlushCache(s32);
+void FlushCache(s32);
 s32 sceSifGetOtherData(void *rd, void *src, void *dest, s32 size, s32 mode);
 
 void func_003600A8(s32 unused, void *dest, void *src, s32 size) {

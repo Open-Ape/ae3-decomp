@@ -86,7 +86,7 @@ void func_00350FA8(Name *, const char *);
 void *func_00344DA0(Body *);
 Node *func_0031AF8C(void *, Name *, s32, f32);
 void func_00349B2C(void *, const char *);
-void func_00351218(Self *);
+s32 func_00351218(Self *);
 extern void *D_00697178;
 extern const Handler D_0070D508;
 extern const char D_0070D350[]; /* "wal_s_land1" */
@@ -94,7 +94,7 @@ extern const char D_0070D510[]; /* "COM3_Glide_Cloth_Open" */
 
 /* Glide landing entry: hides the cloth, plays the landing motion, slows the body and resets its vectors, then
  * hands over to the next state. */
-void func_00596180(Self *self)
+s32 func_00596180(Self *self)
 {
     Body *body = self->body;
     void *card = D_00697178;
@@ -121,5 +121,5 @@ void func_00596180(Self *self)
     body->f240 = body->f244 = zero;
     func_00349B2C(body->sound, D_0070D510);
     self->next = D_0070D508;
-    func_00351218(self);
+    return func_00351218(self);
 }

@@ -3,7 +3,7 @@
 extern s32 func_003B7730(const void *source);
 extern u64 *func_003AFEA8(u64 *packet, const void *source);
 extern u64 *func_003AFED8(u64 *packet, const void *source);
-extern u64 *func_003AFD98(u64 *packet, u16 qwc, u8 id, u32 address, u32 vif0, u32 vif1);
+extern u64 *func_003AFD98(u64 *packet, u16 qwc, u8 id, s64 address, u32 vif0, s64 vif1);
 extern const u128 D_007207B0, D_007207C0;
 
 u64 *func_003B2EA8(u64 *packet, const void *source, u8 texture)

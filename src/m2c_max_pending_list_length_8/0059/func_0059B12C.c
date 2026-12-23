@@ -14,7 +14,7 @@ extern Key D_0070E920;
 extern const s32 D_0070E940[2];
 extern M2C_UNK D_0070E948;
 
-void func_0059B12C(void *arg0) {
+s32 func_0059B12C(void *arg0) {
     u8 sp[0x50] __attribute__((aligned(16)));
     void *var_s0;
     void *var_s1;
@@ -35,5 +35,5 @@ void func_0059B12C(void *arg0) {
     func_00334AD4((s32)(sp + 0x30));
     M2C_FIELD(var_s1, s32 *, 0x2C) = (s32) D_0070E940[0];
     M2C_FIELD(var_s1, s32 *, 0x30) = (s32) D_0070E940[1];
-    func_00351218(var_s1);
+    return func_00351218(var_s1);
 }

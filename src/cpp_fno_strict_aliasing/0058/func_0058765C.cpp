@@ -10,7 +10,7 @@ struct Action {
     Actor *actor;
     u8 pad24[8];
     Owner *owner;
-    void (Action::*update)();
+    s32 (Action::*update)();
     s32 frames;
     u8 pad3C;
     bool turn, armed;
@@ -20,7 +20,7 @@ static inline bool ready(Owner *owner) { return owner->charge <= 0.0f && owner->
 }
 
 extern "C" {
-extern void (Action::*const D_0070AB40)();
+extern s32 (Action::*const D_0070AB40)();
 s32 func_00343800(Actor *);
 s32 func_003439A0(Actor *, s32);
 s32 func_003443DC(Actor *);

@@ -27,7 +27,7 @@ extern TimerState D_006A2E20;
 
 Counter *UnlinkAlarm(Counter *p);
 s32 InsertAlarm(Counter *p);
-s32 SetNextComp(u64 t);
+void SetNextComp(u64 t);
 s32 SetT2_MODE(u32);
 
 

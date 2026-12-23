@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_001DEEA4(void *p, s32 j, s32 i);
+void func_001DEEA4(void *p, s32 j, s32 i);
 s32 func_001DF144(void *self, s32 x);
 s32 func_001DF214(void *self);
 void *func_001E96DC(void);

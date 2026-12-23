@@ -3,7 +3,7 @@
 void * _Znwj(u32);
 void func_0031BD94(void *, f32, f32);
 void func_0031C314();
-M2C_UNK func_0035179C(M2C_UNK **, s32, s64, void *, s32, s32, f32);
+M2C_UNK func_0035179C(M2C_UNK **, s32, s64, f32, void *, s32, s32);
 extern void *D_00697CF4;
 extern s32 D_00697CF8;
 extern M2C_UNK D_006B2818;
@@ -29,7 +29,7 @@ void func_0032FA90(void *arg0, f32 fparg0, f32 fparg1) {
             func_0031BD94(sp, var_f20, var_f21);
             temp_v0 = _Znwj(0x60);
             var_s0 = temp_v0;
-            func_0035179C(temp_v0, M2C_FIELD(M2C_FIELD(var_s1, void **, 0x58), s32 *, 4), M2C_FIELD(var_s1, s64 *, 0x368), sp, M2C_FIELD(var_s1, s32 *, 0x330), M2C_FIELD(var_s1, s32 *, 0x334), M2C_FIELD(M2C_FIELD(D_00697CF4, void **, 0xF0), f32 *, 0x3C));
+            func_0035179C(temp_v0, M2C_FIELD(M2C_FIELD(var_s1, void **, 0x58), s32 *, 4), M2C_FIELD(var_s1, s64 *, 0x368), M2C_FIELD(M2C_FIELD(D_00697CF4, void **, 0xF0), f32 *, 0x3C), sp, M2C_FIELD(var_s1, s32 *, 0x330), M2C_FIELD(var_s1, s32 *, 0x334));
             *var_s0 = &D_006B2818;
             func_0031C314(D_00697CF8, var_s0);
         }

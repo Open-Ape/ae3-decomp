@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_001F0268(s32);
+void func_001F0268(s32);
 M2C_UNK func_00223160(void *);
 M2C_UNK func_002A8D84(void *);
 s32 func_003704E8(s32);

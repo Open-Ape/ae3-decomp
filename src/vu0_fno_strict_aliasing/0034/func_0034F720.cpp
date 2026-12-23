@@ -69,7 +69,7 @@ void func_00239324(Name *, const char *, s128, s128, s32);
 s32 func_00351218(Action *);
 
 /* Starts the release: sets the first delay, shakes the camera and plays the start effect. */
-void func_0034F720(Action *self)
+s32 func_0034F720(Action *self)
 {
     /* matching device: vf0 supplies zero and the unit W lane. */
     register Vec unit asm("vf0");
@@ -110,6 +110,6 @@ void func_0034F720(Action *self)
         func_00239324(&name, D_00712F60, m2c_ee_pcpyld(point, low), (s128)up, D_00697CF0);
     }
     __builtin_memcpy(&self->state, &D_00712D10, sizeof(State));
-    func_00351218(self);
+    return func_00351218(self);
 }
 }

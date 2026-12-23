@@ -30,7 +30,7 @@ extern const State D_00706A80;
 extern const Name D_00706A40, D_00706A60, D_00706A90;
 Mover func_003138C4(Body *, Name, f32);
 /* matching device: the name is passed by value; the definition takes a pointer to it. */
-int func_0036252C(Name, u128, int, int, f32, int, int, int);
+s32 func_0036252C(Name, u128, int, int, u8, int, u8, f32);
 /* matching device: the mode is int here and u8 in the definition. */
 void func_003622A8(int, int);
 f32 func_00313B20(Mover *);
@@ -47,7 +47,7 @@ int func_00566584(Action *p, int arg)
         Mover r = func_003138C4(actor->body, D_00706A40, 1.0f);
         *m = r;
         u128 pos = body->pos;
-        p->effect = func_0036252C(D_00706A60, pos, 0x40, 0x40, 1.0f, 0, 0, 0);
+        p->effect = func_0036252C(D_00706A60, pos, 0x40, 0x40, 0, 0, 0, 1.0f);
     }
     p->time -= D_00635488;
     if (p->time <= 0.0f) {

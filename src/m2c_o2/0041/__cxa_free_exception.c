@@ -7,17 +7,19 @@ extern u64 D_007696A0;
 extern s32 D_00759690;
 extern s32 DIntr(void);
 extern s32 EIntr(void);
-extern s32 free(void *);
+extern void free(void *);
 
-s32 __cxa_free_exception(u8 *p) {
+void __cxa_free_exception(u8 *p) {
     if (p >= D_007596A0[0] && p < D_007596A0[64]) {
         u32 idx = (u32)(p - D_007596A0[0]) >> 10;
         s32 r = DIntr();
         D_007696A0 &= ~((u64)1 << idx);
         if ((D_00759690 = r) != 0) {
             EIntr();
+            /* matching device: keep the last call from becoming a tail jump. */
+            __asm__("");
         }
         return;
     }
-    return free(p - 0x50);
+    free(p - 0x50);
 }

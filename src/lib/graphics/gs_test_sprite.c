@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern u64 *func_003AFE58(u64 *packet, u64 reg, s32 value);
-extern u64 *func_003AFDD8(u64 *packet, u16 qwc, u8 id, u32 address);
+extern u64 *func_003AFE58(u64 *packet, u64 reg, u64 value);
+extern u64 *func_003AFDD8(u64 *packet, u16 qwc, u8 id, s64 address);
 
 /* Draw a two-corner sprite between writes to GS TEST_1. */
 u64 *func_003AFFD0(u64 *packet)

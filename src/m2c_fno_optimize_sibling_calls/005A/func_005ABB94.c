@@ -48,7 +48,7 @@ typedef struct {
 s128 func_0047DACC(s128, f32);
 f32 func_0044C3A8(s128);
 s32 func_00350970(void);
-void func_00351218(Self *);
+s32 func_00351218(Self *);
 extern f32 D_00635484;
 extern s64 D_006A2F28;
 extern const Handler D_00710CA8;
@@ -63,7 +63,7 @@ static inline s128 Vec4(f32 x, f32 y, f32 z, f32 w)
 
 /* State entry: resets the body vectors, restarts the blink timer and, in the second mode, sets the tilt and color,
  * then hands over to the next state. */
-void func_005ABB94(Self *self)
+s32 func_005ABB94(Self *self)
 {
     Body *body = self->body;
     f32 zero = 0.0f;
@@ -87,5 +87,5 @@ void func_005ABB94(Self *self)
         body->color = Vec4(zero, 3.0f, 4.0f, zero);
     }
     self->next = D_00710CA8;
-    func_00351218(self);
+    return func_00351218(self);
 }

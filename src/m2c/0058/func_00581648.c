@@ -36,7 +36,7 @@ void func_0035AB88(void *, const char *);
 extern const char D_00709DD0[], D_00709E50[], D_00709E60[];
 extern const State D_00709E40, D_00709E48;
 
-void func_00581648(void *self)
+s32 func_00581648(void *self)
 {
     Name first;
     Params params;
@@ -92,5 +92,5 @@ void func_00581648(void *self)
     } else {
         M2C_FIELD(self, State *, 0x2C) = D_00709E48;
     }
-    func_00351218(self);
+    return func_00351218(self);
 }

@@ -1,10 +1,12 @@
 #include "mpeg2_stream.h"
 
 extern Mpeg2Stream D_00772180;
-u8 func_0024BBE4(DemoStream *stream);
+void func_0024BBE4(DemoStream *stream);
 
 /* Destroys the movie at the end of the program. */
-s32 func_0021AF60(void)
+void func_0021AF60(void)
 {
-    return func_0024BBE4(&D_00772180.stream);
+    func_0024BBE4(&D_00772180.stream);
+    /* matching device: keep the last call from becoming a tail jump. */
+    __asm__ volatile ("");
 }

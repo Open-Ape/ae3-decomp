@@ -6,7 +6,7 @@ extern s32 D_006A1BB8;
 void setup_0043F460(s32, s32);
 s32 GetEntryAddress_0043F450(s32);
 s32 Copy_0043F408(u32, void *, s32);
-s32 FlushCache(s32);
+void FlushCache(s32);
 void InitTLBFunctions(void)
 {
     u32 i;

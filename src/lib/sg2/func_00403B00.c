@@ -10,7 +10,7 @@ extern char D_00727BE0[];
 extern char D_0072C5C8[];
 
 void func_00403AF0(void);
-s32 scePrintf(const char *fmt, ...);
+void scePrintf(const char *fmt, ...);
 s32 func_004326F8(char *buf, const char *fmt, va_list ap);
 
 void func_00403B00(const char *file, s32 line, const char *func, const char *fmt, ...) {

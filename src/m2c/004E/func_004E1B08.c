@@ -12,7 +12,7 @@ void lua_pushstring(s32, void *);
 extern u8 D_0072BFB4;
 
 #ifdef VERSION_SCPS_15096
-void func_00627248(String *, const char *, u32);
+String *func_00627248(String *, const char *, u32);
 u32 strlen(const char *);
 extern s32 D_006354CC;
 

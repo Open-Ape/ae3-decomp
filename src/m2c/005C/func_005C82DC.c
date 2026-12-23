@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s64 fptodp(f32);
+f64 fptodp(f32);
 void func_0037A598(s128, const char *, ...);
 f32 func_0037A6E4(f32 *);
 char *func_0037FEF8(char *);
@@ -19,8 +19,8 @@ void func_005C82DC(void *arg0)
     void *fourth = self + 0x290;
     void *second;
     void *third;
-    s64 value;
-    s64 frames;
+    f64 value;
+    f64 frames;
 
     __asm__("" : "+r"(self)); /* matching device: separate the two object bases. */
     second = arg0 + 0xA0;

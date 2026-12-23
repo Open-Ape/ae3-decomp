@@ -8,7 +8,7 @@ typedef int v4si __attribute__((vector_size(16)));
 typedef long v2di __attribute__((mode(V2DI)));
 
 void func_0035AB88(Name *, const char *);
-void func_0036252C(Name *, u128, s32, s32, s32, s32, s32, f32);
+s32 func_0036252C(Name *, u128, s32, s32, s32, s32, s32, f32);
 
 /* the game's lane-insert helper (see func_00359CE4): v with lane y replaced */
 static inline v4si SetY(v4si v, s32 y)

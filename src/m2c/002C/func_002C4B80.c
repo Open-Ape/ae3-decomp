@@ -1,16 +1,11 @@
-#include "common.h"
+#include "quadword_pair.h"
 
-typedef struct {
-    u128 a, b;
-} Pair;
-
-extern Pair D_006FA750;
+extern const QuadwordPair D_006FA750;
 extern s32 D_00693A4C;
-void func_002C4888(void *, Pair *, s32, s32);
+void func_002C4888(s128, QuadwordPair, s32, s32);
 
-void func_002C4B80(void *self) {
+void func_002C4B80(s128 position) {
     if (!(D_00693A4C & 1)) {
-        Pair p = D_006FA750;
-        func_002C4888(self, &p, 5, 0);
+        func_002C4888(position, COPY_QUADWORD_PAIR(D_006FA750), 5, 0);
     }
 }

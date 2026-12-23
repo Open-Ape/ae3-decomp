@@ -10,7 +10,7 @@ s32 func_00351218();
 extern const s32 D_0070A0F8[];
 typedef struct { s32 a, b; } Pair;
 
-void func_00582E6C(void *arg0) {
+s32 func_00582E6C(void *arg0) {
     u8 sp[0x30];
     void *temp_s0;
     s32 on;
@@ -32,5 +32,5 @@ void func_00582E6C(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x30) = a;
         M2C_FIELD(arg0, s32 *, 0x34) = c;
     }
-    func_00351218(arg0);
+    return func_00351218(arg0);
 }

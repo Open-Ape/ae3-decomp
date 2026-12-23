@@ -91,7 +91,7 @@ static inline void start(void *target, Clip &clip, s32 blend, f32 speed)
     func_0031AF8C(target, &clip, blend, speed);
 }
 
-extern "C" void func_005B1BB0(Action *self)
+extern "C" s32 func_005B1BB0(Action *self)
 {
     Actor *actor = self->actor;
     /* The clip and name of each case keep their own slots in the frame. */
@@ -177,5 +177,5 @@ extern "C" void func_005B1BB0(Action *self)
     }
     }
     self->next = D_00713488;
-    func_00351218(self);
+    return func_00351218(self);
 }

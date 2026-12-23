@@ -9,7 +9,7 @@ static inline f32 Whole(f32 x)
     return f;
 }
 f32 func_00276580(void *);
-u8 func_00276598(void *, f32);
+void func_00276598(void *, f32);
 void func_002767F4();
 s32 func_00276B68(void *, void *, s32, s32, f32);
 f32 func_002773D4(void *, s32, s32);

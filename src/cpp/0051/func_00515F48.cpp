@@ -38,14 +38,15 @@ struct Obj_00515F48 {
 };
 
 extern "C" iterator func_0051627C(Vec_00515F48 *, iterator);
-extern "C" iterator func_005162D8(Vec_00515F48 *, const Pair_00515F48 &);
+extern "C" void func_005162D8(Vec_00515F48 *, const Pair_00515F48 &);
 
-extern "C" iterator func_00515F48(Obj_00515F48 *self, const Pair_00515F48 &key)
+extern "C" void func_00515F48(Obj_00515F48 *self, const Pair_00515F48 &key)
 {
     for (iterator it = self->pairs.begin(); it != self->pairs.end(); ++it) {
         if (Same(*it, key)) {
-            return func_0051627C(&self->pairs, it);
+            func_0051627C(&self->pairs, it);
+            return;
         }
     }
-    return func_005162D8(&self->pairs, key);
+    func_005162D8(&self->pairs, key);
 }

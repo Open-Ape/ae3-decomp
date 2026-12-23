@@ -19,7 +19,7 @@ void func_0052211C(Mgr *, s32);
 void func_0036F150(void *, s32, s32, s32);
 void func_0036D498(void *);
 s32 func_00521D50(Mgr *, const char *, s32, s32);
-void func_003AE730(s32, s32);
+void func_003AE730(s32, s64);
 s32 func_002538CC(void);
 s32 _ZN5TexDb9createTM2Eiiib(s32, s32, s32, s32);
 void func_0028AC98(s32);

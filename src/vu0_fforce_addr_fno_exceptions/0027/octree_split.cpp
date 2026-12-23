@@ -57,7 +57,7 @@ void func_0051CC14(Item ***a, Item ***b);
 void func_0051CB9C(ItemVector *v, Item *const &item);
 void func_0051C9F4(OctreeNode *);
 void func_0051CA54(OctreeNode *);
-u8 func_0027B66C(OctreeNode *node, Vec4 low, Vec4 high);
+bool func_0027B66C(OctreeNode *node, Vec4 low, Vec4 high);
 void func_0027B61C(OctreeNode *node, Item *item);
 void func_0027BCB8(OctreeNode *node);
 }

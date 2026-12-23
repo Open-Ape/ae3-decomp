@@ -11,7 +11,7 @@ typedef struct {
 s32 func_002538E8(void);
 s32 func_00254D28(s32);
 u64 *func_00273BF8(u64 *, s32, u64, u64);
-u64 *func_002740E4(u64 *, u64, u32, u64, u32, u32 *);
+u64 *func_002740E4(u64 *, u64, u64, u64, u64, u32 *);
 s64 func_00283F24(void);
 s64 func_00283F34(void);
 void func_003AFC08(Key *);
@@ -59,7 +59,7 @@ void func_002725A8(void)
         u64 src = func_00283F24();
         p = func_00273BF8(p, j, src, func_00283F34());
         p = func_002740E4(p, (u32)width, 0x31001,
-                         j == 0 ? 0x28 : 0x8000000068ULL, D_006ED730[j], 0);
+                         j == 0 ? 0x28 : 0x8000000068ULL, (s32)D_006ED730[j], 0);
     }
     p = func_00273BF8(p, 0, (u32)width, func_00283F34());
     func_003B7798(table, (s32)p);

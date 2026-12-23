@@ -50,12 +50,15 @@ static inline bool last(const Param *param)
     return EQ128_ZERO(param->alternate.v[0]) && EQ128_ZERO(param->alternate.v[1]);
 }
 
+/* matching device: the returned matrix is built in its place; an assignment would copy it there. */
+inline void *operator new(__SIZE_TYPE__, void *p) throw() { return p; }
+
 /* matching device: func_00165518 and func_0036252C take the vector as a float vector here; their own files take 128-bit integers. */
 extern "C" {
 extern const State D_00707208;
 extern const Name D_00707220, D_00707240, D_00707260, D_00707280;
 void func_003138C4(Timer *, Model *, const Name *, f32);
-void func_00277E6C(Matrix *, Model *, const Name *);
+Matrix func_00277E6C(Model *, const Name *);
 void *func_00165518(s128 *, Name *, Vec, s128);
 s32 func_0036252C(const Name *, Vec, s32, s32, u8, s32, u8, f32);
 s32 func_00221668(void *);
@@ -78,7 +81,7 @@ s32 func_0056B688(Action *p, s32 flags)
         func_003138C4(&t, model, &p->param->animation, 1.0f);
         *timer = t;
         name = D_00707220;
-        func_00277E6C(&matrix, model, &name);
+        new (&matrix) Matrix(func_00277E6C(model, &name));
         name = D_00707240;
         work.effect = name;
         Vec point = transform(matrix, unit);

@@ -4,7 +4,7 @@ extern "C" {
 void *malloc(size_t);
 void *func_0044E280(int);
 int func_005F6EA4(int, int, int);
-int free(void *);
+void free(void *);
 void *memmove(void *, const void *, size_t);
 }
 

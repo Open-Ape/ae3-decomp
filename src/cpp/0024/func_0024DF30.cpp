@@ -32,7 +32,7 @@ int func_001DA940(Mgr *m, int *id, const char *path, int *out);
 int func_001DA880(Mgr *m, int id, int mode, int z);
 int func_001DB6A4(Mgr *m, int id, int *res);
 int func_001DB798(Mgr *m, int id);
-int FlushCache(int);
+void FlushCache(int);
 }
 static inline Mgr *GetMgr()
 {

@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_00519CAC();
+s32 func_00519CAC(void *, u128);
 
-void func_0027917C(s32 *arg0, s32 arg1) {
-    func_00519CAC(*arg0, arg1);
+s32 func_0027917C(void **arg0, u128 arg1) {
+    return func_00519CAC(*arg0, arg1);
 }

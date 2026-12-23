@@ -5,7 +5,7 @@ M2C_UNK func_0011591C();
 M2C_UNK func_00117C34();
 M2C_UNK func_00126D90();
 M2C_UNK func_00132930();
-M2C_UNK func_00132988();
+void func_00132988(void *, s32);
 s32 (***func_0015DCDC(s32, s32))(M2C_UNK);
 M2C_UNK func_0038CFD0();
 M2C_UNK **func_0041B800();

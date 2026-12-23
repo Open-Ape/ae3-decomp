@@ -1,10 +1,10 @@
 #include "common.h"
 
 u64 func_003B1248(s32 x, s32 y, s32 z);
-void *func_003B0E40(void *pkt, u64 a, u64 b, s32 color);
+u64 *func_003B0E40(u64 *pkt, u64 a, u64 b, u64 color);
 extern s32 D_00649DC4;
 
-void *func_0015C3F4(void *pkt, s32 x, s32 y, s32 w, s32 h, s32 color) {
+u64 *func_0015C3F4(u64 *pkt, s32 x, s32 y, s32 w, s32 h, u64 color) {
     s32 sy;
     s32 sx;
 

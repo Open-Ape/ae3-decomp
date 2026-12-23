@@ -37,7 +37,7 @@ struct Obj {
 };
 
 extern "C" {
-s32 func_00285EEC(v4si, Obj *, f32, f32);
+void func_00285EEC(v4si, Obj *, f32, f32);
 void func_00276234(s32, Vec *);
 void func_00276538(s32, v4sf);
 void func_00278014(s32);

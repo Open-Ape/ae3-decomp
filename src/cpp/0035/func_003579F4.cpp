@@ -56,12 +56,12 @@ extern "C" {
 extern Channel D_00742308;
 extern u8 D_00742440[];
 extern u8 D_00742840[];
-u8 sceDeci2ReqSend(s32, s32);
+s32 sceDeci2ReqSend(s32, char);
 }
 
 #define UNCACHED(p) ((u32)(p) | 0x20000000)
 
-/* Sends a line of text to the debug host. The narrow callee result keeps the last call from becoming a jump. */
+/* Sends a line of text to the debug host. */
 extern "C" s32 func_003579F4(void *, String *text)
 {
     D_00742308.busy = 1;
@@ -88,5 +88,7 @@ extern "C" s32 func_003579F4(void *, String *text)
     packet->source = 'E';
     packet->destination = 'H';
     packet->extra = 0;
-    return sceDeci2ReqSend(D_00742308.socket, 'H');
+    /* matching device: the local reference keeps the last call from becoming a tail jump. */
+    const s32 &value = sceDeci2ReqSend(D_00742308.socket, 'H');
+    return value;
 }

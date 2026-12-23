@@ -7,7 +7,7 @@ void func_00344798(void *);
 s32 func_00351218(void *);
 s32 func_00353B5C(void *);
 
-void func_00325B98(u8 *self)
+s32 func_00325B98(u8 *self)
 {
     u8 *obj = M2C_FIELD(self, u8 **, 0x20);
     /* matching device: keep the selected mode in t7 across the branch. */
@@ -33,5 +33,5 @@ void func_00325B98(u8 *self)
     M2C_FIELD(obj, f32 *, 0x914) = 0.5f;
     M2C_FIELD(*(void **)self, void (**)(void *), 0x14)(self);
     M2C_FIELD(self, StateCopy *, 0x2C) = D_00709CB0;
-    func_00351218(self);
+    return func_00351218(self);
 }

@@ -3,10 +3,10 @@
 
 struct Name;
 struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);
-M2C_UNK func_0036F178();
+void func_0036F178();
 M2C_UNK func_0041A3B0();
 M2C_UNK func_00558B08();
-M2C_UNK func_00558B10();
+void func_00558B10();
 
 void func_0030C868(u8 **arg0) {
     u8 *s1;

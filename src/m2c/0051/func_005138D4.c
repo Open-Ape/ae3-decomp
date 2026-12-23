@@ -10,7 +10,7 @@ typedef struct List {
 } List;
 
 extern s32 func_0044E47C(Node *n, s32 flag);
-extern s32 func_00512258(Node *n, s32 flag);
+extern void func_00512258(Node *n, s32 flag);
 
 
 

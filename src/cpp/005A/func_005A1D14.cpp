@@ -39,10 +39,9 @@ void func_005A237C(Action *);
 s32 func_00339BF0(Actor *, f32);
 void func_00330E9C(void *);
 s32 func_0033E804(Actor *, s32, f32, f32);
-void func_005A3920(Action *);
+s32 func_005A3920(Action *);
 extern const State D_0070F7F0;
 
-/* Only the state change returns a value: the other paths end without one, which keeps their last calls as jal. */
 s32 func_005A1D14(Action *self)
 {
     Actor *actor = self->actor;
@@ -77,11 +76,13 @@ s32 func_005A1D14(Action *self)
     }
     func_005A26D8(self, 90.0f);
     func_005A237C(self);
+    s32 result;
     if (!func_00339BF0(self->actor, 1.0f)) {
         func_00330E9C(self->owner);
-        func_0033E804(self->actor, 2, 0.0f, 0.0f);
+        result = func_0033E804(self->actor, 2, 0.0f, 0.0f);
     } else {
-        func_005A3920(self);
+        result = func_005A3920(self);
     }
+    return result;
 }
 }

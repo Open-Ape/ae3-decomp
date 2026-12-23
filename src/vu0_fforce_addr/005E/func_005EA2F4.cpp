@@ -61,7 +61,7 @@ struct Self {
 extern "C" {
 extern const Name D_007198F0, D_00719910, D_00719930, D_00719950, D_00719970, D_00719990, D_007199B0;
 void func_00441F40(Matrix *);
-void func_00256490(void *, s32, Matrix *);
+s32 func_00256490(void *, s32, Matrix *);
 void func_00165220(Handle *);
 Handle func_00165518(Name, Vec, Vec);
 Effect *func_001652F0(Handle *);

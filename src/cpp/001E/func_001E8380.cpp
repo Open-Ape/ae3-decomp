@@ -17,7 +17,7 @@ s32 func_001EEE34(void) throw();
 s32 func_003704E8(s32) throw();
 s32 func_001EFA94(s32, const String *) throw();
 s32 func_0037052C(s32) throw();
-s32 func_001F0268(s32) throw();
+void func_001F0268(s32) throw();
 }
 
 struct String {

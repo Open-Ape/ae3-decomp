@@ -40,7 +40,7 @@ extern volatile long D_006A2F28;
 void func_00441F40(Transform *);
 int func_00277D0C(Origin *, u128 *, Transform *);
 Data *func_0018A09C(u128 *, int);
-void func_0028552C(void *, s128, void *, u8, f32);
+void func_0028552C(void *, s128, f32, void *, u8);
 void func_0044BE94(List *);
 
 static inline int different(u128 a, u128 b)
@@ -114,7 +114,7 @@ void fn(Handler *self, Event *ev, Arg *args) \
     func_00441F40(&f.tr); \
     if (!func_00277D0C(self->owner->slots[slot], second, &f.tr)) return; \
     Data *data = func_0018A09C(first, 1); \
-    func_0028552C(&f.list, f.tr.data[3], (void *)self->owner->id, 4, data->radius); \
+    func_0028552C(&f.list, f.tr.data[3], data->radius, (void *)self->owner->id, 4); \
     f.msg.bits = 0; \
     f.msg.other = 0; \
     f.msg.amount = data->value; \

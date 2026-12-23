@@ -16,12 +16,12 @@ s32 *func_0028A31C(void);
 s32 func_0028A508(s32 *, const char *);
 
 s32 func_00254D28(s32);
-s32 func_002740E4(u32, s64, s32, u64, s32, s32 *);
+s32 func_002740E4(u32, u64, u64, u64, u64, s32 *);
 s64 func_00283F24(void);
 void func_003B7798();
 extern const char D_006ED740[];
 
-void func_00274328(void *arg0, s32 arg1, u64 arg2, s32 arg3, s32 *arg4)
+void func_00274328(void *arg0, u64 arg1, u64 arg2, u64 arg3, s32 *arg4)
 {
     Key key __attribute__((aligned(16)));
     u32 value;

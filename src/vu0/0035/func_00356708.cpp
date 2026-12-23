@@ -40,8 +40,8 @@ f32 func_0036DA14(f32);
 f32 func_0036DBF4(f32);
 u128 func_003544E0(Obj *);
 void func_00355934(void *, u128);
-void func_003317FC();
-void func_003559C8(void *, u128, void (*)(), f32);
+f32 func_003317FC(f32);
+void func_003559C8(void *, u128, f32 (*)(f32), f32);
 void func_00356708(Obj *self, f32 time, f32 angle);
 }
 

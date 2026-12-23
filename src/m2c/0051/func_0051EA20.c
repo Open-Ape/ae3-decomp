@@ -19,7 +19,7 @@ typedef struct Mgr Mgr;
 
 extern s32 D_00649DC4;
 extern s32 D_00649DC8;
-extern s32 D_0063526C;
+extern char *D_0063526C;
 extern f32 D_006EE194;
 extern f32 D_006EE198;
 extern char D_006EE158[];
@@ -117,7 +117,7 @@ void func_0051EA20(Capture *cap, u8 high)
         sprintf(p, D_006EE160, name, high ? D_006EE158 : D_006EE168);
     } else {
         sceCdReadClock(&clk);
-        name = (char *)D_0063526C;
+        name = D_0063526C;
         ext = high ? D_006EE158 : D_006EE168;
         sprintf(p, D_006EE170, name, clk.month, clk.day, clk.hour, clk.minute, clk.second, ext);
     }

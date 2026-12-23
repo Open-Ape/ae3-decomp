@@ -33,7 +33,7 @@ struct Slide {
 };
 
 extern "C" {
-bool func_00351218(Slide *);
+s32 func_00351218(Slide *);
 void func_00355A50(u128 *, u128, f32);
 extern const Handler D_00710870;
 }
@@ -101,7 +101,9 @@ extern "C" s32 func_005A943C(Slide *self)
     Actor *actor = self->actor;
     if (!(actor->contact & 2)) {
         self->next = D_00710870;
-        return func_00351218(self);
+        /* matching device: the local reference keeps the last call from becoming a tail jump. */
+        const s32 &value = func_00351218(self);
+        return value;
     }
 
     u128 normal = actor->normal;

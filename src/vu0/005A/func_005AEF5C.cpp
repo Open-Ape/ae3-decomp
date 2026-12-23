@@ -147,7 +147,7 @@ static inline void SetClimb(Actor *actor, f32 y)
     actor->velocity.height.time = 0.0f;
 }
 
-extern "C" void func_005AEF5C(Action *self)
+extern "C" s32 func_005AEF5C(Action *self)
 {
     Actor *actor = self->actor;
     actor->flags = 0x5016;
@@ -184,5 +184,5 @@ extern "C" void func_005AEF5C(Action *self)
         MoveBy(actor, step);
     }
     __builtin_memcpy(&self->next, &D_00711228, sizeof(Handler));
-    func_00351218(self);
+    return func_00351218(self);
 }

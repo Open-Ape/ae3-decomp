@@ -26,7 +26,7 @@ struct Target {
     u8 data[0x40];
     f32 time;
     f32 length;
-    void (*callback)();
+    f32 (*callback)(f32);
     f32 start, end, value;
 };
 struct Link { u8 pad[0x38]; Target *target; };
@@ -42,7 +42,7 @@ extern "C" {
 extern const char D_006B2930[], D_006B1BC0[];
 extern f32 D_00635488;
 extern void *D_00697178;
-void func_0057F64C();
+f32 func_0057F64C(f32);
 void func_003319A4(S_3319A4 *, m2c_ee_v4si, s32, f32);
 void func_0033C35C(void *, s32);
 void func_00351358(void *);

@@ -124,10 +124,8 @@ void func_00441F70(Matrix *, const Matrix *, const Matrix *);
 s128 func_0044BD3C(f32, f32, f32, f32);
 s32 func_00267F8C(Model *, Matrix *);
 void *func_00268AA4(Model *);
-/* matching device: declared as this caller uses it; the definition is s32 (s32, s32, s32). */
-void func_002564AC(void *, const Name &, Matrix *);
-/* matching device: declared as this caller uses it; the definition is s32 (s32 *). */
-void func_00256490(void *, s32, Matrix *);
+s32 func_002564AC(void *, const Name &, Matrix *);
+s32 func_00256490(void *, s32, Matrix *);
 f32 func_003A5E1C(Vehicle *);
 f32 func_003A5F8C(f32);
 s32 func_00362178(const Name &);

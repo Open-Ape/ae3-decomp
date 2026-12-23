@@ -3,7 +3,7 @@
 
 M2C_UNK func_0010EFE0(s32, s32);
 void *func_0020B130(s32);
-extern M2C_UNK (*D_006A3568)();
+extern void (*D_006A3568)(void);
 
 void func_0045179C(void *arg0) {
     if (func_00450C48(arg0) != 0) {

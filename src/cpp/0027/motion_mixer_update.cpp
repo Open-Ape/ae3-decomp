@@ -39,8 +39,7 @@ struct Actor {
 };
 
 extern "C" {
-/* matching device: the result is a flag, so the caller tests it without a mask. */
-bool func_00275ED4(Actor *, s32);
+u8 func_00275ED4(Actor *, s32);
 void func_0023C1D8(Mixer *, s32);
 /* matching device: the definition names the two motions as pointers; the actor stores them as numbers. */
 void func_0023C41C(Mixer *, s32, s32, f32);

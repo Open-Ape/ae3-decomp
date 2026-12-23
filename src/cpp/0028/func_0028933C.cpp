@@ -15,8 +15,8 @@ struct State_00289244 {
 extern "C" {
 s32 func_0037052C(s32);
 void *func_003704E8(s32);
-void func_001E4BC4(void *, u32, f32, f32, f32, f32, f32);
-void func_001E4A64(void *, u32, f32, f32, f32, f32, f32);
+void func_001E4BC4(void *, f32, f32, f32, f32, f32, u32);
+void func_001E4A64(void *, f32, f32, f32, f32, f32, u32);
 }
 
 extern "C" void func_0028933C(State_00289244 *obj, u8 enabled)
@@ -42,7 +42,7 @@ extern "C" void func_0028933C(State_00289244 *obj, u8 enabled)
 
     void *target = func_003704E8(handle);
     zero = 0.0f;
-    func_001E4BC4(target, 2, scale, scale, scale, scale, zero);
+    func_001E4BC4(target, scale, scale, scale, scale, zero, 2);
     zero = 0.0f;
-    func_001E4A64(target, 2, scale, scale, scale, scale, zero);
+    func_001E4A64(target, scale, scale, scale, scale, zero, 2);
 }

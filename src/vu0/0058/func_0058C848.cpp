@@ -33,7 +33,7 @@ struct Model {
     f32 current, start, end, elapsed;
 };
 struct Owner { u8 pad[4]; Actor *actor; u8 gap[0x2C]; Model *model; };
-struct State { void (*handler)(); s32 adjustment; };
+struct State { s32 (*handler)(); s32 adjustment; };
 struct Action {
     u8 pad[0x20];
     Actor *actor;
@@ -90,7 +90,7 @@ void func_002464B0(void *, s32, f32, f32);
 void func_00344FF8(Actor *, s32);
 s32 func_00351218(Action *);
 
-void func_0058C848(Action *self)
+s32 func_0058C848(Action *self)
 {
     Actor *actor = self->actor;
     actor->flags = 0x4040;
@@ -150,10 +150,10 @@ void func_0058C848(Action *self)
         model->elapsed = 0.0f;
     }
     func_00344FF8(actor, 0);
-    void (*handler)() = D_0070BA90.handler;
+    s32 (*handler)() = D_0070BA90.handler;
     s32 adjustment = D_0070BA90.adjustment;
     self->next.handler = handler;
     self->next.adjustment = adjustment;
-    func_00351218(self);
+    return func_00351218(self);
 }
 }

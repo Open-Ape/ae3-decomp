@@ -89,10 +89,10 @@ Item *func_0028EB48(Menu *, s32, s32);
 Name func_0035AB88(const char *) throw();
 s32 func_00362178(const Name &);
 s32 func_00362A4C(const char *, bool);
-s32 func_00362C94(s32);
+void func_00362C94(s32);
 /* matching device: the matched definition types the handle as a pointer. */
 void func_00362DA4(s32, f32);
-s32 func_00362D14(s32, u8);
+void func_00362D14(s32, u8);
 void func_00362C1C(s32);
 s32 func_0037052C(s32);
 void *func_003704E8(s32);
@@ -108,7 +108,7 @@ void func_001E7490(void *, s32);
 int sprintf(char *, const char *, ...);
 void *func_005563B0(Obj *, const char *, Handler, s32);
 s32 func_00370660(f32);
-void func_001E4BC4(void *, s32, f32, f32, f32, f32, f32);
+void func_001E4BC4(void *, f32, f32, f32, f32, f32, s32);
 void func_0025AB24(Sound *, f32, f32);
 u128 func_0044BD80(u128, s32, f32);
 }
@@ -179,7 +179,7 @@ extern "C" void func_00305A2C(Obj *self, Step *step)
                 sprintf(text, "ape_name%d", D_00696690[j][row->pair[j]].id);
                 self->RowOf(i)->ColOf(j)->names[0][0] = func_001E8BE8("monkeytext", text, func_0035AB88("default"));
                 if (self->table->lit[i])
-                    func_001E4BC4(func_003704E8(self->RowOf(i)->ColOf(j)->names[0][0]), 0, 1.0f, 1.0f, 0.0f, 1.0f, 0.0f);
+                    func_001E4BC4(func_003704E8(self->RowOf(i)->ColOf(j)->names[0][0]), 1.0f, 1.0f, 0.0f, 1.0f, 0.0f, 0);
                 func_001E7708(func_003704E8(self->RowOf(i)->ColOf(j)->names[0][0]), Vec4(0.6f, 0.6f, 1.0f, 1.0f));
                 func_001E744C(func_003704E8(self->RowOf(i)->ColOf(j)->names[0][0]), 1);
                 func_001E7484(func_003704E8(self->RowOf(i)->ColOf(j)->names[0][0]), 1);

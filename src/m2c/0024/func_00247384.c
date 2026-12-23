@@ -7,11 +7,13 @@ typedef struct {
 } Obj2;
 extern Obj2 D_007725E0;
 
-s32 func_00505C94(void *);
-u8 func_0036D5A8(void *);
+void func_00505C94(void *);
+void func_0036D5A8(void *);
 
-s32 func_00247384(void) {
+void func_00247384(void) {
     Obj2 *q = &D_007725E0;
     func_00505C94(&q->b);
-    return func_0036D5A8(&q->a);
+    func_0036D5A8(&q->a);
+    /* matching device: keeps the last call before the epilogue (retail makes no tail call here). */
+    __asm__("");
 }

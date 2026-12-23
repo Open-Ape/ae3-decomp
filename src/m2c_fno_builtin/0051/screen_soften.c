@@ -36,7 +36,7 @@ void *memcpy(void *, const void *, u32);
 u64 func_00283F44(void);
 u64 *func_00283F54(void *out);
 u64 *func_00283FC8(void *out);
-u64 *func_003AFDD8(void *out, s32 quadwords, s32 id, s32 address);
+u64 *func_003AFDD8(void *out, s32 quadwords, s32 id, s64 address);
 u64 *func_003B7820(void *chain);
 void func_003B7840(void *chain, void *end);
 

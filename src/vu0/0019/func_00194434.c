@@ -20,9 +20,9 @@ extern signed char D_00732F50;
 extern u128 D_00732F60[];
 extern long D_006A2F28;
 void func_00441F40(Transform *);
-s128 *func_00277D0C(Origin *, u128 *, Transform *);
+s32 func_00277D0C(Origin *, u128 *, Transform *);
 void *func_0018A09C(u128 *, int);
-void func_0028552C(void *, s128, void *, u8, f32);
+void func_0028552C(void *, s128, f32, void *, u8);
 void func_0044BE94(List *);
 extern const u128 D_006D1C70;
 typedef long long v2di __attribute__((vector_size(16)));
@@ -104,7 +104,7 @@ void func_00194434(Handler *self, Event *ev, Arg *args)
     func_00441F40(&f.tr);
     if (!func_00277D0C(self->owner->slots[9], second, &f.tr)) return;
     Data *data = func_0018A09C(first, 1);
-    func_0028552C(&f.list, f.tr.data[3], (void *)self->owner->id, 4, data->radius);
+    func_0028552C(&f.list, f.tr.data[3], data->radius, (void *)self->owner->id, 4);
     init(&f.msg, data->value, D_006D1C60);
     int k;
     for (k = 0; k < f.list.count; ++k) {

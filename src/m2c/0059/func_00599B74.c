@@ -1,7 +1,7 @@
 #include "common.h"
 
 void func_00332428(void *, s32);
-void func_00351218(void *);
+s32 func_00351218(void *);
 
 typedef struct {
     u8 pad0[0x2E8];
@@ -34,7 +34,7 @@ typedef struct {
 extern Params *D_00697CF4;
 extern Pair D_0070E6A0;
 
-void func_00599B74(Actor *self)
+s32 func_00599B74(Actor *self)
 {
     Body *b = self->body;
     b->mode = 0x24;
@@ -51,5 +51,5 @@ void func_00599B74(Actor *self)
         self->anim.a = x;
         self->anim.b = y;
     }
-    func_00351218(self);
+    return func_00351218(self);
 }

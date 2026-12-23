@@ -12,7 +12,7 @@ void *func_00344DA0(void *);
 Result *func_0031AF8C(void *, void *, s32, f32);
 s32 func_00351218(Self *);
 
-void func_005A8AC4(Self *self)
+s32 func_005A8AC4(Self *self)
 {
     u8 name[0x30];
     void *owner = self->owner;
@@ -25,5 +25,5 @@ void func_005A8AC4(Self *self)
     asm("" : "+r"(x));
     self->value.x = x;
     self->value.y = y;
-    func_00351218(self);
+    return func_00351218(self);
 }

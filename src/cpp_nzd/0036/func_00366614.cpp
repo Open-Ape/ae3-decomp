@@ -23,7 +23,7 @@ struct __false_type {};
 extern "C" {
 iterator func_00462200(iterator, iterator, iterator, __false_type);
 void func_004621CC(iterator, iterator, __false_type);
-u8 func_0036693C(void);
+void func_0036693C(void);
 }
 
 struct Vec {
@@ -49,19 +49,19 @@ extern s32 D_006980F8;
 extern Vec D_00698120[];
 }
 
-extern "C" s32 func_00366614(void)
+extern "C" void func_00366614(void)
 {
 #ifdef VERSION_SCPS_15096
     s32 idx = ++D_006980F4 % 7;
     D_006980F8++;
     D_00698120[idx].clear();
-    return func_0036693C();
+    func_0036693C();
 #else
     if (D_006980F0) {
         s32 idx = ++D_006980F4 % 7;
         D_006980F8++;
         D_00698120[idx].clear();
-        return func_0036693C();
+        func_0036693C();
     }
 #endif
 }

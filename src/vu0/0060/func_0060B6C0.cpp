@@ -120,7 +120,7 @@ void func_003819E8(s32, Self *);
 void func_0037AC30(Name *, Name *, Name *);
 void func_003785C8(Listener *);
 f32 func_004748AC(u128, u128);
-void func_00285774(s32, u128, Self *, s32, f32);
+void func_00285774(s32, u128, f32, Self *, s32);
 void func_00441F40(Matrix *);
 void func_00378974(Name *, Listener *);
 void func_0035AB88(Name *, const char *);
@@ -289,9 +289,9 @@ extern "C" void func_0060B6C0(Self *self)
     u128 middle = (u128)__builtin_mips5900_vmulf(15, (Vec)total, 0.5f, (Vec)total);
     Vec d = __builtin_mips5900_vsub(15, a, b, a);
     f32 half = __builtin_sqrtf(func_004748AC((u128)d, (u128)d)) * 0.5f;
-    func_00285774(1, middle, self, 0x78, half * 1.1f);
+    func_00285774(1, middle, half * 1.1f, self, 0x78);
     self->extra = false;
-    func_00285774(1, middle, self, 0x8C, half * 5.0f);
+    func_00285774(1, middle, half * 5.0f, self, 0x8C);
     if (self->model) {
         self->model->active = !self->hideModel;
         u128 scale = pack(0.8f, 0.8f, 0.8f, 0.0f);

@@ -25,7 +25,7 @@ struct Actor {
     u8 pad468[0x84C - 0x468];
     s32 active;
 };
-struct Handler { void (*callback)(); s32 adjustment; };
+struct Handler { s32 (*callback)(); s32 adjustment; };
 struct State {
     u8 pad[0x20];
     Actor *actor;
@@ -42,7 +42,7 @@ struct Globals { u8 pad[0x34]; f32 f34, f38; };
 
 extern "C" {
 f32 func_00331948(f32 *);
-s32 func_003455A4(Actor *, f32, f32);
+void func_003455A4(Actor *, f32, f32);
 Handle *func_00344D90(Actor *);
 f32 func_00344DC4(Actor *);
 s32 func_0032348C();

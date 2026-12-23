@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_001E3FD4();
-M2C_UNK func_001F0268();
+s128 func_001E3FD4();
+void func_001F0268();
 void *func_003704E8();
 s32 func_0037052C();
 

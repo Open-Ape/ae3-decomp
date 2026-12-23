@@ -101,7 +101,7 @@ void func_003482C0(void *, void *, s32, const char *, f32);
 s32 func_00351218(Action *);
 }
 
-extern "C" void func_005868AC(Action *self)
+extern "C" s32 func_005868AC(Action *self)
 {
     Actor *actor = self->actor;
     Clip clip;
@@ -139,5 +139,5 @@ extern "C" void func_005868AC(Action *self)
     self->frames = (s32)((delay + 0.499999f) * D_00635484 * 0.016666666f);
     actor->flags &= ~0x1000;
     self->next = D_0070AAF0;
-    func_00351218(self);
+    return func_00351218(self);
 }

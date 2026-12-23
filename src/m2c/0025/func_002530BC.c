@@ -2,7 +2,7 @@
  * Track from the pool at +0x24, construct it (func_0050BF88) and insert it (func_0050BD38). Otherwise
  * insert the key sorted by .v.a into the track's 12-byte keys (count +0x20, keys +0x28).
  * Plain C, -Os -G0, default compiler. Notes on the shape:
- * - the found position reuses `idx` (pos = -1 set before the early exit), which gives retail's t2/t1.
+ * - the result is the index of the track's slot: v0 keeps it from func_00253260 (or func_0050BD38) to the end.
  * - the key is built in a temporary of its own type (KeyTmp); the element store goes through a pointer
  *   computed before a one-pass loop (for (;;) { ...; break; }). The loop notes are a scheduling barrier:
  *   retail keeps k.b/addu before the k.id store and the k.id store before keys[].id.
@@ -51,21 +51,23 @@ s32 func_0050BD38(Set *set, s32 id, void *obj);
 
 s32 func_002530BC(Set **self, s32 id, s32 v, f32 a, f32 b)
 {
-    s32 idx = func_00253260(self, id);
+    s32 slot = func_00253260(self, id);
+    s32 idx;
     Track *t;
     s32 i;
     s32 j;
     KeyTmp k;
 
-    if (idx < 0) {
+    if (slot < 0) {
         void *obj = func_0036F1EC((*self)->pool);
         func_0050BF88(obj, id, v, a, b);
-        return func_0050BD38(*self, id, obj);
+        slot = func_0050BD38(*self, id, obj);
+        goto done;
     }
-    t = (*self)->slots[idx]->track;
+    t = (*self)->slots[slot]->track;
     idx = -1;
     if (a == 0.0f && t->keys[0].v.a == 0.0f) {
-        return;
+        return slot;
     }
     for (i = 0; i < t->count; i++) {
         if (b <= t->keys[i].v.a) {
@@ -102,4 +104,6 @@ s32 func_002530BC(Set **self, s32 id, s32 v, f32 a, f32 b)
         }
         t->count++;
     }
+done:
+    return slot;
 }

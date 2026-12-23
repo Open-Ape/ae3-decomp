@@ -5,7 +5,7 @@ void _ZdlPv(void *);
 void func_002037C8();
 _Bool func_0020B944();
 void func_0020BC3C(s32, s32, f32);
-s32 func_0024BBE4();
+void func_0024BBE4();
 s32 func_0024BFF8();
 s32 func_00252B8C();
 void **func_00252E1C(void);

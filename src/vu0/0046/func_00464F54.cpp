@@ -48,7 +48,7 @@ struct Actor {
 };
 
 extern "C" {
-HitList func_0028552C(Vec, Actor *, s32, f32) throw();
+HitList func_0028552C(Vec, f32, Actor *, s32) throw();
 Target *func_00221644() throw();
 void func_00464F54(Actor *self);
 }
@@ -65,7 +65,7 @@ static inline Vec addr(const Vec &a, const Vec &b) { return __builtin_mips5900_v
 void func_00464F54(Actor *self)
 {
     if (self->attacking) {
-        HitList hits = func_0028552C(addr((Vec &)self->position, (Vec)pack(0, 10.0f, 0, 0)), self, 4, 10.0f);
+        HitList hits = func_0028552C(addr((Vec &)self->position, (Vec)pack(0, 10.0f, 0, 0)), 10.0f, self, 4);
         if (hits.active) {
             for (s32 i = 0; i < hits.count; i++) {
                 hits.data[i].target->OnHit(self, hits.data[i].part, &self->message);

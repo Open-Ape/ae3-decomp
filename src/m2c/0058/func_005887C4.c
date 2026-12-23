@@ -4,11 +4,11 @@
 s32 func_00343800();
 s32 func_003439A0();
 f32 func_00345160();
-void func_0058894C();
+void *func_0058894C();
 
 /* matching device: min.s */
 static inline f32 EE_fminn(f32 a, f32 b) { f32 r; __asm__("min.s %0,%1,%2" : "=f"(r) : "f"(a), "f"(b)); return r; }
-void func_005887C4(void *arg0) {
+void *func_005887C4(void *arg0) {
     f32 temp_f0;
     s32 var_t7;
     void *temp_a0;
@@ -51,5 +51,5 @@ block_8:
             M2C_FIELD(temp_s0_2, f32 *, 0xD0) = EE_fminn((f32) M2C_FIELD(temp_s0_2, f32 *, 0xD0), 0.2f);
         }
     }
-    func_0058894C(arg0);
+    return func_0058894C(arg0);
 }

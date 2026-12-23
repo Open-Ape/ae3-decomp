@@ -7,7 +7,7 @@ f32 func_0010B0D4();
 void func_0010B1F0();
 void func_0010CD14();
 void func_0010EFE0();
-M2C_UNK func_0010F7A8(void *, M2C_UNK, f32);
+f32 func_0010F7A8(void *, M2C_UNK, f32);
 s32 func_001651E4();
 f32 func_002773D4();
 extern M2C_UNK D_006BB688;

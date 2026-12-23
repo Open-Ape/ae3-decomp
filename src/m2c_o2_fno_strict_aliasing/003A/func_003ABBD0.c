@@ -16,8 +16,7 @@ typedef struct {
 typedef struct { u128 position, rotation; u32 scale[4]; } Pose;
 
 typedef float v4sf __attribute__((vector_size(16)));
-/* matching device: both unpackers read just the low four halfwords with pextlh.
- * Pass the packed doubleword directly so each call uses a single ld. */
+/* Both unpackers take the four packed halfwords as one doubleword. */
 void func_003AB930(v4sf *, u64);
 u128 func_003AB950(u64, void *);
 

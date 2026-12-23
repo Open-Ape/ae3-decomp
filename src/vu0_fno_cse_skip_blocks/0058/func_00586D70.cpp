@@ -26,7 +26,7 @@ struct Actor {
     u8 pad4D0[0x84C - 0x4D0];
     s32 active;
 };
-struct State { void (*handler)(); s32 adjustment; };
+struct State { s32 (*handler)(); s32 adjustment; };
 struct Action {
     u8 pad[0x20];
     Actor *actor;
@@ -79,7 +79,7 @@ Effect *func_0016533C(Handle *);
 /* matching device: vf0 supplies the zero vector and the unit W lane. */
 register Vec unit asm("vf0");
 
-void func_00586D70(Action *self)
+s32 func_00586D70(Action *self)
 {
     Actor *actor = self->actor;
 #ifdef VERSION_SCPS_15096
@@ -137,10 +137,10 @@ void func_00586D70(Action *self)
     effect->duration = -1;
     effect->frame = 0;
     func_0016533C(&handle)->position = position;
-    void (*handler)() = D_0070AB58.handler;
+    s32 (*handler)() = D_0070AB58.handler;
     s32 adjustment = D_0070AB58.adjustment;
     self->next.handler = handler;
     self->next.adjustment = adjustment;
-    func_00351218(self);
+    return func_00351218(self);
 }
 }

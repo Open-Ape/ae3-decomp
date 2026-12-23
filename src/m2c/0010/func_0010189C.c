@@ -7,10 +7,12 @@ s32 func_00102C54(void *);
 
 
 
-s32 func_0010189C(void *p) {
+void func_0010189C(void *p) {
     s32 intr = DIntr();
     func_00102C54(p);
     if (intr) {
         EIntr();
+        /* matching device: keeps the last call from becoming a tail jump. */
+        __asm__("");
     }
 }

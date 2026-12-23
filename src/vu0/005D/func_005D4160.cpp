@@ -52,7 +52,7 @@ void *func_0025F0CC();
 s32 func_0023CAA4(Child *, s32);
 f32 func_0023CAC8(Child *, s32);
 void func_0025F3DC(void *, s32, Loop *, f32, f32);
-void func_0023C8D0(Child *, u8, s32, f32);
+s32 func_0023C8D0(Child *, u8, s32, f32);
 f32 func_0036DA14(f32);
 void func_0023CF94(Child *);
 }

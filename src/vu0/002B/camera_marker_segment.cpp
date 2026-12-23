@@ -108,7 +108,7 @@ extern const Name D_006F9010;
 Segment *func_002BD32C(s32);
 void func_00441F40(void *);
 /* matching device: express the name address and the output rows as a reference and a basis. */
-s128 *func_00277D0C(Owner *, const Name &, Basis *);
+s32 func_00277D0C(Owner *, const Name &, Basis *);
 s32 func_002BB9F8(Segment *, s32);
 /* matching device: matrix pointers stand for pointers to their first vector row. */
 Matrix *func_00359F44(Matrix *, const Basis *);

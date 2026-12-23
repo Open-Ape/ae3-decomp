@@ -108,7 +108,7 @@ void func_00349B50(void *, const char *);
 s32 func_00351218(Action *);
 }
 
-extern "C" void func_005A29A4(Action *self)
+extern "C" s32 func_005A29A4(Action *self)
 {
     Actor *actor = self->actor;
     f32 zero = 0.0f;
@@ -171,5 +171,5 @@ extern "C" void func_005A29A4(Action *self)
     func_00165518(&handle, &name, surface, Pack(1.0f, 1.0f, 1.0f, 0.0f));
     func_00349B50(actor->sound, D_0070F988);
     self->next = D_0070F950;
-    func_00351218(self);
+    return func_00351218(self);
 }

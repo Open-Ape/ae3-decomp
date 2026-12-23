@@ -40,7 +40,7 @@ extern s32 func_00315EF8(void);
 extern s32 func_00254FF0(Obj0015B4FC *);
 extern s32 func_00270598(void);
 extern s32 func_00361EE0(void);
-extern s32 func_003682C4(void);
+extern void func_003682C4(void);
 extern s32 func_0026CAE0(void);
 #ifdef VERSION_SCPS_15096
 extern s32 func_JP_002037B0(void);

@@ -50,8 +50,8 @@ extern const Name D_006C7640;
 extern const Name D_006C7660;
 extern char D_0072F378[];
 
-/* matching device: the caller passes an argument that the definition does not use, and reads a signed byte. */
-s8 func_001317FC(void *);
+/* matching device: the caller passes an argument that the definition does not use. */
+s32 func_001317FC(void *);
 /* matching device: the definition has pointer types for the last three arguments. */
 void func_001E8728(const char *, const char *, char *, s32);
 void *func_002716BC();

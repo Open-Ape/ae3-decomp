@@ -9,7 +9,7 @@ s32 EIntr(void);
 s32 _sceSnprintf(void *out, void *arg, u32 size, const char *fmt, va_list ap);
 extern void kprintf_char(void);
 
-s32 kprintf(const char *fmt, ...)
+void kprintf(const char *fmt, ...)
 {
     va_list ap;
     s32 buf[4];

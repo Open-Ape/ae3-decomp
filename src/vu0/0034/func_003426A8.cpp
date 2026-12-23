@@ -112,10 +112,10 @@ f32 func_0020BDBC(void);
 void *func_0020BA94(void);
 void *func_003216BC(void);
 void func_00323938(void *, s32);
-u8 func_0033A950(void *, s32);
+void func_0033A950(void *, s32);
 }
 
-extern "C" s32 func_003426A8(Mover *self)
+extern "C" void func_003426A8(Mover *self)
 {
     s32 changed = 0;
     s32 show = 0;
@@ -158,5 +158,7 @@ extern "C" s32 func_003426A8(Mover *self)
         self->visible = show;
         func_00323938(group, show);
     }
-    return func_0033A950(self->model->node, self->visible != 0);
+    func_0033A950(self->model->node, self->visible != 0);
+    /* matching device: keep the last call from becoming a tail jump. */
+    asm("");
 }

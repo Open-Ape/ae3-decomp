@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 M2C_UNK _ZdlPv();
 M2C_UNK func_001E8380();
-M2C_UNK func_001F0268();
+void func_001F0268();
 s32 func_00252B3C();
 M2C_UNK func_00252B8C();
 s32 func_00252C18();

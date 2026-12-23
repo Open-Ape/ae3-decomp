@@ -65,11 +65,11 @@ void func_003AFC08(void *);
 s32 func_003B7A00(s32, void *);
 s32 func_003B76D0(s32, s32);
 u32 func_003B7740(s32, f32);
-s32 func_003AFE58(s32, s32, s32);
-s32 func_003B7798(s32, s32);
+u64 *func_003AFE58(u64 *, u64, u64);
+void func_003B7798(s32, s32);
 u_long func_003B11D0(s32 r, s32 g, s32 b, s32 a, f32 q);
-s32 func_0015C224(s32, s32, s32, s32, s32, u_long, u_long);
-s32 func_0015C3F4(s32, s32, s32, s32, s32, u_long);
+u64 *func_0015C224(u64 *, s32, s32, s32, s32, u_long, u_long);
+u64 *func_0015C3F4(u64 *, s32, s32, s32, s32, u_long);
 void *func_0015DA88(void);
 s32 func_0015DAD0(void *, s32);
 s32 func_0015DAD8(void *, s32, s32);
@@ -82,7 +82,7 @@ extern u8 D_00771CD0;
 extern "C" void func_0015C7AC(Obj *self, s32 ctx) {
     u8 buf[0x18];
     s32 cur;
-    s32 r;
+    u64 *r;
     s32 len;
     s32 x, y, w, h;
     s32 sel;
@@ -93,7 +93,7 @@ extern "C" void func_0015C7AC(Obj *self, s32 ctx) {
     cur = self->in->cur;
     func_003AFC08(buf);
     func_003B76D0(ctx, func_003B7A00(ctx, buf));
-    r = func_003AFE58(func_003B7740(ctx, 0.0f), 0x47, 0x5000D);
+    r = func_003AFE58((u64 *)func_003B7740(ctx, 0.0f), 0x47, 0x5000D);
     r = func_003AFE58(r, 0x42, 0x44);
     len = func_0015DB20(self->in->title);
     if (len != 0) {
@@ -161,5 +161,5 @@ extern "C" void func_0015C7AC(Obj *self, s32 ctx) {
             }
         }
     }
-    func_003B7798(ctx, r);
+    func_003B7798(ctx, (s32)r);
 }

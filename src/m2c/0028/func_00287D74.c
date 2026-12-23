@@ -1,6 +1,6 @@
 #include "common.h"
 
-u64 *func_003AFE58(u64 *, s32, u64);
+u64 *func_003AFE58(u64 *, u64, u64);
 
 u64 *func_00287D74(u64 *p, s32 mode)
 {

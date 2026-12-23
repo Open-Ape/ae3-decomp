@@ -103,7 +103,7 @@ struct String;
 struct Alloc;
 extern "C" {
 void func_00627128(String *, const char *, const Alloc *) throw();
-void func_00627718(String *, const String *) throw();
+String *func_00627718(String *, const String *) throw();
 void func_00626D48(void *, const Alloc *) throw();
 void func_00626C70(Alloc *) throw();
 void func_00626C68(String *) throw();

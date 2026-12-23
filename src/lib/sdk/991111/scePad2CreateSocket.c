@@ -24,7 +24,7 @@ typedef struct {
 
 extern char D_00727FD8[];
 extern Pad2Socket D_007525D0[];
-extern int scePrintf(const char *fmt, ...);
+extern void scePrintf(const char *fmt, ...);
 extern int sceDbcCreateSocket(Pad2SocketInfo *info, void *addr, void *addr2);
 extern int scePad2InitDmaDBuff(int socket);
 

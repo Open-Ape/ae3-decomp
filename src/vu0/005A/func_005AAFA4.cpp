@@ -80,7 +80,7 @@ static inline void SetVelocity(Actor *actor, u128 v)
 }
 
 /* State entry: carry part of the current speed into the jump, start its motion and play a random voice. */
-extern "C" void func_005AAFA4(WallJump *self)
+extern "C" s32 func_005AAFA4(WallJump *self)
 {
     Actor *actor = self->actor;
     actor->mode = 0x22;
@@ -105,5 +105,5 @@ extern "C" void func_005AAFA4(WallJump *self)
     func_003497A8(sound, voices.id[func_00350988()]);
     self->landed = false;
     self->next = D_00710BB8;
-    func_00351218(self);
+    return func_00351218(self);
 }

@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 M2C_UNK func_005B4A68(void *);
-M2C_UNK func_005B4AB8(void *, M2C_UNK);
+void func_005B4AB8(void *, M2C_UNK);
 
 void func_005B4D48(s32 arg0, void *arg1)
 {

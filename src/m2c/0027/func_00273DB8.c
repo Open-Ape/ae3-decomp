@@ -9,10 +9,10 @@ void func_003AFC08(Param *);
 void *func_003B7A00(void *, Param *);
 s32 func_003B76D0(void *, void *);
 u32 func_003B7740(void *, f32);
-void *func_00273BF8(void *, s32, s32, s32);
+void *func_00273BF8(void *, s32, u64, u64);
 void func_003B7798(void *, void *);
 
-void func_00273DB8(void *ctx, s32 a, s32 b, s32 c) {
+void func_00273DB8(void *ctx, s32 a, u64 b, u64 c) {
     Param p;
     func_003AFC08(&p);
     p.range = 100000.0f;

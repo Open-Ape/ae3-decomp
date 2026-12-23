@@ -111,7 +111,7 @@ void func_0037C0D8(const char *);
 Matrix *func_0037A1CC(Pose *);
 f32 func_0037A6E4(f32 *);
 f32 func_0037B960(const char *, f32);
-void func_00285774(s32, s128, s32, s32, f32);
+void func_00285774(s32, s128, f32, s32, s32);
 void func_00384EF8(void *, Matrix *, Obj *);
 int func_005BE3C8(Obj *, Matrix *, f32);
 }
@@ -141,8 +141,8 @@ extern "C" void func_005BD9A8(Obj *self)
     self->position = self->origin;
     func_0037C0D8(D_00715C20);
     f32 radius = func_0037B960(D_00715C88, self->radius);
-    func_00285774(1, self->origin, (s32)self, 0, radius);
-    func_00285774(4, self->origin, (s32)self, 0, radius);
+    func_00285774(1, self->origin, radius, (s32)self, 0);
+    func_00285774(4, self->origin, radius, (s32)self, 0);
     if (self->component)
         func_00384EF8(self->component, &m, self);
 }

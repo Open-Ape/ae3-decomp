@@ -43,8 +43,8 @@ typedef struct {
 f32 func_003320BC(void *, f32, f32, f32);
 void func_00349B50(void *, const void *);
 s32 func_00350970(void);
-void func_00351218(Self *);
-void func_005AC120(Self *);
+s32 func_00351218(Self *);
+s32 func_005AC120(Self *);
 extern f32 D_00635484;
 extern s64 D_006A2F28;
 extern u8 D_00710C38[];
@@ -60,7 +60,7 @@ static inline s128 Vec4(f32 x, f32 y, f32 z, f32 w)
 
 /* One state tick: wraps the heading, picks the body color, counts down the blink and state timers and switches to
  * the next state when the state timer runs out. */
-void func_005ABA1C(Self *self)
+s32 func_005ABA1C(Self *self)
 {
     Body *body = self->body;
 
@@ -78,8 +78,8 @@ void func_005ABA1C(Self *self)
     }
     if (--self->timer == 0) {
         self->next = D_00710C90;
-        func_00351218(self);
+        return func_00351218(self);
     } else {
-        func_005AC120(self);
+        return func_005AC120(self);
     }
 }

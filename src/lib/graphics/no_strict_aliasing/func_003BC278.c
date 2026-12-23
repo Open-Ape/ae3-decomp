@@ -26,7 +26,8 @@ typedef struct { u8 pad[0x3E0]; QW eye; } Camera;
 
 extern void func_003BD398(QW *dst, QW *a, QW *b);
 extern void func_003BD498(QW *dst, QW *src);
-extern u64 *func_003AFD98(u64 *packet, u16 qwc, u8 tag, void *addr, u32 vif0, u32 vif1);
+/* matching device: the last word is declared with 32 bits here; the definition takes 64 and uses the low half. */
+extern u64 *func_003AFD98(u64 *packet, u16 qwc, u8 tag, s64 addr, u32 vif0, s32 vif1);
 
 static inline void finishBatch(QW *p, u32 size)
 {
@@ -214,7 +215,7 @@ QW *func_003BC278(QW *p, Material *material, Camera *camera, Lights *lights)
 #undef TRIPLES
 
     p->w[3] = 0;
-    func_003AFD98((u64 *)start, p - start, 0x10, NULL, 0x01000101, start->w[3]);
+    func_003AFD98((u64 *)start, p - start, 0x10, 0, 0x01000101, start->w[3]);
     p++;
 done:
     return p;

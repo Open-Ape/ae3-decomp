@@ -3,7 +3,7 @@
 extern char D_0072B890[];
 extern char D_0072B8A0[];
 
-s32 scePrintf(const char *, ...);
+void scePrintf(const char *, ...);
 s32 sceSifInitRpc(s32);
 s32 sceSifExitRpc(void);
 s32 sceSifResetIop(const char *, s32);

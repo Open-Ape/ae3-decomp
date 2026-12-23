@@ -8,7 +8,7 @@ void func_0020C2D8();
 void func_0020C5CC();
 s32 func_0026CC60();
 void func_004D85D4();
-s32 func_004D88B8();
+void *func_004D88B8();
 
 s32 func_004D8524(void *arg0) {
     f32 temp_f1;

@@ -24,7 +24,7 @@ struct Camera {
 extern "C" {
 extern const Name D_006F8FE0;
 void func_00441F40(Matrix *);
-void func_00277D0C(Actor *, const Name *, Matrix *);
+s32 func_00277D0C(Actor *, const Name *, Matrix *);
 Camera *func_002BD32C(void *);
 }
 

@@ -44,7 +44,7 @@ s32 func_003BE5F8(void);
 
 /* Select the vertex stream of a shape: its source data, an animated copy (flag 1) or a weighted sum of several
  * shapes (flag 2), both built in buf. Returns the first free quadword after the stream. */
-QW *func_003BA0C8(Stream *out, QW *buf, Shape *shapes, f32 time, s32 unused, Weight *weights, s32 count, s32 flags) {
+QW *func_003BA0C8(Stream *out, QW *buf, Shape *shapes, s32 unused, Weight *weights, s32 count, s32 flags, f32 time) {
     if (!(flags & 2)) {
         Source *source = shapes->source;
         if (!(flags & 1) || (shapes->delta->size << 8) == 0) {

@@ -59,9 +59,9 @@ f32 func_0036F548(void *, f32, f32);
 v4sf *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 int func_00221644(void);
 void *func_00268AA4(void *);
-s32 func_002564AC(void *, Name, Matrix *);
+s32 func_002564AC(void *, const Name &, Matrix *);
 void *func_002C9F7C(Name, s32, u128, u128, u128);
-void func_0036252C(Name, u128, s32, s32, s32, s32, s32, f32);
+s32 func_0036252C(Name, u128, s32, s32, s32, s32, s32, f32);
 void func_002C73F8(Self *self);
 }
 

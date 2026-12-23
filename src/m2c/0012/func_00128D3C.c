@@ -9,7 +9,8 @@ void func_0013296C(CinemaState *, void (*)(void));
 void func_00131870(void *, int);
 int func_00131920(void *);
 signed char *func_0012FB3C(void *);
-long strlen(); /* unprototyped: keeps the call instead of the builtin *s == 0 test */
+long strlen(); /* unprototyped: keeps the call instead of the builtin *s == 0 test. The function
+                  returns a 32-bit length; matching device: declared with 64 bits here. */
 void func_00127134(void);
 void func_0012C534(void);
 void func_0012E2D0(void);

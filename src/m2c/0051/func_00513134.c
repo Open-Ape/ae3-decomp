@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+void func_00512228();
 extern M2C_UNK D_006AF538;
 extern M2C_UNK D_006AF5B0;
 

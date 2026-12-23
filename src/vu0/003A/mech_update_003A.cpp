@@ -98,8 +98,7 @@ void *func_003A5AB8();
 void func_00238F04(void *, void *, s128, s128, Owner *);
 void *func_00268AA4(void *);
 s32 func_002564AC(void *, const Name &, Matrix *);
-/* matching device: this call passes more arguments than the matched definition takes. */
-void func_00256490(void *, s32, Matrix *);
+s32 func_00256490(void *, s32, Matrix *);
 Name func_0035AB88(const char *);
 Handle func_0016563C(const Name &, const Matrix *);
 Handle func_00165578(const Name &, s128);

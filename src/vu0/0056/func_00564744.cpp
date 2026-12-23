@@ -43,6 +43,8 @@ struct Action {
     Curve curve;
     f32 roll, duration, elapsed;
 };
+/* matching device: the returned matrix is built in its place; an assignment would copy it there. */
+inline void *operator new(__SIZE_TYPE__, void *p) throw() { return p; }
 extern "C" {
 extern f32 D_00635488;
 extern const State D_007066E8;
@@ -53,7 +55,7 @@ s32 func_00313C08(void *);
 s32 func_0036F954(Curve *, f32);
 u8 func_00275ED4(Model *, s32);
 void *func_003167C8(void *);
-void func_00277E6C(Matrix *, Model *, const Name *);
+Matrix func_00277E6C(Model *, const Name *);
 s128 func_00468E24(const Matrix *, Vec);
 void func_00238F88(Name *, const char *, s128, s128, void *, s32);
 Vec func_0036F83C(Curve *);
@@ -143,7 +145,7 @@ extern "C" s32 func_00564744(Action *p, s32 flags)
             up = __builtin_mips5900_vaddbc(2, unit, unit, 8, up);
             s128 axis = (s128)up;
             joint = D_00706700;
-            func_00277E6C(&work.matrices[0], body, &joint);
+            new (&work.matrices[0]) Matrix(func_00277E6C(body, &joint));
             s128 point = func_00468E24(&work.matrices[0], unit);
             name.bits[1] = name.bits[0] = 0;
             func_00238F88(key, effect, point, axis, func_003167C8(target), id);

@@ -3,8 +3,8 @@
 s32 DIntr(void);
 s32 EIntr(void);
 s32 SetT2_MODE(u32);
-u32 iGetTimerSystemTime(void);
-s32 SetNextComp(u32);
+u64 iGetTimerSystemTime(void);
+void SetNextComp(u64);
 
 s32 StartTimerSystemTime(void)
 {

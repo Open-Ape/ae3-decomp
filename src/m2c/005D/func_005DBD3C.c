@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK free(M2C_UNK *);
+void free(M2C_UNK *);
 
 M2C_UNK **func_005DBD3C(M2C_UNK **arg0, s32 arg1, M2C_UNK ***arg2) {
     M2C_UNK **temp_t7_2;

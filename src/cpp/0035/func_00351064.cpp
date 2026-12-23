@@ -16,7 +16,7 @@ struct Name {
 
 extern const Name D_007131F0;
 extern "C" void *func_00271710(void);
-extern "C" bool func_003713F8(void *, const Name &);
+extern "C" s32 func_003713F8(void *, const Name &);
 
 inline const Name &GetD_00772880()
 {
@@ -24,8 +24,10 @@ inline const Name &GetD_00772880()
     return s;
 }
 
-extern "C" bool func_00351064(void)
+extern "C" s32 func_00351064(void)
 {
     void *table = func_00271710();
-    return func_003713F8(table, GetD_00772880());
+    /* matching device: the local reference keeps the last call from becoming a tail jump. */
+    const s32 &value = func_003713F8(table, GetD_00772880());
+    return value;
 }

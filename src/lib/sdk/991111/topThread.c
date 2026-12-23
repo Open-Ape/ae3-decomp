@@ -21,7 +21,7 @@ s32 WakeupThread(s32 a);
 s32 RotateThreadReadyQueue(s32 a);
 s32 SuspendThread(s32 a);
 extern char D_0072B308[];
-s32 kprintf(const char *fmt, ...);
+void kprintf(const char *fmt, ...);
 
 void topThread(TopQueue *q)
 {

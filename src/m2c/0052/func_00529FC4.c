@@ -4,7 +4,7 @@
 M2C_UNK (***func_00252E1C())(M2C_UNK, M2C_UNK *, M2C_UNK);
 M2C_UNK (***func_002A8FFC(void *, M2C_UNK (**)(M2C_UNK **)))(M2C_UNK);
 M2C_UNK (***func_003704E8(s32))(M2C_UNK, M2C_UNK *, M2C_UNK);
-M2C_UNK func_0038BE20();
+void func_0038BE20(void *);
 extern M2C_UNK D_00692010;
 extern u8 D_0069201C;
 extern M2C_UNK (**D_006EFDD8)(M2C_UNK *, M2C_UNK *, M2C_UNK);
@@ -39,10 +39,10 @@ extern M2C_UNK (*D_006F16D8)(M2C_UNK **);
 extern M2C_UNK (*D_006F16F0)(M2C_UNK **);
 extern M2C_UNK (*D_006F17A0)(M2C_UNK **);
 
-/* no return value written: retail keeps the call as jal (no sibling call), as GCC does for a
-   non-void function that falls off its end after calling a void function */
-s32 func_00529FC4(void) {
+void func_00529FC4(void) {
     if (D_0069201C != 0) {
         func_0038BE20(&D_00692010);
+        /* matching device: keeps the last call from becoming a tail jump. */
+        __asm__("");
     }
 }

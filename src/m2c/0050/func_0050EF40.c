@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_003A7860(s32);
+s32 func_003A7860(void *);
 
-void func_0050EF40(void *arg0) {
-    func_003A7860(M2C_FIELD(arg0, s32 *, 4));
+s32 func_0050EF40(void *arg0) {
+    return func_003A7860(M2C_FIELD(arg0, void **, 4));
 }

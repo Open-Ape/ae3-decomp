@@ -47,7 +47,7 @@ extern "C" {
 MotionTable *func_0025F0CC() throw();
 void func_0025F5DC(MotionHandle *, u32) throw();
 void func_0025F3DC(MotionTable *, u32, Sampler *, f32, f32) throw();
-void func_0025E844(u32, Model *, s32, Filter *, Output *, f32, f32);
+void func_0025E844(u32, f32, f32, Model *, s32, Filter *, Output *);
 }
 
 struct MotionTable {
@@ -55,7 +55,7 @@ struct MotionTable {
     void play(u32 id, Sampler *sampler, f32 time, f32 delta) { func_0025F3DC(this, id, sampler, time, delta); }
 };
 
-void func_0025E844(u32 id, Model *model, s32 mode, Filter *filter, Output *output, f32 time, f32 delta)
+void func_0025E844(u32 id, f32 time, f32 delta, Model *model, s32 mode, Filter *filter, Output *output)
 {
     MotionTable table = *func_0025F0CC();
     Filter fallback;

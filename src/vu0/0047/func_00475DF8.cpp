@@ -51,7 +51,7 @@ void func_0010EFE0(void *, const char *);
 void func_0010A24C(void *, const char *, bool, f32);
 void func_001081A8(void *, void *, void *);
 void func_001043E8(void *, s32, s32);
-void func_0010E024(void *, void *, s32, const char *, void *, f32, f32, f32);
+void func_0010E024(void *, f32, f32, f32, void *, s32, const char *, void *);
 extern u8 D_006A4DD0[], D_006A3348[], D_006A31C0[], D_006A3390[];
 extern u8 D_00698E48[], D_00630CB0[], D_00630E70[];
 extern u8 D_006310B8[], D_006310BC[], D_006310C0[];
@@ -225,7 +225,7 @@ extern "C" void func_00475DF8(u8 *self)
     func_00276320(AT(Effect *, 0xE0), func_0035AB88("mark_sp_waist"));
     AT(Effect *, 0xE0)->outer = 160.0f;
     AT(Effect *, 0xE0)->inner = 10.0f;
-    func_0010E024(self + 0x94, self, 0, "\xE8\x90\xBD\xE4\xB8\x8B\xE5\xBE\x85\xE3\x81\xA1", D_006310B8, 0.1f, -largest(), largest());
-    func_0010E024(self + 0x94, self, 0, "\xE4\xBD\x93\xE5\xBD\x93\xE3\x81\x9F\xE3\x82\x8A\xE3\x81\xAE\xE9\x9A\x99", D_006310BC, 0.1f, -largest(), largest());
-    func_0010E024(self + 0x94, self, 0, "\xE5\xBA\x8A\xE4\xB8\x8A\xE6\x98\x87", D_006310C0, 0.1f, -largest(), largest());
+    func_0010E024(self + 0x94, 0.1f, -largest(), largest(), self, 0, "\xE8\x90\xBD\xE4\xB8\x8B\xE5\xBE\x85\xE3\x81\xA1", D_006310B8);
+    func_0010E024(self + 0x94, 0.1f, -largest(), largest(), self, 0, "\xE4\xBD\x93\xE5\xBD\x93\xE3\x81\x9F\xE3\x82\x8A\xE3\x81\xAE\xE9\x9A\x99", D_006310BC);
+    func_0010E024(self + 0x94, 0.1f, -largest(), largest(), self, 0, "\xE5\xBA\x8A\xE4\xB8\x8A\xE6\x98\x87", D_006310C0);
 }

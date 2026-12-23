@@ -196,7 +196,7 @@ static inline void SetSide(f32 &side, f32 v)
     side = v < 0.0f ? -1.0f : 1.0f;
 }
 
-extern "C" void func_00593D10(Action *self)
+extern "C" s32 func_00593D10(Action *self)
 {
     Actor *actor = self->actor;
     actor->state = 0x5042;
@@ -243,5 +243,5 @@ extern "C" void func_00593D10(Action *self)
     }
     func_0020C0F8(0.4f, 4.0f, 2.0f, 0.0f);
     self->next = D_0070D248;
-    func_00351218(self);
+    return func_00351218(self);
 }

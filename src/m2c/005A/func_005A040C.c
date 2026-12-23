@@ -26,7 +26,7 @@ extern u8 D_00697218;
 extern s128 D_0070F490;
 extern const StatePair D_0070F558;
 
-void func_005A040C(S *task)
+s32 func_005A040C(S *task)
 {
     s32 handle;
     s32 active;
@@ -90,5 +90,5 @@ void func_005A040C(S *task)
     M2C_FIELD(task, s32 *, 0x68) = 0;
     M2C_FIELD(task, s32 *, 0x78) = 0;
     M2C_FIELD(task, s32 *, 0x7C) = 0;
-    func_00351218(task);
+    return func_00351218(task);
 }

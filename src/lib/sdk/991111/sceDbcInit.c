@@ -28,7 +28,7 @@ extern char D_007280B8[];
 int sceSifInitRpc(unsigned int mode);
 int sceSifBindRpc(sceSifClientData *cd, unsigned int request, unsigned int mode);
 int sceDbcGetModVersion(void);
-int scePrintf(const char *fmt, ...);
+void scePrintf(const char *fmt, ...);
 int DPRINT(const char *fmt, ...);
 int CreateSema(SemaParam *p);
 int sceDbcSetWorkAddr(void *addr);

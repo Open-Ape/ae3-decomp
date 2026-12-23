@@ -25,7 +25,7 @@ struct Actor {
     f32 blend;
 };
 struct Owner { u8 pad[0x34]; s32 saved; };
-struct State { void (*handler)(); s32 adjustment; };
+struct State { s32 (*handler)(); s32 adjustment; };
 struct Handle { u8 data[4]; };
 /* The clip is an enumeration, so its store does not depend on the integer stores around it. */
 enum SwimClip { CLIP_NONE };
@@ -63,7 +63,7 @@ void func_003482C0(void *, Handle *, s32, const char *, f32);
 s32 func_00351218(Action *);
 
 /* Enters the water: sets the timers, then picks the dive, jump or surface state. */
-void func_005A12E4(Action *self)
+s32 func_005A12E4(Action *self)
 {
     Actor *actor = self->actor;
     func_00344798(actor);
@@ -102,6 +102,6 @@ void func_005A12E4(Action *self)
     }
     if (!func_001651E4(&self->bubbles))
         func_003482C0(self->actor->sound, &self->bubbles, 5, D_0070F6F0, 1.0f);
-    func_00351218(self);
+    return func_00351218(self);
 }
 }

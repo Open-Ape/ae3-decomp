@@ -61,11 +61,10 @@ void func_003AFC08(Key *);
 s32 func_003B7A00(Context *, const Key *);
 s32 func_003B76D0(Context *, s32);
 u8 *func_003B7740(Context *, f32);
-/* matching device: the packet end is passed here; the definition takes only the context. */
+/* matching device: the packet end is passed as a pointer here; the definition takes the address as an s32. */
 void func_003B7798(Context *, u8 *);
 const Matrix *func_003BAF58(Camera *);
 const Matrix *func_003BAF68(Camera *);
-/* matching device: the last value is passed as 64 bits here; the definition takes 32. */
 u8 *func_003AFE58(u8 *, u64, u64);
 u8 *func_003B0A48(u8 *, u64, u64, u64);
 s32 *func_0028A31C(void);
@@ -74,7 +73,7 @@ s32 func_002538E8(void);
 u8 *func_002EAA3C(u8 *);
 /* matching device: the test word is passed as 32 bits here; the definition takes 64. */
 u8 *func_002EAADC(u8 *, u64, u32, s32);
-u8 *func_002EAC9C(u8 *, u64, u32, s32, s32, s64, u64);
+u8 *func_002EAC9C(u8 *, u64, u64, s32, s32, s32, u64);
 extern const char D_006ED740[];
 extern Camera **D_0064943C;
 extern s32 D_00649DC4;

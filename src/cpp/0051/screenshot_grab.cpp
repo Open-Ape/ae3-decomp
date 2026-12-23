@@ -23,7 +23,7 @@ s32 func_0036EED0(); /* the size of the largest free block of memory */
 void *func_0036EDAC(s32 size, const char *name, const char *function);
 void func_0036EDE8(void *);
 s32 func_0051EF7C(FileWriter *, const void *data, s32 size);
-s32 FlushCache(s32);
+void FlushCache(s32);
 s32 sceGsSyncPath(s32, s32);
 s32 sceGsSyncV(s32);
 s32 sceGsSetDefStoreImage(sceGsStoreImage *, s16 sbp, s16 sbw, s16 spsm, s16 x, s16 y, s16 w, s16 h);

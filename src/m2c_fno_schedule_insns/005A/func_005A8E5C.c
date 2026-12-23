@@ -24,7 +24,7 @@ typedef long long v2di __attribute__((vector_size(16)));
 typedef float v4sf __attribute__((vector_size(16)));
 
 /* matching device: preserve the order of the two state loads before register allocation. */
-void func_005A8E5C(void *arg0) {
+s32 func_005A8E5C(void *arg0) {
     f32 zero = 0.0f;
 
     u8 sp[0x70] __attribute__((aligned(16)));
@@ -66,5 +66,5 @@ void func_005A8E5C(void *arg0) {
 
     M2C_FIELD(arg0, s32 *, 0x2C) = a;
     M2C_FIELD(arg0, s32 *, 0x30) = b;
-    func_00351218(arg0);
+    return func_00351218(arg0);
 }

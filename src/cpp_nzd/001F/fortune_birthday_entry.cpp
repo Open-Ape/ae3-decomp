@@ -78,7 +78,6 @@ void func_0035AB88(Name *, const char *);
 void func_00362178(const Name &);
 /* matching device: the flag is s32 here and bool in the definition. */
 s32 func_00362A4C(const char *, s32);
-/* matching device: the unused s32 result is dropped. */
 void func_00362C94(s32);
 /* matching device: the handle is s32 here and a pointer in the definition. */
 void func_00362EE4(s32, s32, s32);

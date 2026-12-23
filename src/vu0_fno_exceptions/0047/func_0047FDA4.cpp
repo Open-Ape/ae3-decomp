@@ -18,7 +18,7 @@ struct Results;
 
 extern "C" {
 void func_0044BE94(Results *);
-void func_0028552C(Results *, s128, void *, u8, f32);
+void func_0028552C(Results *, s128, f32, void *, u8);
 s32 func_00221668(Target *);
 f32 func_004748AC(s128, s128);
 void *_Znwj(u32);
@@ -31,7 +31,7 @@ struct Results {
     Hit *items;
     s32 count;
     u8 valid;
-    Results(s128 center, void *owner, u8 flags, f32 radius) { func_0028552C(this, center, owner, flags, radius); }
+    Results(s128 center, void *owner, u8 flags, f32 radius) { func_0028552C(this, center, radius, owner, flags); }
     ~Results() { func_0044BE94(this); }
 };
 

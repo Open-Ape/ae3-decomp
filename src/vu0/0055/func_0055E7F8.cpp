@@ -31,7 +31,6 @@ f32 func_002773D4(Model *, s32, s32);
 void func_00276234(Model *, const Vec *);
 s32 func_00314B14(s32 *);
 void func_00317EB4(s128);
-/* matching device: the result is unused and declared void here; the definition returns u8. */
 void func_00276598(Model *, f32);
 void func_003103A8(Actor *, s32);
 /* matching device: the vector is passed as floats here; the definition takes an integer quadword. */

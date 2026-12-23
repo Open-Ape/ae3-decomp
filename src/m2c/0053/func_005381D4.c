@@ -28,7 +28,7 @@ typedef struct {
 
 void *func_0038AA78(void *, s32);
 s32 func_00362178(const Key *);
-void func_0029D914(s32, s32, f32, v4si);
+void func_0029D914(s32, s32, v4si, f32);
 extern char D_00699D38[];
 extern PadState D_006496F8;
 extern Key D_006F3CB0, D_006F3CD0, D_006F3CF0, D_006F3D10, D_006F3D30;
@@ -43,7 +43,7 @@ s32 func_005381D4(Selection *self)
 {
     Key key;
 
-    func_0029D914(self->obj[self->idx], 0, 0.08f, Vec4(0, 0.02f, 0, 0));
+    func_0029D914(self->obj[self->idx], 0, Vec4(0, 0.02f, 0, 0), 0.08f);
     if (directionIs(1) && !self->active) {
         key = D_006F3CB0;
         func_00362178(&key);

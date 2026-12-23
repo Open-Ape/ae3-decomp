@@ -35,7 +35,7 @@ void func_00276F68(Model *, const Name *, s32, s32);
 Matrix func_00277E6C(Model *, const Name &);
 Hit func_0029023C(Vec, Vec, s32, s32, s32);
 s32 func_0036252C(const Name &, Vec, s32, s32, s32, s32, s32, f32);
-s32 func_003627D4(s32, s32);
+void func_003627D4(s32, s32);
 }
 
 static inline Vec add(Vec a, Vec b) { return __builtin_mips5900_vadd(15, a, b, a); }

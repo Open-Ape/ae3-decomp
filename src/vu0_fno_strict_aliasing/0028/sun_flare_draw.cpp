@@ -89,7 +89,7 @@ void func_003AFC08(Key *);
 s32 func_003B7A00(Context *, const Key *);
 s32 func_003B76D0(Context *, s32);
 u64 *func_003B7740(Context *, f32);
-/* matching device: the packet end is passed here; the definition takes only the context. */
+/* matching device: the packet end is passed as a pointer here; the definition takes the address as an s32. */
 void func_003B7798(Context *, u64 *);
 Camera *func_003B7738(Context *);
 const Matrix *func_003BAF48(Camera *);
@@ -100,13 +100,11 @@ void *memcpy(void *, const void *, u32);
 s64 func_00283F24(void);
 s64 func_00283F34(void);
 u64 *func_00283F54(u64 *);
-u64 *func_003AFDD8(u64 *, s32, s32, s32);
-/* matching device: the last value is passed as 64 bits here; the definition takes 32. */
+u64 *func_003AFDD8(u64 *, s32, s32, s64);
 u64 *func_003AFE58(u64 *, u64, u64);
 u64 *func_003B0A48(u64 *, u64, u64, u64);
 u64 *func_003B0AA8(u64 *, u64, u64, u64, u64, u64);
-/* matching device: the address is passed as 32 bits here; the definition takes 64. */
-u64 *func_003AFD98(u64 *, s32, s32, s32, u32, s64);
+u64 *func_003AFD98(u64 *, s32, s32, s64, u32, s64);
 s32 *func_0028A31C(void);
 s32 func_0028A53C(s32 *, const Name *);
 s32 func_003AFB68(s32, s32);

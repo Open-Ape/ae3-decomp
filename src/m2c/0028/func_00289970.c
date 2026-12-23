@@ -3,7 +3,7 @@
 
 M2C_UNK func_001E1E6C();
 M2C_UNK func_001E8380();
-M2C_UNK func_001F0268();
+void func_001F0268();
 M2C_UNK func_00252B8C();
 s32 func_00252E1C();
 s32 func_003704E8();

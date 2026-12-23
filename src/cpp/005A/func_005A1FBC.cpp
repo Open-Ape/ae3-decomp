@@ -35,7 +35,7 @@ Model *func_00344D90(Actor *);
 s32 func_00351218(Action *);
 extern const State D_0070F830;
 
-void func_005A1FBC(Action *self)
+s32 func_005A1FBC(Action *self)
 {
     f32 speed = -12.0f;
     f32 duration = 0.83f;
@@ -72,6 +72,6 @@ void func_005A1FBC(Action *self)
     self->next.handler = handler;
     self->next.adjustment = adjustment;
     self->phase = 5;
-    func_00351218(self);
+    return func_00351218(self);
 }
 }

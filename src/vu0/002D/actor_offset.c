@@ -33,7 +33,7 @@ extern float D_00635488;
 extern char D_006FE720[];
 float func_0054F6A4(Actor *, Name *, float, float);
 void func_0035AB88(Name *, char *);
-void func_0036252C(Name *, u128, int, int, int, int, int, float);
+s32 func_0036252C(Name *, u128, int, int, int, int, int, float);
 void func_002DD880(Actor *);
 
 static inline float scalar(const float *p)

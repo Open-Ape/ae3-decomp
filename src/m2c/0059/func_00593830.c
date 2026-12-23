@@ -22,7 +22,7 @@ static inline s32 EE_wordx(s32 a) {
     asm("sll %0,%1,0" : "=r"(r) : "r"(a));
     return r;
 }
-void func_00593830(void *arg0) {
+s32 func_00593830(void *arg0) {
     f32 value;
 
     /* matching device: form the lower bound in t5 for the packed maximum. */
@@ -40,5 +40,5 @@ void func_00593830(void *arg0) {
     func_0032FA90(M2C_FIELD(arg0, void **, 0x168), M2C_FIELD(arg0, f32 *, 0x170),
                   M2C_FIELD(arg0, f32 *, 0x174));
     func_00345610(M2C_FIELD(arg0, void **, 0x20), 0.5235987f, 0.3f, 6.0f, (0.100000001f));
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0), M2C_UNK(**)(void *), 0x24)(arg0);
+    return M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32(**)(void *), 0x24)(arg0);
 }

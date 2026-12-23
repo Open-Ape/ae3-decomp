@@ -13,10 +13,10 @@ struct Archive { s32 pad; };
 extern "C" {
 void func_0049A688(Archive *a) throw();
 void func_00627128(String *s, const char *str, Alloc *a) throw();
-void func_00627248(String *s, const char *str, u32 n) throw();
+String *func_00627248(String *s, const char *str, u32 n) throw();
 void func_00627550(String *s, const String *o) throw();
 void func_00627600(String *s, const char *str, u32 n) throw();
-void func_00627718(String *s, const String *o) throw();
+String *func_00627718(String *s, const String *o) throw();
 void func_00626FB0(String *d, const String *s) throw();
 void func_00626D48(Rep *r, Alloc *a) throw();
 void func_00626C70(Alloc *a) throw();

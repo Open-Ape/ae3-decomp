@@ -92,7 +92,7 @@ s32 func_003B76D0(Ctx *ctx, s32 v);
 u32 func_003B7740(Ctx *ctx, f32 f);
 u8 *func_003AFEA8(u8 *pkt, Ctx *ctx);
 u8 *func_003AFE58(u8 *pkt, u_long reg, u_long val);
-s32 func_003B7798(Ctx *ctx, u8 *pkt);
+void func_003B7798(Ctx *ctx, u8 *pkt);
 void func_00248740(s32 unused, Ctx *ctx);
 }
 

@@ -120,7 +120,7 @@ extern "C" {
 f32 func_00313B20(Timeline *) throw();
 f32 func_00313B34(Timeline *, s32) throw();
 Matrix_00277E6C func_00277E6C(void *, const Name &);
-void func_0028552C(void *, s128, void *, u8, f32) throw();
+void func_0028552C(void *, s128, f32, void *, u8) throw();
 void func_00247D3C(DbgDraw *, v4sf, v4si, s32, f32) throw();
 }
 
@@ -140,7 +140,7 @@ extern "C" void func_0055A270(Hitter *h)
             Matrix_00277E6C m = func_00277E6C(b->model, h->attack->joint);
             v4sf pos = m * vz;
             HitList hits;
-            func_0028552C(&hits, (s128)pos, self, 4, h->attack->radius);
+            func_0028552C(&hits, (s128)pos, h->attack->radius, self, 4);
             for (s32 i = 0; i < hits.count; i++)
                 hits.data[i].target->OnHit(self, hits.data[i].part, h->info);
             if (DebugShown())

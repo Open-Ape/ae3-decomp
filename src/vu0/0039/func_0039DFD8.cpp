@@ -39,7 +39,7 @@ struct Actor {
 };
 struct Entry { Actor *target; s32 part; };
 extern "C" {
-void func_0028565C(struct List *, Vec, Vec, Boss *, s32, f32);
+void func_0028565C(struct List *, Vec, Vec, f32, Boss *, s32);
 }
 struct List {
     Entry *items;
@@ -47,7 +47,7 @@ struct List {
     u8 active;
     List(Vec from, Vec to, Boss *self, s32 mask, f32 radius)
     {
-        func_0028565C(this, from, to, self, mask, radius);
+        func_0028565C(this, from, to, radius, self, mask);
     }
 };
 struct Boss {

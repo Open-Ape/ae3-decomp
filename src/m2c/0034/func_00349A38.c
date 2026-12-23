@@ -15,7 +15,7 @@ extern s32 D_006975AC;
 int func_00350970(void);
 void func_0035AB88(Name *, const char *);
 s32 func_00362178(const Name *);
-s32 func_00362730(s32, s32);
+void func_00362730(s32, s32);
 
 void func_00349A38(SoundState *state)
 {

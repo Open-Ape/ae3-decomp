@@ -19,7 +19,7 @@ extern Entry12 D_0063F6F8[];
 
 void *sceSifAllocSysMemory(s32 type, s32 size, void *addr);
 s32 sceSifFreeSysMemory(void *p);
-s32 FlushCache(s32 mode);
+void FlushCache(s32 mode);
 s32 sceSifSetDma(SifDmaData *d, s32 n);
 s32 sceSifDmaStat(s32 id);
 s32 sceSifLoadModuleBuffer(void *p, s32 a, s32 b);

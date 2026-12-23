@@ -2,11 +2,11 @@
 #include "m2c_macros.h"
 s32 func_00329F20();
 s32 func_0032B9B4();
-s32 func_00592430();
+void *func_00592430();
 void func_00592BE8();
 extern s32 D_00697174;
 
-void func_005923BC(void *arg0) {
+void *func_005923BC(void *arg0) {
     s32 temp_t7;
     void *temp_a0;
 
@@ -21,5 +21,5 @@ void func_005923BC(void *arg0) {
     if (D_00697174 != 0) {
         func_0032B9B4(D_00697174);
     }
-    func_00592430(arg0);
+    return func_00592430(arg0);
 }

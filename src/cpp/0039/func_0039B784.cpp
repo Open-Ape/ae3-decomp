@@ -13,7 +13,7 @@ struct Object {
 extern "C" {
 s32 func_00256444(void *, const Name &);
 void func_00441F40(Matrix *);
-void func_00256490(void *, s32, Matrix *);
+s32 func_00256490(void *, s32, Matrix *);
 s32 func_001651E4(Handle *);
 void func_0016525C(Handle *, s32);
 Handle *func_0016563C(Handle *, Name *, Matrix *);

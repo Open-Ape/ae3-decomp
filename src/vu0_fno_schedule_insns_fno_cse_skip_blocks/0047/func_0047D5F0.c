@@ -13,7 +13,7 @@ void func_00246604(void *);
 s32 func_00267F8C(void *, void *);
 void func_00276234(void *, s128 *);
 void func_00276538(s32, s128);
-void func_002857AC(s32, s128, s128, void *, s32, f32);
+void func_002857AC(s32, s128, f32, s128, void *, s32);
 void func_00441F40(void *);
 Matrix *func_00441F70(Matrix *, Matrix *, Matrix *);
 Matrix *func_0047DAE4(Matrix *, s128);
@@ -52,7 +52,7 @@ void func_0047D5F0(void *self)
         register void *owner asm("a3") = self;
         register s32 n asm("t0") = 0;
 
-        func_002857AC(kind, M2C_FIELD(self, s128 *, 0xF0), m2c_ee_ppacw(hi, lo), owner, n, 60.0f);
+        func_002857AC(kind, M2C_FIELD(self, s128 *, 0xF0), 60.0f, m2c_ee_ppacw(hi, lo), owner, n);
     }
 
     child = M2C_FIELD(self, void **, 0x128);

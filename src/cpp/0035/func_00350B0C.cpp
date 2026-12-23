@@ -15,7 +15,7 @@ struct Name {
 
 extern const Name D_00713190;
 extern "C" void *func_00271710(void);
-extern "C" bool func_003713F8(void *, const Name &);
+extern "C" s32 func_003713F8(void *, const Name &);
 
 inline const Name &GetD_007728A0()
 {

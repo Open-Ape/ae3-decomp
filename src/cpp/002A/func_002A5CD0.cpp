@@ -139,7 +139,7 @@ Name func_003714A0(Table *, const Name &);
 void func_0038C44C(Cursor *, f32, f32, f32);
 void func_0038D9CC(Model *, s32);
 void func_0038DB5C(Model *, s32, f32);
-void func_0038DC78(Model *, s32, f32, u8);
+void func_0038DC78(Model *, s32, u8, f32);
 s32 func_0038E4BC(Model *, const char *);
 void func_0038EC34(Model *, s32, f32, f32);
 u128 func_0038EE1C(Model *, s32, s32);
@@ -382,37 +382,37 @@ extern "C" void func_002A5CD0(Options *self)
         else
             dim(self->decide);
     }
-    func_0038DC78(self->models[7], func_0038E4BC(self->models[7], D_006F6130), self->decide, 0);
-    func_0038DC78(self->models[7], func_0038E4BC(self->models[7], D_006F6140), self->decide, 0);
-    func_0038DC78(self->models[7], func_0038E4BC(self->models[7], D_006F6150), self->decide, 0);
-    func_0038DC78(self->models[7], func_0038E4BC(self->models[7], D_006F6160), self->decide, 0);
+    func_0038DC78(self->models[7], func_0038E4BC(self->models[7], D_006F6130), 0, self->decide);
+    func_0038DC78(self->models[7], func_0038E4BC(self->models[7], D_006F6140), 0, self->decide);
+    func_0038DC78(self->models[7], func_0038E4BC(self->models[7], D_006F6150), 0, self->decide);
+    func_0038DC78(self->models[7], func_0038E4BC(self->models[7], D_006F6160), 0, self->decide);
     if (self->page == 3) {
         if (self->row == 3)
             light(self->bright);
         else
             dim(self->bright);
     }
-    func_0038DC78(self->models[7], func_0038E4BC(self->models[7], D_006F6170), self->bright, 0);
-    func_0038DC78(self->models[7], func_0038E4BC(self->models[7], D_006F6188), self->bright, 0);
-    func_0038DC78(self->models[7], func_0038E4BC(self->models[7], D_006F61A0), self->bright, 0);
-    func_0038DC78(self->models[7], func_0038E4BC(self->models[7], D_006F61B8), self->bright, 0);
+    func_0038DC78(self->models[7], func_0038E4BC(self->models[7], D_006F6170), 0, self->bright);
+    func_0038DC78(self->models[7], func_0038E4BC(self->models[7], D_006F6188), 0, self->bright);
+    func_0038DC78(self->models[7], func_0038E4BC(self->models[7], D_006F61A0), 0, self->bright);
+    func_0038DC78(self->models[7], func_0038E4BC(self->models[7], D_006F61B8), 0, self->bright);
 
     if (self->row == (self->page == 0 || self->page == 1 ? 5 : 4))
         light(self->reset[0]);
     else
         dim(self->reset[0]);
-    func_0038DC78(self->models[3], func_0038E4BC(self->models[3], D_006F61D0), self->reset[0], 0);
-    func_0038DC78(self->models[3], func_0038E4BC(self->models[3], D_006F61E0), self->reset[0], 0);
-    func_0038DC78(self->models[3], func_0038E4BC(self->models[3], D_006F61F0), self->reset[0], 0);
-    func_0038DC78(self->models[3], func_0038E4BC(self->models[3], D_006F6208), self->reset[0], 0);
+    func_0038DC78(self->models[3], func_0038E4BC(self->models[3], D_006F61D0), 0, self->reset[0]);
+    func_0038DC78(self->models[3], func_0038E4BC(self->models[3], D_006F61E0), 0, self->reset[0]);
+    func_0038DC78(self->models[3], func_0038E4BC(self->models[3], D_006F61F0), 0, self->reset[0]);
+    func_0038DC78(self->models[3], func_0038E4BC(self->models[3], D_006F6208), 0, self->reset[0]);
     if (self->row == (self->page == 0 || self->page == 1 ? 6 : 5))
         light(self->reset[1]);
     else
         dim(self->reset[1]);
-    func_0038DC78(self->models[3], func_0038E4BC(self->models[3], D_006F6220), self->reset[1], 0);
-    func_0038DC78(self->models[3], func_0038E4BC(self->models[3], D_006F6230), self->reset[1], 0);
-    func_0038DC78(self->models[3], func_0038E4BC(self->models[3], D_006F6240), self->reset[1], 0);
-    func_0038DC78(self->models[3], func_0038E4BC(self->models[3], D_006F6250), self->reset[1], 0);
+    func_0038DC78(self->models[3], func_0038E4BC(self->models[3], D_006F6220), 0, self->reset[1]);
+    func_0038DC78(self->models[3], func_0038E4BC(self->models[3], D_006F6230), 0, self->reset[1]);
+    func_0038DC78(self->models[3], func_0038E4BC(self->models[3], D_006F6240), 0, self->reset[1]);
+    func_0038DC78(self->models[3], func_0038E4BC(self->models[3], D_006F6250), 0, self->reset[1]);
 
     if (self->page == 5) {
         func_0038D9CC(self->entry[0], 8);

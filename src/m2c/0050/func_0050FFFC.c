@@ -3,8 +3,8 @@
 void _ZdlPv(void *);
 s32 func_001651E4(s32);
 void func_0016525C(s32, M2C_UNK);
-s32 func_00512228(void *);
-s32 func_00512398(void *);
+void func_00512228(void *);
+void func_00512398(void *);
 
 s32 func_0050FFFC(void **arg0, void **arg1, s32 arg2) {
     s32 temp_s1;

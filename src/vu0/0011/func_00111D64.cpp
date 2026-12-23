@@ -72,7 +72,7 @@ extern u8 D_006354EA, D_006354E0;
 extern u64 D_006A2F28;
 extern f32 D_00649918;
 void func_0010C624(void *);
-void func_0028552C(List *, s128, Handler *, s32, f32);
+void func_0028552C(List *, s128, f32, Handler *, s32);
 Target *func_00221644();
 void func_0044BE94(List *);
 void *func_0015C1E8();
@@ -136,7 +136,7 @@ extern "C" void func_00111D64(Handler *self)
     if (actionsEnabled() == 1) {
         if (primary.held & 0x2000) {
             if (primary.pressed & 0x100) {
-                func_0028552C(&list, m2c_ee_vec4_bits(0, 0, 0, 0), self, 4, 3000.0f);
+                func_0028552C(&list, m2c_ee_vec4_bits(0, 0, 0, 0), 3000.0f, self, 4);
                 for (s32 i = 0; i < list.count; ++i) {
                     Target *obj = list.entries[i].object;
                     if (obj != func_00221644())
@@ -161,7 +161,7 @@ extern "C" void func_00111D64(Handler *self)
             }
 #ifndef VERSION_SCPS_15096
             if (primary.pressed & 0x80) {
-                func_0028552C(&list, m2c_ee_vec4_bits(0, 0, 0, 0), self, 4, 3000.0f);
+                func_0028552C(&list, m2c_ee_vec4_bits(0, 0, 0, 0), 3000.0f, self, 4);
                 for (s32 i = 0; i < list.count; ++i) {
                     Target *obj = list.entries[i].object;
                     if (obj != func_00221644())

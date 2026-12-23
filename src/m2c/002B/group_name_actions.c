@@ -13,7 +13,7 @@ void func_0038F8EC(Group *, int, float, float, float);
 void func_0038F440(Group *, int, float);
 void func_0038E2C8(Group *, int, float, float);
 void func_0038F998(Group *, int, float, float);
-void func_0038DEB0(Group *, int, float, float, float, int);
+void func_0038DEB0(Group *, int, u8, float, float, float);
 void func_0038EC34(Group *, int, float, float);
 void func_0038EDF4(Group *, int, float, float, float, float);
 
@@ -108,7 +108,7 @@ void func_002B4DE0(Group *group, const char *text, float x, float y, float z)
             Name name;
             func_0035AB88(&name, func_0038E4E0(group, i));
             if (matches(name.key, pattern)) {
-                func_0038DEB0(group, i, x, y, z, 1);
+                func_0038DEB0(group, i, 1, x, y, z);
                 return;
             }
         }

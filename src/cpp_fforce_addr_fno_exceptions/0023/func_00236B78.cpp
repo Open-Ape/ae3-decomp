@@ -51,7 +51,7 @@ extern "C" {
 Table *func_00271668();
 Table *func_002716BC();
 s32 func_003713F8(Table *, const Name &);
-s32 func_00371424(Table *, const Name &, s32);
+void func_00371424(Table *, const Name &, s32);
 Name func_003714A0(Table *, const Name &);
 void func_0026FB24(Player *, s32);
 extern Player D_00649910;

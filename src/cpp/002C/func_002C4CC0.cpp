@@ -27,7 +27,7 @@ extern void *D_0064943C;
 extern s32 D_00649DC4;
 Words func_002544B4(void *, u128);
 void func_0038EBB8(void *, f32, f32);
-void func_0038DBF8(void *, s32, f32);
+void func_0038DBF8(void *, f32, u8);
 void func_0038D9CC(void *, s32);
 }
 
@@ -53,9 +53,9 @@ extern "C" void func_002C4CC0(Object *self)
     y = (y <? (1.0f - margin)) >? (margin + -1.0f);
     func_0038EBB8(self->model, x * 0.5f, y * 0.5f);
     if (self->timer > 32)
-        func_0038DBF8(self->model, 0, 1.0f);
+        func_0038DBF8(self->model, 1.0f, 0);
     else
-        func_0038DBF8(self->model, 0, self->timer * 0.03125f);
+        func_0038DBF8(self->model, self->timer * 0.03125f, 0);
     func_0038D9CC(self->model, 8);
     if (--self->timer < 0) {
         self->flags |= 6;

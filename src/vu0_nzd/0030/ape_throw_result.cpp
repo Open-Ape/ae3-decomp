@@ -150,7 +150,7 @@ f32 func_0036DA14(f32);
 f32 func_0036DBF4(f32);
 f32 func_00304ED4(f32, f32);
 void func_00276234(Part *, Vec4 *);
-u8 func_00276598(Part *, f32);
+void func_00276598(Part *, f32);
 f32 func_00276580(Part *);
 f32 func_00300A44(Self *, u128, u128, f32, f32);
 void func_00300BB8(Self *, s32, f32);

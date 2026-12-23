@@ -48,13 +48,13 @@ extern "C" {
 extern f32 D_00635488;
 extern const Name D_00707960, D_00707980, D_007079A0, D_007079C0, D_007079E0, D_00707A00;
 extern const Name D_00707A20, D_00707A40, D_00707A60;
-Matrix func_00277E6C(Model *, Name);
+Matrix func_00277E6C(Model *, const Name &);
 s128 func_003167D4(Target *);
 void func_00276538(Model *, Vec);
 s32 func_00276B68(Model *, Name, s32, s32, f32);
 void func_002767F4(Model *);
 f32 func_002773D4(Model *, s32, s32);
-void func_00310624(Owner *, f32);
+f32 func_00310624(Owner *, f32);
 s32 func_00310358(Owner *);
 void func_003102D4(Owner *);
 void func_003104CC(Owner *, Name, Name);
@@ -97,7 +97,7 @@ extern "C" s32 func_0056E9DC(Action *self, s32 flags)
     if (self->elapsed < 0.0f) {
         Model *model = owner->model;
         s128 position = model->position;
-        Matrix m = func_00277E6C(model, D_00707960);
+        Matrix m = func_00277E6C(model, Name(D_00707960));
         Vec mark = m * unit;
         Vec point = (Vec)func_003167D4(owner->target);
         func_00276538(model, __builtin_mips5900_vsub(15, point, (Vec)position, point));

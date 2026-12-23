@@ -3,7 +3,7 @@
 
 f32 func_00202A5C(f32, f32, f32);
 void func_00362DA4(void *, f32);
-s32 func_00362E94(s32, u8);
+void func_00362E94(s32, u8);
 s32 func_0036900C(void **);
 s32 func_004D138C(void *);
 extern f32 D_00635488;

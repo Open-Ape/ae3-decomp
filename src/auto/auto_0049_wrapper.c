@@ -3,17 +3,17 @@
 #ifdef VERSION_SCPS_15096
 extern char D_00698E48[];
 float func_0036F4D4(void *);
-void func_0049EA94() {
-    func_0036F4D4(D_00698E48);
+float func_0049EA94() {
+    return func_0036F4D4(D_00698E48);
 }
 #else
 float func_00168DAC();
-void func_0049EA94() {
-    func_00168DAC();
+float func_0049EA94() {
+    return func_00168DAC();
 }
 #endif
 
-void func_00169368();
-void func_0049F600() {
-    func_00169368();
+void *func_00169368(void);
+void *func_0049F600() {
+    return func_00169368();
 }

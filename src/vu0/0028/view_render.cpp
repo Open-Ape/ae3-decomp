@@ -136,7 +136,7 @@ void func_002802D4(RenderOwner *, RenderContext *);
 void func_002804F4(RenderOwner *, RenderContext *, RenderItem *);
 u64 *func_00283F54(u64 *);
 u64 *func_0028403C(u64 *);
-u64 *func_003AFE58(u64 *, u64, s32);
+u64 *func_003AFE58(u64 *, u64, u64);
 u64 *func_003B7820(RenderContext *);
 s32 func_003B7840(RenderContext *, u64 *);
 RenderMatrix *func_003BAF78(void *);
@@ -224,7 +224,7 @@ extern "C" void func_002805B8(RenderOwner *self)
 
             ctx = D_00649434[10];
             u64 *p = func_003B7890(ctx);
-            u8 blend = 1;
+            u64 blend = 1;
             if (!self->opaque)
                 blend = 0x81;
             p = func_003AFE58(p, 0x42, blend);

@@ -53,6 +53,8 @@ struct Methods {
 struct Listener { Methods *vt; };
 struct Context { void *data; Listener *listener; };
 
+/* matching device: the returned matrix is built in its place; an assignment would copy it there. */
+inline void *operator new(__SIZE_TYPE__, void *p) throw() { return p; }
 extern "C" {
 extern u8 D_006354E9, D_006354E0;
 extern const Name D_006CE750;
@@ -61,7 +63,7 @@ Part *func_00221644();
 void *func_0020B3F4(Handle *, Part *);
 Part *func_0020B468(Handle *);
 s128 func_00235940(Part *, s128);
-Matrix *func_00277E6C(Matrix *, Body *, const Name &);
+Matrix func_00277E6C(Body *, const Name &);
 s32 func_00267F8C(void *, const Matrix *);
 Matrix *func_0020CAB0(Matrix *, Part *);
 void func_00441F40(Matrix *);
@@ -73,7 +75,7 @@ s32 func_00277C70(Body *, s32, Packed *);
 void func_00276234(Body *, s128 *);
 s32 func_00275F00(Body *, u8, u8);
 void func_00285E60(Packed *, f32, f32);
-void func_00285774(s32, s128, s32, s32, f32);
+void func_00285774(s32, s128, f32, s32, s32);
 void func_00186C1C(Walker *);
 Matrix *func_00275FF8(Body *);
 s32 func_0018C1CC(s32 *, Vec *, f32);
@@ -122,7 +124,7 @@ extern "C" s32 func_00175FEC(Self *self, Context *ctx)
         frame.name = D_006CE750;
         /* matching device: finish the joint name before passing the body. */
         asm("" : "+r"(start) : "m"(frame.name));
-        func_00277E6C(&frame.world, start->body, frame.name);
+        new (&frame.world) Matrix(func_00277E6C(start->body, frame.name));
         frame.world.x = normalize(frame.world.x);
         frame.world.y = normalize(frame.world.y);
         Vec last = normalize(frame.world.z);
@@ -166,7 +168,7 @@ extern "C" s32 func_00175FEC(Self *self, Context *ctx)
         frame.copy = self->matrix;
         func_00285E60(&frame.copy, 6.0f, 1.0f);
     }
-    func_00285774(1, self->actor->transform.w, self->actor->id, 0, 10.0f);
+    func_00285774(1, self->actor->transform.w, 10.0f, self->actor->id, 0);
     if (enabled())
         func_00186C1C(self->actor->walker);
     Matrix *matrix = func_00275FF8(self->actor->body);

@@ -10,9 +10,11 @@ typedef struct {
     u64 trxdir, trxdiraddr;
 } sceGsStoreImage __attribute__((aligned(16)));
 
+/* matching device: the interrupt mask is declared with 32 bits here; both functions take and return 64. Only the low
+   16 bits are in use. */
 extern int GsGetIMR(void);
 extern int GsPutIMR(int mask);
-extern int scePrintf(const char *, ...);
+extern void scePrintf(const char *, ...);
 extern const char D_00727DC0[], D_00727DF8[], D_00727E28[], D_00727E68[];
 extern const u128 D_0069E2A0;
 

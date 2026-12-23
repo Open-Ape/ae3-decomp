@@ -13,7 +13,7 @@ extern u8 D_006A2DB8[];
 
 extern void setup_004402D0(s32 num, void *func);
 extern int Copy_004402E0(u32 dst, void *src, s32 size);
-extern int FlushCache(s32 n);
+extern void FlushCache(s32 n);
 extern void *GetEntryAddress_00440328(s32 num);
 
 void InitAlarm(void)

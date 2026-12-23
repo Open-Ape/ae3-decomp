@@ -68,7 +68,7 @@ extern const char D_006FB5F0[], D_006FB608[];
 Ray func_0028FFB0(s128, s128, void *, f32, s32, s32) throw();
 void func_002BD410(s128) throw();
 /* matching device: the list is returned by value here; the definition takes its address as the first argument. */
-HitList func_0028552C(s128, Missile *, s32, f32) throw();
+HitList func_0028552C(s128, f32, Missile *, s32) throw();
 void func_00441F40(Matrix *) throw();
 void func_0035AB88(Name *, const char *) throw();
 /* matching device: the last vector is passed as floats and the result is unused here; the definition takes integers and returns a pointer. */
@@ -122,7 +122,7 @@ extern "C" void func_0054A064(Missile *self)
     if (self->isDone()) {
         s64 serial = nextSerial();
         func_002BD410(self->position);
-        HitList hits = func_0028552C(self->position, self, 4, 20.0f);
+        HitList hits = func_0028552C(self->position, 20.0f, self, 4);
         Matrix joint;
         for (s32 i = 0; i < hits.count; i++) {
             Target *target = hits.data[i].target;

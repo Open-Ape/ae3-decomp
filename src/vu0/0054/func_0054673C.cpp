@@ -60,8 +60,8 @@ extern "C" {
 extern const s128 D_006FA2A0, D_006FA2B0;
 extern s64 D_006A2F28;
 extern Candidate D_00693E90;
-void func_0028552C(List *, Vec, Obj *, s32, f32);
-void func_0028565C(List *, Vec, Vec, Obj *, s32, f32);
+void func_0028552C(List *, Vec, f32, Obj *, s32);
+void func_0028565C(List *, Vec, Vec, f32, Obj *, s32);
 void func_0044BE94(List *);
 void func_00441F40(Matrix *);
 void func_0028FFB0(Ray *, Vec, Vec, f32, Obj *, s32, s32);
@@ -223,7 +223,7 @@ extern "C" void func_0054673C(Obj *self)
             }
         }
 
-        func_0028565C(&path, self->previous, self->position, self, 4, self->params->radius);
+        func_0028565C(&path, self->previous, self->position, self->params->radius, self, 4);
         /* matching device: load the endpoints into vf3 and vf4 before subtracting into vf2. */
         register Vec current asm("vf3") = self->position;
         register Vec start asm("vf4") = self->previous;
@@ -269,7 +269,7 @@ extern "C" void func_0054673C(Obj *self)
         func_0036252C(&self->params->blast, self->previous, 64, 64, 0, 0, 0, 1.0f);
         func_002BD410(self->previous);
 
-        func_0028552C(&nearby, self->previous, self, 4, self->params->range);
+        func_0028552C(&nearby, self->previous, self->params->range, self, 4);
         for (s32 i = 0; i < nearby.count; ++i) {
             Obj *t = nearby.items[i].target;
             func_00441F40(&m);

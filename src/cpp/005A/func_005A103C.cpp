@@ -1,12 +1,12 @@
 struct S;
-typedef void (S::*Fn)();
+typedef int (S::*Fn)();
 
 struct S {
     char pad[0x2C];
     Fn fn;
 };
 
-extern "C" void func_005A103C(S *s)
+extern "C" int func_005A103C(S *s)
 {
-    (s->*s->fn)();
+    return (s->*s->fn)();
 }

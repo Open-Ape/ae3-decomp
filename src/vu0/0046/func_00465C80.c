@@ -8,7 +8,7 @@ void func_00104470();
 void func_00105618();
 void func_00105634();
 void func_00108A08(f32);
-u8 func_00108AB8();
+_Bool func_00108AB8();
 void func_0010B1F0();
 void func_0010BC58();
 void func_0010BCD0();

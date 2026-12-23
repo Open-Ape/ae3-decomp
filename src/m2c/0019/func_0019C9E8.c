@@ -5,7 +5,7 @@ s32 func_00165578(void *, const Key *, s128);
 M2C_UNK func_0020A7C8();
 s32 func_00271764(void);
 void func_0027651C(void *, s32);
-s128 *func_00277D0C(void *, s32, s128 *);
+s32 func_00277D0C(void *, const void *, s128 *);
 s32 func_0036252C(const Key *, s128, s32, s32, u8, s32, u8, f32);
 void func_00371424(s32 *, s32, s32);
 void func_00441F40(void *);
@@ -21,7 +21,7 @@ s32 func_0019C9E8(void *arg0) {
     void *child;
 
     func_00441F40(sp);
-    func_00277D0C(M2C_FIELD(arg0, void **, 0x1C), (s32)func_004A06CC(), sp);
+    func_00277D0C(M2C_FIELD(arg0, void **, 0x1C), func_004A06CC(), sp);
     key = D_00733390;
     func_00165578(instance, &key, sp[3]);
     sound = D_006D2760;

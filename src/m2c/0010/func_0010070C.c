@@ -26,7 +26,7 @@ typedef struct {
     FsEnt ents[1];
 } FsTbl;
 
-u16 func_001004A8(char *);
+u32 func_001004A8(char *);
 char *func_00100600(char *);
 char *func_001005A4(char *, char *);
 s32 func_00100654(u8 *, u8 *, char *, char *);

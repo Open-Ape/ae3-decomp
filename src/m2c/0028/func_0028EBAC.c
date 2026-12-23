@@ -12,10 +12,10 @@ typedef struct {
 } Obj28E;
 
 s32 func_0038E4BC(void *obj, void *name);
-void func_0038DC78(void *obj, s32 h, s32 a, f32 t);
-void func_0038DBF8(void *obj, f32 t, s32 a);
+void func_0038DC78(void *obj, s32 h, u8 a, f32 t);
+void func_0038DBF8(void *obj, f32 t, u8 a);
 
-void func_0028EBAC(Obj28E *self, s32 i, void *name, f32 t)
+void func_0028EBAC(f32 t, Obj28E *self, s32 i, void *name)
 {
     Slot28E *s = (Slot28E *)(i * 4 + (s32)&self->s);
     s32 h;

@@ -27,7 +27,7 @@ void func_0038DA5C(Group *, s32);
 void func_0038DAC8(Group *, s32, u32);
 void func_0038DB5C(Group *, s32, f32);
 void func_0038DBF8(Group *, f32, u8);
-void func_0038DC78(Group *, s32, s32, f32);
+void func_0038DC78(Group *, s32, u8, f32);
 void func_0038EC34(Group *, s32, f32, f32);
 void func_0038EFC8(Group *, f32);
 void func_0038F028(Group *, s32, f32);

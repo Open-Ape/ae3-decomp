@@ -15,7 +15,7 @@ typedef struct {
 } MTState;
 
 extern MTState D_00698E48;
-s64 func_0036F444(MTState *rng);
+u32 func_0036F444(MTState *rng);
 
 void func_0027DF68(Obj *self)
 {
@@ -25,13 +25,15 @@ void func_0027DF68(Obj *self)
         Pair *entry = (Pair *)((i * 16) + (s32)self->p);
         u64 mask = 0xF0007;
         u64 keep = 0x3E001E;
-        u64 value = func_0036F444(&D_00698E48);
+        s32 word = func_0036F444(&D_00698E48);
+        u64 value = word;
 
         value &= mask;
         entry->a = ((entry->a + value) & keep) >> 1;
         ++i;
         __asm__("" : "+r"(mask)); /* matching device: retain the mask across the second call. */
-        value = func_0036F444(&D_00698E48);
+        word = func_0036F444(&D_00698E48);
+        value = word;
         value &= mask;
         entry->b = ((entry->b + value) & keep) >> 1;
     } while (i < 17);

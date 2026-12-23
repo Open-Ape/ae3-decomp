@@ -8,7 +8,7 @@ struct Actor {
     u8 pad[0x240];
     f32 dx, dy, pad248, height, height1, height2;
 };
-struct State { void (*handler)(); s32 adjustment; };
+struct State { s32 (*handler)(); s32 adjustment; };
 struct Action {
     u8 pad[0x20];
     Actor *actor;
@@ -41,7 +41,7 @@ Effect *func_0016533C(Handle *);
 void func_00168AD8(f32, f32);
 s32 func_00351218(Action *);
 
-void func_0058739C(Action *self)
+s32 func_0058739C(Action *self)
 {
     Actor *actor = self->actor;
     Clip aim, shoot, jump, fall;
@@ -73,10 +73,10 @@ void func_0058739C(Action *self)
     func_0016533C(&handle)->position = &self->position;
     func_00168AD8(0.4f, 0.2f);
 
-    void (*handler)() = D_0070ABE8.handler;
+    s32 (*handler)() = D_0070ABE8.handler;
     s32 adjustment = D_0070ABE8.adjustment;
     self->next.handler = handler;
     self->next.adjustment = adjustment;
-    func_00351218(self);
+    return func_00351218(self);
 }
 }

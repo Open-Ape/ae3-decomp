@@ -7,7 +7,7 @@ void (**func_00498AB8(M2C_UNK))();
 extern M2C_UNK D_00698E48;
 extern M2C_UNK *D_006A5AAC;
 
-s32 func_001317FC(void) {
+s32 func_001317FC(void *self) {
     s32 r;
     s32 i = 0;
 

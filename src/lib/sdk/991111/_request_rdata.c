@@ -27,7 +27,7 @@ typedef struct RpcOtherDataPkt {
 RpcOtherDataPkt *_sceRpcGetFPacket2(void *, s32);
 RpcOtherDataPkt *_sceRpcGetFPacket(void *);
 s32 isceSifSendCmd(u32, void *, s32, s32, s32, s32);
-s32 iSetTimerAlarm(s32, s32 (*)(), void *);
+s32 iSetTimerAlarm(u64, s32 (*)(), void *);
 s32 _alarm_rdata();
 
 void _request_rdata(RpcOtherDataReq *request, void *data) {

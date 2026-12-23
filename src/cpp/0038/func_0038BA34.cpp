@@ -36,14 +36,14 @@ struct Entry {
 extern "C" {
 s32 func_0037052C(s32);
 void *func_003704E8(s32);
-void func_001E4BC4(void *, u32, f32, f32, f32, f32, f32);
+void func_001E4BC4(void *, f32, f32, f32, f32, f32, u32);
 
 void func_0038BA34(Entry *entries, s32 i, Vec4 v)
 {
     Entry *entry = (Entry *)(((u32)i << 5) + (u32)entries);
     if (entry->active && (func_0037052C(entry->id) & 0xff)) {
         /* matching device: reload the ID after the lane references have been set up. */
-        func_001E4BC4(func_003704E8(*(volatile s32 *)&entry->id), 0, v[0], v[1], v[2], v[3], 0.0f);
+        func_001E4BC4(func_003704E8(*(volatile s32 *)&entry->id), v[0], v[1], v[2], v[3], 0.0f, 0);
     }
 }
 }

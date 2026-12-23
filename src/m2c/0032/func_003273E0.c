@@ -4,7 +4,7 @@ typedef struct {
     u128 a, b;
 } Name;
 
-void func_0036252C(Name *, u128, s32, s32, s32, s32, s32, f32);
+s32 func_0036252C(Name *, u128, s32, s32, s32, s32, s32, f32);
 void func_003575FC(void *);
 
 extern Name D_0070A5A0;

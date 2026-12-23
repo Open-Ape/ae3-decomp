@@ -16,7 +16,7 @@ Matrix *func_00441F70(Matrix *, Matrix *, Matrix *);
 void *func_0016563C(void *, Name *, Matrix *);
 void func_0027651C(void *, s32);
 void *func_004A06CC(void);
-s128 *func_00277D0C(void *, s32, Matrix *);
+s32 func_00277D0C(void *, const void *, Matrix *);
 s32 func_0020A7C8(void *, s32, s32, s32);
 s32 func_00271764(void);
 void func_00371424(s32 *, s32, s32);
@@ -51,7 +51,7 @@ void func_001A5568(s32 arg0, s32 arg1, void *self) {
         M2C_FIELD(actor, s32 *, 0xA4) = 0;
         M2C_FIELD(self, s8 *, 0x6D8) = 0;
         func_00441F40(&matrix);
-        func_00277D0C(actor, (s32)func_004A06CC(), &matrix);
+        func_00277D0C(actor, func_004A06CC(), &matrix);
         func_0020A7C8(&matrix.row[3], 0, M2C_FIELD(M2C_FIELD(self, void **, 0x1C), s32 *, 0x254), 0);
         func_00371424((s32 *)func_00271764(), M2C_FIELD(self, s32 *, 0x14) + 0x10, 1);
     }

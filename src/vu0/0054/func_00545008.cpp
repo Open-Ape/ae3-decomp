@@ -48,7 +48,7 @@ extern "C" {
 extern const s128 D_006F9930;
 extern s64 D_006A2F28;
 extern Candidate D_00693E90;
-void func_0028552C(List *, Vec, Obj *, s32, f32);
+void func_0028552C(List *, Vec, f32, Obj *, s32);
 void func_0044BE94(List *);
 void func_00441F40(Matrix *);
 /* matching device: the point is a vector and the two flags are full words; the definition reads the same registers as a quadword and bytes. */
@@ -98,7 +98,7 @@ void func_00545008(Obj *self)
         func_00165494(&handle, &name, (Vec)*(s128 *)&self->position, size, unitZ());
         func_0036252C(&self->params->blast, self->position, 64, 64, 0, 0, 0, 1.0f);
         func_002BD410(self->position);
-        func_0028552C(&nearby, self->position, self, 4, self->params->range);
+        func_0028552C(&nearby, self->position, self->params->range, self, 4);
         for (s32 i = 0; i < nearby.count; ++i) {
             Obj *t = nearby.items[i].target;
             func_00441F40(&m);

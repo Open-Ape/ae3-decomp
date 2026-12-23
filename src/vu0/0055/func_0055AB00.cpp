@@ -112,7 +112,7 @@ extern const SourceName D_00704CD0, D_00704CF0;
 void *func_0030FFD0(Owner *, void *) throw();
 Handle func_00165518(const Name &, s128, s128) throw();
 f32 func_0036DBF4(f32) throw();
-u8 func_00276598(void *, f32) throw();
+void func_00276598(void *, f32) throw();
 
 extern s64 D_006A2F28;
 u8 func_00275ED4(void *, s32) throw();

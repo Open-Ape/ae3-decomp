@@ -83,7 +83,7 @@ Handle *func_00238C80(Handle *, s128, Pair *, V, f32);
 s32 func_00238D48(s128, Pair *);
 void func_00239494(void *, u32, Message);
 void func_0020AF68(Obj *);
-void func_0028552C(List *, s128, Obj *, u8, f32);
+void func_0028552C(List *, s128, f32, Obj *, u8);
 void func_0044BE94(List *);
 extern s8 D_0072D410;
 extern u32 D_0072D408;
@@ -96,7 +96,7 @@ void func_004F6BD0(Obj *self)
     s32 found = 0;
     Obj *source = self->source;
     s128 center = self->position;
-    func_0028552C(&list, center, source, 4, self->params->radius);
+    func_0028552C(&list, center, self->params->radius, source, 4);
     for (s32 i = 0; i < list.count; ++i) {
         if (!D_0072D410) {
             func_0020AE18(&D_0072D408, 6, 4, 3, 2, 5, 0, 0, 0);

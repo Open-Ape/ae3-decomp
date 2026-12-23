@@ -8,7 +8,7 @@ struct Index_0037B490;
 extern "C" {
 void func_00525358(void *, void *, s32) throw();
 void func_005E52AC(List_0037B490 *) throw();
-s32 func_005E511C(Index_0037B490 *) throw();
+void func_005E511C(Index_0037B490 *) throw();
 }
 
 struct List_0037B490 {

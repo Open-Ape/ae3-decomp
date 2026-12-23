@@ -163,14 +163,14 @@ void *func_003704E8(s32);
 #define RT 0
 #endif
 #if RT & 1
-s32 func_001E4BC4(void *, s32, f32, f32, f32, f32, f32);
+s32 func_001E4BC4(void *, f32, f32, f32, f32, f32, s32);
 #else
-void func_001E4BC4(void *, s32, f32, f32, f32, f32, f32);
+void func_001E4BC4(void *, f32, f32, f32, f32, f32, s32);
 #endif
 #if RT & 2
-s32 func_001E4A64(void *, s32, f32, f32, f32, f32, f32);
+s32 func_001E4A64(void *, f32, f32, f32, f32, f32, s32);
 #else
-void func_001E4A64(void *, s32, f32, f32, f32, f32, f32);
+void func_001E4A64(void *, f32, f32, f32, f32, f32, s32);
 #endif
 void func_0026CD6C(f32);
 void func_0026CCF0(f32);
@@ -193,20 +193,20 @@ static inline void Scale(Sprite *s)
 }
 static inline void Colour(void *mon, f32 r, f32 g, f32 b, f32 a, f32 t)
 {
-    func_001E4BC4(mon, 2, r, g, b, a, t);
-    func_001E4A64(mon, 2, r, g, b, a, t);
+    func_001E4BC4(mon, r, g, b, a, t, 2);
+    func_001E4A64(mon, r, g, b, a, t, 2);
 }
 static inline void ColourR(void *mon, const f32 &r, const f32 &g, const f32 &b, const f32 &a, const f32 &t)
 {
-    func_001E4BC4(mon, 2, r, g, b, a, t);
-    func_001E4A64(mon, 2, r, g, b, a, t);
+    func_001E4BC4(mon, r, g, b, a, t, 2);
+    func_001E4A64(mon, r, g, b, a, t, 2);
 }
 static inline void ColourV(void *mon, f32 r, f32 g, f32 b, f32 a, f32 t)
 {
     f32 c[5];
     c[0] = r; c[1] = g; c[2] = b; c[3] = a; c[4] = t;
-    func_001E4BC4(mon, 2, c[0], c[1], c[2], c[3], c[4]);
-    func_001E4A64(mon, 2, c[0], c[1], c[2], c[3], c[4]);
+    func_001E4BC4(mon, c[0], c[1], c[2], c[3], c[4], 2);
+    func_001E4A64(mon, c[0], c[1], c[2], c[3], c[4], 2);
 }
 static inline void Fade(Obj *self, f32 from, f32 to, f32 time)
 {
@@ -485,8 +485,8 @@ void func_001FDA34(Obj *self, Step *step)
         Colour(func_003704E8(self->f858), 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
 #else
         mon = func_003704E8(self->f858);
-        func_001E4BC4(mon, 2, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
-        func_001E4A64(mon, 2, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+        func_001E4BC4(mon, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 2);
+        func_001E4A64(mon, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 2);
 #endif
         func_0025B2AC(step);
         func_0025B208(step, 3, 0);
@@ -531,36 +531,36 @@ void func_001FDA34(Obj *self, Step *step)
 #endif
                 mon = func_003704E8(self->f858);
 #if defined(H) && (H & 8)
-                func_001E4BC4(mon, 2, one, one, one, one, 0.0f);
-                func_001E4A64(mon, 2, one, one, one, one, 0.0f);
+                func_001E4BC4(mon, one, one, one, one, 0.0f, 2);
+                func_001E4A64(mon, one, one, one, one, 0.0f, 2);
 #elif defined(H)
-                func_001E4BC4(mon, 2, one, one, one, one, zero);
-                func_001E4A64(mon, 2, one, one, one, one, zero);
+                func_001E4BC4(mon, one, one, one, one, zero, 2);
+                func_001E4A64(mon, one, one, one, one, zero, 2);
 #elif defined(J) && J == 1
-                func_001E4BC4(mon, 2, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f);
+                func_001E4BC4(mon, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 2);
                 if (JC) {
-                    func_001E4A64(mon, 2, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f);
+                    func_001E4A64(mon, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 2);
                 } else {
-                    func_001E4A64(mon, 2, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f);
+                    func_001E4A64(mon, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 2);
                 }
 #elif defined(J) && J == 2
                 if (JC) {
-                    func_001E4BC4(mon, 2, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f);
-                    func_001E4A64(mon, 2, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f);
+                    func_001E4BC4(mon, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 2);
+                    func_001E4A64(mon, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 2);
                 } else {
-                    func_001E4BC4(mon, 2, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f);
-                    func_001E4A64(mon, 2, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f);
+                    func_001E4BC4(mon, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 2);
+                    func_001E4A64(mon, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 2);
                 }
 #elif defined(J) && J == 3
                 if (JC) {
-                    func_001E4BC4(mon, 2, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f);
+                    func_001E4BC4(mon, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 2);
                 } else {
-                    func_001E4BC4(mon, 2, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f);
+                    func_001E4BC4(mon, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 2);
                 }
-                func_001E4A64(mon, 2, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f);
+                func_001E4A64(mon, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 2);
 #else
-                func_001E4BC4(mon, 2, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f);
-                func_001E4A64(mon, 2, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f);
+                func_001E4BC4(mon, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 2);
+                func_001E4A64(mon, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 2);
 #endif
 #endif
 #ifdef HACK
@@ -598,36 +598,36 @@ void func_001FDA34(Obj *self, Step *step)
 #endif
                 mon = func_003704E8(self->f858);
 #if defined(H) && (H & 8)
-                func_001E4BC4(mon, 2, one, one, one, one, 0.0f);
-                func_001E4A64(mon, 2, one, one, one, one, 0.0f);
+                func_001E4BC4(mon, one, one, one, one, 0.0f, 2);
+                func_001E4A64(mon, one, one, one, one, 0.0f, 2);
 #elif defined(H)
-                func_001E4BC4(mon, 2, one, one, one, one, zero);
-                func_001E4A64(mon, 2, one, one, one, one, zero);
+                func_001E4BC4(mon, one, one, one, one, zero, 2);
+                func_001E4A64(mon, one, one, one, one, zero, 2);
 #elif defined(J) && J == 1
-                func_001E4BC4(mon, 2, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f);
+                func_001E4BC4(mon, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 2);
                 if (JC) {
-                    func_001E4A64(mon, 2, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f);
+                    func_001E4A64(mon, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 2);
                 } else {
-                    func_001E4A64(mon, 2, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f);
+                    func_001E4A64(mon, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 2);
                 }
 #elif defined(J) && J == 2
                 if (JC) {
-                    func_001E4BC4(mon, 2, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f);
-                    func_001E4A64(mon, 2, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f);
+                    func_001E4BC4(mon, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 2);
+                    func_001E4A64(mon, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 2);
                 } else {
-                    func_001E4BC4(mon, 2, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f);
-                    func_001E4A64(mon, 2, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f);
+                    func_001E4BC4(mon, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 2);
+                    func_001E4A64(mon, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 2);
                 }
 #elif defined(J) && J == 3
                 if (JC) {
-                    func_001E4BC4(mon, 2, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f);
+                    func_001E4BC4(mon, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 2);
                 } else {
-                    func_001E4BC4(mon, 2, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f);
+                    func_001E4BC4(mon, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 2);
                 }
-                func_001E4A64(mon, 2, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f);
+                func_001E4A64(mon, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 2);
 #else
-                func_001E4BC4(mon, 2, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f);
-                func_001E4A64(mon, 2, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f);
+                func_001E4BC4(mon, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 2);
+                func_001E4A64(mon, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 2);
 #endif
 #endif
 #ifdef HACK

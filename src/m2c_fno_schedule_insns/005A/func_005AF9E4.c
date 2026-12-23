@@ -12,7 +12,7 @@ typedef struct { s32 a, b; } Pair;
 extern const Pair D_007112B0;
 extern M2C_UNK D_007112B8;
 
-void func_005AF9E4(void *arg0)
+s32 func_005AF9E4(void *arg0)
 {
     u8 sp[0x30] __attribute__((aligned(16)));
 
@@ -54,5 +54,5 @@ void func_005AF9E4(void *arg0)
     M2C_FIELD(actor, f32 *, 0x5C) = angle;
     M2C_FIELD(actor, f32 *, 0x64) = angle;
     M2C_FIELD(actor, f32 *, 0x54) = zero;
-    func_00351218(action);
+    return func_00351218(action);
 }

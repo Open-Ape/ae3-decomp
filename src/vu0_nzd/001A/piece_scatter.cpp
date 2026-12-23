@@ -97,7 +97,7 @@ s32 func_00276370(Model *);
 s32 func_0036F508(void *, s32, s32);
 Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 void func_0019E4DC(void *);
-void func_00277D0C(Model *, const Name *, Matrix *);
+s32 func_00277D0C(Model *, const Name *, Matrix *);
 s32 func_0019DC14(Name *, Vec, f32);
 extern const Name D_00734230, D_006D47D0;
 extern const u8 D_006AC8B0[];

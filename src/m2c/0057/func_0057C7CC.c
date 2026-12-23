@@ -14,7 +14,7 @@ typedef struct {
     void *current;
 } Obj;
 
-void func_004C1B3C(void *, s128, s128, void **);
+s128 func_004C1B3C(void *, s128, s128, void **);
 s128 func_0057C8EC(Obj *, void *);
 
 void func_0057C7CC(Obj *self, s128 point) {

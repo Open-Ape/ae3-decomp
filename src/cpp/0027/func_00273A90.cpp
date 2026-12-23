@@ -27,7 +27,7 @@ inline ElemRef::operator f32() const
 
 extern "C" {
 u64 *func_003AFD98(u64 *, s32, s32, s64, u32, s64);
-u64 *func_003AFE58(u64 *, u64, s32);
+u64 *func_003AFE58(u64 *, u64, u64);
 u32 func_003B7890(void *);
 s32 func_003B78B0(void *, s32);
 extern s32 D_00649DC4;
@@ -47,7 +47,7 @@ extern "C" void func_00273A90(void *self, Point *point, u64 color)
 
     u64 *p = (u64 *)func_003B7890(self);
     s64 width = D_00649DC4;
-    u8 blend = 1;
+    u64 blend = 1;
     if (!opaque) {
         color = (color & 0xFF000000ULL) | (0xFFFFFF - (color & 0xFFFFFF));
         blend = 0x81;

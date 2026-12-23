@@ -56,7 +56,7 @@ f32 func_0057F64C(f32);
 void func_003319A4(void *, s128, f32 (*)(f32), f32);
 s32 func_00351218(Self *);
 
-void func_00596AF4(Self *self)
+s32 func_00596AF4(Self *self)
 {
     Body *body = self->body;
     f32 zero = 0.0f;
@@ -87,6 +87,6 @@ void func_00596AF4(Self *self)
     __asm__("min.s %0,%1,%2" : "=f"(time) : "f"(zero), "f"(length), "m"(target->time));
     target->time = time;
     target->end = 1.5f;
-    func_00351218(self);
+    return func_00351218(self);
 }
 }

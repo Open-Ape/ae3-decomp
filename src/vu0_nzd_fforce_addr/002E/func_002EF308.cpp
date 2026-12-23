@@ -123,7 +123,6 @@ f32 func_0036DBF4(f32);
 void func_00277118(Model *, u32, f32);
 /* matching device: the position is passed by reference. */
 void func_00276234(Model *, const Vec4 &);
-/* matching device: the byte result is not used. */
 void func_00276598(Model *, f32);
 void func_00278014(Model *);
 void func_002782D0(Model *);
@@ -247,8 +246,8 @@ s32 func_001651E4(void *);
 Handle func_002ECB58(Recorder *, s32);
 s32 func_00370660(f32);
 s32 func_002ED174(Recorder *, s32);
-s32 func_003627D4(s32, s32);
-s32 func_00362730(s32, s32);
+void func_003627D4(s32, s32);
+void func_00362730(s32, s32);
 void func_00274460(void *, s32, u32, f32);
 extern System *D_00649434;
 extern f32 D_00635484;

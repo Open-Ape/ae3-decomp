@@ -86,18 +86,18 @@ struct Layers { Layer *layer[14]; };
 extern Layers *D_00649434;
 
 extern "C" {
-bool func_00284178();
+s32 func_00284178();
 void func_003B76F8(Layer *, s32);
 void func_00254280(Camera *);
 void func_003B7708(Layer *, s32);
 Material *func_003AF8F0(Renderer *, Params *);
 void func_003B76E8(Layer *, Material *);
-bool func_0026B550(Item *);
+s32 func_0026B550(Item *);
 s32 func_0026B57C(Item *);
 s32 func_003B7820(Layer *);
 s32 func_00283FC8(s32);
 void func_003B7840(Layer *, s32);
-bool func_0026AFAC(Item *);
+s32 func_0026AFAC(Item *);
 s32 func_0026A854(Item *);
 u128 func_0026A8F4(s32, u128);
 void func_0026831C(Item *, Layer *, s32, f32);

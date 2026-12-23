@@ -57,11 +57,11 @@ s32 func_003439A0(Actor *, s32);
 void *func_00344DA0(Actor *);
 s32 func_00350988();
 void func_00350F54(Name *, s32, Params *);
-void func_00351218(Action *);
-void func_005AAA20(Action *self);
+s32 func_00351218(Action *);
+s32 func_005AAA20(Action *self);
 }
 
-void func_005AAA20(Action *self)
+s32 func_005AAA20(Action *self)
 {
     Name name;
     Params params;
@@ -78,7 +78,7 @@ void func_005AAA20(Action *self)
     if (self->speed == 0.0f) {
         func_0031AF8C(func_00344DA0(actor), &name, 1, rate)->clip->active = 1;
         self->state = D_00710B38;
-        func_00351218(self);
+        return func_00351218(self);
     } else {
         s32 count = 7;
         if (func_003439A0(actor, 2)) {
@@ -102,6 +102,6 @@ void func_005AAA20(Action *self)
             self->state = D_00710B40;
         else
             self->state = D_00710B48;
-        func_00351218(self);
+        return func_00351218(self);
     }
 }

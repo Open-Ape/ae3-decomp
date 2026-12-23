@@ -21,8 +21,8 @@ void func_003497A8(void *, s32);
 void func_00349B2C(void *, const char *);
 void func_003489A8(void *);
 void func_005A26D8(Self *, f32);
-void func_00351218(Self *);
-void func_005A3920(Self *);
+s32 func_00351218(Self *);
+s32 func_005A3920(Self *);
 extern const Handler D_0070F6E0;
 extern const char D_0070F7B0[];
 }
@@ -41,7 +41,7 @@ static inline f32 GetY(Words vec)
     return y;
 }
 
-extern "C" void func_005A1AF4(Self *self)
+extern "C" s32 func_005A1AF4(Self *self)
 {
     u8 *body = self->body;
     if (--self->timer == 0) {
@@ -60,8 +60,8 @@ extern "C" void func_005A1AF4(Self *self)
     if (M2C_FIELD(body, f32 *, 0x344) - 6.0f - height > 12.0f ||
         GetY(M2C_FIELD(body, Words *, 0x300)) - height > -0.5f) {
         __builtin_memcpy(&self->next, &D_0070F6E0, sizeof(Handler));
-        func_00351218(self);
+        return func_00351218(self);
     } else {
-        func_005A3920(self);
+        return func_005A3920(self);
     }
 }

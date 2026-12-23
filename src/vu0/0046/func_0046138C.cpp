@@ -24,7 +24,7 @@ struct Obj { Vtable *vt; u8 pad[0xEC]; s128 pos; u8 gap100[0x290], part[0xE0]; }
 
 extern "C" {
 extern const char D_006BC460[], D_006BC9D0[];
-void func_0028565C(Hits *, s128, s128, s32, s32, f32);
+void func_0028565C(Hits *, s128, s128, f32, s32, s32);
 s32 func_00221668(s32);
 void func_0020AF68(Obj *);
 Name func_0035AB88(const char *);
@@ -45,7 +45,7 @@ void func_0046138C(Obj *p)
     Vec rise = (Vec)Pack(0.0f, height, 0.0f, 0.0f);
     s128 from = (s128)__builtin_mips5900_vadd(15, start, rise, start);
     p->vt->matrix(&m, p);
-    func_0028565C(&hits, from, m.rows[3], 0, 4, height);
+    func_0028565C(&hits, from, m.rows[3], height, 0, 4);
 
     if (hits.active) {
         for (s32 i = 0; i < hits.count; ++i) {

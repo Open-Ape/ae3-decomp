@@ -43,9 +43,8 @@ s32 func_003B8898(void *, s32);
 void func_003BD690(void *, void *, void *);
 s32 func_003BA898(void *, void *);
 
-/* matching device: as in func_003B57C0, the counts are narrow and the DMA address and VIF commands are 32-bit here;
-   the definition takes wider integers. */
-extern u64 *func_003AFD98(u64 *, u16, u8, u32, u32, u32);
+/* matching device: as in func_003B57C0, the count and the tag are narrow here; the definition takes words. */
+extern u64 *func_003AFD98(u64 *, u16, u8, s64, u32, s64);
 extern void func_003BD2E0(u32 *, const void *);
 
 /* Emit one DMA CALL tag with no VIF commands. */

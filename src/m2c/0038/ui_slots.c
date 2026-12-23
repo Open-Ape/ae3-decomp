@@ -94,9 +94,9 @@ void func_0038D950(UiGroup *group, int index, int id, void *source) {
     func_00288AB0(spriteAt(group, index), handle, -1, -1);
 }
 
-extern void func_0038DC78(UiGroup *, int, float, u8);
+extern void func_0038DC78(UiGroup *, int, u8, float);
 void func_0038DBF8(UiGroup *group, float value, u8 mode) {
     int i;
     for (i = 0; i < group->layout->count; ++i)
-        func_0038DC78(group, i, value, mode);
+        func_0038DC78(group, i, mode, value);
 }

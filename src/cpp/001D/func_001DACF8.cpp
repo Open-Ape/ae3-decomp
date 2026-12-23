@@ -46,7 +46,7 @@ s32 func_001D9DE8(Dev *, s32);
 s32 func_001D9EBC(Dev *, s32);
 Obj *func_001DA1D4(Dev *);
 void _ZN10FileSystem9cacheFileEv(Dev *);
-s32 FlushCache(s32);
+void FlushCache(s32);
 
 #ifdef VERSION_SCPS_15096
 bool func_001DAC20(Dev *, u32 *, s32, s32, s32, s32);

@@ -20,8 +20,8 @@ extern "C" {
 extern Mgr *D_00693A58;
 extern const Name D_006FA690;
 void *func_002C4810(Name name);
-void func_0054766C(Entry *e, u128 a, s32 b, s32 c, s32 d);
-void func_002C4888(u128 a, s32 b, s32 c, s32 d);
+void func_0054766C(Entry *e, u128 a, const Name &b, s32 c, s32 d);
+void func_002C4888(u128 a, Name b, s32 c, s32 d);
 }
 
 static inline void Push(Entry *e)
@@ -33,7 +33,7 @@ static inline void Push(Entry *e)
     }
 }
 
-void func_002C4888(u128 a, s32 b, s32 c, s32 d)
+void func_002C4888(u128 a, Name b, s32 c, s32 d)
 {
     if (!D_00693A58) {
         func_002C4810(D_006FA690);

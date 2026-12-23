@@ -10,7 +10,7 @@ typedef struct {
     Elem263 *finish;
 } Obj263;
 
-void func_0025FF10(Elem263 *a, Elem263 *b, f32 t, s32 c);
+s32 func_0025FF10(Elem263 *a, Elem263 *b, u8 *c, f32 t);
 
 void func_002635BC(Obj263 *self, Elem263 *src, f32 t)
 {
@@ -20,7 +20,7 @@ void func_002635BC(Obj263 *self, Elem263 *src, f32 t)
 body:
     {
         u32 off = i * 0x30;
-        func_0025FF10((Elem263 *)((u8 *)self->start + off), (Elem263 *)((u8 *)src + off), t, 0);
+        func_0025FF10((Elem263 *)((u8 *)self->start + off), (Elem263 *)((u8 *)src + off), 0, t);
         i++;
     }
 test:

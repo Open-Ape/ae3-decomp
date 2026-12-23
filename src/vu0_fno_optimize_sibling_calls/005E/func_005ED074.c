@@ -3,7 +3,7 @@
 
 typedef float Vec __attribute__((vector_size(16)));
 
-void func_00285774(s32, s128, s32, s32, f32);
+void func_00285774(s32, s128, f32, s32, s32);
 u128 func_0037A948(void);
 f32 func_004748AC(s128, s128);
 
@@ -42,9 +42,9 @@ void func_005ED074(void *self)
                 __asm__("addu %0,%2,%3\n\taddiu %1,%1,1"
                         : "=r"(record), "+r"(index)
                         : "r"(index * 0x210), "r"(self));
-                func_00285774(4, M2C_FIELD(record, s128 *, 0x2F0), (s32)self, current, radius);
+                func_00285774(4, M2C_FIELD(record, s128 *, 0x2F0), radius, (s32)self, current);
             } while (index < 4);
         }
-        func_00285774(1, M2C_FIELD(self, s128 *, 0x30), (s32)self, 0, 30.0f);
+        func_00285774(1, M2C_FIELD(self, s128 *, 0x30), 30.0f, (s32)self, 0);
     }
 }

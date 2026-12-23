@@ -33,8 +33,7 @@ void func_00105300(void *);
 void func_0010A7A4(void *);
 void func_0010A7FC(void *, void *, const char *, void *, s32);
 s32 func_0010B1AC();
-/* matching device: the float arguments come last in this caller; the registers are the same. */
-void func_0010E024(void *, void *, s32, const char *, void *, f32, f32, f32);
+void func_0010E024(void *, f32, f32, f32, void *, s32, const char *, void *);
 void func_0010E10C(void *, void *, s32, const char *, void *, s32, s32, s32, s32);
 void func_0010EFE0(void *, const char *);
 void *func_0010F894(void *);
@@ -138,7 +137,7 @@ extern "C" void func_00453D30(u8 *self)
     AT(bool, 0x79) = 1;
     AT(bool, 0x7A) = 1;
     func_0010E10C(list, self, 0, D_006BAC48, self + 0x160, 1, 1, 0x80000001, 0x7FFFFFFF);
-    func_0010E024(list, self, 0, D_006BAC50, self + 0x12C, 0.1f, -D_006BACB4, D_006BACB4);
+    func_0010E024(list, 0.1f, -D_006BACB4, D_006BACB4, self, 0, D_006BAC50, self + 0x12C);
     AT(f32, 0x12C) = 20.0f;
     func_0010A7FC(control, func_0010F894(AT(void *, 0xE0)), D_006BAC60, D_006A3DE8, 4);
     func_001043E8(self, 3, 1);

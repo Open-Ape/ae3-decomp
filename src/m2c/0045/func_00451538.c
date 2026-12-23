@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s64 fptodp(f32);
+f64 fptodp(f32);
 s32 func_0010F818(void *, s32);
 f32 func_0010F86C(void *, s32);
 void *func_0020B130(const void *);

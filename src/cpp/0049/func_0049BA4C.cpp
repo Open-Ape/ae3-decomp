@@ -3,7 +3,7 @@ typedef unsigned int size_t;
 typedef int ptrdiff_t;
 extern "C" {
 void *malloc(size_t);
-int free(void *);
+void free(void *);
 void *func_0044E280(size_t);
 void *memmove(void *, const void *, size_t);
 }

@@ -108,7 +108,7 @@ Matrix *func_004585E0(Matrix *, u128);
 v4sf *func_00441F70(Matrix *,const Matrix *, const Matrix *);
 s32 func_0037EE30(s32 *, Matrix *, s32);
 s32 func_0037EEF0(void *, u128);
-void func_00285774(s32, u128, Actor *, s32, f32);
+void func_00285774(s32, u128, f32, Actor *, s32);
 int func_00221644();
 int func_0037E9BC(void *);
 }
@@ -135,7 +135,7 @@ extern "C" void func_00604DEC(Obj *self)
     Matrix m = Rotation(Euler(func_0037B2D4(self->data,D_0071B4F8)->vector)) * Translate(func_0037B2D4(self->data,D_0071B500)->vector);
     func_0037EE30(self->model,&m,0);
     func_0037EEF0(self->model,self->owner->position);
-    func_00285774(1,self->owner->position,self->owner,0,self->size);
+    func_00285774(1,self->owner->position,self->size,self->owner,0);
     if (self->flag != 1) {
         State *state = ((Registry *)func_00221644())->lookup(D_0071BBC0);
         if (self->owner == state->owner) {

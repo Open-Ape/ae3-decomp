@@ -83,7 +83,7 @@ static inline void SetVelocity(Actor *actor, u128 v)
 }
 
 /* State entry: throw the actor up and forwards and start the slip motion. */
-extern "C" void func_005A9138(Slip *self)
+extern "C" s32 func_005A9138(Slip *self)
 {
     Actor *actor = self->actor;
     actor->flags = 0x1040;
@@ -107,5 +107,5 @@ extern "C" void func_005A9138(Slip *self)
     func_003497A8(actor->sound, 0x17);
     func_00332428(actor->effect, 11);
     self->next = D_00710830;
-    func_00351218(self);
+    return func_00351218(self);
 }

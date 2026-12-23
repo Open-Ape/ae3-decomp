@@ -28,7 +28,7 @@ static inline void *manager(void) {
     return D_006A3320;
 }
 
-extern void *func_0038E4BC(Group *, char *);
+extern s32 func_0038E4BC(Group *, char *);
 extern char D_006FBD20[];
 extern char D_006FBD30[];
 extern char D_006FBD40[];
@@ -66,7 +66,7 @@ s32 func_002CC410(u8 *self) {
     func_0038D2DC(p, r);
     func_0038D610(p, 0x21);
     func_0038DA5C(p, 4);
-    *(void **)(self + 0x20) = func_0038E4BC(p, D_006FBD70);
+    *(s32 *)(self + 0x20) = func_0038E4BC(p, D_006FBD70);
     *(s32 *)(self + 0x40) = -1;
     *(s32 *)(self + 0x44) = 0;
     return 0;

@@ -84,7 +84,7 @@ static inline void play(Actor *actor, const char *name, s32 slot, f32 rate)
 }
 
 /* Lands the costume change: plays the pose for the current scene, the dust effect and three voice lines. */
-void func_005826E4(Action *self)
+s32 func_005826E4(Action *self)
 {
     /* matching device: function scope keeps these two clips apart from the inlined one. */
     Clip first, second;
@@ -121,6 +121,6 @@ void func_005826E4(Action *self)
     void *adjustment = D_0070A010.adjustment;
     self->next.handler = handler;
     self->next.adjustment = adjustment;
-    func_00351218(self);
+    return func_00351218(self);
 }
 }

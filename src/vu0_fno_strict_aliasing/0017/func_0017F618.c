@@ -29,7 +29,7 @@ typedef struct {
 } State;
 f32 func_00276580(void *);
 Matrix *func_00275FF8(void *);
-void func_00277E6C(Matrix *, void *, const void *);
+Matrix func_00277E6C(void *, const void *);
 s32 *func_004A06CC(void);
 
 void func_0017F618(State *self, s32 flag, u8 adjust, f32 start, f32 end)
@@ -60,7 +60,7 @@ void func_0017F618(State *self, s32 flag, u8 adjust, f32 start, f32 end)
         Matrix m;
         s32 height;
         Vec d;
-        func_00277E6C(&m, self->owner, func_004A06CC());
+        m = func_00277E6C(self->owner, func_004A06CC());
         d = __builtin_mips5900_vsub(15, (Vec)m.rows[3], (Vec)self->rows[3], (Vec)self->rows[3]);
         Words rotated = __builtin_mips5900_prot3w((Words)d);
         /* matching device: get the rotated low word. */

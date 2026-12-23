@@ -19,7 +19,7 @@ u128 func_0047DACC(u128, f32);
 void func_005AED30(S *);
 extern const Pair D_00711130;
 
-void func_005AEA00(S *task)
+s32 func_005AEA00(S *task)
 {
     f32 y;
     f32 speed = 0.0f;
@@ -58,5 +58,5 @@ void func_005AEA00(S *task)
     s32 second = pair->b;
     M2C_FIELD(task, Pair *, 0x2C).a = first;
     M2C_FIELD(task, Pair *, 0x2C).b = second;
-    func_00351218(task);
+    return func_00351218(task);
 }

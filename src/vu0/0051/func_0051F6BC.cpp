@@ -59,7 +59,7 @@ static inline Vec transform(const Matrix &m, Vec point)
 
 /* Layout inferred from the lookup and vector arguments. */
 struct Shape { u8 pad[0x30]; u8 key[0x24]; s32 index, flags; Vec4 pos; };
-extern "C" s32 func_00285774(s32, Vec, s32, s32, f32);
+extern "C" s32 func_00285774(s32, Vec, f32, s32, s32);
 
 extern "C" void func_0051F6BC(Shape *self, Model *model, s32 a, s32 b, s32 mask, u8 skip)
 {
@@ -77,5 +77,5 @@ extern "C" void func_0051F6BC(Shape *self, Model *model, s32 a, s32 b, s32 mask,
         v = __builtin_mips5900_vmaddbc(15, v, (Vec)model->world.z.q, point, 4, v);
         position = __builtin_mips5900_vmaddbc(15, v, (Vec)model->world.w.q, unit, 8, v);
     }
-    func_00285774(self->flags & mask, position, a, b, self->pos[3]);
+    func_00285774(self->flags & mask, position, self->pos[3], a, b);
 }

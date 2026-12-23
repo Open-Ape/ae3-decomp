@@ -23,7 +23,7 @@ typedef struct {
 
 void *func_0038AA78(void *, s32);
 s32 func_00362178(Key *);
-void func_0029D914(s32, s32, f32, v4si);
+void func_0029D914(s32, s32, v4si, f32);
 extern char D_00699D38[];
 extern Key D_006F3D80, D_006F3DA0, D_006F3DC0, D_006F3DE0;
 
@@ -35,7 +35,7 @@ static inline u8 Dir(s32 d)
 void func_00538778(Self *self)
 {
     Key k;
-    func_0029D914(self->obj[self->idx], 0, 0.08f, Vec4(0, 0.02f, 0, 0));
+    func_0029D914(self->obj[self->idx], 0, Vec4(0, 0.02f, 0, 0), 0.08f);
     if (Dir(1) && !self->b18) {
         k = D_006F3D80;
         func_00362178(&k);

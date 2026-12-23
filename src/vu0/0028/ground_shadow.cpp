@@ -211,8 +211,8 @@ void func_00441F40(Rows *);
 Matrix *func_00441F70(Matrix *, const void *, const Matrix *);
 f32 func_004748AC(Vec, Vec);
 void func_0029045C(Contacts *, u128, s32, s32, s32, f32);
-void func_002861D8(Words position, Object *owner, s32 color, f32 size, f32 depth);
-void func_00286558(Words from, Words to, Object *owner, s32 color, f32 nearAlpha, f32 farAlpha);
+void func_002861D8(Words position, f32 size, f32 depth, Object *owner, s32 color);
+void func_00286558(Words from, Words to, f32 nearAlpha, f32 farAlpha, Object *owner, s32 color);
 s32 func_00286EEC(Words position, Matrix *out, f32 *alpha, f32 depth);
 s32 func_0028711C(Words from, Words to, Matrix *out, f32 depth, f32 width);
 }
@@ -321,7 +321,7 @@ s32 func_00286EEC(Words position, Matrix *out, f32 *alpha, f32 depth)
     return 1;
 }
 
-void func_00286558(Words from, Words to, Object *owner, s32 color, f32 nearAlpha, f32 farAlpha)
+void func_00286558(Words from, Words to, f32 nearAlpha, f32 farAlpha, Object *owner, s32 color)
 {
     if (func_00221644() != owner && tooFar(from))
         return;
@@ -354,7 +354,7 @@ void func_00286558(Words from, Words to, Object *owner, s32 color, f32 nearAlpha
     decal->set(color, alpha, moved * basis * scale);
 }
 
-void func_002861D8(Words position, Object *owner, s32 color, f32 size, f32 depth)
+void func_002861D8(Words position, f32 size, f32 depth, Object *owner, s32 color)
 {
     if (func_00221644() != owner && tooFar(position))
         return;

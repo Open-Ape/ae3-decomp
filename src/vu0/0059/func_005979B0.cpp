@@ -37,7 +37,7 @@ static inline s128 vector(f32 x, f32 y, f32 z, f32 w)
 struct Params { f32 start, end, rate; };
 struct Name { s128 text[2]; Params params; };
 struct Self;
-typedef void (Self::*State)();
+typedef s32 (Self::*State)();
 
 extern "C" {
 void func_0031ADC4(void *, f32, f32);
@@ -58,7 +58,7 @@ void func_003452F8(void *, v4sf, f32 (*)(f32), f32, f32);
 void func_00349344(void *, v4sf, v4sf, f32);
 }
 
-extern "C" void func_005979B0(void *self)
+extern "C" s32 func_005979B0(void *self)
 {
     Name name;
     Params params;
@@ -98,5 +98,5 @@ extern "C" void func_005979B0(void *self)
     func_003452F8(body, dir, func_003317FC, 2.0f, 0.3f);
     func_00349344(body + 0x3D0, add(origin, (v4sf)vector(0.0f, 3.0f, 0.0f, 0.0f)), negate(dir), 1.0f);
     M2C_FIELD(self, State *, 0x2C) = D_0070E270;
-    func_00351218(self);
+    return func_00351218(self);
 }

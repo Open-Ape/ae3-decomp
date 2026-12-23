@@ -10,7 +10,7 @@ typedef struct {
 } GParam;
 
 GParam *sceGsGetGParam(void);
-s32 GsPutIMR(s32);
+u64 GsPutIMR(u64);
 s32 DisableIntc(s32);
 s32 RemoveIntcHandler(s32, s32);
 s32 SetGsCrt(s32, s32, s32);

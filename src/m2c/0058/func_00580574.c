@@ -13,7 +13,7 @@ typedef struct { s32 a, b; } Pair;
 extern const Pair D_007099C8;
 extern M2C_UNK D_007099D0;
 
-void func_00580574(void *arg0) {
+s32 func_00580574(void *arg0) {
     u8 sp[0x30] __attribute__((aligned(16)));
     void *temp_s0;
 
@@ -26,5 +26,5 @@ void func_00580574(void *arg0) {
     M2C_FIELD(M2C_FIELD(func_0031AF8C(func_00344DA0(temp_s0), sp, 3, 1.0f), void **, 0x140), s32 *, 0x40) = 1;
     func_003497A8(temp_s0 + 0x3D0, VOICE_LINE(45));
     M2C_FIELD(arg0, Pair *, 0x2C) = D_007099C8;
-    func_00351218(arg0);
+    return func_00351218(arg0);
 }

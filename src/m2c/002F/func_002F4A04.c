@@ -10,7 +10,7 @@ void func_001E7490();
 void func_001E74CC();
 M2C_UNK func_001E7708();
 s32 func_001E8BE8();
-M2C_UNK func_001F0268();
+void func_001F0268();
 s32 func_0025D6A4();
 M2C_UNK func_0025D738();
 M2C_UNK func_0025D878();

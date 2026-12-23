@@ -6,7 +6,7 @@ struct Rep { int length; int capacity; int refcount; };
 struct String { char *p; } __attribute__((aligned(16)));
 extern "C" {
 void func_00627128(String *s, const char *str, Alloc *a);
-void func_00627718(void *obj, String *s);
+void *func_00627718(void *obj, String *s);
 void func_00626D48(Rep *r, Alloc *a);
 void func_00626C70(Alloc *a);
 void func_00626C68(String *s);

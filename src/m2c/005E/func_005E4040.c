@@ -1,6 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
-s32 func_0037D6B8();
+void func_0037D6B8();
 s32 func_00525358();
 void func_0052549C();
 s32 func_005DFCE0();

@@ -22,10 +22,10 @@ S_153C7C *func_001524C0(u8 *, s32);
 s32 func_0041B800(s32);
 s32 func_0038ADB4(s32);
 s32 func_0038BC98(s32, s32, v4si_153C7C);
-s32 func_0038BB7C(s32, s32, f32);
+f32 func_0038BB7C(s32, s32, f32);
 s32 func_0038D9CC(s32, s32);
 s32 func_0038EBB8(s32, f32, f32);
-s32 func_0038DBF8(s32, s32, f32);
+void func_0038DBF8(s32, f32, u8);
 
 static inline s32 GetH_153C7C(void)
 {
@@ -80,7 +80,7 @@ void func_00153C7C(u8 *obj, f32 scale)
             }
             func_0038D9CC(D_00633F38[i].f40, 12);
             func_0038EBB8(D_00633F38[i].f40, D_00633C18[r].f28 - 0.51f, D_00633F38[i].f44);
-            func_0038DBF8(D_00633F38[i].f40, 0, scale);
+            func_0038DBF8(D_00633F38[i].f40, scale, 0);
         }
     }
 }

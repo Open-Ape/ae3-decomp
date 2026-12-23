@@ -4,7 +4,7 @@
 M2C_UNK func_0041A3B0();
 M2C_UNK func_00515FE0();
 M2C_UNK func_00516044();
-M2C_UNK func_00516054();
+void func_00516054();
 
 void func_0026C180(void *arg0) {
     s32 **p;

@@ -13,7 +13,7 @@ struct Name { s128 a, b; };
 
 extern "C" {
 extern Name D_0071F130;
-void func_0028552C(Hits *, s128, Attacker *, u8, f32);
+void func_0028552C(Hits *, s128, f32, Attacker *, u8);
 void func_00441F40(Matrix *);
 void func_003A02D8(void *, Matrix *);
 Target *func_00221644();
@@ -26,7 +26,7 @@ void func_0044BE94(Hits *);
 s32 func_0039C738(Attacker *a, const Matrix *pos, f32 radius, f32 strength)
 {
     Hits hits;
-    func_0028552C(&hits, pos->row[3], a, 4, radius);
+    func_0028552C(&hits, pos->row[3], radius, a, 4);
     Matrix m;
     func_00441F40(&m);
     func_003A02D8(a->model, &m);

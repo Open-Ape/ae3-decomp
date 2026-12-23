@@ -22,7 +22,7 @@ extern u8 D_006CCA08[];
 s32 func_00359164(void);
 s32 func_003703D4(void);
 s32 func_0024B818(void *, u32);
-s32 func_001595D0(void);
+void func_001595D0(void);
 s32 func_0015BDE0(void);
 s32 func_0015BA28(s32);
 s32 func_0015BA40(s32, s32);

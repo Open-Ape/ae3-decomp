@@ -52,7 +52,7 @@ extern "C" {
 extern const s128 D_0070D590, D_0070D5A0;
 extern const Handler D_0070D5B0;
 extern f32 D_00635488;
-void func_00331948(f32 *);
+f32 func_00331948(f32 *);
 f32 func_003318A0(f32 *, f32);
 void func_00596A34(Target *, u8);
 s32 func_003439A0(Actor *, s32);
@@ -60,7 +60,7 @@ s128 func_003451A0(Actor *);
 f32 func_0057F63C(f32);
 f32 func_0057F64C(f32);
 void func_003319A4(void *, s128, f32 (*)(f32), f32);
-bool func_00351218(Self *);
+s32 func_00351218(Self *);
 }
 
 static inline f32 getX(s128 v)
@@ -171,7 +171,9 @@ extern "C" s32 func_00596680(Self *self)
     if (!func_003439A0(actor, 9) || getY(subtract(setY(actor->position, actor->height), actor->ground)) < 1.0f) {
         self->next.fn = D_0070D5B0.fn;
         self->next.delta = D_0070D5B0.delta;
-        return func_00351218(self);
+        /* matching device: the local reference keeps the last call from becoming a tail jump. */
+        const s32 &value = func_00351218(self);
+        return value;
     }
     return 0;
 }

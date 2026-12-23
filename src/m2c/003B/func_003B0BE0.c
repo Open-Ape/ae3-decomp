@@ -2,7 +2,7 @@
  * hands it to func_003AFDD8 and returns the position after the 10 doublewords. The packet pointer stays in a0
  * as retail allocates it (same hard-register local as func_003B0B10). */
 #include "common.h"
-u64 *func_003AFDD8(u64 *p, s32 a, s32 b, s32 c);
+u64 *func_003AFDD8(u64 *p, s32 a, s32 b, s64 c);
 
 
 

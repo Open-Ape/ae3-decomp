@@ -109,8 +109,7 @@ extern const char D_0071FB28[];
 void *func_002716BC();
 /* matching device: the definition uses other argument or result types; the register use is the same. */
 s32 func_003713F8(void *, Name *);
-/* matching device: the definition uses other argument or result types; the register use is the same. */
-s32 func_00362730(s32, s32);
+void func_00362730(s32, s32);
 }
 
 static inline s32 volume(s32 x)

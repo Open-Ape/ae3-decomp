@@ -32,7 +32,7 @@ extern "C" {
 extern u8 D_00698E48[];
 Request *_Znwj(u32);
 f32 func_00276580(Model *);
-u8 func_00276598(Model *, f32);
+void func_00276598(Model *, f32);
 /* matching device: the returned pointer is not used here. */
 void func_0030FFD0(Owner *, u16 **);
 s128 func_00313084(void *, s128, u16 **);

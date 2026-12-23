@@ -19,7 +19,7 @@ struct Obj {
     f32 radius;
 };
 
-void func_0028552C(List *, s128, void *, u8, f32);
+void func_0028552C(List *, s128, f32, void *, u8);
 void func_0044BE94(List *);
 
 void func_0049771C(Obj *self)
@@ -29,7 +29,7 @@ void func_0049771C(Obj *self)
     /* matching device: load the radius into the outgoing register after the position. */
     register f32 radius asm("$f12") = self->radius;
 
-    func_0028552C(&list, pos, self->ref, 4, radius);
+    func_0028552C(&list, pos, radius, self->ref, 4);
     if (list.valid) {
         s32 i;
         for (i = 0; i < list.count; i++) {

@@ -1,6 +1,9 @@
 #include "common.h"
 #include "m2c_ee_packed.h"
 
+/* matching device: the returned matrix is built in its place; an assignment would copy it there. */
+inline void *operator new(__SIZE_TYPE__, void *p) throw() { return p; }
+
 /* matching device: -mvu0-use-vf1-vf31 and vf0 for the transformed origin. */
 typedef float Vec __attribute__((vector_size(16)));
 register Vec unit asm("vf0");
@@ -55,9 +58,9 @@ extern const Name D_00700B00, D_00700B20, D_00700B40;
 extern const s128 D_00700B60, D_00700B70;
 void func_002E5A84(void *, Node *);
 void func_002E30AC(Node *);
-Matrix *func_00277E6C(Matrix *, Node *, const Name &);
-void func_0028552C(List *, Vec, Obj *, s32, f32);
-void func_0028565C(List *, Vec, Vec, Obj *, s32, f32);
+Matrix func_00277E6C(Node *, const Name &);
+void func_0028552C(List *, Vec, f32, Obj *, s32);
+void func_0028565C(List *, Vec, Vec, f32, Obj *, s32);
 void func_0044BE94(List *);
 void func_00441F40(Matrix *);
 void func_0028FFB0(Ray *, Vec, Vec, Target *, f32, s32, s32);
@@ -120,7 +123,7 @@ extern "C" void func_00551238(Obj *self)
     Name key;
     if (self->node.state != 15 && !self->node.disabled) {
         key = D_00700B00;
-        func_00277E6C(&m, node, key);
+        new (&m) Matrix(func_00277E6C(node, key));
         Vec temp = origin(m);
         /* matching device: reuse the key address register for the low half. */
         register s128 lo asm("t7") = D_00700B20.lo;
@@ -134,12 +137,12 @@ extern "C" void func_00551238(Obj *self)
         asm("" : "+m"(key) : "j"(temp) : "vf1");
         /* matching device: reuse the previous key pointer register across the lookup. */
         register Vec first asm("s0") = temp;
-        func_00277E6C(&m, arg, key);
+        new (&m) Matrix(func_00277E6C(arg, key));
         Vec second = origin(m);
         Vec sum = __builtin_mips5900_vadd(15, second, first, second);
         Vec mid = __builtin_mips5900_vmulf(15, sum, 0.5f, sum);
         List nearby;
-        func_0028552C(&nearby, mid, self, 1, 10.0f);
+        func_0028552C(&nearby, mid, 10.0f, self, 1);
         for (s32 i = 0; i < nearby.count; ++i) {
             Target *t = nearby.items[i].target;
             t->vt->touch(t, self, 0, nearby.items[i].part, mid);
@@ -149,7 +152,7 @@ extern "C" void func_00551238(Obj *self)
     func_002E30AC(node);
     if (node->flags & 0x400) {
         key = D_00700B40;
-        func_00277E6C(&m, node, key);
+        new (&m) Matrix(func_00277E6C(node, key));
         List hits;
         Contact contact;
         List swept;
@@ -157,7 +160,7 @@ extern "C" void func_00551238(Obj *self)
             Vec start = point(node->start);
             f32 radius = getW(node->start);
             f32 strength = getW(node->end);
-            func_0028552C(&hits, start, self, 4, radius);
+            func_0028552C(&hits, start, radius, self, 4);
             for (s32 i = 0; i < hits.count; ++i) {
                 contact.notifyTarget(self, node, hits, m, start, strength, D_00700B60, i);
             }
@@ -167,7 +170,7 @@ extern "C" void func_00551238(Obj *self)
             Vec start = point(node->start);
             f32 strength = getW(node->end);
             f32 radius = getW(node->start);
-            func_0028565C(&swept, start, end, self, 4, radius);
+            func_0028565C(&swept, start, end, radius, self, 4);
             for (s32 i = 0; i < swept.count; ++i) {
                 contact.notifyTarget(self, node, swept, m, start, strength, D_00700B70, i);
             }

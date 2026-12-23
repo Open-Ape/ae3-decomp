@@ -79,12 +79,12 @@ s32 func_0036F508(Random *, s32, s32);
 f32 func_0036F548(Random *, f32, f32);
 s32 func_00350970();
 f32 func_0057F644(f32);
-bool func_00351218(Action *);
+s32 func_00351218(Action *);
 
 /* matching device: vf0 supplies the zero vector. */
 register Vec unit asm("vf0");
 
-bool func_00586434(Action *self)
+s32 func_00586434(Action *self)
 {
     Actor *actor = self->actor;
     actor->flags = 0x1030;
@@ -130,6 +130,8 @@ bool func_00586434(Action *self)
     s32 adjustment = D_0070AA98.adjustment;
     self->next.handler = handler;
     self->next.adjustment = adjustment;
-    return func_00351218(self);
+    /* matching device: the local reference keeps the last call from becoming a tail jump. */
+    const s32 &value = func_00351218(self);
+    return value;
 }
 }

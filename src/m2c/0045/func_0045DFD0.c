@@ -11,7 +11,7 @@ void func_0010B1F0(s32);
 void func_0010B2AC(void *, s32);
 void func_0010CD14(void **);
 void func_0010EFE0(u8 *, const char *);
-void func_0010F7A8(s32, s32, f32);
+f32 func_0010F7A8(s32, s32, f32);
 f32 func_002773D4(s32, s32, s32);
 
 extern char D_006BB688[], D_006BB690[], D_006BB7A0[], D_006BC5E0[];

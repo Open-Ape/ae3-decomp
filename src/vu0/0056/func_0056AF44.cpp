@@ -77,10 +77,10 @@ void func_00276234(Model *, const Vec *);
 /* matching device: the call passes the scale vector and the amount. */
 void func_00276274(Model *, s128, f32);
 void func_002762BC(Model *, s32);
-/* matching device: the callers read the result as a byte. */
-u8 func_00276538(Model *, Vec);
+/* matching device: the vector is passed as floats here; the definition takes an integer quadword. */
+void func_00276538(Model *, Vec);
 f32 func_00276580(Model *);
-u8 func_00276598(Model *, f32);
+void func_00276598(Model *, f32);
 void func_002767F4(Model *);
 s32 func_00276B68(Model *, Name *, s32, s32, f32);
 f32 func_002773D4(Model *, s32, s32);

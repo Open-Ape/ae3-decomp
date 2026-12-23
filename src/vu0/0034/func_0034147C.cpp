@@ -99,7 +99,7 @@ struct Actor {
 
 extern "C" {
 void func_00347580(s32, s128, f32, u8);
-void func_0028552C(void *, s128, void *, u8, f32);
+void func_0028552C(void *, s128, f32, void *, u8);
 void func_0044BE94(void *);
 }
 
@@ -109,7 +109,7 @@ struct Nearby {
     s32 count;
     s8 complete;
 
-    Nearby(s128 center, void *skip, u8 mask, f32 radius) { func_0028552C(this, center, skip, mask, radius); }
+    Nearby(s128 center, void *skip, u8 mask, f32 radius) { func_0028552C(this, center, radius, skip, mask); }
     ~Nearby() { func_0044BE94(this); }
 };
 

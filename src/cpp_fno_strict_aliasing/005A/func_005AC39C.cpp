@@ -48,7 +48,7 @@ extern f32 D_00635484;
 extern const char D_00710C38[];
 extern const State D_00710D58;
 
-void func_005AC39C(Action *self)
+s32 func_005AC39C(Action *self)
 {
     Actor *actor = self->actor;
     func_003452F8(actor, actor->facing, func_003317FC, 15.0f, 0.45f);
@@ -91,6 +91,6 @@ void func_005AC39C(Action *self)
     s32 adjustment = D_00710D58.adjustment;
     self->next.handler = handler;
     self->next.adjustment = adjustment;
-    func_00351218(self);
+    return func_00351218(self);
 }
 }

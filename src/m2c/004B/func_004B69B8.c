@@ -23,11 +23,11 @@ typedef struct Src {
 } Src;
 typedef struct Self {
     int f0;
-    int f4;
+    int *f4;
 } Self;
 
 extern int D_006A8A98[];
-extern int func_00181640(int, int, int, int, unsigned char);
+extern void func_00181640(int *, int, int, int, unsigned char);
 
 static inline int lookup(Src *src, int x)
 {
@@ -37,9 +37,9 @@ static inline int lookup(Src *src, int x)
     return D_006A8A98[x];
 }
 
-int func_004B69B8(Self *self, Src *src, int b, int a, unsigned char c)
+void func_004B69B8(Self *self, Src *src, int b, int a, unsigned char c)
 {
     int va = lookup(src, a);
     int vb = lookup(src, b);
-    return func_00181640(self->f4, src->f0->vt->fN(src->f0), vb, va, c);
+    func_00181640(self->f4, src->f0->vt->fN(src->f0), vb, va, c);
 }

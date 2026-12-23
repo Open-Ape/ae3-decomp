@@ -33,7 +33,7 @@ void sceSifWriteBackDCache(void *, s32);
 s32 sceSifCallRpc(void *, s32, s32, void *, s32, void *, s32, void (*)(void *), volatile void *);
 void _sceCd_cd_callback(void *);
 s32 SignalSema(s32);
-s32 scePrintf(const char *, ...);
+void scePrintf(const char *, ...);
 
 s32 sceCdReadIOPm(u32 lbn, u32 sectors, void *buf, sceCdRMode *mode)
 {

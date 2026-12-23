@@ -51,8 +51,9 @@ extern s32 func_003A94C8(u8 *track);
 extern SettingList **func_003A94C0(u8 *track);
 extern QW *func_003BD048(QW *p, Material *material);
 extern QW *func_003BD238(QW *p, Material *material);
-/* matching device: the narrow count and tag types give the retail argument masks. */
-extern u64 *func_003AFD98(void *packet, u16 qwc, u8 tag, void *addr, u32 vif0, u32 vif1);
+/* matching device: the narrow count and tag types give the retail argument masks. The last word is declared with 32
+   bits; the definition takes 64 and uses the low half. */
+extern u64 *func_003AFD98(void *packet, u16 qwc, u8 tag, s64 addr, u32 vif0, s32 vif1);
 
 /* matching device: pack a GIF register pair and store it as one quadword. */
 static inline void set_pair(QW *p, u64 lo, u64 hi)
@@ -142,6 +143,6 @@ QW *func_003BBF80(QW *p, Context *context, Surface *surface, void *fog, QW *ligh
     p->w[2] = 0;
     p->w[3] = 0x14000001;
     p++;
-    func_003AFD98(packet, size, 0x10, NULL, 0x01000101, ((size - 1) << 16) | 0x6C008000);
+    func_003AFD98(packet, size, 0x10, 0, 0x01000101, ((size - 1) << 16) | 0x6C008000);
     return p;
 }

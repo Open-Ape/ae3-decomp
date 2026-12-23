@@ -46,12 +46,13 @@ struct Node {
 struct Self { u8 pad[0x70]; Node node; };
 struct Context { u8 pad[4]; void *view; };
 
+/* matching device: the returned matrix is built in its place; an assignment would copy it there. */
+inline void *operator new(__SIZE_TYPE__, void *p) throw() { return p; }
 extern "C" {
 extern Context *D_0064943C;
 extern const Name D_00700A70, D_00700A90, D_00700AB0;
 s32 func_002CF258();
-/* The first argument is the storage for the returned matrix. */
-Matrix *func_00277E6C(Matrix *, Node *, const Name &);
+Matrix func_00277E6C(Node *, const Name &);
 void *func_00268AA4(void *);
 void func_00441F40(Matrix *);
 s32 func_002564AC(void *, const Name &, Matrix *);
@@ -73,7 +74,7 @@ extern "C" void func_00550FD4(Self *self)
     Matrix other;
     if ((self->node.flags & 0x800) && func_002CF258()) {
         key = D_00700A70;
-        func_00277E6C(&m, node, key);
+        new (&m) Matrix(func_00277E6C(node, key));
         if (self->node.flags & 0x1008) {
             void *model = func_00268AA4(self->node.model);
             key = D_00700A90;

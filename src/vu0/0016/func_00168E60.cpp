@@ -97,7 +97,7 @@ u32 func_003B7740(void *, f32);
 const Matrix *func_003BAF48(s32);
 const Matrix *func_003BAF58(s32);
 const Matrix *func_003BAF68(s32);
-u64 *func_003AFE58(u64 *, u64, s32);
+u64 *func_003AFE58(u64 *, u64, u64);
 u64 *func_003AFEA8(u64 *, void *);
 }
 

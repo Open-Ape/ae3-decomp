@@ -146,7 +146,7 @@ s32 memcmp(const void *a, const void *b, u32 n);
 char *strchr(const char *s, s32 c);
 void *func_0036EDAC(s32 size, const char *file, const char *func);
 s32 func_0036EDE8(void *p);
-s32 FlushCache(s32 mode);
+void FlushCache(s32 mode);
 
 void _ZN10FileSystem9cacheFileEv(FileSystem *self)
 {

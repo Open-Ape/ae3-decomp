@@ -6,9 +6,9 @@ f32 func_00344DC4(s32);
 s32 func_00344E14(s32);
 M2C_UNK func_003481B0(s32, f32);
 s32 func_00350970();
-M2C_UNK func_005AB26C(void *);
+s32 func_005AB26C(void *);
 
-void func_005AB1B8(void *arg0) {
+s32 func_005AB1B8(void *arg0) {
     s32 temp_s0;
 
     temp_s0 = M2C_FIELD(arg0, s32 *, 0x20);
@@ -21,5 +21,5 @@ void func_005AB1B8(void *arg0) {
             func_003481B0(temp_s0 + 0x3D0, 6.0f);
         }
     }
-    func_005AB26C(arg0);
+    return func_005AB26C(arg0);
 }

@@ -11,8 +11,8 @@ extern "C" s32 func_00281994(void *) throw();
 extern "C" void **func_0027CDB0(s32, const void *) throw();
 extern "C" void func_00513B98(void *, void *, s32) throw();
 extern "C" void func_00513AE0(void *) throw();
-extern "C" s32 func_00512228(void *) throw();
-extern "C" s32 func_00512278(void *) throw();
+extern "C" void func_00512228(void *) throw();
+extern "C" void func_00512278(void *) throw();
 extern "C" void func_005121D0(void *) throw();
 
 struct M30_00512C4C {

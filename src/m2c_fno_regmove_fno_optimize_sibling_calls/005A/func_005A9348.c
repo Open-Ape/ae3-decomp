@@ -12,7 +12,7 @@ typedef struct { s32 a; s32 b; } Pair;
 extern const Pair D_00710858;
 
 /* matching device: retain separate pair loads and the final call frame. */
-void func_005A9348(void *arg0) {
+s32 func_005A9348(void *arg0) {
     f32 value;
     s128 vector;
     void *owner;
@@ -39,5 +39,5 @@ void func_005A9348(void *arg0) {
     func_0020C0F8(0.3f, 2.0f, 1.0f, 0.0f);
     Pair *out = (Pair *)((u8 *)self + 0x2C);
     *out = D_00710858;
-    func_00351218(self);
+    return func_00351218(self);
 }

@@ -23,7 +23,7 @@ extern M2C_UNK (*D_006A4B48)(M2C_UNK **);
 extern M2C_UNK (*D_006AF7B8)(M2C_UNK **);
 extern M2C_UNK (*D_006AF7F0)(M2C_UNK **);
 
-s64 func_0051D39C(void *arg0) {
+void func_0051D39C(void *arg0) {
     u8 *begin;
     u8 *end;
     u8 *p;
@@ -34,5 +34,7 @@ s64 func_0051D39C(void *arg0) {
     }
     if (begin != NULL) {
         func_0036EDE8(begin);
+        /* matching device: keeps the last call from becoming a tail jump. */
+        __asm__("");
     }
 }

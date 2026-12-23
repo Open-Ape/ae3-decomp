@@ -31,7 +31,7 @@ extern const Name D_00700160; /* mark_nose */
 void func_00441F40(Matrix *); /* identity */
 Matrix *func_00359E74(Matrix *, s128); /* rotation */
 void func_00359F44(Matrix *, const Matrix *); /* inverse */
-void func_00277D0C(Body *, Name, Matrix *); /* matrix of a named part */
+s32 func_00277D0C(Body *, const Name &, Matrix *); /* matrix of a named part */
 s32 func_002EA150(Body *);
 }
 
@@ -62,7 +62,7 @@ s32 func_002EA150(Body *self)
     m.posBits = self->boxPos;
     func_00359F44(&local, &m);
 
-    func_00277D0C(self, D_00700160, &m);
+    func_00277D0C(self, Name(D_00700160), &m);
     Vec nose = transform(&local, m.pos);
 
     s128 size = self->boxSize;

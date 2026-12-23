@@ -37,7 +37,7 @@ extern f32 D_00635488;
 s32 func_0037052C(s32);
 typedef struct Obj Obj;
 Obj *func_003704E8(s32);
-s32 func_001F0268(Obj *);
+void func_001F0268(Obj *);
 s32 func_001EA9E4(s32);
 s32 func_0038AA78(void *, s32);
 void func_001E4BC4(Obj *, f32, f32, f32, f32, f32, u32);

@@ -27,7 +27,7 @@ extern TtyData D_0076A110;
 extern u8 D_0076A140[];
 extern u8 D_0076A280[];
 
-s32 FlushCache(s32);
+void FlushCache(s32);
 s32 sceDeci2Open(u16 protocol, void *opt, void (*handler)(s32, s32, void *));
 void sceTtyHandler(s32 event, s32 param, void *opt);
 s32 QueueInit(s32);

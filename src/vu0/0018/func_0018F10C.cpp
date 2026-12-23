@@ -48,8 +48,7 @@ extern const char D_006D1180[]; /* "btk_bak" */
 extern const Name D_006D1160, D_007327B0;
 void func_00441F40(Matrix *);
 const Name *func_004A06CC();
-/* matching device: the definition returns a pointer, which is not used here. */
-void func_00277D0C(void *, const Name *, Matrix *);
+s32 func_00277D0C(void *, const Name *, Matrix *);
 void func_00239324(const Name &, const char *, Vec, u128, s32);
 void func_0018C3B8(const Name &, u128, f32);
 void func_0020C0F8(f32, f32, f32, f32);

@@ -9,7 +9,7 @@ s32 func_00351218(void *);
 extern const s32 D_0070E880[2];
 extern M2C_UNK D_0070E888;
 
-void func_0059AAD0(void *arg0) {
+s32 func_0059AAD0(void *arg0) {
     u8 sp[0x30] __attribute__((aligned(16)));
     /* matching device: pin temp_s1 to its original register. */
     register void *temp_s1 asm("s1");
@@ -29,5 +29,5 @@ void func_0059AAD0(void *arg0) {
     M2C_FIELD(arg0, s128 *, 0x40) = 0;
     M2C_FIELD(arg0, s32 *, 0x2C) = (s32) D_0070E880[0];
     M2C_FIELD(arg0, s32 *, 0x30) = (s32) D_0070E880[1];
-    func_00351218(arg0);
+    return func_00351218(arg0);
 }

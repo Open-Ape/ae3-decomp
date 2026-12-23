@@ -62,7 +62,7 @@ void func_00349B50(void *, const char *);
 void func_00348C24(void *, s32);
 void func_0020C0F8(f32, f32, f32, f32);
 void func_00349EC8(void *, s32, f32);
-void func_00351218(Self *);
+s32 func_00351218(Self *);
 extern f32 D_00635484;
 extern const Handler D_00710CD8;
 extern const char D_00710CE0[]; /* D_00710CE0 */
@@ -71,7 +71,7 @@ extern const char D_00710D00[]; /* D_00710D00 */
 
 /* Hip attack entry: resets the body, plays the attack and landing sounds, enables the hip bone part and shakes
  * the camera, then hands over to the next state. */
-void func_005ABEAC(Self *self)
+s32 func_005ABEAC(Self *self)
 {
     Body *body = self->body;
     void *sound = body->sound;
@@ -96,5 +96,5 @@ void func_005ABEAC(Self *self)
     func_0020C0F8(0.8f, 3.0f, 0.6f, zero);
     func_00349EC8(sound, 0x10, 1.0f);
     self->next = D_00710CD8;
-    func_00351218(self);
+    return func_00351218(self);
 }

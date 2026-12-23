@@ -3,7 +3,7 @@
 
 s32 func_002716BC();
 s32 func_00271764();
-s8 func_003713F8();
+s32 func_003713F8();
 void *func_0041B800(s32);
 void func_005BEF2C(void *, void *);
 

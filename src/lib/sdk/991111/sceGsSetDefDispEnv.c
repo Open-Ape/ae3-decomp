@@ -20,7 +20,7 @@ typedef struct {
 sceGsGParam *sceGsGetGParam(void);
 int checkModelVersion(void);
 int _GetGsDxDyOffset(int mode, int *dx, int *dy, int *dw, int *dh);
-int scePrintf(const char *fmt, ...); /* printf */
+void scePrintf(const char *fmt, ...); /* printf */
 extern char D_00727FA0[];
 
 /* horizontal magnification: smallest factor that fills 2560 VCK */

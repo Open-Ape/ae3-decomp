@@ -12,11 +12,11 @@ extern void XML_SetElementHandler(void *parser, void *start, void *end);
 extern void XML_SetCharacterDataHandler(void *parser, void *h);
 extern void func_003D6DE8(void *parser, void *h);
 extern void XML_SetCommentHandler(void *parser, void *h);
-extern void func_0036C470();
-extern void func_0036C44C();
-extern void func_0036C494();
-extern void func_0036C4DC();
-extern void func_0036C4B8();
+extern void func_0036C470(void **, const char *);
+extern void func_0036C44C(void **, const char *, const char **);
+extern void func_0036C494(void **, const char *, s32);
+extern void func_0036C4DC(void **);
+extern void func_0036C4B8(void **);
 
 
 

@@ -29,7 +29,7 @@ extern char D_006DB110[];
 s32 sceCdSearchFile(CdlFILE *file, const char *name);
 void *func_0036EDAC(s32 size, const char *file, const char *func);
 s32 func_0036EDE8(void *p);
-s32 FlushCache(s32 mode);
+void FlushCache(s32 mode);
 s32 func_001008E0(u8 *sector, s32 *count, s32 *other);
 s32 sceSifFreeSysMemory(void *p);
 s32 sceCdRead(u32 lsn, u32 sectors, void *buf, CdRMode *mode);

@@ -16,7 +16,7 @@ s32 func_0033159C(void *, s32);
 void *func_00333760(void *, s32);
 void func_00343DD8(void *);
 s32 func_003447D4(s32);
-_Bool func_00350A30(s32, u8);
+void func_00350A30(s32, u8);
 Name *func_003714A0(Name *, s32 *, void *);
 
 static inline s32 nonzero(u128 value)

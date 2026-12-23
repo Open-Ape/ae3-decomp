@@ -49,8 +49,7 @@ s32 func_0015DB20(u8 *p);
 s32 func_0038AA78(PadPort *p, s32 a);
 s32 func_0015D728(Obj *o);
 
-/* Declared s32 with no return value: retail calls func_0015D728 with jal + epilogue (no tail call). */
-s32 func_0015CFC4(Obj *o) {
+void func_0015CFC4(Obj *o) {
     s32 i;
     s32 n;
     Item *item;
@@ -136,6 +135,8 @@ s32 func_0015CFC4(Obj *o) {
     }
     if (func_0015C60C(o, 8)) {
         func_0015D728(o);
+        /* matching device: keeps the last call from becoming a tail jump. */
+        __asm__("");
     }
 }
 

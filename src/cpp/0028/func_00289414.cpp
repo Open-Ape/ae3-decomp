@@ -40,7 +40,6 @@ void func_001E7484(void *, s32);
 void func_001E7490(void *, s32);
 void func_001E7510(void *, u128);
 void func_001E7708(void *, s128);
-/* matching device: the channel is declared last here; the definitions take it before the floats (same registers). */
 void func_001E4A64(void *, f32, f32, f32, f32, f32, u32);
 void func_001E4BC4(void *, f32, f32, f32, f32, f32, u32);
 }

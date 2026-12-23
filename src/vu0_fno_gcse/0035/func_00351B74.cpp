@@ -102,7 +102,7 @@ s32 func_00221668(s32);
 /* matching device: the point and the center are declared as s128; the definition takes and returns float vectors. */
 s128 func_003518D8(Action *, Vec, s128, f32);
 void *func_00221644();
-void func_0028565C(Hits *, Vec, Vec, void *, s32, f32);
+void func_0028565C(Hits *, Vec, Vec, f32, void *, s32);
 void func_0044BE94(Hits *);
 s32 func_0020C62C(void *, Vec, s128, f32, f32);
 s32 func_00350988();
@@ -171,7 +171,7 @@ s32 func_00351B74(Action *self, Target *target, s32 arg)
         f32 radius = self->start->radius;
         Vec first = self->start->pos;
         Vec second = self->end->pos;
-        func_0028565C(&hits, first, second, func_00221644(), 8, radius);
+        func_0028565C(&hits, first, second, radius, func_00221644(), 8);
         s32 outcome = 2;
         if (result < hits.count)
             outcome = 0;

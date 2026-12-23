@@ -14,7 +14,7 @@ typedef struct { u8 reserved[0x10]; int used; Counter *freeList; u32 reserved18;
 extern TimerState timers __asm__("D_006A2E20");
 u64 iGetTimerSystemTime(void);
 void UnlinkAlarm(Counter *);
-int SetNextComp(u64);
+void SetNextComp(u64);
 
 static inline Counter *counterFor(s32 id)
 {

@@ -21,7 +21,7 @@ extern const State D_0070FF98;
 extern const char D_0070FFA0[], D_0070FFB0[], D_0070FFB8[];
 extern const f32 D_00710190[];
 
-void func_005A591C(void *self)
+s32 func_005A591C(void *self)
 {
     Name name;
     Params params;
@@ -59,5 +59,5 @@ void func_005A591C(void *self)
     M2C_FIELD(self, s32 *, 0x30) = D_0070FF98.second;
     M2C_FIELD(body, f32 *, 0x898) = 0.0f;
     M2C_FIELD(self, f32 *, 0x44) = -1.0f;
-    func_00351218(self);
+    return func_00351218(self);
 }

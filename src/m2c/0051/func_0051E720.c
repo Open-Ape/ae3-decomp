@@ -17,8 +17,8 @@ s64 func_00283F24(void);
 s64 func_00283F34(void);
 s64 func_00283F44(void);
 void func_00285000(void *p, s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6);
-void func_00285140(void *p, s32 a1, s32 a2, s64 a3, s32 a4);
-s32 FlushCache(s32);
+void func_00285140(void *p, u32 a1, s32 a2, u64 a3, u32 a4);
+void FlushCache(s32);
 
 void func_0051E720(Obj_0051E720 *self, s32 a1, s32 a2, s32 a3, s32 a4)
 {

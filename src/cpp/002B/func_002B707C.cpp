@@ -167,7 +167,7 @@ Name func_003714A0(Table *, const Name &);
 void func_0038D9CC(Model *, s32);
 void func_0038DAC8(Model *, s32, u32);
 void func_0038DBF8(Model *, f32, u8);
-void func_0038DC78(Model *, s32, f32, u8);
+void func_0038DC78(Model *, s32, u8, f32);
 void func_0038E3D0(Model *, s32, s32);
 Part *func_0038E4E0(Model *, s32);
 Key *func_0038E6CC(Model *, s32, f32);
@@ -196,7 +196,7 @@ extern "C" void func_002B707C(Panel *self)
     for (i = 0; i < 4; i++) {
         func_0038EC34(self->model, self->base[i], self->offsetX[i], self->offsetY[i]);
         scale(self, self->base[i], self->f18[i] - self->shrink * 0.2f);
-        func_0038DC78(self->model, self->base[i], self->alpha * (1.0f - self->shrink * 0.56f), 0);
+        func_0038DC78(self->model, self->base[i], 0, self->alpha * (1.0f - self->shrink * 0.56f));
     }
 
     if (self->mode == 2) {
@@ -299,7 +299,7 @@ extern "C" void func_002B707C(Panel *self)
             f32 size = self->gmScale + 1.24f;
             func_0038F998(self->model, self->gm[j], size, size);
         } else {
-            func_0038DC78(self->model, self->gm[j], self->alpha * (1.0f - self->shrink * 0.46f), 0);
+            func_0038DC78(self->model, self->gm[j], 0, self->alpha * (1.0f - self->shrink * 0.46f));
             func_0038E3D0(self->model, self->gm[j], 1);
             f32 size = 0.74f - self->shrink * 0.2f;
             func_0038F998(self->model, self->gm[j], size, size);
@@ -311,7 +311,7 @@ extern "C" void func_002B707C(Panel *self)
             func_0038EC34(self->model, self->frame[j], pos[j][0] - self->framePos[j][0], pos[j][1] - self->framePos[j][1]);
             f32 size = self->frameScale + 1.4f;
             func_0038F998(self->model, self->frame[j], size, size);
-            func_0038DC78(self->model, self->frame[j], self->alpha * (1.0f - self->shrink * 0.78f), 0);
+            func_0038DC78(self->model, self->frame[j], 0, self->alpha * (1.0f - self->shrink * 0.78f));
         } else {
             func_0038DAC8(self->model, self->frame[j], 8);
         }
@@ -325,11 +325,11 @@ extern "C" void func_002B707C(Panel *self)
         if (j == config->selected) {
             f32 size = 1.0f - self->shrink * 0.2f;
             func_0038F998(self->model, self->sa[j], size, size);
-            func_0038DC78(self->model, self->sa[j], self->alpha, 0);
+            func_0038DC78(self->model, self->sa[j], 0, self->alpha);
         } else {
             f32 size = 1.0f - self->shrink * 0.5f;
             func_0038F998(self->model, self->sa[j], size, size);
-            func_0038DC78(self->model, self->sa[j], self->alpha - self->shrink * 0.43f, 0);
+            func_0038DC78(self->model, self->sa[j], 0, self->alpha - self->shrink * 0.43f);
         }
         Stock *stock = &config->stock;
         s32 count = stock->count[j];

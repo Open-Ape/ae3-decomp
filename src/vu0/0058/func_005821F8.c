@@ -48,7 +48,7 @@ extern const char D_00709EE0[], D_00709F60[], D_00709F78[], D_00709F90[];
 extern const State D_00709F58;
 f32 func_0057F644(f32);
 
-void func_005821F8(void *self)
+s32 func_005821F8(void *self)
 {
     Name name;
     Params params;
@@ -107,5 +107,5 @@ void func_005821F8(void *self)
     M2C_FIELD(self, f32 *, 0x3C) = ClampStart(zero, 0.4f);
     M2C_FIELD(self, Ease *, 0x44) = func_0057F644;
     M2C_FIELD(self, State *, 0x2C) = D_00709F58;
-    func_00351218(self);
+    return func_00351218(self);
 }

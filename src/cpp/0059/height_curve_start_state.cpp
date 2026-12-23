@@ -64,12 +64,12 @@ f32 func_003317FC(f32);
 void func_0033C35C(s32, s32);
 void *func_00344DA0(Actor *);
 void func_00345520(Actor *, f32);
-s32 func_003482C0(void *, Cue *, s32, const char *, f32);
+void func_003482C0(void *, Cue *, s32, const char *, f32);
 s32 func_003497A8(void *, s32);
 void func_00349B2C(void *, const char *);
 void func_00350FA8(Name *, const char *);
-void func_00351218(Action *);
-void func_00595C08(Action *self);
+s32 func_00351218(Action *);
+s32 func_00595C08(Action *self);
 }
 
 /* matching device: compute the minimum with one min.s instruction. */
@@ -80,7 +80,7 @@ static inline f32 Min(f32 a, f32 b)
     return r;
 }
 
-void func_00595C08(Action *self)
+s32 func_00595C08(Action *self)
 {
     Name name;
     Cue cue;
@@ -119,5 +119,5 @@ void func_00595C08(Action *self)
     for (s32 i = 0; i < 2; i++)
         func_0032DD38(self->target, i, 0, 0);
     self->state = D_0070D4C8;
-    func_00351218(self);
+    return func_00351218(self);
 }

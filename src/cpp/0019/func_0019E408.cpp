@@ -33,7 +33,7 @@ struct Self {
 
 extern "C" {
 s32 func_00275E14(Model *);
-void func_00188318(void *, s32, s32, s32, Point, Point, Point, s32);
+s32 func_00188318(void *, s32, s32, s32, Point, Point, Point, s32);
 int func_0018953C(void *, s32);
 }
 

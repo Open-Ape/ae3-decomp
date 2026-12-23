@@ -63,7 +63,7 @@ struct Event { Actor *self; s128 position; Vec velocity, direction; };
 extern "C" {
 s32 func_0044BE58(History *, Hit *);
 s32 func_00221668(s32);
-void func_0028552C(Contacts *, s128, Target *, u8, f32);
+void func_0028552C(Contacts *, s128, f32, Target *, u8);
 void func_0020B3F4(Target **, Target *);
 Target *func_0020B468(Target **);
 s32 func_00238C80(void *, s128, Pair *, m2c_ee_v4si, f32);
@@ -170,7 +170,7 @@ extern "C" s32 func_004FB358(Actor *p, Target *source, s32 part, Hit *hit)
         s32 found = 0;
         Target *best = 0;
         f32 nearest;
-        func_0028552C(&list, p->position, source, 4, radius);
+        func_0028552C(&list, p->position, radius, source, 4);
         /* matching device: set after the call, so that the radius keeps its own register. */
         nearest = radius;
         if (list.active) {

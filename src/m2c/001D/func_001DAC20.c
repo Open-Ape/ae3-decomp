@@ -18,7 +18,7 @@ typedef struct Self Self;
 s32 func_001D9DE8(Self *self, s8 *name);
 s32 func_001D9EBC(Self *self, s32 x);
 void _ZN10FileSystem9cacheFileEv(Self *self);
-s32 FlushCache(s32);
+void FlushCache(s32);
 Obj *func_001DA1D4(Self *self);
 
 #ifdef VERSION_SCPS_15096

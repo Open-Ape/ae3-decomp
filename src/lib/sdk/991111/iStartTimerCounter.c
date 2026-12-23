@@ -17,7 +17,7 @@ extern volatile TimerSys D_006A2E20;
 
 u64 iGetTimerSystemTime(void);
 s32 InsertAlarm(Counter *);
-s32 SetNextComp(u64);
+void SetNextComp(u64);
 
 s32 iStartTimerCounter(s32 id)
 {

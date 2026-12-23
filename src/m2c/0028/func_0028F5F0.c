@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 free(s32);
+void free(s32);
 M2C_UNK func_00522600();
 
 static inline void dealloc_0028F5F0(s32 *p, s32 n) {

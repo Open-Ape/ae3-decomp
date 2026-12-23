@@ -12,7 +12,7 @@ typedef struct Pair {
 
 extern s32 D_006A8340[];
 extern s32 D_006A8370[];
-void func_001815EC(Obj *, s32, s32, s32);
+void func_001815EC(s32 *, s32, s32, s32);
 
 static inline s32 lookup(Pair *src, s32 x)
 {
@@ -26,6 +26,6 @@ s32 func_004AD38C(Pair *self, Pair *p, s32 idx, s32 k)
 {
     s32 x = D_006A8340[k];
     s32 y = lookup(p, idx);
-    func_001815EC(self->b, p->a->vt[36](p->a), y, x);
+    func_001815EC((s32 *)self->b, p->a->vt[36](p->a), y, x);
     return 1;
 }

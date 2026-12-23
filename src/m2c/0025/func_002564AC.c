@@ -1,11 +1,11 @@
 #include "common.h"
 
-s32 func_00256444();
-s32 func_00256490(s32, s32, s32);
+s32 func_00256444(s32 *, const void *);
+s32 func_00256490(s32 *, s32, void *);
 struct Name;
 struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);
 
-s32 func_002564AC(s32 arg0, s32 arg1, s32 arg2) {
+s32 func_002564AC(s32 *arg0, const void *arg1, void *arg2) {
     s32 temp_v0;
     s32 var_v0;
 

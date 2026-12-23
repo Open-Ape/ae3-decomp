@@ -35,7 +35,7 @@ extern const char D_00709EE0[], D_00709EF0[], D_00709F08[];
 
 typedef f32 (*Curve)(f32);
 
-extern "C" void func_00581B18(void *self)
+extern "C" s32 func_00581B18(void *self)
 {
     Name name;
     Params params;
@@ -65,7 +65,7 @@ extern "C" void func_00581B18(void *self)
                 : "f"(duration), "m"(M2C_FIELD(self, f32 *, 0x50)));
         M2C_FIELD(self, f32 *, 0x64) = -50.0f;
         M2C_FIELD(self, Curve *, 0x58) = func_0057F644;
-        func_00351218(self);
+        return func_00351218(self);
     } else
 #endif
     {
@@ -106,6 +106,6 @@ extern "C" void func_00581B18(void *self)
         void *adjustment = D_00709ED8.adjustment;
         M2C_FIELD(self, void **, 0x2C) = handler;
         M2C_FIELD(self, void **, 0x30) = adjustment;
-        func_00351218(self);
+        return func_00351218(self);
     }
 }

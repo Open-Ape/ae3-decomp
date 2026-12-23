@@ -12,7 +12,7 @@ void *func_00344D90(void *);
 void func_0034823C(Table **, s32);
 void func_00349B2C(void *, const char *);
 u128 func_0047DACC(u128, f32);
-void func_005AD580(void *);
+s32 func_005AD580(void *);
 s32 func_005AE524(void *, f32);
 extern f32 D_00635484;
 extern const char D_00711020[];
@@ -25,7 +25,7 @@ static inline Vec ScaleX(void)
     return scale;
 }
 
-void func_005AE3A4(void *self)
+s32 func_005AE3A4(void *self)
 {
     /* matching device: set up f12 before loading the default factor. */
     register f32 duration asm("$f12") = 60.0f;
@@ -58,8 +58,8 @@ void func_005AE3A4(void *self)
         M2C_FIELD(current, u128 *, 0x230) = result;
         M2C_FIELD(current, f32 *, 0x204) = factor;
         func_0034823C((Table **)(current + 0x3D0), 7);
-        func_0033E930(current, 1, 0.5f, -12.0f);
+        return (s32)func_0033E930(current, 1, 0.5f, -12.0f);
     } else {
-        func_005AD580(self);
+        return func_005AD580(self);
     }
 }

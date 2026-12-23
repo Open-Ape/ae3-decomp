@@ -1,5 +1,8 @@
 #include "common.h"
 
+/* matching device: the returned matrix is built in its place; an assignment would copy it there. */
+inline void *operator new(__SIZE_TYPE__, void *p) throw() { return p; }
+
 /* matching device: -mvu0-use-vf1-vf31 and vf0 for the vertical unit vector. */
 typedef float Vec __attribute__((vector_size(16)));
 typedef int Words __attribute__((vector_size(16)));
@@ -21,7 +24,7 @@ extern const Name D_00706530, D_00706550, D_00706570;
 extern s8 D_0072D4F8;
 extern u128 D_007727B0;
 Name *func_00275D5C(void *, s32);
-void func_00277E6C(Matrix *, void *, const Name *);
+Matrix func_00277E6C(void *, const Name *);
 f32 func_00317798(Vec);
 s32 func_001651E4(Handle *);
 Effect *func_001652A8(Handle *);
@@ -104,10 +107,10 @@ void func_00563CA0(Mark *self, void *body, s32 mode)
         Name key;
         const f32 one = 1.0f;
         key = D_00706530;
-        func_00277E6C(&m, body, &key);
+        new (&m) Matrix(func_00277E6C(body, &key));
         u128 first = (u128)m.pos;
         key = D_00706550;
-        func_00277E6C(&m, body, &key);
+        new (&m) Matrix(func_00277E6C(body, &key));
         Vec weighted = scale((Vec)first, 0.75f);
         Vec up = upAxis();
         Vec middle = add(scale(m.pos, 0.25f), weighted);

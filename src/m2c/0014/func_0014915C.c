@@ -54,12 +54,12 @@ extern CinemaName func_0035AB88(const char *);
 extern void func_0037093C(char *, s32, s32);
 extern void *func_003704E8(s32);
 extern void func_001E3F64(void *, s32);
-extern void func_001E4A64(void *, s32, f32, f32, f32, f32, f32);
-extern void func_001E4BC4(void *, s32, f32, f32, f32, f32, f32);
+extern void func_001E4A64(void *, f32, f32, f32, f32, f32, s32);
+extern void func_001E4BC4(void *, f32, f32, f32, f32, f32, s32);
 extern void func_001E744C(void *, s32);
 extern void func_001E7484(void *, s32);
 extern void func_001E7490(void *, s32);
-extern void func_001E74AC(void *, f32);
+extern f32 func_001E74AC(void *, f32);
 extern Item *func_0025C298(s32, s32);
 extern void func_0025CC5C(List *, void *);
 extern char *func_0012FE40(void *, s32);
@@ -254,8 +254,8 @@ void func_0014915C(void) {
                     func_001E7484(func_003704E8(func_0038BB5C(m, D_007309E0[D_00730DA0])), 1);
                     func_001E3F64(func_003704E8(func_0038BB5C(m, D_007309E0[D_00730DA0])), 0);
                     view = func_003704E8(func_0038BB5C(m, D_007309E0[D_00730DA0]));
-                    func_001E4BC4(view, 2, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f);
-                    func_001E4A64(view, 2, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f);
+                    func_001E4BC4(view, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 2);
+                    func_001E4A64(view, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 2);
                     {
                         void *v2 = func_003704E8(func_0038BB5C(m, D_007309E0[D_00730DA0]));
                         f32 one = 1.0f;

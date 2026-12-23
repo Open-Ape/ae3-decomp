@@ -15,7 +15,7 @@ extern s128 D_0073EF70[42], D_0073ECD0[];
 extern s32 D_00649300;
 extern void *func_002475B4(void *, s32, s32, s32, s32, s32, s32);
 
-void func_00506BD4(Object *self, void *renderer)
+void *func_00506BD4(Object *self, void *renderer)
 {
     s128 colors[42];
     Matrix m;
@@ -33,5 +33,5 @@ void func_00506BD4(Object *self, void *renderer)
         colors[i] = m2c_ee_vec4_bits(x, y, z, w);
     }
     m = self->transform;
-    func_002475B4(renderer, D_00649300, (s32)&m, 42, 0, (s32)colors, (s32)D_0073ECD0);
+    return func_002475B4(renderer, D_00649300, (s32)&m, 42, 0, (s32)colors, (s32)D_0073ECD0);
 }

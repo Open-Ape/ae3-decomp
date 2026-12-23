@@ -47,15 +47,15 @@ void func_00626C70(Alloc *a);
 void func_00626D48(Rep *r, Alloc *a);
 void func_00626C68(String *s);
 void func_00626FB0(String *s, const String *o);
-void func_00627248(String *s, const char *str, u32 n);
+String *func_00627248(String *s, const char *str, u32 n);
 void func_00627600(String *s, const char *str, u32 n);
-void func_00627718(String *s, const String *o);
+String *func_00627718(String *s, const String *o);
 void func_0024DCF8(Dir *d);
 void func_0024DD6C(Dir *d, String *path);
 void func_0024DD54(Dir *d);
 s32 func_002520F8(Scanner *o, s32 v);
 s32 func_0024FA04(Scanner *o, s32 v);
-s32 func_0024F9A0(Scanner *o, const char *path);
+void *func_0024F9A0(Scanner *o, const char *path);
 s32 func_002505F4(Scanner *o, const char *name, s32 a, s32 b);
 }
 

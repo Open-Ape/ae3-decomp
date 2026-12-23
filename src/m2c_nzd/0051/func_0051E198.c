@@ -84,7 +84,7 @@ Cfg *func_00284224(void);
 s32 func_0028469C(Disp *, s32, s32, s32, s32, u64, u8);
 s32 func_0035AB88(Key *, const char *);
 s32 func_003714A0(Param *, s32, Key *);
-s32 func_0051E6F0(Disp *, s32);
+void func_0051E6F0(Disp *, s64);
 s32 sceGsSyncPath(s32, s32);
 s32 sceGsSyncV(s32);
 
@@ -98,7 +98,7 @@ void func_0051E198(Disp *d)
     s64 now;
     s32 dt;
     s32 vs;
-    s32 a1;
+    s64 a1;
     s32 n;
 
     cfg = func_00284224();

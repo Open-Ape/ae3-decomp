@@ -15,7 +15,7 @@ void func_0037A6EC(f32 *, f32);
 void func_0037A738(f32 *, f32);
 f32 func_0037A75C(f32 *, f32, f32);
 void func_005D4F14(void ***);
-void func_005D59A4(void *, f32);
+s128 func_005D59A4(void *, f32);
 extern f32 D_00635488;
 extern void *D_006B4CE8;
 extern void *D_006B4D20;

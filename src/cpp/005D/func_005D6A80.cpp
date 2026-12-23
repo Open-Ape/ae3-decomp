@@ -26,7 +26,7 @@ s32 func_005D6F78(Actor *);
 void func_0037C0D8(const char *);
 Name func_0037BDC8(const char *, const char *);
 Name func_0035AB88(const char *);
-void func_0036252C(const Name &, s128, s32, s32, s32, s32, s32, f32);
+s32 func_0036252C(const Name &, s128, s32, s32, s32, s32, s32, f32);
 void *_Znwj(u32);
 void func_00378100(Action *, const Name &);
 void func_003781D0(Self *, Action *);

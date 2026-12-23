@@ -77,7 +77,7 @@ u128 func_0044BD3C(f32, f32, f32, f32);
 u128 func_0044C3C8(u128, f32);
 Matrix *func_004585E0(Matrix *, u128);
 s32 func_00267F8C(void *, Matrix *);
-void func_002857AC(s32, u128, u128, Obj *, s32, f32);
+void func_002857AC(s32, u128, f32, u128, Obj *, s32);
 s32 func_001651E4(void *);
 Instance *func_001652A8(void *);
 }
@@ -119,8 +119,8 @@ static inline Matrix Scale(u128 factors)
 extern "C" void func_004F9134(Obj *self)
 {
     self->previous = self->position;
-    func_002857AC(1, self->position, Vec(0.0f, 1.0f, 0.0f, 0.0f), self, 0, self->innerRadius);
-    func_002857AC(1, self->position, Vec(0.0f, 1.0f, 0.0f, 0.0f), self, 1, self->outerRadius);
+    func_002857AC(1, self->position, self->innerRadius, Vec(0.0f, 1.0f, 0.0f, 0.0f), self, 0);
+    func_002857AC(1, self->position, self->outerRadius, Vec(0.0f, 1.0f, 0.0f, 0.0f), self, 1);
     if (self->model) {
         Matrix world = Translate<u128, u128>(self->position) * Scale(
             func_0044BD3C(self->outerRadius * 0.5f, 1.0f, self->outerRadius * 0.5f, 0.0f));

@@ -2,7 +2,7 @@
  * after a 16-byte header, hands it to func_003AFDD8 and returns the position after the 8 doublewords.
  * The packet pointer stays in a0 as retail allocates it (same hard-register local as func_003B0B10). */
 #include "common.h"
-u64 *func_003AFDD8(u64 *p, s32 a, s32 b, s32 c);
+u64 *func_003AFDD8(u64 *p, s32 a, s32 b, s64 c);
 
 u64 *func_003B0B78(u64 *pkt, u64 a1, u64 a2, u64 a3, u64 t0)
 {

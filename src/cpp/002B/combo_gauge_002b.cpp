@@ -51,7 +51,7 @@ s32 func_002B803C(Fade *);
 s32 func_0036F508(void *, s32, s32);
 void func_0038D9CC(s32, s32);
 void func_0038DBF8(s32, f32, u8);
-void func_0038DC78(s32, s32, f32, u8);
+void func_0038DC78(s32, s32, u8, f32);
 void func_0038F10C(s32, f32);
 void func_0038F5D4(s32, s32, f32);
 void func_0038F858(s32, f32, f32, f32);
@@ -133,38 +133,38 @@ extern "C" void func_002B2348(ComboGauge *self)
     func_0038DBF8(self->group, alpha, 0);
     if (self->state == 2) {
         func_0038F5D4(self->group, self->digit, self->value);
-        func_0038DC78(self->group, self->base, alpha, 0);
-        func_0038DC78(self->group, self->bonus, 0.0f, 0);
+        func_0038DC78(self->group, self->base, 0, alpha);
+        func_0038DC78(self->group, self->bonus, 0, 0.0f);
         if (self->previous != self->state)
             self->held = 0;
         if (self->held++ >= 4) {
-            func_0038DC78(self->group, self->digit, 0.0f, 0);
-            func_0038DC78(self->group, self->cover, alpha, 0);
+            func_0038DC78(self->group, self->digit, 0, 0.0f);
+            func_0038DC78(self->group, self->cover, 0, alpha);
         } else {
-            func_0038DC78(self->group, self->digit, alpha, 0);
-            func_0038DC78(self->group, self->cover, 0.0f, 0);
+            func_0038DC78(self->group, self->digit, 0, alpha);
+            func_0038DC78(self->group, self->cover, 0, 0.0f);
         }
     } else if (self->state == 1) {
         func_0038F5D4(self->group, self->digit, self->value);
-        func_0038DC78(self->group, self->base, 0.0f, 0);
-        func_0038DC78(self->group, self->bonus, alpha * 0.3f, 0);
-        func_0038DC78(self->group, self->cover, 0.0f, 0);
+        func_0038DC78(self->group, self->base, 0, 0.0f);
+        func_0038DC78(self->group, self->bonus, 0, alpha * 0.3f);
+        func_0038DC78(self->group, self->cover, 0, 0.0f);
     } else if (self->state == 0) { /* same display as state 1 */
         func_0038F5D4(self->group, self->digit, self->value);
-        func_0038DC78(self->group, self->base, 0.0f, 0);
-        func_0038DC78(self->group, self->bonus, alpha * 0.3f, 0);
-        func_0038DC78(self->group, self->cover, 0.0f, 0);
+        func_0038DC78(self->group, self->base, 0, 0.0f);
+        func_0038DC78(self->group, self->bonus, 0, alpha * 0.3f);
+        func_0038DC78(self->group, self->cover, 0, 0.0f);
     } else if (self->state == 3) {
         func_0038F5D4(self->group, self->digit, self->value);
-        func_0038DC78(self->group, self->digit, alpha * 0.5f, 0);
-        func_0038DC78(self->group, self->base, 0.0f, 0);
-        func_0038DC78(self->group, self->bonus, 0.0f, 0);
-        func_0038DC78(self->group, self->cover, alpha, 0);
+        func_0038DC78(self->group, self->digit, 0, alpha * 0.5f);
+        func_0038DC78(self->group, self->base, 0, 0.0f);
+        func_0038DC78(self->group, self->bonus, 0, 0.0f);
+        func_0038DC78(self->group, self->cover, 0, alpha);
     } else {
         func_0038F5D4(self->group, self->digit, self->value);
-        func_0038DC78(self->group, self->base, 0.0f, 0);
-        func_0038DC78(self->group, self->bonus, 0.0f, 0);
-        func_0038DC78(self->group, self->cover, 0.0f, 0);
+        func_0038DC78(self->group, self->base, 0, 0.0f);
+        func_0038DC78(self->group, self->bonus, 0, 0.0f);
+        func_0038DC78(self->group, self->cover, 0, 0.0f);
     }
     self->previous = self->state;
 }

@@ -45,13 +45,13 @@ f32 func_0044C3A8(s128);
 void func_00350FA8(Name *, const char *);
 void *func_00344DA0(Body *);
 void *func_0031AF8C(void *, Name *, s32, f32);
-void func_00351218(Self *);
+s32 func_00351218(Self *);
 extern f32 D_00635484;
 extern const Handler D_00710F20;
 
 /* State entry: resets the body vectors, restarts the counters and plays the climb stand motion, then hands
  * over to the next state. */
-void func_005AD464(Self *self)
+s32 func_005AD464(Self *self)
 {
     Body *body = self->body;
     f32 zero = 0.0f;
@@ -69,5 +69,5 @@ void func_005AD464(Self *self)
     func_00350FA8(&name, "clm_s_std");
     func_0031AF8C(func_00344DA0(body), &name, 6, 0.5f);
     self->next = D_00710F20;
-    func_00351218(self);
+    return func_00351218(self);
 }

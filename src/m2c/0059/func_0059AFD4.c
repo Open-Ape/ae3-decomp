@@ -6,7 +6,7 @@ s32 func_00345520(s32, f32);
 s32 func_00351218();
 extern s32 D_0070E900[];
 
-void func_0059AFD4(void *arg0) {
+s32 func_0059AFD4(void *arg0) {
     s32 temp_s0;
 
     temp_s0 = M2C_FIELD(arg0, s32 *, 0x20);
@@ -19,5 +19,5 @@ void func_0059AFD4(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x2C) = a;
         M2C_FIELD(arg0, s32 *, 0x30) = b;
     }
-    func_00351218(arg0);
+    return func_00351218(arg0);
 }

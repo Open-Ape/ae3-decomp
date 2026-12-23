@@ -10,13 +10,15 @@ typedef struct {
     Elem8 *eos;
 } Vec8;
 
-u8 func_00522B54(Vec8 *v);
+void func_00522B54(Vec8 *v);
 
-s32 func_00522B84(Vec8 *v)
+void func_00522B84(Vec8 *v)
 {
     Elem8 *end = v->finish;
     Elem8 *p;
     for (p = v->start; p != end; p++) {
     }
-    return func_00522B54(v);
+    func_00522B54(v);
+    /* matching device: keep the last call from becoming a tail jump. */
+    __asm__ volatile ("");
 }

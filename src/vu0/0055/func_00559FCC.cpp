@@ -111,7 +111,7 @@ extern bool D_006354E0;
 extern bool D_006354E7;
 extern "C" {
 Matrix func_00277E6C(Model *, const Name &) throw();
-HitList func_0028552C(v4sf pos, Actor *self, s32 kind, f32 radius) throw();
+HitList func_0028552C(v4sf pos, f32 radius, Actor *self, s32 kind) throw();
 void func_00247D3C(DbgDraw *, v4sf, v4si, s32, f32) throw();
 }
 
@@ -140,7 +140,7 @@ extern "C" void func_00559FCC(Hitter *h)
         v4sf pos = m * vz;
         f32 radius = h->attack->radius;
         h->pos = pos;
-        HitList hits = func_0028552C(pos, self, 4, radius);
+        HitList hits = func_0028552C(pos, radius, self, 4);
         for (s32 i = 0; i < hits.count; ++i)
             any |= hits.data[i].target->OnHit(self, hits.data[i].part, h->info) != 0;
         if (any)

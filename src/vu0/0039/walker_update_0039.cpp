@@ -61,8 +61,7 @@ void *func_002689F8(void *);
 /* matching device: the object is passed as a pointer here; the definition takes an integer. */
 s32 func_00285C44(void *, Owner *, s32, s32);
 void *func_00268AA4(void *);
-/* matching device: the joint and result matrix are passed here; the definition takes only the skeleton. */
-void func_00256490(void *, s32, Matrix *);
+s32 func_00256490(void *, s32, Matrix *);
 /* matching device: the result is an integer here; the definition returns a pointer. */
 s32 func_00238BF8(s128);
 /* matching device: the object is a pointer and the ground an integer here; the definition has the types reversed. */

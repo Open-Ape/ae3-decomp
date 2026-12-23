@@ -15,7 +15,7 @@ struct Owner {
     s128 q;
 };
 struct X;
-typedef void (X::*Fn)();
+typedef int (X::*Fn)();
 struct X {
     u8 pad[0x20];
     Owner *owner;
@@ -27,11 +27,11 @@ struct X {
 };
 extern f32 D_00635488;
 
-extern "C" void func_005A3638(X *self)
+extern "C" int func_005A3638(X *self)
 {
     Owner *owner = self->owner;
     self->time += D_00635488;
     self->value += (6.0f - LaneZ(owner->q)) * 0.3f;
     owner->q = m2c_ee_vec4_bits(0.0f, 0.0f, self->value, 0.0f);
-    (self->*self->fn)();
+    return (self->*self->fn)();
 }

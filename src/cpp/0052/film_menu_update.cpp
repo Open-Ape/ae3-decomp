@@ -40,8 +40,8 @@ extern const char D_006EFCC0[], D_006EFCD0[], D_006EFCD8[], D_006EFCF8[], D_006E
 int snprintf(char *, u32, const char *, ...);
 char *strrchr(const char *, int);
 s32 func_001E497C(void *);
-void func_001E4A64(void *, s32, f32, f32, f32, f32, f32);
-void func_001E4BC4(void *, s32, f32, f32, f32, f32, f32);
+void func_001E4A64(void *, f32, f32, f32, f32, f32, s32);
+void func_001E4BC4(void *, f32, f32, f32, f32, f32, s32);
 void func_001E744C(void *, s32);
 void func_001E7464(void *, s32);
 void func_001E7484(void *, s32);
@@ -134,10 +134,10 @@ static inline void showOn(FilmMenu *self)
         void *label = func_003704E8(self->message.handle);
         /* matching device: set a1 before the label goes into a0. */
         register s32 channel asm("a1") = 2;
-        func_001E4BC4(label, channel, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f);
+        func_001E4BC4(label, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, channel);
         /* matching device: separate the two sets of outgoing arguments. */
         asm("");
-        func_001E4A64(label, 2, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f);
+        func_001E4A64(label, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 2);
         /* matching device: keep both constants live through the second call. */
         asm("" :: "f"(0.0f), "f"(1.0f));
     }
@@ -149,8 +149,8 @@ static inline void showOff(FilmMenu *self)
     self->message.visible = false;
     if ((u8)func_0037052C(self->message.handle)) {
         void *label = func_003704E8(self->message.handle);
-        func_001E4BC4(label, 2, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
-        func_001E4A64(label, 2, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+        func_001E4BC4(label, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 2);
+        func_001E4A64(label, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 2);
     }
 }
 

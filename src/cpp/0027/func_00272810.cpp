@@ -25,9 +25,9 @@ s32 func_003B7A00(Context *, const Key *);
 s32 func_003B76D0(Context *, s32);
 /* matching device: returns the packet pointer here; the definition returns a u32. */
 u64 *func_003B7740(Context *, f32);
-/* matching device: the packet end is passed here; the definition takes only the context. */
+/* matching device: the packet end is passed as a pointer here; the definition takes the address as an s32. */
 void func_003B7798(Context *, u64 *);
-u64 *func_003AFDD8(u64 *, u16, u8, u32);
+u64 *func_003AFDD8(u64 *, u16, u8, s64);
 /* matching device: the value is 64-bit here; the definition takes an s32. */
 u64 *func_003AFE58(u64 *, u64, u64);
 u64 *func_003B0A48(u64 *, u64, u64, u64);

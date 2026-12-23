@@ -29,9 +29,11 @@ struct Name { u128 a, b; };
 struct Matrix { Vector right, up, forward, position; };
 struct Body;
 
+/* matching device: the returned matrix is built in its place; an assignment would copy it there. */
+inline void *operator new(__SIZE_TYPE__, void *p) throw() { return p; }
 extern "C" {
 extern const Name D_00706270, D_00706290, D_007062B0;
-void func_00277E6C(Matrix *out, Body *body, const Name *bone);
+Matrix func_00277E6C(Body *body, const Name *bone);
 void func_0027641C(Matrix *out, Body *body, const Name *bone);
 void func_00285FD4(Vec from, Vec to, s32 a, s32 b, f32 c, f32 d, f32 e);
 }
@@ -75,7 +77,7 @@ extern "C" void func_0030F4A0(Body *body) {
     s128 direction;
 
     name = D_00706270;
-    func_00277E6C(&bone, body, &name);
+    new (&bone) Matrix(func_00277E6C(body, &name));
     if (bone.up[1] < 0.25f) {
         direction = (s128)bone.up.v;
     } else {

@@ -5,14 +5,14 @@
 #define ONES 0x0101010101010101L
 #define HIGHS 0x8080808080808080L
 
-/* matching device: one-instruction helpers for the 128-bit operations this compiler has no C form for. The forms that
-   end in L are for results of which only the low half is looked at as a number. */
+/* matching device: one-instruction helpers for the 128-bit operations this compiler has no C form for. */
 #define PSUBB(a, b) ({ u128 r_; __asm__("psubb %0,%1,%2" : "=r"(r_) : "r"(a), "r"(b)); r_; })
-#define PSUBWL(a, b) ({ long r_; __asm__("psubw %0,%1,%2" : "=r"(r_) : "r"(a), "r"(b)); r_; })
+#define PSUBW(a, b) ({ u128 r_; __asm__("psubw %0,%1,%2" : "=r"(r_) : "r"(a), "r"(b)); r_; })
 #define PAND(a, b) ({ u128 r_; __asm__("pand %0,%1,%2" : "=r"(r_) : "r"(a), "r"(b)); r_; })
-#define PANDL(a, b) ({ long r_; __asm__("pand %0,%1,%2" : "=r"(r_) : "r"(a), "r"(b)); r_; })
 #define PNOT(a) ({ u128 r_; __asm__("pnor %0,$0,%1" : "=r"(r_) : "r"(a)); r_; })
 #define PCPYLD(a) ({ u128 r_; __asm__("pcpyld %0,%1,%1" : "=r"(r_) : "r"(a)); r_; })
+/* The low half of a, in place. */
+#define LOW64(a) ({ long r_; __asm__("" : "=r"(r_) : "0"(a)); r_; })
 /* The high half of a. The other half of the result, from the last operand, is not used. */
 #define HIGH64(a) ({ long r_; __asm__("pcpyud %0,%1,$4" : "=r"(r_) : "r"(a)); r_; })
 
@@ -50,11 +50,12 @@ int strncmp(const char *s1, const char *s2, u32 n)
             __asm__("");
             v2 = *(u128 *)s2;
             highs = HIGHS;
-            part = PSUBWL(v1, v2);
+            v1 = PSUBW(v1, v2);
             highs128 = PCPYLD(highs);
-            high = HIGH64(part);
+            high = HIGH64(v1);
             a2 = (unsigned long *)s2;
             __asm__(""); /* matching device: keeps the pointer copy out of the delay slot of the branch below. */
+            part = LOW64(v1);
             part = high | part;
             if (part)
                 goto bytes;
@@ -67,8 +68,9 @@ int strncmp(const char *s1, const char *s2, u32 n)
             v1 = PNOT(v2);
             v2 = PSUBB(v2, ones128);
             v2 = PAND(v2, v1);
-            part = PANDL(v2, highs128);
-            high = HIGH64(part);
+            v1 = PAND(v2, highs128);
+            high = HIGH64(v1);
+            part = LOW64(v1);
             high |= part;
             if (high)
                 return 0;
@@ -84,8 +86,9 @@ int strncmp(const char *s1, const char *s2, u32 n)
                     /* matching device: the load below uses the pointer itself, not a copy of the sum. */
                     __asm__("" : "=r"(a2) : "0"(a2));
                     v2 = *(u128 *)a2;
-                    part = PSUBWL(v1, v2);
-                    high = HIGH64(part);
+                    v1 = PSUBW(v1, v2);
+                    high = HIGH64(v1);
+                    part = LOW64(v1);
                     high |= part;
                     if (!high)
                         goto next;

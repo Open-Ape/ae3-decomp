@@ -2,7 +2,7 @@
 
 extern "C" {
 s32 func_0037052C(s32) throw();
-s32 func_00362D14(s32, u8) throw();
+void func_00362D14(s32, u8) throw();
 void func_00362C1C(s32) throw();
 void func_0038ADB4(void *) throw();
 void func_0038B048(void *, s32) throw();

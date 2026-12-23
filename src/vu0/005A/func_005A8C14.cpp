@@ -77,7 +77,7 @@ extern const Handler D_007107C8;
 }
 
 /* Set up the knockback state: launch velocity, animation and, for the weak form, effect and sound. */
-extern "C" void func_005A8C14(Self *self)
+extern "C" s32 func_005A8C14(Self *self)
 {
     Name name;
     Params params;
@@ -119,5 +119,5 @@ extern "C" void func_005A8C14(Self *self)
     s32 delta = D_007107C8.delta;
     self->next.fn = fn;
     self->next.delta = delta;
-    func_00351218(self);
+    return func_00351218(self);
 }

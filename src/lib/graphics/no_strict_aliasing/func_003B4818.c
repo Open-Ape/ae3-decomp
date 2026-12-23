@@ -27,7 +27,7 @@ typedef struct {
 
 u32 func_003B3D80(void *);
 s32 func_003B3D88(void *, u32);
-Upload *func_003AFD98(void *, s32, s32, void *, u32, u32);
+Upload *func_003AFD98(void *, s32, s32, s64, u32, s64);
 void func_003B4290(u32, void *, s32);
 void func_003B5048(Context *, Node *, Node *, void *, s32, s32, State *);
 s32 func_003BA898(void *, void *);

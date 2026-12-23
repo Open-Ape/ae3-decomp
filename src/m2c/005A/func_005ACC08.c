@@ -10,7 +10,7 @@ s32 func_00351218();
 extern s32 D_00710E48[];
 extern s32 D_00710E50;
 
-void func_005ACC08(void *arg0) {
+s32 func_005ACC08(void *arg0) {
     u8 sp[0x30];
     void *temp_s0;
 
@@ -33,5 +33,5 @@ void func_005ACC08(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x2C) = a;
         M2C_FIELD(arg0, s32 *, 0x30) = c;
     }
-    func_00351218(arg0);
+    return func_00351218(arg0);
 }

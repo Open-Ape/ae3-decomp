@@ -92,7 +92,7 @@ void func_0059B9E8(Action *);
 s32 func_0033F41C(Actor *, Query *);
 void func_003451C0(Actor *, f32);
 void func_00345610(Actor *, f32, f32, f32, f32);
-s32 func_003455A4(Actor *, f32, f32);
+void func_003455A4(Actor *, f32, f32);
 Vec func_0034628C(Actor *);
 f32 func_00346238(Actor *);
 f32 func_0057F64C(f32);

@@ -45,9 +45,9 @@ void func_0036EE38() {
     func_0036EB58();
 }
 
-void func_0036E4A0();
-void func_0036EE74(void *arg0, unsigned int arg1) {
-    func_0036E4A0(arg0, arg1);
+void * func_0036E4A0();
+void * func_0036EE74(void *arg0, unsigned int arg1) {
+    return func_0036E4A0(arg0, arg1);
 }
 
 void * func_0036E73C();

@@ -2,8 +2,8 @@
 #include "m2c_macros.h"
 
 M2C_UNK func_0041A3B0(void *);
-M2C_UNK func_004C6B74(void *);
-M2C_UNK func_004C6BA4(void *);
+void func_004C6B74(void *);
+void func_004C6BA4(void *);
 M2C_UNK func_004C6BF8(s32, s32, M2C_UNK);
 extern void *D_0063F8EC;
 

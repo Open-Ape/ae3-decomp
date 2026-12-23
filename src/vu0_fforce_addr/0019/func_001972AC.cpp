@@ -2,6 +2,8 @@
    spawns a piece towards the target or controls one of the three items. Layout inferred from the accesses. */
 #include "common.h"
 
+/* matching device: the returned matrix is built in its place; an assignment would copy it there. */
+inline void *operator new(__SIZE_TYPE__, void *p) throw() { return p; }
 typedef int Words __attribute__((vector_size(16)));
 typedef short Halves __attribute__((vector_size(16)));
 
@@ -106,7 +108,7 @@ extern u8 D_00698E48[];
 s32 func_00195F18(const Name *, s128, f32);
 void func_00181AE4(Settings **);
 void func_00181BB8(Settings **);
-void func_00277E6C(Matrix *, Model *, Name *);
+Matrix func_00277E6C(Model *, Name *);
 f32 func_0036F548(void *, f32, f32);
 f32 func_0036F4D4(void *);
 f32 func_0036DBF4(f32);
@@ -157,7 +159,7 @@ extern "C" void func_001972AC(Owner *self, s32, s32, const char **args)
     if (key == other) {
         Settings *settings = self->state->settings;
         func_0035AB88(&resource, args[1]);
-        func_00277E6C(&matrix, self->state->model, &resource);
+        new (&matrix) Matrix(func_00277E6C(self->state->model, &resource));
         if (self->state->target) {
             /* matching device: copy the target position through a general register. */
             *(s128 *)&pos = *(s128 *)&self->state->target->pos;

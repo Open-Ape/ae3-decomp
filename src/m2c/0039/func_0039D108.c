@@ -3,7 +3,7 @@
 
 M2C_UNK func_002767F4();
 s32 func_00276B68(s32, void *, s32, s32, f32);
-M2C_UNK func_002773D4();
+f32 func_002773D4();
 extern u8 D_00699E10[][32];
 
 void func_0039D108(void *arg0, s32 arg1) {

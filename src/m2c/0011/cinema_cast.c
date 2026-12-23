@@ -31,7 +31,7 @@ typedef struct {
 } Cast;
 
 extern int func_0025D6A4(void *, int);
-extern void func_0025D878(void *, int, int);
+extern s32 func_0025D878(void *, int, int);
 extern void func_00276234(CastActor *, s128 *);
 
 void func_001177C8(Cast *cast, int slot, int id, u8 mode) {
@@ -118,7 +118,7 @@ extern void func_00117A68(Cast *, int, s128);
 extern void *func_00116B30(void *, Cast *, int);
 extern int func_00276B68(CastActor *, void *, int, int, float);
 extern void func_002767F4(CastActor *);
-extern void func_002773D4(CastActor *, int, int);
+extern f32 func_002773D4(CastActor *, int, int);
 
 void func_001169DC(Cast *cast, int slot, int frame) {
     if (cast->slots[slot].actor) {

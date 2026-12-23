@@ -165,7 +165,7 @@ void func_0028EA44(Menu *);
 /* matching device: the matched definition types the key as an integer. */
 Item *func_0028EB48(Menu *, s32, const char *);
 void func_0028ED00(Menu *);
-void func_001E4BC4(void *, u32, f32, f32, f32, f32, f32);
+void func_001E4BC4(void *, f32, f32, f32, f32, f32, u32);
 void func_001E744C(void *, s32);
 void func_001E7464(void *, s32);
 u8 func_001E7470(void *);
@@ -181,8 +181,8 @@ void func_0035AB88(Name *, const char *) throw();
 s32 func_00362178(const Name &);
 s32 func_00362A4C(const char *, bool);
 void func_00362C1C(s32);
-s32 func_00362C94(s32);
-s32 func_00362D14(s32, u8);
+void func_00362C94(s32);
+void func_00362D14(s32, u8);
 /* matching device: the matched definition types the handle as a pointer. */
 void func_00362DA4(s32, f32);
 /* matching device: the matched definition takes the key by pointer; it is passed by address either way. */
@@ -582,9 +582,9 @@ extern "C" void func_002FA5E0(Obj *self, Step *step)
                     func_001E7708(item.text(), (scales[language][i] + j)->v);
 #endif
                     if (j == sel.a) {
-                        func_001E4BC4(item.text(), 0, 1.0f, 1.0f, 0.0f, 1.0f, 0.0f);
+                        func_001E4BC4(item.text(), 1.0f, 1.0f, 0.0f, 1.0f, 0.0f, 0);
                     } else {
-                        func_001E4BC4(item.text(), 0, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f);
+                        func_001E4BC4(item.text(), 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 0);
                     }
                 }
             }
@@ -612,9 +612,9 @@ extern "C" void func_002FA5E0(Obj *self, Step *step)
                 for (s32 j = 0; j < 3; j++) {
                     if (self->items[row][j].alive()) {
                         if (j == sel.a) {
-                            func_001E4BC4(self->items[row][j].text(), 0, 1.0f, 1.0f, 0.0f, 1.0f, 0.2f);
+                            func_001E4BC4(self->items[row][j].text(), 1.0f, 1.0f, 0.0f, 1.0f, 0.2f, 0);
                         } else {
-                            func_001E4BC4(self->items[row][j].text(), 0, 1.0f, 1.0f, 1.0f, 1.0f, 0.1f);
+                            func_001E4BC4(self->items[row][j].text(), 1.0f, 1.0f, 1.0f, 1.0f, 0.1f, 0);
                         }
                     }
                 }

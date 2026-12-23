@@ -39,7 +39,7 @@ extern const f32 D_00635484;
 extern const State D_0070F788;
 extern const char D_0070F790[];
 
-void func_005A19B0(Action *self)
+s32 func_005A19B0(Action *self)
 {
     Name name;
     Actor *actor = self->actor;
@@ -61,6 +61,6 @@ void func_005A19B0(Action *self)
     s32 handler = state->handler, adjustment = state->adjustment;
     self->next.handler = handler;
     self->next.adjustment = adjustment;
-    func_00351218(self);
+    return func_00351218(self);
 }
 }

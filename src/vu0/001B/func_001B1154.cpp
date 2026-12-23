@@ -88,7 +88,7 @@ void func_00234FEC(s32, const Name *, const Matrix *);
 void func_001B1658(Trail *);
 void func_00441F40(Matrix *);
 void func_0018BFA4(void *, const Matrix *);
-void func_00285774(s32, Vec, void *, s32, f32);
+void func_00285774(s32, Vec, f32, void *, s32);
 void func_0018C1CC(void *, const s128 *, f32);
 }
 
@@ -154,7 +154,7 @@ extern "C" s32 func_001B1154(Actor *self, Event *event)
         m.pos = WithW(self->trail.position, 1.0f);
         func_0018BFA4(&self->loopA, &m);
         func_0018BFA4(&self->loopB, &m);
-        func_00285774(1, self->trail.position, self->parent, 0, 5.0f);
+        func_00285774(1, self->trail.position, 5.0f, self->parent, 0);
     }
     s128 pos = self->model->position;
     func_0018C1CC(&self->loopC, &pos, 1.0f);

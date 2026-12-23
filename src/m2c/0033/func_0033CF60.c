@@ -17,7 +17,7 @@ typedef struct { s32 x, y; } Pair;
 /* matching device: constrain load placement for D_00710478. */
 extern const Pair D_00710478;
 
-void func_0033CF60(void *arg0) {
+s32 func_0033CF60(void *arg0) {
     u8 sp[0x30] __attribute__((aligned(16)));
     s32 temp_t6;
     void *var_s0;
@@ -47,5 +47,5 @@ void func_0033CF60(void *arg0) {
     func_00168968(0.3f, -5.0f, 5.0f);
     M2C_FIELD(M2C_FIELD(var_s1, void **, 0), void (**)(void *), 0x14)(var_s1);
     M2C_FIELD(var_s1, Pair *, 0x2C) = D_00710478;
-    func_00351218(var_s1);
+    return func_00351218(var_s1);
 }

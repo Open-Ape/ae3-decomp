@@ -9,7 +9,7 @@ typedef struct { u8 pad[0x30]; Words position; } Object;
 typedef struct { Object *object; u32 extra; } Entry;
 typedef struct { Entry *items; s32 count; u8 status; } List;
 
-void func_0028552C(List *, Words, Object *, u8, f32);
+void func_0028552C(List *, Words, f32, Object *, u8);
 void func_0044BE94(s32 *);
 
 static inline f32 GetX(Words v)
@@ -32,7 +32,7 @@ Object *func_0030F3C0(Object *self, f32 radius)
     List list;
     Object *best = 0;
     Words pos = self->position;
-    func_0028552C(&list, pos, self, 8, radius);
+    func_0028552C(&list, pos, radius, self, 8);
     /* matching device: test the signed count in t6 before reusing t6 for the cursor. */
     register s32 n asm("t6") = list.count;
     if (n > 0) {

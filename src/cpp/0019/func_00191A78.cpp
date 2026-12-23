@@ -89,7 +89,7 @@ void func_0027651C(Model *, s32);
 void func_00441F40(Matrix *);
 void *func_004A06CC();
 /* matching device: the second argument is a pointer here; the result is not used. */
-void func_00277D0C(Model *, void *, Matrix *);
+s32 func_00277D0C(Model *, void *, Matrix *);
 /* matching device: typed arguments; the returned pointer is not used here. */
 void func_0016563C(Handle *, const Name *, const Matrix *);
 }

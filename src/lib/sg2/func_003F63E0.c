@@ -8,7 +8,7 @@ typedef struct {
 extern u8 D_00727460[];
 extern Sg2Handler D_00746E40[16];
 void func_003F61B0(void);
-s32 scePrintf(void *);
+void scePrintf(void *);
 s32 func_003F63C8(s32);
 
 s32 func_003F63E0(void) {

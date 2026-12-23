@@ -19,7 +19,7 @@ static inline s128 transformOrigin(const Matrix *m)
 }
 
 void func_00165578(Handle *, const Name *, s128);
-void func_00277E6C(Matrix *, void *, const Name *);
+Matrix func_00277E6C(void *, const Name *);
 s32 func_00362178(const Name *);
 extern Name D_00707BB0, D_00707BD0, D_00707BF0;
 
@@ -35,7 +35,7 @@ void func_00315538(void **self)
 
     if (obj) {
         w.name = D_00707BB0;
-        func_00277E6C(&w.m, obj, &w.name);
+        w.m = func_00277E6C(obj, &w.name);
 
         s128 lo = D_00707BD0.lo;
         s128 hi = D_00707BD0.hi;

@@ -51,10 +51,10 @@ State *func_001524C0(Obj *, s32);
 s32 func_0041B800(s32);
 s32 func_0038ADB4(s32);
 s32 func_0038BC98(s32, s32, Vec4);
-s32 func_0038BB7C(s32, s32, f32);
+f32 func_0038BB7C(s32, s32, f32);
 s32 func_0038D9CC(s32, s32);
 s32 func_0038EBB8(s32, f32, f32);
-s32 func_0038DBF8(s32, s32, f32);
+void func_0038DBF8(s32, f32, u8);
 
 static inline s32 getMgr(void) {
     if (D_006A5B08 == 0) {
@@ -113,7 +113,7 @@ void fn(Obj *obj, f32 scale) { \
         e = &entries[i]; \
         func_0038D9CC(e->f40, 0xC); \
         func_0038EBB8(e->f40, D_00633C18[idx].f28 - 0.51f, e->f44); \
-        func_0038DBF8(e->f40, 0, scale); \
+        func_0038DBF8(e->f40, scale, 0); \
     } \
 }
 

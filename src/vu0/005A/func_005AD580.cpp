@@ -51,7 +51,7 @@ void func_0034823C(void *, s32);
 s32 func_00351218(Action *);
 /* matching device: the matched definition does not take the last argument, which is still passed here. */
 void func_00355A50(s128 *, s128, f32);
-void func_00371994(Swing *, f32, f32);
+Vec func_00371994(Swing *, f32, f32);
 void func_00371CB4(Matrix *, Swing *);
 f32 func_0044C3A8(s128);
 s128 func_0044BD3C(f32, f32, f32, f32);

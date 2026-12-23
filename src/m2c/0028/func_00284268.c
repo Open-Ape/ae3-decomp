@@ -31,7 +31,7 @@ ImageSource *func_002845F8(s32 id);
 u32 *sceDmaGetChan(s32 ch);
 s64 func_002845A0(void);
 s32 sceGsSetDefStoreImage(void *sp, s16 sbp, s16 sbw, s16 spsm, s16 x, s16 y, s16 w, s16 h);
-s32 FlushCache(s32);
+void FlushCache(s32);
 s32 sceDmaSync(u32 *ch, s32, s32);
 s32 sceGsExecStoreImage(void *sp, s32 dst);
 s32 sceDmaSend(u32 *ch, s32 tag);

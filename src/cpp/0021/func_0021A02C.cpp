@@ -52,7 +52,7 @@ struct lua_State;
 
 extern "C" {
 Key func_0020D70C(lua_State *, int, const char *, const char *);
-s32 func_0020D8FC(lua_State *, int, const char *, s32);
+u8 func_0020D8FC(lua_State *, int, const char *, u8);
 f32 func_0020D9C8(lua_State *, int, const char *, f32);
 Manager *func_0037D348();
 void func_0037D024(Owner *, const Record &);

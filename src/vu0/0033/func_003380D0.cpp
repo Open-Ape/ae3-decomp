@@ -44,7 +44,7 @@ void func_0033A404(State *, Matrix *);
 void *func_00281870();
 View *func_00281994(void *);
 void func_0033A9D8(State *);
-void func_00285774(s32, s128, s32, s32, f32);
+void func_00285774(s32, s128, f32, s32, s32);
 }
 
 static inline s128 SetY(s128 p, f32 y)
@@ -80,7 +80,7 @@ extern "C" void func_003380D0(Object *self)
     self->center = p;
     self->raised = (Vec)Raise((Vec)p, 0.5f);
     self->direction = self->transform.z;
-    func_00285774(4, Raise((Vec)p, 2.0f), (s32)self, 0, 4.0f);
+    func_00285774(4, Raise((Vec)p, 2.0f), 4.0f, (s32)self, 0);
 
     Sphere sphere;
     sphere.point = SetY(self->position, self->y);

@@ -21,7 +21,7 @@ extern u8 D_00649DF0[];
 extern s32 D_00649DE0;
 extern s8 D_00734070;
 
-s32 scePrintf(const char *s, ...);
+void scePrintf(const char *s, ...);
 void *func_0041B800(s32 size);
 void func_0051E720(void *p, s32 a, s32 b, s32 c, s32 d);
 void func_00284268(void *arg);

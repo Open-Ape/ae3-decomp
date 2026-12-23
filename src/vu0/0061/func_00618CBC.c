@@ -48,7 +48,7 @@ M2C_UNK func_0025F5DC(void *, s32);
 void *func_00275FF8(void *);
 int func_00276148(void *);
 M2C_UNK func_002767F4(void *);
-s32 func_00276B68(void *, const void *, f32, s32, s32);
+s32 func_00276B68(void *, const void *, s32, s32, f32);
 f32 func_002773D4(void *, s32, s32);
 void func_002782E0(void *);
 s32 func_003391EC(void);
@@ -90,7 +90,7 @@ void func_00618CBC(void *self) {
     void **handle = M2C_FIELD(sp, void ***, 0);
     if (M2C_FIELD(*handle, f32 (**)(void **), 0x18)(handle) <= limit) {
         object = M2C_FIELD(self, void **, 0x98);
-        if (func_00276B68(object, self + 0x70, 0.0f, 0, 0) != 0) {
+        if (func_00276B68(object, self + 0x70, 0, 0, 0.0f) != 0) {
             func_002767F4(object);
         }
         func_002773D4(object, 0, 0);

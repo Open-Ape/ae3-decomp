@@ -18,7 +18,7 @@ extern M2C_UNK D_0070A268;
 extern M2C_UNK D_0070A278;
 extern M2C_UNK D_0070A290;
 
-void func_005839C8(void *arg0) {
+s32 func_005839C8(void *arg0) {
     /* matching device: align the local buffers for quadword transfers. */
     u8 sp[0x90] __attribute__((aligned(16)));
     s32 *var_t6;
@@ -72,5 +72,5 @@ void func_005839C8(void *arg0) {
 
     M2C_FIELD(arg0, s32 *, 0x30) = var_t7;
     M2C_FIELD(arg0, s32 *, 0x34) = high;
-    func_00351218(arg0);
+    return func_00351218(arg0);
 }

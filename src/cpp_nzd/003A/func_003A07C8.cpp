@@ -25,14 +25,14 @@ void *func_003B7A00(Context *, const Key *);
 s32 func_003B76D0(Context *, void *);
 /* matching device: the packet is a pointer here; the definition returns an integer. */
 u64 *func_003B7740(Context *, f32);
-/* matching device: the packet end is passed here; the definition takes only the context. */
+/* matching device: the packet end is passed as a pointer here; the definition takes the address as an s32. */
 void func_003B7798(Context *, u64 *);
-/* matching device: the last value is passed as 64 bits here; the definition takes 32. */
 u64 *func_003AFE58(u64 *, u64, u64);
 s32 func_003AFB68(void *, s32);
 u64 *func_003AFE00(u64 *, s32);
 u64 *func_003B0AA8(u64 *, u64, u64, u64, u64, u64);
-u64 *func_003AFD98(u64 *, s32, s32, s64, u32, u32);
+/* matching device: the last word is declared with 32 bits here; the definition takes 64 and uses the low half. */
+u64 *func_003AFD98(u64 *, s32, s32, s64, u32, s32);
 u32 fptoui(f32);
 }
 

@@ -49,6 +49,8 @@ struct Turret {
     s32 side;
 };
 
+/* matching device: the returned matrix is built in its place; an assignment would copy it there. */
+inline void *operator new(__SIZE_TYPE__, void *p) throw() { return p; }
 extern "C" {
 extern f32 D_00635488;
 extern const Name D_006D3520, D_006D3540, D_006D3560, D_006D3580, D_006D35A0;
@@ -61,8 +63,8 @@ s32 func_001A2190(const Name *, Vec, f32);
 Vec func_00235940(void *, Vec);
 void *func_00238F04(const Name *, const char *, u128, Vec, s32);
 s32 func_00275ED4(Model *, s32);
-/* matching device: the returned matrix is written through an explicit pointer, so both arms share one frame. */
-void func_00277E6C(Frame *, Model *, const Name *);
+/* matching device: both arms build the returned matrix in one shared frame. */
+Frame func_00277E6C(Model *, const Name *);
 }
 
 static inline Vec transform(const Matrix &m, Vec p)
@@ -167,7 +169,7 @@ extern "C" s32 func_001A44D4(Turret *self, void *task)
             /* matching device: one name copy per muzzle, each with its own stack slot. */
             Name right, left;
             if (self->side) {
-                func_00277E6C(&frame, self->owner->model, &D_00733C90);
+                new (&frame) Frame(func_00277E6C(self->owner->model, &D_00733C90));
                 assign(muzzle, frame);
                 name = D_006D3520;
                 func_00238F04(&name, D_006D35C0, muzzle.pos.q, rotate(muzzle, negated(forward())), self->owner->id);
@@ -175,7 +177,7 @@ extern "C" s32 func_001A44D4(Turret *self, void *task)
                 right = name;
                 func_0016563C(&result, &right, &muzzle);
             } else {
-                func_00277E6C(&frame, self->owner->model, &D_00733CB0);
+                new (&frame) Frame(func_00277E6C(self->owner->model, &D_00733CB0));
                 assign(muzzle, frame);
                 name = D_006D3560;
                 func_00238F04(&name, D_006D35C0, muzzle.pos.q, rotate(muzzle, negated(forward())), self->owner->id);

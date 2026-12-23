@@ -21,7 +21,7 @@ struct Actor {
     f32 airTime;
 };
 struct Action;
-typedef void (Action::*State)();
+typedef s32 (Action::*State)();
 struct Action {
     u8 pad[0x20];
     Actor *actor;

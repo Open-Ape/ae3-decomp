@@ -11,7 +11,7 @@ struct Owner { u8 pad[0x40]; s32 kind; };
 
 extern "C" {
 extern const Name D_00704980, D_007049A0;
-bool func_00317764(u128 point);
+s32 func_00317764(u128 point);
 f32 func_00317798(u128 point);
 void *func_00317A3C(const Name *name);
 void *_Znwj(u32 size);

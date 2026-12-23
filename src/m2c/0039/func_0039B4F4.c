@@ -20,9 +20,9 @@ extern Name D_0071EDA0;
 s32 func_0028A31C();
 s32 func_0028A53C();
 s32 func_003AFB68();
-u32 func_003AFE00();
-u32 func_003AFE58();
-u32 func_003B0AA8();
+void *func_003AFE00(s32, s32);
+u64 *func_003AFE58(u64 *, u64, u64);
+u64 *func_003B0AA8(u64 *, u64, u64, u64, u64, u64);
 
 void func_0039B4F4(void)
 {
@@ -31,7 +31,7 @@ void func_0039B4F4(void)
     s32 id;
     void *table;
     void *entry;
-    u32 packet;
+    u64 *packet;
 
     id = func_0028A53C(func_0028A31C(), &name);
     if (id >= 0) {
@@ -42,11 +42,11 @@ void func_0039B4F4(void)
         key.count = 1;
         entry = func_003B7A00(table, &key);
         func_003B76D0(table, entry);
-        packet = func_003B7740(table, 0.0f);
+        packet = (u64 *)func_003B7740(table, 0.0f);
         packet = func_003AFE58(packet, 0x42, 0x8000000048ULL);
         packet = func_003AFE58(packet, 8, 0);
         packet = func_003AFE58(packet, 0x47, 0x30002);
-        packet = func_003AFE00(packet, func_003AFB68(entry, 0));
+        packet = func_003AFE00((s32)packet, func_003AFB68(entry, 0));
         packet = func_003B0AA8(packet, 0x76007800, 0x7E008800, 0, 0x10001000, 0x80808080ULL);
         func_003B7798(table, packet);
     }

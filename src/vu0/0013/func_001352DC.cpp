@@ -132,7 +132,7 @@ void func_00117A28(void *, int, u128);
 /* matching device: type the cast as a pointer; the definition uses an integer. */
 void func_00117AC8(void *, int, int);
 /* matching device: pass the unused blend value and ignore the result; the definition omits the one and returns the other. */
-void func_00117B04(void *, int, int, f32);
+f32 func_00117B04(void *, int, int, f32);
 /* matching device: pass the cast; the definition ignores it. */
 void func_00118104(void *);
 /* matching device: pass the bounded flag as an int; the definition takes a byte. */

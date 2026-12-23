@@ -23,7 +23,7 @@ extern char D_0072B8F8[];
 extern char D_0072B910[];
 extern char D_0072B928[];
 
-s32 kprintf(const char *fmt, ...);
+void kprintf(const char *fmt, ...);
 void Exit(int status);
 s32 _SetTLBEntry(s32 index, u32 PageMask, u32 EntryHi, u32 EntryLo0, u32 EntryLo1);
 

@@ -44,17 +44,17 @@ struct B {
     virtual int f36();
 };
 struct Obj { B *b; A *a; };
-struct Self { int pad; void *p; };
+struct Self { int pad; int *p; };
 extern int D_006A82D8[];
 extern int D_006A8308[];
-extern "C" int func_0018161C(void *, int, int, int, u8, u8);
+extern "C" void func_0018161C(int *, int, int, int, u8, u8);
 static inline int callA(A *a) { return a->f2(); }
 static inline int callB(B *b) { return b->f36(); }
-extern "C" int func_004AC6F0(Self *self, Obj *obj, int idx, int k, u8 c, u8 d)
+extern "C" void func_004AC6F0(Self *self, Obj *obj, int idx, int k, u8 c, u8 d)
 {
     int x = D_006A82D8[k];
     int r;
     if (idx == 0) r = callA(obj->a); else r = idx;
     int y = D_006A8308[r];
-    return func_0018161C(self->p, callB(obj->b), y, x, c, d);
+    func_0018161C(self->p, callB(obj->b), y, x, c, d);
 }

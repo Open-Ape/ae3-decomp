@@ -15,12 +15,12 @@ typedef struct {
     f32 m10;
 } Track;
 
-f32 func_0028F05C(Curve *c, void *keys, f32 t);
+f32 func_0028F05C(Curve *c, f32 t, void *keys);
 
 void func_0028F224(Track *tr, f32 *outA, f32 *outB)
 {
     f32 t = tr->m10 / (tr->m0->m20 * tr->m8);
 
-    *outA = tr->mC * func_0028F05C(tr->m0, tr->m0->m24, t);
-    *outB = tr->mC * func_0028F05C(tr->m0, tr->m0->m30, t);
+    *outA = tr->mC * func_0028F05C(tr->m0, t, tr->m0->m24);
+    *outB = tr->mC * func_0028F05C(tr->m0, t, tr->m0->m30);
 }

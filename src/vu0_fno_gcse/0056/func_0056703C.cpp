@@ -89,7 +89,7 @@ void func_003138C4(Timer *, Model *, const Name *, f32);
 void func_00317EB4(s128);
 f32 func_00313B20(Timer *);
 f32 func_00313B34(Timer *, s32);
-s128 func_00312CA4(Result *, s128);
+void func_00312CA4(Result *, s128);
 void func_00276234(Model *, s128 *);
 void func_00313288(void *, Model *);
 const Name *func_00567958(Action *);

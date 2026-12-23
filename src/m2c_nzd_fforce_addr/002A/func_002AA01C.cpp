@@ -53,7 +53,7 @@ Table *func_002716BC();
 s32 func_00362178(const Name &);
 s32 func_003713F8(Table *, const Name &);
 void func_0038DBF8(Model *, f32, u8);
-void func_0038DC78(Model *, s32, f32, u8);
+void func_0038DC78(Model *, s32, u8, f32);
 f32 func_0038DDF0(Model *, s32);
 void func_0038DEB0(Model *, s32, u8, f32, f32, f32);
 void func_0038E3D0(Model *, s32, s32);
@@ -471,22 +471,22 @@ extern "C" void func_002AA01C(Gauge *self)
             func_0038DBF8(self->model, self->alpha, 1);
         }
     }
-    func_0038DC78(self->model, self->digit[0][0], self->alpha * self->digitScale, 0);
-    func_0038DC78(self->model, self->digit[0][1], self->alpha * self->digitScale, 0);
-    func_0038DC78(self->model, self->digit[0][2], self->alpha * self->digitScale, 0);
-    func_0038DC78(self->model, self->digit[0][3], self->alpha * self->digitScale, 0);
-    func_0038DC78(self->model, self->digit[0][4], self->alpha * self->digitScale, 0);
-    func_0038DC78(self->model, self->digit[1][0], self->alpha * self->digitScale, 0);
-    func_0038DC78(self->model, self->digit[1][1], self->alpha * self->digitScale, 0);
-    func_0038DC78(self->model, self->digit[1][2], self->alpha * self->digitScale, 0);
-    func_0038DC78(self->model, self->digit[1][3], self->alpha * self->digitScale, 0);
-    func_0038DC78(self->model, self->digit[1][4], self->alpha * self->digitScale, 0);
-    func_0038DC78(self->model, self->nodeC4, self->alpha * self->digitScale, 0);
-    func_0038DC78(self->model, self->nodeC8, self->alpha * self->digitScale, 0);
-    func_0038DC78(self->model, self->nodeCC, self->alpha * self->digitScale, 0);
+    func_0038DC78(self->model, self->digit[0][0], 0, self->alpha * self->digitScale);
+    func_0038DC78(self->model, self->digit[0][1], 0, self->alpha * self->digitScale);
+    func_0038DC78(self->model, self->digit[0][2], 0, self->alpha * self->digitScale);
+    func_0038DC78(self->model, self->digit[0][3], 0, self->alpha * self->digitScale);
+    func_0038DC78(self->model, self->digit[0][4], 0, self->alpha * self->digitScale);
+    func_0038DC78(self->model, self->digit[1][0], 0, self->alpha * self->digitScale);
+    func_0038DC78(self->model, self->digit[1][1], 0, self->alpha * self->digitScale);
+    func_0038DC78(self->model, self->digit[1][2], 0, self->alpha * self->digitScale);
+    func_0038DC78(self->model, self->digit[1][3], 0, self->alpha * self->digitScale);
+    func_0038DC78(self->model, self->digit[1][4], 0, self->alpha * self->digitScale);
+    func_0038DC78(self->model, self->nodeC4, 0, self->alpha * self->digitScale);
+    func_0038DC78(self->model, self->nodeC8, 0, self->alpha * self->digitScale);
+    func_0038DC78(self->model, self->nodeCC, 0, self->alpha * self->digitScale);
     for (i = 0; i < 10; i++)
         func_0038F998(self->model, self->node164[i], self->partScale[i], self->partScale[i]);
-    func_0038DC78(self->model, self->node84, self->alpha * needleAlpha, 1);
-    func_0038DC78(self->model, self->node88, self->alpha * barAlpha, 1);
-    func_0038DC78(self->model, self->node8C, self->alpha * barAlpha, 1);
+    func_0038DC78(self->model, self->node84, 1, self->alpha * needleAlpha);
+    func_0038DC78(self->model, self->node88, 1, self->alpha * barAlpha);
+    func_0038DC78(self->model, self->node8C, 1, self->alpha * barAlpha);
 }

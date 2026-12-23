@@ -3,7 +3,7 @@
 
 typedef float v4sf __attribute__((vector_size(16)));
 
-s8 func_005CCE74(void *, u128);
+s32 func_005CCE74(void *, u128);
 void func_005CCDBC(void *);
 
 typedef struct { v4sf r[4]; } M;

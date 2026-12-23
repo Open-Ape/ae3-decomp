@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s64 fptodp(f32);
+f64 fptodp(f32);
 void *func_00378974(void *, void **);
 void func_0037A598();
 void func_0037FCCC(void *);
@@ -11,7 +11,7 @@ void func_005D5D34(u8 *self)
 {
     u8 buffer[0x20] __attribute__((aligned(16)));
     u8 *first;
-    s64 value;
+    f64 value;
     u8 *second;
     u8 *third;
     /* matching device: hold the fourth address in s5. */

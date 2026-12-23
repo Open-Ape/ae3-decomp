@@ -36,7 +36,7 @@ struct Action {
     Actor *actor;
     u8 pad24[8];
     Fighter *fighter;
-    void (Action::*update)();
+    s32 (Action::*update)();
     u8 pad38[8];
     s128 direction;
     s64 serial;
@@ -74,7 +74,7 @@ extern f32 D_00635488, D_00697148;
 extern Blade *D_00697154;
 extern s64 D_006A2F28;
 extern const char D_0070B6C0[], D_0070B7C0[];
-extern void (Action::*const D_0070B7B8)();
+extern s32 (Action::*const D_0070B7B8)();
 s32 func_00351630(Timer *);
 s32 func_003439A0(Actor *, s32);
 void func_003451C0(Actor *, f32);

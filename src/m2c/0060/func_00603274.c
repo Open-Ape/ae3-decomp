@@ -9,7 +9,7 @@ s32 func_00281870();
 s32 func_0028197C(s32, const QuadwordPair *);
 M2C_UNK func_00376088(void *);
 M2C_UNK func_00378B88(void *);
-M2C_UNK func_0037D6B8(void *);
+void func_0037D6B8(void *);
 M2C_UNK func_00381D38(void *);
 M2C_UNK func_00383170(void *);
 M2C_UNK func_00385258(void *);

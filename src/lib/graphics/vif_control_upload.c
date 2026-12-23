@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u64 *func_003AFD98(u64 *packet, u16 qwc, u8 tag, u32 address, u32 vif0, u32 vif1);
+extern u64 *func_003AFD98(u64 *packet, u16 qwc, u8 tag, s64 address, u32 vif0, s64 vif1);
 extern void func_003BD2E0(u32 *out, const void *source);
 
 /* Upload three V4-32 values, then two scalar words and MSCAL(1). */

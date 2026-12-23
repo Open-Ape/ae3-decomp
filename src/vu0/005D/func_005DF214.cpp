@@ -85,7 +85,7 @@ Fn func_005DFC38(Iterator, Iterator, Fn);
 Fn func_005252B0(Iterator, Iterator, Fn);
 Registry *func_0020B150(const void *);
 void func_0038A5D0(void *, s128);
-void func_00285774(s32, s128, s32, s32, f32);
+void func_00285774(s32, s128, f32, s32, s32);
 }
 
 extern "C" void func_005DF214(Object *self)
@@ -107,5 +107,5 @@ extern "C" void func_005DF214(Object *self)
     }
     v4sf offset = F(m2c_ee_vec4_bits(10.0f, 0.0f, 0.0f, 0.0f));
     v4sf point = __builtin_mips5900_vadd(15, self->position, offset, self->position);
-    func_00285774(4, Q(point), (s32)self, 0, 4.0f);
+    func_00285774(4, Q(point), 4.0f, (s32)self, 0);
 }

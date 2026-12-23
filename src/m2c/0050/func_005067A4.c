@@ -12,7 +12,7 @@ extern M2C_UNK D_0073C730;
 /* Row layout inferred from the four quadword stores. */
 typedef struct { s128 v[4]; } Matrix;
 
-void func_005067A4(void *self, void *context)
+void *func_005067A4(void *self, void *context)
 {
     Matrix local;
     s128 data[8];
@@ -40,5 +40,5 @@ void func_005067A4(void *self, void *context)
     local.v[2] = row2;
     func_002473B8(data, func_002475AC(M2C_FIELD(self, s128 *, 0x30)), 8);
     copy = local;
-    func_002475B4(context, D_00649300, (s32)&copy, 8, 0, (s32)data, (s32)&D_0073C730);
+    return func_002475B4(context, D_00649300, (s32)&copy, 8, 0, (s32)data, (s32)&D_0073C730);
 }

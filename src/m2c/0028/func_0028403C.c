@@ -1,6 +1,6 @@
 #include "common.h"
 
-u64 *func_003AFDD8(void *, s32, s32, s32);
+u64 *func_003AFDD8(void *, s32, s32, s64);
 s32 memcpy(void *, void *, s32);
 extern u8 *D_00649DC0;
 

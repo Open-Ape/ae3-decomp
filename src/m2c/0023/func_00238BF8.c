@@ -2,7 +2,7 @@
 
 typedef struct { void **p; s32 b; } Lookup;
 extern void *D_006490C0;
-s32 func_002445E4(void *, u128, s32, s32, s32, Lookup *);
+s32 func_002445E4(void *, u128, u8, u8, s32, Lookup *);
 void func_0044BE94(Lookup *);
 
 void *func_00238BF8(u128 key)

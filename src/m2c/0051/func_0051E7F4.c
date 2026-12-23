@@ -10,7 +10,7 @@ typedef struct Obj {
 extern void **D_00649434;
 void func_00285000(Obj *, u64, u64, u64, u64, u64, u64);
 u32 func_003B7820(void *);
-u64 *func_003AFDD8(u64 *, u16, u8, u32);
+u64 *func_003AFDD8(u64 *, u16, u8, s64);
 s32 func_003B7840(void *, s32);
 u32 func_003B7890(void *);
 u64 *func_00283F54(void *);

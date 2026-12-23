@@ -89,7 +89,7 @@ struct Table { f32 *(**vt)(Table *, s128); };
 extern "C" {
 extern const s128 D_00715AD0, D_00715AE0;
 Actor *func_00221644();
-void func_00371994(Swing *, f32, f32);
+Vec func_00371994(Swing *, f32, f32);
 void func_0037A6DC(f32 *, f32);
 s32 func_0037A8AC(Actor *);
 Table *func_0037D348();

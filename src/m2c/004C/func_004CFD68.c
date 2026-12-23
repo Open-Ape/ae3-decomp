@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK free(u32);
+void free(u32);
 
 void func_004CFD68(void *arg0) {
     u32 temp_t6;

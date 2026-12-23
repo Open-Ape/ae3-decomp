@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 s32 func_00221668();
-void func_0028552C(void *, s128, void *, u8, f32);
+void func_0028552C(void *, s128, f32, void *, u8);
 void func_002855C4(void *, s128, s128, void *, u8);
 void func_0029023C(void *, s128, s128, s32, s32, s32);
 void func_0044BE94();
@@ -30,7 +30,7 @@ void func_00455690(void *arg0) {
                     }
                 } while (var_s1 < M2C_FIELD(sp, s32 *, 0x34));
             }
-            func_0028552C((sp + 0x40), M2C_FIELD(arg0, s128 *, 0x140), arg0, 4, M2C_FIELD(arg0, f32 *, 0x254));
+            func_0028552C((sp + 0x40), M2C_FIELD(arg0, s128 *, 0x140), M2C_FIELD(arg0, f32 *, 0x254), arg0, 4);
             var_s1_2 = 0;
             if (M2C_FIELD(sp, s32 *, 0x44) > 0) {
                 do {

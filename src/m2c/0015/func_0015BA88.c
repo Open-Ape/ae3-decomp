@@ -21,9 +21,9 @@ s32 func_003AFC08(Buf20 *);
 s32 func_003B7A00(s32, Buf20 *);
 s32 func_003B76D0(s32, s32);
 u32 func_003B7740(s32, f32);
-s32 func_003AFE58(s32, s32, s32);
-s32 func_003B1248(s32, s32, s32);
-s32 func_003B0A48(s32, s32, s32, s32);
+u64 *func_003AFE58(u64 *, u64, u64);
+u64 func_003B1248(s32, s32, s32);
+u64 *func_003B0A48(u64 *, u64, u64, u64);
 void func_003B7798(s32, s32);
 u8 *func_0015DA88(void);
 s32 func_0015DAE0(Buf10 *, s32);
@@ -43,20 +43,22 @@ static inline u8 chk(u8 f) {
 void func_0015BA88(s32 *a0, s32 a1) {
     Buf20 sb;
     Buf10 b;
-    s32 p, q, x, y, w;
+    u64 *p;
+    u64 x, y;
+    s32 q, w;
     u8 *c;
 
     if (chk(D_006354F5)) {
         func_003AFC08(&sb);
         func_003B76D0(a1, func_003B7A00(a1, &sb));
-        p = func_003B7740(a1, 0.0f);
+        p = (u64 *)func_003B7740(a1, 0.0f);
         p = func_003AFE58(p, 0x47, 0x31001);
         p = func_003AFE58(p, 0x42, 0x42);
         w = 0x800 - D_00649DC4 / 2;
         x = func_003B1248(0x9000, (w + D_00649DC4) << 4, 0x2FFFFFF);
         y = func_003B1248(0x7000, w << 4, 0x2FFFFFF);
         p = func_003B0A48(p, y, x, 0x28FFFFFF);
-        func_003B7798(a1, p);
+        func_003B7798(a1, (s32)p);
     }
     c = func_0015DA88();
     b.b = *c;

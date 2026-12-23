@@ -59,10 +59,9 @@ void func_003AFC08(Key *);
 void *func_003B7A00(void *, Key *);
 s32 func_003B76D0(void *, void *);
 u32 func_003B7740(void *, f32);
-/* matching device: this call passes the packet end; the matched definition declares only the first argument. */
+/* matching device: the packet end is passed as a pointer here; the definition takes the address as an s32. */
 void func_003B7798(void *, u64 *);
 u64 *func_003AFEA8(u64 *, void *);
-/* matching device: the register value needs 64 bits here; the matched definition declares a word. */
 u64 *func_003AFE58(u64 *, u64, u64);
 /* matching device: typed pointers; the matched definition declares words. */
 u64 *func_003B2420(u64 *, Matrix *, s32, s32, Vec4 *, Vec4 *, u8 *);

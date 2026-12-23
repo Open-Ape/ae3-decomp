@@ -178,7 +178,7 @@ Matrix *func_00359EF8(Matrix *, u128, Words, Words);
 Matrix *func_00359F44(Matrix *, const Matrix *);
 Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 f32 func_004748AC(Vec, Vec);
-void func_00286898(Words from, Words to, Object *owner, s32 color, f32 depth, f32 width, f32 nearAlpha, f32 farAlpha);
+void func_00286898(Words from, Words to, f32 depth, f32 width, f32 nearAlpha, f32 farAlpha, Object *owner, s32 color);
 }
 
 static inline Matrix scaling(u128 s)
@@ -213,7 +213,7 @@ static inline bool tooFar(Words position)
     return func_004748AC(d, d) > D_0064AEE0 * D_0064AEE0;
 }
 
-void func_00286898(Words from, Words to, Object *owner, s32 color, f32 depth, f32 width, f32 nearAlpha, f32 farAlpha)
+void func_00286898(Words from, Words to, f32 depth, f32 width, f32 nearAlpha, f32 farAlpha, Object *owner, s32 color)
 {
     if (func_00221644() != owner && tooFar(from))
         return;

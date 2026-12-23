@@ -26,7 +26,7 @@ Vec func_0044C3C8(Vec, f32);
 f32 func_004748AC(Vec, Vec);
 s32 func_003AFB68(s32, s32);
 s32 func_003AFE00(s32, s32);
-s32 func_003AFE58(s32, s32, s32);
+s32 func_003AFE58(s32, u64, u64);
 s32 func_003B2420(s32, Matrix *, s32, s128 *, s128 *, s128 *, s32);
 }
 

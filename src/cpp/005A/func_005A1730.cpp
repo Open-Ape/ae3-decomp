@@ -14,7 +14,7 @@ struct Actor {
     u8 pad258[0x344 - 0x258];
     f32 surface;
 };
-struct State { void (*handler)(); s32 adjustment; };
+struct State { s32 (*handler)(); s32 adjustment; };
 struct Action {
     u8 pad[0x20];
     Actor *actor;
@@ -41,9 +41,9 @@ s32 func_00351218(Action *);
 void func_005A26D8(Action *, f32);
 s32 func_00339BF0(Actor *, f32);
 void func_00330E9C(void *);
-void func_0033E804(Actor *, s32, f32, f32);
+s32 func_0033E804(Actor *, s32, f32, f32);
 void func_005A237C(Action *);
-void func_005A3920(Action *);
+s32 func_005A3920(Action *);
 
 /* matching device: the EE minimum in this form is scheduled after the next argument load. */
 static inline f32 Min(f32 a, f32 b)
@@ -79,23 +79,21 @@ static inline void FloatAtSurface(Action *self)
 }
 
 /* Inferred: rises towards the surface until the actor leaves the water or an action starts. */
-void func_005A1730(Action *self)
+s32 func_005A1730(Action *self)
 {
     Actor *actor = self->actor;
     if (func_003439A0(actor, 13)) {
         self->held += D_00635488;
         if (self->held >= 0.1f) {
             __builtin_memcpy(&self->next, &D_0070F760, sizeof(State));
-            func_00351218(self);
-            return;
+            return func_00351218(self);
         }
     } else {
         self->held = 0.0f;
     }
     if (WantsAction(self)) {
         __builtin_memcpy(&self->next, &D_0070F768, sizeof(State));
-        func_00351218(self);
-        return;
+        return func_00351218(self);
     }
     func_005A26D8(self, D_00697CF4->turnRate);
     /* matching device: clear both speeds as integers so that no register keeps the float zero. */
@@ -104,11 +102,10 @@ void func_005A1730(Action *self)
     u8 airborne = func_00339BF0(actor, 1.0f) ^ 1;
     if (airborne || (self->diveDelay <= 0 && func_003439A0(actor, 8))) {
         func_00330E9C(self->owner);
-        func_0033E804(self->actor, 2, 0.0f, 0.0f);
-        return;
+        return func_0033E804(self->actor, 2, 0.0f, 0.0f);
     }
     func_005A237C(self);
     FloatAtSurface(self);
-    func_005A3920(self);
+    return func_005A3920(self);
 }
 }

@@ -30,7 +30,7 @@ u128 func_0044BD80(u128, s32, f32) throw();
 s32 func_0020B470(void *) throw();
 s32 func_00276B68(void *, const Name &, s32, s32, f32) throw();
 void func_002767F4(void *) throw();
-void func_002773D4(void *, s32, s32) throw();
+f32 func_002773D4(void *, s32, s32) throw();
 }
 /* The component selector occupies a word beside the vector pointer. */
 struct Lane {

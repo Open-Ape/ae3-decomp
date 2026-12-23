@@ -20,8 +20,7 @@ typedef struct {
     union { u128 raw; u32 word[4]; } scale;
 } Pose;
 
-/* matching device: both unpackers read just the low four halfwords with pextlh.
- * Pass the packed doubleword directly so each call uses a single ld. */
+/* Both unpackers take the four packed halfwords as one doubleword. */
 void func_003AB930(v4sf *, u64);
 u128 func_003AB950(u64, void *);
 

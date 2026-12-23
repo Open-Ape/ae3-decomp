@@ -8,7 +8,7 @@ s32 func_00351218(void *);
 f32 func_0036DA14(f32);
 extern const s32 D_0070B840[2];
 
-void func_0058B7F4(void *self)
+s32 func_0058B7F4(void *self)
 {
     u8 *owner = M2C_FIELD(self, u8 **, 0x20);
     f32 frame = func_00344DC4(owner);
@@ -39,6 +39,7 @@ void func_0058B7F4(void *self)
         __asm__("" : "+r"(second) : "r"(first));
         M2C_FIELD(self, s32 *, 0x30) = first;
         M2C_FIELD(self, s32 *, 0x34) = second;
-        func_00351218(self);
+        return func_00351218(self);
     }
+    return 0;
 }

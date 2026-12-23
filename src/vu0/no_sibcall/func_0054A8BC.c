@@ -18,7 +18,7 @@ typedef struct {
 
 v4sf func_002EA5F4(void);
 f32 func_004748AC(v4sf, v4sf);
-void func_00285774(s32, v4sf, Obj *, s32, f32);
+void func_00285774(s32, v4sf, f32, Obj *, s32);
 
 void func_0054A8BC(Obj *p)
 {
@@ -27,6 +27,6 @@ void func_0054A8BC(Obj *p)
     d = __builtin_mips5900_vsub(15, func_002EA5F4(), p->f60, d);
     if (!(func_004748AC(d, d) > 360000.0f)) {
         p->f30 = p->f60;
-        func_00285774(4, p->f60, p, 0, p->owner->f1C4);
+        func_00285774(4, p->f60, p->owner->f1C4, p, 0);
     }
 }

@@ -45,7 +45,7 @@ s32 func_004159F8(const char *);
 s32 func_001E2464(Elem *, v4si, f32);
 }
 
-extern "C" void func_001E4BC4(TextLabel *self, u32 idx, f32 x, f32 y, f32 z, f32 w, f32 s)
+extern "C" void func_001E4BC4(TextLabel *self, f32 x, f32 y, f32 z, f32 w, f32 s, u32 idx)
 {
     TextPanel *p;
     u32 n;

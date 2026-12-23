@@ -20,7 +20,7 @@ struct C_006A5BE0 : B_0036C308 {
 
 extern "C" {
 extern s32 D_00635470;
-extern s32 D_0063526C;
+extern char *D_0063526C;
 extern char D_006CCB10[];
 extern char D_006CCB28[];
 extern char D_006CCAE8[];
@@ -29,7 +29,7 @@ extern Mgr D_00771798;
 s32 func_00159E10(void);
 s32 sprintf(char *buf, const char *fmt, ...);
 void func_0049A688(Mgr *m);
-s32 FlushCache(s32);
+void FlushCache(s32);
 s32 func_001DA940(Mgr *m, s32 *id, const char *path, FileInfo *info);
 #ifdef VERSION_SCPS_15096
 s32 func_001DAC20(Mgr *m, s32 *id, const char *path, void *buf, s32 a, s32 size);

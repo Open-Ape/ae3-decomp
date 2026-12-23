@@ -1,7 +1,7 @@
 #include "common.h"
 s32 func_0020B944();
 s32 func_0020BAE8();
-s32 func_0020BD78(s32, s32, f32);
+void func_0020BD78(s32, s32, f32);
 s32 func_0035AB88();
 extern s32 D_006F17A0;
 

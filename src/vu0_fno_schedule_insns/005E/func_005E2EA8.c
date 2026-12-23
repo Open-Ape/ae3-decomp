@@ -1,7 +1,7 @@
 /* matching device: -Os -G0 -mvu0-use-vf1-vf31 -fno-schedule-insns for instruction order and register allocation. */
 #include "common.h"
 s32 func_00267F8C(void *, void *);
-void func_00285774(s32, s128, s32, s32, f32);
+void func_00285774(s32, s128, f32, s32, s32);
 void func_003785C8(void **);
 typedef struct Matrix Matrix;
 typedef struct Object Object;
@@ -53,5 +53,5 @@ void func_005E2EA8(void *arg0)
   func_00441F70((v4sf *)sp, (v4sf *)temp_s1, (v4sf *)(sp + 0x40));
   func_00267F8C(*((void **) (((s8 *) arg0) + 0x1A0)), sp);
   *((_Bool *) (((s8 *) arg0) + 0x1B4)) = 0;
-  func_00285774(4, *((s128 *) (((s8 *) arg0) + 0x30)), (s32)arg0, 0, 20.0f);
+  func_00285774(4, *((s128 *) (((s8 *) arg0) + 0x30)), 20.0f, (s32)arg0, 0);
 }

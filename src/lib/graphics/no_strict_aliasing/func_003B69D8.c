@@ -75,7 +75,7 @@ u32 func_003B8740(u32 *, s32);
 void func_003B8780(u32 *, u32);
 /* matching device: the definition takes s32 and s64 parameters. The narrow types here give the constants used at
    the call. */
-extern u64 *func_003AFD98(u64 *, u16, u8, u32, u32, u32);
+extern u64 *func_003AFD98(u64 *, u16, u8, s64, u32, s64);
 extern void func_003BD2E0(u32 *, const void *);
 
 /* Emit one DMA CALL tag with no VIF commands. */

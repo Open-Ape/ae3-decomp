@@ -3,7 +3,7 @@
 void func_00165220();
 void func_00165410(void *, f32);
 s32 func_00323FD4();
-M2C_UNK func_003482C0(void *, void *, M2C_UNK, M2C_UNK *, f32);
+void func_003482C0(void *, void *, M2C_UNK, M2C_UNK *, f32);
 int func_00350988();
 extern M2C_UNK D_00711DC0;
 extern M2C_UNK D_00711DD8;

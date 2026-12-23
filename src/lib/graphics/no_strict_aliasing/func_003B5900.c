@@ -88,12 +88,10 @@ u32 func_003B8740(u32 *, u32);
 s32 func_003B8780(void *, u8 *);
 void func_003BD690(void *, void *, void *);
 s32 func_003BA898(void *, void *);
-/* matching device: the definition takes the weight as its fourth parameter. With the weight declared last the
-   integer arguments are set up in the retail order; the registers used by the call are the same. */
 u32 func_003BA0C8(VifSource *, u32, void *, u32, void *, s32, s32, f32);
 /* matching device: the definition takes s32 and s64 parameters. The narrow types here give the constants used at
    the call. */
-u64 *func_003AFD98(u64 *, u16, u8, u32, u32, u32);
+u64 *func_003AFD98(u64 *, u16, u8, s64, u32, s32);
 void func_003BD2E0(u32 *, const void *);
 
 /* Three quadwords that close one block, chosen by the block index. */

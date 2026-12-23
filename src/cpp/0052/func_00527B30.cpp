@@ -35,8 +35,8 @@ struct ModeOwner {
 struct Reader;
 
 extern "C" {
-void func_001E4A64(TextLabel *, u32, f32, f32, f32, f32, f32);
-void func_001E4BC4(TextLabel *, u32, f32, f32, f32, f32, f32);
+void func_001E4A64(TextLabel *, f32, f32, f32, f32, f32, u32);
+void func_001E4BC4(TextLabel *, f32, f32, f32, f32, f32, u32);
 void func_001E744C(TextLabel *, s32);
 void func_001E7708(TextLabel *, s128);
 void **func_00252E1C();
@@ -130,8 +130,8 @@ extern "C" void func_00527B30(Screen *self, bool a, bool b, const Matrix *matrix
     self->message.visible = false;
     if ((u8)func_0037052C(self->message.handle)) {
         TextLabel *label = (TextLabel *)func_003704E8(self->message.handle);
-        func_001E4BC4(label, 2, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
-        func_001E4A64(label, 2, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+        func_001E4BC4(label, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 2);
+        func_001E4A64(label, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 2);
     }
 
     Name name = D_006EFDA0;

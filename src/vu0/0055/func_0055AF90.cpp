@@ -147,7 +147,7 @@ extern const s128 D_00704D20, D_00704D80, D_00704D90;
 extern const Name D_00704D30, D_00704D60, D_00704DA0;
 extern const char D_00704DC0[];
 Matrix func_00277E6C(Model *, const Name &) throw();
-HitList func_0028552C(Vec, Actor *, s32, f32) throw();
+HitList func_0028552C(Vec, f32, Actor *, s32) throw();
 Target *func_00221644() throw();
 s32 func_00276B68(Model *, const Name *, s32, s32, f32) throw();
 void func_002767F4(Model *) throw();
@@ -220,7 +220,7 @@ extern "C" void func_0055AF90(Action *self)
     if (self->isIn(D_00704C10)) {
         if (self->begin < self->elapsed && self->elapsed < self->caught) {
             Vec center = jointCenter(model, self->settings->joint);
-            HitList hits = func_0028552C(center, actor, 4, self->settings->radius);
+            HitList hits = func_0028552C(center, self->settings->radius, actor, 4);
             bool any = false;
             for (s32 i = 0; i < hits.count && !any; i++) {
                 Target *target = hits.data[i].target;

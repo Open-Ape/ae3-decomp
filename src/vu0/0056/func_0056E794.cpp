@@ -94,7 +94,7 @@ extern s64 D_006A2F28;
 extern const Name D_00707930;
 Settings *func_003178C8(Name) throw();
 Matrix func_00277E6C(Model *, const Name &) throw();
-HitList func_0028552C(Vec, Actor *, s32, f32) throw();
+HitList func_0028552C(Vec, f32, Actor *, s32) throw();
 void func_00247D3C(DbgDraw *, Vec, s128, s32, f32) throw();
 }
 
@@ -154,7 +154,7 @@ extern "C" void func_0056E794(Action *self)
         Vec center = jointCenter(model, settings->joint);
         f32 radius = settings->radius;
         self->message.position = bits(center);
-        HitList hits = func_0028552C(center, actor, 4, radius);
+        HitList hits = func_0028552C(center, radius, actor, 4);
         for (s32 i = 0; i < hits.count; i++) {
             Target *target = hits.data[i].target;
             self->message.direction = bits(normalized(sub(target->position, center)));

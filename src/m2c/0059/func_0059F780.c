@@ -14,7 +14,7 @@ extern void *D_00697210;
 typedef struct { s32 a, b; } Pair;
 extern const Pair D_0070F218;
 
-void func_0059F780(void *arg0) {
+s32 func_0059F780(void *arg0) {
     void *temp_t7;
     void *temp_t6;
     void *temp_v0;
@@ -36,5 +36,5 @@ void func_0059F780(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x2C) = D_0070F218.a;
     M2C_FIELD(arg0, s32 *, 0x30) = D_0070F218.b;
     D_0069720C = D_00635488 * 30.0f;
-    func_00351218(arg0);
+    return func_00351218(arg0);
 }

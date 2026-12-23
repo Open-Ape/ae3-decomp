@@ -2,10 +2,10 @@
 #include "m2c_macros.h"
 
 void **_Znwj(M2C_UNK);
-M2C_UNK func_00316174(void **, s32);
+s32 func_00316174(void **, s32);
 M2C_UNK func_00578898(void **, s32, s32);
 
-void func_00577978(void *arg0, s32 arg1) {
+s32 func_00577978(void *arg0, s32 arg1) {
     s32 var_s2;
     void **temp_t7;
     void **temp_v0;
@@ -24,5 +24,5 @@ void func_00577978(void *arg0, s32 arg1) {
         }
         M2C_FIELD(var_s0, void ***, 0x10) = var_s1;
     }
-    func_00316174(M2C_FIELD(var_s0, void ***, 0x10), var_s2);
+    return func_00316174(M2C_FIELD(var_s0, void ***, 0x10), var_s2);
 }

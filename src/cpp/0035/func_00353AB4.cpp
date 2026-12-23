@@ -17,7 +17,7 @@ struct Source_00353AB4 {
 
 extern "C" {
 extern char D_006B3BE0[];
-void func_0035179C(void *, s32, s64, void *, f32, s32, s32) throw();
+void func_0035179C(void *, s32, s64, f32, void *, s32, s32) throw();
 }
 
 struct C_006B3BD8 {
@@ -30,7 +30,7 @@ struct C_006B3BD8 {
 C_006B3BD8::C_006B3BD8(s32 a, Source_00353AB4 *src, void *c)
 {
     s32 w = src->size->w;
-    func_0035179C(this, a, src->id, c, src->time, w, src->size->h);
+    func_0035179C(this, a, src->id, src->time, c, w, src->size->h);
     source = src;
     vtbl = D_006B3BE0;
 }

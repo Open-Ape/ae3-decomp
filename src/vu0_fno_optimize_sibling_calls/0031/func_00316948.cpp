@@ -28,10 +28,10 @@ Target *func_003391EC(void);
 s32 func_003163FC(Target *target);
 void func_005760C0(Aim *aim, u128 from, u128 direction, Target *target, Vec point, s32 id);
 void func_0057667C(Aim *aim, u128 from, u128 direction);
-bool func_00316FD0(void);
+s32 func_00316FD0(void);
 Vec func_00317038(void);
 s32 func_00575FC0(Aim *aim, u128 from, u128 direction, Vec point, s32 mode, bool full, u8 flag, bool enabled);
-bool func_00207F84(void);
+u8 func_00207F84(void);
 void func_00576790(Aim *aim, u128 from, u128 direction);
 void func_00576954(Aim *aim, u128 from, u128 direction);
 }

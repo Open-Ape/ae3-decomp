@@ -17,8 +17,8 @@ s32 func_0034B504(f32);
 M2C_UNK func_0034DD10();
 f32 func_003502D8(f32, f32);
 int func_00350988(void);
-_Bool func_003510C4(s32);
-_Bool func_00351130(void);
+void func_003510C4(s32);
+s32 func_00351130(void);
 s32 func_00351218();
 extern f32 D_00635484;
 extern f32 D_00635488;
@@ -51,7 +51,7 @@ static inline f32 Trunc(f32 x)
     return r;
 }
 
-void func_0034D3DC(void *self)
+s32 func_0034D3DC(void *self)
 {
     s32 mode;
     M2C_UNK *entry;
@@ -163,5 +163,5 @@ void func_0034D3DC(void *self)
     s32 second = D_00712BC8.b;
     M2C_FIELD(state, s32 *, 0x140) = first;
     M2C_FIELD(state, s32 *, 0x144) = second;
-    func_00351218(state);
+    return func_00351218(state);
 }

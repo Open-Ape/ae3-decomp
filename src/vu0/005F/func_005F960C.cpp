@@ -48,7 +48,7 @@ struct Player { u8 pad[0x30]; Vec position; };
 
 extern "C" {
 Player *func_00221644();
-bool func_00381A78(s32 *);
+u8 func_00381A78(s32 *);
 bool func_005F875C(Owner *);
 void func_00441F40(Matrix *);
 Matrix *func_00359E74(Matrix *, s128);

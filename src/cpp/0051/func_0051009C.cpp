@@ -1,5 +1,5 @@
 struct T { char data[0x80]; char member; ~T(); };
-extern "C" int func_005124A8(void *p);
+extern "C" void func_005124A8(void *p);
 extern "C" void _ZdlPv(void *p);
 inline T::~T() { func_005124A8(&member); }
 

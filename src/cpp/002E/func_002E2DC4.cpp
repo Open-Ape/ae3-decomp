@@ -57,7 +57,7 @@ extern Name D_006FF850;
 extern Name D_006FF870;
 extern char D_006FF890[];
 void func_00441F40(Matrix *);
-s128 *func_00277D0C(Actor *, Name, Matrix *);
+s32 func_00277D0C(Actor *, const Name &, Matrix *);
 Handle func_00165578(Name, s128);
 f32 func_0054F6A4(Actor *, Name, f32, f32) throw();
 void *func_001652A8(Handle *);
@@ -71,7 +71,7 @@ extern "C" void func_002E2DC4(Actor *self)
 {
     Matrix m;
     func_00441F40(&m);
-    func_00277D0C(self, D_006FF850, &m);
+    func_00277D0C(self, Name(D_006FF850), &m);
     if (self->timer == 0) {
         self->duration = func_0054F6A4(self, D_006FF870, 1.0f, 0);
         self->duration -= D_00635488;

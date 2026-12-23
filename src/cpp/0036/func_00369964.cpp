@@ -44,7 +44,7 @@ void *func_0024DC84(BdIter *, const char *) throw();
 s32 func_0024DC9C(BdIter *, const char *) throw();
 void func_00626FB0(void *, void *) throw();
 void func_00627600(void *, const char *, s32) throw();
-void func_00627718(void *, void *) throw();
+void *func_00627718(void *, void *) throw();
 void func_0049BF08(void *, void *, void *) throw();
 void func_00626D48(Rep *, Alloc *) throw();
 void func_00626C70(Alloc *) throw();

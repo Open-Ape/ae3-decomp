@@ -21,7 +21,7 @@ struct Actor {
     s32 active;
 };
 struct Action;
-typedef void (Action::*State)();
+typedef s32 (Action::*State)();
 struct Action {
     u8 pad[0x20];
     Actor *actor;
@@ -55,7 +55,7 @@ void func_00348C24(void *, s32);
 void func_00349B50(void *, const char *);
 void func_0020C0F8(f32, f32, f32, f32);
 void func_00356708(Body *, f32, f32);
-void func_00331948(Track *);
+f32 func_00331948(Track *);
 f32 func_003318A0(Track *, f32);
 s32 func_00351218(Action *);
 }

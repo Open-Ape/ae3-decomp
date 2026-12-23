@@ -52,7 +52,7 @@ s32 func_003AFB68(s32, s32);
 /* matching device: packets are plain addresses here; the definition returns a pointer. */
 s32 func_003AFE00(s32, s32);
 /* matching device: packets are plain addresses here; the definition takes and returns a pointer to the words it writes. */
-s32 func_003AFE58(s32, s32, u64);
+s32 func_003AFE58(s32, u64, u64);
 s32 func_003BAF58(s32);
 s32 func_00254638(s32, s32, s32, const u128 *, Words, void *, s32, f32);
 /* matching device: packets are plain addresses here; the definition takes integers and returns a pointer. */

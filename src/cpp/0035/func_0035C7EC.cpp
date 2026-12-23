@@ -67,7 +67,7 @@ s32 func_003647AC(void) throw();
 s32 func_003FC3B0(s32 a, s32 b, s32 c, s32 d) throw();
 s32 func_00403808(s32 a) throw();
 s32 func_003FC590(s32 a) throw();
-s32 func_0035C378(Obj *self, s32 v) throw();
+void func_0035C378(Obj *self, s32 v) throw();
 s32 func_00363AD8(u128 n) throw();
 s32 func_003C72E8(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) throw();
 s32 func_003C7FD0(s32 a, s32 b) throw();

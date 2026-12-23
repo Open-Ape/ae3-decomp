@@ -2,12 +2,12 @@
 #include "m2c_macros.h"
 
 s32 func_00207F84();
-M2C_UNK func_00272798();
+void func_00272798();
 s32 func_002A1988();
 s32 func_002B803C();
 M2C_UNK func_002B81CC();
 M2C_UNK func_002D9B78();
-M2C_UNK func_0038BE20();
+void func_0038BE20(void *);
 M2C_UNK func_0038C638();
 M2C_UNK func_0038C6B4();
 extern u8 D_00635548;

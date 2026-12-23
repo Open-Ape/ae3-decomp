@@ -83,7 +83,7 @@ extern "C" const f32 D_00706FE4;
 extern bool D_006354E0;
 extern bool D_006354E7;
 extern "C" {
-void func_0028565C(HitList *, v4sf from, v4sf to, Actor *self, s32 kind, f32 radius) throw();
+void func_0028565C(HitList *, v4sf from, v4sf to, f32 radius, Actor *self, s32 kind) throw();
 /* matching device: full capsule arguments; the matched definition names only the context. */
 void func_00247CAC(DbgDraw *, v4sf, v4sf, v4si, s32, f32) throw();
 }
@@ -134,7 +134,7 @@ extern "C" void func_00569670(Hitter *h)
         near = Add(base, near);
         v4sf from = near;
         v4sf to = far;
-        func_0028565C(&hits, from, to, self, 4, width);
+        func_0028565C(&hits, from, to, width, self, 4);
         for (s32 i = 0; i < hits.count; i++)
             hits.data[i].target->OnHit(self, hits.data[i].part, &h->dir);
         if (DebugShown())

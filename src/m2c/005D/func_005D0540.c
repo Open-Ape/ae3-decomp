@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 M2C_UNK func_00378B88();
-M2C_UNK func_0037D6B8();
+void func_0037D6B8();
 M2C_UNK func_0038A93C();
 M2C_UNK func_0041A3B0();
 M2C_UNK func_005D03FC();

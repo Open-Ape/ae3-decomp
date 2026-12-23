@@ -21,6 +21,8 @@
 #define PNOT(d, a) __asm__("pnor %0,$0,%1" : "=r"(d) : "r"(a))
 #define PCPYLD(d, a) __asm__("pcpyld %0,%1,%1" : "=r"(d) : "r"(a))
 #define HIGH64(d, a, other) __asm__("pcpyud %0,%1,%2" : "=r"(d) : "r"(a), "r"(other))
+/* LOW64 keeps the low half of a 128-bit value in place. */
+#define LOW64(d, a) __asm__("" : "=r"(d) : "0"(a))
 
 char *strchr(const char *s, int ch)
 {
@@ -56,9 +58,11 @@ char *strchr(const char *s, int ch)
             register u128 chars128 asm("$8");
             register u128 x asm("$2");
             register u128 y asm("$3");
-            register long null asm("$2");
+            register u128 null asm("$2");
+            register long nullLow asm("$2");
             register long nullHigh asm("$3");
-            register long match asm("$3");
+            register u128 match asm("$3");
+            register long matchLow asm("$3");
             register long matchHigh asm("$2");
 
             goto first16;
@@ -76,7 +80,8 @@ char *strchr(const char *s, int ch)
             PCPYLD(chars128, chars);
             PAND(null, x, highs128);
             HIGH64(nullHigh, null, chars);
-            SET(nullHigh, null | nullHigh);
+            LOW64(nullLow, null);
+            SET(nullHigh, nullLow | nullHigh);
             if (nullHigh)
                 goto bytes;
             /* The 128-bit masks have taken the registers of the 64-bit ones, which are made again for the next turn. */
@@ -88,10 +93,11 @@ char *strchr(const char *s, int ch)
             PAND(match, y, highs128);
             ONES(ones);
             HIGH64(matchHigh, match, c);
-            SET(match, matchHigh | match);
-            if (!match)
+            LOW64(matchLow, match);
+            SET(matchLow, matchHigh | matchLow);
+            if (!matchLow)
                 goto next16;
-            USE(match);
+            USE(matchLow);
         } else {
             register unsigned long v asm("$9");
             register unsigned long x asm("$2");

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_00285EEC(s128, M2C_UNK, f32, f32);
+void func_00285EEC(s128, M2C_UNK, f32, f32);
 
 void func_004976E0(void *arg0) {
     s128 temp_a0;

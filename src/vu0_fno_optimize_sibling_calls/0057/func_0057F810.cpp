@@ -40,8 +40,8 @@ struct Owner { u8 pad[8]; Camera *camera; };
 
 extern "C" {
 Vec func_0031F900(Camera *);
-void func_003317FC(void);
-void func_0031F994(Camera *, Vec, void (*)(void), f32);
+f32 func_003317FC(f32);
+void func_0031F994(Camera *, Vec, f32 (*)(f32), f32);
 f32 func_0036DBF4(f32);
 f32 func_004748AC(Vec, Vec);
 

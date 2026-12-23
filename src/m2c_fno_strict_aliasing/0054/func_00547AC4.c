@@ -4,7 +4,7 @@
 
 typedef struct { u128 a, b; } Name;
 Name func_0035AB88(const char *);
-void func_0036252C(void *, s128, s32, s32, f32, s32, s32, s32);
+s32 func_0036252C(void *, s128, s32, s32, u8, s32, u8, f32);
 void func_00547F78();
 extern const char D_006FA848[];
 
@@ -15,7 +15,7 @@ void func_00547AC4(void *arg0) {
 
     if (M2C_FIELD(arg0, void **, 0x60) != NULL) {
         name = func_0035AB88(D_006FA848);
-        func_0036252C(&name, M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), s128 *, 0), 0x40, 0x40, 1.0f, 0, 0, 0);
+        func_0036252C(&name, M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), s128 *, 0), 0x40, 0x40, 0, 0, 0, 1.0f);
         temp_t6 = M2C_FIELD(arg0, void **, 0x60);
         temp_t7 = M2C_FIELD(temp_t6, s32 *, 0x34);
         if (temp_t7 & 1) {

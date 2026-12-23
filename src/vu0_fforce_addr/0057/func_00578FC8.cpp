@@ -11,7 +11,7 @@ s32 *func_0025F0CC(void);
 s32 func_0025F14C(s32 *, s32);
 void func_0025F5DC(void ***, s32);
 void func_00276234(void *, s128 *);
-s32 func_00276600(void *, s128);
+void func_00276600(void *, s128);
 void func_002767F4(void *);
 s32 func_00276B68(void *, const Name &, s32, s32, f32);
 f32 func_002773D4(void *, s32, s32);

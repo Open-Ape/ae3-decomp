@@ -33,7 +33,7 @@ struct Obj {
 
 Obj *func_0020B130(Name *);
 void func_0035AB88(Name *, const char *);
-void func_00285774(s32, s128, s32, s32, f32);
+void func_00285774(s32, s128, f32, s32, s32);
 extern s128 D_006D2790;
 
 s32 func_0019CB18(u8 *self)
@@ -109,7 +109,7 @@ s32 func_0019CB18(u8 *self)
     }
     func_00278014(M2C_FIELD(self, void **, 0x1C));
     func_00277C70(M2C_FIELD(self, void **, 0x1C), M2C_FIELD(self, s32 *, 0x20), (s128 *)(self + 0x30));
-    func_00285774(1, M2C_FIELD(self, s128 *, 0x60), M2C_FIELD(self, s32 *, 4), 0, 10.0f);
+    func_00285774(1, M2C_FIELD(self, s128 *, 0x60), 10.0f, M2C_FIELD(self, s32 *, 4), 0);
     s128 point = M2C_FIELD(M2C_FIELD(self, void **, 0x1C), s128 *, 0x40);
     func_0018C1CC(self + 0x974, &point, 1.0f);
     return 0;

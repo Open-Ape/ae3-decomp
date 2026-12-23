@@ -15,8 +15,8 @@ void func_001E7490(void *, s32);
 void func_001E7484(void *, s32);
 void func_001E7464(void *, s32);
 f32 func_001E74AC(void *, f32);
-void func_001E4BC4(void *, u32, f32, f32, f32, f32, f32);
-void func_001E4A64(void *, u32, f32, f32, f32, f32, f32);
+void func_001E4BC4(void *, f32, f32, f32, f32, f32, u32);
+void func_001E4A64(void *, f32, f32, f32, f32, f32, u32);
 u8 func_001E7470(void *);
 void func_001E45A0(void *, s32);
 
@@ -46,8 +46,8 @@ void func_002B5774(TextMessage *p, const char *a, const char *b)
         level = 0;
     /* matching device: keep the final floating argument distinct. */
     register f32 padding asm("$f16") = 0;
-    func_001E4BC4(obj, 2, level, level, level, level, (f32)padding);
-    func_001E4A64(obj, 2, level, level, level, level, 0.0f);
+    func_001E4BC4(obj, level, level, level, level, (f32)padding, 2);
+    func_001E4A64(obj, level, level, level, level, 0.0f, 2);
     func_001E7470(get(p));
     func_001E45A0(get(p), p->showsNextPage);
 }

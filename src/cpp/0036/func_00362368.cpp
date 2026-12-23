@@ -19,7 +19,7 @@ void func_00627128(String *s, const char *str, const Alloc *a) throw();
 void func_00626D48(Rep *r, Alloc *a) throw();
 void func_00626C70(Alloc *a) throw();
 void func_00626C68(String *s) throw();
-void func_00627718(String *s, const String *o) throw();
+String *func_00627718(String *s, const String *o) throw();
 Name func_0035AB88(const char *s) throw();
 s32 func_0035B0A8(s32 a, Name n) throw();
 }

@@ -103,7 +103,7 @@ void func_00441F40(Matrix *);
 void *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 Matrix func_0010647C(s128);
 Matrix *func_004585E0(Matrix *, s128);
-void func_0028552C(List *, s128, void *, s32, f32);
+void func_0028552C(List *, s128, f32, void *, s32);
 void func_0044BE94(List *);
 void func_0020AF68(Object *);
 void func_00458580(s32 *, s32);
@@ -246,7 +246,7 @@ extern "C" void func_004593FC(Object *self)
                      * Scaling(self->params->scale)).row[3];
     bool hit = false, reflected = false;
     List list;
-    func_0028552C(&list, position, self->owner, 4, self->params->radius);
+    func_0028552C(&list, position, self->params->radius, self->owner, 4);
     for (s32 i = 0; i < list.count; i++) {
         Vec along = Transform(D_0072DD10, (Vec)WithW(self->velocity, 0.0f));
         Target *target = list.items[i].target;

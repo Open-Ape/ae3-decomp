@@ -4,7 +4,7 @@ s32 func_00343800();
 s32 func_0058DA74();
 s32 func_0058DC0C();
 
-void func_0058DA14(void *arg0) {
+s32 func_0058DA14(void *arg0) {
     s32 temp_s0;
     void *temp_a0;
 
@@ -15,5 +15,5 @@ void func_0058DA14(void *arg0) {
     if (func_00343800(temp_s0) == 0) {
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), s8 *, 0x81) = 0;
     }
-    func_0058DA74(arg0);
+    return func_0058DA74(arg0);
 }

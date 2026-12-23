@@ -221,7 +221,7 @@ void func_00355A50(s128 *, s128, f32);
 /* matching device: caller-side types; the definition uses its own names or result type for the same registers. */
 void func_00355B5C(s128 *, s128, f32);
 /* matching device: caller-side types; the definition uses its own names or result type for the same registers. */
-void func_00332060(Track *);
+f32 func_00332060(Track *);
 /* matching device: caller-side types; the definition uses its own names or result type for the same registers. */
 void func_00355794(s128 *);
 /* matching device: caller-side types; the definition uses its own names or result type for the same registers. */

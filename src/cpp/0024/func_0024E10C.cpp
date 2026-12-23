@@ -33,7 +33,7 @@ int func_001DAC20(Mgr *m, int *id, const char *path, int a, int b, int c);
 #else
 int func_001DAC20(Mgr *m, int *id, const char *path, int a, int b, int c, int d);
 #endif
-int FlushCache(int);
+void FlushCache(int);
 }
 static inline Mgr *GetMgr()
 {

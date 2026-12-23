@@ -29,7 +29,7 @@ extern u32 D_0063F6DC;
 
 s32 strlen(const char *);
 char *strcpy(char *, const char *);
-s32 FlushCache(s32);
+void FlushCache(s32);
 s32 func_001DA940(Mgr *m, s32 *id, const char *path, s32 *out);
 s32 func_001DA880(Mgr *m, s32 id, s32 mode, s32 z);
 s32 func_001DB6A4(Mgr *m, s32 id, s32 *res);

@@ -17,7 +17,7 @@ typedef struct {
 extern "C" {
 s32 func_0010091C(u8 *buf, const char *name);
 s32 func_00100958(u8 *buf, s32 idx, s32 *lsn, s32 *size);
-s32 FlushCache(s32 mode);
+void FlushCache(s32 mode);
 s32 sceCdRead(u32 lsn, u32 sectors, void *buf, CdRMode *mode);
 s32 sceCdReadIOPm(u32 lsn, u32 sectors, void *buf, CdRMode *mode);
 s32 sceCdSync(s32 mode);

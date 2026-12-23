@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 FlushCache(s32);
+void FlushCache(s32);
 s32 sceSifSetDma(void *p, s32 n);
 s32 sceSifDmaStat(s32 id);
 

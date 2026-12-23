@@ -6,9 +6,9 @@ void ** func_00352868(void *arg0);
 extern s32 D_00712D0C;
 extern s32 D_00712D14;
 extern s32 D_00712D1C;
-extern void func_0034E694(void *);
-extern void func_0034F684(void *);
-extern void func_0034F9A0(void *);
+extern s32 func_0034E694(void *);
+extern s32 func_0034F684(void *);
+extern s32 func_0034F9A0(void *);
 
 /* matching device: low vector word extraction. */
 static inline s32 LowWord(s128 x) { s32 w; __asm__("sll %0,%1,0":"=r"(w):"r"(x)); return w; }

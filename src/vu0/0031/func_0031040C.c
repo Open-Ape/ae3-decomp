@@ -3,18 +3,19 @@
 
 typedef float Vec __attribute__((vector_size(16)));
 typedef struct { s128 lo, hi; } Name;
+typedef struct { Vec row[4]; } Matrix;
 
 /* The destination at +0xDA only has halfword alignment. */
 typedef struct { u32 word; } __attribute__((packed)) Handle;
 typedef struct {
-    Vec matrix[4];
+    Matrix matrix;
     Name joint;
     Handle handle;
     Name effect;
 } Work;
 
 extern Name D_00706310;
-void func_00277E6C(Vec *, void *, const Name *);
+Matrix func_00277E6C(void *, const Name *);
 u128 func_00468E24(Vec *, u128);
 void func_00165220(u16 *);
 void *func_001652F0(u16 *);
@@ -38,10 +39,10 @@ void func_0031040C(void **self, const Name *name)
     asm("" : "+r"(self) : "m"(work.joint));
     register u8 *owner asm("s3") = (u8 *)*self;
     u16 *slot = (u16 *)(owner + 0xDA);
-    func_00277E6C(work.matrix, arg, joint);
+    work.matrix = func_00277E6C(arg, joint);
     /* matching device: read the homogeneous origin from vf0. */
     register Vec origin asm("vf0");
-    u128 position = func_00468E24(work.matrix, (u128)origin);
+    u128 position = func_00468E24(work.matrix.row, (u128)origin);
     func_00165220(slot);
     work.effect = *name;
     func_00165578(&work.handle, &work.effect, position);

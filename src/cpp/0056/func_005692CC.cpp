@@ -28,7 +28,7 @@ struct X {
 };
 extern const Name D_00706FB0;
 extern "C" void func_0016525C(void *, int);
-extern "C" void func_0036252C(Name, u128, int, int, int, int, int, f32);
+extern "C" s32 func_0036252C(Name, u128, int, int, int, int, int, f32);
 extern "C" void func_003622A8(int, int);
 extern "C" Obj *func_0030C15C(void *, void *, f32, f32);
 extern "C" int func_00316174(Obj *, int);

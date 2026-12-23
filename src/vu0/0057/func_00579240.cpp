@@ -64,7 +64,7 @@ void func_002767F4(Model *);
 f32 func_002773D4(Model *, s32, s32);
 f32 func_004748AC(Vec, Vec);
 void func_00276234(Model *, const Vec *);
-/* matching device: the result is ignored; the definition returns a word. */
+/* matching device: the vector is passed as floats here; the definition takes a 16-byte structure. */
 void func_00276600(Model *, Vec);
 /* matching device: the null second argument is passed as a word and the result is ignored. */
 void func_0030FFD0(Actor *, s32);

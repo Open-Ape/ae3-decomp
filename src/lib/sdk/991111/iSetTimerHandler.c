@@ -22,7 +22,7 @@ extern volatile TimerState D_006A2E20;
 s32 UnlinkAlarm(Counter *p);
 s32 InsertAlarm(Counter *p);
 u64 iGetTimerSystemTime(void);
-s32 SetNextComp(u64 t);
+void SetNextComp(u64 t);
 
 s32 iSetTimerHandler(s32 id, u64 schedule, void *handler, void *common)
 {

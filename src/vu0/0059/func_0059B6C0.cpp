@@ -99,7 +99,7 @@ f32 func_0036DBF4(f32);
 u128 func_0044BD3C(f32, f32, f32, f32);
 Entry *func_0034AAC0(void *, const char *);
 void *_Znwj(u32);
-void func_0035179C(Shot *, Actor *, s64, s32, Vec4 *, Vec4 *, f32);
+void func_0035179C(Shot *, Actor *, s64, f32, s32, Vec4 *, Vec4 *);
 void func_0031C314(void *, Shot *);
 
 static inline Matrix rotateY(f32 angle)
@@ -137,7 +137,7 @@ void func_0059B6C0(Action *self)
         self->points[i] = point;
         f32 power = func_0034AAC0(D_00697CF4, D_0070E878)->power;
         Shot *shot = (Shot *)_Znwj(sizeof(Shot));
-        func_0035179C(shot, self->actor, self->serial, 0, &self->points[i].position, &self->points[i].position, power);
+        func_0035179C(shot, self->actor, self->serial, power, 0, &self->points[i].position, &self->points[i].position);
         shot->vt = D_006B2ED0;
         func_0031C314(D_00697CF8, shot);
     }

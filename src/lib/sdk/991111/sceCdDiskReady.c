@@ -17,7 +17,7 @@ extern char D_00721A68[];
 extern char D_00721A30[];
 extern char D_00721A50[];
 
-s32 scePrintf(const char *fmt, ...);
+void scePrintf(const char *fmt, ...);
 s32 cmd_sem_init(void);
 s32 PollSema(s32 sema);
 s32 SignalSema(s32 sema);

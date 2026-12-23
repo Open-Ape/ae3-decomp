@@ -41,7 +41,7 @@ void *func_00268AA4(void *);
 /* matching device: pointer parameters instead of integers. */
 s32 func_002564AC(void *, const Name &, Matrix *);
 /* matching device: vector and pointer parameters for the full sweep call. */
-void func_0028565C(Results *, Vec, Vec, Self *, s32, f32);
+void func_0028565C(Results *, Vec, Vec, f32, Self *, s32);
 void func_0044BE94(Results *);
 /* matching device: integer result here. */
 s32 func_002C5EC0(s128 *, s128);
@@ -119,7 +119,7 @@ void func_005491A0(Self *self)
         Vec start = ahead(first, 20.0f);
         func_0035AB88(&name, D_006FB490);
         find(first, second, self->node.model, name);
-        func_0028565C(&hits, start, ahead(first, 20.0f), self, 4, 15.0f);
+        func_0028565C(&hits, start, ahead(first, 20.0f), 15.0f, self, 4);
         for (s32 i = 0; i < hits.count; ++i) {
             Actor *actor = hits.items[i].actor;
             s32 part = hits.items[i].part;
@@ -144,7 +144,7 @@ void func_005491A0(Self *self)
         func_00441F40(&second);
         find(second, first, node->model, base[i]);
         Vec start = second.w;
-        func_0028565C(&hits, start, ahead(second, 23.0f), self, 4, 9.0f);
+        func_0028565C(&hits, start, ahead(second, 23.0f), 9.0f, self, 4);
         for (s32 j = 0; j < hits.count; ++j) {
             Actor *actor = hits.items[j].actor;
             /* The original takes the part from the outer index. */

@@ -4,7 +4,7 @@
  * hands it to func_003AFDD8 and returns the position after the 8 doublewords.
  * The packet pointer stays in a0 (as retail allocates it: with an ordinary parameter GCC 3.2 takes t6 for it and
  * shifts the two argument copies from t5/t6 to t4/t5); a hard-register local gives that allocation. */
-u64 *func_003AFDD8(u64 *p, s32 a, s32 b, s32 c);
+u64 *func_003AFDD8(u64 *p, s32 a, s32 b, s64 c);
 
 
 

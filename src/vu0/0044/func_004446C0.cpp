@@ -70,7 +70,7 @@ extern const u128 D_006B90E0, D_006B90F0;
    parameter types also differ from the definitions: void ** in func_0010CD14, s32 in func_00221668. */
 void func_0010CD14(void *) throw();
 s32 func_00221668(Target *) throw();
-HitList func_0028552C(u128, Body *, s32, f32) throw();
+HitList func_0028552C(u128, f32, Body *, s32) throw();
 /* matching device: the definition takes an s32 *; throw() as above. */
 void func_0044BE94(HitList *) throw();
 }
@@ -101,7 +101,7 @@ static inline u128 Scale(u128 v, f32 f) { return (u128)__builtin_mips5900_vmulf(
 extern "C" void func_004446C0(Actor *p)
 {
     if (p->speed >= 40.0f && p->attacking) {
-        HitList hits = func_0028552C(Add(p->body.position, Scale(p->body.facing, 15.0f)), &p->body, 4, 4.0f);
+        HitList hits = func_0028552C(Add(p->body.position, Scale(p->body.facing, 15.0f)), 4.0f, &p->body, 4);
         if (hits.active) {
             for (s32 i = 0; i < hits.count; i++) {
                 Target *target = hits.data[i].target;

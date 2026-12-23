@@ -4,7 +4,7 @@ extern s32 D_0069A510;
 extern char D_00721998[];
 extern s32 D_0069C080;
 
-s32 scePrintf(const char *fmt, ...);
+void scePrintf(const char *fmt, ...);
 s32 sceSifCheckStatRpc(void *);
 s32 DelayThread(s32);
 

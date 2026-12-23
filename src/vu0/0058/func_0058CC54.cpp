@@ -24,7 +24,7 @@ struct Action {
     Actor *actor;
     u8 pad24[8];
     Owner *owner;
-    void (Action::*update)();
+    s32 (Action::*update)();
     u8 pad38[8];
     Vec direction;
     s32 count;
@@ -62,7 +62,7 @@ static inline u128 withW(u128 v, f32 w)
 
 struct State;
 extern "C" {
-extern void (Action::*const D_0070BB50)();
+extern s32 (Action::*const D_0070BB50)();
 void func_0058D0AC(Action *);
 State *func_0033CD88(Actor *, s32);
 f32 func_0044C3A8(u128);

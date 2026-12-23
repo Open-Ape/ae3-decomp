@@ -24,7 +24,7 @@ extern "C" {
 extern s8 D_0072C7A0;
 extern Mgr D_00771798;
 void func_0049A688(Mgr *m);
-s32 FlushCache(s32);
+void FlushCache(s32);
 s32 func_001DA940(Mgr *m, s32 *id, const char *path, FileInfo *info);
 #ifdef VERSION_SCPS_15096
 s32 func_001DAC20(Mgr *m, s32 *id, const char *path, void *buf, s32 a, s32 size);

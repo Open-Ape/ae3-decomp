@@ -74,7 +74,7 @@ void func_0033A980(void *, s32);
 s32 func_00351218(Action *);
 }
 
-extern "C" void func_0034D118(Action *self)
+extern "C" s32 func_0034D118(Action *self)
 {
     Actor *actor = self->actor;
     actor->flags = 0xD2F8;
@@ -100,5 +100,5 @@ extern "C" void func_0034D118(Action *self)
     (*(Vt **)self)->enter(self);
     self->updateA = D_00712B80.a;
     self->updateB = D_00712B80.b;
-    func_00351218(self);
+    return func_00351218(self);
 }

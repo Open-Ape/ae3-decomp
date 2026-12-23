@@ -22,7 +22,7 @@ struct Actor {
     u8 pad258[0x344 - 0x258];
     f32 surface;
 };
-struct State { void (*handler)(); s32 adjustment; };
+struct State { s32 (*handler)(); s32 adjustment; };
 struct Track { f32 start, duration; f32 (*curve)(f32); f32 value, from, to; };
 struct Action {
     u8 pad[0x20];
@@ -57,14 +57,14 @@ extern const State D_0070F6E8;
 f32 func_0057F64C(f32);
 void func_003452F8(Actor *, Vec, f32 (*)(f32), f32, f32);
 s32 func_005A2F20(Action *, s128, f32);
-void func_0034C48C(Actor *, void *);
-void func_00331948(Track *);
+s32 func_0034C48C(Actor *, void *);
+f32 func_00331948(Track *);
 s32 func_00351218(Action *);
 s32 func_00339BF0(Actor *, f32);
 void func_00330E9C(void *);
-void func_0033E804(Actor *, s32, f32, f32);
+s32 func_0033E804(Actor *, s32, f32, f32);
 s32 func_003439A0(Actor *, s32);
-void func_005A3920(Action *);
+s32 func_005A3920(Action *);
 
 static inline void UpdateShake(Track *x, Track *y)
 {
@@ -88,7 +88,7 @@ static inline void FloatAtSurface(Action *self)
     }
 }
 
-void func_005A2CD8(Action *self)
+s32 func_005A2CD8(Action *self)
 {
     Actor *actor = self->actor;
     if (--self->delay == 0) {
@@ -98,8 +98,7 @@ void func_005A2CD8(Action *self)
         point = __builtin_mips5900_vadd(15, point, ahead, point);
         if (func_005A2F20(self, WithY((s128)point, actor->surface - 3.0f), 8.0f)) {
             D_00697220->rig->parts->node->lens->zoom = 0.3f;
-            func_0034C48C(actor, D_00697220->target);
-            return;
+            return func_0034C48C(actor, D_00697220->target);
         }
     }
     D_00697220->shakeX = self->shake[0].value;
@@ -107,15 +106,13 @@ void func_005A2CD8(Action *self)
     UpdateShake(&self->shake[0], &self->shake[1]);
     if (--self->frames == 0) {
         __builtin_memcpy(&self->next, &D_0070F6E8, sizeof(State));
-        func_00351218(self);
-        return;
+        return func_00351218(self);
     }
     if (!func_00339BF0(actor, 1.0f)) {
         func_00330E9C(self->owner);
-        func_0033E804(self->actor, 2, 0.0f, 0.0f);
-        return;
+        return func_0033E804(self->actor, 2, 0.0f, 0.0f);
     }
     FloatAtSurface(self);
-    func_005A3920(self);
+    return func_005A3920(self);
 }
 }

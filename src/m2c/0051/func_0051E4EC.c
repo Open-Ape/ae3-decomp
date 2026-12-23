@@ -2,7 +2,7 @@
 
 extern s32 *D_00649434;
 u32 func_003B7820(s32);
-u8 *func_003AFDD8(s32, u16, s32, s32);
+u8 *func_003AFDD8(s32, u16, s32, s64);
 s32 func_003B7840(s32, u8 *);
 s32 memcpy(void *, void *, s32);
 

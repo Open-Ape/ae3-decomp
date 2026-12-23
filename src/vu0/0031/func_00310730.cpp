@@ -2,6 +2,9 @@
 // each object found with that point.
 #include "common.h"
 
+/* matching device: the returned matrix is built in its place; an assignment would copy it there. */
+inline void *operator new(__SIZE_TYPE__, void *p) throw() { return p; }
+
 /* matching device: -mvu0-use-vf1-vf31 and vf0 for the origin of a joint. */
 typedef float Vec __attribute__((vector_size(16)));
 register Vec unit asm("vf0");
@@ -45,8 +48,8 @@ struct HitList {
 
 extern "C" {
 extern const Name D_00706360, D_00706380;
-void func_00277E6C(Matrix *, void *, const Name &) throw();
-void func_0028552C(HitList *, Vec, void *, s32, f32) throw();
+Matrix func_00277E6C(void *, const Name &) throw();
+void func_0028552C(HitList *, Vec, f32, void *, s32) throw();
 }
 
 static inline Vec operator*(const Matrix &m, Vec p)
@@ -73,7 +76,7 @@ extern "C" void func_00310730(State *self)
 {
     Matrix m;
     Name name = D_00706360;
-    func_00277E6C(&m, self->model, name);
+    new (&m) Matrix(func_00277E6C(self->model, name));
 
     s128 lo = D_00706380.lo;
     s128 hi = D_00706380.hi;
@@ -95,12 +98,12 @@ extern "C" void func_00310730(State *self)
     /* matching device: hold the first point as a quadword and keep it out of the last row's register. */
     asm("" : "=r"(first) : "0"(o), "j"(last));
 
-    func_00277E6C(&m, self->model, name);
+    new (&m) Matrix(func_00277E6C(self->model, name));
     Vec second = m * unit;
     Vec middle = scale(add(second, (Vec)first), 0.5f);
 
     HitList list;
-    func_0028552C(&list, middle, self->owner, 1, 3.0f);
+    func_0028552C(&list, middle, 3.0f, self->owner, 1);
     for (s32 i = 0; i < list.count; ++i)
         list.items[i].object->apply(self->owner, 0, list.items[i].part, middle);
 }

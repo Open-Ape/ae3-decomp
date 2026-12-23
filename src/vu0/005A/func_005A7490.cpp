@@ -104,7 +104,6 @@ s32 func_0036F508(Random *, s32, s32);
 /* matching device: the result is s32 here and a pointer in the definition. */
 s32 func_0033CD88(Actor *, s32);
 void func_003451C0(Actor *, f32);
-/* matching device: the result is unused here and int in the definition. */
 void func_003455A4(Actor *, f32, f32);
 void func_005A782C(Action *, Actor *);
 s32 func_00350988();

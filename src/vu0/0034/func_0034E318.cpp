@@ -89,7 +89,7 @@ static inline void attach(Handle &handle, s128 *position)
     ((Attachment *)func_0016533C(&handle.id))->position = position;
 }
 
-void func_0034E318(Action *self)
+s32 func_0034E318(Action *self)
 {
     /* matching device: vf0 supplies zero and the unit W lane. */
     register Vec unit asm("vf0");
@@ -160,6 +160,6 @@ void func_0034E318(Action *self)
         ((Effect *)func_001652F0(&handle.id))->delay = result;
     }
     __builtin_memcpy(&self->state, &D_00712D08, sizeof(State));
-    func_00351218(self);
+    return func_00351218(self);
 }
 }

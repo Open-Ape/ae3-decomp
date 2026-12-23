@@ -59,8 +59,7 @@ int func_00103E60(void *,char *,char *);
 void func_0010A7FC(void *,int,char *,char *,int);
 /* matching device: the third argument is a string here. */
 void func_0010E2FC(void *,int,char *);
-/* matching device: integer arguments listed before the floats; the registers are the same. */
-void func_0010E024(void *,void *,int,char *,void *,f32,f32,f32);
+void func_0010E024(void *,f32,f32,f32,void *,int,char *,void *);
 void func_001081A8(void *,void *,void *);
 /* matching device: integer third argument here. */
 void func_0010A24C(void *,char *,int,f32);
@@ -235,8 +234,8 @@ extern "C" void func_00481B38(u8 *self)
     F(int,0x98)=count+2;
     func_0010E2FC(self+0x94,1,D_006C14A8);
     f32 limit=D_006C14E4;
-    func_0010E024(self+0x94,self,1,D_006C14B8,self+0x210,1,-limit,limit);
-    func_0010E024(self+0x94,self,1,D_006C14C8,self+0x214,1,-limit,limit);
+    func_0010E024(self+0x94,1,-limit,limit,self,1,D_006C14B8,self+0x210);
+    func_0010E024(self+0x94,1,-limit,limit,self,1,D_006C14C8,self+0x214);
     func_001081A8(self+0x1AC0,self,self+0x94);
     func_0010A24C(self+0x1AC0,D_006C14D8,0,F(f32,0x20C));
     F(bool,0x1F4)=0;

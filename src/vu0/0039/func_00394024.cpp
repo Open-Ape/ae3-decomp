@@ -85,7 +85,7 @@ f32 func_0036DBF4(f32) throw();
 v4sf *func_00441F70(Matrix *, const Matrix *, const Matrix *) throw();
 void func_003A02D8(void *, Matrix *) throw();
 void *func_00221644() throw();
-void func_0028552C(void *, s128, void *, u8, f32) throw();
+void func_0028552C(void *, s128, f32, void *, u8) throw();
 void func_00394024(Self *self);
 }
 
@@ -118,7 +118,7 @@ void func_00394024(Self *self)
         func_003A02D8(self->f7C0, &self->m9D0);
         self->m9D0 = self->m9D0 * RotY(3.141592026f).SetTrans(SetW(MakeVec4(0.0f, 2.0f, 0.0f, 0.0f), 1.0f));
         HitList hits;
-        func_0028552C(&hits, (s128)self->f7D0, self, 1, 20.0f);
+        func_0028552C(&hits, (s128)self->f7D0, 20.0f, self, 1);
         for (s32 i = 0; i < hits.count; i++)
             Call(hits.data[i].target, func_00221644(), hits.data[i].part, self->f910);
     }

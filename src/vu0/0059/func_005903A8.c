@@ -19,7 +19,7 @@ typedef struct { s32 first, second; } State;
 extern const State D_0070C3B8;
 extern s16 D_0070C3C0;
 
-void func_005903A8(void *arg0) {
+s32 func_005903A8(void *arg0) {
     u8 sp[0x30] __attribute__((aligned(16)));
     s16 *var_s0;
     void *voice;
@@ -44,5 +44,5 @@ void func_005903A8(void *arg0) {
     voice = (void *)var_s0 + 0x3D0;
     func_003497A8(voice, (func_00350970() == 0) ? VOICE_LINE(49) : VOICE_LINE(43));
     M2C_FIELD(var_s1, State *, 0x30) = D_0070C3B8;
-    func_00351218(var_s1);
+    return func_00351218(var_s1);
 }

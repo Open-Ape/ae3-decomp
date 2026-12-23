@@ -3,7 +3,7 @@
 typedef float v4sf __attribute__((vector_size(16)));
 register v4sf vz asm("vf0");
 
-void func_00468E24(void *, u128);
+u128 func_00468E24(void *, u128);
 
 /* passes the unit z axis (0, 0, 1, 0) */
 void func_004F24B4(u8 *self)

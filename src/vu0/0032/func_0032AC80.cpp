@@ -58,7 +58,7 @@ Matrix *func_0033A868(Matrix *, State *, s32);
 void func_0033A9D8(State *);
 void func_0034683C(Controller *);
 /* matching device: the definition takes the object as s32. Same registers. */
-void func_00285774(s32, s128, Object *, s32, f32);
+void func_00285774(s32, s128, f32, Object *, s32);
 }
 
 static inline s128 SetY(s128 p, f32 y)
@@ -160,7 +160,7 @@ extern "C" void func_0032AC80(Object *self)
     Vec a = (Vec)SetY(self->position, self->y);
     Vec b = (Vec)SetY(self->delta, self->dy);
     Vec p = __builtin_mips5900_vadd(15, a, b, a);
-    func_00285774(4, Offset(p, 0.0f, 16.0f, 0.0f, 0.0f), self, 0, 13.0f);
+    func_00285774(4, Offset(p, 0.0f, 16.0f, 0.0f, 0.0f), 13.0f, self, 0);
     self->triggered = 0;
     self->center = self->joint.w;
     self->radius = 15.0f;

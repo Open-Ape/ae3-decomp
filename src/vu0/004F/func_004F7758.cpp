@@ -26,7 +26,7 @@ s128 func_0044BD3C(f32, f32, f32, f32);
 v4sf *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 Matrix *func_004585E0(Matrix *, u128);
 s32 func_00267F8C(void *, Matrix *);
-void func_00285774(s32, u128, void *, s32, f32);
+void func_00285774(s32, u128, f32, void *, s32);
 void func_00285EEC(u128, s32, f32, f32);
 }
 
@@ -108,7 +108,7 @@ static inline Matrix Rotate(u128 direction)
 extern "C" void func_004F7758(Obj *self)
 {
     self->previous = self->pos;
-    func_00285774(4, self->pos, self, 0, self->part->radius);
+    func_00285774(4, self->pos, self->part->radius, self, 0);
     Matrix result = Translate(self->pos) * Rotate(self->rotation) * Scale(self->part->scale);
     func_00267F8C(self->model, &result);
     func_00285EEC(self->pos, 0, self->part->range, 80.0f);

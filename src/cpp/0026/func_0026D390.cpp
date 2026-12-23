@@ -82,7 +82,7 @@ s32 func_0028A3D0(s32, char *, char *, s32) throw();
 s32 func_0028A3EC(s32, char *, Name *, char *) throw();
 s32 func_00253074(void) throw();
 s32 func_002530BC(s32, const Name &, char *, f32, f32) throw();
-s32 func_002534CC(s32, s32, const Name &, const Name &) throw();
+void func_002534CC(s32, s32, const Name &, const Name &) throw();
 s32 func_00253494(s32, s32, s32) throw();
 s32 func_0025F0CC(void) throw();
 s32 func_0025F11C(s32, Name *, char *) throw();

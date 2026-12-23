@@ -7,7 +7,7 @@ M2C_UNK func_002801EC(s32, s32);
 s32 func_00281870();
 s32 func_0028197C(s32, QuadwordPair);
 M2C_UNK func_00378B88(void *);
-M2C_UNK func_0037D6B8(void *);
+void func_0037D6B8(void *);
 M2C_UNK func_005E2BD4(void *);
 extern M2C_UNK D_006A2E98;
 extern M2C_UNK D_006B5490;

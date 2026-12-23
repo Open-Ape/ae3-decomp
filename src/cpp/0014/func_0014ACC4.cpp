@@ -77,7 +77,7 @@ void func_0037093C(char *, s32, s32);
 char *func_0012FE40(void *, int);
 char *func_0012FEE8(void *, int);
 void func_00154760(void *);
-void func_00117B04(void *, int, int, f32);
+f32 func_00117B04(void *, int, int, f32);
 void func_00117C20(void *, int, int);
 void func_0038D9CC(void *, int);
 void func_0038DBF8(void *, f32, u8);

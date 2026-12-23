@@ -49,8 +49,10 @@ extern u8 D_848[];
 
 u64 *func_003AD0F8(u64 *p, u64 a, u64 b, u64 c, s32 d, s32 e);
 u64 *func_003AD2B0(u64 *p, u32 a, s32 b, s32 c, s32 d);
-u64 *func_003AFD98(u64 *p, s32 a, s32 b, void *c, s32 d, s32 e);
-u64 *func_003AFE58(u64 *p, s32 reg, u64 data);
+/* matching device: the address is a pointer and the last word has 32 bits here; the definition takes both as 64-bit
+   values and uses their low halves. */
+u64 *func_003AFD98(u64 *p, s32 a, s32 b, void *c, u32 d, s32 e);
+u64 *func_003AFE58(u64 *p, u64 reg, u64 data);
 u64 *func_003B3B40(u64 *p);
 
 u64 *func_003ADEC0(Obj *obj, u64 *p, u32 arg2)

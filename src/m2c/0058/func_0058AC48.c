@@ -22,7 +22,7 @@ static inline f32 minimum(f32 a, f32 b)
     return r;
 }
 
-void func_0058AC48(void *self)
+s32 func_0058AC48(void *self)
 {
     f32 value;
     f32 limit = 359.63998f;
@@ -57,5 +57,6 @@ void func_0058AC48(void *self)
         M2C_FIELD(self, _Bool *, 0x19E) = 0;
     }
     if (func_00344E14(owner))
-        func_0033CD88(owner, 8);
+        return (s32)func_0033CD88(owner, 8);
+    return 0;
 }

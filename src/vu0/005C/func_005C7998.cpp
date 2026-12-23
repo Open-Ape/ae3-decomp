@@ -52,7 +52,7 @@ Words func_0035A17C(Name *);
 s32 func_00267F8C(void *, Matrix *);
 Words func_0037A948();
 void func_00379150(Words, Words, Words);
-void func_00285774(s32, Vec, Self *, s32, f32);
+void func_00285774(s32, Vec, f32, Self *, s32);
 void *func_00268A50(void *);
 s32 func_002460A0(void *, Self *);
 void *func_002689F8(void *);
@@ -180,7 +180,7 @@ void func_005C7998(Self *p)
             Words target = func_0037A948();
             if (leftOf(p->base, target) && !blocked(p)) {
                 Vec offset = (Vec)MakeVec4(10,0,0,0);
-                func_00285774(4, (Vec)__builtin_mips5900_vadd(15,p->pos,offset,p->pos), p, 0, 4);
+                func_00285774(4, (Vec)__builtin_mips5900_vadd(15,p->pos,offset,p->pos), 4, p, 0);
             }
         } else {
             s32 alarm = 0;
@@ -198,7 +198,7 @@ void func_005C7998(Self *p)
                 f32 height = 0;
                 if (p->extra) height = 7;
                 Vec offset = (Vec)MakeVec4(0, height, 0, 0);
-                func_00285774(4, (Vec)__builtin_mips5900_vadd(15,p->pos,offset,p->pos), p, 0, 10);
+                func_00285774(4, (Vec)__builtin_mips5900_vadd(15,p->pos,offset,p->pos), 10, p, 0);
             }
         }
     }

@@ -13,7 +13,7 @@ extern void *callbackGp __asm__("D_00745F84");
 extern const char callbackFormat[] __asm__("D_00721850");
 int WaitSema(int);
 void ExitDeleteThread(void);
-int scePrintf(const char *, ...);
+void scePrintf(const char *, ...);
 
 void _sceCd_cbLoop(void)
 {

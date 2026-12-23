@@ -1,7 +1,9 @@
 #include "common.h"
 
-u8 func_0036F178();
+void func_0036F178();
 
-s32 func_00519E18(void *arg0) {
-    return func_0036F178(arg0);
+void func_00519E18(void *arg0) {
+    func_0036F178(arg0);
+    /* matching device: keeps the last call before the epilogue (retail makes no tail call here). */
+    __asm__("");
 }

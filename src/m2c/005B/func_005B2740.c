@@ -14,9 +14,9 @@ typedef struct {
 
 const State D_00713640;
 void func_003A5C34(int, int);
-void func_00351218(Obj *);
+int func_00351218(Obj *);
 
-void func_005B2740(Obj *p)
+int func_005B2740(Obj *p)
 {
     Owner *owner = p->owner;
     func_003A5C34(p->f34, 1);
@@ -24,5 +24,5 @@ void func_005B2740(Obj *p)
     owner->b477 = 0;
     p->state.first = D_00713640.first;
     p->state.second = D_00713640.second;
-    func_00351218(p);
+    return func_00351218(p);
 }

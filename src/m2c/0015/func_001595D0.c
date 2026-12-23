@@ -13,7 +13,7 @@ extern s32 D_00649DC4;
 s32 func_001019B8(Info001019B8 *);
 s32 func_0036EE88(void);
 s32 func_0036EEBC(void);
-void func_0049A570(char *, s32, s32);
+void func_0049A570(char *, s64, s64);
 s64 GetTimerSystemTime(void);
 s32 func_0015BDE0(void);
 void *func_0015BA58(s32, s32);
@@ -28,7 +28,7 @@ void func_001595D0(void) {
     char buf2[0x80];
     s32 mode;
     s32 pct;
-    s32 a;
+    s64 a;
     s32 n;
     s32 obj;
     u64 now;
@@ -37,8 +37,8 @@ void func_001595D0(void) {
     a = func_0036EE88();
     func_0049A570(buf1, a, func_0036EEBC());
     {
-        s32 x = info.a;
-        s32 y = info.b;
+        s64 x = info.a;
+        s64 y = info.b;
         func_0049A570(buf2, x, y);
     }
     now = GetTimerSystemTime();

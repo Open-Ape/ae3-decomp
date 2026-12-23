@@ -7,7 +7,7 @@
 
 extern "C" {
 s32 func_001E96DC(void) throw();
-s32 func_001DF43C(s32 a, s32 b, u32 c) throw();
+void func_001DF43C(s32 a, s32 b, u32 c) throw();
 #ifdef VERSION_SCPS_15096
 void func_004CDFC0(void *p, unsigned int n) throw();
 #else

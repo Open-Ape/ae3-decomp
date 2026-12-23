@@ -1,13 +1,13 @@
 #include "common.h"
 
-extern s32 (*D_006A3568)(void);
+extern void (*D_006A3568)(void);
 s32 func_00415780(void);
 s32 func_00101584(s32);
 
 void *func_0044E280(s32 bytes) {
     void *result;
     do {
-        s32 (*handler)(void) = D_006A3568;
+        void (*handler)(void) = D_006A3568;
         if (handler == NULL)
             func_00415780();
         handler();

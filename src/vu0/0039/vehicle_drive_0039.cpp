@@ -78,7 +78,7 @@ void func_0039C738(Owner *, const Matrix *, f32, f32);
 void func_003A02D8(Motion *, Matrix *);
 void func_003A0670(Motion *, Vec, Vec);
 void func_003A06F8(Motion *, Vec, Vec);
-void func_00277D0C(void *, const Name *, Matrix *);
+s32 func_00277D0C(void *, const Name *, Matrix *);
 void func_00441F40(Matrix *);
 Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 }

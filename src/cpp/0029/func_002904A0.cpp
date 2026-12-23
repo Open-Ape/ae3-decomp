@@ -17,7 +17,7 @@ struct Result {
 
 extern "C" {
 extern void **D_00691FD4;
-extern int func_00244708(void **object, u128 a, u128 b, void *c, unsigned char d, void *e, unsigned char f);
+extern void func_00244708(void **object, u128 a, u128 b, void *c, unsigned char d, void *e, unsigned char f);
 }
 
 struct B_002904A0 {

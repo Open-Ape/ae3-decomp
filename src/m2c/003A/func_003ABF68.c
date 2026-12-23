@@ -7,7 +7,7 @@ typedef struct {
     f32 *times;
 } Table;
 
-s32 func_003ABAA8(void *, u16 *, Table *);
+void func_003ABAA8(void *, u16 *, Table *);
 u32 func_003ABE60(u16 *, Table *, void *, s32, f32);
 
 s32 func_003ABF68(u16 *key, void *out, s32 flags, Table *data, f32 time)

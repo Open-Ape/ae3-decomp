@@ -4,7 +4,7 @@
 void func_0033449C(void *);
 s32 func_003439A0(void *, int);
 void func_00345570(void *, f32);
-int func_003455A4(void *, f32, f32);
+void func_003455A4(void *, f32, f32);
 extern f32 D_00635488;
 extern void *D_00697CF4;
 

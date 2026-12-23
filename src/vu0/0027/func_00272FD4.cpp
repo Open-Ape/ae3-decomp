@@ -22,7 +22,7 @@ s32 *func_0028A31C(void);
 s32 func_0028A508(s32 *, const char *);
 /* matching device: the packet pointer is typed by quadword here and by doubleword in the definition. */
 s128 *func_0028A8E8(s32 *, s128 *, s32);
-/* matching device: the value is 64-bit here and 32-bit in the definition; the packet pointer is typed by quadword. */
+/* matching device: the packet pointer is typed by quadword here and by doubleword in the definition. */
 s128 *func_003AFE58(s128 *, u64, u64);
 /* matching device: the last argument is 32-bit here and 64-bit in the definition; it sets the order in which the
  * arguments are loaded. The packet pointer is typed by quadword. */

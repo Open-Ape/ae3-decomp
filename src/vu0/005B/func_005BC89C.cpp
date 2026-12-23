@@ -51,7 +51,7 @@ extern f32 D_00635488;
 Matrix *func_0037A1CC(Entry *);
 void func_0037A6EC(f32 *, f32);
 void func_0037A738(f32 *, f32);
-void func_0037A75C(f32 *, f32, f32);
+f32 func_0037A75C(f32 *, f32, f32);
 void func_005BD014(Self *);
 }
 

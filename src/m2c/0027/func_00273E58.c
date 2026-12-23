@@ -10,7 +10,7 @@ typedef struct {
 s32 func_002538E8(void);
 s32 func_00254D28(s32);
 u64 *func_00273BF8(u64 *, s32, u64, u64);
-u64 *func_002740E4(u64 *, u64, u32, u64, u64, u32 *);
+u64 *func_002740E4(u64 *, u64, u64, u64, u64, u32 *);
 s64 func_00283F24(void);
 s64 func_00283F34(void);
 void func_003AFC08(char *);
@@ -20,8 +20,8 @@ void func_003B7798(void *, s32);
 void *func_003B7A00(void *, Key *);
 
 u64 *func_002EAA3C(u64 *);
-u64 *func_002EAADC(u64 *, u64, u32, s32);
-u64 *func_002EAC9C(u64 *, u64, u32, s32, s32, s32, s32);
+u64 *func_002EAADC(u64 *, u64, u64, s32);
+u64 *func_002EAC9C(u64 *, u64, u64, s32, s32, s32, u64);
 
 void func_00273E58(void *table)
 {

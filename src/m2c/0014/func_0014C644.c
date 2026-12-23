@@ -17,7 +17,7 @@ s32 *func_0015DA88(void);
 void func_0015DAD8(s32 *, int, int);
 void func_0015DAE8(s32 *, ...);
 int sprintf(char *, const char *, ...);
-s64 fptodp(float);
+double fptodp(float);
 
 void func_0014C644(void)
 {
@@ -39,7 +39,7 @@ void func_0014C644(void)
         frame = &D_006A5AA4->tracks[0][D_006A59F8->frame];
         frameId = frame->id;
         {
-            s64 value = fptodp(frame->value);
+            double value = fptodp(frame->value);
             /* matching device: hold out in a0 for the formatted call. */
             register char *out asm("a0") = buf;
             /* matching device: hold fmt in s2 for the formatted call. */

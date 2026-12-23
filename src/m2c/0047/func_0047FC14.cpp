@@ -59,7 +59,7 @@ u128 func_0010764C(void *, s32);
 void func_0026AF80(void *, s32);
 void func_0026AF54(void *, f32);
 void func_0026AF28(void *, s128);
-void func_00107440(void *);
+f32 func_00107440(void *);
 void func_0020AF68(Object *);
 
 void func_0047FC14(Object *p)

@@ -26,7 +26,7 @@ void func_0038B164(void *, int, float);
 void func_0038BC28(void *, int, s128);
 void func_0038B954(void *, int, int);
 void func_0038B8E4(void *, int, int);
-void func_0038BB7C(void *, int, float);
+float func_0038BB7C(void *, int, float);
 void func_0038EBB8(Object *, float, float);
 
 static inline void *manager(void)

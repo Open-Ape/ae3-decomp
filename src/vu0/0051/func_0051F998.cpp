@@ -57,7 +57,7 @@ static inline Matrix operator*(const Matrix &a, const Matrix &b)
 /* Layout inferred from the matrix and lookup parameters. */
 struct Shape { u8 pad[0x30]; u8 key[0x24]; s32 index, flags; Matrix local; };
 extern "C" void func_0035A1CC(Matrix *, Vec4 *, Matrix *);
-extern "C" void func_002857AC(s32, Vec, Vec, s32, s32, f32);
+extern "C" void func_002857AC(s32, Vec, f32, Vec, s32, s32);
 
 extern "C" void func_0051F998(Shape *self, Model *model, s32 a, s32 b, s32 mask, u8 skip)
 {
@@ -74,5 +74,5 @@ extern "C" void func_0051F998(Shape *self, Model *model, s32 a, s32 b, s32 mask,
     func_0035A1CC(&rot, &scale, &m);
     Vec axis = __builtin_mips5900_vmulf(15, (Vec)m.y.q, 2.0f, (Vec)m.y.q);
     func_002857AC(self->flags & mask,
-                  __builtin_mips5900_vsub(15, (Vec)m.w.q, (Vec)m.y.q, (Vec)m.w.q), axis, a, b, scale[0]);
+                  __builtin_mips5900_vsub(15, (Vec)m.w.q, (Vec)m.y.q, (Vec)m.w.q), scale[0], axis, a, b);
 }

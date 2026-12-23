@@ -4,7 +4,7 @@
 M2C_UNK (***func_00108280())(M2C_UNK, M2C_UNK);
 s32 func_00271764();
 M2C_UNK func_0035AB88();
-M2C_UNK func_00371424();
+void func_00371424();
 
 void func_0010A3DC(void *arg0) {
     u8 sp[0x20];

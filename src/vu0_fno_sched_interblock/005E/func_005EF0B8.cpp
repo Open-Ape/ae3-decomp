@@ -15,7 +15,7 @@ extern "C" {
 extern const char D_0071A2B0[], D_0071A130[], D_006B5CB8[], D_006B5AC0[];
 void func_0037A738(f32 *, f32);
 f32 func_0037FE68(Path *);
-void func_0037A75C(f32 *, f32, f32);
+f32 func_0037A75C(f32 *, f32, f32);
 void func_0037FAF0(Path *, f32);
 Vec *func_0037FEF8(Path *);
 void func_0037A6DC(f32 *, f32);

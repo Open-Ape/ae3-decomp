@@ -4,7 +4,7 @@
 M2C_UNK func_0041A3B0();
 M2C_UNK func_005B559C();
 M2C_UNK func_005B55E0();
-M2C_UNK func_005B5608();
+void func_005B5608();
 
 void func_0035B6E4(M2C_UNK **arg0) {
     M2C_UNK *var_s0;

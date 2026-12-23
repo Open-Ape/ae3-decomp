@@ -42,7 +42,7 @@ void func_0038EFC8(void *, f32);
 Vec4 func_002ABF5C(void *, s32);
 void func_0038EBB8(void *, f32, f32);
 f32 func_002ABCB4(void *);
-void func_0038DBF8(void *, f32, s32);
+void func_0038DBF8(void *, f32, u8);
 }
 
 extern "C" void func_002B301C(State *self)

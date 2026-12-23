@@ -23,7 +23,7 @@ s32 func_00351218(Actor *);
 u128 func_0047DACC(u128, f32);
 void func_00355A50(void *, u128, f32);
 void func_003451C0(void *, f32);
-s32 func_003455A4(void *, f32, f32);
+void func_003455A4(void *, f32, f32);
 
 s32 func_0058CF80(Actor *self)
 {

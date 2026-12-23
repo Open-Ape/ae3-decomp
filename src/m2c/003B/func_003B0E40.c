@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u64 *func_003AFDD8(u64 *p, s32 qwc, s32 b, s32 c);
+extern u64 *func_003AFDD8(u64 *p, s32 qwc, s32 b, s64 c);
 
 
 

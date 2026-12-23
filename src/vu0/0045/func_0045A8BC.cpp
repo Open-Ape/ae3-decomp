@@ -48,7 +48,7 @@ Matrix func_0010771C(Timeline *, s32);
 s128 func_0010764C(Timeline *, s32);
 Matrix func_00107670(Timeline *, s32);
 s128 func_001076F8(Timeline *, s32);
-void func_00107440(Timeline *);
+f32 func_00107440(Timeline *);
 void func_00441F40(Matrix *);
 void func_00441F70(Matrix *, const Matrix *, const Matrix *);
 Matrix *func_00359F44(Matrix *, const Matrix *);

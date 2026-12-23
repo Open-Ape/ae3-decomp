@@ -7,8 +7,8 @@ typedef struct {
 } State;
 extern u8 D_006354FB;
 extern State *D_006477E8;
-s32 func_00362CD4(s32);
-s32 func_00362D64(s32);
+void func_00362CD4(s32);
+void func_00362D64(s32);
 
 void func_00203D10(void)
 {

@@ -55,16 +55,16 @@ void func_00351324(Self *, void *);
 void func_005998A4(Self *, f32);
 s128 func_0047DACC(s128, f32);
 s128 func_0044BD3C(f32, f32, f32, f32);
-void func_0035179C(Effect *, Body *, s64, s32, s128 *, s128 *, f32);
+void func_0035179C(Effect *, Body *, s64, f32, s32, s128 *, s128 *);
 void func_0031C314(void *, Effect *);
-void func_00351218(Self *);
-void func_005996F4(Self *);
+s32 func_00351218(Self *);
+s32 func_005996F4(Self *);
 extern void *D_00697CF8;
 extern const u8 D_006B2D40[];
 extern const Handler D_0070E550;
 }
 
-extern "C" void func_005994A4(Self *self)
+extern "C" s32 func_005994A4(Self *self)
 {
     f32 scale = 1.0f;
     Body *body = self->body;
@@ -76,8 +76,7 @@ extern "C" void func_005994A4(Self *self)
         scale = 0.4f;
     } else if (self->hidden) {
         __builtin_memcpy(&self->next, &D_0070E550, sizeof(Handler));
-        func_00351218(self);
-        return;
+        return func_00351218(self);
     }
 
     func_005998A4(self, scale);
@@ -93,10 +92,10 @@ extern "C" void func_005994A4(Self *self)
     /* matching device: stage the constructor owner in a1 after loading the size. */
     register Body *ownerArg asm("a1") = owner;
     __asm__("" : "+r"(ownerArg));
-    func_0035179C(effect, ownerArg, self->serial, 0, point, point, size);
+    func_0035179C(effect, ownerArg, self->serial, size, 0, point, point);
     void *manager = D_00697CF8;
     effect->vt = D_006B2D40;
     effect->owner = owner;
     func_0031C314(manager, effect);
-    func_005996F4(self);
+    return func_005996F4(self);
 }

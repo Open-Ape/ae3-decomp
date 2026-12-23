@@ -90,7 +90,7 @@ Vec4 func_00108830();
 void func_00108990(const char *, f32);
 Name func_001089CC();
 void func_00108A08(f32);
-void func_001095BC(void *, s32, Vec, f32, Actor *, s32);
+void func_001095BC(void *, s32, Vec, Actor *, s32, f32);
 void func_0010A474(void *, void *);
 void func_0010ACF0(void *, f32);
 void func_0010B020(void *);
@@ -142,7 +142,7 @@ void func_00491680(Actor *p)
         s128 xy = m2c_ee_ppacw_bits(15.0f, 0.0f);
         s128 zw = m2c_ee_ppacw_bits(0.0f, 0.0f);
         Vec up = (Vec)m2c_ee_ppacw(zw, xy);
-        func_001095BC(p->effect, 4, __builtin_mips5900_vadd(15, pos, up, pos), distance, p, -1);
+        func_001095BC(p->effect, 4, __builtin_mips5900_vadd(15, pos, up, pos), p, -1, distance);
     }
     switch (p->state) {
     case 0: break;

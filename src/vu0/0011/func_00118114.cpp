@@ -96,7 +96,7 @@ extern s128 D_0072DF00, D_0072DF10, D_0072DF20, D_0072DF30, D_0072DF40, D_0072DF
 s128 func_00117A54(void *, s32);
 void func_00117A28(void *, s32, s128);
 void func_00117A68(void *, s32, s128);
-void func_00117B04(void *, s32, s32, f32);
+f32 func_00117B04(void *, s32, s32, f32);
 s32 func_00117E04(s128, s128, s128);
 void func_0012576C(void *, s128, s128);
 void *func_00497C90(s32);

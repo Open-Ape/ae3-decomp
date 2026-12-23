@@ -7,7 +7,7 @@ void func_0038D9CC(Group *, s32);
 void func_0038EBB8(Group *, f32, f32);
 s32 func_0038E4BC(Group *, const char *);
 void func_0038DAC8(Group *, s32, u32);
-void func_0038DC78(Group *, s32, f32, u8);
+void func_0038DC78(Group *, s32, u8, f32);
 extern char D_006F7030[], D_006F7020[], D_006F74F0[], D_006F74F8[], D_006F7018[], D_006F7010[];
 }
 
@@ -26,7 +26,7 @@ struct ButtonHint {
 
     void setLayer(const char *name, f32 value) {
         s32 id = func_0038E4BC(group, name);
-        func_0038DC78(group, id, value, 0);
+        func_0038DC78(group, id, 0, value);
     }
 
     void showOne(const char *hidden, const char *blinking, const char *button) {

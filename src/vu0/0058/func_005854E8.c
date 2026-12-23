@@ -17,7 +17,7 @@ typedef struct {
 
 extern s32 func_00351630(void *);
 extern void func_003452F8(Body *, Vec, void *, f32, f32);
-extern void func_0057F64C(void);
+extern f32 func_0057F64C(f32);
 extern s32 func_00350FA8(void *, void *);
 extern void *func_00344DA0(void *);
 extern Result *func_0031AF8C(void *, void *, s32, f32);
@@ -28,7 +28,7 @@ extern f32 D_00635484;
 
 /* matching device: VU constant register */
 register Vec unit asm("vf0");
-void func_005854E8(Action *self)
+s32 func_005854E8(Action *self)
 {
     u8 buf[0x30];
     Body *body = self->body;
@@ -42,5 +42,5 @@ void func_005854E8(Action *self)
     result->inner->value = 1;
     self->state = D_0070A548;
     self->frames = (s32)(D_00635484 * 34.499996f * 0.016666666f);
-    func_00351218(self);
+    return func_00351218(self);
 }

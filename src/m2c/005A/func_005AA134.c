@@ -18,7 +18,7 @@ extern const StatePair D_007109B8;
 extern M2C_UNK D_007109C0;
 extern M2C_UNK D_007109D0;
 
-void func_005AA134(void *arg0) {
+s32 func_005AA134(void *arg0) {
     u8 sp[0x40] __attribute__((aligned(16)));
     M2C_UNK *name;
     s32 mode;
@@ -53,5 +53,5 @@ void func_005AA134(void *arg0) {
     func_003497A8(owner + 0x3D0, VOICE_LINE(35));
     M2C_FIELD(self, StatePair *, 0x2C) = D_007109B8;
 
-    func_00351218(self);
+    return func_00351218(self);
 }

@@ -3,7 +3,7 @@
 #include "m2c_macros.h"
 void func_0027EFE4();
 void func_0027F0BC();
-s32 func_00512278();
+void func_00512278();
 void func_00513AE0();
 void func_00513B98();
 

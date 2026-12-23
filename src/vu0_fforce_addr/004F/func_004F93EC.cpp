@@ -51,8 +51,6 @@ inline s32 operator-(const iterator &a, const iterator &b) { return a.base() - b
 struct EntryVector;
 extern "C" {
 extern s64 D_006A2F28;
-/* matching device: the radius is declared before the skipped object, which keeps the argument registers and
-   gives the retail load order; the definition has it last. */
 void func_0028552C(Hits *, s128, f32, void *, u8);
 /* matching device: the definition takes the item pointer as a 32-bit integer; the register use is the same. */
 bool func_004FC124(Scene *, const EntryVector *, Item *, s32);

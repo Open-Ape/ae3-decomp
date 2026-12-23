@@ -40,7 +40,7 @@ void func_00165578(Effect *, const Text *, v4sf);
 int func_00276B68(Body *, Name, int, int, f32);
 void func_002767F4(Body *);
 f32 func_002773D4(Body *, int, int);
-Matrix func_00277E6C(Body *, Name);
+Matrix func_00277E6C(Body *, const Name &);
 f32 func_00310D28();
 void func_0031040C(Actor *, Name);
 int func_00316174(void *, int);
@@ -122,7 +122,7 @@ int func_00565BB4(Action *p, int arg)
         return func_00316174(p, arg);
     }
     if (Wrap(p->timer, 120.0f / Tempo()) < p->step) {
-        Matrix m = func_00277E6C(body, D_007068F0);
+        Matrix m = func_00277E6C(body, Name(D_007068F0));
         Spawn(D_00706910, Origin(m));
         func_0031040C(actor, D_00706930);
     }

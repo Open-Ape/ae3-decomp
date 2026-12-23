@@ -9,7 +9,7 @@ f32 func_00345160(void *);
 void func_00345570(void *, f32);
 s32 func_00351218(void *);
 
-void func_0059B044(void *self)
+s32 func_0059B044(void *self)
 {
     void *actor = M2C_FIELD(self, void **, 0x20);
     s32 valid = 1;
@@ -19,7 +19,7 @@ void func_0059B044(void *self)
         func_00345570(actor, 0.0f);
     if (func_00345160(actor) >= 0.5f) {
         M2C_FIELD(self, State *, 0x2C) = D_0070E8E8;
-        func_00351218(self);
+        return func_00351218(self);
     } else {
         Request request;
         request.id = 48;
@@ -27,6 +27,6 @@ void func_0059B044(void *self)
         request.mode = 6;
         if (M2C_FIELD(M2C_FIELD(actor, void **, 4), s32 *, 0x10) != 4)
             request.id = 50;
-        func_0033F41C(actor, &request);
+        return func_0033F41C(actor, &request);
     }
 }

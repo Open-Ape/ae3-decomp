@@ -77,7 +77,7 @@ extern const s128 D_006FB720;
 extern const char D_006FB730[];
 void func_002BD410(s128) throw();
 /* matching device: the list is returned by value here; the definition takes its address as the first argument. */
-HitList func_0028552C(s128, Missile *, s32, f32) throw();
+HitList func_0028552C(s128, f32, Missile *, s32) throw();
 void func_00441F40(Matrix *) throw();
 void func_0035AB88(Name *, const char *) throw();
 /* matching device: the last vector is passed as floats and the result is unused here; the definition takes integers and returns a pointer. */
@@ -138,7 +138,7 @@ extern "C" void func_0054A930(Missile *self)
         }
         func_0036252C(&self->settings->sound, self->position, 64, 64, 0, 0, 0, 1.0f);
         func_002BD410(self->position);
-        HitList hits = func_0028552C(self->position, self, 4, self->settings->radius);
+        HitList hits = func_0028552C(self->position, self->settings->radius, self, 4);
         for (s32 i = 0; i < hits.count; i++) {
             Target *target = hits.data[i].target;
             Matrix joint;

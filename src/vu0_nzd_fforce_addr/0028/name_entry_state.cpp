@@ -198,7 +198,7 @@ void func_0028B2E4(Panel *) throw();
 void func_0028B4B8(Panel *, f32) throw();
 void func_0028B4CC(Panel *, f32) throw();
 /* matching device: the result is unused and declared void here; the definition returns f32. */
-void func_0028B4F8(Panel *) throw();
+f32 func_0028B4F8(Panel *) throw();
 void func_0028E3EC(Panel *, const char *) throw();
 const char *func_0028E500(Panel *) throw();
 s32 func_0028E5E4(Panel *) throw();

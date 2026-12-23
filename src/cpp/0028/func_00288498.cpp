@@ -4,7 +4,7 @@
 #include "sprite_layer.h"
 
 extern "C" {
-bool func_0028843C(s32 layer) throw(); /* is there a layer of that number? */
+s32 func_0028843C(s32 layer) throw(); /* is there a layer of that number? */
 extern SpriteLayer *D_00650BB0[]; /* 34 layers */
 
 bool func_00288498(s32 layer, s32 textures, s32 sprites)

@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern int scePrintf(const char *, ...);
+extern void scePrintf(const char *, ...);
 extern const char D_00727C28[];
 extern const char D_00727D08[];
 extern const char D_00727D38[];

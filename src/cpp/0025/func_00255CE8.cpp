@@ -10,9 +10,9 @@ struct Fn {
 extern "C" {
 void *memmove(void *dst, const void *src, unsigned int n) throw();
 Fn func_0050C4E4(Obj **first, Obj **last, Fn f) throw();
-s32 func_0050C6A8(void *v) throw();
+void func_0050C6A8(void *v) throw();
 s32 func_0036D7FC(void *lock) throw();
-s32 func_0036D5A8(void *lock) throw();
+void func_0036D5A8(void *lock) throw();
 }
 
 template <class T>

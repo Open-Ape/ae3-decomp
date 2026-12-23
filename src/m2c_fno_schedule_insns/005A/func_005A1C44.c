@@ -5,7 +5,7 @@ s32 func_00351218();
 typedef struct { s32 a, b; } State;
 extern State D_0070F7D8;
 
-void func_005A1C44(void *arg0) {
+s32 func_005A1C44(void *arg0) {
     f32 var_f0;
     u8 *temp_t6;
 
@@ -42,5 +42,5 @@ void func_005A1C44(void *arg0) {
     s32 second = D_0070F7D8.b;
     M2C_FIELD(self, s32 *, 0x30) = first;
     M2C_FIELD(self, s32 *, 0x34) = second;
-    func_00351218(self);
+    return func_00351218(self);
 }

@@ -5,7 +5,7 @@ void func_0010CD14();
 void func_0010D080();
 void func_0020AF68();
 s32 func_00221668();
-void func_0028565C(void *, s128, s128, void *, M2C_UNK, f32);
+void func_0028565C(void *, s128, s128, f32, void *, M2C_UNK);
 typedef struct { s128 a,b; } Name;
 Name func_0035AB88(const char *);
 void func_0044BE94();
@@ -65,7 +65,7 @@ void func_00475694(void *arg0) {
         if (tooFar & 0xFF) {
             end = EE_qmfc2_ni(EE_vsub_xyzw((s128) M2C_FIELD(arg0, s128 *, 0xF0), MULT(M2C_FIELD(arg0, s128 *, 0x100), radius)));
         }
-        func_0028565C(sp, start, end, arg0, 4, 4.0f);
+        func_0028565C(sp, start, end, 4.0f, arg0, 4);
         if (M2C_FIELD(sp, s32 *, 0x4) > 0) {
             i = 0;
             do {

@@ -2,7 +2,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_0028552C(void *, s128, void *, u8, f32);
+void func_0028552C(void *, s128, f32, void *, u8);
 void func_0044BE94();
 
 void func_0031BE0C(void *arg0) {
@@ -16,7 +16,7 @@ void func_0031BE0C(void *arg0) {
 
     var_s3 = 0;
     temp_t7 = M2C_FIELD(arg0, void **, 0x24);
-    func_0028552C(sp, M2C_FIELD(temp_t7, s128 *, 0), 0, 4, M2C_FIELD(temp_t7, f32 *, 0x10));
+    func_0028552C(sp, M2C_FIELD(temp_t7, s128 *, 0), M2C_FIELD(temp_t7, f32 *, 0x10), 0, 4);
     if (M2C_FIELD(sp, s32 *, 0x4) > 0) {
 loop_1:
         temp_s2 = var_s3 * 8;

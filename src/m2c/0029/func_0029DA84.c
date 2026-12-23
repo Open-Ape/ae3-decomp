@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "quadword_pair.h"
 
-M2C_UNK func_002725A8();
+void func_002725A8();
 M2C_UNK func_002ABCA0(s32, f32, f32);
 M2C_UNK func_00362178(const QuadwordPair *);
 M2C_UNK func_0038BE60(M2C_UNK *, void (*)(void));

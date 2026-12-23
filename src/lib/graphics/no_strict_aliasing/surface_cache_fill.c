@@ -29,7 +29,7 @@ extern u64 *func_003B3D80(void *heap);
 extern s32 func_003B3D88(void *heap, u64 *end);
 extern s32 func_003AFB68(void *table, s32 index);
 /* matching device: narrow arguments as in the other packet writers; the definition takes wider ones. */
-extern u64 *func_003AFD98(u64 *packet, u16 qwc, u8 tag, u32 address, u32 vif0, u32 vif1);
+extern u64 *func_003AFD98(u64 *packet, u16 qwc, u8 tag, s64 address, u32 vif0, s64 vif1);
 extern u64 *func_003BBDC8(u64 *packet, void *camera, void *fog);
 extern u64 *func_003BBF80(u64 *packet, Context *context, Surface *surface, void *fog, void *lights, s32 skinned, s32 later);
 extern u64 *func_003BC278(u64 *packet, Material *material, void *camera, void *lights);
@@ -70,9 +70,9 @@ void func_003BB8E8(Cached *cached, Context *context, Modifier *modifier)
             skinned = 1;
             u32 address = func_003AFB68(cached->skin, used);
             used++;
-            packet = func_003AFD98(packet, 6, 0x30, address, 0x01000101, 0x6C068001);
+            packet = func_003AFD98(packet, 6, 0x30, (s32)address, 0x01000101, 0x6C068001);
             packet = func_003AFD98(packet, 0, 0x10, 0, 0x64018000, 0x11);
-            packet = func_003AFD98(packet, 1, 0x30, (u32)D_007214A0, 6, 0x60028007);
+            packet = func_003AFD98(packet, 1, 0x30, (s32)(u32)D_007214A0, 6, 0x60028007);
         }
         packet = func_003BBF80(packet, context, surface, fog, lights, skinned, i != 0);
         packet = func_003BC278(packet, material, camera, lights);

@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u64 *func_003AFDD8(u64 *p, s32 qwc, s32 b, s32 c);
+extern u64 *func_003AFDD8(u64 *p, s32 qwc, s32 b, s64 c);
 
 /* GIF packet: REGLIST tag (NREG 4: PRIM, RGBAQ, XYZ2, XYZ2), sprite with alpha blend */
 u64 *func_003B0A48(u64 *p, u64 xyz1, u64 xyz2, u64 rgba) {

@@ -30,9 +30,9 @@ void func_001E7464(Caption *, s32);
 void func_001E7484(Caption *, s32);
 void func_001E7490(Caption *, s32);
 // matching device: the definition returns the previous scale, which is not used here
-void func_001E74AC(Caption *, f32 scale);
-void func_001E4A64(Caption *, u32 layer, f32 r, f32 g, f32 b, f32 a, f32 time);
-void func_001E4BC4(Caption *, u32 layer, f32 r, f32 g, f32 b, f32 a, f32 time);
+f32 func_001E74AC(Caption *, f32 scale);
+void func_001E4A64(Caption *, f32 r, f32 g, f32 b, f32 a, f32 time, u32 layer);
+void func_001E4BC4(Caption *, f32 r, f32 g, f32 b, f32 a, f32 time, u32 layer);
 extern s32 D_006318A8; // handle of the caption on screen
 }
 
@@ -66,8 +66,8 @@ static inline void Show(const char *name)
     func_001E74AC(func_003704E8(D_006318A8), one);
 
     Caption *caption = func_003704E8(D_006318A8);
-    func_001E4BC4(caption, 2, one, one, one, one, zero);
-    func_001E4A64(caption, 2, one, one, one, one, zero);
+    func_001E4BC4(caption, one, one, one, one, zero, 2);
+    func_001E4A64(caption, one, one, one, one, zero, 2);
 #ifdef VERSION_SCPS_15096
     func_001E7464(func_003704E8(D_006318A8), 1);
 #else

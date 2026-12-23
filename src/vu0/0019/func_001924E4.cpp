@@ -94,7 +94,7 @@ extern "C" void func_0017EB50(Vertical *, int, f32, f32, f32, f32);
 extern "C" s128 func_001909C8(const v4sf *, f32);
 extern "C" s128 func_00235940(void *, s128);
 struct Key { u128 q; };
-extern "C" s32 func_00276600(Body *, Key);
+extern "C" void func_00276600(Body *, Key);
 
 extern "C" s32 func_001924E4(Self *p)
 {

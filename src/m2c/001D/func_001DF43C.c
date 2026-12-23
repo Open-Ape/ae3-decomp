@@ -52,14 +52,14 @@ void func_003AFC08(Args *);
 s32 func_003B7A00(void *, Args *);
 s32 func_003B76D0(void *, s32);
 u32 func_003B7740(void *, f32);
-void *func_003AFE58(void *, s32, u64);
-void *func_003AFE00(void *, u64);
-u64 func_003AFB68(s32, s32);
+void *func_003AFE58(void *, u64, u64);
+void *func_003AFE00(void *, s32);
+s32 func_003AFB68(s32, s32);
 u64 func_003B11D0(s32, s32, s32, s32, f32);
 u64 func_003B1248(s32, s32, s32);
 u64 func_003B1230(s32, s32);
 void *func_003B0AA8(void *, u64, u64, u64, u64, u64);
-s32 func_003B7798(void *, void *);
+void func_003B7798(void *, void *);
 
 static inline u8 isSpecial(void *mgr, u16 id)
 {

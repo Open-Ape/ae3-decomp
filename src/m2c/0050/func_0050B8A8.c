@@ -1,16 +1,14 @@
 #include "common.h"
 
-volatile unsigned int func_0050B8A8(void *arg0, void *arg1)
+void func_0050B8A8(void *arg0, void *arg1)
 {
-  s32 new_var2;
-  s8 *new_var;
-  new_var = (s8 *) arg0;
-  if (1)
-  {
-    new_var2 = *((s32 *) (((s8 *) arg1) + 0xC));
-    *((s32 *) (new_var + 0)) = (s32) (*((s32 *) (((s8 *) arg1) + 0)));
-    *((s32 *) (new_var - -0xC)) = (s32) new_var2;
-  }
-  *((s32 *) (4 + new_var)) = (s32) (*((s32 *) (((s8 *) arg1) + 4)));
-  *((s32 *) (new_var + 8)) = (s32) (*((s32 *) (((s8 *) arg1) + 8)));
+  s32 *to = arg0;
+  s32 *from = arg1;
+  s32 first = from[0];
+  s32 last = from[3];
+
+  to[0] = first;
+  to[3] = last;
+  to[1] = from[1];
+  to[2] = from[2];
 }

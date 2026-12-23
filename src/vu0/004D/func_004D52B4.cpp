@@ -81,8 +81,8 @@ const CamMtx *func_003BAF68(Camera *);
 void func_00441F40(Matrix *);
 Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 f32 func_0036DA14(f32);
-void func_004D5BD8(Marker *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
-void func_004D5DBC(Marker *, s32, f32, f32, f32, f32, f32, f32, f32, f32);
+void func_004D5BD8(Marker *, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+void func_004D5DBC(Marker *, f32, f32, f32, f32, f32, f32, f32, f32, s32);
 }
 
 static inline void multiply(Matrix &out, const Matrix *a, const Matrix *b)
@@ -237,27 +237,27 @@ extern "C" void func_004D52B4(Marker *self)
 
     switch (self->kind) {
     case 1:
-        func_004D5BD8(self, 1, 1, x, y, -spacing * 0.25f, 0, width, height, alpha, intensity);
-        func_004D5BD8(self, 5, 0, x, y, spacing * 0.25f, 0, width, height, alpha, intensity);
+        func_004D5BD8(self, x, y, -spacing * 0.25f, 0, width, height, alpha, intensity, 1, 1);
+        func_004D5BD8(self, x, y, spacing * 0.25f, 0, width, height, alpha, intensity, 5, 0);
         break;
     case 2: {
         /* matching device: stage the two final float arguments before the position and size. */
         register f32 opacity asm("$f18") = alpha;
         register f32 strength asm("$f19") = intensity;
-        func_004D5BD8(self, 1, 1, x, y, -spacing * 0.5f, 0, width, height, opacity, strength);
-        func_004D5BD8(self, 1, 0, x, y, 0, 0, width, height, alpha, intensity);
-        func_004D5BD8(self, 0, 0, x, y, spacing * 0.5f, 0, width, height, alpha, intensity);
+        func_004D5BD8(self, x, y, -spacing * 0.5f, 0, width, height, opacity, strength, 1, 1);
+        func_004D5BD8(self, x, y, 0, 0, width, height, alpha, intensity, 1, 0);
+        func_004D5BD8(self, x, y, spacing * 0.5f, 0, width, height, alpha, intensity, 0, 0);
         break;
     }
     case 3:
         return;
     case 4:
-        func_004D5DBC(self, 1, x, y, spacing * 0.25f + self->offsetX, self->offsetY,
-                      width * 3.0f, height, alpha, self->fade);
+        func_004D5DBC(self, x, y, spacing * 0.25f + self->offsetX, self->offsetY, width * 3.0f,
+                      height, alpha, self->fade, 1);
         break;
     case 5:
-        func_004D5DBC(self, 0, x, y, spacing * 0.25f + self->offsetX, self->offsetY,
-                      width * 4.0f, height, alpha, self->fade);
+        func_004D5DBC(self, x, y, spacing * 0.25f + self->offsetX, self->offsetY, width * 4.0f,
+                      height, alpha, self->fade, 0);
         break;
     }
 }

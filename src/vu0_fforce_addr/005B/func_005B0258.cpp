@@ -49,7 +49,7 @@ Item *func_00321658(Motion *);
 Item *func_0020B8F0(Item *);
 Item *func_003216BC(void);
 Item *func_0020BC3C(Item *, s32, f32);
-void func_00322234(void);
+s32 **func_00322234(void);
 void func_0033F160(Motion *, Actor *);
 void func_00350820(void);
 Motion *func_003508DC(Player *, s32, s32, u128, u128);

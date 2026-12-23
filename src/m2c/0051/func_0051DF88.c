@@ -47,9 +47,9 @@ s32 func_0028469C(void *db, s32 w, s32 h, s32 a, s32 b, u64 c, u8 d);
 s32 func_00284A28(void *env, s32 w, s32 h, s32 a, s32 b, u64 c, s32 d, u8 e);
 s32 func_00284D1C(void *env, u64 w, u64 h);
 s32 func_00284EAC(void *env, s32 w, s32 h, u64 c, s32 d);
-s32 FlushCache(s32);
+void FlushCache(s32);
 
-s32 func_0051DF88(DBuff *db, s32 w, s32 h, s32 a, s32 b) {
+void func_0051DF88(DBuff *db, s32 w, s32 h, s32 a, s32 b) {
     db->width = w;
     db->height = h;
 #ifndef VERSION_SCPS_15096
@@ -86,5 +86,5 @@ s32 func_0051DF88(DBuff *db, s32 w, s32 h, s32 a, s32 b) {
     db->g298 = 0x5160D;
     db->g2A0 = 0x47;
     func_00284EAC(db->env2A8, w, h, db->pages, db->u340);
-    return FlushCache(0);
+    FlushCache(0);
 }

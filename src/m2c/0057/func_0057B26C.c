@@ -14,10 +14,12 @@ typedef struct {
 
 extern const State D_007088C0;
 s32 func_00314B14(void *);
-void func_0057B2F4(State *, Obj *, void *, s32);
+int func_0057B2F4(State *, Obj *, void *, s32);
 
-void func_0057B26C(Obj *p, s32 arg)
+int func_0057B26C(Obj *p, s32 arg)
 {
+    int result;
+
     if (!p->f90) {
         u8 ok = func_00314B14(p->f1C);
         if (ok) {
@@ -29,6 +31,7 @@ void func_0057B26C(Obj *p, s32 arg)
             copy.second = next.second;
         }
     }
-    func_0057B2F4(&p->state, p, p->f10, arg);
+    result = func_0057B2F4(&p->state, p, p->f10, arg);
     p->f34 = 0;
+    return result;
 }

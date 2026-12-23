@@ -99,8 +99,7 @@ void *func_002410F8();
 /* matching device: the name and model are passed here; the definition takes only the first argument. */
 void func_00241200(void *, const Name &, Model *);
 Node *func_00268AA4(Model *);
-/* matching device: the result is unused here; the definition returns an s32. */
-void func_002564AC(Node *, const Name &, Matrix *);
+s32 func_002564AC(Node *, const Name &, Matrix *);
 void _ZN11ClutBlender10initializeEPKcb(Blender *, const char *, bool);
 void func_0023FD3C(Blender *, const char *, const char *, f32);
 void func_0023FEB8(Blender *);

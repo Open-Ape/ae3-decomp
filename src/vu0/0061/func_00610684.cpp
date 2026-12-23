@@ -38,8 +38,7 @@ f32 func_0044C3A8(Vec);
 u128 func_0047DACC(u128, f32);
 void func_00165578(Handle *, const Name *, u128);
 s32 func_001651E4(Handle *);
-/* matching device: preserve the qualified return used by the handle resolver. */
-volatile unsigned short func_001652A8(u16 *);
+void *func_001652A8(u16 *);
 s128 func_0044BD3C(f32, f32, f32, f32);
 
 void func_00610684(Task *self)
@@ -62,7 +61,7 @@ void func_00610684(Task *self)
             /* matching device: limit scheduling across this point. */
             while (0) {}
             if (func_001651E4(&id)) {
-                u8 *object = (u8 *)(u32)func_001652A8(&id.index);
+                u8 *object = (u8 *)func_001652A8(&id.index);
                 FIELD(object, s128, 0x40) = func_0044BD3C(1.0f, 1.0f, 1.0f, 0.8f);
             }
         }

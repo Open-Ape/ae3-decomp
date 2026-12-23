@@ -20,11 +20,10 @@ typedef struct {
     s32 tens;
 } Timer;
 
-/* matching device: the pointer types are inferred here; the definitions use other types, and func_0038DBF8 takes the
- * float before the integer. */
+/* matching device: the pointer types are inferred here; the definitions use other types. */
 void func_0038D9CC(void *, s32);
 void func_0038DAC8(void *, s32, s32);
-void func_0038DBF8(void *, s32, f32);
+void func_0038DBF8(void *, f32, u8);
 void func_0038EBB8(void *, f32, f32);
 void func_0038EFC8(void *, f32);
 void func_0038F028(void *, s32, f32);
@@ -38,7 +37,7 @@ void func_0013273C(Timer *timer, f32 x, f32 y, f32 alpha) {
 
     func_0038D9CC(timer->group, 8);
     func_0038EBB8(timer->group, x, y);
-    func_0038DBF8(timer->group, 0, alpha);
+    func_0038DBF8(timer->group, alpha, 0);
     func_0038EFC8(timer->group, progress);
     if (timer->frame > 0) {
         func_0038F028(timer->group, timer->start_mark, timer->anim_frame);

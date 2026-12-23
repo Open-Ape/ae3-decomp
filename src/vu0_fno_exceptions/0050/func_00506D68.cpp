@@ -46,7 +46,7 @@ f32 func_0036DBF4(f32); /* cosine */
 Matrix *func_00359EF8(Matrix *, u128 eye, u128 target, u128 up);
 Matrix *func_00359F44(Matrix *, const Matrix *);
 f32 func_003C0A48(const u128 *, const u128 *); /* squared distance */
-u64 *func_003AFE58(u64 *, u64 reg, s32 value);
+u64 *func_003AFE58(u64 *, u64 reg, u64 value);
 void func_00505DD0(ItemState *);
 void func_005066C0(Item *, u128 position, u128 color, s32 id, f32 radius);
 void func_005062DC(Item *, const Matrix &, u128 color, s32 id);
@@ -90,7 +90,7 @@ static inline u64 *setState(u64 *p, const ItemState &state)
 {
     /* matching device: read the flag before the default is set. */
     bool depthOff = state.depthOff;
-    s32 test = 0x11001;
+    u64 test = 0x11001;
     if (depthOff)
         test = 0x11000;
     p = func_003AFE58(p, 0x47, test | (state.blend ? 0x60000 : 0x20000));

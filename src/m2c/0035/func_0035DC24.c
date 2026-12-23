@@ -50,7 +50,7 @@ void func_003F7008(void *, void *);
 void func_003F7150(void *, s32);
 void func_003F7708(void *);
 void func_003F7CC8(void *);
-void func_003F7D58(void *);
+s32 func_003F7D58(void *);
 void func_003F7E38(void *);
 
 void func_0035DC24(Slot *s) {

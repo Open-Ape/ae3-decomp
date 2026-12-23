@@ -32,8 +32,8 @@ extern const Name D_006F8E90, D_006F8EB0;
 Output *func_002BD32C(s32);
 void func_00441F40(Matrix *);
 void *func_00268AA4(void *);
-void func_002564AC(void *, const Name &, Matrix *);
-void func_00277D0C(MatrixOwner *, const Name &, Matrix *);
+s32 func_002564AC(void *, const Name &, Matrix *);
+s32 func_00277D0C(MatrixOwner *, const Name &, Matrix *);
 }
 
 extern "C" void func_002BC154(MatrixOwner *self, s32 index)

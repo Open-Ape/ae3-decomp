@@ -55,7 +55,7 @@ extern "C" {
 extern Settings *D_00631638;
 extern s64 D_006A2F28;
 extern const s128 D_006C2E20;
-void func_0028565C(Results *, s128, s128, void *, u8, f32);
+void func_0028565C(Results *, s128, s128, f32, void *, u8);
 void func_0044BE94(Results *);
 Name func_0035AB88(const char *);
 Handle func_00165518(const Name &, s128, s128);
@@ -80,7 +80,7 @@ static inline s32 notify(Target *target, void *source, s32 part, const Message *
 extern "C" void func_0048E938(Object *p)
 {
     Results hits;
-    func_0028565C(&hits, p->position, advance(p->position, p->velocity, p->dt), p->owner, 4, D_00631638->radius);
+    func_0028565C(&hits, p->position, advance(p->position, p->velocity, p->dt), D_00631638->radius, p->owner, 4);
     for (s32 i = 0; i < hits.count; ++i) {
         Message message(vec4(0.0f, 0.0f, 1.0f, 0.0f), 0, 20.0f, D_006C2E20, nextSerial());
         notify(hits.items[i].target, p, hits.items[i].part, &message);

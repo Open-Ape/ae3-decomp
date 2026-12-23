@@ -42,7 +42,7 @@ void func_00371424(Table *, const Name &, s32);
 void func_00517E14(void **, void **, void **);
 void func_00518328(void *);
 void func_002715B0(const char *);
-void func_0026FAA0(Player *, f32);
+f32 func_0026FAA0(Player *, f32);
 void func_00271964(PlayStatusBackup *);                              // its destructor
 void func_00517E94(Snapshot *, s32, Player *, const char *) throw(); // Snapshot constructor
 void func_0051840C(Table *);

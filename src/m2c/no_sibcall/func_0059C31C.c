@@ -11,7 +11,7 @@ static inline u128 MakeVec4(f32 x, f32 y, f32 z, f32 w)
     return (u128)__builtin_mips5900_ppacw(zw, xy);
 }
 
-void func_00335F9C(void *);
+int func_00335F9C(void *);
 
 typedef struct {
     u8 pad[0xD0];
@@ -26,7 +26,7 @@ typedef struct {
     s32 f24;
 } Object;
 
-void func_0059C31C(Object *self)
+int func_0059C31C(Object *self)
 {
     Body *b = self->body;
     s32 keep = self->f24;
@@ -34,5 +34,5 @@ void func_0059C31C(Object *self)
     if (keep == 0) {
         b->qD0 = MakeVec4(0.0f, 3.0f, 0.0f, 0.0f);
     }
-    func_00335F9C(b);
+    return func_00335F9C(b);
 }

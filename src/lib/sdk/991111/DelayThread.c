@@ -13,8 +13,8 @@ extern s32 D_0072B348;
 extern s32 CreateSema(SemaParam *p);
 extern s32 DeleteSema(s32 sema);
 extern s32 WaitSema(s32 sema);
-extern s32 TimerUSec2BusClock(s32 a, s32 usec);
-extern s32 SetTimerAlarm(s32 ticks, void *handler, s32 arg);
+extern u64 TimerUSec2BusClock(u32 sec, u32 usec);
+extern s32 SetTimerAlarm(u64 clock, void *handler, void *common);
 extern void _DelayThreadHandler(void);
 
 s32 DelayThread(s32 usec)
@@ -35,7 +35,7 @@ s32 DelayThread(s32 usec)
     if (sema < 0) {
         return 0x80008003;
     }
-    alarm = SetTimerAlarm(TimerUSec2BusClock(0, usec), _DelayThreadHandler, sema);
+    alarm = SetTimerAlarm(TimerUSec2BusClock(0, usec), _DelayThreadHandler, (void *)sema);
     if (alarm < 0) {
         DeleteSema(sema);
         return alarm;

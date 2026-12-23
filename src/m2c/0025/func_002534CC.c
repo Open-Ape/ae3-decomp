@@ -10,8 +10,8 @@ typedef struct {
     Item **f14;
 } Owner;
 
-s32 func_00252E64(s32, s32, s32);
+void func_00252E64(s32, s32, s32);
 
-s32 func_002534CC(Owner **arg0, s32 arg1, s32 arg2, s32 arg3) {
-    return func_00252E64((*arg0)->f14[arg1]->f4, arg2, arg3);
+void func_002534CC(Owner **arg0, s32 arg1, s32 arg2, s32 arg3) {
+    func_00252E64((*arg0)->f14[arg1]->f4, arg2, arg3);
 }

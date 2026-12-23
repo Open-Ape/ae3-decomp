@@ -10,7 +10,7 @@ void func_005A0FD0(void *arg0) {
     func_00339608(arg0);
 }
 
-void func_005AD580();
-void func_005AD56C(void *arg0) {
-    func_005AD580(arg0);
+int func_005AD580();
+int func_005AD56C(void *arg0) {
+    return func_005AD580(arg0);
 }

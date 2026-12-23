@@ -1,11 +1,11 @@
 // func_005A6668: calls the pointer-to-member at +0x2C.
 struct X;
-typedef void (X::*Fn)();
+typedef int (X::*Fn)();
 struct X {
     char pad0[0x2C];
     Fn fn;
 };
-extern "C" void func_005A6668(X *self)
+extern "C" int func_005A6668(X *self)
 {
-    (self->*self->fn)();
+    return (self->*self->fn)();
 }

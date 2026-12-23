@@ -12,7 +12,7 @@ typedef struct {
     u64 REGS;
 } sceGifTag;
 
-s32 scePrintf(const char *, ...);
+void scePrintf(const char *, ...);
 extern char D_00727BF8[];
 
 #define D2_CHCR ((volatile u32 *)0x1000A000)

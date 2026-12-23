@@ -47,7 +47,7 @@ extern "C" {
 void _ZdlPv(void *);
 s32 func_0020B944(s32);
 void func_00378B88(void **);
-s32 func_0037D6B8(void *);
+void func_0037D6B8(void *);
 Fn func_00612054(iterator, iterator, Fn);
 void func_006120A8(s32, s32);
 extern void *D_006A2E98;

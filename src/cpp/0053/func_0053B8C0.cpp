@@ -58,7 +58,7 @@ void func_00626C68(Str *s) throw();
 void func_0053C5E4(Iter *i, Node *n) throw();
 Iter func_0053C52C(WindowMap *m, const Str &k) throw();
 Window *&func_0053C444(WindowMap *m, const Str &k) throw();
-void func_0038DBF8(Layout *, s32, f32) throw();
+void func_0038DBF8(Layout *, f32, u8) throw();
 void func_0038EBB8(Layout *, f32, f32) throw();
 }
 
@@ -100,7 +100,7 @@ struct Screen {
     void show(Str name, f32 alpha, f32 x)
     {
         Window *w = window(name);
-        func_0038DBF8(w->layout, 0, alpha);
+        func_0038DBF8(w->layout, alpha, 0);
         func_0038EBB8(w->layout, x, 0.0f);
     }
     void seek(Str name, f32 time)

@@ -93,12 +93,11 @@ void func_0034528C(Body *, f32);
 s32 func_003439A0(Body *, s32);
 System *func_0032161C();
 f32 func_003320BC(Turn *, f32, f32, f32);
-s32 func_003455A4(Body *, f32, f32);
+void func_003455A4(Body *, f32, f32);
 void func_00345570(Body *, f32);
 void func_00598A40(State *);
 void func_00353C74(Effect *);
 void func_00349B50(void *, const char *);
-/* matching device: the serial is passed as a whole doubleword, where the definition declares a word. */
 Event *func_00333A2C(Body *, Effect *, s32, s64, f32, f32);
 void func_0031C314(void *, Event *);
 }

@@ -10,7 +10,7 @@ typedef struct { u128 key, extra; } Name;
 u128 func_0035A17C(const char *);
 const char *func_0038E4E0(Group *, int);
 void func_0035AB88(Name *, const char *);
-void func_0038DEB0(Group *, int, float, float, float, int);
+void func_0038DEB0(Group *, int, u8, float, float, float);
 
 void func_002B4EC4(Group *group, const char *text, float x, float y, float z)
 {
@@ -43,7 +43,7 @@ void func_002B4EC4(Group *group, const char *text, float x, float y, float z)
             register Group *obj asm("a0") = group;
             asm("sltiu %0, %1, 1" : "=r"(hit) : "r"(equal), "r"(obj) : "a2");
             if (hit)
-                func_0038DEB0(obj, old, x, y, z, 1);
+                func_0038DEB0(obj, old, 1, x, y, z);
         }
     }
 }

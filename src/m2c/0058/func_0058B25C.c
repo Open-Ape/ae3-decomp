@@ -15,7 +15,7 @@ extern s64 D_006A2F28;
 extern const Pair D_0070B798;
 extern M2C_UNK D_0070B7A0;
 
-void func_0058B25C(void *arg0) {
+s32 func_0058B25C(void *arg0) {
     u8 sp[0x30] __attribute__((aligned(16)));
     /* matching device: pin temp_t4 to its original register. */
     register s64 temp_t4 asm("t4");
@@ -39,5 +39,5 @@ void func_0058B25C(void *arg0) {
     func_0031AF8C(func_00344DA0(temp_s0), sp, 0, 1.5f);
     func_003497A8(temp_s0 + 0x3D0, VOICE_LINE(46));
     M2C_FIELD(arg0, Pair *, 0x30) = D_0070B798;
-    func_00351218(arg0);
+    return func_00351218(arg0);
 }

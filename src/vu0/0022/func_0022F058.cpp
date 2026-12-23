@@ -311,7 +311,7 @@ void func_00275688(Actor *, s32, Name, Words, Words, Name, Name);
 void func_00275DD8(Actor *, Name);
 void *func_00276148(Actor *);
 void func_00276234(Actor *, Point *);
-u8 func_00276598(Actor *, f32);
+void func_00276598(Actor *, f32);
 s32 func_00276780(Actor *, Name);
 void func_002767F4(Actor *);
 s32 func_00276B68(Actor *, const Name &, s32, s32, f32);
@@ -319,7 +319,7 @@ s32 func_00276B68(Actor *, const Name &, s32, s32, f32);
 s32 func_00277138(Actor *, Name, Name);
 void func_002773BC(Actor *);
 f32 func_002773D4(Actor *, s32, s32);
-Matrix func_00277E6C(Actor *, Name);
+Matrix func_00277E6C(Actor *, const Name &);
 void func_00278014(Actor *);
 void func_002782D0(Actor *);
 void func_002782E0(Actor *);
@@ -351,7 +351,7 @@ void func_0028E758(Menu *, s32, s32, const char *, const char *, const char *);
 void func_0028E96C(Menu *, s32, s32, const char *);
 void func_0028EA44(Menu *);
 Item *func_0028EB48(Menu *, s32, s32);
-void func_0028EBAC(Menu *, s32, const char *, f32);
+void func_0028EBAC(f32, Menu *, s32, const char *);
 void func_0028ED00(Menu *);
 void func_0028FFB0(Hit *, u128, u128, s32, f32, s32, s32);
 Entry *func_0029BEDC(bool *);
@@ -924,9 +924,9 @@ void func_0022F058(Title *self, Step *step)
     case 4: {
         Menu *menu = &self->menu;
         func_0022EFF0(self);
-        func_0028EBAC(menu, 1, 0, self->fade);
-        func_0028EBAC(menu, 3, 0, self->fade);
-        func_0028EBAC(menu, 2, 0, self->fade);
+        func_0028EBAC(self->fade, menu, 1, 0);
+        func_0028EBAC(self->fade, menu, 3, 0);
+        func_0028EBAC(self->fade, menu, 2, 0);
         if (!func_0022EFE8(self))
             func_0025B2AC(step);
         break;
@@ -1349,7 +1349,7 @@ void func_0022F058(Title *self, Step *step)
             func_002782D0(self->apeAt(i));
             func_002782E0(self->apeAt(i));
             func_00278550(self->apeAt(i));
-            const Matrix &hand = func_00277E6C(self->apeAt(i), D_006E82A0);
+            const Matrix &hand = func_00277E6C(self->apeAt(i), Name(D_006E82A0));
             func_0015DF6C(func_001652A8(&self->lamp[i]), hand);
         }
     }
@@ -1372,7 +1372,7 @@ void func_0022F058(Title *self, Step *step)
                 world.z = local.z;
                 world.w = local.w;
             } else {
-                Matrix joint(func_00277E6C(self->apeAt(i), D_006E82C0));
+                Matrix joint(func_00277E6C(self->apeAt(i), Name(D_006E82C0)));
                 world = joint;
             }
             func_00267F8C(self->net[i], world);

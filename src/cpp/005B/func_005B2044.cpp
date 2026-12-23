@@ -93,7 +93,7 @@ void func_0031AD24(Playback *);
 void func_0031AD78(Playback *, f32);
 void func_0031AE68(Clip *, const Name *, const Playback *);
 void func_0031AF8C(void *, Clip *, s32, f32);
-void func_0025E844(s32, void *, s32, s32, s32, f32, f32);
+void func_0025E844(s32, f32, f32, void *, s32, s32, s32);
 void func_002B8354(void *, f32, f32);
 s32 func_0033E6B8(Actor *);
 s32 func_0033E804(Actor *, s32, f32, f32);
@@ -136,7 +136,7 @@ static inline void advance(Action *self)
 {
     Actor *actor = self->actor;
     Motion *motion = motionOf(actor);
-    func_0025E844(motion->model, actor->part->skeleton->root, 3, 0, 0, motion->time, motion->rate * D_00635488);
+    func_0025E844(motion->model, motion->time, motion->rate * D_00635488, actor->part->skeleton->root, 3, 0, 0);
 }
 
 static inline s32 update(Action *self)

@@ -89,7 +89,7 @@ Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 s32 func_00267F8C(Model *, const Matrix *);
 /* matching device: the quadword type here differs from the definition; the register use is the same. */
 s128 func_00468E24(const Matrix *, s128);
-void func_00285EEC(s128, f32, f32, void *);
+void func_00285EEC(s128, void *, f32, f32);
 void func_00377EF8(void *, const Matrix *);
 void func_00377E78(void *);
 /* matching device: the quadword type here differs from the definition; the register use is the same. */
@@ -102,7 +102,7 @@ s32 func_002460A0(void *, void *);
 s32 func_0037A7AC();
 void func_00285C7C(void *, s32);
 /* matching device: the definition uses other argument or result types; the register use is the same. */
-void func_00285774(s32, s128, void *, s32, f32);
+void func_00285774(s32, s128, f32, void *, s32);
 void func_0037A738(Angle *, f32);
 f32 func_0037A6E4(const Angle *);
 /* matching device: the definition uses other argument or result types; the register use is the same. */
@@ -214,7 +214,7 @@ extern "C" void func_005CC248(Self *self)
         }
         self->saved = self->world;
         if (self->kind != 3)
-            func_00285EEC(func_00468E24(&self->saved, raw(unit)), 30.0f, 20.0f, 0);
+            func_00285EEC(func_00468E24(&self->saved, raw(unit)), 0, 30.0f, 20.0f);
     } else {
         func_00267F8C(self->model, (self->world * Translation(offset.v)
                                * Translation(packLowFirst(0.0f, self->height, 0.0f, 1.0f))).address());
@@ -232,8 +232,8 @@ extern "C" void func_005CC248(Self *self)
         if (func_0037A7AC())
             func_00285C7C(func_002689F8(self->model), 2);
         if (self->attached) {
-            func_00285774(4, self->position, self, 0, 35.0f);
-            func_00285774(1, self->position, self, 0, 20.0f);
+            func_00285774(4, self->position, 35.0f, self, 0);
+            func_00285774(1, self->position, 20.0f, self, 0);
         }
     }
     /* matching device: the name is held as an array so both of its stores conflict with the loads alike. */

@@ -10,9 +10,9 @@ typedef struct {
     _Bool dirty;
 } Obj;
 
-s32 func_00274988(void *, Key *);
+void func_00274988(void *, Key *);
 
-s32 func_00276600(Obj *self, Key key) {
+void func_00276600(Obj *self, Key key) {
     self->dirty = 1;
-    return func_00274988(self->list, &key);
+    func_00274988(self->list, &key);
 }

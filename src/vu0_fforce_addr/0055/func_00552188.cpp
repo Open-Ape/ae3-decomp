@@ -139,13 +139,13 @@ void func_00165220(void *);
 Handle func_00165578(const Name *, Vec);
 void *func_00221680();
 void func_00238F04(void *, const char *, Vec, Vec, s32);
-void func_002564AC(void *, const Name *, Matrix *);
+s32 func_002564AC(void *, const Name *, Matrix *);
 void *func_00268AA4(void *);
 void func_00276234(Body *, const Vec *);
 void func_0027651C(Body *, s32);
 void func_00276538(Body *, Vec);
-void func_00277D0C(Body *, Name, Matrix *);
-Matrix func_00277E6C(Body *, Name);
+s32 func_00277D0C(Body *, const Name &, Matrix *);
+Matrix func_00277E6C(Body *, const Name &);
 void func_002782E0(Body *);
 void func_00278550(Body *);
 Hit func_0028FFB0(Vec, Vec, s32, f32, s32, s32);
@@ -171,7 +171,7 @@ const Rows *func_00359E74(Matrix *, s128);
 void func_00359F44(Matrix *, void *);
 s128 func_0035A8D0(const s128 *, const Words *, f32);
 void func_0035AB88(Name *, const char *);
-void func_0036252C(const Name *, Vec, s32, s32, s32, s32, s32, f32);
+s32 func_0036252C(const Name *, Vec, s32, s32, s32, s32, s32, f32);
 f32 func_0036DA14(f32);
 f32 func_0036DBF4(f32);
 void *func_003BAF48(void *);
@@ -336,7 +336,7 @@ extern "C" void func_00552188(Player *player)
     func_002782E0(self);
     if (self->flags & 0x8000) {
         Matrix foot;
-        foot = func_00277E6C(self, D_00700CF0);
+        foot = func_00277E6C(self, Name(D_00700CF0));
         self->position = add(self->position, sub(self->position, row(foot.pos)));
         func_00276234(self, &self->position);
     }
@@ -373,14 +373,14 @@ extern "C" void func_00552188(Player *player)
             Matrix target, muzzle;
             Vec direction = self->aimDirection;
             f32 range = getW(self->aimPoint);
-            target = func_00277E6C(self, D_00700E10);
+            target = func_00277E6C(self, Name(D_00700E10));
             target.pos = bits(setW(self->aimPoint, 1.0f));
             if (self->flags & 0x800000) {
                 Camera *camera = func_002BD32C(D_00700E30);
                 direction = normalize(add(normalize(sub(camera->target, camera->eye)), self->aimDirection));
             }
             tick(self->sight);
-            muzzle = func_00277E6C(self, D_00700E50);
+            muzzle = func_00277E6C(self, Name(D_00700E50));
             Hit hit = func_0028FFB0(row(muzzle.pos), row(target.pos), 0, 0.0f, 3, 0);
             if (hit.hit)
                 target.pos = bits(setW(add(row(hit.point), row(hit.normal)), 1.0f));
@@ -395,7 +395,7 @@ extern "C" void func_00552188(Player *player)
                 self->aimDirection = normalize(row(muzzle.z));
             }
             tick(self->aim);
-            muzzle = func_00277E6C(self, D_00700E90);
+            muzzle = func_00277E6C(self, Name(D_00700E90));
             Hit hit = func_0028FFB0(row(muzzle.pos), self->aimPoint, 0, 0.0f, 3, 0);
             if (hit.hit) {
                 {
@@ -416,7 +416,7 @@ extern "C" void func_00552188(Player *player)
 
     void *source = func_003BAF48(D_0064943C[1]);
     Matrix view, head;
-    func_00277D0C(self, D_00700EB0, &head);
+    func_00277D0C(self, Name(D_00700EB0), &head);
     func_00359F44(&view, source);
     Vec offset = sub(row(view.pos), row(head.pos));
     if (func_004748AC(offset, offset) < 100.0f) {

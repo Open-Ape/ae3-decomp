@@ -84,7 +84,7 @@ extern "C" {
 void func_0038D9CC(s32, s32);
 void func_0038DAC8(s32, s32, u32);
 void func_0038DBF8(s32, f32, u8);
-void func_0038DC78(s32, s32, s32, f32);
+void func_0038DC78(s32, s32, u8, f32);
 s32 func_0038E4BC(s32, const char *);
 void func_0038EBB8(s32, f32, f32);
 void func_0038EFC8(s32, f32);

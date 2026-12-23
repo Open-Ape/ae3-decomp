@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_0038DBF8(s32, s32, f32);
+void func_0038DBF8(s32, f32, u8);
 
 typedef struct Node { struct Node *next; } Node;
 
@@ -24,7 +24,7 @@ void func_002A90FC(Node ***arg0, f32 fparg0) {
     frame.current = temp_t6;
     if (temp_t6 != temp_t7) {
         do {
-            func_0038DBF8(M2C_FIELD(frame.current, s32 *, 0x98), 0, fparg0);
+            func_0038DBF8(M2C_FIELD(frame.current, s32 *, 0x98), fparg0, 0);
             frame.end = frame.current;
             temp_t5 = **arg0;
             temp_t7_2 = frame.current->next;

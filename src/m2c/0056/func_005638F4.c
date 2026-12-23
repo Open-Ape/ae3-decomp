@@ -13,7 +13,7 @@ void func_00165220(Handle *);
 typedef f32 Vec __attribute__((vector_size(16)));
 register Vec unit __asm__("vf0");
 extern Name D_JP_006E3660;
-void func_00277E6C(Matrix *, void *, Name *);
+Matrix func_00277E6C(void *, Name *);
 s128 func_00468E24(Matrix *, Vec);
 void func_00165518(Handle *, Name *, s128, s128);
 
@@ -74,7 +74,7 @@ void func_005638F4(Owner *p, void *model, s32 mode)
     func_00165220(&p->slot);
 #ifdef VERSION_SCPS_15096
     key = D_JP_006E3660;
-    func_00277E6C(&m, model, &key);
+    m = func_00277E6C(model, &key);
 #endif
     copy.a = first.a;
     copy.b = first.b;

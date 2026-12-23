@@ -31,7 +31,7 @@ struct Actor {
     u8 pad844[0x74];
     s32 count;
 };
-struct State { void (*handler)(); s32 adjustment; };
+struct State { s32 (*handler)(); s32 adjustment; };
 /* Returned in memory because of its copy constructor. */
 struct Handle {
     u8 data[4];
@@ -102,7 +102,7 @@ static inline Handle StartRipple(Action *self, const Name &name)
     return func_00165518(name, position, func_0044BD3C(2.0f, 2.0f, 2.0f, 0.0f));
 }
 
-void func_005A153C(Action *self)
+s32 func_005A153C(Action *self)
 {
     Clip clip;
     Actor *actor = self->actor;
@@ -130,6 +130,6 @@ void func_005A153C(Action *self)
     self->stroke = 0;
     func_005A3260(self, 0);
     __builtin_memcpy(&self->next, &D_0070F728, sizeof(State));
-    func_00351218(self);
+    return func_00351218(self);
 }
 }

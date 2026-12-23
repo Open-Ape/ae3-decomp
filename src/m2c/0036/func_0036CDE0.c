@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+const char *func_0036CCC0(s32, s32, s32);
 M2C_UNK func_003E5F90(void *, void *);
 M2C_UNK func_003E61D8(s32, M2C_UNK);
 

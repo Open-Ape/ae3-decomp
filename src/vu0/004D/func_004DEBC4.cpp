@@ -116,7 +116,7 @@ void func_00275688(Model *, s32, const Name &, s128, s128, const Name &, const N
 /* matching device: the name is a reference here and a word in the definition. */
 void func_00275DD8(Model *, const Name &);
 void func_00276234(Model *, s128 *);
-u8 func_00276598(Model *, f32);
+void func_00276598(Model *, f32);
 s32 func_00276780(Model *, const Name &);
 void func_002767F4(Model *);
 s32 func_00276B68(Model *, const Name &, u8, u32, f32);
@@ -147,8 +147,7 @@ void func_0028E758(Menu *, s32, s32, const char *, const char *, const char *);
 void func_0028E96C(Menu *, s32, s32, const char *);
 /* matching device: the menu is a pointer here and a word in the definition. */
 void func_0028EA44(Menu *);
-/* matching device: the third argument is a number here and a pointer in the definition. */
-void func_0028EBAC(Menu *, s32, s32, f32);
+void func_0028EBAC(f32, Menu *, s32, void *);
 void func_0028ED00(Menu *);
 /* matching device: typed result; the definition returns a quadword pointer. */
 Dialog *func_0029BE74(void);
@@ -385,8 +384,8 @@ extern "C" void func_004DEBC4(Scene *self, State *state)
     case 7: {
         Menu *menu = &self->menu;
         func_004DFE5C(self);
-        func_0028EBAC(menu, 0, 0, self->fade);
-        func_0028EBAC(menu, 2, 0, self->fade);
+        func_0028EBAC(self->fade, menu, 0, 0);
+        func_0028EBAC(self->fade, menu, 2, 0);
         u32 color = (u32)(self->alpha - self->alpha * self->fade) << 24;
         SetColor(self->shade, color);
         if (!self->fading)

@@ -107,7 +107,7 @@ Words func_0019A800(const Words *point, f32 height)
     return probe_vertical(point, height, 0, 1);
 }
 
-Words func_0019DB3C(const Words *point, f32 height, s32 option)
+Words func_0019DB3C(const Words *point, s32 option, f32 height)
 {
     return probe_vertical(point, height, option, 1);
 }

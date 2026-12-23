@@ -91,7 +91,7 @@ static inline Matrix operator*(const Matrix &a, const Matrix &b)
     return r;
 }
 
-extern "C" void func_0028607C(const Matrix *object, s32 key, f32 size, f32 value)
+extern "C" void func_0028607C(const Matrix *object, f32 size, f32 value, s32 key)
 {
     /* matching device: the reference is read before the matrix is copied. */
     void *reference = D_0064943C;

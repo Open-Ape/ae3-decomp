@@ -92,9 +92,7 @@ static inline Handler *fallback()
 }
 
 /* Starts a jump of the given height towards the target. */
-/* matching device: the callers ignore the result; an int function without a return keeps the last call and the
-   epilogue instead of a tail jump. */
-extern "C" s32 func_00177DBC(Self *self, s128 target, bool activate, f32 height)
+extern "C" void func_00177DBC(Self *self, s128 target, bool activate, f32 height)
 {
     func_0018B5E8(self->verticalSteps, 1);
     f32 y = Y(target);
@@ -119,5 +117,7 @@ extern "C" s32 func_00177DBC(Self *self, s128 target, bool activate, f32 height)
     if (activate) {
         func_0018B5E8(self->steps, 3);
         func_0018B5E8(self->verticalSteps, 3);
+        /* matching device: keeps the last call from becoming a tail jump. */
+        __asm__("");
     }
 }

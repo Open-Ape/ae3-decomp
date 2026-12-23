@@ -92,7 +92,7 @@ extern int completionSemaphore __asm__("D_0069E610");
 int iSignalSema(int semaphore);
 unsigned int strlen(const char *text);
 void *memcpy(void *dest, const void *source, unsigned int length);
-int scePrintf(const char *format, ...);
+void scePrintf(const char *format, ...);
 extern const char checkNewCardError[] __asm__("D_007289B8");
 
 int sceMcClose(int fd)

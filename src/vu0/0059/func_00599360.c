@@ -21,7 +21,7 @@ typedef float v4sf __attribute__((vector_size(16)));
 #define EE_qmfc2_ni(a) ((s128)(a))
 #define EE_qmtc2_ni(a) ((s128)(a))
 static inline s128 EE_vadd_xyzw(s128 a, s128 b) { v4sf x = (v4sf)a, y = (v4sf)b; return (s128)__builtin_mips5900_vadd(15, x, y, x); }
-void func_00599360(void *arg0) {
+s32 func_00599360(void *arg0) {
     u8 sp[0x60] __attribute__((aligned(16)));
     s128 temp_s0_2;
     void *temp_s0;
@@ -46,5 +46,5 @@ void func_00599360(void *arg0) {
     func_00349C1C(temp_s2, &D_0070E560, EE_qmfc2_ni(EE_vadd_xyzw(EE_qmtc2_ni(temp_s0_2), EE_qmtc2_ni(offset))), 0);
     func_00349B2C(temp_s2, &D_0070E580);
     M2C_FIELD(arg0, Pair *, 0x2C) = D_0070E608;
-    func_00351218(arg0);
+    return func_00351218(arg0);
 }

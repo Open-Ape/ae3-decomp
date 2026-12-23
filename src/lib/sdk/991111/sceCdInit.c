@@ -17,7 +17,7 @@ void sceSifInitRpc(int);
 int sceSifBindRpc(CdRpcClient *, u32, int);
 int sceSifCallRpc(CdRpcClient *, u32, u32, void *, int, void *, int, void *, void *);
 void sceSifWriteBackDCache(void *, int);
-int scePrintf(const char *, ...);
+void scePrintf(const char *, ...);
 void cdvd_exit(void);
 int cmd_sem_init(void);
 void PowerOffCB(void);

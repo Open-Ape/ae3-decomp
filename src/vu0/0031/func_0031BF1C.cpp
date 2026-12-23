@@ -96,7 +96,7 @@ struct Probe {
 };
 
 extern "C" {
-void func_0028565C(Hits *, s128, s128, void *, s32, f32);
+void func_0028565C(Hits *, s128, s128, f32, void *, s32);
 void func_0029045C(Contacts *, s128, s32, s32, s32, f32);
 void *func_002907FC(s32);
 void func_0044BE94(Hits *);
@@ -109,7 +109,7 @@ void func_0031BF1C(Probe *self)
         /* matching device: read the radius and the old center first for the argument order. */
         f32 radius = self->now->radius;
         s128 last = self->before->center;
-        func_0028565C(&hits, self->now->center, last, 0, 4, radius);
+        func_0028565C(&hits, self->now->center, last, radius, 0, 4);
         for (s32 i = 0; i < hits.count; i++) {
             s32 object = hits.items[i].object;
             if ((u8)self->accepts(object) && (u8)self->touch(object, hits.items[i].part)) {

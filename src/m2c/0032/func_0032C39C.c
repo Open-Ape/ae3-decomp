@@ -4,7 +4,7 @@ f32 func_003318A0(void *, f32);
 void func_0032A928(void *);
 void func_0037C764(void *);
 s32 func_0037C818(void *);
-void func_0032A550(void *, s32, f32, s128, s128);
+void func_0032A550(void *, u8, s128, s128, f32);
 
 void func_0032C39C(u8 *self)
 {
@@ -24,7 +24,7 @@ void func_0032C39C(u8 *self)
 
             self[0x3C8] = 1;
             v = *(s128 *)(self + 0x6C0);
-            func_0032A550(self, 0, 3.0f, v, v);
+            func_0032A550(self, 0, v, v, 3.0f);
         }
     }
 }

@@ -36,7 +36,7 @@ s128 func_0044BD3C(f32, f32, f32, f32);
 f32 func_0036DA14(f32);
 f32 func_0036DBF4(f32);
 f32 func_00106E84(u128, u128);
-u128 func_0010670C(u128 v, f32 a, u128 arg1);
+u128 func_0010670C(u128 v, u128 arg1, f32 a);
 }
 
 static inline Matrix RotY(f32 a)
@@ -71,7 +71,7 @@ static inline v4sf Normalized(v4sf v)
     return __builtin_mips5900_vmulf(15, v, inv, v);
 }
 
-u128 func_0010670C(u128 v, f32 a, u128 arg1)
+u128 func_0010670C(u128 v, u128 arg1, f32 a)
 {
     f32 d = func_00106E84(v, arg1);
     a *= D_00635488;

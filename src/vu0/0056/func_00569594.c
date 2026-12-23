@@ -16,7 +16,7 @@ typedef struct {
     u16 transform[2];
 } Action;
 
-void func_00277E6C(Matrix *, void *, const void *);
+Matrix func_00277E6C(void *, const void *);
 u128 func_00468E24(Vec *, u128);
 void func_00441F40(void *);
 void func_0015E104(Matrix *, u128, u128);
@@ -33,7 +33,7 @@ void func_00569594(Action *self)
 
     /* matching device: build the z axis in vf1. The masks define xyw and then z. */
     register Vec axis asm("vf1") = unit;
-    func_00277E6C(&joint, self->actor->model, self->params + 0xA0);
+    joint = func_00277E6C(self->actor->model, self->params + 0xA0);
     origin = func_00468E24(joint.vec, (u128)unit);
     axis = __builtin_mips5900_vsub(11, unit, unit, axis);
     axis = __builtin_mips5900_vaddbc(4, unit, unit, 8, axis);

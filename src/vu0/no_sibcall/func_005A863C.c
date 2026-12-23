@@ -20,12 +20,12 @@ static inline void advance(void *actor)
     M2C_FIELD(actor, Vec *, 0x780) = __builtin_mips5900_vadd(15, pos, step, pos);
 }
 
-void func_005A863C(void *self)
+s32 func_005A863C(void *self)
 {
     void *actor = M2C_FIELD(self, void **, 0x20);
     if (!M2C_FIELD(actor, s32 *, 0x84C)) {
         M2C_FIELD(self, State *, 0x2C) = D_00710730;
-        func_00351218(self);
+        return func_00351218(self);
     } else {
         if (M2C_FIELD(actor, s32 *, 0x7D0) <= 0) {
             func_00343FB8(actor);
@@ -37,6 +37,6 @@ void func_005A863C(void *self)
             M2C_FIELD(actor, f32 *, 0x250) = angle;
         }
         advance(M2C_FIELD(self, void **, 0x20));
-        func_0033CF44(self);
+        return func_0033CF44(self);
     }
 }

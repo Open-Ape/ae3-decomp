@@ -60,7 +60,7 @@ Item *func_002A91D8(void *, const char *);
 void func_002A8930(Item *, s32);
 void func_0038E364(Model *, s32);
 void func_0038D280(Model *);
-void func_002A89A0(Item *, f32, const char *);
+void func_002A89A0(Item *, const char *, f32);
 char *strcpy(char *, const char *);
 unsigned strlen(const char *);
 void func_002A88C0(Item *, const char *, s32);
@@ -179,7 +179,7 @@ extern "C" void func_0052CE28(Menu *self)
                 func_0038D280(p->model);
                 for (s32 i = 8; i < 15; ++i) {
                     if (!self->enabled[i]) {
-                        func_002A89A0(p, 1.f, D_00692288[i].name);
+                        func_002A89A0(p, D_00692288[i].name, 1.f);
                         for (s32 n = 1; n < 3; ++n) {
                             numbered(text, i, n);
                             func_002A88C0(p, text, 0);
@@ -198,7 +198,7 @@ extern "C" void func_0052CE28(Menu *self)
             p->fade.value = 0;
             for (s32 i = 0; i < 8; ++i) {
                 if (!self->enabled[i])
-                    func_002A89A0(p, 1.f, D_00692288[i].name);
+                    func_002A89A0(p, D_00692288[i].name, 1.f);
             }
         }
         self->initialized = 1;

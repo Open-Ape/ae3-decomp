@@ -74,7 +74,7 @@ void *func_0018A818();
 void func_00276EEC(Model *, void *, s32, s32);
 void func_001881B0(Model *, const Name *);
 void func_00277138(Model *, const Name *, const Name *);
-void func_00277E6C(Matrix *, Model *, const Name *);
+Matrix func_00277E6C(Model *, const Name *);
 void func_0018BEDC(void *, const Name *, Matrix *, s32);
 }
 
@@ -94,7 +94,6 @@ extern "C" s32 func_00188318(Actor *self, void *parent, const Name *key, const N
 {
     char path[32];
     Name name, other;
-    Matrix matrix;
     self->parent = parent;
     /* matching device: keep the parent store ahead of the two name copies. */
     asm("" : "+m"(self->parent));
@@ -143,7 +142,7 @@ extern "C" s32 func_00188318(Actor *self, void *parent, const Name *key, const N
     other = D_006D01E0;
     func_00277138(self->model, &other, &name);
     other = D_006D0200;
-    func_00277E6C(&matrix, self->model, &other);
+    Matrix matrix = func_00277E6C(self->model, &other);
     name = D_006D0220;
     func_0018BEDC(self->effect, &name, &matrix, 1);
     return 1;

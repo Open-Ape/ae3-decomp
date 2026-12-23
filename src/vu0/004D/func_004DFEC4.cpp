@@ -20,7 +20,7 @@ extern "C" {
 extern f32 D_00635484;
 void func_00276234(void *, s128 *);
 f32 func_00276580(Model *);
-u8 func_00276598(Model *, f32);
+void func_00276598(Model *, f32);
 f32 func_0036DA14(f32);
 f32 func_0036DBF4(f32);
 f32 func_004E00BC(Group *, s128, Vec, f32, f32);

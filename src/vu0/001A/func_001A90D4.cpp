@@ -116,7 +116,7 @@ extern u8 D_006AC578[];
 extern s8 D_00734920;
 extern void *D_00734928;
 s128 func_001A8C78(void *);
-void func_00277E6C(Matrix *, Model *, const Name &);
+Matrix func_00277E6C(Model *, const Name &);
 void *func_00239090(const Name &, const char *, s128, s128, void *);
 s128 func_00359D08();
 /* matching device: arguments typed as passed by this caller; the definition uses other types. */
@@ -273,7 +273,7 @@ extern "C" void func_001A90D4(Owner *self, s32, s32 count, const char **args)
             if (reach > 10.0f)
                 distance = reach - 10.0f;
             bool local = args[2][0] == 'v';
-            func_00277E6C(&temp, self->state->model, D_007341D0);
+            new (&temp) Matrix(func_00277E6C(self->state->model, D_007341D0));
             m = temp;
             Vec origin = m.pos;
             Vec pos = origin;
@@ -297,7 +297,7 @@ extern "C" void func_001A90D4(Owner *self, s32, s32 count, const char **args)
             other.put(D_006D3E80);
             func_00239090(other, D_006D4058, (s128)origin, end, self->state->owner);
 
-            func_00277E6C(&temp, self->state->model, D_007341F0);
+            new (&temp) Matrix(func_00277E6C(self->state->model, D_007341F0));
             Vec dir2;
             m.x = temp.x;
             m.y = temp.y;
@@ -329,7 +329,7 @@ extern "C" void func_001A90D4(Owner *self, s32, s32 count, const char **args)
             {
                 Matrix *out = &m;
                 other.put(D_006D3EC0);
-                func_00277E6C(out, self->state->model, other);
+                new (out) Matrix(func_00277E6C(self->state->model, other));
             }
             temp.x = m.x;
             temp.y = m.y;
@@ -347,7 +347,7 @@ extern "C" void func_001A90D4(Owner *self, s32, s32 count, const char **args)
             /* matching device: copy the high half first to keep the store order. */
             other.hi = D_006D3EE0.hi;
             other.lo = D_006D3EE0.lo;
-            func_00277E6C(&m, self->state->model, other);
+            new (&m) Matrix(func_00277E6C(self->state->model, other));
             temp.x = m.x;
             temp.y = m.y;
             temp.z = m.z;

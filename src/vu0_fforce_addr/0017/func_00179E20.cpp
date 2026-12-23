@@ -1,5 +1,7 @@
 #include "common.h"
 
+/* matching device: the returned matrix is built in its place; an assignment would copy it there. */
+inline void *operator new(__SIZE_TYPE__, void *p) throw() { return p; }
 typedef int Words __attribute__((vector_size(16)));
 typedef short Halves __attribute__((vector_size(16)));
 
@@ -201,7 +203,7 @@ s128 func_004A1FFC(Motion *, const s128 *);
 void func_00199F18(Toggle *, Model *, const char *);
 void func_0019A110(Toggle *, s32);
 s32 func_00275ED4(Model *, s32);
-void func_00277E6C(Matrix *, Model *, Name *);
+Matrix func_00277E6C(Model *, Name *);
 void func_0027641C(Matrix *, Model *, Name *);
 void *func_00239090(Name *, const char *, s128, s128, void *);
 s32 func_0023944C(void *, void **);
@@ -544,7 +546,7 @@ extern "C" void func_00179E20(Actor *self, s32 count, const char **args)
     other = D_006CECB0;
     if (key.firstMatch(other)) {
         func_0035AB88(&name, args[2]);
-        func_00277E6C(&matrix, self->model, &name);
+        new (&matrix) Matrix(func_00277E6C(self->model, &name));
         s128 end = project(self->target, matrix.pos, (Vec)self->model->forward);
         block = D_006CECD0;
         func_00239090(&block.value, args[1], matrix.pos, end, self->owner);
@@ -553,7 +555,7 @@ extern "C" void func_00179E20(Actor *self, s32 count, const char **args)
     other = D_006CECF0;
     if (key == other) {
         func_0035AB88(&name, args[2]);
-        func_00277E6C(&matrix, self->model, &name);
+        new (&matrix) Matrix(func_00277E6C(self->model, &name));
         s128 end = project(self->target, matrix.pos, (Vec)self->model->forward);
         block = D_006CED10;
         void *effect = func_00239090(&block.value, args[1], matrix.pos, end, self->owner);
@@ -567,7 +569,7 @@ extern "C" void func_00179E20(Actor *self, s32 count, const char **args)
     other = D_006CED30;
     if (key == other) {
         func_0035AB88(&name, args[2]);
-        func_00277E6C(&matrix, self->model, &name);
+        new (&matrix) Matrix(func_00277E6C(self->model, &name));
         /* matching device: stage the direction and parameter around the name copy. */
         s128 forward;
         __builtin_memcpy(&forward, &self->model->forward, sizeof(forward));
@@ -580,7 +582,7 @@ extern "C" void func_00179E20(Actor *self, s32 count, const char **args)
     other = D_006CED70;
     if (key == other) {
         func_0035AB88(&name, args[2]);
-        func_00277E6C(&matrix, self->model, &name);
+        new (&matrix) Matrix(func_00277E6C(self->model, &name));
         /* matching device: stage the direction and parameter around the name copy. */
         s128 forward;
         __builtin_memcpy(&forward, &self->model->forward, sizeof(forward));
@@ -593,7 +595,7 @@ extern "C" void func_00179E20(Actor *self, s32 count, const char **args)
     other = D_006CEDB0;
     if (key == other) {
         func_0035AB88(&name, args[2]);
-        func_00277E6C(&matrix, self->model, &name);
+        new (&matrix) Matrix(func_00277E6C(self->model, &name));
         s128 dir = forwardAxis(*func_00275FF8(self->model));
         block = D_006CEDD0;
         func_00238F04(&block.value, args[1], matrix.pos, dir, self->owner);

@@ -10,7 +10,7 @@ s32 *func_002716BC(void);
 void func_002C3330(s128, s32);
 v4si func_002EA5F4(void);
 Name func_0035AB88(const char *);
-void func_0036252C(const Name *, s128, s32, s32, s32, s32, s32, f32);
+s32 func_0036252C(const Name *, s128, s32, s32, s32, s32, s32, f32);
 s32 func_003713F8(void *, const Name *);
 void func_00371424(s32 *, const Name *, s32);
 f32 func_004748AC(Vec, Vec);

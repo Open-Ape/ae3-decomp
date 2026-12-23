@@ -6,7 +6,7 @@ typedef float Vec __attribute__((vector_size(16)));
 extern const f32 D_00717F90;
 void *func_002689F8(char *);
 void func_00285C44(void *, void *, s32, s32);
-void func_00285774(s32, s128, s32, s32, f32);
+void func_00285774(s32, s128, f32, s32, s32);
 
 void func_005D6598(void *self)
 {
@@ -47,5 +47,5 @@ void func_005D6598(void *self)
     acc = __builtin_mips5900_vmaddbc(15, acc, y, point, 2, acc);
     acc = __builtin_mips5900_vmaddbc(15, acc, z, point, 4, acc);
     Vec result = __builtin_mips5900_vmaddbc(15, acc, w, point, 8, acc);
-    func_00285774(1, (s128)result, (s32)self, 0, radius);
+    func_00285774(1, (s128)result, radius, (s32)self, 0);
 }

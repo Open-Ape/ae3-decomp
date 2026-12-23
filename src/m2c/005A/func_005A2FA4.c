@@ -18,7 +18,7 @@ extern M2C_UNK D_0070F9F8;
 extern M2C_UNK D_0070FA08;
 extern M2C_UNK func_0057F64C;
 
-void func_005A2FA4(void *arg0) {
+s32 func_005A2FA4(void *arg0) {
     f32 zero = 0.0f;
     u8 sp[0x30] __attribute__((aligned(16)));
     M2C_UNK *var_s0;
@@ -52,5 +52,5 @@ void func_005A2FA4(void *arg0) {
     func_003497A8(var_s2, 0x18);
     func_00349B2C(var_s2, &D_0070FA08);
     M2C_FIELD(var_s1, State *, 0x30) = D_0070F9F0;
-    func_00351218(var_s1);
+    return func_00351218(var_s1);
 }

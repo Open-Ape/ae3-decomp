@@ -10,7 +10,8 @@ void func_0052301C(void **arg0) {
     func_0036D498(arg0);
 }
 
-void func_002A1988();
+int func_002A1988(void);
+/* The answer is not used: the other functions in this slot of the sibling tables have no result. */
 void func_0052590C() {
     func_002A1988();
 }

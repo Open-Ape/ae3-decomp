@@ -18,7 +18,7 @@ void func_003AFC08(Key *);
 void *func_003B7A00(void *, Key *);
 s32 func_003B76D0(void *, void *);
 u32 func_003B7740(void *, f32);
-/* matching device: called with the packet end as a second argument; the definition declares only the context. */
+/* matching device: the packet end is passed as a pointer here; the definition takes the address as an s32. */
 void func_003B7798(void *, u64 *);
 s32 *func_0028A31C(void);
 /* matching device: the packet pointer is a quadword pointer here; the definition writes it as doublewords. */

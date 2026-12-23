@@ -14,7 +14,7 @@ extern s32 D_00697174;
 extern const Pair D_0070CAD0;
 extern M2C_UNK D_0070CAD8;
 
-void func_00592050(void *arg0) {
+s32 func_00592050(void *arg0) {
     u8 sp[0x30] __attribute__((aligned(16)));
     void *temp_s0;
     void *temp_t7;
@@ -30,5 +30,5 @@ void func_00592050(void *arg0) {
         func_0032BDB0(D_00697174);
     }
     M2C_FIELD(arg0, Pair *, 0x30) = D_0070CAD0;
-    func_00351218(arg0);
+    return func_00351218(arg0);
 }

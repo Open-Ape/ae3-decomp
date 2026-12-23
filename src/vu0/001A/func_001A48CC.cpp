@@ -112,7 +112,7 @@ void func_002764C8(Model *);
 f32 func_00271EB8();
 void func_00278014(Model *);
 s32 func_00277C70(Model *, s32, Matrix *);
-void func_00285774(s32, u128, void *, s32, f32);
+void func_00285774(s32, u128, f32, void *, s32);
 Matrix *func_00275FF8(Model *);
 Matrix *func_002764E4(Model *);
 Matrix *func_00359F44(Matrix *, const Matrix *);
@@ -155,7 +155,7 @@ extern "C" s32 func_001A48CC(Actor *self, Event *event)
     model->scale = (u128)result;
     func_00278014(self->model);
     func_00277C70(self->model, self->index, &self->transform);
-    func_00285774(1, self->transform.row[3], self->parent, 0, 10.0f);
+    func_00285774(1, self->transform.row[3], 10.0f, self->parent, 0);
     Matrix *world = func_00275FF8(self->model);
     Matrix *bones = func_002764E4(self->model);
     self->inverse = Inverse(*world * bones[self->left]);

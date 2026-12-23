@@ -4,10 +4,10 @@
 s32 func_00400900();
 s32 *func_00400920();
 
-void func_003FEDA0(u64 arg0, s32 arg1) {
+void func_003FEDA0(s32 arg0, s32 arg1) {
     s32 *temp_v0;
     s32 var_s0;
-    u64 var_s1;
+    s32 var_s1;
 
     var_s0 = arg1;
     var_s1 = arg0;

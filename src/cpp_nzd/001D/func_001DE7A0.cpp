@@ -90,7 +90,7 @@ struct Grid {
     vector<list<Entry *> *> buckets;
 };
 
-extern "C" s32 func_001DEEA4(Entry *e, s32 x, s32 y);
+extern "C" void func_001DEEA4(Entry *e, s32 x, s32 y);
 extern "C" s32 func_001DEA58(Grid *g, s32 x, s32 y);
 
 static inline void remove_one(list<Entry *> &l, Entry *e)

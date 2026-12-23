@@ -95,7 +95,7 @@ Name func_0035AB88(const char *text) throw();
 s32 func_00265358(const Name &, const Name &, const Name &);
 s32 func_00265434(s32 id, const Name &);
 void *func_00253074(void);
-void func_002530BC(void *self, const Name &, void *data, f32, f32);
+s32 func_002530BC(void *self, const Name &, void *data, f32, f32);
 void func_00253324(void *self, const Name &, void *data);
 void *func_0028A31C(void);
 void func_0028A3D0(void *self, const char *name, void *data, s32);

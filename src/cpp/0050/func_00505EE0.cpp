@@ -8,7 +8,7 @@ struct Name {
 extern "C" {
 extern s32 D_00649300;
 extern u8 D_006493A0[];
-s32 func_003B2618(void *, s32, s32, s32, s32, void *, Name, s32);
+u64 *func_003B2618(void *, s32, s32, s32, s32, void *, Name, s32);
 }
 
 struct Obj {
@@ -16,8 +16,8 @@ struct Obj {
     Name name;
 };
 
-extern "C" void func_00505EE0(Obj *self, void *target)
+extern "C" u64 *func_00505EE0(Obj *self, void *target)
 {
     s32 g = D_00649300;
-    func_003B2618(target, g, 0, 2, 0, D_006493A0, self->name, 0);
+    return func_003B2618(target, g, 0, 2, 0, D_006493A0, self->name, 0);
 }

@@ -23,7 +23,7 @@ extern char D_0072B388[];
 extern char D_0072B3A0[];
 extern char D_0072B3B8[];
 
-int kprintf(const char *fmt, ...);
+void kprintf(const char *fmt, ...);
 int sceDeci2ExRecv(int s, void *buf, unsigned short len);
 int sceDeci2ExSend(int s, void *buf, unsigned short len);
 void QueuePeekWriteDone(TtyQueue *q);

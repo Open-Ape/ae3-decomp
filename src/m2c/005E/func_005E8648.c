@@ -5,7 +5,7 @@ s32 func_0037CCFC();
 s32 func_0037CFD0();
 s32 func_0037D2BC();
 void func_0037D354();
-s32 func_0037D6B8();
+void func_0037D6B8();
 void func_0038329C();
 void func_00384578();
 s32 func_005E8830();

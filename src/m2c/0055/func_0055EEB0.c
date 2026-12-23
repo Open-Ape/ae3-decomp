@@ -25,7 +25,7 @@ void func_00276234(void *, u128 *);
 void func_0035AB88(Name *, const char *);
 int func_00276B68(void *, Name *, int, int, f32);
 void func_002767F4(void *);
-void func_002773D4(void *, int, int);
+f32 func_002773D4(void *, int, int);
 int func_00316174(void *, int);
 
 int func_0055EEB0(Action *p, int arg)

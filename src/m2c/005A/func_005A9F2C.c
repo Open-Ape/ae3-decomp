@@ -6,7 +6,7 @@ void *func_0033E5D8(s32);
 f32 func_00345160(void *);
 void func_003451C0(void *, f32);
 void func_00345570(void *, f32);
-int func_003455A4(u8 *, f32, f32);
+void func_003455A4(u8 *, f32, f32);
 
 s32 func_005A9F2C(u8 *self)
 {

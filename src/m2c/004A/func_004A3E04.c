@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_004A1270();
+M2C_UNK **func_004A1270(void);
 
-void func_004A3E04(void **arg0) {
+M2C_UNK **func_004A3E04(void **arg0) {
     M2C_FIELD(*arg0, void (**)(void **), 4)(arg0);
-    func_004A1270();
+    return func_004A1270();
 }

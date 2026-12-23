@@ -6,7 +6,7 @@ typedef struct {
     s32 kind;
 } Request;
 
-void func_0033F41C(void *, Request *);
+s32 func_0033F41C(void *, Request *);
 
 typedef struct Global Global;
 typedef struct {
@@ -28,7 +28,7 @@ typedef struct {
     s32 count;
 } Object;
 
-void func_005855FC(Object *self)
+s32 func_005855FC(Object *self)
 {
     void *body = self->body;
     Request r;
@@ -41,7 +41,7 @@ void func_005855FC(Object *self)
     r.id = 0x3D;
     r.value = 36.0f;
     r.kind = 8;
-    func_0033F41C(body, &r);
+    return func_0033F41C(body, &r);
 }
 
 

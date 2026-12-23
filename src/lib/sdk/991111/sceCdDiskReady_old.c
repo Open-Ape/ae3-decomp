@@ -17,7 +17,7 @@ extern char D_00721A18[];
 extern char D_00721A30[];
 extern char D_00721A50[];
 
-s32 scePrintf(const char *fmt, ...);
+void scePrintf(const char *fmt, ...);
 s32 DIntr(void);
 s32 EIntr(void);
 s32 cmd_sem_init(void);

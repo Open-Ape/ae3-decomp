@@ -3,7 +3,7 @@
 
 s32 func_00271764();
 M2C_UNK func_0027651C(s32, M2C_UNK);
-M2C_UNK func_00371424(s32, s32, M2C_UNK);
+void func_00371424(s32, s32, M2C_UNK);
 
 void func_00170140(void *arg0, s32 arg1) {
     s32 var_s1;

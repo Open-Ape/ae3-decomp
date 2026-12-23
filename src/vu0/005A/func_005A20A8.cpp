@@ -23,7 +23,7 @@ struct Actor {
     u8 sound[0x90];
     f32 scale;
 };
-struct State { void (*handler)(); s32 adjustment; };
+struct State { s32 (*handler)(); s32 adjustment; };
 enum SwimClip { CLIP_DASH = 5 };
 struct Action {
     u8 pad[0x20];
@@ -77,12 +77,12 @@ s32 func_003439A0(Actor *, s32);
 s32 func_00351218(Action *);
 void func_003497A8(void *, s32);
 void func_005A237C(Action *);
-void func_005A3920(Action *);
+s32 func_005A3920(Action *);
 
-static inline void Enter(Action *self, const State &state)
+static inline s32 Enter(Action *self, const State &state)
 {
     __builtin_memcpy(&self->next, &state, sizeof(State));
-    func_00351218(self);
+    return func_00351218(self);
 }
 
 /* Holds the actor at the swimming depth once it has floated up to it. */
@@ -102,7 +102,7 @@ static inline void FloatAtSurface(Action *self)
 }
 
 /* Rises under water until the actor reaches the surface or something overhead. */
-void func_005A20A8(Action *self)
+s32 func_005A20A8(Action *self)
 {
     Hit hit;
     Actor *actor = self->actor;
@@ -129,16 +129,15 @@ void func_005A20A8(Action *self)
         self->turning = 0;
         self->stroke = 0;
         if (func_003439A0(actor, 4)) {
-            Enter(self, D_0070F768);
+            return Enter(self, D_0070F768);
         } else {
             func_003497A8(sound, VOICE_LINE(41));
             func_00349B2C(sound, D_0070F868);
-            Enter(self, D_0070F6E8);
+            return Enter(self, D_0070F6E8);
         }
-        return;
     }
     FloatAtSurface(self);
     func_005A237C(self);
-    func_005A3920(self);
+    return func_005A3920(self);
 }
 }

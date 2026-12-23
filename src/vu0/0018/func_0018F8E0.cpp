@@ -55,10 +55,10 @@ extern const s128 D_006D0DF0;
 extern const Name D_006D11B0;
 const Name *func_00275D5C(Model *, s32);
 f32 func_00276580(Model *);
-u8 func_00276598(Model *, f32);
+void func_00276598(Model *, f32);
 /* matching device: the matched definition takes the callback address as a word. */
 void func_002771C4(Model *, Callback *);
-void func_0028552C(List *, s128, void *, u8, f32);
+void func_0028552C(List *, s128, f32, void *, u8);
 void func_0044BE94(List *);
 s32 func_0018F8E0(Actor *self, Source *source);
 }
@@ -143,7 +143,7 @@ s32 func_0018F8E0(Actor *self, Source *source)
         Name name = D_006D11B0;
         if (same(*key, name)) {
             List hits;
-            func_0028552C(&hits, (s128)self->model->pos, self->owner, 4, 10.0f);
+            func_0028552C(&hits, (s128)self->model->pos, 10.0f, self->owner, 4);
             for (s32 i = 0; i < hits.count; i++) {
                 Target *t = hits.data[i].target;
                 Vec dir = normalizeInPlace(sub(t->pos, self->model->pos));
@@ -156,7 +156,7 @@ s32 func_0018F8E0(Actor *self, Source *source)
     if (source->event->type() == 9 || source->event->type() == 2 || source->event->type() == 10 ||
         source->event->type() == 7) {
         List hits;
-        func_0028552C(&hits, (s128)self->model->pos, self->owner, 1, 5.0f);
+        func_0028552C(&hits, (s128)self->model->pos, 5.0f, self->owner, 1);
         for (s32 i = 0; i < hits.count; i++) {
             Target *target = hits.data[i].target;
             if (target->ops->test(target, D_006D0DF0)) {

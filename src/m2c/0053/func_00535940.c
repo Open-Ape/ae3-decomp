@@ -10,7 +10,7 @@ u32 func_00288AB0();
 void func_00288BD4();
 void func_002B43A0();
 void func_002B5588();
-void FlushCache();
+void FlushCache(s32);
 extern M2C_UNK D_006F2DA0;
 extern M2C_UNK D_006F2DB0;
 

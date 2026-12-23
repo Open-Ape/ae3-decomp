@@ -50,7 +50,7 @@ void func_0023C41C(Animator *, s32, s32, f32);
 void func_0023C860(Animator *, s32, f32);
 void func_0023C87C(Animator *, s32, f32);
 void func_0023C898(Animator *, f32);
-s32 func_0023C8D0(Animator *, u8, f32, s32);
+s32 func_0023C8D0(Animator *, u8, s32, f32);
 s32 func_0023CAA4(Animator *, s32);
 f32 func_0023CAC8(Animator *, s32);
 f32 func_0023CAD8(Animator *, s32);
@@ -71,8 +71,8 @@ void func_0010E974(Animated *self)
         case 0:
             break;
         case 1: {
-            s32 ended = func_0023C8D0(animator, self->looped, step, 0);
-            func_0023C8D0(animator, self->looped, step, 1);
+            s32 ended = func_0023C8D0(animator, self->looped, 0, step);
+            func_0023C8D0(animator, self->looped, 1, step);
             if (ended)
                 self->finished = true;
             f32 floor = 0.0f;
@@ -96,15 +96,15 @@ void func_0010E974(Animated *self)
         }
         case 2: {
             func_0023C860(animator, 2, 0.0f);
-            s32 ended = func_0023C8D0(animator, self->looped, step, 1);
-            func_0023C8D0(animator, self->looped, step, 0);
+            s32 ended = func_0023C8D0(animator, self->looped, 1, step);
+            func_0023C8D0(animator, self->looped, 0, step);
             if (ended)
                 self->finished = true;
             func_0023C860(animator, 1, self->weight);
             break;
         }
         case 3:
-            if (func_0023C8D0(animator, self->looped, step, 2))
+            if (func_0023C8D0(animator, self->looped, 2, step))
                 self->finished = true;
             func_0023C860(animator, 1, self->weight);
             blend += __builtin_fabsf(self->fadeRate * self->rate);

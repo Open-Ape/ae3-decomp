@@ -86,12 +86,12 @@ s32 func_003B76D0(Ctx *ctx, s32 v);
 u32 func_003B7740(Ctx *ctx, f32 f);
 s32 func_003AFB68(s32 h, s32 i);
 u8 *func_003AFE00(u8 *pkt, s32 v);
-u8 *func_003AFE58(u8 *pkt, s32 reg, u64 val);
+u8 *func_003AFE58(u8 *pkt, u64 reg, u64 val);
 u64 func_003B1208(f32 s, f32 t);
 u64 func_003B1248(s32 x, s32 y, s32 z);
 u64 func_003B11D0(s32 r, s32 g, s32 b, s32 a, f32 q);
 u8 *func_003B0C50(u8 *pkt, u64 xyz0, u64 xyz1, u64 xyz2, u64 st0, u64 st1, u64 st2, u64 rgbaq);
-s32 func_003B7798(Ctx *ctx, u8 *pkt);
+void func_003B7798(Ctx *ctx, u8 *pkt);
 void func_003900B8(void);
 }
 

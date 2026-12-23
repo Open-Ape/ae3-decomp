@@ -4,8 +4,8 @@
 M2C_UNK func_0041A3B0(void *);
 M2C_UNK func_00519D90(void *);
 M2C_UNK func_00519DD4(s32, s32, M2C_UNK);
-M2C_UNK func_00519DE4(s32);
-M2C_UNK func_00519E18(s32);
+void func_00519DE4(s32);
+void func_00519E18(void *);
 
 void func_00279118(void **arg0) {
     void *temp_s0;

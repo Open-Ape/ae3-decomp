@@ -68,7 +68,7 @@ s32 func_003BD538(void *dst, void *src);
 s32 func_003BD498(void *dst, void *src);
 s32 func_003BD3C8(void *dst, void *src);
 s32 func_003B3D80(void *work);
-u64 *func_003AFD98(u64 *p, s32 qwc, s32 id, void *addr, u32 vif0, u32 vif1);
+u64 *func_003AFD98(u64 *p, s32 qwc, s32 id, s64 addr, u32 vif0, s64 vif1);
 void func_003BD2E0(void *dst, void *src);
 s32 func_003B3D88(void *work, void *p);
 
@@ -269,7 +269,7 @@ CamBlock *func_003BAF98(u8 *work, Camera *cam, Mtx m)
     blk->addr = (u32)(addr << 4) >> 4;
     {
         u64 *p;
-        p = func_003AFD98((u64 *)addr, 10, 0x30, blk, 0x01000101, 0x6C0A8006);
+        p = func_003AFD98((u64 *)addr, 10, 0x30, (s32)blk, 0x01000101, 0x6C0A8006);
         p = func_003AFD98(p, 7, 0x60, 0, 0, 0x6C068000);
         ((QW *)p)[0].w[0] = 0x11;
         ((QW *)p)[0].w[1] = 2;

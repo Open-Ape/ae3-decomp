@@ -16,7 +16,7 @@ struct Name {
 extern const Name D_00713190;
 extern "C" void *func_00271710(void);
 extern "C" s32 func_003713F8(void *, const Name &);
-extern "C" bool func_00371424(void *, const Name &, s32);
+extern "C" void func_00371424(void *, const Name &, s32);
 
 inline const Name &GetD_007728A0()
 {
@@ -24,7 +24,7 @@ inline const Name &GetD_007728A0()
     return s;
 }
 
-extern "C" bool func_00350A30(s32 mask, u8 on)
+extern "C" void func_00350A30(s32 mask, u8 on)
 {
     void *table = func_00271710();
     s32 value = func_003713F8(table, GetD_007728A0());
@@ -32,5 +32,7 @@ extern "C" bool func_00350A30(s32 mask, u8 on)
         value |= mask;
     else
         value &= ~mask;
-    return func_00371424(table, GetD_007728A0(), value);
+    func_00371424(table, GetD_007728A0(), value);
+    /* matching device: keep the last call from becoming a tail jump. */
+    asm("");
 }

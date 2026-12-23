@@ -5,7 +5,7 @@ long func_0024CEB0() {
     return func_0031A514();
 }
 
-void func_0036EED0();
-void func_0024D4DC() {
-    func_0036EED0();
+int func_0036EED0();
+int func_0024D4DC() {
+    return func_0036EED0();
 }

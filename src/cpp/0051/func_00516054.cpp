@@ -1,4 +1,4 @@
-extern "C" int free(void *) throw();
+extern "C" void free(void *) throw();
 
 struct Element { char data[4]; };
 struct Storage {

@@ -65,7 +65,7 @@ inline bool operator!=(const __normal_iterator<_I> &a, const __normal_iterator<_
 typedef __normal_iterator<T *> iterator;
 extern "C" iterator func_005096A4(iterator first, iterator last, iterator result, __false_type) throw();
 extern "C" iterator func_00509808(iterator first, iterator last, iterator result, __false_type) throw();
-extern "C" s32 func_00509894(T *p) throw();
+extern "C" void func_00509894(T *p) throw();
 
 inline void _Destroy(T *__p) { func_00509894(__p); }
 inline void __destroy_aux(iterator __first, iterator __last, __false_type) {

@@ -16,7 +16,7 @@ extern s128 D_00710DD0;
 extern const Pair D_00710E38;
 extern const Pair D_00710E40;
 
-void func_005ACB40(void *arg0) {
+s32 func_005ACB40(void *arg0) {
     s32 temp_v0;
     s32 var_t6;
     s32 var_t7;
@@ -48,5 +48,5 @@ void func_005ACB40(void *arg0) {
     }
     M2C_FIELD(arg0, s32 *, 0x2C) = var_t7;
     M2C_FIELD(arg0, s32 *, 0x30) = var_t6;
-    func_00351218(arg0);
+    return func_00351218(arg0);
 }

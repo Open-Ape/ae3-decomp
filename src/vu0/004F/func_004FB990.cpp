@@ -90,7 +90,7 @@ struct Blast {
 };
 
 extern "C" {
-void func_0028552C(List *, u128, void *, u8, f32);
+void func_0028552C(List *, u128, f32, void *, u8);
 void func_0044BE94(List *);
 u128 func_00238DDC(Target *, u128);
 void func_0029023C(Hit *, v4sf, v4sf, void *, s32, s32);
@@ -105,7 +105,7 @@ extern "C" void func_004FB990(Blast *self)
     self->radius = (self->endRadius - self->startRadius) * t + self->startRadius;
 
     List list;
-    func_0028552C(&list, self->position, self->owner, 4, self->radius);
+    func_0028552C(&list, self->position, self->radius, self->owner, 4);
     for (s32 i = 0; i < list.count; ++i) {
         Target *target = list.entries[i].target;
         u128 center = func_00238DDC(target, self->position);
@@ -122,7 +122,7 @@ extern "C" void func_004FB990(Blast *self)
             func_0029023C(&hit, from, to, self->owner, 2, 0);
             if (hit.found) {
                 List near;
-                func_0028552C(&near, hit.position, self->owner, 4, 2.0f);
+                func_0028552C(&near, hit.position, 2.0f, self->owner, 4);
                 for (s32 j = 0; j < near.count; ++j)
                     func_004FBBC8(self, near.entries[j].target, near.entries[j].part, self->position,
                                   near.entries[j].target->position);

@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u64 *func_003AFDD8(u64 *packet, s32 qwc, s32 id, void *address);
+extern u64 *func_003AFDD8(u64 *packet, s32 qwc, s32 id, s64 address);
 
 /* One loop with EOP set, REGLIST format and four GS register selectors. */
 #define POINT_GIFTAG (((u64)4 << 60) | ((u64)1 << 58) | 0x8001)
@@ -13,7 +13,7 @@ u64 *func_003B10B8(u64 *out, u64 xyz, u64 color)
     packet[3] = 0xf510;
     packet[4] = 0x40;
     packet[5] = color;
-    return func_003AFDD8(packet, 3, 0x10, NULL) + 6;
+    return func_003AFDD8(packet, 3, 0x10, 0) + 6;
 }
 
 u64 *func_003B1110(u64 *out, u64 xyz, u64 uv, u64 color)
@@ -25,7 +25,7 @@ u64 *func_003B1110(u64 *out, u64 xyz, u64 uv, u64 color)
     packet[4] = 0x150;
     packet[5] = uv;
     packet[6] = color;
-    return func_003AFDD8(packet, 3, 0x10, NULL) + 6;
+    return func_003AFDD8(packet, 3, 0x10, 0) + 6;
 }
 
 u64 *func_003B1170(u64 *out, u64 xyz, u64 st, u64 color)
@@ -37,5 +37,5 @@ u64 *func_003B1170(u64 *out, u64 xyz, u64 st, u64 color)
     packet[4] = 0x50;
     packet[5] = st;
     packet[6] = color;
-    return func_003AFDD8(packet, 3, 0x10, NULL) + 6;
+    return func_003AFDD8(packet, 3, 0x10, 0) + 6;
 }

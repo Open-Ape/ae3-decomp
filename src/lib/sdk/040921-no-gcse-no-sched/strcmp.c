@@ -20,6 +20,8 @@ typedef int v2di __attribute__((mode(V2DI)));
 #define PAND(d, a, b) __asm__("pand %0,%1,%2" : "=r"(d) : "r"(a), "r"(b))
 #define PCPYLD(d, a) __asm__("pcpyld %0,%1,%1" : "=r"(d) : "r"(a))
 #define HIGH64(d, a) __asm__("pcpyud %0,%1,$4" : "=r"(d) : "r"(a))
+/* LOW64 keeps the low half of a 128-bit value in place. */
+#define LOW64(d, a) __asm__("" : "=r"(d) : "0"(a))
 
 int strcmp(const char *s1, const char *s2)
 {
@@ -44,7 +46,8 @@ int strcmp(const char *s1, const char *s2)
             register u128 highs128 asm("$10");
             register u128 a asm("$2");
             register u128 b asm("$3");
-            register long difference asm("$7");
+            register u128 difference asm("$7");
+            register long differenceLow asm("$7");
             register long high asm("$6");
             register long differs asm("$3");
 
@@ -54,9 +57,11 @@ int strcmp(const char *s1, const char *s2)
             PCPYLD(highs128, highs);
             PSUBW(difference, a, b);
             HIGH64(high, difference);
-            SET(differs, high | difference);
+            LOW64(differenceLow, difference);
+            SET(differs, high | differenceLow);
             if (!differs) {
-                register long nulls asm("$2");
+                register u128 nulls asm("$2");
+                register long nullsLow asm("$2");
                 register long nullsHigh asm("$3");
                 register long null asm("$6");
                 register long differsNext asm("$9");
@@ -69,7 +74,8 @@ int strcmp(const char *s1, const char *s2)
                 PAND(a, a, b);
                 PAND(nulls, a, highs128);
                 HIGH64(nullsHigh, nulls);
-                null = nullsHigh | nulls;
+                LOW64(nullsLow, nulls);
+                null = nullsHigh | nullsLow;
                 s1 += 16;
                 if (null) {
                     /* matching device: an empty asm that differs from the one below keeps the two returns apart. */
@@ -81,7 +87,8 @@ int strcmp(const char *s1, const char *s2)
                 b = *(u128 *)s2;
                 PSUBW(difference, a, b);
                 HIGH64(high, difference);
-                differsNext = high | difference;
+                LOW64(differenceLow, difference);
+                differsNext = high | differenceLow;
                 if (!differsNext)
                     goto next16;
                 USE(b);

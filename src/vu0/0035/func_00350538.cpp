@@ -52,8 +52,8 @@ extern "C" {
 extern void *D_00697CF0;
 s32 func_00350988() throw();
 s32 func_00343800(Actor *) throw();
-HitList func_0028552C(s128, void *, s32, f32) throw();
-void func_00347580(s32, s128, s32, f32) throw();
+HitList func_0028552C(s128, f32, void *, s32) throw();
+void func_00347580(s32, s128, f32, u8) throw();
 }
 
 static inline s128 WithY(s128 v, f32 y)
@@ -104,11 +104,11 @@ extern "C" void func_00350538(Actor *self)
             do {
                 s128 center = sphere->center;
                 f32 radius = sphere->radius;
-                HitList hits = func_0028552C(center, 0, 1, radius);
+                HitList hits = func_0028552C(center, radius, 0, 1);
                 for (s32 i = 0; i < hits.count; ++i)
                     Strike(hits.data[i].target, D_00697CF0, hits.data[i].part, sphere->center);
                 ++sphere;
-                func_00347580(2, center, 0, radius);
+                func_00347580(2, center, radius, 0);
             } while (--left != 0);
         }
     }

@@ -23,7 +23,7 @@ extern int readProgress __asm__("D_0069B6C0");
 extern int debugLevel __asm__("D_0069A510");
 extern const char readStartText[] __asm__("D_00721A80");
 extern const char readEndText[] __asm__("D_00721A98");
-int scePrintf(const char *, ...);
+void scePrintf(const char *, ...);
 void _sceCd_cd_read_intr(void *);
 void sceSifWriteBackDCache(void *, s32);
 typedef struct { u8 retries, speed, pattern, padding; } ReadMode;

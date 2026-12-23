@@ -5,9 +5,9 @@
 s32 func_0035E474(u32);
 s32 func_0035E638(u32, s32);
 void func_00362C1C(s32);
-s32 func_00362D14(s32, u8);
-s32 func_00362D64(s32);
-s32 func_00363028(s32);
+void func_00362D14(s32, u8);
+void func_00362D64(s32);
+void func_00363028(s32);
 void func_0036398C(void);
 s32 func_00368388(void);
 void func_003695E4(void **);

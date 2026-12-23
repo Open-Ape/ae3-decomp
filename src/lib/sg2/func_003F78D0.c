@@ -21,9 +21,7 @@ s32 Sg2ExStAdpcmPlay(Stream *);
 s32 func_003F7708(Stream *);
 void func_003F7850(Stream *, s32, s32, s32);
 
-/* matching device: declared s32 without a return value. Callers ignore it (func_003F7A18 declares it void), but with a
-   void function the call of Sg2ExStAdpcmPlay becomes a tail jump. */
-s32 ____StatusWork(Stream *s)
+void ____StatusWork(Stream *s)
 {
     switch (s->state & ~0x8000) {
     case 2: {
@@ -42,8 +40,11 @@ s32 ____StatusWork(Stream *s)
         if (ready) {
             func_00403BA8("sg2exst.c", 0x46D, "____StatusWork", "not SG_EXST_STATUS_PRELOAD_END\n");
             s->state = 8;
-            if (s->flags & 4)
+            if (s->flags & 4) {
                 Sg2ExStAdpcmPlay(s);
+                /* matching device: keeps the last call from becoming a tail jump. */
+                __asm__("");
+            }
         }
         break;
     }

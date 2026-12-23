@@ -3,7 +3,7 @@
 
 M2C_UNK _ZdlPv(void *);
 M2C_UNK func_0020B944(s32);
-M2C_UNK func_0020BD78(void *, M2C_UNK, f32);
+void func_0020BD78(void *, M2C_UNK, f32);
 void *func_0032161C();
 M2C_UNK func_00344728(s32);
 M2C_UNK func_00351358(void *);

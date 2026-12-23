@@ -101,7 +101,7 @@ struct Actor {
 extern "C" {
 extern const u128 D_0071FCC0;
 void func_0029023C(Hit *, Vec, Vec, s32, s32, s32);
-void func_0028552C(List *, u128, void *, u8, f32);
+void func_0028552C(List *, u128, f32, void *, u8);
 void func_0044BE94(List *);
 s32 *func_00238BF8(u128);
 void *func_00221644();
@@ -123,7 +123,7 @@ extern "C" void func_003A4384(Actor *self)
         }
     }
 
-    func_0028552C(&near, self->position, self, 1, 8.0f);
+    func_0028552C(&near, self->position, 8.0f, self, 1);
     for (s32 i = 0; i < near.count;) {
         Object *object = near.entries[i].object;
         s32 id = near.entries[i++].id;
@@ -132,7 +132,7 @@ extern "C" void func_003A4384(Actor *self)
 
     s32 *zone = func_00238BF8(self->position);
     if (self->busy) {
-        func_0028552C(&far, self->position, self, 1, 10.0f);
+        func_0028552C(&far, self->position, 10.0f, self, 1);
         for (s32 i = 0; i < far.count;) {
             Object *object = far.entries[i].object;
             void *source = func_00221644();

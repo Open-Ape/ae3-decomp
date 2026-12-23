@@ -18,7 +18,8 @@ extern const Pair D_007110A0;
 extern char D_006B37C0[];
 }
 
-extern "C" void func_00351218(State *);
+extern "C" s32 func_00351218(State *);
+/* Creates the first state and starts it. The caller does not look at the next state that the start returns. */
 extern "C" void func_0033F160(u8 *self, Owner *owner)
 {
     State *p = (State *)_Znwj(0x40);

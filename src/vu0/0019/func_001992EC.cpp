@@ -36,7 +36,7 @@ s32 func_0018B5E8(void *, s32);
 Vec func_001990E8(const u128 *);
 void func_00275F78(Model *, const Matrix *);
 void func_00276234(Model *, const Vector *);
-void func_00277D0C(Model *, const Name *, Matrix *);
+s32 func_00277D0C(Model *, const Name *, Matrix *);
 Matrix *func_00359E74(Matrix *, Vec);
 f32 func_0036DA14(f32);
 f32 func_0036DBF4(f32);

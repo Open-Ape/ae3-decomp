@@ -92,7 +92,7 @@ void func_0033A404(Owner *, Matrix *);
 void func_0032E244(State *);
 s128 func_0047DACC(s128, f32);
 /* matching device: the owner is passed as a pointer; the definition takes it as an s32. */
-void func_00285774(s32, s128, State *, s32, f32);
+void func_00285774(s32, s128, f32, State *, s32);
 }
 
 static inline Vec Add(Vec a, Vec b)
@@ -164,5 +164,5 @@ extern "C" void func_0032E4A0(State *self)
     /* matching device: pack both vertical offsets without a scalar conversion. */
     self->target = Add(p, (Vec)m2c_ee_vec4_bits(0, 8, 0, 0));
     Vec target = Add(Add(a, b), (Vec)m2c_ee_vec4_bits(0, 9, 0, 0));
-    func_00285774(4, (s128)target, self, self->index, 4.0f);
+    func_00285774(4, (s128)target, 4.0f, self, self->index);
 }

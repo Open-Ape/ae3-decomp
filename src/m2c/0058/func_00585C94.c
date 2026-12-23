@@ -27,7 +27,7 @@ static inline f32 EE_fminn(f32 a, f32 b) {
     __asm__("min.s %0,%1,%2" : "=f"(r) : "f"(a), "f"(b));
     return r;
 }
-void func_00585C94(void *arg0) {
+s32 func_00585C94(void *arg0) {
     u8 sp[0x30] __attribute__((aligned(16)));
     /* matching device: keep minimum in $f0 across its uses. */
     register f32 minimum asm("$f0");
@@ -85,5 +85,5 @@ void func_00585C94(void *arg0) {
     func_00349B50(owner + 0x3D0, &D_0070A9F0);
     func_00345520(owner, -312.0f);
     M2C_FIELD(arg0, State *, 0x30) = D_0070A9D8;
-    func_00351218(arg0);
+    return func_00351218(arg0);
 }

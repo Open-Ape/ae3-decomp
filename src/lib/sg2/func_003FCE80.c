@@ -25,7 +25,7 @@ s32 sh_iterator(void);
 s32 func_00403808(s32);
 SgTrack *func_00403410(s32);
 s32 func_003F90D0(s32);
-s32 scePrintf(const char *);
+void scePrintf(const char *);
 s32 func_003FC6F8(s32);
 s32 func_003FC268(s32);
 s32 func_003FD380(s32);

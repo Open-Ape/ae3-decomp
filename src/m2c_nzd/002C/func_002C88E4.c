@@ -35,7 +35,7 @@ extern const Names D_006FB110;
 void func_002C66A4(Self *);
 void func_002C773C(Self *, u32, f32);
 void func_0035AB88(Name *, const char *);
-void func_0036252C(Name *, s128, s32, s32, s32, s32, s32, f32);
+s32 func_0036252C(Name *, s128, s32, s32, s32, s32, s32, f32);
 u32 func_0036F444(void *);
 
 void func_002C88E4(Self *self) {

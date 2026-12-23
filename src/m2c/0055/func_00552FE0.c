@@ -7,7 +7,7 @@ extern const char *D_00693DA8[][4];
 extern const char D_007010E8[], D_00701118[];
 int strcmp(const char *, const char *);
 Name func_0035AB88(const char *);
-void func_0036252C(Name *, s128, int, int, int, int, int, f32);
+s32 func_0036252C(Name *, s128, int, int, int, int, int, f32);
 void func_00362178(Name *);
 
 void func_00552FE0(void *self, const char *text)

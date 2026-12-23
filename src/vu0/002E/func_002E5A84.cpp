@@ -36,12 +36,14 @@ struct Node {
     Target *owner;
 };
 
+/* matching device: the returned matrix is built in its place; an assignment would copy it there. */
+inline void *operator new(__SIZE_TYPE__, void *p) throw() { return p; }
 extern "C" {
 extern const Name D_006FFCF0;
 extern const s128 D_006FFD10, D_006FFD20;
-Matrix *func_00277E6C(Matrix *, Node *, const Name &);
-void func_0028552C(List *, Vec, Target *, s32, f32);
-void func_0028565C(List *, Vec, Vec, Target *, s32, f32);
+Matrix func_00277E6C(Node *, const Name &);
+void func_0028552C(List *, Vec, f32, Target *, s32);
+void func_0028565C(List *, Vec, Vec, f32, Target *, s32);
 void func_0044BE94(List *);
 void func_00441F40(Matrix *);
 void func_0028FFB0(Ray *, Vec, Vec, f32, Target *, s32, s32);
@@ -141,11 +143,11 @@ extern "C" void func_002E5A84(void *, Node *node)
     asm("" : "+r"(start) : "r"(node) : "t5");
     Vec end = add(base, scale(node->direction, 100.0f));
     key = D_006FFCF0;
-    func_00277E6C(&m, node, key);
+    new (&m) Matrix(func_00277E6C(node, key));
     Vec aim = add(m.pos, scale(node->direction, 110.0f));
     Vec delta = sub(aim, base);
     f32 best = __builtin_sqrtf(func_004748AC(delta, delta));
-    func_0028565C(&line, start, end, node->owner, 4, 5.0f);
+    func_0028565C(&line, start, end, 5.0f, node->owner, 4);
 
     s32 count = line.count;
     for (s32 i = 0; i < count; ++i) {
@@ -188,7 +190,7 @@ extern "C" void func_002E5A84(void *, Node *node)
     if (!found) {
         List nearby;
         best = 0.0f;
-        func_0028552C(&nearby, start, node->owner, 4, 115.0f);
+        func_0028552C(&nearby, start, 115.0f, node->owner, 4);
         count = nearby.count;
         for (s32 i = 0; i < count; ++i) {
             Target *t = nearby.items[i].target;

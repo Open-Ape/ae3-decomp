@@ -248,7 +248,7 @@ struct Lane {
 
 struct Target { u8 pad[0x30]; v4sf pos; };
 struct Hits { Target **start; s32 count; bool active; };
-extern "C" void func_0028552C(Hits *, v4sf, Body *, u8, f32);
+extern "C" void func_0028552C(Hits *, v4sf, f32, Body *, u8);
 /* matching device: caller types; the matched definition is "void func_0044BE94(s32 *arg0)". */
 extern "C" void func_0044BE94(Hits *);
 
@@ -393,7 +393,7 @@ extern "C" void func_0039D31C(Body *self)
     }
     if ((u32)self->state - 1u < 12u) {
         Hits hits;
-        func_0028552C(&hits, self->pos, self, 16, 10.0f);
+        func_0028552C(&hits, self->pos, 10.0f, self, 16);
         if (hits.count > 0) {
             Vec4 displacement(Sub(self->pos, hits.start[0]->pos));
             Lane(&displacement, 1).set(0.0f);

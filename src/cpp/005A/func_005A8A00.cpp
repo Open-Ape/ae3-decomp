@@ -16,10 +16,10 @@ extern "C" {
 extern const Pair D_00710790;
 void func_003555C4(void *);
 void func_00345520(Owner *, float);
-void func_00351218(Context *);
+int func_00351218(Context *);
 }
 
-extern "C" void func_005A8A00(Context *self)
+extern "C" int func_005A8A00(Context *self)
 {
     Owner *owner = self->owner;
     float zero = 0.0f;
@@ -35,5 +35,5 @@ extern "C" void func_005A8A00(Context *self)
     int second = p->b;
     self->action.a = first;
     self->action.b = second;
-    func_00351218(self);
+    return func_00351218(self);
 }

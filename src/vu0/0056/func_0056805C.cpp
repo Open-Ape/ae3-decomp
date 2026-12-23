@@ -72,7 +72,7 @@ void func_00276234(Model *, const Vec *);
 void func_002762BC(Model *, s32);
 void func_0027651C(Model *, s32);
 f32 func_00276580(Model *);
-u8 func_00276598(Model *, f32);
+void func_00276598(Model *, f32);
 void func_002767F4(Model *);
 s32 func_00276B68(Model *, Name *, s32, s32, f32);
 f32 func_002773D4(Model *, s32, s32);

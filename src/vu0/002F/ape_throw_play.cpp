@@ -199,7 +199,7 @@ f32 func_0036DBF4(f32);
 v4sf *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 void func_00441F40(Matrix *);
 void func_00276234(Part *, Vec4 *);
-u8 func_00276598(Part *, f32);
+void func_00276598(Part *, f32);
 void func_0027651C(Part *, s32);
 void func_00278014(Part *);
 void func_002782D0(Part *);
@@ -224,7 +224,6 @@ s32 func_00362178(const Name &);
 void func_0028FA34(s32, const Name &, f32, f32);
 s32 func_00370660(f32);
 f32 func_0036F4D4(void *);
-/* matching device: the definition returns s32; the result is not used here. */
 void func_00362C94(s32);
 /* matching device: the definition takes the handle as a pointer. */
 void func_00362DA4(s32, f32);

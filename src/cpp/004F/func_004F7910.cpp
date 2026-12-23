@@ -79,7 +79,7 @@ Handle *func_00238C80(Handle *, u128, Pair *, u128, f32);
 s32 func_00238D48(u128, Pair *);
 void func_00239494(void *, u32, Message);
 void func_0020AF68(Obj *);
-void func_0028552C(List *, u128, Obj *, u8, f32);
+void func_0028552C(List *, u128, f32, Obj *, u8);
 void func_0044BE94(List *);
 s32 func_001651E4(Handle *);
 void func_00165220(Handle *);
@@ -88,7 +88,7 @@ void func_004F7910(Obj *self)
 {
     if (self->timer < 0.0f) {
         List list;
-        func_0028552C(&list, self->position, self, 4, self->params->radius);
+        func_0028552C(&list, self->position, self->params->radius, self, 4);
         for (s32 i = 0; i < list.count; ++i) {
             Obj *target = list.entries[i].target;
             if (target == self)

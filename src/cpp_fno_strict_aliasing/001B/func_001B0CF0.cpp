@@ -16,6 +16,8 @@ struct EffectObject {
     u8 padBE0[0xD60];
     u8 effect[4];
 };
+/* matching device: the returned matrix is built in its place; an assignment would copy it there. */
+inline void *operator new(__SIZE_TYPE__, void *p) throw() { return p; }
 extern "C" {
 extern const Name D_006D4D50, D_006D4D70;
 extern f32 D_00635488;
@@ -24,7 +26,7 @@ s128 func_00235940(void *, s128);
 s128 func_001AE648(s128 *, f32);
 s128 func_00187F04(s128 *, s128 *, f32);
 void func_001B1810(void *, s128 *, s128 *);
-void func_00277E6C(Matrix *, Model *, const Name *);
+Matrix func_00277E6C(Model *, const Name *);
 void func_0018BFA4(void *, Matrix *);
 }
 
@@ -48,7 +50,7 @@ extern "C" s32 func_001B0CF0(EffectObject *self)
     work.result = func_00187F04(&work.current, &work.direction, step);
     func_001B1810(motion, &work.origin.row[3], &work.result);
     *key = D_006D4D70;
-    func_00277E6C(transform, self->model, key);
+    new (transform) Matrix(func_00277E6C(self->model, key));
     func_0018BFA4(self->effect, transform);
     return 0;
 }

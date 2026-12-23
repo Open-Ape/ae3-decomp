@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern char D_007288B8[];
-s32 scePrintf(char *, ...);
+void scePrintf(char *, ...);
 s32 sceDmaPause(volatile u32 *);
 
 void WaitDma(volatile u32 *chcr)

@@ -16,7 +16,7 @@ struct Actor {
     u8 padF0[0x3D0 - 0xF0];
     u8 sound[0x90];
 };
-struct State { void (*handler)(); s32 adjustment; };
+struct State { s32 (*handler)(); s32 adjustment; };
 struct Action {
     u8 pad[0x20];
     Actor *actor;
@@ -74,7 +74,7 @@ s32 func_00350970();
 s32 func_00351218(Action *);
 
 /* The landing blast: its effect, sound, camera shake and clip all grow with the power level. */
-void func_0058B914(Action *self)
+s32 func_0058B914(Action *self)
 {
     Actor *actor = self->actor;
     const char *effect = self->power < 2 ? D_0070B888 : self->power == 2 ? D_0070B8A8 : D_0070B898;
@@ -101,10 +101,10 @@ void func_0058B914(Action *self)
     if (!func_00350970())
         D_00697154->shown = true;
 
-    void (*handler)() = D_0070B880.handler;
+    s32 (*handler)() = D_0070B880.handler;
     s32 adjustment = D_0070B880.adjustment;
     self->next.handler = handler;
     self->next.adjustment = adjustment;
-    func_00351218(self);
+    return func_00351218(self);
 }
 }

@@ -8,7 +8,7 @@ extern void func_00115884(void *, s128);
 extern void func_001158B8(void *, s128);
 extern void func_001158EC(void *, float);
 extern void func_0038D9CC(void *, int);
-extern void func_0038DBF8(void *, int, float);
+extern void func_0038DBF8(void *, float, u8);
 extern void func_0013296C(CinemaState *, void (*)(void));
 
 static inline s128 interpolate(s128 a, s128 b, float t) {
@@ -45,7 +45,7 @@ void func_00132CB0(void) {
     }
     if (in_phase(cinema(), 2)) {
         func_0038D9CC(D_00730374, 8);
-        func_0038DBF8(D_00730374, 0, D_007303C8);
+        func_0038DBF8(D_00730374, D_007303C8, 0);
     }
     if (in_phase(cinema(), 3) && D_007303C8 >= 1.0f) {
         func_00115884(D_006A5AA0, D_00730390);
@@ -81,7 +81,7 @@ void func_00150654(void) {
     }
     if (in_phase(cinema(), 2)) {
         func_0038D9CC(D_00731184, 8);
-        func_0038DBF8(D_00731184, 0, D_007311E0);
+        func_0038DBF8(D_00731184, D_007311E0, 0);
     }
     if (in_phase(cinema(), 3) && D_007311E0 >= 1.0f) {
         func_00115884(D_006A5AA0, D_007311A0);

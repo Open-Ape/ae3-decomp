@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 void _ZdlPv(void *);
 void func_00378B88();
-s32 func_0037D6B8();
+void func_0037D6B8();
 s32 func_005DFCE0();
 void func_005DFD50();
 extern s32 D_006A2E98;

@@ -122,7 +122,7 @@ extern char **D_0063F968;
 extern unsigned char D_0072BFB4;
 extern const char D_006DBD90[], D_006DBDB0[];
 void func_001EA9E4(const char *);
-void func_00627718(char **, char **);
+char **func_00627718(char **, char **);
 
 void func_001EAB00(int mode) {
     switch (mode) {

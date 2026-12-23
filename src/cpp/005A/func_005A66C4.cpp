@@ -2,7 +2,7 @@
 // func_005A66C4: resets the owner's state, picks the handler by the flag at +0x34
 // (D_007100C0 = &X::func_005A6738, D_007100C8 = &X::func_005A699C) and tail-calls func_00351218.
 struct X;
-typedef void (X::*Fn)();
+typedef int (X::*Fn)();
 struct Owner {
     char pad0[0x48C];
     int f48C;

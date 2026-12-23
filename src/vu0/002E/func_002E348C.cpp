@@ -45,6 +45,8 @@ struct Frame {
 };
 }
 
+/* matching device: the returned matrix is built in its place; an assignment would copy it there. */
+inline void *operator new(__SIZE_TYPE__, void *p) throw() { return p; }
 extern "C" {
 extern const Name D_006FF990, D_006FF9B0, D_006FF9D0, D_006FF9F0;
 extern const Name D_006FFA10, D_006FFA30, D_006FFA50, D_006FFA70;
@@ -58,8 +60,7 @@ Matrix *func_002764AC(Actor *);
 Matrix *func_002764E4(Actor *);
 Matrix *func_00275FF8(Actor *);
 void func_002764C8(Actor *);
-/* matching device: the matrix result is written through an explicit pointer. */
-void func_00277E6C(Matrix *, Actor *, const Name *);
+Matrix func_00277E6C(Actor *, const Name *);
 s32 func_00276380(Actor *, const Name *, s32);
 /* matching device: unsigned quadwords instead of s128. */
 void func_0054C41C(u128 *, u128, u128);
@@ -166,7 +167,7 @@ extern "C" void func_002E348C(Actor *self, f32 weight)
     Matrix *local = func_002764AC(self);
 
     f.name = D_006FF990;
-    func_00277E6C(&f.temp, self, &f.name);
+    new (&f.temp) Matrix(func_00277E6C(self, &f.name));
     f.reference = f.temp;
     f.name = D_006FF9B0;
     /* matching device: retain the scaled joint index across the base lookup. */

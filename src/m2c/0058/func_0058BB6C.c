@@ -2,11 +2,11 @@
 #include "m2c_macros.h"
 
 typedef struct { s32 id; f32 value; s32 count; } Args;
-void func_0033F41C(s32, const Args *);
+s32 func_0033F41C(s32, const Args *);
 f32 func_00344DC4();
 extern void *D_00697154;
 
-void func_0058BB6C(void *arg0) {
+s32 func_0058BB6C(void *arg0) {
     Args args;
     s32 temp_s1;
     void *temp_t7;
@@ -21,5 +21,5 @@ void func_0058BB6C(void *arg0) {
     args.id = 0x3D;
     args.value = 50.0f;
     args.count = 8;
-    func_0033F41C(temp_s1, &args);
+    return func_0033F41C(temp_s1, &args);
 }

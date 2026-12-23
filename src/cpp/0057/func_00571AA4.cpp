@@ -90,7 +90,7 @@ void func_0020AD90(Mask *, s32, s32, s32, s32);
 s32 func_0044BE58(History *, Hit *);
 Record *func_00208CE8(Table *, Hit *);
 u8 func_00207F84();
-void func_00310624(Actor *, f32);
+f32 func_00310624(Actor *, f32);
 }
 
 extern "C" s32 func_00571AA4(Receiver *self, Source *source, s32 type, Hit *hit)

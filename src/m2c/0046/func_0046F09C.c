@@ -5,7 +5,7 @@ void func_00108DE8(void *);
 s128 func_0010D088(void *);
 int func_00221644(void);
 s32 func_00221668(s32);
-void func_0028552C(void *, s128, void *, u8, f32);
+void func_0028552C(void *, s128, f32, void *, u8);
 void func_0044BE94(void *);
 extern s128 D_006BF0A0;
 
@@ -19,7 +19,7 @@ void func_0046F09C(void *arg0) {
     func_00108DE8(arg0 + 0xAE0);
     if (M2C_FIELD(arg0, s32 *, 0x58) == 0xB) {
         if (M2C_FIELD(arg0, u8 *, 0x1A3) == 1) {
-            func_0028552C(sp, func_0010D088(M2C_FIELD(arg0, u8 **, 0x5F0) + 0x1C0), arg0, 4, M2C_FIELD(arg0, f32 *, 0x580));
+            func_0028552C(sp, func_0010D088(M2C_FIELD(arg0, u8 **, 0x5F0) + 0x1C0), M2C_FIELD(arg0, f32 *, 0x580), arg0, 4);
             var_s1 = 0;
             if (M2C_FIELD(sp, s32 *, 0x4) > 0) {
                 do {

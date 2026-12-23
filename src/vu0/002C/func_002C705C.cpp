@@ -50,7 +50,7 @@ f32 func_0036F548(void *, f32, f32);
 v4sf *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 void func_002C6E78(Self *);
 void *func_002C4048(Name, const char *, s32, Matrix *, u128, f32);
-void func_0036252C(Name, u128, s32, s32, s32, s32, s32, f32);
+s32 func_0036252C(Name, u128, s32, s32, s32, s32, s32, f32);
 }
 
 static inline Matrix RotY(f32 a)

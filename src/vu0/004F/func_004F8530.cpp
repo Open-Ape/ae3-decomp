@@ -90,7 +90,7 @@ Handle *func_00238C80(Handle *, u128, Pair *, V, f32);
 s32 func_00238D48(u128, Pair *);
 void func_00239494(void *, u32, Message);
 void func_0020AF68(Obj *);
-void func_0028552C(List *, u128, Obj *, u8, f32);
+void func_0028552C(List *, u128, f32, Obj *, u8);
 void func_0044BE94(List *);
 void func_004F8C60(Obj *, V);
 extern volatile u64 D_006A2F28;
@@ -115,7 +115,7 @@ void func_004F8530(Obj *self)
     Obj *last = 0;
     Obj *source = self->source;
     u128 center = self->position;
-    func_0028552C(&list, center, source, 4, self->params->radius);
+    func_0028552C(&list, center, self->params->radius, source, 4);
     for (s32 i = 0; i < list.count; ++i) {
         Obj *target = list.entries[i].target;
         if (target == self)

@@ -19,7 +19,7 @@ typedef struct {
 
 s32 func_00359430(Obj4 *p);
 s32 func_004A0410(void *p);
-s32 func_005B48B0(void *p);
+void func_005B48B0(void *p);
 s32 func_005B4A00(void *p);
 void func_0041A3B0(void *p);
 

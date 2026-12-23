@@ -72,7 +72,7 @@ extern "C" {
 Matrix func_002746E0(Vec *, Vec *, Vec *, Vec *, Vec *);
 s32 func_00267F8C(Model *, const Matrix *);
 s32 func_002799C4(void *, Vec);
-s8 func_00281710(View *, Words, f32 *);
+s32 func_00281710(View *, Words, f32 *);
 void func_0027728C(Node *, s32);
 void *func_002689F8(Model *);
 s32 func_00285C44(void *, void *, s32, s32);
@@ -81,8 +81,8 @@ s32 func_002460A0(void *, void *);
 s32 func_00275ED4(Node *, s32);
 void func_00441F40(Matrix *);
 void *func_00268AA4(Model *);
-void func_00256490(void *, s32, Matrix *);
-void func_00285EEC(Vec, f32, f32, void *);
+s32 func_00256490(void *, s32, Matrix *);
+void func_00285EEC(Vec, void *, f32, f32);
 
 void func_00278014(Node *p)
 {
@@ -122,11 +122,13 @@ void func_00278014(Node *p)
                 Matrix joint;
                 func_00441F40(&joint);
                 func_00256490(func_00268AA4(p->model), p->joint, &joint);
-                func_00285EEC(point(joint, unit), p->size, p->alpha, p->owner);
+                f32 size = p->size, alpha = p->alpha;
+                func_00285EEC(point(joint, unit), p->owner, size, alpha);
             }
         } else {
             Vec &pos = p->transform ? p->base : p->model->world.w;
-            func_00285EEC(pos, p->size, p->alpha, p->owner);
+            f32 size = p->size, alpha = p->alpha;
+            func_00285EEC(pos, p->owner, size, alpha);
         }
     }
     p->control->dirty = 0;

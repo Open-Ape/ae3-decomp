@@ -3,7 +3,7 @@
 
 s32 (***func_0015DCDC(s32, s32))(M2C_UNK);
 M2C_UNK func_00415988();
-M2C_UNK func_0042B16C();
+void *func_0042B16C();
 M2C_UNK func_00626D78();
 extern u32 D_0072BFB0;
 extern M2C_UNK D_006DC0E8;

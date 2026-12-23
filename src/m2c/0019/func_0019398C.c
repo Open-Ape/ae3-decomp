@@ -8,8 +8,8 @@ typedef void (*Visit)(void **, s32, s32, u32, s128);
 
 s32 func_00207694(void *, u32);
 void func_002771C4(void *, s32);
-s128 *func_00277D0C(void *, s32, s128 *);
-void func_0028552C(void *, s128, void *, u8, f32);
+s32 func_00277D0C(void *, const void *, s128 *);
+void func_0028552C(void *, s128, f32, void *, u8);
 void func_00441F40(void *);
 void func_0044BE94(s32 *);
 s32 *func_004A06CC(void);
@@ -29,8 +29,8 @@ s32 func_0019398C(void *self)
     func_002771C4(M2C_FIELD(self, void **, 0x2C), (s32)&callback);
     func_00441F40(matrix);
     if (M2C_FIELD(self, u8 *, 0x751) &&
-        func_00277D0C(M2C_FIELD(self, void **, 0x2C), (s32)func_004A06CC(), matrix)) {
-        func_0028552C(&list, matrix[3], M2C_FIELD(self, void **, 4), 1, 5.0f);
+        func_00277D0C(M2C_FIELD(self, void **, 0x2C), func_004A06CC(), matrix)) {
+        func_0028552C(&list, matrix[3], 5.0f, M2C_FIELD(self, void **, 4), 1);
         for (i = 0; i < list.count; i++) {
             void **object = list.entries[i].object;
             s32 type = func_00207694(object, list.entries[i].id);

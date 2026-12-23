@@ -68,7 +68,7 @@ void func_0038B164(Manager *, s32, f32) throw();
 void func_0038B1A0(Manager *, s32, f32, f32, f32, f32) throw();
 void func_0038B5C0(Manager *, s32, const char *, void *, const Name &) throw();
 s32 func_0038BB5C(Manager *, s32) throw();
-void func_0038BB7C(Manager *, s32, f32) throw();
+f32 func_0038BB7C(Manager *, s32, f32) throw();
 void func_0038BC28(Manager *, s32, Vec4) throw();
 void func_0038BD08(Manager *, s32, Vec4) throw();
 void func_0038D280(Clip *) throw();
@@ -76,7 +76,7 @@ void func_0038D2DC(Clip *, const char *) throw();
 void func_0038D610(Clip *, s32) throw();
 void func_0038DA5C(Clip *, s32) throw();
 void func_0038E364(Clip *, s32) throw();
-void func_0038DBF8(Clip *, s32, f32) throw();
+void func_0038DBF8(Clip *, f32, u8) throw();
 void func_0038EBB8(Clip *, f32, f32) throw();
 void func_002ABCA0(s32, f32, f32) throw();
 void func_002B8354(s32, f32, f32) throw();
@@ -266,7 +266,7 @@ extern "C" void func_0053AF98(Self *self)
         Alloc a;
         func_00627128(&key, D_006F4530, a);
         Entry *entry = self->get(key);
-        func_0038DBF8(entry->clip, 0, 0.0f);
+        func_0038DBF8(entry->clip, 0.0f, 0);
         func_0038EBB8(entry->clip, -2.0f, 0.0f);
         key.drop();
     }
@@ -275,7 +275,7 @@ extern "C" void func_0053AF98(Self *self)
         Alloc a;
         func_00627128(&key, D_006F4500, a);
         Entry *entry = self->get(key);
-        func_0038DBF8(entry->clip, 0, 0.0f);
+        func_0038DBF8(entry->clip, 0.0f, 0);
         func_0038EBB8(entry->clip, -2.0f, 0.0f);
         key.drop();
     }
@@ -284,7 +284,7 @@ extern "C" void func_0053AF98(Self *self)
         Alloc a;
         func_00627128(&key, D_006F4548, a);
         Entry *entry = self->get(key);
-        func_0038DBF8(entry->clip, 0, 0.0f);
+        func_0038DBF8(entry->clip, 0.0f, 0);
         func_0038EBB8(entry->clip, -2.0f, 0.0f);
         key.drop();
     }
@@ -293,7 +293,7 @@ extern "C" void func_0053AF98(Self *self)
         Alloc a;
         func_00627128(&key, D_006F4518, a);
         Entry *entry = self->get(key);
-        func_0038DBF8(entry->clip, 0, 0.0f);
+        func_0038DBF8(entry->clip, 0.0f, 0);
         func_0038EBB8(entry->clip, -2.0f, 0.0f);
         key.drop();
     }
@@ -302,7 +302,7 @@ extern "C" void func_0053AF98(Self *self)
         Alloc a;
         func_00627128(&key, D_006F4560, a);
         Entry *entry = self->get(key);
-        func_0038DBF8(entry->clip, 0, 0.0f);
+        func_0038DBF8(entry->clip, 0.0f, 0);
         func_0038EBB8(entry->clip, -2.0f, 0.0f);
         key.drop();
     }

@@ -14,7 +14,7 @@ typedef struct {
 
 typedef void (*Apply)(void **, void *, s32, s32, s128);
 
-void func_0028552C(void *, s128, void *, u8, f32);
+void func_0028552C(void *, s128, f32, void *, u8);
 void func_0044BE94(s32 *);
 
 void func_00614C60(void *self)
@@ -23,7 +23,7 @@ void func_00614C60(void *self)
     s32 index;
 
     if (M2C_FIELD(self, s32 *, 0x188) == 1 || M2C_FIELD(self, u8 *, 0x1F4)) {
-        func_0028552C(&list, M2C_FIELD(self, s128 *, 0x30), self, 1, 10.0f);
+        func_0028552C(&list, M2C_FIELD(self, s128 *, 0x30), 10.0f, self, 1);
         index = 0;
         if (list.count > 0) {
             do {

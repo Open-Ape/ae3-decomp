@@ -9,7 +9,7 @@ s32 func_00351218();
 typedef struct { s32 first, second; } Pair;
 extern const Pair D_007135F0;
 
-void func_005B1F8C(void *arg0) {
+s32 func_005B1F8C(void *arg0) {
     /* matching device: align the stack copies to quadwords. */
     u8 sp[0x70] __attribute__((aligned(16)));
     u8 *params;
@@ -29,5 +29,5 @@ void func_005B1F8C(void *arg0) {
         func_0031AF8C(func_00344DA0(var_s2), sp, 0, 0.2f);
     }
     M2C_FIELD(var_s1, Pair *, 0x2C) = D_007135F0;
-    func_00351218(var_s1);
+    return func_00351218(var_s1);
 }

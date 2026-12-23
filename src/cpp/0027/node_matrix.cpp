@@ -37,6 +37,8 @@ inline Matrix_00277E6C::Matrix_00277E6C(void *object, const void *key)
     }
 }
 
+/* The matrix is a returned structure: the path that copies it leaves its address in v0. The other path ends with a jump
+   to func_002564AC and leaves the flag of that function (0 when the node is missing) there. No caller reads v0. */
 extern "C" Matrix_00277E6C func_00277E6C(void *m, const Name &key)
 {
     return Matrix_00277E6C(m, &key);

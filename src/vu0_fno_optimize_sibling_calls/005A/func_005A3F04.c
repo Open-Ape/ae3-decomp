@@ -64,13 +64,13 @@ v4sf func_0047DACC(v4sf, f32);
 f32 func_0044C3A8(v4sf);
 void func_00323938(void *, s32);
 void func_001656F4(s32);
-void func_00351218(Self *);
+s32 func_00351218(Self *);
 extern f32 D_00635484;
 extern const Handler D_0070FC78;
 
 /* State entry: lifts the body speed by 10 and resets the body vectors, restarts the model, sets four timers, then
  * hands over to the next state. */
-void func_005A3F04(Self *self)
+s32 func_005A3F04(Self *self)
 {
     Body *body = self->body;
     f32 zero = 0.0f;
@@ -96,5 +96,5 @@ void func_005A3F04(Self *self)
     self->timer[3] = D_00635484 * 90.49999f * 0.016666666f;
     func_001656F4(0);
     self->next = D_0070FC78;
-    func_00351218(self);
+    return func_00351218(self);
 }

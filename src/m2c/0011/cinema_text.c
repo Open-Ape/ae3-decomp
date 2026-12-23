@@ -1631,7 +1631,7 @@ extern void func_001177C8(void *, int, int, int);
 extern void func_0011783C(void *, int);
 extern void func_00117A28(void *, int, s128);
 extern void func_00117A68(void *, int, s128);
-extern void func_00117B04(void *, int, int, float);
+extern float func_00117B04(void *, int, int, float);
 extern void func_0011866C(void *, int);
 
 static inline __attribute__((always_inline)) void init_cinema_cast(void) {

@@ -76,7 +76,7 @@ static inline void StartHeight(PrickHop *self, f32 from, f32 to, f32 duration, f
 }
 
 /* State entry: stop the actor and lift it 65 units over 1.5 seconds. */
-extern "C" void func_005A9E08(PrickHop *self)
+extern "C" s32 func_005A9E08(PrickHop *self)
 {
     Actor *actor = self->actor;
     actor->step = 11;
@@ -92,5 +92,5 @@ extern "C" void func_005A9E08(PrickHop *self)
     func_00350FA8(&name, D_00710950);
     func_0031AF8C(func_00344DA0(actor), &name, 0, 1.0f)->part->enabled = 1;
     self->next = D_00710970;
-    func_00351218(self);
+    return func_00351218(self);
 }

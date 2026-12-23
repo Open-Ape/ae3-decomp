@@ -44,7 +44,7 @@ static inline s128 SetY(s128 v, f32 y)
     return m2c_ee_pcpyld(m2c_ee_pcpyud(v, v), lo);
 }
 
-extern "C" void func_005AB6BC(void *self)
+extern "C" s32 func_005AB6BC(void *self)
 {
     Name name;
     Params params;
@@ -107,5 +107,5 @@ extern "C" void func_005AB6BC(void *self)
     void *adjustment = D_00710C28.adjustment;
     M2C_FIELD(self, void **, 0x2C) = handler;
     M2C_FIELD(self, void **, 0x30) = adjustment;
-    func_00351218(self);
+    return func_00351218(self);
 }

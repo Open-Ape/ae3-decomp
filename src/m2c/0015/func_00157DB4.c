@@ -43,10 +43,10 @@ State *func_001524C0(Obj *, s32);
 s32 func_0041B800(s32);
 s32 func_0038ADB4(s32);
 s32 func_0038BC98(s32, s32, Vec4);
-s32 func_0038BB7C(s32, s32, f32);
+f32 func_0038BB7C(s32, s32, f32);
 s32 func_0038D9CC(s32, s32);
 s32 func_0038EBB8(s32, f32, f32);
-s32 func_0038DBF8(s32, s32, f32);
+void func_0038DBF8(s32, f32, u8);
 extern Entry D_00635108[];
 
 /* Packs {x, y, 1.0f, 1.0f} into one 128-bit register with three ppacw (z and w are always 1.0f here). */
@@ -116,6 +116,6 @@ void func_00157DB4(Obj *obj, f32 scale) {
         e = &D_00635108[i];
         func_0038D9CC(e->f40, 0xC);
         func_0038EBB8(e->f40, D_00633C18[idx].f28 - 0.51f, e->f44);
-        func_0038DBF8(e->f40, 0, scale);
+        func_0038DBF8(e->f40, scale, 0);
     }
 }

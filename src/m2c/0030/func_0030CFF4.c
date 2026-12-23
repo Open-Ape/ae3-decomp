@@ -12,6 +12,8 @@ void *func_0030CFF4(void *arg0, void *arg1) {
 
     temp_t7 = M2C_FIELD(arg1, s32 *, 0x44);
     if (temp_t7 <= 0) {
+        /* The original jumps to func_0035AB88, which writes the name through arg0 and leaves no pointer in v0. The
+         * value returned on this path has no meaning; both callers ignore the result. */
         return func_0035AB88(arg0, D_00705430);
     }
     temp_t6 = M2C_FIELD(arg1, u8 **, 0x40) + (func_0036F508(&D_00698E48, 0, temp_t7) << 5);

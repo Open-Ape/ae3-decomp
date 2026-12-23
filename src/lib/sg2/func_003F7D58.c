@@ -8,7 +8,7 @@ typedef struct {
 } Stream;
 
 s32 func_003F7708(Stream *);
-s32 func_004026D8(s64);
+s32 func_004026D8(s32);
 extern s32 D_00746EF0[];
 s32 (*D_0072C610)(void *, s32, s32, s32);
 

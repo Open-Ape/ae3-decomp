@@ -1,5 +1,7 @@
 #include "common.h"
 
+void func_004CC1DC();
+
 void func_004CC3E4(s32 arg0, void *arg1)
 {
   void *temp_a0;

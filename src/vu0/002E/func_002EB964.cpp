@@ -109,7 +109,6 @@ f32 func_0036DBF4(f32);
 void func_00277118(Model *, u32, f32);
 /* matching device: the position is passed by reference. */
 void func_00276234(Model *, const Vec4 &);
-/* matching device: the byte result is not used. */
 void func_00276598(Model *, f32);
 void func_00278014(Model *);
 void func_002782D0(Model *);

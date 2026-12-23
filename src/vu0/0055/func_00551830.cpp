@@ -81,7 +81,7 @@ s32 func_002EA2A8(Body *);
 void func_002EA36C(Body *);
 void func_0035AB88(Name *, const char *);
 void func_00362178(const Name *);
-void func_0036252C(const Name *, s128, s32, s32, s32, s32, s32, f32);
+s32 func_0036252C(const Name *, s128, s32, s32, s32, s32, s32, f32);
 void func_002DEEB4();
 void func_002E2AA8();
 void func_002E2CA4();

@@ -68,8 +68,6 @@ void func_0024B820(const char *, u32);
 void func_0024B828(const char *);
 s32 func_00284178();
 void func_00287480();
-/* matching device: the four draw calls take their floats before the integers here; the definitions list the integers
-   first (same registers). */
 void func_0028607C(const Matrix *, f32, f32, s32);
 void func_002861D8(v4si, f32, f32, s32, s32);
 void func_00286558(v4si, v4si, f32, f32, s32, s32);
@@ -82,13 +80,12 @@ s32 func_0028A508(s32 *, const char *);
 s32 func_003AFB68(void *, s32);
 void func_003AFC08(Key *);
 u64 *func_003AFE00(u64 *, s32);
-/* matching device: the last value is passed as 64 bits here; the definition takes 32. */
 u64 *func_003AFE58(u64 *, u64, u64);
 u64 *func_003AFEA8(u64 *, void *);
 s32 func_003B76D0(void *, void *);
 void *func_003B7738(void *);
 u32 func_003B7740(void *, f32);
-/* matching device: the packet end is passed here; the definition takes only the context. */
+/* matching device: the packet end is passed as a pointer here; the definition takes the address as an s32. */
 void func_003B7798(void *, u64 *);
 void *func_003B7A00(void *, Key *);
 const CamMtx *func_003BAF48(void *);

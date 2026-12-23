@@ -38,7 +38,7 @@ int sceMcSync(int, int *, int *);
 int sceSifInitRpc(int);
 int sceSifBindRpc(sceSifClientData *, u32, int);
 int sceSifCallRpc(sceSifClientData *, u32, u32, void *, int, void *, int, void *, void *);
-int scePrintf(const char *, ...);
+void scePrintf(const char *, ...);
 
 int sceMcInit(void)
 {

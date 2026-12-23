@@ -37,7 +37,7 @@ Model *func_0025DEA4(void *, void *, Name);
 s32 func_00276B68(Model *, Name, s32, s32, f32);
 void func_002767F4(Model *);
 /* matching device: the float result is ignored. */
-void func_002773D4(Model *, s32, s32);
+f32 func_002773D4(Model *, s32, s32);
 void func_002773BC(Model *);
 /* matching device: both names are passed by value; the definition declares only the first argument. */
 s32 func_00277138(Model *, Name, Name);

@@ -29,17 +29,17 @@ struct B {
     virtual int f21();
 };
 struct Obj { B *b; A *a; };
-struct Self { int pad; void *p; };
+struct Self { int pad; int *p; };
 extern int D_006A8518[];
 extern int D_006A8538[];
-extern "C" int func_0018161C(void *, int, int, int, u8, u8);
+extern "C" void func_0018161C(int *, int, int, int, u8, u8);
 static inline int callA(A *a) { return a->f2(); }
 static inline int callB(B *b) { return b->f21(); }
-extern "C" int func_004B1180(Self *self, Obj *obj, int idx, int k, u8 c, u8 d)
+extern "C" void func_004B1180(Self *self, Obj *obj, int idx, int k, u8 c, u8 d)
 {
     int x = D_006A8518[k];
     int r;
     if (idx == 0) r = callA(obj->a); else r = idx;
     int y = D_006A8538[r];
-    return func_0018161C(self->p, callB(obj->b), y, x, c, d);
+    func_0018161C(self->p, callB(obj->b), y, x, c, d);
 }

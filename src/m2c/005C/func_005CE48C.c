@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+void func_0037D6B8();
 struct Name;
 struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);
 extern M2C_UNK D_006B4810;

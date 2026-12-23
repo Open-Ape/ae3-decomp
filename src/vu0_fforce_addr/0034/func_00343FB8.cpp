@@ -125,7 +125,7 @@ struct Params {
 };
 
 extern "C" {
-s32 func_003455A4(Mover *, f32, f32);
+void func_003455A4(Mover *, f32, f32);
 void func_00345610(Mover *, f32, f32, f32, f32);
 s32 func_003439A0(Mover *, s32);
 extern s32 D_00635480;

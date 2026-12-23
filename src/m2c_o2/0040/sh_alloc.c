@@ -12,7 +12,7 @@ s32 DIntr(void);
 s32 EIntr(void);
 void func_004030E8(void);
 s32 func_00403408(void);
-s32 scePrintf(const char *, ...);
+void scePrintf(const char *, ...);
 void func_00403B00(const char *, s32, const char *, const char *, ...);
 void *Sg2MemAlloc(s32, const char *);
 u32 strlen(const char *);

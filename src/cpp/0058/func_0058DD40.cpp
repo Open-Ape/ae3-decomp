@@ -37,7 +37,7 @@ s128 *func_00208CE8(void *, Event *);
 Result *func_00208ECC(s128);
 s32 func_00328D6C(void *, s32, Event *, s32);
 void *func_00328E98(void *, s32, s128);
-void func_0035127C(Self *, void *);
+s32 func_0035127C(Self *, void *);
 
 s32 func_0058DD40(Self *self, void *, void *, Event *event, s32 *status)
 {

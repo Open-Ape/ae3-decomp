@@ -63,7 +63,7 @@ void *_Znwj(u32);
 void func_0037AFCC(void *, const Record *);
 void func_0038A6B0(Target *, void *);
 void func_0038A450(Target *, s128);
-void func_0038A6D8(Target *, f32, const Name &, const Name &, const Name &, bool);
+void func_0038A6D8(Target *, const Name &, const Name &, const Name &, bool, f32);
 void func_0038A6B8(Target *, Name);
 }
 
@@ -134,7 +134,7 @@ extern "C" bool func_005D233C(Action *p)
             second.b = secondHi;
             third.a = thirdLo;
             third.b = thirdHi;
-            func_0038A6D8(target, duration, first, second, third, flag);
+            func_0038A6D8(target, first, second, third, flag, duration);
         } else if (p->matches(func_0035AB88(D_007177E0))) {
             func_0038A6B8(target, p->last);
         }

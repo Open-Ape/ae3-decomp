@@ -25,7 +25,7 @@ struct Owner {
     Stage stage;
 };
 struct Action;
-typedef void (Action::*State)();
+typedef s32 (Action::*State)();
 struct Action {
     u8 pad[0x20];
     Actor *actor;
@@ -73,7 +73,7 @@ static inline s128 SetY(s128 v, f32 y)
 }
 
 /* Throws the actor backwards and up. */
-extern "C" void func_0058FDB4(Action *self)
+extern "C" s32 func_0058FDB4(Action *self)
 {
     Clip clip;
     Actor *actor = self->actor;
@@ -102,5 +102,5 @@ extern "C" void func_0058FDB4(Action *self)
     actor->climbTime = 0.0f;
     self->owner->stage = STAGE_THROWN;
     self->next = D_0070C350;
-    func_00351218(self);
+    return func_00351218(self);
 }

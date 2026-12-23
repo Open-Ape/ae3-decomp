@@ -18,7 +18,7 @@ extern M2C_UNK D_00710CF0;
 typedef struct { s32 first, second; } State;
 extern const State D_00710D88;
 
-void func_005AC5D0(void *arg0) {
+s32 func_005AC5D0(void *arg0) {
     u8 sp[0x30] __attribute__((aligned(16)));
     f32 parameters[3];
     f32 *var_s0;
@@ -57,12 +57,12 @@ void func_005AC5D0(void *arg0) {
                 func_00349EC8(var_s3, 0x10, 1.0f);
             }
             M2C_FIELD(var_s2, State *, 0x2C) = D_00710D88;
-            func_00351218(var_s2);
+            return func_00351218(var_s2);
         } else {
             goto block_8;
         }
     } else {
 block_8:
-        func_005AC7DC(var_s2);
+        return func_005AC7DC(var_s2);
     }
 }

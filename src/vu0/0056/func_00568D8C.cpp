@@ -79,8 +79,7 @@ extern s64 D_006A2F28;
 extern const s128 D_00706F30;
 extern const Name D_00706F40, D_00706F60;
 extern const State D_00706F80, D_00706F88;
-/* matching device: explicit result pointer instead of a returned structure. */
-void func_00277E6C(Matrix *, Model *, const Name &);
+Matrix func_00277E6C(Model *, const Name &);
 s128 func_00468E24(Matrix *, s128);
 void func_0048C3A4(Record *, s128, s128, s128, f32, s64);
 s128 func_0044BD3C(f32, f32, f32, f32);
@@ -107,7 +106,7 @@ s32 func_00568D8C(Action *self, s32 flags)
     Name name, sound;
     State state, copy;
     if (self->elapsed == 0.0f) {
-        func_00277E6C(&matrix, owner->model, self->params->joint);
+        new (&matrix) Matrix(func_00277E6C(owner->model, self->params->joint));
         s128 position = func_00468E24(&matrix, (s128)unit);
         Vec axis = axisZ();
         s128 direction = func_00468E24(&matrix, (s128)axis);

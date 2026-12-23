@@ -57,10 +57,10 @@ struct Follower {
 
 extern "C" {
 Kind *func_00238BF8(u128);
-void func_0028552C(FoundList *, u128, Follower *, s32, f32);
+void func_0028552C(FoundList *, u128, f32, Follower *, s32);
 void func_0032AA58(Follower *, f32);
 void func_0032C224(Follower *);
-void func_00347580(s32, u128, s32, f32);
+void func_00347580(s32, u128, f32, u8);
 s32 func_0037C6C0(void *, void *);
 void func_0044BE94(FoundList *);
 u128 func_0047DACC(u128, f32);
@@ -88,13 +88,13 @@ void func_0032AF80(Follower *self)
     u128 position = worldPosition(self);
     Vec head = add((Vec)position, makeVec(0.0f, 17.0f, 0.0f, 0.0f));
     u128 point = (u128)head;
-    func_0028552C(&list, point, 0, 1, 10.0f);
+    func_0028552C(&list, point, 10.0f, 0, 1);
     for (s32 i = 0; i < list.count; ++i) {
         /* matching device: add the byte offset before the list base. */
         Found *found = (Found *)(i * sizeof(Found) + (u32)list.entries);
         found->target->table->notice(found->target, self, 0, found->part, point);
     }
-    func_00347580(2, point, 0, 10.0f);
+    func_00347580(2, point, 10.0f, 0);
     if (func_0037C6C0(self->homeName, self->areaName))
         func_0032C224(self);
     func_0044BE94(&list);

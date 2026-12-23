@@ -13,7 +13,7 @@ typedef struct {
 } Obj28E;
 
 s32 func_0038E4BC(void *obj, void *name);
-s32 func_0038DEB0(void *obj, s32 h, s32 a, f32 x, f32 y, f32 z);
+void func_0038DEB0(void *obj, s32 h, u8 a, f32 x, f32 y, f32 z);
 s32 func_0038DE20(void *obj, f32 x, f32 y, f32 z);
 
 void func_0028EC40(Obj28E *self, s32 i, void *name, f32 x, f32 y, f32 z)

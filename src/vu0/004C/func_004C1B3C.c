@@ -4,7 +4,7 @@
 typedef float Vec __attribute__((vector_size(16)));
 
 /* The callee tests its fourth integer argument before writing a pointer through it. */
-s128 func_0021BD3C(void *, s128, s128, void **, f32);
+s128 func_0021BD3C(void *, s128, s128, f32, void **);
 
 /* matching device: reduce the vector in VU0 before taking the scalar square root. */
 static inline f32 lengthOf(Vec delta)
@@ -38,7 +38,7 @@ s128 func_004C1B3C(void *self, s128 start, s128 end, void **hit)
     s128 scale;
     asm("" : "=r"(scale) : "0"(reciprocal));
     Vec direction = __builtin_mips5900_vmulbc(15, delta, (Vec)scale, 1, delta);
-    pair.result = func_0021BD3C(self, start, (s128)direction, hit, length);
+    pair.result = func_0021BD3C(self, start, (s128)direction, length, hit);
 
     /* matching device: form the fallback address in t6 before testing the result. */
     register s128 *selected asm("t6") = &pair.start;

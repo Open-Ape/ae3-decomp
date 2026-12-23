@@ -69,7 +69,7 @@ Vec func_0056BEC8(Action *, f32);
 void *func_00165518(s128 *, Name *, s128, s128);
 s32 func_00362178(const Name &);
 f32 func_0036DBF4(f32);
-u8 func_00276598(void *, f32);
+void func_00276598(void *, f32);
 
 s32 func_0056BAB0(Action *p, s32 flags)
 {

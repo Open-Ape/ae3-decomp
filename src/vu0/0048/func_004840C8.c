@@ -12,7 +12,7 @@ typedef struct { Target *target; s32 arg; } Hit;
 typedef struct { Hit *hits; s32 count; u8 flags; } Query;
 Record *func_00105998(Record *, const char *, u128, u128, s64);
 s32 func_00221668(s32);
-void func_0028552C(void *, s128, void *, u8, f32);
+void func_0028552C(void *, s128, f32, void *, u8);
 void func_0044BE94(s32 *);
 extern u64 D_006A2F28;
 extern char D_006C1858[];
@@ -39,7 +39,7 @@ void func_004840C8(void *self)
         s128 xy = m2c_ee_ppacw_bits(height, zero);
         Vec offset = (Vec)m2c_ee_ppacw_bits(zw, xy);
         pos = __builtin_mips5900_vadd(15, pos, offset, pos);
-        func_0028552C(&query, (s128)pos, obj, 4, radius);
+        func_0028552C(&query, (s128)pos, radius, obj, 4);
 
         s32 i;
         for (i = 0; i < query.count; ++i) {

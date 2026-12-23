@@ -23,7 +23,7 @@ s32 func_00350F54(s32, s32, void *);
 s32 func_00351218(void *);
 f32 func_0057F64C(f32);
 
-void func_005AA484(void *self)
+s32 func_005AA484(void *self)
 {
     u8 name[0x30] __attribute__((aligned(16)));
     f32 params[4];
@@ -85,5 +85,5 @@ void func_005AA484(void *self)
         func_00349B50(sound, D_00710748);
     }
     M2C_FIELD(self, State *, 0x2C) = D_00710A08;
-    func_00351218(self);
+    return func_00351218(self);
 }

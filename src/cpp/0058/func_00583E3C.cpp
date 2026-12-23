@@ -26,14 +26,14 @@ struct Obj {
 
 extern u8 *D_0069712C;
 extern "C" s32 func_003439A0(void *, s32);
-extern "C" void func_00583EC8(Obj *, s32, s32, s32, const Arg &);
+extern "C" s32 func_00583EC8(Obj *, s32, s32, s32, const Arg &);
 
-extern "C" void func_00583E3C(Obj *p) {
+extern "C" s32 func_00583E3C(Obj *p) {
     bool r = false;
     void *h = p->f20;
     bool hit = p->Tick();
     if (hit) {
         r = func_003439A0(h, 20) == 0;
     }
-    func_00583EC8(p, r, hit, 8, Arg(p->f2C, *(u128 *)(D_0069712C + 0x110)));
+    return func_00583EC8(p, r, hit, 8, Arg(p->f2C, *(u128 *)(D_0069712C + 0x110)));
 }

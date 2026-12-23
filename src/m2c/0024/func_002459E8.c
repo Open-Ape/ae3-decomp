@@ -23,7 +23,7 @@ typedef struct Arg {
     s32 z1;
 } Arg;
 
-s32 func_00103528(Arg *arg, s32 a1, Mat *m, s32 c);
+void func_00103528(Arg *arg, s32 a1, Mat *m, s32 c);
 
 void func_002459E8(Obj *p, s32 a1)
 {

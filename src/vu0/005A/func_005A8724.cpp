@@ -96,7 +96,7 @@ extern const char D_00710758[]; /* "dmg_s_midf3" */
 }
 
 /* Reset movement, play the landing sound and hand off to the hit or recovery state. */
-extern "C" void func_005A8724(Self *self)
+extern "C" s32 func_005A8724(Self *self)
 {
     Body *body = self->body;
     f32 zero = 0.0f;
@@ -112,8 +112,7 @@ extern "C" void func_005A8724(Self *self)
     func_00348C24((s32)body->sound, 4);
     func_0020C0F8(0.2f, 2.0f, 0.4f, zero);
     if (self->hit) {
-        func_0033E0CC(body, 0, self->arg);
-        return;
+        return (s32)func_0033E0CC(body, 0, self->arg);
     }
     func_00350FA8((s32)&name, (s32)D_00710758);
     speed = func_0036F548(&D_00698E48, 1.0f, 1.5f);
@@ -140,5 +139,5 @@ extern "C" void func_005A8724(Self *self)
     __asm__("sw %1,%0" : "=m"(body->f84C) : "r"(status), "r"(arg));
     self->next.fn = first;
     self->next.delta = second;
-    func_00351218(arg);
+    return func_00351218(arg);
 }

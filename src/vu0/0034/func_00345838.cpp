@@ -182,7 +182,7 @@ Target *func_00352868(Entry *);
 /* matching device: pointer types of this caller. */
 s32 func_00343800(Actor *);
 /* matching device: argument types as this caller passes them. */
-void func_0028552C(HitList *, Vec, Target *, s32, f32) throw();
+void func_0028552C(HitList *, Vec, f32, Target *, s32) throw();
 /* The callee compares the low half of the target address. */
 /* matching device: argument types as this caller passes them. */
 s32 func_005AFE7C(History *, Target *);
@@ -202,7 +202,7 @@ void func_0035AB88(Name *, const char *);
 void func_00165578(u16 *, const Name *, s128);
 /* matching device: pointer types of this caller. */
 s32 func_0036252C(const Name *, s128, s32, s32, u8, s32, u8, f32);
-s32 func_003627D4(s32, s32);
+void func_003627D4(s32, s32);
 extern View *D_0064943C;
 extern Target *D_00697CF0;
 extern const s128 D_00711590;
@@ -298,7 +298,7 @@ extern "C" void func_00345838(Actor *self)
     HitList hits;
     Matrix view, copy;
     if (enabled && !target) {
-        func_0028552C(&hits, position, 0, 8, 60.0f);
+        func_0028552C(&hits, position, 60.0f, 0, 8);
         for (s32 i = 0; i < hits.count;) {
             Target *candidate = hits.data[i++].target;
             point = (s128)candidate->position;
@@ -333,7 +333,7 @@ extern "C" void func_00345838(Actor *self)
         }
     }
     if (enabled && !target) {
-        func_0028552C(&hits, position, 0, 4, 30.0f);
+        func_0028552C(&hits, position, 30.0f, 0, 4);
         for (s32 i = 0; i < hits.count;) {
             Target *candidate = hits.data[i++].target;
             if (candidate == D_00697CF0)

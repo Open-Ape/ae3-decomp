@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_001F0268(s32);
+void func_001F0268(s32);
 struct Name;
 struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);
 s32 func_003704E8(s32);

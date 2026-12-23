@@ -17,7 +17,7 @@ typedef struct {
 void func_00350FA8(void *, void *);
 void *func_00344DA0(void *);
 Result *func_0031AF8C(void *, void *, s32, f32);
-void func_00351218(void *);
+s32 func_00351218(void *);
 void func_00345520(void *, f32);
 
 extern u8 D_00710888[];
@@ -37,7 +37,7 @@ typedef struct {
     Pair pair;
 } Object;
 
-void func_005A95C4(Object *self)
+s32 func_005A95C4(Object *self)
 {
     u8 tmp[0x30];
     Body *body = self->body;
@@ -60,6 +60,6 @@ void func_005A95C4(Object *self)
         self->pair.a = a;
         self->pair.b = b;
     }
-    func_00351218(self);
+    return func_00351218(self);
 }
 

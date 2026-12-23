@@ -23,7 +23,7 @@ void func_0027651C(Model_001936D0 *, s32);
 void *func_00271764();
 void func_00371424(void *, void *, s32);
 void *func_004A06CC();
-void func_00277D0C(Model_001936D0 *, void *, Matrix *);
+s32 func_00277D0C(Model_001936D0 *, void *, Matrix *);
 Result *func_00165578(Result *, Name *, s128);
 s32 func_00190A50(Name *, s128, f32);
 void func_00191860(void *, s128, s128, s32, u8);

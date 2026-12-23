@@ -20,7 +20,7 @@ typedef struct {
 } Env;
 
 
-void func_00285140(Env *p, u32 w, s32 h, u32 unused, u32 tbp)
+void func_00285140(Env *p, u32 w, s32 h, u64 unused, u32 tbp)
 {
     /* matching device: the shifted height stays in the register of the height argument. */
     register u_long clamp asm("$6");

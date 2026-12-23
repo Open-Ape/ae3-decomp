@@ -10,10 +10,10 @@ int strcmp(const char *, const char *);
 int lua_toboolean(Lua *, int);
 void lua_settop(Lua *, int);
 
-int func_0020D8FC(Lua *state, int index, const char *key, int fallback)
+_Bool func_0020D8FC(Lua *state, int index, const char *key, _Bool fallback)
 {
-    int def = fallback & 0xFF;
-    int out = def;
+    _Bool def = fallback;
+    _Bool out = def;
     if (lua_gettop(state) >= index) {
         lua_pushnil(state);
 loop:

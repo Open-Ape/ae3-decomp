@@ -6,7 +6,7 @@ typedef struct {
 
 s32 func_00276B68(void *, Name *, s32, s32, f32);
 void func_002767F4(void *);
-void func_002773D4(void *, s32, s32);
+f32 func_002773D4(void *, s32, s32);
 
 typedef struct {
     u8 pad[0xC];

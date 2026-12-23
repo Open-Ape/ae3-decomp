@@ -5,7 +5,7 @@
 typedef void (*Dispatch)(void **, void *, s32, s32, s128);
 
 void *func_00238BF8(u128);
-void func_0028552C(void *, s128, void *, s32, f32);
+void func_0028552C(void *, s128, f32, void *, s32);
 void func_00338A04(void *, s32);
 void func_00338B90(void *);
 void func_0044BE94(s32 *);
@@ -29,7 +29,7 @@ void func_00338224(void *self)
         }
     }
 
-    func_0028552C(sp, M2C_FIELD(self, s128 *, 0x30), self, 1, 3.0f);
+    func_0028552C(sp, M2C_FIELD(self, s128 *, 0x30), 3.0f, self, 1);
     if (sp[1] > 0) {
         index = 0;
         do {

@@ -3,7 +3,7 @@
 void * _Znwj();
 void * func_00208F2C();
 void func_0020AE70();
-s32 func_0030D35C();
+void *func_0030D35C();
 void func_0030F92C();
 s32 func_00315990();
 void * func_003177D0();
@@ -52,5 +52,5 @@ void func_005714B0(void *arg0, s32 arg1, s32 arg2, s128 arg3, s128 arg4, s32 arg
     M2C_FIELD(arg0, void **, 0x60) = temp_v0_2;
     temp_s2_2 = func_00315990(&D_00707E78, arg1, arg6);
     temp_s1 = func_00315990(&D_00707E80, arg1, sp24);
-    M2C_FIELD(arg0, s32 *, 0x64) = func_0030D35C(sp20, temp_v0, M2C_FIELD(arg0, void **, 0x60), temp_s2_2, temp_s1, func_00315990(&D_00707E88, arg1, arg_sp0));
+    M2C_FIELD(arg0, s32 *, 0x64) = (s32)func_0030D35C(sp20, temp_v0, M2C_FIELD(arg0, void **, 0x60), temp_s2_2, temp_s1, func_00315990(&D_00707E88, arg1, arg_sp0));
 }

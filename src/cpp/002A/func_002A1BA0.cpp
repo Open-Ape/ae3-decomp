@@ -39,7 +39,7 @@ void func_0038E0F4(Model *, s32);
 void func_0038E364(Model *, s32);
 void func_0038D280(Model *);
 s32 func_0038E4BC(Model *, const char *);
-void func_0038DEB0(Model *, s32, s32, f32, f32, f32);
+void func_0038DEB0(Model *, s32, u8, f32, f32, f32);
 }
 
 static inline Loader *GetLoader()

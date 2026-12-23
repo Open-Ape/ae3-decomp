@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s64 fptodp(f32);
+f64 fptodp(f32);
 f32 func_0010F78C(void *, s32);
 f32 func_0010F7FC(void *, s32);
 s32 func_0010F818(void *, s32);
@@ -15,7 +15,7 @@ extern char D_006BA2F8;
 char *func_00450F6C(void *arg0, char *arg1) {
     /* matching device: keep the formatted result in the return temporary. */
     register char *var_t7 asm("t7");
-    s64 temp_s0;
+    f64 temp_s0;
     void *temp_s1;
 
     s32 show = func_00450C48(arg0);

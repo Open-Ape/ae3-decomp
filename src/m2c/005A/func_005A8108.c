@@ -8,7 +8,7 @@ typedef struct {
 
 s32 func_0033F41C(void *, Action *);
 
-void func_005A8108(void *self)
+s32 func_005A8108(void *self)
 {
     Action action;
     Action *out = &action;
@@ -18,5 +18,5 @@ void func_005A8108(void *self)
     action.id = id;
     action.value = 36.0f;
     action.count = 6;
-    func_0033F41C(owner, out);
+    return func_0033F41C(owner, out);
 }

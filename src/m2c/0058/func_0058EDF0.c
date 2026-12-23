@@ -3,7 +3,7 @@
 
 struct Name;
 struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);
-M2C_UNK func_0033A950(void *, s32);
+void func_0033A950(void *, s32);
 
 void func_0058EDF0(void *arg0, s32 arg1) {
     s32 temp_a1;

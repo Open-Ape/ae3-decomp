@@ -35,7 +35,7 @@ f32 func_002773D4(Body *, s32, s32);
 void func_00277118(Body *, s32, f32);
 void func_00317F60(Actor *);
 void func_00165578(void *, Name *, u128);
-void func_0036252C(Name *, u128, s32, s32, f32, s32, s32, s32);
+s32 func_0036252C(Name *, u128, s32, s32, u8, s32, u8, f32);
 void func_0031230C(void *);
 s32 func_00560B40(Action *self, s32 flags);
 }
@@ -82,7 +82,7 @@ s32 func_00560B40(Action *self, s32 flags)
             func_00165578(handle, &copy, position);
             u128 center = (u128)body->pos;
             key = D_00705530;
-            func_0036252C(&key, center, 64, 64, 1.0f, 0, 0, 0);
+            func_0036252C(&key, center, 64, 64, 0, 0, 0, 1.0f);
         }
 #endif
     }

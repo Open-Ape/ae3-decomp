@@ -41,9 +41,9 @@ f32 func_0036DA14(f32) throw();
 f32 func_0036DBF4(f32) throw();
 void *func_00281870() throw();
 void *func_0028197C(void *, Name) throw();
-Model *func_0027F8CC(void *, s32, const Matrix &, s32) throw();
+Model *func_0027F8CC(void *, const Name &, const Matrix &, s32) throw();
 void func_00267DC0(Model *, s32, f32, f32) throw();
-void func_0054766C(Node *self, s128 position, s32 kind, s32 id, s32 flags);
+void func_0054766C(Node *self, s128 position, const Name &kind, s32 id, s32 flags);
 }
 
 static inline s128 bits(Vec a) { return (s128)a; }
@@ -89,7 +89,7 @@ static inline void setRotation(Matrix &m, f32 a)
     m.r[3] = (s128)r3;
 }
 
-void func_0054766C(Node *self, s128 position, s32 kind, s32 id, s32 flags)
+void func_0054766C(Node *self, s128 position, const Name &kind, s32 id, s32 flags)
 {
     Matrix m;
     Ray ray;

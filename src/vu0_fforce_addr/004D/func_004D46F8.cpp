@@ -42,7 +42,7 @@ void func_002464B0(void *, void *, f32, f32);
 void func_002464D0(void *);
 s32 func_00254304(void *, s128, f32 *);
 void func_004D4F2C(Effect *);
-u8 func_00286EEC(s128, void *, f32 *, f32);
+s32 func_00286EEC(s128, void *, f32 *, f32);
 }
 
 static inline f32 fractional(f32 x)

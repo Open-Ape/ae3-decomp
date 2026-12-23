@@ -31,7 +31,7 @@ static inline bool doOpen(Obj *o, u32 *out, s32 a, s32 b, s32 c, s32 d)
 extern "C" {
 char *func_001D9DE8(Dev *, char *);
 char *func_001D9EBC(Dev *, const char *);
-s32 FlushCache(s32);
+void FlushCache(s32);
 
 bool func_001DAA88(Dev *, u32 *, s32, s32, s32, s32);
 

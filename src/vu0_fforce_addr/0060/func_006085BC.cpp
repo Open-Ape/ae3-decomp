@@ -64,7 +64,7 @@ s128 func_0035A17C(const Name *);
 void func_0037C384(Self *);
 f32 func_0037B960(const char *, f32);
 f32 func_003843F8(void *, const char *);
-void func_00285774(s32, s128, Self *, s32, f32);
+void func_00285774(s32, s128, f32, Self *, s32);
 s32 func_002689F8(void *);
 s32 func_00285C44(s32, Self *, s32, s32);
 s32 func_00268A50(void *);
@@ -208,7 +208,7 @@ extern "C" void func_006085BC(Self *self)
     f32 radius = func_0037B960(D_0071BF50, 1.0f);
     for (s32 i = 0; i < 3; ++i) {
         Vec p = transform(self->extra, withW(scale(D_00745200[i], radius), 1.0f));
-        func_00285774(4, (s128)p, self, 0, func_003843F8(D_00699A00, D_0071BF98) * radius);
+        func_00285774(4, (s128)p, func_003843F8(D_00699A00, D_0071BF98) * radius, self, 0);
     }
     if (self->second)
         func_00285C44(func_002689F8(self->second), self, -1, 0);

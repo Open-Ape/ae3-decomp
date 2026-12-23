@@ -2,8 +2,8 @@
 #include "m2c_macros.h"
 
 M2C_UNK func_00362C1C(s32);
-M2C_UNK func_00362D14(s32, M2C_UNK);
-M2C_UNK func_00363028(s32);
+void func_00362D14(s32, M2C_UNK);
+void func_00363028(s32);
 s32 func_0037052C(s32);
 extern s32 D_006326A8;
 

@@ -33,7 +33,7 @@ struct Action {
     u8 pad24[12];
     Vec target;
     u8 pad40[0x100];
-    void (Action::*update)();
+    s32 (Action::*update)();
     u8 pad148[8];
     u8 active;
     u8 pad151[0x2F];
@@ -65,7 +65,7 @@ static inline Vec normalize(Vec v)
 extern "C" {
 extern u32 D_00698E48;
 extern const char D_00712ED0[], D_00712978[], D_007129B8[], D_00712EE8[];
-extern void (Action::*const D_00712D18)();
+extern s32 (Action::*const D_00712D18)();
 void func_00332428(void *, s32);
 void func_0034CFC8(Action *, u8);
 void func_00349B50(Body **, const char *);
@@ -82,7 +82,7 @@ void func_00168888(f32, f32);
 void func_0020C0F8(f32, f32, f32, f32);
 s32 func_00351218(Action *);
 
-void func_0034F3BC(Action *self)
+s32 func_0034F3BC(Action *self)
 {
     Body *body = self->body;
     body->mode = 31;
@@ -122,6 +122,6 @@ void func_0034F3BC(Action *self)
     }
     body->flags &= ~0x100;
     self->update = D_00712D18;
-    func_00351218(self);
+    return func_00351218(self);
 }
 }

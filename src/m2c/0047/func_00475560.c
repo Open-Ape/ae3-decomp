@@ -6,7 +6,7 @@ void func_0010D080(void *, s128);
 void func_0010D0BC(void *, s128);
 int func_00221644(void);
 s32 func_00221668(s32);
-void func_0028552C(void *, s128, void *, u8, f32);
+void func_0028552C(void *, s128, f32, void *, u8);
 void func_0044BE94(void *);
 extern s128 D_006BF0A0;
 
@@ -19,7 +19,7 @@ void func_00475560(void *arg0) {
     void **temp_v0_2;
     void **temp_s0;
 
-    func_0028552C(sp, M2C_FIELD(arg0, s128 *, 0xF0), 0, 4, M2C_FIELD(arg0, f32 *, 0x12C));
+    func_0028552C(sp, M2C_FIELD(arg0, s128 *, 0xF0), M2C_FIELD(arg0, f32 *, 0x12C), 0, 4);
     var_s3 = 0;
     if (M2C_FIELD(sp, s32 *, 0x4) > 0) {
         do {

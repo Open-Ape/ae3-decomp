@@ -63,7 +63,8 @@ void func_00486BE8(Object *p)
 {
     if (p->ready()) {
         Results hits;
-        func_0028565C(&hits, (s128)p->pos, End(p->pos, p->dir, p->distance), p->radius, p->owner, 4);
+        f32 radius = p->radius;
+        func_0028565C(&hits, (s128)p->pos, End(p->pos, p->dir, p->distance), radius, p->owner, 4);
         for (int i = 0; i < hits.count; ++i) {
             Target *target = hits.items[i].target;
             s32 id = hits.items[i].id;

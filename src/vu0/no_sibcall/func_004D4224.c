@@ -25,7 +25,7 @@ typedef struct {
     f32 f15C;
 } Obj;
 
-void func_00285774(s32, v4sf, s32, s32, f32);
+void func_00285774(s32, v4sf, f32, s32, s32);
 
 void func_004D4224(Obj *p, s32 a, s32 b)
 {
@@ -43,5 +43,5 @@ void func_004D4224(Obj *p, s32 a, s32 b)
         return;
     }
     v = __builtin_mips5900_vadd(15, p->fA0, (v4sf)MakeVec4(zero, 2.0f, zero, zero), v);
-    func_00285774(1, v, a, b, p->f15C);
+    func_00285774(1, v, p->f15C, a, b);
 }

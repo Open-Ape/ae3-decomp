@@ -6,8 +6,8 @@ M2C_UNK func_00279118();
 M2C_UNK func_0041A3B0();
 M2C_UNK func_0051C784();
 M2C_UNK func_0051CA54();
-M2C_UNK func_0051D088();
-M2C_UNK func_0051D0B8();
+void func_0051D088();
+void func_0051D0B8();
 M2C_UNK func_0051D0F4();
 void func_0051D144(s32, s32, s32);
 M2C_UNK func_0051D154();
@@ -16,7 +16,7 @@ M2C_UNK func_0051D1CC();
 M2C_UNK func_0051D240();
 M2C_UNK func_0051D2B4();
 M2C_UNK func_0051D328();
-M2C_UNK func_0051D39C();
+void func_0051D39C();
 
 void func_0027F67C(void *arg0) {
     void **temp_a0;

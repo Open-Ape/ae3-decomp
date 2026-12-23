@@ -36,7 +36,7 @@ static inline f32 Root(f32 value)
 /* The scalar bounds and optional query flag follow the three loads from the first argument. */
 typedef struct { f32 radius, height; u8 query; } Bounds;
 
-s32 func_00236038(const Bounds *bounds, s128 start, s32 unused, s128 end, s8 *inside)
+s32 func_00236038(const Bounds *bounds, s128 start, s128 unused, s128 end, u8 *inside)
 {
     /* matching device: align the output buffer for vector writes. */
     u8 result[0x30] __attribute__((aligned(16)));

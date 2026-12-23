@@ -8,11 +8,11 @@ typedef struct {
 
 s32 func_0033F41C(void *, Action *);
 
-void func_0058D7A0(void *self)
+s32 func_0058D7A0(void *self)
 {
     Action action;
     action.id = 0x35;
     action.value = 74.0f;
     action.count = 0xA;
-    func_0033F41C(*(void **)((u8 *)self + 0x20), &action);
+    return func_0033F41C(*(void **)((u8 *)self + 0x20), &action);
 }

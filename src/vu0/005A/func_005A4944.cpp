@@ -152,7 +152,7 @@ static inline void MakeName(Name *out, const char *text, f32 a, f32 b, f32 c)
     func_00350F54((s32)out, (s32)text, &p);
 }
 
-extern "C" void func_005A4944(Self *self)
+extern "C" s32 func_005A4944(Self *self)
 {
     Key key;
     Matrix rotation, temp;
@@ -235,5 +235,5 @@ extern "C" void func_005A4944(Self *self)
     self->step = 0;
 #endif
     self->next = D_0070FE20;
-    func_00351218(self);
+    return func_00351218(self);
 }

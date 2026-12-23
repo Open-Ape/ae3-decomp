@@ -8,8 +8,8 @@ typedef char *va_list;
 typedef int (*PutFunc)(void *, int *, int);
 
 float dptofp(u64);
-u64 fptodp(float);
-int printfloat(PutFunc put, void *arg, int *psize, u64 d);
+double fptodp(float);
+int printfloat(PutFunc put, void *arg, int *psize, double x);
 
 int _sceSnprintf(PutFunc put, void *arg, int size, const char *fmt, va_list ap)
 {

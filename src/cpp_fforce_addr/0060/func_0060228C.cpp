@@ -94,7 +94,7 @@ void func_0023C898(void *, f32);
 void func_00268B04(Model *, f32);
 s32 func_00381AB0(void *);
 void *func_0023CAA4(void *, s32);
-void func_0025E844(void *, Model *, s32, s32, Matrix *, f32, f32);
+void func_0025E844(void *, f32, f32, Model *, s32, s32, Matrix *);
 void func_00441F40(Matrix *);
 Matrix *func_00359F44(Matrix *, const Matrix *);
 Matrix *func_0037A1CC(void *);
@@ -163,7 +163,7 @@ extern "C" void func_0060228C(Object *self)
                 f32 delta = D_00635488;
                 void *track = func_0023CAA4(handle, 0);
                 f32 time = func_0023CAC8(handle, 0);
-                func_0025E844(track, self->model, 3, 0, &self->output, time - delta, delta);
+                func_0025E844(track, time - delta, delta, self->model, 3, 0, &self->output);
             }
         }
     }

@@ -11,7 +11,7 @@ s32 func_0036B250(); /* first button pressed */
 s32 func_0036B264(); /* second button pressed */
 s32 func_00363924();
 void func_00362CD4(s32 handle);
-s32 func_00362D14(s32 handle, u8 mode);
+void func_00362D14(s32 handle, u8 mode);
 void func_00362D64(s32 handle);
 
 /* Button test: the first button starts, pauses and resumes, the second one stops. */

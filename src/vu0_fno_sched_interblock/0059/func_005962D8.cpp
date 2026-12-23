@@ -31,7 +31,7 @@ extern "C" {
 extern const char D_0070D540[];
 extern f32 D_00635488;
 extern const Handler D_0070D530, D_0070D538;
-void func_00596680(Self *);
+s32 func_00596680(Self *);
 s32 func_00344E14(Actor *);
 void func_00350FA8(Clip *, const char *);
 void *func_00344DA0(Actor *);

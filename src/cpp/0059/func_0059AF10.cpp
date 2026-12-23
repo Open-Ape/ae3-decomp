@@ -1,6 +1,6 @@
 #include "common.h"
 struct X;
-typedef void (X::*Fn)();
+typedef s32 (X::*Fn)();
 struct Owner {
     char pad0[0x48C];
     int f48C;

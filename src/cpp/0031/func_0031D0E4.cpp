@@ -29,7 +29,7 @@ extern Input D_006496F8;
 extern f32 D_006E0328;
 extern const Name D_00709340;
 void *func_002716BC(void);
-void func_003320BC(f32 *, f32, f32, f32);
+f32 func_003320BC(f32 *, f32, f32, f32);
 s32 func_003713F8(void *, Name *);
 
 static inline f32 Abs(f32 v)

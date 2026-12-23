@@ -12,7 +12,7 @@ s32 func_00351218();
 void func_00356708(void *, f32, f32);
 extern const Pair D_00709F38;
 
-void func_00581E40(void *arg0) {
+s32 func_00581E40(void *arg0) {
     void *temp_s0;
 
     temp_s0 = M2C_FIELD(arg0, void **, 0x20);
@@ -31,5 +31,5 @@ void func_00581E40(void *arg0) {
     func_00168AD8(0.1f, 0.0f);
     func_00332428(temp_s0 + 0x2E8, 0xB);
     M2C_FIELD(arg0, Pair *, 0x2C) = D_00709F38;
-    func_00351218(arg0);
+    return func_00351218(arg0);
 }

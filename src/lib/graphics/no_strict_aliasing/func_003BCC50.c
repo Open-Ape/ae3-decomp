@@ -19,7 +19,8 @@ extern void func_003B9E20(Key *key, QW *out, f32 time);
 extern void func_003BD3E0(QW *out, QW *a, QW *b);
 extern void func_003BD398(QW *out, QW *a, QW *b);
 extern void func_003BD690(Matrix *out, Matrix *a, Matrix *b);
-extern u64 *func_003AFD98(u64 *packet, u16 qwc, u8 tag, void *addr, u32 vif0, u32 vif1);
+/* matching device: the last word is declared with 32 bits here; the definition takes 64 and uses the low half. */
+extern u64 *func_003AFD98(u64 *packet, u16 qwc, u8 tag, s64 addr, u32 vif0, s32 vif1);
 extern f32 sinf(f32);
 extern f32 cosf(f32);
 
@@ -118,7 +119,7 @@ s128 *func_003BCC50(s128 *start, Surface *surface, void *arg2, Modifier *mod, vo
     }
 
     count = p - start - 1;
-    func_003AFD98((u64 *)start, count + 1, 0x60, NULL, 0x01000101,
+    func_003AFD98((u64 *)start, count + 1, 0x60, 0, 0x01000101,
                   count ? 0x6C0001CA | (count << 16) : 0);
     control = 0x40224000;
     if (mode != 3)

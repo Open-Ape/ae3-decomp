@@ -35,9 +35,9 @@ typedef struct {
 
 extern Pair D_00709E90;
 void func_0034683C(Body *);
-void func_00351218(Obj *);
+s32 func_00351218(Obj *);
 
-void func_005818FC(Obj *self)
+s32 func_005818FC(Obj *self)
 {
     Body *b = self->body;
 
@@ -61,5 +61,5 @@ void func_005818FC(Obj *self)
         self->pair.a = x;
         self->pair.b = y;
     }
-    func_00351218(self);
+    return func_00351218(self);
 }

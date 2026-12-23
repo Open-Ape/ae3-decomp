@@ -41,7 +41,7 @@ struct Emitter {
 extern "C" {
 u128 func_0044BD3C(f32, f32, f32, f32);
 s32 func_0018BEDC(Effect *, const Name &, const Matrix &, s32);
-void func_0036252C(const Name &, u128, s32, s32, s32, s32, s32, f32);
+s32 func_0036252C(const Name &, u128, s32, s32, s32, s32, s32, f32);
 extern const char D_006CF120[], D_006CF140[], D_006CF160[];
 }
 

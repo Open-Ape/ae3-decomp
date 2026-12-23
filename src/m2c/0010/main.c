@@ -4,33 +4,33 @@ extern s32 D_00635544;
 extern s32 D_0064942C;
 
 #ifdef VERSION_SCPS_15096
-void func_00159B68(s32);
+void func_00159B68(void *);
 #else
 void func_00159B68(s32, void **);
 #endif
-s32 func_00159BEC(void);
-s32 func_00159728(s32, s32);
+void func_00159BEC(void);
+void func_00159728(char *, char *);
 #ifdef VERSION_SCPS_15096
 void func_0015B720(void);
 #else
-void func_0015B720(s32, s32 *);
+void func_0015B720(s32, char **);
 #endif
 s32 func_003B7DF0(s32);
-s32 func_00253904(void);
-s32 func_00253B98(s32);
+void func_00253904(void);
+void func_00253B98(s32);
 s32 func_00253BB0(void);
-s32 func_0015B750(void);
-s32 func_0015993C(void);
-s32 func_00253920(void);
-s32 func_00253B44(void);
-s32 func_00283F08(void);
-s32 func_00159AAC(void);
-s32 func_00101298(void);
-s32 func_00253898(void);
-s32 func_0015B894(void);
-s32 func_0015B834(void);
+void func_0015B750(void);
+void func_0015993C(void);
+void func_00253920(void);
+void func_00253B44(void);
+void func_00283F08(void);
+void func_00159AAC(void);
+void func_00101298(void);
+void func_00253898(void);
+void func_0015B894(void);
+void func_0015B834(void);
 
-s32 main(s32 argc, s32 *argv)
+s32 main(s32 argc, char **argv)
 {
 #ifdef VERSION_SCPS_15096
     func_00159B68(argv[0]);

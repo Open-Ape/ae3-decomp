@@ -43,8 +43,8 @@ s32 func_001E8BE8(const char *, Key *, const Key &);
 void func_001F0268(void *);
 s32 func_0037052C(s32);
 void *func_003704E8(s32);
-void func_001E4A64(void *, u32, f32, f32, f32, f32, f32);
-void func_001E4BC4(void *, u32, f32, f32, f32, f32, f32);
+void func_001E4A64(void *, f32, f32, f32, f32, f32, u32);
+void func_001E4BC4(void *, f32, f32, f32, f32, f32, u32);
 }
 
 struct TextHandle {
@@ -109,7 +109,7 @@ static inline __attribute__((always_inline)) void startScale(void *text, f32 sca
     /* matching device: two more empty statements settle which saved register holds the line number. */
     asm volatile("" : : : "$f21");
     asm volatile("" : : : "$f21");
-    func_001E4BC4(object, channel, x, y, z, w, 0.0f);
+    func_001E4BC4(object, x, y, z, w, 0.0f, channel);
 }
 
 /* Shows the new line, or hides it with the scale 0. The Japanese version has no such step.
@@ -133,7 +133,7 @@ static inline __attribute__((always_inline)) void scaleLine(const TextHandle &sl
         object = func_003704E8(id);
         startScale(object, scale, false);
     }
-    func_001E4A64(object, SCALE_CHANNEL, scale, scale, scale, scale, 0.0f);
+    func_001E4A64(object, scale, scale, scale, scale, 0.0f, SCALE_CHANNEL);
 }
 
 extern "C" bool func_00289EB8(StaffRoll *self, f32 time)

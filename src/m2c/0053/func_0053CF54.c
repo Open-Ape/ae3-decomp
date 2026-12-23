@@ -10,7 +10,7 @@ void func_0038C618(void *, f32, f32);
 void func_0038C638();
 M2C_UNK func_0038C6B4();
 void func_0038D9CC();
-void func_0038DC78(void **, s32, s32, f32);
+void func_0038DC78(void **, s32, u8, f32);
 void func_0038F10C(void **, f32);
 extern void *D_006A5B08;
 

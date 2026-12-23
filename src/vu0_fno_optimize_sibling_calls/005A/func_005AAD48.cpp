@@ -95,7 +95,7 @@ static inline void SetVelocity(Actor *actor, u128 v)
 }
 
 /* State entry: jump with the given rise, or the default one, keeping the horizontal speed while there is input. */
-extern "C" void func_005AAD48(Jump *self)
+extern "C" s32 func_005AAD48(Jump *self)
 {
     Actor *actor = self->actor;
     actor->mode = 0x22;
@@ -121,5 +121,5 @@ extern "C" void func_005AAD48(Jump *self)
     SetVelocity(actor, WithY(motion, rise));
     func_00344D90(actor)->node->motion->rate = 1.0f;
     self->next = D_00710B80;
-    func_00351218(self);
+    return func_00351218(self);
 }

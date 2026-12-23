@@ -18,9 +18,9 @@ void func_0017D2D8(void *);
 void func_002764C8(void *);
 void func_00278014(void *);
 s32 func_00277C70(void *, s32, s128 *);
-void func_00277E6C(Matrix *, void *, void *);
+Matrix func_00277E6C(void *, void *);
 s32 func_00275ED4(void *, s32);
-void func_00285774(s32, s128, s32, s32, f32);
+void func_00285774(s32, s128, f32, s32, s32);
 void func_0018731C(void *);
 extern u8 D_00732730[];
 extern u8 D_006354E9, D_006354E0;
@@ -97,7 +97,7 @@ s32 func_0018F6D4(u8 *self)
         void *extra;
         Obj *o;
         u8 *state = self + 0x8A0;
-        func_00277E6C(&tmp, M2C_FIELD(self, void **, 0x20), D_00732730);
+        tmp = func_00277E6C(M2C_FIELD(self, void **, 0x20), D_00732730);
         extra = M2C_FIELD(self, void **, 0x8BC);
         if (extra)
             func_00275F78(extra, tmp.row);
@@ -108,7 +108,7 @@ s32 func_0018F6D4(u8 *self)
             M2C_FIELD(body, u8 *, 0x176) = func_00275ED4(M2C_FIELD(self, void **, 0x8BC), 0) ^ 1;
         }
     }
-    func_00285774(1, M2C_FIELD(self, s128 *, 0x60), M2C_FIELD(self, s32 *, 4), 0, 10.0f);
+    func_00285774(1, M2C_FIELD(self, s128 *, 0x60), 10.0f, M2C_FIELD(self, s32 *, 4), 0);
     s32 enabled = 0;
     if (D_006354E9)
         enabled = !D_006354E0;

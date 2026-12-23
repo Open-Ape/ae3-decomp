@@ -5,7 +5,7 @@ s64 func_00283F24(void);
 s64 func_00283F34(void);
 s64 func_00283F44(void);
 void func_0028A890(u64 *, u64, u64, u64);
-u64 *func_003AFDD8(u64 *, u16, u8, u32);
+u64 *func_003AFDD8(u64 *, u16, u8, s64);
 void *memcpy(void *, const void *, u32);
 extern s32 D_00649DC4;
 

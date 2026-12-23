@@ -4,10 +4,10 @@
 M2C_UNK func_0041A3B0();
 M2C_UNK func_00514C74();
 M2C_UNK func_00514CB8();
-M2C_UNK func_00514CC8();
-M2C_UNK func_00514D28();
-M2C_UNK func_00514D88();
-M2C_UNK func_00514DF4();
+void func_00514CC8();
+void func_00514D28();
+void func_00514D88();
+void func_00514DF4();
 
 void func_0026A778(void **arg0) {
     void *var_s1;

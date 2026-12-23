@@ -32,7 +32,7 @@ static inline f32 clamp(f32 value, f32 low, f32 high)
     return value;
 }
 
-void func_005A890C(void *self)
+s32 func_005A890C(void *self)
 {
     void *actor = M2C_FIELD(self, void **, 0x20);
     Vec next = advance(actor);
@@ -50,7 +50,7 @@ void func_005A890C(void *self)
         s32 second = pair->b;
         M2C_FIELD(self, s32 *, 0x2C) = first;
         M2C_FIELD(self, s32 *, 0x30) = second;
-        func_00351218(self);
+        return func_00351218(self);
     } else {
         M2C_FIELD(actor, f32 *, 0x244) = 0.0f;
         M2C_FIELD(actor, f32 *, 0x240) = 0.0f;
@@ -58,6 +58,6 @@ void func_005A890C(void *self)
         M2C_FIELD(actor, f32 *, 0x24C) = angle;
         M2C_FIELD(actor, f32 *, 0x254) = angle;
         M2C_FIELD(actor, f32 *, 0x250) = angle;
-        func_0033CF44(self);
+        return func_0033CF44(self);
     }
 }

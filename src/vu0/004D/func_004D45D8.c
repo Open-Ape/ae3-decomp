@@ -2,7 +2,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_0028552C(void *, s128, void *, u8, f32);
+void func_0028552C(void *, s128, f32, void *, u8);
 void func_00441F40(void *);
 void func_0044BE94(void *);
 extern s128 D_006DEB30;
@@ -28,7 +28,7 @@ void func_004D45D8(void *arg0) {
         if (M2C_FIELD(arg0, s32 *, 0x98) <= 0) {
             if (M2C_FIELD(arg0, s32 *, 0x38) != 0) {
                 if (M2C_FIELD(arg0, u8 *, 0x12B) != 0) {
-                    func_0028552C(sp, EE_qmfc2_ni(EE_vadd_xyzw((s128) M2C_FIELD(arg0, s128 *, 0xA0), EE_qmtc2_ni(m2c_ee_vec4_bits(0.0f, 2.0f, 0.0f, 0.0f)))), 0, 2, M2C_FIELD(arg0, f32 *, 0x15C));
+                    func_0028552C(sp, EE_qmfc2_ni(EE_vadd_xyzw((s128) M2C_FIELD(arg0, s128 *, 0xA0), EE_qmtc2_ni(m2c_ee_vec4_bits(0.0f, 2.0f, 0.0f, 0.0f)))), M2C_FIELD(arg0, f32 *, 0x15C), 0, 2);
                     var_s1 = 0;
                     if (M2C_FIELD(sp, s32 *, 0x4) > 0) {
                         do {

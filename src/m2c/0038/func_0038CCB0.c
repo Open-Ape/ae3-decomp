@@ -1,7 +1,7 @@
 #include "common.h"
 typedef struct { int id, handle, flip; f32 level; s32 a, b; } Mixer;
 extern void func_0038D9CC(int,int);
-extern void func_0038DC78(int,int,int,f32);
+extern void func_0038DC78(int,int,u8,f32);
 extern void func_0038C618(int,f32,f32);
 extern void func_0038C6B4(int);
 void func_0038CCB0(Mixer *m)

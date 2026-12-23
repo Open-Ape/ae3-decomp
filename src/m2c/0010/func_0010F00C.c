@@ -5,7 +5,7 @@ typedef struct { u8 pad[0xF0]; u8 bF0; u8 pad2[0xD7]; s32 h1C8; u8 pad3[8]; E *h
 typedef struct { u128 a, b; } Name;
 s32 func_0010EFA4(S *, s32);
 void func_0035AB88(Name *, s32);
-void func_00276B68(S *, Name *, s32, s32, f32);
+s32 func_00276B68(S *, Name *, s32, s32, f32);
 
 void func_0010F00C(S *p, s32 i) {
     Name b;

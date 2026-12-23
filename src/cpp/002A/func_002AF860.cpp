@@ -30,7 +30,7 @@ void func_0038D9CC(UiGroup *, s32);
 void func_0038DAC8(UiGroup *, s32, u32);
 void func_0038DB5C(UiGroup *, s32, f32);
 void func_0038DBF8(UiGroup *, f32, u8);
-void func_0038DC78(UiGroup *, s32, f32, u8);
+void func_0038DC78(UiGroup *, s32, u8, f32);
 void func_0038EC34(UiGroup *, s32, f32, f32);
 void func_0038F10C(UiGroup *, f32);
 void func_0038F5D4(UiGroup *, s32, f32);
@@ -62,14 +62,14 @@ extern "C" void func_002AF860(SelectionPanel *p) {
 
     f32 fade = func_002ABCB4(D_006A3318);
     func_0038DBF8(p->group, fade, 0);
-    func_0038DC78(p->group, p->slot[0], p->alpha[0] * fade, 0);
-    func_0038DC78(p->group, p->slot[3], p->alpha[0] * fade, 0);
-    func_0038DC78(p->group, p->slot[1], p->alpha[1] * fade, 0);
-    func_0038DC78(p->group, p->slot[4], p->alpha[1] * fade, 0);
-    func_0038DC78(p->group, p->slot[6], p->alpha[1] * fade, 0);
-    func_0038DC78(p->group, p->slot[2], p->alpha[2] * fade, 0);
-    func_0038DC78(p->group, p->slot[5], p->alpha[2] * fade, 0);
-    func_0038DC78(p->group, p->slot[7], p->alpha[2] * fade, 0);
+    func_0038DC78(p->group, p->slot[0], 0, p->alpha[0] * fade);
+    func_0038DC78(p->group, p->slot[3], 0, p->alpha[0] * fade);
+    func_0038DC78(p->group, p->slot[1], 0, p->alpha[1] * fade);
+    func_0038DC78(p->group, p->slot[4], 0, p->alpha[1] * fade);
+    func_0038DC78(p->group, p->slot[6], 0, p->alpha[1] * fade);
+    func_0038DC78(p->group, p->slot[2], 0, p->alpha[2] * fade);
+    func_0038DC78(p->group, p->slot[5], 0, p->alpha[2] * fade);
+    func_0038DC78(p->group, p->slot[7], 0, p->alpha[2] * fade);
 
     if (menu->selected == 0)
         highlight(p, 0, fade);

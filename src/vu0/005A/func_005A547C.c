@@ -13,7 +13,7 @@ typedef struct { s32 first, second; } State;
 extern const State D_0070FF40;
 extern M2C_UNK D_0070FF48;
 
-void func_005A547C(void *arg0) {
+s32 func_005A547C(void *arg0) {
     f32 temp_f1;
     f32 temp_f1_2;
     void *temp_s0;
@@ -40,5 +40,5 @@ void func_005A547C(void *arg0) {
     temp_f1_2 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), f32 *, 0x46C) + offset;
     M2C_FIELD(arg0, State *, 0x2C) = D_0070FF40;
     M2C_FIELD(arg0, f32 *, 0x38) = temp_f1_2;
-    func_00351218(arg0);
+    return func_00351218(arg0);
 }

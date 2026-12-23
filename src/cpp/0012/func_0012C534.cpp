@@ -141,7 +141,7 @@ void func_0038D610(Group *, s32);
 void func_0038D9CC(Group *, s32);
 void func_0038DA5C(Group *, s32);
 void func_0038DAC8(Group *, s32, s32);
-void func_0038DBF8(Group *, s32, f32);
+void func_0038DBF8(Group *, f32, u8);
 s32 func_0038E4BC(Group *, const char *);
 void func_0038EBB8(Group *, f32, f32);
 void func_0038EFC8(Group *, f32);
@@ -506,7 +506,7 @@ extern "C" void func_0012C534()
             D_0072F2C0 -= 60.0f;
         else
             D_0072F2C0 += 0.5f;
-        func_0038DBF8(D_0072F288, 0, D_0072F2B8);
+        func_0038DBF8(D_0072F288, D_0072F2B8, 0);
 
         if (D_0072F2AC == 0) {
             func_0038F180(D_0072F288, D_0072F2C8[0], D_0072F320);

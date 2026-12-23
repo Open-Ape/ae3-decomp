@@ -23,7 +23,7 @@ Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
 const Matrix *func_0037A1CC(void *);
 const Matrix *func_0037FF04(void *);
 void func_00267F8C(void *, const Matrix *);
-void func_00285774(s32, v4sf, void *, s32, f32);
+void func_00285774(s32, v4sf, f32, void *, s32);
 }
 static inline v4sf transform(const Matrix &m, s128 v)
 {
@@ -73,5 +73,5 @@ extern "C" void func_005D0A90(Self *self)
     func_00441F70(&temp, base, offset);
     world = temp;
     func_00267F8C(self->model, &world);
-    func_00285774(4, transform(world, point(0.0f, 0.0f, 0.0f, 1.0f)), self, 0, 10.0f);
+    func_00285774(4, transform(world, point(0.0f, 0.0f, 0.0f, 1.0f)), 10.0f, self, 0);
 }

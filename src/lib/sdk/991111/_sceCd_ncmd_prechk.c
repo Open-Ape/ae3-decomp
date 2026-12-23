@@ -17,7 +17,7 @@ extern char D_00721970[];
 s32 cmd_sem_init(void);
 s32 PollSema(s32 sema);
 s32 SignalSema(s32 sema);
-s32 scePrintf(const char *fmt, ...);
+void scePrintf(const char *fmt, ...);
 s32 sceCdSync(s32 mode);
 void sceSifInitRpc(s32 mode);
 s32 sceSifBindRpc(SifRpcClient *cd, u32 rpc, s32 mode);

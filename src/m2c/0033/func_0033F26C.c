@@ -9,7 +9,7 @@ M2C_UNK func_003431F0();
 M2C_UNK func_003432A8();
 s32 func_00344FBC();
 s32 func_00351218();
-M2C_UNK func_0035127C();
+s32 func_0035127C(void *, s32);
 extern M2C_UNK D_007110B8;
 
 void func_0033F26C(void *arg0) {

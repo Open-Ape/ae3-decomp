@@ -5,7 +5,7 @@
 
 extern "C" {
 extern void **D_00691FD4;
-int func_002446E4(void **object, u128 a, f32 radius, void *b, unsigned char c, int unused, unsigned char d);
+void func_002446E4(void **object, u128 a, f32 radius, void *b, unsigned char c, int unused, unsigned char d);
 }
 
 struct B_00290418 {

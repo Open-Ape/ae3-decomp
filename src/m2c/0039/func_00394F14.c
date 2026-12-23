@@ -3,7 +3,7 @@
 typedef struct { u128 a, b; } Name;
 extern const Name D_0071E600;
 s32 func_00362178(const Name *);
-s32 func_00362730(s32, s32);
+void func_00362730(s32, s32);
 void func_0039FCE4(void *);
 
 void func_00394F14(u8 *self)

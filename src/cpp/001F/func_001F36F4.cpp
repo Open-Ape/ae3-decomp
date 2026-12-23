@@ -71,7 +71,7 @@ void *func_003704E8(void *);
 void func_001F0268(void *);
 void func_0025D738(void *, s32);
 Ent *func_0025DBB4(void *, s32);
-void func_0023C8D0(Node *, s32, s32, f32);
+s32 func_0023C8D0(Node *, s32, s32, f32);
 void func_0023CF94(Node *);
 void func_001F36F4(Obj *self, Step *step);
 }

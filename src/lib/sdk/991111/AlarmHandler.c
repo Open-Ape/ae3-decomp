@@ -3,15 +3,15 @@
 typedef struct Req {
     struct Req *next;
     s32 busy;
-    s32 (*func)(u32, s32, s32, s32);
+    u64 (*func)(u32, u64, u64, s32);
     s32 arg;
 } Req;
 
 extern Req *volatile D_00771280;
 
-s32 AlarmHandler(u32 id, s32 a1, s32 a2, Req *req)
+u64 AlarmHandler(u32 id, u64 a1, u64 a2, Req *req)
 {
-    s32 ret = req->func(((u32)req << 4) | (id & 0xFE) | 1, a1, a2, req->arg);
+    u64 ret = req->func(((u32)req << 4) | (id & 0xFE) | 1, a1, a2, req->arg);
     if (ret != 0) {
         return ret;
     }

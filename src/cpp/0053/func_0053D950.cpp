@@ -51,8 +51,8 @@ extern "C" {
 void func_0038D9CC(s32, s32);
 void func_0038DAC8(s32, s32, u32);
 void func_0038DBF8(s32, f32, u8);
-f32 func_0038DC78(s32, s32, s32, f32);
-void func_0038DEB0(s32, s32, s32, f32, f32, f32);
+void func_0038DC78(s32, s32, u8, f32);
+void func_0038DEB0(s32, s32, u8, f32, f32, f32);
 void func_0038E3D0(s32, s32, s32);
 void func_0038F028(s32, s32, f32);
 void func_0038F5D4(s32, s32, f32);

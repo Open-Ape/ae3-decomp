@@ -18,7 +18,7 @@ s32 func_00351218(void *);
 extern const State D_00710050;
 extern const char D_00710058[];
 
-void func_005A6038(void *self)
+s32 func_005A6038(void *self)
 {
     Name name;
     Params params;
@@ -42,5 +42,5 @@ void func_005A6038(void *self)
     M2C_FIELD(body, s32 *, 0x840) = 0x16;
     M2C_FIELD(self, State *, 0x2C) = D_00710050;
     M2C_FIELD(self, f32 *, 0x44) = -1.0f;
-    func_00351218(self);
+    return func_00351218(self);
 }

@@ -36,11 +36,11 @@ extern Callback D_007320C0;
 extern const s128 D_006CE780;
 extern f32 D_00635488;
 void func_002771C4(Model *, Callback *);
-s32 func_00174C90(Action *);
-void func_0028552C(List *, s128, void *, u8, f32);
+void func_00174C90(Action *);
+void func_0028552C(List *, s128, f32, void *, u8);
 void func_0044BE94(List *);
 f32 func_00276580(Model *);
-u8 func_00276598(Model *, f32);
+void func_00276598(Model *, f32);
 
 static inline Vec Dot(Vec a, Vec b)
 {
@@ -78,7 +78,7 @@ s32 func_0017630C(Action *p, Source *source)
     func_00174C90(p);
     if (source->event->type() == 11 || source->event->type() == 2 || source->event->type() == 8) {
         List hits;
-        func_0028552C(&hits, p->owner->pos, p->owner->actor, 1, 5.0f);
+        func_0028552C(&hits, p->owner->pos, 5.0f, p->owner->actor, 1);
         for (s32 i = 0; i < hits.count; i++) {
             Target *t = hits.data[i].target;
             if (t->test(D_006CE780)) {

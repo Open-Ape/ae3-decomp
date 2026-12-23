@@ -2,7 +2,7 @@
 
 extern s32 D_00697640[];
 extern "C" s32 func_0037052C(s32);
-extern "C" s32 func_00362730(s32, s32);
+extern "C" void func_00362730(s32, s32);
 
 extern "C" void func_00349D04(void *, int index, f32 value)
 {

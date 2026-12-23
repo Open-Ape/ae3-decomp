@@ -75,10 +75,10 @@ Action *func_0033E158(Actor *);
 Action *func_0033E804(Actor *, s32, f32, f32);
 Action *func_0033E8A4(Actor *);
 s32 func_00343800(Actor *);
-void func_0035127C(Action *, Action *);
+s32 func_0035127C(Action *, s32);
 
 /* Ends the current action and picks the next one from the actor's state. */
-void func_0032476C(Action *self)
+s32 func_0032476C(Action *self)
 {
     Actor *actor = self->actor;
     Action *next;
@@ -106,6 +106,6 @@ void func_0032476C(Action *self)
     } else {
         next = func_0033CD88(actor, 0);
     }
-    func_0035127C(self, next);
+    return func_0035127C(self, (s32)next);
 }
 }

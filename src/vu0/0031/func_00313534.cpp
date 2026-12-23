@@ -3,6 +3,9 @@
 #include "common.h"
 #include "m2c_ee_packed.h"
 
+/* matching device: the returned matrix is built in its place; an assignment would copy it there. */
+inline void *operator new(__SIZE_TYPE__, void *p) throw() { return p; }
+
 /* matching device: -mvu0-use-vf1-vf31 makes the VU constant available. */
 typedef float Vec __attribute__((vector_size(16)));
 register Vec unit asm("vf0");
@@ -26,7 +29,7 @@ struct Follow {
 extern "C" {
 extern const Name D_007077C0, D_007077E0;
 s32 func_00275ED4(Body *, s32);
-void func_00277E6C(Matrix *, Body *, const Name *);
+Matrix func_00277E6C(Body *, const Name *);
 s128 func_00313488(s128);
 void func_0044D264(Matrix *, s128, s128, s128, s128);
 s32 func_00370660(f32);
@@ -81,7 +84,7 @@ extern "C" void func_00313534(Follow *self, Body *body)
         self->timer = 0;
     } else if (self->timer <= 0) {
         bone = D_007077C0;
-        func_00277E6C(&m, body, &bone);
+        new (&m) Matrix(func_00277E6C(body, &bone));
         self->raised = getY((s128)m.pos) < getY(body->position) - 3.0f;
         self->timer = func_00370660(0.6f);
     }
@@ -90,7 +93,7 @@ extern "C" void func_00313534(Follow *self, Body *body)
     Vec point;
     if (self->raised) {
         bone = D_007077E0;
-        func_00277E6C(&m, body, &bone);
+        new (&m) Matrix(func_00277E6C(body, &bone));
         point = add(m.pos, UnitY());
     } else {
         point = (Vec)func_00313488(body->position);

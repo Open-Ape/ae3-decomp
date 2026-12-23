@@ -6,7 +6,7 @@ void _ZdlPv(void *);
 M2C_UNK func_002801EC(s32, s32);
 s32 func_00281870();
 s32 func_0028197C(s32, QuadwordPair);
-M2C_UNK func_0037D6B8(void *);
+void func_0037D6B8(void *);
 M2C_UNK func_00615E18(void *);
 M2C_UNK func_006169F8(s32, s32, M2C_UNK);
 M2C_UNK func_00616A4C(s32, s32);

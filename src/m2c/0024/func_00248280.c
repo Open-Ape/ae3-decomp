@@ -18,7 +18,7 @@ typedef struct {
 extern Context D_0073F210;
 extern u64 *(*D_006AF100[])(Packet *, u64 *);
 extern u64 *(*D_006AF178[])(Packet *, u64 *);
-u64 *func_003AFE58(u64 *, u64, s32);
+u64 *func_003AFE58(u64 *, u64, u64);
 /* The call passes the flag address to this empty cleanup routine. */
 void func_00505DD0(u8 *);
 

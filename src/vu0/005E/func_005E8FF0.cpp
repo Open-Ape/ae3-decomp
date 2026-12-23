@@ -42,7 +42,7 @@ s32 func_00267F8C(void *, const Matrix &);
 Words func_0037A948();
 void func_00379150(Words, Words, Words);
 void func_0028572C(s32, Vec, const Matrix &, Words, Self *, s32);
-void func_00285774(s32, Vec, Self *, s32, f32);
+void func_00285774(s32, Vec, f32, Self *, s32);
 void *func_00268A50(void *);
 s32 func_002460A0(void *, Self *);
 void *func_002689F8(void *);
@@ -164,7 +164,7 @@ void func_005E8FF0(Self *p)
     if (p->box)
         func_0028572C(1, p->pos, identity(), p->size, p, 0);
     else
-        func_00285774(1, p->pos, p, 0, 4.0f);
+        func_00285774(1, p->pos, 4.0f, p, 0);
     func_002460A0(func_00268A50(p->first), p);
     func_00285C44(func_002689F8(p->first), p, -1, 0);
     func_002460A0(func_00268A50(p->second), p);

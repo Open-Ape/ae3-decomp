@@ -2,7 +2,7 @@
 // func_005A5888: clears three counters, sets the owner's mode 0x40, then picks the handler by the owner's level
 // (D_0070FF80 / D_0070FF88 are pointers to member functions) and tail-calls func_00351218.
 struct X;
-typedef void (X::*Fn)();
+typedef s32 (X::*Fn)();
 struct Owner {
     char pad0[0x48C];
     int f48C;

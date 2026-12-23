@@ -24,6 +24,8 @@ s32 func_00403408(void);
 s32 DIntr(void);
 s32 func_00402AB0(s32);
 s32 func_003FC1D0(void);
+/* matching device: the definition returns a 32-bit 0 or 1. With long the test needs no widening before
+   __builtin_expect. */
 long func_00403808(s32);
 SepTrack *func_00403410(s32);
 s32 Sg2SepSetParam(s32, s32, s32, s32);

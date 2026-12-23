@@ -6,7 +6,7 @@ extern char *strchr(const char *s, s32 c);
 extern s32 func_00159C20(void);
 
 extern char *D_00635268;
-extern s32 D_0063526C;
+extern char *D_0063526C;
 extern char D_00635270[0x100];
 extern char D_00635370[0x100];
 extern s32 D_00635474;
@@ -17,7 +17,7 @@ extern char D_006CC9B8[];
 extern char D_006CC9C8[];
 extern char D_006CC9E0[];
 
-void func_00159728(char *a0, s32 a1)
+void func_00159728(char *a0, char *a1)
 {
     char *s;
     char *p;

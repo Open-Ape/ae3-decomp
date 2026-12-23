@@ -4,7 +4,7 @@ struct Elem5095E8 {
     u8 pad[0x18];
 };
 
-extern "C" s32 func_005090EC(Elem5095E8 *);
+extern "C" void func_005090EC(Elem5095E8 *);
 
 template <typename _Iterator>
 class __normal_iterator {

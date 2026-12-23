@@ -119,7 +119,7 @@ extern const State D_00709DC8;
 extern f32 D_00635484;
 }
 
-extern "C" void func_005811EC(Action *self)
+extern "C" s32 func_005811EC(Action *self)
 {
     u16 handle[2];
     Name key;
@@ -200,5 +200,5 @@ extern "C" void func_005811EC(Action *self)
     void *adjustment = D_00709DC8.adjustment;
     self->next.handler = handler;
     self->next.adjustment = adjustment;
-    func_00351218(self);
+    return func_00351218(self);
 }

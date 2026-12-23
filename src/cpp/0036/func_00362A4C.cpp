@@ -9,7 +9,7 @@ extern s32 D_00697F10;
 
 class Sound {
 public:
-    bool BGM__LoadByExdb(const char *, bool, bool);
+    s32 BGM__LoadByExdb(const char *, bool, bool);
 };
 
 extern "C" s32 func_00362A4C(const char *name, bool flag)
@@ -22,5 +22,7 @@ extern "C" s32 func_00362A4C(const char *name, bool flag)
     if (D_00697F10 == 0) {
         func_0035FE34(D_006B3EB0);
     }
-    return ((Sound *)D_006B3EB0)->BGM__LoadByExdb(name, flag, false);
+    /* matching device: the local reference keeps the last call from becoming a tail jump. */
+    const s32 &value = ((Sound *)D_006B3EB0)->BGM__LoadByExdb(name, flag, false);
+    return value;
 }

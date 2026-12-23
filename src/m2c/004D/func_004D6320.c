@@ -15,7 +15,7 @@ void func_0026CF7C(f32);
 s32 func_00362178();
 s32 func_004D833C();
 s32 func_004D9048();
-s32 func_004D9100();
+void *func_004D9100();
 typedef struct { u128 lo, hi; } Key;
 extern Key D_006DF050;
 extern s8 D_0072D3D0;
@@ -49,7 +49,7 @@ s32 func_004D6320(void *arg0) {
     if (temp_v0 != 0) {
         func_0020C2D8(M2C_FIELD(arg0, s32 *, 4), temp_v0);
     }
-    temp_v0_2 = func_004D9100(arg0);
+    temp_v0_2 = (s32)func_004D9100(arg0);
     var_t7 = temp_v0_2;
     if (temp_v0_2 == 0) {
         if (func_004D9048(arg0) != 0) {

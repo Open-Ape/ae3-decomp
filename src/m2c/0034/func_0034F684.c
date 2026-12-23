@@ -9,7 +9,7 @@ f32 func_0036F4D4();
 extern M2C_UNK D_00698E48;
 extern M2C_UNK D_00712F28;
 
-void func_0034F684(void *arg0) {
+s32 func_0034F684(void *arg0) {
     /* matching device: preserve the alignment of the local temporary area. */
     u8 sp[0x30] __attribute__((aligned(16)));
     M2C_UNK *var_s0;
@@ -25,5 +25,5 @@ void func_0034F684(void *arg0) {
             func_00165578(sp, var_s0, M2C_FIELD(var_s1, s128 *, 0x30));
         }
     }
-    M2C_FIELD(M2C_FIELD(var_s1, void **, 0), M2C_UNK (**)(void *), 0x40)(var_s1);
+    return M2C_FIELD(M2C_FIELD(var_s1, void **, 0), s32 (**)(void *), 0x40)(var_s1);
 }

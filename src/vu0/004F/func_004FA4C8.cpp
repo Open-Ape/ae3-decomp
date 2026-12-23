@@ -73,7 +73,7 @@ void func_00239494(Queue *, u32, Message);
 void func_0044BE94(List *);
 s32 func_00221668(Obj *);
 Manager *func_00221644();
-void func_0028565C(List *, u128, u128, Obj *, u8, f32);
+void func_0028565C(List *, u128, u128, f32, Obj *, u8);
 extern u128 D_006E9EE0;
 
 void func_004FA4C8(Obj *self)
@@ -81,7 +81,7 @@ void func_004FA4C8(Obj *self)
     if (self->active == 1)
         return;
     List list;
-    func_0028565C(&list, self->position, self->previous, self, 4, self->params->radius);
+    func_0028565C(&list, self->position, self->previous, self->params->radius, self, 4);
     for (s32 i = 0; i < list.count; ++i) {
         if (!func_00221668(list.entries[i].target))
             continue;

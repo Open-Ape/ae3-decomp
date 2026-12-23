@@ -1,10 +1,10 @@
 #include "common.h"
 
-s32 func_003AFE58(s32, s32, s32);
+s32 func_003AFE58(s32, u64, u64);
 
 s32 func_003AFF08(s32 a0, s32 a1)
 {
-    s32 fmt = 0;
+    u64 fmt = 0;
 
     if (a1 == 0) {
         return a0;

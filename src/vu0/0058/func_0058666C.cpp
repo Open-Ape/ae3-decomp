@@ -14,7 +14,7 @@ struct Actor {
     u8 sound[0x90];
     f32 rate;
 };
-struct State { void (*handler)(); s32 adjustment; };
+struct State { s32 (*handler)(); s32 adjustment; };
 struct Owner {
     u8 pad[0xB0];
     s128 aim, last;
@@ -111,7 +111,7 @@ extern "C" State *func_0058666C(Action *self)
     }
     State *next;
     if (done || self->released) {
-        void (*handler)() = D_0070AAB8.handler;
+        s32 (*handler)() = D_0070AAB8.handler;
         s32 adjustment = D_0070AAB8.adjustment;
         self->next.handler = handler;
         self->next.adjustment = adjustment;

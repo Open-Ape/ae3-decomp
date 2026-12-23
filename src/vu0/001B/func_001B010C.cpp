@@ -1,6 +1,8 @@
 /* matching device: -mvu0-use-vf1-vf31 for the vector arithmetic. */
 #include "common.h"
 
+/* matching device: the returned matrix is built in its place; an assignment would copy it there. */
+inline void *operator new(__SIZE_TYPE__, void *p) throw() { return p; }
 typedef float Vec __attribute__((vector_size(16)));
 typedef int Words __attribute__((vector_size(16)));
 /* matching device: vf0 supplies the constant one for the reciprocal root. */
@@ -30,7 +32,7 @@ extern const Name D_006D4B80, D_006D4BA0, D_006D4BC0, D_006D4BE0;
 extern const Name D_006D4C00, D_006D4C20, D_006D4C40, D_006D4C60, D_006D4C80;
 extern const char D_006D4CA0[], D_006D4CB0[], D_006D4CC0[];
 s32 func_00275ED4(Model *, s32);
-void func_00277E6C(Matrix *, Model *, const Name *);
+Matrix func_00277E6C(Model *, const Name *);
 void func_0027641C(Matrix *, Model *, const Name *);
 void *func_0023920C(const Name *, const char *, Vec, Vec, void *);
 void *func_00238F88(const Name *, const char *, Vec, Vec, void *, s32);
@@ -93,7 +95,7 @@ extern "C" void func_001B010C(Actor *self, s32 event)
     switch (event) {
     case 0: {
         name = D_006D4B80;
-        func_00277E6C(&m, self->model, &name);
+        new (&m) Matrix(func_00277E6C(self->model, &name));
         Vec direction = normalized(add(self->model->direction, pack(0.0f, -0.3f, 0.0f, 0.0f)));
         void *target = self->target;
         name = D_006D4BA0;
@@ -105,7 +107,7 @@ extern "C" void func_001B010C(Actor *self, s32 event)
     }
     case 2: {
         name = D_006D4C40;
-        func_00277E6C(&muzzle, self->model, &name);
+        new (&muzzle) Matrix(func_00277E6C(self->model, &name));
         name = D_006D4C60;
         func_0027641C(&m, self->model, &name);
         void *target = self->target;
@@ -122,7 +124,7 @@ extern "C" void func_001B010C(Actor *self, s32 event)
             break;
         func_00441F40(&m);
         name = D_006D4BC0;
-        func_00277E6C(&muzzle, self->model, &name);
+        new (&muzzle) Matrix(func_00277E6C(self->model, &name));
         {
             Vec z = (Vec)muzzle.z, p = (Vec)muzzle.pos;
             m.x = muzzle.x;
@@ -137,7 +139,7 @@ extern "C" void func_001B010C(Actor *self, s32 event)
             }
         }
         name = D_006D4C00;
-        func_00277E6C(&muzzle, self->model, &name);
+        new (&muzzle) Matrix(func_00277E6C(self->model, &name));
         {
             Vec z = (Vec)muzzle.z, p = (Vec)muzzle.pos;
             m.x = muzzle.x;

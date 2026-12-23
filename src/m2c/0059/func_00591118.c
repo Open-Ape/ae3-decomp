@@ -3,7 +3,7 @@
 s32 func_0059123C();
 s32 func_00591324();
 
-void func_00591118(void *arg0) {
+s32 func_00591118(void *arg0) {
     void *temp_a0;
 
     temp_a0 = M2C_FIELD(arg0, void **, 0x38);
@@ -11,5 +11,5 @@ void func_00591118(void *arg0) {
     if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), s32 *, 0xA4) > 0) {
         func_00591324(arg0);
     }
-    func_0059123C(arg0);
+    return func_0059123C(arg0);
 }

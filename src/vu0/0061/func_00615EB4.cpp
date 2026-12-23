@@ -80,7 +80,7 @@ void *func_00268A50(Model *);
 s32 func_002460A0(void *, Self *);
 void *func_002689F8(Model *);
 s32 func_00285C44(void *, Self *, s32, s32);
-void func_00285774(s32, s128, void *, s32, f32);
+void func_00285774(s32, s128, f32, void *, s32);
 f32 func_00616A6C(Link *);
 
 static inline s128 point(s128 v)
@@ -198,7 +198,7 @@ body: {
         s128 start = point(link->pos);
         void *owner = link->owner;
         f32 length = func_00616A6C(link);
-        func_00285774(4, start, owner, link->id + 1000, length * 0.5f);
+        func_00285774(4, start, length * 0.5f, owner, link->id + 1000);
         link->saved = func_0044C3C8(link->pos, 1.0f);
         ++j;
     }
@@ -206,9 +206,9 @@ test:
     if (j < p->links.size() - 1)
         goto body;
     if (p->fixed && p->timer > 1.2f) {
-        func_00285774(4, p->target, p, 0, 10);
-        func_00285774(1, p->target, p, 0, 10);
-        func_00285774(16, p->target, p, 0, 10);
+        func_00285774(4, p->target, 10, p, 0);
+        func_00285774(1, p->target, 10, p, 0);
+        func_00285774(16, p->target, 10, p, 0);
     }
 }
 }

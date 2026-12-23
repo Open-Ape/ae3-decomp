@@ -15,7 +15,7 @@ extern "C" {
 extern u128 D_00707EA0, D_00707ED0;
 extern Name D_00707EB0;
 int func_00275ED4(Model *, s32);
-s32 func_00277D0C(Model *, Name *, s32);
+s32 func_00277D0C(Model *, Name *, void *);
 s32 func_00317610(u128, u128, s32);
 }
 
@@ -32,7 +32,7 @@ extern "C" s32 func_005719AC(Action *self, u128 key, int arg)
     if (EQ128(key, D_00707EA0)) {
         if (func_00275ED4(m, 0)) {
             Name name = D_00707EB0;
-            func_00277D0C(m, &name, arg);
+            func_00277D0C(m, &name, (void *)arg);
             return 1;
         }
         /* matching device: reserve the destination. The masks below overwrite all four lanes. */

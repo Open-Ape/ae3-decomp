@@ -13,15 +13,14 @@ struct Settings { u8 pad[0xA0]; u128 key[2], next[2]; s32 field; f32 count; };
 struct Object { void *vt; Owner *owner; Settings *settings; };
 struct Name { u128 a, b; };
 
-extern "C" void func_00277E6C(Matrix *, Model *, u128 *);
+extern "C" Matrix func_00277E6C(Model *, u128 *);
 extern "C" void func_00239188(Name *, u128 *, Vec, Vec, s32);
 
 extern "C" s32 func_0057D2B8(Object *self)
 {
-    Matrix m;
     Owner *owner = self->owner;
     Model *model = owner->model;
-    func_00277E6C(&m, model, self->settings->key);
+    Matrix m = func_00277E6C(model, self->settings->key);
 
     Vec p = __builtin_mips5900_vmulbc(15, m.row[0], unit, 1, m.row[0]);
     p = __builtin_mips5900_vmaddbc(15, p, m.row[1], unit, 2, p);

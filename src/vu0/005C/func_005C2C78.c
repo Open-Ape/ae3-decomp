@@ -2,7 +2,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s8 func_00254304();
+_Bool func_00254304();
 u128 func_0037A948();
 float func_004748AC();
 extern s32 D_0064943C;

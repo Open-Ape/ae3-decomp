@@ -10,7 +10,7 @@ void func_00441F40(void *);
 Matrix *func_00359E74(Matrix *, Vec);
 s32 func_004F2E78(Object *, Entry *);
 void func_002387EC(void **, s128, s32, s128, s32);
-void func_002388B0(void **, s128, s32, s128, s32);
+void func_002388B0(void **, s128, const void *, s128, s32);
 
 static inline s128 zero_bytes(s128 v)
 {
@@ -55,7 +55,7 @@ void func_004F2D2C(Object *self, Entry *entry)
         } else if (entry->type == 3) {
             s128 size = entry->size;
             s128 pos = entry->position;
-            func_002388B0(self->context, pos, (s32)&copy, size, func_004F2E78(self, entry));
+            func_002388B0(self->context, pos, &copy, size, func_004F2E78(self, entry));
         }
     }
 }

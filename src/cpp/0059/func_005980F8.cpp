@@ -77,11 +77,11 @@ s32 func_0033F318(void *, s32, s32);
 f32 func_00344DC4(Body *);
 void func_00345570(Body *, f32);
 s32 func_00598580(Self *);
-/* matching device: pointers and a 64-bit id as passed here; the definition takes words. */
+/* matching device: pointers as passed here; the definition takes words. */
 Effect *func_00333A2C(Body *, Target *, s32, s64, f32, f32);
 void func_0031C314(void *, void *);
 void func_0031BD94(Interval *, f32, f32);
-void func_0035179C(Item *, Body *, s64, const Interval *, Channel *, Channel *, f32);
+void func_0035179C(Item *, Body *, s64, f32, const Interval *, Channel *, Channel *);
 void *_Znwj(u32);
 }
 
@@ -131,7 +131,7 @@ static inline __attribute__((always_inline)) void SpeakAll(Self *self, Body *bod
         Item *item = (Item *)_Znwj(sizeof(Item));
         Channel *right = D_006971D8->right;
         Channel *left = D_006971D8->left;
-        func_0035179C(item, body, id, range, left, right, scale);
+        func_0035179C(item, body, id, scale, range, left, right);
         setLevel(silent);
         item->target = target;
         item->mode = (s32)MARK(name);
@@ -224,7 +224,7 @@ extern "C" s32 func_005980F8(Self *self)
                 Channel *left = D_006971D8->left;
                 /* matching device: keep the 64-bit id copy apart until the channels are loaded. */
                 asm("" : "+r"(owner));
-                func_0035179C(item, body, owner, range, left, right, scale);
+                func_0035179C(item, body, owner, scale, range, left, right);
                 item->mode = entry->mode;
                 D_006971D8->left->level = silent;
                 D_006971D8->right->level = silent;

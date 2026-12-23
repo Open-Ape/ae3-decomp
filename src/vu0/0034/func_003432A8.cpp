@@ -63,7 +63,7 @@ struct Place {
 
 struct Tween {
     f32 value, limit;
-    void (*update)();
+    f32 (*update)(f32);
     s32 unkC;
     f32 from, step, to;
 };
@@ -138,10 +138,10 @@ void func_00332610(void *);
 void func_0031C4D4(void *);
 void func_00344F3C(Mover *);
 void func_00348054(void *);
-void func_00331948(void *);
+f32 func_00331948(void *);
 void func_0034683C(Mover *);
 void func_0033C498(void *);
-void func_0057F658();
+f32 func_0057F658(f32);
 }
 
 static inline s64 nextSerial()

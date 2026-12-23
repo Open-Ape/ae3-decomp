@@ -5,7 +5,7 @@ M2C_UNK func_0015DF6C();
 s32 func_001651E4();
 M2C_UNK func_00165220();
 s32 func_001652A8();
-M2C_UNK func_00256490();
+s32 func_00256490();
 M2C_UNK func_00441F40();
 
 void func_005EC41C(void *arg0) {

@@ -23,7 +23,7 @@ struct Actor {
     u8 pad590[0x860 - 0x590];
     s128 floor;
 };
-struct State { void (*handler)(); s32 adjustment; };
+struct State { s32 (*handler)(); s32 adjustment; };
 struct Owner { u8 pad[4]; Actor *target; };
 struct Action {
     u8 pad[0x20];
@@ -49,7 +49,7 @@ static inline s128 setY(s128 v, f32 y)
 extern "C" {
 struct NextState;
 extern const State D_0070AB50, D_0070AB58;
-void func_005872A4();
+s32 func_005872A4();
 s32 func_00343800(Actor *);
 void func_00343FB8(Actor *);
 s32 func_003439A0(Actor *, s32);
@@ -96,7 +96,7 @@ NextState *func_005877B4(Action *self)
             NextState *next;
             if (self->next.handler == func_005872A4 &&
                 (self->next.adjustment == D_0070AB58.adjustment || !self->next.handler)) {
-                void (*handler)() = D_0070AB50.handler;
+                s32 (*handler)() = D_0070AB50.handler;
                 s32 adjustment = D_0070AB50.adjustment;
                 self->next.handler = handler;
                 self->next.adjustment = adjustment;

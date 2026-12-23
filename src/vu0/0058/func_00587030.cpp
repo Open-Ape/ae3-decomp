@@ -26,7 +26,7 @@ struct Actor {
     u8 pad4D0[0x84C - 0x4D0];
     s32 active;
 };
-struct State { void (*handler)(); s32 adjustment; };
+struct State { s32 (*handler)(); s32 adjustment; };
 struct Action {
     u8 pad[0x20];
     Actor *actor;
@@ -71,7 +71,7 @@ s32 func_00351218(Action *);
 extern const char D_0070ABA0[];
 f32 func_003317FC(f32);
 
-void func_00587030(Action *self)
+s32 func_00587030(Action *self)
 {
     Actor *actor = self->actor;
     actor->flags = 0x1060;
@@ -120,10 +120,10 @@ void func_00587030(Action *self)
     void *sound = self->actor->sound;
     func_003482C0(sound, self->handle, 8, D_0070AAC0, 1.0f);
     func_00349B50(sound, D_0070A9F0);
-    void (*handler)() = D_0070AB58.handler;
+    s32 (*handler)() = D_0070AB58.handler;
     s32 adjustment = D_0070AB58.adjustment;
     self->next.handler = handler;
     self->next.adjustment = adjustment;
-    func_00351218(self);
+    return func_00351218(self);
 }
 }

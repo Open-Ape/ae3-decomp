@@ -121,7 +121,7 @@ void func_003497A8(void *, s32);
 void func_00349B50(void *, const char *);
 /* matching device: the caller returns the value this function leaves in v0. */
 void *func_003513D0();
-void func_0035179C(Object *, void *, s64, s32, Vec *, Vec *, f32);
+void func_0035179C(Object *, void *, s64, f32, s32, Vec *, Vec *);
 void func_003555C4(Motion *);
 void func_0035AB88(Name *, const char *);
 f32 func_0044C3A8(Vec);
@@ -150,8 +150,7 @@ static inline void emit(Action *self, Body *body)
     /* matching device: keep the two equal pointer arguments as separate copies. */
     Vec *start = position;
     asm("" : "+r"(start));
-    func_0035179C(obj, self->source->owner, self->id, 0, start, position,
-                  D_00697CF4->time->rate);
+    func_0035179C(obj, self->source->owner, self->id, D_00697CF4->time->rate, 0, start, position);
     obj->vtable = D_006B1FF0;
     obj->type = type;
     obj->flags |= 2;

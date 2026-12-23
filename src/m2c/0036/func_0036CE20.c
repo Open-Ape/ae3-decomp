@@ -1,5 +1,5 @@
 #include "common.h"
-void func_0036CCC0(s32, s32, s32);
+const char *func_0036CCC0(s32, s32, s32);
 void lua_gettable(s32, s32);
 void lua_newtable(s32);
 void lua_pushstring(s32, const char *);

@@ -15,12 +15,12 @@ struct Motion {
     u8 pad[8];
     s128 position, previous, next;
     f32 time, duration;
-    void (*callback)();
+    f32 (*callback)(f32);
     f32 height, oldHeight, nextHeight;
 };
 struct Pitch {
     f32 time, duration;
-    void (*callback)();
+    f32 (*callback)(f32);
     u8 pad[4];
     f32 current, previous, target;
 };
@@ -151,7 +151,7 @@ void func_0020C0F8(f32, f32, f32, f32);
 Node *func_0031AF8C(void *, Descriptor *, s32, f32);
 void *func_00344DA0(Body *);
 /* matching device: the definition takes the curve function as a plain word and the direction as a float vector. */
-void func_003452F8(Body *, s128, void (*)(), f32, f32);
+void func_003452F8(Body *, s128, f32 (*)(f32), f32, f32);
 void func_00345570(Body *, f32);
 void func_0034869C(void *, f32);
 void func_00349B2C(void *, const char *);
@@ -170,9 +170,9 @@ s128 func_0044BD3C(f32, f32, f32, f32);
 /* matching device: a quadword integer here; the definition takes a float vector. */
 f32 func_0044C3A8(s128);
 u128 func_0047DACC(u128, f32);
-void func_0057F64C();
+f32 func_0057F64C(f32);
 /* matching device: only its address is used; the definition takes and returns a float. */
-void func_0057F658();
+f32 func_0057F658(f32);
 
 /* matching device: keep the three lift updates inline with their callers. */
 static inline __attribute__((always_inline)) void setLiftTo(Body *body, s128 p, s128 flat)

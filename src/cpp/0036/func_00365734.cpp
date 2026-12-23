@@ -22,7 +22,7 @@ struct Obj {
 extern "C" {
 void *func_0041B800(s32 size);
 void func_00627128(Str *s, const char *str, Alloc *a);
-void func_00627718(Obj *o, Str *s);
+Obj *func_00627718(Obj *o, Str *s);
 void func_00626D48(Rep *r, Alloc *a);
 void func_00626C70(Alloc *a);
 void func_00626C68(Str *s);

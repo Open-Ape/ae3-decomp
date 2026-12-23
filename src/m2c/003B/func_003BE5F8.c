@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK FlushCache(M2C_UNK);
+void FlushCache(s32);
 
 s32 func_003BE5F8(void) {
     FlushCache(0);

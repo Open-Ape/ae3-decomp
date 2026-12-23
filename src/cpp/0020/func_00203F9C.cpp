@@ -27,7 +27,7 @@ void func_0024DC54(FileIter *) throw();
 void *func_0024DC68(FileIter *) throw();
 void func_0036CD2C(s32 *state) throw();
 void func_0036CD6C(s32 *state) throw();
-void func_0036CD84(s32 *state, void *data, s32 size, const char *name) throw();
+const char *func_0036CD84(s32 *state, void *data, s32 size, const char *name) throw();
 /* matching device: the argument list is passed by value here and as a pointer in the definition; both reach the call the same way. */
 void func_0036CE20(s32 *state, const char *format, Args args) throw();
 Name func_0036CEEC(s32 *state, const char *key) throw();

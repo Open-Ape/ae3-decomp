@@ -6,7 +6,7 @@ void func_00627128(String *s, const char *str, Alloc *a);
 void func_00626D48(Rep *r, Alloc *a);
 void func_00626C70(Alloc *a);
 void func_00626C68(String *s);
-int func_001EF5C8(void *p, String *s);
+String *func_001EF5C8(void *p, String *s);
 }
 static inline void destroy(String *s, Alloc *a)
 {

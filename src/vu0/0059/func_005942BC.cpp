@@ -76,8 +76,7 @@ Camera *func_0032161C();
 s32 func_003439A0(Actor *, s32);
 void func_00349B50(void *, const char *);
 void func_003482C0(void *, void *, s32, const char *, f32);
-/* matching device: the result is read as a bool; the matched definition returns a word. */
-bool func_00351218(Self *);
+s32 func_00351218(Self *);
 }
 
 /* matching device: vf0 supplies the constant vector (0, 0, 0, 1). */
@@ -191,7 +190,9 @@ extern "C" s32 func_005942BC(Self *self)
     if (ended || slipped || self->wall->contacts <= 0) {
         self->next.fn = D_0070D300.fn;
         self->next.delta = D_0070D300.delta;
-        return func_00351218(self);
+        /* matching device: the local reference keeps the last call from becoming a tail jump. */
+        const s32 &value = func_00351218(self);
+        return value;
     }
     return 0;
 }

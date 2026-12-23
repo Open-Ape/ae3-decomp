@@ -281,7 +281,7 @@ s32 func_005AD0D4(Hang *self)
 }
 
 /* Take hold of the bar and turn it towards the actor. */
-void func_005AD2F4(Hang *self)
+s32 func_005AD2F4(Hang *self)
 {
     Actor *actor = self->actor;
     actor->flags = 0x5820;
@@ -309,7 +309,7 @@ void func_005AD2F4(Hang *self)
     func_003497A8(actor->sound, 2);
     self->frames = 3;
     self->next = D_00710F18;
-    func_00351218(self);
+    return func_00351218(self);
 }
 
 /* Fly from the bar to the target. */

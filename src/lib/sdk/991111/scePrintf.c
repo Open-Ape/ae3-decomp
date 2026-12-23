@@ -9,7 +9,7 @@ s32 EIntr(void);
 s32 _sceSnprintf(void *out, void *arg, u32 size, const char *fmt, va_list ap);
 extern void printf_char(void);
 
-s32 scePrintf(const char *fmt, ...)
+void scePrintf(const char *fmt, ...)
 {
     va_list ap;
     s32 buf[4];

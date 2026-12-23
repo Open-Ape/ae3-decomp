@@ -32,7 +32,7 @@ struct Action {
     s32 field24;
     bool flag28, flag29, flag2A;
     Owner *owner;
-    void (Action::*step)();
+    s32 (Action::*step)();
     s32 field38;
     bool ready;
     Flag kind;
@@ -50,7 +50,7 @@ struct Action {
     Points points;
     const char *listener;
 
-    void Step() __asm__("func_005A12E4");
+    s32 Step() __asm__("func_005A12E4");
 };
 
 inline void *operator new(unsigned int, void *p) { return p; }

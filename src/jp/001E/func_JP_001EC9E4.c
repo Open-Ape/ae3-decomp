@@ -7,7 +7,7 @@ s32 func_JP_001EC9D4(void) {
 }
 
 /* Called with a place, a size, a colour and 0 (func_001F11C4). */
-s32 func_JP_001EC9DC(s32 x, s32 y, s32 width, s32 height, u32 color, s32 arg5) {
+s32 func_JP_001EC9DC(s32 x, s32 y, s32 width, s32 height, u64 color, s32 arg5) {
     return 0;
 }
 

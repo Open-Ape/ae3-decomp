@@ -76,7 +76,7 @@ void func_0010C940(Track *, s32);
 void func_0010E4CC(Part *, Actor *, const Name *, void *, s32);
 void func_0010EFE0(Part *, const char *);
 f32 func_002773D4(Part *, s32, s32);
-void func_0010F7A8(Part *, s32, f32);
+f32 func_0010F7A8(Part *, s32, f32);
 void func_0010CD64(void *, f32);
 s32 func_0010BC3C();
 void func_00267F8C(void *, const Matrix *);

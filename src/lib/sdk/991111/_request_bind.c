@@ -27,8 +27,8 @@ typedef struct {
 extern SifRpcRendPkt *_sceRpcGetFPacket(void *data);
 extern SifRpcServerData *_search_svdata(s32 sid, void *data);
 extern s32 isceSifSendCmd(s32 cid, void *pkt, s32 size, void *src, void *dst, s32 n);
-extern s32 iSetTimerAlarm(s32 ticks, void *handler, void *arg);
-extern void _alarm_bind(void);
+extern s32 iSetTimerAlarm(u64 clock, void *handler, void *arg);
+extern u64 _alarm_bind(s32 id, u64 t0, u64 t1, void *arg);
 
 void _request_bind(SifRpcBindPkt *bind, void *data)
 {

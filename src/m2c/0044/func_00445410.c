@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 s32 func_0044517C(u8 *self, void *source, s32, void *hit);
-extern M2C_UNK (*D_006A3568)();
+extern void (*D_006A3568)(void);
 
 void *func_00445428(s32);
 

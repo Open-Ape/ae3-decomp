@@ -3,7 +3,7 @@
 
 int func_00221644(void);
 s32 func_00221668(s32);
-void func_0028552C(void *, s128, void *, u8, f32);
+void func_0028552C(void *, s128, f32, void *, u8);
 void func_0044BE94(void *);
 extern s128 D_006BF0A0;
 
@@ -20,7 +20,7 @@ void func_00475270(void *arg0) {
         s128 pos = M2C_FIELD(arg0, s128 *, 0x230);
         void *owner = M2C_FIELD(arg0, void **, 0x124);
         var_s1 = 0;
-        func_0028552C(sp, pos, owner, 4, radius);
+        func_0028552C(sp, pos, radius, owner, 4);
         if (M2C_FIELD(sp, s32 *, 0x4) > 0) {
 loop_3:
             temp_t7 = var_s1 * 8;

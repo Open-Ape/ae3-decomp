@@ -147,7 +147,7 @@ void func_005F64C0(Object *);
 void func_005F6524(Object *);
 void *func_0023CAA4(void *, s32);
 f32 func_0023CAC8(void *, s32);
-void func_0025E844(void *, Model *, s32, s32, void *, f32, f32);
+void func_0025E844(void *, f32, f32, Model *, s32, s32, void *);
 s32 func_0037E060(Value *, const char *);
 s128 func_0044BD3C(f32, f32, f32, f32);
 void *func_00315A0C(const Name *, s128, s128, s32, s32, s32, s32);
@@ -308,7 +308,7 @@ extern "C" void func_005F5CC4(Object *self)
             f32 delta = D_00635488;
             void *track = func_0023CAA4(handle, 0);
             f32 time = func_0023CAC8(handle, 0);
-            func_0025E844(track, self->model, 3, 0, self->output, time - delta, delta);
+            func_0025E844(track, time - delta, delta, self->model, 3, 0, self->output);
         }
     }
     if (func_0037E060(self->vt->get(self, D_0071A7D0), D_0071ACC0) && self->pending) {

@@ -120,7 +120,7 @@ s32 func_00403BA8(const char *file, s32 line, const char *func, const char *msg)
 s32 func_003FE360(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 s32 func_003FE500(s32 arg0, s32 arg1);
 s32 func_003FED10(s32 arg0);
-s32 func_003FEDA0(s32 arg0, s32 arg1);
+void func_003FEDA0(s32 arg0, s32 arg1);
 s32 func_003FE998(s32 arg0, s32 arg1);
 s32 func_003FE9E8(s32 arg0, s32 arg1);
 s32 func_003FEDF8(s32 arg0, s32 arg1);

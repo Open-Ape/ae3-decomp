@@ -9,7 +9,7 @@ void func_002874B4();
 void func_00288798();
 void func_002906FC();
 void func_00290724();
-void func_0038BE20();
+void func_0038BE20(void *);
 extern M2C_UNK D_006477F0;
 extern void *D_00649434;
 typedef struct { s128 a, b; } Name;

@@ -23,7 +23,7 @@ struct Action {
     u8 pad[0x20];
     Actor *actor;
     u8 gap[12];
-    void (Action::*update)();
+    s32 (Action::*update)();
     Vec direction;
     u8 gap50[8];
     s32 side;
@@ -34,7 +34,7 @@ struct Action {
 extern "C" {
 extern State *D_00697154;
 extern const char D_0070B6C0[], D_0070B7F8[], D_0070B808[];
-extern void (Action::*const D_0070B7F0)();
+extern s32 (Action::*const D_0070B7F0)();
 f32 func_0057F64C(f32);
 void func_003452F8(Actor *, Vec, s32, f32, f32);
 void func_00355A50(s128 *, Vec, f32);
@@ -50,7 +50,7 @@ Effect *func_0016533C(Handle *);
 void func_00349B2C(void *, const char *);
 s32 func_00351218(Action *);
 
-void func_0058B610(Action *self)
+s32 func_0058B610(Action *self)
 {
     Actor *actor = self->actor;
     func_003452F8(actor, self->direction, (s32)func_0057F64C, self->side * -4.0f, 0.3f);
@@ -75,6 +75,6 @@ void func_0058B610(Action *self)
     effect->frame = 0;
     func_00349B2C(&actor->sound, D_0070B808);
     self->update = D_0070B7F0;
-    func_00351218(self);
+    return func_00351218(self);
 }
 }

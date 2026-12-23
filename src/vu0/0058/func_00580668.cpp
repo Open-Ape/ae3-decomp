@@ -63,7 +63,7 @@ void func_0020C0F8(f32, f32, f32, f32);
 void func_00349B2C(void *, const char *);
 void func_00349B70(void *, const char *, f32);
 void *_Znwj(u32);
-void func_0035179C(void *, Actor *, s64, s32, Vec *, Vec *, f32);
+void func_0035179C(void *, Actor *, s64, f32, s32, Vec *, Vec *);
 void func_0031C314(void *, void *);
 s32 func_00343800(Actor *);
 s32 func_0033F41C(Actor *, Request *);
@@ -75,7 +75,7 @@ static inline s64 nextSerial() { return D_006A2F28++; }
 
 /* Counts down to the next step: probes ahead of the actor, plays the hit effect and sounds, and
    starts a new shot from the probed point. Always sends the current motion request. */
-extern "C" void func_00580668(Action *self)
+extern "C" s32 func_00580668(Action *self)
 {
     Actor *actor = self->actor;
     if (self->count > 0 && --self->delay == 0) {
@@ -124,7 +124,7 @@ extern "C" void func_00580668(Action *self)
         void *list = D_00697CF8;
         f32 power = D_00697CF4->settings->power;
         Shot *shot = (Shot *)_Znwj(sizeof(Shot));
-        func_0035179C(shot, actor, nextSerial(), 0, &self->point, &self->point, power);
+        func_0035179C(shot, actor, nextSerial(), power, 0, &self->point, &self->point);
         shot->vt = D_006B1B70;
         func_0031C314(list, shot);
         self->delay = (s32)(D_00635484 * 8.49999809f * 0.0166666657f);
@@ -140,6 +140,6 @@ extern "C" void func_00580668(Action *self)
 #endif
     request.range = 40.0f;
     request.mode = 6;
-    func_0033F41C(actor, &request);
+    return func_0033F41C(actor, &request);
 }
 

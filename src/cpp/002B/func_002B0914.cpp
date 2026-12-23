@@ -25,8 +25,8 @@ void func_0038D950(UiGroup *, int, int, void *);
 void func_0038D9CC(UiGroup *, s32);
 void func_0038DB5C(UiGroup *, s32, f32);
 void func_0038DBF8(UiGroup *, f32, u8);
-void func_0038DC78(UiGroup *, s32, f32, u8);
-void func_0038DEB0(UiGroup *, s32, s32, f32, f32, f32);
+void func_0038DC78(UiGroup *, s32, u8, f32);
+void func_0038DEB0(UiGroup *, s32, u8, f32, f32, f32);
 IconSprite *func_0038EBA0(UiGroup *, s32);
 void func_0038EC34(UiGroup *, s32, f32, f32);
 void func_0038F6A8(UiGroup *, s32, f32, f32, f32, f32);
@@ -43,12 +43,12 @@ static inline __attribute__((always_inline)) void pulseIcon(IconPanel *p) {
     func_0038EC34(p->group, p->id[0], 0.0f, -0.05f);
     if (p->active) {
         func_0038DEB0(p->group, p->id[0], 1, 2.0f, 2.0f, 2.0f);
-        func_0038DC78(p->group, p->id[0], p->alpha + 0.2f, 0);
+        func_0038DC78(p->group, p->id[0], 0, p->alpha + 0.2f);
     } else {
         func_0038DEB0(p->group, p->id[0], 1, 1.0f, 1.0f, 1.0f);
-        func_0038DC78(p->group, p->id[0], p->alpha, 0);
+        func_0038DC78(p->group, p->id[0], 0, p->alpha);
     }
-    func_0038DC78(p->group, p->id[1], p->alpha * 0.3f, 0);
+    func_0038DC78(p->group, p->id[1], 0, p->alpha * 0.3f);
     func_0038EC34(p->group, p->id[1], -0.24f + p->progress * 0.24f, 0.0f);
     func_0038EC34(p->group, p->id[2], -0.24f + p->progress * 0.24f, 0.0f);
     func_0038EC34(p->group, p->id[3], -0.24f + p->progress * 0.24f, 0.0f);
@@ -68,7 +68,7 @@ extern "C" void func_002B0914(IconPanel *p) {
             func_0038F998(p->group, p->id[0], 14.0f - p->progress * 14.0f + 1.2f, p->progress * 0.2f * 2.0f);
             func_0038EC34(p->group, p->id[0], 0.0f, -0.05f);
             func_0038DB5C(p->group, p->id[0], p->alpha);
-            func_0038DC78(p->group, p->id[1], p->alpha * 0.3f, 0);
+            func_0038DC78(p->group, p->id[1], 0, p->alpha * 0.3f);
             func_0038EC34(p->group, p->id[1], -0.24f + p->progress * 0.24f, 0.0f);
             func_0038EC34(p->group, p->id[2], -0.24f + p->progress * 0.24f, 0.0f);
             func_0038EC34(p->group, p->id[3], -0.24f + p->progress * 0.24f, 0.0f);

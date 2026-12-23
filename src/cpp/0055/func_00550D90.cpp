@@ -36,6 +36,8 @@ struct Self {
     Node node;
 };
 
+/* matching device: the returned matrix is built in its place; an assignment would copy it there. */
+inline void *operator new(__SIZE_TYPE__, void *p) throw() { return p; }
 extern "C" {
 extern const Name D_007009E0, D_00700A00;
 extern const char D_00700A20[], D_00700A30[], D_00700A40[], D_00700A50[], D_00700A60[];
@@ -51,8 +53,7 @@ void *func_0015BA58(void *, s32);
 void func_0015BE88(void *, s32, s32);
 void func_0015BE30(void *, const char *, ...);
 s32 func_003596C0(char *, s128, u8);
-/* The first argument is the storage for the returned matrix. */
-Matrix *func_00277E6C(Matrix *, Node *, const Name &);
+Matrix func_00277E6C(Node *, const Name &);
 }
 
 /* Keep the destination address live across the lookup, but copy the matrix through its owner. */
@@ -85,7 +86,7 @@ extern "C" void func_00550D90(Self *self)
         Matrix *dest = &self->node.matrix;
         if (func_001651E4(effect)) {
             key = D_00700A00;
-            func_00277E6C(&m, node, key);
+            new (&m) Matrix(func_00277E6C(node, key));
             update(self, effect, dest, m);
         }
     }

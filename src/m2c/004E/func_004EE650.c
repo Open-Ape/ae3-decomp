@@ -4,7 +4,7 @@
 s32 func_00281870(s32);
 M2C_UNK func_002819FC(s32);
 M2C_UNK func_00288798();
-M2C_UNK func_0038BE20(M2C_UNK *);
+void func_0038BE20(M2C_UNK *);
 s32 func_004EE6B8(s32);
 extern M2C_UNK D_00647C40;
 extern u8 D_0073B654;

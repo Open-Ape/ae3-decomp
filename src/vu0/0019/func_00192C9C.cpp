@@ -83,7 +83,7 @@ struct State {
 
 struct Entry {s32 type; void *object;};
 struct Results {Entry *items; s32 count; u8 pad[8];};
-extern "C" void func_0028552C(Results *, s128, void *, u8, f32);
+extern "C" void func_0028552C(Results *, s128, f32, void *, u8);
 extern "C" int func_00207694(s32, void *);
 extern "C" v4sf func_002076BC(void *);
 extern "C" void func_0044BE94(Results *);
@@ -166,7 +166,7 @@ extern "C" int func_00192C9C(Self *self)
     self->stage = &D_00732F08;
     func_0018B5E8(self->stageSteps, 3);
     self->flag = false;
-    func_0028552C(&hits, (s128)self->center, self->owner, 1, 100.0f);
+    func_0028552C(&hits, (s128)self->center, 100.0f, self->owner, 1);
     u128 sum = (u128)unit;
     int count = 0;
     for (int i = 0; i < hits.count; ++i) {

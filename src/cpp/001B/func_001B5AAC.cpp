@@ -17,7 +17,7 @@ struct Motion {
 extern "C" {
 extern Name D_006D5A80, D_006D5AA0, D_006D5AC0, D_006D5AE0;
 s32 func_00276B68(MotionModel *, Name *, s32, s32, f32);
-s32 func_002773D4(MotionModel *, s32, s32);
+f32 func_002773D4(MotionModel *, s32, s32);
 
 void func_001B5AAC(Motion *self, f32 value)
 {

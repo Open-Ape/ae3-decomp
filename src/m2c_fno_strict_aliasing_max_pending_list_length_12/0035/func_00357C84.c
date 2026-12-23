@@ -1,7 +1,7 @@
 /* matching device: -Os -G0 -fno-strict-aliasing --param max-pending-list-length=12 preserves the load and store order. */
 #include "common.h"
 #include "m2c_macros.h"
-void func_003579F4(void *, s32);
+s32 func_003579F4(void *, s32);
 void func_005B33F0(void *);
 void func_006271F8(void **);
 extern u8 D_00742308;

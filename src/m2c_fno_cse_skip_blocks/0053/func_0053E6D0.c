@@ -2,7 +2,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 void func_0038DBF8(s32, f32, u8);
-M2C_UNK func_0038DEB0(s32, s32, M2C_UNK, f32, f32, f32);
+void func_0038DEB0(s32, s32, u8, f32, f32, f32);
 void func_0038EC34(s32, s32, f32, f32);
 void func_0038F998(s32, s32, f32, f32);
 extern void *D_00692708;

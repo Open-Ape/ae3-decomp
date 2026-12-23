@@ -20,7 +20,7 @@ void func_00345570(void *, f32);
 s32 func_00350F54(s32, s32, void *);
 s32 func_00351218(void *);
 
-void func_005AB3D0(void *self)
+s32 func_005AB3D0(void *self)
 {
     Names names __attribute__((aligned(16)));
     void *body = M2C_FIELD(self, void **, 0x20);
@@ -62,5 +62,5 @@ void func_005AB3D0(void *self)
     /* matching device: release t7 for the handler address. */
     __asm__ volatile("" : : : "t7");
     M2C_FIELD(self, State *, 0x2C) = D_00710BD8;
-    func_00351218(out);
+    return func_00351218(out);
 }

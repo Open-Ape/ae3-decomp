@@ -1,10 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s8 func_0038E4BC();
+s32 func_0038E4BC();
 
 void func_002B46E4(void *arg0, const char *arg1) {
-    s8 temp_v0;
+    s32 temp_v0;
     void *var_s0;
 
     var_s0 = arg0;
