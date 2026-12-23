@@ -3,9 +3,9 @@
 usage: python3 tools/stage_sources.py <source folder> <staging folder>
 
 Writes <staging>/list, one source file per line in sorted order. Files named in a folder's build.skip are left out: other
-files include them (expat's xmltok_impl.c). Fails if two sources have the same name. A folder with its own headers is
+files include them (expat's xmltok_impl.c). Fails if two sources would have the same object. A folder with its own headers is
 staged as a whole in <staging>/d/<key>, with its .c and .def files, so that #include "local.h" and #include of a source
-work; the key is the MD5 of the folder's name. Also writes <staging>/versioned: the included files with a version switch,
+work; the key is the MD5 of the folder's name. The folders of src/game/ get such a place from tools/build.sh. Also writes <staging>/versioned: the included files with a version switch,
 and those that include such a file. A source that includes one is compiled again for every version, like a source that has
 a switch itself.
 """
@@ -16,7 +16,7 @@ import pathlib
 import shutil
 import sys
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+from symbols import ROOT, object_name
 
 
 def main():
@@ -35,9 +35,9 @@ def main():
             for name in names:
                 if name.endswith((".h", ".c", ".def")):
                     shutil.copyfile(folder / name, target / name)
-    stems = collections.Counter(f.stem for f in files)
-    if twice := sorted(str(f) for f in files if stems[f.stem] > 1):
-        sys.exit("two sources cannot have the same name, their objects would overwrite each other:\n" + "\n".join(twice))
+    objects = collections.Counter(object_name(f) for f in files)
+    if twice := sorted(str(f) for f in files if objects[object_name(f)] > 1):
+        sys.exit("two sources with the same name, their objects would overwrite each other:\n" + "\n".join(twice))
     (staging / "list").write_text("".join(f"{f}\n" for f in sorted(files)), encoding="utf-8")
     texts = collections.defaultdict(str)
     for h in headers:

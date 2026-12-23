@@ -28,7 +28,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import progress  # noqa: E402
 from check_repo import is_skipped  # noqa: E402
-from symbols import ASM_DIR, BASEROM, BUILD_DIR, GLABEL, INSN, VERSION, address_of  # noqa: E402
+from symbols import ASM_DIR, BASEROM, BUILD_DIR, GLABEL, INSN, VERSION, address_of, object_name  # noqa: E402
 from version_map import sections  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -215,7 +215,7 @@ def main():
         sys.exit(f"{VERSION}: the split is missing verified functions, rerun splat and tools/build.sh")
     # only files git tracks, so a report describes the commit and not uncommitted work in the folder
     tracked = subprocess.run(["git", "ls-files", "src"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
-    sources = [(src, BUILD_DIR / "obj" / f"{src.stem}.o")
+    sources = [(src, BUILD_DIR / "obj" / f"{object_name(src)}.o")
                for src in sorted(ROOT / f for f in tracked.splitlines()
                                  if f.endswith((".c", ".cpp", ".S")) and not is_skipped(f))]
     sources = [(src, base) for src, base in sources if base.exists()]

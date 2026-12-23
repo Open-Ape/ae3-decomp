@@ -28,6 +28,19 @@ ENTRY = re.compile(r"^\s*([A-Za-z_]\w*)\s*=\s*(0x[0-9A-Fa-f]+)\s*;")
 VERSION_TAG = {"SCPS_150.96": "JP", "SCES_536.42": "PAL"}
 TAGGED_NAME = re.compile(r"^(?:func|D|jtbl)_(JP|PAL)_([0-9A-F]{8})$")
 
+
+
+def object_name(source):
+    """The name of the object of a source in build/obj/, without .o: that of the source. Below src/game/, where every
+    area has the files of the original and two areas can have one of the same name, the folders come first:
+    src/game/bosses/camera.cpp is bosses.camera. tools/build.sh does the same."""
+    parts = pathlib.PurePath(source).with_suffix("").parts
+    for i in range(len(parts) - 2, 0, -1):
+        if parts[i - 1:i + 1] == ("src", "game"):
+            return ".".join(parts[i + 1:])
+    return parts[-1]
+
+
 _names = None
 
 

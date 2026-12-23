@@ -90,8 +90,9 @@ time; without `JOBS`, half of the processors are used. The build ends with the n
 - Objects go to `build/obj/`, the names of the matched functions to `build/matched.txt`.
 - Sources are copied to a temporary Linux folder first, because the 32-bit compilers cannot read files on Windows
   drives.
-- Two sources cannot have the same file name, since each object is named after its source (`tools/stage_sources.py`
-  stops the build).
+- An object is named after its source, so two sources cannot have the same file name (`tools/stage_sources.py` stops the
+  build). Below `src/game/` the folders belong to the name of the object, because the original has a `create` in three
+  areas: `src/game/bosses/create.cpp` becomes `build/obj/bosses.create.o`.
 
 What is compared, and when a function counts as matched:
 [workflow.md](../contributing/workflow.md#what-counts-as-a-match).

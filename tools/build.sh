@@ -17,7 +17,8 @@ set -u
 # <name>.fail beside it marks a failed compile. Run by the main part below.
 if [ "${1:-}" = "--one" ]; then
   file="$2"
-  name="$(basename "${file%.*}")"
+  name="$(basename "${file%.*}")"  # of the object; see object_name in tools/symbols.py
+  case "/$file" in */src/game/*) name="${file##*src/game/}"; name="${name%.*}"; name="${name//\//.}" ;; esac
   obj="$OUT/obj/$name.o"
   dir="$(dirname "$file")"
   log="$STAGE/log/$name"
@@ -45,7 +46,9 @@ if [ "${1:-}" = "--one" ]; then
     cp "$shared" "$obj"
   else
     sdir="$STAGE"
-    ls "$dir"/*.h >/dev/null 2>&1 && sdir="$STAGE/d/$(printf '%s' "$dir" | md5sum | cut -c1-12)"
+    # Its own staging folder for a folder with headers, and for those of src/game/, which can have files of the same name
+    case "/$dir/" in */src/game/*) own=1 ;; *) own=""; ls "$dir"/*.h >/dev/null 2>&1 && own=1 ;; esac
+    [ -z "$own" ] || { sdir="$STAGE/d/$(printf '%s' "$dir" | md5sum | cut -c1-12)"; mkdir -p "$sdir"; }
     staged="$sdir/$(basename "$file")"
     # A folder staged as a whole already holds its .c files. Copying one again would leave it empty for a moment, while
     # another source may be including it.

@@ -3,7 +3,7 @@
 usage: python3 tools/compare_all.py <list of source files, one per line> <folder with the compiler output>
 
 Called by tools/build.sh after compiling (VERSION selects the game version). Reads build/obj/<name>.o (another version:
-build/<version>/obj), prints one report per source file in the order of the list, and writes the names of the functions
+build/<version>/obj; the name: object_name in tools/symbols.py), prints one report per source file in the order of the list, and writes the names of the functions
 that match completely, with no unresolved field, to build/matched.txt (build/<version>/matched.txt). A file whose
 compilation failed has a <name>.fail beside its compiler output <name>.log.
 
@@ -18,7 +18,8 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import compare_obj  # noqa: E402
-from symbols import BASEROM, BUILD_DIR, ROOT, address_of, function_sizes, located_only, original_asm  # noqa: E402
+from symbols import (BASEROM, BUILD_DIR, ROOT, address_of, function_sizes, located_only, object_name,  # noqa: E402
+                     original_asm)
 
 RETAIL = None
 
@@ -43,17 +44,17 @@ def main():
     logs = pathlib.Path(sys.argv[2])
     function_sizes()  # read the split once; the processes started below share it
     located_only()
-    failed = {s.stem for s in sources if (logs / f"{s.stem}.fail").exists()}
-    names = [s.stem for s in sources if s.stem not in failed]
+    failed = {name for name in map(object_name, sources) if (logs / f"{name}.fail").exists()}
+    names = [name for name in map(object_name, sources) if name not in failed]
     with multiprocessing.Pool(int(os.environ.get("JOBS") or os.cpu_count() or 4), prepare) as pool:
         reports = dict(zip(names, pool.imap(one, names, chunksize=50)))
     ok, matched, twice, places, skipped, empty = not failed, [], {}, {}, 0, 0
     for source in sources:
-        log = logs / f"{source.stem}.log"
+        log = logs / f"{object_name(source)}.log"
         if log.exists():
             print(log.read_text(encoding="utf-8", errors="replace"), end="")
         shown = source.relative_to(ROOT) if source.is_relative_to(ROOT) else source
-        report = reports.get(source.stem)
+        report = reports.get(object_name(source))
         if report is None:
             print(f"compile failed: {shown}")
             ok = False
@@ -72,7 +73,7 @@ def main():
     for source in sources:
         if source.suffix == ".S":
             shown = source.relative_to(ROOT) if source.is_relative_to(ROOT) else source
-            for name in reports.get(source.stem, ([], []))[1]:
+            for name in reports.get(object_name(source), ([], []))[1]:
                 if address_of(name) not in assembly:
                     print(f"{name} in {shown} is not in config/original_asm.txt: compiled code needs a C or C++ source")
                     ok = False

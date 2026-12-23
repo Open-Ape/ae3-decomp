@@ -4,7 +4,7 @@ usage: python3 tools/check_repo.py
 
 Fails on: game files (the executable, disc images), generated disassembly or extracted data, compiler binaries,
 binary files in general (images in docs/images/ excepted), files over 1 MB, local paths or personal addresses in text
-files, two sources with the same file name, and assembly outside src/asm/ or with bytes written as data. Run it before
+files, two sources whose objects would have the same name, and assembly outside src/asm/ or with bytes written as data. Run it before
 every push (tools/prepush.sh does, together with the build).
 """
 import pathlib
@@ -12,7 +12,8 @@ import re
 import subprocess
 import sys
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+from symbols import ROOT, object_name
+
 FORBIDDEN_PATH = re.compile(r"^(asm/|assets/|build/|linker/|baserom/(?!README\.md$)|toolchain/(?!README\.md$))|"
                             r"(^|/)S[CL][UEP][SM]_\d{3}\.\d{2}$|\.(iso|bin|elf|o|a|exe|dll|s|S)$", re.I)
 # Assembly sources: only here, and written in instructions (which functions may have one: tools/compare_all.py).
@@ -55,14 +56,14 @@ def main():
             if ASM_SOURCE.match(rel) and ASM_DATA.search(line):
                 problems.append(f"{rel}:{number}: data in an assembly source")
                 break
-    # tools/build.sh names an object after its source file alone, so two sources with one name would share an object.
+    # tools/build.sh names an object after its source, so two sources with one name would share an object.
     seen = {}
     for rel in files:
         if rel.startswith("src/") and rel.endswith((".c", ".cpp", ".S")):
-            stem = pathlib.PurePosixPath(rel).stem
-            if stem in seen and not is_skipped(rel) and not is_skipped(seen[stem]):
-                problems.append(f"{rel}: same file name as {seen[stem]} (their objects would overwrite each other)")
-            seen.setdefault(stem, rel)
+            name = object_name(rel)
+            if name in seen and not is_skipped(rel) and not is_skipped(seen[name]):
+                problems.append(f"{rel}: same file name as {seen[name]} (their objects would overwrite each other)")
+            seen.setdefault(name, rel)
     for problem in problems:
         print(problem)
     print(f"{len(files)} tracked files checked: {'OK' if not problems else str(len(problems)) + ' problem(s)'}")
