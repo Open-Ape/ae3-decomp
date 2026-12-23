@@ -45,8 +45,10 @@ What the numbers do not say:
 - **Data.** The game's tables, models, text and VU microcode are not in this repository. The sources refer to them by
   address.
 - **Linking.** No complete executable is linked yet. The functions are compared one by one.
-- **Names.** Most functions of the game are named after their NTSC-U address (`func_0021AFB8`), and many types are
-  placeholders.
+- **Names.** 4,486 of the 27,163 functions have a real name, and 310 classes of the game are called after what the
+  original program calls them; [docs/game/classes.md](docs/game/classes.md) gives the reason for each. The other functions
+  are named after their NTSC-U address (`func_0021AFB8`), and many types are placeholders. Making the sources readable is
+  the main work now ([docs/ROADMAP.md](docs/ROADMAP.md)).
 - **Help for the compiler.** Many functions match only with a *matching device* in the source (a register pin, an empty
   asm statement, a volatile access; marked in about 4,500 of 21,100 source files) or with an extra compiler option for
   their folder (about 1,350 functions). Some vector routines are one asm block that follows the retail instructions. See

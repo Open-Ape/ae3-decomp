@@ -16,9 +16,10 @@
 The work goes on with the sources themselves. All functions keep matching while the sources change, and the check stays
 as it is. The goals for this repository, in no fixed order except that the last one needs the fourth:
 
-1. **Names and types.** Most functions of the game are named after their address, and about half of the sources still
-   use the placeholders of the decompiler (`M2C_FIELD`, `arg0`). The goal is real names and real structs, each with a
-   reason that others can check ([contributing/style.md](contributing/style.md)).
+1. **Names and types.** The main work now. The classes of the game objects have their names
+   ([game/classes.md](game/classes.md)). Most other functions are still named after their address, and about half of the
+   sources use the placeholders of the decompiler (`M2C_FIELD`, `arg0`). The goal is real names and real structs, each with
+   a reason that others can check ([contributing/style.md](contributing/style.md)).
 2. **Shared headers.** About 7,000 source files define the structs they use themselves, and the declarations of one
    function can differ from file to file. The goal is one declaration for each class and each function, in headers that
    all files include.
