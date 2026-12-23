@@ -3,7 +3,7 @@
 
 typedef struct { s32 *vtable; void *owner; } Callback;
 typedef struct { void **object; u32 id; } Entry;
-typedef struct { Entry *entries; s32 count; } List;
+typedef struct { Entry *entries; s32 count; u8 active; } List;
 typedef void (*Visit)(void **, s32, s32, u32, s128);
 
 s32 func_00207694(void *, u32);

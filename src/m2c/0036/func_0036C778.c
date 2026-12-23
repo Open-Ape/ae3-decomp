@@ -1,19 +1,19 @@
 #include "common.h"
-#include "m2c_macros.h"
 
-M2C_UNK func_00101584(s32, s32);
-s32 func_0036EDAC(s32, M2C_UNK *, M2C_UNK *);
-extern s32 D_0069821C;
-extern M2C_UNK D_007154E8;
-extern M2C_UNK D_00715528;
+/* zlib's zalloc, in the original void *<unnamed>::_malloc(void *, unsigned int, unsigned int). The 32 KB window of
+ * inflate comes from the memory manager under the name "gzinf buffer"; everything else from malloc. */
+void *func_00101584(u32 size);
+void *func_0036EDAC(s32 size, const char *name, const char *function);
+extern void *D_0069821C;
+extern const char D_00715528[]; /* "gzinf buffer" */
+extern const char D_007154E8[]; /* the signature above */
 
-void func_0036C778(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_a1;
+void *func_0036C778(void *opaque, u32 items, u32 size)
+{
+    u32 bytes = items * size;
 
-    temp_a1 = arg1 * arg2;
-    if (temp_a1 != 0x8000) {
-        func_00101584(temp_a1, temp_a1);
-        return;
-    }
-    D_0069821C = func_0036EDAC(0x8000, &D_00715528, &D_007154E8);
+    if (bytes != 0x8000)
+        return func_00101584(bytes);
+    D_0069821C = func_0036EDAC(0x8000, D_00715528, D_007154E8);
+    return D_0069821C;
 }

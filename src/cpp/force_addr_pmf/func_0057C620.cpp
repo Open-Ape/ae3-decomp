@@ -28,7 +28,7 @@ static inline v4si Vec4(f32 x, f32 y, f32 z, f32 w)
 }
 
 struct Task;
-typedef s32 (Task::*StepFn)();
+typedef s32 (Task::*StepFn)(s32 flags);
 extern const StepFn D_00708A50;
 
 
@@ -41,7 +41,6 @@ struct Task {
     v4si pos;
     void *effect;
     bool IsIdle() const { return step == D_00708A50; }
-    s32 Run() { return (this->*step)(); }
 };
 
 extern bool D_006354E0;
@@ -65,7 +64,7 @@ extern "C" s32 func_0057C620(Task *t, s32 flags)
         done = 1;
     } else {
         StepFn &f = t->step;
-        done = (t->*f)();
+        done = (t->*f)(flags);
     }
     if (t->effect && done) {
         func_0030FFD0(t->owner, t->effect);

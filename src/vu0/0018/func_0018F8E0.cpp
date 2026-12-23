@@ -32,7 +32,7 @@ struct Target {
     Vec pos;
 };
 struct Hit { Target *target; s32 part; };
-struct List { Hit *data; s32 count; };
+struct List { Hit *data; s32 count; bool active; };
 
 struct Actor {
     u8 pad[4];

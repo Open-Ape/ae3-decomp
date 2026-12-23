@@ -24,7 +24,7 @@ u8 *_Unwind_Find_FDE(s32, void *);
 u8 *extract_cie_info(u8 *, Ctx *, Out *);
 s32 execute_cfa_program(void *, u8 *, Ctx *, Out *);
 s32 size_of_encoded_value_00424510(u8);
-u8 *read_uleb128_00424628(u8 *, s32 *);
+u8 *read_uleb128_00424628(u8 *, u64 *);
 s32 base_of_encoded_value(u8, Ctx *);
 u8 *read_encoded_value_with_base_004246B8(u8, s32, u8 *, s32 *);
 
@@ -36,7 +36,7 @@ s32 uw_frame_state_for(Ctx *ctx, Out *out)
     u8 *p;
     u8 *q;
     u8 idx;
-    s32 len;
+    u64 len; /* _Unwind_Word */
     u8 *e;
 
     memset(out, 0, 0xB50);

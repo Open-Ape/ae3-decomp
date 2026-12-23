@@ -84,6 +84,7 @@ struct Entry {
 struct List {
     Entry *entries;
     s32 count;
+    bool active;
 };
 
 struct Actor {

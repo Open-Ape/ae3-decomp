@@ -247,7 +247,7 @@ struct Lane {
 };
 
 struct Target { u8 pad[0x30]; v4sf pos; };
-struct Hits { Target **start; s32 count; };
+struct Hits { Target **start; s32 count; bool active; };
 extern "C" void func_0028552C(Hits *, v4sf, Body *, u8, f32);
 /* matching device: caller types; the matched definition is "void func_0044BE94(s32 *arg0)". */
 extern "C" void func_0044BE94(Hits *);

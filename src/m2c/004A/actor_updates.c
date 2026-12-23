@@ -1,25 +1,27 @@
 #include "common.h"
 
 extern void *func_00221644(void);
-extern void func_0020B2FC(void **, void *);
+/* A counted reference to an object, and the time at which it was taken. */
+typedef struct { void *object; s32 time; } Reference;
+extern void func_0020B2FC(Reference *, void *);
 extern void func_0020B3F4(void *, void *);
-extern void ***func_0020B468(void **);
-extern void func_0020B3B8(void **);
+extern void ***func_0020B468(Reference *);
+extern void func_0020B3B8(Reference *);
 extern void func_0020AF68(void *, void *);
 extern s128 D_006CF4B0;
 
 extern void func_0016FBFC(void *);
-extern void func_0020B350(void **, void **);
+extern void func_0020B350(Reference *, Reference *);
 
 static __inline__ __attribute__((always_inline)) void update(u8 *obj, int pending, int dest,
         int result, int ready, int childOffset, int source, int method, int second, int clear, int resetOffset) {
     if (obj[pending]) {
-        void *ref;
+        Reference ref;
         void ***target;
         if (resetOffset) func_0016FBFC(obj+resetOffset);
         func_0020B2FC(&ref, func_00221644());
-        func_0020B3F4(obj+dest,ref);
-        if (second) func_0020B3F4(obj+second,ref);
+        func_0020B3F4(obj+dest,ref.object);
+        if (second) func_0020B3F4(obj+second,ref.object);
         target = func_0020B468(&ref);
         *(int *)(obj+result) = ((int (*)())(*target)[2])(target,D_006CF4B0);
         func_0020B3B8(&ref);
@@ -75,16 +77,16 @@ void func_004A8CE4(u8 *obj) {
 void func_004B3A60(u8 *obj) {
     void ***child;
     if (obj[0x3690]) {
-        void *ref[4], *copy[4];
+        Reference ref, copy;
         void ***target;
-        func_0020B2FC(ref, func_00221644());
-        func_0020B3F4(obj+0x720,ref[0]);
-        target = func_0020B468(ref);
+        func_0020B2FC(&ref, func_00221644());
+        func_0020B3F4(obj+0x720,ref.object);
+        target = func_0020B468(&ref);
         *(int *)(obj+0x728) = ((int (*)())(*target)[2])(target,D_006CF4B0);
-        func_0020B350(copy, ref);
-        func_0020B3F4(obj+0xE48,copy[0]);
-        func_0020B3B8(copy);
-        func_0020B3B8(ref);
+        func_0020B350(&copy, &ref);
+        func_0020B3F4(obj+0xE48,copy.object);
+        func_0020B3B8(&copy);
+        func_0020B3B8(&ref);
         obj[0x3690] = 0;
     }
     child = *(void ****)(obj+0xA0);

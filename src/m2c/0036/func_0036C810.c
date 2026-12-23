@@ -22,7 +22,7 @@ extern char D_00715538[];
 extern char D_00715560[];
 extern char D_00715568[];
 extern char D_00715580[];
-void func_0036C778(void *, u32, u32);
+void *func_0036C778(void *opaque, u32 items, u32 size);
 void func_0036C7C8(void *, void *);
 s32 func_003D15C8(z_stream *, s32, const char *, s32);
 s32 inflate(z_stream *, s32);

@@ -13,7 +13,7 @@ typedef struct {
 extern u32 _Unwind_GetRegionStart(void *context);
 extern u32 func_0041AC08(u8 encoding, void *context);
 extern const u8 *func_0041AD48(u8 encoding, u32 base, const u8 *p, u32 *val);
-extern const u8 *func_0041ACB8(const u8 *p, u32 *val);
+extern const u8 *func_0041ACB8(const u8 *p, u64 *val);
 
 static inline const u8 *read_encoded_value(void *context, u8 encoding, const u8 *p, u32 *val)
 {
@@ -22,7 +22,7 @@ static inline const u8 *read_encoded_value(void *context, u8 encoding, const u8 
 
 const u8 *func_0041AE90(void *context, const u8 *p, lsda_header_info *info)
 {
-    u32 tmp;
+    u64 tmp; /* _Unwind_Word */
     u8 lpstart_encoding;
 
     info->Start = (context ? _Unwind_GetRegionStart(context) : 0);

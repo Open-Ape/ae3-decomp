@@ -128,7 +128,7 @@ struct Entry {
 };
 
 struct Scene;
-struct Rgba { u8 r, g, b, a; };
+struct ColorKey { u8 r, g, b, a; f32 time; };
 /* x: intensity, y: outer angle, z: difference between the outer and the inner angle. */
 struct ParamKey { f32 time; u128 value; };
 
@@ -153,7 +153,7 @@ s32 func_0027D478(Scene *, const Light &) throw();
 void func_002810C4(Scene *) throw();
 s32 func_00260000(void *, Matrix *, bool *, f32) throw();
 s32 func_002601BC(void *, s32 *, f32) throw();
-s32 func_00260374(void *, Rgba *, bool, f32) throw();
+s32 func_00260374(void *, ColorKey *, bool, f32) throw();
 s32 func_0026059C(void *, ParamKey *, f32) throw();
 }
 
@@ -206,7 +206,7 @@ extern "C" void func_00512CCC(LightTrack *self, f32 time)
         entry->vt->setPosition(entry, m.w);
         entry->vt->setDirection(entry, m.z);
     }
-    Rgba rgba;
+    ColorKey rgba;
     func_00260374(self->colors, &rgba, moved, time);
     Vec4 color;
     work = pair(rgba.r, rgba.g);

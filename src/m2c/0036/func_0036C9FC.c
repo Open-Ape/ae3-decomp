@@ -17,8 +17,8 @@ typedef struct ZStream {
     unsigned long reserved;
 } ZStream;
 
-extern void func_0036C778(void);
-extern void func_0036C7C8(void);
+extern void *func_0036C778(void *opaque, u32 items, u32 size);
+extern void func_0036C7C8(void *opaque, void *address);
 extern s32 func_003D15C8(ZStream *strm, s32 windowBits, const char *version, s32 size);
 extern char D_00715560[];
 extern char D_00715568[];

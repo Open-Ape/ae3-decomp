@@ -21,6 +21,7 @@ extern "C" void func_0044BE94(HitList *) throw();
 struct HitList {
     Hit *data;
     s32 count;
+    bool active;
     ~HitList() { func_0044BE94(this); }
 };
 

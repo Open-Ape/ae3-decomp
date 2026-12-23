@@ -64,8 +64,8 @@ struct RenderOwner {
     u8 r, g, b, a, opaque;
 };
 struct RenderContext;
-struct RenderState { s128 data[0x33]; };
 struct RenderOutput { s128 data[4]; };
+struct RenderState { s128 data[0x33]; RenderOutput output; }; /* func_0027C4E0 fills both */
 
 extern "C" {
 extern void *D_0064942C;
@@ -153,7 +153,6 @@ extern "C" void func_002805B8(RenderOwner *self)
 {
     RenderMatrix copy, m;
     RenderState state;
-    RenderOutput output;
     func_0024B820(D_006EDC20, 0x8000FF00);
     u32 n = self->items->first.size();
     RenderContext *ctx = D_00649434[9];
@@ -190,7 +189,7 @@ extern "C" void func_002805B8(RenderOwner *self)
             func_0024B820(D_006EDC40, 0x80C0C000);
             func_0051C9B0(&state);
             func_0027C4E0(self->state, &state);
-            void *data = func_003AF8F0(D_0064942C, &output);
+            void *data = func_003AF8F0(D_0064942C, &state.output);
             f32 scale = func_002542DC(D_0064943C);
             for (u32 i = 0; i < n; ++i) {
                 RenderItem *item = self->items->at(i);
@@ -259,7 +258,6 @@ extern "C" void func_00280B7C(RenderOwner *self)
     RenderCamera camera;
     RenderMatrix copy, m;
     RenderState state;
-    RenderOutput output;
     u64 index = 0;
     ++self->frame;
     RenderView *end = self->views->end;
@@ -316,7 +314,7 @@ extern "C" void func_00280B7C(RenderOwner *self)
                 func_0026C9A0(self->test, model, *func_002540CC(&camera));
                 func_0051C9B0(&state);
                 func_0027C4E0(self->state, &state);
-                void *data = func_003AF8F0(D_0064942C, &output);
+                void *data = func_003AF8F0(D_0064942C, &state.output);
                 void *resource = 0;
                 if (self->resource)
                     resource = func_003AE900(D_0064942C, self->resource);
