@@ -117,38 +117,42 @@ none has the check for a zero divisor, which the libraries have (`-mno-check-zer
 
 ## The areas
 
-From `python3 tools/readability.py --areas`; functions and bytes include inline functions. *Named* counts functions with
-a real name in `config/`; the last two columns count source files.
+Written by `python3 tools/readability.py --write`. Functions and bytes include inline functions. *Together again* counts
+the files of the original that stand in `src/game/` once more, with all their functions; the last two columns are
+numbers of places in the sources: stand-ins of the decompiler (`arg0`, `M2C_FIELD`) and statements that only steer the
+compiler.
 
-| Area | Files | Functions | Bytes | Named functions | Without placeholders | Without matching devices |
-|---|---:|---:|---:|---:|---:|---:|
-| objects | 64 | 2,455 | 533,308 | 39.5 % | 50.2 % | 69.5 % |
-| enemies | 38 | 4,224 | 463,040 | 3.6 % | 25.3 % | 84.4 % |
-| bosses | 16 | 1,777 | 419,232 | 27.7 % | 44.5 % | 69.2 % |
-| menus | 25 | 1,116 | 383,520 | 0.9 % | 40.4 % | 71.6 % |
-| player | 25 | 1,750 | 357,328 | 2.5 % | 45.8 % | 61.8 % |
-| cinema | 28 | 616 | 300,368 | 3.9 % | 52.6 % | 66.9 % |
-| mgs | 35 | 824 | 255,052 | 14.8 % | 46.8 % | 62.9 % |
-| monkeys | 21 | 1,300 | 221,504 | 2.2 % | 41.4 % | 76.2 % |
-| models | 18 | 1,228 | 197,216 | 2.5 % | 41.3 % | 79.0 % |
-| tables | 57 | 959 | 162,344 | 0.3 % | 16.1 % | 99.2 % |
-| minigames | 10 | 254 | 145,568 | 0.0 % | 62.1 % | 62.6 % |
-| text | 16 | 852 | 135,240 | 5.0 % | 61.0 % | 87.1 % |
-| game | 19 | 625 | 129,896 | 2.4 % | 47.7 % | 74.8 % |
-| gadgets | 9 | 448 | 110,212 | 18.8 % | 45.3 % | 64.4 % |
-| scripts | 6 | 563 | 105,344 | 9.9 % | 39.2 % | 76.5 % |
-| effects | 16 | 569 | 99,212 | 6.3 % | 47.4 % | 81.1 % |
-| sound | 13 | 588 | 90,612 | 4.1 % | 54.2 % | 88.7 % |
-| vehicles | 5 | 253 | 89,672 | 19.4 % | 51.5 % | 70.6 % |
-| screen | 11 | 553 | 84,204 | 0.4 % | 41.6 % | 80.6 % |
-| fortune | 5 | 132 | 73,520 | 0.0 % | 56.8 % | 75.7 % |
-| debug | 7 | 386 | 65,756 | 1.0 % | 52.8 % | 78.0 % |
-| files | 7 | 396 | 61,108 | 5.3 % | 47.7 % | 92.4 % |
-| collision | 8 | 342 | 61,012 | 1.8 % | 55.1 % | 69.0 % |
-| system | 14 | 437 | 56,776 | 12.4 % | 56.3 % | 85.4 % |
-| camera | 4 | 220 | 48,320 | 4.5 % | 46.6 % | 64.2 % |
-| demos | 5 | 235 | 44,060 | 14.9 % | 52.5 % | 77.3 % |
-| movies | 4 | 148 | 18,132 | 4.7 % | 42.0 % | 80.7 % |
+<!-- readability -->
+| Area | Files | Together again | Functions | With a real name | Bytes | Placeholders | Matching devices |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| objects | 64 | 0 | 2,455 | 39.5 % | 533,308 | 15,023 | 2,487 |
+| enemies | 38 | 0 | 4,224 | 3.6 % | 463,040 | 22,622 | 1,724 |
+| bosses | 16 | 0 | 1,777 | 27.7 % | 419,232 | 13,313 | 1,781 |
+| menus | 25 | 0 | 1,116 | 0.9 % | 383,520 | 12,249 | 880 |
+| player | 25 | 0 | 1,750 | 2.5 % | 357,328 | 15,113 | 2,265 |
+| cinema | 28 | 0 | 616 | 3.9 % | 300,368 | 2,769 | 571 |
+| mgs | 35 | 0 | 824 | 14.8 % | 255,052 | 7,005 | 1,069 |
+| monkeys | 21 | 0 | 1,300 | 2.2 % | 221,504 | 8,792 | 879 |
+| models | 18 | 0 | 1,228 | 2.5 % | 197,216 | 7,157 | 725 |
+| tables | 57 | 0 | 959 | 0.3 % | 162,344 | 16,044 | 13 |
+| minigames | 10 | 0 | 254 | 0.0 % | 145,568 | 1,457 | 382 |
+| text | 16 | 0 | 852 | 5.0 % | 135,240 | 3,242 | 310 |
+| game | 19 | 0 | 625 | 2.4 % | 129,896 | 3,899 | 436 |
+| gadgets | 9 | 0 | 448 | 18.8 % | 110,212 | 3,562 | 654 |
+| scripts | 6 | 0 | 563 | 9.9 % | 105,344 | 3,871 | 379 |
+| effects | 16 | 0 | 569 | 6.3 % | 99,212 | 3,138 | 355 |
+| sound | 13 | 0 | 588 | 4.1 % | 90,612 | 2,470 | 117 |
+| vehicles | 5 | 0 | 253 | 19.4 % | 89,672 | 1,255 | 446 |
+| screen | 11 | 0 | 553 | 0.4 % | 84,204 | 3,341 | 378 |
+| fortune | 5 | 0 | 132 | 0.0 % | 73,520 | 560 | 80 |
+| debug | 7 | 0 | 386 | 1.0 % | 65,756 | 1,739 | 185 |
+| files | 7 | 0 | 396 | 5.3 % | 61,108 | 1,997 | 59 |
+| collision | 8 | 0 | 342 | 1.8 % | 61,012 | 1,487 | 292 |
+| system | 14 | 0 | 437 | 12.4 % | 56,776 | 1,857 | 304 |
+| camera | 4 | 0 | 220 | 4.5 % | 48,320 | 1,509 | 307 |
+| demos | 5 | 0 | 235 | 14.9 % | 44,060 | 1,136 | 147 |
+| movies | 4 | 0 | 148 | 4.7 % | 18,132 | 1,192 | 65 |
+<!-- /readability -->
 
 `enemies` has the most functions because one of its files, `enemies/create`, is the first that uses the templates of all
 enemies: 1,395 inline functions. `mgs` is the mini game Mesal Gear Solid, `minigames` holds Ape Fist and Ape Throw,

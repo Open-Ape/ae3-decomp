@@ -47,7 +47,19 @@ The names come from the game itself where it shows them: 310 classes are called 
 
 The game was written in several hundred source files, one for the net, one for the pink boss, one for the pause menu. 486
 of them can still be told apart in the executable ([docs/game/files.md](docs/game/files.md)). The areas above come from
-this list, and the goal is that the sources become these files again.
+this list, and the goal is that the sources become these files again, so that somebody who knows C++ can open one and
+read it. How far that is:
+
+<!-- readability -->
+| The game's own code | Now | Of | Share |
+|---|---:|---:|---:|
+| Functions with a real name | 2,320 | 23,250 | 10.0 % |
+| Files of the original that are together again | 0 | 486 | 0.0 % |
+| Functions in these files | 0 | 23,250 | 0.0 % |
+| C++ classes with a real name | 216 | 665 | 32.5 % |
+| Placeholders of the decompiler that are left | 157,799 |  |  |
+| Matching devices that are left | 17,290 |  |  |
+<!-- /readability -->
 
 ### What the numbers mean
 

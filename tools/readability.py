@@ -1,21 +1,24 @@
-"""Counts how readable the sources of the game are: for all of them and for each area of the game.
+"""Counts how far the sources of the game are on the way to sources that people can read, for all and for each area.
 
-usage: python3 tools/readability.py              one table for the whole game, one for its areas
-       python3 tools/readability.py --markdown   the table for the whole game, for the README
-       python3 tools/readability.py --areas      the table of the areas in Markdown, for docs/game/files.md
+usage: python3 tools/readability.py            one table for the whole game, one for its areas
+       python3 tools/readability.py --write    puts the tables into README.md and docs/game/files.md, each between the
+                                               lines <!-- readability --> and <!-- /readability -->
 
 Needs neither the executable nor a build: it reads src/, the names in config/ and the list of the original files
 (docs/game/files.tsv, tools/original_files.py). Libraries (src/lib) and what only the Japanese version has (src/jp) are
 left out. What is counted:
 
-  named functions        have a name in config/ with no address in it (func_00123456). A template of the C++ library
-                         that the game uses counts as soon as the type in it has a name
-  sources without        contain none of the decompiler's stand-ins: M2C_..., arg0, temp_v0, var_s1, sp10, unk14
-    placeholders
-  sources without        contain no statement that only steers the compiler: no comment `matching device`, no variable
-    matching devices     bound to a register, no empty asm statement (docs/contributing/workflow.md)
-  readable sources       have neither of both, and no name in them is made of an address
-  named classes          C++ classes that own a function in config/ and whose name is not made of an address
+  named functions       have a name in config/ with no address in it (func_00123456). A template of the C++ library that
+                        the game uses counts as soon as the type in it has a name
+  files together again  files of the original that stand in src/game/<area>/<name>.cpp once more, with all their
+                        functions. The few that only match with another option of the compiler stand beside the file,
+                        in the folder src/game/<area>/<name>/
+  named classes         C++ classes that own a function in config/ and whose name is not made of an address
+  placeholders          the decompiler's stand-ins for what it did not know: M2C_..., arg0, temp_v0, var_s1, sp10, unk14
+  matching devices      statements that only steer the compiler: marked with the comment `matching device`, variables
+                        bound to a register, empty asm statements (docs/contributing/workflow.md)
+
+The last two are numbers of places in the sources and should go towards zero.
 """
 import argparse
 import bisect
@@ -30,9 +33,8 @@ ENTRY = re.compile(r"^\s*([A-Za-z_]\w*)\s*=\s*0x([0-9A-Fa-f]+)\s*;(.*)$")
 ADDRESS = re.compile(r"[0-9A-F]{8}")
 DEFINITION = re.compile(r"\bfunc_([0-9A-F]{8})\s*\([^;{}]*\)\s*\{")
 PLACEHOLDER = re.compile(r"\bM2C_|\barg\d+\b|\b(?:temp|var|phi)_[a-z]\w*\b|\bsp[0-9A-F]{1,3}\b|\bunk_?[0-9A-Fa-f]+\b")
-COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.S)
-DEVICE = re.compile(r"matching device|\bregister\b[^;\n]*\b(?:__)?asm(?:__)?\b|"
-                    r"\b(?:__)?asm(?:__)?\s*(?:(?:__)?volatile(?:__)?)?\s*\(\s*\"\"", re.I)
+MARK = re.compile(r"matching device", re.I)
+DEVICE = re.compile(r"\bregister\b[^;\n]*\b(?:__)?asm(?:__)?\b|\b(?:__)?asm(?:__)?\s*(?:(?:__)?volatile(?:__)?)?\s*\(\s*\"\"")
 INLINE_END = 0x00619D70  # the inline functions of the C++ library begin
 
 
@@ -129,20 +131,24 @@ def count():
     for owner, area in classes.items():
         add(area, "classes")
         add(area, "real", not ADDRESS.search(owner))
-    for path, text in sources():  # a source counts in the area of its first function
-        address = address_of.get(path.stem)
-        if address is None:  # B_00103CE8: a class named after its destructor
-            m = (re.search(r"func_([0-9A-F]{8})", path.stem) or DEFINITION.search(text)
-                 or re.search(r"\b(?:B|T|func)_(00[0-6][0-9A-F]{5})\b", text))
-            address = int(m.group(1), 16) if m else None
-        area = areas.of(address) if address else None
-        if not area:  # a library function whose source is not in src/lib
-            continue
-        clean, plain = not PLACEHOLDER.search(text), not DEVICE.search(text)
-        add(area, "sources")
-        add(area, "clean", clean)
-        add(area, "plain", plain)
-        add(area, "readable", clean and plain and not ADDRESS.search(COMMENT.sub("", text)))
+    lines = {(row["area"], row["name"]): int(row["functions"]) + int(row["inline"]) for row in areas.rows}
+    for path, text in sources():
+        inside = path.relative_to(ROOT / "src").parts
+        if inside[0] == "game":
+            area = inside[1]
+            if len(inside) == 3 and (area, path.stem) in lines:
+                add(area, "together")
+                add(area, "in them", lines[area, path.stem])
+        else:  # a source counts in the area of its first function
+            address = address_of.get(path.stem)
+            if address is None:  # B_00103CE8: a class named after its destructor
+                m = (re.search(r"func_([0-9A-F]{8})", path.stem) or DEFINITION.search(text)
+                     or re.search(r"\b(?:B|T|func)_(00[0-6][0-9A-F]{5})\b", text))
+                address = int(m.group(1), 16) if m else None
+            area = areas.of(address) if address else None
+        if area:  # else a library function whose source is not in src/lib
+            add(area, "placeholders", len(PLACEHOLDER.findall(text)))
+            add(area, "devices", max(len(MARK.findall(text)), len(DEVICE.findall(text))))
     return result
 
 
@@ -150,40 +156,64 @@ def share(part, whole):
     return f"{100 * part / whole:.1f} %" if whole else "-"
 
 
+LINES = (("Functions with a real name", "named", "functions"),
+         ("Files of the original that are together again", "together", "files"),
+         ("Functions in these files", "in them", "functions"),
+         ("C++ classes with a real name", "real", "classes"),
+         ("Placeholders of the decompiler that are left", "placeholders", None),
+         ("Matching devices that are left", "devices", None))
+
+
+def whole_game(total, markdown):
+    """The table for all of the game, as lines."""
+    if markdown:
+        yield "| The game's own code | Now | Of | Share |"
+        yield "|---|---:|---:|---:|"
+    else:
+        yield f"{'the game without libraries':46} {'now':>7} {'of':>7} {'share':>8}"
+    for title, part, whole in LINES:
+        cells = (f"{total[part]:,}", f"{total[whole]:,}" if whole else "",
+                 share(total[part], total[whole]) if whole else "")
+        yield ("| " + " | ".join((title,) + cells) + " |" if markdown else
+               f"{title:46} {cells[0]:>7} {cells[1]:>7} {cells[2]:>8}".rstrip())
+
+
+def by_area(result, markdown):
+    """The table of the areas, the largest first, as lines."""
+    if markdown:
+        yield "| Area | Files | Together again | Functions | With a real name | Bytes | Placeholders | Matching devices |"
+        yield "|---|---:|---:|---:|---:|---:|---:|---:|"
+    else:
+        yield (f"{'area':12} {'files':>5} {'together':>8} {'functions':>9} {'named':>7} {'bytes':>9} {'placeholders':>12} "
+               f"{'devices':>7}")
+    for area, c in sorted(result.items(), key=lambda item: -item[1]["bytes"]):
+        named = share(c["named"], c["functions"])
+        yield (f"| {area} | {c['files']} | {c['together']} | {c['functions']:,} | {named} | {c['bytes']:,} | "
+               f"{c['placeholders']:,} | {c['devices']:,} |" if markdown else
+               f"{area:12} {c['files']:5} {c['together']:8} {c['functions']:9,} {named:>7} {c['bytes']:9,} "
+               f"{c['placeholders']:12,} {c['devices']:7,}")
+
+
+def put(path, lines):
+    """Replaces what stands between the two marks in a document."""
+    text = path.read_text(encoding="utf-8")
+    first, last = "<!-- readability -->\n", "<!-- /readability -->"
+    if first not in text or last not in text:
+        sys.exit(f"{path.relative_to(ROOT).as_posix()} has no place for the table: {first.strip()} ... {last}")
+    before, rest = text.split(first, 1)
+    path.write_bytes((before + first + "\n".join(lines) + "\n" + last + rest.split(last, 1)[1]).encode("utf-8"))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--markdown", action="store_true", help="the table for the README")
-    parser.add_argument("--areas", action="store_true", help="the table of the areas in Markdown")
+    parser.add_argument("--write", action="store_true", help="put the tables into README.md and docs/game/files.md")
     args = parser.parse_args()
     result = count()
     total = result.pop(None)
-    lines = (("Functions with a real name", "named", "functions"),
-             ("Sources without decompiler placeholders", "clean", "sources"),
-             ("Sources without matching devices", "plain", "sources"),
-             ("Sources that are readable throughout", "readable", "sources"),
-             ("C++ classes with a real name", "real", "classes"))
-    if not args.areas:
-        print("| The game's own code | Done | Of | Share |\n|---|---:|---:|---:|" if args.markdown else
-              f"{'the game without libraries':42} {'done':>7} {'of':>7} {'share':>8}")
-        for title, part, whole in lines:
-            if args.markdown:
-                print(f"| {title} | {total[part]:,} | {total[whole]:,} | {share(total[part], total[whole])} |")
-            else:
-                print(f"{title:42} {total[part]:7,} {total[whole]:7,} {share(total[part], total[whole]):>8}")
-    if args.areas:
-        print("| Area | Files | Functions | Bytes | Named functions | Without placeholders | "
-              "Without matching devices |\n|---|---:|---:|---:|---:|---:|---:|")
-    elif not args.markdown:
-        print(f"\n{'area':12} {'files':>5} {'functions':>9} {'bytes':>9}   named  no placeholders  no devices")
-    if args.areas or not args.markdown:
-        for area, c in sorted(result.items(), key=lambda item: -item[1]["bytes"]):
-            cells = [share(c[part], c[whole]) for part, whole in (("named", "functions"), ("clean", "sources"),
-                                                                 ("plain", "sources"))]
-            if args.areas:
-                print(f"| {area} | {c['files']} | {c['functions']:,} | {c['bytes']:,} | " + " | ".join(cells) + " |")
-            else:
-                print(f"{area:12} {c['files']:5} {c['functions']:9,} {c['bytes']:9,} {cells[0]:>7} {cells[1]:>16} "
-                      f"{cells[2]:>11}")
+    print("\n".join([*whole_game(total, False), "", *by_area(result, False)]))
+    if args.write:
+        put(ROOT / "README.md", whole_game(total, True))
+        put(LIST.with_suffix(".md"), by_area(result, True))
 
 
 if __name__ == "__main__":
