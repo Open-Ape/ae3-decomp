@@ -38,12 +38,16 @@ address (`func_0021AFB8`).
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="docs/progress/names-dark.svg">
-<img src="docs/progress/names-light.svg" width="680" alt="How many functions have a real name: all, the game's own code, the libraries">
+<img src="docs/progress/names-light.svg" width="680" alt="How many functions have a real name: all, the game's own code, the libraries, and each area of the game">
 </picture>
 
 The names come from the game itself where it shows them: 310 classes are called what the original program calls them
 ([docs/game/classes.md](docs/game/classes.md) gives the reason for each). The others say what a function does.
 [docs/contributing/style.md](docs/contributing/style.md#names) explains how to add one.
+
+The game was written in several hundred source files, one for the net, one for the pink boss, one for the pause menu. 486
+of them can still be told apart in the executable ([docs/game/files.md](docs/game/files.md)). The areas above come from
+this list, and the goal is that the sources become these files again.
 
 ### What the numbers mean
 

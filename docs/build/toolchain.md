@@ -63,4 +63,5 @@ Some options are not a statement about the original build:
   `-Os`. 41 lie at addresses that an `-O2` object, aligned to 8 bytes, could not have, so `-O2` cannot be the original
   setting of all of them.
 - `-mvu0-use-vf1-vf31` (`src/vu0*/`) makes the compiler's VU0 functions usable, and `-mno-check-zero-division`
-  (`*_nzd*/`) leaves out the check after a division. Retail code shows both directly.
+  (`*_nzd*/`) leaves out the check after a division. Retail code shows both directly. The second one was set for the
+  whole game: none of its 434 divisions has the check.

@@ -21,6 +21,7 @@
 - [game/memory-map.md](game/memory-map.md): where the game code and the libraries are in the executable
 - [game/classes.md](game/classes.md): the classes of the game objects, with their functions
 - [game/cpp-classes.md](game/cpp-classes.md): C++ class names found in the executable's strings
+- [game/files.md](game/files.md): the original source files of the game: where they began and ended, what each is about
 
 ## The project
 

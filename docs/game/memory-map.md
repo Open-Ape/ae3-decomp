@@ -12,11 +12,11 @@ their code (`tools/name_sdk_functions.py`).
 
 | Range | Functions | Code | What it is |
 |---|---|---|---|
-| `0x00100000`-`0x003C4A78` | 13,013 | 2.8 MB | Game code (first part); also some small helpers copied from SDK headers |
+| `0x00100000`-`0x003C4A78` | 13,013 | 2.8 MB | Game code, up to `0x003A6CEC`; then a packet library for the graphics chip, built with `-O2` |
 | `0x003C4A78`-`0x003C6D9C` | 50 | 9 KB | Sony SDK: `libscf` (system settings), `libcdvd` (disc access) |
 | `0x003C6D9C`-`0x00403C10` | 1,179 | 241 KB | Libraries that are not part of the SDK, see the next table |
 | `0x00403C10`-`0x00441ED0` | 1,259 | 247 KB | Sony SDK and C/C++ libraries, in link order: `libgraph`, `libpad2`, `libvib`, `libvu0`, `libdbc`, `libspu2m`, `libmpeg`, `libipu`, `libdma`, `libmc`, then libstdc++ and libsupc++ (from about `0x00415700`), the C library newlib with `libm` and `libgcc` (from about `0x0041D2F8`), and `libkernl` (from `0x004356C0`, first all kernel calls in the order of their numbers) |
-| `0x00441ED0`-`0x00628258` | 11,662 | 1.9 MB | More code after the libraries; not SDK. Most likely the rest of the game, linked as a second group. Out-of-line functions of `std::string` are at its end |
+| `0x00441ED0`-`0x00628258` | 11,662 | 1.9 MB | Functions that several source files can have: inline functions, functions written inside classes, templates. The linker keeps the first copy of each and puts them behind everything else. From `0x00619D70` they belong to the C++ library. Which file of the game each came from: [files.md](files.md) |
 
 The libraries between the two SDK parts:
 
