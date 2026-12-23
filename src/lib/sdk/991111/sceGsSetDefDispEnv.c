@@ -17,10 +17,10 @@ typedef struct {
     u64 bgcolor;
 } sceGsDispEnv;
 
-sceGsGParam *func_00403DA0(void); /* sceGsGetGParam */
+sceGsGParam *sceGsGetGParam(void);
 int checkModelVersion(void);
-int func_00404DB8(int mode, int *dx, int *dy, int *dw, int *dh);
-int func_004387C8(const char *fmt, ...); /* printf */
+int _GetGsDxDyOffset(int mode, int *dx, int *dy, int *dw, int *dh);
+int scePrintf(const char *fmt, ...); /* printf */
 extern char D_00727FA0[];
 
 /* horizontal magnification: smallest factor that fills 2560 VCK */
@@ -35,9 +35,9 @@ void sceGsSetDefDispEnv(sceGsDispEnv *disp, short psm, short w, short h, short d
     sceGsGParam *gp;
     int off[4];
 
-    gp = func_00403DA0();
+    gp = sceGsGetGParam();
     if (gp->sceGsOutMode != 2 && gp->sceGsOutMode != 3 && checkModelVersion()) {
-        func_00404DB8(gp->sceGsOutMode, &off[0], &off[1], &off[2], &off[3]);
+        _GetGsDxDyOffset(gp->sceGsOutMode, &off[0], &off[1], &off[2], &off[3]);
     } else {
         off[3] = 0;
         off[2] = 0;
@@ -79,7 +79,7 @@ void sceGsSetDefDispEnv(sceGsDispEnv *disp, short psm, short w, short h, short d
         disp->display = SET_DISPLAY(((u64)(((720 - w) / 2) * 2) + off[0] + 232 + dx * 2) & 0xFFF,
                                     (dy + off[1] + 35) & 0xFFF, 1, w * 2 - 1, h - 1);
     } else {
-        func_004387C8(D_00727FA0);
+        scePrintf(D_00727FA0);
     }
     disp->bgcolor = 0;
 }

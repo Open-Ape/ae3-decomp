@@ -1,10 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK _ZdlPv(M2C_UNK **);                         /* extern */
-M2C_UNK func_0020BC3C(s32, M2C_UNK, f32);           /* extern */
-s32 func_003216BC();                                /* extern */
-M2C_UNK func_00378190(M2C_UNK **);                  /* extern */
+M2C_UNK _ZdlPv(M2C_UNK **);
+M2C_UNK func_0020BC3C(s32, M2C_UNK, f32);
+s32 func_003216BC();
+M2C_UNK func_00378190(M2C_UNK **);
 extern M2C_UNK D_006B6C58;
 
 static inline __attribute__((always_inline)) void destroy(M2C_UNK **arg0, int release) {

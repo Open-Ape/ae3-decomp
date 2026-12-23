@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK *(***func_0015DCDC(s32 **arg0, s32 arg1))(M2C_UNK); /* static */
+M2C_UNK *(***func_0015DCDC(s32 **arg0, s32 arg1))(M2C_UNK);
 extern void **(***D_0063D564)(M2C_UNK);
 
 typedef struct {

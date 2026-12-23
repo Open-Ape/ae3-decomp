@@ -13,20 +13,26 @@ static inline v4si Vec4(f32 x, f32 y, f32 z, f32 w)
 
 static inline f32 GetX(v4si v) { f32 f; __asm__("sll %0,%1,0" : "=r"(f) : "r"(v)); return f; }
 
+/* The class of src/vu0_nzd/002D/movement_states.cpp, with its member names. */
 typedef struct {
-    u8 pad[0x250]; v4sf f250;
-    u8 pad2[0x690 - 0x260]; v4si f690;
-    u8 pad3[0x6D4 - 0x6A0]; f32 f6D4;
+    u8 pad[0x250];
+    v4sf turn;
+    u8 pad260[0x430];
+    v4si input;
+    u8 pad6A0[0x34];
+    f32 speed;
+    u8 pad6D8[0x78];
 #ifndef VERSION_SCPS_15096
-    u8 pad4[0x750 - 0x6D8]; f32 f750;
+    f32 scale; /* not in the Japanese version */
 #endif
-} S;
+} State;
 
-void func_002E53CC(S *p) {
+/* Turns the owner by the X part of the input. */
+void func_002E53CC(State *self) {
 #ifdef VERSION_SCPS_15096
-    f32 v = -(GetX(p->f690) * p->f6D4 * 0.01745329052f);
+    f32 angle = -(GetX(self->input) * self->speed * 0.01745329052f);
 #else
-    f32 v = -(GetX(p->f690) * p->f750 * p->f6D4 * 0.01745329052f);
+    f32 angle = -(GetX(self->input) * self->scale * self->speed * 0.01745329052f);
 #endif
-    p->f250 = __builtin_mips5900_vadd(15, p->f250, (v4sf)Vec4(0.0f, v, 0.0f, 0.0f), p->f250);
+    self->turn = __builtin_mips5900_vadd(15, self->turn, (v4sf)Vec4(0.0f, angle, 0.0f, 0.0f), self->turn);
 }

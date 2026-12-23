@@ -1,91 +1,59 @@
-#include "common.h"
-#include "m2c_macros.h"
-_Bool func_001DA880();
-_Bool func_001DB164();
-_Bool func_001DB798();
-void func_0024BFA8();
-void func_0036EDE8();
-s32 func_00435E80();
-s32 func_0043DF08();
-void func_0049A688();
+#include "demo_stream.h"
+#include "file_system.h"
+
+_Bool func_001DA880(struct FileSystem *files, s32 request, u8 wait, s32 unused);
+_Bool func_001DB164(struct FileSystem *files, s32 *request, s32 file);
+_Bool func_001DB798(struct FileSystem *files, s32 request);
+void func_0024BFA8(DemoStream *stream);
+void func_0036EDE8(void *memory);
+s32 sceSifDmaStat(s32 transfer);
+s32 sceSifFreeSysMemory(void *iopMemory);
 extern s32 D_006493C0;
-extern s8 D_0072C7A0;
-extern s8 D_00771798;
 
-s32 func_0024BFF8(void *arg0) {
-    s32 temp_a0;
-    s32 temp_a0_2;
-    s32 temp_a0_3;
-    s32 temp_a1;
-    s32 temp_a1_2;
-    s32 temp_a2;
-    s32 var_v0;
-    s8 *var_s1;
-    void *var_s0;
-
-    var_v0 = 0;
-    var_s0 = arg0;
-    if (M2C_FIELD(arg0, s32 *, 8) != 0) {
-        var_s1 = &D_0072C7A0;
-        if (D_0072C7A0 == 0) {
-            func_0049A688(&D_00771798);
-            D_0072C7A0 = 1;
-        }
-        temp_a1 = M2C_FIELD(var_s0, s32 *, 0x10);
-        var_s1 = &D_00771798;
-        if (temp_a1 >= 0) {
-            func_001DA880(var_s1, temp_a1, 1, 0);
-            func_001DB798(var_s1, M2C_FIELD(var_s0, s32 *, 0x10));
-        }
-        /* matching device: nothing uses this variable, but with it the Japanese version forms the address here already,
-           for the call of func_001DB164 below. */
-        s32 *id = var_s0 + 0xC;
-        temp_a1_2 = M2C_FIELD(var_s0, s32 *, 0xC);
-        if (temp_a1_2 >= 0) {
-            func_001DA880(var_s1, temp_a1_2, 1, 0);
-            func_001DB798(var_s1, M2C_FIELD(var_s0, s32 *, 0xC));
-        }
-        func_0024BFA8(var_s0);
-#ifdef VERSION_SCPS_15096
-        /* One buffer to free here, at 0x18. The later versions first wait for the end of a transfer (0x18) and then free
-           three buffers (0x24, 0x20 and 0x1C). */
-        temp_a0 = M2C_FIELD(var_s0, s32 *, 0x18);
-        if (temp_a0 != 0) {
-            func_0036EDE8(temp_a0);
-            M2C_FIELD(var_s0, s32 *, 0x18) = 0;
-        }
-#else
-        if (M2C_FIELD(var_s0, s32 *, 0x18) >= 0) {
-            do {
-            } while (func_00435E80(M2C_FIELD(var_s0, s32 *, 0x18)) >= 0);
-            M2C_FIELD(var_s0, s32 *, 0x18) = -1;
-        }
-        temp_a0 = M2C_FIELD(var_s0, s32 *, 0x24);
-        if (temp_a0 != 0) {
-            func_0043DF08(temp_a0);
-            M2C_FIELD(var_s0, s32 *, 0x24) = 0;
-        }
-        temp_a0_2 = M2C_FIELD(var_s0, s32 *, 0x20);
-        if (temp_a0_2 != 0) {
-            func_0036EDE8(temp_a0_2);
-            M2C_FIELD(var_s0, s32 *, 0x20) = 0;
-        }
-        temp_a0_3 = M2C_FIELD(var_s0, s32 *, 0x1C);
-        if (temp_a0_3 != 0) {
-            func_0036EDE8(temp_a0_3);
-            M2C_FIELD(var_s0, s32 *, 0x1C) = 0;
-        }
-#endif
-        temp_a2 = M2C_FIELD(var_s0, s32 *, 0x14);
-        if (temp_a2 >= 0) {
-            func_001DB164(var_s1, var_s0 + 0xC, temp_a2);
-            func_001DA880(var_s1, M2C_FIELD(var_s0, s32 *, 0xC), 1, 0);
-            func_001DB798(var_s1, M2C_FIELD(var_s0, s32 *, 0xC));
-            M2C_FIELD(var_s0, s32 *, 0x14) = -1;
-        }
-        M2C_FIELD(var_s0, void **, 8) = 0;
-        var_v0 = 1;
-        D_006493C0 -= 1;
+static inline void waitForRequest(struct FileSystem *files, s32 *request)
+{
+    if (*request >= 0) {
+        func_001DA880(files, *request, 1, 0);
+        func_001DB798(files, *request);
     }
-    return var_v0;
+}
+
+/* Closes the stream: waits for what is still running, frees the memory and closes the file. */
+s32 func_0024BFF8(DemoStream *stream) {
+    struct FileSystem *files;
+
+    if (stream->state == STREAM_CLOSED)
+        return 0;
+    files = fileSystem();
+    waitForRequest(files, &stream->audioRequest);
+    waitForRequest(files, &stream->request);
+    func_0024BFA8(stream);
+#ifndef VERSION_SCPS_15096
+    if (stream->transfer >= 0) {
+        do {
+        } while (sceSifDmaStat(stream->transfer) >= 0);
+        stream->transfer = -1;
+    }
+    if (stream->iopMap != NULL) {
+        sceSifFreeSysMemory(stream->iopMap);
+        stream->iopMap = NULL;
+    }
+    if (stream->map != NULL) {
+        func_0036EDE8(stream->map);
+        stream->map = NULL;
+    }
+#endif
+    if (stream->header != NULL) {
+        func_0036EDE8(stream->header);
+        stream->header = NULL;
+    }
+    if (stream->file >= 0) {
+        func_001DB164(files, &stream->request, stream->file);
+        func_001DA880(files, stream->request, 1, 0);
+        func_001DB798(files, stream->request);
+        stream->file = -1;
+    }
+    stream->state = STREAM_CLOSED;
+    D_006493C0--;
+    return 1;
 }

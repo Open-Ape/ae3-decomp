@@ -9,7 +9,7 @@ s32 D_0072C470;
 s32 D_0072C604;
 extern Sg2Handler D_00746E40[16];
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 
 void func_003F6310(void) {
     Sg2Handler *h = D_00746E40;
@@ -27,6 +27,6 @@ void func_003F6310(void) {
         D_0072C470--;
     }
     if (intr) {
-        func_0043FBF0();
+        EIntr();
     }
 }

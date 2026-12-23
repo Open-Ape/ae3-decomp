@@ -1,4 +1,4 @@
-#include "common.h"
+#include "text_panel.h"
 
 extern "C" {
 extern s32 D_0063F918;
@@ -17,39 +17,33 @@ void func_001E4CF4(s32, s32) throw();
 void func_001EF708(s32, const char *) throw();
 }
 
-struct Pair_001E8BE8 {
-    u128 a, b;
-};
+extern "C" void func_001E3B9C(TextStyle *, const TextName *) throw();
 
-struct Desc_001E8BE8 {
-#ifdef VERSION_SCPS_15096
-    u8 pad[0x64];
-    s32 unk54;
-    u8 pad68[0xE0 - 0x68];
-#else
-    u8 pad[0x54];
-    s32 unk54;
-    u8 pad58[0xD0 - 0x58];
-#endif
-};
-extern "C" void func_001E3B9C(Desc_001E8BE8 *, const Pair_001E8BE8 *) throw();
-
-struct Obj_001E8BE8 {
-    s32 pad[7];
+struct Label : TextLabel {
     static void *operator new(unsigned int n) { return func_0041B800(n); }
 };
-extern "C" void func_001E438C(Obj_001E8BE8 *, const char *, const char *, Desc_001E8BE8 *) throw();
+extern "C" void func_001E438C(Label *, const char *, const char *, TextStyle *) throw();
 
 extern "C" {
-void func_001E3CE4(Desc_001E8BE8 *, const Pair_001E8BE8 *) throw();
-s32 func_001E89B4(const char *, const char *, Pair_001E8BE8 *) throw();
+void func_001E3CE4(TextStyle *, const TextName *) throw();
+s32 func_001E89B4(const char *, const char *, TextName *) throw();
 s32 func_0037052C(s32) throw();
 s32 func_001E85CC(const char *, const char *) throw();
 s32 func_003705AC(void) throw();
 u32 strlen(const char *) throw();
 }
 
-extern "C" s32 func_001E8BE8(const char *name, const char *key, Pair_001E8BE8 p)
+/* The part of the list of texts for one file: "RichDocument", then "DynamicData", then the name. */
+static inline s32 textsOf(const char *name)
+{
+    s32 documents = func_001EF82C(func_003704E8(func_001EEE34()), D_006DBA60);
+    s32 texts = func_001EF82C(func_003704E8(documents), D_006DBAC0);
+    return func_001EF82C(func_003704E8(texts), name);
+}
+
+/* Makes a label for the text with a key in a text file. Without such a text the handle is an empty one: the code behind
+   would make a label for a document, but func_001E85CC makes the same test as func_001E89B4. */
+extern "C" s32 func_001E8BE8(const char *name, const char *key, TextName p)
 {
     s32 r;
     if (strlen(key) == 0) {
@@ -60,12 +54,12 @@ extern "C" s32 func_001E8BE8(const char *name, const char *key, Pair_001E8BE8 p)
             if (!func_001E85CC(name, key)) {
                 r = func_003705AC();
             } else {
-            s32 node = func_001EF82C(func_003704E8(func_001EF82C(func_003704E8(func_001EF82C(func_003704E8(func_001EEE34()), D_006DBA60)), D_006DBAC0)), name);
+            s32 node = textsOf(name);
             func_00370560(node, D_006DB830);
-            Desc_001E8BE8 d;
+            TextStyle d;
             func_001E3B9C(&d, &p);
             func_001E3CE4(&d, &p);
-            Obj_001E8BE8 *o = new Obj_001E8BE8;
+            Label *o = new Label;
             func_001E438C(o, name, key, &d);
             r = func_001EF4CC(func_003704E8(node), o);
             func_001EF708(func_003704E8(r), key);

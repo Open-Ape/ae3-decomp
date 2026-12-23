@@ -1,12 +1,12 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_00327B9C();                          /* extern */
-s32 func_0033CD88();              /* extern */
-s8 func_00343800();                        /* extern */
-s64 func_003439A0();              /* extern */
-s32 func_00351218();                 /* extern */
-M2C_UNK func_005877B4();                      /* extern */
+s32 func_00327B9C();
+s32 func_0033CD88();
+s8 func_00343800();
+s64 func_003439A0();
+s32 func_00351218();
+M2C_UNK func_005877B4();
 typedef struct { s32 a, b; } Pair8;
 extern Pair8 D_0070ABE0;
 

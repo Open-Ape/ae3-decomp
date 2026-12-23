@@ -1,6 +1,6 @@
 #include "common.h"
 
-/* Vector, timer and animation fields inferred from the owner calls. */
+/* Vector, timer and sound fields inferred from the owner calls. */
 typedef struct {
     u8 *owner;
     u8 pad04[0x54];
@@ -14,8 +14,8 @@ typedef struct {
     u8 padE0[4];
     f32 speed, turn;
     u8 padEC[0x28];
-    s32 animation;
-    const char *name;
+    s32 voiceLine;
+    const char *soundName;
 } State;
 
 s128 func_0034526C(void *);
@@ -47,8 +47,8 @@ void func_00353B5C(State *self)
     *(s32 *)(owner + 0x844) = 0;
 
     if (func_00349E6C(slot))
-        func_003497A8(slot, self->animation);
-    if (self->name)
-        func_00349B50(slot, self->name);
+        func_003497A8(slot, self->voiceLine);
+    if (self->soundName)
+        func_00349B50(slot, self->soundName);
     self->timer = 0;
 }

@@ -15,10 +15,10 @@ extern const char D_006DBE90[];
 void func_004CC694(void *self)
 {
     u16 text[0x808] __attribute__((aligned(16)));
-    s128 color;
-    /* matching device: both colors share the pair of unit components in s1. */
+    s128 size;
+    /* matching device: the size and the place share the pair of unit components in s1. */
     register s128 ones asm("s1");
-    s128 second;
+    s128 place;
     u16 *out;
     u16 *start;
     u16 code;
@@ -56,9 +56,9 @@ void func_004CC694(void *self)
     M2C_FIELD(self, s32 *, 0x14) = id;
     /* matching device: pack scalar bit patterns before combining the two pairs. */
     ones = m2c_ee_ppacw_bits(1.0f, 1.0f);
-    color = m2c_ee_ppacw_bits(0.8f, 0.8f);
-    color = m2c_ee_ppacw_bits(ones, color);
-    func_001E7708((void *)func_003704E8(id), (m2c_ee_v4si)color);
+    size = m2c_ee_ppacw_bits(0.8f, 0.8f);
+    size = m2c_ee_ppacw_bits(ones, size);
+    func_001E7708((void *)func_003704E8(id), (m2c_ee_v4si)size);
 
     u32 bits;
     s32 handle;
@@ -67,7 +67,7 @@ void func_004CC694(void *self)
     /* matching device: order the load after the high half is available. */
     __asm__("lw %0,%1" : "=r"(handle) : "m"(M2C_FIELD(self, s32 *, 0x14)), "r"(bits));
     bits |= 0xCCCD;
-    second = m2c_ee_ppacw_bits(ones, m2c_ee_ppacw_bits(bits, 0.5f));
-    func_001E7510((void *)func_003704E8(handle), (m2c_ee_v4si)second);
+    place = m2c_ee_ppacw_bits(ones, m2c_ee_ppacw_bits(bits, 0.5f));
+    func_001E7510((void *)func_003704E8(handle), (m2c_ee_v4si)place);
     func_001E7464((void *)func_003704E8(M2C_FIELD(self, s32 *, 0x14)), 1);
 }

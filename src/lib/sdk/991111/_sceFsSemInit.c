@@ -9,7 +9,7 @@ struct SemaParam {
 
 extern int D_006A1824;
 extern char D_0072B658[];
-extern int func_00435AE0(struct SemaParam *);
+extern int CreateSema(struct SemaParam *);
 
 void _sceFsSemInit(void)
 {
@@ -19,6 +19,6 @@ void _sceFsSemInit(void)
         p.init_count = 1;
         p.max_count = 1;
         p.option = (unsigned int)D_0072B658;
-        D_006A1824 = func_00435AE0(&p);
+        D_006A1824 = CreateSema(&p);
     }
 }

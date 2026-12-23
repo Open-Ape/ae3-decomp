@@ -12,7 +12,12 @@ struct Name { s128 part[2]; };
 /* matching device: a name passed by value; the separate type gives it its own stack slot. */
 struct Key { u128 part[2]; };
 struct Matrix { s128 row[4]; };
-struct Handle { char id[4]; };
+/* The nontrivial copy returns it through a hidden pointer, the first parameter in the definition of func_00165578. */
+struct Handle {
+    char id[4];
+    Handle() {}
+    Handle(const Handle &h) { *this = h; }
+};
 struct Scene;
 struct State;
 typedef void (Scene::*Step)(State *);

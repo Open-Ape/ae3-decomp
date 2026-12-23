@@ -5,7 +5,7 @@ f32 func_003318A0(void *, f32);
 M2C_UNK func_00331948(void *);
 void *func_00344D90(void *);
 M2C_UNK func_0059E8D0(void *, M2C_UNK);
-s32 func_003513D0(void);                                /* extern */
+s32 func_003513D0(void);
 
 s32 func_0059E678(void *arg0) {
     void *temp_s0;

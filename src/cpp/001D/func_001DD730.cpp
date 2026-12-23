@@ -24,7 +24,7 @@ extern "C" {
 extern s8 D_0072C7A0;
 extern Mgr D_00771798;
 void func_0049A688(Mgr *m);
-s32 func_00435D60(s32);
+s32 FlushCache(s32);
 bool func_001DA940(Mgr *m, s32 *id, s8 *path, FileInfo *info);
 #ifdef VERSION_SCPS_15096
 s32 func_001DAC20(Mgr *m, s32 *id, s8 *path, void *buf, s32 a, s32 size);
@@ -59,7 +59,7 @@ extern "C" void func_001DD730(FileBuf *self, s8 *path, Allocator *a, u8 check)
     self->alloc = a;
     Mgr *m = GetMgr();
     s32 *pid = &id;
-    func_00435D60(0);
+    FlushCache(0);
     func_001DA940(m, pid, path, &info);
     if (!func_001DA880(m, id, 1, 0))
         func_001DB798(m, id);
@@ -74,7 +74,7 @@ extern "C" void func_001DD730(FileBuf *self, s8 *path, Allocator *a, u8 check)
     self->data = a->Alloc(self->size, func_001DD6F8(path));
     if (self->data == 0)
         return;
-    func_00435D60(0);
+    FlushCache(0);
 #ifdef VERSION_SCPS_15096
     if (!func_001DAC20(m, pid, path, self->data, 0, self->size))
         a->Free(self->data);

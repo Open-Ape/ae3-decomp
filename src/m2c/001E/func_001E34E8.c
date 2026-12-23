@@ -1,20 +1,11 @@
-#include "common.h"
-
-typedef struct {
-#ifdef VERSION_SCPS_15096
-    u8 pad[0x44];
-#else
-    u8 pad[0x40];
-#endif
-    f32 x;
-    f32 y;
-} Obj;
+#include "text_letter.h"
 
 extern const f32 D_006DB798;
 
-void func_001E34E8(Obj *self, f32 x, f32 y) {
+/* Puts the letter at a place. The value of D_006DB798 stands for "as it is". */
+void func_001E34E8(TextLetter *self, f32 x, f32 y) {
     if (x != D_006DB798)
-        self->x = x;
+        self->style.x = x;
     if (y != D_006DB798)
-        self->y = y;
+        self->style.y = y;
 }

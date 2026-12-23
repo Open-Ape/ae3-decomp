@@ -13,8 +13,8 @@ typedef struct {
 } Conn;
 
 void func_00357804(void *, s32);
-int func_00436EE0(int s, void *buf, unsigned short len);
-int func_00436F18(int s, void *buf, unsigned short len);
+int sceDeci2ExRecv(int s, void *buf, unsigned short len);
+int sceDeci2ExSend(int s, void *buf, unsigned short len);
 
 /* matching device: volatile preserves the full-width counter reads and reloads. */
 void func_003578CC(s32 event, s32 size, volatile Conn *c)
@@ -31,7 +31,7 @@ void func_003578CC(s32 event, s32 size, volatile Conn *c)
         {
             s32 len = c->recvLen;
 
-            n = func_00436EE0(c->sock, c->recvBuf + len, size);
+            n = sceDeci2ExRecv(c->sock, c->recvBuf + len, size);
         }
         if (n < 0)
             c->result = -1;
@@ -48,7 +48,7 @@ void func_003578CC(s32 event, s32 size, volatile Conn *c)
             s32 sock = c->sock;
             /* matching device: narrow the length after loading the socket. */
             asm("" : "+r"(left) : "r"(sock));
-            n = func_00436F18(sock, p, left);
+            n = sceDeci2ExSend(sock, p, left);
         }
         if (n < 0) {
             c->result = -1;

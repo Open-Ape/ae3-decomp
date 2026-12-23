@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "random_range.h"
+#include "voice_line.h"
 
 void func_00168838(f32, f32);
 void func_00168968(f32, f32, f32);
@@ -17,13 +18,6 @@ extern f32 D_00635484;
 typedef struct { s32 first, second; } State;
 extern const State D_0070C3B8;
 extern s16 D_0070C3C0;
-
-/* A line of the player's voice, one for each of the two. The later versions have one more line before them in the table. */
-#ifdef VERSION_SCPS_15096
-enum { FIRST_PLAYER_LINE = 48, SECOND_PLAYER_LINE = 42 };
-#else
-enum { FIRST_PLAYER_LINE = 49, SECOND_PLAYER_LINE = 43 };
-#endif
 
 void func_005903A8(void *arg0) {
     u8 sp[0x30] __attribute__((aligned(16)));
@@ -48,7 +42,7 @@ void func_005903A8(void *arg0) {
     func_00168AD8(0.5f, 0.6f);
     func_00168968(0.25f, 2.0f, -5.0f);
     voice = (void *)var_s0 + 0x3D0;
-    func_003497A8(voice, (func_00350970() == 0) ? FIRST_PLAYER_LINE : SECOND_PLAYER_LINE);
+    func_003497A8(voice, (func_00350970() == 0) ? VOICE_LINE(49) : VOICE_LINE(43));
     M2C_FIELD(var_s1, State *, 0x30) = D_0070C3B8;
     func_00351218(var_s1);
 }

@@ -1,11 +1,11 @@
 #include "common.h"
-#include "m2c_macros.h"
 
-s32 func_0010F378(void *, s32);                     /* extern */
-void *(***func_0015DCDC(s32, s32))(M2C_UNK);        /* extern */
-typedef struct { s32 w[4]; } Ret10F;
-Ret10F func_0010F6E8(void *, s32); /* static */
+typedef struct { s128 row[4]; } Matrix;
 
-Ret10F func_0010F69C(void *arg1, s32 arg2) {
-    return func_0010F6E8(arg1, func_0010F378(arg1, arg2));
+s32 func_0010F378(void *, const char *);
+Matrix func_0010F6E8(void *, s32);
+
+/* The matrix of the node with this name. */
+Matrix func_0010F69C(void *arg0, const char *name) {
+    return func_0010F6E8(arg0, func_0010F378(arg0, name));
 }

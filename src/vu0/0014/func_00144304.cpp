@@ -1,9 +1,9 @@
 #include "m2c_ee_packed.h"
+#include "cinema_state.h"
 
 namespace CinemaFocus {
 
 typedef float VecF __attribute__((vector_size(16)));
-struct CinemaState { int unknown; u8 pending; int phase; int tail[2]; };
 struct MenuManager;
 struct Input {
     int pad, buttons;
@@ -65,9 +65,7 @@ inline void Lane::operator=(const Lane &from) const
 }
 
 extern "C" {
-/* Weak linkage preserves the conditional loads in the branch delay slots. */
-extern CinemaState *D_006A5A98 __attribute__((weak));
-extern void *D_006A59F8, *D_006A5AA0, *D_006A5AA4;
+extern void *D_006A5AA0, *D_006A5AA4;
 extern Input D_006496F8;
 extern MenuManager *D_006A5B08;
 extern char D_00699D38[];
@@ -79,7 +77,6 @@ extern f32 D_00730870;
 extern s32 D_007307C4, D_007308A0, D_007308AC;
 extern bool D_00730948, D_00730949;
 extern const CinemaName D_006CA290, D_006CA2B0, D_006CA2D0, D_006CA2F0;
-void func_00132930(CinemaState *);
 void func_0011587C(void *, int);
 void func_00115884(void *, u128);
 void func_001158B8(void *, u128);
@@ -127,25 +124,6 @@ static inline MenuManager *manager()
     return D_006A5B08;
 }
 static inline void *cast() { return D_006A5AA4; }
-static inline CinemaState *cinema()
-{
-    if (!D_006A5A98) {
-        CinemaState *p = (CinemaState *)::operator new(sizeof(CinemaState));
-        func_00132930(p);
-        D_006A5A98 = p;
-    }
-    return D_006A5A98;
-}
-static inline bool start(CinemaState *state)
-{
-    if (state->pending) {
-        state->pending = 0;
-        return true;
-    }
-    return false;
-}
-template <int Phase> static inline bool in_phase(CinemaState *state) { return state->phase == Phase; }
-
 static inline u8 skipped()
 {
     if (D_00632748)
@@ -187,7 +165,7 @@ extern "C" void func_00144304()
         func_00125E90(func_00497C90(0), 8);
     }
     cinema();
-    if (in_phase<1>(cinema())) {
+    if (in_phase(cinema(), 1)) {
         if (D_00632748)
             return;
         char *pad = D_00699D38;
@@ -233,11 +211,11 @@ extern "C" void func_00144304()
             func_00118104(cast());
         }
     }
-    if (in_phase<2>(cinema())) {
+    if (in_phase(cinema(), 2)) {
         func_0013273C(D_006A59F8, 0.0f, 0.0f, 1.0f);
         func_0013FFC8(D_007308A0);
     }
-    if (in_phase<3>(cinema())) {
+    if (in_phase(cinema(), 3)) {
         if (skipped())
             func_0013296C(cinema(), func_0013FEA0);
         else if (D_00730948)

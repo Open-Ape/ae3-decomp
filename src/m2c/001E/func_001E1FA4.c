@@ -1,7 +1,7 @@
 #include "common.h"
 
 void func_001E1F5C(u32, s32);
-u32 func_001E1FE4();                   /* static */
+u32 func_001E1FE4();
 
 u32 func_001E1FA4(s32 arg0, const char *label) {
     s32 var_s1;

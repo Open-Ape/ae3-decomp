@@ -61,8 +61,8 @@ void func_002F4A04(void *arg0, s32 arg1) {
     /* matching device: keep the upper pair in a separate register before the final pack. */
     s128 hi = pair(one, one);
     __asm__("" : "+r"(hi));
-    s128 color = pair(hi, lo);
-    func_001E7708(func_003704E8(temp_v0_2), color);
+    s128 size = pair(hi, lo);
+    func_001E7708(func_003704E8(temp_v0_2), size);
     func_001E74CC(func_003704E8(M2C_FIELD(temp_s2, s32 *, 0xCB8)), 0x69);
     func_001E744C(func_003704E8(M2C_FIELD(temp_s2, s32 *, 0xCB8)), 1);
     func_001E7484(func_003704E8(M2C_FIELD(temp_s2, s32 *, 0xCB8)), 1);

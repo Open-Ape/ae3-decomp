@@ -5,13 +5,13 @@ void func_00281288(void *);
 void func_002812C8(void *);
 void *func_00281870(void);
 void *func_00281994(void *);
-M2C_UNK func_0015A7C0(void *);                         /* extern */
-M2C_UNK func_0015A830(void *);                         /* extern */
-M2C_UNK func_0015A8A0(void *);                         /* extern */
-M2C_UNK func_0015A910(void *);                         /* extern */
-M2C_UNK func_0015A980(void *);                         /* extern */
-M2C_UNK func_0015A9F0(void *);                         /* extern */
-s32 func_0020C2F4(void *, s32);                        /* extern */
+M2C_UNK func_0015A7C0(void *);
+M2C_UNK func_0015A830(void *);
+M2C_UNK func_0015A8A0(void *);
+M2C_UNK func_0015A910(void *);
+M2C_UNK func_0015A980(void *);
+M2C_UNK func_0015A9F0(void *);
+s32 func_0020C2F4(void *, s32);
 extern u8 D_0073B505;
 
 s32 func_004E6D14(void *arg0) {

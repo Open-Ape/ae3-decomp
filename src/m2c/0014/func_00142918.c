@@ -1,7 +1,6 @@
 #include "cinema_state.h"
 
 extern u8 D_00632748;
-extern void *D_006A59F8;
 extern void func_0013273C(void *, float, float, float);
 extern void func_0013FFC8(int);
 extern int func_0026CC60(void);

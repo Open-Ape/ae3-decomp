@@ -18,7 +18,7 @@ extern SgTable D_0074FDC0;
 
 void func_004030E8(void);
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 s32 func_00403808(s32);
 s32 func_00403408(void);
 int strcmp(const char *, const char *);
@@ -42,7 +42,7 @@ s32 func_00403118(const char *name) {
     count = 0;
     D_0074FDC0.cur = -1;
     if (intr) {
-        func_0043FBF0();
+        EIntr();
     }
     return ret;
 }

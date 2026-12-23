@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_00516528(); /* static */
+void func_00516528();
 
 typedef struct { s32 pad; s32 *end; } Vec;
 s32 *func_0051627C(Vec *arg0, s32 *arg1) {

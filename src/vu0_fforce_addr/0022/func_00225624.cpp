@@ -1,4 +1,5 @@
 #include "quadword_pair.h"
+#include "screen_layout.h"
 
 /* matching device: use VU0 for positions and -fforce-addr for the indexed key lookup. */
 typedef float Vec __attribute__((vector_size(16)));
@@ -45,13 +46,6 @@ s32 func_003704E8(s32);
 void func_001F0268(void *);
 s32 func_001E8BE8(const char *, const char *, QuadwordPair);
 void func_001E744C(void *, s32);
-#ifdef VERSION_SCPS_15096
-void func_001E7614(void *, Packed);
-#define PLACE_LABEL(label, position) func_001E7614(label, position)
-#else
-void func_001E7614(void *, Packed, u8);
-#define PLACE_LABEL(label, position) func_001E7614(label, position, 0)
-#endif
 void func_00222824(s32 *, s32);
 /* Forwards the key and label to func_00229058. */
 s32 func_00229238(void *, const char *, ShopLabel *);
@@ -68,16 +62,10 @@ static inline Vec add(Vec v, Vec step)
     return __builtin_mips5900_vadd(15, v, step, v);
 }
 
-static inline Packed shifted(SoundShop *menu)
+static inline s128 shifted(SoundShop *menu)
 {
-    Packed p = menu->position;
-    /* matching device: pass the packed position through a general register. */
-    asm("" : "+r"(p));
-    Vec step = menu->step;
-    Vec v = add((Vec)p, step);
-    /* matching device: keep the step live so the sum reuses the position register. */
-    asm("" : "+j"(v) : "j"(step));
-    return (Packed)v;
+    Vec v = add((Vec)menu->position, menu->step);
+    return (s128)v;
 }
 
 extern "C" void func_00225624(SoundShop *menu, s32 index)
@@ -95,7 +83,7 @@ extern "C" void func_00225624(SoundShop *menu, s32 index)
     if (balance < cost) {
         errorStyle = menu->style;
         menu->label = func_001E8BE8(D_006E5160, D_006E5350, errorStyle);
-        PLACE_LABEL((void *)func_003704E8(menu->label), menu->position);
+        PLACE_LABEL(func_003704E8(menu->label), menu->position);
         menu->state = 7;
         return;
     }
@@ -113,7 +101,7 @@ extern "C" void func_00225624(SoundShop *menu, s32 index)
     menu->label = func_001E8BE8(D_006E5150, (const char *)&label.name, style);
     func_001E744C((void *)func_003704E8(menu->label), 1);
 #ifdef VERSION_SCPS_15096
-    PLACE_LABEL((void *)func_003704E8(menu->label), shifted(menu));
+    PLACE_LABEL(func_003704E8(menu->label), shifted(menu));
 #else
     if (reverse) {
         /* matching device: keep the two-step result in a local vector across the call. */
@@ -131,19 +119,19 @@ extern "C" void func_00225624(SoundShop *menu, s32 index)
         asm("qmfc2.ni %0,%1" : "=r"(packed) : "j"(result));
         PLACE_LABEL(object, packed);
     } else {
-        PLACE_LABEL((void *)func_003704E8(menu->label), shifted(menu));
+        PLACE_LABEL(func_003704E8(menu->label), shifted(menu));
     }
 #endif
 
     style = menu->style;
     menu->separator = func_001E8BE8(D_006E5160, D_006E5300, style);
 #ifdef VERSION_SCPS_15096
-    PLACE_LABEL((void *)func_003704E8(menu->separator), shifted(menu));
+    PLACE_LABEL(func_003704E8(menu->separator), shifted(menu));
 #else
     if (reverse)
-        PLACE_LABEL((void *)func_003704E8(menu->separator), menu->position);
+        PLACE_LABEL(func_003704E8(menu->separator), menu->position);
     else
-        PLACE_LABEL((void *)func_003704E8(menu->separator), shifted(menu));
+        PLACE_LABEL(func_003704E8(menu->separator), shifted(menu));
 #endif
 
     sprintf(text, D_006E53D8, menu->selection);
@@ -151,12 +139,12 @@ extern "C" void func_00225624(SoundShop *menu, s32 index)
     menu->number = func_001E8BE8(D_006E5160, text, style);
     func_001E744C((void *)func_003704E8(menu->number), 1);
 #ifdef VERSION_SCPS_15096
-    PLACE_LABEL((void *)func_003704E8(menu->number), menu->position);
+    PLACE_LABEL(func_003704E8(menu->number), menu->position);
 #else
     if (reverse)
-        PLACE_LABEL((void *)func_003704E8(menu->number), shifted(menu));
+        PLACE_LABEL(func_003704E8(menu->number), shifted(menu));
     else
-        PLACE_LABEL((void *)func_003704E8(menu->number), menu->position);
+        PLACE_LABEL(func_003704E8(menu->number), menu->position);
 #endif
 
     func_00224984(menu);

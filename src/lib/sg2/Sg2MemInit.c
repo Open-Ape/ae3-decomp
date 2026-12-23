@@ -1,7 +1,7 @@
 #include "common.h"
 
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 void *Sg2MemAlloc(s32 size, void *name);
 s32 func_00403BA8(void *a, s32 b, void *c, void *d, void *e);
 s32 work_clear(s32 i);
@@ -27,6 +27,6 @@ void Sg2MemInit(void) {
         work_clear(i);
     }
     if (intr) {
-        func_0043FBF0();
+        EIntr();
     }
 }

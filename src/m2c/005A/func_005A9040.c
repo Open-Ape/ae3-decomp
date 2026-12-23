@@ -3,9 +3,9 @@
 
 void *func_00344D90(void *);
 f32 func_00344DC4(void *);
-s32 func_0033CD88(void *, M2C_UNK);                 /* extern */
-s32 func_003439A0(void *, M2C_UNK);                 /* extern */
-s32 func_00344E14(void *);                          /* extern */
+s32 func_0033CD88(void *, M2C_UNK);
+s32 func_003439A0(void *, M2C_UNK);
+s32 func_00344E14(void *);
 
 s32 func_005A9040(void *arg0) {
     void *temp_s0;

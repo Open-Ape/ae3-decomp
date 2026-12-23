@@ -59,7 +59,11 @@ struct Hit {
     bool hit;
 };
 struct Camera { u8 pad[0x20]; Vec eye, target; };
-struct Handle { s16 index, id; };
+/* The nontrivial copy returns it through a hidden pointer, the first parameter in the definition of func_00165578. */
+struct Handle {
+    s16 index, id;
+    Handle(const Handle &h) : index(h.index), id(h.id) {}
+};
 struct Part { u8 pad[0x30]; u8 visible; };
 struct Countdown { s16 left, limit; };
 struct Effect { u8 pad[0x40]; };

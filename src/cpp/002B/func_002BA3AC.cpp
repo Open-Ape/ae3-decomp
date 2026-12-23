@@ -103,17 +103,14 @@ extern "C" void func_002BA3AC(Text *self)
     s32 i;
     s32 found = 0;
     u8 *p;
-    /* nl is only assigned in the loop step. CSE then cannot see it as the constant 10, and local-alloc
-     * moves its single set next to its single use, giving retail's "li t7,10; bne t7,t0" (10 first).
-     * The compiled code compares with 10 on every pass, the first one included; in the source the
-     * first pass reads nl before it is assigned. */
-    u8 nl;
 
     s.clear();
     p = self->buf;
-    for (i = 0; i < self->len; i++, p++, nl = 10) {
+    for (i = 0; i < self->len; i++, p++) {
         u8 c = *p;
-        if (nl == c) {
+        /* Written as a difference: this keeps the newline as the first operand of the comparison. */
+        s32 difference = '\n' - c;
+        if (difference == 0) {
             Vec *v = &self->lines;
             if (self->lines._M_finish != self->lines._M_end_of_storage) {
                 _Construct(self->lines._M_finish, s);

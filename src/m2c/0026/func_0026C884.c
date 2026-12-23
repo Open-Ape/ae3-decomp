@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void **func_0041B800();                      /* extern */
+void **func_0041B800();
 
 void func_0026C884(void ***arg0) {
     u8 scratch[0x10];

@@ -4,14 +4,14 @@ typedef struct { u32 entry, gp; } ExecInfo;
 extern ElfRequest elf __asm__("D_0076D980");
 extern char client[] __asm__("D_0076DB80");
 int _lf_bind(void);
-int func_0043E3E0(void);
+int _lf_version(void);
 int sceSifCallRpc(void *, u32, u32, void *, int, void *, int, void *, void *);
 char *strncpy(char *, const char *, u32);
 int _sceSifLoadElfPart(const char *path, const char *section, ExecInfo *info, int function)
 {
     if (_lf_bind() < 0)
         return -0x10000;
-    if (func_0043E3E0())
+    if (_lf_version())
         return -0x10004;
     strncpy(elf.path, path, 252);
     elf.path[251] = 0;

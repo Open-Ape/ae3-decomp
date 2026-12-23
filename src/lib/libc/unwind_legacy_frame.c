@@ -66,17 +66,17 @@ typedef struct {
     char saved[DWARF_FRAME_REGISTERS + 1];
 } LegacyFrameState;
 
-int func_00425430(struct _Unwind_Context *, _Unwind_FrameState *);
+int uw_frame_state_for(struct _Unwind_Context *, _Unwind_FrameState *);
 void *memset(void *, int, unsigned int);
 
-LegacyFrameState *func_00425598(void *pc, LegacyFrameState *state)
+LegacyFrameState *__frame_state_for(void *pc, LegacyFrameState *state)
 {
     struct _Unwind_Context context;
     _Unwind_FrameState fs;
     int i;
     memset(&context, 0, sizeof(context));
     context.ra = (char *)pc + 1;
-    if (func_00425430(&context, &fs) != 0)
+    if (uw_frame_state_for(&context, &fs) != 0)
         return 0;
     if (fs.cfa_how == CFA_EXP)
         return 0;

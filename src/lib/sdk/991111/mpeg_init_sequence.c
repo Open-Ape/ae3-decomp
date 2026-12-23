@@ -19,8 +19,8 @@ typedef struct {
     int mode;
 } Decoder;
 typedef struct { int width, height; u8 reserved[0x38]; Decoder *state; } Mpeg;
-void resetArena(Arena *) __asm__("func_004092E8");
-void *allocateAligned(Decoder *, Arena *, u32, u32) __asm__("func_004092F8");
+void _sceMpegAlalcFree(Arena *);
+void *_sceMpegAlalcAlloc(Decoder *, Arena *, u32, u32);
 
 static inline void sizeImage(Image *p, int width, int height)
 {
@@ -67,10 +67,10 @@ void _initSeq(Mpeg *m)
     m->width = w;
     m->height = h;
     bytes = (384u * w * h) >> 8;
-    resetArena(&s->arena);
-    s->buffer[0] = allocateAligned(s, &s->arena, bytes, 64);
-    s->buffer[1] = allocateAligned(s, &s->arena, bytes, 64);
-    s->buffer[2] = allocateAligned(s, &s->arena, bytes, 64);
+    _sceMpegAlalcFree(&s->arena);
+    s->buffer[0] = _sceMpegAlalcAlloc(s, &s->arena, bytes, 64);
+    s->buffer[1] = _sceMpegAlalcAlloc(s, &s->arena, bytes, 64);
+    s->buffer[2] = _sceMpegAlalcAlloc(s, &s->arena, bytes, 64);
     if (!s->mode)
         pointImages(s, m, UNCACHED(s->buffer[0]), UNCACHED(s->buffer[1]), UNCACHED(s->buffer[2]));
     else if (s->mode == 1)

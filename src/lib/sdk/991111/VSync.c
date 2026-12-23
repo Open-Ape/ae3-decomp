@@ -6,7 +6,7 @@
 #define INTC_STAT ((volatile u32 *)0x1000F000)
 
 s32 DIntr(void);
-s32 func_0043FBF0(void); /* EIntr */
+s32 EIntr(void);
 
 void VSync(void)
 {
@@ -16,7 +16,7 @@ void VSync(void)
     *INTC_STAT = 4;
     __asm__ volatile("sync.l");
     if (oldei) {
-        func_0043FBF0();
+        EIntr();
     }
     while (!(*INTC_STAT & 4)) {
     }
@@ -24,6 +24,6 @@ void VSync(void)
     *INTC_STAT = 4;
     __asm__ volatile("sync.l");
     if (oldei) {
-        func_0043FBF0();
+        EIntr();
     }
 }

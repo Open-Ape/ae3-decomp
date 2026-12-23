@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-f32 func_00331948();                          /* extern */
+f32 func_00331948();
 extern f32 D_00635488;
 
 void func_0058AF38(void *arg0) {

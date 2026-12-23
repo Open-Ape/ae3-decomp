@@ -33,7 +33,7 @@ typedef struct {
 extern s32 D_007288D0[];
 extern sceDmaChcr *D_0069E5D0[];
 
-s32 func_00412C78(void *p, s32 n);
+s32 memclr(void *p, s32 n);
 s32 sceDmaPutEnv(sceDmaEnv *env);
 
 s32 sceDmaReset(s32 mode) {
@@ -54,7 +54,7 @@ s32 sceDmaReset(s32 mode) {
     }
     D_STAT = 0xFF1F;
     *(u32 *)0x1000E010 = D_STAT & 0xFF1F0000;
-    func_00412C78(&env, sizeof(env));
+    memclr(&env, sizeof(env));
     sceDmaPutEnv(&env);
     if (mode == 1) {
         D_CTRL = D_CTRL | 1;

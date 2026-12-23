@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_0020B0E4();                         /* extern */
-void **func_00221644();                             /* extern */
+M2C_UNK func_0020B0E4();
+void **func_00221644();
 extern s128 D_0071D9E0;
 extern s128 D_0071DAB0;
 

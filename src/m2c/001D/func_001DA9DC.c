@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_001DA940(); /* static */
+s32 func_001DA940();
 
 s32 func_001DA9DC(void **arg0, s32 *arg1, s8 *arg2, s32 arg3) {
     s32 *var_s2;

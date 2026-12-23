@@ -1,9 +1,13 @@
-#include "common.h"
+#include "gs_color.h"
+
 unsigned long func_003B11D0(int r, int g, int b, int a, float q);
-void func_001F071C(int *p) {
-#ifdef VERSION_SCPS_15096
-    *(unsigned long *)(p + 2) = func_003B11D0(128, 128, 128, 128, 1.0f);
-#else
-    p[1] = (int)func_003B11D0(128, 128, 128, 128, 1.0f);
-#endif
+
+/* The object that func_001F06B4 and func_001F06E0 set up. */
+typedef struct {
+    s8 unk0;
+    Color color;
+} Object;
+
+void func_001F071C(Object *p) {
+    p->color = func_003B11D0(128, 128, 128, 128, 1.0f);
 }

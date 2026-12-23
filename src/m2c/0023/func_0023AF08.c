@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_0023BEA8();            /* static */
+void func_0023BEA8();
 
 void func_0023AF08(void *arg0, void *arg1) {
     s16 *var_t6;

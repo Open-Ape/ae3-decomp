@@ -1,39 +1,33 @@
+#include "text_letter.h"
+
 extern "C" {
 extern char D_006AD570[];
-void func_0046327C(char *, char *, int) throw();
-void func_004632AC(char *, int) throw();
+void func_0046327C(TextVector *, TextVector *, int) throw();
+void func_004632AC(TextVector *, int) throw();
 void func_001ECE70(void *) throw();
 void _ZdlPv(void *) throw();
 void func_001EF33C(void *) throw();
 }
 
-struct Base {
-    void *table;
+/* The part of the class before the members of the letter. */
+struct Base : TextLetter {
     ~Base() { func_001EF33C(this); }
 };
 
-struct Object : Base {
-#ifdef VERSION_SCPS_15096
-    char pad[0xD4 - sizeof(Base)];
-#else
-    char pad[0xB4 - sizeof(Base)];
-#endif
-    char *first, *last, *end;
-    char gap[0x38];
-    char *member;
-    ~Object() {
+struct Letter : Base {
+    ~Letter() {
         table = D_006AD570;
-        char *p = member;
+        void *p = motion;
         if (p) {
             func_001ECE70(p);
             _ZdlPv(p);
-            member = 0;
+            motion = 0;
         }
-        func_0046327C(first, last, 0);
-        func_004632AC(first, (end - first) >> 4);
+        func_0046327C(moves.first, moves.last, 0);
+        func_004632AC(moves.first, moves.limit - moves.first);
     }
 };
 
-extern "C" void func_001E3158(Object *self) {
-    self->~Object();
+extern "C" void func_001E3158(Letter *self) {
+    self->~Letter();
 }

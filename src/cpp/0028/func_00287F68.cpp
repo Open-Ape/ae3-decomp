@@ -62,12 +62,12 @@ void func_00287EA8(Vec4 *, const Matrix *, const Vec4 *);
 void *func_003B2448(void *, const Matrix *, s32, Vec4 *, Vec4 *, Vec4 *, s32);
 }
 
-static inline void drawQuad(void *context, const Matrix &matrix, s32 count, Quad &uv, Vec4 &color, Quad &position)
+static inline void *drawQuad(void *context, const Matrix &matrix, s32 count, Quad &uv, Vec4 &color, Quad &position)
 {
-    func_003B2448(context, &matrix, count, uv.vertices(), &color, position.vertices(), 0);
+    return func_003B2448(context, &matrix, count, uv.vertices(), &color, position.vertices(), 0);
 }
 
-extern "C" void func_00287F68(void *context, f32 alpha)
+extern "C" void *func_00287F68(void *context, f32 alpha)
 {
     f32 height = 0.2f;
     Quad position;
@@ -84,5 +84,5 @@ extern "C" void func_00287F68(void *context, f32 alpha)
     matrix = D_0064AEA0;
     for (s32 i = 0; i < 4; i++)
         func_00287EA8(projected.vertices() + i, &matrix, position.vertices() + i);
-    drawQuad(context, matrix, 4, uv, color, position);
+    return drawQuad(context, matrix, 4, uv, color, position);
 }

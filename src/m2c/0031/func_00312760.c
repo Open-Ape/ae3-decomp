@@ -2,11 +2,11 @@
 #include "m2c_macros.h"
 
 struct Name;
-struct Matrix_00277E6C func_00277E6C(void *, const struct Name *); /* extern */
-void ****func_0041B800();                    /* extern */
+struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);
+void ****func_0041B800();
 extern void **D_006B1220;
 
-void func_00312760(s32 arg0, s32 arg1, void *arg2) {
+void *func_00312760(s32 arg0, s32 arg1, void *arg2) {
     s32 var_s1;
     s32 var_s2;
     void ****temp_v0;
@@ -24,4 +24,5 @@ void func_00312760(s32 arg0, s32 arg1, void *arg2) {
     M2C_FIELD(temp_v0, s128 *, 0x20) = (s128) M2C_FIELD(var_s0, s128 *, 0x10);
     M2C_FIELD(temp_v0, s128 *, 0x30) = (s128) M2C_FIELD(var_s0, s128 *, 0x20);
     M2C_FIELD(temp_v0, s128 *, 0x40) = (s128) M2C_FIELD(var_s0, s128 *, 0x30);
+    return temp_v0;
 }

@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_001097E8();                     /* static */
+void func_001097E8();
 extern u8 D_006354E0;
 extern u8 D_006354EA;
 

@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_0043FBA0();                                /* extern */
-M2C_UNK func_0043FBF0();                         /* extern */
+s32 func_0043FBA0();
+M2C_UNK EIntr();
 extern s32 D_0074F840;
 
 s32 func_00402E38(void *arg0) {
@@ -21,7 +21,7 @@ s32 func_00402E38(void *arg0) {
         var_s2 = -3;
         var_s2 = (~func_00402938((u8 *)&D_0074F840 + (temp_v0 * 0x2C), var_s0) != 0) ? var_s1 : -3;
         if (var_s3 != 0) {
-            func_0043FBF0();
+            EIntr();
         }
     }
     return var_s2;

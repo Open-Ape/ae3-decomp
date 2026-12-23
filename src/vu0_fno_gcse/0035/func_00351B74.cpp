@@ -4,6 +4,7 @@
 #include "common.h"
 #include "m2c_ee_packed.h"
 #include "random_range.h"
+#include "motion_time.h"
 
 namespace {
 /* Inferred from the contact query, hit message and animation updates. */
@@ -97,16 +98,6 @@ extern "C" {
 extern s128 D_00713260, D_00713270;
 extern const char D_00713280[], D_00713298[], D_007132B0[], D_007132C8[];
 extern const char D_007132D8[], D_007132E8[], D_007132F8[], D_00713310[];
-/* The time of a motion in frames, and back; the Japanese version has a second factor for it. */
-#ifdef VERSION_SCPS_15096
-extern f32 D_00697000, D_00697008, D_0069700C;
-static inline f32 motionFrames(f32 time) { return time * D_00697008 * D_0069700C; }
-static inline f32 motionTime(f32 frames) { return frames * D_00697000 / D_0069700C; }
-#else
-extern f32 D_00697004, D_00697008;
-static inline f32 motionFrames(f32 time) { return time * D_00697008; }
-static inline f32 motionTime(f32 frames) { return frames * D_00697004; }
-#endif
 s32 func_00221668(s32);
 /* matching device: the point and the center are declared as s128; the definition takes and returns float vectors. */
 s128 func_003518D8(Action *, Vec, s128, f32);

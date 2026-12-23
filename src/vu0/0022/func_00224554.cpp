@@ -1,4 +1,5 @@
 #include "quadword_pair.h"
+#include "screen_layout.h"
 
 /* matching device: enable VU0 registers for the position adjustment. */
 typedef float Vec __attribute__((vector_size(16)));
@@ -41,13 +42,6 @@ s32 func_003704E8(s32);
 void func_001F0268(void *);
 s32 func_001E8BE8(const char *, const char *, QuadwordPair);
 void func_001E744C(void *, s32);
-#ifdef VERSION_SCPS_15096
-void func_001E7614(void *, Packed);
-#define PLACE_LABEL(label, position) func_001E7614(label, position)
-#else
-void func_001E7614(void *, Packed, u8);
-#define PLACE_LABEL(label, position) func_001E7614(label, position, 0)
-#endif
 void func_00222824(s32 *, s32);
 void func_00222548(void *, f32);
 void func_00222734(void *, f32);
@@ -68,16 +62,10 @@ static inline Vec add(Vec v, Vec step)
     return __builtin_mips5900_vadd(15, v, step, v);
 }
 
-static inline Packed shifted(ShopMenu *menu)
+static inline s128 shifted(ShopMenu *menu)
 {
-    Packed p = menu->position;
-    /* matching device: pass the packed position through a general register. */
-    asm("" : "+r"(p));
-    Vec step = menu->step;
-    Vec v = add((Vec)p, step);
-    /* matching device: keep the step live so the sum reuses the position register. */
-    asm("" : "+j"(v) : "j"(step));
-    return (Packed)v;
+    Vec v = add((Vec)menu->position, menu->step);
+    return (s128)v;
 }
 
 extern "C" void func_00224554(ShopMenu *menu)
@@ -94,7 +82,7 @@ extern "C" void func_00224554(ShopMenu *menu)
     if (balance < cost) {
         errorStyle = menu->style;
         menu->label = func_001E8BE8(D_006E5160, D_006E5350, errorStyle);
-        PLACE_LABEL((void *)func_003704E8(menu->label), menu->position);
+        PLACE_LABEL(func_003704E8(menu->label), menu->position);
         menu->state = 7;
         return;
     }
@@ -114,7 +102,7 @@ extern "C" void func_00224554(ShopMenu *menu)
         menu->pending = 0;
         style = menu->style;
         menu->label = func_001E8BE8(D_006E5160, D_006E5360, style);
-        PLACE_LABEL((void *)func_003704E8(menu->label), menu->position);
+        PLACE_LABEL(func_003704E8(menu->label), menu->position);
         func_002A8988(func_002A8FFC(menu->page, D_006E56B8[menu->selection].name), 0.4f, 0.4f, 0.4f);
         func_002236D8(menu);
         return;
@@ -129,16 +117,16 @@ extern "C" void func_00224554(ShopMenu *menu)
     menu->label = func_001E8BE8(D_006E5160, text, style);
     func_001E744C((void *)func_003704E8(menu->label), 1);
 #ifdef VERSION_SCPS_15096
-    PLACE_LABEL((void *)func_003704E8(menu->label), menu->position);
+    PLACE_LABEL(func_003704E8(menu->label), menu->position);
 #else
     if (reverse)
-        PLACE_LABEL((void *)func_003704E8(menu->label), shifted(menu));
+        PLACE_LABEL(func_003704E8(menu->label), shifted(menu));
     else
-        PLACE_LABEL((void *)func_003704E8(menu->label), menu->position);
+        PLACE_LABEL(func_003704E8(menu->label), menu->position);
 #endif
 
     style = menu->style;
     menu->separator = func_001E8BE8(D_006E5160, D_006E5300, style);
-    PLACE_LABEL((void *)func_003704E8(menu->separator), menu->position);
+    PLACE_LABEL(func_003704E8(menu->separator), menu->position);
     func_002A8988(func_002A8FFC(menu->page, D_006E56B8[menu->selection].name), 0.4f, 0.4f, 0.4f);
 }

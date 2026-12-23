@@ -23,7 +23,6 @@ void func_0013AEB0(void);
 
 extern u8 D_006326B0;
 extern char D_00699D38[];
-extern void *D_006A59F8;
 extern void *D_006A5AA0;
 extern void *D_006A5AAC;
 extern s32 D_00730450;

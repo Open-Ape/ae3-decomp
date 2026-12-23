@@ -1,6 +1,7 @@
 /* matching device: -fno-optimize-sibling-calls */
 #include "common.h"
 #include "m2c_ee_packed.h"
+#include "cinema_clock.h"
 
 typedef struct {
     float x, z, targetX, targetY, targetZ, fov;
@@ -24,7 +25,6 @@ s128 func_001158D0(Camera *camera) {
     return func_00115840(camera, camera->active);
 }
 
-extern struct { int pad[3], frames; } *D_006A59F8;
 extern void func_00115884(Camera *, s128);
 extern void func_001158B8(Camera *, s128);
 extern void func_001158EC(Camera *, float);

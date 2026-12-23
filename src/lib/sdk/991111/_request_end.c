@@ -21,8 +21,8 @@ typedef struct RpcRendPkt {
     /* 0x28 */ void *buff;
 } RpcRendPkt;
 
-s32 func_00435B10(s32);
-s32 func_00439310(void *);
+s32 iSignalSema(s32);
+s32 _sceRpcFreePacket(void *);
 
 static inline void *set_gp(void *gp) {
     void *old;
@@ -54,8 +54,8 @@ void _request_end(RpcRendPkt *request, void *data) {
         break;
     }
     if (client->sema >= 0) {
-        func_00435B10(client->sema);
+        iSignalSema(client->sema);
     }
-    func_00439310(client->pkt_addr);
+    _sceRpcFreePacket(client->pkt_addr);
     client->pkt_addr = NULL;
 }

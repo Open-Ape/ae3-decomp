@@ -1,7 +1,6 @@
-#include "common.h"
-#include "placeholder.h"
+#include "text_panel.h"
 
-extern "C" void func_001E744C(void* arg0, s32 arg1)
+extern "C" void func_001E744C(TextLabel *self, s32 on)
 {
-    FIELD(FIELD(arg0, void*, 0x18), u8, 0x20) = arg1;
+    SET_TEXT_FLAG(self->panel->stays, on);
 }

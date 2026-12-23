@@ -2,9 +2,9 @@
 #include "m2c_macros.h"
 
 struct Name;
-struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);      /* extern */
-s32 func_0028A31C();                                /* extern */
-s32 func_0028A4B0();                        /* extern */
+struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);
+s32 func_0028A31C();
+s32 func_0028A4B0();
 
 s32 func_001A8B68(void *arg0, void *arg1) {
     void *var_s0;

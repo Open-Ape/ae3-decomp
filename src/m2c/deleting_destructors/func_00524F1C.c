@@ -2,17 +2,17 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_0024025C();                         /* extern */
-M2C_UNK (***func_0036EDAC(s32, M2C_UNK *, M2C_UNK *))(M2C_UNK); /* extern */
-M2C_UNK (***func_0051DA94(M2C_UNK (***)(M2C_UNK), void *))(M2C_UNK); /* extern */
-M2C_UNK (***func_0051DB00(M2C_UNK (***)(M2C_UNK), void *))(M2C_UNK); /* extern */
-M2C_UNK (***func_0051DB6C(M2C_UNK (***)(M2C_UNK), void *))(M2C_UNK); /* extern */
-M2C_UNK (***func_0051DBD8(M2C_UNK (***)(M2C_UNK), void *))(M2C_UNK); /* extern */
-M2C_UNK (***func_0051DC44(M2C_UNK (***)(M2C_UNK), void *))(M2C_UNK); /* extern */
-M2C_UNK func_00525358();           /* extern */
-M2C_UNK func_005253C8();                         /* extern */
-M2C_UNK func_005253E0();                         /* extern */
-M2C_UNK func_0052549C();                    /* extern */
+M2C_UNK func_0024025C();
+M2C_UNK (***func_0036EDAC(s32, M2C_UNK *, M2C_UNK *))(M2C_UNK);
+M2C_UNK (***func_0051DA94(M2C_UNK (***)(M2C_UNK), void *))(M2C_UNK);
+M2C_UNK (***func_0051DB00(M2C_UNK (***)(M2C_UNK), void *))(M2C_UNK);
+M2C_UNK (***func_0051DB6C(M2C_UNK (***)(M2C_UNK), void *))(M2C_UNK);
+M2C_UNK (***func_0051DBD8(M2C_UNK (***)(M2C_UNK), void *))(M2C_UNK);
+M2C_UNK (***func_0051DC44(M2C_UNK (***)(M2C_UNK), void *))(M2C_UNK);
+M2C_UNK func_00525358();
+M2C_UNK func_005253C8();
+M2C_UNK func_005253E0();
+M2C_UNK func_0052549C();
 extern s32 D_00691FE0;
 extern M2C_UNK D_006A2E98;
 extern M2C_UNK D_006AFAA0;

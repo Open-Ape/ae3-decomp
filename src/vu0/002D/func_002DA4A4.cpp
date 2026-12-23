@@ -45,7 +45,6 @@ struct Self {
     void (*next)(Self *);
 };
 
-
 extern "C" {
 extern const char D_006FD9E0[];
 extern Name D_006FDAB0;

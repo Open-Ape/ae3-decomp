@@ -1,8 +1,8 @@
 #include "common.h"
 
-void func_00208778(void);
-s32 func_004359D0(void);
-s32 func_00435970(s32, s32);
+void func_00208778(s32, char **);
+s32 GetThreadId(void);
+s32 ChangeThreadPriority(s32, s32);
 s32 sceDmaReset(s32);
 s32 func_0042BDA0(char *, s32, const char *, ...);
 s32 func_0015DB40(s32, char *);
@@ -53,15 +53,19 @@ extern char D_00771798[];
 extern char D_00635270[];
 extern void *D_0064943C;
 
+#ifdef VERSION_SCPS_15096
 void func_0015B1E4(void)
+#else
+void func_0015B1E4(s32 argc, char **argv)
+#endif
 {
     char buf[256];
     void *p;
 
 #ifndef VERSION_SCPS_15096
-    func_00208778();
+    func_00208778(argc, argv);
 #endif
-    func_00435970(func_004359D0(), 8);
+    ChangeThreadPriority(GetThreadId(), 8);
     sceDmaReset(1);
     if (D_00635474 != 0) {
         char *s = NULL;

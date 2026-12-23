@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_00627FC0(void *);                   /* static */
+void func_00627FC0(void *);
 
 typedef struct { s32 a; s32 b; s32 c; } S626D48;
 void func_00626D48(S626D48 *arg0, void *allocator) {

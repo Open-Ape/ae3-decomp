@@ -38,11 +38,13 @@ struct Self {
     f32 speed;
 };
 
+struct State;
+
 extern "C" {
 extern Params *D_00697CF4;
 u128 func_0047DACC(u128, f32);
 f32 func_0044C3A8(u128);
-u8 func_003513D0();
+State *func_003513D0();
 s32 func_003439A0(Actor *, s32);
 void func_003455A4(Actor *, f32, f32);
 void func_00345570(Actor *, f32);
@@ -82,7 +84,7 @@ static inline void setVertical(Actor *actor, f32 v)
     actor->f240 = 0.0f;
 }
 
-extern "C" s32 func_00599BF4(Self *self)
+extern "C" State *func_00599BF4(Self *self)
 {
     Actor *actor = self->actor;
     f32 ceiling = getY(actor->ground) + D_00697CF4->clearance;
@@ -110,12 +112,16 @@ extern "C" s32 func_00599BF4(Self *self)
         self->speed -= D_00697CF4->gain;
     }
     setVertical(actor, self->speed);
-    if (done)
-        return func_003513D0();
-    if (func_003439A0(actor, 2))
-        func_003455A4(actor, D_00697CF4->turnScale, D_00697CF4->turnRate);
-    else
-        func_00345570(actor, 0.96f);
-    func_0033449C(actor);
-    return 0;
+    State *next;
+    if (done) {
+        next = func_003513D0();
+    } else {
+        if (func_003439A0(actor, 2))
+            func_003455A4(actor, D_00697CF4->turnScale, D_00697CF4->turnRate);
+        else
+            func_00345570(actor, 0.96f);
+        func_0033449C(actor);
+        next = 0;
+    }
+    return next;
 }

@@ -1,7 +1,7 @@
 #include "common.h"
 
-s32 strlen(const char *);                                    /* extern */
-char *strncpy(char *, const char *, s32);                     /* extern */
+s32 strlen(const char *);
+char *strncpy(char *, const char *, s32);
 
 char *func_003514D8(char *buf, u32 pos, const char *src, u8 term)
 {

@@ -1,6 +1,7 @@
 /* Updates a walking actor: tracks its turns, picks the next state and starts the dust effects. */
 #include "common.h"
 #include "m2c_ee_packed.h"
+#include "motion_time.h"
 
 /* Layouts inferred from the accesses in this function. */
 typedef float Vec __attribute__((vector_size(16)));
@@ -9,9 +10,9 @@ struct Random;
 /* The two fields are cleared as integers and read as floats. */
 union Number { s32 i; f32 f; };
 struct Motion { u8 pad[0xD8]; Number time; u8 padDC[4]; Number speed; };
-struct Model { u8 pad[0x30]; f32 rate; };
-struct Holder { u8 pad[0x148]; Model *model; };
-struct Part { u8 pad[8]; Holder *holder; };
+struct PlayedMotion { u8 pad[0x30]; f32 time; };
+struct Node { u8 pad[0x148]; PlayedMotion *motion; };
+struct Handle { u8 pad[8]; Node *node; };
 struct Actor {
     s32 pad0;
     void *kind;
@@ -74,11 +75,7 @@ struct Hit { s128 point, normal; u8 pad20[8]; s32 surface; bool found; };
 struct Delay { f32 low, high; };
 
 extern "C" {
-#ifdef VERSION_SCPS_15096
-extern f32 D_00635484, D_00635488, D_00697000, D_0069700C;
-#else
-extern f32 D_00635484, D_00635488, D_00697004;
-#endif
+extern f32 D_00635484, D_00635488;
 extern Random D_00698E48;
 extern void *D_00697CF8;
 f32 func_0034522C(Actor *);
@@ -90,7 +87,7 @@ s32 func_00325E2C(Actor *);
 s32 func_00326030(Actor *);
 void func_0035383C(s128 *, f32);
 s128 func_0034526C(Actor *);
-Part *func_00344D90(Actor *);
+Handle *func_00344D90(Actor *);
 s32 func_003439A0(Actor *, s32);
 s32 func_00344E14(Actor *);
 s32 func_0036F508(Random *, s32, s32);
@@ -222,11 +219,7 @@ s32 func_00353D00(Walk *self)
         self->state = 1;
     }
     if (self->state == 1 && self->walkRange < distance)
-#ifdef VERSION_SCPS_15096
-        func_00344D90(actor)->holder->model->rate = self->walkRange * D_00697000 / D_0069700C;
-#else
-        func_00344D90(actor)->holder->model->rate = self->walkRange * D_00697004;
-#endif
+        func_00344D90(actor)->node->motion->time = motionTime(self->walkRange);
     if (self->state == 1 || self->state == 2) {
         if (moving) {
             if (self->phase == 2) {

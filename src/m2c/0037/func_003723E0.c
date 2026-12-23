@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s128 *func_0041B800();                 /* extern */
+s128 *func_0041B800();
 
 void func_003723E0(s128 **arg0) {
     u8 localArea[0x10];

@@ -1,8 +1,9 @@
 #include "common.h"
+#include "voice_line.h"
 
 typedef struct {
     u8 pad[0x1C];
-    s32 remaining, index;
+    s32 remaining, line;
     f32 volume, interval, timer;
 } SoundState;
 typedef struct { const char *name; s32 field4; } SoundEntry;
@@ -26,11 +27,7 @@ void func_00349A38(SoundState *state)
         state->timer -= D_00635488;
         if (state->timer <= 0.0f) {
             Name *name = &names[1];
-#ifdef VERSION_SCPS_15096
-            func_0035AB88(name, D_00697240[func_00350970() * 49 + state->index].name);
-#else
-            func_0035AB88(name, D_00697240[func_00350970() * 50 + state->index].name);
-#endif
+            func_0035AB88(name, D_00697240[func_00350970() * VOICE_LINES + state->line].name);
             func_00362730(func_00362178(name), (s32)(state->volume * 127.0f));
             state->remaining--;
             state->volume *= 0.5f;

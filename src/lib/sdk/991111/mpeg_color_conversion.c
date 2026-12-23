@@ -13,12 +13,12 @@ typedef struct {
 } ColorTransfer;
 
 int _ch3dmaCSC(int, ColorTransfer *);
-int addDmaHandler(int, int (*)(int, ColorTransfer *), int, ColorTransfer *) __asm__("func_00435800");
-int enableDma(int) __asm__("func_004366F8");
-int disableDma(int) __asm__("func_00436690");
-int removeDmaHandler(int, int) __asm__("func_00435810");
+int AddDmacHandler2(int, int (*)(int, ColorTransfer *), int, ColorTransfer *);
+int EnableDmac(int);
+int DisableDmac(int);
+int RemoveDmacHandler(int, int);
 int DIntr(void);
-int enableInterrupts(void) __asm__("func_0043FBF0");
+int EIntr(void);
 int _sceMpegDispatchMpegCallback(void *, void *);
 void _sceMpegError(Decoder *, const char *);
 extern const char busyDma[] __asm__("D_007284D8");
@@ -50,13 +50,13 @@ void _doCSC2(Decoder *s, void *output, int blocks)
     transfer.busy = 0;
     transfer.completed = 0;
     waitForIpu();
-    id = addDmaHandler(3, _ch3dmaCSC, 0, &transfer);
+    id = AddDmacHandler2(3, _ch3dmaCSC, 0, &transfer);
     {
         u32 *dmaStatus = (u32 *)0x1000e010;
         __asm__("" : "+r"(dmaStatus));
         *dmaStatus = 8;
     }
-    enableDma(3);
+    EnableDmac(3);
     enabled = DIntr();
     D3_MADR = (u32)output & 0x0fffffff;
     {
@@ -65,7 +65,7 @@ void _doCSC2(Decoder *s, void *output, int blocks)
     }
     D3_CHCR = 0x100;
     if (enabled)
-        enableInterrupts();
+        EIntr();
 
     IPU_CMD = 0x700003ff;
     event.type = 4;
@@ -76,6 +76,6 @@ void _doCSC2(Decoder *s, void *output, int blocks)
     if (busy)
         _sceMpegError(s, busyDma);
     waitForIpu();
-    disableDma(3);
-    removeDmaHandler(3, id);
+    DisableDmac(3);
+    RemoveDmacHandler(3, id);
 }

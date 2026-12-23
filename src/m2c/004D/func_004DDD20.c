@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 *func_0044E280();                            /* extern */
-s32 *malloc(s32);                                   /* extern */
+s32 *func_0044E280();
+s32 *malloc(s32);
 
 void func_004DDD20(void ***arg0) {
     void **n;

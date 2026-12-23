@@ -42,12 +42,12 @@ typedef struct {
     s16 version;
 } GParam;
 
-extern GParam *func_00403DA0(void);
+extern GParam *sceGsGetGParam(void);
 extern u8 D_00635500;
 
 void func_0028469C(DispEnv *env, u32 w, s32 h, u32 x, s32 y, u64 fbp, u8 flag)
 {
-    GParam *gp = func_00403DA0();
+    GParam *gp = sceGsGetGParam();
     s32 d;
     s32 e;
     const u64 smode2_frame = 1;

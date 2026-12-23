@@ -32,7 +32,7 @@ int func_001DA940(Mgr *m, int *id, const char *path, int *out);
 int func_001DA880(Mgr *m, int id, int mode, int z);
 int func_001DB6A4(Mgr *m, int id, int *res);
 int func_001DB798(Mgr *m, int id);
-int func_00435D60(int);
+int FlushCache(int);
 }
 static inline Mgr *GetMgr()
 {
@@ -116,7 +116,7 @@ extern "C" int func_0024DF30(Task *t, u8 mode)
         case 3:
             t->result = res;
             t->state = 4;
-            func_00435D60(0);
+            FlushCache(0);
             return 1;
         }
     }

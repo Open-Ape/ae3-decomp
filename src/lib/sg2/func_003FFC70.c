@@ -53,7 +53,7 @@ typedef struct {
 } Sg2VoiceTable;
 
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 Sg2Voice *func_00400920(s32 id);
 s32 func_00400890(s32 id);
 s32 func_004007B8(s32 ch);
@@ -292,6 +292,6 @@ void func_003FFC70(void) {
         D_0072C650[1] = 0;
     }
     if (old) {
-        func_0043FBF0();
+        EIntr();
     }
 }

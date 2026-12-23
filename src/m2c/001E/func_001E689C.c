@@ -1,8 +1,11 @@
-#include "common.h"
-#include "m2c_macros.h"
+#include "text_panel.h"
 
-M2C_UNK func_001E59AC();                     /* extern */
+/* The Japanese version does not have this function. */
+#ifndef VERSION_SCPS_15096
+void func_001E59AC(TextLabel *, s32);
 
-void func_001E689C(s32 arg0) {
-    func_001E59AC(arg0, 0x80000000);
+/* Adds a command for the plain color. */
+void func_001E689C(TextLabel *self) {
+    func_001E59AC(self, 0x80000000);
 }
+#endif

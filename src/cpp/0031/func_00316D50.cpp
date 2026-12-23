@@ -1,4 +1,4 @@
-#include "common.h"
+#include "dropped_gadget.h"
 
 typedef int v4si __attribute__((vector_size(16)));
 typedef short v8hi __attribute__((vector_size(16)));
@@ -35,21 +35,12 @@ struct Record {
     u8 pad[0x68];
     s32 key;
 };
-struct Tracker {
-    s32 field0;
-    bool active, done;
-    void start() {
-        active = true;
-        done = false;
-    }
-};
 
 extern "C" {
 extern s8 D_0072D520;
 extern List *D_0072D528;
 extern bool D_00696D04;
-extern s32 D_00696D00;
-extern Tracker D_00696CA0, D_00696CD0;
+extern s32 D_00696D00; /* frames until func_00316F3C ends the wait */
 extern const Name D_00708910;
 extern const char D_00708930[];
 Name *func_00207F78(void) throw();
@@ -61,7 +52,13 @@ s32 func_00370660(f32 seconds) throw();
 }
 void *operator new(unsigned size);
 
-/* Reads the current stage's record, sets the flag at D_00696D04 and starts both trackers. */
+static inline void startWait(DroppedGadget &gadget)
+{
+    gadget.waits = true;
+    gadget.known = false;
+}
+
+/* Reads the current stage's record, sets the flag at D_00696D04 and lets both gadgets wait for two seconds. */
 extern "C" void func_00316D50(void) {
     if (!D_0072D520) {
         D_0072D520 = 1;
@@ -73,7 +70,7 @@ extern "C" void func_00316D50(void) {
     D_00696D04 = func_003713F8(func_002716BC(), Name(D_00708910)) != 0;
     D_00696D04 = D_00696D04 && *func_00207F78() != func_0035AB88(D_00708930);
 
-    D_00696CA0.start();
-    D_00696CD0.start();
+    startWait(D_00696CA0);
+    startWait(D_00696CD0);
     D_00696D00 = func_00370660(2.0f);
 }

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_ee_packed.h"
+#include "voice_line.h"
 
 namespace {
 /* Layouts inferred from the calls and field accesses. Field names are guesses. */
@@ -226,11 +227,7 @@ extern "C" s32 func_0058FF28(Action *self)
         actor->pitch.duration = 0.15f;
         actor->pitch.time = atMost(none, 0.15f);
         void *sound = actor->sound;
-#ifdef VERSION_SCPS_15096
-        func_003497A8(sound, 0x29);
-#else
-        func_003497A8(sound, 0x2A);
-#endif
+        func_003497A8(sound, VOICE_LINE(42));
         func_00349B50(sound, D_0070C2C8);
         self->weapon->sound = D_0070C1F0;
         self->weapon->fB0 = 0;

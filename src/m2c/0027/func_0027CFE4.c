@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void **func_0027CCFC(void *, s32);                             /* extern */
+void **func_0027CCFC(void *, s32);
 
 s128 func_0027CFE4(void *owner, s32 id) {
     void **temp_v0;

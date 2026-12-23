@@ -46,7 +46,7 @@ s32 func_001D9DE8(Dev *, s32);
 s32 func_001D9EBC(Dev *, s32);
 Obj *func_001DA1D4(Dev *);
 void _ZN10FileSystem9cacheFileEv(Dev *);
-s32 func_00435D60(s32);
+s32 FlushCache(s32);
 
 #ifdef VERSION_SCPS_15096
 bool func_001DAC20(Dev *, u32 *, s32, s32, s32, s32);
@@ -58,7 +58,7 @@ bool func_001DACF8(Dev *self, u32 *out, s32 name, s32 a3, s32 t0, s32 t1)
     }
     func_001D9EBC(self, func_001D9DE8(self, name));
     _ZN10FileSystem9cacheFileEv(self);
-    func_00435D60(0);
+    FlushCache(0);
     return doRead(func_001DA1D4(self), out, self->f18, a3, t0, t1);
 }
 #else
@@ -71,7 +71,7 @@ bool func_001DACF8(Dev *self, u32 *out, s32 name, s32 a3, s32 t0, s32 t1, u8 t2)
     }
     func_001D9EBC(self, func_001D9DE8(self, name));
     _ZN10FileSystem9cacheFileEv(self);
-    func_00435D60(0);
+    FlushCache(0);
     return doRead(func_001DA1D4(self), out, self->f18, a3, t0, t1, t2);
 }
 #endif

@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 *func_0035E744();                       /* static */
+s32 *func_0035E744();
 
 s32 func_0035E678(u32 arg0, s32 arg1) {
     s32 var_s0;

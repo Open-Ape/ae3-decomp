@@ -1,17 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "motion_time.h"
 
 void *func_0031AF8C(void *, void *, s32, f32);
 void *func_0031B15C(void *);
-extern f32 D_00697008;
-
-/* The time of a motion in frames; the Japanese version has a second factor for it. */
-#ifdef VERSION_SCPS_15096
-extern f32 D_0069700C;
-static inline f32 motionFrames(f32 time) { return time * D_00697008 * D_0069700C; }
-#else
-static inline f32 motionFrames(f32 time) { return time * D_00697008; }
-#endif
 
 void func_0032EDF8(void *arg0, s32 arg1) {
     f32 temp_f20;

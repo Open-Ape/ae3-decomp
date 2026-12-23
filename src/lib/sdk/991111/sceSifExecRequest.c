@@ -32,12 +32,12 @@ typedef struct {
 
 extern u8 rpcData[] __asm__("D_0076BF40");
 int DIntr(void);
-int enableInterrupts(void) __asm__("func_0043FBF0");
+int EIntr(void);
 void sceSifWriteBackDCache(void *, int);
 RpcReply *_sceRpcGetFPacket2(void *, int);
-RpcReply *getReplyPacket(void *) __asm__("func_00439330");
-int sendCommand(u32, void *, int, void *, void *, int) __asm__("func_00438E28");
-int submitDma(volatile SifTransfer *, int) __asm__("func_00435EA0");
+RpcReply *_sceRpcGetFPacket(void *);
+int sceSifSendCmd(u32, void *, int, void *, void *, int);
+int sceSifSetDma(volatile SifTransfer *, int);
 
 void sceSifExecRequest(RpcServer *server)
 {
@@ -58,13 +58,13 @@ void sceSifExecRequest(RpcServer *server)
     if (server->rid & 4)
         reply = _sceRpcGetFPacket2(rpcData, server->rid >> 16);
     else
-        reply = getReplyPacket(rpcData);
-    enableInterrupts();
+        reply = _sceRpcGetFPacket(rpcData);
+    EIntr();
 
     reply->client = server->client;
     reply->cid = 0x8000000a;
     if (server->mode) {
-        while (!sendCommand(0x80000008, reply, 64, result, server->receive, length)) {
+        while (!sceSifSendCmd(0x80000008, reply, 64, result, server->receive, length)) {
             /* Retry until the reply command has a DMA slot. */
         }
         return;
@@ -86,7 +86,7 @@ void sceSifExecRequest(RpcServer *server)
     transfers[count].attr = 0;
     ++count;
     do {
-        id = submitDma(transfers, count);
+        id = sceSifSetDma(transfers, count);
         if (!id) {
             int i = 0x100000;
             do {

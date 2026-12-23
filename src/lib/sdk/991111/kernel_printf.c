@@ -4,10 +4,10 @@ typedef char *va_list;
 #define va_start(ap, last) (ap = ((va_list)__builtin_next_arg(last) - (__builtin_args_info(2) < 8 ? (8 - __builtin_args_info(2)) * 8 : 0)))
 
 s32 DIntr(void);
-s32 enableInterrupts(void) __asm__("func_0043FBF0");
+s32 EIntr(void);
 typedef s32 (*OutputChar)(void *state, s32 *remaining, int ch);
 s32 _sceSnprintf(OutputChar out, void *arg, u32 size, const char *fmt, va_list ap);
-extern s32 consoleChar(void *state, s32 *remaining, int ch) __asm__("func_00438638");
+extern s32 printf_char(void *state, s32 *remaining, int ch);
 
 s32 snprintf_char(void *state, s32 *remaining, int ch)
 {
@@ -39,7 +39,7 @@ void sceVprintf(const char *format, va_list args)
     int intr;
     state[0] = 0;
     intr = DIntr();
-    _sceSnprintf(consoleChar, state, 0xffffffffu, format, args);
+    _sceSnprintf(printf_char, state, 0xffffffffu, format, args);
     if (intr)
-        enableInterrupts();
+        EIntr();
 }

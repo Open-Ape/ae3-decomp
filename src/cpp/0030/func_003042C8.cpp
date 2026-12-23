@@ -1,4 +1,5 @@
 #include "common.h"
+#include "screen_layout.h"
 
 typedef int v4si __attribute__((vector_size(16)));
 
@@ -23,14 +24,15 @@ static inline v4si Vec4(f32 x, f32 y, f32 z, f32 w)
 }
 
 /* matching device: keep the high and low lane pairs separate. */
-static inline v4si Vec2(const f32 x, const f32 y)
+static inline s128 Vec2(const f32 x, const f32 y)
 {
     v4si xy, zw;
     /* matching device: pack the two unit lanes first. */
     __asm__("ppacw %0,%2,%1" : "=r"(zw) : "r"(1.0f), "r"(1.0f));
     /* matching device: retain the operand order for the coordinate pair. */
     __asm__("ppacw %0,%2,%1" : "=r"(xy) : "r"(x), "r"(y));
-    return __builtin_mips5900_ppacw(zw, xy);
+    v4si packed = __builtin_mips5900_ppacw(zw, xy);
+    return (s128)packed;
 }
 
 /* Menu and sprite layouts inferred from the indexed loads and stores. */
@@ -158,12 +160,7 @@ s32 func_0037052C(s32);
 s32 func_003704E8(s32);
 void func_001F0268(void *);
 s32 func_001E8BE8(const char *, const char *, const Name &);
-#ifdef VERSION_SCPS_15096
-void func_001E7614(void *, v4si);
-#else
-void func_001E7510(void *, v4si);
-#endif
-void func_001E7708(void *, v4si);
+void func_001E7708(void *, s128);
 u8 func_001E7470(void *);
 void func_001E744C(void *, s32);
 void func_001E7484(void *, s32);
@@ -179,12 +176,12 @@ static inline void showPage(Obj *self, const char **inst)
     }
     self->f18C4 = func_001E8BE8("monitor", inst[self->f18C0], func_0035AB88("minigame_manual"));
 #ifdef VERSION_SCPS_15096
-    /* matching device: retain the packed coordinates in s0 across the monitor lookup. */
-    register v4si pos asm("s0") = Vec2(49.0f, 88.0f);
-    asm("" : "+r"(pos));
-    func_001E7614((void *)func_003704E8(self->f18C4), pos);
+    /* matching device: hold the place in s0 across the lookup, which keeps the store of the handle behind it. */
+    register s128 place asm("s0") = Vec2(49.0f, 88.0f);
+    asm("" : "+r"(place));
+    PLACE_LABEL(func_003704E8(self->f18C4), place);
 #else
-    func_001E7510((void *)func_003704E8(self->f18C4), Vec2(0.095703125f, 0.19642855f));
+    PLACE_TEXT_WITH(Vec2, func_003704E8(self->f18C4), 49.0f, 88.0f);
 #endif
     func_001E7708((void *)func_003704E8(self->f18C4), Vec2(0.73f, 0.82f));
     func_001E7470((void *)func_003704E8(self->f18C4));

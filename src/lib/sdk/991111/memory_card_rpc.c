@@ -27,9 +27,9 @@ extern int cardResult __asm__("D_00759640");
 extern int requestSemaphore __asm__("D_0069E60C");
 extern int pendingOperation __asm__("D_0069E608");
 
-int pollSemaphore(int sema) __asm__("func_00435B30");
-int signalSemaphore(int sema) __asm__("func_00435B00");
-void cardRequestComplete(void *argument) __asm__("func_00413620");
+int PollSema(int sema);
+int SignalSema(int sema);
+void mceSifRpcEndFunc(void *argument);
 int sceSifCallRpc(RpcClient *client, int command, int mode, void *send, int sendSize,
                   void *receive, int receiveSize, void (*complete)(void *), void *argument);
 
@@ -53,7 +53,7 @@ typedef struct {
 } CardFileInfo;
 
 extern CardFileInfo fileInfo __asm__("D_007580C0");
-void flushCache(int mode) __asm__("func_00435D60");
+void FlushCache(int mode);
 extern int *cardTypeOut __asm__("D_007580A8");
 extern int *freeSpaceOut __asm__("D_007580AC");
 extern int *formattedOut __asm__("D_007580B0");
@@ -89,21 +89,21 @@ enum CardOperation {
 #define UNCACHED(ptr) ((void *)((u32)(ptr) | 0x20000000u))
 
 extern int completionSemaphore __asm__("D_0069E610");
-int signalFromInterrupt(int semaphore) __asm__("func_00435B10");
+int iSignalSema(int semaphore);
 unsigned int strlen(const char *text);
 void *memcpy(void *dest, const void *source, unsigned int length);
-int debugPrint(const char *format, ...) __asm__("func_004387C8");
+int scePrintf(const char *format, ...);
 extern const char checkNewCardError[] __asm__("D_007289B8");
 
 int sceMcClose(int fd)
 {
     if (!cardClient.server)
         return -100;
-    if (pollSemaphore(requestSemaphore) < 0)
+    if (PollSema(requestSemaphore) < 0)
         return -200;
     fileRequest.fd = fd;
-    if (CALL_CARD_RPC(CARD_CLOSE, fileRequest, cardRequestComplete, NULL)) {
-        signalSemaphore(requestSemaphore);
+    if (CALL_CARD_RPC(CARD_CLOSE, fileRequest, mceSifRpcEndFunc, NULL)) {
+        SignalSema(requestSemaphore);
         return -91;
     }
     pendingOperation = CARD_CLOSE;
@@ -114,11 +114,11 @@ int sceMcFlush(int fd)
 {
     if (!cardClient.server)
         return -100;
-    if (pollSemaphore(requestSemaphore) < 0)
+    if (PollSema(requestSemaphore) < 0)
         return -200;
     fileRequest.fd = fd;
-    if (CALL_CARD_RPC(CARD_FLUSH, fileRequest, cardRequestComplete, NULL)) {
-        signalSemaphore(requestSemaphore);
+    if (CALL_CARD_RPC(CARD_FLUSH, fileRequest, mceSifRpcEndFunc, NULL)) {
+        SignalSema(requestSemaphore);
         return -91;
     }
     pendingOperation = CARD_FLUSH;
@@ -129,12 +129,12 @@ int sceMcFormat(int port, int slot)
 {
     if (!cardClient.server)
         return -100;
-    if (pollSemaphore(requestSemaphore) < 0)
+    if (PollSema(requestSemaphore) < 0)
         return -200;
     fileRequest.port = port;
     fileRequest.slot = slot;
-    if (CALL_CARD_RPC(CARD_FORMAT, fileRequest, cardRequestComplete, NULL)) {
-        signalSemaphore(requestSemaphore);
+    if (CALL_CARD_RPC(CARD_FORMAT, fileRequest, mceSifRpcEndFunc, NULL)) {
+        SignalSema(requestSemaphore);
         return -91;
     }
     pendingOperation = CARD_FORMAT;
@@ -145,12 +145,12 @@ int sceMcUnformat(int port, int slot)
 {
     if (!cardClient.server)
         return -100;
-    if (pollSemaphore(requestSemaphore) < 0)
+    if (PollSema(requestSemaphore) < 0)
         return -200;
     fileRequest.port = port;
     fileRequest.slot = slot;
-    if (CALL_CARD_RPC(CARD_UNFORMAT, fileRequest, cardRequestComplete, NULL)) {
-        signalSemaphore(requestSemaphore);
+    if (CALL_CARD_RPC(CARD_UNFORMAT, fileRequest, mceSifRpcEndFunc, NULL)) {
+        SignalSema(requestSemaphore);
         return -91;
     }
     pendingOperation = CARD_UNFORMAT;
@@ -161,13 +161,13 @@ int sceMcSeek(int fd, int offset, int origin)
 {
     if (!cardClient.server)
         return -100;
-    if (pollSemaphore(requestSemaphore) < 0)
+    if (PollSema(requestSemaphore) < 0)
         return -200;
     fileRequest.fd = fd;
     fileRequest.offset = offset;
     fileRequest.origin = origin;
-    if (CALL_CARD_RPC(CARD_SEEK, fileRequest, cardRequestComplete, NULL)) {
-        signalSemaphore(requestSemaphore);
+    if (CALL_CARD_RPC(CARD_SEEK, fileRequest, mceSifRpcEndFunc, NULL)) {
+        SignalSema(requestSemaphore);
         return -91;
     }
     pendingOperation = CARD_SEEK;
@@ -178,11 +178,11 @@ int sceMcChangeThreadPriority(int priority)
 {
     if (!cardClient.server)
         return -100;
-    if (pollSemaphore(requestSemaphore) < 0)
+    if (PollSema(requestSemaphore) < 0)
         return -200;
     fileRequest.origin = priority;
-    if (CALL_CARD_RPC(CARD_CHANGE_PRIORITY, fileRequest, cardRequestComplete, NULL)) {
-        signalSemaphore(requestSemaphore);
+    if (CALL_CARD_RPC(CARD_CHANGE_PRIORITY, fileRequest, mceSifRpcEndFunc, NULL)) {
+        SignalSema(requestSemaphore);
         return -91;
     }
     pendingOperation = CARD_CHANGE_PRIORITY;
@@ -193,7 +193,7 @@ int sceMcRead(int fd, void *buffer, int count)
 {
     if (!cardClient.server)
         return -100;
-    if (pollSemaphore(requestSemaphore) < 0)
+    if (PollSema(requestSemaphore) < 0)
         return -200;
     fileRequest.fd = fd;
     fileRequest.buffer = buffer;
@@ -202,7 +202,7 @@ int sceMcRead(int fd, void *buffer, int count)
     sceSifWriteBackDCache(buffer, count);
     sceSifWriteBackDCache(readAlignment, sizeof(readAlignment));
     if (CALL_CARD_RPC(CARD_READ, fileRequest, mceIntrReadFixAlign, readAlignment)) {
-        signalSemaphore(requestSemaphore);
+        SignalSema(requestSemaphore);
         return -91;
     }
     pendingOperation = CARD_READ;
@@ -213,18 +213,18 @@ int sceMcGetEntSpace(int port, int slot, const char *path)
 {
     if (!cardClient.server)
         return -100;
-    if (pollSemaphore(requestSemaphore) < 0)
+    if (PollSema(requestSemaphore) < 0)
         return -200;
     if (!path || !*path) {
-        signalSemaphore(requestSemaphore);
+        SignalSema(requestSemaphore);
         return -210;
     }
     pathRequest.port = port;
     pathRequest.slot = slot;
     strncpy(pathRequest.name, path, sizeof(pathRequest.name) - 1);
     pathRequest.name[sizeof(pathRequest.name) - 1] = 0;
-    if (CALL_CARD_RPC(CARD_ENTRY_SPACE, pathRequest, cardRequestComplete, NULL)) {
-        signalSemaphore(requestSemaphore);
+    if (CALL_CARD_RPC(CARD_ENTRY_SPACE, pathRequest, mceSifRpcEndFunc, NULL)) {
+        SignalSema(requestSemaphore);
         return -91;
     }
     pendingOperation = CARD_ENTRY_SPACE;
@@ -235,10 +235,10 @@ int sceMcOpen(int port, int slot, const char *path, int flags)
 {
     if (!cardClient.server)
         return -100;
-    if (pollSemaphore(requestSemaphore) < 0)
+    if (PollSema(requestSemaphore) < 0)
         return -200;
     if (!path || !*path) {
-        signalSemaphore(requestSemaphore);
+        SignalSema(requestSemaphore);
         return -210;
     }
     strncpy(pathRequest.name, path, sizeof(pathRequest.name) - 1);
@@ -246,8 +246,8 @@ int sceMcOpen(int port, int slot, const char *path, int flags)
     pathRequest.flags = flags;
     pathRequest.port = port;
     pathRequest.slot = slot;
-    if (CALL_CARD_RPC(CARD_OPEN, pathRequest, cardRequestComplete, NULL)) {
-        signalSemaphore(requestSemaphore);
+    if (CALL_CARD_RPC(CARD_OPEN, pathRequest, mceSifRpcEndFunc, NULL)) {
+        SignalSema(requestSemaphore);
         return -91;
     }
     pendingOperation = CARD_OPEN;
@@ -258,10 +258,10 @@ int sceMcDelete(int port, int slot, const char *path)
 {
     if (!cardClient.server)
         return -100;
-    if (pollSemaphore(requestSemaphore) < 0)
+    if (PollSema(requestSemaphore) < 0)
         return -200;
     if (!path || !*path) {
-        signalSemaphore(requestSemaphore);
+        SignalSema(requestSemaphore);
         return -210;
     }
     strncpy(pathRequest.name, path, sizeof(pathRequest.name) - 1);
@@ -269,8 +269,8 @@ int sceMcDelete(int port, int slot, const char *path)
     pathRequest.port = port;
     pathRequest.slot = slot;
     pathRequest.flags = 0;
-    if (CALL_CARD_RPC(CARD_DELETE, pathRequest, cardRequestComplete, NULL)) {
-        signalSemaphore(requestSemaphore);
+    if (CALL_CARD_RPC(CARD_DELETE, pathRequest, mceSifRpcEndFunc, NULL)) {
+        SignalSema(requestSemaphore);
         return -91;
     }
     pendingOperation = CARD_DELETE;
@@ -281,10 +281,10 @@ int sceMcChdir(int port, int slot, const char *path, char *current)
 {
     if (!cardClient.server)
         return -100;
-    if (pollSemaphore(requestSemaphore) < 0)
+    if (PollSema(requestSemaphore) < 0)
         return -200;
     if (!path || !*path) {
-        signalSemaphore(requestSemaphore);
+        SignalSema(requestSemaphore);
         return -210;
     }
     pathRequest.port = port;
@@ -294,7 +294,7 @@ int sceMcChdir(int port, int slot, const char *path, char *current)
     pathRequest.name[sizeof(pathRequest.name) - 1] = 0;
     sceSifWriteBackDCache(directoryBuffer, sizeof(directoryBuffer));
     if (CALL_CARD_RPC(CARD_CHDIR, pathRequest, mceStorePwd, current)) {
-        signalSemaphore(requestSemaphore);
+        SignalSema(requestSemaphore);
         return -91;
     }
     pendingOperation = CARD_CHDIR;
@@ -305,10 +305,10 @@ int sceMcGetDir(int port, int slot, const char *path, int flags, int maxEntries,
 {
     if (!cardClient.server)
         return -100;
-    if (pollSemaphore(requestSemaphore) < 0)
+    if (PollSema(requestSemaphore) < 0)
         return -200;
     if (!path || !*path) {
-        signalSemaphore(requestSemaphore);
+        SignalSema(requestSemaphore);
         return -210;
     }
     pathRequest.port = port;
@@ -320,8 +320,8 @@ int sceMcGetDir(int port, int slot, const char *path, int flags, int maxEntries,
     pathRequest.name[sizeof(pathRequest.name) - 1] = 0;
     if (maxEntries >= 0)
         sceSifWriteBackDCache(table, maxEntries * sizeof(*table));
-    if (CALL_CARD_RPC(CARD_GET_DIR, pathRequest, cardRequestComplete, NULL)) {
-        signalSemaphore(requestSemaphore);
+    if (CALL_CARD_RPC(CARD_GET_DIR, pathRequest, mceSifRpcEndFunc, NULL)) {
+        SignalSema(requestSemaphore);
         return -91;
     }
     pendingOperation = CARD_GET_DIR;
@@ -332,10 +332,10 @@ int sceMcRename(int port, int slot, const char *path, const char *newName)
 {
     if (!cardClient.server)
         return -100;
-    if (pollSemaphore(requestSemaphore) < 0)
+    if (PollSema(requestSemaphore) < 0)
         return -200;
     if (!path || !*path || !newName) {
-        signalSemaphore(requestSemaphore);
+        SignalSema(requestSemaphore);
         return -210;
     }
     pathRequest.port = port;
@@ -345,9 +345,9 @@ int sceMcRename(int port, int slot, const char *path, const char *newName)
     pathRequest.name[sizeof(pathRequest.name) - 1] = 0;
     strncpy(fileInfo.name, newName, sizeof(fileInfo.name));
     pathRequest.table = &fileInfo;
-    flushCache(0);
-    if (CALL_CARD_RPC(CARD_SET_INFO, pathRequest, cardRequestComplete, NULL)) {
-        signalSemaphore(requestSemaphore);
+    FlushCache(0);
+    if (CALL_CARD_RPC(CARD_SET_INFO, pathRequest, mceSifRpcEndFunc, NULL)) {
+        SignalSema(requestSemaphore);
         return -91;
     }
     pendingOperation = CARD_RENAME;
@@ -358,7 +358,7 @@ int sceMcGetInfo(int port, int slot, int *type, int *freeSpace, int *formatted)
 {
     if (!cardClient.server)
         return -100;
-    if (pollSemaphore(requestSemaphore) < 0)
+    if (PollSema(requestSemaphore) < 0)
         return -200;
     fileRequest.port = port;
     fileRequest.slot = slot;
@@ -380,7 +380,7 @@ int sceMcGetInfo(int port, int slot, int *type, int *freeSpace, int *formatted)
     formattedOut = formatted;
     sceSifWriteBackDCache(readAlignment, sizeof(readAlignment));
     if (CALL_CARD_RPC(CARD_INFO, fileRequest, mceGetInfoApdx, readAlignment)) {
-        signalSemaphore(requestSemaphore);
+        SignalSema(requestSemaphore);
         return -91;
     }
     pendingOperation = CARD_INFO;
@@ -391,10 +391,10 @@ int sceMcSetFileInfo(int port, int slot, const char *path, const CardFileInfo *i
 {
     if (!cardClient.server)
         return -100;
-    if (pollSemaphore(requestSemaphore) < 0)
+    if (PollSema(requestSemaphore) < 0)
         return -200;
     if (!path || !*path) {
-        signalSemaphore(requestSemaphore);
+        SignalSema(requestSemaphore);
         return -210;
     }
     flags &= 7;
@@ -405,9 +405,9 @@ int sceMcSetFileInfo(int port, int slot, const char *path, const CardFileInfo *i
     pathRequest.table = &fileInfo;
     strncpy(pathRequest.name, path, sizeof(pathRequest.name) - 1);
     pathRequest.name[sizeof(pathRequest.name) - 1] = 0;
-    flushCache(0);
-    if (CALL_CARD_RPC(CARD_SET_INFO, pathRequest, cardRequestComplete, NULL)) {
-        signalSemaphore(requestSemaphore);
+    FlushCache(0);
+    if (CALL_CARD_RPC(CARD_SET_INFO, pathRequest, mceSifRpcEndFunc, NULL)) {
+        SignalSema(requestSemaphore);
         return -91;
     }
     pendingOperation = CARD_SET_INFO;
@@ -419,23 +419,23 @@ int sceMcGetSlotMax(int port)
 {
     if (!cardClient.server)
         return -100;
-    if (pollSemaphore(requestSemaphore) < 0)
+    if (PollSema(requestSemaphore) < 0)
         return -200;
     fileRequest.port = port;
     if (sceSifCallRpc(&cardClient, CARD_SLOT_MAX, 0, &fileRequest, sizeof(fileRequest),
                       &cardResult, sizeof(cardResult), NULL, NULL)) {
-        signalSemaphore(requestSemaphore);
+        SignalSema(requestSemaphore);
         return -91;
     }
-    signalSemaphore(requestSemaphore);
+    SignalSema(requestSemaphore);
     return cardResult;
 }
 
 int sceMcUdCheckNewCard(void)
 {
     if (sceSifCallRpc(&cardClient, CARD_CHECK_NEW, 0, &fileRequest, sizeof(fileRequest),
-                      &cardResult, sizeof(cardResult), cardRequestComplete, NULL)) {
-        debugPrint(checkNewCardError);
+                      &cardResult, sizeof(cardResult), mceSifRpcEndFunc, NULL)) {
+        scePrintf(checkNewCardError);
         return -91;
     }
     return cardResult;
@@ -447,7 +447,7 @@ void mceGetInfoApdx(void *buffer)
     if (cardTypeOut) *cardTypeOut = result[0];
     if (freeSpaceOut) *freeSpaceOut = result[1];
     if (formattedOut) *formattedOut = result[36];
-    signalFromInterrupt(completionSemaphore);
+    iSignalSema(completionSemaphore);
 }
 
 void mceStorePwd(void *out)
@@ -459,7 +459,7 @@ void mceStorePwd(void *out)
         memcpy(dest, UNCACHED(directoryBuffer), length);
         dest[length] = 0;
     }
-    signalFromInterrupt(completionSemaphore);
+    iSignalSema(completionSemaphore);
 }
 
 typedef struct {
@@ -490,7 +490,7 @@ void mceIntrReadFixAlign(void *alignment)
             *uncached++ = value;
         }
     }
-    signalFromInterrupt(completionSemaphore);
+    iSignalSema(completionSemaphore);
 }
 
 int sceMcWrite(int fd, unsigned char *buffer, int count)
@@ -499,7 +499,7 @@ int sceMcWrite(int fd, unsigned char *buffer, int count)
 
     if (!cardClient.server)
         return -100;
-    if (pollSemaphore(requestSemaphore) < 0)
+    if (PollSema(requestSemaphore) < 0)
         return -200;
     fileRequest.fd = fd;
     if (count <= 16) {
@@ -515,9 +515,9 @@ int sceMcWrite(int fd, unsigned char *buffer, int count)
     }
     for (i = 0; i < (u32)fileRequest.origin; ++i)
         fileRequest.inlineData[i] = buffer[i];
-    flushCache(0);
-    if (CALL_CARD_RPC(CARD_WRITE, fileRequest, cardRequestComplete, NULL)) {
-        signalSemaphore(requestSemaphore);
+    FlushCache(0);
+    if (CALL_CARD_RPC(CARD_WRITE, fileRequest, mceSifRpcEndFunc, NULL)) {
+        SignalSema(requestSemaphore);
         return -91;
     }
     pendingOperation = CARD_WRITE;

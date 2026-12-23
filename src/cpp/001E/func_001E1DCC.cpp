@@ -1,11 +1,12 @@
 // delete p, p a std::deque<T> with a non-trivial T (GCC 3.2 libstdc++ shape, placeholder names).
 // func_004C8C08 = deque iterator copy ctor (out of line), func_004C8C80 = __destroy_aux(first, last, __false_type),
 // func_004C742C = ~_Deque_base, _ZdlPv (0x0041A3B0) = operator delete.
+struct Elem { int a[8]; }; // the 32-byte record of func_001E1BB0.cpp; only pointers to it are used here
+struct __false_type {};
+
 #ifdef VERSION_SCPS_15096
 // std::vector<T> in the Japanese version: func_00463258 = __destroy_aux(first, last, __false_type),
 // func_005D9964 = ~_Vector_base.
-struct Elem { int a, b; };
-struct __false_type {};
 extern "C" {
 void func_00463258(Elem *first, Elem *last, __false_type) throw();
 void func_005D9964(void *base) throw();
@@ -28,8 +29,6 @@ struct vector : _Vector_base<T> {
 typedef vector<Elem> Container;
 #else
 template <class T> struct _Deque_iterator;
-struct Elem { int a, b; };
-struct __false_type {};
 extern "C" {
 void func_004C8C08(_Deque_iterator<Elem> *d, const _Deque_iterator<Elem> *s) throw();
 void func_004C8C80(_Deque_iterator<Elem> first, _Deque_iterator<Elem> last, __false_type) throw();
@@ -60,8 +59,6 @@ struct deque : _Deque_base<T> {
 typedef deque<Elem> Container;
 #endif
 struct Owner { Container *d; };
-
-
 
 extern "C" void func_001E1DCC(Owner *o)
 {

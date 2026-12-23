@@ -13,7 +13,7 @@ extern char D_0072B940[];
 extern char D_0072B950[];
 extern s32 D_006A1EA8;
 extern s32 D_006A1EAC;
-s32 func_00435AE0(SemaParam *);
+s32 CreateSema(SemaParam *);
 
 void supplement_crt0(void)
 {
@@ -26,6 +26,6 @@ void supplement_crt0(void)
     s2.max_count = 1;
     s2.init_count = 1;
     s2.option = (u32)D_0072B950;
-    D_006A1EA8 = func_00435AE0(&s1);
-    D_006A1EAC = func_00435AE0(&s2);
+    D_006A1EA8 = CreateSema(&s1);
+    D_006A1EAC = CreateSema(&s2);
 }

@@ -1,8 +1,8 @@
 #include "common.h"
 
-extern "C" s32 func_0038DBF8(...);
+extern "C" void func_0038DBF8(s32, f32, u8);
 
-extern "C" void func_0038B164(s32 arg0, s32 arg1) {
+extern "C" void func_0038B164(s32 arg0, s32 arg1, f32 arg2) {
   s32 new_var3;
   u8 *temp_13;
   s32 *new_var2;
@@ -15,6 +15,6 @@ extern "C" void func_0038B164(s32 arg0, s32 arg1) {
   if ((*((s32 *) new_var4)) != 5)
   {
     new_var2 = (s32 *) (((u8 *) temp_13) + 8);
-    func_0038DBF8(*new_var2, 0);
+    func_0038DBF8(*new_var2, arg2, 0);
   }
 }

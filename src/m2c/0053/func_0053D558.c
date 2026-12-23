@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void *func_0044E280();                       /* extern */
+void *func_0044E280();
 
 void *func_00101584();
 typedef struct Node53D558 { void *a; void *b; } Node53D558;

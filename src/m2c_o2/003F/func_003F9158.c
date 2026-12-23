@@ -39,7 +39,7 @@ typedef struct Snd {
 } Snd;
 
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 s32 func_00403808(s32 id);
 Snd *func_00403410(s32 id);
 s32 func_003FE070(s32 *out, s32 owner);
@@ -234,7 +234,7 @@ s32 func_003F9158(s32 id, s32 cmd, s32 val, s32 val2)
         }
     }
     if (intr) {
-        func_0043FBF0();
+        EIntr();
     }
     return 0;
 }

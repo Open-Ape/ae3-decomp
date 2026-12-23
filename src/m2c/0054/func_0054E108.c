@@ -1,5 +1,5 @@
 /* Reads the chosen save file, unpacks it and hands its contents to the game. */
-#include "common.h"
+#include "save_names.h"
 #include <stdio.h>
 
 /* Inferred from the save read steps and the header fields used by the save writer. */
@@ -39,8 +39,6 @@ extern Request D_00771530;
 extern Settings D_00693A28;
 extern const char D_006FCE10[], D_006FCDE0[];
 
-const char *func_002CF278(void);
-const char *func_002CF2B8(void);
 void func_002565D8(Request *);
 void func_002569E0(Request *, const char *);
 s32 func_00256A60(Request *, const char *, void *, s32);
@@ -71,11 +69,7 @@ void func_0054E108(Screen *self)
 
     switch (self->load.step) {
     case 0: {
-#ifdef VERSION_SCPS_15096
-        const char *path = "BISCPS-15096-M00";
-#else
-        const char *path = func_002CF278();
-#endif
+        const char *path = MGS_FOLDER_NAME;
         func_002569E0(storage(), path);
         if (!state->buffer)
             state->buffer = func_0036EDAC(0x8000, D_006FCE10, D_006FCDE0);
@@ -84,11 +78,7 @@ void func_0054E108(Screen *self)
     }
     case 1: {
         char name[32];
-#ifdef VERSION_SCPS_15096
-        sprintf(name, "BISCPS-15096-M0%d", self->slot);
-#else
-        sprintf(name, func_002CF2B8(), self->slot);
-#endif
+        sprintf(name, MGS_SAVE_NAME, self->slot);
         SaveFile *buffer = state->buffer;
         s32 size = header.size + 0x10;
         if (func_00256A60(storage(), name, buffer, size) & 0xFF)

@@ -9,7 +9,7 @@ extern const StreamType D_0069E3B8[];
 #define STREAM_ID(id) ((u64)(id) << 24)
 
 /* Identify the stream class and channel in a packed MPEG program-stream ID. */
-int func_0040A748(int *type, int *channel, u64 stream)
+int _sceMpegId2type(int *type, int *channel, u64 stream)
 {
     int found = 0;
     unsigned i;

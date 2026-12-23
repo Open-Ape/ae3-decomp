@@ -9,7 +9,11 @@ register Vec unit asm("vf0");
 struct Matrix { Vec x, y, z, w; };
 struct Name { s128 lo, hi; };
 /* The handle is copied as one unaligned word. */
-struct Handle { char id[4]; };
+/* The nontrivial copy returns it through a hidden pointer, the first parameter in the definition of func_00165518. */
+struct Handle {
+    char id[4];
+    Handle(const Handle &h) { *this = h; }
+};
 struct Motion { s128 direction, position; };
 
 /* Layout inferred from the update calls and field accesses. */

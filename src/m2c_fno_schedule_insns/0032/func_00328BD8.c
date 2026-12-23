@@ -1,6 +1,7 @@
 /* matching device: -Os -G0 -fno-schedule-insns for this schedule. */
 #include "common.h"
 #include "m2c_macros.h"
+#include "voice_line.h"
 void *_Znwj(u32);
 void func_0032593C(void *, u128, void *);
 /* matching device: const constrains load placement for D_00697154. */
@@ -31,11 +32,7 @@ void *func_00328BD8(void *owner) {
     M2C_FIELD(s, f32 *, 0x14C) = height;
     M2C_FIELD(s, f32 *, 0x144) = 11.0f;
     M2C_FIELD(s, f32 *, 0x148) = 16.0f;
-#ifdef VERSION_SCPS_15096
-    M2C_FIELD(s, s32 *, 0x154) = 0x2C;
-#else
-    M2C_FIELD(s, s32 *, 0x154) = 0x2D;
-#endif
+    M2C_FIELD(s, s32 *, 0x154) = VOICE_LINE(45);
     secondary = ref + 0x84;
     M2C_FIELD(s, _Bool *, 0x98) = 0;
     M2C_FIELD(s, s32 **, 0x158) = &D_0070B720;

@@ -11,17 +11,7 @@ typedef struct {
     s16 actor[4];
 } Record;
 
-typedef struct {
-    s32 unk0;
-    f32 speed;
-    u8 unk8[8];
-    s32 frame;
-    u8 unk14[4];
-    f32 time;
-} Camera;
-
 extern u8 D_00632748;
-extern Camera *D_006A59F8;
 /* matching device: weak linkage keeps this load out of a branch delay slot. */
 extern void *D_006A5AA4 __attribute__((weak));
 extern void *D_006A5AA8;
@@ -60,7 +50,7 @@ extern void func_00498DA0(void *);
 /* Sets up the cinema cast and camera when the phase starts. */
 void func_00140054(void) {
     if (start(cinema())) {
-        Camera *camera;
+        CinemaClock *clock;
         void *cast;
         void *object;
         Selection *selection;
@@ -104,12 +94,13 @@ void func_00140054(void) {
                 func_0011866C(D_006A5AA4, i);
             }
         }
-        camera = D_006A59F8;
-        camera->frame = 0;
+        /* Not set_clock(): the time is stored last here. */
+        clock = D_006A59F8;
+        clock->frame = 0;
 #ifndef VERSION_SCPS_15096
-        camera->time = 0.0f;
+        clock->position = 0.0f;
 #endif
-        camera->speed = 0.016666666f;
+        clock->seconds = 0.016666666f;
         D_007308AC = -1;
         D_007308A0 = 0;
         D_007308A4 = 0;

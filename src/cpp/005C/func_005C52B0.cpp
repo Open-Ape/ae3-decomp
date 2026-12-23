@@ -37,7 +37,6 @@ void func_00379044(void *, void *);
 f32 func_0037A6E4(Timer *);
 void func_0037A738(Timer *, f32);
 s128 *func_0037FEF8(void *);
-/* matching device: the matched definition takes (Name *, s32); this call also passes a position and a scale. */
 void func_0037A84C(const Name &, s128, f32);
 /* matching device: the matched definition declares the second argument as s32. */
 void func_005C54C4(void *, Self *, void *);

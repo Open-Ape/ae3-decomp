@@ -1,13 +1,13 @@
 /* matching device: -fno-optimize-sibling-calls preserves the retail instruction order. */
 #include "common.h"
 #include "m2c_macros.h"
-f32 func_00163C88(void *);                          /* extern */
-void func_001641A0(void *);                      /* extern */
-f32 func_001642B0(void *);                          /* extern */
+f32 func_00163C88(void *);
+void func_001641A0(void *);
+f32 func_001642B0(void *);
 /* The caller sets f12 before the conditional call. */
-void func_001643F4(void *, f32);                 /* extern */
-void func_00164608(void *);                            /* extern */
-void func_0049E830(s32, f32);                    /* extern */
+void func_001643F4(void *, f32);
+void func_00164608(void *);
+void func_0049E830(s32, f32);
 extern u8 D_0063D576;
 
 void func_00164084(void *self, f32 scale) {

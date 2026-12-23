@@ -1,4 +1,5 @@
 #include "common.h"
+#include "voice_line.h"
 
 /* Layouts inferred from the calls and field accesses. Field names are guesses. */
 struct Actor {
@@ -82,11 +83,7 @@ extern "C" void func_0059081C(Action *self)
     func_0031AF8C(func_00344DA0(actor), &clip, 5, 1.0f)->part->enabled = 1;
     func_00329374(D_00697158, 1, HasHits(self->owner));
     D_00697158->hidden = false;
-#ifdef VERSION_SCPS_15096
-    func_003497A8(sound, 0x2F);
-#else
-    func_003497A8(sound, 0x30);
-#endif
+    func_003497A8(sound, VOICE_LINE(48));
     func_00349B50(sound, D_0070C478);
     func_0020C0F8(0.3f, 2.0f, 0.3f, 0.0f);
     func_00348C24(sound, 4);

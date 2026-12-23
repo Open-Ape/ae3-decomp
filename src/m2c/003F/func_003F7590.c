@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_00402780(s64, s32);                        /* extern */
+s32 func_00402780(s64, s32);
 
 s32 func_003F7590(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x2CC) = arg1;

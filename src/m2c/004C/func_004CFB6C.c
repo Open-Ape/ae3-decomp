@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK free(u32);                                  /* extern */
+M2C_UNK free(u32);
 
 void func_004CFB6C(void *arg0) {
     u32 temp_a0;

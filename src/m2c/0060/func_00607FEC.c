@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_0037A8AC(s32);                             /* extern */
+s32 func_0037A8AC(s32);
 
 void func_00607FEC(void *arg0, s32 arg1) {
     if (func_0037A8AC(arg1) != 0) {

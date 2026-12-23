@@ -18,7 +18,7 @@ struct Obj_0045167C {
 extern "C" {
 extern char D_006BA018[];
 extern char D_006BA388[];
-s32 func_00450C48();
+s32 func_00450C48(Obj_0045167C *);
 Actor_0045167C *func_0020B130(Name *);
 s32 func_0010F818(void *, s32);
 char *func_0010F834(void *, s32);
@@ -27,7 +27,7 @@ char *strcpy(char *, const char *);
 
 extern "C" char *func_0045167C(Obj_0045167C *self)
 {
-    if (func_00450C48() == 0) {
+    if (func_00450C48(self) == 0) {
         return D_006BA018;
     }
     void *table = func_0020B130(&self->name)->table;

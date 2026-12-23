@@ -1,10 +1,10 @@
 /* matching device: -fforce-addr for retail instruction order */
 #include "common.h"
 #include "m2c_macros.h"
-void _ZdlPv(void *);                             /* extern */
+void _ZdlPv(void *);
 void func_00165220();
 void func_0020B3B8();
-M2C_UNK func_00275C90(void *);                      /* extern */
+M2C_UNK func_00275C90(void *);
 void func_003122E0();
 void func_003154D8();
 void func_00316750();

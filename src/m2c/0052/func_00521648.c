@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s8 *func_0036D6F4();                /* extern */
-s32 func_005221C4();                      /* static */
+s8 *func_0036D6F4();
+s32 func_005221C4();
 
 s32 func_00521648(M2C_UNK **arg0, s8 *arg1) {
     s32 var_t7;

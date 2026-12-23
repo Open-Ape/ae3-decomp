@@ -75,7 +75,6 @@ struct ByteParam : Param {
     }
 };
 
-
 extern char D_006A5DE8[];
 struct Base {
     void *table;

@@ -7,7 +7,7 @@ typedef struct {
 } Pad2Port;
 
 extern Pad2Port D_007525D0[];
-s32 func_004363D8(void *start, void *end);
+s32 SyncDCache(void *start, void *end);
 
 void *scePad2GetSide(s32 port)
 {
@@ -15,6 +15,6 @@ void *scePad2GetSide(s32 port)
 
     side[0] = D_007525D0[port].buf;
     side[1] = side[0] + 0x80;
-    func_004363D8(side[0], side[0] + 0xFF);
+    SyncDCache(side[0], side[0] + 0xFF);
     return side[*(s32 *)(side[0] + 0x7C) < *(s32 *)(side[1] + 0x7C)];
 }

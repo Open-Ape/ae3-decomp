@@ -10,7 +10,7 @@ extern u8 *D_0062EB98;
 extern s32 D_0062EB9C;
 extern s32 D_0062EBA0;
 extern s32 DIntr(void);
-extern s32 func_0043FBF0(void);
+extern s32 EIntr(void);
 
 s32 func_00101334(s32 id)
 {
@@ -28,7 +28,7 @@ s32 func_00101334(s32 id)
         ret = -1;
     }
     if (st != 0) {
-        func_0043FBF0();
+        EIntr();
     }
     return ret;
 }

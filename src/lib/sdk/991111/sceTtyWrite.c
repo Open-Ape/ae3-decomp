@@ -24,9 +24,9 @@ extern volatile TtyState D_0076A110;
 extern TtyPkt D_0076A140;
 
 int DIntr(void);
-int func_0043FBF0(void);
-int func_00436E30(int s, char dest);
-void func_00436E60(int s);
+int EIntr(void);
+int sceDeci2ReqSend(int s, char dest);
+void sceDeci2Poll(int s);
 
 int sceTtyWrite(const char *buf, int len)
 {
@@ -58,15 +58,15 @@ int sceTtyWrite(const char *buf, int len)
     }
     D_0076A110.len = i + 12;
     pkt->deci2.len = D_0076A110.len;
-    if (func_00436E30(D_0076A110.socket, pkt->deci2.dst) < 0) {
+    if (sceDeci2ReqSend(D_0076A110.socket, pkt->deci2.dst) < 0) {
         D_0076A110.wait = 0;
         if (oldei)
-            func_0043FBF0();
+            EIntr();
         return -1;
     }
     while (D_0076A110.wait)
-        func_00436E60(D_0076A110.socket);
+        sceDeci2Poll(D_0076A110.socket);
     if (oldei)
-        func_0043FBF0();
+        EIntr();
     return n;
 }

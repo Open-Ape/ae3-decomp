@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 struct Name;
-struct Matrix_00277E6C func_00277E6C(void *, const struct Name *); /* extern */
+struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);
 extern s32 D_00693A4C;
 typedef struct { u8 pad[0x20]; u16 unk20; u8 pad2[0xE]; } S41740;
 extern S41740 D_00741740[];

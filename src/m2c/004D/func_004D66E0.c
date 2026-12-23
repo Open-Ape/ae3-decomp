@@ -3,7 +3,7 @@
 
 void func_00203660();
 void *func_00207F78(void);
-void func_0020C2F4(const void *, s32);
+void *func_0020C2F4(const void *, s32);
 s32 func_00236634(void);
 s32 func_00236878();
 s32 func_00236928();
@@ -15,7 +15,7 @@ typedef struct { s128 a, b; } Name;
 extern const Name D_006DF0F0;
 extern M2C_UNK D_00649910;
 
-void func_004D66E0(void) {
+void *func_004D66E0(void) {
     Name name;
     void *item;
 
@@ -29,9 +29,9 @@ void func_004D66E0(void) {
     }
     if ((func_00236878() != 0) || (func_00236928() != 0)) {
         item = (void *)func_00290FF0(func_00207F78());
-        func_0020C2F4(item, func_00236634());
+        return func_0020C2F4(item, func_00236634());
     } else {
         name = D_006DF0F0;
-        func_0020C2F4(&name, 0);
+        return func_0020C2F4(&name, 0);
     }
 }

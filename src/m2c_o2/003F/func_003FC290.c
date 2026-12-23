@@ -4,7 +4,7 @@
    entry matches (a, b, c), with the entry's word at +8; the loop after it is empty (its body was compiled out). */
 
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 s32 func_00403118(void *);
 s32 sh_next_class(void);
 s32 func_00403808(s32);
@@ -33,7 +33,7 @@ void func_003FC290(s32 a, s32 b, s32 c)
         }
     }
     if (intr != 0) {
-        func_0043FBF0();
+        EIntr();
     }
     for (i = 1; i < n; i++) {
     }

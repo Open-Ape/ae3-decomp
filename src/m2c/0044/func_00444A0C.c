@@ -1,12 +1,12 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_0044496C(s32);                         /* extern */
+void func_0044496C(u8 *self, f32 value);
 
-void func_00444A0C(s32 arg0) {
+void func_00444A0C(u8 *self, f32 value) {
 #ifdef VERSION_SCPS_15096
-    func_0044496C(arg0 - 0x12C);
+    func_0044496C(self - 0x12C, value);
 #else
-    func_0044496C(arg0 - 8);
+    func_0044496C(self - 8, value);
 #endif
 }

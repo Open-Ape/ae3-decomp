@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_ee_packed.h"
+
 typedef float Vec __attribute__((vector_size(16)));
 
 /* matching device: retain the original upper pair while inserting Y */

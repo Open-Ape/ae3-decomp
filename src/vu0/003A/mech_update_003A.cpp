@@ -23,7 +23,12 @@ struct Pad {
     bool isPressed(u32 mask) const { return (pressed & mask) != 0; }
 };
 /* The handle is copied as one unaligned word. */
-struct Handle { char id[4]; };
+/* The nontrivial copy returns it through a hidden pointer, the first parameter in the definitions of
+   func_0016563C and func_00165578. */
+struct Handle {
+    char id[4];
+    Handle(const Handle &h) { *this = h; }
+};
 struct Point {
     s128 q;
     Point() {}
@@ -96,9 +101,7 @@ s32 func_002564AC(void *, const Name &, Matrix *);
 /* matching device: this call passes more arguments than the matched definition takes. */
 void func_00256490(void *, s32, Matrix *);
 Name func_0035AB88(const char *);
-/* matching device: the result pointer is implicit here and explicit in the matched definition. */
 Handle func_0016563C(const Name &, const Matrix *);
-/* matching device: the result pointer is implicit here and explicit in the matched definition. */
 Handle func_00165578(const Name &, s128);
 s32 func_001651E4(Handle *);
 void *func_001652A8(Handle *);
@@ -110,12 +113,12 @@ void func_00619918(f32 *);
 f32 func_003A5E1C(Owner *);
 f32 func_003A5F8C(f32);
 f32 func_003A6694(void *);
-s32 func_003A668C(void *);
+u8 func_003A668C(void *);
 void func_003A63F0(void *, s128, s128);
 void func_003A58E4(Params *, const void *);
 void func_003A4604(Params *);
 void func_0020AF68(Owner *);
-s32 func_003A6A90(void *);
+u8 func_003A6A90(void *);
 f32 func_003A69F4(void *);
 void func_0026B524(void *, s32);
 void func_0026AEEC(void *, s128, f32);

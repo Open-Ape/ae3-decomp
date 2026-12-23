@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "voice_line.h"
 
 /* matching device: -fno-optimize-sibling-calls keeps both exits in the shared epilogue. */
 typedef int Words __attribute__((vector_size(16)));
@@ -44,11 +45,7 @@ extern "C" void func_005A1AF4(Self *self)
 {
     u8 *body = self->body;
     if (--self->timer == 0) {
-#ifdef VERSION_SCPS_15096
-        func_003497A8(body + 0x3D0, 0x27);
-#else
-        func_003497A8(body + 0x3D0, 0x28);
-#endif
+        func_003497A8(body + 0x3D0, VOICE_LINE(40));
         func_00349B2C(body + 0x3D0, D_0070F7B0);
         func_003489A8(self->body + 0x3D0);
     }

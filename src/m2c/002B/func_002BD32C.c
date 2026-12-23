@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_0054286C(s32, s32);                        /* extern */
+s32 func_0054286C(s32, s32);
 extern s32 D_00692720;
 
 s32 func_002BD32C(s32 arg0) {

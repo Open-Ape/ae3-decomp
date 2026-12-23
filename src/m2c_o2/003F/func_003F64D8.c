@@ -12,7 +12,7 @@ typedef struct {
 extern Entry18 D_00746EC0[];
 
 s32 DIntr(void);
-s32 func_0043FBF0(void); /* EIntr */
+s32 EIntr(void);
 
 /* Sets field 8 of entry idx with interrupts disabled; returns the old value. */
 s32 func_003F64D8(s32 idx, s32 val)
@@ -22,6 +22,6 @@ s32 func_003F64D8(s32 idx, s32 val)
     s32 old = e->unk8;
     e->unk8 = val;
     if (intr)
-        func_0043FBF0();
+        EIntr();
     return old;
 }

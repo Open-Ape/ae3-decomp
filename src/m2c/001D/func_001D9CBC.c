@@ -11,14 +11,14 @@ extern Entry D_0063F6F8[];
 
 char *strchr(const char *, s32);
 s32 strcmp(const char *, const char *);
-s32 func_0043ECE0(const char *, s32, s32);
+s32 sceSifLoadModule(const char *, s32, s32);
 s32 func_001D9B70(s32, s32, s32, s32);
 
 s32 func_001D9CBC(const char *s, s32 a1, s32 a2) {
     s32 ret = -1;
     s32 i;
     if (strchr(s, ':')) {
-        ret = func_0043ECE0(s, a1, a2);
+        ret = sceSifLoadModule(s, a1, a2);
     } else {
         for (i = 0; i < D_0063F6F4; i++) {
             Entry *e = &D_0063F6F8[i];

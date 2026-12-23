@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_ee_packed.h"
 #include "random_range.h"
+#include "voice_line.h"
 
 namespace {
 /* Layout inferred from the shot setup of this action. */
@@ -126,11 +127,7 @@ void func_00589A1C(Action *self)
         asm("" : "+j"(gap) : "j"(from));
         Vec dir = normalize(gap, &length);
         s128 direction = (s128)dir;
-#ifdef VERSION_SCPS_15096
-        func_003497A8(actor->sound, 0x2C);
-#else
-        func_003497A8(actor->sound, 0x2D);
-#endif
+        func_003497A8(actor->sound, VOICE_LINE(45));
         shot.flagC = false;
         shot.flagD = false;
         shot.width = 0.22f;

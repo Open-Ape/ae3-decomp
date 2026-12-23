@@ -13,7 +13,7 @@ extern Hdr *D_00744DB4;
 extern s32 D_00698E38;
 
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 s32 func_0036E1C4(Hdr *);
 s32 func_0036EE38(void);
 
@@ -28,7 +28,7 @@ void *func_0036E368(u32 nbytes)
         if (p->size < nunits) {
             if (p == D_00744DB8) {
                 if (r)
-                    func_0043FBF0();
+                    EIntr();
                 func_0036EE38();
                 return 0;
             }
@@ -48,7 +48,7 @@ void *func_0036E368(u32 nbytes)
             D_00744DB8 = D_00744DB4;
             D_00698E38++;
             if (r)
-                func_0043FBF0();
+                EIntr();
             return p + 1;
         }
         prevp = p;

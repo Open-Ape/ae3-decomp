@@ -1,5 +1,6 @@
 #include "common.h"
 #include "random_range.h"
+#include "voice_line.h"
 
 namespace {
 
@@ -65,13 +66,6 @@ s32 func_0034AB70();
 s32 func_00350988();
 void func_003497A8(void *, s32);
 
-/* A line of the player's voice. The later versions have one more line before it in the table. */
-#ifdef VERSION_SCPS_15096
-enum { VOICE_LINE = 32 };
-#else
-enum { VOICE_LINE = 33 };
-#endif
-
 void func_0034D9D4(Action *self)
 {
     self->total = randomRange(50.0f, 54.0f) * D_00635488;
@@ -94,7 +88,7 @@ void func_0034D9D4(Action *self)
     self->effect = D_00712C88;
     self->event = D_00697C80;
     if (func_00221668(func_00352868(body->group->items[body->group->index]))) {
-        func_003497A8(body->sound, VOICE_LINE);
+        func_003497A8(body->sound, VOICE_LINE(33));
         return;
     }
     Motions motions = D_00712C38;

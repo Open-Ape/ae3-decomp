@@ -27,17 +27,17 @@ extern TtyData D_0076A110;
 extern u8 D_0076A140[];
 extern u8 D_0076A280[];
 
-s32 func_00435D60(s32);
+s32 FlushCache(s32);
 s32 sceDeci2Open(u16 protocol, void *opt, void (*handler)(s32, s32, void *));
 void sceTtyHandler(s32 event, s32 param, void *opt);
-s32 func_00436FF8(s32);
+s32 QueueInit(s32);
 
 s32 sceTtyInit(void)
 {
     TtyData *t;
     TtyPacket *p;
 
-    func_00435D60(0);
+    FlushCache(0);
     t = &D_0076A110;
     D_0076A110.socket = sceDeci2Open(0x210, t, sceTtyHandler);
     if (D_0076A110.socket < 0) {
@@ -53,6 +53,6 @@ s32 sceTtyInit(void)
     p->hdr.destination = 'H';
     p->hdr.reserved = 0;
     p->id = 0;
-    t->sema = func_00436FF8(0x100);
+    t->sema = QueueInit(0x100);
     return 1;
 }

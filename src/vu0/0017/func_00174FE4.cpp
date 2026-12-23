@@ -42,7 +42,7 @@ struct Actor {
     u8 pad8C[4];
     bool active;
     u8 pad91[0xA8 - 0x91];
-    f32 delay, power;
+    f32 health, damage;
     u8 padB0[0x10];
     f32 time;
     u8 padC4[0x200 - 0xC4];
@@ -134,7 +134,7 @@ extern "C" s32 func_00174FE4(Self *self, void *ctx)
             const void *joint = func_004A06CC();
             Matrix world = func_00277E6C(self->actor->body, joint);
             func_0020A7C8(&world.w, 0, self->actor->header->sound, 0);
-            self->actor->power > STRONG_HIT ? spawn(Name(strong(D_006CE6A0)), world) : spawn(Name(D_006CE6C0), world);
+            self->actor->damage > STRONG_HIT ? spawn(Name(strong(D_006CE6A0)), world) : spawn(Name(D_006CE6C0), world);
             func_0036252C(Text(D_006CE6E0), world.w, 64, 64, 0, 0, 0, 1.0f);
             func_0017C39C(ctx, 6);
         }
@@ -146,7 +146,7 @@ extern "C" s32 func_00174FE4(Self *self, void *ctx)
         advance(&self->third);
     }
     func_002782E0(self->actor->body);
-    if (self->actor->delay > 0.0f) {
+    if (self->actor->health > 0.0f) {
         s128 input = self->actor->body->position;
         s128 adjusted = func_00186868(self->actor->walker, &input);
         func_00276234(self->actor->body, &adjusted);

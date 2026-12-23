@@ -10,35 +10,36 @@ static inline v4si Vec4(f32 x, f32 y, f32 z, f32 w)
     return __builtin_mips5900_ppacw(zw, xy);
 }
 
-struct Label {
+struct StyleName {
     char text[0x20];
-    Label &operator=(const char *s)
+    StyleName &operator=(const char *s)
     {
         snprintf(text, 0x20, s);
         return *this;
     }
 };
+/* The class TextMessage (include/text_message.h) with the name of the style as a class of its own. */
 struct B_002B55CC {
-    v4si pos;
-    v4si scale;
-    Label name;
-    s32 f40;
-    f32 f44;
-    bool f48, f49, f4A, f4B, f4C, f4D;
+    v4si place;
+    v4si size;
+    StyleName styleName;
+    s32 handle;
+    f32 opacity;
+    bool stays, instant, fadesIn, visible, showsNextPage, centred;
     B_002B55CC();
 };
 
 B_002B55CC::B_002B55CC()
 {
-    f40 = 0;
-    f44 = 1.0f;
-    f48 = true;
-    f49 = true;
-    f4A = false;
-    f4B = true;
-    f4C = true;
-    pos = Vec4(0.0f, 0.0f, 0.0f, 1.0f);
-    scale = Vec4(1.0f, 1.0f, 1.0f, 1.0f);
-    f4D = false;
-    name = "conte";
+    handle = 0;
+    opacity = 1.0f;
+    stays = true;
+    instant = true;
+    fadesIn = false;
+    visible = true;
+    showsNextPage = true;
+    place = Vec4(0.0f, 0.0f, 0.0f, 1.0f);
+    size = Vec4(1.0f, 1.0f, 1.0f, 1.0f);
+    centred = false;
+    styleName = "conte";
 }

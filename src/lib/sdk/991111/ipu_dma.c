@@ -18,7 +18,7 @@ typedef struct {
     u32 bitPointer, ipuControl;
 } IpuDmaState;
 void setD3_CHCR(u32 control);
-void func_00412590(u32 control);
+void setD4_CHCR_00412590(u32 control);
 
 int sceIpuSync(int mode, int unused)
 {
@@ -43,7 +43,7 @@ int sceIpuSync(int mode, int unused)
 void sceIpuStopDMA(IpuDmaState *s)
 {
     u32 status;
-    func_00412590(1);
+    setD4_CHCR_00412590(1);
     s->inAddress = D4_MADR;
     s->inTag = D4_TADR;
     s->inCount = D4_QWC;
@@ -85,6 +85,6 @@ void sceIpuRestartDMA(IpuDmaState *s)
         D4_MADR = address;
         D4_TADR = s->inTag;
         D4_QWC = count;
-        func_00412590(s->inControl | 0x100);
+        setD4_CHCR_00412590(s->inControl | 0x100);
     }
 }

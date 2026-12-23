@@ -20,13 +20,13 @@ extern u8 D_0076B740[0x800];
 extern RpcData D_0076BF40;
 
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 void sceSifInitCmd(void);
 void *sceSifAddCmdHandler(u32 cid, void *handler, void *data);
-s32 func_00435EF0(u32 reg);
-s32 func_00435EE0(u32 reg, s32 val);
-u32 func_00438E28(u32 cid, void *pkt, u32 size, void *src, void *dst, u32 len);
-s32 func_004388F8(s32 reg);
+s32 sceSifGetReg(u32 reg);
+s32 sceSifSetReg(u32 reg, s32 val);
+u32 sceSifSendCmd(u32 cid, void *pkt, u32 size, void *src, void *dst, u32 len);
+s32 sceSifGetSreg(s32 reg);
 
 void _request_end(void *, void *);
 void _request_bind(void *, void *);
@@ -41,11 +41,11 @@ void sceSifInitRpc(u32 mode)
 
     DIntr();
     if (D_006A1794) {
-        func_0043FBF0();
+        EIntr();
         return;
     }
     D_006A1794 = 1;
-    func_0043FBF0();
+    EIntr();
 
     sceSifInitCmd();
 
@@ -65,14 +65,14 @@ void sceSifInitRpc(u32 mode)
     sceSifAddCmdHandler(0x80000009, _request_bind, &D_0076BF40);
     sceSifAddCmdHandler(0x8000000A, _request_call, &D_0076BF40);
     sceSifAddCmdHandler(0x8000000C, _request_rdata, &D_0076BF40);
-    func_0043FBF0();
+    EIntr();
 
-    if (func_00435EF0(0x80000002))
+    if (sceSifGetReg(0x80000002))
         return;
     cmdp = &D_0076A740[16];
     cmdp[3] = 1;
-    func_00438E28(0x80000002, cmdp, 16, 0, 0, 0);
-    while (func_004388F8(0) == 0)
+    sceSifSendCmd(0x80000002, cmdp, 16, 0, 0, 0);
+    while (sceSifGetSreg(0) == 0)
         ;
-    func_00435EE0(0x80000002, 1);
+    sceSifSetReg(0x80000002, 1);
 }

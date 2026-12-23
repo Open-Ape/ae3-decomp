@@ -8,7 +8,7 @@ typedef struct {
     volatile u32 count;
 } DmaChannel;
 
-u32 dmaAddress(void *memory) __asm__("func_00412C50");
+u32 CheckAddress(void *memory);
 void WaitDma(DmaChannel *channel);
 
 enum {
@@ -35,7 +35,7 @@ static inline void startTransfer(DmaChannel *channel, u32 count, int mode, int s
 
 void sceDmaSendN(DmaChannel *channel, void *memory, u32 count)
 {
-    u32 address = dmaAddress(memory);
+    u32 address = CheckAddress(memory);
 
     WaitDma(channel);
     if (channel->address != 0xffffffffU)
@@ -45,7 +45,7 @@ void sceDmaSendN(DmaChannel *channel, void *memory, u32 count)
 
 void sceDmaSendI(DmaChannel *channel, void *memory, u32 count)
 {
-    u32 address = dmaAddress(memory);
+    u32 address = CheckAddress(memory);
 
     WaitDma(channel);
     if (channel->address != 0xffffffffU)
@@ -61,7 +61,7 @@ void sceDmaRecv(DmaChannel *channel)
 
 void sceDmaRecvN(DmaChannel *channel, void *memory, u32 count)
 {
-    u32 address = dmaAddress(memory);
+    u32 address = CheckAddress(memory);
 
     WaitDma(channel);
     if (channel->address != 0xffffffffU)
@@ -71,7 +71,7 @@ void sceDmaRecvN(DmaChannel *channel, void *memory, u32 count)
 
 void sceDmaRecvI(DmaChannel *channel, void *memory, u32 count)
 {
-    u32 address = dmaAddress(memory);
+    u32 address = CheckAddress(memory);
 
     WaitDma(channel);
     if (channel->address != 0xffffffffU)

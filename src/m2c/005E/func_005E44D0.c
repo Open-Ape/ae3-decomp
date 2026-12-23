@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_0041A3B0(void *);                  /* extern */
+void func_0041A3B0(void *);
 extern void *D_006A2E98[];
 extern void *D_006A8A68[];
 

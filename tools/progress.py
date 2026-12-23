@@ -1,6 +1,6 @@
 """Progress report: how much of the executable's code is matched.
 
-usage: python3 tools/progress.py [--markdown] [--badge FILE] [--largest-unmatched N] [--complete]
+usage: python3 tools/progress.py [--markdown] [--largest-unmatched N] [--complete]
 
 Counts the functions that the split found in .text (asm/*.s, from `splat split`) and the matched ones: those that
 tools/build.sh reported as OK with no unresolved field (build/matched.txt). For another version, named in VERSION, both
@@ -8,11 +8,8 @@ are read from build/<version>/. Prints counts and the share of code bytes. Run t
 of matches is current.
 --complete fails, and lists what is missing, unless every function of the executable's .text is matched and nothing but
 padding lies outside the functions (tools/prepush.sh asks for this).
---badge FILE also writes a shields.io "endpoint" JSON, labelled with the version (tools/build.sh writes the badges in
-docs/progress*.json).
 """
 import argparse
-import json
 import pathlib
 import sys
 
@@ -57,7 +54,6 @@ def outside(sizes):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--markdown", action="store_true")
-    parser.add_argument("--badge", type=pathlib.Path, metavar="FILE")
     parser.add_argument("--largest-unmatched", type=int, metavar="N",
                         help="list the N largest unmatched function starts and their retail sizes")
     parser.add_argument("--complete", action="store_true", help="fail unless every function is matched")
@@ -71,12 +67,6 @@ def main():
     done = matched() & set(sizes)
     total_bytes = sum(sizes.values())
     done_bytes = sum(sizes[address] for address in done)
-    if args.badge:
-        badge = args.badge
-        share = 100.0 * len(done) / max(1, len(sizes))
-        label = LABELS.get(VERSION, VERSION)
-        badge.write_text(json.dumps({"schemaVersion": 1, "label": label, "message": f"{share:.2f}% of functions",
-                                     "color": "blue"}) + "\n", encoding="utf-8", newline="\n")
     if args.markdown:
         print("| | Matched | Total | Share |")
         print("|---|---|---|---|")

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_0026B3FC();                    /* extern */
+M2C_UNK func_0026B3FC();
 
 #define func_0026B3FC_call ((void (*)(s32, s32, s32))func_0026B3FC)
 

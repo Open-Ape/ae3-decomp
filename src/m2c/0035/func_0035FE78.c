@@ -1,29 +1,29 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_001BB944();                  /* extern */
-M2C_UNK func_001F0268();                  /* extern */
-M2C_UNK func_0035B740();                  /* extern */
-M2C_UNK func_00361E64();                            /* extern */
-M2C_UNK func_00362840();                            /* extern */
-M2C_UNK func_003628D8();                            /* extern */
-M2C_UNK func_00362ADC();                            /* extern */
-M2C_UNK func_003634C0();                            /* extern */
-M2C_UNK func_003634D8();                            /* extern */
-M2C_UNK func_0036439C();                            /* extern */
-M2C_UNK func_0036470C();                            /* extern */
-M2C_UNK func_00366708();                            /* extern */
-M2C_UNK func_00367FC4();                  /* extern */
-M2C_UNK func_00368008();                            /* extern */
-M2C_UNK func_00368040();                            /* extern */
-M2C_UNK func_003696C0();                  /* extern */
-M2C_UNK func_0036A7BC();                  /* extern */
-M2C_UNK func_0036EDE8();                      /* extern */
-M2C_UNK **func_003704E8();                       /* extern */
-s32 func_0037052C();                             /* extern */
-M2C_UNK func_0041A3B0();                  /* extern */
-M2C_UNK func_004C599C();                  /* extern */
-M2C_UNK func_004C59CC();    /* extern */
+M2C_UNK func_001BB944();
+M2C_UNK func_001F0268();
+M2C_UNK func_0035B740();
+M2C_UNK func_00361E64();
+M2C_UNK func_00362840();
+M2C_UNK func_003628D8();
+M2C_UNK func_00362ADC();
+M2C_UNK func_003634C0();
+M2C_UNK func_003634D8();
+M2C_UNK func_0036439C();
+M2C_UNK func_0036470C();
+M2C_UNK func_00366708();
+M2C_UNK func_00367FC4();
+M2C_UNK func_00368008();
+M2C_UNK func_00368040();
+M2C_UNK func_003696C0();
+M2C_UNK func_0036A7BC();
+M2C_UNK func_0036EDE8();
+M2C_UNK **func_003704E8();
+s32 func_0037052C();
+M2C_UNK func_0041A3B0();
+M2C_UNK func_004C599C();
+M2C_UNK func_004C59CC();
 extern M2C_UNK **D_00697D4C;
 extern M2C_UNK **D_00697F10;
 extern void *D_00697F2C;

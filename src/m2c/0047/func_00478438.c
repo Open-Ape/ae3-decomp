@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_002460BC();                                /* extern */
-M2C_UNK func_002464B0(void *, s32, f32, f32);       /* extern */
+s32 func_002460BC();
+M2C_UNK func_002464B0(void *, s32, f32, f32);
 
 void func_00478438(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x58) == 8) {

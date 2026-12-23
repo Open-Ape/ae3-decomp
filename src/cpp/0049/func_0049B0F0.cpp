@@ -29,7 +29,7 @@ void func_00626C68(String *s) throw();
 s32 func_0049B2FC(void *obj, s32 len, const char *p) throw();
 s32 func_001D9CBC(void *obj, s32 len, const char *p) throw();
 s32 func_0042BDA0(char *buf, s32 size, const char *fmt, const char *a, const char *b, void *obj) throw();
-s32 func_0043ECE0(char *buf, s32 len, const char *p) throw();
+s32 sceSifLoadModule(char *buf, s32 len, const char *p) throw();
 }
 
 struct String {
@@ -96,7 +96,7 @@ extern "C" s32 func_0049B0F0(void *obj, const char *a, const char *b, const char
     } else {
         char buf[0x400];
         func_0042BDA0(buf, 0x400, D_006CD2D0, D_006CD218, D_006CD240, obj);
-        r = func_0043ECE0(buf, len, p);
+        r = sceSifLoadModule(buf, len, p);
     }
     return r;
 }

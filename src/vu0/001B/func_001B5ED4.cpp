@@ -18,7 +18,7 @@ extern u8 D_006354E0, D_006354E9;
 extern s8 D_0072C6C8;
 extern Draw D_0072C6E0;
 extern const Edge D_006D5B68[];
-void func_001B5CE0(Point *);
+void func_001B5CE0(Point *, f32, f32);
 void func_002478EC(Draw *);
 void func_00248AF4(Draw *, s32);
 void func_00248B10(Draw *, s32);
@@ -33,7 +33,7 @@ static inline Vec transform(const Matrix &m, Vec p)
     return __builtin_mips5900_vmaddbc(15, q, m.row[3], vz, 8, m.row[3]);
 }
 
-extern "C" void func_001B5ED4(void *, const Matrix *matrix, const s128 *color)
+extern "C" void func_001B5ED4(void *, const Matrix *matrix, const s128 *color, f32 h, f32 w)
 {
     s32 enabled = 0;
     if (D_006354E9)
@@ -42,7 +42,7 @@ extern "C" void func_001B5ED4(void *, const Matrix *matrix, const s128 *color)
         return;
 
     Point corners[8];
-    func_001B5CE0(corners);
+    func_001B5CE0(corners, h, w);
     if (!D_0072C6C8) {
         func_002478EC(&D_0072C6E0);
         D_0072C6C8 = 1;

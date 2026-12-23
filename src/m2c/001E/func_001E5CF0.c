@@ -1,48 +1,33 @@
-#include "common.h"
-#include "m2c_macros.h"
+#include "text_panel.h"
 
-M2C_UNK func_001E53D8();                 /* extern */
-M2C_UNK func_004CBB5C();                      /* extern */
+void func_001E53D8(TextLabel *, u32);
+void func_001E5A74(TextLabel *, u32);
+/* matching device: the two functions for plain texts have no use for the number of the part. */
+void func_001E5BB8(TextLabel *, u32);
+void func_001E5C74(TextLabel *, u32);
+void func_004CBB5C(TextPanel *);
 
-void func_001E5CF0(void *arg0, u32 arg1) {
-    s32 temp_t6;
-    void *temp_t7;
+/* Makes the commands or the letters of a part and begins with the first one. */
+void func_001E5CF0(TextLabel *self, u32 part) {
+    TextPanel *panel;
+    s32 source;
 
-    func_004CBB5C(M2C_FIELD(arg0, void **, 0x18));
-    temp_t6 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), s32 *, 0x144);
-    if (temp_t6 != 1) {
-        goto block_3;
-    }
-    func_001E5A74(arg0, arg1);
-block_2:
-    temp_t7 = M2C_FIELD(arg0, void **, 0x18);
-    M2C_FIELD(temp_t7, s32 *, 0x70) = (s32) M2C_FIELD(temp_t7, s32 *, 0x74);
-    M2C_FIELD(temp_t7, s32 *, 0x8C) = (s32) M2C_FIELD(temp_t7, s32 *, 0x80);
-    M2C_FIELD(temp_t7, s32 *, 0x9C) = (s32) M2C_FIELD(temp_t7, s32 *, 0x90);
-    M2C_FIELD(temp_t7, s32 *, 0x18) = 0;
-    return;
-block_3:
-    if (temp_t6 == 2) {
-        goto block_5;
-    }
-    goto block_7;
-block_5:
-    func_001E5C74(arg0, arg1);
-    goto block_2;
-block_7:
+    func_004CBB5C(self->panel);
+    source = self->panel->style.source;
+    if (source == 1) {
+        func_001E5A74(self, part);
+    } else if (source == 2) {
+        func_001E5C74(self, part);
 #ifndef VERSION_SCPS_15096
-    if (temp_t6 == 4) {
-        goto block_9;
-    }
-    goto block_11;
-block_9:
-    func_001E5BB8(arg0, arg1);
-    goto block_2;
-block_11:
+    } else if (source == 4) {
+        func_001E5BB8(self, part);
 #endif
-    if (temp_t6 != 3) {
-        goto block_2;
+    } else if (source == 3) {
+        func_001E53D8(self, part);
     }
-    func_001E53D8(arg0, arg1);
-    goto block_2;
+    panel = self->panel;
+    panel->command = panel->commands.first;
+    panel->text = panel->texts.first;
+    panel->nextReading = panel->readings.first;
+    panel->step = 0;
 }

@@ -2,5 +2,5 @@
 #include "m2c_macros.h"
 
 void func_004B6F4C(s32 arg0, s32 arg1, void **arg2) {
-    M2C_FIELD(*arg2, M2C_UNK (**)(void **), 0x50)(arg2);
+    M2C_FIELD(*arg2, M2C_UNK (**)(void **, s32), 0x50)(arg2, arg1);
 }

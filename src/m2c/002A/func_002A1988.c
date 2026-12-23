@@ -1,7 +1,7 @@
 #include "common.h"
 
-s32 func_00207F84();                                /* extern */
-s32 func_002D9B64();                                /* extern */
+s32 func_00207F84();
+s32 func_002D9B64();
 extern s32 D_006925C0;
 
 s32 func_002A1988(void) {

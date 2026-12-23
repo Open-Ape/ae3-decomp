@@ -5,7 +5,7 @@ typedef struct {
 } sceDmaChan;
 
 int DIntr(void);
-int func_0043FBF0(void);
+int EIntr(void);
 
 #define D_CTRL    ((volatile u32 *)0x1000E000)
 #define D_ENABLER ((volatile u32 *)0x1000F520)
@@ -28,7 +28,7 @@ u32 sceDmaPause(sceDmaChan *d)
     d->chcr = chcr & ~0x100;
     *D_ENABLEW = enabler;
     if (intr) {
-        func_0043FBF0();
+        EIntr();
     }
     return chcr;
 }

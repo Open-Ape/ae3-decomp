@@ -1,18 +1,18 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_001F0268();                         /* extern */
-M2C_UNK func_001F7964();          /* extern */
-M2C_UNK func_00256D2C();                  /* extern */
-M2C_UNK func_00257D1C(M2C_UNK (***)(M2C_UNK));      /* extern */
-M2C_UNK func_002580AC(M2C_UNK (***)(M2C_UNK));      /* extern */
-M2C_UNK func_0025B5F0();                  /* extern */
-M2C_UNK func_00288530();                     /* extern */
-M2C_UNK func_0028E700();                  /* extern */
-M2C_UNK func_0028EA44();                  /* extern */
-s32 func_003704E8();                             /* extern */
-s32 func_0037052C();                             /* extern */
-M2C_UNK func_0041A3B0();                  /* extern */
+M2C_UNK func_001F0268();
+M2C_UNK func_001F7964();
+M2C_UNK func_00256D2C();
+M2C_UNK func_00257D1C(M2C_UNK (***)(M2C_UNK));
+M2C_UNK func_002580AC(M2C_UNK (***)(M2C_UNK));
+M2C_UNK func_0025B5F0();
+M2C_UNK func_00288530();
+M2C_UNK func_0028E700();
+M2C_UNK func_0028EA44();
+s32 func_003704E8();
+s32 func_0037052C();
+M2C_UNK func_0041A3B0();
 extern M2C_UNK D_006AD8C8;
 
 typedef struct {

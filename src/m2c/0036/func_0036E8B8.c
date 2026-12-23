@@ -12,7 +12,7 @@ extern Header *D_00744DB4;
 extern Header *D_00744DB8;
 extern s32 D_00698E3C;
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 s32 func_0036E22C(Header *);
 
 void func_0036E8B8(void *ap)
@@ -41,5 +41,5 @@ void func_0036E8B8(void *ap)
         D_00698E3C++;
     }
     if (intr)
-        func_0043FBF0();
+        EIntr();
 }

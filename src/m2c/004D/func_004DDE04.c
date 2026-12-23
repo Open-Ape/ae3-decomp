@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK free(s32);                                  /* extern */
+M2C_UNK free(s32);
 
 void **func_004DDE04(void **arg0, s32 arg1, void **arg2) {
     void **temp_t7_2;

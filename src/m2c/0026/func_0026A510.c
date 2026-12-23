@@ -1,6 +1,6 @@
 #include "common.h"
 
-s16 *func_0041B800();            /* extern */
+s16 *func_0041B800();
 
 typedef struct { s8 a; s8 p1[7]; s8 b; s8 p2[7]; s8 c; s8 p3[47]; s32 d,e,f,g,h; s8 p4[12]; } S_func_0026A510;
 

@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_004DB5F0();                     /* static */
+void func_004DB5F0();
 extern void *D_006A32A8;
 extern void *D_006ADC78;
 

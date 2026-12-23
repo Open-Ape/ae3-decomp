@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_001043E8();        /* extern */
-M2C_UNK func_0010AD6C();             /* extern */
-M2C_UNK func_0010CD9C();                      /* extern */
+M2C_UNK func_001043E8();
+M2C_UNK func_0010AD6C();
+M2C_UNK func_0010CD9C();
 
 void func_004644BC(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x58) != 0xD) {

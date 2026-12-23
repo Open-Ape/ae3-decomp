@@ -32,7 +32,6 @@ extern void func_001349CC(void);
 extern void func_0013AEB0(void);
 
 extern char D_00699D38[];
-extern void *D_006A59F8;
 extern CinemaName D_006C8AC0, D_006C8AE0, D_006C8B00, D_006C8B20, D_006C8B40;
 extern char D_006C8B60[], D_006C8B78[], D_006C8B88[];
 extern void *D_00730450;

@@ -50,7 +50,7 @@ struct Self {
 extern u8 D_006ABA40[], D_006ABA50[], D_007336F0[];
 extern s8 D_00733B00, D_00733B08;
 extern Handler D_00733B10, D_00733B18;
-extern "C" s128 func_0019EDF4();
+extern "C" s128 func_0019EDF4(Self *);
 
 static inline f32 length(Vec diff)
 {
@@ -87,7 +87,7 @@ extern "C" s32 func_0019FF70(Self *self)
         D_00733B18.vt = D_006ABA40;
         D_00733B08 = 1;
     }
-    Vec target = (Vec)func_0019EDF4();
+    Vec target = (Vec)func_0019EDF4(self);
     Vec diff = __builtin_mips5900_vsub(15, target, self->body->pos, target);
     f32 distance = length(diff);
     void *steps;

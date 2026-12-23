@@ -33,7 +33,6 @@ extern void func_00142038(void);
 
 extern char D_00699D38[];
 extern u8 D_00632748;
-extern void *D_006A59F8;
 extern char D_006C9D50[], D_006C9F80[];
 extern int D_007308A0, D_007308A8;
 extern CinemaDial *D_007308B0;

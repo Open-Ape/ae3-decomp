@@ -3,17 +3,6 @@
 
 typedef struct MenuManager MenuManager;
 typedef struct { s128 name[2]; } CinemaName;
-/* The clock of the cinema mode. */
-typedef struct {
-    int unk0;
-    f32 seconds;
-    int unk8, unkC;
-    int frame;
-    int unk14;
-#ifndef VERSION_SCPS_15096
-    f32 frame_f; /* the frame as a float; the Japanese version does not keep it */
-#endif
-} CinemaClock;
 
 extern MenuManager *D_006A5B08;
 extern void func_0038ADB4(MenuManager *);
@@ -31,7 +20,6 @@ extern void func_0013273C(void *, float, float, float);
 extern void func_0014D800(int);
 extern void func_0014E564(void);
 
-extern CinemaClock *D_006A59F8;
 extern CinemaName D_006CB630, D_006CB650;
 extern char D_006CB670[], D_006CB608[], D_006CB618[];
 extern int D_0073112C;
@@ -44,15 +32,6 @@ static inline MenuManager *manager(void) {
         D_006A5B08 = m;
     }
     return D_006A5B08;
-}
-
-static inline void set_clock(int frame) {
-    CinemaClock *clock = D_006A59F8;
-    clock->frame = frame;
-    clock->seconds = (frame + 1) * 0.016666666f;
-#ifndef VERSION_SCPS_15096
-    clock->frame_f = frame;
-#endif
 }
 
 void func_0014E220(void) {

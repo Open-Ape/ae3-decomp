@@ -15,16 +15,16 @@ struct Self_0010DF6C {
 
 extern "C" void *D_006A3B18;
 extern "C" void *D_006A3638;
-extern "C" void func_0020B2FC(Str_0010DF6C *) throw();
+extern "C" void func_0020B2FC(Str_0010DF6C *, void *) throw();
 extern "C" void func_0020B350(Str_0010DF6C *, Str_0010DF6C *) throw();
 extern "C" void func_0020B3B8(Str_0010DF6C *) throw();
 extern "C" void func_0015DC68(void **, Ev_0010DF6C *) throw();
 
-extern "C" void func_0010DF6C(Self_0010DF6C *self, s32 a1, s32 idx, s32 kind, s32 arg)
+extern "C" void func_0010DF6C(Self_0010DF6C *self, void *a1, s32 idx, s32 kind, s32 arg)
 {
     Ev_0010DF6C e;
     Str_0010DF6C s;
-    func_0020B2FC(&s);
+    func_0020B2FC(&s, a1);
     e.unk4 = kind;
     e.vt = &D_006A3B18;
     func_0020B350(&e.str, &s);

@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void **func_00221644();                             /* extern */
-M2C_UNK func_0037A788();                         /* extern */
-s32 func_0037A8AC();                             /* extern */
+void **func_00221644();
+M2C_UNK func_0037A788();
+s32 func_0037A8AC();
 
 void func_005D54D0(void *arg0, s32 arg1) {
     if (func_0037A8AC(arg1) != 0) {

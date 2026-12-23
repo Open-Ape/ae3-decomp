@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_0023D928();                              /* extern */
+s32 func_0023D928();
 
 s32 func_0023D940(s8 *arg0, s8 *arg1) {
     while (func_0023D928(*arg0) != 0) {

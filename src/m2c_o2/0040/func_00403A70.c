@@ -3,7 +3,7 @@
 
 s32 DIntr();
 s32 func_00403808();
-s32 func_0043FBF0();
+s32 EIntr();
 extern struct { s32 head[2]; s32 entries[512]; } D_0074FDC0;
 
 s32 func_00403A70(void) {
@@ -28,7 +28,7 @@ s32 func_00403A70(void) {
             var_s2++;
     } while (var_s1 >= 0);
     if (temp_s3 != 0) {
-        func_0043FBF0();
+        EIntr();
     }
     return var_s2;
 }

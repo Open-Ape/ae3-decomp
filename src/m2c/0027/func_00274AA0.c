@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_00274A88();                              /* extern */
+s32 func_00274A88();
 
 s32 func_00274AA0(s8 *arg0, s8 *arg1) {
     s32 a;

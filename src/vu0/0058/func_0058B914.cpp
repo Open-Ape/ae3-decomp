@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_ee_packed.h"
+#include "voice_line.h"
 
 namespace {
 typedef float Vec __attribute__((vector_size(16)));
@@ -85,11 +86,7 @@ void func_0058B914(Action *self)
 
     void *sound = actor->sound;
     func_00349B2C(sound, D_0070B720);
-#ifdef VERSION_SCPS_15096
-    func_003497A8(sound, 46);
-#else
-    func_003497A8(sound, 47);
-#endif
+    func_003497A8(sound, VOICE_LINE(47));
     func_00349EC8(sound, 11, self->power < 2 ? 0.7f : 1.0f);
     func_0020C0F8(self->power * 0.4f + 0.3f, self->power + 2.0f, D_00635488 * (self->power * 10 + 30), 0.0f);
 #ifdef VERSION_SCPS_15096

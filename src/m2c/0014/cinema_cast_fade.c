@@ -4,7 +4,6 @@ typedef float v4sf __attribute__((vector_size(16)));
 
 extern u8 D_00632748;
 extern char D_00699D38[];
-extern void *D_006A59F8;
 extern void *D_006A5AA0;
 /* matching device: weak linkage keeps this load out of a branch delay slot. */
 extern void *D_006A5AA4 __attribute__((weak));

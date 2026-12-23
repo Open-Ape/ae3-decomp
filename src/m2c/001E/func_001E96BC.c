@@ -3,7 +3,7 @@
 #ifdef VERSION_SCPS_15096
 void *func_001E2750(s32 *, s32, char *);
 #else
-void *func_001E2750(s32 *, s32);                  /* extern */
+void *func_001E2750(s32 *, s32);
 #endif
 extern s32 *D_0063F92C;
 extern u8 D_0072BFB4;

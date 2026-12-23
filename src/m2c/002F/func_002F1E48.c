@@ -4,8 +4,8 @@
 s32 func_0025B1E0(void *);
 void func_0025B2AC(void *);
 void func_002ED4DC(void *, s32, s32);
-M2C_UNK func_0025B320(void *);                      /* extern */
-f32 func_002EB8F0(void *);                          /* extern */
+M2C_UNK func_0025B320(void *);
+f32 func_002EB8F0(void *);
 extern f32 D_00635488;
 extern void *D_00695040[];
 

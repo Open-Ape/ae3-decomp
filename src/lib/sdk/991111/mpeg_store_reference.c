@@ -16,13 +16,13 @@ typedef struct { int type; u8 data[28]; } Event;
 typedef struct { u32 remaining, address; } IpuTransfer;
 
 int _ch4dma(int, IpuTransfer *);
-int addDmaHandler(int, int (*)(int, IpuTransfer *), int, IpuTransfer *) __asm__("func_00435800");
-int enableDma(int) __asm__("func_004366F8");
-int disableDma(int) __asm__("func_00436690");
-int removeDmaHandler(int, int) __asm__("func_00435810");
-void flushCache(int) __asm__("func_00435D60");
+int AddDmacHandler2(int, int (*)(int, IpuTransfer *), int, IpuTransfer *);
+int EnableDmac(int);
+int DisableDmac(int);
+int RemoveDmacHandler(int, int);
+void FlushCache(int);
 int DIntr(void);
-int enableInterrupts(void) __asm__("func_0043FBF0");
+int EIntr(void);
 int _sceMpegDispatchMpegCallback(void *, Event *);
 void _doCSC2(Decoder *, void *, int);
 
@@ -51,7 +51,7 @@ static inline void convert(Decoder *s, void *output, int blocks)
     REG32(0x1000b020) = qwc;
     REG32(0x1000b000) = 0x100;
     if (enabled)
-        enableInterrupts();
+        EIntr();
     command = 0x70000000 | blocks;
     IPU_CMD = command;
     command &= 0xf0000000;
@@ -83,30 +83,30 @@ void _sceMpegCscStoreRefImage(Decoder *s, RefPicture *pic)
     s->ipuPending = 1;
     s->ipuCommand = 0;
     waitForIpu();
-    flushCache(0);
+    FlushCache(0);
     transfer.remaining = blocks * 24;
     transfer.address = PHYSICAL(pic->pixels);
     if (transfer.remaining > 0xffff) {
         u32 *status;
-        id = addDmaHandler(4, _ch4dma, 0, &transfer);
+        id = AddDmacHandler2(4, _ch4dma, 0, &transfer);
         status = (u32 *)0x1000e010;
         __asm__("" : "+r"(status));
         *status = 16;
-        enableDma(4);
+        EnableDmac(4);
         enabled = DIntr();
         REG32(0x1000b410) = transfer.address;
         REG32(0x1000b420) = 0xffff;
         REG32(0x1000b400) = 0x101;
         if (enabled)
-            enableInterrupts();
+            EIntr();
         transfer.address = PHYSICAL(transfer.address + 0xffff0);
         transfer.remaining -= 0xffff;
         if (blocks < 1024)
             convert(s, s->output, blocks);
         else
             _doCSC2(s, s->output, blocks);
-        disableDma(4);
-        removeDmaHandler(4, id);
+        DisableDmac(4);
+        RemoveDmacHandler(4, id);
     } else {
         enabled = DIntr();
         {
@@ -129,7 +129,7 @@ void _sceMpegCscStoreRefImage(Decoder *s, RefPicture *pic)
             *chcr = start;
         }
         if (enabled)
-            enableInterrupts();
+            EIntr();
         transfer.remaining = 0;
         if (blocks < 1024)
             convert(s, s->output, blocks);

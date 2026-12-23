@@ -2,19 +2,6 @@
 #include "m2c_ee_packed.h"
 
 typedef struct { s128 name[2]; } CinemaName;
-/* The clock of the cinema mode. */
-typedef struct {
-    int unk0;
-    f32 seconds;
-    int unk8, unkC;
-    int frame;
-    int unk14;
-#ifndef VERSION_SCPS_15096
-    f32 frame_f; /* the frame as a float; the Japanese version does not keep it */
-#endif
-} CinemaClock;
-
-extern CinemaClock *D_006A59F8;
 extern void *D_006A5AA0, *D_006A5AA4, *D_006A5AA8, *D_006A5BA0;
 extern CinemaName D_006C8A70;
 extern int D_007303E8, D_007303F0, D_00730450, D_00730470, D_00730474;
@@ -37,15 +24,6 @@ void func_00133C08(void);
 void func_00133D8C(int);
 void func_00134098(void);
 void func_0013296C(CinemaState *, void (*)(void));
-
-static inline void set_clock(int frame) {
-    CinemaClock *clock = D_006A59F8;
-    clock->frame = frame;
-    clock->seconds = (frame + 1) * 0.016666666f;
-#ifndef VERSION_SCPS_15096
-    clock->frame_f = frame;
-#endif
-}
 
 void func_00133E0C(void) {
     CinemaName name;

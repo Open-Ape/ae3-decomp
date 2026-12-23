@@ -4,7 +4,7 @@
 M2C_UNK func_001F0268(s32);
 s32 func_003704E8(s32);
 int func_003705AC(void);
-s32 func_001EFC10(void *, s32);                                /* extern */
+s32 func_001EFC10(void *, s32);
 
 s32 func_001EFC78(void *arg0, s32 arg1) {
     s32 temp_s0;

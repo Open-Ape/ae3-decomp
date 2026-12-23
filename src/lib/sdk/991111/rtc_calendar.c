@@ -5,8 +5,8 @@ typedef struct {
 } Clock;
 typedef struct { signed char days[12]; } MonthLengths;
 extern const MonthLengths monthLengths __asm__("D_00721840");
-void clockToBinary(Clock *) __asm__("func_003C4E00");
-void clockToBcd(Clock *) __asm__("func_003C4E68");
+void convertfrombcd(Clock *);
+void converttobcd(Clock *);
 int sceScfGetTimeZone(void);
 int sceScfGetSummerTime(void);
 
@@ -50,8 +50,7 @@ void subdate(Clock *clock)
     }
 }
 
-void addHour(Clock *clock) __asm__("func_003C5030");
-void addHour(Clock *clock)
+void addhour(Clock *clock)
 {
     int next = clock->hour + 1;
     clock->hour = next;
@@ -61,8 +60,7 @@ void addHour(Clock *clock)
     }
 }
 
-void subHour(Clock *clock) __asm__("func_003C5060");
-void subHour(Clock *clock)
+void subhour(Clock *clock)
 {
     if (clock->hour == 0) {
         clock->hour = 23;
@@ -76,25 +74,25 @@ void AdjustTime(Clock *clock, int offset)
 {
     int currentMinute;
     int minutes;
-    clockToBinary(clock);
+    convertfrombcd(clock);
     currentMinute = clock->minute;
     minutes = currentMinute + offset;
     if (minutes >= 0) {
         while (minutes >= 60) {
             minutes -= 60;
-            addHour(clock);
+            addhour(clock);
         }
     } else {
         while (minutes < 0) {
             minutes += 60;
-            subHour(clock);
+            subhour(clock);
         }
     }
     clock->minute = minutes;
-    clockToBcd(clock);
+    converttobcd(clock);
 }
 
-void func_003C5118(Clock *clock)
+void sceScfGetGMTfromRTC(Clock *clock)
 {
     /* The console RTC uses Japan Standard Time. */
     AdjustTime(clock, -540);

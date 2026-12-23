@@ -23,9 +23,9 @@ extern char D_0072B8F8[];
 extern char D_0072B910[];
 extern char D_0072B928[];
 
-s32 func_00438848(const char *fmt, ...);
-void func_00440258(int status);
-s32 func_0043F558(s32 index, u32 PageMask, u32 EntryHi, u32 EntryLo0, u32 EntryLo1);
+s32 kprintf(const char *fmt, ...);
+void Exit(int status);
+s32 _SetTLBEntry(s32 index, u32 PageMask, u32 EntryHi, u32 EntryLo0, u32 EntryLo1);
 
 s32 InitTLB32MB(void)
 {
@@ -34,7 +34,7 @@ s32 InitTLB32MB(void)
     s32 j;
     TLBEntry *e;
 
-    func_00438848(D_0072B8C0,
+    kprintf(D_0072B8C0,
                   D_006A1E70.NumKernelTLBEntries - 1,
                   D_006A1E70.NumKernelTLBEntries,
                   D_006A1E70.NumKernelTLBEntries + D_006A1E70.NumDefaultTLBEntries - 1,
@@ -47,22 +47,22 @@ s32 InitTLB32MB(void)
     n = D_006A1E70.NumKernelTLBEntries;
     i = 0;
     if (n > 48) {
-        func_00438848(D_0072B8F8);
-        func_00440258(1);
+        kprintf(D_0072B8F8);
+        Exit(1);
     }
     e = D_006A1E70.kernelTLB;
     for (; i < n; i++, e++) {
-        func_0043F558(i, e->PageMask, e->EntryHi, e->EntryLo0, e->EntryLo1);
+        _SetTLBEntry(i, e->PageMask, e->EntryHi, e->EntryLo0, e->EntryLo1);
     }
 
     n = i + D_006A1E70.NumDefaultTLBEntries;
     if (n > 48) {
-        func_00438848(D_0072B910);
-        func_00440258(1);
+        kprintf(D_0072B910);
+        Exit(1);
     }
     e = D_006A1E70.defaultTLB;
     for (; i < n; i++, e++) {
-        func_0043F558(i, e->PageMask, e->EntryHi, e->EntryLo0, e->EntryLo1);
+        _SetTLBEntry(i, e->PageMask, e->EntryHi, e->EntryLo0, e->EntryLo1);
     }
 
     D_006A1E70.NumWiredEntries = i;
@@ -72,17 +72,17 @@ s32 InitTLB32MB(void)
     if (D_006A1E70.NumExtendedTLBEntries > 0) {
         n = i + D_006A1E70.NumExtendedTLBEntries;
         if (n > 48) {
-            func_00438848(D_0072B928);
-            func_00440258(1);
+            kprintf(D_0072B928);
+            Exit(1);
         }
         e = D_006A1E70.extendedTLB;
         for (; i < n; i++, e++) {
-            func_0043F558(i, e->PageMask, e->EntryHi, e->EntryLo0, e->EntryLo1);
+            _SetTLBEntry(i, e->PageMask, e->EntryHi, e->EntryLo0, e->EntryLo1);
         }
     }
 
     for (j = i; j < 48; j++) {
-        func_0043F558(j, 0, 0xE0000000 + j * 0x2000, 0, 0);
+        _SetTLBEntry(j, 0, 0xE0000000 + j * 0x2000, 0, 0);
     }
     return i;
 }

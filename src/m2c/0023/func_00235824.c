@@ -1,7 +1,7 @@
 #include "common.h"
 
-s32 func_002716BC();                                /* extern */
-s32 func_003713F8(s32, const void *);                 /* extern */
+s32 func_002716BC();
+s32 func_003713F8(s32, const void *);
 
 s32 func_00235824(s32 arg0) {
     u8 sp[0x20];

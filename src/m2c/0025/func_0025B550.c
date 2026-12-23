@@ -7,7 +7,7 @@ void func_0025B550(void *arg0) {
     s32 var_t4;
     void *var_t5;
 
-    M2C_FIELD(arg0, s128 *, 0x220) = (s128) M2C_ERROR(/* unknown instruction: por $t7, $zero, $zero */);
+    M2C_FIELD(arg0, s128 *, 0x220) = 0;
     var_t5 = arg0;
     var_t4 = 0x20;
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_006AF410;

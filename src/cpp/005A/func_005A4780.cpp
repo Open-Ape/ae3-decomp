@@ -28,8 +28,7 @@ struct Action {
     u8 pad24[8];
     State next;
     Track rise, turn;
-    u8 pad64;
-    bool falling;
+    bool started, falling;
 };
 struct Clip {
     u8 data[0x30];

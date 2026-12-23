@@ -5,9 +5,9 @@ typedef struct { char s[2]; } Suffix;
 extern "C" const Suffix D_00713240;
 extern s8 D_007422A8;
 extern Name D_007422B0;
-extern "C" void func_0042E408(char *, const char *);
+extern "C" char *strtok(char *, const char *);
 
-extern "C" void func_00351418(const Name *name, u32 pos)
+extern "C" char *func_00351418(const Name *name, u32 pos)
 {
     Suffix suffix = D_00713240;
     Name copy;
@@ -18,5 +18,5 @@ extern "C" void func_00351418(const Name *name, u32 pos)
     D_007422B0 = copy;
     if (pos >= 32)
         pos = 31;
-    func_0042E408((char *)&D_007422B0 + pos, suffix.s);
+    return strtok((char *)&D_007422B0 + pos, suffix.s);
 }

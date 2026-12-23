@@ -39,7 +39,7 @@ s32 strncmp(const char *, const char *, u32);
 s32 snprintf(char *, u32, const char *, ...);
 void *func_00101674(s32, s32);
 void free(void *);
-s32 func_0043C100(const char *);
+s32 sceRemove(const char *);
 #ifdef VERSION_SCPS_15096
 _Bool func_001DAF20(FileSystem *, s32 *, const char *, s32, s32, s32);
 #else
@@ -115,7 +115,7 @@ s32 func_001D9358(void)
         closeFile(fs, &id, file);
         free(data);
         snprintf(path, sizeof(path), D_006DB290, func_0015DB58(), entry.name);
-        func_0043C100(path);
+        sceRemove(path);
     }
     sceDclose(dir);
     return 1;

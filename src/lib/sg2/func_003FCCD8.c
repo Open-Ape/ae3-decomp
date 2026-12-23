@@ -8,7 +8,7 @@ typedef struct {
 } Track;
 
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 s32 func_00403808(s32);
 Track *func_00403410(s32);
 void func_00403118(void *);
@@ -55,6 +55,6 @@ s32 func_003FCDB8(s32 song, s32 volume)
             func_003F9158(track->player, 2, volume, 0);
     }
     if (enabled)
-        func_0043FBF0();
+        EIntr();
     return volume;
 }

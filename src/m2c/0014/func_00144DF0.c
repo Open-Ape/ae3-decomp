@@ -2,16 +2,6 @@
 
 typedef struct { s128 name[2]; } CinemaName;
 
-typedef struct {
-    int unk0;
-    float unk4;
-    int unk8;
-    int count;
-    int frame;
-    int unk14;
-    float time;
-} Camera;
-
 extern void *func_00497C90(int);
 extern void func_00125F60(void *, int, void *, int, float);
 extern void func_00125E90(void *, int);
@@ -29,7 +19,6 @@ extern void func_00145234(void);
 
 extern char D_00699D38[];
 extern u8 D_00632748;
-extern Camera *D_006A59F8;
 extern void *D_006A5AA4;
 extern CinemaName D_006CA350;
 extern char D_006C9D50[];
@@ -77,17 +66,9 @@ void func_00144DF0(void) {
         }
     }
     if (in_phase(cinema(), 2)) {
-        Camera *cam;
-        int frame;
         release_state_register();
-        frame = D_0073094C;
-        cam = D_006A59F8;
-        cam->frame = frame;
-#ifndef VERSION_SCPS_15096
-        cam->time = frame;
-#endif
-        cam->unk4 = (frame + 1) * 0.016666666f;
-        func_0013273C(cam, 0.0f, 0.0f, 1.0f);
+        set_clock(D_0073094C);
+        func_0013273C(D_006A59F8, 0.0f, 0.0f, 1.0f);
         func_001169DC(D_006A5AA4, D_007307C4, D_0073094C);
         func_0013FFC8(D_0073094C);
     }

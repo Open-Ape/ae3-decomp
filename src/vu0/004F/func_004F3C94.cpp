@@ -111,10 +111,9 @@ void *func_00281870();
 void *func_0028197C(void *, const Name &);
 s32 func_0027F8CC(void *, const Name &, const Matrix &, s32);
 void *func_0023F4A0();
-/* matching device: 0023F6C4 is defined with integer arguments and an s32 result; 00238C80 with a pointer to its
- * result and to the name. The registers are the same. */
+/* matching device: 0023F6C4 is defined with integer arguments and an s32 result. The registers are the same. */
 void func_0023F6C4(void *, const Name &, s32);
-Effect func_00238C80(u128, Name, u128, f32);
+Effect *func_00238C80(Effect *, u128, const Name *, u128, f32);
 void func_004F3C94(GrenadeObject *, s32, const char *, u128, u128);
 }
 
@@ -291,5 +290,8 @@ void func_004F3C94(GrenadeObject *self, s32 id, const char *name, u128 start, u1
     if (!self->entry->motionIs(Name()))
         func_0023F6C4(func_0023F4A0(), self->entry->motion, self->model);
     self->fieldF8 = false;
-    self->effect = func_00238C80(self->origin, self->entry->effect, up, 1.0f);
+    Name effectName = self->entry->effect;
+    Effect effect;
+    func_00238C80(&effect, self->origin, &effectName, up, 1.0f);
+    self->effect = effect;
 }

@@ -1,10 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_001651E4();                       /* extern */
-void *func_0016533C();                     /* extern */
+s32 func_001651E4();
+void *func_0016533C();
 struct Name;
-struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);   /* extern */
+struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);
 
 s32 func_0018C0CC(M2C_UNK *arg0, s32 arg1) {
     s32 *temp_v0;

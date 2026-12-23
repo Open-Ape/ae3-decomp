@@ -73,7 +73,6 @@ extern "C" void func_001F2138(const char *name)
     func_00627600(&f.path, name, strlen(name));
     discard(f.key, f.alloc);
 
-
     func_00252BC4(mgr, &f.file, c_str(f.path), D_006DC660);
     func_00627128(&f.key, D_006DC668, &f.alloc);
 #ifndef VERSION_SCPS_15096

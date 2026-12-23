@@ -1,4 +1,4 @@
-#include "common.h"
+#include "save_names.h"
 #include "m2c_macros.h"
 
 void func_002565D8();
@@ -7,8 +7,6 @@ s32 func_00256AD8();
 s32 func_00256B50();
 s32 func_00256BA4();
 s32 *func_002716BC();
-s32 func_002CF278();
-s32 func_002CF2B8();
 void func_0036C630();
 void func_0036C74C();
 s32 func_0036EDAC();
@@ -35,29 +33,25 @@ static inline void *storage(void)
     return D_00771530;
 }
 
-/* The older version has no error field at 0x90, so the three buffers after it sit 4 bytes lower. It has one language
-   and names the files directly. */
+/* The older version has no error field at 0x90, so the three buffers after it sit 4 bytes lower. Its icon file is
+   larger. */
 #ifdef VERSION_SCPS_15096
 enum { ICON_BUFFER = 0x94, SYSTEM_BUFFER = 0x98, SAVE_BUFFER = 0x9C, ICON_SIZE = 0xEFB8 };
-#define FOLDER_NAME (s32)"BISCPS-15096-M00"
-#define SAVE_NAME "BISCPS-15096-M0%d"
 #else
 enum { ICON_BUFFER = 0x98, SYSTEM_BUFFER = 0x9C, SAVE_BUFFER = 0xA0, ICON_SIZE = 0xEDE6 };
-#define FOLDER_NAME func_002CF278()
-#define SAVE_NAME func_002CF2B8()
 #endif
 
 void func_0054E398(void *arg0) {
     u8 sp[0x30] __attribute__((aligned(16)));
-    s32 temp_s1;
-    s32 temp_s1_2;
-    s32 temp_s1_3;
-    s32 temp_s1_4;
-    s32 temp_s1_5;
-    s32 temp_s1_8;
-    s32 temp_s2;
-    s32 temp_s2_2;
-    s32 temp_s2_4;
+    const char *temp_s1;
+    const char *temp_s1_2;
+    const char *temp_s1_3;
+    const char *temp_s1_4;
+    const char *temp_s1_5;
+    const char *temp_s1_8;
+    const char *temp_s2;
+    const char *temp_s2_2;
+    const char *temp_s2_4;
     s32 *temp_s1_6;
     s32 temp_t6;
     s32 temp_t6_2;
@@ -79,20 +73,20 @@ void func_0054E398(void *arg0) {
     case -3:
         temp_t6 = M2C_FIELD(temp_s0, s32 *, 0x68);
         if (temp_t6 < 5) {
-            sprintf((char *)sp, (const char *)func_002CF2B8(), M2C_FIELD(temp_s0, s32 *, 0x68));
-            temp_s1 = func_002CF278();
+            sprintf((char *)sp, MGS_SAVE_NAME, M2C_FIELD(temp_s0, s32 *, 0x68));
+            temp_s1 = MGS_FOLDER_NAME;
             func_002569E0(storage(), temp_s1);
             if (func_00256BA4(storage(), sp) & 0xFF) {
                 M2C_FIELD(temp_s0, s32 *, 0x68)++;
             }
         } else if (temp_t6 < 6) {
-            temp_s1_2 = func_002CF278();
+            temp_s1_2 = MGS_FOLDER_NAME;
             func_002569E0(storage(), temp_s1_2);
             if (func_00256BA4(storage(), &D_006FCDB8) & 0xFF) {
                 M2C_FIELD(temp_s0, s32 *, 0x68)++;
             }
         } else {
-            temp_s1_3 = func_002CF278();
+            temp_s1_3 = MGS_FOLDER_NAME;
             func_002569E0(storage(), temp_s1_3);
             if (func_00256BA4(storage(), &D_006FCDB0) & 0xFF) {
                 M2C_FIELD(temp_s0, s32 *, 0x60)++;
@@ -101,7 +95,7 @@ void func_0054E398(void *arg0) {
         break;
     case -2:
         func_002569E0(storage(), &D_006FCE68);
-        temp_s2 = func_002CF278();
+        temp_s2 = MGS_FOLDER_NAME;
         if (func_00256BA4(storage(), temp_s2) & 0xFF) {
             M2C_FIELD(temp_s0, s32 *, 0x60)++;
         }
@@ -130,7 +124,7 @@ void func_0054E398(void *arg0) {
 #endif
         if (M2C_FIELD(temp_s0, s32 *, 0x7C) == 0) {
             func_002569E0(storage(), &D_006FCE68);
-            temp_s2_2 = FOLDER_NAME;
+            temp_s2_2 = MGS_FOLDER_NAME;
             if (func_00256B50(storage(), temp_s2_2) & 0xFF) {
                 M2C_FIELD(temp_s0, s32 *, 0x60)++;
             }
@@ -149,7 +143,7 @@ void func_0054E398(void *arg0) {
         break;
     case 2:
         if (M2C_FIELD(temp_s0, s32 *, 0x74) == 0) {
-            temp_s1_4 = FOLDER_NAME;
+            temp_s1_4 = MGS_FOLDER_NAME;
             func_002569E0(storage(), temp_s1_4);
             temp_s3 = M2C_FIELD(temp_s0, void **, ICON_BUFFER);
             void *key = &D_006FCDB0;
@@ -186,9 +180,9 @@ void func_0054E398(void *arg0) {
                 M2C_FIELD(temp_s0, void **, SAVE_BUFFER) = temp_v0;
                 memset(temp_v0, 0, 0x8000);
             }
-            temp_s1_5 = FOLDER_NAME;
+            temp_s1_5 = MGS_FOLDER_NAME;
             func_002569E0(storage(), temp_s1_5);
-            sprintf((char *)sp, (const char *)SAVE_NAME, M2C_FIELD(temp_s0, s32 *, 0x68));
+            sprintf((char *)sp, MGS_SAVE_NAME, M2C_FIELD(temp_s0, s32 *, 0x68));
             temp_s2_3 = M2C_FIELD(temp_s0, void **, SAVE_BUFFER);
             if (func_00256AD8(storage(), sp, temp_s2_3, 0x1000) & 0xFF) {
                 M2C_FIELD(temp_s0, s32 *, 0x60)++;
@@ -242,8 +236,8 @@ void func_0054E398(void *arg0) {
             M2C_FIELD(temp_s0, s32 *, 0x54) = (s32) M2C_FIELD(temp_s1_7, s32 *, 4);
             M2C_FIELD(temp_s0, s32 *, 0x58) = (s32) M2C_FIELD(temp_s1_7, s32 *, 8);
             M2C_FIELD(temp_s0, s32 *, 0x5C) = (s32) M2C_FIELD(temp_s1_7, s32 *, 0xC);
-            sprintf((char *)sp, (const char *)SAVE_NAME, M2C_FIELD(arg0, s32 *, 0x560));
-            temp_s2_4 = FOLDER_NAME;
+            sprintf((char *)sp, MGS_SAVE_NAME, M2C_FIELD(arg0, s32 *, 0x560));
+            temp_s2_4 = MGS_FOLDER_NAME;
             func_002569E0(storage(), temp_s2_4);
             if (func_00256AD8(storage(), sp, temp_s1_7, 0x1000) & 0xFF) {
                 M2C_FIELD(temp_s0, s32 *, 0x60) = (s32) (M2C_FIELD(temp_s0, s32 *, 0x60) + 1);
@@ -263,7 +257,7 @@ void func_0054E398(void *arg0) {
         break;
     case 8:
         if (M2C_FIELD(temp_s0, s32 *, 0x78) == 0) {
-            temp_s1_8 = FOLDER_NAME;
+            temp_s1_8 = MGS_FOLDER_NAME;
             func_002569E0(storage(), temp_s1_8);
             temp_s3_2 = M2C_FIELD(temp_s0, void **, SYSTEM_BUFFER);
             void *key = &D_006FCDB8;

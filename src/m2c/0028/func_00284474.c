@@ -21,22 +21,22 @@ extern u8 D_00649DF0[];
 extern s32 D_00649DE0;
 extern s8 D_00734070;
 
-s32 func_004387C8(const char *s, ...);
+s32 scePrintf(const char *s, ...);
 void *func_0041B800(s32 size);
 void func_0051E720(void *p, s32 a, s32 b, s32 c, s32 d);
 void func_00284268(void *arg);
 s32 func_002843D4(s32 cause);
-s32 func_004358E0(ThreadParam *tp);
+s32 CreateThread(ThreadParam *tp);
 s32 StartThread(s32 id, void *arg);
-s32 func_004357C0(s32 cause, s32 (*handler)(s32), s32 next);
-s32 func_00436628(s32 cause);
+s32 AddIntcHandler(s32 cause, s32 (*handler)(s32), s32 next);
+s32 EnableIntc(s32 cause);
 
 void func_00284474(void)
 {
     ThreadParam tp;
     void *p;
 
-    func_004387C8(D_006EE118);
+    scePrintf(D_006EE118);
     p = func_0041B800(0x218);
     func_0051E720(p, 0x100, 0xE0, 0x800, 0x800);
     D_0064ADF0 = p;
@@ -45,8 +45,8 @@ void func_00284474(void)
     tp.stackSize = 0x1000;
     tp.initPriority = 2;
     tp.gpReg = &D_00734070;
-    D_00649DE0 = func_004358E0(&tp);
+    D_00649DE0 = CreateThread(&tp);
     StartThread(D_00649DE0, 0);
-    func_004357C0(5, func_002843D4, 0);
-    func_00436628(5);
+    AddIntcHandler(5, func_002843D4, 0);
+    EnableIntc(5);
 }

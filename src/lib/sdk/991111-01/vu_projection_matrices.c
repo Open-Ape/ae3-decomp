@@ -1,6 +1,6 @@
 typedef float Vector[4] __attribute__((aligned(16)));
 typedef Vector Matrix[4];
-void identity(Matrix m) __asm__("func_00406248");
+void sceVu0UnitMatrix(Matrix m);
 void sceVu0MulMatrix(Matrix out, Matrix left, Matrix right);
 
 void sceVu0ViewScreenMatrix(Matrix out, float screen, float aspectX, float aspectY,
@@ -10,14 +10,14 @@ void sceVu0ViewScreenMatrix(Matrix out, float screen, float aspectX, float aspec
     Matrix viewport;
     float offset = (-zMax * nearZ + zMin * farZ) / (-nearZ + farZ);
     float scale = (farZ * nearZ * (-zMin + zMax)) / (-nearZ + farZ);
-    identity(out);
+    sceVu0UnitMatrix(out);
     out[0][0] = screen;
     out[1][1] = screen;
     out[2][2] = 0.0f;
     out[3][3] = 0.0f;
     out[3][2] = 1.0f;
     out[2][3] = 1.0f;
-    identity(viewport);
+    sceVu0UnitMatrix(viewport);
     viewport[0][0] = aspectX;
     viewport[1][1] = aspectY;
     viewport[2][2] = scale;

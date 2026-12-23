@@ -1,5 +1,6 @@
 /* Plays a voice line. A line that is already playing is only replaced by one of the same or a better rank. */
 #include "common.h"
+#include "voice_line.h"
 
 typedef int v4si __attribute__((vector_size(16)));
 
@@ -15,7 +16,7 @@ struct Line { const u8 *text; s32 rank; };
 struct Playing { s32 id; Cue line; Rank rank; s32 time; };
 struct Voice {
     u8 pad[0x1C];
-    s32 busy;
+    s32 remaining; /* the repeats that the echo of func_00349778 still has to play */
 };
 
 /* matching device: pmaxw, pminw and the low word of their result (sll x,x,0) have no C form. */
@@ -37,14 +38,7 @@ extern "C" {
 extern Playing D_006975A0;
 /* the rank and time fields of D_006975A0, read through their own symbols */
 extern s32 D_006975A8, D_006975AC;
-/* The number of lines with an entry of their own; the last eight are put together from two names. */
-#ifdef VERSION_SCPS_15096
-enum { NAMED_LINES = 41 };
-#else
-enum { NAMED_LINES = 42 };
-#endif
-enum { LINES = NAMED_LINES + 8 };
-extern Line D_00697240[][LINES];
+extern Line D_00697240[][VOICE_LINES];
 extern const u8 *D_00697560[];
 extern const u8 *D_00697580[];
 extern s32 D_006981D8;
@@ -63,17 +57,17 @@ void func_003497A8(Voice *self, s32 line)
     if (line == -1)
         return;
     s32 row = func_00350970();
-    s32 index = clamp(line, 0, LINES - 1);
+    s32 index = clamp(line, 0, VOICE_LINES - 1);
     const u8 *name;
     s32 rank;
-    if (index < NAMED_LINES) {
+    if (index < NAMED_VOICE_LINES) {
         Line *entry = &D_00697240[row][index];
         name = entry->text;
         rank = entry->rank;
     } else {
         if (!func_0036A340(D_006981D8, D_007121A0))
             return;
-        s32 kind = index - NAMED_LINES;
+        s32 kind = index - NAMED_VOICE_LINES;
         u8 *p = text;
         *p++ = 'p';
         const u8 *s = D_00697560[func_00350988()];
@@ -94,7 +88,7 @@ void func_003497A8(Voice *self, s32 line)
         name = text;
     }
     s32 play = 0;
-    if (self->busy <= 0) {
+    if (self->remaining <= 0) {
         if (!D_006975AC || (D_006975AC > 0 && rank < D_006975A8)) {
             play = 1;
         } else {

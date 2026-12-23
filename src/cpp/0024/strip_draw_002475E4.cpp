@@ -34,7 +34,7 @@ struct Matrix {
 extern "C" {
 extern void *D_00649300;
 void *func_003B2AE0(void *, void *, Matrix, s32, s32, const u128 *, s32);
-void func_004061D0(u128 *, const u128 *);
+void sceVu0CopyVector(u128 *, const u128 *);
 void *func_002475E4(void *, const Matrix *, const u128 *, s32, s32, bool);
 }
 
@@ -51,9 +51,9 @@ void *func_002475E4(void *packet, const Matrix *source, const u128 *points, s32 
         u128 point;
         const u128 *input = &point;
         point = points[0];
-        func_004061D0(&ends[0], input);
+        sceVu0CopyVector(&ends[0], input);
         point = points[count - 1];
-        func_004061D0(&ends[1], input);
+        sceVu0CopyVector(&ends[1], input);
         packet = func_003B2AE0(packet, D_00649300, matrix, 2, mode, ends, 0);
     }
     return packet;

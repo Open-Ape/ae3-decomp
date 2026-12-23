@@ -2,7 +2,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_003AF428(void *);                         /* extern */
+M2C_UNK func_003AF428(void *);
 
 void func_0027C4E0(s32 arg0, void *arg1) {
     s128 temp_t7;

@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_00512370();            /* extern */
-s32 func_0051257C();                        /* extern */
-M2C_UNK func_005123EC();           /* static */
+M2C_UNK func_00512370();
+s32 func_0051257C();
+M2C_UNK func_005123EC();
 
 typedef struct { u8 b[64]; } Elem64;
 

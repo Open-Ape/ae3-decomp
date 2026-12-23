@@ -1,10 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_00325E2C();                          /* extern */
-M2C_UNK func_00326030();                      /* extern */
-s128 func_00351218();                      /* extern */
-M2C_UNK func_005AC7DC();                   /* extern */
+s32 func_00325E2C();
+M2C_UNK func_00326030();
+s128 func_00351218();
+M2C_UNK func_005AC7DC();
 extern M2C_UNK D_00710D50;
 
 struct S8 { s32 a; s32 b; };

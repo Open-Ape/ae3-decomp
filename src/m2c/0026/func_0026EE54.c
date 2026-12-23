@@ -1,11 +1,11 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_0036EDAC();   /* extern */
-void **func_0041B800();                      /* extern */
-M2C_UNK sprintf(u8 *, M2C_UNK *, s32);              /* extern */
-void func_0026EEF4();                               /* static */
-void func_0026EFF4();                               /* static */
+s32 func_0036EDAC();
+void **func_0041B800();
+M2C_UNK sprintf(u8 *, M2C_UNK *, s32);
+void func_0026EEF4();
+void func_0026EFF4();
 extern void *D_00649728;
 extern M2C_UNK D_006ED070;
 extern M2C_UNK D_006ED0A0;

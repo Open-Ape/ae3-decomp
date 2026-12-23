@@ -1,17 +1,11 @@
 /* Cinema caption screen: scrolls the title, up to four caption lines and the closing labels, then returns to the menu.
    Names are inferred from the resources and the calls. */
 #include "common.h"
+#include "screen_layout.h"
+#include "cinema_state.h"
 
 typedef int v4si __attribute__((mode(V4SI)));
 
-struct CinemaState {
-    s32 unknown;
-    u8 pending;
-    s32 phase;
-    s32 tail[2];
-    bool Start() { if (pending) { pending = 0; return true; } return false; }
-    bool InPhase(s32 n) { return phase == n; }
-};
 struct Name {
     s128 lo, hi;
     Name() {}
@@ -28,8 +22,6 @@ struct Table;
 struct Studio;
 
 extern "C" {
-/* matching device: weak linkage preserves the conditional loads in the branch delay slots. */
-extern CinemaState *D_006A5A98 __attribute__((weak));
 extern Studio *D_006A5AAC;
 extern char D_00699D38[];
 extern const char D_006C68F0[], D_006C69B0[], D_006C69B8[];
@@ -42,7 +34,6 @@ extern f32 D_0072F258;
 /* matching device: object pointers are typed here and names are passed by value; several matched definitions take
    plain words, untyped pointers or a pointer to the name. */
 void *_Znwj(unsigned int);
-void func_00132930(CinemaState *);
 /* matching device: the matched definition declares no arguments. */
 s32 func_001256E0(void *);
 void func_00129340();
@@ -59,11 +50,6 @@ void func_0013296C(CinemaState *, void (*)());
 void func_001329F4(CinemaState *, s32);
 void func_001E744C(void *, s32);
 void func_001E7464(void *, s32);
-#ifdef VERSION_SCPS_15096
-void func_001E7614(void *, s128);
-#else
-void func_001E7614(void *, s128, s32);
-#endif
 s32 func_001E8BE8(const char *, const char *, Name);
 s32 func_001E8D68(const char *, const char *);
 void func_001F0268(void *);
@@ -83,16 +69,6 @@ s32 func_0038AA78(void *, s32);
 /* matching device: the matched definition returns an untyped pointer. */
 void *func_00497C90(s32);
 int sprintf(char *, const char *, ...);
-}
-
-static inline CinemaState *cinema()
-{
-    if (!D_006A5A98) {
-        CinemaState *state = (CinemaState *)_Znwj(sizeof(CinemaState));
-        func_00132930(state);
-        D_006A5A98 = state;
-    }
-    return D_006A5A98;
 }
 
 /* matching device: the game's one-instruction pack of two words. */
@@ -118,11 +94,7 @@ struct Handle {
 };
 /* matching device: these two take the handle's address, so its register is shared by neighbouring handles. */
 static inline void Show(Handle *h) { func_001E744C(func_003704E8(h->id), 1); func_001E7464(func_003704E8(h->id), 1); }
-#ifdef VERSION_SCPS_15096
-static inline void Place(Handle *h, f32 y) { func_001E7614(func_003704E8(h->id), MakeVec4(256.0f, y, 1.0f, 1.0f)); }
-#else
-static inline void Place(Handle *h, f32 y) { func_001E7614(func_003704E8(h->id), MakeVec4(256.0f, y, 1.0f, 1.0f), 0); }
-#endif
+static inline void Place(Handle *h, f32 y) { PLACE_LABEL(func_003704E8(h->id), MakeVec4(256.0f, y, 1.0f, 1.0f)); }
 extern "C" Handle D_0072F228[10];
 
 extern "C" void func_0012B214()
@@ -134,7 +106,7 @@ extern "C" void func_0012B214()
             (p++)->id = 0;
         D_0072F220 = 1;
     }
-    if (cinema()->Start()) {
+    if (start(cinema())) {
         Entry *entry = func_0012FB3C(D_006A5AAC);
         func_0026CD6C(0.3f);
         func_00130C98(D_006A5AAC);
@@ -187,7 +159,7 @@ extern "C" void func_0012B214()
         func_001329F4(cinema(), 0);
     }
     cinema();
-    if (cinema()->InPhase(1) && !D_0072F254) {
+    if (in_phase(cinema(), 1) && !D_0072F254) {
         void *pad = D_00699D38;
         s32 pressed = func_001256E0(func_00497C90(0));
         if (func_0038AA78(pad, 0) == 9 || pressed) {
@@ -197,7 +169,7 @@ extern "C" void func_0012B214()
         }
     }
     cinema();
-    if (cinema()->InPhase(3)) {
+    if (in_phase(cinema(), 3)) {
         D_0072F258 -= 0.8f;
         Place(&D_0072F228[0], D_0072F258);
         Place(&D_0072F228[1], D_0072F258 + 144.0f);

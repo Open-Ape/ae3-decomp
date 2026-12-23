@@ -1,4 +1,5 @@
-#include "common.h"
+#include "demo_disc.h"
+#include "demo_player.h"
 
 /* matching device: -mvu0-use-vf1-vf31 enables the sampled vector operations.
  * -mno-check-zero-division omits the trap on the frame remainder. */
@@ -12,32 +13,15 @@ struct Sample {
     f32 fov;
     Vec eye, direction, up;
 };
-struct View {
+struct DemoCamera {
     u8 pad[0x30];
     Vec eye, target, up;
     u8 pad60[0x24];
     f32 fov;
 };
-struct Playback {
-    void *sound;
-    s32 unk4;
-    View *view;
-    u8 padC[8];
-    s32 length;
-    bool fading, started;
-#ifdef VERSION_SCPS_15096
-    u8 pad1A[2];
-    s32 vibrationFrame;
-    u8 pad20[0x10];
-#else
-    u8 pad1A[0x16];
-#endif
-    u8 data[1];
-};
 
 extern "C" {
 extern void *D_006981A8;
-extern Playback *D_00649DB0;
 extern void *D_0064943C;
 extern const char D_006ED910[];
 void *func_0015BDE0(void);
@@ -45,8 +29,8 @@ s32 *func_0015BA58(void *, s32);
 void func_0015BE88(s32 *, s32, s32);
 void func_0015BE30(s32 *, const char *, ...);
 void func_002037C8(void);
-View *func_0020BA94(void);
-void func_0024CCBC(void *, f32);
+DemoCamera *func_0020BA94(void);
+void func_0024CCBC(DemoStream *, f32);
 void func_002540E4(void *, Vec, Vec, Vec, f32);
 void func_00254094(void *, f32);
 void func_00254280(void *);
@@ -56,7 +40,6 @@ void func_002666A0(f32);
 s32 func_00266D14(f32);
 s32 func_00266D88(void);
 #ifdef VERSION_SCPS_15096
-extern s32 D_006354CC;
 void func_00266D98(s32 *, s32 *, f32);
 void func_0028FAF4(void *, s32, f32, f32);
 #endif
@@ -83,7 +66,7 @@ void func_0027A1DC(f32)
 {
     const f32 step = 1.0f / 59.94f;
     f32 volume = func_00367B80(D_006981A8, 1.0f);
-    func_0024CCBC(D_00649DB0->sound, volume);
+    func_0024CCBC(D_00649DB0->stream, volume);
     s32 frame = func_00266D88();
     f32 time = frame * step;
     frame -= frame % func_00266D14(time);
@@ -107,10 +90,10 @@ void func_0027A1DC(f32)
         }
     }
 
-    func_00289414(D_00649DB0->data, time);
+    func_00289414(D_00649DB0->subtitles, time);
     Sample sample;
     func_002664FC(&sample, time);
-    View *view = D_00649DB0->view;
+    DemoCamera *view = D_00649DB0->camera;
     Vec eye = point(sample.eye);
     f32 fov;
     /* matching device: sample the field of view once the eye vector is ready. */
@@ -129,7 +112,7 @@ void func_0027A1DC(f32)
     s32 *line = func_0015BA58(func_0015BDE0(), 2);
     func_0015BE88(line, 16, 16);
 #ifdef VERSION_SCPS_15096
-    if ((D_006354CC ^ 1) != 0) {
+    if (!isDemo()) {
         s32 first, second;
         func_00266D98(&first, &second, time);
         if (D_00649DB0->vibrationFrame++ & 1)

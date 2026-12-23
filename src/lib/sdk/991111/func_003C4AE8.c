@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK GetRomName();                               /* extern */
+M2C_UNK GetRomName();
 extern M2C_UNK D_0069A4D0;
 
 s32 func_003C4AE8(void) {

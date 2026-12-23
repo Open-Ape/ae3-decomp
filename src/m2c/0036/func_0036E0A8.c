@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK memcpy(M2C_UNK *, u32, M2C_UNK **);         /* extern */
+M2C_UNK memcpy(M2C_UNK *, u32, M2C_UNK **);
 extern M2C_UNK D_00698248;
 extern s32 D_00744DB0;
 

@@ -7,18 +7,18 @@ typedef struct {
     u32 hi : 16;
 } Cfg;
 
-int func_00435B90(Cfg *p);
-int func_00435B80(Cfg *p);
+int GetOsdConfigParam(Cfg *p);
+int SetOsdConfigParam(Cfg *p);
 
 int PatchIsNeeded(void)
 {
     Cfg a, b;
 
-    func_00435B90(&a);
+    GetOsdConfigParam(&a);
     b = a;
     b.f = 1;
-    func_00435B80(&b);
-    func_00435B90(&b);
-    func_00435B80(&a);
+    SetOsdConfigParam(&b);
+    GetOsdConfigParam(&b);
+    SetOsdConfigParam(&a);
     return b.f ? 0 : 1;
 }

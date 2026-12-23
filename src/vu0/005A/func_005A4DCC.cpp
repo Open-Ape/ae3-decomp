@@ -67,15 +67,16 @@ struct Self {
     u8 pad0[0x20];
     Body *body;
     u8 pad24[0x40];
-    bool started;
-    u8 pad65[7];
+    bool started, falling;
+    u8 pad66[2];
+    f32 speed;
 #ifdef VERSION_SCPS_15096
     /* The Japanese version counts the frames. */
-    s32 effectFrame, frame;
+    s32 effectFrame, elapsed;
     bool announced;
 #else
     bool announced;
-    f32 elapsed;
+    f32 elapsed; /* in seconds */
     s32 effectDelay, sparkDelay, step;
 #endif
 };
@@ -270,7 +271,7 @@ extern "C" s32 func_005A4DCC(Self *self)
     /* The same events in both branches: by the number of the frame in the Japanese version, by the time since the start
        in the later ones. */
 #ifdef VERSION_SCPS_15096
-    if (func_00344D90(mover)->status->active && Remainder(self->frame, 12) == 0) {
+    if (func_00344D90(mover)->status->active && Remainder(self->elapsed, 12) == 0) {
         Vec v = func_00359D08();
         v = __builtin_mips5900_vmulf(15, v, 20.0f, v);
         Vec pos = __builtin_mips5900_vadd(15, origin, v, v);
@@ -283,7 +284,7 @@ extern "C" s32 func_005A4DCC(Self *self)
         Vec size = MakeVec(scale, scale, scale, 0.0f);
         func_00165518(out, effectName, (u128)pos, size);
     }
-    if (self->frame == 30) {
+    if (self->elapsed == 30) {
         if (func_0032D214()) {
             Item *owner = func_0032D214();
             Item *item = owner->vt->lookup(owner, D_0070FE80);
@@ -296,13 +297,13 @@ extern "C" s32 func_005A4DCC(Self *self)
             item->vt->set(item, level);
         }
     }
-    if (self->frame == self->effectFrame)
+    if (self->elapsed == self->effectFrame)
         func_00332428(body->effect, 1);
-    if (self->frame == 260)
+    if (self->elapsed == 260)
         Warp(body, &key, handle);
-    if (self->frame == 250)
+    if (self->elapsed == 250)
         AnnounceWarp(body);
-    self->frame++;
+    self->elapsed++;
 #else
     if (func_00344D90(mover)->status->active) {
         if (--self->sparkDelay == 0) {

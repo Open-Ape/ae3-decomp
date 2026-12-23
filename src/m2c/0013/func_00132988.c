@@ -1,19 +1,14 @@
-#include "common.h"
-#include "m2c_macros.h"
+#include "cinema_state.h"
 
-void func_00132988(void *arg0, s32 arg1) {
-    M2C_UNK (*temp_t7)();
-    s32 temp_t7_2;
+void func_00132958(CinemaState *state, void (*scene)(void));
 
-    temp_t7 = M2C_FIELD(arg0, M2C_UNK (**)(), 0);
-    if (temp_t7 != NULL) {
-        M2C_FIELD(arg0, s32 *, 8) = arg1;
-        temp_t7();
-        if (arg1 == 4) {
-            temp_t7_2 = M2C_FIELD(arg0, s32 *, 0xC);
-            if (temp_t7_2 != 0) {
-                func_00132958(arg0, temp_t7_2);
-            }
-        }
+/* Runs one phase of the current scene, from 0 to 4, and goes on to the next scene after the last phase. */
+void func_00132988(CinemaState *state, s32 phase)
+{
+    if (state->scene != NULL) {
+        state->phase = phase;
+        state->scene();
+        if (phase == 4 && state->next != NULL)
+            func_00132958(state, state->next);
     }
 }

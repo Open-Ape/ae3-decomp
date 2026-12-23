@@ -1,29 +1,38 @@
 #include "common.h"
-#include "m2c_macros.h"
+#include "motion_time.h"
+
+/* Layouts inferred from the loads and from the text that is printed: the time and the end of a motion, a mark while
+   it is blended with the one before, and its name, which is the first member. */
+typedef struct {
+    char name[0x20];
+    f32 start, end, rate;
+    s32 key;
+    f32 time, scale;
+    s32 left, total;
+} Motion;
+typedef struct {
+    u8 pad[0x148];
+    Motion *motion;
+} Node;
+typedef struct {
+    u8 pad[8];
+    Node *node;
+} Handle;
 
 void *func_0015BDE0(void);
 void *func_0015BA58(void *, s32);
 void func_0015BE30(void *, const char *, ...);
-s64 fptodp(f32);
-extern f32 D_00697008;
-#ifdef VERSION_SCPS_15096
-extern f32 D_0069700C;
-#endif
 extern const char D_007092C8[], D_007092D0[], D_007092D8[], D_007092F8[];
 
-void func_0031BC90(void *self)
+/* Prints the frame that a motion has reached, its last frame, the mark and the name. */
+void func_0031BC90(Handle *self)
 {
     void *out = func_0015BA58(func_0015BDE0(), 2);
-    void *motion = M2C_FIELD(M2C_FIELD(self, void **, 8), void **, 0x148);
-    f32 scale = D_00697008;
-    s32 blend = M2C_FIELD(motion, s32 *, 0x3C);
-    s64 length = fptodp(M2C_FIELD(motion, f32 *, 0x24) * scale);
-#ifdef VERSION_SCPS_15096
-    s64 time = fptodp(M2C_FIELD(motion, f32 *, 0x30) * scale * D_0069700C);
-#else
-    s64 time = fptodp(M2C_FIELD(motion, f32 *, 0x30) * scale);
-#endif
-    func_0015BE30(out, D_007092D8, time, length, blend > 0 ? D_007092C8 : D_007092D0, motion);
+    Motion *motion = self->node->motion;
+    s32 blend = motion->total;
+    double end = motion->end * D_00697008;
+    double time = motionFrames(motion->time);
+    func_0015BE30(out, D_007092D8, time, end, blend > 0 ? D_007092C8 : D_007092D0, motion);
     if (blend > 0)
         func_0015BE30(out, D_007092F8, blend);
 }

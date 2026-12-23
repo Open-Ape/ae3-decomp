@@ -38,7 +38,11 @@ inline s128 Lane::operator=(f32 f) const
 
 struct Name { s128 lo, hi; };
 struct Hit { s128 point, normal; u8 gap20[12]; bool hit; };
-struct Handle { s16 index, generation; };
+/* The nontrivial copy returns it through a hidden pointer, the first parameter in the definition of func_00165518. */
+struct Handle {
+    s16 index, generation;
+    Handle(const Handle &h) : index(h.index), generation(h.generation) {}
+};
 struct Settings { u8 pad[0xA8]; f32 length; u8 gapAC[4]; f32 fall; };
 
 /* Field names follow the step: start point, position, velocity and the shot's owner. */

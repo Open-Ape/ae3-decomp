@@ -64,15 +64,15 @@ Effect *func_0016533C(void *);
 s128 func_0047DACC(s128, f32);
 void func_00588E54(Owner *);
 s32 func_003439A0(Actor *, s32);
-bool func_00327B38(Owner *, s128, s32);
-bool func_00351218(Action *);
+State *func_00327B38(Owner *, s128, s32);
+State *func_00351218(Action *);
 }
 
 /* The upper bound comes first, which sets the order of the two constants. */
 static inline f32 randomUpTo(f32 high, f32 low) { return func_0036F548(&D_00698E48, low, high); }
 
 /* The aiming update shared by the shot states. */
-static inline s32 updateAim(Action *self)
+static inline State *updateAim(Action *self)
 {
     Actor *actor = self->actor;
     actor->scale = func_0047DACC(0, 3.0f);
@@ -82,10 +82,10 @@ static inline s32 updateAim(Action *self)
         Owner *owner = self->owner;
         return func_00327B38(owner, owner->aim, 1);
     }
-    return false;
+    return 0;
 }
 
-extern "C" s32 func_0058666C(Action *self)
+extern "C" State *func_0058666C(Action *self)
 {
     Actor *actor = self->actor;
     bool done = false;
@@ -109,12 +109,15 @@ extern "C" s32 func_0058666C(Action *self)
     } else {
         self->rising = 0.0f;
     }
+    State *next;
     if (done || self->released) {
         void (*handler)() = D_0070AAB8.handler;
         s32 adjustment = D_0070AAB8.adjustment;
         self->next.handler = handler;
         self->next.adjustment = adjustment;
-        return func_00351218(self);
+        next = func_00351218(self);
+    } else {
+        next = updateAim(self);
     }
-    return updateAim(self);
+    return next;
 }

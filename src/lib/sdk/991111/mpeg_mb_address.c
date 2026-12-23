@@ -10,10 +10,10 @@ typedef struct {
     int bitCount, hasIntra, hasNonIntra, mpeg2;
 } Decoder;
 
-void waitCommand(Decoder *) __asm__("func_0040FFD8");
+void _waitIpuIdle_0040FFD8(Decoder *);
 u64 _sceMpegWaitIpuIdle64(Decoder *);
 u32 _sceMpegPeepBit(Decoder *, int);
-void consumeBits(Decoder *, int) __asm__("func_00410010");
+void _flushBuf_00410010(Decoder *, int);
 void _sceMpegError1(Decoder *, const char *, int);
 extern const char invalidIncrement[] __asm__("D_00728690");
 
@@ -22,7 +22,7 @@ static inline unsigned decodeIncrement(Decoder *s)
     u64 raw;
     s64 top;
     u32 pointer;
-    waitCommand(s);
+    _waitIpuIdle_0040FFD8(s);
     {
         register volatile u32 *command __asm__("$2") = (volatile u32 *)0x10002000;
         *command = 0x30000000;
@@ -59,7 +59,7 @@ int _sceMpegMbAddressIncrement(Decoder *s)
         case 0:
             lookahead = _sceMpegPeepBit(s, 11);
             if (s->mpeg2 && lookahead == 15) {
-                consumeBits(s, 11);
+                _flushBuf_00410010(s, 11);
                 again = 1;
             } else {
                 _sceMpegError1(s, invalidIncrement, value);

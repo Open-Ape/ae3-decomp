@@ -5,7 +5,7 @@
    mpeg_motion.S have made its prediction, if it has one:
 
      _copyAddRefImage   prediction + decoded differences
-     func_004101C8      one of the two alone: the decoded samples of an intra macroblock, or a prediction for which no
+     _copyRefImage      one of the two alone: the decoded samples of an intra macroblock, or a prediction for which no
                         differences were coded
 
    The picture has a byte for each sample. The decoded data and the prediction have a signed halfword, because a
@@ -85,14 +85,14 @@ LEAF(_copyAddRefImage)
      nop
 END(_copyAddRefImage)
 
-/* void func_004101C8(void *output, const void *samples): stores a macroblock of signed halfwords at `output`, limited
+/* void _copyRefImage(void *output, const void *samples): stores a macroblock of signed halfwords at `output`, limited
    to the range of a sample. Both addresses are multiples of 16.
 
    The upper limit for both functions, sample_max, lies in the code between the loop and the return, and nothing jumps
    over it. When the loop ends, the processor runs through these 16 bytes. Taken as instructions they are four shifts
    (dsra32) that put their result in register zero, so they do nothing. A likely reason for the odd place: the function
    was a block of assembly in a C file, with the constant at its end, and the compiler put the return after it. */
-LEAF(func_004101C8)
+LEAF(_copyRefImage)
     li      v0, MACROBLOCK / 16             /* quadwords to write */
     la      t2, sample_max
     lq      v1, 0(t2)
@@ -125,11 +125,11 @@ LEAF(func_004101C8)
     sq      t7, 0x30(a0)
     bnez    v0, 1b
      addiu  a0, a0, CHUNK
-    nop                                     /* the constant has to be at a multiple of 16 for lq */
+    nop                         /* lq needs sample_max at a multiple of 16; the function begins 8 bytes after one */
 sample_max:
     .rept   8
     .half   SAMPLE_MAX
     .endr
     jr      ra
      nop
-END(func_004101C8)
+END(_copyRefImage)

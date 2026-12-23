@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK free(void *);                               /* extern */
-M2C_UNK func_006271F8(void *);                      /* extern */
+M2C_UNK free(void *);
+M2C_UNK func_006271F8(void *);
 
 void func_005E66A8(s32 arg0, void *arg1)
 {

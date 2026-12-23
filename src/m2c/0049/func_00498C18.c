@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK strcpy(M2C_UNK **, M2C_UNK *);       /* extern */
+M2C_UNK strcpy(M2C_UNK **, M2C_UNK *);
 extern M2C_UNK D_006C6570;
 extern M2C_UNK D_006C6578;
 

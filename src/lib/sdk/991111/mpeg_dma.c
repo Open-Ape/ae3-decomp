@@ -71,9 +71,9 @@ int _ch4dma(int cause, IpuTransfer *transfer)
 }
 
 typedef struct { u64 transfer, reserved; } IpuTag;
-void flushCache(int mode) __asm__("func_00435D60");
+void FlushCache(int mode);
 int DIntr(void);
-int enableInterrupts(void) __asm__("func_0043FBF0");
+int EIntr(void);
 
 void _sendDataToIPU(void *work, u8 *data, int bytes)
 {
@@ -94,11 +94,11 @@ void _sendDataToIPU(void *work, u8 *data, int bytes)
         data += size;
         ++tag;
     }
-    flushCache(0);
+    FlushCache(0);
     enabled = DIntr();
     D4_TADR = (u32)first & 0x0fffffff;
     D4_QWC = 0;
     D4_CHCR = 0x105;
     if (enabled)
-        enableInterrupts();
+        EIntr();
 }

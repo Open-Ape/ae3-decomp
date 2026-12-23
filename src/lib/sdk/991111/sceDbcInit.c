@@ -28,9 +28,9 @@ extern char D_007280B8[];
 int sceSifInitRpc(unsigned int mode);
 int sceSifBindRpc(sceSifClientData *cd, unsigned int request, unsigned int mode);
 int sceDbcGetModVersion(void);
-int func_004387C8(const char *fmt, ...);
-int func_00407E90(const char *fmt, ...);
-int func_00435AE0(SemaParam *p);
+int scePrintf(const char *fmt, ...);
+int DPRINT(const char *fmt, ...);
+int CreateSema(SemaParam *p);
 int sceDbcSetWorkAddr(void *addr);
 
 int sceDbcInit(void)
@@ -48,7 +48,7 @@ int sceDbcInit(void)
 
     while (1) {
         if (sceSifBindRpc(&D_00755940, 0x80001300, 0) < 0) {
-            { func_00407E90(D_00728038); return 0; }
+            { DPRINT(D_00728038); return 0; }
         }
         if (D_00755940.serve != 0) {
             break;
@@ -59,14 +59,14 @@ int sceDbcInit(void)
 
     ver = sceDbcGetModVersion();
     if ((ver >> 4) != 0x31) {
-        func_004387C8(D_00728050);
-        func_004387C8(D_00728078, 3, 0x10, ver >> 8, ver & 0xFF);
+        scePrintf(D_00728050);
+        scePrintf(D_00728078, 3, 0x10, ver >> 8, ver & 0xFF);
         return 0;
     }
 
     while (1) {
         if (sceSifBindRpc(&D_00755990, 0x8000131C, 0) < 0) {
-            { func_00407E90(D_00728038); return 0; }
+            { DPRINT(D_00728038); return 0; }
         }
         if (D_00755990.serve != 0) {
             break;
@@ -78,7 +78,7 @@ int sceDbcInit(void)
     for (j = 0; j < 2; j++) {
         while (1) {
             if (sceSifBindRpc(&D_007559B8[j], 0x8000131E + j, 0) < 0) {
-                { func_00407E90(D_00728038); return 0; }
+                { DPRINT(D_00728038); return 0; }
             }
             if (D_007559B8[j].serve != 0) {
                 break;
@@ -91,7 +91,7 @@ int sceDbcInit(void)
     sp.initCount = 1;
     sp.maxCount = 0x7F;
     sp.option = (unsigned int)D_007280A8;
-    D_00757E00 = func_00435AE0(&sp);
+    D_00757E00 = CreateSema(&sp);
     if (D_00757E00 < 0) {
         return 0;
     }
@@ -99,7 +99,7 @@ int sceDbcInit(void)
     for (i = 15; i >= 0; i--) {
         D_00757DC0[i] = 0;
     }
-    func_00407E90(D_007280B8, D_00757D40);
+    DPRINT(D_007280B8, D_00757D40);
     sceDbcSetWorkAddr(D_00757D40);
     D_0069E330 = 1;
     return 1;

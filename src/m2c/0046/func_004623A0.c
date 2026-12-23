@@ -1,10 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_0046328C();                    /* extern */
-M2C_UNK func_004632AC();                    /* extern */
-M2C_UNK func_00463258();           /* static */
-M2C_UNK func_0046327C();           /* static */
+M2C_UNK func_0046328C();
+M2C_UNK func_004632AC();
+M2C_UNK func_00463258();
+M2C_UNK func_0046327C();
 extern M2C_UNK D_006A31D0;
 extern M2C_UNK D_006A44F0;
 
@@ -12,28 +12,14 @@ void func_004623A0(void *arg0)
 {
   s32 temp_t7;
   s32 temp_t7_2;
-  if (arg0)
-  {
-    arg0 = arg0;
-    *((void **) (((s8 *) arg0) + 0)) = &D_006A44F0;
-    func_0046327C(*((s32 *) (((s8 *) arg0) + 0x20)), *((s32 *) (((s8 *) arg0) + 0x24)), 0);
-    temp_t7 = *((s32 *) (((s8 *) arg0) + 0x20));
-    func_004632AC(temp_t7, ((s32) ((*((s32 *) (((s8 *) arg0) + 0x28))) - temp_t7)) >> 4);
-    func_00463258(*((s32 *) (((s8 *) arg0) + 0x14)), *((s32 *) (((s8 *) arg0) + 0x18)), 0);
-    temp_t7_2 = *((s32 *) (((s8 *) arg0) + 0x14));
-    func_0046328C(temp_t7_2, ((s32) ((*((s32 *) (((s8 *) arg0) + 0x1C))) - temp_t7_2)) >> 5);
-    *((void **) (((s8 *) arg0) + 0)) = &D_006A31D0;
-  }
-  else
-  {
-    arg0 = arg0;
-    *((void **) (((s8 *) arg0) + 0)) = &D_006A44F0;
-    func_0046327C(*((s32 *) (((s8 *) arg0) + 0x20)), *((s32 *) (((s8 *) arg0) + 0x24)), 0);
-    temp_t7 = *((s32 *) (((s8 *) arg0) + 0x20));
-    func_004632AC(temp_t7, ((s32) ((*((s32 *) (((s8 *) arg0) + 0x28))) - temp_t7)) >> 4);
-    func_00463258(*((s32 *) (((s8 *) arg0) + 0x14)), *((s32 *) (((s8 *) arg0) + 0x18)), 0);
-    temp_t7_2 = *((s32 *) (((s8 *) arg0) + 0x14));
-    func_0046328C(temp_t7_2, ((s32) ((*((s32 *) (((s8 *) arg0) + 0x1C))) - temp_t7_2)) >> 5);
-    *((void **) (((s8 *) arg0) + 0)) = &D_006A31D0;
-  }
+  s32 first = *((s32 *) (((s8 *) arg0) + 0x20));
+  s32 last = *((s32 *) (((s8 *) arg0) + 0x24));
+  *((void **) (((s8 *) arg0) + 0)) = &D_006A44F0;
+  func_0046327C(first, last, 0);
+  temp_t7 = *((s32 *) (((s8 *) arg0) + 0x20));
+  func_004632AC(temp_t7, ((s32) ((*((s32 *) (((s8 *) arg0) + 0x28))) - temp_t7)) >> 4);
+  func_00463258(*((s32 *) (((s8 *) arg0) + 0x14)), *((s32 *) (((s8 *) arg0) + 0x18)), 0);
+  temp_t7_2 = *((s32 *) (((s8 *) arg0) + 0x14));
+  func_0046328C(temp_t7_2, ((s32) ((*((s32 *) (((s8 *) arg0) + 0x1C))) - temp_t7_2)) >> 5);
+  *((void **) (((s8 *) arg0) + 0)) = &D_006A31D0;
 }

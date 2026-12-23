@@ -12,7 +12,7 @@ void func_00537CAC(s32, f32);
 void func_005399F8(s32, f32, f32);
 void func_0053A288(s32, f32);
 void func_0053A520(s32, f32);
-void func_0029FFB0();                               /* static */
+void func_0029FFB0();
 extern Task D_006925C8;
 extern s32 D_006925D4;
 extern Gauge *D_006925DC;

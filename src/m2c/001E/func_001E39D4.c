@@ -1,32 +1,32 @@
-#include "common.h"
-#include "m2c_macros.h"
+#include "text_letter.h"
 
+/* Takes the color of the letter apart. The Japanese version has the whole register, the later ones have lost Q. */
 #ifdef VERSION_SCPS_15096
-void func_001E39D4(void *arg0)
+void func_001E39D4(TextLetter *self)
 {
-    u64 color = M2C_FIELD(arg0, u64 *, 0x60);
-    M2C_FIELD(arg0, u64 *, 0x80) = color & 0xFF;
-    M2C_FIELD(arg0, u64 *, 0x88) = (color >> 8) & 0xFF;
-    M2C_FIELD(arg0, u64 *, 0x90) = (color >> 16) & 0xFF;
+    Color color = self->style.color;
+    self->style.red = color & 0xFF;
+    self->style.green = (color >> 8) & 0xFF;
+    self->style.blue = (color >> 16) & 0xFF;
     /* matching device: keep the 64-bit store before the low-word reload. */
-    M2C_FIELD(arg0, volatile u64 *, 0x98) = (color >> 24) & 0xFF;
-    M2C_FIELD(arg0, u64 *, 0xA0) = color >> 32;
-    M2C_FIELD(arg0, u32 *, 0x6C) = M2C_FIELD(arg0, volatile u32 *, 0x98);
+    *(volatile Color *)&self->style.alpha = (color >> 24) & 0xFF;
+    self->style.q = color >> 32;
+    self->style.fadeInLimit = *(volatile u32 *)&self->style.alpha;
 }
 #else
-void func_001E39D4(void *arg0)
+void func_001E39D4(TextLetter *self)
 {
-  u32 temp_t4;
-  u32 temp_t6;
-  unsigned char new_var;
-  temp_t6 = *((u32 *) (((s8 *) arg0) + 0x5C));
-  *((s32 *) (((s8 *) arg0) + 0x88)) = 0x80;
-  new_var = (s32) (temp_t6 & 0xFF);
-  temp_t4 = temp_t6 >> 0x18;
-  *((u32 *) (((s8 *) arg0) + 0x84)) = temp_t4;
-  *((s32 *) (((s8 *) arg0) + 0x7C)) = (s32) ((temp_t6 >> 8) & 0xFF);
-  *((s32 *) (((s8 *) arg0) + 0x80)) = (s32) ((temp_t6 >> 0x10) & 0xFF);
-  *((u32 *) (((s8 *) arg0) + 0x64)) = temp_t4;
-  *((s32 *) (((s8 *) arg0) + 0x78)) = new_var;
+    Color color = self->style.color;
+    u32 alpha;
+    u8 red;
+
+    self->style.q = 0x80;
+    red = color & 0xFF;
+    alpha = color >> 24;
+    self->style.alpha = alpha;
+    self->style.green = (color >> 8) & 0xFF;
+    self->style.blue = (color >> 16) & 0xFF;
+    self->style.fadeInLimit = alpha;
+    self->style.red = red;
 }
 #endif

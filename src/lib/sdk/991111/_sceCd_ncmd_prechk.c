@@ -15,9 +15,9 @@ extern char D_00721948[];
 extern char D_00721970[];
 
 s32 cmd_sem_init(void);
-s32 func_00435B30(s32 sema);
-s32 func_00435B00(s32 sema);
-s32 func_004387C8(const char *fmt, ...);
+s32 PollSema(s32 sema);
+s32 SignalSema(s32 sema);
+s32 scePrintf(const char *fmt, ...);
 s32 sceCdSync(s32 mode);
 void sceSifInitRpc(s32 mode);
 s32 sceSifBindRpc(SifRpcClient *cd, u32 rpc, s32 mode);
@@ -33,15 +33,15 @@ static inline void nopdelay(void)
 s32 _sceCd_ncmd_prechk(s32 cmd)
 {
     cmd_sem_init();
-    if (D_0069A528 != func_00435B30(D_0069A528)) {
+    if (D_0069A528 != PollSema(D_0069A528)) {
         if (D_0069A510 > 0) {
-            func_004387C8(D_00721948, cmd, D_0069A51C);
+            scePrintf(D_00721948, cmd, D_0069A51C);
         }
         return 0;
     }
     D_0069A51C = cmd;
     if (sceCdSync(1)) {
-        func_00435B00(D_0069A528);
+        SignalSema(D_0069A528);
         return 0;
     }
     sceSifInitRpc(0);
@@ -51,7 +51,7 @@ s32 _sceCd_ncmd_prechk(s32 cmd)
     while (1) {
         if (sceSifBindRpc(&D_0069B6D0, 0x80000595, 0) < 0) {
             if (D_0069A510 > 0) {
-                func_004387C8(D_00721970);
+                scePrintf(D_00721970);
             }
             nopdelay();
             continue;

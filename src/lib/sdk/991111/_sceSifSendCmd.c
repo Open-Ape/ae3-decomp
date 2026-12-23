@@ -24,8 +24,8 @@ typedef struct {
 extern SifCmdData D_0076A518;
 
 void sceSifWriteBackDCache(void *, s32);
-s32 func_00435EA0(SifDmaTransfer *, s32);
-s32 func_00435EB0(SifDmaTransfer *, s32);
+s32 sceSifSetDma(SifDmaTransfer *, s32);
+s32 isceSifSetDma(SifDmaTransfer *, s32);
 
 s32 _sceSifSendCmd(s32 cid, s32 mode, SifCmdHeader *pkt, s32 pktsize, void *src, void *dest, s32 size)
 {
@@ -61,7 +61,7 @@ s32 _sceSifSendCmd(s32 cid, s32 mode, SifCmdHeader *pkt, s32 pktsize, void *src,
     count++;
 
     if (mode & 1)
-        return func_00435EB0(dma, count);
+        return isceSifSetDma(dma, count);
     else
-        return func_00435EA0(dma, count);
+        return sceSifSetDma(dma, count);
 }

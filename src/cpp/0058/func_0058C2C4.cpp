@@ -1,4 +1,5 @@
 #include "common.h"
+#include "voice_line.h"
 
 namespace {
 /* Layout inferred from the attack state constructors; fNNN fields are only cleared here. */
@@ -20,8 +21,8 @@ struct State {
     u8 pad128[0x144 - 0x128];
     f32 low, high, power;
     u8 *tip;
-    s32 kind;
-    const char *combo;
+    s32 voiceLine;
+    const char *soundName;
     s32 level;
     u8 pad160[8];
     Source *source;
@@ -61,13 +62,9 @@ void func_0058C2C4(State *self, Source *source)
     self->low = 16.0f;
     self->high = 33.0f;
     self->count = 0;
-#ifdef VERSION_SCPS_15096
-    self->kind = 0x2C;
-#else
-    self->kind = 0x2D;
-#endif
+    self->voiceLine = VOICE_LINE(45);
     self->f184 = 0;
-    self->combo = "COM3_HR_Dush_Jump3";
+    self->soundName = "COM3_HR_Dush_Jump3";
     self->f19C = 0;
     self->hitA = -1;
     self->hitB = -1;

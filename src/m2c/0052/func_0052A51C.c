@@ -1,5 +1,6 @@
 #include "common.h"
 #include "demo_disc.h"
+#include "screen_layout.h"
 
 typedef struct { s128 a, b; } Key;
 #define AT(t, o) (*(t *)(self + (o)))
@@ -7,14 +8,6 @@ typedef struct { s128 a, b; } Key;
 s32 func_0037052C(s32);
 s32 func_003704E8(s32);
 void func_001F0268(s32);
-/* The later versions have a third argument: 0 for a place in pixels, which is then fitted to a European screen. */
-#ifdef VERSION_SCPS_15096
-void func_001E7614(s32, u128);
-#define PLACE_LABEL(label, position) func_001E7614(label, position)
-#else
-void func_001E7614(s32, u128, u8);
-#define PLACE_LABEL(label, position) func_001E7614(label, position, 0)
-#endif
 void func_001E7708(s32, u128);
 void func_001E7464(s32, int);
 void func_001E744C(s32, int);

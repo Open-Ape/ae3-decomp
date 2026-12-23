@@ -9,15 +9,15 @@ struct Obj {
 };
 
 extern "C" {
-s32 func_00236674(void);
+bool func_00236674(void);
 s32 func_00236878(void);
 s32 func_002368C0(void);
 s32 func_00236928(void);
-void func_0038F560(void *);
+void func_0038F560(void *, f32);
 void func_0038F5D4(void *, s32, f32);
 
 void func_0053A330(Obj *self, f32 value) {
-    func_0038F560(self->target);
+    func_0038F560(self->target, value);
     if (value == 1.0f) {
         self->flag = true;
     } else {

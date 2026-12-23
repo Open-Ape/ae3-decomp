@@ -1,5 +1,5 @@
-// func_0050AC2C: destructor of the class whose vtable is at 0x006AF348
-// (placeholder class names; see tools/cpp_dtors.py)
+// func_0050AC2C: destructor of FileReadDefaultAllocator, whose virtual table is at 0x006AF348: its first function is
+// FileReadDefaultAllocator::doalloc(int, const char*). The name of the base class is a placeholder.
 struct B_0024D358 { virtual void key(); virtual ~B_0024D358(); };
-struct C_006AF348 : B_0024D358 { virtual void key(); virtual ~C_006AF348(); };
-C_006AF348::~C_006AF348() {}
+struct FileReadDefaultAllocator : B_0024D358 { virtual void key(); virtual ~FileReadDefaultAllocator(); };
+FileReadDefaultAllocator::~FileReadDefaultAllocator() {}

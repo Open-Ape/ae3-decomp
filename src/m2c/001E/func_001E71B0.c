@@ -1,6 +1,5 @@
-#include "common.h"
-#include "m2c_macros.h"
+#include "text_panel.h"
 
-void func_001E71B0(void *arg0) {
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), s8 *, 0x24C) = 1;
+void func_001E71B0(TextLabel *self) {
+    self->panel->goesOn = 1;
 }

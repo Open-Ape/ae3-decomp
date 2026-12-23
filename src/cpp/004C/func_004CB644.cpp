@@ -1,4 +1,4 @@
-#include "common.h"
+#include "text_panel.h"
 
 struct Vec4;
 
@@ -33,22 +33,6 @@ inline void ElemRef::operator=(f32 f) const
     p->q = func_0044BD80(p->q, i, f);
 }
 
-/* Layout inferred from the vector copy and scalar offsets. */
-struct State {
-    u8 pad[0x1C];
-    u32 index;
-    u8 gap[0x14];
-    s32 count;
-    u8 gap2[8];
-    Vec4 value;
-    u8 gap3[0x10];
-    f32 start;
-    u8 gap4[0xD0];
-    f32 shift;
-    u8 gap5[0x70];
-    f32 scale;
-};
-
 typedef int v4si __attribute__((vector_size(16)));
 typedef long long v2di __attribute__((vector_size(16)));
 
@@ -62,15 +46,16 @@ static inline u128 withHeight(u128 v, f32 y)
     return (u128)__builtin_mips5900_pcpyld(hi, (v2di)lo);
 }
 
-extern "C" u128 func_004CB644(State *self)
+/* The place and the size of the next letter of a reading. */
+extern "C" u128 func_004CB644(TextPanel *self)
 {
-    Vec4 v = self->value;
-    f32 scale = self->scale;
+    Vec4 v = *(Vec4 *)&self->wordStart;
+    f32 scale = self->style.readingScale;
     f32 extra = v[2] * (1.0f - scale) * 0.66f;
     v[2] = v[2] * scale * 0.66f;
     v[3] = v[3] * scale * 0.66f;
     v[1] = v[1] - 15.0f;
-    v[1] = v[1] + self->shift;
-    v[0] = self->start - self->count * 18.0f * 0.5f + self->index * 18.0f + extra * 0.5f;
+    v[1] = v[1] + self->style.readingY;
+    v[0] = self->wordMiddle - self->readingLetter * 18.0f * 0.5f + (u32)self->letter * 18.0f + extra * 0.5f;
     return withHeight(v.q, 100.0f);
 }

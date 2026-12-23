@@ -1,7 +1,7 @@
 #include "common.h"
 
-s32 func_004013B0();              /* static */
-s32 func_00401438();                        /* static */
+s32 func_004013B0();
+s32 func_00401438();
 extern s32 D_0074E440;
 
 s32 func_004012E0(s32 arg0) {

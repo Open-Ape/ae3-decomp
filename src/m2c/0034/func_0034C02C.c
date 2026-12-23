@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_0034ACCC();               /* extern */
+M2C_UNK func_0034ACCC();
 
 void func_0034C02C(void *arg0, s32 arg1, s32 arg2) {
     s32 *temp_t7;

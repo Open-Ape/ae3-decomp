@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s8 func_0038E4BC();           /* extern */
+s8 func_0038E4BC();
 
 void func_002B44C4(void *arg0, const char *arg1) {
     s8 temp_v0;

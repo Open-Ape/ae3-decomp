@@ -27,7 +27,7 @@ typedef struct {
 } Sg2Voice;
 
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 s32 func_00402AB0(s32);
 s32 func_00402028(void);
 s32 func_00400D90(Sg2Voice *);
@@ -94,7 +94,7 @@ s32 func_00400E80(s32 arg0, s32 arg1, s32 arg2) {
     v->unk64 = v->unk60;
 out:
     if (intr != 0) {
-        func_0043FBF0();
+        EIntr();
     }
     return ret;
 }

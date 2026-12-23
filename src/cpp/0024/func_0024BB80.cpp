@@ -1,6 +1,6 @@
-// Destructor of an object registered in the shared list D_0072D440 (created on first use): removes itself from the list,
-// then destroys its link. Retail keeps both destructor copies: the base-object one (D2) at 0x0024BB80 and the
-// complete-object one (D1) at 0x0024BBE4.
+// Destructor of DemoStream (demo_stream.h): removes the stream from the list of all streams, D_0072D440 (created on
+// first use), then destroys its link, the first member. Retail keeps both destructor copies: the base-object one (D2)
+// at 0x0024BB80 and the complete-object one (D1) at 0x0024BBE4.
 #include "common.h"
 
 struct B_0024BB80;

@@ -68,10 +68,10 @@ void func_005BC874(Walker *self) {
     }
 }
 #else
-M2C_UNK func_001E0D74(); /* extern */
-s32 func_001E11E8();                       /* extern */
-M2C_UNK func_0029023C(); /* extern */
-s32 func_003704E8();                             /* extern */
+M2C_UNK func_001E0D74();
+s32 func_001E11E8();
+M2C_UNK func_0029023C();
+s32 func_003704E8();
 extern M2C_UNK (*D_006B46F8)(void *, M2C_UNK);
 
 void func_005BC874(void *arg0) {

@@ -5,8 +5,8 @@ M2C_UNK func_0018B5E8(void *, M2C_UNK);
 M2C_UNK func_0018BFA4(void *, s32);
 s32 func_00275FF8(s32);
 M2C_UNK func_00276F68(void *, void *, M2C_UNK, M2C_UNK);
-f32 fmodf(f32, f32);                                /* extern */
-s128 func_0019EDF4(void *);                         /* extern */
+f32 fmodf(f32, f32);
+s128 func_0019EDF4(void *);
 extern f32 D_00635488;
 extern M2C_UNK D_00733950;
 

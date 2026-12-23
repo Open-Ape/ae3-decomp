@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_0020B470(void *);                             /* extern */
+s32 func_0020B470(void *);
 
 void func_00451DE8(void *arg0) {
     if (func_0020B470(arg0 + 8) != 0) {

@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 DIntr();                                        /* extern */
-M2C_UNK func_0043FBF0();                            /* extern */
+s32 DIntr();
+M2C_UNK EIntr();
 
 typedef struct { s32 a; s32 b; } Pair8;
 void func_0051E92C(u8 *arg0, s32 arg1) {
@@ -21,6 +21,6 @@ void func_0051E92C(u8 *arg0, s32 arg1) {
         p++;
     } while (i >= 0);
     if (intr != 0) {
-        func_0043FBF0();
+        EIntr();
     }
 }

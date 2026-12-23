@@ -1,6 +1,7 @@
 /* matching device: -fno-schedule-insns preserves the instruction order. */
 #include "common.h"
 #include "m2c_macros.h"
+#include "voice_line.h"
 void *func_0031AF8C(void *, void *, s32, f32);
 s32 func_00343800();
 M2C_UNK func_00343FB8();
@@ -37,11 +38,7 @@ void func_005A97F0(void *arg0) {
     if (temp_t7 == 0) {
         temp_s0 = temp_s1 + 0x3D0;
         func_00349BDC(temp_s0, &D_007108D0, 0);
-#ifdef VERSION_SCPS_15096
-        func_003497A8(temp_s0, (func_0036F508(&D_00698E48, 0, 2) != 0) ? 0x23 : 0x24);
-#else
-        func_003497A8(temp_s0, (func_0036F508(&D_00698E48, 0, 2) != 0) ? 0x24 : 0x25);
-#endif
+        func_003497A8(temp_s0, (func_0036F508(&D_00698E48, 0, 2) != 0) ? VOICE_LINE(36) : VOICE_LINE(37));
     }
     if ((func_00350754(temp_s1 + 0x300) != 0) && (M2C_FIELD(arg0, u8 *, 0x49) == 0)) {
         func_00350FA8(sp, &D_007108E8);

@@ -3,6 +3,6 @@
 
 typedef struct { s128 q[2]; } M2CBlk2;
 
-void func_00384324(M2C_UNK (***arg0)(void *, s128, s128), s128 *arg1) {
-    ((void (*)()) (**arg0))(arg0, ({ M2CBlk2 bv_t = *(M2CBlk2 *)(arg1); bv_t; }));
+void func_00384324(M2C_UNK (***arg0)(void *, s128, s128), s128 *arg1, s128 a, s128 b) {
+    ((void (*)()) (**arg0))(arg0, ({ M2CBlk2 bv_t = *(M2CBlk2 *)(arg1); bv_t; }), a, b);
 }

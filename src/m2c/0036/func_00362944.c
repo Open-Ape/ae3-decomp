@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_00362998();                                /* extern */
-s32 func_003629A4();                                /* extern */
-M2C_UNK memcpy(s32, s32, M2C_UNK);           /* extern */
+s32 func_00362998();
+s32 func_003629A4();
+M2C_UNK memcpy(s32, s32, M2C_UNK);
 
 void func_00362944(s32 arg0, s32 arg1) {
     memcpy(func_003629A4(), arg0, 0x1000);

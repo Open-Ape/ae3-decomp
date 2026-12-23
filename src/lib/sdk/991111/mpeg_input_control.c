@@ -13,13 +13,13 @@ typedef struct {
 
 void _sendDataToIPU(Decoder *decoder, const void *data, int bytes);
 
-int func_00408D30(Mpeg *mpeg, const void *data, int length)
+int sceMpegAddBs(Mpeg *mpeg, const void *data, int length)
 {
     _sendDataToIPU(mpeg->decoder, data, ((length + 4 + 15) / 16) * 16);
     return 1;
 }
 
-int func_00409148(Mpeg *mpeg, s64 period)
+int sceMpegSetDefaultPtsGap(Mpeg *mpeg, s64 period)
 {
     Decoder *decoder = mpeg->decoder;
     decoder->interpolatePts = 1;

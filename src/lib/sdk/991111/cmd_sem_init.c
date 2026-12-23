@@ -9,7 +9,7 @@ typedef struct {
     u32 option;
 } SemaParam;
 
-s32 func_00435AE0(SemaParam *);
+s32 CreateSema(SemaParam *);
 
 extern volatile s32 D_0069A520;
 extern volatile s32 D_0069A528;
@@ -28,14 +28,14 @@ void cmd_sem_init(void)
         sp.initCount = 1;
         sp.maxCount = 1;
         sp.option = (u32)D_00721890;
-        D_0069A528 = func_00435AE0(&sp);
+        D_0069A528 = CreateSema(&sp);
         sp.option = (u32)D_007218A0;
-        D_0069A52C = func_00435AE0(&sp);
+        D_0069A52C = CreateSema(&sp);
         sp.option = (u32)D_007218B0;
-        D_0069A530 = func_00435AE0(&sp);
+        D_0069A530 = CreateSema(&sp);
         sp.option = (u32)D_007218C0;
         sp.initCount = 0;
-        D_0069A520 = func_00435AE0(&sp);
+        D_0069A520 = CreateSema(&sp);
         D_0069A534 = 0;
     }
 }

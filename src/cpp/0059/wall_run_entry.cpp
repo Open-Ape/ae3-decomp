@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_ee_packed.h"
+#include "voice_line.h"
 
 /* Inferred from the wall origin, the step countdown and the height update. */
 struct Player;
@@ -118,11 +119,7 @@ s32 func_00594140(WallRun *self)
     self->rise.curve = func_0057F64C;
     self->timer = D_00635488 * 60.0f;
 
-#ifdef VERSION_SCPS_15096
-    func_003497A8((Voice *)voice, 44);
-#else
-    func_003497A8((Voice *)voice, 45);
-#endif
+    func_003497A8((Voice *)voice, VOICE_LINE(45));
     func_0034869C(voice, 0.1f);
     self->state = &WallRun::update;
     return func_00351218(self);

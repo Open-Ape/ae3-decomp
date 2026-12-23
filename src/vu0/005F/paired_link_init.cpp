@@ -172,8 +172,9 @@ extern "C" void func_005F7808(Self *self, const Settings *settings)
         self->dir = dir;
         scale = r->scale;
     } else {
-        /* matching device: retail stores a direction that was never set; skipping the declaration
-           keeps it live from the function entry, so it takes a saved register. */
+        /* The original reads the direction before it is set when key 3 is blank. */
+        /* matching device: skipping the declaration keeps it live from the function entry, so it
+           takes a saved register. */
         goto fill;
         u128 unset;
     fill:

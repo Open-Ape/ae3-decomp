@@ -2,6 +2,7 @@
 
 namespace CinemaSave {
 
+/* As in cinema_state.h, but start() and in_phase() return a bool: with u8 the function is 4 bytes too short. */
 struct CinemaState { int unknown; u8 pending; int phase; int tail[2]; };
 extern "C" {
 /* Weak linkage preserves the conditional loads in the branch delay slots. */

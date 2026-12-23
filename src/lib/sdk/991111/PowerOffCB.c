@@ -3,7 +3,7 @@
 extern s32 D_0069A524;
 extern s32 D_0069A548;
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 void *sceSifAddCmdHandler(u32 cmd, void (*fn)(void *, void *), void *data);
 void _sceCd_Poff_Intr(void *, void *);
 
@@ -13,7 +13,7 @@ s32 PowerOffCB(void) {
     s = DIntr();
     sceSifAddCmdHandler(0x80000012, _sceCd_Poff_Intr, 0);
     if (s) {
-        func_0043FBF0();
+        EIntr();
     }
     D_0069A524 = 0;
     D_0069A548 = 1;

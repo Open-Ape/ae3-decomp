@@ -63,8 +63,7 @@ extern const Name D_00700600, D_00700620, D_00700640, D_00700660, D_00700680, D_
 extern const Name D_007006E0, D_00700700, D_00700720, D_00700740, D_00700760, D_00700780, D_007007A0;
 extern const Name D_007007C0, D_007007E0, D_00700800, D_00700820, D_00700840, D_00700860, D_00700880;
 extern s32 D_00693A4C;
-/* matching device: the definition takes more arguments. They are still in their registers from this function's caller. */
-void func_00275460(Actor *);
+void func_00275460(Actor *, void *, s128, s128, const Name *, const Name *);
 void func_00441F40(void *);
 void func_004432CC(void *);
 void func_002E3340(void *, s32);
@@ -86,7 +85,7 @@ void *func_0023F4A0();
 s32 func_0023F6C4(void *, Name, Node *);
 void *_Znwj(unsigned);
 void func_002EA6DC(void *, Actor *);
-void func_0054FED8(Actor *self);
+void func_0054FED8(Actor *self, void *owner, s128 position, s128 direction, const Name *key, const Name *motion);
 }
 
 typedef m2c_ee_v4si Words;
@@ -109,9 +108,9 @@ static inline s128 PackB(f32 x, f32 y, f32 z, f32 w)
 /* matching device: a countdown whose body is empty. */
 static inline void Count(s32 n) { for (;;) if (--n == -1) break; }
 
-void func_0054FED8(Actor *self)
+void func_0054FED8(Actor *self, void *owner, s128 position, s128 direction, const Name *key, const Name *motion)
 {
-    func_00275460(self);
+    func_00275460(self, owner, position, direction, key, motion);
     func_00441F40(self->matrix);
     self->h1C0 = -1;
     self->h1C2 = -1;

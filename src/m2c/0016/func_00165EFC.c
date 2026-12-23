@@ -1,11 +1,11 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-f32 dptofp(s32);                                    /* extern */
-s32 func_001659B8();          /* extern */
+f32 dptofp(s32);
+s32 func_001659B8();
 struct Name;
-struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);   /* extern */
-s32 func_00428C30();                          /* extern */
+struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);
+s32 func_00428C30();
 
 s32 func_00165EFC(void **arg0, void *arg1) {
     u8 sp[0x80];

@@ -234,7 +234,11 @@ static inline void setMotion(Model *model, const Name *name)
     func_002773D4(model, 0, 0);
 }
 
-struct Handle { u16 index, generation; };
+/* The nontrivial copy passes the result of func_002ECB58 through a hidden pointer, as in its definition. */
+struct Handle {
+    u16 index, generation;
+    Handle(const Handle &h) : index(h.index), generation(h.generation) {}
+};
 struct Effect { u8 pad[8]; f32 speed; };
 struct System { u8 pad[0x30]; void *view; };
 extern "C" {

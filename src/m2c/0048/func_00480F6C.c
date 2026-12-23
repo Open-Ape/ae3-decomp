@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-struct Entry *func_0047EB04(s32);                      /* static */
+struct Entry *func_0047EB04(s32);
 extern M2C_UNK D_006A51C0;
 
 s32 func_00480F6C(s32 arg0, s32 arg1) {

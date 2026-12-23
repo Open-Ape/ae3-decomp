@@ -1,4 +1,5 @@
 #include "m2c_ee_packed.h"
+#include "screen_layout.h"
 
 struct Name {
     s128 a, b;
@@ -125,7 +126,6 @@ extern Place D_00646648[];
 extern Birthday D_006465E8[];
 extern void *D_0064968C;
 extern Album D_00649910;
-extern s32 D_00649DC4; /* screen height */
 extern const char D_006DCB80[], D_006DCBE0[], D_006DCBE8[], D_006DCBF8[], D_006DCC00[], D_006DCC10[], D_006DCC20[];
 extern const char D_006DCC28[], D_006DCC38[], D_006DCC50[], D_006DCC60[], D_006DCC68[], D_006DCC70[], D_006DCC80[];
 extern const char D_006DCC88[], D_006DCCA0[], D_006DCCB8[], D_006DCCC8[], D_006DCCE0[], D_006DCCF0[];
@@ -136,16 +136,6 @@ static inline s128 vec(f32 x, f32 y, f32 z, f32 w)
     s128 xy = m2c_ee_ppacw_bits(y, x);
     s128 zw = m2c_ee_ppacw_bits(w, z);
     return m2c_ee_ppacw(zw, xy);
-}
-
-/* Pictures are drawn for a screen of 448 lines. */
-static inline void fitHeight(Anim *s)
-{
-#ifndef VERSION_SCPS_15096
-    f32 height = D_00649DC4;
-    s->width = s->width * height * (1.0f / 448.0f);
-    s->height = s->height * height * (1.0f / 448.0f);
-#endif
 }
 
 static inline void setUv(Anim *s, f32 left, f32 top, f32 right, f32 bottom)

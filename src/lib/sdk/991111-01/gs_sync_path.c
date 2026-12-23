@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern int func_004387C8(const char *, ...);
+extern int scePrintf(const char *, ...);
 extern const char D_00727C28[];
 extern const char D_00727D08[];
 extern const char D_00727D38[];
@@ -46,7 +46,7 @@ static inline unsigned read_vu_status(void)
 #define PRINT_REGISTER(label, address) { \
     register const unsigned *reg __asm__("$2") = (const unsigned *)(address); \
     __asm__("" : "+r"(reg)); \
-    func_004387C8(label, *reg); \
+    scePrintf(label, *reg); \
 }
 
 int sceGsSyncPath(int mode)
@@ -98,7 +98,7 @@ int sceGsSyncPath(int mode)
         message = D_00727D90;
 
     report:
-        func_004387C8(message);
+        scePrintf(message);
         PRINT_REGISTER(D_00727C58, VIF1_DMA_CHCR);
         PRINT_REGISTER(D_00727C68, VIF1_DMA_TADR);
         PRINT_REGISTER(D_00727C78, VIF1_DMA_MADR);

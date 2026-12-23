@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_ee_packed.h"
+#include "voice_line.h"
 
 namespace {
 /* Layout inferred from the shot states of this actor. */
@@ -149,11 +150,7 @@ void func_005879B8(Action *self)
         func_003452F8(actor, direction, func_0057F64C, -8.0f, 0.3f);
     void *target = actor->link->item->target;
     func_002464B0(target, func_00327934(), 1.0f, 1.0f);
-#ifdef VERSION_SCPS_15096
-    func_003497A8(actor->sound, airborne ? 0x2D : 0x2B);
-#else
-    func_003497A8(actor->sound, airborne ? 0x2E : 0x2C);
-#endif
+    func_003497A8(actor->sound, airborne ? VOICE_LINE(46) : VOICE_LINE(44));
     func_00168968(0.2f, 0.5f, 1.0f);
     func_0020C0F8(0.2f, 2.0f, 0.5f, 0.0f);
     func_0032734C(self->owner, targets, self->muzzle, self->direction, 3, 0);

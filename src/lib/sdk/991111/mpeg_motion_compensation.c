@@ -22,7 +22,7 @@ typedef struct {
 } Decoder;
 void _sceMpegError(Decoder *, const char *);
 extern const char invalidSkippedIntra[] __asm__("D_007285E8");
-void copyPixels(void *, void *) __asm__("func_004101C8");
+void _copyRefImage(void *, void *);
 void _copyAddRefImage(void *, void *, void *);
 
 void _doMC(Decoder *s, int index)
@@ -37,9 +37,9 @@ void _doMC(Decoder *s, int index)
     if (s->block[index].intra && s->block[index].skipped)
         _sceMpegError(s, invalidSkippedIntra);
     if (s->block[index].intra)
-        copyPixels(s->block[index].output, s->block[index].samples);
+        _copyRefImage(s->block[index].output, s->block[index].samples);
     else if (s->block[index].skipped)
-        copyPixels(s->block[index].output, s->scratch);
+        _copyRefImage(s->block[index].output, s->scratch);
     else
         _copyAddRefImage(s->block[index].output, s->scratch, s->block[index].samples);
 }

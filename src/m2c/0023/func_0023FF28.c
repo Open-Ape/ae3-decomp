@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void free(s32);                                  /* extern */
-M2C_UNK func_00253F20();                         /* extern */
-void func_0023FFB4(void *);                     /* static */
+void free(s32);
+M2C_UNK func_00253F20();
+void func_0023FFB4(void *);
 
 s32 func_0023FF28(void *arg0) {
     s32 p;

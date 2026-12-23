@@ -18,13 +18,13 @@ extern s32 D_0063F6F4;
 extern Entry12 D_0063F6F8[];
 
 void *sceSifAllocSysMemory(s32 type, s32 size, void *addr);
-s32 func_0043DF08(void *p);
-s32 func_00435D60(s32 mode);
-s32 func_00435EA0(SifDmaData *d, s32 n);
-s32 func_00435E80(s32 id);
-s32 func_0043EA78(void *p, s32 a, s32 b);
+s32 sceSifFreeSysMemory(void *p);
+s32 FlushCache(s32 mode);
+s32 sceSifSetDma(SifDmaData *d, s32 n);
+s32 sceSifDmaStat(s32 id);
+s32 sceSifLoadModuleBuffer(void *p, s32 a, s32 b);
 
-void func_001D9B70(u32 data, s32 size, s32 arg2, s32 arg3)
+s32 func_001D9B70(u32 data, s32 size, s32 arg2, s32 arg3)
 {
     SifDmaData dma;
     s32 id;
@@ -40,16 +40,16 @@ void func_001D9B70(u32 data, s32 size, s32 arg2, s32 arg3)
         }
         tmp = sceSifAllocSysMemory(1, 0x20000, 0);
         D_0063F6F0 = sceSifAllocSysMemory(1, max, 0);
-        func_0043DF08(tmp);
+        sceSifFreeSysMemory(tmp);
     }
     dma.data = data;
     dma.addr = (u32)D_0063F6F0;
     dma.size = (size + 15) / 16 * 16;
     dma.mode = 0;
-    func_00435D60(0);
-    while (!(id = func_00435EA0(&dma, 1)))
+    FlushCache(0);
+    while (!(id = sceSifSetDma(&dma, 1)))
         ;
-    while (func_00435E80(id) >= 0)
+    while (sceSifDmaStat(id) >= 0)
         ;
-    func_0043EA78(D_0063F6F0, arg2, arg3);
+    return sceSifLoadModuleBuffer(D_0063F6F0, arg2, arg3);
 }

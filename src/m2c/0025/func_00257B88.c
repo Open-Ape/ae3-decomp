@@ -8,7 +8,7 @@ M2C_UNK func_0038C1A0(void *, M2C_UNK, void *, void *);
 #endif
 void func_0038C444(void *, int);
 void func_0038C618(void *, f32, f32);
-M2C_UNK func_00257520(void *);                      /* extern */
+M2C_UNK func_00257520(void *);
 extern M2C_UNK D_006EB8E0;
 extern M2C_UNK D_006EB8F0;
 

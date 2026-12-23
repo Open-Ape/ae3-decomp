@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 
 /* The list head and 16-byte records are inferred from the two byte links. */
 /* matching device: reload the head when splicing the new record. */
@@ -47,7 +47,7 @@ s32 func_00101160(s32 arg0, s32 arg1, u16 arg2, u16 arg3, u8 arg4, u8 arg5)
         D_0062EB90 = index;
         D_0062EB9C += 1;
         if (wasEnabled != 0) {
-            func_0043FBF0();
+            EIntr();
         }
         result = index;
     }

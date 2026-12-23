@@ -1,23 +1,22 @@
-#include "common.h"
+#include "text_panel.h"
 
-/* The two list layouts are inferred from the inline insertions. */
 typedef struct { u16 *begin, *end; } Buffer;
-typedef struct { void **begin, **end, **limit; } List;
 
 extern const char D_006DB8A0[];
 u16 *func_001E1FA4(s32, const char *);
-void func_004C9B58(List *, void **, u16 **);
-void func_004C9CB4(List *, void **, void **);
-void func_004CBD84(void *, void **);
+void func_004C9B58(LettersList *, u16 **, u16 **);
+void func_004C9CB4(CommandList *, TextCommand **, TextCommand **);
+void func_004CBD84(CommandList *, TextCommand **);
 void *_Znwj(unsigned);
-s32 func_001F0430(void *, s32);
+s32 func_001F0430(TextCommand *, s32);
 void *memmove(void *, const void *, unsigned);
 
 /* matching device: -fforce-addr keeps each list address ready for the slow path. */
-void func_001E4DEC(u8 *self, Buffer *src)
+/* Adds a command that shows the collected letters, and empties the buffer. */
+void func_001E4DEC(TextPanel *self, Buffer *src)
 {
     u16 *copy;
-    void *entry;
+    TextCommand *entry;
     s32 length = src->end - src->begin;
     if (length != 0) {
         s32 i;
@@ -26,37 +25,29 @@ void func_001E4DEC(u8 *self, Buffer *src)
         i = 0;
 next:
         if (i < (unsigned)(src->end - src->begin)) goto append;
-        List *names = (List *)(self + 0x80);
-        void **tail = names->end;
-        if (tail != names->limit) {
-            if (tail)
-                *tail = copy;
-            names->end = tail + 1;
+        LettersList *texts = &self->texts;
+        u16 **place = texts->last;
+        if (place != texts->limit) {
+            if (place)
+                *place = copy;
+            texts->last = place + 1;
         } else {
-            func_004C9B58(names, tail, &copy);
+            func_004C9B58(texts, place, &copy);
         }
-        void **slot = &entry;
-#ifdef VERSION_SCPS_15096
-        void *p = _Znwj(0x18);
-#else
-        void *p = _Znwj(0x14);
-#endif
+        TextCommand **slot = &entry;
+        TextCommand *p = _Znwj(sizeof(TextCommand));
         func_001F0430(p, 1);
         *slot = p;
-#ifdef VERSION_SCPS_15096
-        List *items = (List *)(self + 0xC4);
-#else
-        List *items = (List *)(self + 0xD0);
-#endif
-        tail = items->end;
-        if (tail != items->limit) {
+        CommandList *own = &self->ownCommands;
+        TextCommand **tail = own->last;
+        if (tail != own->limit) {
             if (tail)
                 *tail = p;
-            items->end = tail + 1;
+            own->last = tail + 1;
         } else {
-            func_004C9CB4(items, tail, slot);
+            func_004C9CB4(own, tail, slot);
         }
-        func_004CBD84(self + 0x74, slot);
+        func_004CBD84(&self->commands, slot);
         first = src->begin;
         last = src->end;
         /* The source erases its whole range, leaving a zero-length move. */

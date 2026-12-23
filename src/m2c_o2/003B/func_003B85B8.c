@@ -1,10 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_003ADEC0();                   /* extern */
-s32 func_003AE708();              /* extern */
+s32 func_003ADEC0();
+s32 func_003AE708();
 
-void func_003B85B8(void *arg0, s32 arg1) {
+s32 func_003B85B8(void *arg0, s32 arg1) {
     s32 temp_a2;
     s32 temp_s3;
     s32 temp_t6;
@@ -37,4 +37,5 @@ void func_003B85B8(void *arg0, s32 arg1) {
             var_s1 += temp_t7;
         } while (var_s0 != temp_s3);
     }
+    return var_v0;
 }

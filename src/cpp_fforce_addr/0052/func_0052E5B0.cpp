@@ -2,6 +2,7 @@
 /* Per-frame update of the memory card menu: slot check, save and load prompts, and the closing fade.
  * Names are inferred from the prompt texts and the callees. */
 #include "common.h"
+#include "data_select.h"
 
 /* matching device: the copy reads plain quadwords and writes union members, which gives the retail store order. */
 struct Name {
@@ -18,12 +19,7 @@ struct Name {
     }
 };
 
-struct Message {
-    u8 pad00[0x40];
-    s32 handle;
-    u8 pad44[0xC];
-};
-struct Icon {
+struct CardPanel {
     u8 pad00[0x20];
     f32 frame;
     bool visible;
@@ -47,27 +43,8 @@ struct Loader {
     /* matching device: the getter keeps the tests of the question separate. */
     s32 question() const { return kind; }
 };
-struct SaveData {
-    u8 pad00[4];
-    s32 magic, used;
-    s32 size;
-    u8 body[1];
-};
-struct Slot { SaveData *data; u8 pad04[0xC]; };
-struct Saver {
-    s32 op, step, unk8, slot;
-    u8 pad10[0x2C];
-    u8 resume;
-    bool found;
-    u8 pad3E[2];
-    s32 result;
-    u8 pad44[4];
-    Slot slots[6];
-
-    SaveData *data() const { return *(SaveData *const volatile *)&slots[slot].data; }
-};
 struct Window { u8 pad00[0x60]; };
-struct Cursor { u8 pad00[0x10]; };
+struct CardCursor { u8 pad00[0x10]; };
 struct Card {
     u8 pad00[0x10];
     bool done;
@@ -112,59 +89,49 @@ void *func_00271668();
 void func_002A7AF8(Task *);
 bool func_002A7B6C(Task *);
 s32 func_002A7B78(Task *);
-void func_002B44C4(Icon *, const char *);
-void func_002B472C(Icon *, const char *);
-void func_002B4EC4(Icon *, const char *, f32, f32, f32);
+void func_002B44C4(CardPanel *, const char *);
+void func_002B472C(CardPanel *, const char *);
+void func_002B4EC4(CardPanel *, const char *, f32, f32, f32);
 void func_002B5508(Window *);
 s32 func_002B55C0(Window *);
-void func_002B5774(Message *, const char *, const char *);
-void func_002B5AB0(Message *);
-void func_002B5AFC(Message *, s32);
+void func_002B5774(TextMessage *, const char *, const char *);
+void func_002B5AB0(TextMessage *);
+void func_002B5AFC(TextMessage *, s32);
 void func_0031A540(Name, s32, s32, u32, s32, s32, s32);
 s32 func_00362178(Name);
 s32 func_003704E8(s32);
 void func_00371424(void *, const Name *, s32);
 s32 func_0038AA78(void *, s32);
-void func_0038C444(Cursor *, s32);
-void func_0038C6B4(Cursor *);
-void func_0052FB10(Saver *);
-void func_005300E4(Saver *);
-void func_00530158(Saver *);
-void func_005301D8(Saver *);
-s32 func_00530230(Saver *);
-void func_005302A4(Loader *, Cursor *, Window *, s32);
+void func_0038C444(CardCursor *, s32);
+void func_0038C6B4(CardCursor *);
+void func_0052FB10(McAccess *);
+void func_005300E4(McAccess *);
+void func_00530158(McAccess *);
+void func_005301D8(McAccess *);
+s32 func_00530230(McAccess *);
+void func_005302A4(Loader *, CardCursor *, Window *, s32);
 void func_00530460(Loader *);
 void func_00531284(Choice *);
 void func_00530F64(Choice *, s32);
 }
-struct Icons;
 extern "C" {
-void func_00530544(Icons *);
-void func_00530C7C(Icons *);
-void func_00530E54(Icons *, s32);
+void func_00530544(DataSelect *);
+void func_00530C7C(DataSelect *);
+void func_00530E54(DataSelect *, s32);
 }
 
-static inline bool pressed(Message &message) { return (u8)func_001E497C(func_003704E8(message.handle)); }
+static inline bool pressed(TextMessage &message) { return (u8)func_001E497C(func_003704E8(message.handle)); }
 
-struct Icons {
-    u8 pad00[0xC];
-    Icon *cursor, *first, *second;
-    u8 pad18[8];
-    Message label;
-    s32 slot, played;
-    u8 last;
-    u8 pad79[7];
-
-    void clear()
-    {
-        for (s32 i = 0; i < 6; i++) {
-            const char *name = D_006B0160[i];
-            func_002B472C(cursor, name);
-        }
-        cursor->speed = 0.0f;
-        cursor->frame = 0.0f;
+/* Takes the mark of the choice away. */
+static inline void clear(DataSelect &select)
+{
+    for (s32 i = 0; i < 6; i++) {
+        const char *name = D_006B0160[i];
+        func_002B472C(select.base, name);
     }
-};
+    select.base->speed = 0.0f;
+    select.base->frame = 0.0f;
+}
 
 /* The Japanese version has no notice about the game mode of the save (state 10 of the later versions) and only two
    questions before saving, not four. The states and questions after them have lower numbers there. */
@@ -192,24 +159,24 @@ struct Menu {
     u8 pad25[3];
     const char *next;
     u8 pad2C[4];
-    Message message, warning;
+    TextMessage message, warning;
     Choice choice;
-    Icons icons;
+    DataSelect select;
     Loader loader;
-    Saver saver;
+    McAccess saver;
     Window windows[7];
-    Cursor cursor;
+    CardCursor cursor;
 
     void show(const char *text) { func_002B5774(&message, D_006F1CF0, text); }
     void open(s32 kind) { func_005302A4(&loader, &cursor, &windows[5], kind); }
-    void hideIcons()
+    void hidePanels()
     {
-        icons.cursor->flags = 0;
-        func_002B44C4(icons.cursor, D_006F1DB0);
-        func_002B4EC4(icons.cursor, D_006F1DB8, 0.5f, 0.5f, 0.5f);
-        icons.first->visible = false;
-        icons.second->visible = false;
-        func_002B5AB0(&icons.label);
+        select.base->flags = 0;
+        func_002B44C4(select.base, D_006F1DB0);
+        func_002B4EC4(select.base, D_006F1DB8, 0.5f, 0.5f, 0.5f);
+        select.main->visible = false;
+        select.survival->visible = false;
+        func_002B5AB0(&select.label);
     }
     bool showNext()
     {
@@ -232,7 +199,12 @@ static inline void release(Loader &loader)
     loader.task = NULL;
 }
 
-static inline bool holdsSave(const SaveData *data) { return data->magic == 0x334753 && data->used; }
+static inline SaveData *saveAt(McAccess *saver, s32 slot) { return saver->slots[slot].save; }
+/* matching device: volatile, the slot pointer is read once for the size and again for the contents. */
+static inline SaveData *chosenSave(McAccess *saver)
+{
+    return *(SaveData *const volatile *)&saver->slots[saver->index].save;
+}
 static inline bool finished(Loader &loader) { return loader.task ? func_002A7B6C(loader.task) : true; }
 static inline bool accepted(Loader &loader) { return loader.task ? !func_002A7B78(loader.task) : false; }
 
@@ -281,15 +253,15 @@ extern "C" void func_0052E5B0(Menu *self)
         }
         break;
     case 1: {
-        Saver &saver = self->saver;
+        McAccess &saver = self->saver;
         func_0052FB10(&saver);
         if (self->saver.step)
             break;
         bool saving = self->choice.selected == 1;
         release(self->loader);
         self->entered = true;
-        s32 op = self->saver.op;
-        if (op == 1) {
+        s32 op = self->saver.operation;
+        if (op == MC_READ_AT_START) {
             bool close = false;
             if (card.status != 2) {
                 self->state = 0;
@@ -315,7 +287,7 @@ extern "C" void func_0052E5B0(Menu *self)
                 self->active = false;
                 self->state = STATE_CLOSED;
             }
-        } else if (op == 0) {
+        } else if (op == MC_READ) {
             if (card.status == 2) {
                 if (saving) {
                     self->show(D_006F1D30);
@@ -331,15 +303,15 @@ extern "C" void func_0052E5B0(Menu *self)
                 self->state = 7;
                 self->next = D_006F1D60;
             }
-        } else if (op == 3) {
+        } else if (op == MC_LOAD) {
             self->next = D_006F1D70;
             self->state = 8;
             func_00362178(D_006F1AA0);
-        } else if (self->saver.result < 0) {
+        } else if (self->saver.error < 0) {
             self->state = 7;
             self->next = D_006F1D88;
         } else {
-            func_00530544(&self->icons);
+            func_00530544(&self->select);
             self->next = D_006F1D98;
             self->state = 9;
             func_00362178(D_006F1AC0);
@@ -349,8 +321,8 @@ extern "C" void func_0052E5B0(Menu *self)
     case 2: {
         if (self->entered) {
             func_00530F64(&self->choice, 1);
-            func_00530E54(&self->icons, 0);
-            self->hideIcons();
+            func_00530E54(&self->select, 0);
+            self->hidePanels();
             func_0038C444(&self->cursor, 1);
             self->entered = false;
         }
@@ -392,16 +364,16 @@ extern "C" void func_0052E5B0(Menu *self)
     }
     case 3:
         if (self->entered) {
-            self->icons.slot = func_00530230(&self->saver);
-            func_00530544(&self->icons);
+            self->select.index = func_00530230(&self->saver);
+            func_00530544(&self->select);
             func_00530F64(&self->choice, 0);
-            func_00530E54(&self->icons, 1);
+            func_00530E54(&self->select, 1);
             self->entered = false;
             func_002B5AFC(&self->message, 0);
         }
         if (func_0038AA78(pad, 0) == 5) {
             bool saving = self->choice.selected == 1;
-            bool used = holdsSave(self->saver.slots[self->icons.slot].data);
+            bool used = saveAt(&self->saver, self->select.index)->valid();
             if (saving || used) {
                 func_00362178(D_006F1B20);
                 self->state = 4;
@@ -413,7 +385,7 @@ extern "C" void func_0052E5B0(Menu *self)
                 if (saving) {
                     if (used) {
                         s32 current = func_00236928();
-                        if (current == self->icons.last) {
+                        if (current == self->select.isSurvival) {
                             self->open(3);
                         } else {
                             self->next = current ? D_006F1DD0 : D_006F1DE8;
@@ -431,26 +403,26 @@ extern "C" void func_0052E5B0(Menu *self)
             }
         } else if (func_0038AA78(pad, 0) == 6) {
             func_00362178(D_006F1B60);
-            self->icons.clear();
+            clear(self->select);
             self->entered = true;
             self->state = 2;
         }
         if (card.status != 2) {
-            self->icons.clear();
-            func_00530E54(&self->icons, 0);
-            self->hideIcons();
+            clear(self->select);
+            func_00530E54(&self->select, 0);
+            self->hidePanels();
             func_0038C444(&self->cursor, 0);
             self->next = D_006F1D60;
             self->entered = true;
             self->state = 7;
         }
-        func_00530C7C(&self->icons);
+        func_00530C7C(&self->select);
         break;
     case 4: {
         if (self->entered) {
             func_0038C444(&self->cursor, 0);
             func_00530F64(&self->choice, 0);
-            func_00530E54(&self->icons, 0);
+            func_00530E54(&self->select, 0);
             self->entered = false;
         }
         bool cancelled = false;
@@ -458,7 +430,7 @@ extern "C" void func_0052E5B0(Menu *self)
             if (self->loader.question() == ASK_QUIT) {
                 if (accepted(self->loader)) {
                     func_002B5AB0(&self->message);
-                    self->hideIcons();
+                    self->hidePanels();
                     release(self->loader);
                     self->state = STATE_CLOSED;
                     self->active = false;
@@ -467,7 +439,7 @@ extern "C" void func_0052E5B0(Menu *self)
                     func_0038C444(&self->cursor, 1);
                     func_00530F64(&self->choice, 1);
 #ifndef VERSION_SCPS_15096
-                    self->icons.clear();
+                    clear(self->select);
                     self->entered = true;
 #endif
                     self->state = 2;
@@ -522,7 +494,7 @@ extern "C" void func_0052E5B0(Menu *self)
             }
             bool saving = self->choice.selected == 1;
             self->show(saving ? D_006F1D30 : D_006F1D40);
-            func_00530E54(&self->icons, 1);
+            func_00530E54(&self->select, 1);
             self->entered = false;
             func_002B5AFC(&self->message, 0);
             func_0038C444(&self->cursor, 1);
@@ -531,10 +503,10 @@ extern "C" void func_0052E5B0(Menu *self)
         if (self->mode != 1 && card.status != 2 && self->loader.question() != ASK_QUIT) {
             func_002B5AB0(&self->message);
             release(self->loader);
-            func_00530E54(&self->icons, 0);
-            self->hideIcons();
+            func_00530E54(&self->select, 0);
+            self->hidePanels();
             func_0038C444(&self->cursor, 0);
-            self->icons.clear();
+            clear(self->select);
             self->next = D_006F1D60;
             self->entered = true;
             self->state = 7;
@@ -547,7 +519,7 @@ extern "C" void func_0052E5B0(Menu *self)
             break;
         if (card.status == 2) {
             bool saving = self->choice.selected == 1;
-            s32 slot = self->icons.slot;
+            s32 slot = self->select.index;
             func_00362178(D_006F1BD0);
             if (card.formatted) {
                 if (saving) {
@@ -560,16 +532,16 @@ extern "C" void func_0052E5B0(Menu *self)
                         break;
                     }
                     self->show(D_006F1E10);
-                    self->saver.slot = slot;
-                    self->saver.op = 2;
-                    self->saver.step = 1;
+                    self->saver.index = slot;
+                    self->saver.operation = MC_SAVE;
+                    self->saver.step = MC_LIST_FILES;
                 } else {
                     self->show(D_006F1E30);
-                    self->saver.slot = slot;
-                    self->saver.op = 3;
-                    self->saver.step = 6;
+                    self->saver.index = slot;
+                    self->saver.operation = MC_LOAD;
+                    self->saver.step = MC_LOADED;
                 }
-                self->saver.result = 0;
+                self->saver.error = 0;
                 func_0038C444(&self->cursor, 0);
                 self->state = 1;
             } else if (saving) {
@@ -592,10 +564,10 @@ extern "C" void func_0052E5B0(Menu *self)
                 self->next = D_006F1E40;
             } else {
                 self->show(D_006F1E10);
-                self->saver.slot = self->icons.slot;
-                self->saver.op = 2;
-                self->saver.step = 1;
-                self->saver.result = 0;
+                self->saver.index = self->select.index;
+                self->saver.operation = MC_SAVE;
+                self->saver.step = MC_LIST_FILES;
+                self->saver.error = 0;
                 self->entered = true;
                 func_0038C444(&self->cursor, 0);
                 self->state = 1;
@@ -615,11 +587,10 @@ extern "C" void func_0052E5B0(Menu *self)
         break;
     case 8:
         if (self->showNext()) {
-            Saver *saver = &self->saver;
+            McAccess *saver = &self->saver;
             void *copy = _Znwj(8);
-            /* matching device: read the slot pointer once for the size and again for the contents. */
-            s32 size = saver->data()->size;
-            func_00237BE4(copy, saver->data()->body, size);
+            s32 size = chosenSave(saver)->size;
+            func_00237BE4(copy, chosenSave(saver)->data, size);
             D_006923E0.data = copy;
             if (self->saver.resume)
                 func_0020862C();
@@ -632,9 +603,9 @@ extern "C" void func_0052E5B0(Menu *self)
             func_00362178(D_006F1C10);
             func_002B5AFC(&self->message, 0);
             func_002B5AB0(&self->message);
-            self->hideIcons();
+            self->hidePanels();
             bool close = false;
-            if (self->mode != 2 && self->icons.played >= 100) {
+            if (self->mode != 2 && self->select.percent >= 100) {
                 self->entered = true;
                 self->state = STATE_FADE;
             } else {
@@ -652,7 +623,7 @@ extern "C" void func_0052E5B0(Menu *self)
             self->show(self->next);
             func_002B5AFC(&self->message, 1);
             func_0038C444(&self->cursor, 0);
-            func_00530E54(&self->icons, 0);
+            func_00530E54(&self->select, 0);
             self->next = NULL;
         }
         if (pressed(self->message)) {

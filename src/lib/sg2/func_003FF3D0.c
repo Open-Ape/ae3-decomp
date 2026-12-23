@@ -12,7 +12,7 @@ typedef struct {
 } Voice;
 
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 s32 func_00400848(s32);
 s32 func_00400900(s32);
 Voice *func_00400920(s32);
@@ -44,7 +44,7 @@ void func_003FF3D0(s32 owner, s32 channel)
         }
     }
     if (enabled)
-        func_0043FBF0();
+        EIntr();
 }
 
 void func_003FF530(s32 owner, s32 channel, s32 note)
@@ -67,5 +67,5 @@ void func_003FF530(s32 owner, s32 channel, s32 note)
         }
     }
     if (enabled)
-        func_0043FBF0();
+        EIntr();
 }

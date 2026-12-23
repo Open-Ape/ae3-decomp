@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_00368778(); /* static */
-s32 func_0036886C(); /* static */
+s32 func_00368778();
+s32 func_0036886C();
 extern s32 D_00697F3C;
 extern s32 D_00697F40;
 extern s32 D_00697F44;

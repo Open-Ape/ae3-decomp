@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK free(s32);                                  /* extern */
-M2C_UNK func_0041A3B0();                      /* extern */
+M2C_UNK free(s32);
+M2C_UNK func_0041A3B0();
 extern void *D_0063F8E0;
 
 typedef struct { s32 *begin; s32 *end; s32 *cap; } Vec_1DFC98;

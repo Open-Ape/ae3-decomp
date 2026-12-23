@@ -18,7 +18,9 @@ struct B_00353904 {
     f32 e8, ec, f0, f4, f8, fc;
     bool enabled;
     f32 f104, f108, f10c;
-    int f110, id, f118, f11c;
+    int f110, voiceLine;
+    const char *soundName;
+    int f11c;
     B_00353904(Owner *);
 };
 
@@ -49,8 +51,8 @@ B_00353904::B_00353904(Owner *o) : owner(o), state(0)
     enabled = false;
     f108 = 999.0f;
     f10c = 10.0f;
-    id = -1;
-    f118 = 0;
+    voiceLine = -1;
+    soundName = 0;
     f11c = 0;
     f104 = -1.0f;
 }

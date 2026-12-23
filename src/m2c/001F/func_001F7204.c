@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-f32 func_001F715C();                                /* extern */
-M2C_UNK func_0036DA14(f32);                         /* extern */
+f32 func_001F715C(s32, s32, f32);
+f32 func_0036DA14(f32);
 
-void func_001F7204(void) {
-    func_0036DA14(func_001F715C());
+f32 func_001F7204(s32 base, s32 index, f32 offset) {
+    return func_0036DA14(func_001F715C(base, index, offset));
 }

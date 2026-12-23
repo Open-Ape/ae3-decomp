@@ -1,57 +1,19 @@
 /* matching device: -mvu0-use-vf1-vf31 enables full-width camera interpolation. */
 #include "common.h"
+#include "cinema_state.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 typedef int v4si __attribute__((vector_size(16)));
 
-struct CinemaState {
-    int unknown;
-    u8 pending;
-    int phase;
-    int tail[2];
-};
 struct MenuManager;
 struct CinemaName { s128 name[2]; };
-struct Timeline {
-    int unknown;
-    f32 time;
-    int pad, count, frame, field14;
-#ifndef VERSION_SCPS_15096
-    f32 position;
-#endif
-};
 
 extern "C" {
-/* matching device: weak linkage preserves the conditional loads in the branch delay slots. */
-extern CinemaState *D_006A5A98 __attribute__((weak));
-void *_Znwj(unsigned int);
-void func_00132930(CinemaState *);
 void func_0038ADB4(MenuManager *);
 f32 func_0044BD5C(u128, s32);
 u128 func_0044BD80(u128, s32, f32);
 extern MenuManager *D_006A5B08;
 }
-
-static inline CinemaState *cinema()
-{
-    if (!D_006A5A98) {
-        CinemaState *state = (CinemaState *)_Znwj(sizeof(CinemaState));
-        func_00132930(state);
-        D_006A5A98 = state;
-    }
-    return D_006A5A98;
-}
-
-static inline u8 start(CinemaState *state)
-{
-    if (state->pending) {
-        state->pending = 0;
-        return 1;
-    }
-    return 0;
-}
-
-static inline u8 in_phase(CinemaState *state, int phase) { return state->phase == phase; }
 
 static inline MenuManager *manager()
 {
@@ -107,7 +69,6 @@ inline void ElemRef::operator=(const ElemRef &other)
 }
 
 extern "C" {
-extern Timeline *D_006A59F8;
 extern void *D_006A5AA0, *D_006A5AA4;
 extern char D_00699D38[];
 extern u8 D_006326B0;
@@ -146,16 +107,6 @@ static inline u8 skipped()
     if (D_006326B0)
         return func_0026CC60() ^ 1;
     return 0;
-}
-
-static inline void show_frame(int frame)
-{
-    Timeline *line = D_006A59F8;
-    line->frame = frame;
-    line->time = (f32)(frame + 1) * 0.016666666f;
-#ifndef VERSION_SCPS_15096
-    line->position = (f32)frame;
-#endif
 }
 
 struct Input {
@@ -260,13 +211,6 @@ static inline bool is_reversed(void *settings, CinemaName *name)
     return (u8)func_003713F8(settings, name) ^ 1;
 }
 
-static inline void release_state_register()
-{
-    /* matching device: keep the state address out of s1, which the last phase uses again. */
-    register int held __asm__("$17");
-    __asm__ volatile ("" : "=r"(held));
-}
-
 static inline void release()
 {
     func_0038D4FC(D_007305E4);
@@ -353,7 +297,7 @@ extern "C" void func_0013794C(void)
         D_007305E8 = D_007305E4->resource->length - 1.0f;
         D_007305EC = 0.0f;
         D_007305E0 = 1;
-        show_frame(D_00730450);
+        set_clock(D_00730450);
         D_007305B0 = 0.0f;
         func_0026CD6C(0.1f);
         func_00125F60(func_00497C90(0), 0, D_006C8B88, 0, -1.0f);
@@ -390,7 +334,7 @@ extern "C" void func_0013794C(void)
                     void *cast = D_006A5AA4;
                     func_00117B8C(cast, D_00730474, &name, 1.0f);
                 }
-                show_frame(D_00730454);
+                set_clock(D_00730454);
                 func_0013296C(cinema(), func_001367A4);
             } else if (func_0038AA78(pad, 0) == 10) {
                 func_00125EC8(func_00497C90(0));

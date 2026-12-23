@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_ee_packed.h"
+#include "voice_line.h"
 
 /* matching device: -mvu0-use-vf1-vf31 enables the vector builtins. */
 namespace {
@@ -130,11 +131,7 @@ void func_005A20A8(Action *self)
         if (func_003439A0(actor, 4)) {
             Enter(self, D_0070F768);
         } else {
-#ifdef VERSION_SCPS_15096
-            func_003497A8(sound, 40);
-#else
-            func_003497A8(sound, 41);
-#endif
+            func_003497A8(sound, VOICE_LINE(41));
             func_00349B2C(sound, D_0070F868);
             Enter(self, D_0070F6E8);
         }

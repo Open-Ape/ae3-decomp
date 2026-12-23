@@ -10,7 +10,7 @@ typedef struct {
 
 #define SCE_GS_SET_UV(u, v) ((u_long)(u) | ((u_long)(v) << 16))
 
-GParam *func_00403DA0(void);
+GParam *sceGsGetGParam(void);
 extern u8 D_006354FE;
 
 typedef struct {
@@ -39,8 +39,8 @@ void func_00284A28(Pkt *p, u32 w, s32 h, u32 dw, u32 dh, u_long fbp, u32 tbp, u8
     u32 v;
     u32 u;
 
-    v = (func_00403DA0()->outMode == 0x50) ? 8 : 0;
-    u = (func_00403DA0()->outMode == 0x50) ? 8 : 4;
+    v = (sceGsGetGParam()->outMode == 0x50) ? 8 : 0;
+    u = (sceGsGetGParam()->outMode == 0x50) ? 8 : 4;
     if (flag == 0) {
         v = 8;
         u = 8;

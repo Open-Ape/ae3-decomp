@@ -1,5 +1,6 @@
 #include "common.h"
 #include "random_range.h"
+#include "voice_line.h"
 
 /* Layouts inferred from the accesses below. */
 namespace {
@@ -29,14 +30,6 @@ void func_0020C0F8(f32, f32, f32, f32);
 s32 func_00350988();
 s32 func_00343800(Actor *);
 
-/* The voice line for kind 3. The later versions have one more line before it in the table: in the Japanese version the
-   kinds 1 and 2 share theirs. */
-#ifdef VERSION_SCPS_15096
-enum { KIND_3_LINE = 30 };
-#else
-enum { KIND_3_LINE = 31 };
-#endif
-
 void func_00349134(Voice *self, s32 kind, f32 scale)
 {
     s32 keep = 1;
@@ -45,20 +38,6 @@ void func_00349134(Voice *self, s32 kind, f32 scale)
     const char *effect = D_00711FC0;
     const char *sound;
     s32 line;
-#ifdef VERSION_SCPS_15096
-    if (kind == 1) {
-        effect = D_00711FD8;
-        sound = D_00711FE8;
-    common:
-        line = 29;
-    } else if (kind == 2) {
-        keep = 0;
-        effect = D_00711E50;
-        sound = D_00711FE8;
-        /* matching device: the line is set in one place, which decides its register. */
-        goto common;
-    }
-#else
     if (kind == 1) {
         effect = D_00711FD8;
         sound = D_00711FE8;
@@ -67,13 +46,11 @@ void func_00349134(Voice *self, s32 kind, f32 scale)
         keep = 0;
         effect = D_00711E50;
         sound = D_00711FE8;
-        line = 30;
-    }
-#endif
-    else if (kind == 3) {
+        line = VOICE_LINE(30);
+    } else if (kind == 3) {
         effect = D_00712000;
         sound = D_00712018;
-        line = KIND_3_LINE;
+        line = VOICE_LINE(31);
     } else {
         slot = 3;
         size = randomRange(1.3f, 1.5f) * scale;

@@ -2,7 +2,7 @@
 #include "ee_kernel_traps.h"
 
 /* The GS display environment uses the CRT mode to request offsets and dimensions. */
-int func_00404DB8(int mode, int *dx, int *dy, int *dw, int *dh)
+int _GetGsDxDyOffset(int mode, int *dx, int *dy, int *dw, int *dh)
 {
     register int a0 __asm__("$4") = mode;
     register int *a1 __asm__("$5") = dx;

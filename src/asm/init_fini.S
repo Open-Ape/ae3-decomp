@@ -8,9 +8,6 @@
    crtn.o ends both. The two macros are the parts of crti.o and crtn.o. */
 
 /* The functions of GCC that do the work (its crtstuff.c). */
-#define frame_dummy             func_001000A0
-#define __do_global_ctors_aux   func_00428AB8
-#define __do_global_dtors_aux   func_00100000
 
 /* The stack frame only has to hold the return address. It is larger, most likely because this code of GCC is meant for
    all MIPS systems: on some of them a function may store its arguments in the frame of its caller. */
@@ -30,20 +27,20 @@
 
 /* void _init(void): registers the tables for C++ exceptions (.eh_frame, which is empty in this program), then calls the
    constructors of the global objects. Their addresses are in .ctors; they are called from the last to the first. */
-LEAF(func_00628210)
+LEAF(_init)
     begin_function
     jal     frame_dummy
      nop
     jal     __do_global_ctors_aux
      nop
     end_function
-END(func_00628210)
+END(_init)
 
 /* void _fini(void): calls the destructors of the global objects, whose addresses are in .dtors, from the first to the
    last, and takes back the registration of the exception tables. */
-LEAF(func_00628234)
+LEAF(_fini)
     begin_function
     jal     __do_global_dtors_aux
      nop
     end_function
-END(func_00628234)
+END(_fini)

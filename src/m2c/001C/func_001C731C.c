@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_001C7414();                 /* extern */
-s32 func_002BB0D0();                                /* extern */
-M2C_UNK func_0036D610();            /* extern */
+s32 func_001C7414();
+s32 func_002BB0D0();
+M2C_UNK func_0036D610();
 
 typedef struct Alloc { s32 (**vt)(struct Alloc *, s32, void *); } Alloc;
 typedef struct Obj { struct Obj **owner; s32 buf; s32 count; s32 pad; s32 sub; Alloc *alloc; } Obj;

@@ -68,10 +68,6 @@ s32 func_003B8898(void *, s32);
 void func_003BA090(VifSource *, void *);
 u32 func_003BA2A0(VifSource *, VifSource *, u32, void *, void *, void *, void *, void *);
 DmaTag *func_003BA7D8(const VifSource *, DmaTag *, u32, u8);
-void func_003BA5F8(VifSource *, Vec4);
-void func_003BD368(void *, void *, void *);
-f32 func_003BAC00(void *, void *);
-u32 *func_003B57C0(u64 *, const void *, u8, u32);
 DmaTag *func_003B5890(DmaTag *, const s8 *, const DmaAddress *, const DmaAddress *, u32);
 
 u32 func_003B8740(u32 *, s32);

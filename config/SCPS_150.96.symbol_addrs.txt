@@ -2,7 +2,7 @@
 // does not place or places wrongly, by their name in this repository (the NTSC-U address) and their address in this
 // executable. Names with JP in them (func_JP_..., D_JP_...) carry their address here and exist only in this version.
 // Every other name is placed by config/SCPS_150.96.map.txt.
-func_001037E8 = 0x001037E0; // type:func
+main = 0x001037E0; // type:func
 func_001045A8 = 0x00104594; // type:func
 func_00111D64 = 0x00111CC0; // type:func
 func_00114994 = 0x001147E8; // type:func
@@ -510,8 +510,8 @@ func_0038C7B4 = 0x003839B8; // type:func
 func_00399734 = 0x003908D0; // type:func
 func_003A2558 = 0x003996B0; // type:func
 _kTLBException = 0x00436600; // type:func
-func_0043F980 = 0x00436740; // type:func
-func_0043FA80 = 0x00436840; // type:func
+_kExitTLBHandler = 0x00436740; // type:func
+_kDebugException = 0x00436840; // type:func
 func_00442374 = 0x00439134; // type:func
 func_00443558 = 0x0043A2E4; // type:func
 func_00443560 = 0x0043A2EC; // type:func
@@ -983,7 +983,7 @@ D_006A9EE0 = 0x00688078; // type:data
 D_006A9828 = 0x006881F0; // type:data
 D_006AA650 = 0x00688820; // type:data
 D_006AA6A8 = 0x00688878; // type:data
-_ZTV10C_006AD640 = 0x0068B7E0; // type:data
+_ZTV13OnceAllocator = 0x0068B7E0; // type:data
 D_006AD648 = 0x0068B7E8; // type:data
 _ZTV10C_006ADAD8 = 0x0068BC20; // type:data
 D_006B0E68 = 0x0068EEC0; // type:data

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s128 *func_0041B800();                  /* extern */
+s128 *func_0041B800();
 extern M2C_UNK D_006AE488;
 
 typedef struct {
@@ -14,7 +14,7 @@ typedef struct {
     s32 x14;
 } S228230;
 
-void func_00228230(s32 arg0) {
+S228230 *func_00228230(s32 arg0) {
     S228230 *p;
 
     p = (S228230 *)func_0041B800(0x18);
@@ -25,4 +25,5 @@ void func_00228230(s32 arg0) {
     p->xC = 0;
     p->x10 = 0;
     p->x14 = 0;
+    return p;
 }

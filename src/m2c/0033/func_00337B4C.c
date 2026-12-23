@@ -1,7 +1,7 @@
 #include "common.h"
 
-void *func_0041B800();                       /* extern */
-void func_0059F2E8(void *, s32);                 /* extern */
+void *func_0041B800();
+void func_0059F2E8(void *, s32);
 
 void *func_00337B4C(s32 arg0) {
     s32 var_s1;

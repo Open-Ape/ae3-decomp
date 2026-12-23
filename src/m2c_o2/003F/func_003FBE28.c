@@ -11,14 +11,14 @@ typedef struct {
 
 extern Sg2Entry D_0074B280[];
 s32 DIntr();
-s32 func_0043FBF0();
+s32 EIntr();
 
 s32 func_003FBE28(s32 idx) {
     s32 r;
     s32 intr = DIntr();
     r = D_0074B280[idx].f10;
     if (intr) {
-        func_0043FBF0();
+        EIntr();
     }
     return r;
 }

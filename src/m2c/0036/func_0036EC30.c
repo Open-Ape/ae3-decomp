@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 DIntr();                                /* extern */
-M2C_UNK func_0043FBF0();                         /* extern */
+s32 DIntr();
+M2C_UNK EIntr();
 extern M2C_UNK **D_00744DB4;
 
 s32 func_0036EC30(void) {
@@ -25,7 +25,7 @@ s32 func_0036EC30(void) {
         } while (var_t4 != D_00744DB4);
     }
     if (temp_v0 != 0) {
-        func_0043FBF0();
+        EIntr();
     }
     var_v0 = 0;
     if (var_s0 != 0) {

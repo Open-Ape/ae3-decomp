@@ -1,7 +1,7 @@
 #include "common.h"
 
-void *func_00252CD8(s32, s32, s32);               /* extern */
-s32 func_00252E1C();                                /* extern */
+void *func_00252CD8(s32, s32, s32);
+s32 func_00252E1C();
 
 void * func_00229974(s32 **arg0, s32 arg1) {
     s32 *temp_s0;

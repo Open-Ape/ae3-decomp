@@ -17,15 +17,15 @@ extern TimerState D_006A2E20;
 extern TimerAlarm D_0076EE80[128];
 
 extern void *memset(void *, s32, u32);
-extern s32 func_00441780(void);
+extern s32 _InitAlarm(void);
 extern s32 cbTimerHandler(s32);
-extern s32 func_004357D0(s32, s32 (*)(s32), s32, void *);
+extern s32 AddIntcHandler2(s32, s32 (*)(s32), s32, void *);
 extern s32 DIntr(void);
-extern s32 func_00440480(s32);
-extern s32 func_00440490(u32);
-extern s32 func_004404A0(s32);
-extern s32 func_00436628(s32);
-extern s32 func_0043FBF0(void);
+extern s32 SetT2_COUNT(s32);
+extern s32 SetT2_MODE(u32);
+extern s32 SetT2_COMP(s32);
+extern s32 EnableIntc(s32);
+extern s32 EIntr(void);
 
 s32 InitTimer(s32 mode)
 {
@@ -46,8 +46,8 @@ s32 InitTimer(s32 mode)
         D_0076EE80[i].next = &D_0076EE80[i + 1];
     }
     D_0076EE80[127].next = NULL;
-    func_00441780();
-    id = func_004357D0(0xB, cbTimerHandler, 0, 0);
+    _InitAlarm();
+    id = AddIntcHandler2(0xB, cbTimerHandler, 0, 0);
     if (id < 0) {
         return 0x80009021;
     }
@@ -57,14 +57,14 @@ s32 InitTimer(s32 mode)
     m = (m & ~3) | mode;
     m |= 0x300;
     if (!(m & 0x80)) {
-        func_00440480(0);
-        func_004404A0(0xFFFF);
+        SetT2_COUNT(0);
+        SetT2_COMP(0xFFFF);
         m |= 0xC80;
     }
-    func_00440490(m);
-    func_00436628(0xB);
+    SetT2_MODE(m);
+    EnableIntc(0xB);
     if (oldi) {
-        func_0043FBF0();
+        EIntr();
     }
     return 0;
 }

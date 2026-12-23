@@ -8,7 +8,7 @@ typedef struct Node {
 
 extern Node *D_00744DB4;
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 
 s32 func_0036EBC4(void)
 {
@@ -20,6 +20,6 @@ s32 func_0036EBC4(void)
     for (n = head->next; n != head; n = n->next)
         sum += n->size;
     if (r)
-        func_0043FBF0();
+        EIntr();
     return sum << 7;
 }

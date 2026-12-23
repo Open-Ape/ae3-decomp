@@ -4,7 +4,7 @@ typedef struct { u16 tag; u8 pad[14]; } Slot;
 extern s32 D_0062EBA0;
 extern Slot *D_0062EB94;
 extern s32 DIntr(void);
-extern s32 func_0043FBF0(void);
+extern s32 EIntr(void);
 
 s32 func_001013EC(s32 index)
 {
@@ -16,6 +16,6 @@ s32 func_001013EC(s32 index)
     tag = &D_0062EB94[index].tag;
     freeSlot = *tag == 0xFFFF;
     if (enabled)
-        func_0043FBF0();
+        EIntr();
     return freeSlot;
 }

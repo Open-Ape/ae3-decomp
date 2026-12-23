@@ -1,8 +1,8 @@
 #include "common.h"
 
-void func_0033A9D8(void *);                      /* extern */
-void func_00344644(s32, void *, s32);        /* extern */
-void func_00329D0C(void *);                     /* static */
+void func_0033A9D8(void *);
+void func_00344644(s32, void *, s32);
+void func_00329D0C(void *);
 
 void func_00329CB4(void *arg0)
 {

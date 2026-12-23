@@ -24,14 +24,14 @@ struct string {
 
 extern "C" {
 int DIntr(void);
-int func_0043FBF0(void); /* EIntr */
+int EIntr(void);
 }
 extern "C" int D_00759680;
 
 struct _STL_mutex_lock {
     int _M_lock;
     void _M_acquire_lock() { D_00759680 = DIntr(); }
-    void _M_release_lock() { if (D_00759680) func_0043FBF0(); }
+    void _M_release_lock() { if (D_00759680) EIntr(); }
 };
 
 struct _STL_auto_lock {

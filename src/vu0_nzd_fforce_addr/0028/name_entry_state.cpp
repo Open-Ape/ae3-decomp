@@ -3,6 +3,7 @@
    matching device: -mvu0-use-vf1-vf31 enables the VU0 vector operations, -mno-check-zero-division leaves out the trap
    after the column division, and -fforce-addr keeps the text addresses in registers. */
 #include "common.h"
+#include "name_entry_panel.h"
 
 typedef float v4sf __attribute__((vector_size(16)));
 typedef int v4si __attribute__((vector_size(16)));
@@ -135,15 +136,6 @@ struct Name {
         q[1] = o.q[1];
     }
 };
-struct Cell { s32 x, y; };
-/* The key pressed last; -1 and -1 stand for none. */
-#ifdef VERSION_SCPS_15096
-union CellBits { Cell c; };
-#define IS_SET(cell) ((cell).c.x != -1 || (cell).c.y != -1)
-#else
-union CellBits { Cell c; s64 both; };
-#define IS_SET(cell) ((cell).both != -1)
-#endif
 struct Input {
     s32 held, pressed, m8, mC, m10, m14;
     s32 hit(s32 mask) const { return pressed & mask; }
@@ -163,58 +155,10 @@ struct Icon {
 };
 struct KeyPair { s32 from, to; };
 struct KeyPairs { KeyPair p[10]; };
-struct Grid { u8 pad[0x1C]; };
-/* The number of characters the panel has room for. */
-#ifdef VERSION_SCPS_15096
-enum { NAME_SLOTS = 32 };
-#else
-enum { NAME_SLOTS = 48 };
-#endif
-struct Panel {
-    u8 pad0[0x238];
-    s32 side;
 #ifndef VERSION_SCPS_15096
-    /* These four members are not in the Japanese version. */
-    s32 lineLength; /* characters in a line */
-    f32 offset;
-    u8 pad244[0xC];
-    u128 letterSize;
-    f32 pitch;
+static inline Vec4 &markPlace(Panel *self) { return (Vec4 &)self->markPlace; }
+static inline f32 letterWidth(Panel *self) { return self->pitch * X((s128)self->letterSize); }
 #endif
-    s32 banks[2], loaded[2];
-    s32 dirty[5];
-    Layout *layouts[5];
-    Layout *fade;
-    f32 fadeTime, fadeEnd;
-    s32 markPart;
-    s32 modeParts[6], keyParts[12];
-    s32 digitParts[9];
-    s32 m318;
-    bool blink;
-    s32 leftParts[3], rightParts[3];
-    f32 left, right;
-    f32 m340, m344, m348, m34C;
-    s32 result;
-    f32 time, end;
-    s32 mode, cursor;
-#ifndef VERSION_SCPS_15096
-    u8 pad364[0xC];
-    Vec4 markPlace; /* not in the Japanese version */
-#endif
-    Grid keys;
-    s32 tap;
-    CellBits last;
-    f32 hold, m3AC;
-    char joined[NAME_SLOTS][8]; /* the whole text in one piece, from func_0028E500 */
-    char text[NAME_SLOTS][8];
-    s32 label, sprite;
-    bool active;
-    Grid choice __attribute__((aligned(16))); /* the start of a menu object, which holds vectors */
-    u8 pad6DC[0x74];
-    f32 slide;
-    u8 pad754[8];
-    Icon *icon;
-};
 struct State;
 struct Controls;
 
@@ -311,7 +255,7 @@ static inline s32 Capacity(Panel *self) { return self->lineLength * (self->side 
 
 static inline void PlaceIcon(Panel *self)
 {
-    Part *part = func_0038EBA0(self->layouts[2], self->digitParts[0]);
+    Part *part = func_0038EBA0(self->layouts[DIGITS_LAYOUT], self->digitParts[0]);
     s128 at = bits(Add(MakePoint(part->x, part->y), MakeOffset(0.03125f, 0.0513392799f)));
     func_001E7510(func_003704E8(self->sprite), (v4si)at);
 }
@@ -338,22 +282,22 @@ static inline void FadeOut(Panel *self)
 static inline void Grow(Panel *self)
 {
     func_0028B4F8(self);
-    f32 size = self->slide * 0.5f + 0.5f;
-    func_0038DE20(self->layouts[0], size, size, size);
-    func_0038DE20(self->layouts[2], size, size, size);
-    func_0038DE20(self->layouts[3], size, size, size);
-    SetOpacity(self->layouts[4], self->slide);
+    f32 size = self->opacity * 0.5f + 0.5f;
+    func_0038DE20(self->layouts[BASE_LAYOUT], size, size, size);
+    func_0038DE20(self->layouts[DIGITS_LAYOUT], size, size, size);
+    func_0038DE20(self->layouts[GAUGE_LAYOUT], size, size, size);
+    SetOpacity(self->layouts[MARK_LAYOUT], self->opacity);
     for (s32 i = 0; i < 9; i++)
-        func_0038DEB0(self->layouts[2], self->digitParts[i], 1, 1.0f, 1.0f, 1.0f);
-    func_0038DEB0(self->layouts[3], self->m318, 1, 1.0f, 1.0f, 1.0f);
+        func_0038DEB0(self->layouts[DIGITS_LAYOUT], self->digitParts[i], 1, 1.0f, 1.0f, 1.0f);
+    func_0038DEB0(self->layouts[GAUGE_LAYOUT], self->m318, 1, 1.0f, 1.0f, 1.0f);
 }
 static inline void ShowFull(Panel *self)
 {
     self->active = true;
-    func_0038DE20(self->layouts[0], 1.0f, 1.0f, 1.0f);
-    func_0038DE20(self->layouts[2], 1.0f, 1.0f, 1.0f);
-    func_0038DE20(self->layouts[3], 1.0f, 1.0f, 1.0f);
-    func_0038DBF8(self->layouts[4], 1.0f, 0);
+    func_0038DE20(self->layouts[BASE_LAYOUT], 1.0f, 1.0f, 1.0f);
+    func_0038DE20(self->layouts[DIGITS_LAYOUT], 1.0f, 1.0f, 1.0f);
+    func_0038DE20(self->layouts[GAUGE_LAYOUT], 1.0f, 1.0f, 1.0f);
+    func_0038DBF8(self->layouts[MARK_LAYOUT], 1.0f, 0);
 }
 static inline void Forget(Panel *self, s32 value)
 {
@@ -387,15 +331,15 @@ extern "C" void func_0028C16C(Panel *self, State *state)
         self->left = 0.0f;
         self->right = 0.0f;
         f32 closed = self->hold;
-        func_0038DBF8(self->layouts[0], closed, 0);
-        func_0038DBF8(self->layouts[1], closed, 0);
-        func_0038DBF8(self->layouts[3], closed, 0);
-        func_0038DBF8(self->layouts[4], closed, 0);
+        func_0038DBF8(self->layouts[BASE_LAYOUT], closed, 0);
+        func_0038DBF8(self->layouts[BAR_LAYOUT], closed, 0);
+        func_0038DBF8(self->layouts[GAUGE_LAYOUT], closed, 0);
+        func_0038DBF8(self->layouts[MARK_LAYOUT], closed, 0);
         func_0025B2AC(state);
         break;
     }
     case 1:
-        self->end = self->layouts[0]->header[2] - 1.0f;
+        self->end = self->layouts[BASE_LAYOUT]->header[2] - 1.0f;
         self->time = 0.0f;
         for (s32 i = 0; i < 5; i++)
             self->dirty[i] = 1;
@@ -404,11 +348,11 @@ extern "C" void func_0028C16C(Panel *self, State *state)
         break;
     case 2:
         func_0028B4F8(self);
-        SetOpacity(self->layouts[0], self->slide);
-        SetOpacity(self->layouts[1], self->slide);
-        SetOpacity(self->layouts[3], self->slide);
-        SetOpacity(self->layouts[4], self->slide);
-        if (self->slide > 0.1f)
+        SetOpacity(self->layouts[BASE_LAYOUT], self->opacity);
+        SetOpacity(self->layouts[BAR_LAYOUT], self->opacity);
+        SetOpacity(self->layouts[GAUGE_LAYOUT], self->opacity);
+        SetOpacity(self->layouts[MARK_LAYOUT], self->opacity);
+        if (self->opacity > 0.1f)
             func_0028B2E4(self);
         for (s32 i = 0; i < 5; i++)
             func_0038F10C(self->layouts[i], self->time);
@@ -416,7 +360,7 @@ extern "C" void func_0028C16C(Panel *self, State *state)
             PlaceIcon(self);
         if (self->end <= self->time) {
             self->time = 0.0f;
-            self->end = self->layouts[4]->header[2];
+            self->end = self->layouts[MARK_LAYOUT]->header[2];
             func_0028B2E4(self);
             func_0025B2AC(state);
         } else {
@@ -635,7 +579,7 @@ extern "C" void func_0028C16C(Panel *self, State *state)
                 self->hold = 8.0f;
             }
             self->hold = self->hold - 1.0f;
-            func_0038F560(self->layouts[4], self->time);
+            func_0038F560(self->layouts[MARK_LAYOUT], self->time);
             if (self->end <= self->time)
                 self->time = 0.0f;
             else
@@ -644,7 +588,7 @@ extern "C" void func_0028C16C(Panel *self, State *state)
         break;
     case 4:
         self->blink = false;
-        self->time = self->layouts[0]->header[2] - 1.0f;
+        self->time = self->layouts[BASE_LAYOUT]->header[2] - 1.0f;
         self->end = 0.0f;
         func_0028B4CC(self, 0.25f);
         func_0025B2AC(state);
@@ -652,12 +596,12 @@ extern "C" void func_0028C16C(Panel *self, State *state)
     case 5:
         FadeOut(self);
         func_0028B4F8(self);
-        SetOpacity(self->layouts[0], self->slide);
-        SetOpacity(self->layouts[1], self->slide);
-        SetOpacity(self->layouts[3], self->slide);
-        if (func_0038DDF0(self->layouts[4], self->markPart) > 0.0f)
-            SetOpacity(self->layouts[4], self->slide);
-        if (self->slide < 0.1f)
+        SetOpacity(self->layouts[BASE_LAYOUT], self->opacity);
+        SetOpacity(self->layouts[BAR_LAYOUT], self->opacity);
+        SetOpacity(self->layouts[GAUGE_LAYOUT], self->opacity);
+        if (func_0038DDF0(self->layouts[MARK_LAYOUT], self->markPart) > 0.0f)
+            SetOpacity(self->layouts[MARK_LAYOUT], self->opacity);
+        if (self->opacity < 0.1f)
             Release(self->label);
         for (s32 i = 0; i < 5; i++)
             func_0038F10C(self->layouts[i], self->time);
@@ -763,9 +707,9 @@ extern "C" void func_0028C16C(Panel *self, State *state)
 
     for (s32 i = 0; i < 6; i++) {
         if (i == self->mode && self->active)
-            func_0038F5D4(self->layouts[0], self->modeParts[i], 1.0f);
+            func_0038F5D4(self->layouts[BASE_LAYOUT], self->modeParts[i], 1.0f);
         else
-            func_0038F5D4(self->layouts[0], self->modeParts[i], 0.0f);
+            func_0038F5D4(self->layouts[BASE_LAYOUT], self->modeParts[i], 0.0f);
     }
     for (s32 y = 0; y < 4; y++) {
         for (s32 x = 0; x < 3; x++) {
@@ -775,9 +719,9 @@ extern "C" void func_0028C16C(Panel *self, State *state)
                 time = time + 1.0f;
                 if (self->hold > 0.0f)
                     time = time + 1.0f;
-                func_0038F5D4(self->layouts[0], self->keyParts[y * 3 + x], time);
+                func_0038F5D4(self->layouts[BASE_LAYOUT], self->keyParts[y * 3 + x], time);
             } else {
-                func_0038F5D4(self->layouts[0], self->keyParts[y * 3 + x], time);
+                func_0038F5D4(self->layouts[BASE_LAYOUT], self->keyParts[y * 3 + x], time);
             }
         }
     }
@@ -788,7 +732,7 @@ extern "C" void func_0028C16C(Panel *self, State *state)
             row = 0.0f;
         f32 x = (f32)(self->cursor % 10) * 0.06640625f + (-0.033203125f);
         row = (row + (-0.0446428545f)) + (1.0f - (f32)self->side) * 0.0446428545f;
-        func_0038EBB8(self->layouts[4], x, row);
+        func_0038EBB8(self->layouts[MARK_LAYOUT], x, row);
     }
 #else
     if (Alive(self->label)) {
@@ -809,7 +753,7 @@ extern "C" void func_0028C16C(Panel *self, State *state)
                 moved = true;
             }
         } else if (count == 0) {
-            x = self->offset + x + (f32)(self->cursor % self->lineLength) * (self->pitch * X(self->letterSize));
+            x = self->offset + x + (f32)(self->cursor % self->lineLength) * letterWidth(self);
             if (D_006354D0)
                 y = y + (1.0f - (f32)self->side) * 16.0f;
             else
@@ -821,13 +765,13 @@ extern "C" void func_0028C16C(Panel *self, State *state)
             s128 glyph = func_001E3FD4(func_003704E8(self->label), count - 1);
             if (X(glyph) > 0.0f) {
                 if (self->cursor >= self->lineLength && self->lineLength >= count) {
-                    x = self->offset + x + (f32)(self->cursor - self->lineLength) * (self->pitch * X(self->letterSize));
+                    x = self->offset + x + (f32)(self->cursor - self->lineLength) * letterWidth(self);
                     if (D_006354D0)
                         y = y + Y(glyph) + W(glyph) - 64.0f + 6.5f;
                     else
                         y = y + Y(glyph) + W(glyph) - 64.0f + 21.0f;
                 } else {
-                    x = x + (f32)(self->cursor - count) * (self->pitch * X(self->letterSize));
+                    x = x + (f32)(self->cursor - count) * letterWidth(self);
                     x = x + X(glyph) + Z(glyph) - 128.0f + 41.0f;
                     if (D_006354D0)
                         y = y + Y(glyph) - 64.0f - 4.5f;
@@ -839,8 +783,8 @@ extern "C" void func_0028C16C(Panel *self, State *state)
         }
         if (!moved) {
             if (self->cursor) {
-                x = self->markPlace[0];
-                y = self->markPlace[1];
+                x = markPlace(self)[0];
+                y = markPlace(self)[1];
             } else {
                 x = x + self->offset;
                 if (D_006354D0)
@@ -849,10 +793,10 @@ extern "C" void func_0028C16C(Panel *self, State *state)
                     y = y + (1.0f - (f32)self->side) * 20.0f;
             }
         } else {
-            self->markPlace[0].set(x);
-            self->markPlace[1] = y;
+            markPlace(self)[0].set(x);
+            markPlace(self)[1] = y;
         }
-        func_0038EBB8(self->layouts[4], x * 0.001953125f, y * 0.002232142724f);
+        func_0038EBB8(self->layouts[MARK_LAYOUT], x * 0.001953125f, y * 0.002232142724f);
     }
 #endif
     if (!self->cursor || !self->blink) {
@@ -871,9 +815,9 @@ extern "C" void func_0028C16C(Panel *self, State *state)
             self->left = 1.0f;
 #endif
     }
-    func_0038DC78(self->layouts[3], self->leftParts[0], 0, self->left);
-    func_0038DC78(self->layouts[3], self->leftParts[1], 0, self->left);
-    func_0038DC78(self->layouts[3], self->leftParts[2], 0, self->left);
+    func_0038DC78(self->layouts[GAUGE_LAYOUT], self->leftParts[0], 0, self->left);
+    func_0038DC78(self->layouts[GAUGE_LAYOUT], self->leftParts[1], 0, self->left);
+    func_0038DC78(self->layouts[GAUGE_LAYOUT], self->leftParts[2], 0, self->left);
     if (self->cursor == Capacity(self) - 1 || !self->blink) {
         self->right = self->right - 0.2f;
         if (self->right < 0.0f)
@@ -883,9 +827,9 @@ extern "C" void func_0028C16C(Panel *self, State *state)
         if (self->right > 1.0f)
             self->right = 1.0f;
     }
-    func_0038DC78(self->layouts[3], self->rightParts[0], 0, self->right);
-    func_0038DC78(self->layouts[3], self->rightParts[1], 0, self->right);
-    func_0038DC78(self->layouts[3], self->rightParts[2], 0, self->right);
+    func_0038DC78(self->layouts[GAUGE_LAYOUT], self->rightParts[0], 0, self->right);
+    func_0038DC78(self->layouts[GAUGE_LAYOUT], self->rightParts[1], 0, self->right);
+    func_0038DC78(self->layouts[GAUGE_LAYOUT], self->rightParts[2], 0, self->right);
     for (s32 i = 0; i < 5; i++) {
         if (self->dirty[i])
             func_0038D9CC(self->layouts[i], 8);

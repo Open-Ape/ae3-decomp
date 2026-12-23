@@ -64,17 +64,17 @@ s32 sceCdStandby(void);
 s32 sceCdSync(s32 mode);
 s32 sceCdGetError(void);
 s32 sceCdStop(void);
-s32 func_0043E470(void);
-s32 func_0043AC00(void);
+s32 sceSifLoadFileReset(void);
+s32 sceFsReset(void);
 s32 func_00159BDC(void);
 bool _ZN8CdvdFile10initializeEPKc(SifParam *self, const char *name);
 s32 func_001D92FC(SifParam *self, const char *name);
 s32 func_0015DB50(s32);
 s32 func_0042BDA0(char *buf, s32 size, const char *fmt, s32);
 s32 func_0049B0F0(const char *path, const char *arg, s32, s32, s32);
-s32 func_00438BF8(void *p, s32 n);
+s32 sceSifSetCmdBuffer(void *p, s32 n);
 bool _ZN19FileControl_default16initializeSifCmdEiiii(Obj *self, int cmd, int size1, int size2, int arg4);
-s32 func_0043DF08(void *p);
+s32 sceSifFreeSysMemory(void *p);
 s32 func_001D8DC4(SifParam *self);
 }
 
@@ -107,8 +107,8 @@ extern "C" void func_0015AADC(void)
         cdInit = 0;
         sceSifInitRpc(0);
     }
-    func_0043E470();
-    func_0043AC00();
+    sceSifLoadFileReset();
+    sceFsReset();
     sceSifInitIopHeap();
     if (boot == 1 || boot == 2) {
         cdInit = 1;
@@ -137,7 +137,7 @@ extern "C" void func_0015AADC(void)
     func_0042BDA0(buf, 0x40, D_006CD148, 2);
     func_0049B0F0(D_006CD150, buf, 0, 0, 0);
     sceSifInitCmd();
-    func_00438BF8(D_00731250, 2);
+    sceSifSetCmdBuffer(D_00731250, 2);
     func_0049B0F0(D_006CD160, 0, 0, 0, 0);
     _ZN19FileControl_default16initializeSifCmdEiiii(&Obj::instance(), 1, 1, 0x2000, 0x80);
     func_0049B0F0(D_006CD180, 0, 0, 0, 0);
@@ -150,7 +150,7 @@ extern "C" void func_0015AADC(void)
     func_0049B0F0(D_006CD1D0, 0, 0, 0, 0);
     func_0049B0F0(D_006CD1E0, 0, 0, 0, 0);
     if (cd) {
-        func_0043DF08(D_00635540);
+        sceSifFreeSysMemory(D_00635540);
         D_00635540 = 0;
         func_001D8DC4(&SifParam::instance());
     }

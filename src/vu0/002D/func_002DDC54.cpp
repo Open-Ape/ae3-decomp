@@ -6,9 +6,10 @@ struct Name {
     Name(const Name &o) { q[0] = o.q[0]; q[1] = o.q[1]; }
 };
 
+/* The class of src/vu0_nzd/002D/movement_states.cpp, with its member names. */
 struct Self {
     u8 pad0[0x6D4];
-    f32 phase;
+    f32 speed;
     u8 pad6D8[0x1C];
     s32 flags;
     u8 pad6F8[0x24];
@@ -17,11 +18,15 @@ struct Self {
     f32 duration;
     u8 pad730[16];
     void (*next)(Self *);
-#ifdef VERSION_SCPS_15096
-    u8 pad744[0x2C];
-#else
-    u8 pad744[0x34];
+    u8 pad744[12];
+#ifndef VERSION_SCPS_15096
+    f32 scale;   /* not in the Japanese version: what follows is 4 bytes lower there */
 #endif
+    u8 pad754[4];
+#ifndef VERSION_SCPS_15096
+    bool active; /* not in the Japanese version */
+#endif
+    s32 pad75C[7];
     s32 state;
 };
 
@@ -51,7 +56,7 @@ extern "C" void func_002DDC54(Self *self)
             self->flags |= 0x10;
             self->timer = 0;
             self->next = func_002DDD94;
-        } else if (self->timer >= self->duration || self->phase > 0 || (self->flags & 0x800000)) {
+        } else if (self->timer >= self->duration || self->speed > 0 || (self->flags & 0x800000)) {
             self->flags |= 0x10;
             self->timer = 0;
             self->next = func_002DD880;

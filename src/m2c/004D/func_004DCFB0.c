@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void *func_0041B800();                       /* extern */
+void *func_0041B800();
 extern M2C_UNK D_006BA018;
 
 typedef struct { void *a; s32 b; } Obj_F1D8;

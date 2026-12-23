@@ -3,16 +3,6 @@
 typedef struct MenuManager MenuManager;
 typedef struct { s128 name[2]; } CinemaName;
 
-typedef struct {
-    int unk0;
-    float unk4;
-    int unk8;
-    int count;
-    int frame;
-    int unk14;
-    float time;
-} Camera;
-
 extern MenuManager *D_006A5B08;
 extern void func_0038ADB4(MenuManager *);
 extern int func_0038AE10(MenuManager *, int, int);
@@ -30,8 +20,6 @@ extern void func_0013273C(void *, float, float, float);
 extern void func_0013FFC8(int);
 extern void func_0013FA78(u8);
 extern s128 func_00117A54(void *, int);
-extern void func_00118104(void *);
-extern void func_00118114(void *, int, int, int);
 extern void func_001169DC(void *, int, int);
 extern int func_0026CC60(void);
 extern void func_0013FEA0(void);
@@ -39,18 +27,15 @@ extern void func_00146114(void);
 extern void func_00141210(void);
 extern int func_00124FCC(void *);
 extern int func_00125078(void *);
-extern void func_00117A28(void *, int, s128);
-extern void func_0012576C(void *, s128, s128);
 
 extern char D_00699D38[];
 extern u8 D_00632748;
-extern Camera *D_006A59F8;
 extern void *D_006A5AA4;
 extern CinemaName D_006C9D60, D_006C9D80, D_006C9DA0, D_006C9DC0;
 extern char D_006C9DE0[], D_006C9D40[], D_006C9D50[], D_006C9DF0[];
 extern s32 D_006496FC;
 extern int D_007307C4;
-extern s128 D_007307E0, D_00730880, D_00730890;
+extern s128 D_007307E0;
 extern int D_007308A0;
 extern int D_007308AC;
 extern u8 D_007308D0;
@@ -129,28 +114,23 @@ void func_00140C0C(void) {
                 if (func_0038AA78(pad, 0) == (void *)10) {
                     func_00125EC8(func_00497C90(0));
                 } else if (back > 0) {
-                    Camera *cam = D_006A59F8;
                     int frame = D_007308F0 - back;
                     frame = active < frame ? frame : 0;
                     D_007308F0 = frame;
-                    cam->frame = frame;
-#ifndef VERSION_SCPS_15096
-                    cam->time = frame;
-#endif
-                    cam->unk4 = (frame + 1) * 0.016666666f;
+                    set_clock(frame);
                 } else if (ahead > 0) {
-                    register Camera *cam asm("t3"); /* matching device: register pin */
+                    register CinemaClock *clock asm("t3"); /* matching device: register pin */
                     int frame = D_007308F0 + ahead;
                     int last;
-                    cam = D_006A59F8;
-                    last = cam->count - 2;
+                    clock = D_006A59F8;
+                    last = clock->frames - 2;
                     frame = frame < last ? frame : last;
                     D_007308F0 = frame;
-                    cam->frame = frame;
+                    clock->frame = frame;
 #ifndef VERSION_SCPS_15096
-                    cam->time = frame;
+                    clock->position = frame;
 #endif
-                    cam->unk4 = (frame + 1) * 0.016666666f;
+                    clock->seconds = (frame + 1) * 0.016666666f;
                 }
             }
         }

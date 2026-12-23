@@ -9,10 +9,10 @@ typedef struct {
 } ShTable;
 
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 void func_004030E8(void);
 s32 func_00403408(void);
-s32 func_004387C8(const char *, ...);
+s32 scePrintf(const char *, ...);
 void func_00403B00(const char *, s32, const char *, const char *, ...);
 void *Sg2MemAlloc(s32, const char *);
 u32 strlen(const char *);
@@ -38,11 +38,11 @@ s32 sh_alloc(s32 size, const char *name) {
     func_004030E8();
     func_00403408();
     if (size <= 0) {
-        func_004387C8(D_00727B00, size);
+        scePrintf(D_00727B00, size);
         func_00403B00(D_00727AC0, 0xF6, D_00727B38, D_00727B00, size);
     }
     if (strlen(name) >= 7) {
-        func_004387C8(D_00727B48);
+        scePrintf(D_00727B48);
     }
     if (strlen(name) >= 7) {
         func_00403B00(D_00727AC0, 0xF9, D_00727B38, D_0072C5B0);
@@ -56,7 +56,7 @@ s32 sh_alloc(s32 size, const char *name) {
             D_0074FDC0.index -= 0x200;
         }
         if (tries++ > 0x200) {
-            func_004387C8(D_00727B60, 0x200);
+            scePrintf(D_00727B60, 0x200);
             func_00403B00(D_00727AC0, 0x105, D_00727B38, D_0072C5B8);
         }
     }
@@ -71,7 +71,7 @@ s32 sh_alloc(s32 size, const char *name) {
     D_0074FDC0.ptr[idx] = Sg2MemAlloc(size, name);
     strcpy(D_0074FDC0.name[idx], name);
     if (old) {
-        func_0043FBF0();
+        EIntr();
     }
     return h;
 }

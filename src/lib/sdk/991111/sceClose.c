@@ -31,11 +31,11 @@ extern s32 D_0076CC00[];
 extern u8 D_0072B688[];
 
 Iob *get_iob(s32 fd);
-s32 func_0043A840(s32);
-s32 func_0043A870(void);
-s32 func_00435AE0(SemaParam *);
-s32 func_00435AF0(s32);
-s32 func_00435B20(s32);
+s32 _sceFsWaitS(s32);
+s32 _sceFsSigSema(void);
+s32 CreateSema(SemaParam *);
+s32 DeleteSema(s32);
+s32 WaitSema(s32);
 s32 sceFsSifCallRpc(void *, s32, s32, void *, s32, void *, s32, void *, void *, s32);
 
 s32 sceClose(s32 fd) {
@@ -47,9 +47,9 @@ s32 sceClose(s32 fd) {
     s32 ok;
 
     iob = get_iob(fd);
-    func_0043A840(1);
+    _sceFsWaitS(1);
     if (D_006A181C == 0 || iob == NULL || iob->mode == 0) {
-        func_0043A870();
+        _sceFsSigSema();
         return -9;
     }
     rd->fd = iob->fd;
@@ -57,24 +57,24 @@ s32 sceClose(s32 fd) {
     sp.max_count = 1;
     sp.option = (u32)D_0072B688;
     sp.init_count = 0;
-    sema = func_00435AE0(&sp);
+    sema = CreateSema(&sp);
     rd->sema = sema;
     rd->rbuf = &result;
     rd->rsize = 4;
     if (sceFsSifCallRpc(D_0076D6C0, 1, 0, rd, 0x14, D_0076CC00, 4, 0, 0, 0) < 0) {
-        func_00435AF0(sema);
-        func_0043A870();
+        DeleteSema(sema);
+        _sceFsSigSema();
         return -11;
     }
     iob->mode = 0;
     ok = *(s32 *)((u32)D_0076CC00 | 0x20000000);
-    func_0043A870();
+    _sceFsSigSema();
     if (ok == 0) {
-        func_00435AF0(sema);
+        DeleteSema(sema);
         return -11;
     }
-    func_00435B20(sema);
-    func_00435AF0(sema);
+    WaitSema(sema);
+    DeleteSema(sema);
     if (result < 0) {
         return result;
     }

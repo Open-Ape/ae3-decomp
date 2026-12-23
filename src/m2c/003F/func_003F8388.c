@@ -1,9 +1,9 @@
 #include "common.h"
 
-s32 *func_00403410();                            /* extern */
-s32 func_003FE070();             /* static */
-void func_003FEAF0();             /* static */
-s32 func_00403808();                        /* static */
+s32 *func_00403410();
+s32 func_003FE070();
+void func_003FEAF0();
+s32 func_00403808();
 extern s32 (*D_0072C610)(void *, s32, s32, s32);
 
 void func_003F8388(unsigned int arg0, s32 arg1)

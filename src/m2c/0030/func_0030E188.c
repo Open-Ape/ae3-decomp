@@ -1,9 +1,9 @@
 #include "common.h"
 
 struct Name;
-void *func_0030E1DC(void *, const struct Name *, const struct Name *);               /* extern */
-char *func_003112A8(char *);                             /* extern */
-char *func_003112B4(char *);                             /* extern */
+void *func_0030E1DC(void *, const struct Name *, const struct Name *);
+char *func_003112A8(char *);
+char *func_003112B4(char *);
 
 void *func_0030E188(void *arg0, void *arg1) {
     char *temp_s1;

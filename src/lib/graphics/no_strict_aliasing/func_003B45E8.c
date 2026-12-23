@@ -32,7 +32,7 @@ s32 func_003B4A60(Context *, Node *, s32, State *);
 void func_003B4E80(Node *, void *, State *);
 s32 func_003BA898(void *, void *);
 void func_003BD690(void *, void *, void *);
-s32 func_00413280(void *, s32, s32);
+s32 sceDmaSync(void *, s32, s32);
 
 static inline s32 range_count(Node *range)
 {
@@ -118,6 +118,6 @@ s32 func_003B45E8(Context *ctx, Node *object, Matrix *local, Matrix *transform, 
                 goto next;
         }
     }
-    func_00413280((void *)0x1000D000, 0, 0);
+    sceDmaSync((void *)0x1000D000, 0, 0);
     return status(drawn);
 }

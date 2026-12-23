@@ -47,13 +47,13 @@ struct Self_00163FBC {
     bool unk13C;
 };
 
-extern "C" f32 func_0016436C(f32);
+extern "C" f32 func_0016436C(Self_00163FBC *, f32);
 extern "C" void func_00163E44(Self_00163FBC *, f32);
 extern "C" bool func_00164664(Self_00163FBC *, void *);
 
 extern "C" void func_00163FBC(Self_00163FBC *self)
 {
-    f32 dt = func_0016436C(self->unkC4);
+    f32 dt = func_0016436C(self, self->unkC4);
     func_00163E44(self, dt);
     self->unk13C = func_00164664(self, self->unk50);
     if (!self->unk13C) {

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_ee_packed.h"
+#include "screen_layout.h"
 
 /* Layouts inferred from the switch, track helper calls and timed transitions. */
 struct Pair_001E8BE8 { u128 a, b; };
@@ -33,11 +34,6 @@ void func_002565D8(Input *);
 void func_00256640(Input *);
 void func_001E45A0(void *, s32);
 void func_001E71C0(void *);
-#ifdef VERSION_SCPS_15096
-void func_001E7614(void *, m2c_ee_v4si);
-#else
-void func_001E7614(void *, m2c_ee_v4si, u8);
-#endif
 s32 func_001E8BE8(const char *, const char *, Key);
 void func_001F0268(Item *);
 Item *func_003704E8(s32);
@@ -76,11 +72,12 @@ static inline void release(Menu *m)
 }
 
 /* matching device: the generic vector helper stays out of line in the shared prompt path. */
-static inline __attribute__((always_inline)) m2c_ee_v4si position(f32 x, f32 y, f32 z, f32 w)
+static inline __attribute__((always_inline)) s128 position(f32 x, f32 y, f32 z, f32 w)
 {
     s128 zw = m2c_ee_ppacw_bits(w, z);
     s128 xy = m2c_ee_ppacw_bits(y, x);
-    return __builtin_mips5900_ppacw((m2c_ee_v4si)zw, (m2c_ee_v4si)xy);
+    m2c_ee_v4si packed = __builtin_mips5900_ppacw((m2c_ee_v4si)zw, (m2c_ee_v4si)xy);
+    return (s128)packed;
 }
 
 /* matching device: keep the key copy and packed position in the calling case. */
@@ -88,11 +85,7 @@ static inline __attribute__((always_inline)) void show(Menu *m, const char *text
 {
     Key key = src;
     m->handle = func_001E8BE8(D_006FAAC0, text, key);
-#ifdef VERSION_SCPS_15096
-    func_001E7614(func_003704E8(m->handle), position(64, 128, 1, 1));
-#else
-    func_001E7614(func_003704E8(m->handle), position(64, 128, 1, 1), 0);
-#endif
+    PLACE_LABEL(func_003704E8(m->handle), position(64, 128, 1, 1));
     func_001E45A0(func_003704E8(m->handle), 0);
     func_001E71C0(func_003704E8(m->handle));
 }

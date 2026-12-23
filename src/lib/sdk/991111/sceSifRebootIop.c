@@ -3,9 +3,9 @@
 extern char D_0072B890[];
 extern char D_0072B8A0[];
 
-s32 func_004387C8(const char *, ...);
+s32 scePrintf(const char *, ...);
 s32 sceSifInitRpc(s32);
-s32 func_00439240(void);
+s32 sceSifExitRpc(void);
 s32 sceSifResetIop(const char *, s32);
 
 s32 sceSifRebootIop(const char *img) {
@@ -19,11 +19,11 @@ s32 sceSifRebootIop(const char *img) {
         p++;
     }
     if ((u32)(p + 11 - img) > 80) {
-        func_004387C8(D_0072B8A0, img);
+        scePrintf(D_0072B8A0, img);
         return 0;
     }
     sceSifInitRpc(0);
-    func_00439240();
+    sceSifExitRpc();
     d = param_str;
     while ((c = *s) != 0) {
         *d++ = *s++;

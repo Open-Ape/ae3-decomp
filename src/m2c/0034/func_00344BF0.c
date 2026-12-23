@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_003497A8();                /* extern */
+M2C_UNK func_003497A8();
 
 struct S344BF0 { u8 pad[0x404]; void **arr[1]; };
 u8 func_00344BF0(s32 arg0, s32 arg1) {

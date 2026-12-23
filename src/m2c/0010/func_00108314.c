@@ -1,6 +1,6 @@
 #include "common.h"
 
-f32 func_001082C4();                                /* extern */
+f32 func_001082C4();
 
 s32 func_00108314(void) {
     s32 var_v0;

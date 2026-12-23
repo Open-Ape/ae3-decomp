@@ -11,17 +11,17 @@ typedef struct {
 } OsdConfig;
 
 int IsT10K(void);
-void getConfig(OsdConfig *config) __asm__("func_00435B90");
+void GetOsdConfigParam(OsdConfig *config);
 extern u8 devLanguage __asm__("D_0069A4CC");
 extern s16 devTimeZone __asm__("D_0069A4C8");
 
 int sceScfGetLanguage(void)
 {
     OsdConfig config;
-    getConfig(&config);
+    GetOsdConfigParam(&config);
     if (IsT10K())
         return devLanguage;
-    getConfig(&config);
+    GetOsdConfigParam(&config);
     if (config.version == 0)
         return config.oldLanguage;
     return config.language;
@@ -32,6 +32,6 @@ int sceScfGetTimeZone(void)
     OsdConfig config;
     if (IsT10K())
         return devTimeZone;
-    getConfig(&config);
+    GetOsdConfigParam(&config);
     return config.version ? config.timeZone : 540;
 }

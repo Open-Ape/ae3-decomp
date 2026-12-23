@@ -2,7 +2,7 @@
 
 void func_004030E8(void);
 s32 func_0043FBA0(void);
-void func_0043FBF0(void);
+void EIntr(void);
 s32 func_00403408(void);
 extern s32 D_0074FDC0[];
 
@@ -20,7 +20,7 @@ s32 func_00403808(s32 id)
         }
     }
     if (intr) {
-        func_0043FBF0();
+        EIntr();
     }
     return ret;
 }

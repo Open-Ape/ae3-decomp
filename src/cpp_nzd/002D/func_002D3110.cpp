@@ -1,16 +1,5 @@
 #include "common.h"
-
-typedef int v4si __attribute__((vector_size(16)));
-
-static inline v4si Vec4(f32 x, f32 y, f32 z, f32 w)
-{
-    /* matching device: keep Z and W packed ahead of the XY constants */
-    v4si xy;
-    s128 zw;
-    __asm__("ppacw %0,%1,%2" : "=r"(zw) : "r"(w), "r"(z));
-    __asm__("ppacw %0,%1,%2" : "=r"(xy) : "r"(y), "r"(x));
-    return __builtin_mips5900_ppacw((v4si)zw, xy);
-}
+#include "screen_layout.h"
 
 struct Formats {
     const char *f[2];
@@ -18,11 +7,6 @@ struct Formats {
 
 extern "C" {
 s32 func_003704E8(s32);
-#ifdef VERSION_SCPS_15096
-void func_001E7614(s32, v4si);
-#else
-void func_001E7614(s32, v4si, u8);
-#endif
 s32 func_001E8D68(const char *, const char *);
 int sprintf(char *, const char *, ...);
 extern const Formats D_006FD010, D_006FD028;
@@ -38,13 +22,13 @@ void func_002D3110(u8 *self)
     s32 m = t / 60;
     sprintf(buf, "%02d:%02d:%02d", m / 60, m % 60, t % 60);
     *(s32 *)(self + 0x108) = func_001E8D68("dummy", buf);
-    func_001E7614(func_003704E8(*(s32 *)(self + 0x108)), Vec4(300, 104, 1, 1));
+    PLACE_LABEL(func_003704E8(*(s32 *)(self + 0x108)), m2c_ee_vec4_bits(300, 104, 1, 1));
     sprintf(buf, "%2dまい", *(s32 *)(self + 0xEC));
     *(s32 *)(self + 0x110) = func_001E8D68("dummy", buf);
-    func_001E7614(func_003704E8(*(s32 *)(self + 0x110)), Vec4(356, 144, 1, 1));
+    PLACE_LABEL(func_003704E8(*(s32 *)(self + 0x110)), m2c_ee_vec4_bits(356, 144, 1, 1));
     sprintf(buf, "%2dひき", *(s32 *)(self + 0xE8));
     *(s32 *)(self + 0x10C) = func_001E8D68("dummy", buf);
-    func_001E7614(func_003704E8(*(s32 *)(self + 0x10C)), Vec4(356, 184, 1, 1));
+    PLACE_LABEL(func_003704E8(*(s32 *)(self + 0x10C)), m2c_ee_vec4_bits(356, 184, 1, 1));
 }
 #else
 void func_002D3110(u8 *self)
@@ -57,13 +41,13 @@ void func_002D3110(u8 *self)
     s32 m = t / 60;
     sprintf(buf, D_006FD030, m / 60, m % 60, t % 60);
     *(s32 *)(self + 0x108) = func_001E8D68(D_006FD040, buf);
-    func_001E7614(func_003704E8(*(s32 *)(self + 0x108)), Vec4(300, 104, 1, 1), 0);
+    PLACE_LABEL(func_003704E8(*(s32 *)(self + 0x108)), m2c_ee_vec4_bits(300, 104, 1, 1));
     sprintf(buf, a.f[jp], *(s32 *)(self + 0xEC));
     *(s32 *)(self + 0x110) = func_001E8D68(D_006FD040, buf);
-    func_001E7614(func_003704E8(*(s32 *)(self + 0x110)), Vec4(356, 144, 1, 1), 0);
+    PLACE_LABEL(func_003704E8(*(s32 *)(self + 0x110)), m2c_ee_vec4_bits(356, 144, 1, 1));
     sprintf(buf, b.f[jp], *(s32 *)(self + 0xE8));
     *(s32 *)(self + 0x10C) = func_001E8D68(D_006FD040, buf);
-    func_001E7614(func_003704E8(*(s32 *)(self + 0x10C)), Vec4(356, 184, 1, 1), 0);
+    PLACE_LABEL(func_003704E8(*(s32 *)(self + 0x10C)), m2c_ee_vec4_bits(356, 184, 1, 1));
 }
 #endif
 }

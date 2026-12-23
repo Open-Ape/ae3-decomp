@@ -1,11 +1,11 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK *func_0041B800();                    /* extern */
-M2C_UNK func_0050ECB0();          /* extern */
-M2C_UNK func_0050F624(); /* extern */
-void func_0050F644(void *, void *);           /* extern */
-void func_0050F654(void *);                      /* extern */
+M2C_UNK *func_0041B800();
+M2C_UNK func_0050ECB0();
+M2C_UNK func_0050F624();
+void func_0050F644(void *, void *);
+void func_0050F654(void *);
 
 void func_0025F04C(M2C_UNK **arg0) {
     u8 sp[0x10];

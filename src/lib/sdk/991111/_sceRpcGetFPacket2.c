@@ -6,12 +6,12 @@ typedef struct {
     s32 pkt_table_len;
 } RpcData;
 
-void *func_00439330(RpcData *rpc_data);
+void *_sceRpcGetFPacket(RpcData *rpc_data);
 
 void *_sceRpcGetFPacket2(RpcData *rpc_data, s32 rid)
 {
     if (rid < 0 || rid >= rpc_data->pkt_table_len) {
-        return func_00439330(rpc_data);
+        return _sceRpcGetFPacket(rpc_data);
     }
     return rpc_data->pkt_table + rid * 64;
 }

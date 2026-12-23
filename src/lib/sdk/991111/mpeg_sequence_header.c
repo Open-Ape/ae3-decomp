@@ -18,9 +18,9 @@ extern const u8 defaultIntra[64] __asm__("D_0069E4C0");
 extern const u8 defaultNonIntra[64] __asm__("D_0069E500");
 void _sceMpegError(Decoder *, const char *);
 u32 _sceMpegNextBit(Decoder *, int);
-void waitIpu(Decoder *) __asm__("func_00412108");
+void _waitIpuIdle_00412108(Decoder *);
 int DIntr(void);
-int enableInterrupts(void) __asm__("func_0043FBF0");
+int EIntr(void);
 int _sceMpegDispatchMpegCallback(void *, void *);
 void _extensionAndUserData(Decoder *);
 void _initSeq(void *);
@@ -49,11 +49,11 @@ void _sequenceHeader(Decoder *s)
     s->bitRate = bits >> 12;
     s->vbvSize = (bits >> 1) & 0x3ff;
     if ((s->hasIntraMatrix = _sceMpegNextBit(s, 1)) != 0) {
-        waitIpu(s);
+        _waitIpuIdle_00412108(s);
         REG32(0x10002000) = 0x50000000;
         s->ipuCommand = 0x50000000;
         s->ipuPending = 1;
-        waitIpu(s);
+        _waitIpuIdle_00412108(s);
     } else {
         const u8 *source = defaultIntra;
         u32 op;
@@ -62,9 +62,9 @@ void _sequenceHeader(Decoder *s)
         op = 0x50000000;
         event.type = 2;
         _sceMpegDispatchMpegCallback(s->mpeg, &event);
-        waitIpu(s);
+        _waitIpuIdle_00412108(s);
         clearIpuCommand();
-        waitIpu(s);
+        _waitIpuIdle_00412108(s);
         enabled = DIntr();
         {
             volatile u32 *madr, *qwc;
@@ -81,20 +81,20 @@ void _sequenceHeader(Decoder *s)
             chcr = (u32 *)(base | 0xb400);
             *chcr = 0x101;
         }
-        if (enabled) enableInterrupts();
+        if (enabled) EIntr();
         *(u32 *)0x10002000 = op;
         s->ipuCommand = op;
         s->ipuPending = 1;
-        waitIpu(s);
+        _waitIpuIdle_00412108(s);
         event.type = 3;
         _sceMpegDispatchMpegCallback(s->mpeg, &event);
     }
     if ((s->hasNonIntraMatrix = _sceMpegNextBit(s, 1)) != 0) {
-        waitIpu(s);
+        _waitIpuIdle_00412108(s);
         REG32(0x10002000) = 0x58000000;
         s->ipuCommand = 0x50000000;
         s->ipuPending = 1;
-        waitIpu(s);
+        _waitIpuIdle_00412108(s);
     } else {
         const u8 *source = defaultNonIntra;
         int enabled;
@@ -102,19 +102,19 @@ void _sequenceHeader(Decoder *s)
 
         event.type = 2;
         _sceMpegDispatchMpegCallback(s->mpeg, &event);
-        waitIpu(s);
+        _waitIpuIdle_00412108(s);
         clearIpuCommand();
-        waitIpu(s);
+        _waitIpuIdle_00412108(s);
         enabled = DIntr();
         REG32(0x1000b410) = (u32)source & 0x0fffffff;
         REG32(0x1000b420) = 4;
         REG32(0x1000b400) = 0x101;
-        if (enabled) enableInterrupts();
+        if (enabled) EIntr();
         cmd = 0x58000000;
         *(u32 *)0x10002000 = cmd;
         s->ipuCommand = 0x50000000;
         s->ipuPending = 1;
-        waitIpu(s);
+        _waitIpuIdle_00412108(s);
         event.type = 3;
         _sceMpegDispatchMpegCallback(s->mpeg, &event);
     }

@@ -1,19 +1,9 @@
 #include "common.h"
+#include "screen_layout.h"
 
 /* matching device: -fno-strict-aliasing preserves the order of the name and key loads. */
-typedef int v4si __attribute__((vector_size(16)));
 /* The key is passed by value as two aligned quadwords. */
 typedef struct { u128 a, b; } Key;
-
-static inline v4si Vec4(f32 x, f32 y, f32 z, f32 w)
-{
-    /* matching device: pack the ZW pair before the XY constants. */
-    v4si xy;
-    s128 zw;
-    __asm__("ppacw %0,%1,%2" : "=r"(zw) : "r"(w), "r"(z));
-    __asm__("ppacw %0,%1,%2" : "=r"(xy) : "r"(y), "r"(x));
-    return __builtin_mips5900_ppacw((v4si)zw, xy);
-}
 
 /* The table at +0xF4 is addressed relative to a subobject at +4. */
 typedef struct {
@@ -32,11 +22,6 @@ typedef struct {
 s32 func_0037052C(s32);
 s32 func_003704E8(s32);
 void func_001F0268(void *);
-#ifdef VERSION_SCPS_15096
-void func_001E7614(void *, v4si);
-#else
-void func_001E7614(void *, v4si, u8);
-#endif
 void func_001E45A0(void *, s32);
 void func_001E71C0(void *);
 void func_0035AB88(Key *, const char *);
@@ -62,11 +47,7 @@ void func_002D32F0(Self *self)
             key = D_006FD050;
             self->handle = func_001E8BE8(D_006FD070, sub->names[self->count], key);
             func_001E45A0((void *)func_003704E8(self->handle), 0);
-#ifdef VERSION_SCPS_15096
-            func_001E7614((void *)func_003704E8(self->handle), Vec4(64, 232, 1, 1));
-#else
-            func_001E7614((void *)func_003704E8(self->handle), Vec4(64, 232, 1, 1), 0);
-#endif
+            PLACE_LABEL(func_003704E8(self->handle), m2c_ee_vec4_bits(64, 232, 1, 1));
             func_001E71C0((void *)func_003704E8(self->handle));
             self->count++;
             func_0035AB88(&key, D_006FD078);

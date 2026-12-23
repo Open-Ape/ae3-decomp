@@ -7,7 +7,7 @@ double strtod(const char *, char **);
 int sscanf(const char *, const char *, ...);
 int finitef(float);
 int *__errno(void);
-char *func_0042A520(int, const char *);
+char *setlocale(int, const char *);
 }
 
 enum { failbit = 4, range_error = 34 };
@@ -48,7 +48,7 @@ extern "C" void func_0041CFD8(const char *text, float *out, int *state, const vo
     float value;
     if (*state & failbit) return;
 
-    char *saved = func_0042A520(0, "C");
+    char *saved = setlocale(0, "C");
     *__errno() = 0;
     value = strtod(text, &end);
     if (!finitef(value)) {
@@ -59,7 +59,7 @@ extern "C" void func_0041CFD8(const char *text, float *out, int *state, const vo
     } else {
         *state |= failbit;
     }
-    func_0042A520(0, saved);
+    setlocale(0, saved);
 }
 
 extern "C" void func_0041D0D0(const char *text, double *out, int *state, const void *locale) {
@@ -67,7 +67,7 @@ extern "C" void func_0041D0D0(const char *text, double *out, int *state, const v
     double value;
     if (*state & failbit) return;
 
-    char *saved = func_0042A520(0, "C");
+    char *saved = setlocale(0, "C");
     *__errno() = 0;
     value = strtod(text, &end);
     if (end != text && !*end && *__errno() != range_error) {
@@ -75,7 +75,7 @@ extern "C" void func_0041D0D0(const char *text, double *out, int *state, const v
     } else {
         *state |= failbit;
     }
-    func_0042A520(0, saved);
+    setlocale(0, saved);
 }
 
 extern "C" void func_0041D1A0(const char *text, long double *out, int *state, const void *locale) {
@@ -84,7 +84,7 @@ extern "C" void func_0041D1A0(const char *text, long double *out, int *state, co
     char *saved;
     if (*state & failbit) return;
 
-    saved = func_0042A520(0, "C");
+    saved = setlocale(0, "C");
     *__errno() = 0;
     count = sscanf(text, "%Lf", &value);
     if (*__errno() == range_error) {
@@ -95,5 +95,5 @@ extern "C" void func_0041D1A0(const char *text, long double *out, int *state, co
     } else {
         *state |= failbit;
     }
-    func_0042A520(0, saved);
+    setlocale(0, saved);
 }

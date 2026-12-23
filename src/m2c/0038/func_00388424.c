@@ -1,15 +1,11 @@
 #include "common.h"
+#include "screen_layout.h"
 
 typedef struct { s128 a, b; } Key;
 #define AT(t, o) (*(t *)(self + (o)))
 
 s32 func_003704E8(s32);
 void func_001F0268(s32);
-#ifdef VERSION_SCPS_15096
-void func_001E7614(s32, u128);
-#else
-void func_001E7614(s32, u128, u8);
-#endif
 void func_001E45B8(s32, int);
 void func_001E611C(s32);
 void func_001E48FC(s32, Key *);
@@ -45,11 +41,7 @@ void func_00388424(u8 *self) {
                 object = func_003704E8(AT(s32, 0x18));
                 func_0035AB88(&keys[1], D_0071D280);
                 func_001E48FC(object, &keys[1]);
-#ifdef VERSION_SCPS_15096
-                func_001E7614(func_003704E8(AT(s32, 0x18)), AT(u128, 0));
-#else
-                func_001E7614(func_003704E8(AT(s32, 0x18)), AT(u128, 0), 0);
-#endif
+                PLACE_LABEL(func_003704E8(AT(s32, 0x18)), AT(u128, 0));
                 func_001E45B8(func_003704E8(AT(s32, 0x18)), 1);
 #ifndef VERSION_SCPS_15096
                 func_001E611C(func_003704E8(AT(s32, 0x18)));

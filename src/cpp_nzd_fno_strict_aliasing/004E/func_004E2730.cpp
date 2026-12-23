@@ -1,5 +1,6 @@
 /* matching device: -fno-strict-aliasing orders the guard and member stores; the division is unchecked. */
-#include "common.h"
+#include "demo_disc.h"
+#include "mpeg2_stream.h"
 
 typedef int Words __attribute__((vector_size(16)));
 typedef short Halves __attribute__((vector_size(16)));
@@ -63,45 +64,8 @@ enum { ClipCount = 32 };
 struct Clip {
     const char *name;
     s32 width, height;
-    u8 interlaced, hasOverlay, isTall;
+    bool interlaced, hasOverlay, isTall;
     f32 delay;
-};
-
-/* Partial layout of the movie player. */
-struct Movie;
-extern "C" void func_0024BB00(Movie *) throw();
-struct Movie {
-    Movie() throw() { func_0024BB00(this); }
-    u8 pad0[8];
-    s32 state;
-    u8 padC[0x18 - 0xC];
-#ifndef VERSION_SCPS_15096
-    s32 id18; /* the older class has no transfer number */
-#endif
-    s32 info;
-#ifndef VERSION_SCPS_15096
-    s32 map, iopBuffer; /* the older class has no map and no IOP buffer */
-#endif
-    u8 pad28[0x60 - 0x28];
-    s32 frame;
-#ifndef VERSION_SCPS_15096
-    s32 unk64; /* the older class has only one of the two times */
-#endif
-    u8 pad68[0x88 - 0x68];
-#ifndef VERSION_SCPS_15096
-    char path[256]; /* the older class does not keep the path */
-#endif
-    s32 unk188;
-    u8 pad18C[0x70];
-    s32 unk1FC, texture, width, height;
-#ifdef VERSION_SCPS_15096
-    bool isFinished() const { return state == 6; }
-    bool isWaiting() const { return state == 3; }
-#else
-    bool isFinished() const { return state == 10; }
-    bool isWaiting() const { return state == 7; }
-#endif
-    void initialize(const char *, s32, s32, u8) asm("_ZN11Mpeg2Stream10initializeEPKciib");
 };
 
 struct Overlay;
@@ -212,7 +176,6 @@ struct Screen {
     }
 };
 
-inline void *operator new(unsigned int, void *p) { return p; }
 extern "C" {
 extern const Name D_006E37E0, D_006E3800, D_006E3830, D_006E3850, D_006E3870, D_006E3890;
 #ifdef VERSION_SCES_53642
@@ -221,18 +184,16 @@ extern const Name D_PAL_006E3BD0;
 extern const u128 D_006E3820;
 extern const char D_006E38B0[], D_006E38C0[], D_006E38C8[], D_006E38D0[], D_006E38F0[], D_006E38F8[];
 extern const Clip D_006ADFC0[];
-extern s8 D_0072D390, D_0072C7D0;
-extern Movie D_00772180;
+extern s8 D_0072C7D0;
 extern u8 D_00771B88[];
 extern s32 D_00771BB8;
 extern char D_006AD4B0[];
-extern bool D_006354D0, D_00647930;
+extern bool D_006354D0;
 extern s32 D_006354CC, D_00635480;
 extern u32 D_006496FC;
 extern f32 D_00635488;
-int atexit(void (*)());
 int snprintf(char *, unsigned int, const char *, ...);
-s32 func_0021AF60();
+void func_0021AF60();
 void func_002841B0(u8);
 void func_0035AB88(Name *, const char *);
 const char *func_00159C20();
@@ -249,7 +210,7 @@ s32 func_00370660(f32);
 void func_00362178(const Name &);
 u64 func_0031A514();
 void func_0024CE28(s32);
-void func_0024CB38(Movie *);
+void func_0024CB38(DemoStream *);
 void func_0031A600(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_00289414(Overlay *, f32);
 void func_00289EB8(Credits *, f32);
@@ -259,7 +220,7 @@ void func_0028A554(void *, s32, s32 *, s32 *);
 void func_00288798();
 void func_002B5248(void *);
 void func_002B5508(void *);
-void func_0031A1B4(Movie *);
+void func_0031A1B4(Mpeg2Stream *);
 void *func_004E31C4(Screen *);
 }
 
@@ -273,18 +234,6 @@ struct Loader {
     s32 busy;
     Loader() { vtable = D_006AD4B0; unk4 = 0; unk8 = 0; unkC = 0; unk28 = 0; unk2C = 0; busy = 0; }
 };
-
-static inline Movie &getMovie()
-{
-    if (!D_0072D390) {
-        Movie *p = new (&D_00772180) Movie;
-        p->unk188 = 0;
-        p->unk1FC = 0;
-        D_0072D390 = 1;
-        atexit((void (*)())func_0021AF60);
-    }
-    return D_00772180;
-}
 
 static inline Loader &getLoader()
 {
@@ -313,8 +262,8 @@ extern "C" void *func_004E2730(Screen *self)
 {
     Name slot, name;
     char path[256];
-    Movie &movie = getMovie();
-    Movie &picture = movie;
+    Mpeg2Stream &movie = getMovie<func_0021AF60>();
+    Mpeg2Stream &picture = movie;
     if (self->state == 0) {
         func_002841B0(self->isPair);
         getLoader();
@@ -346,9 +295,9 @@ extern "C" void *func_004E2730(Screen *self)
             }
         }
         snprintf(path, sizeof(path), D_006E38D0, func_00159C20(), D_006ADFC0[self->clip].name);
-        getMovie().initialize(path, D_006ADFC0[self->clip].width, D_006ADFC0[self->clip].height,
+        getMovie<func_0021AF60>().initialize(path, D_006ADFC0[self->clip].width, D_006ADFC0[self->clip].height,
                               D_006ADFC0[self->clip].interlaced);
-        getMovie().unk1FC = 1;
+        getMovie<func_0021AF60>().raw8 = 1;
         func_0026CF50(0.1f);
         if (self->matchesHeld(name, D_006E3850)) {
             if (++self->clip >= ClipCount)
@@ -372,12 +321,12 @@ extern "C" void *func_004E2730(Screen *self)
         }
         /* Both branches have the same code. The compiler merges them, only the copy of the name stays. */
         if (self->matches(name = D_JP_006C10F0)) {
-            if (skip || movie.isFinished()) {
+            if (skip || movie.stream.isEnded()) {
                 self->close();
                 return 0;
             }
         } else {
-            if (skip || movie.isFinished()) {
+            if (skip || movie.stream.isEnded()) {
                 self->close();
                 return 0;
             }
@@ -397,8 +346,8 @@ extern "C" void *func_004E2730(Screen *self)
     self->total += elapsed;
     if (elapsed) {
         func_0024CE28(elapsed);
-        if (movie.isWaiting())
-            func_0024CB38(&movie);
+        if (movie.stream.isReady())
+            func_0024CB38(&movie.stream);
     }
     s32 texture = picture.texture;
     if (texture >= 0) {
@@ -412,10 +361,10 @@ extern "C" void *func_004E2730(Screen *self)
             drawCentered(texture, width, height);
         } else
             func_0031A7D8(texture, (0x800 - width / 2) << 4, (0x800 - height / 2) << 4, 0x80808080, 0xFFFFFF, 13, 0);
-        if (self->overlay && movie.frame)
-            func_00289414(self->overlay, D_00635488 * movie.frame);
-        if (self->credits && movie.frame) {
-            func_00289EB8(self->credits, D_00635488 * movie.frame);
+        if (self->overlay && movie.stream.time)
+            func_00289414(self->overlay, D_00635488 * movie.stream.time);
+        if (self->credits && movie.stream.time) {
+            func_00289EB8(self->credits, D_00635488 * movie.stream.time);
             s32 x = (0x800 - width / 2) << 4;
             s32 half = height / 2;
             func_0031A888(x, (0x800 - half) << 4, width << 4, -half << 4, 0x80000000, -1, 15);
@@ -444,9 +393,9 @@ extern "C" void *func_004E2730(Screen *self)
 {
     Name slot, name;
     char path[256];
-    Movie &movie = getMovie();
+    Mpeg2Stream &movie = getMovie<func_0021AF60>();
     /* matching device: a second pointer to the movie in s1. */
-    register Movie &picture asm("s1") = movie;
+    register Mpeg2Stream &picture asm("s1") = movie;
     if (self->state == 0) {
         func_002841B0(self->isPair);
         getLoader();
@@ -496,11 +445,11 @@ extern "C" void *func_004E2730(Screen *self)
                 self->overlay->offset = makeVector(0.5f, 0.795f, 0.0f, 0.0f);
             }
         }
-        const char *region = D_006354D0 ? (D_00647930 ? D_006E38C8 : D_006E38F0) : func_00159C20();
+        const char *region = D_006354D0 ? (isDemo() ? D_006E38C8 : D_006E38F0) : func_00159C20();
         snprintf(path, sizeof(path), D_006E38D0, region, D_006ADFC0[self->clip].name);
-        getMovie().initialize(path, D_006ADFC0[self->clip].width, D_006ADFC0[self->clip].height,
+        getMovie<func_0021AF60>().initialize(path, D_006ADFC0[self->clip].width, D_006ADFC0[self->clip].height,
                               D_006ADFC0[self->clip].interlaced);
-        getMovie().unk1FC = 1;
+        getMovie<func_0021AF60>().raw8 = 1;
         func_0026CF50(0.1f);
         if (self->matchesHeld(name, D_006E3850)) {
             if (++self->clip >= ClipCount)
@@ -521,7 +470,7 @@ extern "C" void *func_004E2730(Screen *self)
         if (skip) {
             if (self->isTitle)
                 func_00362178(name = D_006E3870);
-        } else if (!movie.isFinished())
+        } else if (!movie.stream.isEnded())
             goto update;
         self->close();
     } else if (self->state == 3) {
@@ -547,8 +496,8 @@ update:
     self->total += elapsed;
     if (elapsed) {
         func_0024CE28(elapsed);
-        if (movie.isWaiting())
-            func_0024CB38(&movie);
+        if (movie.stream.isReady())
+            func_0024CB38(&movie.stream);
     }
     s32 texture = picture.texture;
     if (texture >= 0) {
@@ -573,10 +522,10 @@ update:
             drawCentered(texture, width, height);
         } else
             drawCentered(texture, full, height);
-        if (self->overlay && movie.frame)
-            func_00289414(self->overlay, D_00635488 * movie.frame);
-        if (self->credits && movie.frame) {
-            func_00289EB8(self->credits, D_00635488 * movie.frame);
+        if (self->overlay && movie.stream.time)
+            func_00289414(self->overlay, D_00635488 * movie.stream.time);
+        if (self->credits && movie.stream.time) {
+            func_00289EB8(self->credits, D_00635488 * movie.stream.time);
             s32 x = (0x800 - width / 2) << 4;
             s32 half = height / 2;
             func_0031A888(x, (0x800 - half) << 4, width << 4, -half << 4, 0x80000000, -1, 15);

@@ -4,7 +4,6 @@ void func_0013296C(CinemaState *, void (*)(void));
 void func_0014BB08(void);
 void func_0014CBF4(void);
 
-extern const float D_006CB508[];
 extern void *D_006A5AAC, *D_006A5AB4;
 void func_0026CCF0(float);
 void func_001306F0(void *);
@@ -17,8 +16,6 @@ void func_0014CEC0(void);
 void func_0012EAAC(void);
 void func_00288530(int);
 
-extern const float D_006CB500[], D_006CB50C[];
-extern char *D_006A59F8;
 signed char *func_0012FB3C(void *);
 void func_001305AC(void *);
 void func_0026CD6C(float);
@@ -32,9 +29,7 @@ void func_0014CACC(void)
         func_00130BE8(D_006A5AAC);
         func_001305AC(D_006A5AAC);
         func_001306F0(D_006A5AAC);
-        register const float *ptr asm("t7") = D_006CB500;
-        __asm__("" : "+r"(ptr));
-        func_0026CD6C(*ptr);
+        func_0026CD6C(0.3f);
     }
     if (in_phase(cinema(), 3))
         func_0013296C(cinema(), func_0014D288);
@@ -67,9 +62,7 @@ void func_0014CDD0(void)
 void func_0014D100(void)
 {
     if (start(cinema())) {
-        register const float *ptr asm("t7") = D_006CB508;
-        __asm__("" : "+r"(ptr));
-        func_0026CCF0(*ptr);
+        func_0026CCF0(1.0f);
     }
     release_state_register();
     preserve_camera_register();
@@ -90,14 +83,7 @@ void func_0014D100(void)
 void func_0014D288(void)
 {
     if (start(cinema())) {
-        register const float *ptr asm("t6") = D_006CB50C;
-        __asm__("" : "+r"(ptr));
-        char *obj = D_006A59F8;
-        *(int *)(obj + 0x10) = 0;
-        *(float *)(obj + 4) = *ptr;
-#ifndef VERSION_SCPS_15096
-        *(int *)(obj + 0x18) = 0;
-#endif
+        set_clock(0);
     }
     /* Each lazy lookup can initialize the shared state. */
     cinema();

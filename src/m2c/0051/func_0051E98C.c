@@ -7,10 +7,10 @@ typedef struct Setting {
     s16 mode;
 } Setting;
 
-Setting *func_00403DA0(void);
+Setting *sceGsGetGParam(void);
 
 void func_0051E98C(u32 *table) {
-    if (func_00403DA0()->mode != 3) {
+    if (sceGsGetGParam()->mode != 3) {
         table[0] = 0x257DE4;
         table[1] = 0x24C64C;
         table[2] = 0x2896DC;

@@ -1,7 +1,9 @@
 #include "common.h"
 
-u8 func_0020BC18();                                      /* extern */
+typedef float v4sf __attribute__((vector_size(16)));
 
-s32 func_003392F8(void) {
-    return func_0020BC18();
+v4sf func_0020BC18(void);
+
+s128 func_003392F8(void) {
+    return (s128)func_0020BC18();
 }

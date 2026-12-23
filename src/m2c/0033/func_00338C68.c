@@ -2,7 +2,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void **func_00221644(void);                             /* extern */
+void **func_00221644(void);
 extern s128 D_0070F350;
 extern s128 D_0070F360;
 extern s128 D_0070F370;

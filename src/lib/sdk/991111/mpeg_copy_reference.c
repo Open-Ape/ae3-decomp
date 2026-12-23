@@ -13,7 +13,7 @@ typedef struct {
 } Picture;
 
 int DIntr(void);
-int enableInterrupts(void) __asm__("func_0043FBF0");
+int EIntr(void);
 /* Channel 9 copies to scratchpad, then channel 8 copies from scratchpad. */
 #define REG32(address) (*(volatile u32 *)(address))
 #define TO_SPR_CHCR REG32(0x1000d400)
@@ -53,7 +53,7 @@ void _cpr8(Decoder *s, Picture *pic)
             TO_SPR_QWC = qwords;
             TO_SPR_CHCR = 0x101;
             if (enabled)
-                enableInterrupts();
+                EIntr();
             while (TO_SPR_CHCR & 0x100) {
             }
             enabled = DIntr();
@@ -62,7 +62,7 @@ void _cpr8(Decoder *s, Picture *pic)
             FROM_SPR_QWC = qwords;
             FROM_SPR_CHCR = 0x100;
             if (enabled)
-                enableInterrupts();
+                EIntr();
             while (FROM_SPR_CHCR & 0x100) {
             }
             while (FROM_SPR_QWC) {

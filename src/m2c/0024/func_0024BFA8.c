@@ -1,28 +1,17 @@
-#include "common.h"
-#include "m2c_macros.h"
+#include "demo_stream.h"
 
-M2C_UNK func_0035E788(M2C_UNK);                     /* extern */
-M2C_UNK func_0036EDE8(s32);                         /* extern */
-M2C_UNK func_003F7D58(s32);                         /* extern */
+s32 func_0035E788(void *callback);
+void func_0036EDE8(void *memory);
+s32 func_003F7D58(struct AudioWork *work);
 
-void func_0024BFA8(void *arg0) {
-#ifdef VERSION_SCPS_15096
-    if (M2C_FIELD(arg0, s32 *, 0x1C) != 0) {
-        if (M2C_FIELD(arg0, u8 *, 0x6C) != 0) {
-            func_003F7D58(M2C_FIELD(arg0, s32 *, 0x24));
-            func_0035E788(0);
+/* Ends the sound of the stream and frees its buffer. */
+void func_0024BFA8(DemoStream *stream) {
+    if (stream->buffer != NULL) {
+        if (stream->hasAudio) {
+            func_003F7D58(stream->audioWork);
+            func_0035E788(NULL);
         }
-        func_0036EDE8(M2C_FIELD(arg0, s32 *, 0x1C));
-        M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+        func_0036EDE8(stream->buffer);
+        stream->buffer = NULL;
     }
-#else
-    if (M2C_FIELD(arg0, s32 *, 0x28) != 0) {
-        if (M2C_FIELD(arg0, u8 *, 0x7C) != 0) {
-            func_003F7D58(M2C_FIELD(arg0, s32 *, 0x30));
-            func_0035E788(0);
-        }
-        func_0036EDE8(M2C_FIELD(arg0, s32 *, 0x28));
-        M2C_FIELD(arg0, s32 *, 0x28) = 0;
-    }
-#endif
 }

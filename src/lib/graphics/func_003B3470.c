@@ -9,8 +9,8 @@ u64 *func_003B3B40(u64 *tag);
 u64 *func_003B3B00(u64 *tag);
 s32 func_003BE5F8(void);
 s32 sceGsSyncPath(s32, s32);
-DmaChan *func_00412CB0(s32);
-s32 func_00413280(DmaChan *, s32, s32);
+DmaChan *sceDmaGetChan(s32);
+s32 sceDmaSync(DmaChan *, s32, s32);
 s32 sceDmaSend(DmaChan *, void *);
 
 /* EE pipeline/memory barriers (two instructions, no C equivalent), as in the Sony SDK headers. */
@@ -47,11 +47,11 @@ s32 func_003B3470(void)
     p[1] = 0;
     func_003BE5F8();
     sceGsSyncPath(0, 0);
-    ch0 = func_00412CB0(1);
+    ch0 = sceDmaGetChan(1);
     ch0->chcr |= 0x40;
-    func_00413280(ch0, 0, 0);
+    sceDmaSync(ch0, 0, 0);
     sceDmaSend(ch0, pkt0);
-    func_00413280(ch0, 0, 0);
+    sceDmaSync(ch0, 0, 0);
     sceGsSyncPath(0, 0);
 
     p = pkt1;
@@ -60,11 +60,11 @@ s32 func_003B3470(void)
     p[1] = 0;
     func_003BE5F8();
     sceGsSyncPath(0, 0);
-    ch1 = func_00412CB0(0);
+    ch1 = sceDmaGetChan(0);
     ch1->chcr |= 0x40;
-    func_00413280(ch1, 0, 0);
+    sceDmaSync(ch1, 0, 0);
     sceDmaSend(ch1, pkt1);
-    func_00413280(ch1, 0, 0);
+    sceDmaSync(ch1, 0, 0);
     sceGsSyncPath(0, 0);
 
     D_PCR |= 0x300;

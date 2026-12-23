@@ -1,6 +1,6 @@
 #include "common.h"
 
-int func_00437540(int byte)
+int kputchar(int byte)
 {
     u8 *output;
     u32 busy;

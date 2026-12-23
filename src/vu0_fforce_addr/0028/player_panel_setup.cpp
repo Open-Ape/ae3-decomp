@@ -1,6 +1,7 @@
 /* Loads the layouts of one status panel from a package, looks up their parts, and starts the state of the panel.
    matching device: -fforce-addr keeps the stack addresses in registers, as in the other files of this folder. */
 #include "common.h"
+#include "name_entry_panel.h"
 
 typedef float v4sf __attribute__((vector_size(16)));
 typedef int v4si __attribute__((vector_size(16)));
@@ -103,49 +104,6 @@ struct Icon {
     u8 accepted;
     const char *texture;
     const char *name;
-};
-/* The number of characters the panel has room for. */
-#ifdef VERSION_SCPS_15096
-enum { NAME_SLOTS = 32 };
-#else
-enum { NAME_SLOTS = 48 };
-#endif
-/* The class of src/vu0_nzd_fforce_addr/0028/name_entry_state.cpp. */
-struct Panel {
-    u8 pad0[0x238];
-    s32 side;
-#ifndef VERSION_SCPS_15096
-    /* These four members are not in the Japanese version. */
-    s32 lineLength; /* characters in a line */
-    f32 offset;
-    u8 pad244[0xC];
-    v4si letterSize;
-    f32 pitch;
-#endif
-    s32 banks[2], loaded[2];
-    u8 pad274[0x14];
-    Layout *base, *bar, *digits, *gauge, *mark, *fade;
-    f32 fadeTime, fadeEnd;
-    s32 markPart;
-    s32 baseParts[18];
-    s32 digitParts[9];
-    s32 m318, m31C, m320, m324, m328, m32C, m330, m334;
-    u8 pad338[8];
-    f32 m340, m344, m348, m34C;
-    u8 pad350[0xC];
-    s32 mode, cursor;
-#ifndef VERSION_SCPS_15096
-    u8 pad364[0xC];
-    v4si markPlace; /* not in the Japanese version */
-#endif
-    u8 pad380[0x30];
-    char joined[NAME_SLOTS][8];
-    char text[NAME_SLOTS][8];
-    s32 label, sprite;
-    bool active;
-    v4si choice; /* the start of a menu object, which holds vectors */
-    u8 pad6D0[0x8C];
-    Icon *icon;
 };
 
 extern "C" {
@@ -333,84 +291,84 @@ extern "C" void func_0028B560(Panel *self, s32 side, s32 bank, const char *packa
         for (; !list.done(); list.next()) {
             if (!strcmp(list.get()->name, D_006EEFE0)) {
                 Layout *layout = CreateLayout();
-                self->base = layout;
+                self->layouts[BASE_LAYOUT] = layout;
                 func_0038D2DC(layout, list.get()->value);
                 func_0038D610(layout, bank);
-                func_0038DA5C(self->base, 4);
-                self->baseParts[0] = func_0038E4BC(self->base, D_006EEFF0);
-                self->baseParts[1] = func_0038E4BC(self->base, D_006EF008);
-                self->baseParts[2] = func_0038E4BC(self->base, D_006EF020);
-                self->baseParts[3] = func_0038E4BC(self->base, D_006EF038);
-                self->baseParts[4] = func_0038E4BC(self->base, D_006EF048);
-                self->baseParts[5] = func_0038E4BC(self->base, D_006EF058);
-                self->baseParts[6] = func_0038E4BC(self->base, D_006EF068);
-                self->baseParts[7] = func_0038E4BC(self->base, D_006EF070);
-                self->baseParts[8] = func_0038E4BC(self->base, D_006EF078);
-                self->baseParts[9] = func_0038E4BC(self->base, D_006EF080);
-                self->baseParts[10] = func_0038E4BC(self->base, D_006EF088);
-                self->baseParts[11] = func_0038E4BC(self->base, D_006EF090);
-                self->baseParts[12] = func_0038E4BC(self->base, D_006EF098);
-                self->baseParts[13] = func_0038E4BC(self->base, D_006EF0A0);
-                self->baseParts[14] = func_0038E4BC(self->base, D_006EF0A8);
-                self->baseParts[15] = func_0038E4BC(self->base, D_006EF0B0);
-                self->baseParts[16] = func_0038E4BC(self->base, D_006EF0B8);
-                self->baseParts[17] = func_0038E4BC(self->base, D_006EF0C0);
+                func_0038DA5C(self->layouts[BASE_LAYOUT], 4);
+                self->modeParts[0] = func_0038E4BC(self->layouts[BASE_LAYOUT], D_006EEFF0);
+                self->modeParts[1] = func_0038E4BC(self->layouts[BASE_LAYOUT], D_006EF008);
+                self->modeParts[2] = func_0038E4BC(self->layouts[BASE_LAYOUT], D_006EF020);
+                self->modeParts[3] = func_0038E4BC(self->layouts[BASE_LAYOUT], D_006EF038);
+                self->modeParts[4] = func_0038E4BC(self->layouts[BASE_LAYOUT], D_006EF048);
+                self->modeParts[5] = func_0038E4BC(self->layouts[BASE_LAYOUT], D_006EF058);
+                self->keyParts[0] = func_0038E4BC(self->layouts[BASE_LAYOUT], D_006EF068);
+                self->keyParts[1] = func_0038E4BC(self->layouts[BASE_LAYOUT], D_006EF070);
+                self->keyParts[2] = func_0038E4BC(self->layouts[BASE_LAYOUT], D_006EF078);
+                self->keyParts[3] = func_0038E4BC(self->layouts[BASE_LAYOUT], D_006EF080);
+                self->keyParts[4] = func_0038E4BC(self->layouts[BASE_LAYOUT], D_006EF088);
+                self->keyParts[5] = func_0038E4BC(self->layouts[BASE_LAYOUT], D_006EF090);
+                self->keyParts[6] = func_0038E4BC(self->layouts[BASE_LAYOUT], D_006EF098);
+                self->keyParts[7] = func_0038E4BC(self->layouts[BASE_LAYOUT], D_006EF0A0);
+                self->keyParts[8] = func_0038E4BC(self->layouts[BASE_LAYOUT], D_006EF0A8);
+                self->keyParts[9] = func_0038E4BC(self->layouts[BASE_LAYOUT], D_006EF0B0);
+                self->keyParts[10] = func_0038E4BC(self->layouts[BASE_LAYOUT], D_006EF0B8);
+                self->keyParts[11] = func_0038E4BC(self->layouts[BASE_LAYOUT], D_006EF0C0);
             } else if (!strcmp(list.get()->name, D_006EF0C8)) {
                 Layout *layout = CreateLayout();
-                self->bar = layout;
+                self->layouts[BAR_LAYOUT] = layout;
                 func_0038D2DC(layout, list.get()->value);
                 func_0038D610(layout, bank + 1);
-                func_0038DA5C(self->bar, 4);
+                func_0038DA5C(self->layouts[BAR_LAYOUT], 4);
             } else if (!strcmp(list.get()->name, D_006EF0D8)) {
                 Layout *layout = CreateLayout();
-                self->digits = layout;
+                self->layouts[DIGITS_LAYOUT] = layout;
                 func_0038D2DC(layout, list.get()->value);
                 func_0038D610(layout, bank + 1);
-                func_0038DA5C(self->digits, 4);
+                func_0038DA5C(self->layouts[DIGITS_LAYOUT], 4);
                 Names names = D_006EEF48;
                 for (s32 i = 0; i < 9; ++i)
-                    self->digitParts[i] = func_0038E4BC(self->digits, names.n[i]);
+                    self->digitParts[i] = func_0038E4BC(self->layouts[DIGITS_LAYOUT], names.n[i]);
             } else if (side == 0 && !strcmp(list.get()->name, D_006EF0E8)) {
                 Layout *layout = CreateLayout();
-                self->gauge = layout;
+                self->layouts[GAUGE_LAYOUT] = layout;
                 func_0038D2DC(layout, list.get()->value);
                 func_0038D610(layout, bank + 1);
-                self->m318 = func_0038E4BC(self->gauge, D_006EF0F8);
-                self->m320 = func_0038E4BC(self->gauge, D_006EF108);
-                self->m324 = func_0038E4BC(self->gauge, D_006EF120);
-                self->m328 = func_0038E4BC(self->gauge, D_006EF128);
+                self->m318 = func_0038E4BC(self->layouts[GAUGE_LAYOUT], D_006EF0F8);
+                self->leftParts[0] = func_0038E4BC(self->layouts[GAUGE_LAYOUT], D_006EF108);
+                self->leftParts[1] = func_0038E4BC(self->layouts[GAUGE_LAYOUT], D_006EF120);
+                self->leftParts[2] = func_0038E4BC(self->layouts[GAUGE_LAYOUT], D_006EF128);
                 self->m340 = 0.0f;
-                self->m344 = self->gauge->header[2];
-                self->m32C = func_0038E4BC(self->gauge, D_006EF130);
-                self->m330 = func_0038E4BC(self->gauge, D_006EF148);
-                self->m334 = func_0038E4BC(self->gauge, D_006EF150);
+                self->m344 = self->layouts[GAUGE_LAYOUT]->header[2];
+                self->rightParts[0] = func_0038E4BC(self->layouts[GAUGE_LAYOUT], D_006EF130);
+                self->rightParts[1] = func_0038E4BC(self->layouts[GAUGE_LAYOUT], D_006EF148);
+                self->rightParts[2] = func_0038E4BC(self->layouts[GAUGE_LAYOUT], D_006EF150);
                 self->m348 = 0.0f;
-                self->m34C = self->gauge->header[2];
-                func_0038DA5C(self->gauge, 4);
+                self->m34C = self->layouts[GAUGE_LAYOUT]->header[2];
+                func_0038DA5C(self->layouts[GAUGE_LAYOUT], 4);
             } else if (side == 1 && !strcmp(list.get()->name, D_006EF158)) {
                 Layout *layout = CreateLayout();
-                self->gauge = layout;
+                self->layouts[GAUGE_LAYOUT] = layout;
                 func_0038D2DC(layout, list.get()->value);
                 func_0038D610(layout, bank + 1);
-                self->m318 = func_0038E4BC(self->gauge, D_006EF168);
-                self->m320 = func_0038E4BC(self->gauge, D_006EF178);
-                self->m324 = func_0038E4BC(self->gauge, D_006EF120);
-                self->m328 = func_0038E4BC(self->gauge, D_006EF128);
-                self->m340 = self->gauge->header[2] - 1.0f;
-                self->m344 = self->gauge->header[2] - 1.0f;
-                self->m32C = func_0038E4BC(self->gauge, D_006EF188);
-                self->m330 = func_0038E4BC(self->gauge, D_006EF148);
-                self->m334 = func_0038E4BC(self->gauge, D_006EF150);
-                self->m348 = self->gauge->header[2] - 1.0f;
-                self->m34C = self->gauge->header[2] - 1.0f;
-                func_0038DA5C(self->gauge, 4);
+                self->m318 = func_0038E4BC(self->layouts[GAUGE_LAYOUT], D_006EF168);
+                self->leftParts[0] = func_0038E4BC(self->layouts[GAUGE_LAYOUT], D_006EF178);
+                self->leftParts[1] = func_0038E4BC(self->layouts[GAUGE_LAYOUT], D_006EF120);
+                self->leftParts[2] = func_0038E4BC(self->layouts[GAUGE_LAYOUT], D_006EF128);
+                self->m340 = self->layouts[GAUGE_LAYOUT]->header[2] - 1.0f;
+                self->m344 = self->layouts[GAUGE_LAYOUT]->header[2] - 1.0f;
+                self->rightParts[0] = func_0038E4BC(self->layouts[GAUGE_LAYOUT], D_006EF188);
+                self->rightParts[1] = func_0038E4BC(self->layouts[GAUGE_LAYOUT], D_006EF148);
+                self->rightParts[2] = func_0038E4BC(self->layouts[GAUGE_LAYOUT], D_006EF150);
+                self->m348 = self->layouts[GAUGE_LAYOUT]->header[2] - 1.0f;
+                self->m34C = self->layouts[GAUGE_LAYOUT]->header[2] - 1.0f;
+                func_0038DA5C(self->layouts[GAUGE_LAYOUT], 4);
             } else if (!strcmp(list.get()->name, D_006EF198)) {
                 Layout *layout = CreateLayout();
-                self->mark = layout;
+                self->layouts[MARK_LAYOUT] = layout;
                 func_0038D2DC(layout, list.get()->value);
                 func_0038D610(layout, bank);
-                func_0038DA5C(self->mark, 4);
-                self->markPart = func_0038E4BC(self->mark, D_006EF1A8);
+                func_0038DA5C(self->layouts[MARK_LAYOUT], 4);
+                self->markPart = func_0038E4BC(self->layouts[MARK_LAYOUT], D_006EF1A8);
             }
         }
     }
@@ -433,7 +391,7 @@ extern "C" void func_0028B560(Panel *self, s32 side, s32 bank, const char *packa
         } else {
             self->sprite = func_001E8D68(D_006EEA18, shown->name);
         }
-        Part *part = func_0038EBA0(self->digits, self->digitParts[0]);
+        Part *part = func_0038EBA0(self->layouts[DIGITS_LAYOUT], self->digitParts[0]);
         func_001E7510(func_003704E8(self->sprite),
                       Add(MakePoint(part->x, part->y), MakeOffset(0.03125f, 0.0513392799f)));
         func_001E744C(func_003704E8(self->sprite), 1);

@@ -6,7 +6,7 @@ typedef struct {
 } Snapshot;
 
 s32 func_0043FBA0(void); /* DIntr-style: disables interrupts, returns the previous state */
-s32 func_0043FBF0(void); /* re-enables interrupts */
+s32 EIntr(void); /* re-enables interrupts */
 Snapshot func_00103004(void);
 
 Snapshot func_001019B8(void)
@@ -16,6 +16,6 @@ Snapshot func_001019B8(void)
     s32 st = func_0043FBA0();
     s = func_00103004();
     if (st)
-        func_0043FBF0();
+        EIntr();
     return s;
 }

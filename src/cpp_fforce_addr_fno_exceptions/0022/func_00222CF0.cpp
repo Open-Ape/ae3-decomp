@@ -41,7 +41,6 @@ s32 strcmp(const char *, const char *);
 /* matching device: the result is unused and declared void here; another caller tests it. */
 void func_00288498(s32, s32, s32);
 void func_0035AB88(Name *, const char *);
-/* matching device: the key, data and size are passed here; the definition takes only the object. */
 Item *func_002A8DF4(Group *, const Name *, s32, s32);
 Item *func_002A8F60(Group *, const Name *);
 void func_002A8930(Item *, s32);

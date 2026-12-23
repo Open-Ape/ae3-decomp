@@ -23,7 +23,7 @@ void func_00539094();
 void func_005391A4(s32, f32);
 void func_0053A288(s32, f32);
 void func_0053A330(s32, f32);
-void func_0029F068();                               /* static */
+void func_0029F068();
 extern Config D_00649910;
 extern u8 D_006925C8;
 extern u8 D_006925CC;

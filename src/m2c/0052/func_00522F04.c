@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_00103310();                         /* extern */
-void *func_0041B800();                       /* extern */
+M2C_UNK func_00103310();
+void *func_0041B800();
 extern M2C_UNK D_006AFA08;
 
 typedef struct { void *vt; s32 a; s32 b; } S00522F04;

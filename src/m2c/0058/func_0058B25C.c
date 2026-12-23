@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "voice_line.h"
 
 typedef struct { s32 a, b; } Pair;
 
@@ -36,11 +37,7 @@ void func_0058B25C(void *arg0) {
     M2C_FIELD(arg0, s64 *, 0x50) = temp_t4;
     func_00350FA8(sp, &D_0070B7A0);
     func_0031AF8C(func_00344DA0(temp_s0), sp, 0, 1.5f);
-#ifdef VERSION_SCPS_15096
-    func_003497A8(temp_s0 + 0x3D0, 0x2D);
-#else
-    func_003497A8(temp_s0 + 0x3D0, 0x2E);
-#endif
+    func_003497A8(temp_s0 + 0x3D0, VOICE_LINE(46));
     M2C_FIELD(arg0, Pair *, 0x30) = D_0070B798;
     func_00351218(arg0);
 }

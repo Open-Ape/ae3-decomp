@@ -3,7 +3,7 @@
 extern "C" {
 int sprintf(char *, const char *, ...);
 extern const char D_00728EB0[];
-char *func_0042A520(s32, const char *);
+char *setlocale(s32, const char *);
 }
 
 /* The six num_put overloads select the value type passed through sprintf. */
@@ -11,7 +11,7 @@ template <typename T>
 static inline __attribute__((always_inline)) s32 format_number(char *out, const char *format,
                                                               T value, s32 precision)
 {
-    char *previous = func_0042A520(0, D_00728EB0);
+    char *previous = setlocale(0, D_00728EB0);
     s32 count;
 
     if (precision >= 0) {
@@ -19,7 +19,7 @@ static inline __attribute__((always_inline)) s32 format_number(char *out, const 
     } else {
         count = sprintf(out, format, value);
     }
-    func_0042A520(0, previous);
+    setlocale(0, previous);
     return count;
 }
 

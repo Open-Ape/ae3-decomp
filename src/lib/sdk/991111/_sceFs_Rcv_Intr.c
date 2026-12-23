@@ -19,7 +19,7 @@ extern u8 D_0076CC40[][0x440];
 extern volatile int D_006A1798[32];
 
 void *memcpy(void *, const void *, unsigned int);
-int func_00435B10(int sema);
+int iSignalSema(int sema);
 
 void _sceFs_Rcv_Intr(int *pkt, void *param)
 {
@@ -107,6 +107,6 @@ void _sceFs_Rcv_Intr(int *pkt, void *param)
             i++;
         }
     } else {
-        func_00435B10(sema);
+        iSignalSema(sema);
     }
 }

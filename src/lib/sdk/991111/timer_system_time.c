@@ -2,7 +2,7 @@
 
 extern volatile u64 timer_overflows __asm__("D_006A2E20");
 int DIntr(void);
-int EIntr(void) __asm__("func_0043FBF0");
+int EIntr(void);
 
 static inline u64 read_timer_2(void)
 {

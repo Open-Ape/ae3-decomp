@@ -5,8 +5,8 @@ void func_002B1924(void *, f32, f32);
 void func_002B19B8(void *, f32);
 void func_002B19C8(void *);
 void *func_005256DC(s32);
-M2C_UNK func_002B1900(void *);                      /* extern */
-M2C_UNK func_0039B26C(void **);                     /* extern */
+M2C_UNK func_002B1900(void *);
+M2C_UNK func_0039B26C(void **);
 
 void func_0039B638(void **arg0) {
     void *temp_a0;

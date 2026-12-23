@@ -8,11 +8,11 @@ typedef struct Alarm {
 
 extern Alarm *D_00771280;
 int DIntr(void);
-int func_0043FBF0(void);
+int EIntr(void);
 int AllocTimerCounter(void);
 int SetTimerHandler(int id, u_long clock, void *cb, void *arg);
-int func_004410D0(int id);
-u_long func_004417D0(int id, u_long a, u_long b, void *arg, void *addr);
+int StartTimerCounter(int id);
+u_long AlarmHandler(int id, u_long a, u_long b, void *arg, void *addr);
 
 static inline Alarm *AllocAlarm(void)
 {
@@ -41,22 +41,22 @@ int SetTimerAlarm(u_long clock, void *handler, void *common)
     p = AllocAlarm();
     if (p == 0) {
         if (stat)
-            func_0043FBF0();
+            EIntr();
         return 0x80008005;
     }
     id = AllocTimerCounter();
     if (id < 0) {
         FreeAlarm(p);
         if (stat)
-            func_0043FBF0();
+            EIntr();
         return id;
     }
     p->handler = handler;
     p->common = common;
     p->id = id;
-    SetTimerHandler(id, clock, func_004417D0, p);
-    func_004410D0(id);
+    SetTimerHandler(id, clock, AlarmHandler, p);
+    StartTimerCounter(id);
     if (stat)
-        func_0043FBF0();
+        EIntr();
     return ((int)p << 4) | (id & 0xFE) | 1;
 }

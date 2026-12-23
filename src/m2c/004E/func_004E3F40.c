@@ -1,10 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void *func_0044E280();                       /* extern */
-void *malloc(M2C_UNK);                              /* extern */
+void *func_0044E280();
+void *malloc(M2C_UNK);
 
-void func_004E3F40(s32 arg0, s32 *arg1) {
+void *func_004E3F40(s32 arg0, s32 *arg1) {
     s32 *var_s0;
     void *var_v0;
 
@@ -21,5 +21,5 @@ block_2:
             *q = *var_s0;
         }
     }
-    return;
+    return var_v0;
 }

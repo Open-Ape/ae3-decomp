@@ -1,4 +1,5 @@
 #include "common.h"
+#include "motion_time.h"
 
 /* matching device: enable VU0 registers for vector arithmetic. */
 typedef float Vec __attribute__((vector_size(16)));
@@ -35,26 +36,26 @@ struct Hit {
 
 extern "C" void func_0029023C(Hit *, Vec, Vec, s32, s32, s32);
 
-struct Material {
+struct Motion {
     u8 pad[0x30];
-    f32 scale;
+    f32 time;
 };
 
-struct Model {
+struct Node {
     u8 pad[0x148];
-    Material *material;
+    Motion *motion;
 };
 
-struct Object {
+struct Handle {
     u8 pad[8];
-    Model *model;
+    Node *node;
 };
 
 /* Positions, direction and timeout are inferred from the segment test and updates. */
 struct State {
     u8 pad[0x58];
     s32 field58;
-    Object *object;
+    Handle *handle;
     u8 pad60[0xC];
     f32 remaining, rate, amount;
     u8 pad78[0x18];
@@ -72,11 +73,6 @@ struct State {
 
 extern "C" {
 extern f32 D_00635488;
-#ifdef VERSION_SCPS_15096
-extern f32 D_00697000, D_0069700C;
-#else
-extern f32 D_00697004;
-#endif
 void func_0033AAEC(void *);
 void func_0020AF68(State *);
 Vec func_00331AA8(VectorTrack *);
@@ -101,11 +97,7 @@ extern "C" void func_005B16F0(State *self)
         self->fading = 1;
         if (self->time > 0.2f)
             self->time = 0.2f;
-#ifdef VERSION_SCPS_15096
-        self->object->model->material->scale = D_00697000 * 44.0f / D_0069700C;
-#else
-        self->object->model->material->scale = D_00697004 * 44.0f;
-#endif
+        self->handle->node->motion->time = motionTime(44.0f);
         self->remaining = self->time;
         self->rate = 4.0f;
         self->amount = 2.0f;

@@ -45,13 +45,13 @@ struct SemaParam {
 extern char D_0072B5B8[];
 extern char D_0076BF40[];
 
-void *func_00439268(void *);
-void func_00439310(void *);
-unsigned int func_00438E28(unsigned int, void *, int, void *, void *, int);
+void *_sceRpcGetPacket(void *);
+void _sceRpcFreePacket(void *);
+unsigned int sceSifSendCmd(unsigned int, void *, int, void *, void *, int);
 void sceSifWriteBackDCache(void *, int);
-int func_00435AE0(struct SemaParam *);
-int func_00435AF0(int);
-int func_00435B20(int);
+int CreateSema(struct SemaParam *);
+int DeleteSema(int);
+int WaitSema(int);
 
 int sceSifCallRpc(sceSifClientData *bd, unsigned int fno, unsigned int mode, void *send, int ssize,
                   void *receive, int rsize, sceSifEndFunc end_func, void *end_param)
@@ -60,7 +60,7 @@ int sceSifCallRpc(sceSifClientData *bd, unsigned int fno, unsigned int mode, voi
     struct SemaParam sp;
     void *gp;
 
-    rpc = func_00439268(D_0076BF40);
+    rpc = _sceRpcGetPacket(D_0076BF40);
     if (rpc == 0)
         return -1;
 
@@ -97,27 +97,27 @@ int sceSifCallRpc(sceSifClientData *bd, unsigned int fno, unsigned int mode, voi
         else
             rpc->rmode = (void *)1;
         bd->rpcd.tid = -1;
-        if (func_00438E28(0x8000000A, rpc, 0x40, send, bd->buff, ssize))
+        if (sceSifSendCmd(0x8000000A, rpc, 0x40, send, bd->buff, ssize))
             return 0;
-        func_00439310(rpc);
+        _sceRpcFreePacket(rpc);
         return -2;
     }
 
     sp.initCount = 0;
     sp.maxCount = 1;
     sp.option = (unsigned int)D_0072B5B8;
-    bd->rpcd.tid = func_00435AE0(&sp);
+    bd->rpcd.tid = CreateSema(&sp);
     if (bd->rpcd.tid < 0) {
-        func_00439310(rpc);
+        _sceRpcFreePacket(rpc);
         return -3;
     }
     rpc->rmode = (void *)1;
-    if (func_00438E28(0x8000000A, rpc, 0x40, send, bd->buff, ssize) == 0) {
-        func_00435AF0(bd->rpcd.tid);
-        func_00439310(rpc);
+    if (sceSifSendCmd(0x8000000A, rpc, 0x40, send, bd->buff, ssize) == 0) {
+        DeleteSema(bd->rpcd.tid);
+        _sceRpcFreePacket(rpc);
         return -2;
     }
-    func_00435B20(bd->rpcd.tid);
-    func_00435AF0(bd->rpcd.tid);
+    WaitSema(bd->rpcd.tid);
+    DeleteSema(bd->rpcd.tid);
     return 0;
 }

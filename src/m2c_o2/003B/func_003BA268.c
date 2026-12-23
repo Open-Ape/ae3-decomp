@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK (*func_00435AE0(void *, M2C_UNK *, M2C_UNK *, M2C_UNK *))(M2C_UNK *); /* extern */
-M2C_UNK (**func_0043FBA0())(M2C_UNK *);             /* extern */
+M2C_UNK (*CreateSema(void *, M2C_UNK *, M2C_UNK *, M2C_UNK *))(M2C_UNK *);
+M2C_UNK (**func_0043FBA0())(M2C_UNK *);
 extern M2C_UNK (*D_0069A518)(M2C_UNK);
 extern M2C_UNK (*D_0069A51C)(M2C_UNK);
 extern M2C_UNK (*D_0069A520)(M2C_UNK *);

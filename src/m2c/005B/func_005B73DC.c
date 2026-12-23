@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_005B7448(void *arg1, M2C_UNK);            /* static */
+void func_005B7448(void *arg1, M2C_UNK);
 
 void func_005B73DC(s32 arg0, void *arg1)
 {

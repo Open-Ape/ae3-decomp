@@ -1,22 +1,20 @@
-#include "common.h"
-#include "m2c_macros.h"
+#include "demo_player.h"
 
-M2C_UNK func_0024BBE4(M2C_UNK *);                   /* extern */
-M2C_UNK func_0024BFF8(M2C_UNK *);                   /* extern */
-M2C_UNK func_0041A3B0(M2C_UNK *);                   /* extern */
+void func_0024BBE4(DemoStream *stream);
+s32 func_0024BFF8(DemoStream *stream);
+void func_0041A3B0(void *memory);
 
-void func_00279CB8(M2C_UNK *arg0) {
-    M2C_UNK *temp_s0;
-    M2C_UNK *temp_t7;
+/* Closes the stream of a demo and deletes it. */
+void func_00279CB8(DemoPlayer *player) {
+    DemoStream *stream;
 
-    temp_t7 = *arg0;
-    if (temp_t7 != NULL) {
-        func_0024BFF8(temp_t7);
-        temp_s0 = *arg0;
-        if (temp_s0 != NULL) {
-            func_0024BBE4(temp_s0);
-            func_0041A3B0(temp_s0);
+    if (player->stream != NULL) {
+        func_0024BFF8(player->stream);
+        stream = player->stream;
+        if (stream != NULL) {
+            func_0024BBE4(stream);
+            func_0041A3B0(stream);
         }
-        *arg0 = NULL;
+        player->stream = NULL;
     }
 }

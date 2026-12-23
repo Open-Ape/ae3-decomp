@@ -7,7 +7,7 @@ typedef struct {
 } ShStack;
 
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 s32 func_004030E8(void);
 void func_00403B00(const char *, s32, const char *, const char *);
 extern ShStack D_0074FDC0;
@@ -26,7 +26,7 @@ s32 sh_next_class(void) {
     D_0074FDC0.count++;
     ret = D_0074FDC0.stack[D_0074FDC0.count];
     if (old) {
-        func_0043FBF0();
+        EIntr();
     }
     return ret;
 }

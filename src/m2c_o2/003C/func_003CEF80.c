@@ -21,7 +21,7 @@ extern char **D_0072D598;
 extern void func_003CF1F0(char *, s16 *);
 extern s32 func_003CF1A8(char *);
 extern void func_003CF218(u32, u8 *, s32 *);
-extern s32 func_003C5A70(CdlFile *, char *);
+extern s32 sceCdSearchFile(CdlFile *, char *);
 extern s32 sceCdRead(u32, u32, void *, CdRMode *);
 extern s32 sceCdSync(s32);
 
@@ -45,7 +45,7 @@ void func_003CEF80(s32 argc, char **argv, s16 *a, s16 *b, s16 *c, s16 *d, s16 *e
     if (argc >= 12 && buf != NULL && dst != NULL && key != NULL && (*c == 2 || *c == 3)) {
         for (argc = 0; argc < 8; argc++)
             key[argc] = argv[9][argc];
-        if (func_003C5A70(&file, argv[10]) == 1) {
+        if (sceCdSearchFile(&file, argv[10]) == 1) {
             mode.trycount = 50;
             mode.spindlctrl = 0;
             mode.datapattern = 0;

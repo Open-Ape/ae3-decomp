@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 u32 *func_00101584(u32);
 
-u32 *func_0044E280();                            /* extern */
+u32 *func_0044E280();
 
 typedef struct N512438 { struct N512438 *next; struct N512438 *prev; s32 pad[2]; } N512438;
 

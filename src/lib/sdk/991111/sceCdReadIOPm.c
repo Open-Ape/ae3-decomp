@@ -31,9 +31,9 @@ s32 sceCdNcmdDiskReady(void);
 s32 _sceCd_ncmd_prechk(s32);
 void sceSifWriteBackDCache(void *, s32);
 s32 sceSifCallRpc(void *, s32, s32, void *, s32, void *, s32, void (*)(void *), volatile void *);
-void func_003C51D0(void *);
-s32 func_00435B00(s32);
-s32 func_004387C8(const char *, ...);
+void _sceCd_cd_callback(void *);
+s32 SignalSema(s32);
+s32 scePrintf(const char *, ...);
 
 s32 sceCdReadIOPm(u32 lbn, u32 sectors, void *buf, sceCdRMode *mode)
 {
@@ -58,18 +58,18 @@ s32 sceCdReadIOPm(u32 lbn, u32 sectors, void *buf, sceCdRMode *mode)
     sceSifWriteBackDCache(p, 0x18);
     D_0069A560 = 1;
     D_0069A534 = 1;
-    if (sceSifCallRpc(D_0069B6D0, 0xD, 1, p, 0x18, 0, 0, func_003C51D0, &D_0069A560) < 0) {
+    if (sceSifCallRpc(D_0069B6D0, 0xD, 1, p, 0x18, 0, 0, _sceCd_cd_callback, &D_0069A560) < 0) {
         s32 *sema = &D_0069A528;
 
         D_0069A560 = 0;
         D_0069A534 = 0;
         do {
-            func_00435B00(*sema);
+            SignalSema(*sema);
         } while (0);
         return 0;
     }
     if (D_0069A510 > 0) {
-        func_004387C8(D_00721AA8);
+        scePrintf(D_00721AA8);
     }
     return 1;
 }

@@ -3,8 +3,8 @@
 
 void func_0020AF68(void *);
 M2C_UNK func_0030FC4C(s32);
-M2C_UNK _ZdlPv(void *);                             /* extern */
-void func_00310664(void *);                      /* extern */
+M2C_UNK _ZdlPv(void *);
+void func_00310664(void *);
 
 void func_00571834(void *arg0) {
     void **temp_t7;

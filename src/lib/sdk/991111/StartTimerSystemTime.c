@@ -1,8 +1,8 @@
 #include "common.h"
 
 s32 DIntr(void);
-s32 func_0043FBF0(void);
-s32 func_00440490(u32);
+s32 EIntr(void);
+s32 SetT2_MODE(u32);
 u32 iGetTimerSystemTime(void);
 s32 SetNextComp(u32);
 
@@ -13,14 +13,14 @@ s32 StartTimerSystemTime(void)
 
     if (mode & 0x80) {
         if (intr) {
-            func_0043FBF0();
+            EIntr();
         }
         return 1;
     }
-    func_00440490((mode & ~0xC00) | 0x80);
+    SetT2_MODE((mode & ~0xC00) | 0x80);
     SetNextComp(iGetTimerSystemTime());
     if (intr) {
-        func_0043FBF0();
+        EIntr();
     }
     return 0;
 }

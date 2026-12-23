@@ -27,13 +27,14 @@ struct Actor {
     Vec axis, savedFacing;
     s128 savedPosition;
     Vec direction;
-    u8 pad380[0x310];
-    Vec input;
-    u8 pad6A0[0x10];
-    Vec stickDirection;
+    u8 pad380[0x300];
+    /* func_002E4D14 fills these in from the two sticks, each with its direction in the world, as the camera sees it, and
+       with its plain direction. */
+    Vec worldInput, input;
+    Vec rightWorldInput, rightInput;
     u8 pad6C0[0x14];
-    f32 speed, phase;
-    s32 buttons, state;
+    f32 speed, rightSpeed; /* how far the sticks are pushed, up to 1 */
+    s32 pressedButtons, heldButtons;
     u8 pad6E4[10];
     s16 frames;
     u8 pad6F0[4];
@@ -43,7 +44,7 @@ struct Actor {
     u8 pad704[4];
     s32 selected;
     u8 pad70C[0x10];
-    f32 timer, elapsed, countdown;
+    f32 timer, secondTimer, countdown;
     u8 pad728[4];
     f32 duration;
     u8 pad730[12];
@@ -143,12 +144,12 @@ extern "C" void func_002DE070(Actor *self)
     if (self->timer == 0) {
         func_0054F6A4(self, D_006FE590, 1.0f, 0);
         self->timer += D_00635488;
-        self->countdown = self->elapsed = -1.0f;
+        self->countdown = self->secondTimer = -1.0f;
     }
     self->flags &= ~0x80000;
     if (func_002E1E20(self))
         return;
-    if (!(self->flags & 0x1000000) && (self->buttons & 0x1000)) {
+    if (!(self->flags & 0x1000000) && (self->pressedButtons & 0x1000)) {
         self->flags |= 0x10;
         self->timer = 0;
         self->next = func_002DE5D4;
@@ -164,7 +165,7 @@ extern "C" void func_002DE070(Actor *self)
                 self->direction = __builtin_mips5900_vmulf(15, self->direction, -1.0f, self->direction);
             if (self->flags & 0x4000000)
                 self->frames = 36;
-            self->elapsed = -1.0f;
+            self->secondTimer = -1.0f;
             func_002BD378(D_006FE5B0, 2);
             func_002BD378(D_006FE5D0, 0);
             func_002BCA10(self, D_006FE5F0);
@@ -179,17 +180,17 @@ extern "C" void func_002DE070(Actor *self)
         if (self->flags & 0x4000000)
             self->direction = __builtin_mips5900_vmulf(15, self->direction, -1.0f, self->direction);
         self->frames = 4;
-        self->elapsed = 2.0f;
+        self->secondTimer = 2.0f;
     }
-    if (!(self->flags & 0x1000000) && (D_00693A4C & 1) == 1 && (self->state & 0x1000) &&
-        (self->buttons & 0x8000)) {
+    if (!(self->flags & 0x1000000) && (D_00693A4C & 1) == 1 && (self->heldButtons & 0x1000) &&
+        (self->pressedButtons & 0x8000)) {
         self->flags &= ~0x400000;
         self->flags |= 0x10;
         self->timer = 0;
         self->next = func_002E1928;
         return;
     }
-    if (self->selected == 1 && self->phase >= 1.0f) {
+    if (self->selected == 1 && self->rightSpeed >= 1.0f) {
         self->flags |= 0x80010;
         self->timer = 0;
         self->next = func_002DA188;
@@ -201,7 +202,7 @@ extern "C" void func_002DE070(Actor *self)
         self->mode = 7;
         return;
     }
-    if (self->elapsed != 0 && self->speed > 0) {
+    if (self->secondTimer != 0 && self->speed > 0) {
         f32 sign = 1.0f;
         if (self->flags & 0x4000000)
             sign = -1.0f;
@@ -280,7 +281,7 @@ extern "C" void func_002DF680(Actor *self)
         if (Dot(self->facing, self->axis) < 0)
             self->facing = __builtin_mips5900_vmulf(15, self->facing, -1.0f, self->facing);
         func_0054F6A4(self, D_006FEAA0, 1.0f, 0);
-        self->elapsed = 0;
+        self->secondTimer = 0;
         self->flags &= ~0x20000000;
         self->timer += D_00635488;
         self->countdown = -1.0f;
@@ -322,8 +323,8 @@ extern "C" void func_002DF680(Actor *self)
     if (__builtin_fabsf(turn) < 0.2f)
         turn = 0;
     self->motion = Scaled(self, SideStep(self->facing, turn));
-    self->elapsed += D_00635488;
-    if (self->elapsed > D_00635488 * 5.0f)
+    self->secondTimer += D_00635488;
+    if (self->secondTimer > D_00635488 * 5.0f)
         hit = func_002E8BC4(self);
     if (turn > 0) {
         if (hit) {
@@ -392,7 +393,7 @@ static inline bool CanChange(Actor *self)
 {
     /* matching device: retain the change flag across the contact check. */
     register bool change asm("s2") = false;
-    if (self->phase >= 1.0f && __builtin_fabsf(Dot(self->stickDirection, PackedZ(1.0f))) > 0.9f &&
+    if (self->rightSpeed >= 1.0f && __builtin_fabsf(Dot(self->rightInput, PackedZ(1.0f))) > 0.9f &&
         func_002E8D54(self, 0.5f, 1.0f))
         change = true;
     /* matching device: test the low byte in a separate register. */

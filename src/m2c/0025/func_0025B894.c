@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void **func_0025B66C(void *);                       /* extern */
+void **func_0025B66C(void *);
 
 void func_0025B894(void *arg0, s32 arg1, s32 arg2) {
     void **var_v0;

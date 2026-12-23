@@ -1,7 +1,7 @@
 #include "common.h"
 
-s32 func_00160734();                                /* extern */
-s32 func_00161DD8(s32);                             /* extern */
+s32 func_00160734();
+s32 func_00161DD8(s32);
 
 s32 func_00162124(s32 arg0) {
     if (!(func_00160734() & 0x8000)) {

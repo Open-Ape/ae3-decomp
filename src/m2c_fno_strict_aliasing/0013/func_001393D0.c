@@ -26,7 +26,6 @@ void func_001397C4(void);
 
 extern char D_006C90A8[], D_006C90C0[], D_006C9220[], D_006C8B88[], D_00699D38[];
 extern RecordState *D_00730644;
-extern void *D_006A59F8;
 extern Name D_006C9200;
 extern s32 D_00730454, D_00730650;
 extern f32 D_00730648, D_0073064C;

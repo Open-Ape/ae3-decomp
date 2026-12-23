@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 struct Name;
-s32 func_00316894(s32);                             /* extern */
+s32 func_00316894(s32);
 
 s32 func_0031773C(void *arg0) {
     s32 var_v0;

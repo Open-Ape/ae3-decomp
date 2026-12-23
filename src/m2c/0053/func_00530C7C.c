@@ -1,33 +1,25 @@
-#include "common.h"
+#include "data_select.h"
 
 typedef struct { s128 a, b; } Key;
 
-typedef struct {
-    u8 pad0[0x20];
+typedef struct CardPanel {
+    u8 pad00[0x20];
     s32 f20;
     s32 f24;
-    f32 f28;
+    f32 speed;
     u8 pad2C[0x2C];
     u64 f58;
-} Obj;
-
-typedef struct {
-    u8 pad0[8];
-    s32 p8;
-    Obj *pC;
-    u8 pad10[0x60];
-    s32 sel;
-} Self;
+} CardPanel;
 
 s32 func_0038AA78(void *, s32);
 void func_00362178(Key *);
-void func_00530544(Self *);
-void func_002B4778(Obj *, const char *);
-void func_002B46E4(Obj *, const char *);
-void func_002B472C(Obj *, const char *);
-u128 func_002B508C(Obj *, const char *, s32);
+void func_00530544(DataSelect *);
+void func_002B4778(CardPanel *, const char *);
+void func_002B46E4(CardPanel *, const char *);
+void func_002B472C(CardPanel *, const char *);
+u128 func_002B508C(CardPanel *, const char *, s32);
 f32 func_0044C3A8(u128);
-void func_0038C44C(s32, f32, f32, f32);
+void func_0038C44C(struct CardCursor *, f32, f32, f32);
 extern char D_00699D38[];
 extern char D_006F1DB8[], D_006F21A0[], D_006F1DB0[], D_006F21B0[], D_006F21B8[], D_006F21C0[];
 extern Key D_006F2180;
@@ -41,42 +33,43 @@ static inline f32 GetX(u128 v)
     return f;
 }
 
-void func_00530C7C(Self *self)
+/* Moves the choice to the last or the next place and takes the cursor along. */
+void func_00530C7C(DataSelect *self)
 {
     char *pad;
     s32 old;
-    self->pC->f58 |= 0xC;
-    func_002B4778(self->pC, D_006F1DB8);
-    func_002B4778(self->pC, D_006F21A0);
-    func_002B46E4(self->pC, D_006F1DB0);
-    func_002B46E4(self->pC, D_006F21B0);
-    func_002B46E4(self->pC, D_006F21B8);
-    func_002B46E4(self->pC, D_006F21C0);
+    self->base->f58 |= 0xC;
+    func_002B4778(self->base, D_006F1DB8);
+    func_002B4778(self->base, D_006F21A0);
+    func_002B46E4(self->base, D_006F1DB0);
+    func_002B46E4(self->base, D_006F21B0);
+    func_002B46E4(self->base, D_006F21B8);
+    func_002B46E4(self->base, D_006F21C0);
     pad = D_00699D38;
-    old = self->sel;
+    old = self->index;
     if (func_0038AA78(pad, 0) == 3) {
-        if (--self->sel < 0)
-            self->sel = 0;
+        if (--self->index < 0)
+            self->index = 0;
     } else if (func_0038AA78(pad, 0) == 4) {
-        if (++self->sel >= 6)
-            self->sel = 5;
+        if (++self->index >= MC_SLOTS)
+            self->index = MC_SLOTS - 1;
     }
-    if (old != self->sel) {
+    if (old != self->index) {
         s32 i;
         Key k = D_006F2180;
         func_00362178(&k);
         func_00530544(self);
-        self->pC->f20 = 1;
-        self->pC->f28 = -1.0f;
-        for (i = 0; i < 6; i++)
+        self->base->f20 = 1;
+        self->base->speed = -1.0f;
+        for (i = 0; i < MC_SLOTS; i++)
         {
             const char *n = D_006B0160[i];
-            func_002B472C(self->pC, n);
+            func_002B472C(self->base, n);
         }
     }
     {
-        u128 v = func_002B508C(self->pC, D_006B0160[self->sel], 4);
+        u128 v = func_002B508C(self->base, D_006B0160[self->index], 4);
         f32 y = func_0044C3A8(v);
-        func_0038C44C(self->p8, GetX(v), y, 0.2f);
+        func_0038C44C(self->cursor, GetX(v), y, 0.2f);
     }
 }

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK sprintf(M2C_UNK *, M2C_UNK *, s32);   /* extern */
+M2C_UNK sprintf(M2C_UNK *, M2C_UNK *, s32);
 extern M2C_UNK D_006493C8;
 extern M2C_UNK D_006EB358;
 

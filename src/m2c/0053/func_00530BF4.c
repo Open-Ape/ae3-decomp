@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_002B46E4(s32, s32);                    /* extern */
-M2C_UNK func_002B472C(s32, s32);                    /* extern */
+M2C_UNK func_002B46E4(s32, s32);
+M2C_UNK func_002B472C(s32, s32);
 extern s32 D_006B0160[];
 
 /* Update the six entries using the selected index at offset 0x70. */

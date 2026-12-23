@@ -37,19 +37,8 @@ extern void func_00117A28(void *, int, s128);
 extern void func_0012576C(void *, s128, s128);
 extern int func_0026CC60(void);
 
-typedef struct {
-    int unk0;
-    float unk4;
-    int unk8;
-    int count;
-    int frame;
-    int unk14;
-    float time;
-} Camera;
-
 extern char D_00699D38[];
 extern u8 D_00632748;
-extern Camera *D_006A59F8;
 extern void *D_006A5AA4;
 extern CinemaName D_006CA1D0, D_006CA1F0, D_006CA210, D_006CA230, D_006CA250;
 extern char D_006CA270[], D_006C9D40[], D_006C9D50[];
@@ -110,23 +99,15 @@ void func_00143CA8(void) {
             D_00730940 = 1;
             if (func_0038CC8C(D_00730944)) {
                 D_007308A0 = D_007308A4;
-                if (D_007308A4 >= D_006A59F8->count - 1) {
+                if (D_007308A4 >= D_006A59F8->frames - 1) {
                     func_0013296C(cinema(), func_00145820);
                 } else {
                     func_0013296C(cinema(), func_00145B58);
                 }
             } else {
-                Camera *cam;
-                int frame;
                 void *cast = D_006A5AA4;
                 func_00117A28(cast, D_007307C4, D_00730880);
-                frame = D_007308A0;
-                cam = D_006A59F8;
-                cam->frame = frame;
-#ifndef VERSION_SCPS_15096
-                cam->time = frame;
-#endif
-                cam->unk4 = (frame + 1) * 0.016666666f;
+                set_clock(D_007308A0);
                 func_0013296C(cinema(), func_00143314);
             }
         }

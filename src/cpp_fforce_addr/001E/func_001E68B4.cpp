@@ -1,102 +1,46 @@
-#include "common.h"
+#include "text_panel.h"
 
 namespace {
 /* matching device: -fforce-addr keeps the packed name addresses in registers. */
-/* Names and offsets inferred from the command queue and the text update. */
-struct Name { s128 lo, hi; };
 struct String { char *data; };
 /* matching device: keep separate quadword slots for the local string and allocator. */
 struct LocalString : String { u8 pad[12]; };
 struct Alloc { u8 pad[16]; };
 struct Rep { u32 length, capacity; s32 refs; };
-#ifdef VERSION_SCPS_15096
-struct Command { s32 type, unused; s64 color; s32 mode; String text; };
-#else
-struct Command { s32 type, unused, color, mode; String text; };
-#endif
-struct List { s32 *first, *last, *limit; };
+/* The picture of a button that a tag has asked for; it is shown like a letter. */
 struct Request { u8 active; u8 pad[47]; u16 code; };
-struct State {
-    u8 pad00[0x18];
-    s32 mode, index;
-    u8 paused, hidden, quiet;
-    u8 pad23[0x11];
-    s32 count;
-    u8 pad38[8];
-    s128 start, end;
-    f32 center;
-    List visible;
-    Command **cursor, **first, **last;
-    u8 pad7C[16];
-    u16 **text;
-    u8 pad90[12];
-    u16 **annotation;
-#ifdef VERSION_SCPS_15096
-    u8 padA0[0x40];
-    s64 color, savedColor;
-    s32 changed;
-#else
-    u8 padA0[0x50];
-    s32 color, savedColor, changed;
-#endif
-    f32 x, y, width, height, spacing, leading, factorX, factorY, dx, dy;
-#ifdef VERSION_SCPS_15096
-    u8 pad11C[12];
-#else
-    u8 pad124[4];
-#endif
-    u8 firstGlyph;
-    f32 scaleX, scaleY;
-    u8 pad134[8];
-    f32 offsetX, offsetY;
-    u8 pad144[0x34];
-    f32 rate;
-    u8 pad17C[0x5C];
-    void *resource;
-    u8 pad1DC[0x34];
-    Name name;
-    u8 pad230;
-    u8 skip, repeat;
-    s32 elapsed;
-    u8 pad238, check;
-    u8 pad23A[14];
-    s32 column;
-    u8 ready, locked;
-    List pending;
-};
-struct Object { u8 pad[0x18]; State *state; };
 
 extern "C" {
 extern void *D_0063F90C;
 extern const char D_0072BFB4;
-extern Name D_006DB950, D_006DB970, D_006DB990, D_006DB9B0, D_006DB9D0;
-void func_001F05DC(Command *);
-s128 func_001E5F54(Object *);
-void func_004CAB4C(State *, s128);
+extern TextName D_006DB950, D_006DB970, D_006DB990, D_006DB9B0, D_006DB9D0;
+void func_001F05DC(TextCommand *);
+s128 func_001E5F54(TextLabel *);
+void func_004CAB4C(TextPanel *, s128);
 s128 func_0044BD3C(f32, f32, f32, f32);
-s32 *func_004CBEB8(List *, s32 *, s32 *);
-void func_001E49C0(Object *);
+s32 *func_004CBEB8(HandleList *, s32 *, s32 *);
+void func_001E49C0(TextLabel *);
 void func_00626FB0(String *, const String *);
 void func_00626D48(Rep *, const Alloc &);
 void func_00626C70(Alloc *);
 void func_00626C68(String *);
-void func_0035AB88(Name *, const char *);
-void func_001E2384(void *, const Name &);
-void func_001E234C(void *, const Name &);
-void func_00362178(const Name &);
-void func_001EE824(const Name &);
+void func_0035AB88(TextName *, const char *);
+void func_001E2384(void *, const TextName &);
+void func_001E234C(void *, const TextName &);
+void func_00362178(const TextName &);
+void func_001EE824(const TextName &);
 s32 func_001EE8E0(const char *);
-Name *func_001EE8C0(Name *);
+TextName *func_001EE8C0(TextName *);
 Request *func_001DE4FC();
-void func_001E612C(Object *, u16, bool);
+void func_001E612C(TextLabel *, u16, bool);
 s32 func_001EC4FC();
 f32 func_0044C39C(s128);
-void func_001E6838(Object *);
-void func_001E6858(Object *);
+void func_001E6838(TextLabel *);
+void func_001E6858(TextLabel *);
 s32 *func_004CBF4C(s32 *, s32 *, s32 *, s32);
 void func_004CBF7C(s32 *, s32 *, s32);
-void func_004CAD1C(State *);
-void *func_001EE770(const Name &);
+void func_004CAD1C(TextPanel *);
+void *func_001EE770(const TextName &);
 s32 func_001EDFC8(void *);
 s32 func_001EC518();
 s32 func_001EC534();
@@ -118,14 +62,14 @@ inline s32 equalHalf(s128 a, s128 b)
     return result;
 }
 
-inline bool equal(const Name &a, const Name &b)
+inline bool equal(const TextName &a, const TextName &b)
 {
     return equalHalf(a.lo, b.lo) && equalHalf(a.hi, b.hi);
 }
 
-inline const char *copyText(String &local, const Command *cmd)
+inline const char *copyText(String &local, const TextCommand *cmd)
 {
-    func_00626FB0(&local, &cmd->text);
+    func_00626FB0(&local, (const String *)&cmd->word);
     local.data[((Rep *)local.data - 1)->length] = D_0072BFB4;
     return local.data;
 }
@@ -137,36 +81,37 @@ inline void dispose(String &local, Alloc &alloc)
     func_00626C68(&local);
 }
 
-inline s128 box(State *s)
+/* The place and the size of the next letter. */
+inline s128 box(const TextStyle *s)
 {
     return func_0044BD3C(s->x + s->dx + s->offsetX, s->y + s->dy + s->offsetY,
-                         s->width * s->factorX * s->scaleX, s->height * s->factorY * s->scaleY);
+                         s->width * s->sizeX * s->scaleX, s->height * s->sizeY * s->scaleY);
 }
 
-inline void finish(Object *self, s32 mode)
+inline void beginWait(TextLabel *self, s32 step)
 {
     s128 size = func_001E5F54(self);
-    func_004CAB4C(self->state, size);
-    State *s = self->state;
-    s->mode = mode;
-    s->repeat = 0;
-    s->elapsed = 0;
+    func_004CAB4C(self->panel, size);
+    TextPanel *s = self->panel;
+    s->step = step;
+    s->hurries = false;
+    s->field234 = 0;
 }
 
-inline void release(State *s)
+inline void release(TextPanel *s)
 {
-    if (s->resource) {
-        func_0038D4FC(s->resource);
-        void *item = s->resource;
+    if (s->nextPage) {
+        func_0038D4FC(s->nextPage);
+        void *item = s->nextPage;
         if (item) {
             func_0038D4FC(item);
             _ZdlPv(item);
         }
-        s->resource = 0;
+        s->nextPage = 0;
     }
 }
 
-inline void clearPending(List &v)
+inline void clearPage(HandleList &v)
 {
     s32 *last = v.last;
     s32 *first = v.first;
@@ -180,51 +125,48 @@ inline void clearPending(List &v)
 }
 }
 
-extern "C" bool func_001E68B4(Object *self)
+/* One step of a text with commands. Returns true when a part has ended and the text goes on. */
+extern "C" bool func_001E68B4(TextLabel *self)
 {
-    Name name;
+    TextName name;
     LocalString local __attribute__((aligned(16)));
     Alloc alloc __attribute__((aligned(16)));
-    Name key;
-    State *s = self->state;
-    switch (s->mode) {
+    TextName key;
+    TextPanel *s = self->panel;
+    switch (s->step) {
     case 0: {
-        Command **end = s->last;
-        if (s->cursor == end) {
-            finish(self, 3);
+        TextCommand **end = s->commands.last;
+        if (s->command == end) {
+            beginWait(self, 3);
             break;
         }
-        Command *cmd = *s->cursor;
+        TextCommand *cmd = *s->command;
         func_001F05DC(cmd);
         switch (cmd->type) {
         case 1: {
-            State *line = self->state;
-            line->mode = 1;
-            line->index = 0;
-            s128 start = box(line);
-            s32 *first = line->visible.first;
-            s32 *last = line->visible.last;
-            line->start = start;
-            line->count = 0;
-            func_004CBEB8(&line->visible, first, last);
+            TextPanel *word = self->panel;
+            word->step = 1;
+            word->letter = 0;
+            s128 start = box(&word->style);
+            s32 *first = word->reading.first;
+            s32 *last = word->reading.last;
+            word->wordStart = start;
+            word->readingLetter = 0;
+            func_004CBEB8(&word->reading, first, last);
             break;
         }
         case 3:
-            self->state->firstGlyph = 1;
+            self->panel->style.blinks = true;
             func_001E49C0(self);
             break;
         case 4: {
-            State *style = self->state;
-#ifdef VERSION_SCPS_15096
-            s64 color = cmd->color;
-#else
-            s32 color = cmd->color;
-#endif
-            if (!style->changed) {
-                style->changed = 1;
-                style->savedColor = style->color;
+            TextPanel *panel = self->panel;
+            Color color = cmd->color;
+            if (!panel->style.colorChanged) {
+                panel->style.colorChanged = 1;
+                panel->style.savedColor = panel->style.color;
             }
-            style->color = color;
+            panel->style.color = color;
             /* fall through */
         }
         case 5:
@@ -236,21 +178,21 @@ extern "C" bool func_001E68B4(Object *self)
                 func_001E2384(D_0063F90C, name);
                 dispose(local, alloc);
             }
-            if (!self->state->quiet) {
+            if (!self->panel->quiet) {
                 name = D_006DB950;
                 func_00362178(name);
             }
             func_001E49C0(self);
             break;
         case 7: {
-            name = self->state->name;
+            name = self->panel->listener;
             func_001EE824(name);
             s32 ok = func_001EE8E0(copyText(local, cmd));
             dispose(local, alloc);
             if (!ok)
                 return false;
             func_001EE8C0(&name);
-            const Name *source = &D_006DB970;
+            const TextName *source = &D_006DB970;
             s128 lo = source->lo;
             s128 hi;
             /* matching device: load the upper quadword through a separate base register. */
@@ -260,7 +202,7 @@ extern "C" bool func_001E68B4(Object *self)
             key.lo = lo;
             key.hi = hi;
             if (equal(name, key)) {
-                finish(self, 4);
+                beginWait(self, 4);
                 return false;
             }
             Request *request = func_001DE4FC();
@@ -280,81 +222,81 @@ extern "C" bool func_001E68B4(Object *self)
             func_001E49C0(self);
             break;
         case 9:
-            self->state->mode = 2;
-            self->state->index = 0;
+            self->panel->step = 2;
+            self->panel->letter = 0;
             break;
         }
         break;
     }
     case 1: {
-        s32 limit = (s32)s->rate;
+        s32 limit = (s32)s->style.rate;
         for (s32 i = 0; i < limit; ++i) {
-            if (self->state->skip && !self->state->locked && func_001EC4FC())
-                self->state->repeat = 1;
-            State *line = self->state;
-            u16 code = (*line->text)[line->index];
+            if (self->panel->canHurry && !self->panel->ignoresButtons && func_001EC4FC())
+                self->panel->hurries = true;
+            TextPanel *word = self->panel;
+            u16 code = (*word->text)[word->letter];
             if (!code) {
-                line->end = box(line);
-                f32 span = func_0044C39C(line->end) - func_0044C39C(line->start);
-                span -= line->spacing * line->factorX * line->scaleX;
-                line->center = func_0044C39C(line->start) + span * 0.5f;
+                word->wordEnd = box(&word->style);
+                f32 span = func_0044C39C(word->wordEnd) - func_0044C39C(word->wordStart);
+                span -= word->style.spacing * word->style.sizeX * word->style.scaleX;
+                word->wordMiddle = func_0044C39C(word->wordStart) + span * 0.5f;
                 func_001E6838(self);
-                self->state->mode = 0;
+                self->panel->step = 0;
                 return false;
             }
             func_001E612C(self, code, false);
-            ++self->state->column;
+            ++self->panel->column;
         }
         break;
     }
     case 2: {
         for (;;) {
-            State *line = self->state;
-            u16 code = (*line->annotation)[line->index];
+            TextPanel *word = self->panel;
+            u16 code = (*word->nextReading)[word->letter];
             if (!code)
                 break;
             func_001E612C(self, code, true);
         }
         func_001E6858(self);
-        self->state->mode = 0;
+        self->panel->step = 0;
         break;
     }
     case 3: {
-        clearPending(s->pending);
-        State *wait = self->state;
-        wait->repeat = 0;
-        if (wait->paused)
+        clearPage(s->page);
+        TextPanel *wait = self->panel;
+        wait->hurries = false;
+        if (wait->stays)
             return false;
         func_004CAD1C(wait);
         s32 complete = 0;
-        if (self->state->check) {
+        if (self->panel->followsVoice) {
             key = D_006DB990;
             void *item = func_001EE770(key);
             if (item)
                 complete = !func_001EDFC8(item);
         }
         s32 pressed = func_001EC518();
-        State *line = self->state;
-        if (line->locked)
+        TextPanel *next = self->panel;
+        if (next->ignoresButtons)
             pressed = 0;
-        if (!pressed && !line->ready && !complete)
+        if (!pressed && !next->goesOn && !complete)
             return false;
-        line->ready = 0;
-        release(line);
-        if (!self->state->quiet) {
+        next->goesOn = false;
+        release(next);
+        if (!self->panel->quiet) {
             key = D_006DB9B0;
             func_00362178(key);
         }
         return true;
     }
     case 4:
-        s->repeat = 0;
-        if (s->paused)
+        s->hurries = false;
+        if (s->stays)
             return false;
         func_004CAD1C(s);
         if (func_001EC534()) {
-            release(self->state);
-            if (!self->state->quiet) {
+            release(self->panel);
+            if (!self->panel->quiet) {
                 key = D_006DB9D0;
                 func_00362178(key);
             }

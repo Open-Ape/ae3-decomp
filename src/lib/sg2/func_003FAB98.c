@@ -27,7 +27,7 @@ s32 func_003FE108(s32 *, s32, s32);
 s32 func_003FE8C8(s32, s32);
 s32 func_00400890(s32);
 s32 func_003FE6D0(s32, s32);
-u64 func_00422D30(u64, u64);
+u64 __udivdi3(u64, u64);
 
 void func_003FAB98(s32 channel)
 {
@@ -51,6 +51,6 @@ void func_003FAB98(s32 channel)
         value *= slot->factor20;
         value *= slot->header[1];
         value *= entry[11];
-        func_003FE6D0(list[i], (s32)func_00422D30(value, 0x1F417F));
+        func_003FE6D0(list[i], (s32)__udivdi3(value, 0x1F417F));
     }
 }

@@ -1,6 +1,6 @@
 #include "common.h"
+#include "cinema_clock.h"
 
-typedef struct Cfg_001168A8 { u8 pad[0xC]; s32 count; } Cfg_001168A8;
 typedef struct Ent_001168A8 {
     f32 x;
     f32 unk4;
@@ -11,7 +11,6 @@ typedef struct Ent_001168A8 {
 } Ent_001168A8;
 typedef struct Obj_001168A8 { u8 pad[0x64]; Ent_001168A8 *ents[2]; } Obj_001168A8;
 
-extern Cfg_001168A8 *D_006A59F8;
 extern "C" void bzero(void *, unsigned);
 
 extern "C" void func_001168A8(Obj_001168A8 *self, s32 k)
@@ -21,7 +20,7 @@ extern "C" void func_001168A8(Obj_001168A8 *self, s32 k)
     s32 index = k;
     register Obj_001168A8 *base asm("s2") = self;
     __asm__("" : "+r"(base));
-    bzero(self->ents[k], D_006A59F8->count * 24);
+    bzero(self->ents[k], D_006A59F8->frames * 24);
     i = 0;
     goto test;
 body:
@@ -31,7 +30,7 @@ body:
     base->ents[index][i].unkC = 1.0f;
     i++;
 test:
-    if (i < D_006A59F8->count) {
+    if (i < D_006A59F8->frames) {
         goto body;
     }
 }

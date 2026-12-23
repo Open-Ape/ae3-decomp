@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_0023C168(void *, const void *);                 /* extern */
-void func_0035AB88(void *, const char *);                      /* extern */
+s32 func_0023C168(void *, const void *);
+void func_0035AB88(void *, const char *);
 
 s32 func_0033A4D0(void **arg0, const char *key) {
     u8 sp[0x20];

@@ -17,7 +17,7 @@ extern volatile s32 D_0062EBAC;
 extern s32 D_0072D840;
 
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 void func_00100E64(IpuArg *a);
 
 void func_00101298(void) {
@@ -36,6 +36,6 @@ void func_00101298(void) {
         func_00100E64(&D_0062EB94[D_0062EBAC]);
     }
     if (s) {
-        func_0043FBF0();
+        EIntr();
     }
 }

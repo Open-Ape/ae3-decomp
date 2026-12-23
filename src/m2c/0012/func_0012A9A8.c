@@ -17,6 +17,7 @@ s32 func_001301FC(void *);
 void func_0012BCB8(void);
 void func_00129340(void);
 #include "m2c_ee_packed.h"
+#include "screen_layout.h"
 
 extern void *D_006A5AA8;
 extern s8 D_0072F200;
@@ -29,11 +30,6 @@ s32 func_001E8D68(const char *, const char *);
 s32 func_003704E8(s32);
 void func_001E744C(void *, s32);
 void func_001E7464(void *, s32);
-#ifdef VERSION_SCPS_15096
-void func_001E7614(void *, s128);
-#else
-void func_001E7614(void *, s128, u8);
-#endif
 void func_00130268(void *, const char *);
 void func_00131870(void *, int);
 void func_00130C98(void *);
@@ -67,11 +63,7 @@ void func_0012A9A8(void)
         __asm__("ppacw %0,%2,%1" : "=r"(xy) : "r"(256.0f), "r"(224.0f));
         zw = m2c_ee_ppacw_bits(1.0f, 1.0f);
         position = m2c_ee_ppacw(zw, xy);
-#ifdef VERSION_SCPS_15096
-        func_001E7614((void *)func_003704E8(D_0072F208), position);
-#else
-        func_001E7614((void *)func_003704E8(D_0072F208), position, 0);
-#endif
+        PLACE_LABEL(func_003704E8(D_0072F208), position);
         if (!record[0x6f])
             func_00130268(D_006A5AAC, title);
         func_001329F4(cinema(), 0);

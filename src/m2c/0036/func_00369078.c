@@ -33,7 +33,7 @@ s32 sceSifAllocIopHeap(s32 size);
 s32 func_00368C30(s32 a);
 s32 func_003F6440(s32 a, s32 b, s32 c);
 int func_003F64B8(s32 a);
-s32 func_0043DF80(s32 a);
+s32 sceSifFreeIopHeap(s32 a);
 s32 func_0036A578(s32 a);
 
 static inline void *getSys(void) {
@@ -101,7 +101,7 @@ void func_00369078(Stream **arg0) {
             }
             break;
         case 3:
-            func_0043DF80(s->iopBuf);
+            sceSifFreeIopHeap(s->iopBuf);
             {
                 Stream *t = *arg0;
                 t->done = 1;

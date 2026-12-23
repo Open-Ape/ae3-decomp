@@ -6,7 +6,7 @@ typedef float v4sf __attribute__((vector_size(16)));
 
 /* matching device: use the VU constant register for the reciprocal square root. */
 register v4sf vz asm("vf0");
-void func_00355A50(void *, s128);
+void func_00355A50(void *, s128, f32);
 
 /* matching device: interleave the scalar with the vector's low word. */
 static inline s128 WithY(s128 v, s32 y)
@@ -34,6 +34,6 @@ s128 func_00355ADC(void *self, s128 point, f32 argf0)
     len = __builtin_mips5900_vaddbc(11, len, len, 2, len);
     len = __builtin_mips5900_vaddbc(15, len, len, 4, len);
     dir = __builtin_mips5900_vmulf(15, dir, __builtin_mips5900_vwaitq(__builtin_mips5900_vrsqrt(vz, 8, len, 1)), dir);
-    func_00355A50((u8 *)self + 0xD0, (s128)dir);
+    func_00355A50((u8 *)self + 0xD0, (s128)dir, argf0);
     return (s128)dir;
 }

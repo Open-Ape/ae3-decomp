@@ -1,4 +1,5 @@
 #include "common.h"
+#include "voice_line.h"
 
 struct Owner;
 struct Pair { int a, b; };
@@ -11,8 +12,8 @@ struct State {
     bool f29, f2A;
     Pair range;
     int f34;
-    const void *f38;
-    int f3C;
+    const void *motionName;
+    int voiceLine;
 };
 extern "C" {
 void *_Znwj(unsigned);
@@ -36,13 +37,9 @@ extern "C" State *func_00339DEC(Owner *owner)
     p->f28 = false;
     p->f29 = false;
     p->f2A = false;
-    p->f38 = D_0070F698;
+    p->motionName = D_0070F698;
     p->target = owner;
-#ifdef VERSION_SCPS_15096
-    p->f3C = 34;
-#else
-    p->f3C = 35;
-#endif
+    p->voiceLine = VOICE_LINE(35);
     p->count = 0;
     return p;
 }

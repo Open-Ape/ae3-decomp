@@ -1,19 +1,18 @@
-#include "common.h"
+#include "mc_access.h"
 
-void func_00531CD0(void *arg0)
+/* matching device: a pointer to the object that moves on by one slot, so that slots[0] is the next one. */
+#define NEXT_SLOT(self) ((McAccess *)((SaveSlot *)(self) + 1))
+
+/* Marks the saved games that are not on the card: there is nothing to read, and the next save writes them. */
+void func_00531CD0(McAccess *self)
 {
-  s32 var_t6;
-  void *var_a0;
-  var_a0 = arg0;
-  var_t6 = 5;
-  do
-  {
-    var_t6 -= 1;
-    if ((*((u8 *) (((s8 *) var_a0) + 0x4C))) == 0)
-    {
-      *((s8 *) (((s8 *) var_a0) + 0x4E)) = (*((s8 *) (((s8 *) var_a0) + 0x4D)) = 1);
-    }
-    var_a0 += 0x10;
-  }
-  while (var_t6 >= 0);
+    s32 left = MC_SLOTS - 1;
+    McAccess *next = self;
+
+    do {
+        left--;
+        if (!next->slots[0].present)
+            next->slots[0].dirty = next->slots[0].loaded = 1;
+        next = NEXT_SLOT(next);
+    } while (left >= 0);
 }

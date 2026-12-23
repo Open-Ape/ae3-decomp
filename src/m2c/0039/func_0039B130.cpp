@@ -22,7 +22,7 @@ struct Object {
 extern "C" {
 extern f32 D_00635488;
 extern void *D_0064943C;
-s128 func_002544B4(void *);
+s128 func_002544B4(void *, s128);
 void func_0039B104(Object *, s32);
 s32 func_0039CABC(void *);
 void func_0039F5D4(void *);
@@ -33,7 +33,7 @@ void func_0039B130(Object *p, s128 target)
     void *input = D_0064943C;
     p->target = target;
     p->updated = 1;
-    s128 pos = func_002544B4(input);
+    s128 pos = func_002544B4(input, target);
     p->position = pos;
     f32 x = First(pos);
     f32 y = First((s128)__builtin_mips5900_prot3w((v4si)pos));

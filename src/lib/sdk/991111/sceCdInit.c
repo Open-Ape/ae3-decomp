@@ -17,7 +17,7 @@ void sceSifInitRpc(int);
 int sceSifBindRpc(CdRpcClient *, u32, int);
 int sceSifCallRpc(CdRpcClient *, u32, u32, void *, int, void *, int, void *, void *);
 void sceSifWriteBackDCache(void *, int);
-int func_004387C8(const char *, ...);
+int scePrintf(const char *, ...);
 void cdvd_exit(void);
 int cmd_sem_init(void);
 void PowerOffCB(void);
@@ -50,7 +50,7 @@ int sceCdInit(int mode)
         bound = sceSifBindRpc(&D_007461A8, CD_SERVER_INIT, 0);
         if (bound < 0) {
             if (D_0069A510 > 0)
-                func_004387C8(D_007219E8, bound, D_0069A55C);
+                scePrintf(D_007219E8, bound, D_0069A55C);
             delay = 0x100000;
             do {
             } while (--delay != -1);
@@ -88,7 +88,7 @@ int sceCdInit(int mode)
     switch (mode) {
     case 5: /* SCECdEXIT */
         if (D_0069A510 > 0)
-            func_004387C8(D_00721A08);
+            scePrintf(D_00721A08);
         cdvd_exit();
         D_0069A528 = -1;
         D_0069A52C = -1;

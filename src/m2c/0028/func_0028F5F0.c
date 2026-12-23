@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 free(s32);                                  /* extern */
-M2C_UNK func_00522600();           /* extern */
+s32 free(s32);
+M2C_UNK func_00522600();
 
 static inline void dealloc_0028F5F0(s32 *p, s32 n) {
     if (n != 0) {

@@ -84,7 +84,7 @@ typedef struct {
     s32 sceGsVSCid;
 } __attribute__((aligned(16))) sceGsGParam;
 
-sceGsGParam *func_00403DA0(void);
+sceGsGParam *sceGsGetGParam(void);
 void sceGsSetDefDispEnv(sceGsDispEnv *, s16, s16, s16, s16, s16);
 s32 sceGsSetDefDrawEnv(sceGsDrawEnv1 *, s16, s16, s16, s16, s16);
 void sceGsSetDefClear(sceGsClear *, s16, s16, s16, s16, s16, u8, u8, u8, u8, u32);
@@ -95,7 +95,7 @@ void sceGsSetDefDBuff(sceGsDBuff *dp, s16 psm, s16 w, s16 h, s16 ztest, s16 zpsm
     s32 fbp;
     s16 half;
 
-    gp = func_00403DA0();
+    gp = sceGsGetGParam();
     sceGsSetDefDispEnv(&dp->disp[0], psm, w, h, 0, 0);
     sceGsSetDefDispEnv(&dp->disp[1], psm, w, h, 0, 0);
     sceGsSetDefDrawEnv(&dp->draw0, psm, w, h, ztest, zpsm);

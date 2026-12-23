@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_002369B4();                                /* extern */
+s32 func_002369B4();
 extern u8 D_00647930;
 
 s32 func_00371DE4(s32 arg0) {

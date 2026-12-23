@@ -4,7 +4,7 @@ s32 DIntr(void);
 s32 func_003F9158(s32, s32, s32, s32);
 s32 func_00403410(s32);
 void func_004037C0(s32);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 
 s32 func_003FC7B0(s32 arg0, s32 arg1) {
     s32 interruptsEnabled;
@@ -29,7 +29,7 @@ s32 func_003FC7B0(s32 arg0, s32 arg1) {
         M2C_FIELD(state, s32 *, 0) = next;
     }
     if (interruptsEnabled != 0) {
-        func_0043FBF0();
+        EIntr();
     }
     return 0;
 }

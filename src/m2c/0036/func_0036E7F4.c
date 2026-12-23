@@ -15,7 +15,7 @@ extern Header *D_00744DB4;
 extern Header *D_00744DB8;
 extern s32 D_00744DBC;
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 
 void func_0036E7F4(void *ap)
 {
@@ -36,5 +36,5 @@ void func_0036E7F4(void *ap)
         bp->magic = 0x7531;
     }
     if (intr)
-        func_0043FBF0();
+        EIntr();
 }

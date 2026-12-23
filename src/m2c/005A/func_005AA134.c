@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "voice_line.h"
 void *func_001652F0(u16 *);
 void *func_0031AF8C(void *, void *, s32, f32);
 void func_00332428(void *, s32);
@@ -49,11 +50,7 @@ void func_005AA134(void *arg0) {
     func_0031AF8C(func_00344DA0(owner), name, 0, 1.0f);
     M2C_FIELD(self, s32 *, 0x44) = 0;
     func_00332428(owner + 0x2E8, 9);
-#ifdef VERSION_SCPS_15096
-    func_003497A8(owner + 0x3D0, 0x22);
-#else
-    func_003497A8(owner + 0x3D0, 0x23);
-#endif
+    func_003497A8(owner + 0x3D0, VOICE_LINE(35));
     M2C_FIELD(self, StatePair *, 0x2C) = D_007109B8;
 
     func_00351218(self);

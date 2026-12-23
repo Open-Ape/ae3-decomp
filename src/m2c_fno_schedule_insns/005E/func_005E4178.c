@@ -1,8 +1,8 @@
 /* matching device: -fno-schedule-insns for instruction selection and scheduling */
 #include "common.h"
 #include "m2c_macros.h"
-s32 func_0027240C();                   /* extern */
-u128 func_0037A948();                               /* extern */
+s32 func_0027240C();
+u128 func_0037A948();
 extern s32 D_00649D60;
 
 s128 func_005E4178(void *arg0, s32 arg1) {

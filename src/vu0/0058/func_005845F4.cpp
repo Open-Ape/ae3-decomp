@@ -1,6 +1,7 @@
 /* matching device: -mvu0-use-vf1-vf31 enables the VU0 vector operations. */
 #include "common.h"
 #include "m2c_ee_packed.h"
+#include "motion_time.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 typedef int Words __attribute__((vector_size(16)));
@@ -50,8 +51,8 @@ struct Actor {
     u8 pad844[8];
     s32 active;
 };
-struct Layer { u8 pad[0x30]; f32 speed; };
-struct Node { u8 pad[0x160]; u8 upper[0x148]; Layer *layer; };
+struct Motion { u8 pad[0x30]; f32 time; };
+struct Node { u8 pad[0x160]; u8 upper[0x148]; Motion *motion; };
 struct Handle { u8 pad[8]; Node *node; };
 struct Key { u8 pad[0x10]; s128 name; };
 struct Info {
@@ -116,10 +117,6 @@ static inline f32 maximum(f32 a, f32 b)
 }
 
 extern "C" {
-extern f32 D_00697004, D_00697008;
-#ifdef VERSION_SCPS_15096
-extern f32 D_0069700C;
-#endif
 extern const s128 D_0070A3D0;
 Handle *func_00344D90(Actor *);
 s32 func_003439A0(Actor *, s32);
@@ -257,12 +254,8 @@ extern "C" void func_005845F4(Action *self)
             Clip clip;
             func_00350FA8(&clip, text.text);
             func_0031AF8C(func_0031B15C(handle->node->upper), &clip, blend, 1.5f);
-            Layer *layer = handle->node->layer;
-#ifdef VERSION_SCPS_15096
-            layer->speed = (layer->speed * D_00697008 * D_0069700C + 4.0f) * D_00697004 / D_0069700C;
-#else
-            layer->speed = (layer->speed * D_00697008 + 4.0f) * D_00697004;
-#endif
+            Motion *motion = handle->node->motion;
+            motion->time = motionTime(motionFrames(motion->time) + 4.0f);
             self->info->rate = shoots.item[self->info->side].rate;
         }
         if (d < 0.93969297f && (func_00343800(actor) || !func_003439A0(actor, 2)))

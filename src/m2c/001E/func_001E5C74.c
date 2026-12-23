@@ -1,19 +1,14 @@
-#include "common.h"
+#include "text_panel.h"
 
-#ifdef VERSION_SCPS_15096
-typedef struct { u8 pad[0xAC]; char *sB8; void *hBC; } X;
-#else
-typedef struct { u8 pad[0xB8]; char *sB8; void *hBC; } X;
-#endif
-typedef struct { u8 pad[0x18]; X *x; } S;
-extern char D_006DB930[];
+extern const char D_006DB930[];
 u32 strlen(const char *);
 void *func_001E1FA4(s32, const char *);
-void func_001F12B0(char *, s32, void *, s32);
+void func_001F12B0(char *, s32, u16 *, s32);
 
-void func_001E5C74(S *p) {
-    s32 n = strlen(p->x->sB8);
-    s32 m = n * 3;
-    p->x->hBC = func_001E1FA4(m, D_006DB930);
-    func_001F12B0(p->x->sB8, n, p->x->hBC, m);
+/* Turns the text of source 2 into letters of 16 bits. */
+void func_001E5C74(TextLabel *self) {
+    s32 length = strlen(self->panel->given);
+    s32 size = length * 3;
+    self->panel->plain = func_001E1FA4(size, D_006DB930);
+    func_001F12B0(self->panel->given, length, self->panel->plain, size);
 }

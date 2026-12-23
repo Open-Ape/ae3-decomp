@@ -1,7 +1,7 @@
 typedef float Vector[4] __attribute__((aligned(16)));
 
 /* Build an identity matrix by rotating the homogeneous basis vector. */
-void func_00406248(Vector *out)
+void sceVu0UnitMatrix(Vector *out)
 {
     __asm__ volatile(
         "vsub.xyzw $vf4, $vf0, $vf0\n\t"
@@ -17,7 +17,7 @@ void func_00406248(Vector *out)
 }
 
 /* Add a translation to the last row. Load every row before writing so out can alias in. */
-void func_004061A0(Vector *out, const Vector *in, const Vector offset)
+void sceVu0TransMatrix(Vector *out, const Vector *in, const Vector offset)
 {
     __asm__ volatile(
         "lqc2 $vf4, 0(%1)\n\t"
@@ -68,7 +68,7 @@ void func_003BE0B8(Vector *out, const Vector *in)
     transpose_matrix(out, in);
 }
 
-void func_00406020(Vector *out, const Vector *in)
+void sceVu0TransposeMatrix(Vector *out, const Vector *in)
 {
     transpose_matrix(out, in);
 }
@@ -107,7 +107,7 @@ void sceVu0InversMatrix(Vector *out, const Vector *in)
 }
 
 /* A single quadword transfer preserves the bit pattern of all four lanes. */
-void func_004061D0(Vector out, const Vector in)
+void sceVu0CopyVector(Vector out, const Vector in)
 {
     register unsigned int quad __asm__("$6") __attribute__((mode(TI)));
     __asm__ volatile("lq %0, 0(%1)" : "=r"(quad) : "r"(in) : "memory");
@@ -115,7 +115,7 @@ void func_004061D0(Vector out, const Vector in)
 }
 
 /* Load all four rows before storing to permit overlapping matrices. */
-void func_004061E0(Vector *out, const Vector *in)
+void sceVu0CopyMatrix(Vector *out, const Vector *in)
 {
     register unsigned int last __asm__("$9") __attribute__((mode(TI)));
     __asm__ volatile(

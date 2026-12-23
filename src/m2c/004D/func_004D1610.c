@@ -4,7 +4,7 @@
 void func_0038D9CC(void *, s32);
 void func_0038EBB8(void *, f32, f32);
 void func_0038EFC8(s32, f32);
-M2C_UNK func_0038DAC8(void *, s32, M2C_UNK);        /* extern */
+M2C_UNK func_0038DAC8(void *, s32, M2C_UNK);
 
 void func_004D1610(void *arg0) {
     f32 temp_f0;

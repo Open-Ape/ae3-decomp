@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void *func_0044E280();                            /* extern */
-void *malloc(u32);                                   /* extern */
+void *func_0044E280();
+void *malloc(u32);
 
 void func_004CF610(s32 *arg0) {
     u32 *var_v0;

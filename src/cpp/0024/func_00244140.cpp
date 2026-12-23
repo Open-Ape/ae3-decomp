@@ -1,4 +1,4 @@
-/* Constructs an element (flag, converted value and two values) in the next free slot of the owner's arena when the
+/* Constructs an element (flag, center, radius and two values) in the next free slot of the owner's arena when the
    flag is set. */
 #include "common.h"
 
@@ -7,7 +7,7 @@ inline void *operator new(size_t, void *p) throw() { return p; }
 
 extern "C" {
 extern u8 D_006AEC40;
-u128 func_0044C3C8(u128 v);
+u128 func_0044C3C8(u128 v, f32 w);
 }
 
 struct ElemBase {
@@ -24,9 +24,9 @@ struct Elem : ElemBase {
     u8 pad12[0xE];
     u128 value;
     u8 pad30[0x50];
-    Elem(u8 flag, u128 v, s32 a, s32 b) : f4(a), f8(b), fC(0), f10(flag), f11(flag)
+    Elem(u8 flag, u128 v, s32 a, s32 b, f32 radius) : f4(a), f8(b), fC(0), f10(flag), f11(flag)
     {
-        value = func_0044C3C8(v);
+        value = func_0044C3C8(v, radius);
     }
 };
 
@@ -41,9 +41,9 @@ struct Owner {
     Arena *arena;
 };
 
-extern "C" void func_00244140(Owner *o, u8 flag, u128 v, s32 a, s32 b);
+extern "C" void func_00244140(Owner *o, u8 flag, u128 v, s32 a, s32 b, f32 radius);
 
-void func_00244140(Owner *o, u8 flag, u128 v, s32 a, s32 b)
+void func_00244140(Owner *o, u8 flag, u128 v, s32 a, s32 b, f32 radius)
 {
     if (!flag)
         return;
@@ -56,7 +56,7 @@ void func_00244140(Owner *o, u8 flag, u128 v, s32 a, s32 b)
     sizes[2] = 0x80;
     sizes[3] = 0x40;
     if (room) {
-        new (p) Elem(flag, v, a, b);
+        new (p) Elem(flag, v, a, b, radius);
         s32 sizes2[4];
         sizes2[0] = 0x30;
         sizes2[1] = 0x70;

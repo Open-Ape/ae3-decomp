@@ -11,7 +11,7 @@ void func_003626D8(void);
 void func_003631CC(void);
 void sceGsSyncV(s32);
 void func_0026EAE8(void);
-void func_00438BC0(void);
+void sceSifExitCmd(void);
 #else
 extern s32 D_006354CC;
 extern char D_006DFAA0[];
@@ -37,7 +37,7 @@ void func_0020897C(void)
     sceGsSyncV(0);
     sceGsSyncV(0);
     func_0026EAE8();
-    func_00438BC0();
+    sceSifExitCmd();
     if (D_00647920 < 0) {
         LoadExecPS2(D_00635260, 0, NULL);
     } else {

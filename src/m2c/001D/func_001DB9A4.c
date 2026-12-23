@@ -17,7 +17,7 @@ typedef struct {
     u32 c;
 } Hdr_001DB9A4;
 
-extern void func_004363D8(void *, void *);
+extern void SyncDCache(void *, void *);
 
 u8 *func_001DB9A4(Ring_001DB9A4 *r, u32 n)
 {
@@ -35,7 +35,7 @@ u8 *func_001DB9A4(Ring_001DB9A4 *r, u32 n)
         h->a = 0;
         h->b = 0;
         h->c = 0;
-        func_004363D8(cur, end - 1);
+        SyncDCache(cur, end - 1);
         cur = r->start;
         next = cur + n;
     }

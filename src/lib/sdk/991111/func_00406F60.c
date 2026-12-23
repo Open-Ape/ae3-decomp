@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_00435AF0(s32);                         /* extern */
+M2C_UNK DeleteSema(s32);
 extern s32 D_0069E330;
 extern s32 D_00757E00;
 
@@ -11,7 +11,7 @@ s32 func_00406F60(void) {
     }
     D_0069E330 = 0;
     if (D_00757E00 >= 0) {
-        func_00435AF0(D_00757E00);
+        DeleteSema(D_00757E00);
     }
     return 1;
 }

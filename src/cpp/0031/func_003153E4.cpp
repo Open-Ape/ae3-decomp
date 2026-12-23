@@ -1,4 +1,5 @@
 #include "common.h"
+#include "dropped_gadget.h"
 
 struct Name {
     s128 a, b;
@@ -17,20 +18,12 @@ extern "C" Name func_003153E4(s32 kind)
     Name n;
 
     if (D_00649910 == 0) {
-#ifdef VERSION_SCPS_15096
-        if (kind == 0)
-#else
-        if (kind == 1)
-#endif
+        if (kind == DROPPED_CLUB)
             n = D_00707B10;
         else
             n = D_00707B30;
     } else {
-#ifdef VERSION_SCPS_15096
-        if (kind == 0)
-#else
-        if (kind == 1)
-#endif
+        if (kind == DROPPED_CLUB)
             n = D_00707B50;
         else
             n = D_00707B70;

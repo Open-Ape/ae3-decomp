@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 *func_0035E744();                               /* extern */
+s32 *func_0035E744();
 
 s32 func_0035E5FC(u32 arg0, s32 arg1)
 {
@@ -13,7 +13,7 @@ s32 func_0035E5FC(u32 arg0, s32 arg1)
   {
     if (1)
     {
-      *((s8 *) (((s8 *) func_0035E744()) + 0x370)) = (s8) new_var;
+      *((s8 *) (((s8 *) func_0035E744(new_var2)) + 0x370)) = (s8) new_var;
     }
     arg0 = 1;
   }

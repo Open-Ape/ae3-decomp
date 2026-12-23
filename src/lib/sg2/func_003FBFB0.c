@@ -14,7 +14,7 @@ typedef struct {
 } SgRecv;
 
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 s32 func_003FBCE8(s32, s32, s32, s32);
 s32 sceSifCallRpc(void *, u32, u32, void *, s32, void *, s32, void *, void *);
 
@@ -36,7 +36,7 @@ void func_003FBFB0(void) {
         func_003FBCE8(r->a0, r->a1, r->a2, r->a3);
     }
     if (old) {
-        func_0043FBF0();
+        EIntr();
     }
     D_0072C628 = 0;
     sceSifCallRpc(D_0074B240, 0, 1, D_00747080, D_0072C624 << 4, &D_0074B080, 0x1C0, 0, 0);
@@ -48,6 +48,6 @@ void func_003FBFB0(void) {
         D_0072C630 = (D_0072C630 + 1) % 32;
     }
     if (old) {
-        func_0043FBF0();
+        EIntr();
     }
 }

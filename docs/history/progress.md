@@ -243,7 +243,7 @@ The daily steps up to December 12 are in [decomp-milestones.md](../decomp-milest
   ([what counts as a match](../contributing/workflow.md#what-counts-as-a-match)). The review found, and all of it is
   corrected:
   - Three functions had been counted although their data was wrong: a jump table that sent four cases to the wrong
-    place (`func_004249C0`) and two texts that were cut off (`func_0022F058`, `func_003F8690`).
+    place (`execute_stack_op`) and two texts that were cut off (`func_0022F058`, `func_003F8690`).
   - One had got through by a loophole: `func_00459BB8` defined a second copy of a constant that retail has only once.
   - Some functions had their constants in another order than retail, because their sources were written in another
     order than the original.
@@ -261,8 +261,21 @@ The daily steps up to December 12 are in [decomp-milestones.md](../decomp-milest
   functions are equal apart from addresses; the others got their older code as a branch in the same source, and what
   only this version has is in `src/jp/` ([versions.md](../build/versions.md#what-differs-in-the-japanese-version)).
   All 26,985 functions match.
+- 345 more functions of Sony's libraries have their real names, among them all kernel calls. Every library fits release
+  3.0 of the SDK, and the symbol database knows which names belong to it (`tools/name_sdk_functions.py --short`).
 - Two clean-ups of all sources, each checked by comparing every object of the three versions before and after:
   - About 1.5 million lines are gone: declarations that a file never used and notes of failed drafts, both left over
     from the decompiler. 0.96 million lines remain.
   - About 1,500 files left out an argument or a result, because the bytes are the same either way. Where the original
     code shows the value, it is written down now.
+- A review of what the sources mean, not only of the bytes they give. About 1,900 files changed:
+  - 451 calls through a table of functions pass the object they belong to. Before, it only happened to lie in the right
+    register.
+  - A trick is gone that kept the compiler from turning a last call into a jump: the result had been declared as one byte
+    although it is a pointer or a number. There is a plain form with the same code
+    ([workflow.md](../contributing/workflow.md#what-changes-the-generated-code), tail calls).
+  - 22 more headers in `include/` describe what many sources had each defined in their own way: colors, texts, panels, the
+    clocks of motions and scenes, stages, save files, the file system, the movie player.
+- The remarks of the decompiler are gone from 6,100 files.
+- GCC's exception unwinder (47 functions from `0x00424510` on) has the names of its source, `unwind-dw2.c` and
+  `unwind-dw2-fde.c` of GCC 3.2.

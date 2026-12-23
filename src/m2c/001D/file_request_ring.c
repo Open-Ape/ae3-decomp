@@ -9,15 +9,15 @@ typedef struct {
 } FileRing __attribute__((aligned(64)));
 
 extern char D_0063F800[];
-int func_00435E80(int);
+int sceSifDmaStat(int);
 int DIntr(void);
-void func_0043FBF0(void);
-int func_00438E28(int, void *, int, void *, unsigned, int);
+void EIntr(void);
+int sceSifSendCmd(int, void *, int, void *, unsigned, int);
 
 int func_001DD010(FileRing *ring)
 {
     if (ring->dma) {
-        if (func_00435E80(ring->dma) >= 0)
+        if (sceSifDmaStat(ring->dma) >= 0)
             return 0;
         ring->read = ring->pending;
     }
@@ -29,9 +29,9 @@ int func_001DD010(FileRing *ring)
     u8 *src = ring->read;
     int count = (src < ring->write ? ring->write : ring->end) - src;
     unsigned dest = ring->base + (src - ring->start);
-    if (enabled) func_0043FBF0();
+    if (enabled) EIntr();
 
-    ring->dma = func_00438E28(ring->command, D_0063F800, 16, src, dest, count);
+    ring->dma = sceSifSendCmd(ring->command, D_0063F800, 16, src, dest, count);
     if (!ring->dma)
         return 0;
 
@@ -39,7 +39,7 @@ int func_001DD010(FileRing *ring)
     ring->pending = ring->read + count;
     if (ring->pending >= ring->end)
         ring->pending = ring->start;
-    if (enabled) func_0043FBF0();
+    if (enabled) EIntr();
     return 1;
 }
 

@@ -6,7 +6,7 @@ extern char D_00734070[];
 extern char D_006DB2F0[];
 extern char D_006DB2F8[];
 
-s32 func_00439240(void);
+s32 sceSifExitRpc(void);
 s32 func_001D9640(char *, char *);
 s32 sceCdInit(s32);
 s32 LoadExecPS2(const char *, s32, char **);
@@ -19,7 +19,7 @@ s32 func_001D9AA0(void (*fn)(s32)) {
     char buf2[16];
 
     if (getMode() == 2 || getMode() == 1) {
-        func_00439240();
+        sceSifExitRpc();
         if (fn != 0) {
             if (D_0063F6E0 != 0) {
                 func_001D9640(buf1, (char *)fn);

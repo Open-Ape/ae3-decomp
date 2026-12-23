@@ -1,4 +1,6 @@
 #include "common.h"
+#include "screen_layout.h"
+#include "text_message.h"
 
 typedef int v4si __attribute__((vector_size(16)));
 
@@ -25,7 +27,6 @@ struct Panel {
     u8 pad34[0x2C];
 };
 
-struct Picture;
 struct FilmMenu;
 
 extern "C" {
@@ -44,11 +45,6 @@ void func_001E4BC4(void *, s32, f32, f32, f32, f32, f32);
 void func_001E744C(void *, s32);
 void func_001E7464(void *, s32);
 void func_001E7484(void *, s32);
-#ifdef VERSION_SCPS_15096
-void func_001E7614(void *, u128);
-#else
-void func_001E7614(void *, u128, s32);
-#endif
 s32 func_001E85CC(const char *, const char *);
 void func_00202DE8(f32, f32);
 const char *func_00207F78();
@@ -56,9 +52,9 @@ void *func_002716BC();
 void func_002B4490(Panel *);
 void func_002B5508(Panel *);
 s32 func_002B55C0(Panel *);
-void func_002B5774(Picture *, const char *, const char *);
-void func_002B592C(Picture *, const char *);
-void func_002B5AB0(Picture *);
+void func_002B5774(TextMessage *, const char *, const char *);
+void func_002B592C(TextMessage *, const char *);
+void func_002B5AB0(TextMessage *);
 void func_0035C4D0(void *, s32);
 s32 func_00362178(const Name &);
 void *func_003704E8(s32);
@@ -79,15 +75,6 @@ static inline u128 Pack(f32 x, f32 y, f32 z, f32 w)
     return (u128)__builtin_mips5900_ppacw(zw, xy);
 }
 
-/* A picture keeps its settings so that they can be applied again after a new one is loaded. */
-struct Picture {
-    u128 position, scale;
-    char text[32];
-    s32 handle;
-    f32 value;
-    bool f48, f49, f4A, visible, f4C, f4D;
-};
-
 struct FilmMenu {
     u8 pad00[5];
     bool active;
@@ -99,7 +86,7 @@ struct FilmMenu {
     u8 pad24[4];
     Panel panel[4];
     u8 pad1A8[8];
-    Picture picture;
+    TextMessage message;
     u8 pad200[0x40];
     s32 sound;
 };
@@ -113,65 +100,61 @@ static inline void enable(void *flags, const Name &name)
 
 static inline void setPosition(FilmMenu *self, u128 v)
 {
-    self->picture.position = v;
-    if ((u8)func_0037052C(self->picture.handle))
-#ifdef VERSION_SCPS_15096
-        func_001E7614(func_003704E8(self->picture.handle), v);
-#else
-        func_001E7614(func_003704E8(self->picture.handle), v, 0);
-#endif
+    self->message.place = v;
+    if ((u8)func_0037052C(self->message.handle))
+        PLACE_LABEL(func_003704E8(self->message.handle), v);
 }
 
-static inline void set48(FilmMenu *self, bool on)
+static inline void setStays(FilmMenu *self, bool on)
 {
-    self->picture.f48 = on;
-    if ((u8)func_0037052C(self->picture.handle))
-        func_001E744C(func_003704E8(self->picture.handle), on);
+    self->message.stays = on;
+    if ((u8)func_0037052C(self->message.handle))
+        func_001E744C(func_003704E8(self->message.handle), on);
 }
 
-static inline void set49(FilmMenu *self, bool on)
+static inline void setInstant(FilmMenu *self, bool on)
 {
-    self->picture.f49 = on;
-    if ((u8)func_0037052C(self->picture.handle))
-        func_001E7484(func_003704E8(self->picture.handle), on);
+    self->message.instant = on;
+    if ((u8)func_0037052C(self->message.handle))
+        func_001E7484(func_003704E8(self->message.handle), on);
 }
 
-static inline void set4D(FilmMenu *self, bool on)
+static inline void setCentred(FilmMenu *self, bool on)
 {
-    self->picture.f4D = on;
-    if ((u8)func_0037052C(self->picture.handle))
-        func_001E7464(func_003704E8(self->picture.handle), on);
+    self->message.centred = on;
+    if ((u8)func_0037052C(self->message.handle))
+        func_001E7464(func_003704E8(self->message.handle), on);
 }
 
-/* Shows the picture at full level. */
+/* Shows the message at full level. */
 static inline void showOn(FilmMenu *self)
 {
-    self->picture.visible = true;
-    if ((u8)func_0037052C(self->picture.handle)) {
-        void *picture = func_003704E8(self->picture.handle);
-        /* matching device: set a1 before the picture goes into a0. */
+    self->message.visible = true;
+    if ((u8)func_0037052C(self->message.handle)) {
+        void *label = func_003704E8(self->message.handle);
+        /* matching device: set a1 before the label goes into a0. */
         register s32 channel asm("a1") = 2;
-        func_001E4BC4(picture, channel, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f);
+        func_001E4BC4(label, channel, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f);
         /* matching device: separate the two sets of outgoing arguments. */
         asm("");
-        func_001E4A64(picture, 2, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f);
+        func_001E4A64(label, 2, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f);
         /* matching device: keep both constants live through the second call. */
         asm("" :: "f"(0.0f), "f"(1.0f));
     }
 }
 
-/* Hides the picture. */
+/* Hides the message. */
 static inline void showOff(FilmMenu *self)
 {
-    self->picture.visible = false;
-    if ((u8)func_0037052C(self->picture.handle)) {
-        void *picture = func_003704E8(self->picture.handle);
-        func_001E4BC4(picture, 2, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
-        func_001E4A64(picture, 2, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+    self->message.visible = false;
+    if ((u8)func_0037052C(self->message.handle)) {
+        void *label = func_003704E8(self->message.handle);
+        func_001E4BC4(label, 2, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+        func_001E4A64(label, 2, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
     }
 }
 
-/* Advances the film menu: opens the panels, plays the picture and leaves when it ends. */
+/* Advances the film menu: opens the panels, shows the message and leaves when it ends. */
 void func_00527054(FilmMenu *self)
 {
     if (!self->active)
@@ -210,16 +193,16 @@ void func_00527054(FilmMenu *self)
             Name file;
             snprintf(file.text(), sizeof(file), D_006EFCC0, func_00207F78());
             if (func_001E85CC(D_006EFCD0, file.text())) {
-                func_002B5774(&self->picture, D_006EFCD0, file.text());
+                func_002B5774(&self->message, D_006EFCD0, file.text());
             } else {
                 char message[128];
                 snprintf(message, sizeof(message), D_006EFCD8, file.text());
-                func_002B592C(&self->picture, message);
+                func_002B592C(&self->message, message);
             }
             setPosition(self, Pack(256.0f, 320.0f, 1.0f, 1.0f));
-            set49(self, true);
-            set48(self, true);
-            set4D(self, true);
+            setInstant(self, true);
+            setStays(self, true);
+            setCentred(self, true);
             showOn(self);
             func_0038F560(&self->panel[3], 1.0f);
             func_00362178(Name(D_006EFBC0));
@@ -240,7 +223,7 @@ void func_00527054(FilmMenu *self)
             func_00362178(Name(D_006EFBE0));
             func_00362178(Name(D_006EFC00));
             showOff(self);
-            func_002B5AB0(&self->picture);
+            func_002B5AB0(&self->message);
             func_0038F560(&self->panel[0], 2.0f);
             self->panel[3].visible = false;
             self->panel[1].playing = 1;
@@ -277,16 +260,16 @@ void func_00527054(FilmMenu *self)
 #else
             const char *demo = D_00647930 ? D_006EFCF8 : D_006EFD10;
 #endif
-            func_002B5774(&self->picture, D_006EFCD0, demo);
-            set4D(self, false);
+            func_002B5774(&self->message, D_006EFCD0, demo);
+            setCentred(self, false);
             setPosition(self, Pack(48.0f, 200.0f, 1.0f, 1.0f));
-            set48(self, false);
+            setStays(self, false);
             showOn(self);
             self->state = 8;
         }
         break;
     case 8:
-        if ((u8)func_001E497C(func_003704E8(self->picture.handle))) {
+        if ((u8)func_001E497C(func_003704E8(self->message.handle))) {
             func_00362178(Name(D_006EFC80));
             func_002B4490(&self->panel[3]);
             func_002B4490(&self->panel[2]);
@@ -297,10 +280,10 @@ void func_00527054(FilmMenu *self)
         break;
     case 9:
         if (func_002B55C0(&self->panel[2])) {
-            func_002B5774(&self->picture, D_006EFCD0, self->failed ? D_006EFD28 : D_006EFD38);
+            func_002B5774(&self->message, D_006EFCD0, self->failed ? D_006EFD28 : D_006EFD38);
             setPosition(self, Pack(48.0f, 200.0f, 1.0f, 1.0f));
-            set4D(self, false);
-            set48(self, false);
+            setCentred(self, false);
+            setStays(self, false);
             showOn(self);
             self->state = 8;
         }
@@ -316,7 +299,7 @@ void func_00527054(FilmMenu *self)
             enable(flags, Name(file.text()));
             enable(func_002716BC(), Name(D_006EFCA0));
         }
-        set48(self, true);
+        setStays(self, true);
         func_00527EA8(self);
         self->active = false;
         break;

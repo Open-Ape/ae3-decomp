@@ -1,4 +1,4 @@
-#include "common.h"
+#include "text_panel.h"
 
 namespace {
 /* Inferred from the string length at data - 12 and the four-byte vector stride. */
@@ -71,37 +71,28 @@ struct Parts {
 };
 extern "C" Parts func_001F28C4(Str, s32) throw();
 
-/* Inferred from the allocation size, assignment at +0x10 and the two push calls. */
-struct Item;
 extern "C" {
 extern const char D_006DB8C0[], D_006DB8C8[], D_006DB8D0[];
 void *func_0041B800(u32) throw();
-void func_001F0430(Item *, s32) throw();
-void func_004CBD84(void *, Item *const &) throw();
+void func_001F0430(TextCommand *, s32) throw();
+void func_004CBD84(CommandList *, TextCommand *const &) throw();
 }
 
-struct Item {
-#ifdef VERSION_SCPS_15096
-    u8 pad[0x14];
-#else
-    u8 pad[0x10];
-#endif
-    Str name;
-    void setName(const Str &s) { name = s; }
-};
+inline void setWord(TextCommand *command, const Str &s) { *(Str *)&command->word = s; }
 
-inline Item *create(s32 kind)
+inline TextCommand *create(s32 type)
 {
-    Item *p = (Item *)func_0041B800(sizeof(Item));
-    func_001F0430(p, kind);
+    TextCommand *p = (TextCommand *)func_0041B800(sizeof(TextCommand));
+    func_001F0430(p, type);
     return p;
 }
 }
 
-extern "C" void func_001E5068(u8 *self, const Str &text)
+/* Adds the command for a tag, which consists of a name and a word: <face word>, <tag word> or <3dc word>. */
+extern "C" void func_001E5068(TextPanel *self, const Str &text)
 {
     Parts parts = func_001F28C4(text, ' ');
-    Item *item = 0;
+    TextCommand *item = 0;
     if (parts.size() != 0) {
         if (parts.at(0).equals(Str(D_006DB8C0)))
             item = create(8);
@@ -110,18 +101,14 @@ extern "C" void func_001E5068(u8 *self, const Str &text)
         else if (parts.at(0) == Str(D_006DB8D0))
             item = create(7);
     }
-    Item *current = item;
+    TextCommand *current = item;
     if (current) {
         if (parts.size() > 1) {
             Str &part = parts.at(1);
-            current->setName(Str(part.c_str()));
+            setWord(current, Str(part.c_str()));
         }
-        Item **slot = &item;
-#ifdef VERSION_SCPS_15096
-        func_004CBD84(self + 0xC4, *slot);
-#else
-        func_004CBD84(self + 0xD0, *slot);
-#endif
-        func_004CBD84(self + 0x74, *slot);
+        TextCommand **slot = &item;
+        func_004CBD84(&self->ownCommands, *slot);
+        func_004CBD84(&self->commands, *slot);
     }
 }

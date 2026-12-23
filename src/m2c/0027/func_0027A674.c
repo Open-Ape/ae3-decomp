@@ -1,8 +1,6 @@
-#include "common.h"
-#include "m2c_macros.h"
+#include "demo_player.h"
 
-extern M2C_UNK *D_00649DB0;
-
-void func_0027A674(void) {
-    M2C_FIELD(D_00649DB0, s8 *, 0x19) = 1;
+void func_0027A674(void)
+{
+    D_00649DB0->started = 1;
 }

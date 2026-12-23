@@ -1,17 +1,10 @@
 #include "common.h"
+#include "cinema_state.h"
 
 /* matching device: -mvu0-use-vf1-vf31 is the flag set of the neighbouring vector code. */
 
 typedef float Vec __attribute__((vector_size(16)));
 
-struct CinemaState {
-    s32 unknown;
-    u8 pending;
-    s32 phase;
-    s32 tail[2];
-    bool Start() { if (pending) { pending = 0; return true; } return false; }
-    bool InPhase(s32 n) { return phase == n; }
-};
 struct Name { s128 w[2]; Name(const Name &); };
 struct Layout { u8 head[8]; f32 length; };
 struct Group { Layout *layout; s32 tracks, slots, field0C, field10, field14, field18; };
@@ -19,12 +12,6 @@ struct Loader { u8 empty; };
 struct Table;
 struct Camera;
 struct Actors;
-struct Timeline {
-    s32 unknown; f32 time; s32 unk08, count, frame, unk14;
-#ifndef VERSION_SCPS_15096
-    f32 position;
-#endif
-};
 struct Input { s32 unk00, buttons; f32 x, y, z, axis; };
 struct Vec4;
 
@@ -45,12 +32,9 @@ struct Vec4 {
 struct Path { Vec4 start, end; s32 first, last; };
 
 extern "C" {
-/* matching device: weak linkage preserves the conditional loads in the branch delay slots. */
-extern CinemaState *D_006A5A98 __attribute__((weak));
 extern Loader *D_006A3320;
 extern Camera *D_006A5AA0;
 extern Actors *D_006A5AA4;
-extern Timeline *D_006A59F8;
 extern Input D_006496F8;
 extern char D_00699D38[];
 extern u8 D_006326B0;
@@ -82,8 +66,7 @@ void func_001156B8(Camera *, s32, s32, u128);
 void func_00115738(Camera *, s32, s32, u128);
 void func_001157E4(Camera *, s32, s32, f32);
 void func_00116970(Actors *, s32);
-void func_00132930(CinemaState *);
-void func_0013273C(Timeline *, f32, f32, f32);
+void func_0013273C(CinemaClock *, f32, f32, f32);
 void func_0013296C(CinemaState *, void (*)());
 void func_00133C00(s32, s32);
 void func_00133D8C(s32);
@@ -121,16 +104,6 @@ inline Lane::operator f32() const
 }
 
 inline void Lane::operator=(f32 value) const { vector->q = func_0044BD80(vector->q, index, value); }
-
-static inline CinemaState *cinema()
-{
-    if (!D_006A5A98) {
-        CinemaState *state = (CinemaState *)_Znwj(sizeof(CinemaState));
-        func_00132930(state);
-        D_006A5A98 = state;
-    }
-    return D_006A5A98;
-}
 
 static inline Loader *loader()
 {
@@ -177,7 +150,7 @@ extern "C" void func_00138A5C()
 {
     if (!D_00730608)
         D_00730608 = 1;
-    if (cinema()->Start()) {
+    if (start(cinema())) {
         s32 last = D_00730430.last;
         /* matching device: fixed register for the first frame. */
         register s32 first asm("$14") = D_00730430.first;
@@ -197,7 +170,7 @@ extern "C" void func_00138A5C()
         D_00730640 = 0.0f;
     }
     cinema();
-    if (cinema()->InPhase(1)) {
+    if (in_phase(cinema(), 1)) {
         if (D_006326B0)
             return;
         func_0038AA78(D_00699D38, 0);
@@ -210,11 +183,7 @@ extern "C" void func_00138A5C()
         pos.q = (u128)delta;
         func_00115884(D_006A5AA0, (u128)__builtin_mips5900_vadd(15, from, delta, from));
         D_00730620.q = (u128)__builtin_mips5900_vadd(15, (Vec)D_00730620.q, (Vec)pos.q, (Vec)D_00730620.q);
-        D_006A59F8->frame = D_00730610;
-        D_006A59F8->time = (f32)(D_00730610 + 1) * 0.016666666f;
-#ifndef VERSION_SCPS_15096
-        D_006A59F8->position = (f32)D_00730610;
-#endif
+        set_clock(D_00730610);
         pos.q = func_0011589C(D_006A5AA0);
         Input *input = &D_006496F8;
         if (input->x != 0.0f) {
@@ -269,7 +238,7 @@ extern "C" void func_00138A5C()
         func_001157E4(D_006A5AA0, D_00730470, D_00730610, func_00115904(D_006A5AA0));
         func_00116970(D_006A5AA4, D_00730610);
     }
-    if (cinema()->InPhase(2)) {
+    if (in_phase(cinema(), 2)) {
         func_0013273C(D_006A59F8, 0.0f, 0.0f, 1.0f);
         func_00133C00(0, 0);
         f32 t = func_00115904(D_006A5AA0);
@@ -285,7 +254,7 @@ extern "C" void func_00138A5C()
         /* matching device: keeps t in its own register up to here. */
         asm("" : : "f"(t));
     }
-    if (cinema()->InPhase(3)) {
+    if (in_phase(cinema(), 3)) {
         func_00133D8C(D_00730610);
         if (skipped()) {
             func_0038D4FC(D_00730638);

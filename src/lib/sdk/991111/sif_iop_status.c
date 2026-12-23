@@ -1,10 +1,10 @@
 #include "common.h"
 
-u32 func_00435EF0(u32 reg);
+u32 sceSifGetReg(u32 reg);
 
-int func_0043F198(void)
+int sceSifIsAliveIop(void)
 {
-    u32 status = func_00435EF0(4);
+    u32 status = sceSifGetReg(4);
     int ready = 0;
     if (status & 0x10000)
         ready = 1;

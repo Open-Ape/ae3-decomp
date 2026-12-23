@@ -19,7 +19,7 @@ as it is. The goals for this repository, in no fixed order except that the last 
 1. **Names and types.** Most functions of the game are named after their address, and about half of the sources still
    use the placeholders of the decompiler (`M2C_FIELD`, `arg0`). The goal is real names and real structs, each with a
    reason that others can check ([contributing/style.md](contributing/style.md)).
-2. **Shared headers.** About 8,500 source files define the structs they use themselves, and the declarations of one
+2. **Shared headers.** About 7,000 source files define the structs they use themselves, and the declarations of one
    function can differ from file to file. The goal is one declaration for each class and each function, in headers that
    all files include.
 3. **Fewer matching devices.** Register pins, empty asm statements, volatile accesses and extra compiler options stand

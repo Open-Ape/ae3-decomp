@@ -1,4 +1,5 @@
 #include "m2c_ee_packed.h"
+#include "screen_layout.h"
 
 struct Name {
     s128 a, b;
@@ -89,14 +90,6 @@ void func_001E45A0(void *, s32);
 void func_001E71C0(void *);
 /* matching device: the unused u8 result is dropped. */
 void func_001E7470(void *);
-/* PLACE_TEXT takes the pixels of a screen of 512 x 448; the later versions turn them into parts of the screen. */
-#ifdef VERSION_SCPS_15096
-void func_001E7614(void *, s128);
-#define PLACE_TEXT(text, x, y) func_001E7614(text, vec(x, y, 1.0f, 1.0f))
-#else
-void func_001E7510(void *, s128);
-#define PLACE_TEXT(text, x, y) func_001E7510(text, vec((x) * (1.0f / 512.0f), (y) * (1.0f / 448.0f), 1.0f, 1.0f))
-#endif
 void func_001F0268(void *);
 /* matching device: the result is compared as a number; the definition returns a pointer. */
 s32 func_0038AA78(void *, s32);
@@ -129,7 +122,6 @@ extern u8 D_006354D0; /* set for the European languages, numbers 4 to 13 */
 extern s32 D_006354CC; /* language */
 extern Place D_00646E60[], D_00646FB0[], D_00647100[];
 extern s32 D_00647250[], D_00647268[];
-extern s32 D_00649DC4; /* screen height */
 extern f32 D_00635488; /* frame time */
 extern const Name D_006DD4D0, D_006DD4F0; /* both "fortune" */
 }
@@ -203,16 +195,6 @@ static inline s128 vec(f32 x, f32 y, f32 z, f32 w)
     s128 xy = m2c_ee_ppacw_bits(y, x);
     s128 zw = m2c_ee_ppacw_bits(w, z);
     return m2c_ee_ppacw(zw, xy);
-}
-
-/* Pictures are drawn for a screen of 448 lines. The Japanese version does not fit them to other heights. */
-static inline void fitHeight(Anim *s)
-{
-#ifndef VERSION_SCPS_15096
-    f32 height = D_00649DC4;
-    s->width = s->width * height * (1.0f / 448.0f);
-    s->height = s->height * height * (1.0f / 448.0f);
-#endif
 }
 
 static inline void setUv(Anim *s, f32 left, f32 top, f32 right, f32 bottom)

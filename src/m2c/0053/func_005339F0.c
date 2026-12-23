@@ -1,17 +1,13 @@
 /* Position and scale names are inferred from the vector arguments to the display setters. */
 #include "common.h"
 #include "m2c_macros.h"
+#include "screen_layout.h"
 
 void func_001E744C(s32, s32);
 void func_001E7464(s32, s32);
 void func_001E7484(s32, s32);
 void func_001E7490(s32, s32);
 f32 func_001E74AC(s32, f32);
-#ifdef VERSION_SCPS_15096
-void func_001E7614(s32, s128);
-#else
-void func_001E7614(s32, s128, u8);
-#endif
 void func_001E7708(s32, s128);
 typedef struct { s128 a, b; } Name;
 s32 func_001E8BE8(const char *, const char *, Name);
@@ -65,12 +61,11 @@ void func_005339F0(void *self) {
 #ifdef VERSION_SCPS_15096
             func_001E7464(func_003704E8(M2C_FIELD(self, s32 *, 0xA4)), 1);
             firstPosition = MakeVector(264.0f, 28.0f, 1.0f, 1.0f);
-            func_001E7614(func_003704E8(M2C_FIELD(self, s32 *, 0xA4)), firstPosition);
 #else
             func_001E7464(func_003704E8(M2C_FIELD(self, s32 *, 0xA4)), 0);
             firstPosition = MakeVector(176.0f, 28.0f, 1.0f, 1.0f);
-            func_001E7614(func_003704E8(M2C_FIELD(self, s32 *, 0xA4)), firstPosition, 0);
 #endif
+            PLACE_LABEL(func_003704E8(M2C_FIELD(self, s32 *, 0xA4)), firstPosition);
             func_001E74AC(func_003704E8(M2C_FIELD(self, s32 *, 0xA4)), 0.0f);
         }
         snprintf(key, 0x20, D_006F2A10, M2C_FIELD(self, s32 *, 0xB4));
@@ -83,11 +78,7 @@ void func_005339F0(void *self) {
             func_001E7484(func_003704E8(M2C_FIELD(self, s32 *, 0xA8)), 1);
             func_001E7464(func_003704E8(M2C_FIELD(self, s32 *, 0xA8)), 1);
             secondPosition = MakeVector(256.0f, 312.0f, 1.0f, 1.0f);
-#ifdef VERSION_SCPS_15096
-            func_001E7614(func_003704E8(M2C_FIELD(self, s32 *, 0xA8)), secondPosition);
-#else
-            func_001E7614(func_003704E8(M2C_FIELD(self, s32 *, 0xA8)), secondPosition, 0);
-#endif
+            PLACE_LABEL(func_003704E8(M2C_FIELD(self, s32 *, 0xA8)), secondPosition);
             func_001E74AC(func_003704E8(M2C_FIELD(self, s32 *, 0xA8)), 0.0f);
         }
 #ifdef VERSION_SCPS_15096
@@ -138,11 +129,7 @@ void func_005339F0(void *self) {
             func_001E7490(func_003704E8(M2C_FIELD(self, s32 *, 0xAC)), 0);
             func_001E7484(func_003704E8(M2C_FIELD(self, s32 *, 0xAC)), 1);
             thirdPosition = MakeVector(380.0f, 112.0f, 1.0f, 1.0f);
-#ifdef VERSION_SCPS_15096
-            func_001E7614(func_003704E8(M2C_FIELD(self, s32 *, 0xAC)), thirdPosition);
-#else
-            func_001E7614(func_003704E8(M2C_FIELD(self, s32 *, 0xAC)), thirdPosition, 0);
-#endif
+            PLACE_LABEL(func_003704E8(M2C_FIELD(self, s32 *, 0xAC)), thirdPosition);
             func_001E74AC(func_003704E8(M2C_FIELD(self, s32 *, 0xAC)), 0.0f);
         }
     }

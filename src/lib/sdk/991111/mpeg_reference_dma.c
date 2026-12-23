@@ -18,7 +18,7 @@ typedef struct {
 
 extern Tag tags[] __asm__("D_00757E40");
 int DIntr(void);
-void enableInterrupts(void) __asm__("func_0043FBF0");
+void EIntr(void);
 
 #define REG32(a) (*(volatile u32 *)(a))
 #define PHYSICAL(p) ((u32)(p) & 0x0fffffff)
@@ -59,5 +59,5 @@ void dmaRefImage(Decoder *s)
     REG32(0x1000d400) = 0x105;
     if (!enabled)
         return;
-    enableInterrupts();
+    EIntr();
 }

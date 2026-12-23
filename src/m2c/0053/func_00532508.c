@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_00319834();                         /* extern */
-M2C_UNK func_004D9A50();                      /* extern */
+M2C_UNK func_00319834();
+M2C_UNK func_004D9A50();
 
 typedef struct {
     u8 pad0[0x60];

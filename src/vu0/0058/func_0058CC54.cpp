@@ -60,10 +60,11 @@ static inline u128 withW(u128 v, f32 w)
 }
 }
 
+struct State;
 extern "C" {
 extern void (Action::*const D_0070BB50)();
 void func_0058D0AC(Action *);
-bool func_0033CD88(Actor *, s32);
+State *func_0033CD88(Actor *, s32);
 f32 func_0044C3A8(u128);
 Effect *func_001652A8(Handle *);
 Vec *func_00344E88(Actor *);
@@ -72,7 +73,7 @@ u128 func_00468E24(Vec *, u128);
 u128 func_0047DACC(u128, f32);
 u128 func_0044C3C8(u128, f32);
 s32 func_003439A0(Actor *, s32);
-bool func_00351218(Action *);
+State *func_00351218(Action *);
 }
 
 static inline void setVelocity(Actor *actor, u128 v)
@@ -105,20 +106,25 @@ static inline u128 guardPoint(Actor *actor)
 }
 
 /* Holds the guard: slides along its direction and keeps both effects between the two actors. */
-extern "C" s32 func_0058CC54(Action *self)
+extern "C" State *func_0058CC54(Action *self)
 {
     Actor *actor = self->actor;
     func_0058D0AC(self);
-    if (--self->count <= 0)
-        return func_0033CD88(actor, 10);
-    Vec velocity = normalize(self->direction);
-    velocity = __builtin_mips5900_vmulf(15, velocity, 90.0f, velocity);
-    setVelocity(actor, (u128)velocity);
-    func_001652A8(&self->shield)->position = withW(guardPoint(self->owner->actor), 1.0f);
-    func_001652A8(&self->guard)->position = withW(guardPoint(self->owner->actor), 1.0f);
-    if (func_003439A0(actor, 2)) {
-        self->update = D_0070BB50;
-        return func_00351218(self);
+    State *next;
+    if (--self->count <= 0) {
+        next = func_0033CD88(actor, 10);
+    } else {
+        Vec velocity = normalize(self->direction);
+        velocity = __builtin_mips5900_vmulf(15, velocity, 90.0f, velocity);
+        setVelocity(actor, (u128)velocity);
+        func_001652A8(&self->shield)->position = withW(guardPoint(self->owner->actor), 1.0f);
+        func_001652A8(&self->guard)->position = withW(guardPoint(self->owner->actor), 1.0f);
+        if (func_003439A0(actor, 2)) {
+            self->update = D_0070BB50;
+            next = func_00351218(self);
+        } else {
+            next = 0;
+        }
     }
-    return 0;
+    return next;
 }

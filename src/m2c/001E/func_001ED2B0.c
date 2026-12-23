@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK *func_0041B800(M2C_UNK);                    /* extern */
+M2C_UNK *func_0041B800(M2C_UNK);
 extern M2C_UNK *D_0063F970;
 
 /* The Japanese version replaces an object that is already there; the later versions keep it. */

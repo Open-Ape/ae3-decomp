@@ -29,7 +29,7 @@ extern "C" {
 extern Name D_00718360, D_00718380, D_007183A0;
 extern s128 D_00718340;
 extern const char D_007183C0[], D_007183D0[];
-void func_0037C384();
+void func_0037C384(Self *);
 s32 sprintf(char *, const char *, ...);
 Name func_0037BF20(const char *, const Name &);
 Registry *func_0037D348();
@@ -38,7 +38,7 @@ void func_005DA760(void *, Entry **);
 
 void func_005DA5B0(Self *self)
 {
-    func_0037C384();
+    func_0037C384(self);
     for (s32 i = 0; i < 32; i++) {
         char text[0x40];
         sprintf(text, D_007183C0, i);

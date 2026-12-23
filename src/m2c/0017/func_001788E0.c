@@ -22,7 +22,7 @@ typedef struct Data_001788E0 {
     u8 pad0[0xC];
     Info_001788E0 *unkC;
     u8 pad1[0xAC - 0x10];
-    f32 unkAC;
+    f32 damage; /* of the last hit */
 } Data_001788E0;
 
 typedef struct Obj_001788E0 {
@@ -40,7 +40,7 @@ void func_001788E0(Obj_001788E0 *self, f32 *a, f32 *b, f32 *c)
     *a = p->unk20;
     *b = p->unk3C;
     *c = p->unk48;
-    v = d->unkAC;
+    v = d->damage;
     if (v <= p->unk4C) {
         s = p->unk28;
     } else if (v <= p->unk50) {

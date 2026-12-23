@@ -32,7 +32,7 @@ void func_0018BA28(void)
     }
     current = &D_0063F1B0[D_0063F1E0];
     if (current->ready) {
-        /* Retail sets both dimensions only when this ready entry has data. */
+        /* The original reads width and height before they are set when a ready entry has no data. */
         if (current->data) {
             width = current->width;
             height = current->height;

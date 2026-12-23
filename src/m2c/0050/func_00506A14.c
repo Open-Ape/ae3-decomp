@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void *func_005079D0();        /* static */
+void *func_005079D0();
 extern M2C_UNK D_006AF088;
 
 typedef struct S506 { void *vt; u8 f4; u8 f5; u8 f6; } S506;

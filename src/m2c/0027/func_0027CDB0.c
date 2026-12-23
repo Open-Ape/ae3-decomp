@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void **func_0027CCFC(s32, s32);                     /* extern */
-s32 func_0027CDF8(void *, const void *);                                /* extern */
+void **func_0027CCFC(s32, s32);
+s32 func_0027CDF8(void *, const void *);
 
 void **func_0027CDB0(s32 arg0, const void *key) {
     s32 temp_v0;

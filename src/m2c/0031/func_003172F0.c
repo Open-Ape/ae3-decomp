@@ -1,4 +1,5 @@
 #include "common.h"
+#include "dropped_gadget.h"
 
 /* Name size and virtual slots inferred from the two lookups. */
 typedef struct { s128 a, b; } Name;
@@ -21,19 +22,11 @@ struct Manager {
 
 extern s128 D_00708940;
 extern const Name D_00708990, D_007089B0;
-extern u8 D_00696CA5, D_00696CD5;
 Manager *func_00221644(void);
 s32 *func_00271710(void);
 void func_00371424(s32 *, s32, s32);
 void func_003154D8(void *);
 void _ZdlPv(void *);
-
-/* What was dropped, the net or the club. The later versions count from one. */
-#ifdef VERSION_SCPS_15096
-enum { DROPPED_NET = 1 };
-#else
-enum { DROPPED_NET = 2 };
-#endif
 
 void func_003172F0(s32 *self, s128 first, s128 second)
 {
@@ -46,13 +39,13 @@ void func_003172F0(s32 *self, s128 first, s128 second)
         s32 *p = func_00271710();
         name = D_00708990;
         func_00371424(p, (s32)&name, -1);
-        D_00696CA5 = 0;
+        D_00696CA0.known = 0;
     } else {
         mode = 1;
         s32 *p = func_00271710();
         name = D_007089B0;
         func_00371424(p, (s32)&name, -1);
-        D_00696CD5 = 0;
+        D_00696CD0.known = 0;
     }
     handler->vt->activate(handler, mode, first, second, 1);
     func_003154D8(self);

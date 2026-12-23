@@ -1,7 +1,7 @@
 #include "common.h"
 
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 s32 func_00403808(s32);
 void *func_00403410(s32);
 s32 func_003F9158(s32, s32, s32, s32);
@@ -63,7 +63,7 @@ s32 Sg2SepSetParam(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         func_00403BA8(D_007277F8, 0x42A, D_00727808, D_00727818);
     }
     if (old) {
-        func_0043FBF0();
+        EIntr();
     }
     return 0;
 }

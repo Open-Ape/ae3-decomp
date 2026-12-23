@@ -12,7 +12,7 @@ typedef struct {
 s32 sceGsResetPath(void);
 s32 sceGsResetGraph(s16, s16, s16, s16);
 s32 sceGsSetDefDBuff(void *, s16, s16, s16, s16, s16, s16);
-s32 func_00435D60(s32);
+s32 FlushCache(s32);
 s32 sceGsSyncV(s32);
 s32 sceGsPutDrawEnv(void *);
 s32 sceGsSyncPath(s32, u16);
@@ -34,7 +34,7 @@ void func_0015AEE8(void) {
         h = 0x200;
     }
     sceGsSetDefDBuff(&db, 0, 0x200, h, 2, 0x31, 1);
-    func_00435D60(0);
+    FlushCache(0);
     sceGsSyncV(0);
     sceGsPutDrawEnv(db.draw0);
     sceGsSyncPath(0, 0);

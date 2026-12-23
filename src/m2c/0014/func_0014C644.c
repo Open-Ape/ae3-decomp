@@ -1,15 +1,14 @@
 #include "common.h"
+#include "cinema_clock.h"
 
 typedef struct { u8 pad[0x64]; s16 ids[4]; u8 pad6C[5]; s8 mode; } Selection;
 typedef struct { u8 enabled; u8 pad[0x13]; s32 number; u8 pad18[0x54]; u8 flag, mode; u8 pad6E[6]; u8 last; } Info;
 typedef struct { u8 pad[0x1C]; Info info; } Window;
 typedef struct { u8 pad[0x10]; f32 value; s16 id; s16 pad16; } Frame;
 typedef struct { u8 pad[0x64]; Frame *tracks[4]; } Tracks;
-typedef struct { u8 pad[0x10]; int frame; } Clock;
 
 extern void *D_006A5AAC;
 extern Window *D_006A5AB4;
-extern Clock *D_006A59F8;
 extern Tracks *D_006A5AA4;
 extern const char D_006CB460[], D_006CB470[], D_006CB490[], D_006CB4A0[];
 extern const char D_006CB4B0[], D_006CB4C8[], D_006CB4E0[], D_006CB4F0[];

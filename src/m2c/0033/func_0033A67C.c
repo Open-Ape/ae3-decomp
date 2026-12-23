@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK *func_0033A6D4();      /* static */
+M2C_UNK *func_0033A6D4();
 
 void func_0033A67C(s32 *arg0, s32 arg1, void *arg2) {
     M2C_UNK *temp_v0;

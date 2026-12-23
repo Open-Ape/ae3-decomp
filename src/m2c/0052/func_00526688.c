@@ -3,8 +3,8 @@
 
 void func_0020B0E4(s32);
 void *func_00221644(void);
-M2C_UNK func_001656E8(M2C_UNK);                     /* extern */
-M2C_UNK func_00202DE8(f32, f32);                    /* extern */
+M2C_UNK func_001656E8(M2C_UNK);
+M2C_UNK func_00202DE8(f32, f32);
 extern s128 D_006EFA80;
 
 s32 func_00526688(void *arg0) {

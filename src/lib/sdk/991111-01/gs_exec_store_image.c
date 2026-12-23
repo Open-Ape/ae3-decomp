@@ -10,9 +10,9 @@ typedef struct {
     u64 trxdir, trxdiraddr;
 } sceGsStoreImage __attribute__((aligned(16)));
 
-extern int GsGetIMR(void) __asm__("func_00435E00");
-extern int GsPutIMR(int mask) __asm__("func_00435E20");
-extern int func_004387C8(const char *, ...);
+extern int GsGetIMR(void);
+extern int GsPutIMR(int mask);
+extern int scePrintf(const char *, ...);
 extern const char D_00727DC0[], D_00727DF8[], D_00727E28[], D_00727E68[];
 extern const u128 D_0069E2A0;
 
@@ -166,11 +166,11 @@ int sceGsExecStoreImage(sceGsStoreImage *packet, u128 *destination)
     goto startRead;
 
 dmaError:
-    func_004387C8(D_00727DC0);
+    scePrintf(D_00727DC0);
     return -1;
 
 finishError:
-    func_004387C8(D_00727DF8);
+    scePrintf(D_00727DF8);
     {
         register const u128 *source __asm__("$2") = &D_0069E2A0;
         register volatile u128 *fifo __asm__("$4") = (volatile u128 *)0x10005000;
@@ -185,7 +185,7 @@ receiveError:
 fifoError:
     message = D_00727E68;
 reset:
-    func_004387C8(message);
+    scePrintf(message);
     {
         register volatile u64 *csr __asm__("$2") = (volatile u64 *)0x12001000;
         *csr = 0x100;

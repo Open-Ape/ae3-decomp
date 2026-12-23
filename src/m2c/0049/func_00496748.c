@@ -1,15 +1,15 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 (***func_0015DCDC(s32, s32))(M2C_UNK);          /* extern */
+s32 (***func_0015DCDC(s32, s32))(M2C_UNK);
 #ifdef VERSION_SCPS_15096
 s128 func_0044BD80(s128, s32, f32);
 #else
-s128 func_0044BD80(); /* extern */
+s128 func_0044BD80();
 #endif
-void func_004967D4();                     /* static */
-void func_004969D0();                     /* static */
-M2C_UNK func_00496AC4();                            /* static */
+void func_004967D4();
+void func_004969D0();
+M2C_UNK func_00496AC4();
 
 #ifdef VERSION_SCPS_15096
 typedef struct { s128 *vector; s32 index; } Lane;
@@ -83,13 +83,13 @@ block_4:
     M2C_FIELD(var_s0, u8 *, 0x134) = 0U;
     return;
 block_5:
-    func_00496AC4();
+    func_00496AC4(arg0);
     goto block_4;
 block_6:
-    func_004969D0();
+    func_004969D0(arg0);
     goto block_4;
 block_7:
-    func_004967D4();
+    func_004967D4(arg0);
     goto block_4;
 }
 #endif

@@ -1,3 +1,5 @@
+#include "demo_disc.h"
+#include "demo_stream.h"
 #include "m2c_ee_packed.h"
 
 /* Inferred GCC copy-on-write string layout. The representation precedes the text. */
@@ -6,7 +8,6 @@ struct Alloc { char pad; };
 struct String;
 struct Name { s128 lo, hi; };
 struct Camera { void *vt; u8 pad[0x9C]; };
-struct DemoStream;
 
 extern "C" {
 u32 strlen(const char *);
@@ -17,7 +18,7 @@ extern char D_0072BFB4;
 extern const char D_006ED8C0[], D_006ED8D8[], D_006ED8E0[], D_006ED8E8[], D_006ED8F0[], D_006ED8F8[];
 extern Name D_006ED8A0;
 extern char D_006AF690[];
-extern u8 D_006354D0, D_00647930;
+extern u8 D_006354D0;
 void _ZSt20__throw_length_errorPKc(const char *);
 String &func_0049C0A4(String *, char *, char *, const char *, const char *);
 void func_00627128(String *, const char *, Alloc *);
@@ -45,7 +46,6 @@ void func_00289244(void *, const char *, const char *, u8);
 void func_00289244(void *, const char *, const char *);
 #endif
 void func_0024BB00(DemoStream *);
-void _ZN10DemoStream10initializeEPKcb(DemoStream *, const char *, bool);
 }
 
 struct Less {
@@ -80,25 +80,21 @@ struct String {
     }
 };
 
-/* The stream object that func_0024BB00 builds; the older class is smaller. */
 #ifdef VERSION_SCPS_15096
-struct DemoStream { u8 pad[0x78]; };
 /* The sum of two strings; the later versions add to one string instead. */
 extern "C" void func_0049BF08(String *, const String *, const String *);
-#else
-struct DemoStream { u8 pad[0x188]; };
 #endif
 
-/* Fields inferred from the path construction and stream initialization. */
-struct Demo {
+/* The class of demo_player.h with its strings as members of a class, and with a member of the subtitles. */
+struct DemoPlayer {
     DemoStream *stream;
-    Camera *previous;
+    Camera *previousCamera;
     Camera *camera;
-    u8 padC[0x14];
+    u8 pad0C[0x14];
     String name, path;
     u8 pad28[8];
-    u8 state[0x30];
-    s128 offset;
+    u8 subtitles[0x30];
+    s128 offset; /* of the subtitles */
 };
 /* The strings of the function; the last ones are destroyed with the allocator of lastAlloc(). */
 struct Work {
@@ -118,7 +114,8 @@ struct Work {
 #endif
 };
 
-extern "C" void func_00279D14(Demo *self, const char *name, u8 kind)
+/* Loads the scene of a name: its data, its camera and its subtitles, and begins to read its stream. */
+extern "C" void func_00279D14(DemoPlayer *self, const char *name, u8 kind)
 {
     Work w;
     self->name.assign(name);
@@ -142,7 +139,7 @@ extern "C" void func_00279D14(Demo *self, const char *name, u8 kind)
     cam->vt = D_006AF690;
     self->camera = cam;
     func_0020B8F0(cam);
-    self->previous = func_0020BA94();
+    self->previousCamera = func_0020BA94();
     func_0020BC3C(self->camera, 0, 0.0f);
 
 #ifdef VERSION_SCPS_15096
@@ -158,7 +155,16 @@ extern "C" void func_00279D14(Demo *self, const char *name, u8 kind)
     w.root.destroy(&w.last);
 #else
     func_00627128(&w.path, D_006ED8E8, &w.alloc);
-    w.path.append(D_006354D0 ? (D_00647930 ? D_006ED8F0 : "uk") : func_00159C20());
+    const char *region;
+    if (D_006354D0) {
+        if (isDemo())
+            region = D_006ED8F0;
+        else
+            region = "uk";
+    } else {
+        region = func_00159C20();
+    }
+    w.path.append(region);
     func_00626FB0(&w.suffix, &w.prefix);
     w.suffix.append(D_006ED8F8);
     func_00627550(&w.path, &w.suffix);
@@ -167,9 +173,9 @@ extern "C" void func_00279D14(Demo *self, const char *name, u8 kind)
 
 #ifdef VERSION_SCES_53642
     bool force = D_006354D0 && func_00627EB0(&self->name, "s016a_c") == 0;
-    func_00289244(self->state, "/demo", name, force);
+    func_00289244(self->subtitles, "/demo", name, force);
 #else
-    func_00289244(self->state, "/demo", name);
+    func_00289244(self->subtitles, "/demo", name);
 #endif
     /* matching device: pack the two coordinate pairs before joining them. */
     f32 x = 0.5f;
@@ -182,7 +188,7 @@ extern "C" void func_00279D14(Demo *self, const char *name, u8 kind)
     self->stream = stream;
     /* matching device: read the terminator after publishing the stream. */
     w.path.p[w.path.size()] = *(volatile char *)&D_0072BFB4;
-    _ZN10DemoStream10initializeEPKcb(self->stream, w.path.p, false);
+    self->stream->initialize(w.path.p, false);
     w.path.destroy(w.lastAlloc());
     w.prefix.destroy(w.lastAlloc());
 }

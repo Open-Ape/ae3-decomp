@@ -1,7 +1,7 @@
 #include "common.h"
 
-s32 func_00400900();                             /* extern */
-s32 *func_00400920();                            /* static */
+s32 func_00400900();
+s32 *func_00400920();
 
 void func_003FED58(s32 arg0) {
     s32 *temp_s1;

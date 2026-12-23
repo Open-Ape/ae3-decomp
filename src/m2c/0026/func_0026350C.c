@@ -1,7 +1,7 @@
 #include "common.h"
 
-s32 func_00263384();                                /* extern */
-s32 func_00263480(s32, s32, s32);                   /* extern */
+s32 func_00263384();
+s32 func_00263480(s32, s32, s32);
 
 s32 func_0026350C(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;

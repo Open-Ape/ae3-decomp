@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "voice_line.h"
 
 typedef int PackedWords __attribute__((vector_size(16)));
 
@@ -33,11 +34,7 @@ s32 func_00324CB4(void *arg0) {
     s128 key = func_003235C8();
     if ((Eq128((s128) M2C_FIELD(temp_s0, s128 *, 0x10), key) == 0) && (func_00323E58(temp_s2) != 0)) {
         if (M2C_FIELD(temp_s2, f32 *, 0x18) > 0.0f) {
-#ifdef VERSION_SCPS_15096
-            func_003497A8(temp_s1 + 0x3D0, 0x26);
-#else
-            func_003497A8(temp_s1 + 0x3D0, 0x27);
-#endif
+            func_003497A8(temp_s1 + 0x3D0, VOICE_LINE(39));
         }
         return (s32)func_00326128(temp_s1);
     }

@@ -130,7 +130,6 @@ void func_00359E74(Matrix *, s128);
 /* matching device: the result is unused and declared void here; the definition returns s32. */
 void func_00267F8C(Model *, Matrix *);
 void *func_00268AA4(Model *);
-/* matching device: the text is passed here and a result is used; the definition takes one argument and returns nothing. */
 s32 func_0025645C(void *, const char *);
 f32 func_003A5F8C(f32);
 void func_0020B498(Camera *, const Name &);

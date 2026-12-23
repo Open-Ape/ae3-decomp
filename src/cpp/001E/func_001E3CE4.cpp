@@ -1,5 +1,4 @@
-#include "common.h"
-#include "m2c_macros.h"
+#include "text_panel.h"
 
 typedef int Words __attribute__((vector_size(16)));
 typedef short Halves __attribute__((vector_size(16)));
@@ -27,6 +26,19 @@ struct RecordName {
     bool operator==(RecordName n) const { return equalHalf(lo, n.lo) && equalHalf(hi, n.hi); }
 };
 
+/* A style as it stands in the file font_desc.exdb. The later versions do not read the second scale any more. */
+struct StyleRecord {
+    TextName name;
+    TextName nextPagePlace;
+    RecordName motion;
+    f32 readingY, readingSpacing, readingX, leading, height, sizeY, readingScale, rate;
+#ifndef VERSION_SCPS_15096
+    f32 gap; /* not in the Japanese version */
+#endif
+    f32 spacing, width, sizeX, nextPageX, offsetX, scaleX, nextPageY, offsetY, scaleY;
+    s32 fadeStart, fadeStep;
+};
+
 extern "C" {
 extern RecordName D_006DB7F0;
 extern char D_006DB810[];
@@ -37,7 +49,8 @@ s32 func_001ECE88(RecordName);
 void func_001E3A4C(void *);
 }
 
-extern "C" void func_001E3CE4(void *obj, const RecordName &input)
+/* Fills in the style of a given name. */
+extern "C" void func_001E3CE4(TextStyle *style, const RecordName &input)
 {
     RecordName key;
     s128 lo = input.lo;
@@ -53,71 +66,47 @@ extern "C" void func_001E3CE4(void *obj, const RecordName &input)
     if (!(u8)empty) {
         s32 table = func_00246F88(D_006DB810, func_001CAC60());
         if (table) {
-            void *record = (void *)func_001CAC1C((u8 **)table, key);
+            StyleRecord *record = (StyleRecord *)func_001CAC1C((u8 **)table, key);
             if (record) {
+                /* The Japanese version reads the second scale too, and the sizes in the other order. */
 #ifdef VERSION_SCPS_15096
-                M2C_FIELD(obj, f32 *, 0x50) = M2C_FIELD(record, f32 *, 0xA0);
-                M2C_FIELD(obj, s128 *, 0xA0) = M2C_FIELD(record, s128 *, 0x20);
-                M2C_FIELD(obj, f32 *, 0x4C) = M2C_FIELD(record, f32 *, 0x94);
-                M2C_FIELD(obj, s128 *, 0xB0) = M2C_FIELD(record, s128 *, 0x30);
-                M2C_FIELD(obj, f32 *, 0x30) = M2C_FIELD(record, f32 *, 0x74);
-                M2C_FIELD(obj, f32 *, 0x2C) = M2C_FIELD(record, f32 *, 0x88);
-                M2C_FIELD(obj, f32 *, 0x28) = M2C_FIELD(record, f32 *, 0x6C);
-                M2C_FIELD(obj, f32 *, 0x24) = M2C_FIELD(record, f32 *, 0x80);
-                M2C_FIELD(obj, f32 *, 0x20) = M2C_FIELD(record, f32 *, 0x70);
-                M2C_FIELD(obj, f32 *, 0x1C) = M2C_FIELD(record, f32 *, 0x84);
-                M2C_FIELD(obj, f32 *, 0x98) = M2C_FIELD(record, f32 *, 0x7C);
-                M2C_FIELD(obj, f32 *, 0x54) = M2C_FIELD(record, f32 *, 0x60);
-                M2C_FIELD(obj, f32 *, 0xD4) = M2C_FIELD(record, f32 *, 0x68);
-                M2C_FIELD(obj, f32 *, 0x58) = M2C_FIELD(record, f32 *, 0x64);
-                M2C_FIELD(obj, f32 *, 0x5C) = M2C_FIELD(record, f32 *, 0x90);
-                M2C_FIELD(obj, f32 *, 0x60) = M2C_FIELD(record, f32 *, 0x9C);
-                M2C_FIELD(obj, f32 *, 0xC0) = M2C_FIELD(record, f32 *, 0x8C);
-                M2C_FIELD(obj, f32 *, 0xC4) = M2C_FIELD(record, f32 *, 0x98);
-                M2C_FIELD(obj, s32 *, 0xCC) = M2C_FIELD(record, s32 *, 0xA4);
-                M2C_FIELD(obj, f32 *, 0xC8) = M2C_FIELD(record, f32 *, 0x78);
-                M2C_FIELD(obj, s32 *, 0xD0) = M2C_FIELD(record, s32 *, 0xA8);
-                M2C_FIELD(obj, s32 *, 0x90) = func_001ECE88(M2C_FIELD(record, RecordName *, 0x40));
+                style->scaleY = record->scaleY;
+                style->scaleX = record->scaleX;
+                style->nextPagePlace = record->nextPagePlace;
+                style->sizeY = record->sizeY;
+                style->sizeX = record->sizeX;
 #else
-                M2C_FIELD(obj, f32 *, 0x24) = M2C_FIELD(record, f32 *, 0x8C);
-                M2C_FIELD(obj, s128 *, 0x90) = M2C_FIELD(record, s128 *, 0x20);
-                M2C_FIELD(obj, f32 *, 0x28) = M2C_FIELD(record, f32 *, 0x74);
-                M2C_FIELD(obj, s128 *, 0xA0) = M2C_FIELD(record, s128 *, 0x30);
-                M2C_FIELD(obj, f32 *, 0x20) = M2C_FIELD(record, f32 *, 0x6C);
-                M2C_FIELD(obj, f32 *, 0x1C) = M2C_FIELD(record, f32 *, 0x84);
-                M2C_FIELD(obj, f32 *, 0x18) = M2C_FIELD(record, f32 *, 0x70);
-                M2C_FIELD(obj, f32 *, 0x14) = M2C_FIELD(record, f32 *, 0x88);
-                M2C_FIELD(obj, f32 *, 0x88) = M2C_FIELD(record, f32 *, 0x7C);
-                M2C_FIELD(obj, f32 *, 0x44) = M2C_FIELD(record, f32 *, 0x60);
-                M2C_FIELD(obj, f32 *, 0xC4) = M2C_FIELD(record, f32 *, 0x68);
-                M2C_FIELD(obj, f32 *, 0x48) = M2C_FIELD(record, f32 *, 0x64);
-                M2C_FIELD(obj, f32 *, 0x4C) = M2C_FIELD(record, f32 *, 0x94);
-                M2C_FIELD(obj, f32 *, 0x50) = M2C_FIELD(record, f32 *, 0xA0);
-                M2C_FIELD(obj, f32 *, 0xB0) = M2C_FIELD(record, f32 *, 0x90);
-                M2C_FIELD(obj, f32 *, 0xB4) = M2C_FIELD(record, f32 *, 0x9C);
-                M2C_FIELD(obj, f32 *, 0xB8) = M2C_FIELD(record, f32 *, 0x78);
-                M2C_FIELD(obj, s32 *, 0xBC) = M2C_FIELD(record, s32 *, 0xA8);
-                M2C_FIELD(obj, s32 *, 0xC0) = M2C_FIELD(record, s32 *, 0xAC);
-                M2C_FIELD(obj, f32 *, 0xC8) = M2C_FIELD(record, f32 *, 0x80);
-                M2C_FIELD(obj, s32 *, 0x80) = func_001ECE88(M2C_FIELD(record, RecordName *, 0x40));
+                style->sizeX = record->sizeX;
+                style->sizeY = record->sizeY;
+                style->nextPagePlace = record->nextPagePlace;
 #endif
-                func_001E3A4C(obj);
+                style->leading = record->leading;
+                style->spacing = record->spacing;
+                style->height = record->height;
+                style->width = record->width;
+                style->rate = record->rate;
+                style->readingY = record->readingY;
+                style->readingX = record->readingX;
+                style->readingSpacing = record->readingSpacing;
+                style->offsetX = record->offsetX;
+                style->offsetY = record->offsetY;
+                style->nextPageX = record->nextPageX;
+                style->nextPageY = record->nextPageY;
+                style->readingScale = record->readingScale;
+                style->fadeStart = record->fadeStart;
+                style->fadeStep = record->fadeStep;
+#ifndef VERSION_SCPS_15096
+                style->gap = record->gap;
+#endif
+                style->motion = func_001ECE88(record->motion);
+                func_001E3A4C(style);
             } else {
-#ifdef VERSION_SCPS_15096
-                M2C_FIELD(obj, s32 *, 0xD0) = 0;
-                M2C_FIELD(obj, s32 *, 0xCC) = 255;
-#else
-                M2C_FIELD(obj, s32 *, 0xC0) = 0;
-                M2C_FIELD(obj, s32 *, 0xBC) = 255;
-#endif
+                style->fadeStep = 0;
+                style->fadeStart = 255;
             }
         }
     }
 
     if (!(*saved == D_006DB7F0))
-#ifdef VERSION_SCPS_15096
-        M2C_FIELD(obj, RecordName *, 0x70) = *saved;
-#else
-        M2C_FIELD(obj, RecordName *, 0x60) = *saved;
-#endif
+        *(RecordName *)&style->name = *saved;
 }

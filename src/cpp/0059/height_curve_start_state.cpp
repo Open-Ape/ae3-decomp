@@ -1,4 +1,5 @@
 #include "common.h"
+#include "voice_line.h"
 
 typedef f32 (*Ease)(f32);
 
@@ -108,11 +109,7 @@ void func_00595C08(Action *self)
     actor->to = 18.849552f;
     func_0033C35C(target, 0);
     func_00349B2C(sound, D_0070D260);
-#ifdef VERSION_SCPS_15096
-    func_003497A8(sound, 0x2D);
-#else
-    func_003497A8(sound, 0x2E);
-#endif
+    func_003497A8(sound, VOICE_LINE(46));
     cue.slot = -1;
     cue.voice = -1;
     func_003482C0(sound, &cue, 1, D_0070D080, 1.0f);

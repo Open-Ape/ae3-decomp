@@ -1,6 +1,7 @@
 /* matching device: -Os -G0 -fno-schedule-insns for this schedule. */
 #include "common.h"
 #include "m2c_macros.h"
+#include "voice_line.h"
 void * _Znwj(u32);
 void func_0032593C(void *, u128, void *);
 /* matching device: constrain load placement for D_00697154. */
@@ -39,11 +40,7 @@ void *func_00328AD4(void *arg0) {
     }
     M2C_FIELD(var_s0, f32 *, 0x144) = 9.0f;
     M2C_FIELD(var_s0, f32 *, 0x148) = 24.0f;
-#ifdef VERSION_SCPS_15096
-    M2C_FIELD(var_s0, s32 *, 0x154) = 0x2C;
-#else
-    M2C_FIELD(var_s0, s32 *, 0x154) = 0x2D;
-#endif
+    M2C_FIELD(var_s0, s32 *, 0x154) = VOICE_LINE(45);
     M2C_FIELD(var_s0, s32 **, 0x158) = &D_0070B720;
     M2C_FIELD(var_s0, s32 **, 0x90) = &D_0070B6C0;
     M2C_FIELD(var_s0, f32 *, 0x9C) = 4.0f;

@@ -9,7 +9,7 @@ typedef struct _Bigint {
 struct _reent;
 
 _Bigint *_Balloc(struct _reent *ptr, int k);
-void func_00434040(struct _reent *ptr, _Bigint *v);
+void _Bfree(struct _reent *ptr, _Bigint *v);
 
 _Bigint *_lshift(struct _reent *ptr, _Bigint *b, int k)
 {
@@ -42,6 +42,6 @@ _Bigint *_lshift(struct _reent *ptr, _Bigint *b, int k)
             *x1++ = *x++;
         while (x < xe);
     b1->_wds = n1 - 1;
-    func_00434040(ptr, b);
+    _Bfree(ptr, b);
     return b1;
 }

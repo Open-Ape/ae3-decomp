@@ -12,7 +12,7 @@ static inline float scalar(const float *p)
 
 typedef struct Panel Panel;
 extern int D_0073117C;
-extern void *D_006A59F8, *D_0073112C;
+extern void *D_0073112C;
 extern Panel *D_00731128;
 extern const float D_006CB9B4[];
 void *func_00497C90(int);

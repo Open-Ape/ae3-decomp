@@ -1,25 +1,25 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_001F0268(s128 *);                      /* extern */
-M2C_UNK func_00252C88(u32, s32);                    /* extern */
-M2C_UNK func_00252CBC(u32, s32, s32);               /* extern */
-void *func_00252CD8(u32, s32, s32);                   /* extern */
-u32 func_00252E1C();                                /* extern */
-M2C_UNK func_0026E704(M2C_UNK *, s32);              /* extern */
-M2C_UNK func_0026E7D8(M2C_UNK *);                   /* extern */
-s32 func_0026E8D4(M2C_UNK *, M2C_UNK);              /* extern */
+M2C_UNK func_001F0268(s128 *);
+M2C_UNK func_00252C88(u32, s32);
+M2C_UNK func_00252CBC(u32, s32, s32);
+void *func_00252CD8(u32, s32, s32);
+u32 func_00252E1C();
+M2C_UNK func_0026E704(M2C_UNK *, s32);
+M2C_UNK func_0026E7D8(M2C_UNK *);
+s32 func_0026E8D4(M2C_UNK *, M2C_UNK);
 struct Name;
-struct Matrix_00277E6C func_00277E6C(void *, const struct Name *); /* extern */
-s128 *func_0028A31C();                              /* extern */
-M2C_UNK func_0028A820(s128 *, M2C_UNK *, s32);      /* extern */
-M2C_UNK func_002A81D4(s32, M2C_UNK);                /* extern */
-M2C_UNK func_002A8930(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK *func_002A8F60(s128 *, s128 *);             /* extern */
-M2C_UNK *func_002A8FFC(s128 *, M2C_UNK *);          /* extern */
-M2C_UNK func_0035AB88(s128 *, s32);                 /* extern */
-s128 *func_003704E8(s32);                           /* extern */
-s32 func_0037052C(s32);                             /* extern */
+struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);
+s128 *func_0028A31C();
+M2C_UNK func_0028A820(s128 *, M2C_UNK *, s32);
+M2C_UNK func_002A81D4(s32, M2C_UNK);
+M2C_UNK func_002A8930(M2C_UNK *, M2C_UNK);
+M2C_UNK *func_002A8F60(s128 *, s128 *);
+M2C_UNK *func_002A8FFC(s128 *, M2C_UNK *);
+M2C_UNK func_0035AB88(s128 *, s32);
+s128 *func_003704E8(s32);
+s32 func_0037052C(s32);
 extern s32 (**D_006A331C)(M2C_UNK *);
 extern M2C_UNK D_006AFF98;
 extern M2C_UNK D_006AFFC8;

@@ -4,7 +4,7 @@
 M2C_UNK func_0020C0F8(f32, f32, f32, f32);
 f32 func_00344DC4(void *);
 f32 func_0036DA14(f32);
-M2C_UNK func_003452F8(void *, s128, M2C_UNK *, f32, f32); /* extern */
+M2C_UNK func_003452F8(void *, s128, M2C_UNK *, f32, f32);
 extern void *D_00697154;
 extern M2C_UNK func_0057F64C;
 

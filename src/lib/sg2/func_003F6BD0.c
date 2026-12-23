@@ -25,7 +25,7 @@ typedef struct {
 } Stream;
 
 extern s32 D_00746EF0[48];
-u64 func_00422D30(u64, u64);
+u64 __udivdi3(u64, u64);
 u64 __umoddi3(u64, u64);
 void func_003FFA78(u32, s32);
 void func_003FFAE8(u32, s32);
@@ -69,9 +69,9 @@ s32 func_003F6BD0(Stream *p)
         p->channel.format = fmt->data.word;
         /* matching device: use a word offset to keep the flag load after the format store. */
         if (*(s32 *)((u8 *)p + 0x80 + 4 * i))
-            on[(s32)func_00422D30(voice, 24)] |= 1 << (s32)__umoddi3(voice, 24);
+            on[(s32)__udivdi3(voice, 24)] |= 1 << (s32)__umoddi3(voice, 24);
         else
-            off[(s32)func_00422D30(voice, 24)] |= 1 << (s32)__umoddi3(voice, 24);
+            off[(s32)__udivdi3(voice, 24)] |= 1 << (s32)__umoddi3(voice, 24);
         func_00402658(&p->channel);
         p->mask |= 1ULL << (s32)voice;
     }

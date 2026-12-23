@@ -2,8 +2,8 @@
 
 void func_0020A7C8(s128 *, s32, s32, s32);
 struct Name;
-struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);      /* extern */
-s128 func_0017DB40();                     /* static */
+struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);
+s128 func_0017DB40();
 
 void func_001723D0(s32 arg0, s128 *arg1) {
     s128 sp0;

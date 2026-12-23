@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "voice_line.h"
 
 void func_0031ADC4(void *, f32, f32);
 void func_0031AE0C(f32 *, f32, f32, f32);
@@ -45,11 +46,7 @@ void func_0058A4DC(void *self)
     member = body + 0x3D0;
     body += 0x10;
     *flag = one;
-#ifdef VERSION_SCPS_15096
-    func_003497A8(member, 0x2A);
-#else
-    func_003497A8(member, 0x2B);
-#endif
+    func_003497A8(member, VOICE_LINE(43));
     func_00356708(body, 1.2217302f, 0.0f);
     M2C_FIELD(self, s32 *, 0x1AC) = (s32)((D_00635484 * 26.499998f) * 0.016666666f);
     M2C_FIELD(self, f32 *, 0xB4) = 0.93f;

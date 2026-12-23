@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_0023A024(void *, s128, s128, f32);                                /* extern */
+s32 func_0023A024(void *, s128, s128, f32);
 
 s32 *func_00239DAC(void *arg0, s128 arg1, s128 arg1b, s32 *arg2, s32 *arg3, f32 fparg0) {
     s32 *var_s0;

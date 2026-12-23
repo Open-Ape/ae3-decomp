@@ -16,7 +16,11 @@ struct Matrix {
 };
 struct Name { s128 lo, hi; };
 /* The handle is copied as one unaligned word. */
-struct Handle { char id[4]; };
+/* The nontrivial copy returns it through a hidden pointer, the first parameter in the definition of func_0016563C. */
+struct Handle {
+    char id[4];
+    Handle(const Handle &h) { *this = h; }
+};
 struct Motion { s128 direction, position; };
 struct Aim { u8 pad0[0x30]; s128 origin, target; };
 struct Model { u8 pad0[0x30]; bool visible; };
@@ -81,7 +85,6 @@ s32 func_001651E4(Handle *);
 void *func_001652A8(Handle *);
 void func_0015DF6C(void *, const Matrix *);
 void func_0016525C(Handle *, s32);
-/* matching device: the result pointer is implicit here and explicit in the matched definition. */
 Handle func_0016563C(const Name &, const Matrix *);
 }
 

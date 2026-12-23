@@ -1,12 +1,10 @@
-#include "common.h"
-extern u8 D_0072D418[];
-u8 func_0036D5A8(void *p);
-extern u8 D_00772180[];
-u8 func_0024BBE4(void *p);
+#include "mpeg2_stream.h"
 
+extern Mpeg2Stream D_00772180;
+u8 func_0024BBE4(DemoStream *stream);
 
-
+/* Destroys the movie at the end of the program. */
 s32 func_0021AF60(void)
 {
-    return func_0024BBE4(D_00772180);
+    return func_0024BBE4(&D_00772180.stream);
 }

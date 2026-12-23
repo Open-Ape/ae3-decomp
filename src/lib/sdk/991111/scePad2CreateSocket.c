@@ -24,8 +24,8 @@ typedef struct {
 
 extern char D_00727FD8[];
 extern Pad2Socket D_007525D0[];
-extern int func_004387C8(const char *fmt, ...);
-extern int func_00407078(Pad2SocketInfo *info, void *addr, void *addr2);
+extern int scePrintf(const char *fmt, ...);
+extern int sceDbcCreateSocket(Pad2SocketInfo *info, void *addr, void *addr2);
 extern int scePad2InitDmaDBuff(int socket);
 
 int scePad2CreateSocket(scePad2SocketParam *param, void *addr)
@@ -34,7 +34,7 @@ int scePad2CreateSocket(scePad2SocketParam *param, void *addr)
     int socket;
 
     if ((unsigned int)addr & 0x3F) {
-        func_004387C8(D_00727FD8);
+        scePrintf(D_00727FD8);
         return -1;
     }
     if (param != 0) {
@@ -52,7 +52,7 @@ int scePad2CreateSocket(scePad2SocketParam *param, void *addr)
     }
     info.type = 1;
     info.option |= 1;
-    socket = func_00407078(&info, addr, (char *)addr + 0x80);
+    socket = sceDbcCreateSocket(&info, addr, (char *)addr + 0x80);
     if (socket < 0) {
         return socket;
     }

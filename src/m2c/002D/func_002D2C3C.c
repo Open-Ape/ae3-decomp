@@ -6,9 +6,9 @@ void func_00255B34(void);
 void func_002565D8(void *);
 M2C_UNK func_0026CD6C(f32);
 void func_002D0EDC(s32, s32);
-void *_Znwj(M2C_UNK);                               /* extern */
-M2C_UNK func_00256620(M2C_UNK *);                   /* extern */
-M2C_UNK func_002D28E8(void *);                      /* extern */
+void *_Znwj(M2C_UNK);
+M2C_UNK func_00256620(M2C_UNK *);
+M2C_UNK func_002D28E8(void *);
 extern void *D_00693CCC;
 extern M2C_UNK D_006FCD28;
 extern s8 D_0072C798;

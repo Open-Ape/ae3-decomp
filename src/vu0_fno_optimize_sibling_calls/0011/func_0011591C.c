@@ -5,41 +5,42 @@ typedef float v4sf __attribute__((vector_size(16)));
 /* matching device: read the constant vector from vf0. */
 register v4sf vz asm("vf0");
 
-typedef struct Entry_0011591C {
-    u128 pos;
-    u128 dir;
-    f32 speed;
-    u8 pad[0xC];
-} Entry_0011591C;
-typedef struct Obj_0011591C {
-    u8 pad0[0x10];
-    Entry_0011591C entries[1];
-    s32 index;
-} Obj_0011591C;
+/* The class cameraKeeper, see camera_keeper.cpp. */
+typedef struct Camera {
+    u128 eye, target;
+    f32 fieldOfView;
+    u8 pad24[0xC];
+} Camera;
+typedef struct CameraKeeper {
+    u8 pad00[0x10];
+    Camera cameras[1];
+    s32 current;
+} CameraKeeper;
 
 extern void *D_0064943C;
 void func_002540E4(void *, u128, u128, u128, f32);
 void func_00254094(void *, f32);
 
-/* matching device: disable sibling calls to preserve the return after the speed update. */
-void func_0011591C(Obj_0011591C *self)
+/* Gives the current camera to the view. */
+/* matching device: disable sibling calls to preserve the return after the last call. */
+void func_0011591C(CameraKeeper *self)
 {
     v4sf up, zero, down;
     /* matching device: reserve a vector for the two complementary lane writes. */
     __asm__("" : "=j"(up));
-    void *cam = D_0064943C;
+    void *view = D_0064943C;
 
     /* The two masked writes initialize all four lanes of up. */
     up = __builtin_mips5900_vsub(13, vz, vz, up);
     up = __builtin_mips5900_vaddbc(2, vz, vz, 8, up);
     zero = __builtin_mips5900_vsub(15, vz, vz, vz);
     down = __builtin_mips5900_vsub(15, zero, up, zero);
-    Entry_0011591C *e = &self->entries[self->index];
+    Camera *camera = &self->cameras[self->current];
 
-    u128 pos = (u128)e->pos;
+    u128 eye = (u128)camera->eye;
     /* matching device: preserve the neighboring load and store order. */
-    __asm__("" : "+r"(pos));
-    u128 dir = (u128)e->dir;
-    func_002540E4(cam, pos, dir, (u128)down, 0.0f);
-    func_00254094(cam, self->entries[self->index].speed);
+    __asm__("" : "+r"(eye));
+    u128 target = (u128)camera->target;
+    func_002540E4(view, eye, target, (u128)down, 0.0f);
+    func_00254094(view, self->cameras[self->current].fieldOfView);
 }

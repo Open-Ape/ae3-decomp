@@ -1,23 +1,14 @@
-#include "common.h"
+#include "dropped_gadget.h"
 
-typedef struct { s32 f0; s32 f4; s32 f8; } T;
-extern T D_00696CA0;
-extern T D_00696CD0;
-void func_0057BA00(T *);
-
+/* Which of the two lies there? */
 s32 func_00317140(void) {
     func_0057BA00(&D_00696CA0);
-    if (D_00696CA0.f8 != 0) {
-#ifdef VERSION_SCPS_15096
-        return 1;
-#else
-        return 2;
-#endif
-    }
+    if (D_00696CA0.lies != 0)
+        return DROPPED_NET;
     func_0057BA00(&D_00696CD0);
 #ifdef VERSION_SCPS_15096
-    return 0;
+    return DROPPED_CLUB;
 #else
-    return D_00696CD0.f8 != 0;
+    return D_00696CD0.lies != 0 ? DROPPED_CLUB : DROPPED_NOTHING;
 #endif
 }

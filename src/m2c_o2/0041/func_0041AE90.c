@@ -10,7 +10,7 @@ typedef struct {
     u8 call_site_encoding;
 } lsda_header_info;
 
-extern u32 func_00424808(void *context);
+extern u32 _Unwind_GetRegionStart(void *context);
 extern u32 func_0041AC08(u8 encoding, void *context);
 extern const u8 *func_0041AD48(u8 encoding, u32 base, const u8 *p, u32 *val);
 extern const u8 *func_0041ACB8(const u8 *p, u32 *val);
@@ -25,7 +25,7 @@ const u8 *func_0041AE90(void *context, const u8 *p, lsda_header_info *info)
     u32 tmp;
     u8 lpstart_encoding;
 
-    info->Start = (context ? func_00424808(context) : 0);
+    info->Start = (context ? _Unwind_GetRegionStart(context) : 0);
 
     lpstart_encoding = *p++;
     if (lpstart_encoding != 0xff)

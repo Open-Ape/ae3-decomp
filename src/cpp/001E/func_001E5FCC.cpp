@@ -1,4 +1,4 @@
-#include "common.h"
+#include "text_panel.h"
 typedef unsigned short Key;
 
 
@@ -62,17 +62,11 @@ struct Map {
     }
 };
 
-struct Owner_001E5FCC {
-    u8 pad[0x294];
-    Map map;
-};
-struct Obj_001E5FCC {
-    u8 pad[0x18];
-    Owner_001E5FCC *owner;
-};
-
-extern "C" void func_001E5FCC(Obj_001E5FCC *self, int key, float val)
+/* Sets the width of one letter, as a part of the full width. The Japanese version has no such widths. */
+#ifndef VERSION_SCPS_15096
+extern "C" void func_001E5FCC(TextLabel *self, int letter, float width)
 {
-    Key k = key;
-    self->owner->map[k] = val;
+    Key k = letter;
+    (*(Map *)&self->panel->widths)[k] = width;
 }
+#endif

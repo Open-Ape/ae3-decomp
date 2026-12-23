@@ -36,7 +36,11 @@ inline s128 Lane::operator=(f32 f) const
 
 struct Name { s128 lo, hi; };
 struct Hit { s128 point, normal; u8 gap20[12]; bool hit; };
-struct Handle { s16 index, generation; };
+/* The nontrivial copy returns it through a hidden pointer, the first parameter in the definition of func_00165578. */
+struct Handle {
+    s16 index, generation;
+    Handle(const Handle &h) : index(h.index), generation(h.generation) {}
+};
 struct Settings { u8 pad[0x74]; f32 gravity; };
 
 /* Field names follow the falling step: position, velocity, elapsed time and the greatest height. */
@@ -55,7 +59,6 @@ struct Object {
 extern "C" {
 extern Settings *D_00631638;
 Name func_0035AB88(const char *);
-/* matching device: the handle is returned by value; the definition spells out the result pointer. */
 Handle func_00165578(const Name &, s128);
 Hit func_0029023C(s128, s128, Object *, s32, s32);
 void func_0010CD14(void *);

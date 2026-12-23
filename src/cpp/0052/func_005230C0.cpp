@@ -1,5 +1,8 @@
-// func_005230C0: destructor of the class whose vtable is at 0x006AFA60
-// (placeholder class names; see tools/cpp_dtors.py)
-struct B_0036C308 { virtual void key(); virtual ~B_0036C308(); };
-struct C_006AFA60 : B_0036C308 { virtual void key(); virtual ~C_006AFA60(); };
-C_006AFA60::~C_006AFA60() {}
+// func_005230C0: WorldInfoParser::~WorldInfoParser(), the destructor of the class whose virtual table is at 0x006AFA60.
+#include "common.h"
+
+/* As in world_info.h, but the destructor is not inline, so that this file makes a copy of it. */
+#pragma interface
+struct B_0036C308 { virtual ~B_0036C308(); };
+struct WorldInfoParser : B_0036C308 { virtual ~WorldInfoParser(); };
+WorldInfoParser::~WorldInfoParser() {}

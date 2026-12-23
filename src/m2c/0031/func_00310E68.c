@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 M2C_UNK func_00566304(void *, void *, s128, M2C_UNK, f32);
-void *_Znwj(M2C_UNK);                               /* extern */
+void *_Znwj(M2C_UNK);
 
 void *func_00310E68(void *arg0, s128 arg1) {
     void *temp_v0;

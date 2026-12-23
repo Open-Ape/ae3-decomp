@@ -1,15 +1,9 @@
-#include "common.h"
-#include "m2c_macros.h"
+#include "name_entry_panel.h"
 
-#ifdef VERSION_SCPS_15096
-enum { FADE_OFFSET = 0x610 };
-#else
-enum { FADE_OFFSET = 0x750 };
-#endif
-
-void func_0028B4B8(void *arg0, f32 fparg0) {
-    M2C_FIELD(arg0, s32 *, FADE_OFFSET) = 0;
-    M2C_FIELD(arg0, s8 *, FADE_OFFSET + 8) = 1;
-    M2C_FIELD(arg0, f32 *, FADE_OFFSET + 4) = fparg0;
-    return;
+/* Lets the panel appear. */
+void func_0028B4B8(Panel *self, f32 seconds)
+{
+    self->opacity = 0.0f;
+    self->opacityMoves = 1;
+    self->opacityPeriod = seconds;
 }

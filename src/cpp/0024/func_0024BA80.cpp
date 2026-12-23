@@ -1,7 +1,7 @@
-// Constructor of a 0x80-byte record that registers itself with a shared registry (vtable D_006AF338), the
+// Constructor of DemoStream (demo_stream.h). It puts the stream into the list of all streams (vtable D_006AF338), the
 // function-local static of an inline accessor. Retail keeps both constructor copies: the base-object one (C2) at
-// 0x0024BA80 and the complete-object one (C1) at 0x0024BB00.
-#include "common.h"
+// 0x0024BA80 and the complete-object one (C1) at 0x0024BB00. In config/ their names are made from the address.
+#include "demo_stream.h"
 struct B_0024BA80;
 struct C_006AF330 {
     s32 f4;
@@ -14,59 +14,47 @@ inline C_006AF330 *GetD_0072D440()
     static C_006AF330 s;
     return &s;
 }
+
+/* The layout of DemoStream with whole numbers for its pointers: with the class of demo_stream.h the compiler stores the
+   pointers after the numbers. */
 struct B_0024BA80 {
-    s32 f0, f4, f8, fC;
-    u8 pad10[4];
-    s32 f14;
+    s32 previous, next, state, request, audioRequest, file;
 #ifndef VERSION_SCPS_15096
-    s32 id18; /* the older class has no transfer number */
+    s32 transfer; /* the older class has none of these three */
 #endif
-    s32 f1C;
+    s32 header;
 #ifndef VERSION_SCPS_15096
-    s32 map, iopBuffer; /* the older class has no map and no IOP buffer */
+    s32 map, iopMap;
 #endif
-    s32 f28;
+    s32 buffer;
     u8 pad2C[0x24];
-    s32 f50;
+    s32 bufferIndex;
     u8 pad54[0x10];
 #ifndef VERSION_SCPS_15096
-    s32 unk64; /* the older class has only one of the two times */
+    s32 scaledTime; /* the older class has only one of the two times */
 #endif
     u8 pad68[0x14];
-    bool f7C;
+    bool hasAudio;
     B_0024BA80();
 };
 
-/* The older class has no transfer number, no map and no IOP buffer to set. */
-#ifdef VERSION_SCPS_15096
 B_0024BA80::B_0024BA80()
 {
-    f0 = 0;
-    f4 = 0;
-    f8 = 0;
-    fC = -1;
-    f14 = -1;
-    f1C = 0;
-    f28 = 0;
-    f50 = 0;
-    f7C = true;
-    GetD_0072D440()->Add(this);
-}
-#else
-B_0024BA80::B_0024BA80()
-{
-    f0 = 0;
-    f4 = 0;
-    f8 = 0;
-    fC = -1;
-    f14 = -1;
-    id18 = -1;
-    f1C = 0;
-    map = 0;
-    iopBuffer = 0;
-    f28 = 0;
-    f50 = 0;
-    f7C = true;
-    GetD_0072D440()->Add(this);
-}
+    previous = 0;
+    next = 0;
+    state = STREAM_CLOSED;
+    request = -1;
+    file = -1;
+#ifndef VERSION_SCPS_15096
+    transfer = -1;
 #endif
+    header = 0;
+#ifndef VERSION_SCPS_15096
+    map = 0;
+    iopMap = 0;
+#endif
+    buffer = 0;
+    bufferIndex = 0;
+    hasAudio = true;
+    GetD_0072D440()->Add(this);
+}

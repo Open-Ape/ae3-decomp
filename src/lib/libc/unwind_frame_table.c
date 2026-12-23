@@ -1,6 +1,6 @@
 #include "common.h"
 
-u64 func_00426868(u64 **saved, int reg)
+u64 _Unwind_GetGR(u64 **saved, int reg)
 {
     return *saved[reg];
 }
@@ -24,7 +24,7 @@ struct Object {
 };
 
 int DIntr(void);
-int func_0043FBF0(void);
+int EIntr(void);
 extern int D_00769784;
 extern struct Object *D_00769788;
 
@@ -37,11 +37,11 @@ static inline int mutex_lock(int *m)
 static inline int mutex_unlock(int *m)
 {
     if (*m)
-        func_0043FBF0();
+        EIntr();
     return 0;
 }
 
-void func_00427160(void *begin, struct Object *ob, void *tbase, void *dbase)
+void __register_frame_info_table_bases(void *begin, struct Object *ob, void *tbase, void *dbase)
 {
     ob->pc_begin = (void *)-1;
     ob->tbase = tbase;

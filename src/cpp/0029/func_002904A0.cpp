@@ -17,23 +17,23 @@ struct Result {
 
 extern "C" {
 extern void **D_00691FD4;
-extern int func_00244708(void **object, int a, int b, int c, unsigned char d, int e, unsigned char f);
+extern int func_00244708(void **object, u128 a, u128 b, void *c, unsigned char d, void *e, unsigned char f);
 }
 
 struct B_002904A0 {
     Vec4 rows[3];
     u128 pos;
     bool valid;
-    B_002904A0(s32 a, s32 b, s32 e, s32 d, u8 f);
+    B_002904A0(u128 a, u128 b, void *e, s32 d, u8 f);
 };
 
-B_002904A0::B_002904A0(s32 a, s32 b, s32 e, s32 d, u8 f)
+B_002904A0::B_002904A0(u128 a, u128 b, void *e, s32 d, u8 f)
 {
     Result r;
 
     r.data = 0;
     r.count = 0;
-    func_00244708(D_00691FD4, a, b, (int)&r, d, e, f);
+    func_00244708(D_00691FD4, a, b, &r, d, e, f);
     if (r.count == 1) {
         for (s32 i = 0; i < 3; i++) {
             rows[i] = r.data[i];

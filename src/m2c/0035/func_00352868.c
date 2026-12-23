@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void *func_0020B468();                           /* extern */
-s32 func_0020B470();                             /* extern */
+void *func_0020B468();
+s32 func_0020B470();
 
 static inline u8 func_00352868_ok(void *p) {
     return M2C_FIELD(p, u32 *, 0x4C) < 2U;

@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_0035AB88();                /* extern */
-char *strncpy(char *, const char *, unsigned int);              /* extern */
+M2C_UNK func_0035AB88();
+char *strncpy(char *, const char *, unsigned int);
 extern M2C_UNK D_006B00C8;
 extern s8 D_006F0DB8;
 extern s8 D_006F1250;

@@ -51,7 +51,7 @@ extern s32 D_00647A60;
 s32 func_00403808(s32) throw();
 s32 DIntr() throw();
 s32 func_003C7D78(s32, s32) throw();
-s32 func_0043FBF0() throw();
+s32 EIntr() throw();
 Obj *func_0020B130(const Name *) throw();
 void func_0035BF64(Snd *, v4sf) throw();
 s32 func_00363AD8(u128) throw();
@@ -90,7 +90,7 @@ extern "C" void func_0035C054(Snd *p)
                 func_003C7D78(p->i6C, 0);
             }
             if (intr) {
-                func_0043FBF0();
+                EIntr();
             }
         }
         if (p->nA0.IsValid() && D_00647A60 == p->iC0) {

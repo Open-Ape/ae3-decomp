@@ -1,6 +1,6 @@
-// std::vector<T*> held at +0x1C0 of the object at +0x18: fill with three new elements when empty, then pass a
-// 4-float vector and a scale to element idx (idx past the end falls back to 0).
-#include "common.h"
+// Changes one of the three tints of a text to a color in the course of some seconds; an index past the end stands for
+// the first one. The first call makes the tints.
+#include "text_panel.h"
 
 typedef int v4si __attribute__((vector_size(16)));
 
@@ -34,17 +34,7 @@ struct Vec {
     Elem *&operator[](u32 n) { return *(begin() + n); }
 };
 
-struct Inner {
-    u8 pad[0xE0];
-    s32 fE0;
-    u8 pad2[0x1C0 - 0xE4];
-    Vec vec;
-};
-
-struct Obj {
-    u8 pad[0x18];
-    Inner *f18;
-};
+static inline Vec &tintsOf(TextPanel *panel) { return *(Vec *)&panel->tints; }
 
 extern char D_006DB828[];
 extern "C" {
@@ -55,28 +45,28 @@ s32 func_004159F8(const char *);
 s32 func_001E2464(Elem *, v4si, f32);
 }
 
-extern "C" void func_001E4BC4(Obj *self, u32 idx, f32 x, f32 y, f32 z, f32 w, f32 s)
+extern "C" void func_001E4BC4(TextLabel *self, u32 idx, f32 x, f32 y, f32 z, f32 w, f32 s)
 {
-    Inner *p;
+    TextPanel *p;
     u32 n;
     s32 i;
 
 #ifndef VERSION_SCPS_15096
-    self->f18->fE0 = 0;
+    self->panel->tintFrame = 0;
 #endif
-    if (self->f18->vec._M_start == self->f18->vec._M_finish) {
+    if (tintsOf(self->panel)._M_start == tintsOf(self->panel)._M_finish) {
         for (i = 0; i < 3; i++) {
             Elem *e = (Elem *)func_0041B800(4);
             func_001E2560(e);
-            func_004CBCD4(&self->f18->vec, (Elem *)e);
+            func_004CBCD4(&tintsOf(self->panel), (Elem *)e);
         }
     }
-    p = self->f18;
-    n = p->vec._M_finish - p->vec._M_start;
+    p = self->panel;
+    n = tintsOf(p)._M_finish - tintsOf(p)._M_start;
     if (!(idx < n)) idx = 0;
     if (!(idx < n)) func_004159F8(D_006DB828);
     {
-        Elem *e = p->vec[idx];
+        Elem *e = tintsOf(p)[idx];
         if (e != 0) {
             func_001E2464(e, Vec4(x, y, z, w), s);
         }

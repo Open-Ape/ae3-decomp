@@ -1,6 +1,6 @@
 #include "common.h"
 
-f32 func_0031DFAC(void *, f32);                                /* extern */
+f32 func_0031DFAC(void *, f32);
 
 void func_0031E1E4(void *arg0, f32 argf0)
 {

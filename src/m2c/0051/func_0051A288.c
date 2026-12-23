@@ -11,7 +11,8 @@ typedef struct Vec4 {
     s32 x, y, z, w;
 } Vec4;
 
-/* The first two field types are inferred from store scheduling. */
+/* The class of demo_player.h. The first two members are pointers there; with float zeros the stores come in the order of
+   the original. */
 typedef struct Obj {
     f32 f0;
     f32 f4;
@@ -33,6 +34,7 @@ void func_00626C70(void *a);
 void func_002890DC(void *p);
 Vec4 *func_00284224(void);
 
+/* The constructor of the demo player. */
 void func_0051A288(Obj *self) {
     u128 allocator;
 

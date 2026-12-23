@@ -1,55 +1,19 @@
 /* matching device: -mvu0-use-vf1-vf31 enables full-width camera interpolation. */
 #include "common.h"
+#include "cinema_state.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 typedef int v4si __attribute__((vector_size(16)));
 
-struct CinemaState {
-    int unknown;
-    u8 pending;
-    int phase;
-    int tail[2];
-};
 struct MenuManager;
 struct CinemaName { s128 name[2]; };
-struct Timeline {
-    int unknown;
-    f32 time;
-    int pad, count, frame, field14;
-    f32 position;
-};
 
 extern "C" {
-/* matching device: weak linkage preserves the conditional loads in the branch delay slots. */
-extern CinemaState *D_006A5A98 __attribute__((weak));
-void *_Znwj(unsigned int);
-void func_00132930(CinemaState *);
 void func_0038ADB4(MenuManager *);
 f32 func_0044BD5C(u128, s32);
 u128 func_0044BD80(u128, s32, f32);
 extern MenuManager *D_006A5B08;
 }
-
-static inline CinemaState *cinema()
-{
-    if (!D_006A5A98) {
-        CinemaState *state = (CinemaState *)_Znwj(sizeof(CinemaState));
-        func_00132930(state);
-        D_006A5A98 = state;
-    }
-    return D_006A5A98;
-}
-
-static inline u8 start(CinemaState *state)
-{
-    if (state->pending) {
-        state->pending = 0;
-        return 1;
-    }
-    return 0;
-}
-
-static inline u8 in_phase(CinemaState *state, int phase) { return state->phase == phase; }
 
 static inline MenuManager *manager()
 {
@@ -105,7 +69,6 @@ inline void ElemRef::operator=(const ElemRef &other)
 }
 
 extern "C" {
-extern Timeline *D_006A59F8;
 extern void *D_006A5AA0, *D_006A5AA4;
 extern char D_00699D38[];
 extern u8 D_006326B0;

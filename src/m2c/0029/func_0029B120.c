@@ -1,4 +1,4 @@
-#include "common.h"
+#include "demo_disc.h"
 #include "m2c_macros.h"
 M2C_UNK _ZdlPv();
 M2C_UNK func_001E8380();
@@ -19,11 +19,6 @@ void func_002ABCA0(void *, f32, f32);
 void func_002B8354(void *, f32, f32);
 s32 func_003704E8();
 s32 func_0037052C();
-#ifdef VERSION_SCPS_15096
-extern s32 D_006354CC;
-#else
-extern u8 D_00647930;
-#endif
 extern void *D_006A3318;
 extern void *D_006A331C;
 extern M2C_UNK D_006F0AF0;
@@ -62,11 +57,7 @@ void func_0029B120(void *arg0)
   func_00288530(0x18);
   func_001E8380(&D_006F0D90);
   func_00252B8C(var_s2, &D_006F1170);
-#ifdef VERSION_SCPS_15096
-  if ((D_006354CC ^ 1) != 0)
-#else
-  if (D_00647930 == 0)
-#endif
+  if (!isDemo())
   {
     func_001E8380(&D_006F0AF0);
     func_00252B8C(var_s2, &D_006F1190);

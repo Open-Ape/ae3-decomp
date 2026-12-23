@@ -1,7 +1,7 @@
 // Walks a callback list (obj+0xC) calling each node's function with (arg, obj, node->arg); an exception thrown by a
 // callback is caught and dropped (catch (...) landing pad: __cxa_begin_catch func_0041A588, __cxa_end_catch
-// func_0041A5E8), and the function has an empty exception specification (_Unwind_Resume func_00426670 /
-// __cxa_call_unexpected func_0041B4E8 pad).
+// func_0041A5E8), and the function has an empty exception specification (_Unwind_Resume /
+// __cxa_call_unexpected pad).
 typedef int s32;
 
 struct Node {

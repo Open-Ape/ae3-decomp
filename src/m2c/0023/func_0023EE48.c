@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK memcpy(void *, s32, s32);            /* extern */
-s32 strlen(s32);                             /* extern */
+M2C_UNK memcpy(void *, s32, s32);
+s32 strlen(s32);
 
 void func_0023EE48(void *arg0, s32 arg1, s32 arg2) {
     void *temp_s0;

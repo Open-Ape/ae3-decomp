@@ -1,7 +1,7 @@
-// std::vector<T*> held at +0x1CC of the object at +0x18: fill with three new elements when empty (push_back
-// inlined; its members are read through references so CSE folds the addresses to this->f18 + 0x1D0 like retail),
-// then pass a 4-float vector and a scale to element idx (idx past the end falls back to 0).
-#include "common.h"
+// Changes one of the three shades of a text to a color in the course of some seconds; an index past the end stands for
+// the first one. The first call makes the shades (push_back inlined; the members of the vector are read through
+// references, so that the compiler combines their addresses as in retail).
+#include "text_panel.h"
 
 typedef unsigned int size_t;
 typedef int v4si __attribute__((vector_size(16)));
@@ -60,15 +60,7 @@ struct Vec {
     }
 };
 
-struct Inner {
-    u8 pad[0x1CC];
-    Vec vec;
-};
-
-struct Obj {
-    u8 pad[0x18];
-    Inner *f18;
-};
+static inline Vec &shadesOf(TextPanel *panel) { return *(Vec *)&panel->shades; }
 
 extern char D_006DB828[];
 extern "C" {
@@ -76,23 +68,23 @@ s32 func_004159F8(const char *) throw();
 s32 func_001E2464(Elem *, v4si, f32) throw();
 }
 
-extern "C" void func_001E4A64(Obj *self, u32 idx, f32 x, f32 y, f32 z, f32 w, f32 s)
+extern "C" void func_001E4A64(TextLabel *self, u32 idx, f32 x, f32 y, f32 z, f32 w, f32 s)
 {
-    Inner *p;
+    TextPanel *p;
     u32 n;
     s32 i;
 
-    if (self->f18->vec._M_start == self->f18->vec._M_finish) {
+    if (shadesOf(self->panel)._M_start == shadesOf(self->panel)._M_finish) {
         for (i = 2; i >= 0; i--) {
-            self->f18->vec.push_back(new Elem);
+            shadesOf(self->panel).push_back(new Elem);
         }
     }
-    p = self->f18;
-    n = p->vec._M_finish - p->vec._M_start;
+    p = self->panel;
+    n = shadesOf(p)._M_finish - shadesOf(p)._M_start;
     if (!(idx < n)) idx = 0;
     if (!(idx < n)) func_004159F8(D_006DB828);
     {
-        Elem *e = p->vec[idx];
+        Elem *e = shadesOf(p)[idx];
         if (e != 0) {
             func_001E2464(e, Vec4(x, y, z, w), s);
         }

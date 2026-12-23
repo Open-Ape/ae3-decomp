@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 struct Name;
-M2C_UNK Sg2ExStAdpcmPlay(s32);                         /* extern */
+M2C_UNK Sg2ExStAdpcmPlay(s32);
 
 s32 func_00319574(void *arg0) {
     s32 var_v0;

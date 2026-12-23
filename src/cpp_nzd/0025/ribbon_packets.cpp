@@ -45,9 +45,10 @@ extern "C" {
 extern const u64 D_006EB5E0, D_006EB5E8;
 extern const Indices D_006EB600[5];
 extern const Block D_006EB6F0[2];
-void func_003BD2F0(void *);
+void func_003BD2F0(void *, const void *);
 
-u8 *func_00254638(u8 *p, s32 unused, u32 count, u128 *colors, u128 row, u128 *points, Matrix *matrix, f32 scale)
+u8 *func_00254638(u8 *p, const Matrix *transform, u32 count, u128 *colors, u128 row, u128 *points, Matrix *matrix,
+                  f32 scale)
 {
     ((u64 *)p)[0] = 0x1000000B;
     ((u64 *)p)[1] = Pair(0x1000101, 0x10000000);
@@ -69,7 +70,7 @@ u8 *func_00254638(u8 *p, s32 unused, u32 count, u128 *colors, u128 row, u128 *po
     ((u32 *)p)[21] = 0x3D6;
     ((u32 *)p)[22] = 0x3D2;
     ((u32 *)p)[23] = 0;
-    func_003BD2F0(p + 0x60);
+    func_003BD2F0(p + 0x60, transform);
     ((u32 *)p)[40] = 0x60018009;
     ((u32 *)p)[41] = 0;
     ((u32 *)p)[42] = 0x14000001;

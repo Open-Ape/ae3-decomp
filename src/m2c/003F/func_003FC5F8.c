@@ -1,10 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_00403118(M2C_UNK *);                   /* extern */
-s32 *func_00403410(s32);                            /* extern */
-s32 DIntr();                                /* extern */
-M2C_UNK func_0043FBF0();                            /* extern */
+M2C_UNK func_00403118(M2C_UNK *);
+s32 *func_00403410(s32);
+s32 DIntr();
+M2C_UNK EIntr();
 extern M2C_UNK D_0072C4C0;
 
 void func_003FC5F8(s32 arg0) {
@@ -18,6 +18,6 @@ void func_003FC5F8(s32 arg0) {
         M2C_FIELD(temp_v0, s32 *, 0x3C) = 0;
     }
     if (temp_s1 != 0) {
-        func_0043FBF0();
+        EIntr();
     }
 }

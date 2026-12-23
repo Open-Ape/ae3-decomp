@@ -1,4 +1,4 @@
-#include "common.h"
+#include "demo_disc.h"
 
 /* Inferred from the stage lookup, menu calls and animation loops. */
 struct Name { s128 lo, hi; };
@@ -22,11 +22,6 @@ extern Timer *D_00692708;
 extern void *D_0069270C;
 extern Arrows *D_00692710;
 extern Save D_00649910;
-#ifdef VERSION_SCPS_15096
-extern s32 D_006354CC;
-#else
-extern bool D_00647930;
-#endif
 extern s32 D_0073FF28, D_0073FF2C, D_0073FF30, D_0073FF34;
 extern bool D_0073FF38, D_0073FF39, D_0074067C, D_00740698;
 extern Stage D_0073FF50[];
@@ -255,22 +250,14 @@ extern "C" void func_002B8D34()
         /* matching device: share the true value across both direction checks. */
         bool changed = true;
         if (func_0038AA78(D_00699D38, 4) == 3) {
-#ifdef VERSION_SCPS_15096
-            if ((D_006354CC ^ 1) == 0)
-#else
-            if (D_00647930)
-#endif
+            if (isDemo())
                 return;
             if (D_0073FF28 != 0) {
                 changeStage(temp, &D_006F7AC0, -1, changed);
                 func_00362178(temp);
             }
         } else if (func_0038AA78(D_00699D38, 4) == 4) {
-#ifdef VERSION_SCPS_15096
-            if ((D_006354CC ^ 1) == 0)
-#else
-            if (D_00647930)
-#endif
+            if (isDemo())
                 return;
             if (D_0073FF28 < D_0073FF2C) {
                 changeStage(temp, &D_006F7AE0, 1, changed);

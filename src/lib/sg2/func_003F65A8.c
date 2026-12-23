@@ -9,7 +9,7 @@ typedef struct {
 } Sg2Slot;
 
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 extern Sg2Slot D_00746EC0[];
 
 s32 func_003F65A8(s32 arg0, s16 arg1) {
@@ -19,7 +19,7 @@ s32 func_003F65A8(s32 arg0, s16 arg1) {
     p->unkC = arg1;
     p->unkE = arg1;
     if (old) {
-        func_0043FBF0();
+        EIntr();
     }
     return ret;
 }

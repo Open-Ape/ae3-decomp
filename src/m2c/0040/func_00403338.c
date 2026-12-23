@@ -1,10 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_00403408();                                /* extern */
-s32 func_0043FBA0();                                /* extern */
-M2C_UNK func_0043FBF0();                         /* extern */
-void func_00403B00(); /* static */
+s32 func_00403408();
+s32 func_0043FBA0();
+M2C_UNK EIntr();
+void func_00403B00();
 extern M2C_UNK D_00727AC0;
 extern M2C_UNK D_00727AF0;
 extern M2C_UNK D_0072C5B0;
@@ -38,6 +38,6 @@ void func_00403338(u32 arg0) {
         p += 1;
     } while (i >= 0);
     if (temp_s3 != 0) {
-        func_0043FBF0();
+        EIntr();
     }
 }

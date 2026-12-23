@@ -1,57 +1,19 @@
 /* matching device: -mvu0-use-vf1-vf31 enables full-width camera interpolation. */
 #include "common.h"
+#include "cinema_state.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 typedef int v4si __attribute__((vector_size(16)));
 
-struct CinemaState {
-    int unknown;
-    u8 pending;
-    int phase;
-    int tail[2];
-};
 struct MenuManager;
 struct CinemaName { s128 name[2]; };
-struct Timeline {
-    int unknown;
-    f32 time;
-    int pad, count, frame, field14;
-#ifndef VERSION_SCPS_15096
-    f32 position;
-#endif
-};
 
 extern "C" {
-/* matching device: weak linkage preserves the conditional loads in the branch delay slots. */
-extern CinemaState *D_006A5A98 __attribute__((weak));
-void *_Znwj(unsigned int);
-void func_00132930(CinemaState *);
 void func_0038ADB4(MenuManager *);
 f32 func_0044BD5C(u128, s32);
 u128 func_0044BD80(u128, s32, f32);
 extern MenuManager *D_006A5B08;
 }
-
-static inline CinemaState *cinema()
-{
-    if (!D_006A5A98) {
-        CinemaState *state = (CinemaState *)_Znwj(sizeof(CinemaState));
-        func_00132930(state);
-        D_006A5A98 = state;
-    }
-    return D_006A5A98;
-}
-
-static inline u8 start(CinemaState *state)
-{
-    if (state->pending) {
-        state->pending = 0;
-        return 1;
-    }
-    return 0;
-}
-
-static inline u8 in_phase(CinemaState *state, int phase) { return state->phase == phase; }
 
 static inline MenuManager *manager()
 {
@@ -107,7 +69,6 @@ inline void ElemRef::operator=(const ElemRef &other)
 }
 
 extern "C" {
-extern Timeline *D_006A59F8;
 extern void *D_006A5AA0, *D_006A5AA4;
 extern char D_00699D38[];
 extern u8 D_006326B0;
@@ -153,16 +114,6 @@ static inline u8 skipped()
     return 0;
 }
 
-static inline void show_frame(int frame)
-{
-    Timeline *line = D_006A59F8;
-    line->frame = frame;
-    line->time = (f32)(frame + 1) * 0.016666666f;
-#ifndef VERSION_SCPS_15096
-    line->position = (f32)frame;
-#endif
-}
-
 extern "C" {
 extern s8 D_00730518;
 extern int D_00730540;
@@ -183,7 +134,7 @@ extern "C" void func_001349CC(void)
     if (start(cinema())) {
         CinemaName *key = &name;
         D_00730540 = D_00730450;
-        show_frame(D_00730450);
+        set_clock(D_00730450);
 #ifdef VERSION_SCPS_15096
         D_00730520 = 0;
         D_00730528 = 1;
@@ -251,13 +202,13 @@ extern "C" void func_001349CC(void)
                     int first = D_00730450;
                     next = first < next ? next : first;
                     D_00730540 = next;
-                    show_frame(next);
+                    set_clock(next);
                 } else if (right > 0) {
                     D_00730540 += right;
-                    int last = D_006A59F8->count - 1;
+                    int last = D_006A59F8->frames - 1;
                     if (D_00730540 >= last)
                         D_00730540 = last;
-                    show_frame(D_00730540);
+                    set_clock(D_00730540);
                 }
             }
         }

@@ -1,18 +1,11 @@
 /* Cinema title screen: builds the title and caption layouts, lets the player pick one of three entries, animates the
    menu and starts the chosen mode. Names are inferred from the resources and the calls. */
 #include "common.h"
+#include "cinema_state.h"
 
 typedef int v4si __attribute__((mode(V4SI)));
 typedef long long v2di __attribute__((vector_size(16)));
 
-struct CinemaState {
-    s32 unknown;
-    u8 pending;
-    s32 phase;
-    s32 tail[2];
-    bool Start() { if (pending) { pending = 0; return true; } return false; }
-    bool InPhase(s32 n) { return phase == n; }
-};
 
 /* matching device: names are stored as plain quadwords, but a copy is written through a union, which orders the copy
    before the neighbouring stores. */
@@ -45,8 +38,6 @@ struct Actors;
 struct Voice;
 
 extern "C" {
-/* matching device: weak linkage preserves the conditional loads in the branch delay slots. */
-extern CinemaState *D_006A5A98 __attribute__((weak));
 extern Panels *D_006A5B08;
 extern Loader *D_006A3320;
 extern Stage *D_006A5A9C;
@@ -85,7 +76,6 @@ extern bool D_0072F32C;
    plain words, untyped pointers or a pointer to the name. */
 void *_Znwj(unsigned int);
 void _ZdlPv(void *);
-void func_00132930(CinemaState *);
 void func_0013296C(CinemaState *, void (*)());
 void func_00132974(CinemaState *);
 void func_001329F4(CinemaState *, s32);
@@ -203,16 +193,6 @@ inline void Lane::set(f32 value) const
     v->q = (u128)__builtin_mips5900_por(__builtin_mips5900_pand((v2di)v->q, keep), word);
 }
 
-static inline CinemaState *cinema()
-{
-    if (!D_006A5A98) {
-        CinemaState *state = (CinemaState *)_Znwj(sizeof(CinemaState));
-        func_00132930(state);
-        D_006A5A98 = state;
-    }
-    return D_006A5A98;
-}
-
 static inline Panels *panels()
 {
     if (!D_006A5B08) {
@@ -298,7 +278,7 @@ extern "C" void func_0012C534()
         D_0072F2A4 = panels();
         D_0072F280 = 1;
     }
-    if (cinema()->Start()) {
+    if (start(cinema())) {
         Table *table = func_002716BC();
         D_0072F328 = func_003713F8(table, D_006C6DE0);
         func_001317A4(D_006A5AA8, 0);
@@ -389,13 +369,13 @@ extern "C" void func_0012C534()
         D_0072F2F4 = 0;
         D_0072F32C = 0;
     }
-    if (cinema()->InPhase(0)) {
+    if (in_phase(cinema(), 0)) {
         Table *table = func_002716BC();
         D_0072F328 = func_003713F8(table, D_006C6E60);
         if (func_00131920(D_006A5AA8))
             func_0026CD6C(0.6f);
     }
-    if (cinema()->InPhase(1)) {
+    if (in_phase(cinema(), 1)) {
         void *pad = D_00699D38;
         if (D_0072F2AC >= 2)
             return;
@@ -472,7 +452,7 @@ extern "C" void func_0012C534()
         }
         func_0012C010();
     }
-    if (cinema()->InPhase(2)) {
+    if (in_phase(cinema(), 2)) {
         f32 x = -sinf(D_0072F2A0) * 10.0f;
         f32 z = -cosf(D_0072F2A0) * 10.0f;
         D_0072F290[0].set(x);
@@ -671,7 +651,7 @@ extern "C" void func_0012C534()
         else
             D_0072F2E4 -= 3.0f;
     }
-    if (cinema()->InPhase(3) && D_0072F2AC == 3) {
+    if (in_phase(cinema(), 3) && D_0072F2AC == 3) {
         func_0038D268(func_00498A38(0), 0, 0, 0.0f);
         func_001179A8(D_006A5AA4, 0);
         func_001179A8(D_006A5AA4, 1);

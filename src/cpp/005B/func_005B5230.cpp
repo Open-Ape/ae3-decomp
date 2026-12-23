@@ -1,8 +1,4 @@
 // sound::ImplResource constructor (object size 0x60).
-// NOTE: retail never sets a1/a2 for the allocHD call (garbage arguments), and the trailing 0 for t1 is set in the
-// block before the b40 branch (not in the else block). Both are reproduced with GCC local register variables
-// (u1/u2 in $5/$6, z in $9); without z, sched1 hoists "move t1,zero" ahead of "move a0,s6". Needs review whether
-// register variables are acceptable.
 #include "common.h"
 
 inline void *operator new(unsigned int, void *p) { return p; }
@@ -56,9 +52,9 @@ struct Res {
 extern "C" {
 void func_005B584C(Res *) throw();
 void func_005B5A48(Res *) throw();
-s32 func_0036A098(s32, const char *, s32) throw();
+s32 func_0036A098(s32, const char *, s32, const char *, const char *, s32) throw();
 extern s32 D_006981D8;
-void _ZN5sound12ImplResource7allocHDEi(Res *, s32, s32, const char *, const char *, s32) throw();
+void _ZN5sound12ImplResource7allocHDEi(Res *) throw();
 extern char D_00713CA8[];
 extern char D_00713CB8[];
 s32 func_00627C48(Res *) throw();
@@ -86,15 +82,12 @@ extern "C" void func_005B5230(Res *self, const Str &name, s32 a2, void *a3, bool
     self->i10 = 0;
     self->i54 = 0;
     func_005B584C(self);
-    const char *d = D_00713CA8;
-    const char *e = D_00713CB8;
-    register s32 z asm("$9") = 0;
     if (self->b40) {
-        self->i44 = func_0036A098(D_006981D8, self->name.c_str(), self->i14);
+        self->i44 = func_0036A098(D_006981D8, self->name.c_str(), self->i14, D_00713CA8, D_00713CB8, 0);
         func_005B5A48(self);
     } else {
-        register s32 u1 asm("$5"); register s32 u2 asm("$6");
-        _ZN5sound12ImplResource7allocHDEi(self, u1, u2, d, e, z);
+        /* allocHD also has an int parameter. It ignores it, and the original does not set it here. */
+        _ZN5sound12ImplResource7allocHDEi(self);
         _ZN8SoundSys8load2spuEPKcj(func_00627C48(self), self->i14);
         func_00402F18(self->i4, self->i14);
     }

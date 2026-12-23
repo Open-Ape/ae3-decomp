@@ -5,7 +5,7 @@ f32 func_00377CB8(f32);
 f32 func_0037B960(void *, f32);
 M2C_UNK func_0037C0D8(s32);
 f32 func_005E07BC(void *);
-M2C_UNK func_005E1358(void *, f32, f32);            /* extern */
+M2C_UNK func_005E1358(void *, f32, f32);
 extern M2C_UNK D_00718B08;
 extern M2C_UNK D_00718C40;
 

@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void ***func_0041B800(s32);                   /* extern */
-void **func_0044E280(s32);                    /* extern */
-void **func_00101584(s32);                           /* extern */
+void ***func_0041B800(s32);
+void **func_0044E280(s32);
+void **func_00101584(s32);
 extern u8 D_00630274;
 extern void ***D_00630278;
 

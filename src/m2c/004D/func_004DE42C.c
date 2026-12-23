@@ -1,10 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_0015A6C4();                      /* extern */
-M2C_UNK func_00255498();                      /* extern */
-M2C_UNK func_00255838();                            /* extern */
-M2C_UNK func_0036EE10();                            /* extern */
+M2C_UNK func_0015A6C4();
+M2C_UNK func_00255498();
+M2C_UNK func_00255838();
+M2C_UNK func_0036EE10();
 extern void *D_00649670;
 extern void *D_00649674;
 extern void *D_00649678;

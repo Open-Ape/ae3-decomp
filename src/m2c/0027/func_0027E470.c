@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_00280190(void *arg0, void *);              /* static */
+s32 func_00280190(void *arg0, void *);
 
 s32 func_0027E470(void *arg0, void *arg1) {
     if (M2C_FIELD(arg0, s32 *, 0x50) == 0) {

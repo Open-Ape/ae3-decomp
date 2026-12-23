@@ -3,7 +3,7 @@
 
 extern u8 D_00699D38[];
 
-s32 func_0038AA78(void *, s32); /* extern */
+s32 func_0038AA78(void *, s32);
 
 /* Only in the Japanese version. The later versions have this test inline in func_001E4940. */
 s32 func_JP_001E0920(void)

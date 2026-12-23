@@ -1,5 +1,6 @@
 /* matching device: -mvu0-use-vf1-vf31 enables the VU0 vector operations. */
 #include "m2c_ee_packed.h"
+#include "screen_layout.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 /* matching device: vf0 is the VU constant (0, 0, 0, 1). */
@@ -129,7 +130,6 @@ extern People *D_0064968C;
 extern Album D_00649910;
 extern s32 D_00635470;
 extern f32 D_00635484; /* frame rate */
-extern s32 D_00649DC4; /* screen height */
 extern s32 D_00649DC8;
 extern const char D_006DDB30[], D_006DDC88[], D_006DDCC0[], D_006DDCF8[], D_006DDD00[], D_006DDD40[], D_006DDD68[];
 extern const char D_006DDD98[], D_006DDE60[], D_006DDE70[], D_006DDE78[], D_006DDE88[], D_006DDE90[], D_006DDE98[];
@@ -383,11 +383,8 @@ static inline f32 absolute(f32 a)
     return r;
 }
 
-/* PLACE_TEXT takes the pixels of a screen of 512 x 448; the later versions turn them into parts of the screen. They also
-   have narrower letters, other places for the texts and a smaller part of the arrow picture. */
+/* The later versions have narrower letters, other places for the texts and a smaller part of the arrow picture. */
 #ifdef VERSION_SCPS_15096
-extern "C" void func_001E7614(Item *, s128);
-#define PLACE_TEXT(text, x, y) func_001E7614(text, vec(x, y, 1.0f, 1.0f))
 #define NARROW_LETTERS(text, width, height)
 #define ARROW_BOTTOM 1.0f
 #define NAME_COLUMN 168.0f
@@ -396,8 +393,6 @@ extern "C" void func_001E7614(Item *, s128);
 #define ITEM_LINE 306.0f
 #define LUCK_LINE 364.0f
 #else
-extern "C" void func_001E7510(Item *, s128);
-#define PLACE_TEXT(text, x, y) func_001E7510(text, vec((x) * (1.0f / 512.0f), (y) * (1.0f / 448.0f), 1.0f, 1.0f))
 #define NARROW_LETTERS(text, width, height) func_001E7708(func_003704E8(text), vec(width, height, 1.0f, 1.0f))
 #define ARROW_BOTTOM 0.965f
 #define NAME_COLUMN 152.0f
@@ -406,16 +401,6 @@ extern "C" void func_001E7510(Item *, s128);
 #define ITEM_LINE 305.0f
 #define LUCK_LINE 360.0f
 #endif
-
-/* Pictures are drawn for a screen of 448 lines. The Japanese version does not fit them to other heights. */
-static inline void fitHeight(Anim *s)
-{
-#ifndef VERSION_SCPS_15096
-    f32 height = D_00649DC4;
-    s->width = s->width * height * (1.0f / 448.0f);
-    s->height = s->height * height * (1.0f / 448.0f);
-#endif
-}
 
 static inline void setUv(Anim *s, f32 left, f32 top, f32 right, f32 bottom)
 {

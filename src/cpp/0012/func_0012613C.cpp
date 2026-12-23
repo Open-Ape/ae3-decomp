@@ -1,17 +1,5 @@
 #include "common.h"
-
-typedef int v4si __attribute__((vector_size(16)));
-
-static inline v4si position(f32 x, f32 y)
-{
-    f32 one = 1.0f;
-    v4si xy, zw;
-    /* matching device: pack the high pair of unit lanes. */
-    asm("ppacw %0,%1,%2" : "=r"(zw) : "r"(one), "r"(one));
-    /* matching device: pack the two position lanes. */
-    asm("ppacw %0,%1,%2" : "=r"(xy) : "r"(y), "r"(x));
-    return __builtin_mips5900_ppacw(zw, xy);
-}
+#include "screen_layout.h"
 
 struct Vec4;
 
@@ -71,11 +59,6 @@ extern s32 D_00631A70;
 s32 func_0037052C(s32);
 void *func_003704E8(s32);
 f32 func_001E74AC(void *, f32);
-#ifdef VERSION_SCPS_15096
-void func_001E7614(void *, v4si);
-#else
-void func_001E7614(void *, v4si, u8);
-#endif
 Vec4 func_001E3F80(void *);
 }
 
@@ -137,11 +120,7 @@ extern "C" void func_0012613C(Overlay *self)
         else
             func_001E74AC(func_003704E8(D_00631A70), zero);
         self->x -= 3.0f;
-#ifdef VERSION_SCPS_15096
-        func_001E7614(func_003704E8(D_00631A70), position(self->x, self->y));
-#else
-        func_001E7614(func_003704E8(D_00631A70), position(self->x, self->y), 0);
-#endif
+        PLACE_LABEL(func_003704E8(D_00631A70), m2c_ee_vec4_bits(self->x, self->y, 1.0f, 1.0f));
         if (func_001E3F80(func_003704E8(D_00631A70))[0] <= -10.0f)
             self->x = 512.0f;
     }

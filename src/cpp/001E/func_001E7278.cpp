@@ -1,125 +1,84 @@
-#include "common.h"
+#include "text_panel.h"
 
-/* Iterator over a vector of handles, compared through references as in the C++ library. */
+/* Iterator over a vector of tints, compared through references as in the C++ library. */
 struct Iterator {
-    s32 *p;
+    TextTint **p;
     Iterator() : p(0) {}
-    Iterator(s32 *const &q) : p(q) {}
-    s32 &operator*() const { return *p; }
+    Iterator(TextTint **const &q) : p(q) {}
+    TextTint *&operator*() const { return *p; }
     Iterator operator++(int) { return Iterator(p++); }
-    s32 *const &base() const { return p; }
+    TextTint **const &base() const { return p; }
 };
 static inline bool operator!=(const Iterator &a, const Iterator &b) { return a.base() != b.base(); }
-struct Vector {
-    s32 *first, *last, *limit;
-    Iterator begin() { return Iterator(first); }
-    Iterator end() { return Iterator(last); }
-};
-/* A color: 8 bits for each part in one word; in the Japanese version the 64 bits of a GS register. */
-#ifdef VERSION_SCPS_15096
-typedef u64 Color;
-#else
-typedef u32 Color;
-#endif
-/* The text panel that src/vu0/004C/func_004CAF28.cpp builds, as far as it is used here. */
-struct Track {
-    u8 pad[0x14];
-    s32 state;
-    u8 pad18[0x21 - 0x18];
-    bool repeat;
-    u8 pad22[0xA0 - 0x22];
-#ifndef VERSION_SCPS_15096
-    s32 fA0, fA4, fA8; /* not in the Japanese version */
-#endif
-    u8 padAC[0xE0 - 0xAC];
-#ifndef VERSION_SCPS_15096
-    s32 frame;         /* not in the Japanese version */
-#endif
-    u8 padE4[0xF0 - 0xE4];
-    Color fF0, fF4;
-    u8 padF8[0x124 - 0xF8];
-    Color f124;
-    u8 pad128[0x144 - 0x128];
-    s32 mode;
-    u8 pad148[0x1C0 - 0x148];
-    Vector first, second;
-    u8 pad1D8[0x244 - 0x1D8];
-    s32 count;
-    u8 pad248[0x270 - 0x248];
-    bool dirty;
-    u8 pad271[0x28C - 0x271];
-    s32 steps;
-#ifndef VERSION_SCPS_15096
-    s32 total;         /* not in the Japanese version */
-#endif
-};
-struct State { u8 pad[0x18]; Track *track; };
+static inline Iterator begin(const TintList &list) { return Iterator(list.first); }
+static inline Iterator end(const TintList &list) { return Iterator(list.last); }
+
 extern "C" {
-void func_001E7088(State *);
-void func_001E7578(State *);
-void func_001E71D0(State *);
-void func_001E23BC(s32);
-void func_004CB9B4(Track *);
-void func_001E5DBC(State *, s32);
+void func_001E7088(TextLabel *);
+void func_001E7578(TextLabel *);
+void func_001E71D0(TextLabel *);
+void func_001E23BC(TextTint *);
+void func_004CB9B4(TextPanel *);
+void func_001E5DBC(TextLabel *, s32);
 }
 
-/* Is the text a plain row of character codes, without commands? The Japanese version does not know mode 4. */
+/* Is the text a plain row of letters, without commands? The Japanese version does not know source 4. */
 #ifdef VERSION_SCPS_15096
-#define IS_PLAIN(mode) ((mode) == 2)
+#define IS_PLAIN(source) ((source) == 2)
 #else
-#define IS_PLAIN(mode) ((mode) == 2 || (mode) == 4)
+#define IS_PLAIN(source) ((source) == 2 || (source) == 4)
 #endif
 
-/* Advances the frame counters, runs the due steps, then updates every handle of both lists. */
-extern "C" void func_001E7278(State *self)
+/* The text in each frame: counts the frame, runs the due steps, then updates the tints and the letters. */
+extern "C" void func_001E7278(TextLabel *self)
 {
-    Track *track = self->track;
-    s32 steps = track->steps;
-    track->count++;
+    TextPanel *panel = self->panel;
+    s32 steps = panel->stepsPerFrame;
+    panel->frame++;
 #ifdef VERSION_SCPS_15096
-    /* matching device: keep the receiver in the argument register through the first mode load. */
-    s32 mode = ((volatile Track *)track)->mode;
-    register State *arg asm("a0") = self;
+    /* matching device: keep the receiver in the argument register through the first load of the source. */
+    s32 source = ((volatile TextPanel *)panel)->style.source;
+    register TextLabel *arg asm("a0") = self;
     asm("" : "+r"(arg) : : "memory");
     self = arg;
 #else
-    track->frame++;
-    track->total++;
-    s32 mode = track->mode;
+    panel->tintFrame++;
+    panel->placeFrame++;
+    s32 source = panel->style.source;
 #endif
-    if (mode == 1 || mode == 3) {
-        if (!track->repeat) {
+    if (source == 1 || source == 3) {
+        if (!panel->instant) {
             func_001E7088(self);
         } else {
             for (s32 i = 0; i < steps; i++) {
                 func_001E7088(self);
-                if (self->track->dirty) {
+                if (self->panel->moved) {
                     func_001E7578(self);
-                    self->track->dirty = false;
+                    self->panel->moved = false;
                 }
             }
         }
-    } else if (IS_PLAIN(track->mode)) {
-        if (track->state != 2) {
+    } else if (IS_PLAIN(panel->style.source)) {
+        if (panel->state != 2) {
             for (s32 i = 0; i < steps; i++)
                 func_001E71D0(self);
         }
     }
     Iterator i;
-    for (i = self->track->first.begin(); i != self->track->first.end(); i++)
+    for (i = begin(self->panel->tints); i != end(self->panel->tints); i++)
         func_001E23BC(*i);
     Iterator j;
-    for (j = self->track->second.begin(); j != self->track->second.end(); j++)
+    for (j = begin(self->panel->shades); j != end(self->panel->shades); j++)
         func_001E23BC(*j);
 #ifdef VERSION_SCPS_15096
-    func_004CB9B4(self->track);
+    func_004CB9B4(self->panel);
 #else
-    if (self->track->frame < 60)
-        func_004CB9B4(self->track);
+    if (self->panel->tintFrame < 60)
+        func_004CB9B4(self->panel);
 #endif
     func_001E5DBC(self, 0);
-    if (self->track->dirty) {
+    if (self->panel->moved) {
         func_001E7578(self);
-        self->track->dirty = false;
+        self->panel->moved = false;
     }
 }

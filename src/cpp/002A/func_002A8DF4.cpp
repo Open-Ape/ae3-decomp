@@ -1,18 +1,18 @@
 #include "common.h"
 
+struct Name;
 struct Value;
 extern "C" {
+void func_002A850C(Value *, const Name *, void *, s32) throw();
 void func_002A8724(Value *, const Value *) throw();
 void *func_0044E420(unsigned int) throw();
 }
 
 struct Value {
     u8 d[0x90];
-    Value() {}
+    Value(const Name *name, void *resource, s32 count) { func_002A850C(this, name, resource, count); }
     Value(const Value &o) throw() { func_002A8724(this, &o); }
 };
-
-extern "C" Value func_002A850C() throw();
 
 inline void *operator new(unsigned int, void *p) throw() { return p; }
 
@@ -59,8 +59,8 @@ struct Obj {
     List *list;
 };
 
-extern "C" Value *func_002A8DF4(Obj *self)
+extern "C" Value *func_002A8DF4(Obj *self, const Name *name, void *resource, s32 count)
 {
-    self->list->push_back(func_002A850C());
+    self->list->push_back(Value(name, resource, count));
     return &self->list->back();
 }

@@ -1,10 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-u32 *func_00101584();                    /* extern */
-u32 *func_0044E280();                            /* extern */
+u32 *func_00101584();
+u32 *func_0044E280();
 
-void func_004CD238(s32 arg0, s32 *arg1) {
+void *func_004CD238(s32 arg0, s32 *arg1) {
     u8 *v;
     s32 *p;
 
@@ -20,4 +20,5 @@ void func_004CD238(s32 arg0, s32 *arg1) {
         M2C_FIELD(v, s32 *, 0x1C) = arg1[3];
         M2C_FIELD(v, s32 *, 0x20) = arg1[4];
     }
+    return v;
 }

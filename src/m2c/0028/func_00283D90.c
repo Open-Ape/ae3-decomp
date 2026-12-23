@@ -17,7 +17,7 @@ extern u8 D_006354FD;
 extern s32 D_00649DC8;
 extern s32 D_00649DC4;
 extern void *D_00649DC0;
-extern Info *func_00403DA0(void);
+extern Info *sceGsGetGParam(void);
 extern void *func_0041B800(s32 size);
 extern void func_0051DF88(void *obj, s32 w, s32 h, s32 a, s32 b);
 extern void func_00284230(Cfg *cfg);
@@ -28,7 +28,7 @@ void func_00283D90(void)
     Cfg cfg;
 
     D_00649DC8 = D_006354FD != 0;
-    if (func_00403DA0()->unk2 == 3)
+    if (sceGsGetGParam()->unk2 == 3)
         D_00649DC4 = 0x200;
     else
         D_00649DC4 = 0x1C0;

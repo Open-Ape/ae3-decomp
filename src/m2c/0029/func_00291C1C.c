@@ -1,30 +1,30 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_00288530();                     /* extern */
-M2C_UNK func_002A9E90();                  /* extern */
-M2C_UNK func_002AC360();                  /* extern */
-M2C_UNK func_002AD290();                  /* extern */
-M2C_UNK func_002AEC38();                  /* extern */
-M2C_UNK func_002AF428();                  /* extern */
-M2C_UNK func_002B38A4();                  /* extern */
-M2C_UNK func_002B692C();                  /* extern */
-M2C_UNK func_002B81CC();         /* extern */
-M2C_UNK func_0038ADB4();                  /* extern */
-M2C_UNK func_0038B104();                  /* extern */
-M2C_UNK func_0038C18C();                  /* extern */
-M2C_UNK func_0041A3B0();                  /* extern */
-M2C_UNK **func_0041B800();       /* extern */
-M2C_UNK func_00498A38();                     /* extern */
-M2C_UNK func_004F05E8();                     /* extern */
-M2C_UNK func_005254DC();                     /* extern */
-M2C_UNK func_0052555C();                     /* extern */
-M2C_UNK func_005255DC();                     /* extern */
-M2C_UNK func_0052565C();                     /* extern */
-M2C_UNK func_005256DC();                     /* extern */
-M2C_UNK func_0052575C();                     /* extern */
-M2C_UNK func_005257DC();                     /* extern */
-M2C_UNK func_0052585C();                     /* extern */
+M2C_UNK func_00288530();
+M2C_UNK func_002A9E90();
+M2C_UNK func_002AC360();
+M2C_UNK func_002AD290();
+M2C_UNK func_002AEC38();
+M2C_UNK func_002AF428();
+M2C_UNK func_002B38A4();
+M2C_UNK func_002B692C();
+M2C_UNK func_002B81CC();
+M2C_UNK func_0038ADB4();
+M2C_UNK func_0038B104();
+M2C_UNK func_0038C18C();
+M2C_UNK func_0041A3B0();
+M2C_UNK **func_0041B800();
+M2C_UNK func_00498A38();
+M2C_UNK func_004F05E8();
+M2C_UNK func_005254DC();
+M2C_UNK func_0052555C();
+M2C_UNK func_005255DC();
+M2C_UNK func_0052565C();
+M2C_UNK func_005256DC();
+M2C_UNK func_0052575C();
+M2C_UNK func_005257DC();
+M2C_UNK func_0052585C();
 extern M2C_UNK **D_00691FF0;
 extern M2C_UNK **D_00691FF4;
 extern M2C_UNK **D_00691FF8;

@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_0024B820(M2C_UNK *, M2C_UNK);          /* extern */
-s32 func_00281870();                                /* extern */
-M2C_UNK func_002819FC(s32);                         /* extern */
+M2C_UNK func_0024B820(M2C_UNK *, M2C_UNK);
+s32 func_00281870();
+M2C_UNK func_002819FC(s32);
 extern M2C_UNK D_006E4280;
 
 void func_004E5CA4(void) {

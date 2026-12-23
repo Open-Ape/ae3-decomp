@@ -57,7 +57,7 @@ union ChannelMask {
 
 extern "C" {
 void func_00100400(void *, const void *, const void *, s32, s128, s128);
-void func_004363D8(void *, void *);
+void SyncDCache(void *, void *);
 TextureEntry *func_0017CA8C(TextureEntry *, const TextureTag *, bool *);
 void func_0017CFE8(PaletteFade *, TextureEntry *);
 extern const s64 D_006CF0F8;
@@ -87,7 +87,7 @@ extern "C" void func_0017D074(PaletteFade *self)
     PaletteBlock *block = (PaletteBlock *)&self->tag.last;
     func_00100400(block->palettes[self->current].colors, self->from, self->to, size, blend.all, mask.all);
     u8 *colors = block->palettes[self->current].colors;
-    func_004363D8(colors, colors + size - 1);
+    SyncDCache(colors, colors + size - 1);
     if (!self->manual) {
         self->remaining -= D_00635488;
         if (self->remaining < 0.0f) {

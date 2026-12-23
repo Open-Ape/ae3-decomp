@@ -1,10 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK _ZdlPv(void *);                             /* extern */
-M2C_UNK func_001DDB60(void *);                      /* extern */
-M2C_UNK func_00517A90(void *);                      /* extern */
-M2C_UNK scePad2DeleteSocket(s32);                   /* extern */
+M2C_UNK _ZdlPv(void *);
+M2C_UNK func_001DDB60(void *);
+M2C_UNK func_00517A90(void *);
+M2C_UNK scePad2DeleteSocket(s32);
 
 void func_00517D38(void *arg0) {
     void *temp_s0;

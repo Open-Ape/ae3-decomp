@@ -12,7 +12,7 @@ typedef struct {
     u64 REGS;
 } sceGifTag;
 
-s32 func_004387C8(const char *, ...);
+s32 scePrintf(const char *, ...);
 extern char D_00727BF8[];
 
 #define D2_CHCR ((volatile u32 *)0x1000A000)
@@ -25,7 +25,7 @@ s32 sceGsPutDrawEnv(sceGifTag *giftag)
 
     while (*D2_CHCR & 0x100) {
         if (i++ > 0x1000000) {
-            func_004387C8(D_00727BF8);
+            scePrintf(D_00727BF8);
             return -1;
         }
     }

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK **func_0041B8B0();                       /* extern */
+M2C_UNK **func_0041B8B0();
 extern M2C_UNK D_006EE7E8;
 
 /* HAND */

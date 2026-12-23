@@ -8,7 +8,7 @@ void func_002ABCA0(void *, f32, f32);
 void func_002B8354(void *, f32, f32);
 void func_002C32F8(u8);
 void func_003A6AE4(s32);
-s32 func_004DAE90(void *);                             /* extern */
+s32 func_004DAE90(void *);
 extern void *D_006A3318;
 extern void *D_006A331C;
 extern s128 D_006DFE20;

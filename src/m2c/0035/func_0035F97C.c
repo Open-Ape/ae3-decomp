@@ -1,29 +1,29 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK Sg2MemInit();                               /* extern */
-M2C_UNK func_003C6F88();                     /* extern */
-M2C_UNK func_003F6118();                     /* extern */
-M2C_UNK func_003F6148();                     /* extern */
-M2C_UNK func_003F63B0();                     /* extern */
-M2C_UNK func_003F63E0();                     /* extern */
-M2C_UNK func_003F64D0();                     /* extern */
-M2C_UNK func_003F64D8();            /* extern */
-M2C_UNK func_003F6540();            /* extern */
-M2C_UNK func_003F65A8();            /* extern */
-M2C_UNK func_003F6698();            /* extern */
-M2C_UNK func_003F6700();            /* extern */
-M2C_UNK func_003F6768();                     /* extern */
-M2C_UNK func_003F6948();                            /* extern */
-M2C_UNK func_003F6998();                     /* extern */
-M2C_UNK func_003F98F0();                     /* extern */
-M2C_UNK func_003FC100();                     /* extern */
-M2C_UNK func_003FD1A0();                     /* extern */
-M2C_UNK func_003FFC58();                     /* extern */
-M2C_UNK func_00400470();                     /* extern */
-M2C_UNK func_00401C28();                     /* extern */
-M2C_UNK func_00403078();                     /* extern */
-M2C_UNK func_00436628();                     /* extern */
+M2C_UNK Sg2MemInit();
+M2C_UNK func_003C6F88();
+M2C_UNK func_003F6118();
+M2C_UNK func_003F6148();
+M2C_UNK func_003F63B0();
+M2C_UNK func_003F63E0();
+M2C_UNK func_003F64D0();
+M2C_UNK func_003F64D8();
+M2C_UNK func_003F6540();
+M2C_UNK func_003F65A8();
+M2C_UNK func_003F6698();
+M2C_UNK func_003F6700();
+M2C_UNK func_003F6768();
+M2C_UNK func_003F6948();
+M2C_UNK func_003F6998();
+M2C_UNK func_003F98F0();
+M2C_UNK func_003FC100();
+M2C_UNK func_003FD1A0();
+M2C_UNK func_003FFC58();
+M2C_UNK func_00400470();
+M2C_UNK func_00401C28();
+M2C_UNK func_00403078();
+M2C_UNK EnableIntc();
 extern s32 D_00635480;
 
 void func_0035F97C(void) {
@@ -60,7 +60,7 @@ block_5:
     Sg2MemInit();
     func_003F6118(0x880);
     _ZN11SoundStream4initEv();
-    func_00436628(3);
+    EnableIntc(3);
     func_003F64D8(0, 0x1FFFFF);
     func_003F64D8(1, 0x1DFFFF);
     func_003F6540(0, 0x104);

@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 void *func_00352868(void *);
-s128 func_003528CC(void *);                         /* extern */
+s128 func_003528CC(void *);
 
 void func_00352944(void *arg0) {
     void *temp_v0;

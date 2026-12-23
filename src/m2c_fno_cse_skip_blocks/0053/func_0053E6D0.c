@@ -1,7 +1,7 @@
 /* matching device: -Os -G0 -fno-cse-skip-blocks preserves instruction order and register allocation. */
 #include "common.h"
 #include "m2c_macros.h"
-void func_0038DBF8();
+void func_0038DBF8(s32, f32, u8);
 M2C_UNK func_0038DEB0(s32, s32, M2C_UNK, f32, f32, f32);
 void func_0038EC34(s32, s32, f32, f32);
 void func_0038F998(s32, s32, f32, f32);
@@ -9,7 +9,7 @@ extern void *D_00692708;
 
 /* matching device: compute the floating maximum with max.s. */
 static inline f32 EE_fmaxx(f32 a, f32 b) { f32 r; __asm__("max.s %0,%1,%2" : "=f"(r) : "f"(a), "f"(b)); return r; }
-void func_0053E6D0(void *arg0) {
+void func_0053E6D0(void *arg0, f32 alpha) {
     f32 temp_f12;
     f32 temp_f12_2;
     f32 temp_f12_3;
@@ -23,7 +23,7 @@ void func_0053E6D0(void *arg0) {
     f32 var_f0;
     s32 temp_t6;
 
-    func_0038DBF8(M2C_FIELD(arg0, s32 *, 0), 0);
+    func_0038DBF8(M2C_FIELD(arg0, s32 *, 0), alpha, 0);
     temp_t6 = M2C_FIELD(D_00692708, s32 *, 0x58);
     temp_f23 = 1.0f - M2C_FIELD(D_00692708, f32 *, 0x5C);
     if ((temp_t6 == 0x5A) || (temp_t6 == 0x78)) {

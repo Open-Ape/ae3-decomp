@@ -2,7 +2,7 @@ typedef float Vector[4] __attribute__((aligned(16)));
 typedef int IntVector[4] __attribute__((aligned(16)));
 
 /* Cross product with W cleared. */
-void func_00405F98(Vector out, const Vector a, const Vector b)
+void sceVu0OuterProduct(Vector out, const Vector a, const Vector b)
 {
     __asm__ volatile(
         "lqc2 $vf4, 0(%0)\n\t"
@@ -15,7 +15,7 @@ void func_00405F98(Vector out, const Vector a, const Vector b)
 }
 
 /* Component-wise sum. */
-void func_00406140(Vector out, const Vector a, const Vector b)
+void sceVu0AddVector(Vector out, const Vector a, const Vector b)
 {
     __asm__ volatile(
         "lqc2 $vf4, 0(%0)\n\t"
@@ -26,7 +26,7 @@ void func_00406140(Vector out, const Vector a, const Vector b)
 }
 
 /* Component-wise difference. */
-void func_00406158(Vector out, const Vector a, const Vector b)
+void sceVu0SubVector(Vector out, const Vector a, const Vector b)
 {
     __asm__ volatile(
         "lqc2 $vf4, 0(%0)\n\t"
@@ -37,7 +37,7 @@ void func_00406158(Vector out, const Vector a, const Vector b)
 }
 
 /* Component-wise product. */
-void func_00406170(Vector out, const Vector a, const Vector b)
+void sceVu0MulVector(Vector out, const Vector a, const Vector b)
 {
     __asm__ volatile(
         "lqc2 $vf4, 0(%0)\n\t"
@@ -48,7 +48,7 @@ void func_00406170(Vector out, const Vector a, const Vector b)
 }
 
 /* Normalize XYZ and clear W. */
-void func_00405FE0(Vector out, const Vector in)
+void sceVu0Normalize(Vector out, const Vector in)
 {
     __asm__ volatile(
         "lqc2 $vf4, 0(%0)\n\t"
@@ -69,7 +69,7 @@ void func_00405FE0(Vector out, const Vector in)
 }
 
 /* Blend two vectors using t for a and 1-t for b. */
-void func_00406118(Vector out, const Vector a, const Vector b, float t)
+void sceVu0InterVector(Vector out, const Vector a, const Vector b, float t)
 {
     __asm__ volatile(
         "lqc2 $vf4, 0(%0)\n\t"
@@ -85,7 +85,7 @@ void func_00406118(Vector out, const Vector a, const Vector b, float t)
 }
 
 /* Divide all four lanes by a scalar. */
-void func_004060D8(Vector out, const Vector in, float scalar)
+void sceVu0DivVector(Vector out, const Vector in, float scalar)
 {
     __asm__ volatile(
         "lqc2 $vf4, 0(%0)\n\t"
@@ -99,7 +99,7 @@ void func_004060D8(Vector out, const Vector in, float scalar)
 }
 
 /* Divide XYZ by a scalar and retain W. */
-void func_004060F8(Vector out, const Vector in, float scalar)
+void sceVu0DivVectorXYZ(Vector out, const Vector in, float scalar)
 {
     __asm__ volatile(
         "lqc2 $vf4, 0(%0)\n\t"
@@ -113,7 +113,7 @@ void func_004060F8(Vector out, const Vector in, float scalar)
 }
 
 /* Scale all four lanes. */
-void func_00406188(Vector out, const Vector in, float scalar)
+void sceVu0ScaleVector(Vector out, const Vector in, float scalar)
 {
     __asm__ volatile(
         "lqc2 $vf4, 0(%0)\n\t"
@@ -125,7 +125,7 @@ void func_00406188(Vector out, const Vector in, float scalar)
 }
 
 /* Scale XYZ and retain W. */
-void func_00406AB8(Vector out, const Vector in, float scalar)
+void sceVu0ScaleVectorXYZ(Vector out, const Vector in, float scalar)
 {
     __asm__ volatile(
         "lqc2 $vf4, 0(%0)\n\t"
@@ -137,7 +137,7 @@ void func_00406AB8(Vector out, const Vector in, float scalar)
 }
 
 /* Convert to fixed point with four fractional bits. */
-void func_00406208(IntVector out, const Vector in)
+void sceVu0FTOI4Vector(IntVector out, const Vector in)
 {
     __asm__ volatile(
         "lqc2 $vf4, 0(%0)\n\t"
@@ -147,7 +147,7 @@ void func_00406208(IntVector out, const Vector in)
 }
 
 /* Convert floating-point lanes to integers. */
-void func_00406218(IntVector out, const Vector in)
+void sceVu0FTOI0Vector(IntVector out, const Vector in)
 {
     __asm__ volatile(
         "lqc2 $vf4, 0(%0)\n\t"
@@ -157,7 +157,7 @@ void func_00406218(IntVector out, const Vector in)
 }
 
 /* Convert four-fractional-bit fixed point to floats. */
-void func_00406228(Vector out, const IntVector in)
+void sceVu0ITOF4Vector(Vector out, const IntVector in)
 {
     __asm__ volatile(
         "lqc2 $vf4, 0(%0)\n\t"
@@ -167,7 +167,7 @@ void func_00406228(Vector out, const IntVector in)
 }
 
 /* Convert integer lanes to floats. */
-void func_00406238(Vector out, const IntVector in)
+void sceVu0ITOF0Vector(Vector out, const IntVector in)
 {
     __asm__ volatile(
         "lqc2 $vf4, 0(%0)\n\t"
@@ -177,7 +177,7 @@ void func_00406238(Vector out, const IntVector in)
 }
 
 /* Multiply and sum XYZ in vector-unit order. */
-float func_00405FB8(const Vector a, const Vector b)
+float sceVu0InnerProduct(const Vector a, const Vector b)
 {
     float result;
     __asm__ volatile(

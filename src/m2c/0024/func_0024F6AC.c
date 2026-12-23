@@ -1,11 +1,11 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_001DA880();         /* extern */
-M2C_UNK func_001DB164();           /* extern */
-M2C_UNK func_001DB6A4();            /* extern */
-M2C_UNK func_001DB798();                   /* extern */
-M2C_UNK func_0049A688();                   /* extern */
+s32 func_001DA880();
+M2C_UNK func_001DB164();
+M2C_UNK func_001DB6A4();
+M2C_UNK func_001DB798();
+M2C_UNK func_0049A688();
 extern s8 D_0072C7A0;
 extern s8 D_00771798;
 

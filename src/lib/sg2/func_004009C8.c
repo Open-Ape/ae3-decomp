@@ -1,7 +1,7 @@
 #include "common.h"
 
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 s32 func_003FD9B8(s32 arg0);
 s32 func_003FDAD8(s32 arg0, s32 arg1);
 s32 func_00400978(s32 arg0);
@@ -40,7 +40,7 @@ s32 func_004009C8(void) {
         }
     }
     if (intr) {
-        func_0043FBF0();
+        EIntr();
     }
     return ret;
 }

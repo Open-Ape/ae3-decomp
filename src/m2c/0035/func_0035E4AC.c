@@ -1,7 +1,7 @@
 #include "common.h"
 
-s32 func_0035DF30();                           /* static */
-s32 *func_0035E744();                       /* static */
+s32 func_0035DF30();
+s32 *func_0035E744();
 
 s32 func_0035E4AC(u32 arg0) {
     s32 var_v0;

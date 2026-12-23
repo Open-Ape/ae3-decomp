@@ -1,8 +1,9 @@
-#include "common.h"
-#include "m2c_macros.h"
+#include "cinema_state.h"
 
-void func_00132958(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s8 *, 4) = 1;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+/* Begins a scene. */
+void func_00132958(CinemaState *state, void (*scene)(void))
+{
+    state->scene = scene;
+    state->pending = 1;
+    state->next = 0;
 }

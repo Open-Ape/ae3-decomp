@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-u32 *func_0044E280();                            /* extern */
-u32 *func_00101584(u32);                                   /* extern */
+u32 *func_0044E280();
+u32 *func_00101584(u32);
 
 typedef struct Node4CF584 {
     struct Node4CF584 *a;

@@ -4,7 +4,7 @@
 M2C_UNK func_003214CC(void *);
 void func_00351358(void *);
 M2C_UNK func_003555C4(s32);
-M2C_UNK _ZdlPv(void *);                             /* extern */
+M2C_UNK _ZdlPv(void *);
 extern f32 D_00635484;
 extern M2C_UNK D_006B1BC0;
 extern M2C_UNK D_006B2970;

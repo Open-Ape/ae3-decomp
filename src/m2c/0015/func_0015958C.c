@@ -1,8 +1,8 @@
 #include "common.h"
 
-void *func_00208B74(void);                            /* extern */
-void *func_00208C38(void);                            /* extern */
-void *func_0029BFF0(void);                            /* extern */
+void *func_00208B74(void);
+void *func_00208C38(void);
+void *func_0029BFF0(void);
 extern u8 D_00635260;
 extern u8 D_006354D0;
 

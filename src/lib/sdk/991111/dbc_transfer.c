@@ -19,10 +19,10 @@ extern s32 sema __asm__("D_00757E00");
 extern char sendError[] __asm__("D_007281E0");
 extern char lengthError[] __asm__("D_00728270");
 extern char busyError[] __asm__("D_007282A0");
-s32 func_00435B20(s32);
-s32 func_00435B00(s32);
-s32 func_00407E90(const char *, ...);
-s32 func_00439C28(void *);
+s32 WaitSema(s32);
+s32 SignalSema(s32);
+s32 DPRINT(const char *, ...);
+s32 sceSifCheckStatRpc(void *);
 typedef void (*RpcCallback)(void *);
 s32 sceSifCallRpc(void *, u32, u32, void *, s32, void *, s32, RpcCallback, void *);
 
@@ -35,12 +35,11 @@ typedef struct {
 extern union { DbcTransfer transfer; DbcExchange exchange; } payload __asm__("D_00755A40");
 extern char exchangeError[] __asm__("D_007281C0");
 
-s32 sceDbcSRData(s32 socket, s32 channel, s32 *size, const u8 *data, s32 *receiveSize, u8 *output) __asm__("func_004077A0");
 s32 sceDbcSRData(s32 socket, s32 channel, s32 *size, const u8 *data, s32 *receiveSize, u8 *output)
 {
     DbcExchange *p;
     int i, result;
-    func_00435B20(sema);
+    WaitSema(sema);
     p = &payload.exchange;
     p->socket = socket;
     p->channel = channel;
@@ -49,8 +48,8 @@ s32 sceDbcSRData(s32 socket, s32 channel, s32 *size, const u8 *data, s32 *receiv
     for (i = 0; i < *size; ++i)
         p->data[i] = data[i];
     if (sceSifCallRpc(client, 0x80001318, 0, &payload.exchange, 0x90, &payload.exchange, 0x90, 0, 0) < 0) {
-        func_00407E90(exchangeError);
-        func_00435B00(sema);
+        DPRINT(exchangeError);
+        SignalSema(sema);
         return 0;
     }
     if (p->result >= 0) {
@@ -60,16 +59,15 @@ s32 sceDbcSRData(s32 socket, s32 channel, s32 *size, const u8 *data, s32 *receiv
             output[i] = p->output[i];
     }
     result = p->result;
-    func_00435B00(sema);
+    SignalSema(sema);
     return result;
 }
 
-s32 sceDbcSendData(s32 socket, s32 channel, s32 *size, const u8 *data) __asm__("func_00407930");
 s32 sceDbcSendData(s32 socket, s32 channel, s32 *size, const u8 *data)
 {
     DbcTransfer *p;
     int i, result;
-    func_00435B20(sema);
+    WaitSema(sema);
     p = &payload.transfer;
     p->socket = socket;
     p->channel = channel;
@@ -77,30 +75,29 @@ s32 sceDbcSendData(s32 socket, s32 channel, s32 *size, const u8 *data)
     for (i = 0; i < *size; ++i)
         p->data[i] = data[i];
     if (sceSifCallRpc(client, 0x80001319, 0, &payload.transfer, sizeof(payload.transfer), &payload.transfer, sizeof(payload.transfer), 0, 0) < 0) {
-        func_00407E90(sendError);
-        func_00435B00(sema);
+        DPRINT(sendError);
+        SignalSema(sema);
         return 0;
     }
     if (p->result >= 0)
         *size = p->size;
     result = p->result;
-    func_00435B00(sema);
+    SignalSema(sema);
     return result;
 }
 
-s32 sceDbcSendData3(s32 socket, s32 channel, s32 *size, const u8 *data, RpcCallback callback) __asm__("func_00407C10");
 s32 sceDbcSendData3(s32 socket, s32 channel, s32 *size, const u8 *data, RpcCallback callback)
 {
     DbcAsyncTransfer *p;
     int i;
     if (*size > 0x2080) {
-        func_00407E90(lengthError, *size);
+        DPRINT(lengthError, *size);
         return 0;
     }
-    func_00435B20(sema);
-    if (func_00439C28(asyncClient) == 1) {
-        func_00407E90(busyError);
-        func_00435B00(sema);
+    WaitSema(sema);
+    if (sceSifCheckStatRpc(asyncClient) == 1) {
+        DPRINT(busyError);
+        SignalSema(sema);
         return 0;
     }
     p = &largePacket;
@@ -111,9 +108,9 @@ s32 sceDbcSendData3(s32 socket, s32 channel, s32 *size, const u8 *data, RpcCallb
         p->data[i] = data[i];
     if (sceSifCallRpc(asyncClient, 0x8000131c, 1, &largePacket, sizeof(largePacket),
                       &largePacket, sizeof(largePacket), callback, 0) < 0) {
-        func_00435B00(sema);
+        SignalSema(sema);
         return 0;
     }
-    func_00435B00(sema);
+    SignalSema(sema);
     return 1;
 }

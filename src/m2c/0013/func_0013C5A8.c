@@ -4,17 +4,8 @@
 typedef struct MenuManager MenuManager;
 typedef struct { s128 name[2]; } CinemaName;
 typedef struct { s16 current, next; } CuePair;
-typedef struct {
-    s32 pad0;
-    float step;
-    u8 pad8[8];
-    int frame;
-    int pad14;
-    float time;
-} CinemaClock;
 
 extern MenuManager *D_006A5B08;
-extern CinemaClock *D_006A59F8;
 extern void *D_006A5AB0;
 extern char D_00699D38[];
 extern CinemaName D_006C9700, D_006C9720, D_006C9740, D_006C9760;
@@ -116,10 +107,6 @@ void func_0013C5A8(void)
         int frame;
         func_0013B238(D_007306A8.next);
         frame = D_007306A8.next;
-        D_006A59F8->frame = frame;
-#ifndef VERSION_SCPS_15096
-        D_006A59F8->time = (float)frame;
-#endif
-        D_006A59F8->step = (frame + 1) * 0.016666666f;
+        set_clock(frame);
     }
 }

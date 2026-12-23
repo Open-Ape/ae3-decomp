@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 strlen(M2C_UNK *);                              /* extern */
-M2C_UNK strncpy(void *, M2C_UNK *, M2C_UNK);        /* extern */
+s32 strlen(M2C_UNK *);
+M2C_UNK strncpy(void *, M2C_UNK *, M2C_UNK);
 
 void func_003856F0(void *arg0, M2C_UNK *arg1) {
     M2C_UNK *var_s1;

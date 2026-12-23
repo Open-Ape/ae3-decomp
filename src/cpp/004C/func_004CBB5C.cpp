@@ -1,74 +1,50 @@
-#include "common.h"
+#include "text_panel.h"
 
-struct Iter { void **cur; };
+struct CommandIterator { TextCommand **cur; };
 struct DeleteObject {};
-struct Vector {
-    void **first, **last, **limit;
-};
 
 extern "C" {
 extern char D_006DB8E8[];
-void func_001E2194(void *, const char *);
-DeleteObject func_004CC26C(Iter, Iter, DeleteObject);
+void func_001E2194(void *, const char *); /* frees memory */
+DeleteObject func_004CC26C(CommandIterator, CommandIterator, DeleteObject); /* deletes each command */
 void *memmove(void *, const void *, u32);
 }
 
-/* The pointer triples and zero-length moves suggest vector erase operations. */
-struct State {
-    u8 pad[0x74];
-    Vector a, b;
-    u8 pad8C[4];
-    Vector c;
-#ifdef VERSION_SCPS_15096
-    u8 pad9C[0x28];
-#else
-    u8 pad9C[0x34];
-#endif
-    Vector d;
+/* Iterator over a list of letters, compared through references as in the C++ library. */
+struct LettersIterator {
+    u16 **p;
+    LettersIterator() : p(0) {}
+    LettersIterator(u16 **const &q) : p(q) {}
+    u16 *&operator*() const { return *p; }
+    LettersIterator &operator++() { ++p; return *this; }
+    u16 **const &base() const { return p; }
 };
+static inline bool operator!=(const LettersIterator &a, const LettersIterator &b) { return a.base() != b.base(); }
 
-/* matching device: expand each full-range erase in place, including the empty tail move. */
-#define CLEAR_RANGE(v) do {                                      \
-    void **begin = (v).first;                                    \
-    void **end = (v).last;                                       \
-    memmove(begin, end, 0);                                      \
-    (v).last = (void **)((u8 *)(v).last -                        \
-                         (((u8 *)end - (u8 *)begin) >> 2) * 4);   \
-} while (0)
-
-extern "C" void func_004CBB5C(State *s)
+/* Empties a list: erases the range from the first to the last one, which leaves nothing to move. */
+template <class Item>
+static inline void clear(Item **&first, Item **&last)
 {
-    /* matching device: the iterator occupies one aligned stack slot. */
-    struct { void **cur; u8 pad[12]; } it;
-    {
-        /* matching device: keep the initial iterator in t6. */
-        register void **ptr asm("t6") = s->b.first;
-        it.cur = ptr;
-        if (ptr != s->b.last) {
-            void **p = ptr;
-            do {
-                func_001E2194(*p, D_006DB8E8);
-                p = ++it.cur;
-            } while (p != s->b.last);
-        }
-    }
+    Item **begin = first, **end = last;
+    memmove(begin, end, 0);
+    s32 count = end - begin;
+    last -= count;
+}
+#define CLEAR(list) clear(list.first, list.last)
 
-    {
-        /* matching device: keep the initial iterator in t6. */
-        register void **ptr asm("t6") = s->c.first;
-        it.cur = ptr;
-        if (ptr != s->c.last) {
-            void **p = ptr;
-            do {
-                func_001E2194(*p, D_006DB8E8);
-                p = ++it.cur;
-            } while (p != s->c.last);
-        }
-    }
-    CLEAR_RANGE(s->b);
-    CLEAR_RANGE(s->a);
-    CLEAR_RANGE(s->c);
-    Iter last = { s->d.last }, first = { s->d.first };
+/* Frees the letters and the readings of a text, deletes the commands that were made for it, and empties all four
+   lists. */
+extern "C" void func_004CBB5C(TextPanel *self)
+{
+    LettersIterator i;
+    for (i = LettersIterator(self->texts.first); i != LettersIterator(self->texts.last); ++i)
+        func_001E2194(*i, D_006DB8E8);
+    for (i = LettersIterator(self->readings.first); i != LettersIterator(self->readings.last); ++i)
+        func_001E2194(*i, D_006DB8E8);
+    CLEAR(self->texts);
+    CLEAR(self->commands);
+    CLEAR(self->readings);
+    CommandIterator last = { self->ownCommands.last }, first = { self->ownCommands.first };
     func_004CC26C(first, last, DeleteObject());
-    CLEAR_RANGE(s->d);
+    CLEAR(self->ownCommands);
 }

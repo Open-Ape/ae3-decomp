@@ -1,10 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_00254FF0();                  /* extern */
-M2C_UNK func_0025B5F0();                  /* extern */
-M2C_UNK func_0025D548();                  /* extern */
-M2C_UNK func_0041A3B0();                  /* extern */
+M2C_UNK func_00254FF0();
+M2C_UNK func_0025B5F0();
+M2C_UNK func_0025D548();
+M2C_UNK func_0041A3B0();
 extern M2C_UNK D_006AE778;
 
 static inline __attribute__((always_inline)) void destroy(M2C_UNK **arg0, int release) {

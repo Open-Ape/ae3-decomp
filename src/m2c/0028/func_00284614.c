@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 DIntr();                                        /* extern */
-M2C_UNK func_0043FBF0();                            /* extern */
+s32 DIntr();
+M2C_UNK EIntr();
 extern s32 D_0064ADF0;
 
 void func_00284614(unsigned short arg0)
@@ -21,11 +21,11 @@ void func_00284614(unsigned short arg0)
   {
     if ((((arg0 & 0xFFFF) & 7) * 8) + temp_s1)
     {
-      func_0043FBF0();
+      EIntr();
     }
     else
     {
-      func_0043FBF0();
+      EIntr();
     }
   }
 }

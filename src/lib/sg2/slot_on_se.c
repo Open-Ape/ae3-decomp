@@ -87,7 +87,7 @@ typedef struct {
 s32 func_00403808(s32 arg0);
 void *func_00403410(s32 arg0);
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 void *memcpy(void *dst, const void *src, u32 n);
 
 void slot_on_se(s32 arg0, s32 size, u8 *src) {
@@ -105,7 +105,7 @@ void slot_on_se(s32 arg0, s32 size, u8 *src) {
             ring->pos = -over;
         }
         if (old) {
-            func_0043FBF0();
+            EIntr();
         }
     }
 }
@@ -139,7 +139,7 @@ s32 func_003FE8C8(s32 arg0, s32 arg1);
 s32 func_003FE940(s32 arg0, s32 arg1);
 s32 func_003FECA8(s32 arg0, s32 arg1, s32 arg2);
 s32 func_003FE5D0(s32 arg0, s32 arg1, s32 arg2);
-u64 func_00422D30(u64, u64);
+u64 __udivdi3(u64, u64);
 s32 func_003FE6D0(s32 arg0, s32 arg1);
 s32 func_00402E18(s32 arg0);
 s32 func_003FE658(s32 arg0, s32 arg1);
@@ -267,7 +267,7 @@ void func_003F8690(s32 arg0) {
         t = t * slot->f20;
         t = t * slot->f68->b1;
         t = t * ent->bB;
-        func_003FE6D0(vc, (s32)func_00422D30(t, 0x1F417F));
+        func_003FE6D0(vc, (s32)__udivdi3(t, 0x1F417F));
     }
     func_003FE658(vc, func_00402E18(mod->f0));
     func_003FE7F8(vc, func_003F9BF0(slot));

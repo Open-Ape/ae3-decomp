@@ -2,22 +2,22 @@
 #include "m2c_macros.h"
 
 void func_0015A708(s32, void *);
-M2C_UNK **func_001683DC();                          /* extern */
-M2C_UNK **func_00207F6C();                          /* extern */
-s32 func_00207F84();                                /* extern */
-M2C_UNK **func_0020B288();                          /* extern */
-M2C_UNK **func_0020C14C();                          /* extern */
-M2C_UNK **func_0020C5E4();                          /* extern */
-M2C_UNK **func_0024CEC4();                          /* extern */
-M2C_UNK **func_00267608();                          /* extern */
-M2C_UNK **func_00291DFC();                          /* extern */
-M2C_UNK **func_00292DF4();                          /* extern */
-M2C_UNK **func_0029D7F4();                          /* extern */
-M2C_UNK **func_002A19C0();                          /* extern */
-M2C_UNK **func_002EB200();                          /* extern */
-M2C_UNK **func_0031A988();                          /* extern */
-M2C_UNK **func_00384D90();                          /* extern */
-M2C_UNK func_00428B80();                   /* extern */
+M2C_UNK **func_001683DC();
+M2C_UNK **func_00207F6C();
+s32 func_00207F84();
+M2C_UNK **func_0020B288();
+M2C_UNK **func_0020C14C();
+M2C_UNK **func_0020C5E4();
+M2C_UNK **func_0024CEC4();
+M2C_UNK **func_00267608();
+M2C_UNK **func_00291DFC();
+M2C_UNK **func_00292DF4();
+M2C_UNK **func_0029D7F4();
+M2C_UNK **func_002A19C0();
+M2C_UNK **func_002EB200();
+M2C_UNK **func_0031A988();
+M2C_UNK **func_00384D90();
+M2C_UNK func_00428B80();
 extern M2C_UNK D_006AE678;
 extern M2C_UNK D_006AE6A0;
 extern s8 D_0073B818;

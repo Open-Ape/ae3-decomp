@@ -32,10 +32,10 @@ s32 func_003705AC(void) throw();
 void func_001EF084(void *self, s32 a) throw();
 s32 func_0035F4C4(s32) throw();
 void func_0035F4A4(void *) throw();
-s32 func_004357C0(s32, s32 (*)(s32), s32) throw();
-s32 func_004358E0(ThreadParam *) throw();
+s32 AddIntcHandler(s32, s32 (*)(s32), s32) throw();
+s32 CreateThread(ThreadParam *) throw();
 s32 StartThread(s32, void *) throw();
-s32 func_00435970(s32, s32) throw();
+s32 ChangeThreadPriority(s32, s32) throw();
 s32 func_0035F97C(void) throw();
 s32 func_003632A4(void) throw();
 s32 sceSpu2MemInit(void *, s32, s32) throw();
@@ -57,18 +57,18 @@ extern "C" void func_005B6924(Obj *self)
     if (!D_006B3F10) {
         ThreadParam tp;
         D_006B3F10 = 1;
-        D_00697D78 = func_004357C0(3, func_0035F4C4, 0);
+        D_00697D78 = AddIntcHandler(3, func_0035F4C4, 0);
         tp.entry = (void *)func_0035F4A4;
         tp.stack = D_00742CD0;
         tp.stackSize = 0x2000;
         tp.initPriority = 0x18;
         tp.gpReg = D_00734070;
-        D_00697D74 = func_004358E0(&tp);
+        D_00697D74 = CreateThread(&tp);
         if (D_00697D74 != -1) {
             StartThread(D_00697D74, 0);
         }
         D_00697D60 = D_00697D74;
-        func_00435970(D_00697D60, 2);
+        ChangeThreadPriority(D_00697D60, 2);
         func_0035F97C();
         func_003632A4();
         sceSpu2MemInit(D_00697D80, 0x20, 0);

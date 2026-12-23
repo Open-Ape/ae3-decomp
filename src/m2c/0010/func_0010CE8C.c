@@ -1,12 +1,12 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_0010C83C(void *);                      /* extern */
-M2C_UNK func_0010CFFC();                            /* extern */
-s32 *func_0016533C(void *);                         /* extern */
+M2C_UNK func_0010C83C(void *);
+M2C_UNK func_0010CFFC();
+s32 *func_0016533C(void *);
 struct Name;
-struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);      /* extern */
-M2C_UNK func_0041A3B0(s64);                         /* extern */
+struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);
+M2C_UNK func_0041A3B0(s64);
 extern u8 D_00630274;
 extern M2C_UNK D_006A3530;
 
@@ -16,7 +16,7 @@ static inline __attribute__((always_inline)) void destroy(void *arg0, int releas
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_006A3530;
     var_s0 = arg0;
     if ((M2C_FIELD(arg0, u8 *, 0x39) != 0) || (D_00630274 != 0)) {
-        func_0010CFFC();
+        func_0010CFFC(arg0);
     } else {
         *func_0016533C(arg0 + 0xD0) = 0;
     }

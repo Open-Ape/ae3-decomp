@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_003A8360(void *, const char *);                          /* extern */
+s32 func_003A8360(void *, const char *);
 
 s32 func_003A8D70(void *arg0, const char *arg1) {
     void *temp_s0;

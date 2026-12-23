@@ -1,47 +1,26 @@
-// func_0024CBFC: true while either of the task's two file handles is still busy in the static file manager.
-#include "common.h"
+// func_0024CBFC: true while one of the stream's two file requests is still running.
+#include "demo_stream.h"
+#include "file_system.h"
 
-struct Mgr { char pad; };
+extern "C" bool func_001DA880(FileSystem *, s32, s32, s32);
 
-extern "C" {
-void func_0049A688(Mgr *m);
-extern s8 D_0072C7A0;
-extern Mgr D_00771798;
-bool func_001DA880(Mgr *m, s32 id, s32 mode, s32 z);
-}
-
-static inline Mgr *GetMgr()
+extern "C" bool func_0024CBFC(DemoStream *s)
 {
-    if (!D_0072C7A0) {
-        func_0049A688(&D_00771798);
-        D_0072C7A0 = 1;
-    }
-    return &D_00771798;
-}
+    FileSystem *files = fileSystem();
 
-struct Task {
-    u8 pad00[0xC];
-    s32 id0C;
-    s32 id10;
-};
+    bool audioBusy;
+    bool busy;
 
-extern "C" bool func_0024CBFC(Task *t)
-{
-    Mgr *m = GetMgr();
-
-    bool a;
-    bool b;
-
-    if (t->id10 >= 0) {
-        a = !func_001DA880(m, t->id10, 0, 0);
+    if (s->audioRequest >= 0) {
+        audioBusy = !func_001DA880(files, s->audioRequest, 0, 0);
     } else {
-        a = false;
+        audioBusy = false;
     }
-    if (t->id0C >= 0) {
-        b = !func_001DA880(m, t->id0C, 0, 0);
+    if (s->request >= 0) {
+        busy = !func_001DA880(files, s->request, 0, 0);
     } else {
-        b = false;
+        busy = false;
     }
 
-    return a || b;
+    return audioBusy || busy;
 }

@@ -2,7 +2,7 @@
 
 s32 DIntr();
 s32 func_004009C8(s32, s32);
-s32 func_0043FBF0();
+s32 EIntr();
 
 s32 func_00400B58(s32 type) {
     s32 start = 0;
@@ -27,7 +27,7 @@ s32 func_00400B58(s32 type) {
     intr = DIntr();
     ret = func_004009C8(start, end);
     if (intr != 0) {
-        func_0043FBF0();
+        EIntr();
     }
     return ret;
 }

@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_0037A7AC();                                /* extern */
+s32 func_0037A7AC();
 extern s32 D_006496FC;
 
 s32 func_0037ACC4(void) {

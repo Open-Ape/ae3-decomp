@@ -82,11 +82,5 @@ mkdir -p "$STAGE/log"
 python3 "$ROOT/tools/stage_sources.py" "$SRC" "$STAGE" || exit 2
 tr '\n' '\0' < "$STAGE/list" | xargs -0 -P "$JOBS" -n 1 bash "$0" --one
 python3 "$ROOT/tools/compare_all.py" "$STAGE/list" "$STAGE/log"; status=$?
-# The badge file reflects src/ only: test builds of other folders (drafts, permuter output) must not overwrite it.
-if [ "$(cd "$SRC" && pwd)" = "$ROOT/src" ]; then
-  badge="$ROOT/docs/progress.json"; [ "$VERSION" = "$BASE_VERSION" ] || badge="$ROOT/docs/progress_$VERSION.json"
-  python3 "$ROOT/tools/progress.py" --badge "$badge"
-else
-  python3 "$ROOT/tools/progress.py"
-fi
+python3 "$ROOT/tools/progress.py"
 exit $status

@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 s32 func_002B5BF4(s32, s32);
-s32 func_002B5C08(void *, s32);                     /* extern */
+s32 func_002B5C08(void *, s32);
 
 s32 func_002B8138(void *arg0) {
     s32 var_t6;

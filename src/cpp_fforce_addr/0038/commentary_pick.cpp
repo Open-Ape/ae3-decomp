@@ -1,4 +1,4 @@
-#include "common.h"
+#include "demo_disc.h"
 
 typedef int Words __attribute__((vector_size(16)));
 typedef short Halves __attribute__((vector_size(16)));
@@ -41,11 +41,6 @@ struct StageComment {
 };
 
 extern "C" {
-#ifdef VERSION_SCPS_15096
-extern s32 D_006354CC;
-#else
-extern u8 D_00647930;
-#endif
 extern s32 D_006499D4;
 extern Random D_00698E48;
 extern const s8 D_00699CD8[];
@@ -106,10 +101,6 @@ static inline Comment *play(const Name &demo, s32 id)
 static inline Name lookup(Table *table, const Name &key) { return func_003714A0(table, key); }
 
 /* Picks the next commentary for the stage being travelled to, or none. */
-#ifdef VERSION_SCPS_15096
-static inline bool IsMode(s32 mode) { return D_006354CC == mode; }
-#endif
-
 extern "C" Comment *func_0038886C()
 {
     Name demo = func_0035AB88(D_0071D680);
@@ -119,11 +110,7 @@ extern "C" Comment *func_0038886C()
     Name stage = func_003714A0(func_002716BC(), func_0035AB88(D_0071D6A0));
     Table *table = func_002716BC();
     for (u32 i = 0; i < 7; i++) {
-#ifdef VERSION_SCPS_15096
-        if (IsMode(1) && D_0071DD58[i].id == 16)
-#else
-        if (D_00647930 && D_0071DD58[i].id == 16)
-#endif
+        if (isDemo() && D_0071DD58[i].id == 16)
             break;
         if (strcmp(D_0071DD58[i].stage, (const char *)&stage) == 0) {
             Name flag = func_0035AB88(D_0071DD58[i].flag);

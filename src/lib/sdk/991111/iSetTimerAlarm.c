@@ -1,5 +1,5 @@
 // iSetTimerAlarm (libkernl): takes an alarm record from the free list, allocates a timer counter, installs
-// func_004417D0 as its handler and starts it; returns (record << 4) | (counter & 0xFE) | 1, or an error code.
+// AlarmHandler as its handler and starts it; returns (record << 4) | (counter & 0xFE) | 1, or an error code.
 // Prologue (16-byte save slots) matches only EE GCC 2.9-ee-991111 -O2 -G0 (build.compiler old/ee-gcc2.9-991111).
 #include "common.h"
 
@@ -15,7 +15,7 @@ extern TimerAlarm *D_00771280;
 s32 iAllocTimerCounter(void);
 s32 iSetTimerHandler(s32 id, u64 clock, void *handler, void *common);
 s32 iStartTimerCounter(s32 id);
-u64 func_004417D0(s32 id, u64 target, u64 clock, void *common, void *pc);
+u64 AlarmHandler(s32 id, u64 target, u64 clock, void *common, void *pc);
 
 static inline TimerAlarm *AllocAlarm(void)
 {
@@ -53,7 +53,7 @@ s32 iSetTimerAlarm(u64 clock, void *handler, void *common)
     a->handler = handler;
     a->common = common;
     a->id = id;
-    iSetTimerHandler(id, clock, func_004417D0, a);
+    iSetTimerHandler(id, clock, AlarmHandler, a);
     iStartTimerCounter(id);
     return ((u32)a << 4) | (id & 0xFE) | 1;
 }

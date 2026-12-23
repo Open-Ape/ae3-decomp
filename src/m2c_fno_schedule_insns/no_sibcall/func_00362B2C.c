@@ -16,16 +16,17 @@ extern void *D_006B3EB0 __attribute__((weak));
 extern u8 D_00744CD0[];
 
 /* matching device: disable sibling calls and the first scheduling pass for the wait loop. */
-void func_00362B2C(const char *name, u8 flag)
+s32 func_00362B2C(const char *name, u8 flag)
 {
-    s32 state;
-again: ;
-    s32 ready = func_0036900C(D_006981D0);
     /* matching device: reserve the sync argument in a0 before the branch. */
-    register s32 zero asm("a0") = 0;
+    register s32 zero asm("a0");
+    s32 ready;
+    s32 state;
 
-    if (!ready)
-        goto wait;
+    while (ready = func_0036900C(D_006981D0), zero = 0, !ready) {
+        sceGsSyncV(zero);
+        func_00369310(D_006981D0, 1);
+    }
     state = func_0036903C(D_006981D0);
     func_00627248(D_00744CD0, name, strlen(name));
     if (!D_006B3EB0) {
@@ -35,13 +36,5 @@ again: ;
     }
     if (!D_00697F10)
         func_0035FE34(D_006B3EB0);
-    _ZN5Sound15BGM__LoadByExdbEPKcbb(D_006B3EB0, name, flag, state == 0);
-    return;
-wait:
-    /* matching device: keep the sync argument live at the wait label. */
-    __asm__("" : "+r"(zero));
-
-    sceGsSyncV(zero);
-    func_00369310(D_006981D0, 1);
-    goto again;
+    return _ZN5Sound15BGM__LoadByExdbEPKcbb(D_006B3EB0, name, flag, state == 0);
 }

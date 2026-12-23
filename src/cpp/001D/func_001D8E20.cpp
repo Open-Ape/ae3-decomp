@@ -17,7 +17,7 @@ typedef struct {
 extern "C" {
 s32 func_0010091C(u8 *buf, const char *name);
 s32 func_00100958(u8 *buf, s32 idx, s32 *lsn, s32 *size);
-s32 func_00435D60(s32 mode);
+s32 FlushCache(s32 mode);
 s32 sceCdRead(u32 lsn, u32 sectors, void *buf, CdRMode *mode);
 s32 sceCdReadIOPm(u32 lsn, u32 sectors, void *buf, CdRMode *mode);
 s32 sceCdSync(s32 mode);
@@ -47,7 +47,7 @@ extern "C" bool func_001D8E20(CdvdFile *self, s32 *result, const char *name, u8 
     *result = func_00100958(self->buf, idx, &lsn, &fsize) == 0 ? (s32)size : -2;
     if (*result < 0)
         return true;
-    func_00435D60(0);
+    FlushCache(0);
     mode.trycount = 0;
     mode.spindlctrl = 1;
     mode.datapattern = 0;

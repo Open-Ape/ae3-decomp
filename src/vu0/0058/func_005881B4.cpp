@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_ee_packed.h"
 #include "random_range.h"
+#include "voice_line.h"
 
 namespace {
 
@@ -93,11 +94,7 @@ void func_005881B4(Action *self, u8 start)
         func_00168968(0.4f, 15.0f, 10.0f);
         func_00168AD8(0.8f, 0.4f);
         func_00168838(1.0f, 0.7f);
-#ifdef VERSION_SCPS_15096
-        func_003497A8(&body->sound, 46);
-#else
-        func_003497A8(&body->sound, 47);
-#endif
+        func_003497A8(&body->sound, VOICE_LINE(47));
         func_00349BDC((s32)&body->sound, (s32)D_0070AD38, 0);
         func_00349B50(&body->sound, D_0070AD50);
     } else {

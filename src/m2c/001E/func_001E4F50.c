@@ -1,19 +1,20 @@
-#include "common.h"
+#include "text_panel.h"
 
 typedef struct { u16 *begin, *end; } Buffer;
 
 extern const char D_006DB8B0[];
 u32 func_001E1FA4(s32, const char *);
-void func_004CBD2C(void *, u16 **);
-void func_004CBD84(void *, void **);
+void func_004CBD2C(LettersList *, u16 **);
+void func_004CBD84(CommandList *, TextCommand **);
 void *_Znwj(unsigned);
-s32 func_001F0430(void *, s32);
+s32 func_001F0430(TextCommand *, s32);
 void *memmove(void *, const void *, unsigned);
 
-void func_001E4F50(u8 *self, Buffer *src)
+/* Adds a command that shows the collected letters as a reading, and empties the buffer. */
+void func_001E4F50(TextPanel *self, Buffer *src)
 {
     u16 *copy;
-    void *entry;
+    TextCommand *entry;
     s32 length = src->end - src->begin;
     if (length != 0) {
         s32 i;
@@ -22,21 +23,13 @@ void func_001E4F50(u8 *self, Buffer *src)
         i = 0;
 next:
         if (i < (unsigned)(src->end - src->begin)) goto append;
-        func_004CBD2C(self + 0x90, &copy);
-        void **slot = &entry;
-#ifdef VERSION_SCPS_15096
-        void *p = _Znwj(0x18);
-#else
-        void *p = _Znwj(0x14);
-#endif
+        func_004CBD2C(&self->readings, &copy);
+        TextCommand **slot = &entry;
+        TextCommand *p = _Znwj(sizeof(TextCommand));
         func_001F0430(p, 9);
         *slot = p;
-#ifdef VERSION_SCPS_15096
-        func_004CBD84(self + 0xC4, slot);
-#else
-        func_004CBD84(self + 0xD0, slot);
-#endif
-        func_004CBD84(self + 0x74, slot);
+        func_004CBD84(&self->ownCommands, slot);
+        func_004CBD84(&self->commands, slot);
         first = src->begin;
         last = src->end;
         memmove(first, last, 0);

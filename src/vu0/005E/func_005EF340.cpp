@@ -107,7 +107,7 @@ static inline s32 isKind(Self *self, const char *text)
     return equal;
 }
 
-/* The kind is left unset when the settings name neither of the two sorts. */
+/* The original reads the result before it is set when the settings name neither of the two sorts. */
 static inline s32 kind(Self *self)
 {
     s32 result;

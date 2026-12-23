@@ -6,18 +6,19 @@ typedef long long v2di __attribute__((vector_size(16)));
 /* matching device: VU constant vector */
 register v4sf vz asm("vf0");
 
+/* The class of src/vu0_nzd/002D/movement_states.cpp, with its member names. */
 struct Self {
     u8 pad0[0x220];
-    v4sf v220;
+    v4sf facing;
     u8 pad230[0x20];
-    v4sf v250;
+    v4sf turn;
     u8 pad260[0x420];
-    v4sf input;
+    v4sf worldInput;
     u8 pad690[0x44];
     f32 speed;
-#ifndef VERSION_SCPS_15096
     u8 pad6D8[0x78];
-    f32 scale;
+#ifndef VERSION_SCPS_15096
+    f32 scale; /* not in the Japanese version */
 #endif
 };
 
@@ -78,30 +79,30 @@ static inline v4sf Normalized(v4sf v)
 extern "C" void func_002E524C(Self *self)
 {
     f32 zero = 0;
-    v4sf in = self->input;
+    v4sf in = self->worldInput;
     if (Dot(in, in) > zero) {
-        f32 d = Dot(self->v220, in);
+        f32 d = Dot(self->facing, in);
         bool turn = Less(d, func_0036DBF4(self->speed * 0.7853982f));
         v4sf up = UnitY();
         if (turn) {
-            v4sf c = __builtin_mips5900_vopmsub(__builtin_mips5900_vopmula(self->v220, self->input), self->input, self->v220);
+            v4sf c = __builtin_mips5900_vopmsub(__builtin_mips5900_vopmula(self->facing, self->worldInput), self->worldInput, self->facing);
 #ifdef VERSION_SCPS_15096
             if (Dot(c, up) < zero)
-                self->v250 = __builtin_mips5900_vadd(15, self->v250, (v4sf)MakeVec4(zero, self->speed * -0.31415924f, zero, zero), self->v250);
+                self->turn = __builtin_mips5900_vadd(15, self->turn, (v4sf)MakeVec4(zero, self->speed * -0.31415924f, zero, zero), self->turn);
             else
-                self->v250 = __builtin_mips5900_vadd(15, self->v250, (v4sf)MakeVec4(zero, self->speed * 0.31415924f, zero, zero), self->v250);
+                self->turn = __builtin_mips5900_vadd(15, self->turn, (v4sf)MakeVec4(zero, self->speed * 0.31415924f, zero, zero), self->turn);
 #else
             if (Dot(c, up) < zero)
-                self->v250 = __builtin_mips5900_vadd(15, self->v250, (v4sf)MakeVec4(zero, self->speed * self->scale * -0.31415924f, zero, zero), self->v250);
+                self->turn = __builtin_mips5900_vadd(15, self->turn, (v4sf)MakeVec4(zero, self->speed * self->scale * -0.31415924f, zero, zero), self->turn);
             else
-                self->v250 = __builtin_mips5900_vadd(15, self->v250, (v4sf)MakeVec4(zero, self->speed * self->scale * 0.31415924f, zero, zero), self->v250);
+                self->turn = __builtin_mips5900_vadd(15, self->turn, (v4sf)MakeVec4(zero, self->speed * self->scale * 0.31415924f, zero, zero), self->turn);
 #endif
         } else {
-            v4sf a = __builtin_mips5900_vmulf(15, self->input, 0.2f, a);
-            v4sf b = __builtin_mips5900_vmulf(15, self->v220, 0.79999995f, b);
+            v4sf a = __builtin_mips5900_vmulf(15, self->worldInput, 0.2f, a);
+            v4sf b = __builtin_mips5900_vmulf(15, self->facing, 0.79999995f, b);
             v4sf v = __builtin_mips5900_vadd(15, b, a, v);
-            self->v220 = v;
-            self->v220 = Normalized(self->v220);
+            self->facing = v;
+            self->facing = Normalized(self->facing);
         }
     }
 }

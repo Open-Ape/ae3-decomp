@@ -9,7 +9,7 @@ typedef struct {
 
 extern DevKitConfig D_0069A4C8;
 
-void func_003C4B88(const DevKitConfig *config)
+void sceScfSetT10kConfig(const DevKitConfig *config)
 {
     D_0069A4C8 = *config;
 }

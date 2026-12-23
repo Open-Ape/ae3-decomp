@@ -19,7 +19,12 @@ struct Name {
 struct Matrix { Vec row[4]; };
 /* The mixed member types order the record copy before every later load. */
 struct Record { s128 velocity, spare; f32 power; s128 kind; s64 serial; };
-struct Handle { u16 id, generation; };
+/* The nontrivial copy returns it through a hidden pointer, the first parameter in the definition of func_00165494. */
+struct Handle {
+    u16 id, generation;
+    Handle() {}
+    Handle(const Handle &h) : id(h.id), generation(h.generation) {}
+};
 struct State { s32 first, second; };
 struct Model { u8 pad[0x40]; Vec position; };
 struct Owner { u8 pad[0x14]; Model *model; u8 pad18[8]; void *target; };
@@ -79,7 +84,6 @@ void func_00277E6C(Matrix *, Model *, const Name &);
 s128 func_00468E24(Matrix *, s128);
 void func_0048C3A4(Record *, s128, s128, s128, f32, s64);
 s128 func_0044BD3C(f32, f32, f32, f32);
-/* matching device: the handle is returned by value; the definition takes a pointer to it. */
 Handle func_00165494(const Name &, s128, s128, s128);
 s32 func_0036252C(const Name &, s128, s32, s32, u8, s32, u8, f32);
 /* matching device: integer force argument here. */

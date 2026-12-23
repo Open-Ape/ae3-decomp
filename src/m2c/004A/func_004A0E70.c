@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_004A212C();              /* static */
+s32 func_004A212C();
 
 s32 func_004A0E70(s8 **arg0, s8 *arg1) {
     s32 i;

@@ -15,7 +15,7 @@ s32 func_0036CC3C(char *);
 s32 func_0036EDAC(s32, void *, void *);
 void func_0036CC44(void *, s32, s32, s32);
 s32 func_001037E0(void);
-void func_00435D60(s32);
+void FlushCache(s32);
 s32 snprintf(char *, u32, const char *, ...);
 s32 *func_0028A31C(void);
 s32 func_0028A3D0(s32 *, const char *, s32, s32);
@@ -33,7 +33,7 @@ s32 func_004D97DC(State *s)
         s32 size = func_0036CC3C(D_0062F040);
         s->data = func_0036EDAC(size, D_006DFB00, D_006DFAB8);
         func_0036CC44(D_0062F040, func_001037E0(), s->data, size);
-        func_00435D60(0);
+        FlushCache(0);
         snprintf(name, sizeof(name), D_006DFB10, s->data);
         s->id = func_0028A3D0(func_0028A31C(), name, s->data, 0);
         if (!s->flag)

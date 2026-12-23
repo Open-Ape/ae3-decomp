@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-char *strcpy(char *, const char *);               /* extern */
+char *strcpy(char *, const char *);
 extern char D_00635550[];
 extern const char D_006CD2F0[];
 

@@ -3,7 +3,7 @@
 #include "m2c_macros.h"
 
 s128 func_0044BD3C(f32, f32, f32, f32);
-void *_Znwj(M2C_UNK);                               /* extern */
+void *_Znwj(M2C_UNK);
 
 void func_001E24C8(void **arg0) {
     f32 temp_f12;

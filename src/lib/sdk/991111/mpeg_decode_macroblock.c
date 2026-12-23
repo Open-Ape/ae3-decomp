@@ -27,9 +27,9 @@ extern const char badType[] __asm__("D_00728670");
 void _motionVector(Decoder *, int *, int *, int, int, int, int, int);
 void _motionVectors(Decoder *, int [2][2][2], int *, int [2][2], int, int, int, int, int, int, int);
 void receiveDataFromIPU(void *, int);
-void consumeBits(Decoder *, int) __asm__("func_00410010");
+void _flushBuf_00410010(Decoder *, int);
 #define REG32(a) (*(volatile u32 *)(a))
-void waitCommand(Decoder *) __asm__("func_0040FFD8");
+void waitCommand(Decoder *) __asm__("_waitIpuIdle_0040FFD8");
 u64 _sceMpegWaitIpuIdle64(Decoder *);
 u32 _sceMpegNextBit(Decoder *, int);
 
@@ -112,7 +112,7 @@ int _decMB0(Decoder *s, int *kind, int *motion, int *dct, int pmv[2][2][2], int 
     if (s->invalidCode)
         return 0;
     if ((*kind & 1) && s->conceal)
-        consumeBits(s, 1);
+        _flushBuf_00410010(s, 1);
     if (*kind & 3) {
         u32 command, opcode;
         receiveDataFromIPU(s->block[s->active].samples, 0x300);

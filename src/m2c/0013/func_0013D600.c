@@ -2,7 +2,6 @@
 
 extern int D_00730730;
 extern s16 D_007306AA;
-extern void *D_006A59F8;
 extern const float D_006C9928[];
 
 extern void *func_00497C90(int);

@@ -1,40 +1,33 @@
-#include "common.h"
+#include "text_letter.h"
 
-typedef float v4sf __attribute__((vector_size(16)));
 /* matching device: use the VU0 constant vector as the initial value. */
-register v4sf origin asm("vf0");
+register TextVector origin asm("vf0");
 
-typedef struct { v4sf *begin, *end, *capacity; } Vector;
-#ifdef VERSION_SCPS_15096
-typedef struct { u8 pad[0xD4]; Vector values; } Object;
-#else
-typedef struct { u8 pad[0xB4]; Vector values; } Object;
-#endif
+void func_004630C8(void *, TextVector *, TextVector *);
 
-void func_004630C8(Vector *, v4sf *, v4sf *);
-
-void func_001E3518(Object *self, u32 index, v4sf value)
+/* Sets one of the moves of the letter. */
+void func_001E3518(TextLetter *self, u32 index, TextVector value)
 {
     for (;;) {
-        Vector *vec = &self->values;
-        v4sf *end = self->values.end;
-        v4sf *begin = self->values.begin;
+        void *moves = &self->moves;
+        TextVector *end = self->moves.last;
+        TextVector *begin = self->moves.first;
         if (index < (u32)(end - begin)) {
             /* matching device: keep the base separate from the scaled index. */
             asm("" : "+r"(begin));
-            *(v4sf *)((u8 *)begin + (index << 4)) = value;
+            *(TextVector *)((u8 *)begin + (index << 4)) = value;
             return;
         }
 
-        v4sf initial;
+        TextVector initial;
         /* matching device: store the default element in the capacity test slot. */
         asm("sqc2 %1,%0" : "=m"(initial) : "j"(origin));
-        if (end != self->values.capacity) {
+        if (end != self->moves.limit) {
             if (end)
                 *end = origin;
-            self->values.end = end + 1;
+            self->moves.last = end + 1;
         } else {
-            func_004630C8(vec, end, &initial);
+            func_004630C8(moves, end, &initial);
         }
     }
 }

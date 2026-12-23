@@ -19,8 +19,10 @@ struct Name {
         q[1] = p[1];
     }
 };
+/* The nontrivial copy returns it through a hidden pointer, the first parameter in the definition of func_00165518. */
 struct Handle {
     u16 id, generation;
+    Handle(const Handle &h) : id(h.id), generation(h.generation) {}
 };
 struct Sparks {
     f32 time;

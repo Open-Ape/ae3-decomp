@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_00351218();                          /* extern */
+s32 func_00351218();
 typedef struct { s32 a, b; } P8_; extern P8_ D_0070D2C8;
 
 /* The countdown of the wall run state. */

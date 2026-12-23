@@ -1,39 +1,52 @@
 #include "common.h"
-#include "m2c_macros.h"
-void func_0020AF68();
-extern f32 D_00697004;
-#ifdef VERSION_SCPS_15096
-extern f32 D_0069700C;
-#endif
-extern void *D_00697C34;
+#include "motion_time.h"
 
-void func_0034C8D8(s32 arg0, s32 arg1) {
-    s32 temp_a1;
+/* The object of func_005B16F0. Layouts are inferred from both functions. */
+typedef struct {
+    u8 pad[0x30];
+    f32 time;
+} Motion;
+typedef struct {
+    u8 pad[0x148];
+    Motion *motion;
+} Node;
+typedef struct {
+    u8 pad[8];
+    Node *node;
+} Handle;
+typedef struct {
+    u8 pad[0x5C];
+    Handle *handle;
+    u8 pad60[0xC];
+    f32 remaining, rate, amount;
+    u8 pad78[0x8C];
+    f32 time;
+    s32 field108;
+    _Bool stopped, fading;
+    u8 field10E;
+    s32 countdown;
+} State;
 
-    temp_a1 = arg1 & 0xFF;
-    if (D_00697C34 != NULL) {
-        if (temp_a1 != 0) {
-            func_0020AF68(D_00697C34);
+void func_0020AF68(State *);
+extern State *D_00697C34;
+
+void func_0034C8D8(s32 arg0, u8 now)
+{
+    State *self = D_00697C34;
+    if (self) {
+        if (now) {
+            func_0020AF68(self);
         } else {
-            if ((M2C_FIELD(D_00697C34, s32 *, 0x110) <= 0) && (M2C_FIELD(D_00697C34, _Bool *, 0x10D) == 0)) {
-                M2C_FIELD(D_00697C34, _Bool *, 0x10D) = 1U;
-                if (M2C_FIELD(D_00697C34, f32 *, 0x104) > 0.2f) {
-                    M2C_FIELD(D_00697C34, f32 *, 0x104) = 0.2f;
-                }
-#ifdef VERSION_SCPS_15096
-                /* matching device: the volatile reads keep the object behind the rate. */
-                f32 step = D_00697004;
-                f32 rate = *(volatile f32 *)&D_0069700C;
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(D_00697C34, void *volatile *, 0x5C), void **, 8), void **, 0x148), f32 *, 0x30) = step * 44.0f / rate;
-#else
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(D_00697C34, void **, 0x5C), void **, 8), void **, 0x148), f32 *, 0x30) = (f32) (D_00697004 * 44.0f);
-#endif
-                M2C_FIELD(D_00697C34, f32 *, 0x6C) = (f32) M2C_FIELD(D_00697C34, f32 *, 0x104);
-                /* matching device: preserve the order of the two float stores. */
-                M2C_FIELD(D_00697C34, volatile f32 *, 0x74) = 2.0f;
-                M2C_FIELD(D_00697C34, volatile f32 *, 0x70) = 4.0f;
+            if (self->countdown <= 0 && !self->fading) {
+                self->fading = 1;
+                if (self->time > 0.2f)
+                    self->time = 0.2f;
+                self->handle->node->motion->time = motionTime(44.0f);
+                self->remaining = self->time;
+                self->rate = 4.0f;
+                self->amount = 2.0f;
             }
-            M2C_FIELD(D_00697C34, s8 *, 0x10E) = 1;
+            D_00697C34->field10E = 1;
         }
     }
 }

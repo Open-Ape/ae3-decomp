@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 M2C_UNK func_002C773C(void *, s32, f32);
-M2C_UNK func_002C6108(void *);                            /* extern */
+M2C_UNK func_002C6108(void *);
 
 void func_002C8F88(void *arg0) {
     func_002C6108(arg0);

@@ -131,9 +131,10 @@ s32 func_00343800(Actor *);
 s32 func_00350970();
 void func_00332428(void *, s32);
 void func_00335818(u8 *, u128, f32);
-u8 func_003513D0();
+struct State;
+State *func_003513D0();
 
-s32 func_0059DF70(Self *self)
+State *func_0059DF70(Self *self)
 {
     Actor *actor = self->actor;
     Settings *settings = &self->settings;
@@ -206,6 +207,7 @@ s32 func_0059DF70(Self *self)
         }
         actor->fade = 0.5f;
     }
+    State *next;
     if (actor->stopped) {
         if (!func_00344E14(actor)) {
             f32 old = func_00344D90(actor)->node->motion->scale;
@@ -246,9 +248,12 @@ s32 func_0059DF70(Self *self)
             actor->lift.time = minimum(0.0f, 0.2f);
             actor->lift.end = 0.0f;
             actor->lift.start = current;
-            return func_003513D0();
+            next = func_003513D0();
+            goto out;
         }
     }
-    return 0;
+    next = 0;
+out:
+    return next;
 }
 }

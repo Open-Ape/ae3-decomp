@@ -1,7 +1,7 @@
 #include "common.h"
 
 struct Name;
-struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);      /* extern */
+struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);
 extern s128 D_00741800[];
 
 void func_002EB344(void *arg0) {

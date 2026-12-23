@@ -42,7 +42,6 @@ s32 strcmp(const char *, const char *);
 void func_00288498(s32, s32, s32);
 void func_0035AB88(Name *, const char *);
 void func_002A8A74(Group *);
-/* matching device: this caller passes the name, value and slot; the matched definition names only the object. */
 Item *func_002A8DF4(Group *, const Name *, s32, s32);
 Item *func_002A8F60(Group *, const Name *);
 void func_002A8930(Item *, s32);
@@ -75,7 +74,6 @@ void func_0028FA34(s32, Name *, f32, f32);
 const char *func_002559A0();
 Name *func_00207F78();
 void func_0038E364(void *, s32);
-/* matching device: this caller also passes a name in a1. */
 void func_002A89A0(Item *, const char *, f32);
 s32 sprintf(char *, const char *, ...);
 extern Name D_0071E8B0;

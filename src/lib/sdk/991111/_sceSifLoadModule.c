@@ -33,14 +33,14 @@ extern struct _lf_module_load_arg D_0076D980;
 extern sceSifClientData D_0076DB80;
 
 int _lf_bind();
-int func_0043E3E0();
+int _lf_version();
 int sceSifCallRpc(sceSifClientData *, u32, u32, void *, int, void *, int, void *, void *);
 
 int _sceSifLoadModule(const char *path, int arg_len, const char *args, int *modres, int fno)
 {
     if (_lf_bind() < 0)
         return -0x10000;
-    if (func_0043E3E0())
+    if (_lf_version())
         return -0x10004;
 
     strncpy(D_0076D980.path, path, 252);

@@ -21,22 +21,22 @@ void *func_005256DC(s32);
 void *func_0052575C(s32);
 void *func_005257DC(s32);
 void *func_0052585C(s32);
-void *_Znwj(M2C_UNK);                               /* extern */
-M2C_UNK func_002A982C(void *);                      /* extern */
-M2C_UNK func_002A9F04(void *);                      /* extern */
-M2C_UNK func_002AC168(void *);                      /* extern */
-M2C_UNK func_002ACF88(void *);                      /* extern */
-M2C_UNK func_002AEAD4(void *);                      /* extern */
-M2C_UNK func_002AF228(void *);                      /* extern */
-M2C_UNK func_002B0810(void *, s32, f32, f32); /* extern */
-M2C_UNK func_002B1238(void *, f32);             /* extern */
-M2C_UNK func_002B3630(void *);                      /* extern */
-M2C_UNK func_002B6294(void *);                      /* extern */
-M2C_UNK func_002B6974(void *);                      /* extern */
+void *_Znwj(M2C_UNK);
+M2C_UNK func_002A982C(void *);
+M2C_UNK func_002A9F04(void *);
+M2C_UNK func_002AC168(void *);
+M2C_UNK func_002ACF88(void *);
+M2C_UNK func_002AEAD4(void *);
+M2C_UNK func_002AF228(void *);
+M2C_UNK func_002B0810(void *, s32, f32, f32);
+M2C_UNK func_002B1238(void *, f32);
+M2C_UNK func_002B3630(void *);
+M2C_UNK func_002B6294(void *);
+M2C_UNK func_002B6974(void *);
 #ifdef VERSION_SCPS_15096
-M2C_UNK func_0038C1A0(void *, M2C_UNK); /* extern */
+M2C_UNK func_0038C1A0(void *, M2C_UNK);
 #else
-M2C_UNK func_0038C1A0(void *, M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
+M2C_UNK func_0038C1A0(void *, M2C_UNK, M2C_UNK *, M2C_UNK *);
 #endif
 extern void *D_00691FF0;
 extern void *D_00691FF4;

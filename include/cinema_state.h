@@ -1,21 +1,34 @@
 #ifndef CINEMA_STATE_H
 #define CINEMA_STATE_H
 
+/* The state of the cinema mode, for C and C++. A scene of this mode is a function. func_00132988 calls the current one
+   once for each phase of a frame, and after phase 4, the last one, it goes on to the next scene if there is one. */
+
 #include "common.h"
+#include "cinema_clock.h"
+
 typedef struct {
-    int unknown;
-    u8 pending;
+    void (*scene)(void);
+    u8 pending;         /* the scene has not been called yet; start() tells this once */
     int phase;
-    int tail[2];
+    void (*next)(void); /* set by func_0013296C */
+    u8 unk10;           /* set by func_001329F4 and read by func_001329FC */
 } CinemaState;
-/* Weak linkage preserves the conditional loads in the branch delay slots. */
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+/* matching device: weak linkage preserves the conditional loads in the branch delay slots. */
 extern CinemaState *D_006A5A98 __attribute__((weak));
 extern void *_Znwj(unsigned int);
 extern void func_00132930(CinemaState *);
+#ifdef __cplusplus
+}
+#endif
 
 static inline CinemaState *cinema(void) {
     if (!D_006A5A98) {
-        CinemaState *state = _Znwj(sizeof(CinemaState));
+        CinemaState *state = (CinemaState *)_Znwj(sizeof(CinemaState));
         func_00132930(state);
         D_006A5A98 = state;
     }
@@ -34,8 +47,8 @@ static inline u8 in_phase(CinemaState *state, int phase) {
     return state->phase == phase;
 }
 
-/* Empty constraints emit no instructions. Split the lifetime of the state
- * address in s1 and retain the unused s2 save in the retail prologues. */
+/* matching device: these two emit no instructions. The first ends the lifetime of the state address in s1, the second
+   keeps the unused save of s2 in the prologue. */
 static inline void release_state_register(void) {
     register int state asm("s1");
     __asm__ volatile ("" : "=r"(state));

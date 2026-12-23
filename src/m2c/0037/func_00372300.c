@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK memmove(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK memmove(s32, s32, M2C_UNK);
 
 void func_00372300(void **arg0) {
     s32 temp_s0;

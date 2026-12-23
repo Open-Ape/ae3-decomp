@@ -1,8 +1,8 @@
 /* matching device: -fno-schedule-insns for instruction selection and scheduling */
 #include "common.h"
 #include "m2c_macros.h"
-f32 func_0044C3A8();                         /* extern */
-u128 func_0047DACC(u128, f32);                   /* extern */
+f32 func_0044C3A8();
+u128 func_0047DACC(u128, f32);
 
 void func_0058D700(void *arg0) {
     f32 temp_f0;

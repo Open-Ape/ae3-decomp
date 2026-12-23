@@ -5,14 +5,14 @@ void func_0038C16C(void *);
 M2C_UNK func_0038C18C(s32);
 void func_0038C444(void *, int);
 void func_0038C618(void *, f32, f32);
-M2C_UNK _ZdlPv(s32);                                /* extern */
-void *_Znwj(M2C_UNK);                               /* extern */
+M2C_UNK _ZdlPv(s32);
+void *_Znwj(M2C_UNK);
 #ifdef VERSION_SCPS_15096
-M2C_UNK func_0038C1A0(void *, M2C_UNK); /* extern */
+M2C_UNK func_0038C1A0(void *, M2C_UNK);
 #else
-M2C_UNK func_0038C1A0(void *, M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
+M2C_UNK func_0038C1A0(void *, M2C_UNK, M2C_UNK *, M2C_UNK *);
 #endif
-M2C_UNK func_0038C44C(s32, f32, f32, f32);          /* extern */
+M2C_UNK func_0038C44C(s32, f32, f32, f32);
 extern M2C_UNK D_006F6440;
 extern M2C_UNK D_006F6448;
 

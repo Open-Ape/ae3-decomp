@@ -1,10 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_003327B0();           /* extern */
-s128 *func_0041B800();                       /* extern */
-M2C_UNK func_00441F40(); /* extern */
-void func_0033BE88(); /* static */
+M2C_UNK func_003327B0();
+s128 *func_0041B800();
+M2C_UNK func_00441F40();
+void func_0033BE88();
 extern s128 *D_00697220;
 extern M2C_UNK D_006B3238;
 extern M2C_UNK D_0070F650;
@@ -26,7 +26,7 @@ s128 *func_00339CD8(s32 arg0) {
     M2C_FIELD(var_s0, M2C_UNK **, 0) = &D_006B3238;
     M2C_FIELD(var_s0, s32 *, 0x78) = 0;
     M2C_FIELD(var_s0, s32 *, 0x7C) = 0;
-    M2C_FIELD(var_s0, s128 *, 0x90) = (s128) M2C_ERROR(/* unknown instruction: por $t7, $zero, $zero */);
+    M2C_FIELD(var_s0, s128 *, 0x90) = 0;
     M2C_FIELD(var_s0, s32 *, 0x80) = 0;
     M2C_FIELD(var_s0, s32 *, 0x84) = 0;
     func_00441F40((u8 *)var_s0 + 0xA0);

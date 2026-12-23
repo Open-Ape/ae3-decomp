@@ -1,12 +1,12 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-u32 *func_0044E280();                            /* extern */
-u32 *malloc(u32);                                   /* extern */
+u32 *func_0044E280();
+u32 *malloc(u32);
 
 static inline s32 *placement(s32 *p) { return p; }
 
-void func_004CF67C(s32 arg0, s32 *arg1) {
+void *func_004CF67C(s32 arg0, s32 *arg1) {
     s32 *var_s0;
     u32 *var_v0;
 
@@ -25,5 +25,5 @@ block_2:
         *q = *var_s0;
     }
 block_4:
-    return;
+    return var_v0;
 }

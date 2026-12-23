@@ -18,7 +18,7 @@ s64 func_00283F34(void);
 s64 func_00283F44(void);
 void func_00285000(void *p, s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6);
 void func_00285140(void *p, s32 a1, s32 a2, s64 a3, s32 a4);
-s32 func_00435D60(s32);
+s32 FlushCache(s32);
 
 void func_0051E720(Obj_0051E720 *self, s32 a1, s32 a2, s32 a3, s32 a4)
 {
@@ -29,7 +29,7 @@ void func_0051E720(Obj_0051E720 *self, s32 a1, s32 a2, s32 a3, s32 a4)
     self->unk1D0 = func_00283F44();
     func_00285000(self, a1, a2, a3, a4, self->unk1C8, self->unk1D0);
     func_00285140((u8 *)self + 0xE0, a1, a2, self->unk1C0, self->unk1C8);
-    func_00435D60(0);
+    FlushCache(0);
     for (i = 0; i < 8; i++) {
         self->slots[i].a = 0;
     }

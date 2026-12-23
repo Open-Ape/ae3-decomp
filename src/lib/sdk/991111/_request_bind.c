@@ -24,9 +24,9 @@ typedef struct {
     void *buff;
 } SifRpcServerData;
 
-extern SifRpcRendPkt *func_00439330(void *data);
+extern SifRpcRendPkt *_sceRpcGetFPacket(void *data);
 extern SifRpcServerData *_search_svdata(s32 sid, void *data);
-extern s32 func_00438E68(s32 cid, void *pkt, s32 size, void *src, void *dst, s32 n);
+extern s32 isceSifSendCmd(s32 cid, void *pkt, s32 size, void *src, void *dst, s32 n);
 extern s32 iSetTimerAlarm(s32 ticks, void *handler, void *arg);
 extern void _alarm_bind(void);
 
@@ -36,7 +36,7 @@ void _request_bind(SifRpcBindPkt *bind, void *data)
     SifRpcServerData *sd;
     s32 client, pkt_addr;
 
-    rend = func_00439330(data);
+    rend = _sceRpcGetFPacket(data);
     pkt_addr = bind->pkt_addr;
     client = bind->client;
     rend->pkt_addr = pkt_addr;
@@ -50,7 +50,7 @@ void _request_bind(SifRpcBindPkt *bind, void *data)
         rend->server = sd;
         rend->buff = sd->buff;
     }
-    if (func_00438E68(0x80000008, rend, 0x40, 0, 0, 0) == 0) {
+    if (isceSifSendCmd(0x80000008, rend, 0x40, 0, 0, 0) == 0) {
         iSetTimerAlarm(0x800, _alarm_bind, rend);
     }
 }

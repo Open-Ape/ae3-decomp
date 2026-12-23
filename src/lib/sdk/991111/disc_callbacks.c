@@ -4,7 +4,7 @@ typedef void (*PowerHandler)(void *argument);
 
 int sceCdSync(int mode);
 int DIntr(void);
-int enableInterrupts(void) __asm__("func_0043FBF0");
+int EIntr(void);
 int PowerOffCB(void);
 extern volatile DiscHandler discHandler __asm__("D_00745F80");
 extern void * volatile discGp __asm__("D_00745F84");
@@ -25,7 +25,7 @@ DiscHandler sceCdCallback(DiscHandler callback)
     discHandler = callback;
     discGp = gp;
     if (enabled)
-        enableInterrupts();
+        EIntr();
     return previous;
 }
 
@@ -41,6 +41,6 @@ PowerHandler sceCdPOffCallback(PowerHandler callback, void *argument)
     powerHandler = callback;
     __asm__ volatile("sw $gp,%0" : "=m"(powerGp));
     if (enabled)
-        enableInterrupts();
+        EIntr();
     return previous;
 }

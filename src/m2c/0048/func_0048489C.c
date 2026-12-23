@@ -3,12 +3,12 @@
 
 f32 fabsf(f32);
 
-M2C_UNK func_001043E8(void *, M2C_UNK, M2C_UNK);    /* extern */
-M2C_UNK func_00104470(void *, M2C_UNK);             /* extern */
-f32 func_001044B8(void *, M2C_UNK);                 /* extern */
-M2C_UNK func_0010CD14(void *);                      /* extern */
-M2C_UNK func_0010CD9C(void *);                      /* extern */
-M2C_UNK func_0010F1B0(s32, M2C_UNK *);              /* extern */
+M2C_UNK func_001043E8(void *, M2C_UNK, M2C_UNK);
+M2C_UNK func_00104470(void *, M2C_UNK);
+f32 func_001044B8(void *, M2C_UNK);
+M2C_UNK func_0010CD14(void *);
+M2C_UNK func_0010CD9C(void *);
+M2C_UNK func_0010F1B0(s32, M2C_UNK *);
 extern M2C_UNK D_006C11C8;
 
 void func_0048489C(void *arg0) {

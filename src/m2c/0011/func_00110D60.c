@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-f32 *func_0010FD24();                              /* extern */
+f32 *func_0010FD24();
 
 void func_00110D60(s32 arg0, void *arg1) {
     f32 *src;

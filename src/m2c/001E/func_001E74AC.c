@@ -1,29 +1,17 @@
-#include "common.h"
+#include "text_panel.h"
 
-typedef struct {
-#ifdef VERSION_SCPS_15096
-    u8 pad[0xD0];
-    f32 value;
-#else
-    u8 pad[0xDC];
-    volatile f32 value; /* matching device: volatile, retail reloads it after the timer store */
-    s32 timer;
-#endif
-} Obj;
-
-typedef struct {
-    u8 pad[0x18];
-    Obj *obj;
-} Self;
-
-f32 func_001E74AC(Self *self, f32 value) {
-    Obj *obj = self->obj;
-    f32 old;
+/* Sets the opacity and returns the last one. */
+f32 func_001E74AC(TextLabel *self, f32 opacity) {
+    TextPanel *panel = self->panel;
+    f32 last;
 #ifndef VERSION_SCPS_15096
-    if (value != obj->value)
-        obj->timer = 0;
+    if (opacity != panel->opacity)
+        panel->tintFrame = 0;
+    /* matching device: volatile, retail loads the opacity again after the store of the frame. */
+    last = *(volatile f32 *)&panel->opacity;
+#else
+    last = panel->opacity;
 #endif
-    old = obj->value;
-    obj->value = value;
-    return old;
+    panel->opacity = opacity;
+    return last;
 }

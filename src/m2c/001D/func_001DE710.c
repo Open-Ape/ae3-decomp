@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK **func_0041B800();                   /* extern */
-M2C_UNK *func_0044E420();                    /* extern */
-M2C_UNK func_004C5D14();         /* extern */
+M2C_UNK **func_0041B800();
+M2C_UNK *func_0044E420();
+M2C_UNK func_004C5D14();
 
 void func_001DE710(void *arg0) {
     struct { u8 prefix[32]; M2C_UNK **value; } local;

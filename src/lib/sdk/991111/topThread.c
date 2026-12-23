@@ -16,33 +16,33 @@ typedef struct {
 } TopQueue;
 
 extern s32 D_00769B90;
-s32 func_00435B20(s32 sema);
-s32 func_00435A10(s32 a);
-s32 func_00435990(s32 a);
-s32 func_00435A50(s32 a);
+s32 WaitSema(s32 sema);
+s32 WakeupThread(s32 a);
+s32 RotateThreadReadyQueue(s32 a);
+s32 SuspendThread(s32 a);
 extern char D_0072B308[];
-s32 func_00438848(const char *fmt, ...);
+s32 kprintf(const char *fmt, ...);
 
 void topThread(TopQueue *q)
 {
     s32 idx;
 
     while (1) {
-        func_00435B20(D_00769B90);
+        WaitSema(D_00769B90);
         idx = q->readIndex & 0x1FF;
         q->readIndex = idx + 1;
         switch (q->ent[idx].cmd) {
         case 0:
-            func_00435A10(q->ent[idx].arg);
+            WakeupThread(q->ent[idx].arg);
             break;
         case 1:
-            func_00435990(q->ent[idx].arg);
+            RotateThreadReadyQueue(q->ent[idx].arg);
             break;
         case 2:
-            func_00435A50(q->ent[idx].arg);
+            SuspendThread(q->ent[idx].arg);
             break;
         default:
-            func_00438848(D_0072B308);
+            kprintf(D_0072B308);
             break;
         }
     }
@@ -50,9 +50,9 @@ void topThread(TopQueue *q)
 
 extern TopQueue requests __asm__("D_00769B98");
 extern s32 helperThread __asm__("D_006A1788");
-s32 func_00435B10(s32 semaphore);
-s32 func_00435A20(s32 thread);
-s32 func_00435A60(s32 thread);
+s32 iSignalSema(s32 semaphore);
+s32 _iWakeupThread(s32 thread);
+s32 _iSuspendThread(s32 thread);
 
 static inline int interruptThreadId(void)
 {
@@ -67,7 +67,7 @@ static inline s32 enqueueRequest(s32 command, s32 argument)
     requests.writeIndex = index + 1;
     requests.ent[index].cmd = command;
     requests.ent[index].arg = argument;
-    func_00435B10(D_00769B90);
+    iSignalSema(D_00769B90);
     return argument;
 }
 
@@ -75,7 +75,7 @@ s32 iWakeupThread(s32 thread)
 {
     s32 current = interruptThreadId();
     if (current != thread)
-        return func_00435A20(thread);
+        return _iWakeupThread(thread);
     if ((u32)current >= 256 || !helperThread)
         return -1;
     return enqueueRequest(0, current);
@@ -92,7 +92,7 @@ s32 iSuspendThread(s32 thread)
 {
     s32 current = interruptThreadId();
     if (current != thread)
-        return func_00435A60(thread);
+        return _iSuspendThread(thread);
     if ((u32)current >= 256 || !helperThread)
         return -1;
     return enqueueRequest(2, current);

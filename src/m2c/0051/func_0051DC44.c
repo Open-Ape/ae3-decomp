@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_0036EDAC(s32, M2C_UNK *, M2C_UNK *);       /* extern */
-s32 func_0051DE2C(s32 arg0, s32 arg1, s32 arg2, M2C_UNK); /* static */
+s32 func_0036EDAC(s32, M2C_UNK *, M2C_UNK *);
+s32 func_0051DE2C(s32 arg0, s32 arg1, s32 arg2, M2C_UNK);
 extern M2C_UNK D_006EDCE8;
 extern M2C_UNK D_006EDE28;
 

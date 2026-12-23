@@ -30,13 +30,17 @@ struct Action {
     u8 pad24[8];
     State next;
     Track rise, turn;
-    u8 pad64[4];
+    bool started, falling;
+    u8 pad66[2];
     f32 speed;
 #ifdef VERSION_SCPS_15096
-    s32 delay;
+    /* The Japanese version counts the frames. */
+    s32 effectFrame, elapsed;
+    bool announced;
 #else
-    u8 pad6C[8];
-    s32 delay, period;
+    bool announced;
+    f32 elapsed; /* in seconds */
+    s32 effectDelay, sparkDelay, step;
 #endif
 };
 
@@ -96,10 +100,10 @@ extern "C" s32 func_005A4504(Action *self)
     func_00349B50(sound, D_0070FC98);
     self->speed = 50.0f;
 #ifdef VERSION_SCPS_15096
-    self->delay = func_0036F508(&D_00698E48, 0, 2) ? 75 : 120;
+    self->effectFrame = func_0036F508(&D_00698E48, 0, 2) ? 75 : 120;
 #else
-    self->delay = Frames(func_0036F508(&D_00698E48, 0, 2) ? 75 : 120);
-    self->period = Frames(12);
+    self->effectDelay = Frames(func_0036F508(&D_00698E48, 0, 2) ? 75 : 120);
+    self->sparkDelay = Frames(12);
 #endif
     START_TRACK(self->rise, 100.0f, 30.0f, 0.75f);
     f32 from = randomRange(-1.0471973f, 1.0471973f);

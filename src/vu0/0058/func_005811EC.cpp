@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_ee_packed.h"
+#include "voice_line.h"
 
 /* matching device: -mvu0-use-vf1-vf31 enables the vector addition. */
 typedef float Vec __attribute__((vector_size(16)));
@@ -192,11 +193,7 @@ extern "C" void func_005811EC(Action *self)
     Node *node = func_0031AF8C(func_00344DA0(actor), &clip, 0, 1.0f);
     node->part->enabled = 1;
     func_00332428(actor->timer, 8);
-#ifdef VERSION_SCPS_15096
-    func_003497A8(actor->sound, 37);
-#else
-    func_003497A8(actor->sound, 38);
-#endif
+    func_003497A8(actor->sound, VOICE_LINE(38));
     func_00349B50(actor->sound, D_00709DE0);
     func_00345520(actor, -156.0f);
     void *handler = D_00709DC8.handler;

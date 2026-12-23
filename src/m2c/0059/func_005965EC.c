@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_003343EC();                    /* extern */
-s32 func_00351218();                   /* extern */
-M2C_UNK func_00351324();                 /* extern */
+s32 func_003343EC();
+s32 func_00351218();
+M2C_UNK func_00351324();
 typedef struct { s32 a, b; } P8_; extern P8_ D_0070D530;
 extern P8_ D_0070D588;
 

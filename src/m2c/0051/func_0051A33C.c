@@ -1,15 +1,16 @@
-#include "common.h"
+#include "demo_player.h"
 
-void func_0024CBD8(void *);
-void func_0024CB38(void *);
+s32 func_0024CBD8(DemoStream *stream);
+s32 func_0024CB38(DemoStream *stream);
 
-void func_0051A33C(void **p, u8 mode)
+/* Halts the stream of a demo or lets it play on. */
+void func_0051A33C(DemoPlayer *player, u8 halt)
 {
-    void *a = *p;
-    if (a) {
-        if (mode)
-            func_0024CBD8(a);
+    DemoStream *stream = player->stream;
+    if (stream) {
+        if (halt)
+            func_0024CBD8(stream);
         else
-            func_0024CB38(a);
+            func_0024CB38(stream);
     }
 }

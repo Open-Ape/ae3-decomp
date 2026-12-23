@@ -13,7 +13,7 @@ typedef struct {
 } LfRpcData;
 
 extern s32 _lf_bind();
-extern s32 func_0043E3E0();
+extern s32 _lf_version();
 extern s32 sceSifCallRpc(ClientData *, s32, s32, void *, s32, void *, s32, void *, void *);
 extern void *memcpy(void *, const void *, u32);
 
@@ -27,7 +27,7 @@ s32 sceSifStopModule(void *ptr, s32 arg_len, const char *args, s32 *modres) {
     if (_lf_bind() < 0) {
         return -0x10000;
     }
-    if (func_0043E3E0() != 0) {
+    if (_lf_version() != 0) {
         return -0x10004;
     }
     D_0076D980.addr = ptr;

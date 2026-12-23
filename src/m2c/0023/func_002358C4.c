@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_00290E3C();                                /* extern */
+s32 func_00290E3C();
 
 s32 func_002358C4(s32 arg0, s32 arg1) {
     s32 *p;

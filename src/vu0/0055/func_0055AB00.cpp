@@ -37,7 +37,11 @@ struct Message {
     Message(s128 direction, s128 position, f32 strength, s128 key, s64 serial)
         : direction(direction), position(position), strength(strength), key(key), serial(serial) {}
 };
-struct Handle { u16 id, generation; };
+/* The nontrivial copy returns it through a hidden pointer, the first parameter in the definition of func_00165518. */
+struct Handle {
+    u16 id, generation;
+    Handle(const Handle &h) : id(h.id), generation(h.generation) {}
+};
 struct Action {
     void *vt;
     Owner *owner;
@@ -106,7 +110,6 @@ void func_00276234(void *, s128 *) throw();
 struct SourceName { Words lo, hi; };
 extern const SourceName D_00704CD0, D_00704CF0;
 void *func_0030FFD0(Owner *, void *) throw();
-/* matching device: the handle is returned by value through the hidden pointer. */
 Handle func_00165518(const Name &, s128, s128) throw();
 f32 func_0036DBF4(f32) throw();
 u8 func_00276598(void *, f32) throw();

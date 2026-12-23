@@ -7,7 +7,7 @@ s32 func_00402AB0(s32);
 s32 func_00403118(const char *);
 s32 func_00403410(s32);
 s32 func_00403808(s32);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 s32 sh_iterator(void);
 s32 sh_next_class(void);
 extern const char D_0072C4C0[];
@@ -24,7 +24,7 @@ next:
         if (func_00403808(sh_next_class()))
             goto visit;
         if (restore)
-            func_0043FBF0();
+            EIntr();
     }
     return 0;
 

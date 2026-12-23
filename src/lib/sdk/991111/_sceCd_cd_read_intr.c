@@ -10,7 +10,7 @@ typedef struct {
 } CdReadData;
 
 extern s32 D_0069A560;
-s32 func_003C51D0(void *);
+s32 _sceCd_cd_callback(void *);
 
 void _sceCd_cd_read_intr(void *data) {
     CdReadData *p = (CdReadData *)((u32)data | 0x20000000);
@@ -30,5 +30,5 @@ void _sceCd_cd_read_intr(void *data) {
             d[i] = ud[i] = p->buf2[i];
         }
     }
-    func_003C51D0(&D_0069A560);
+    _sceCd_cd_callback(&D_0069A560);
 }

@@ -8,16 +8,16 @@
 extern const volatile u128 quantizationMatrix[] __asm__("D_0069E550");
 extern const volatile u128 vectorQuantizationTable[] __asm__("D_0069E5A0");
 int DIntr(void);
-int enableInterrupts(void) __asm__("func_0043FBF0");
+int EIntr(void);
 
-void func_004128A8(u32 control)
+void setD4_CHCR_004128A8(u32 control)
 {
     int enabled = DIntr();
     REG32(0x1000f590) = REG32(0x1000f520) | 0x10000;
     REG32(0x1000b400) = control;
     REG32(0x1000f590) = REG32(0x1000f520) & ~0x10000;
     if (enabled)
-        enableInterrupts();
+        EIntr();
 }
 
 static inline void waitForIpu(void)
@@ -31,7 +31,7 @@ static inline void waitForIpu(void)
 
 void sceIpuInit(void)
 {
-    func_004128A8(1);
+    setD4_CHCR_004128A8(1);
     IPU_CONTROL = 0x40000000;
     waitForIpu();
     IPU_COMMAND = 0;

@@ -29,7 +29,8 @@ struct Obj {
 };
 extern "C" {
 #ifdef VERSION_SCPS_15096
-/* matching device: with an enum type the test of the mode stays behind the store of an int. */
+/* matching device: with an enum type the test of the number stays behind the store of an int. For this reason the file
+   does not use isDemo() of demo_disc.h, which reads the number as an int. */
 enum Mode { ModeZero, ModeOne };
 extern Mode D_006354CC;
 #else

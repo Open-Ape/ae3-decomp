@@ -52,7 +52,7 @@ s32 sceMcWrite(s32 file, void *buffer, s32 length);
 s32 sceMcClose(s32 file);
 s32 sceMcDelete(s32 port, s32 slot, const char *name);
 s32 sceMcGetDir(s32 port, s32 slot, const char *name, s32 mode, s32 max, void *table);
-s32 func_004138D8(s32 port, s32 slot, const char *name); /* make directory */
+s32 sceMcMkdir(s32 port, s32 slot, const char *name); /* make directory */
 s32 snprintf(char *text, u32 size, const char *format, ...);
 u32 strlen(const char *text);
 }
@@ -89,7 +89,7 @@ extern "C" void func_00256640(CardJob *self)
         case CARD_MAKE_DIR:
             snprintf(path, 0x100, D_006EB8A0, self->directory, self->name);
             trimSlash(path);
-            func_004138D8(D_00649684, D_00649688, path);
+            sceMcMkdir(D_00649684, D_00649688, path);
             self->request = 0;
             break;
         case CARD_DELETE:

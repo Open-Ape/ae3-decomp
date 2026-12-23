@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern char *D_006A1784;
-extern char *func_00435AC0(void);
+extern char *EndOfHeap(void);
 extern int *func_00428CA8(void);
 
 void *sbrk(int incr)
@@ -21,7 +21,7 @@ void *sbrk(int incr)
         } while (s & 0x10000);
     }
     new_end = D_006A1784 + incr;
-    if (func_00435AC0() < new_end) {
+    if (EndOfHeap() < new_end) {
         *func_00428CA8() = 12;
         if (stat) {
             __asm__ volatile("ei");

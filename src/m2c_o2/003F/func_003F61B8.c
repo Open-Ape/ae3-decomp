@@ -5,7 +5,7 @@ typedef struct { Callback callback; s32 value; } Entry;
 extern Entry D_00746E40[];
 void func_003F61B0(void);
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 s32 func_003F6250(s32, s32);
 
 s32 func_003F61B8(Callback cb)
@@ -23,6 +23,6 @@ s32 func_003F61B8(Callback cb)
         }
     }
     if (state)
-        func_0043FBF0();
+        EIntr();
     return ret;
 }

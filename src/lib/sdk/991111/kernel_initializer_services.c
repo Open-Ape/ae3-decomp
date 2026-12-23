@@ -24,12 +24,12 @@ static inline int getEntry(u32 index)
     TRAP(0x5b, "r"(a0));
 }
 
-s32 func_0043FC78(void *destination, void *source, s32 count)
+s32 Copy_0043FC78(void *destination, void *source, s32 count)
 {
     return copyBytes((u32)destination, source, count);
 }
 
-u32 func_0043FD00(u32 start, u32 end, void *value)
+u32 FindAddress(u32 start, u32 end, void *value)
 {
     register u32 a0 __asm__("$4") = start;
     register u32 a1 __asm__("$5") = end;
@@ -37,47 +37,47 @@ u32 func_0043FD00(u32 start, u32 end, void *value)
     TRAP(0x83, "r"(a0), "r"(a1), "r"(a2));
 }
 
-s32 func_0043FE48(u32 index, u32 value)
+s32 setup_0043FE48(u32 index, u32 value)
 {
     return setEntry(index, value);
 }
 
-void func_0043FEB0(u32 index, u32 value)
+void setup_0043FEB0(u32 index, u32 value)
 {
     setEntry(index, value);
 }
 
-void func_0043FEC0(u32 destination, void *source, u32 count)
+void Copy_0043FEC0(u32 destination, void *source, u32 count)
 {
     copyBytes(destination, source, count);
 }
 
-u32 func_0043FF08(u32 index)
+u32 GetEntryAddress_0043FF08(u32 index)
 {
     return getEntry(index);
 }
 
-s32 func_00440030(void *destination, const void *source, s32 count)
+s32 Copy_00440030(void *destination, const void *source, s32 count)
 {
     return copyBytes((u32)destination, source, count);
 }
 
-s32 func_00440070(s32 index, s32 value)
+s32 setup_00440070(s32 index, s32 value)
 {
     return setEntry(index, value);
 }
 
-void func_004402D0(s32 index, void *handler)
+void setup_004402D0(s32 index, void *handler)
 {
     setEntry(index, (u32)handler);
 }
 
-int func_004402E0(u32 destination, void *source, s32 count)
+int Copy_004402E0(u32 destination, void *source, s32 count)
 {
     return copyBytes(destination, source, count);
 }
 
-void *func_00440328(s32 index)
+void *GetEntryAddress_00440328(s32 index)
 {
     return (void *)getEntry(index);
 }

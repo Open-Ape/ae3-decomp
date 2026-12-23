@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_0026F3B4(s32 arg0);                       /* static */
+void func_0026F3B4(s32 arg0);
 
 void func_0026F364(void *arg0) {
     s32 temp_a0;

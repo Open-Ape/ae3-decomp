@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void *func_0044E280();                       /* extern */
-void *malloc(M2C_UNK);                              /* extern */
+void *func_0044E280();
+void *malloc(M2C_UNK);
 
 typedef struct Node4E3EB4 {
     s32 next;

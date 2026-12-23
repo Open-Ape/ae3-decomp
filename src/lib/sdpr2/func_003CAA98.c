@@ -67,6 +67,7 @@ s32 func_003CAA98(s32 ch0, s32 ch1, s32 scale, s32 angle, s32 idx, s32 mode)
         }
         r2 = func_003CE418(ch1, x, y, sx, sy);
     }
+    /* The original reads r1 and r2 before they are set when mode is neither 0 nor 1. */
     if (r1 == -1 && r2 == -1)
         return -1;
     return 0;

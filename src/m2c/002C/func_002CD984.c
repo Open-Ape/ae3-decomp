@@ -1,6 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "m2c_ee_packed.h"
+#include "screen_layout.h"
 
 typedef struct { s128 a, b; } Name;
 
@@ -10,11 +11,6 @@ void func_001E45C4();
 void func_001E48FC();
 s32 func_001E497C();
 u8 func_001E7470();
-#ifdef VERSION_SCPS_15096
-void func_001E7614(s32, s128);
-#else
-void func_001E7614(s32, s128, u8);
-#endif
 s32 func_001E8BE8();
 void func_001F0268();
 s32 func_0026CC60();
@@ -202,11 +198,7 @@ create_item:
                     register s32 one asm("t7") = 0x3F800000;
                     hi = m2c_ee_ppacw_bits(one, one);
                     v = m2c_ee_ppacw(hi, lo);
-#ifdef VERSION_SCPS_15096
-                    func_001E7614(func_003704E8(M2C_FIELD(self, s32 *, 0x60)), v);
-#else
-                    func_001E7614(func_003704E8(M2C_FIELD(self, s32 *, 0x60)), v, 0);
-#endif
+                    PLACE_LABEL(func_003704E8(M2C_FIELD(self, s32 *, 0x60)), v);
                     func_001E45C4(func_003704E8(M2C_FIELD(self, s32 *, 0x60)));
                     func_001E7470(func_003704E8(M2C_FIELD(self, s32 *, 0x60)));
                     func_001E4594(func_003704E8(M2C_FIELD(self, s32 *, 0x60)), 0);

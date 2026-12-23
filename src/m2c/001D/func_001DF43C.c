@@ -1,4 +1,4 @@
-#include "common.h"
+#include "text_letter.h"
 
 typedef struct Handle {
     s32 v;
@@ -16,29 +16,6 @@ typedef struct Ctx {
     u8 pad[0x38];
     void *f38;
 } Ctx;
-
-/* A color: 8 bits for each part in one word; in the Japanese version the 64 bits of a GS register. */
-#ifdef VERSION_SCPS_15096
-typedef u64 Color;
-#else
-typedef u32 Color;
-#endif
-
-typedef struct Sprite {
-    s32 type;     /* 0x00 */
-    s32 id;       /* 0x04 */
-    u8 pad8[8];
-    f32 x;        /* 0x10 */
-    f32 y;        /* 0x14 */
-    f32 w;        /* 0x18 */
-    f32 h;        /* 0x1C */
-    f32 sx;       /* 0x20 */
-    f32 sy;       /* 0x24 */
-    s32 z;        /* 0x28 */
-    Color color;  /* 0x2C */
-    u16 mode;     /* 0x30 */
-    u8 center;    /* 0x32 */
-} Sprite;
 
 typedef struct Effect {
     u64 color;    /* 0x00 */
@@ -63,7 +40,7 @@ extern s32 D_0063F8DC;
 extern Ctx *D_00649434;
 extern s32 D_00649DC4;
 
-s32 func_001DEDB8(Grid *, Sprite *, s32);
+s32 func_001DEDB8(Grid *, LetterSprite *, s32);
 void *func_001DE4FC(void);
 s32 func_001DE508(void *, s32);
 s32 func_001DF020(s32, s32 *);
@@ -89,17 +66,17 @@ static inline u8 isSpecial(void *mgr, u16 id)
     return (u32)(id - 0xFFEB) < 4;
 }
 
-static inline f32 getW(Sprite *s)
+static inline f32 getW(LetterSprite *s)
 {
-    return s->w * s->sx;
+    return s->width * s->scaleX;
 }
 
-static inline f32 getH(Sprite *s)
+static inline f32 getH(LetterSprite *s)
 {
-    return s->h * s->sy;
+    return s->height * s->scaleY;
 }
 
-static inline u8 isMode3(Sprite *s)
+static inline u8 isMode3(LetterSprite *s)
 {
     return s->mode == 3;
 }
@@ -109,7 +86,7 @@ static inline Effect *getFx(void *m, s32 type, s32 *n)
     return func_001ED15C(m, type, n);
 }
 
-void func_001DF43C(Self *self, Sprite *spr, s32 arg2)
+void func_001DF43C(Self *self, LetterSprite *spr, s32 arg2)
 {
     s32 uv[4];
     Handle h;
@@ -156,13 +133,13 @@ void func_001DF43C(Self *self, Sprite *spr, s32 arg2)
     if (px < -64.0f) return;
     special = 0;
     grid = func_001DEDB8(self->grid, spr, arg2);
-    if (isSpecial(func_001DE4FC(), spr->id)) {
+    if (isSpecial(func_001DE4FC(), spr->code)) {
         special = 1;
-        tex = func_001DE508(func_001DE4FC(), spr->id);
+        tex = func_001DE508(func_001DE4FC(), spr->code);
         func_001DF020(grid, uv);
     } else {
         tex = self->grid->tex;
-        func_001DEED8(grid, uv, spr->id);
+        func_001DEED8(grid, uv, spr->code);
     }
     h.v = tex;
     m = D_00649434->f38;
@@ -180,7 +157,7 @@ void func_001DF43C(Self *self, Sprite *spr, s32 arg2)
     if (spr->mode == 3) {
         fx = getFx(D_0063F970, 3, &count);
     } else {
-        fx = getFx(D_0063F970, spr->type, &count);
+        fx = getFx(D_0063F970, spr->effect, &count);
     }
     pkt = func_003B7740(m, 0.0f);
 #ifndef VERSION_SCPS_15096
@@ -217,13 +194,13 @@ void func_001DF43C(Self *self, Sprite *spr, s32 arg2)
         pkt = func_003AFE00(pkt, func_003AFB68(D_0063F8DC, 0));
         ofs = 0x800 - D_00649DC4 / 2;
         if (special) {
-            spr->h = spr->w = 21.0f;
+            spr->height = spr->width = 21.0f;
         }
-        ox = spr->center ? -spr->w * 0.5f : 0.0f;
-        w = spr->w * spr->sx;
-        hgt = *(volatile f32 *)&spr->h * spr->sy;
-        x = (s32)((spr->x - (w - *(volatile f32 *)&spr->w) * 0.5f + fx->dx + ox) * 16.0f);
-        iy = (s32)((spr->y - (hgt - spr->h) * 0.5f + fx->dy) * 16.0f);
+        ox = spr->centred ? -spr->width * 0.5f : 0.0f;
+        w = spr->width * spr->scaleX;
+        hgt = *(volatile f32 *)&spr->height * spr->scaleY;
+        x = (s32)((spr->x - (w - *(volatile f32 *)&spr->width) * 0.5f + fx->dx + ox) * 16.0f);
+        iy = (s32)((spr->y - (hgt - spr->height) * 0.5f + fx->dy) * 16.0f);
         wi = (s32)(w * 16.0f);
         hi16 = (s32)(hgt * 16.0f);
         fx++;

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "dropped_gadget.h"
 
 /* Two 16-byte vectors; layout inferred from the copies. */
 typedef struct Pair {
@@ -14,13 +15,6 @@ extern s32 D_00649910;
 s32 func_00316FD0(void);
 s32 func_00317140(void);
 void func_003104CC(s32, Pair *, Pair *);
-
-/* What was dropped, the net or the club: the answer of func_00317140. The later versions count from one. */
-#ifdef VERSION_SCPS_15096
-enum { DROPPED_NET = 1 };
-#else
-enum { DROPPED_NET = 2 };
-#endif
 
 /* Picks one of three value pairs by mode and passes it on with a fixed second pair. */
 void func_00562C54(s32 *self) {

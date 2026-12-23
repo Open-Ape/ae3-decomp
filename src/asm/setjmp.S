@@ -1,8 +1,12 @@
 #include "asm.h"
 
-/* int setjmp(jmp_buf env): saves the registers a called function has to keep, and returns 0.
-   int longjmp(jmp_buf env, int value): restores them, so that the setjmp that saved them returns once more, with
-   `value`, or with 1 if that is 0. */
+/* int setjmp(jmp_buf env): saves the registers that a function has to keep for its caller, and returns 0.
+   void longjmp(jmp_buf env, int value): restores them, so that the setjmp that saved them returns once more, with
+   `value`, or with 1 if that is 0. In this program only Lua uses the two, for its errors (ldo.c).
+
+   f20 to f23 are missing, although the compiled functions of this program keep them for their callers, like f24 to f31.
+   So after a longjmp these four hold whatever they held when it was called. A likely reason: in the 64-bit calling
+   convention of MIPS a function keeps only f24 to f31. */
 
 /* The places in the buffer. The general registers are saved with all 128 bits. */
 #define SAVED_S(n) ((n) * 0x10)          /* s0 to s7, then fp */

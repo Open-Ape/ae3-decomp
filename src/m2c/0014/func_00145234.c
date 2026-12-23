@@ -35,7 +35,6 @@ extern void func_0013FEA0(void);
 
 extern int func_0026CC60(void);
 
-typedef struct { int unk0; float step; int unk8; int frames; int unk10; int unk14; float unk18; } CinemaCamera;
 extern s128 func_00117A54(void *, int);
 extern void func_00145820(void);
 extern void func_00145B58(void);
@@ -44,7 +43,6 @@ extern void func_0013FEA0(void);
 extern void func_0013FFC8(int);
 extern char D_00699D38[];
 extern u8 D_00632748;
-extern CinemaCamera *D_006A59F8;
 extern void *D_006A5AA4;
 extern CinemaName D_006CA380, D_006CA3A0, D_006CA3C0, D_006CA3E0, D_006CA400;
 extern char D_006CA270[], D_006C9D40[];
@@ -121,11 +119,7 @@ void func_00145234(void) {
                         func_0013296C(cinema(), func_00145B58);
                     }
                 } else {
-                    D_006A59F8->unk10 = D_007308A0;
-#ifndef VERSION_SCPS_15096
-                    D_006A59F8->unk18 = D_007308A0;
-#endif
-                    D_006A59F8->step = (D_007308A0 + 1) * 0.016666666f;
+                    set_clock(D_007308A0);
                     func_0013296C(cinema(), func_00144304);
                 }
             } else if (func_0038AA78(pad, 0) == (void *)6) {

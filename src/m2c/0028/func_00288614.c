@@ -1,13 +1,11 @@
-#include "common.h"
+/* Frees the place of a texture in a layer. */
+#include "sprite_layer.h"
 
-typedef struct {
-    u8 pad[8];
-    int *items;
-} Obj;
-extern Obj *D_00650BB0[];
-void func_00288614(int i, int j)
+extern SpriteLayer *D_00650BB0[];
+
+void func_00288614(int number, int place)
 {
-    Obj *p = D_00650BB0[i];
-    if (p)
-        p->items[j] = -1;
+    SpriteLayer *layer = D_00650BB0[number];
+    if (layer)
+        layer->ids[place] = -1;
 }

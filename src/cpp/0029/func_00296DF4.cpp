@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_ee_packed.h"
+#include "screen_layout.h"
 
 /* Layouts inferred from the panel's menu traversal and the child constructors. */
 struct Key { u128 lo, hi; };
@@ -52,11 +53,6 @@ extern char D_006F0A70[], D_006F0AE8[], D_006F0AF0[], D_006F0C50[];
 extern char D_006F0CA8[], D_006F0CB8[], D_006F0CC0[], D_006F0CC8[], D_006F0CD8[];
 void func_001E744C(s32, s32);
 void func_001E7464(s32, s32);
-#ifdef VERSION_SCPS_15096
-void func_001E7614(s32, s128);
-#else
-void func_001E7614(s32, s128, u8);
-#endif
 void func_001E7708(s32, s128);
 s32 func_001E8BE8(const char *, const char *, const Key *);
 void func_001F0268(s32);
@@ -189,11 +185,7 @@ extern "C" void func_00296DF4(Panel *p)
             p->handle = func_001E8BE8(D_006F0AF0, D_006F0CD8, &key);
         }
         if ((u8)func_0037052C(p->handle)) {
-#ifdef VERSION_SCPS_15096
-            func_001E7614(func_003704E8(p->handle), p->position);
-#else
-            func_001E7614(func_003704E8(p->handle), p->position, 0);
-#endif
+            PLACE_LABEL(func_003704E8(p->handle), p->position);
             func_001E7464(func_003704E8(p->handle), 1);
             func_001E744C(func_003704E8(p->handle), 1);
             func_001E7708(func_003704E8(p->handle), m2c_ee_vec4_bits(1.1f, 1.1f, 1, 1));

@@ -29,12 +29,12 @@ typedef struct {
 
 extern u8 D_0076BF40[];
 extern u8 D_0072B5A8[];
-BindPkt *func_00439268(void *);
-s32 func_00439310(void *);
-s32 func_00435AE0(SemaParam *);
-s32 func_00435AF0(s32);
-s32 func_00435B20(s32);
-s32 func_00438E28(u32, void *, s32, s32, s32, s32);
+BindPkt *_sceRpcGetPacket(void *);
+s32 _sceRpcFreePacket(void *);
+s32 CreateSema(SemaParam *);
+s32 DeleteSema(s32);
+s32 WaitSema(s32);
+s32 sceSifSendCmd(u32, void *, s32, s32, s32, s32);
 
 s32 sceSifBindRpc(ClientData *bd, u32 request, u32 mode)
 {
@@ -43,7 +43,7 @@ s32 sceSifBindRpc(ClientData *bd, u32 request, u32 mode)
 
     bd->command = 0;
     bd->server = 0;
-    bind = func_00439268(D_0076BF40);
+    bind = _sceRpcGetPacket(D_0076BF40);
     if (bind == 0)
         return -1;
     bd->pid = bind->rec_id;
@@ -55,22 +55,22 @@ s32 sceSifBindRpc(ClientData *bd, u32 request, u32 mode)
         sema.maxCount = 1;
         sema.initCount = 0;
         sema.option = (u32)D_0072B5A8;
-        bd->tid = func_00435AE0(&sema);
+        bd->tid = CreateSema(&sema);
         if (bd->tid < 0) {
-            func_00439310(bind);
+            _sceRpcFreePacket(bind);
             return -3;
         }
-        if (func_00438E28(0x80000009, bind, 0x40, 0, 0, 0) == 0) {
-            func_00439310(bind);
-            func_00435AF0(bd->tid);
+        if (sceSifSendCmd(0x80000009, bind, 0x40, 0, 0, 0) == 0) {
+            _sceRpcFreePacket(bind);
+            DeleteSema(bd->tid);
             return -2;
         }
-        func_00435B20(bd->tid);
-        func_00435AF0(bd->tid);
+        WaitSema(bd->tid);
+        DeleteSema(bd->tid);
     } else {
         bd->tid = -1;
-        if (func_00438E28(0x80000009, bind, 0x40, 0, 0, 0) == 0) {
-            func_00439310(bind);
+        if (sceSifSendCmd(0x80000009, bind, 0x40, 0, 0, 0) == 0) {
+            _sceRpcFreePacket(bind);
             return -2;
         }
     }

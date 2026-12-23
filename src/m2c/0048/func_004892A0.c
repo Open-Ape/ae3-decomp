@@ -1,5 +1,7 @@
 #include "common.h"
 
-void func_004892A0(s32 arg0) {
-    func_00489220(arg0 - 0x124);
+void func_00489220(u8 *self, f32 value);
+
+void func_004892A0(u8 *self, f32 value) {
+    func_00489220(self - 0x124, value);
 }

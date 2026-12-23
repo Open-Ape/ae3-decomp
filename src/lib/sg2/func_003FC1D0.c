@@ -1,7 +1,7 @@
 #include "common.h"
 
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 s32 sh_alloc(s32 size, void *pool);
 s32 *func_00403410(s32 h);
 s32 func_00403BF0(void *p, s32 size);
@@ -23,7 +23,7 @@ s32 func_003FC1D0(void) {
     p[3] = -1;
     D_0072C634 = n;
     if (old) {
-        func_0043FBF0();
+        EIntr();
     }
     return h;
 }

@@ -13,19 +13,23 @@ namespace {
 /* Layout inferred from the loads and the neighbouring functions. */
 struct State {
     u8 pad0[0x210];
-    s128 pos;        /* 0x210 */
-    s128 dir;        /* 0x220 */
+    s128 position;   /* 0x210 */
+    s128 facing;     /* 0x220 */
     u8 pad230[0x110];
     s128 surface;    /* 0x340 */
     u8 pad350[0x10];
     s128 target;     /* 0x360 */
     u8 pad370[0x310];
-    s128 input;      /* 0x680 */
+    s128 worldInput; /* 0x680 */
     u8 pad690[0xA8];
     f32 height;      /* 0x738 */
+    u8 pad73C[0x14];
 #ifndef VERSION_SCPS_15096
-    u8 pad73C[0x1C];
-    bool active;     /* 0x758 */
+    f32 scale;       /* 0x750, not in the Japanese version */
+#endif
+    u8 pad754[4];
+#ifndef VERSION_SCPS_15096
+    bool active;     /* 0x758, not in the Japanese version */
 #endif
 };
 struct Hit {
@@ -148,7 +152,7 @@ static inline void release(Buffer &buffer)
 static inline bool backwards(State *self)
 {
     bool reverse = false;
-    if (dot(self->dir, forward()) <= 0.9f && dot(self->dir, self->input) < -0.9f)
+    if (dot(self->facing, forward()) <= 0.9f && dot(self->facing, self->worldInput) < -0.9f)
         reverse = true;
     return reverse;
 }
@@ -160,9 +164,9 @@ s32 func_002E86D0(State *self, f32 distance)
     Hit hit;
     Buffer buffer;
 
-    s128 start = add(self->pos, makeVec(0.0f, 6.0f, 0.0f, 0.0f));
+    s128 start = add(self->position, makeVec(0.0f, 6.0f, 0.0f, 0.0f));
     bool reverse = backwards(self);
-    s128 end = reverse ? sub(start, scale(self->dir, 6.0f)) : add(start, scale(self->dir, distance));
+    s128 end = reverse ? sub(start, scale(self->facing, 6.0f)) : add(start, scale(self->facing, distance));
     func_0028FFB0(&hit, start, end, 0.0f, 0, 0, 0);
     if (!hit.hit)
         return 0;
@@ -172,7 +176,7 @@ s32 func_002E86D0(State *self, f32 distance)
     s128 point = setW(hit.point, 1.0f);
     if (__builtin_fabsf(dot(normal, up())) > 0.001f)
         return 0;
-    if (__builtin_fabsf(dot(normal, self->dir)) < 0.92f)
+    if (__builtin_fabsf(dot(normal, self->facing)) < 0.92f)
         return 0;
 
     func_0029045C(&buffer, add(point, normal), 5.0f, 0, 0, 0);
@@ -207,13 +211,13 @@ s32 func_002E86D0(State *self, f32 distance)
     ends[1].v = setY(quad[2].v, self->height);
     point = add(point, normal);
     self->surface = normal;
-    self->target = makeVec(getX(point), getY(self->pos), getZ(point), 1.0f);
+    self->target = makeVec(getX(point), getY(self->position), getZ(point), 1.0f);
 
     /* Shorten the edge at both ends and put the target on it. */
     s128 along = unit(sub(ends[1].v, ends[0].v));
     ends[0].v = add(ends[0].v, scale(along, 2.6999998f));
     ends[1].v = sub(ends[1].v, scale(along, 2.6999998f));
-    self->target = project(ends[0].v, along, self->pos);
+    self->target = project(ends[0].v, along, self->position);
     f32 size = length(sub(ends[1].v, ends[0].v));
     f32 t = dot(along, sub(self->target, ends[0].v)) / size;
     if (t > 1.0f)

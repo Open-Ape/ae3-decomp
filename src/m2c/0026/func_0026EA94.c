@@ -1,10 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK scePad2Init(M2C_UNK);                     /* extern */
-s32 sceDbcInit();                                /* extern */
-void *func_0041B800(M2C_UNK);                       /* extern */
-M2C_UNK func_00517C1C(void *);                      /* extern */
+M2C_UNK scePad2Init(M2C_UNK);
+s32 sceDbcInit();
+void *func_0041B800(M2C_UNK);
+M2C_UNK func_00517C1C(void *);
 extern void *D_00649728;
 
 void func_0026EA94(void) {

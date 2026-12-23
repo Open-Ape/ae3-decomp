@@ -24,40 +24,42 @@ struct Slot {
     }
 };
 
+/* The class of src/vu0_nzd/002D/movement_states.cpp, with its member names. */
 struct Self {
     u8 pad0[0x11D];
-    bool held;
+    bool idle;
     u8 pad11E[0xB2];
     Slot slots[4];
     u8 pad1E8[0x28];
-    u128 q210;
-    v4sf v220, v230;
+    u128 position;
+    v4sf facing, motion;
     u8 pad240[0xA0];
     s128 axis, pos;
     u8 pad300[0x40];
     v4sf v340;
     u8 pad350[0x330];
-    v4sf v680;
+    v4sf worldInput;
     u8 pad690[0x44];
-    f32 speed, phase;
-    s32 buttons, state;
+    f32 speed, rightSpeed;
+    s32 pressedButtons, heldButtons;
     u8 pad6E4[0x10];
     s32 flags;
     u8 pad6F8[8];
     s32 mode, action, selected;
     u8 pad70C[0x10];
-    f32 timer, elapsed;
+    f32 timer, secondTimer;
     u8 pad724[8];
     f32 duration, f730, weight, height, f73C;
     void (*next)(Self *);
-#ifdef VERSION_SCPS_15096
-    u8 pad744[0x10];
-#else
     u8 pad744[12];
-    f32 scale;
-    u8 pad754[8];
+#ifndef VERSION_SCPS_15096
+    f32 scale;   /* not in the Japanese version: what follows is 4 bytes lower there */
 #endif
-    s32 child, f760, f764, f768, f76C, f770, f774, f778;
+    u8 pad754[4];
+#ifndef VERSION_SCPS_15096
+    bool active; /* not in the Japanese version */
+#endif
+    s32 child, f760, f764, f768, f76C, f770, f774, state;
 };
 
 extern "C" {
@@ -119,15 +121,15 @@ extern "C" s32 func_002DD4F0(Self *self)
         return 1;
     }
     if ((D_00693A4C & 1) == 1) {
-        if (((self->state & 0x1000) && (self->buttons & 0x8000)) ||
-         ((self->state & 0x8000) && (self->buttons & 0x1000))) {
+        if (((self->heldButtons & 0x1000) && (self->pressedButtons & 0x8000)) ||
+         ((self->heldButtons & 0x8000) && (self->pressedButtons & 0x1000))) {
             if (D_00693E80)
                 self->action = 14;
             change(self, func_002E1928);
             return 1;
         }
     }
-    if (self->speed < 0.2f && (self->buttons & 0x1000)) {
+    if (self->speed < 0.2f && (self->pressedButtons & 0x1000)) {
         change(self, func_002DDED0);
         return 1;
     }
@@ -143,16 +145,16 @@ extern "C" s32 func_002DD4F0(Self *self)
         self->flags |= 0x80000;
         return 1;
     }
-    if (!(self->flags & 0x800000) && (self->buttons & 0x6000)) {
+    if (!(self->flags & 0x800000) && (self->pressedButtons & 0x6000)) {
         if (direction == 2)
             change(self, func_002DEB0C);
-        else if (Dot(self->v220, self->v680) < -0.5f)
+        else if (Dot(self->facing, self->worldInput) < -0.5f)
             change(self, func_002DE940);
         else
             change(self, func_002DE6F8);
         return 1;
     }
-    if (direction == 1 && self->speed > 0 && Dot(self->v340, self->v680) > 0) {
+    if (direction == 1 && self->speed > 0 && Dot(self->v340, self->worldInput) > 0) {
         self->flags |= 0x30;
         self->timer = 0;
         self->next = func_002E0C08;

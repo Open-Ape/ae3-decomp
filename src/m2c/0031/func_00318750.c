@@ -1,8 +1,8 @@
 #include "common.h"
 
-s32 func_001013EC();                             /* extern */
+s32 func_001013EC();
 struct Name;
-struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);         /* extern */
+struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);
 
 s32 func_00318750(s32 *arg0, s32 arg1) {
     s32 n = 0;

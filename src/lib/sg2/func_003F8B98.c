@@ -38,7 +38,7 @@ u8 *D_0072C618;
 s32 D_0072C61C;
 
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 void func_00403118(void *);
 s32 sh_next_class(void);
 s32 func_00403808(s32);
@@ -131,6 +131,6 @@ void func_003F8B98(void) {
         }
     }
     if (old) {
-        func_0043FBF0();
+        EIntr();
     }
 }

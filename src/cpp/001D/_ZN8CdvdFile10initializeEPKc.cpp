@@ -26,12 +26,12 @@ extern "C" {
 extern char D_006DB138[];
 extern char D_006DB110[];
 
-s32 func_003C5A70(CdlFILE *file, const char *name);
+s32 sceCdSearchFile(CdlFILE *file, const char *name);
 void *func_0036EDAC(s32 size, const char *file, const char *func);
 s32 func_0036EDE8(void *p);
-s32 func_00435D60(s32 mode);
+s32 FlushCache(s32 mode);
 s32 func_001008E0(u8 *sector, s32 *count, s32 *other);
-s32 func_0043DF08(void *p);
+s32 sceSifFreeSysMemory(void *p);
 s32 sceCdRead(u32 lsn, u32 sectors, void *buf, CdRMode *mode);
 s32 sceCdReadIOPm(u32 lsn, u32 sectors, void *buf, CdRMode *mode);
 s32 sceCdSync(s32 mode);
@@ -48,11 +48,11 @@ extern "C" bool _ZN8CdvdFile10initializeEPKc(CdvdFile *self, const char *name)
     s32 count;
     s32 other;
 
-    while (!func_003C5A70(&file, name))
+    while (!sceCdSearchFile(&file, name))
         ;
     self->lsn = file.lsn;
     self->sector = (u8 *)func_0036EDAC(0x800, D_006DB138, D_006DB110);
-    func_00435D60(0);
+    FlushCache(0);
     mode.trycount = 0;
     mode.spindlctrl = 1;
     mode.datapattern = 0;
@@ -70,7 +70,7 @@ extern "C" bool _ZN8CdvdFile10initializeEPKc(CdvdFile *self, const char *name)
             } while (sceCdGetError());
             if ((self->buf = (u8 *)func_0036EDAC(count << 11, D_006DB138, D_006DB110)) != 0)
                 goto ok;
-            func_0043DF08(self->iop);
+            sceSifFreeSysMemory(self->iop);
             self->iop = 0;
         }
     }
@@ -78,7 +78,7 @@ extern "C" bool _ZN8CdvdFile10initializeEPKc(CdvdFile *self, const char *name)
     self->sector = 0;
     return false;
 ok:
-    func_00435D60(0);
+    FlushCache(0);
     do {
     } while (sceSifGetOtherData(rd, self->iop, self->buf, count << 11, 0));
     return true;
@@ -87,7 +87,7 @@ ok:
 extern "C" bool func_001D8D58(CdvdFile *self)
 {
     if (self->iop)
-        func_0043DF08(self->iop);
+        sceSifFreeSysMemory(self->iop);
     if (self->buf)
         func_0036EDE8(self->buf);
     if (self->sector)

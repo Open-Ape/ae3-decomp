@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 M2C_UNK func_0026CD6C(f32);
-M2C_UNK func_0036EE10(void);                            /* extern */
+M2C_UNK func_0036EE10(void);
 extern M2C_UNK D_006A5AE8;
 extern M2C_UNK D_006AE430;
 

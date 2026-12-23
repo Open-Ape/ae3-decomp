@@ -34,7 +34,7 @@ s32 D_0072C698;
 s32 D_0072C69C;
 
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 s32 slot_on_se(s32, s32, void *);
 
 void func_00401950(void) {
@@ -103,6 +103,6 @@ void func_00401950(void) {
         D_0072C69C = 0;
     }
     if (old) {
-        func_0043FBF0();
+        EIntr();
     }
 }

@@ -7,24 +7,24 @@
 typedef float Vec __attribute__((vector_size(16)));
 register Vec vz asm("vf0");
 
-/* Layout inferred from the loads and the neighbouring functions. */
+/* The class of src/vu0_nzd/002D/movement_states.cpp, with its member names. */
 struct State {
     u8 pad0[0x220];
-    Vec dir;         /* 0x220 */
-    Vec delta;       /* 0x230 */
+    Vec facing;      /* 0x220 */
+    Vec motion;      /* 0x230 */
     u8 pad240[0x10];
     Vec turn;        /* 0x250 */
     u8 pad260[0x110];
-    Vec facing;      /* 0x370 */
+    Vec direction;   /* 0x370 */
     u8 pad380[0x310];
     Vec input;       /* 0x690 */
     u8 pad6A0[0x34];
     f32 speed;       /* 0x6D4 */
     u8 pad6D8[0x1C];
     u32 flags;       /* 0x6F4 */
-#ifndef VERSION_SCPS_15096
     u8 pad6F8[0x58];
-    f32 scale;       /* 0x750 */
+#ifndef VERSION_SCPS_15096
+    f32 scale;       /* 0x750, not in the Japanese version */
 #endif
 };
 
@@ -49,6 +49,16 @@ static inline f32 magnitude(f32 x)
 
 static inline Vec add(Vec a, Vec b) { return __builtin_mips5900_vadd(15, a, b, a); }
 static inline Vec scale(Vec a, f32 s) { return __builtin_mips5900_vmulf(15, a, s, a); }
+
+/* A step and a turn of the owner. The Japanese version does not scale them.
+   matching device: a macro for the turn, so that the product is formed in the variable it is assigned to. */
+#ifdef VERSION_SCPS_15096
+static inline Vec scaled(State *, Vec step) { return step; }
+#define SCALED_TURN(self, turn) (turn)
+#else
+static inline Vec scaled(State *self, Vec step) { return scale(step, self->scale); }
+#define SCALED_TURN(self, turn) ((turn) * (self)->scale)
+#endif
 
 static inline f32 dot(Vec a, Vec b)
 {
@@ -90,48 +100,40 @@ static inline Vec pack(f32 x, f32 y, f32 z, f32 w)
 void func_002E5738(State *self)
 {
     if (self->speed < 0.5f) {
-        self->facing = unitZ();
+        self->direction = unitZ();
         return;
     }
     /* matching device: the input and the direction are kept as 128-bit integers. */
     s128 input = *(s128 *)&self->input;
-    Vec facing = self->facing;
+    Vec direction = self->direction;
     Vec in = (Vec)input;
-    f32 along = dot(in, facing);
+    f32 along = dot(in, direction);
     /* matching device: hold the product in a float register. */
     asm("" : "+f"(along));
-    if (magnitude(dot(self->facing, unit(in))) > 0.8f) {
+    if (magnitude(dot(self->direction, unit(in))) > 0.8f) {
         /* matching device: compute the unit vector again. */
         asm("" : "+j"(in));
-        self->facing = unit(in);
+        self->direction = unit(in);
         if (along < 0.0f)
-            self->facing = scale(self->facing, -1.0f);
+            self->direction = scale(self->direction, -1.0f);
     }
-    if (dot(self->facing, unitZ()) > 0.8f)
-        self->facing = unitZ();
+    if (dot(self->direction, unitZ()) > 0.8f)
+        self->direction = unitZ();
 
-    s128 now = *(s128 *)&self->facing;
-    
+    s128 now = *(s128 *)&self->direction;
+
     f32 side = dot((Vec)input, (Vec)now);
     f32 amount = side;
     if (!(self->flags & 0x1008) && self->speed >= 0.2f && magnitude(side) > 0.5f) {
         self->flags &= ~0x4000000;
-#ifdef VERSION_SCPS_15096
-        self->delta = add(self->delta, scale(scale(scale(self->dir, self->speed), side), -0.2f));
-#else
-        self->delta = add(self->delta, scale(scale(scale(scale(self->dir, self->speed), side), -0.2f), self->scale));
-#endif
+        self->motion = add(self->motion, scaled(self, scale(scale(scale(self->facing, self->speed), side), -0.2f)));
         if (side > 0.0f)
             self->flags |= 0x4000000;
     }
     f32 cross = getX(input) * getZ(now) - getZ(input) * getX(now);
     amount = magnitude(amount);
     if (amount < 0.8f) {
-#ifdef VERSION_SCPS_15096
-        amount = (1.0f - amount) * self->speed;
-#else
-        amount = (1.0f - amount) * self->speed * self->scale;
-#endif
+        amount = SCALED_TURN(self, (1.0f - amount) * self->speed);
         if (cross < 0.0f)
             cross = amount;
         else

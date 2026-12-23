@@ -5,18 +5,18 @@
 
 extern "C" {
 extern void **D_00691FD4;
-int func_002446E4(void **object, int a, int b, unsigned char c, int unused, unsigned char d);
+int func_002446E4(void **object, u128 a, f32 radius, void *b, unsigned char c, int unused, unsigned char d);
 }
 
 struct B_00290418 {
     s32 f0;
     s32 f4;
-    B_00290418(s32 a, s32 b, s32 bit, u8 d);
+    B_00290418(u128 a, s32 b, s32 bit, u8 d, f32 radius);
 };
 
-B_00290418::B_00290418(s32 a, s32 b, s32 bit, u8 d)
+B_00290418::B_00290418(u128 a, s32 b, s32 bit, u8 d, f32 radius)
 {
     f0 = 0;
     f4 = 0;
-    func_002446E4(D_00691FD4, a, (s32)this, 1 << bit, b, d);
+    func_002446E4(D_00691FD4, a, radius, this, 1 << bit, b, d);
 }

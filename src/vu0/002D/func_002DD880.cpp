@@ -15,40 +15,42 @@ struct Slot {
     bool ready() const { return limit <= 0 || amount > 0; }
 };
 
+/* The class of src/vu0_nzd/002D/movement_states.cpp, with its member names. */
 struct Self {
     u8 pad0[0x11D];
-    bool held;
+    bool idle;
     u8 pad11E[0xB2];
     Slot slots[4];
     u8 pad1E8[0x28];
-    u128 q210;
-    v4sf v220, v230;
+    u128 position;
+    v4sf facing, motion;
     u8 pad240[0xA0];
     s128 axis, pos;
     u8 pad300[0x40];
     v4sf v340;
     u8 pad350[0x330];
-    v4sf v680;
+    v4sf worldInput;
     u8 pad690[0x44];
-    f32 speed, phase;
-    s32 buttons, state;
+    f32 speed, rightSpeed;
+    s32 pressedButtons, heldButtons;
     u8 pad6E4[0x10];
     s32 flags;
     u8 pad6F8[8];
     s32 mode, action, selected;
     u8 pad70C[0x10];
-    f32 timer, elapsed;
+    f32 timer, secondTimer;
     u8 pad724[8];
     f32 duration, f730, weight, height, f73C;
     void (*next)(Self *);
-#ifdef VERSION_SCPS_15096
-    u8 pad744[0x10];
-#else
     u8 pad744[12];
-    f32 scale;
-    u8 pad754[8];
+#ifndef VERSION_SCPS_15096
+    f32 scale;   /* not in the Japanese version: what follows is 4 bytes lower there */
 #endif
-    s32 child, f760, f764, f768, f76C, f770, f774, f778;
+    u8 pad754[4];
+#ifndef VERSION_SCPS_15096
+    bool active; /* not in the Japanese version */
+#endif
+    s32 child, f760, f764, f768, f76C, f770, f774, state;
 };
 
 extern "C" {
@@ -80,7 +82,7 @@ static inline f32 Dot(v4sf a, v4sf b, bool reserve = true)
 
 static inline bool facing(Self *self)
 {
-    return Dot(self->v220, self->v680) < -0.9f && Dot(self->v220, self->v340) > 0.f;
+    return Dot(self->facing, self->worldInput) < -0.9f && Dot(self->facing, self->v340) > 0.f;
 }
 
 static inline void change(Self *self, void (*next)(Self *))
@@ -95,13 +97,13 @@ extern "C" void func_002DD880(Self *self)
     if (self->timer == 0) {
         func_0054F6A4(self, D_006FE450, 1.f, 0);
         self->timer += D_00635488;
-        self->elapsed = 0;
+        self->secondTimer = 0;
     }
     if (func_002DD4F0(self))
         return;
     if (self->flags & 0x800000) {
         func_0054F6A4(self, D_006FE470, 1.f, 0);
-        self->elapsed = 0;
+        self->secondTimer = 0;
         return;
     }
     if (self->speed > 0.4f && func_002E86D0(self, 8.f)) {
@@ -113,7 +115,7 @@ extern "C" void func_002DD880(Self *self)
             change(self, func_002DF250);
             return;
         }
-        if (Dot(self->v220, self->v340, false) < 0.f)
+        if (Dot(self->facing, self->v340, false) < 0.f)
             self->timer += D_00635488;
     } else {
         self->timer = D_00635488;
@@ -124,19 +126,19 @@ extern "C" void func_002DD880(Self *self)
         self->mode = 22;
         if (self->f76C)
             func_002EA7D8(self->f768, self->f76C, 1);
-        self->elapsed = 0;
+        self->secondTimer = 0;
     } else if (self->speed > 0) {
         func_0054F6A4(self, D_006FE4B0, 1.f, 0);
         func_00277118(self, 0, self->speed * 1.5f);
-        self->elapsed = 0;
+        self->secondTimer = 0;
         self->mode = 17;
     } else {
         func_0054F6A4(self, D_006FE4D0, 1.f, 0);
         self->mode = 14;
     }
-    self->elapsed += D_00635488;
-    if (self->elapsed > 60.f)
+    self->secondTimer += D_00635488;
+    if (self->secondTimer > 60.f)
         change(self, func_002DDC54);
-    else if (self->elapsed > 5.f && self->f778 != func_002EB150() && func_002EB150() == 1)
+    else if (self->secondTimer > 5.f && self->state != func_002EB150() && func_002EB150() == 1)
         change(self, func_002DDD94);
 }

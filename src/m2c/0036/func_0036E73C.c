@@ -13,7 +13,7 @@ extern Header *D_00744DB4;
 extern Header *D_00744DB8;
 extern s32 D_00744DBC;
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 
 void *func_0036E73C(u32 bytes)
 {
@@ -25,7 +25,7 @@ void *func_0036E73C(u32 bytes)
     if (p->size < units) {
         D_00744DBC = 0;
         if (intr)
-            func_0043FBF0();
+            EIntr();
         return 0;
     }
     p->size -= units;
@@ -34,6 +34,6 @@ void *func_0036E73C(u32 bytes)
     p->magic = -0x247;
     D_00744DBC = (s32)p;
     if (intr)
-        func_0043FBF0();
+        EIntr();
     return p + 1;
 }

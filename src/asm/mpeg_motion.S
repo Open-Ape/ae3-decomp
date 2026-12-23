@@ -2,10 +2,12 @@
 
 /* Motion compensation in Sony's MPEG library: the 16 functions that make the prediction for a macroblock.
 
-   A motion vector points to a block in an earlier or later picture. It counts in half samples, so the block can lie
+   A macroblock is a square of 16 * 16 pixels. It has 16 * 16 samples of brightness (luma) and, at half the resolution,
+   8 * 8 samples of each of the two colour components Cb and Cr (chroma). It is predicted from a block of the same size
+   in an earlier or later picture. A motion vector points to that block. It counts in half samples, so the block can lie
    between two columns, between two rows, or both, and each predicted sample is then the average of two or four
-   samples. If a macroblock has two predictions, the second one is averaged with the first. The three digits in a
-   function's name say which of this it does:
+   samples. A macroblock can also be predicted twice, for example from an earlier and from a later picture; the second
+   prediction is then averaged with the first. The three digits in a function's name say which of this it does:
 
      1..   it averages the result with the prediction that is already at the destination
      .1.   the block lies half a sample to the right
@@ -21,7 +23,8 @@
 
    All have the same form, void _rix_000(const MotionParams *params). _getRef0 (mpeg_predict_reference.c) fills in the
    structure and takes the function from one of two tables, D_0069E458 for luma and D_0069E478 for chroma, with the
-   three digits as the index. _doMC (mpeg_motion_compensation.c) calls it.
+   three digits as the index. _doMC (mpeg_motion_compensation.c) calls it. One call makes all rows of a macroblock or,
+   where each field or each half has a motion vector of its own, half of them.
 
    The source. A macroblock of a picture has one byte for each sample: 16 rows of 16 for luma, then 8 rows of 8 for Cb
    and 8 rows of 8 for Cr. The macroblocks of a picture are stored column by column, so the next one in memory is the
@@ -40,6 +43,7 @@
      a1, a2   the current row in the left and in the right macroblock
      a3       rows still to do
      t3       whether the rows below the edge are still to do: a mask or, in the chroma functions with ..1, a flag
+     t4       in the chroma functions with ..0: whether the Cr block is still to do, a mask as well
      t5       offset
      t6       destination
      t9       the rounding term in every halfword
@@ -86,7 +90,7 @@
    Some macros have the instruction that counts the row in the middle, because that is its place in the original. Where
    a function takes a step in another order or in other registers, the step is written out. */
 
-/* The whole structure but the numbers of rows. */
+/* Loads the whole structure but the numbers of rows. */
 .macro LOAD_ARGUMENTS stride, offset=t5, dest=t6, left=a1, right=a2
     lw      \dest, DEST(a0)
     lw      \left, LEFT(a0)
@@ -137,21 +141,21 @@
     pextub  t7, zero, v0
 .endm
 
-/* at = the 16 bytes that begin at `offset`, columns 0 to 15. next = the bytes after them; only the first of these is
+/* row = the 16 bytes that begin at `offset`, columns 0 to 15. next = the bytes after them; only the first of these is
    needed, column 16. */
-.macro LUMA_32_COLUMNS left, right, at, next
+.macro LUMA_32_COLUMNS left, right, row, next
     lq      \left, 0(a1)
     lq      \right, 0(a2)
     mtsab   t5, 0
-    qfsrv   \at, \right, \left
+    qfsrv   \row, \right, \left
     qfsrv   \next, \left, \right
 .endm
 
 /* From these two: columns 1 to 16, as halfwords in the same registers. `one` is a register that holds 1. */
-.macro LUMA_NEXT_COLUMN at, next, one
+.macro LUMA_NEXT_COLUMN row, next, one
     mtsab   \one, 0
-    qfsrv   \next, \next, \at
-    pextlb  \at, zero, \next
+    qfsrv   \next, \next, \row
+    pextlb  \row, zero, \next
     pextub  \next, zero, \next
 .endm
 
@@ -381,7 +385,7 @@ LEAF(_rix_010)
      nop
 END(_rix_010)
 
-/* Chroma, 010: the same. t4 is the mask for the Cr block, as in the other chroma functions with ..0. */
+/* Chroma, 010: the same, for the Cb block and then for the Cr block. */
 LEAF(_ri0_010)
     LOAD_ARGUMENTS stride=v1
     ONES    t9

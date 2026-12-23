@@ -4,9 +4,9 @@
 int func_0029157C(void);
 void func_0035AB88(void *, void *);
 s32 func_00362178(void *);
-M2C_UNK func_0022235C(s32, M2C_UNK, M2C_UNK);       /* extern */
-f32 func_0026FAA0(M2C_UNK *, f32);                  /* extern */
-M2C_UNK func_00291708(s32, M2C_UNK, f32);           /* extern */
+M2C_UNK func_0022235C(s32, M2C_UNK, M2C_UNK);
+f32 func_0026FAA0(M2C_UNK *, f32);
+M2C_UNK func_00291708(s32, M2C_UNK, f32);
 extern M2C_UNK D_00649910;
 extern M2C_UNK D_006E4FB0;
 

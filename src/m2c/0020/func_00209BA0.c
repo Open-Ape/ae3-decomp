@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s128 func_0020BC18();                               /* static */
-s128 func_0020BC24();                               /* static */
+s128 func_0020BC18();
+s128 func_0020BC24();
 
 void func_00209BA0(void *arg0, void *arg1) {
     M2C_FIELD(arg0, s128 *, 0x30) = func_0020BC18();

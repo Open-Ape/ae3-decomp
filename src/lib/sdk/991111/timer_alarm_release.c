@@ -10,9 +10,9 @@ typedef struct TimerAlarm {
 extern TimerAlarm *D_00771280;
 
 int DIntr(void);
-int enableInterrupts(void) __asm__("func_0043FBF0");
+int EIntr(void);
 int iFreeTimerCounter(s32);
-int freeTimerCounter(s32) __asm__("func_00440F20");
+int FreeTimerCounter(s32);
 
 static inline void FreeAlarm(TimerAlarm *a)
 {
@@ -40,12 +40,12 @@ s32 ReleaseTimerAlarm(s32 id)
     int intr = DIntr();
     if (id < 0 || ((id ^ alarm->id) & 0xff)) {
         if (intr)
-            enableInterrupts();
+            EIntr();
         return 0x80008002u;
     }
-    freeTimerCounter(alarm->id);
+    FreeTimerCounter(alarm->id);
     FreeAlarm(alarm);
     if (intr)
-        enableInterrupts();
+        EIntr();
     return 0;
 }

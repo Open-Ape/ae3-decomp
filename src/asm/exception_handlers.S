@@ -4,19 +4,23 @@
 
    The kernel jumps to the address that was installed for an exception with the CPU in exception mode and interrupts
    off. The registers still hold the values of the interrupted program, except k0 and k1, which belong to the kernel. A
-   handler written in C cannot start like that. The two entry points save the registers, leave exception mode and call
-   the handler on a stack of its own. They differ in what they are for and in what comes after:
+   handler written in C cannot start like that. So there are two entry points, which save the registers, leave exception
+   mode and call the handler on a stack of its own:
 
-     _kTLBException  is for the TLB exceptions (1 to 3). SetTLBHandler installs it and puts the handler into tlbHandler.
-                     The handler is expected to remove the cause: when it returns, the program goes on where it was
-                     interrupted, and the instruction that failed runs again.
-     func_0043FA80   is for the exceptions 1 to 13. SetDebugHandler installs it for one of them and puts a handler into
-                     debugHandlers. This is for showing what went wrong, and the program does not go on: the place where
-                     it was interrupted is given to the handler but not saved, and a handler that returns runs into a
-                     `break`. The handler also gets the physical address of a bus error.
-     func_0043F980   is the way back from _kTLBException: it restores what that function has saved. InitTLBFunctions
-                     installs it as system call 0x54. A system call takes the CPU back into the kernel's mode, which
-                     _kTLBException has left for the handler.
+     _kTLBException  is for the TLB exceptions, 1 to 3: the program has used an address that the TLB, the table of its
+                     memory pages, has no valid entry for, or has written to a page that is read-only. SetTLBHandler
+                     installs it and puts the handler into tlbHandler. The handler is expected to remove the cause: when
+                     it returns, the program goes on where it was interrupted, and the instruction that failed runs
+                     again.
+     _kDebugException   is for all exceptions but the interrupt, 1 to 13. SetDebugHandler installs it for one of them and
+                     puts a handler into debugHandlers. This is for showing what went wrong, and the program does not go
+                     on: the place where it was interrupted is given to the handler but not saved, and a handler that
+                     returns runs into a `break`. The handler also gets the physical address of a bus error.
+
+   The third function is the way back:
+
+     _kExitTLBHandler   restores what _kTLBException has saved. InitTLBFunctions installs it as system call 0x54. A system
+                     call takes the CPU back into the kernel's mode, which _kTLBException has left for the handler.
 
    The game calls neither SetTLBHandler nor SetDebugHandler. The code came with Sony's kernel library, and in this
    program it never runs.
@@ -37,7 +41,7 @@
 
 #define CAUSE_EXCCODE 0x7C              /* the number of the exception, from bit 2 on */
 
-#define RETURN_FROM_TLB_EXCEPTION 0x54  /* the number of the system call that func_0043F980 is installed as */
+#define RETURN_FROM_TLB_EXCEPTION 0x54  /* the number of the system call that _kExitTLBHandler is installed as */
 
 /* Where the registers are saved. Both entry points use the same place. */
 #define SAVED_GPR   D_0076EC40          /* register n of 32 at n * 16, with all 128 bits */
@@ -46,9 +50,9 @@
 #define SAVED_LO    D_0076EE50
 #define SAVED_LO1   D_0076EE58
 #define SAVED_SA    D_0076EE60
-#define SAVED_EPC   D_0076EE68          /* not set by func_0043FA80 */
+#define SAVED_EPC   D_0076EE68          /* not set by _kDebugException */
 
-/* The stack of the handlers ends where the saved registers begin. Nothing else is known to use the 4 KB before them. */
+/* The stack of the handlers grows down from the saved registers. Nothing else is known to use the 4 KB below them. */
 #define HANDLER_STACK SAVED_GPR
 
 #define tlbHandler      D_006A1B70
@@ -127,7 +131,7 @@ END(_kTLBException)
 /* System call 0x54: restores the registers that _kTLBException has saved and continues the interrupted program. Status
    is not restored but set: the program is taken to have run in the mode of programs and with interrupts allowed. */
     .align 6
-LEAF(func_0043F980)
+LEAF(_kExitTLBHandler)
     /* The kernel's mode, without exception mode and without interrupts. */
     mfc0    at, C0_STATUS
     li      k0, ~(STATUS_KSU | STATUS_EXL | STATUS_IE)
@@ -154,13 +158,13 @@ LEAF(func_0043F980)
     mtc0    k0, C0_STATUS
     sync.p
     eret
-END(func_0043F980)
+END(_kExitTLBHandler)
 
 /* Entry point for the exceptions that a debug handler is installed for.
    The handler: void handler(status, cause, epc, bad virtual address, bad physical address, saved registers). It must
    not return. */
     .align 6
-LEAF(func_0043FA80)
+LEAF(_kDebugException)
     save_state
     mfc0    t0, C0_BADPADDR
     la      t1, SAVED_GPR
@@ -172,5 +176,5 @@ LEAF(func_0043FA80)
     lui     sp, %hi(HANDLER_STACK)
     jalr    at
      addiu  sp, sp, %lo(HANDLER_STACK)
-    break   1023, 1023
-END(func_0043FA80)
+    break   1023, 1023                  /* reached only if the handler returns */
+END(_kDebugException)

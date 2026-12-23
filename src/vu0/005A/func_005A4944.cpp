@@ -64,16 +64,15 @@ struct Self {
     Body *body;
     u8 pad24[8];
     State next;
-#ifdef VERSION_SCPS_15096
-    u8 pad34[0x3C];
-    s32 frame;
-    bool ready;
-#else
     u8 pad34[0x38];
-    bool ready;
-    s32 frame;
-    u8 pad74[8];
-    s32 status;
+#ifdef VERSION_SCPS_15096
+    /* The Japanese version counts the frames. */
+    s32 effectFrame, elapsed;
+    bool announced;
+#else
+    bool announced;
+    f32 elapsed; /* in seconds */
+    s32 effectDelay, sparkDelay, step;
 #endif
 };
 
@@ -161,8 +160,8 @@ extern "C" void func_005A4944(Self *self)
     Name first;
 
     key = D_0070FDE0;
-    self->frame = 0;
-    self->ready = false;
+    self->elapsed = 0;
+    self->announced = false;
     Body *body = self->body;
     bool reverse = false;
     Point *point = func_0027240C(D_00649D60, key);
@@ -233,7 +232,7 @@ extern "C" void func_005A4944(Self *self)
         camera->vt->tilt(camera, 0.261799335f);
     }
 #ifndef VERSION_SCPS_15096
-    self->status = 0;
+    self->step = 0;
 #endif
     self->next = D_0070FE20;
     func_00351218(self);

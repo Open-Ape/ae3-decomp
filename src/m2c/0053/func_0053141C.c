@@ -1,16 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "m2c_ee_packed.h"
+#include "save_names.h"
+#include "screen_layout.h"
 
 void func_001E744C(s32, s32);
-/* The later versions have a third argument: 0 for a place in pixels, which is then fitted to a European screen. */
-#ifdef VERSION_SCPS_15096
-void func_001E7614(s32, s128);
-#define PLACE_LABEL(label, position) func_001E7614(label, position)
-#else
-void func_001E7614(s32, s128, s32);
-#define PLACE_LABEL(label, position) func_001E7614(label, position, 0)
-#endif
 void func_001E7708(s32, s128);
 s32 func_00252B3C(s32, const char *, s32, s32);
 s32 func_00252C18(s32);
@@ -18,21 +12,13 @@ s32 func_00252E1C(void);
 void func_00255B34(void);
 void func_002565D8(void *);
 void func_00256620(void *);
-void func_002569E0(void *, s32);
+void func_002569E0(void *, const char *);
 void func_0026CD6C(f32);
 void func_0026DD4C(void *, s32);
 void func_0026DDC8(void *);
 void func_0026DF50(void *);
 s32 func_0028843C(s32);
 void func_00288498(s32, s32, s32);
-/* The card file name. The later versions choose it by the language. */
-#ifdef VERSION_SCPS_15096
-extern s32 D_006923B0;
-#define CARD_FILE_NAME D_006923B0
-#else
-s32 func_0029BC38(void);
-#define CARD_FILE_NAME func_0029BC38()
-#endif
 void func_002ABCA0(s32, f32, f32);
 void func_002B43A0(void *, const char *, const char *, s32);
 void func_002B44C4(void *, const char *);
@@ -199,7 +185,7 @@ void func_0053141C(u8 *screen)
         }
         {
             void *manager = &D_00771530;
-            func_002569E0(manager, CARD_FILE_NAME);
+            func_002569E0(manager, GAME_FOLDER_NAME);
         }
         if (D_0072C798 == 0) {
             func_002565D8(&D_00771530);

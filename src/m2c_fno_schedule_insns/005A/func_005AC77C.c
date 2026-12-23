@@ -2,8 +2,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 typedef struct { int id; float amount; int count; } Params;
-s32 func_0033F41C(s32, Params *);      /* extern */
-s32 func_005AC7DC();                                /* extern */
+s32 func_0033F41C(s32, Params *);
+s32 func_005AC7DC();
 
 s32 func_005AC77C(void *arg0) {
     s32 temp_v0;

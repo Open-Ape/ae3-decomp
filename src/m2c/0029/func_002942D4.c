@@ -1,26 +1,26 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_001F0268(s32);                         /* extern */
-M2C_UNK func_00252C88(M2C_UNK *, s32);              /* extern */
-M2C_UNK func_00252CBC(M2C_UNK *, s32, s32);         /* extern */
-void *func_00252CD8(M2C_UNK *, s32, s32);             /* extern */
-M2C_UNK *func_00252E1C();                           /* extern */
-M2C_UNK func_0026E704(M2C_UNK *, s32);              /* extern */
-M2C_UNK func_0026E7D8(M2C_UNK *);                   /* extern */
-s32 func_0026E8D4(M2C_UNK *, M2C_UNK);              /* extern */
+M2C_UNK func_001F0268(s32);
+M2C_UNK func_00252C88(M2C_UNK *, s32);
+M2C_UNK func_00252CBC(M2C_UNK *, s32, s32);
+void *func_00252CD8(M2C_UNK *, s32, s32);
+M2C_UNK *func_00252E1C();
+M2C_UNK func_0026E704(M2C_UNK *, s32);
+M2C_UNK func_0026E7D8(M2C_UNK *);
+s32 func_0026E8D4(M2C_UNK *, M2C_UNK);
 struct Name;
-struct Matrix_00277E6C func_00277E6C(void *, const struct Name *); /* extern */
-M2C_UNK *func_0028A31C();                           /* extern */
-M2C_UNK func_0028A820(M2C_UNK *, M2C_UNK *, s32);   /* extern */
-M2C_UNK func_002A81D4(s32, M2C_UNK);                /* extern */
-M2C_UNK func_002A8930(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK *func_002A8F60(M2C_UNK *, M2C_UNK *);       /* extern */
-M2C_UNK *func_002A8FFC(M2C_UNK *, M2C_UNK *);       /* extern */
-M2C_UNK func_0035AB88(M2C_UNK *, M2C_UNK *);        /* extern */
-s32 func_003704E8(s32);                             /* extern */
-s32 func_0037052C(s32);                             /* extern */
-f32 func_0041A3B0(M2C_UNK *);                       /* extern */
+struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);
+M2C_UNK *func_0028A31C();
+M2C_UNK func_0028A820(M2C_UNK *, M2C_UNK *, s32);
+M2C_UNK func_002A81D4(s32, M2C_UNK);
+M2C_UNK func_002A8930(M2C_UNK *, M2C_UNK);
+M2C_UNK *func_002A8F60(M2C_UNK *, M2C_UNK *);
+M2C_UNK *func_002A8FFC(M2C_UNK *, M2C_UNK *);
+M2C_UNK func_0035AB88(M2C_UNK *, M2C_UNK *);
+s32 func_003704E8(s32);
+s32 func_0037052C(s32);
+f32 func_0041A3B0(M2C_UNK *);
 extern M2C_UNK D_006AFF98;
 extern M2C_UNK D_006AFFC8;
 extern M2C_UNK *D_006F0A88;

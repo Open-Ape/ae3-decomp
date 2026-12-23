@@ -11,11 +11,11 @@ void func_0038F10C(void *, f32);
 void func_0038F3CC(void *, f32);
 void func_0038F560(void *, f32);
 void func_0038F858(void *, f32, f32, f32);
-void **_Znwj(M2C_UNK);                              /* extern */
-M2C_UNK func_001E1E6C(void *);                      /* extern */
-M2C_UNK func_001E8884(M2C_UNK *, void *);           /* extern */
-M2C_UNK func_0038D610(void **, M2C_UNK);            /* extern */
-s32 func_0038FCC4(void **, M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
+void **_Znwj(M2C_UNK);
+M2C_UNK func_001E1E6C(void *);
+M2C_UNK func_001E8884(M2C_UNK *, void *);
+M2C_UNK func_0038D610(void **, M2C_UNK);
+s32 func_0038FCC4(void **, M2C_UNK *, M2C_UNK *, M2C_UNK *);
 extern u8 D_006465A1;
 extern s32 D_006465C4;
 extern void **D_006465C8;

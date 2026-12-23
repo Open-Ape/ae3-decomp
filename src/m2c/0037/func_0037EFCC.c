@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-f32 func_0023CAC8();                    /* extern */
+f32 func_0023CAC8();
 
 f32 func_0037EFCC(void ****arg0) {
     s32 temp_t7;

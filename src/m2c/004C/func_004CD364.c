@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_001015D0();                   /* extern */
+M2C_UNK func_001015D0();
 
 void func_004CD364(s32 arg0, void *arg1) {
     if (arg1 != NULL) {

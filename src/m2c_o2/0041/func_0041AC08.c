@@ -1,9 +1,9 @@
 #include "common.h"
 
 /* unwind-pe.h base_of_encoded_value */
-extern u32 func_00424818(void *context); /* _Unwind_GetTextRelBase */
-extern u32 func_00424810(void *context); /* _Unwind_GetDataRelBase */
-extern u32 func_00424808(void *context); /* _Unwind_GetRegionStart */
+extern u32 _Unwind_GetTextRelBase(void *context);
+extern u32 _Unwind_GetDataRelBase(void *context);
+extern u32 _Unwind_GetRegionStart(void *context);
 extern void func_00428B28(void) __attribute__((noreturn)); /* abort */
 
 u32 func_0041AC08(u8 encoding, void *context)
@@ -17,11 +17,11 @@ u32 func_0041AC08(u8 encoding, void *context)
     case 0x50:
         return 0;
     case 0x20:
-        return func_00424818(context);
+        return _Unwind_GetTextRelBase(context);
     case 0x30:
-        return func_00424810(context);
+        return _Unwind_GetDataRelBase(context);
     case 0x40:
-        return func_00424808(context);
+        return _Unwind_GetRegionStart(context);
     }
     func_00428B28();
 }

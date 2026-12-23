@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 strcmp(void *, s32);                     /* extern */
+s32 strcmp(void *, s32);
 
 void *func_0054286C(void *arg0, s32 arg1) {
     void *var_s0;

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void *memset(void *, s32, u32);                   /* extern */
+void *memset(void *, s32, u32);
 
 s32 func_003AE808(void *arg0) {
     void *var_s0;

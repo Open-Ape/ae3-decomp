@@ -2,7 +2,7 @@
 
 s32 *func_00424500(void);
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 
 s32 func_0041AB00(s32 *out, s32 flag)
 {
@@ -17,14 +17,14 @@ s32 func_0041AB00(s32 *out, s32 flag)
         if (*p == 0 && flag) {
             *p = 1;
             if (st) {
-                func_0043FBF0();
+                EIntr();
             }
             *out = i;
             return 0;
         }
     }
     if (st) {
-        func_0043FBF0();
+        EIntr();
     }
     return -1;
 }

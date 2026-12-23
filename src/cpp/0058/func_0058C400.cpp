@@ -1,4 +1,5 @@
 #include "common.h"
+#include "voice_line.h"
 
 namespace {
 /* Layout inferred from the attack state constructors. */
@@ -6,7 +7,7 @@ struct Settings { u8 pad[0x4C]; f32 swing, swingAlt; };
 struct Manager { u8 pad[0xF0]; Settings *settings; };
 struct Source { u8 pad[4]; void *id; };
 struct Weapon { u8 pad[0x84]; u8 tip[0xE0 - 0x84]; u8 base[4]; };
-/* The window, reach and combo fields start 0x40 bytes into the state. */
+/* The window, reach and sound fields start 0x40 bytes into the state. */
 struct Swing {
     u8 pad[0x50];
     const char *effect;
@@ -24,8 +25,8 @@ struct Swing {
     u8 padE8[0x104 - 0xE8];
     f32 low, high, power;
     u8 *tip;
-    s32 kind;
-    const char *combo;
+    s32 voiceLine;
+    const char *soundName;
     s32 level;
 };
 struct State {
@@ -63,13 +64,9 @@ void func_0058C400(State *self, Source *source)
     swing->level = 1;
     swing->low = low;
     swing->high = high;
-#ifdef VERSION_SCPS_15096
-    swing->kind = 0x2B;
-#else
-    swing->kind = 0x2C;
-#endif
+    swing->voiceLine = VOICE_LINE(44);
     swing->tip = D_00697154->tip;
-    swing->combo = "COM3_HR_Dush_Jump3";
+    swing->soundName = "COM3_HR_Dush_Jump3";
     swing->effect = "fx_pl_knt_magic1";
     swing->start = 40.0f;
     swing->end = 99.0f;

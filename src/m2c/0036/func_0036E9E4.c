@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 extern void **D_00744DB4;
 extern u8 D_00698238[];
 
@@ -23,6 +23,6 @@ void func_0036E9E4(void) {
     for (var_t6 = *D_00744DB4; var_t6 != D_00744DB4; var_t6 = *var_t6) {
     }
     if (temp_v0 != 0) {
-        func_0043FBF0();
+        EIntr();
     }
 }

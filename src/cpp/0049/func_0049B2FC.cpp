@@ -1,7 +1,7 @@
 // Formats a file name, then goes through the SIF file interface (SifParam::instance(), a function-local static,
 // names in config/cpp_symbols.txt) twice: stat to get the size, then read it into the buffer D_00635540 (size
 // rounded up to 2 KB sectors), each followed by the same three wait/status calls; then hands the buffer to
-// func_0043EA78. The file calls are inline SifParam members wrapping the out-of-line functions: the inlined
+// sceSifLoadModuleBuffer. The file calls are inline SifParam members wrapping the out-of-line functions: the inlined
 // 'this' copy makes the scheduler set a0 before a2 like retail (direct calls with p give a2 first).
 #include "common.h"
 
@@ -23,7 +23,7 @@ s32 func_001D8FCC(SifParam *p, s32 *h, char *name, void *buf, s32 off, u32 size)
 s32 func_001D92E0(SifParam *p, s32 h, s32 a, s32 b);
 s32 func_001D92E8(SifParam *p, s32 h, s32 *out);
 s32 func_001D92F4(SifParam *p, s32 h);
-s32 func_0043EA78(void *p, s32 a, s32 b);
+s32 sceSifLoadModuleBuffer(void *p, s32 a, s32 b);
 }
 
 struct SifParam {
@@ -40,7 +40,7 @@ struct SifParam {
     s32 d;
 };
 
-extern "C" void func_0049B2FC(s32 arg0, s32 arg1, s32 arg2)
+extern "C" s32 func_0049B2FC(s32 arg0, s32 arg1, s32 arg2)
 {
     char buf[0x400];
     FileStat st;
@@ -62,5 +62,5 @@ extern "C" void func_0049B2FC(s32 arg0, s32 arg1, s32 arg2)
     p->m92E0(*ph, 1, 0);
     p->m92E8(*ph, pv);
     p->m92F4(*ph);
-    func_0043EA78(D_00635540, arg1, arg2);
+    return sceSifLoadModuleBuffer(D_00635540, arg1, arg2);
 }

@@ -1,6 +1,8 @@
-#include "common.h"
-#include "m2c_macros.h"
+#include "text_panel.h"
 
-void func_001E611C(void *arg0) {
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), s8 *, 0x2A0) = 1;
+/* The Japanese version has neither the function nor the flag. */
+#ifndef VERSION_SCPS_15096
+void func_001E611C(TextLabel *self) {
+    self->panel->resetsColor = 1;
 }
+#endif

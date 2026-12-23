@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s128 func_0010FC30();                 /* extern */
-M2C_UNK func_0020B498();              /* extern */
-M2C_UNK func_0035AB88();           /* extern */
+s128 func_0010FC30();
+M2C_UNK func_0020B498();
+M2C_UNK func_0035AB88();
 extern M2C_UNK D_006A3D18;
 extern M2C_UNK D_006BA668;
 extern M2C_UNK D_006BA670;
@@ -14,7 +14,7 @@ extern M2C_UNK D_006BA690;
 
 void func_00452B40(void *arg0, s32 arg1, s32 arg2) {
     u8 sp[0x20];
-    func_0035AB88(sp);
+    func_0035AB88(sp, arg1);
     func_0020B498(arg0, sp);
     M2C_FIELD(arg0, s32 *, 0x100) = arg2;
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_006A3D18;

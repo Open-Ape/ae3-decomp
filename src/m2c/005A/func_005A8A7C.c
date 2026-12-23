@@ -1,7 +1,7 @@
 #include "common.h"
 
-s128 func_0033CF44();                         /* extern */
-s128 func_00351218();                      /* extern */
+s128 func_0033CF44();
+s128 func_00351218();
 
 typedef struct { s32 a; s32 b; } S8;
 typedef struct { u8 pad[0x2C]; S8 v; s32 cnt; } Obj;

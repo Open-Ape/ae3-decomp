@@ -1,8 +1,8 @@
 #include "common.h"
 
-s32 func_00105A28(void *, s32);                        /* extern */
-s32 func_00105BD4(s32, s32 *, s32);         /* extern */
-u8 *func_001C5D14(s32, s32);                        /* extern */
+s32 func_00105A28(void *, s32);
+s32 func_00105BD4(s32, s32 *, s32);
+u8 *func_001C5D14(s32, s32);
 
 s32 func_00105CF4(s32 arg0, s32 arg1, s32 arg2)
 {

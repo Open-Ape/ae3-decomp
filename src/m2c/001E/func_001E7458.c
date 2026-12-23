@@ -1,6 +1,5 @@
-#include "common.h"
-#include "m2c_macros.h"
+#include "text_panel.h"
 
-void func_001E7458(void *arg0, s32 arg1) {
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), s32 *, 0x28C) = arg1;
+void func_001E7458(TextLabel *self, s32 steps) {
+    self->panel->stepsPerFrame = steps;
 }

@@ -9,9 +9,9 @@ int func_002A7B78(void *);
 void func_0035AB88(void *, void *);
 s32 func_00362178(void *);
 void func_0036825C(u32);
-M2C_UNK _ZdlPv(void *);                             /* extern */
-M2C_UNK func_002083E8(void *, M2C_UNK);             /* extern */
-M2C_UNK func_002085B4(void *);                      /* extern */
+M2C_UNK _ZdlPv(void *);
+M2C_UNK func_002083E8(void *, M2C_UNK);
+M2C_UNK func_002085B4(void *);
 typedef struct { u32 field0; void *name; u32 pad[2]; } NameRecord;
 extern NameRecord D_00692288[];
 extern void *D_00692390[];

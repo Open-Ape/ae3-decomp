@@ -8,7 +8,7 @@ typedef struct {
 extern s32 func_00403808(s32 id);
 extern u8 *func_00403410(s32 id);
 extern s32 DIntr(void);
-extern s32 func_0043FBF0(void);
+extern s32 EIntr(void);
 
 void func_003F8488(s32 id, u8 c)
 {
@@ -25,7 +25,7 @@ void func_003F8488(s32 id, u8 c)
         f->buf[i] = c;
         f->idx = (i + 1) & 0x1FF;
         if (r) {
-            func_0043FBF0();
+            EIntr();
         }
     }
 }

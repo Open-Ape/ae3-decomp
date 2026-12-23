@@ -1,10 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_0023D5AC();       /* extern */
-void func_0023BF84();           /* static */
-void func_0023C034();           /* static */
-void func_0023C0E4();           /* static */
+M2C_UNK func_0023D5AC();
+void func_0023BF84();
+void func_0023C034();
+void func_0023C0E4();
 
 void func_0023D17C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (M2C_FIELD(arg0, u8 *, 0x59) == 0) {

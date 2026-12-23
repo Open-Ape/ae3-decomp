@@ -1,11 +1,11 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void *func_0031AF8C(void *, void *, s32, f32);   /* extern */
-void *func_0032A434();                     /* extern */
-M2C_UNK func_00350FA8();  /* extern */
-s32 func_00351498(); /* extern */
-M2C_UNK *func_003514D8(); /* extern */
+void *func_0031AF8C(void *, void *, s32, f32);
+void *func_0032A434();
+M2C_UNK func_00350FA8();
+s32 func_00351498();
+M2C_UNK *func_003514D8();
 
 void func_0032A458(M2C_UNK *arg0, M2C_UNK *arg1, s32 arg2, s32 arg3, f32 fparg0) {
     s128 storage[5];

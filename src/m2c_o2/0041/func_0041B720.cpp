@@ -26,19 +26,19 @@ struct __cxa_eh_globals {
 typedef void (*terminate_handler)();
 
 extern "C" {
-__cxa_eh_globals *func_0041A990(); // __cxa_get_globals
-int func_00426090(void *exc);      // _Unwind_Resume_or_Rethrow
+__cxa_eh_globals *__cxa_get_globals();
+int _Unwind_RaiseException(void *exc);      // _Unwind_Resume_or_Rethrow
 void *func_0041A588(void *exc);    // __cxa_begin_catch
 void func_0041B5E8() __attribute__((noreturn)); // std::terminate
 extern terminate_handler D_0069E698; // __new_handler
 
 void func_0041B720() {
-    __cxa_eh_globals *globals = func_0041A990();
+    __cxa_eh_globals *globals = __cxa_get_globals();
     __cxa_exception *header = globals->caughtExceptions;
 
     if (header) {
         header->handlerCount = -header->handlerCount;
-        func_00426090(&header->unwindHeader);
+        _Unwind_RaiseException(&header->unwindHeader);
         func_0041A588(&header->unwindHeader);
     }
     func_0041B5E8();

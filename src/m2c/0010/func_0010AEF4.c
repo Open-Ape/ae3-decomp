@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_0010D3DC();                     /* static */
+void func_0010D3DC();
 
 void func_0010AEF4(void *arg0) {
     void *var_s0;

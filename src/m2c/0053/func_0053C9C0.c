@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void *func_00101584(M2C_UNK);                       /* extern */
-void *func_0044E280(M2C_UNK);                       /* extern */
-M2C_UNK func_00626FB0(void *, void *);              /* extern */
+void *func_00101584(M2C_UNK);
+void *func_0044E280(M2C_UNK);
+M2C_UNK func_00626FB0(void *, void *);
 
 void *func_0053C9C0(s32 arg0, void *arg1) {
     void *temp_t7;

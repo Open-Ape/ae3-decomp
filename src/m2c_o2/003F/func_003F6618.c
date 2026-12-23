@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 DIntr();                                        /* extern */
-M2C_UNK func_0043FBF0(void);                            /* extern */
+s32 DIntr();
+M2C_UNK EIntr(void);
 extern M2C_UNK D_00746EC0;
 
 s16 func_003F6618(s32 arg0, s16 arg1, s16 arg2) {
@@ -16,7 +16,7 @@ s16 func_003F6618(s32 arg0, s16 arg1, s16 arg2) {
     M2C_FIELD(temp_s0, s16 *, 0xE) = arg2;
     M2C_FIELD(temp_s0, s16 *, 0xC) = arg1;
     if (temp_v0 != 0) {
-        func_0043FBF0();
+        EIntr();
     }
     return temp_s3;
 }

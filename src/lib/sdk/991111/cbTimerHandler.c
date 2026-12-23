@@ -25,10 +25,10 @@ typedef struct TimerState {
 
 extern TimerState D_006A2E20;
 
-Counter *func_00440A18(Counter *p);
+Counter *UnlinkAlarm(Counter *p);
 s32 InsertAlarm(Counter *p);
 s32 SetNextComp(u64 t);
-s32 func_00440490(u32);
+s32 SetT2_MODE(u32);
 
 
 static inline u64 GetTime(void)
@@ -38,7 +38,7 @@ static inline u64 GetTime(void)
 
     if (mode & 0x800) {
         D_006A2E20.overflow = *(volatile u64 *)&D_006A2E20.overflow + 1;
-        func_00440490(mode & ~0x400);
+        SetT2_MODE(mode & ~0x400);
         low = *(volatile u32 *)0x10001000;
     }
     return ((*(volatile u64 *)&D_006A2E20.overflow << 16) | low) << ((mode & 3) << 2);
@@ -61,7 +61,7 @@ s32 cbTimerHandler(s32 cause, void *arg, void *addr)
             if (now < target) {
                 break;
             }
-            next = func_00440A18(p);
+            next = UnlinkAlarm(p);
             D_006A2E20.cur = ((u32)p << 4) | p->key;
             now = now + p->start - p->base;
             __asm__ volatile("lw $gp, %0" : : "m"(p->gp));

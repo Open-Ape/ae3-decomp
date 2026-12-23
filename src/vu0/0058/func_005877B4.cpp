@@ -47,6 +47,7 @@ static inline s128 setY(s128 v, f32 y)
 }
 
 extern "C" {
+struct NextState;
 extern const State D_0070AB50, D_0070AB58;
 void func_005872A4();
 s32 func_00343800(Actor *);
@@ -55,10 +56,10 @@ s32 func_003439A0(Actor *, s32);
 s128 func_0047DACC(s128, f32);
 f32 func_0044C3A8(s128);
 void func_00588C9C(Owner *);
-bool func_0033E5D8(Actor *);
-bool func_00351218(Action *);
+NextState *func_0033E5D8(Actor *);
+NextState *func_00351218(Action *);
 
-bool func_005877B4(Action *self)
+NextState *func_005877B4(Action *self)
 {
     Actor *actor = self->actor;
     self->origin = setY(actor->position.all, actor->height);
@@ -92,17 +93,20 @@ bool func_005877B4(Action *self)
         if (!func_003439A0(actor, 2))
             self->lost = true;
         if (!func_00343800(actor)) {
+            NextState *next;
             if (self->next.handler == func_005872A4 &&
                 (self->next.adjustment == D_0070AB58.adjustment || !self->next.handler)) {
                 void (*handler)() = D_0070AB50.handler;
                 s32 adjustment = D_0070AB50.adjustment;
                 self->next.handler = handler;
                 self->next.adjustment = adjustment;
-                return func_00351218(self);
+                next = func_00351218(self);
+            } else {
+                next = func_0033E5D8(actor);
             }
-            return func_0033E5D8(actor);
+            return next;
         }
     }
-    return false;
+    return 0;
 }
 }

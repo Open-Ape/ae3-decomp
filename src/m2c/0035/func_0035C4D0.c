@@ -1,12 +1,12 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 DIntr();                                        /* extern */
-M2C_UNK func_003C7D78();                     /* extern */
-M2C_UNK func_003C8D28();                    /* extern */
-M2C_UNK func_003FC658();                         /* extern */
-s32 func_00403808();                             /* extern */
-M2C_UNK func_0043FBF0();                            /* extern */
+s32 DIntr();
+M2C_UNK func_003C7D78();
+M2C_UNK func_003C8D28();
+M2C_UNK func_003FC658();
+s32 func_00403808();
+M2C_UNK EIntr();
 extern s32 D_00697D44;
 
 void func_0035C4D0(M2C_UNK **arg0, s32 arg1) {
@@ -29,7 +29,7 @@ block_3:
     if (temp_v0 == 0) {
         goto block_6;
     }
-    func_0043FBF0();
+    EIntr();
     return;
 block_6:
     return;

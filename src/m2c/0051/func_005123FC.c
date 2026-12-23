@@ -1,6 +1,6 @@
 #include "common.h"
 
-void *func_0044E420();                       /* extern */
+void *func_0044E420();
 
 typedef struct Node5123 { struct Node5123 *next; struct Node5123 *prev; } Node5123;
 

@@ -9,10 +9,10 @@ void func_002ABCA0(void *, f32, f32);
 void func_002B8354(void *, f32, f32);
 void func_0038B048(void *, int);
 void *func_0053AEDC(void);
-M2C_UNK _ZdlPv(void *);                             /* extern */
-M2C_UNK func_00291218(void);                            /* extern */
-M2C_UNK func_0036EE10(void);                            /* extern */
-M2C_UNK func_0053B81C(void *);                      /* extern */
+M2C_UNK _ZdlPv(void *);
+M2C_UNK func_00291218(void);
+M2C_UNK func_0036EE10(void);
+M2C_UNK func_0053B81C(void *);
 extern u8 D_00692610;
 extern void *D_006A3318;
 extern void *D_006A331C;

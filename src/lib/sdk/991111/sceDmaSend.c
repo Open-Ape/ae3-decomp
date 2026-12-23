@@ -6,10 +6,10 @@ typedef struct {
     volatile u32 tadr; u32 p3[3];
 } sceDmaChan;
 void WaitDma(sceDmaChan *d);
-u32 func_00412C50(void *addr);
+u32 CheckAddress(void *addr);
 void sceDmaSend(sceDmaChan *d, void *tag)
 {
-    u32 addr = func_00412C50(tag);
+    u32 addr = CheckAddress(tag);
     WaitDma(d);
     if (d->tadr != -1) {
         d->tadr = addr;

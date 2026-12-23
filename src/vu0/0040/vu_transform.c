@@ -72,7 +72,7 @@ void sceVu0RotTransPers(ScreenPoint out, const Vector *matrix, const Vector in, 
 }
 
 /* Apply the four matrix rows to a single homogeneous vector. */
-void func_00405F20(Vector out, const Vector *matrix, const Vector in)
+void sceVu0ApplyMatrix(Vector out, const Vector *matrix, const Vector in)
 {
     __asm__ volatile(LOAD_MATRIX TRANSFORM_VECTOR
         : : [matrix] "r"(matrix), [in] "r"(in) : "memory");

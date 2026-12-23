@@ -1,16 +1,16 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_00103CE8();                      /* extern */
-M2C_UNK func_00103DD8();                            /* extern */
-M2C_UNK func_0010A360();                      /* extern */
-M2C_UNK func_0010ACA8();                      /* extern */
-M2C_UNK func_0010CD9C();                      /* extern */
-M2C_UNK func_0010CE28();                     /* extern */
-M2C_UNK func_0010D608();                      /* extern */
-M2C_UNK func_0041A3B0();                      /* extern */
-M2C_UNK func_00443348();                      /* extern */
-M2C_UNK func_004623A0();                      /* extern */
+M2C_UNK func_00103CE8();
+M2C_UNK func_00103DD8();
+M2C_UNK func_0010A360();
+M2C_UNK func_0010ACA8();
+M2C_UNK func_0010CD9C();
+M2C_UNK func_0010CE28();
+M2C_UNK func_0010D608();
+M2C_UNK func_0041A3B0();
+M2C_UNK func_00443348();
+M2C_UNK func_004623A0();
 extern M2C_UNK D_006A3280;
 extern M2C_UNK D_006A32A8;
 extern M2C_UNK D_006A4540;
@@ -23,7 +23,7 @@ static inline __attribute__((always_inline)) void destroy(void *arg0, int releas
     M2C_FIELD(arg0, void **, 0x128) = (void *) ((u8 *)&D_006A4540 + 0xB4);
     M2C_FIELD(arg0, void **, 0x12C) = (void *) ((u8 *)&D_006A4540 + 0xD8);
     temp_s2 = arg0 + 0x28C0;
-    func_00103DD8();
+    func_00103DD8(arg0);
     func_0010ACA8(arg0 + 0x150);
     func_0010CD9C(temp_s2);
     M2C_FIELD(arg0, M2C_UNK **, 0x2D64) = &D_006A3280;

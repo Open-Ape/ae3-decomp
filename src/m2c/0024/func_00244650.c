@@ -4,9 +4,9 @@ typedef struct {
     void *impl;
 } S_244650;
 
-u8 func_00244CA8(void *self, s32 arg1, s32 arg2, u8 arg3, u8 arg4);
+u8 func_00244CA8(void *self, u128 start, u128 end, f32 radius, u8 include, u8 exclude, void *ignore, void *out);
 
-s32 func_00244650(S_244650 *self, s32 arg1, s32 arg2, u8 arg3, u8 arg4)
+s32 func_00244650(S_244650 *self, u128 start, u128 end, u8 include, u8 exclude, void *ignore, void *out, f32 radius)
 {
-    return func_00244CA8(self->impl, arg1, arg2, arg3, arg4);
+    return func_00244CA8(self->impl, start, end, radius, include, exclude, ignore, out);
 }

@@ -33,7 +33,11 @@ static inline s128 normalize(s128 v)
 
 /* matching device: word fields keep the name copies independent of the 128-bit position load. */
 struct Name { s32 word[8]; } __attribute__((aligned(16)));
-struct Handle { s16 index, generation; };
+/* The nontrivial copy returns it through a hidden pointer, the first parameter in the definition of func_00165494. */
+struct Handle {
+    s16 index, generation;
+    Handle(const Handle &h) : index(h.index), generation(h.generation) {}
+};
 
 /* Inferred from the state and timer tests common to these handlers. */
 struct Object {
@@ -53,7 +57,6 @@ extern "C" {
 extern s32 D_0072C784;
 extern const char D_006C2CD0[], D_006C2CE8[];
 Name func_0035AB88(const char *);
-/* matching device: the handle is returned by value; the definition spells out the result pointer. */
 Handle func_00165494(const Name &, s128, s128, s128);
 void func_00104470(Object *, s32);
 /* matching device: the name, text and owner are pointers here; the definition takes them as words. */

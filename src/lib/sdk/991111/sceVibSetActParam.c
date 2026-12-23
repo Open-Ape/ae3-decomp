@@ -34,7 +34,7 @@ int sceVibSetActParam(int socket_number, int profile_size, const unsigned char *
     return sceDbcSendData2(socket_number, cmd, rsize, &send);
 }
 
-int func_00407D68(int socket, DbcCmd command, int *size, void *profile);
+int sceDbcReceiveData(int socket, DbcCmd command, int *size, void *profile);
 
 int sceVibGetProfile(int socket, void *profile)
 {
@@ -45,7 +45,7 @@ int sceVibGetProfile(int socket, void *profile)
     cmd.type = 2;
     cmd.size = 3;
     cmd.count = 1;
-    status = func_00407D68(socket, cmd, size, profile);
+    status = sceDbcReceiveData(socket, cmd, size, profile);
     if (status < 0)
         return status;
     return size[0];

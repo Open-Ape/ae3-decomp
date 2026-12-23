@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_0036F3C0();           /* static */
+void func_0036F3C0();
 
 #ifdef VERSION_SCPS_15096
 s32 func_0036F2DC(u32 *);

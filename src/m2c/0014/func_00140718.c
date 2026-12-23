@@ -34,7 +34,6 @@ extern void func_00140C0C(void);
 extern void func_00146114(void);
 
 extern char D_00699D38[];
-extern void *D_006A59F8;
 extern void *D_006A5AA4;
 extern int D_007307C4;
 extern s128 D_007307E0;

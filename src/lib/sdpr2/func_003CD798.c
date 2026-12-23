@@ -25,6 +25,7 @@ void func_003CD798(s32 vol, s32 angle, s32 idx, s32 mode, Sdpr2Info *out)
         angle = (angle + 180) % 360;
         scale = D_0069DB8C[idx];
     }
+    /* The original reads scale before it is set when mode is neither 0 nor 1. */
 
     if (angle >= 0 && angle < 30) {
         i = angle * 180;

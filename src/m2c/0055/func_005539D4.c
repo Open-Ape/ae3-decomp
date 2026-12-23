@@ -1,10 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
-void func_0026F17C();                            /* extern */
-void ***func_00281870(void);                      /* extern */
-void func_002819B0();                 /* extern */
-void func_00288530();                     /* extern */
-void func_002C5E18();                         /* extern */
+void func_0026F17C();
+void ***func_00281870(void);
+void func_002819B0();
+void func_00288530();
+void func_002C5E18();
 typedef struct { s128 a, b; } Name;
 extern Name D_00701310;
 

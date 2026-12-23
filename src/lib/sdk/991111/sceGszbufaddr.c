@@ -9,14 +9,14 @@ typedef struct {
     s32 sceGsVSCid;
 } __attribute__((aligned(16))) sceGsGParam;
 
-extern sceGsGParam *func_00403DA0(void);
+extern sceGsGParam *sceGsGetGParam(void);
 
 s16 sceGszbufaddr(s16 psm, s16 w, s16 h)
 {
     sceGsGParam *p;
     s32 bw, bh;
 
-    p = func_00403DA0();
+    p = sceGsGetGParam();
     bw = (w + 63) / 64;
     if (psm & 2) {
         bh = (h + 63) / 64;

@@ -33,7 +33,7 @@ int func_001DAC20(Mgr *m, int *id, const char *path, int a, int b, int c);
 #else
 int func_001DAC20(Mgr *m, int *id, const char *path, int a, int b, int c, int d);
 #endif
-int func_00435D60(int);
+int FlushCache(int);
 }
 static inline Mgr *GetMgr()
 {
@@ -68,7 +68,7 @@ extern "C" int func_0024E10C(Task *t, int a, int b, int n)
     } else {
         t->f10 = t->f8;
     }
-    func_00435D60(0);
+    FlushCache(0);
 #ifdef VERSION_SCPS_15096
     String path;
     String prefix;

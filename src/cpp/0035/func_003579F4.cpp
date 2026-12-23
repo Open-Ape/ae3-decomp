@@ -56,7 +56,7 @@ extern "C" {
 extern Channel D_00742308;
 extern u8 D_00742440[];
 extern u8 D_00742840[];
-u8 func_00436E30(s32, s32);
+u8 sceDeci2ReqSend(s32, s32);
 }
 
 #define UNCACHED(p) ((u32)(p) | 0x20000000)
@@ -88,5 +88,5 @@ extern "C" s32 func_003579F4(void *, String *text)
     packet->source = 'E';
     packet->destination = 'H';
     packet->extra = 0;
-    return func_00436E30(D_00742308.socket, 'H');
+    return sceDeci2ReqSend(D_00742308.socket, 'H');
 }

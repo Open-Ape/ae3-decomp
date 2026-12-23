@@ -35,7 +35,11 @@ struct Key {
         hi = copy.hi;
     }
 };
-struct Handle { s16 index, id; };
+/* The nontrivial copy returns it through a hidden pointer, the first parameter in the definition of func_0016563C. */
+struct Handle {
+    s16 index, id;
+    Handle(const Handle &h) : index(h.index), id(h.id) {}
+};
 
 /* Layouts inferred from the path update and the ground test. */
 struct Body { u8 pad[0x40]; s128 position; };
@@ -45,7 +49,7 @@ struct Actor {
     Param *param;
     Body *body;
     u8 pad18[0xAC - 0x18];
-    f32 height;
+    f32 damage; /* of the last hit; func_0017956C sets it */
     u8 padB0[0x200 - 0xB0];
     Matrix place;
 };
@@ -132,8 +136,7 @@ static inline bool debugShown()
     return D_006354E9 && !D_006354E0;
 }
 
-/* The actor's field at 0xAC, called height here, holds the damage of the last hit: more than this gives the large
-   effect. */
+/* More damage than this gives the large effect. */
 #ifdef VERSION_SCPS_15096
 #define STRONG_HIT 10.0f
 #else
@@ -172,7 +175,7 @@ extern "C" s32 func_00173C48(Self *self, void *machine)
             func_0020A7C8(&mark, 0, self->owner->actor->param->id, 0);
             Matrix n = func_00277E6C(self->owner->actor->body, func_004A06CC());
             Owner *owner = self->owner;
-            Handle h = owner->actor->height > STRONG_HIT
+            Handle h = owner->actor->damage > STRONG_HIT
                 ? func_0016563C(Key(D_006CE620), &owner->actor->place)
                 : func_0016563C(Key(D_006CE640), &owner->actor->place);
             Name name;

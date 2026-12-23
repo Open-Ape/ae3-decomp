@@ -22,9 +22,9 @@ struct Obj_16BA50 {
     s32 active;
 };
 
-extern "C" void func_0016BAF0(Obj_16BA50 *, Arg_16BA50 *, bool);
+extern "C" void func_0016BAF0(Obj_16BA50 *, Arg_16BA50 *, bool, f32);
 
-extern "C" void func_0016BA50(Obj_16BA50 *self, Arg_16BA50 *arg)
+extern "C" void func_0016BA50(Obj_16BA50 *self, Arg_16BA50 *arg, f32 time)
 {
     if (self->active == 0)
         return;
@@ -46,5 +46,5 @@ extern "C" void func_0016BA50(Obj_16BA50 *self, Arg_16BA50 *arg)
         }
         self->timer = t;
     }
-    func_0016BAF0(self, arg, arg->ctx->flag != 0);
+    func_0016BAF0(self, arg, arg->ctx->flag != 0, time);
 }

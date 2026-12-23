@@ -6,7 +6,7 @@
    where one lui would do for a number like 0x60000. */
 #define BSS_START   D_0072C600          /* start of .sbss; .bss follows it */
 #define BSS_END     D_772910            /* end of .bss, the first byte behind the program */
-#define GP_VALUE    D_00734070          /* what gp points to: .sdata + 0x7FF0 */
+#define GP_VALUE    D_00734070          /* .sdata + 0x7FF0: from there a 16-bit offset reaches all small data */
 #define STACK       D_1FA0000           /* the last 384 KB of the 32 MB of main memory */
 #define STACK_SIZE  D_60000
 #define HEAP_SIZE   D_10000             /* 64 KB */
@@ -14,10 +14,6 @@
 
 /* Functions that are known by their address only. */
 #define fill_stack  func_001036D8
-#define FlushCache  func_00435D60
-#define _init       func_00628210
-#define _fini       func_00628234
-#define main        func_001037E8
 
 /* Kernel calls: the number goes into v1, the arguments go into a0 to a3 and t0, the result comes back in v0. */
 #define SETUP_THREAD 0x3C
@@ -43,8 +39,8 @@ LEAF(entry)
     mtlo1   zero
     mtsah   zero, 0                     /* the shift amount for qfsrv */
 
-    /* The FPU: registers, accumulator (0 + 0) and status. The addition can set status bits, so sync.p lets it finish
-       before they are cleared. */
+    /* The FPU: registers, accumulator (0 + 0) and status. An addition writes the status as well; most likely sync.p is
+       there so that it is done before the status is cleared. */
     .irp    n, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15
     mtc1    zero, $f\n
     .endr
@@ -57,8 +53,8 @@ LEAF(entry)
 
     /* Clear .sbss and .bss: bytes up to the first 16-byte boundary, then 16 bytes at a time up to the last one, then
        the bytes that are left. (In this program both ends lie on such a boundary, so only the second loop has work.)
-       The extra nops make each loop eight instructions long, most likely because of the fault that the EE has with
-       loops of six instructions or fewer; the assembler pads the short loops of compiled code too. */
+       The extra nops make each loop eight instructions long, most likely because of a fault of the EE, which can leave
+       a loop of six instructions or fewer too early; the assembler pads the short loops of compiled code too. */
     lui     v0, %hi(BSS_START)
     lui     v1, %hi(BSS_END)
     addiu   v0, v0, %lo(BSS_START)
@@ -93,9 +89,9 @@ clear_last_bytes:
     j       clear_last_bytes
      nop
 
-    /* Not part of the usual start-up code: the game writes a pattern all over the stack, by which it can tell later how
-       much of the stack has been used (func_00103758). This has to happen before there is a stack. sp is still 0, so
-       the function must not need one. */
+    /* Not part of the usual start-up code: the game fills the stack with a pattern. Where the pattern is gone, the
+       stack has been used. func_00103758 measures how much that is, but nothing calls it in any of the three versions.
+       The filling has to come before the stack is in use, and sp is still 0, so fill_stack must not need a stack. */
 2:  jal     fill_stack
      nop
 
@@ -105,12 +101,12 @@ clear_last_bytes:
     lui     a1, %hi(STACK)
     lui     a2, %hi(STACK_SIZE)
     lui     a3, %hi(ARGUMENTS)
-    lui     t0, %hi(func_00100388)
+    lui     t0, %hi(_root)
     addiu   a0, a0, %lo(GP_VALUE)
     addiu   a1, a1, %lo(STACK)
     addiu   a2, a2, %lo(STACK_SIZE)
     addiu   a3, a3, %lo(ARGUMENTS)
-    addiu   t0, t0, %lo(func_00100388)
+    addiu   t0, t0, %lo(_root)
     move    gp, a0
     li      v1, SETUP_THREAD
     syscall
@@ -142,18 +138,18 @@ clear_last_bytes:
     jal     atexit
      nop
 
-4:  ei                                  /* interrupts are allowed from here on */
+4:  ei                                  /* allow interrupts */
     la      v0, ARGUMENTS
-    lw      a0, 0(v0)
+    lw      a0, 0(v0)                   /* argc */
     jal     main
-     addiu  a1, v0, 4
+     addiu  a1, v0, 4                   /* argv */
     j       exit
      move   a0, v0
 END(entry)
 
 /* The return address that SetupThread gives the first thread: ExitThread(), which ends the thread that calls it. There
    is no way back from that call, so nothing follows it. `entry` leaves through exit() and does not come here. */
-LEAF(func_00100388)
+LEAF(_root)
     li      v1, EXIT_THREAD
     syscall
-END(func_00100388)
+END(_root)

@@ -1,28 +1,19 @@
-// func_00288498: create slot i of the table D_00650BB0 (34 entries) unless it is already used:
-// new (0xAC bytes) object constructed by func_0051FD98(this, i, a, b); returns whether it was created
-#include "common.h"
-typedef unsigned int size_t;
+// Makes a layer for sprites unless there is one of that number. Returns whether it was made.
+/* matching device: the constructor cannot throw, so that the compiler adds no code that frees the memory again. */
+#define SPRITE_LAYER_THROWS throw()
+#include "sprite_layer.h"
 
 extern "C" {
-extern void *func_0041B800(size_t) throw();
-extern bool func_0028843C(s32 i) throw();
-extern void func_0051FD98(void *self, s32 i, s32 a, s32 b) throw();
-}
+bool func_0028843C(s32 layer) throw(); /* is there a layer of that number? */
+extern SpriteLayer *D_00650BB0[]; /* 34 layers */
 
-struct Obj00288498 {
-    u8 pad[0xAC];
-    static void *operator new(size_t n) { return func_0041B800(n); }
-    Obj00288498(s32 i, s32 a, s32 b) { func_0051FD98(this, i, a, b); }
-};
-
-extern "C" {
-extern Obj00288498 *D_00650BB0[];
-
-bool func_00288498(s32 i, s32 a, s32 b) {
-    if (func_0028843C(i)) return false;
-    Obj00288498 *p = new Obj00288498(i, a, b);
-    if (p != 0) {
-        D_00650BB0[i] = p;
+bool func_00288498(s32 layer, s32 textures, s32 sprites)
+{
+    if (func_0028843C(layer))
+        return false;
+    SpriteLayer *made = new SpriteLayer(layer, textures, sprites);
+    if (made != 0) {
+        D_00650BB0[layer] = made;
         return true;
     }
     return false;

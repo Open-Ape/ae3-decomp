@@ -1,10 +1,13 @@
+/* Sets the number of the camera that is on in a frame. */
 #include "common.h"
-typedef struct {
-    int padding[18];
-    s8 *cues;
-} CueTable;
 
-void func_001155CC(CueTable *track, int frame, int cue)
+/* The class cameraKeeper, see camera_keeper.cpp. */
+typedef struct {
+    u8 pad00[0x48];
+    s8 *switchData;
+} CameraKeeper;
+
+void func_001155CC(CameraKeeper *self, int frame, int camera)
 {
-    track->cues[frame] = cue;
+    self->switchData[frame] = camera;
 }

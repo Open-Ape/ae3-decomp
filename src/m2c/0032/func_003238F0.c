@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 (***func_0020B754(s64))(M2C_UNK);               /* extern */
-s32 (***func_0032161C())(M2C_UNK);                  /* static */
+s32 (***func_0020B754(s64))(M2C_UNK);
+s32 (***func_0032161C())(M2C_UNK);
 typedef struct { u8 pad[0x6C]; s32 v[4]; } D_00649910_t;
 extern D_00649910_t D_00649910;
 #define D_00649910_s D_00649910

@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_002801EC(s32, s32);                    /* extern */
-M2C_UNK func_0041A3B0(void *);                      /* extern */
+M2C_UNK func_002801EC(s32, s32);
+M2C_UNK func_0041A3B0(void *);
 extern M2C_UNK D_006AA808;
 
 static inline __attribute__((always_inline)) void destroy(void *arg0, int release) {

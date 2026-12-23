@@ -1,14 +1,13 @@
 #include "cinema_state.h"
 
 typedef struct Panel Panel;
-typedef struct { u8 pad[0x10]; void *f10; } Camera;
 
 void func_0013296C(CinemaState *, void (*)(void));
 void func_0026CCF0(float);
 s32 **func_00497C90(int);
 void func_00125E90(void *, int);
-void func_001169DC(void *, int, void *);
-void func_0013FFC8(void *);
+void func_001169DC(void *, int, int);
+void func_0013FFC8(int);
 void func_00118674(void *, int);
 void func_001179A8(void *, int);
 void func_00154760(void *);
@@ -17,7 +16,6 @@ void _ZdlPv(void *);
 void func_00288530(int);
 void func_0012E614(void);
 
-extern Camera *D_006A59F8;
 extern void *D_006A5AA4, *D_006A5BA0;
 extern int D_00730970, D_007307C4;
 extern Panel *D_007308B0;
@@ -34,11 +32,11 @@ void func_00146114(void)
     if (in_phase(cinema(), 3)) {
         Panel *panel;
         void *cast = D_006A5AA4;
-        void *frame = D_006A59F8->f10;
+        int frame = D_006A59F8->frame;
         /* matching device: load the frame before the slot. */
         __asm__("" : "+r"(frame) : "r"(cast));
         func_001169DC(cast, D_007307C4, frame);
-        func_0013FFC8(D_006A59F8->f10);
+        func_0013FFC8(D_006A59F8->frame);
         if (D_00730970++ < 20) return;
         func_00118674(D_006A5AA4, 0);
         func_00118674(D_006A5AA4, 1);

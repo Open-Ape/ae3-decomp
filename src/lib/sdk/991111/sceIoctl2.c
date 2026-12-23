@@ -33,13 +33,13 @@ extern s32 D_006A181C;
 extern char D_0072B700[];
 
 extern FsIob *get_iob(s32 fd);
-extern s32 func_0043A840(s32 id);
-extern s32 func_0043A870(void);
+extern s32 _sceFsWaitS(s32 id);
+extern s32 _sceFsSigSema(void);
 extern s32 sceFsInit(void);
 extern void *memcpy(void *, const void *, u32);
-extern s32 func_00435AE0(SemaParam *param);
-extern s32 func_00435AF0(s32 sema);
-extern s32 func_00435B20(s32 sema);
+extern s32 CreateSema(SemaParam *param);
+extern s32 DeleteSema(s32 sema);
+extern s32 WaitSema(s32 sema);
 extern void sceSifWriteBackDCache(void *p, s32 size);
 extern s32 sceFsSifCallRpc(void *cd, s32 rpc, s32 mode, void *send, s32 ssize, void *recv, s32 rsize,
                            void *end, void *endParam, s32 x);
@@ -54,16 +54,16 @@ s32 sceIoctl2(s32 fd, s32 cmd, void *arg, u32 arglen, void *buf, u32 buflen)
     s32 ok;
 
     iob = get_iob(fd);
-    func_0043A840(0x1A);
+    _sceFsWaitS(0x1A);
     if (D_006A181C == 0) {
         sceFsInit();
     }
     if (iob == NULL || iob->valid == 0) {
-        func_0043A870();
+        _sceFsSigSema();
         return -9;
     }
     if (arglen > 0x400 || buflen > 0x400) {
-        func_0043A870();
+        _sceFsSigSema();
         return -22;
     }
     if (arg == NULL) {
@@ -77,7 +77,7 @@ s32 sceIoctl2(s32 fd, s32 cmd, void *arg, u32 arglen, void *buf, u32 buflen)
     param.initCount = 0;
     param.maxCount = 1;
     param.option = (u32)D_0072B700;
-    sema = func_00435AE0(&param);
+    sema = CreateSema(&param);
     pkt->sema = sema;
     pkt->result = &result;
     pkt->resultSize = 4;
@@ -85,17 +85,17 @@ s32 sceIoctl2(s32 fd, s32 cmd, void *arg, u32 arglen, void *buf, u32 buflen)
     pkt->buflen = buflen;
     sceSifWriteBackDCache(&D_0076BFC0, 0x420);
     if (sceFsSifCallRpc(D_0076D6C0, 0x1A, 0, &D_0076BFC0, 0x420, D_0076CC00, 4, 0, 0, 0) < 0) {
-        func_00435AF0(sema);
-        func_0043A870();
+        DeleteSema(sema);
+        _sceFsSigSema();
         return -11;
     }
     ok = *(s32 *)((u32)D_0076CC00 | 0x20000000);
-    func_0043A870();
+    _sceFsSigSema();
     if (ok == 0) {
-        func_00435AF0(sema);
+        DeleteSema(sema);
         return -11;
     }
-    func_00435B20(sema);
-    func_00435AF0(sema);
+    WaitSema(sema);
+    DeleteSema(sema);
     return result;
 }

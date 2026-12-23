@@ -1,7 +1,7 @@
 #include "common.h"
 
-void *func_0041B800();                       /* extern */
-void func_00597714(void *, s32, s32);            /* extern */
+void *func_0041B800();
+void func_00597714(void *, s32, s32);
 
 void *func_00333AF4(s32 arg0, s32 arg1) {
     void *p;

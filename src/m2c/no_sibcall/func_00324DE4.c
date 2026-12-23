@@ -14,10 +14,10 @@ typedef struct Obj {
     Actor *actor;
 } Obj;
 
-extern void func_00333E84(Actor *, f32);
-extern void func_0033D5B4(Obj *);
+extern void *func_00333E84(Actor *, f32);
+extern void *func_0033D5B4(Obj *);
 
-void func_00324DE4(Obj *o)
+void *func_00324DE4(Obj *o)
 {
     Actor *a = o->actor;
     u8 flags = a->flags;
@@ -26,8 +26,7 @@ void func_00324DE4(Obj *o)
         f32 speed = 0.25f;
         if (!(flags & 2))
             speed = 0.2f;
-        func_00333E84(a, speed);
-        return;
+        return func_00333E84(a, speed);
     }
-    func_0033D5B4(o);
+    return func_0033D5B4(o);
 }

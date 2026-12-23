@@ -31,7 +31,7 @@ static inline bool doOpen(Obj *o, u32 *out, s32 a, s32 b, s32 c, s32 d)
 extern "C" {
 char *func_001D9DE8(Dev *, char *);
 char *func_001D9EBC(Dev *, const char *);
-s32 func_00435D60(s32);
+s32 FlushCache(s32);
 
 bool func_001DAA88(Dev *, u32 *, s32, s32, s32, s32);
 
@@ -41,7 +41,7 @@ bool func_001DAB4C(Dev *self, u32 *out, char *name, s32 a3, s32 t0, s32 t1)
         return func_001DAA88(self, out, (s32)name, a3, t0, t1);
     }
     func_001D9EBC(self, func_001D9DE8(self, name));
-    func_00435D60(0);
+    FlushCache(0);
     bool r = doOpen(self->f4, out, self->f18, a3, t0, t1);
     *out |= 0x40000000;
     return r;

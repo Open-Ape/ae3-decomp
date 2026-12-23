@@ -2,13 +2,12 @@
 
 /* The first and last frames are read together at startup. */
 typedef struct { u8 pad[0x20]; int first, last; } Clip;
-typedef struct { u8 pad[4]; f32 seconds; u8 pad8[8]; int frame; u8 pad14[4]; f32 frameF; } Camera;
 typedef struct { s128 words[2]; } CinemaName;
 
 void func_001155EC(void *, int, int);
 void func_00116970(void *, int);
 void func_00125E90(void *, int);
-void func_0013273C(Camera *, f32, f32, f32);
+void func_0013273C(CinemaClock *, f32, f32, f32);
 void func_0013296C(CinemaState *, void (*)(void));
 void func_00133D8C(int);
 void func_00139EFC(void);
@@ -21,7 +20,6 @@ void *func_00497C90(int);
 
 extern u8 D_006326B0;
 extern char D_00699D38[];
-extern Camera *D_006A59F8;
 extern void *D_006A5AA0, *D_006A5AA4;
 extern CinemaName D_006C92A0;
 extern Clip D_00730430;
@@ -63,13 +61,7 @@ void func_00139B60(void)
         }
         func_001155EC(D_006A5AA0, D_00730668, D_00730660);
         func_00116970(D_006A5AA4, D_00730660);
-        int frame = D_00730660;
-        Camera *cam = D_006A59F8;
-        cam->frame = frame;
-#ifndef VERSION_SCPS_15096
-        cam->frameF = frame;
-#endif
-        cam->seconds = (frame + 1) * (1.0f / 60.0f);
+        set_clock(D_00730660);
     }
     if (in_phase(cinema(), 2))
         func_0013273C(D_006A59F8, 0.0f, 0.0f, 1.0f);

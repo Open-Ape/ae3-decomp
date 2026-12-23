@@ -32,8 +32,8 @@ struct Swing {
     u8 pad138[0xC];
     f32 low, high, scale;
     u8 *data;
-    s32 size;
-    const char *name;
+    s32 voiceLine;
+    const char *soundName;
     s32 step;
     u8 pad160[8];
     s32 state;
@@ -79,8 +79,8 @@ Swing *func_00333B8C(Owner *owner)
         p->low = 8.0f;
         p->high = 14.0f;
         p->data = D_006971D8 + 0xC0;
-        p->size = 3;
-        p->name = D_0070E0E0;
+        p->voiceLine = 3;
+        p->soundName = D_0070E0E0;
         p->active = 1;
         p->sound = func_00349604();
         p->volume = 6.0f;
@@ -99,9 +99,9 @@ Swing *func_00333B8C(Owner *owner)
         p->count = 1;
         p->low = 9.0f;
         p->high = 99.0f;
-        p->size = 3;
+        p->voiceLine = 3;
         p->data = D_006971D8 + 0xC0;
-        p->name = D_0070E0E0;
+        p->soundName = D_0070E0E0;
         p->sound = func_00349604();
         p->playing = 0;
         p->volume = 6.0f;

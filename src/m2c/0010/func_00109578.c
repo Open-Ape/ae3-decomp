@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_00109644(); /* static */
+void func_00109644();
 
 void func_00109578(s32 *arg0, int arg1, s128 arg2, void *arg3, s128 arg4, int arg5, int arg6) {
     s32 *var_s0;

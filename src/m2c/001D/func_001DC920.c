@@ -2,9 +2,9 @@
 #include "m2c_macros.h"
 
 struct Name;
-struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);      /* extern */
-s32 sceClose(s32);                                  /* extern */
-s32 sceOpen(s32, s32, M2C_UNK);                     /* extern */
+struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);
+s32 sceClose(s32);
+s32 sceOpen(s32, s32, M2C_UNK);
 
 s32 func_001DC920(s32 arg0, s32 *arg1, s32 arg2) {
     s32 temp_v0;

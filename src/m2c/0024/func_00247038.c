@@ -1,43 +1,43 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_004FEDC8();                   /* extern */
-M2C_UNK func_004FEF74();                   /* extern */
-M2C_UNK func_004FF120();                   /* extern */
-M2C_UNK func_004FF2CC();                   /* extern */
-M2C_UNK func_004FF478();                   /* extern */
-M2C_UNK func_004FF624();                   /* extern */
-M2C_UNK func_004FF7D0();                   /* extern */
-M2C_UNK func_004FF97C();                   /* extern */
-M2C_UNK func_004FFB28();                   /* extern */
-M2C_UNK func_004FFCD4();                   /* extern */
-M2C_UNK func_004FFE80();                   /* extern */
-M2C_UNK func_0050002C();                   /* extern */
-M2C_UNK func_005001D8();                   /* extern */
-M2C_UNK func_00500384();                   /* extern */
-M2C_UNK func_00500530();                   /* extern */
-M2C_UNK func_005006DC();                   /* extern */
-M2C_UNK func_00500888();                   /* extern */
-M2C_UNK func_00500A34();                   /* extern */
-M2C_UNK func_00500BE0();                   /* extern */
-M2C_UNK func_00500D8C();                   /* extern */
-M2C_UNK func_00500F38();                   /* extern */
-M2C_UNK func_005010E4();                   /* extern */
-M2C_UNK func_00501290();                   /* extern */
-M2C_UNK func_0050143C();                   /* extern */
-M2C_UNK func_005015E8();                   /* extern */
-M2C_UNK func_00501794();                   /* extern */
-M2C_UNK func_00501940();                   /* extern */
-M2C_UNK func_00501AEC();                   /* extern */
-M2C_UNK func_00501C98();                   /* extern */
-M2C_UNK func_00501E44();                   /* extern */
-M2C_UNK func_00501FF0();                   /* extern */
-M2C_UNK func_0050219C();                   /* extern */
-M2C_UNK func_00502348();                   /* extern */
-M2C_UNK func_005024F4();                   /* extern */
-M2C_UNK func_005026A0();                   /* extern */
-M2C_UNK func_0050284C();                   /* extern */
-M2C_UNK func_005029F8();                   /* extern */
+M2C_UNK func_004FEDC8();
+M2C_UNK func_004FEF74();
+M2C_UNK func_004FF120();
+M2C_UNK func_004FF2CC();
+M2C_UNK func_004FF478();
+M2C_UNK func_004FF624();
+M2C_UNK func_004FF7D0();
+M2C_UNK func_004FF97C();
+M2C_UNK func_004FFB28();
+M2C_UNK func_004FFCD4();
+M2C_UNK func_004FFE80();
+M2C_UNK func_0050002C();
+M2C_UNK func_005001D8();
+M2C_UNK func_00500384();
+M2C_UNK func_00500530();
+M2C_UNK func_005006DC();
+M2C_UNK func_00500888();
+M2C_UNK func_00500A34();
+M2C_UNK func_00500BE0();
+M2C_UNK func_00500D8C();
+M2C_UNK func_00500F38();
+M2C_UNK func_005010E4();
+M2C_UNK func_00501290();
+M2C_UNK func_0050143C();
+M2C_UNK func_005015E8();
+M2C_UNK func_00501794();
+M2C_UNK func_00501940();
+M2C_UNK func_00501AEC();
+M2C_UNK func_00501C98();
+M2C_UNK func_00501E44();
+M2C_UNK func_00501FF0();
+M2C_UNK func_0050219C();
+M2C_UNK func_00502348();
+M2C_UNK func_005024F4();
+M2C_UNK func_005026A0();
+M2C_UNK func_0050284C();
+M2C_UNK func_005029F8();
 extern M2C_UNK D_006EA7D8;
 extern M2C_UNK D_006EA7F0;
 extern M2C_UNK D_006EA808;

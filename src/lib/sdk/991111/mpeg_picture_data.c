@@ -19,7 +19,7 @@ typedef struct {
     int endOfStream;
 } Decoder;
 int _slice0(Decoder *, int);
-void waitCommand(Decoder *) __asm__("func_0040FFD8");
+void _waitIpuIdle_0040FFD8(Decoder *);
 int _sceMpegDispatchMpegCbNodata(void *);
 void _sceMpegStopIpuDma(void);
 void _sceMpegErrorBdec(Decoder *);
@@ -34,7 +34,7 @@ static inline int finishBlock(Decoder *s)
     int ok = 1;
     u32 pointer;
     s64 top;
-    waitCommand(s);
+    _waitIpuIdle_0040FFD8(s);
     while (REG32(0x1000b020) && !(REG32(0x10002010) & 0x4000)) {
         if (!REG32(0x1000b420) && !(REG32(0x1000b400) & 0x100))
             _sceMpegDispatchMpegCbNodata(s->mpeg);
@@ -69,7 +69,7 @@ int _sceMpegPictureData0(Decoder *s)
     do {
         result = _slice0(s, limit);
     } while (result == 1 || result == 3);
-    waitCommand(s);
+    _waitIpuIdle_0040FFD8(s);
     if (!finishBlock(s)) {
         if (s->endOfStream) return 4;
         result = 2;

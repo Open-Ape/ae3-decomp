@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_003B8288(void *, M2C_UNK, M2C_UNK);    /* extern */
-M2C_UNK func_003B93D8(void *);                      /* extern */
-s32 func_003BE5F8();                                /* static */
+M2C_UNK func_003B8288(void *, M2C_UNK, M2C_UNK);
+M2C_UNK func_003B93D8(void *);
+s32 func_003BE5F8();
 
 s32 func_003B4010(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x70B8) = 0;

@@ -1,9 +1,9 @@
 /* matching device: -fno-cse-follow-jumps for instruction selection and scheduling */
 #include "common.h"
 #include "m2c_macros.h"
-void **func_0020B130();                          /* extern */
+void **func_0020B130();
 typedef struct { s128 a, b; } Name;
-s32 func_0037DFD8(s32, const Name *);         /* extern */
+s32 func_0037DFD8(s32, const Name *);
 extern s128 D_00717730;
 
 s32 func_005D1EDC(void *arg0) {

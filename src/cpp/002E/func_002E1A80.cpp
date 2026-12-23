@@ -7,7 +7,7 @@ struct Name {
 struct State {
     u8 pad[0x6D4];
     float speed;
-    int pad6D8, mode;
+    int pad6D8, pressedButtons;
     u8 pad6E0[0x14];
     s32 flags;
     u8 pad6F8[8];
@@ -46,7 +46,7 @@ extern "C" void func_002E1A80(State *self)
         return;
     if (self->flags & 0x800000)
         self->flags |= 0x20;
-    if (self->mode & 0x1000) {
+    if (self->pressedButtons & 0x1000) {
         self->flags |= 0x10;
         self->timer = 0.0f;
         self->next = func_002E1D24;

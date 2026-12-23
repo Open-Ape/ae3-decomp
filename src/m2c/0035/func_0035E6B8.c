@@ -1,6 +1,6 @@
 #include "common.h"
 
-void *func_0035E744(u32);                              /* extern */
+void *func_0035E744(u32);
 
 f32 func_0035E21C(void *);
 f32 func_0035E6B8(u32 arg0) {

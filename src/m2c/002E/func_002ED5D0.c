@@ -6,7 +6,7 @@ void func_0025B2AC(void *);
 M2C_UNK func_002EC028(s32, void *);
 M2C_UNK func_002EC0C0(void *);
 M2C_UNK func_002ED3DC(s32, s32, s32);
-M2C_UNK func_002EB964(void *);                      /* extern */
+M2C_UNK func_002EB964(void *);
 extern M2C_UNK D_00693FF0;
 
 void func_002ED5D0(void *arg0, void *arg1) {

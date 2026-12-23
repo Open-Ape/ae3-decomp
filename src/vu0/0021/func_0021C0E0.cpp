@@ -40,9 +40,9 @@ struct Path {
 };
 
 extern "C" {
-s32 func_0021B3F8(Area *);
+u16 func_0021B3F8(Area *);
 Area *func_0021B404(Area *, s32);
-Vec4 func_0021B458(Area *, s32);
+u128 func_0021B458(Area *, s32);
 s32 func_0021C840(Area *, Vec4 *, Vec4, Vec4, Vec4, Vec4, s32);
 f32 func_0044BD5C(u128, s32);
 u128 func_0044BD80(u128, s32, f32);
@@ -102,8 +102,8 @@ extern "C" void func_0021C0E0(Area *self, Path *path, s32 enteredEdge, Area *goa
     for (s32 i = 0; i < (count = self->count()); i++) {
         if (i == enteredEdge) continue;
         s32 j = Area::next(i, count);
-        a = func_0021B458(self, i);
-        b = func_0021B458(self, j);
+        a.q = func_0021B458(self, i);
+        b.q = func_0021B458(self, j);
         if (!func_0021C840(self, hitPoint, path->start, path->end, a, b, 1)) continue;
 
         /* The segment leaves through this edge: look for the neighbour that shares it. */
@@ -118,8 +118,8 @@ extern "C" void func_0021C0E0(Area *self, Path *path, s32 enteredEdge, Area *goa
             }
             for (s32 k = 0; k < (count = other->count()); k++) {
                 s32 l = Area::next(k, count);
-                c = func_0021B458(other, k);
-                d = func_0021B458(other, l);
+                c.q = func_0021B458(other, k);
+                d.q = func_0021B458(other, l);
                 if (a[0] == c[0] && a[2] == c[2] && b[0] == d[0] && b[2] == d[2]) found = true;
                 else if (a[0] == d[0] && a[2] == d[2] && b[0] == c[0] && b[2] == c[2]) found = true;
                 if (found) {
@@ -132,8 +132,8 @@ extern "C" void func_0021C0E0(Area *self, Path *path, s32 enteredEdge, Area *goa
         /* No neighbour: stop here and take the height from the edge. The wrap test uses
            enteredEdge itself, not the next index, as the game does. */
         s32 j2 = enteredEdge == self->count() ? 0 : enteredEdge + 1;
-        a = func_0021B458(self, i);
-        b = func_0021B458(self, j2);
+        a.q = func_0021B458(self, i);
+        b.q = func_0021B458(self, j2);
         path->area = self;
         path->hit = hit;
         c = hit;

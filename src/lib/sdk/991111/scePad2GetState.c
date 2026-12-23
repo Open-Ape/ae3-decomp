@@ -28,8 +28,8 @@ extern Pad2Port D_007525D0[];
 
 s32 scePad2LinkDriver(s32 port);
 s32 scePad2CheckDma(s32 port);
-Pad2Dma *func_00405C00(s32 port);
-s32 func_00407D68(s32 port, s32 cmd, s32 *resp, u8 *state);
+Pad2Dma *scePad2GetSide2(s32 port);
+s32 sceDbcReceiveData(s32 port, s32 cmd, s32 *resp, u8 *state);
 s32 scePad2InitDmaDBuff(s32 port);
 
 s32 scePad2GetState(s32 port)
@@ -45,7 +45,7 @@ s32 scePad2GetState(s32 port)
         }
     }
     if (scePad2CheckDma(port) != 0) {
-        p = func_00405C00(port);
+        p = scePad2GetSide2(port);
         if (p->linked == 0 && scePad2LinkDriver(port) < 0) {
             goto fail;
         }
@@ -56,7 +56,7 @@ s32 scePad2GetState(s32 port)
     cmd.bits.b = 2;
     cmd.bits.c = 1;
     cmd.bits.d = 1;
-    if (func_00407D68(port, cmd.word, &resp, &state) >= 0) {
+    if (sceDbcReceiveData(port, cmd.word, &resp, &state) >= 0) {
         goto done;
     }
 fail:

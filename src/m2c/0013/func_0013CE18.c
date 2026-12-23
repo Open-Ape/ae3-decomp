@@ -34,7 +34,6 @@ extern s8 *func_0012FB3C(void *);
 extern void func_0038BC28(MenuManager *, int, s128);
 
 extern char D_00699D38[];
-extern void *D_006A59F8;
 extern void *D_006A5AAC;
 extern CinemaName D_006C9810, D_006C9830, D_006C9850, D_006C9870, D_006C9890;
 extern char D_006C98B0[], D_006C95B0[], D_006C95C0[];

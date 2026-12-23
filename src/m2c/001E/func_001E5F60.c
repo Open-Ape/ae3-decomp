@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_001DFC88();                                /* extern */
+s32 func_001DFC88();
 extern s32 D_006354CC;
 
 s32 func_001E5F60(s32 arg0, s32 arg1) {

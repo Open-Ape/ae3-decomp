@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_0020B470();                                /* extern */
+s32 func_0020B470();
 extern s32 D_00647A60;
 
 void *func_0020B3F4(void *arg0, void *arg1)

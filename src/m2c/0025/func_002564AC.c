@@ -1,9 +1,9 @@
 #include "common.h"
 
-s32 func_00256444();                                /* extern */
-s32 func_00256490(s32, s32, s32);                   /* extern */
+s32 func_00256444();
+s32 func_00256490(s32, s32, s32);
 struct Name;
-struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);      /* extern */
+struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);
 
 s32 func_002564AC(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;

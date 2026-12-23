@@ -29,7 +29,7 @@ s32 func_0024DC9C(Iter *it, const char *key) throw();
 void *func_0036EDAC(s32 size, const char *file, const char *func) throw();
 void func_0036EDE8(void *p) throw();
 void *sceSifAllocIopHeap(u32 size) throw();
-s32 func_0043DF80(void *p) throw();
+s32 sceSifFreeIopHeap(void *p) throw();
 void *func_0041B800(s32) throw();
 s32 func_00361AD4(void *) throw();
 s32 func_0035FE34(void *) throw();
@@ -121,7 +121,7 @@ void SoundSys::load2spu(const char *name, unsigned int addr)
         p += n;
         off += n;
     }
-    func_0043DF80(iop);
+    sceSifFreeIopHeap(iop);
     func_0036EDE8(buf);
     func_00252B8C(mgr, path.c_str());
 }

@@ -1,10 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_00319344();                 /* extern */
-M2C_UNK func_003194B4();                 /* extern */
-s32 func_003195E8();                          /* extern */
-void *func_003F7018();                              /* extern */
+M2C_UNK func_00319344();
+M2C_UNK func_003194B4();
+s32 func_003195E8();
+void *func_003F7018();
 
 s32 func_00319720(s32 arg0, u32 arg1, s32 arg2) {
     register s32 result __asm__("t7");

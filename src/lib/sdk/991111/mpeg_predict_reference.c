@@ -11,7 +11,7 @@ typedef void (*MotionCompensate)(MotionParams *);
 typedef struct {
     u8 *work;
     void *samples;
-    const u8 *references[2][4];
+    const u8 *left[4], *right[4]; /* the macroblocks to read, each with the one below it */
     MotionCompensate luma[4], chroma[4];
     MotionParams lumaParams[4], chromaParams[4];
     void *output;
@@ -32,7 +32,8 @@ typedef struct {
 /* A reference picture: macroblocks of 0x180 bytes, stored column by column. */
 typedef struct { u8 *pixels; u8 reserved4[0xc]; int macroblockHeight; } Reference;
 
-enum { MACROBLOCK_BYTES = 0x180, CHROMA_START = 0x100, SECOND_MACROBLOCK = 0x300 };
+/* dmaRefImage copies the two macroblocks of the left column to `work` and those of the right column behind them. */
+enum { MACROBLOCK_BYTES = 0x180, CHROMA_START = 0x100, RIGHT_COLUMN = 2 * MACROBLOCK_BYTES };
 
 /* Interpolation routines, indexed by blend, horizontal half-pel and vertical half-pel. */
 extern MotionCompensate lumaKernels[8] __asm__("D_0069E458");
@@ -40,7 +41,8 @@ extern MotionCompensate chromaKernels[8] __asm__("D_0069E478");
 
 /*
  * Queue one motion-compensated prediction for the current macroblock. The luma part is set up first, then the same
- * steps at half scale for chroma. A block that crosses the lower macroblock edge is split into rows and extraRows.
+ * steps at half scale for chroma. A block can lie across two columns of macroblocks: `left` and `right` are the
+ * macroblocks in which its first row lies. If it crosses their lower edge, it is split into rows and extraRows.
  */
 void _getRef0(Decoder *s, Reference *reference, int sourceField, int destField, int yOffset, int height, int x, int y,
               int mvX, int mvY, int fieldStep, int blend)
@@ -52,7 +54,7 @@ void _getRef0(Decoder *s, Reference *reference, int sourceField, int destField, 
     int px, py, mbx, mby, cmbx, cmby;
     int halfX, halfY, cHalfX, cHalfY, cmvX, cmvY;
     int address, rows, delta;
-    const u8 *top, *bottom, *base, *p;
+    const u8 *left, *right, *base, *p;
     int kernel, cHeight, cyOffset;
 
     px = (mvX >> 1) + x;
@@ -66,10 +68,10 @@ void _getRef0(Decoder *s, Reference *reference, int sourceField, int destField, 
     mbx = px >> 4;
     mby = py >> 4;
     address = mbx * reference->macroblockHeight + mby;
-    top = reference->pixels + address * MACROBLOCK_BYTES;
-    bottom = reference->pixels + (address + reference->macroblockHeight) * MACROBLOCK_BYTES;
-    s->block[s->index].references[0][n] = top;
-    s->block[s->index].references[1][n] = bottom;
+    left = reference->pixels + address * MACROBLOCK_BYTES;
+    right = reference->pixels + (address + reference->macroblockHeight) * MACROBLOCK_BYTES;
+    s->block[s->index].left[n] = left;
+    s->block[s->index].right[n] = right;
     py -= mby * 16;
     l->offset = px - mbx * 16;
     l->destination = scratch + (destField + yOffset) * 0x20;
@@ -95,11 +97,11 @@ void _getRef0(Decoder *s, Reference *reference, int sourceField, int destField, 
     if (!s->separateReferences) {
         base = s->block[s->index].work + n * 0x600;
         l->left = base + py * 16;
-        l->right = base + (py * 16 + SECOND_MACROBLOCK);
+        l->right = base + (py * 16 + RIGHT_COLUMN);
     } else {
-        base = top;
-        l->left = top + py * 16;
-        l->right = bottom + py * 16;
+        base = left;
+        l->left = left + py * 16;
+        l->right = right + py * 16;
     }
     l->stride = 16 << fieldStep;
     kernel = (blend << 2) | (halfX << 1) | halfY;
@@ -144,14 +146,14 @@ void _getRef0(Decoder *s, Reference *reference, int sourceField, int destField, 
     p = base + delta;
     if (!s->separateReferences) {
         c->left = p + (py * 8 + CHROMA_START);
-        c->right = p + (py * 8 + SECOND_MACROBLOCK + CHROMA_START);
+        c->right = p + (py * 8 + RIGHT_COLUMN + CHROMA_START);
     } else {
         int offset = py * 8 + CHROMA_START;
-        if ((u32)(delta + offset) <= SECOND_MACROBLOCK)
-            c->left = top + delta + offset;
+        if ((u32)(delta + offset) <= RIGHT_COLUMN)
+            c->left = left + delta + offset;
         else
-            c->left = bottom + delta + offset - SECOND_MACROBLOCK;
-        c->right = bottom + delta + (py * 8 + CHROMA_START);
+            c->left = right + delta + offset - RIGHT_COLUMN;
+        c->right = right + delta + (py * 8 + CHROMA_START);
     }
     c->stride = 8 << fieldStep;
     s->block[s->index].luma[n] = lumaKernels[kernel];

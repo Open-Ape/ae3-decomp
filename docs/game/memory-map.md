@@ -7,7 +7,7 @@ layout at other addresses ([below](#the-other-versions)).
 
 ## Regions of `.text`
 
-Measured from the split (27,163 functions), the names of the libraries and the 466 Sony SDK functions identified by
+Measured from the split (27,163 functions), the names of the libraries and the 811 Sony SDK functions identified by
 their code (`tools/name_sdk_functions.py`).
 
 | Range | Functions | Code | What it is |
@@ -15,7 +15,7 @@ their code (`tools/name_sdk_functions.py`).
 | `0x00100000`-`0x003C4A78` | 13,013 | 2.8 MB | Game code (first part); also some small helpers copied from SDK headers |
 | `0x003C4A78`-`0x003C6D9C` | 50 | 9 KB | Sony SDK: `libscf` (system settings), `libcdvd` (disc access) |
 | `0x003C6D9C`-`0x00403C10` | 1,179 | 241 KB | Libraries that are not part of the SDK, see the next table |
-| `0x00403C10`-`0x00441ED0` | 1,259 | 247 KB | Sony SDK and C/C++ libraries, in link order: `libgraph`, `libpad2`, `libvib`, `libvu0`, `libdbc`, `libspu2m`, `libmpeg`, `libipu`, `libdma`, `libmc`, then libstdc++ and libsupc++ (from about `0x00415700`), the C library newlib with `libm` and `libgcc` (from about `0x0041D2F8`), and `libkernl` (from about `0x00435F70`) |
+| `0x00403C10`-`0x00441ED0` | 1,259 | 247 KB | Sony SDK and C/C++ libraries, in link order: `libgraph`, `libpad2`, `libvib`, `libvu0`, `libdbc`, `libspu2m`, `libmpeg`, `libipu`, `libdma`, `libmc`, then libstdc++ and libsupc++ (from about `0x00415700`), the C library newlib with `libm` and `libgcc` (from about `0x0041D2F8`), and `libkernl` (from `0x004356C0`, first all kernel calls in the order of their numbers) |
 | `0x00441ED0`-`0x00628258` | 11,662 | 1.9 MB | More code after the libraries; not SDK. Most likely the rest of the game, linked as a second group. Out-of-line functions of `std::string` are at its end |
 
 The libraries between the two SDK parts:

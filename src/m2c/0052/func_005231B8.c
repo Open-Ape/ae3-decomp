@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 strcmp(s32, M2C_UNK *);                  /* extern */
+s32 strcmp(s32, M2C_UNK *);
 extern M2C_UNK D_006EF6E8;
 extern M2C_UNK D_006EF6F0;
 

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_005094B4();              /* extern */
+M2C_UNK func_005094B4();
 
 void func_00508DE4(void *arg0) {
     u8 sp[0x10];

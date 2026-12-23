@@ -28,16 +28,12 @@ extern void func_0013296C(CinemaState *, void (*)(void));
 extern void func_0013273C(void *, float, float, float);
 extern void _ZdlPv(void *);
 extern void func_0013794C(void);
-extern void func_001367A4(void);
 extern void func_0013AEB0(void);
-extern void func_00117AC8(void *, int, int);
 extern void func_0026CCF0(float);
 extern int func_0026CC60(void);
-extern void func_0038BC28(MenuManager *, int, s128);
 
 extern char D_00699D38[];
 extern u8 D_006326B0;
-extern void *D_006A59F8;
 extern CinemaName D_006C92D0, D_006C92F0, D_006C9310, D_006C9330, D_006C9350;
 extern char D_006C8FC0[], D_006C8B78[], D_006C8B88[];
 typedef struct { s128 a, b; int limit; int count; } CinemaView;

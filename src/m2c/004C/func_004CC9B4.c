@@ -21,7 +21,7 @@ void func_004CC9B4(void *arg0) {
     /* matching device: preserve local storage before the outgoing arguments. */
     u128 slots[2];
     Name name;
-    s128 color;
+    s128 place;
     /* matching device: pin key to its original register. */
     register s32 key asm("s1");
     s32 id;
@@ -48,6 +48,6 @@ void func_004CC9B4(void *arg0) {
     /* matching device: reuse t7 for the zero lanes. */
     register s32 zero asm("t7") = 0;
 
-    color = EE_ppacw(EE_ppacw(zero, zero), xy);
-    func_001E7510((void *)func_003704E8(id), color);
+    place = EE_ppacw(EE_ppacw(zero, zero), xy);
+    func_001E7510((void *)func_003704E8(id), place);
 }

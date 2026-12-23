@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK *func_0044E280(s32);                        /* extern */
-M2C_UNK func_004FE6DC(s32, s32, M2C_UNK *, M2C_UNK); /* extern */
-M2C_UNK *malloc(s32);                               /* extern */
+M2C_UNK *func_0044E280(s32);
+M2C_UNK func_004FE6DC(s32, s32, M2C_UNK *, M2C_UNK);
+M2C_UNK *malloc(s32);
 extern s32 (*D_006AF178)(M2C_UNK **, s32);
 
 M2C_UNK *func_004FEB2C(s32 arg0, s32 arg1, s32 arg2, s32 arg3)

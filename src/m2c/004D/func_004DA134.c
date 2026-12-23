@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 strcmp(s32, M2C_UNK *);                  /* extern */
-M2C_UNK func_004DA294(void *);                      /* extern */
+s32 strcmp(s32, M2C_UNK *);
+M2C_UNK func_004DA294(void *);
 extern M2C_UNK D_006DFC20;
 extern M2C_UNK D_006DFC30;
 

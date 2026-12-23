@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK *func_0041B800();                    /* extern */
-M2C_UNK *func_0044E280();                    /* extern */
-M2C_UNK *malloc(M2C_UNK);                           /* extern */
+M2C_UNK *func_0041B800();
+M2C_UNK *func_0044E280();
+M2C_UNK *malloc(M2C_UNK);
 
 void func_00378BE8(M2C_UNK **arg0) {
     u8 scratch[32];

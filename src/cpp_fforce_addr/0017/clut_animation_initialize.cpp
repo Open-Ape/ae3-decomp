@@ -12,7 +12,7 @@ TexDb *func_0028A31C(void);
 Texture *func_0028A404(TexDb *, const char *, const char *, u32 *);
 Texture *func_0028A508(TexDb *, const char *);
 void *func_0036EDAC(s32 size, const char *file, const char *func);
-void func_004363D8(void *first, void *last);
+void SyncDCache(void *first, void *last);
 void *memset(void *, s32, u32);
 s32 snprintf(char *, u32, const char *, ...);
 }
@@ -51,7 +51,7 @@ void ClutAnimation::initialize(const char *name, bool full, bool loop)
     slots[0].clut = (u32 *)func_0036EDAC(size, "ClutImage", __PRETTY_FUNCTION__);
     slots[1].clut = slots[0].clut + count;
     memset(slots[0].clut, 0, size);
-    func_004363D8(slots[0].clut, (u8 *)slots[0].clut + size - 1);
+    SyncDCache(slots[0].clut, (u8 *)slots[0].clut + size - 1);
     for (s32 i = 0; i < 2; i++) {
         snprintf(label, sizeof(label), "clutanim_%08x", slots[i].clut);
         slots[i].texture = func_0028A404(db, label, name, slots[i].clut);

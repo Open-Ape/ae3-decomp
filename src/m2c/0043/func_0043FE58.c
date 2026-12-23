@@ -1,14 +1,14 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK InitThread();                            /* extern */
-M2C_UNK InitTLBFunctions();                            /* extern */
-M2C_UNK InitSystemCallTableAddress();                            /* extern */
-M2C_UNK InitExecPS2();                            /* extern */
-M2C_UNK InitAlarm();                            /* extern */
-M2C_UNK InitTimer(M2C_UNK);                     /* extern */
-M2C_UNK StartTimerSystemTime();                            /* extern */
-void func_00441B70();                               /* static */
+M2C_UNK InitThread();
+M2C_UNK InitTLBFunctions();
+M2C_UNK InitSystemCallTableAddress();
+M2C_UNK InitExecPS2();
+M2C_UNK InitAlarm();
+M2C_UNK InitTimer(M2C_UNK);
+M2C_UNK StartTimerSystemTime();
+void sceSifInitRebootNotify();
 
 void _InitSys(void) {
     supplement_crt0();
@@ -19,5 +19,5 @@ void _InitSys(void) {
     InitThread();
     InitExecPS2();
     InitTLBFunctions();
-    func_00441B70();
+    sceSifInitRebootNotify();
 }

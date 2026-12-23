@@ -1,6 +1,7 @@
 /* matching device: -fno-optimize-sibling-calls keeps the final field of view call. */
 #include "common.h"
 #include "m2c_ee_packed.h"
+#include "cinema_clock.h"
 
 /* Inferred from the position, target and field of view setters. */
 struct Shot {
@@ -17,11 +18,6 @@ struct Camera {
     Track track;
 };
 
-struct Playback {
-    s32 pad[3], frames;
-};
-
-extern Playback *D_006A59F8;
 extern "C" void func_00115884(Camera *, s128);
 extern "C" void func_001158B8(Camera *, s128);
 extern "C" void func_001158EC(Camera *, f32);

@@ -10,7 +10,7 @@ typedef struct {
     int bitCount;
 } Decoder;
 
-void waitCommand(Decoder *) __asm__("func_0040FFD8");
+void _waitIpuIdle_0040FFD8(Decoder *);
 u64 _sceMpegWaitIpuIdle64(Decoder *);
 u32 _sceMpegNextBit(Decoder *, int);
 
@@ -19,7 +19,7 @@ static inline int decodeCode(Decoder *s, u32 commandWord)
     u64 raw;
     s64 top;
     u32 pointer;
-    waitCommand(s);
+    _waitIpuIdle_0040FFD8(s);
     {
         register volatile u32 *command __asm__("$2") = (volatile u32 *)0x10002000;
         u32 bits = commandWord;

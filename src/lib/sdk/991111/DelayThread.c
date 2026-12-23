@@ -10,12 +10,12 @@ typedef struct {
 } SemaParam;
 
 extern s32 D_0072B348;
-extern s32 func_00435AE0(SemaParam *p);  /* CreateSema */
-extern s32 func_00435AF0(s32 sema);      /* DeleteSema */
-extern s32 func_00435B20(s32 sema);      /* WaitSema */
-extern s32 func_00441680(s32 a, s32 usec);
+extern s32 CreateSema(SemaParam *p);
+extern s32 DeleteSema(s32 sema);
+extern s32 WaitSema(s32 sema);
+extern s32 TimerUSec2BusClock(s32 a, s32 usec);
 extern s32 SetTimerAlarm(s32 ticks, void *handler, s32 arg);
-extern void func_00436D98(void);
+extern void _DelayThreadHandler(void);
 
 s32 DelayThread(s32 usec)
 {
@@ -31,16 +31,16 @@ s32 DelayThread(s32 usec)
     p.maxCount = 1;
     p.option = (u32)&D_0072B348;
     p.initCount = 0;
-    sema = func_00435AE0(&p);
+    sema = CreateSema(&p);
     if (sema < 0) {
         return 0x80008003;
     }
-    alarm = SetTimerAlarm(func_00441680(0, usec), func_00436D98, sema);
+    alarm = SetTimerAlarm(TimerUSec2BusClock(0, usec), _DelayThreadHandler, sema);
     if (alarm < 0) {
-        func_00435AF0(sema);
+        DeleteSema(sema);
         return alarm;
     }
-    func_00435B20(sema);
-    func_00435AF0(sema);
+    WaitSema(sema);
+    DeleteSema(sema);
     return 0;
 }

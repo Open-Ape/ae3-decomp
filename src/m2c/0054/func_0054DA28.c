@@ -1,11 +1,11 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_001F0268();                         /* extern */
-M2C_UNK func_0036EDE8();                         /* extern */
-s32 func_003704E8();                             /* extern */
-s32 func_0037052C();                             /* extern */
-M2C_UNK memset();    /* extern */
+M2C_UNK func_001F0268();
+M2C_UNK func_0036EDE8();
+s32 func_003704E8();
+s32 func_0037052C();
+M2C_UNK memset();
 
 /* Fields that sit lower in the Japanese class; named after their offset in the other versions. */
 #ifdef VERSION_SCPS_15096

@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 struct Name;
-M2C_UNK func_005638F4(s32, s32, s32);               /* extern */
+M2C_UNK func_005638F4(s32, s32, s32);
 
 void func_003103A8(void *arg0, s32 arg1) {
     if (arg1 != M2C_FIELD(arg0, s32 *, 0x38)) {

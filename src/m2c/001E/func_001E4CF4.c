@@ -1,20 +1,15 @@
-#include "common.h"
-#include "m2c_macros.h"
+#include "text_panel.h"
 
-s32 func_001E1FE4(s32, M2C_UNK *);                  /* extern */
-M2C_UNK strcpy(s32, s32);                    /* extern */
-s32 strlen(s32);                             /* extern */
-extern M2C_UNK D_006DB880;
+char *func_001E1FE4(s32, const char *);
+/* matching device: the result is not used here. */
+void strcpy(char *, const char *);
+s32 strlen(const char *);
+extern const char D_006DB880[];
 
-void func_001E4CF4(void *arg0, s32 arg1) {
-#ifdef VERSION_SCPS_15096
-    const int stringOffset = 0xAC;
-#else
-    const int stringOffset = 0xB8;
-#endif
-    void *temp_s2;
+/* Keeps a copy of a text for source 2. */
+void func_001E4CF4(TextLabel *self, const char *text) {
+    TextPanel *panel = self->panel;
 
-    temp_s2 = M2C_FIELD(arg0, void **, 0x18);
-    M2C_FIELD(temp_s2, s32 *, stringOffset) = func_001E1FE4(strlen(arg1) + 4, &D_006DB880);
-    strcpy(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), s32 *, stringOffset), arg1);
+    panel->given = func_001E1FE4(strlen(text) + 4, D_006DB880);
+    strcpy(self->panel->given, text);
 }

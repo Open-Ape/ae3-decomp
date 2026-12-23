@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_0027651C(s32, M2C_UNK);                /* extern */
+M2C_UNK func_0027651C(s32, M2C_UNK);
 
 s32 func_00171F68(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 0x8C4) != 0) {

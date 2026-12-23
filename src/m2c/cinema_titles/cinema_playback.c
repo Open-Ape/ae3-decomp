@@ -1,17 +1,9 @@
 /* matching device: -fno-optimize-sibling-calls */
 #include "common.h"
 #include "m2c_ee_packed.h"
+#include "cinema_clock.h"
 
 extern void *D_006A5AA0, *D_006A5AA8;
-extern struct {
-    int unknown;
-    float step;
-    int unknown8, frames;
-    int frame, unk14;
-#ifndef VERSION_SCPS_15096
-    float position;
-#endif
-} *D_006A59F8;
 extern void *D_006A5AA4;
 extern void func_001177C8(void *, int, int, int);
 extern void func_0011783C(void *, int);
@@ -51,7 +43,7 @@ void func_001305AC(CastCatalog *catalog) {
     D_006A59F8->position = 0.0f;
 #endif
     D_006A59F8->frame = 0;
-    D_006A59F8->step = 0.016666666f;
+    D_006A59F8->seconds = 0.016666666f;
     func_00131AF8(D_006A5AA8);
 }
 
@@ -77,7 +69,7 @@ int func_001306F0(void) {
     func_00131B04(D_006A5AA8, frame);
     frame++;
     D_006A59F8->frame = frame;
-    D_006A59F8->step = (frame + 1) * 0.016666666f;
+    D_006A59F8->seconds = (frame + 1) * 0.016666666f;
     return done;
 }
 #else
@@ -100,7 +92,7 @@ int func_001306F0(void) {
         pos += 1.19999993f;
         D_006A59F8->frame = (int)D_006A59F8->position;
         D_006A59F8->position = pos;
-        D_006A59F8->step = (D_006A59F8->frame + 1) * 0.016666666f;
+        D_006A59F8->seconds = (D_006A59F8->frame + 1) * 0.016666666f;
     } else {
         int frame = D_006A59F8->frame;
         if (frame >= D_006A59F8->frames - 1) {
@@ -113,7 +105,7 @@ int func_001306F0(void) {
         func_00131B04(D_006A5AA8, frame);
         frame++;
         D_006A59F8->frame = frame;
-        D_006A59F8->step = (frame + 1) * 0.016666666f;
+        D_006A59F8->seconds = (frame + 1) * 0.016666666f;
         D_006A59F8->position = frame;
     }
     return done;

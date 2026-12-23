@@ -12,7 +12,7 @@ typedef struct {
 
 extern sceDmaEnv D_00758040;
 
-sceDmaEnv *func_00412F90(sceDmaEnv *env)
+sceDmaEnv *sceDmaGetEnv(sceDmaEnv *env)
 {
     *env = D_00758040;
     return env;

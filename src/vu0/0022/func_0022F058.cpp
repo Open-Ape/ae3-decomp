@@ -89,7 +89,12 @@ struct Key {
 };
 struct NameList { const char *name[4]; };
 struct Selection { s32 column, row; };
-struct Handle { u16 index, serial; };
+/* The nontrivial copy returns it through a hidden pointer, the first parameter in the definition of func_00165578. */
+struct Handle {
+    u16 index, serial;
+    Handle() {}
+    Handle(const Handle &h) : index(h.index), serial(h.serial) {}
+};
 struct Step;
 struct Pad { u8 pad[0x10]; };
 struct Table;

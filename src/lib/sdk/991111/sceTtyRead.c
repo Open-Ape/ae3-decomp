@@ -15,7 +15,7 @@ typedef struct TtyState {
 
 extern TtyState D_0076A110;
 extern TtyQueue *D_0076A128;
-extern int func_00437060(TtyQueue *q);
+extern int QueuePeekReadDone(TtyQueue *q);
 
 int sceTtyRead(char *buf, int len)
 {
@@ -25,7 +25,7 @@ int sceTtyRead(char *buf, int len)
         while (D_0076A128->count == 0)
             ;
         buf[i] = *D_0076A110.rq->rp;
-        func_00437060(D_0076A110.rq);
+        QueuePeekReadDone(D_0076A110.rq);
         if (buf[i] == '\n' || buf[i] == '\r')
             return i + 1;
         i++;

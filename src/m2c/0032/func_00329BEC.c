@@ -1,6 +1,6 @@
 #include "common.h"
 
-f32 func_0036DEC8(f32);                             /* extern */
+f32 func_0036DEC8(f32);
 
 f32 func_00329BEC(f32 fparg0, f32 fparg1) {
     f32 *var_t7;

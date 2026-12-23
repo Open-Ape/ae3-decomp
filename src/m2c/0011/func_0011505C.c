@@ -1,14 +1,14 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "cinema_clock.h"
 
-extern void *D_006A59F8;
 
 /* The loop advances by 24 bytes and truncates three float fields to integers. */
 s32 func_0011505C(void *self) {
     s32 index = 0;
     s32 result;
     for (;;) {
-        if (index >= M2C_FIELD(D_006A59F8, s32 *, 0xC)) {
+        if (index >= D_006A59F8->frames) {
             /* matching device: t7 is dead on success, so the branch can always load the stride. */
             result = 1;
             asm("" : "+r"(result) : : "t7");

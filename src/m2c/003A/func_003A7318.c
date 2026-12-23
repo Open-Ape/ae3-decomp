@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 strcmp(s32, s32);                               /* extern */
+s32 strcmp(s32, s32);
 
 s32 func_003A7318(s32 *arg0, u32 arg1, s32 arg2) {
     u32 i;

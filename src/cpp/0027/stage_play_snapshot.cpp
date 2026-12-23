@@ -13,18 +13,18 @@ struct Player {
     s32 field0C;
     f32 field10;
 };
-struct Handle {
-    void *data;
-    s32 size;
-    inline Handle();  // serializes the player
-    inline ~Handle(); // frees the data
+struct PlayStatusBackup { // see play_status_backup.cpp
+    char *data;
+    u32 size;
+    PlayStatusBackup() throw(); // packs the state of the player
+    inline ~PlayStatusBackup(); // frees the data
 };
 struct Snapshot {
     u8 data[0x54];
     inline Snapshot(s32 mode, Player *player, const char *stage);
 };
 struct Backup {
-    Handle *handle;
+    PlayStatusBackup *status;
     Snapshot *snapshot;
 };
 
@@ -43,15 +43,13 @@ void func_00517E14(void **, void **, void **);
 void func_00518328(void *);
 void func_002715B0(const char *);
 void func_0026FAA0(Player *, f32);
-void func_00271964(Handle *);                                        // Handle destructor
-void func_0027187C(Handle *) throw();                                // Handle constructor
+void func_00271964(PlayStatusBackup *);                              // its destructor
 void func_00517E94(Snapshot *, s32, Player *, const char *) throw(); // Snapshot constructor
 void func_0051840C(Table *);
 void _ZdlPv(void *);
 }
 
-inline Handle::Handle() { func_0027187C(this); }
-inline Handle::~Handle() { func_00271964(this); }
+inline PlayStatusBackup::~PlayStatusBackup() { func_00271964(this); }
 inline Snapshot::Snapshot(s32 mode, Player *player, const char *stage) { func_00517E94(this, mode, player, stage); }
 
 // A stage without a mode keeps no snapshot.
@@ -66,7 +64,7 @@ extern "C" void func_00270B24(const char *stage, s32 mode)
 {
     if (!D_0072D470) {
         D_0072D470 = 1;
-        D_0072D468.handle = 0;
+        D_0072D468.status = 0;
         D_0072D468.snapshot = 0;
     }
     Backup *backup = &D_0072D468;
@@ -111,8 +109,8 @@ extern "C" void func_00270B24(const char *stage, s32 mode)
     func_0035AB88(&key, D_006ED460);
     func_00371424(table, key, 2);
 
-    delete backup->handle;
-    backup->handle = new Handle;
+    delete backup->status;
+    backup->status = new PlayStatusBackup;
     Snapshot *&snapshot = backup->snapshot;
     snapshot = create(mode, player, stage);
     if (mode == 4)

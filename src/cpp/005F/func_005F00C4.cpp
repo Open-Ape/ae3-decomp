@@ -27,7 +27,7 @@ void func_005F103C(Self *);
 void func_005F1378(Self *);
 }
 
-/* 1 for a receiver, 0 for a transmitter. As in retail, any other role leaves the result unset. */
+/* 1 for a receiver, 0 for a transmitter. The original reads the result before it is set when the role is neither. */
 inline s32 Self::kind() const
 {
     s32 result;

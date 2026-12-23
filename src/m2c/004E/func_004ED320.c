@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_0042B21C();             /* extern */
+M2C_UNK func_0042B21C();
 
 typedef struct Vec { s32 *begin; s32 *end; } Vec;
 

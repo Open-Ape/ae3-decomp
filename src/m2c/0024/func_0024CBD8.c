@@ -1,22 +1,12 @@
-#include "common.h"
-#include "m2c_macros.h"
+#include "demo_stream.h"
 
-struct Name;
+/* Halts a stream that is playing: it can start again. */
+s32 func_0024CBD8(DemoStream *stream) {
+    s32 halted = 0;
 
-/* The later versions have four more states before these. */
-#ifdef VERSION_SCPS_15096
-enum { STATE_READY = 3, STATE_PLAYING = 5 };
-#else
-enum { STATE_READY = 7, STATE_PLAYING = 9 };
-#endif
-
-s32 func_0024CBD8(void *arg0) {
-    s32 var_v0;
-
-    var_v0 = 0;
-    if (M2C_FIELD(arg0, s32 *, 8) == STATE_PLAYING) {
-        var_v0 = 1;
-        M2C_FIELD(arg0, s32 *, 8) = STATE_READY;
+    if (stream->state == STREAM_PLAYING) {
+        halted = 1;
+        stream->state = STREAM_READY;
     }
-    return var_v0;
+    return halted;
 }

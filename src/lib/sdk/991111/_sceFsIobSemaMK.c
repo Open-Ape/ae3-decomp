@@ -9,7 +9,7 @@ struct SemaParam {
     void *option;
 };
 
-extern s32 func_00435AE0(struct SemaParam *);
+extern s32 CreateSema(struct SemaParam *);
 extern s32 D_006A1828;
 extern s32 D_006A182C;
 extern char D_0072B5D0[];
@@ -22,8 +22,8 @@ void _sceFsIobSemaMK(void) {
         p.initCount = 1;
         p.option = D_0072B5D0;
         p.maxCount = 1;
-        D_006A1828 = func_00435AE0(&p);
+        D_006A1828 = CreateSema(&p);
         p.option = D_0072B5E0;
-        D_006A182C = func_00435AE0(&p);
+        D_006A182C = CreateSema(&p);
     }
 }

@@ -1,12 +1,12 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void **_Znwj(M2C_UNK);                              /* extern */
-M2C_UNK func_0027DB7C();                     /* extern */
-M2C_UNK func_0027DC64();                     /* extern */
-M2C_UNK func_0027DCF0();                     /* extern */
-M2C_UNK func_0027DD50();                     /* extern */
-M2C_UNK func_0027DE14();                     /* extern */
+void **_Znwj(M2C_UNK);
+M2C_UNK func_0027DB7C();
+M2C_UNK func_0027DC64();
+M2C_UNK func_0027DCF0();
+M2C_UNK func_0027DD50();
+M2C_UNK func_0027DE14();
 
 void func_002812E0(void *arg0, u32 arg1) {
     void **temp_a0;

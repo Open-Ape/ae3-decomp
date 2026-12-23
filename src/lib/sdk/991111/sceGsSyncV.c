@@ -10,14 +10,14 @@ typedef struct {
     s32 (*sceGsVSCfunc)(s32);
 } sceGsGParam;
 
-sceGsGParam *func_00403DA0(void); /* sceGsGetGParam */
+sceGsGParam *sceGsGetGParam(void);
 s32 VSync(void);
 s64 VSync2(void);
 
 #define GS_CSR ((volatile u64 *)0x12001000)
 
 s32 sceGsSyncV(s32 mode) {
-    sceGsGParam *gp = func_00403DA0();
+    sceGsGParam *gp = sceGsGetGParam();
 
     if (gp->sceGsVSCfunc == 0) {
         VSync();

@@ -1,21 +1,19 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_003B3C58();                                /* extern */
-s32 *func_00412CB0(M2C_UNK);                        /* extern */
-M2C_UNK func_00413280(s32 *, M2C_UNK, M2C_UNK);     /* extern */
-M2C_UNK sceDmaSend(s32 *, s32);                     /* extern */
-/* Warning: Gap in callee-saved word stack region.
- * Saved: [0x5f0, 0x5f4, 0x5f8, 0x5fc, 0x600, 0x604, 0x608, 0x60c, 0x610, 0x614, 0x618, 0x61c, 0x620, 0x624, 0x628, 0x62c, 0x630, 0x634, 0x638, 0x63c, 0x640, 0x644, 0x648, 0x64c, 0x650, 0x654, 0x658, 0x65c, 0x660, 0x664, 0x668, 0x66c, 0x670, 0x674, 0x678, 0x67c, 0x6a0, 0x6a4, 0x6a8, 0x6ac, 0x6b0, 0x6b4, 0x6b8, 0x6bc, 0x6c0, 0x6c4, 0x6c8, 0x6cc, 0x6d0, 0x6d4], gap at: 0x680. */
+s32 func_003B3C58();
+s32 *sceDmaGetChan(M2C_UNK);
+M2C_UNK sceDmaSync(s32 *, M2C_UNK, M2C_UNK);
+M2C_UNK sceDmaSend(s32 *, s32);
 
 s32 func_003B3A90(char *arg0) {
     s32 *temp_v0;
     s32 temp_s1;
 
     temp_s1 = func_003B3C58(arg0);
-    temp_v0 = func_00412CB0(1);
+    temp_v0 = sceDmaGetChan(1);
     *temp_v0 |= 0x40;
-    func_00413280(temp_v0, 0, 0);
+    sceDmaSync(temp_v0, 0, 0);
     if (temp_s1 != 0) {
         sceDmaSend(temp_v0, temp_s1);
     }

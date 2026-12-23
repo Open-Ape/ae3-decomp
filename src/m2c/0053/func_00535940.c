@@ -10,7 +10,7 @@ u32 func_00288AB0();
 void func_00288BD4();
 void func_002B43A0();
 void func_002B5588();
-void func_00435D60();
+void FlushCache();
 extern M2C_UNK D_006F2DA0;
 extern M2C_UNK D_006F2DB0;
 
@@ -33,7 +33,7 @@ void func_00535940(void *self, const char *name, s32 index)
 #else
         _ZN4Tim211initialize2EiiPKc(self + 0x60, 0x120, 0x28, &D_006F2DB0);
 #endif
-        func_00435D60(0);
+        FlushCache(0);
 #ifdef VERSION_SCPS_15096
         remaining = 0x23FF;
 #else

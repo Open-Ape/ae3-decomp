@@ -6,7 +6,7 @@ typedef struct {
 } DmaChannel;
 int WatchDma(DmaChannel *channel, u32 address, int timeout);
 
-int func_004132B8(DmaChannel *channel, u32 address, int poll, int timeout)
+int sceDmaWatch(DmaChannel *channel, u32 address, int poll, int timeout)
 {
     if (poll == 1)
         return channel->memoryAddress < address;

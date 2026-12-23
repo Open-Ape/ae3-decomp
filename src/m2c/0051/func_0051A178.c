@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void *func_00101584(s32);                           /* extern */
-M2C_UNK memmove(void *, s32, s32);            /* extern */
-void *func_0044E280(s32);                           /* extern */
+void *func_00101584(s32);
+M2C_UNK memmove(void *, s32, s32);
+void *func_0044E280(s32);
 
 void *func_0051A178(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_s0;

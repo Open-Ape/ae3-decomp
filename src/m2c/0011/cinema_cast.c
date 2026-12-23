@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_ee_packed.h"
+#include "cinema_clock.h"
 
 typedef struct {
     float x, z, dirX, dirZ, time;
@@ -55,11 +56,11 @@ s128 func_00117AA0(Cast *cast, int slot) {
     return actor->direction;
 }
 
-typedef struct { u8 pad[0x48]; s8 *track; } Camera;
+typedef struct { u8 pad[0x48]; s8 *switchData; } Camera; /* cameraKeeper, see camera_keeper.cpp */
 extern void func_001155EC(Camera *, int, int);
 
 void func_001151C0(Camera *camera, int frame) {
-    func_001155EC(camera, camera->track[frame], frame);
+    func_001155EC(camera, camera->switchData[frame], frame);
 }
 
 extern void func_0025DF0C(void *, int);
@@ -113,7 +114,6 @@ int func_001162BC(Entry **entries) {
     return 1;
 }
 
-extern struct { int pad[3], frames; } *D_006A59F8;
 extern void func_00117A68(Cast *, int, s128);
 extern void *func_00116B30(void *, Cast *, int);
 extern int func_00276B68(CastActor *, void *, int, int, float);

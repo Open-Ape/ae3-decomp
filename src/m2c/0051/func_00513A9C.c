@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-u32 *func_0044E280();                            /* extern */
-u32 *malloc(u32);                                   /* extern */
+u32 *func_0044E280();
+u32 *malloc(u32);
 
 typedef struct N { struct N *a; struct N *b; } N;
 void func_00513A9C(s32 **arg0) {

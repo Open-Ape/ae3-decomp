@@ -1,4 +1,5 @@
 #include "common.h"
+#include "voice_line.h"
 
 struct Settings {
     u8 pad[0x4C];
@@ -26,7 +27,9 @@ struct Object {
     u8 pad128[0x1C];
     f32 low, high, scale;
     u8 *data;
-    s32 size, index, step;
+    s32 voiceLine;
+    const char *soundName;
+    s32 step;
     u8 pad160[8];
     Source *source;
     s32 state;
@@ -68,11 +71,7 @@ void func_005938E8(Object *self, Source *source)
     self->count = 0x63;
     self->scale = first;
     self->high = 29.0f;
-#ifdef VERSION_SCPS_15096
-    self->size = 0x2B;
-#else
-    self->size = 0x2C;
-#endif
+    self->voiceLine = VOICE_LINE(44);
     self->data = D_00697178 + 0x80;
     self->state = 0;
     self->slots[0] = 0;
@@ -83,7 +82,7 @@ void func_005938E8(Object *self, Source *source)
     self->slots[5] = 0;
     self->enabled = false;
     self->flags = 0;
-    self->index = 0;
+    self->soundName = 0;
     self->handle = func_00349604();
     self->step = 1;
     self->x = 13.0f;

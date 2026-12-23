@@ -62,8 +62,11 @@ struct Matrix {
     Matrix();
 };
 
+/* The nontrivial copy returns it through a hidden pointer, the first parameter in the definition of func_00165578. */
 struct Effect {
     s16 index, id;
+    Effect() {}
+    Effect(const Effect &h) : index(h.index), id(h.id) {}
 } __attribute__((packed, aligned(2)));
 
 static inline s32 equal(s128 a, s128 b)
@@ -119,7 +122,7 @@ s32 func_001D7430();
 s32 func_00246F88(const char *, s32);
 Shot *func_001D73EC(s32, const Name &);
 void func_0035AB88(void *, const char *);
-Effect func_00165578(NameArg, u128);
+Effect func_00165578(const NameArg &, u128);
 void func_00441F40(void *);
 void func_00441F70(void *, const void *, const void *);
 u128 func_0044BD3C(f32, f32, f32, f32);

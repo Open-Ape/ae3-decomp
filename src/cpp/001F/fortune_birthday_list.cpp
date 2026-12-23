@@ -1,17 +1,14 @@
 /* Lays out the birthday list of the fortune menu: hides every entry, places the visible seven and lights the
    scroll arrows. Names are inferred from the date helpers and the row positions. */
 #include "common.h"
+#include "screen_layout.h"
 
-typedef int v4si __attribute__((vector_size(16)));
-
-static inline v4si Vec4(f32 x, f32 y, f32 z, f32 w)
+/* The low pair is packed first here, unlike in m2c_ee_vec4_bits. */
+static inline s128 Vec4(f32 x, f32 y, f32 z, f32 w)
 {
-    /* matching device: ppacw written directly; the 128-bit integer result keeps the retail register copy. */
-    v4si xy;
-    __asm__("ppacw %0,%1,%2" : "=r"(xy) : "r"(y), "r"(x));
-    s128 zw;
-    __asm__("ppacw %0,%1,%2" : "=r"(zw) : "r"(w), "r"(z));
-    return __builtin_mips5900_ppacw((v4si)zw, xy);
+    s128 xy = m2c_ee_ppacw_bits(y, x);
+    s128 zw = m2c_ee_ppacw_bits(w, z);
+    return m2c_ee_ppacw(zw, xy);
 }
 
 struct B_001F7964;
@@ -62,12 +59,6 @@ void func_001F7A90(B_001F7964 *, s32, s32, s32) throw();
 s32 func_001F7A34(B_001F7964 *) throw();
 s32 func_0037052C(s32);
 void *func_003704E8(s32);
-void func_001E7510(void *, v4si);
-#ifdef VERSION_SCPS_15096
-void func_001E7614(void *, v4si);
-#else
-void func_001E7614(void *, v4si, u8);
-#endif
 }
 
 #ifdef VERSION_SCPS_15096
@@ -81,7 +72,7 @@ struct Component {
 };
 struct Point {
     s128 q;
-    Point(v4si v) { q = (s128)v; }
+    Point(s128 v) { q = v; }
     Component operator[](s32 i) { return Component(this, i); }
 };
 
@@ -100,37 +91,27 @@ inline Component::operator f32() const
 extern "C" void func_001FF24C(Fortune *self)
 {
     for (s32 i = 0; i < DAYS; i++) {
-        v4si hidden = Vec4(-100.0f, -100.0f, 1.0f, 1.0f);
-#ifdef VERSION_SCPS_15096
-        func_001E7614(func_003704E8(self->numbers[i]), hidden);
-#else
-        func_001E7614(func_003704E8(self->numbers[i]), hidden, 0);
-#endif
-        if ((u8)func_0037052C(self->names[i])) {
-#ifdef VERSION_SCPS_15096
-            func_001E7614(func_003704E8(self->names[i]), hidden);
-#else
-            func_001E7614(func_003704E8(self->names[i]), hidden, 0);
-#endif
-        }
+        s128 hidden = Vec4(-100.0f, -100.0f, 1.0f, 1.0f);
+        PLACE_LABEL(func_003704E8(self->numbers[i]), hidden);
+        if ((u8)func_0037052C(self->names[i]))
+            PLACE_LABEL(func_003704E8(self->names[i]), hidden);
         self->panels[i]->setPosition(2.0f, 2.0f);
     }
     s32 day = self->first;
     for (s32 i = 0; i < VISIBLE; i++, day++) {
-const Row *const &base = D_006475F0;
-const f32 &x = D_006475F0[i].x;
-const f32 &y = D_006475F0[i].y;
+        /* matching device: this reference is not used; its temporary takes stack space and orders the loads. */
+        const Row *const &base = D_006475F0;
+        const f32 &x = D_006475F0[i].x;
+        const f32 &y = D_006475F0[i].y;
 #ifdef VERSION_SCPS_15096
         Point point = Vec4(x * 512.0f, y * 448.0f, 1.0f, 1.0f);
-        func_001E7614(func_003704E8(self->numbers[day]), Vec4(point[0] + 32.0f, point[1] + 3.0f, 1.0f, 1.0f));
-        if ((u8)func_0037052C(self->names[day])) {
-            func_001E7614(func_003704E8(self->names[day]), Vec4(point[0] + 160.0f, point[1] + 4.0f, 1.0f, 1.0f));
-        }
+        PLACE_LABEL(func_003704E8(self->numbers[day]), Vec4(point[0] + 32.0f, point[1] + 3.0f, 1.0f, 1.0f));
+        if ((u8)func_0037052C(self->names[day]))
+            PLACE_LABEL(func_003704E8(self->names[day]), Vec4(point[0] + 160.0f, point[1] + 4.0f, 1.0f, 1.0f));
 #else
         func_001E7510(func_003704E8(self->numbers[day]), Vec4(x + 0.109375f, y + 0.011160714f, 1.0f, 1.0f));
-        if ((u8)func_0037052C(self->names[day])) {
+        if ((u8)func_0037052C(self->names[day]))
             func_001E7510(func_003704E8(self->names[day]), Vec4(x + 0.3125f, y + 0.013392856f, 1.0f, 1.0f));
-        }
 #endif
         self->panels[day]->setPosition(x + 0.69140625f, y);
     }

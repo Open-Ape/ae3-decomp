@@ -13,15 +13,16 @@ struct Name {
 };
 
 /* Player body layout inferred from the movement handlers and the state change in 00551830. */
+/* The class of src/vu0_nzd/002D/movement_states.cpp, with its member names. */
 struct Self {
     u8 pad0[0x220];
     Vec facing, motion;
     u8 pad240[0x440];
-    Vec direction;
+    Vec worldInput;
     u8 pad690[0x20];
-    Vec stickDirection;
+    Vec rightInput;
     u8 pad6C0[0x14];
-    f32 speed, phase;
+    f32 speed, rightSpeed;
     u8 pad6DC[0x18];
     u32 flags;
     u8 pad6F8[0x14];
@@ -69,25 +70,25 @@ extern "C" void func_002DEEB4(Self *self)
     func_002BD3D8(D_006FE8A0, 2);
 
     f32 zero = 0.0f;
-    Vec step = self->direction;
+    Vec step = self->worldInput;
     /* matching device: keep the stick read separate from the other vector loads. */
-    Vec stick = *(volatile Vec *)&self->stickDirection;
+    Vec stick = *(volatile Vec *)&self->rightInput;
     f32 speed = self->speed;
     Words zw;
-    /* matching device: build the upper pair before the phase read. */
-    asm("ppacw %0,%1,%2" : "=r"(zw) : "r"(zero), "r"(zero), "m"(self->phase));
+    /* matching device: build the upper pair before the rightSpeed read. */
+    asm("ppacw %0,%1,%2" : "=r"(zw) : "r"(zero), "r"(zero), "m"(self->rightSpeed));
     Vec motion = self->motion;
     Pair upper = __builtin_mips5900_pcpyud((Pair)stick, (Pair)(u128)0);
-    /* matching device: defer the phase load until the upper stick pair is ready. */
-    asm("" : "+m"(self->phase) : "r"(upper));
+    /* matching device: defer the rightSpeed load until the upper stick pair is ready. */
+    asm("" : "+m"(self->rightSpeed) : "r"(upper));
 
     Vec turn = scale(step, 0.2f);
     f32 z;
-    /* matching device: extract Z on the same side of the phase dependency as the multiply. */
-    asm("sll %0,%1,0" : "=r"(z) : "r"(upper), "m"(self->phase));
-    f32 phase = self->phase;
+    /* matching device: extract Z on the same side of the rightSpeed dependency as the multiply. */
+    asm("sll %0,%1,0" : "=r"(z) : "r"(upper), "m"(self->rightSpeed));
+    f32 rightSpeed = self->rightSpeed;
     self->active = false;
-    f32 y = z * phase * -4.0f;
+    f32 y = z * rightSpeed * -4.0f;
     step = __builtin_mips5900_vmulf(15, step, speed, step);
     step = __builtin_mips5900_vmulf(15, step, 4.0f, step);
     motion = __builtin_mips5900_vadd(15, motion, step, motion);

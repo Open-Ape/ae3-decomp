@@ -1,5 +1,5 @@
 /* matching device: -fforce-addr for instruction scheduling and register allocation. */
-#include "common.h"
+#include "text_panel.h"
 typedef unsigned short Key;
 
 struct Node;
@@ -31,22 +31,16 @@ struct Map {
     unsigned int size() const { return t.count; }
     float &operator[](const Key &k) { return reinterpret_cast<float &>(func_004CBDFC(&t, k)); }
 };
-struct Inner {
-    u8 pad[0x294];
-    Map m;
-};
-struct Obj {
-    u8 pad[0x18];
-    Inner *in;
-};
-
-extern "C" bool func_001E6094(Obj *self, int id, float *out)
+/* Looks up the width that func_001E5FCC has set for a letter. The Japanese version has no such widths. */
+#ifndef VERSION_SCPS_15096
+extern "C" bool func_001E6094(TextLabel *self, int letter, float *width)
 {
-    Key key = id;
-    if (self->in->m.size() == 0)
+    Key key = letter;
+    if (((Map *)&self->panel->widths)->size() == 0)
         return false;
-    if (self->in->m.find(key) == self->in->m.end())
+    if (((Map *)&self->panel->widths)->find(key) == ((Map *)&self->panel->widths)->end())
         return false;
-    *out = self->in->m[key];
+    *width = (*(Map *)&self->panel->widths)[key];
     return true;
 }
+#endif

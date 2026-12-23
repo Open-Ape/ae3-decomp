@@ -2,7 +2,7 @@
 
 extern u8 D_00731154;
 extern f32 D_00731158;
-extern void *D_006A59F8, *D_00731128;
+extern void *D_00731128;
 extern int D_0073112C;
 extern void func_0013273C(void *, f32, f32, f32);
 extern void func_0049A2FC(void *, f32);

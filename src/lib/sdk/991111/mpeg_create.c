@@ -49,11 +49,11 @@ void _sceMpegError1(Decoder *, const char *, int);
 extern const char workError[] __asm__("D_00728348");
 extern const char tagError[] __asm__("D_007282F8");
 extern const char idctError[] __asm__("D_00728320");
-void initArena(void *, void *, int) __asm__("func_004092C0");
-void markArena(void *) __asm__("func_004092D8");
-void *allocate(Decoder *, void *, unsigned int, unsigned int) __asm__("func_004092F8");
-int func_00409380(void *, void *, void *);
-int func_004093A8(void *, void *, void *);
+void _sceMpegAlalcInit(void *, void *, int);
+void _sceMpegAlalcSetDynamic(void *);
+void *_sceMpegAlalcAlloc(Decoder *, void *, unsigned int, unsigned int);
+int _sceMpegDefaultStopDMA(void *, void *, void *);
+int _sceMpegDefaultRestartDMA(void *, void *, void *);
 void _clearOnce(Decoder *);
 int sceMpegReset(Mpeg *);
 int sceMpegClearRefBuff(Mpeg *);
@@ -74,7 +74,7 @@ int sceMpegCreate(Mpeg *mpeg, u8 *work, int size)
         return 0;
     }
     mpeg->decoder = s;
-    initArena(s->arena, (u8 *)s + DECODER_WORK_SIZE, remaining - DECODER_WORK_SIZE);
+    _sceMpegAlalcInit(s->arena, (u8 *)s + DECODER_WORK_SIZE, remaining - DECODER_WORK_SIZE);
     mpeg->state = 0;
     mpeg->flags = 0;
     mpeg->frameCount = 0;
@@ -105,9 +105,9 @@ int sceMpegCreate(Mpeg *mpeg, u8 *work, int size)
     s->callbacks[5].handler = 0;
     s->callbacks[6].handler = 0;
     s->field100 = -1;
-    s->callbacks[2].handler = func_00409380;
-    s->callbacks[3].handler = func_004093A8;
-    s->streams = allocate(s, s->arena, 0x800, 8);
+    s->callbacks[2].handler = _sceMpegDefaultStopDMA;
+    s->callbacks[3].handler = _sceMpegDefaultRestartDMA;
+    s->streams = _sceMpegAlalcAlloc(s, s->arena, 0x800, 8);
     s->streamCount = 0;
     s->field10C = 0;
     s->field110 = 0;
@@ -140,7 +140,7 @@ int sceMpegCreate(Mpeg *mpeg, u8 *work, int size)
     s->bottom[0] = &s->pictures[6];
     s->bottom[1] = &s->pictures[7];
     s->bottom[3] = &s->pictures[8];
-    markArena(s->arena);
+    _sceMpegAlalcSetDynamic(s->arena);
     s->lastPicture = -1;
     s->groupBase = 0;
     s->newGroup = 0;

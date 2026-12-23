@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "random_range.h"
 
-s32 func_00350988();                                /* extern */
+s32 func_00350988();
 extern M2C_UNK D_00713040;
 
 void func_005B0CB8(void *arg0) {

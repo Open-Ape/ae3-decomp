@@ -1,4 +1,5 @@
 #include "m2c_ee_packed.h"
+#include "screen_layout.h"
 
 struct Name {
     s128 a, b;
@@ -94,7 +95,6 @@ extern u8 D_00699D38[];
 extern Place D_006475F0[];
 extern void *D_0064968C;
 extern Album D_00649910;
-extern s32 D_00649DC4; /* screen height */
 extern f32 D_00635488; /* frame time */
 }
 
@@ -186,16 +186,6 @@ static inline s128 vec(f32 x, f32 y, f32 z, f32 w)
     s128 xy = m2c_ee_ppacw_bits(y, x);
     s128 zw = m2c_ee_ppacw_bits(w, z);
     return m2c_ee_ppacw(zw, xy);
-}
-
-/* Pictures are drawn for a screen of 448 lines. */
-static inline void fitHeight(Anim *s)
-{
-#ifndef VERSION_SCPS_15096
-    f32 height = D_00649DC4;
-    s->width = s->width * height * (1.0f / 448.0f);
-    s->height = s->height * height * (1.0f / 448.0f);
-#endif
 }
 
 static inline void setUv(Anim *s, f32 left, f32 top, f32 right, f32 bottom)

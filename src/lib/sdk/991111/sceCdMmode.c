@@ -3,7 +3,7 @@
 s32 _sceCd_scmd_prechk(s32);
 s32 sceSifWriteBackDCache(void *, s32);
 s32 sceSifCallRpc(void *, s32, s32, void *, s32, void *, s32, void *, void *);
-s32 func_00435B00(s32);
+s32 SignalSema(s32);
 
 extern s32 D_0069BB40;
 extern u8 D_0069B700[];
@@ -23,10 +23,10 @@ s32 sceCdMmode(s32 media) {
     *p = media;
     sceSifWriteBackDCache(p, 4);
     if (sceSifCallRpc(D_0069C080, D_0069C0A8, 0, p, D_0069C0AC, D_0069B700, D_0069C0B0, 0, 0) < 0) {
-        func_00435B00(D_0069A52C);
+        SignalSema(D_0069A52C);
         return 0;
     }
     ret = *(s32 *)((u32)D_0069B700 | 0x20000000);
-    func_00435B00(D_0069A52C);
+    SignalSema(D_0069A52C);
     return ret;
 }

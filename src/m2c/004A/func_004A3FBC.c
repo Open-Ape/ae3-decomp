@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_004A0F30();                            /* extern */
+M2C_UNK func_004A0F30();
 
 void func_004A3FBC(void **arg0, s32 arg1, void **arg2) {
     if (M2C_FIELD(*arg2, s32 (**)(void **), 0x14)(arg2) != 0) {

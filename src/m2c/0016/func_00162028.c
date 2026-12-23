@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_0049DEA8(s32, s32);                    /* extern */
+M2C_UNK func_0049DEA8(s32, s32);
 
 void *func_00162028(void *arg0, s32 arg1) {
     if (arg0 != arg1) {

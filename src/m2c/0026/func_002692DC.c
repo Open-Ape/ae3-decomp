@@ -1,18 +1,18 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK _ZN16RemoraObjectImpl10updateAnimEv();      /* extern */
-void *func_0023CE90(void *);                        /* extern */
+M2C_UNK _ZN16RemoraObjectImpl10updateAnimEv();
+void *func_0023CE90(void *);
 /* matching device: the definition takes the matrix by value; the ABI passes its address, so the call is the same. */
-M2C_UNK func_00269800(s32, s32, s32);               /* extern */
-s32 func_0026A854(void *);                          /* extern */
-s32 func_0026AC6C(s32);                             /* extern */
-M2C_UNK func_0026AE00(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_0026AE18(s32, s32);                    /* extern */
-M2C_UNK func_0026B5B4(void *, void *, s32);         /* extern */
-M2C_UNK func_003AEEA8(s32, s32);                    /* extern */
-M2C_UNK func_003AEF08(s32, s32, s32);               /* extern */
-M2C_UNK func_003B45E8(s32, s32, s32, void *, s32);       /* extern */
+M2C_UNK func_00269800(s32, s32, s32);
+s32 func_0026A854(void *);
+s32 func_0026AC6C(s32);
+M2C_UNK func_0026AE00(s32, s32, M2C_UNK);
+M2C_UNK func_0026AE18(s32, s32);
+M2C_UNK func_0026B5B4(void *, void *, s32);
+M2C_UNK func_003AEEA8(s32, s32);
+M2C_UNK func_003AEF08(s32, s32, s32);
+M2C_UNK func_003B45E8(s32, s32, s32, void *, s32);
 
 typedef union { s128 q[4]; u16 h[32]; } Q4_92DC;
 s32 func_002692DC(void *arg0, s32 arg1, s32 arg2) {

@@ -26,13 +26,13 @@ struct Mgr {
     Dev *b;
 };
 
-extern "C" Dev *func_001DA1D4(void);
+extern "C" Dev *func_001DA1D4(Mgr *);
 
 extern "C" u8 func_001DB6A4(Mgr *self, s32 id, s32 *out)
 {
     u8 r;
-    u8 isB = (id >> 29) & 1;
     if (id & 0x60000000) {
+        u8 isB = (id >> 29) & 1;
         if (isB) {
             r = self->b->getResult(id & 0x9FFFFFFF, out);
             if (self->b->type == 6) {
@@ -45,5 +45,5 @@ extern "C" u8 func_001DB6A4(Mgr *self, s32 id, s32 *out)
             return self->a->getResult(id & 0x9FFFFFFF, out);
         }
     }
-    return func_001DA1D4()->getResult(id, out);
+    return func_001DA1D4(self)->getResult(id, out);
 }

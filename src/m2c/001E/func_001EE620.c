@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_004CEF20(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK memmove(s32, s32, M2C_UNK);                 /* extern */
+M2C_UNK func_004CEF20(s32, s32, M2C_UNK);
+M2C_UNK memmove(s32, s32, M2C_UNK);
 extern M2C_UNK D_0063F980;
 
 void func_001EE620(void)

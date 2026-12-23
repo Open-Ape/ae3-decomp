@@ -3,10 +3,10 @@
 
 void *func_002907FC(s32);
 
-M2C_UNK func_00370718(M2C_UNK *, M2C_UNK *);        /* extern */
-s32 func_00370810(M2C_UNK *, s32);              /* extern */
-M2C_UNK func_00428B80(void (*)());                  /* extern */
-void func_00290A80();                               /* static */
+M2C_UNK func_00370718(M2C_UNK *, M2C_UNK *);
+s32 func_00370810(M2C_UNK *, s32);
+M2C_UNK func_00428B80(void (*)());
+void func_00290A80();
 extern M2C_UNK D_006EF4A8;
 extern s8 D_0073FCD8;
 extern M2C_UNK D_0073FCE0;

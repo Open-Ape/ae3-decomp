@@ -55,7 +55,7 @@ struct Actor {
     Owner *owner;
     Control control;
     u8 gap80[0x28];
-    f32 health, amount;
+    f32 health, damage; /* what is left, and what the last hit has taken */
     u8 gapB0[0x10];
     f32 delay;
     u8 gapC4[0x17C];
@@ -215,7 +215,7 @@ extern "C" s32 func_0017956C(Actor *p, void *source, s32 part, Hit *hit)
     ring->entry[slot] = *hit;
     if (!func_001807B8(source))
         return 0;
-    p->amount = hit->amount;
+    p->damage = hit->amount;
     Attachment *attachment = &p->attachment;
     if (p->attachment.active)
         func_0019A4CC(attachment, 0);
@@ -225,13 +225,13 @@ extern "C" s32 func_0017956C(Actor *p, void *source, s32 part, Hit *hit)
     if (facing < 0.0f) {
         s128 position = p->body->position;
         Name name;
-        if (p->amount > STRONG_HIT)
+        if (p->damage > STRONG_HIT)
             load(name, D_006CE930);
         else
             load(name, D_006CE950);
         func_0036252C(&name, position, 0x40, 0x40, 0, 0, 0, 1.0f);
-    } else if (p->amount > 0.0f) {
-        p->amount += p->settings->extra;
+    } else if (p->damage > 0.0f) {
+        p->damage += p->settings->extra;
         s128 position = p->body->position;
         Name name;
         load(name, D_006CE970);
@@ -239,7 +239,7 @@ extern "C" s32 func_0017956C(Actor *p, void *source, s32 part, Hit *hit)
         func_00239630(p->trigger);
     }
 
-    p->health -= p->amount;
+    p->health -= p->damage;
     if (p->health <= 0.0f) {
         void **effects = p->effects;
         Body *body = p->body;

@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void **func_0020B130();                          /* extern */
+void **func_0020B130();
 struct Name;
-struct Matrix_00277E6C func_00277E6C(void *, const struct Name *); /* extern */
+struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);
 extern s128 D_00707740;
 
 void func_00312A88(void *arg0) {

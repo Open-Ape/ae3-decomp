@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_0021D884();            /* static */
+s32 func_0021D884();
 
 typedef struct T21B { u16 unk0; u16 count; u16 arr[1]; } T21B;
 typedef struct O21B { void *unk0; u8 pad[0x2C]; T21B *tbl; } O21B;

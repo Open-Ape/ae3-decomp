@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_0038DEB0(void **, s32, M2C_UNK, f32, f32, f32); /* extern */
+M2C_UNK func_0038DEB0(void **, s32, M2C_UNK, f32, f32, f32);
 
 void func_0038DE20(void **arg0, f32 fparg0, f32 fparg1, f32 fparg2)
 {

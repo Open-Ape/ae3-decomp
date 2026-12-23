@@ -1,10 +1,6 @@
-#include "common.h"
-#include "m2c_macros.h"
+#include "text_letter.h"
 
-void func_001E3A38(void *arg0) {
-#ifdef VERSION_SCPS_15096
-    M2C_FIELD(arg0, s8 *, 0xC8) = 1;
-#else
-    M2C_FIELD(arg0, s8 *, 0xA8) = 1;
-#endif
+/* Lets the letter fade out; func_001E3270 deletes it then. */
+void func_001E3A38(TextLetter *self) {
+    self->leaves = 1;
 }

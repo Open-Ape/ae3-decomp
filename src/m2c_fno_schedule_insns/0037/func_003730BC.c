@@ -1,7 +1,7 @@
 /* matching device: -fno-schedule-insns for instruction selection and scheduling */
 #include "common.h"
 #include "m2c_macros.h"
-void *_Znwj(M2C_UNK);                               /* extern */
+void *_Znwj(M2C_UNK);
 void func_005D14EC();
 extern M2C_UNK D_006B4B98;
 extern M2C_UNK D_006B4BC8;

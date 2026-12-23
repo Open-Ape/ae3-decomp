@@ -31,19 +31,19 @@ typedef struct {
 
 extern u8 D_0076BF40[];
 extern u8 D_0072B598[];
-void *func_00439268(void *);
-s32 func_00439310(void *);
-s32 func_00435AE0(SemaParam *);
-s32 func_00435AF0(s32);
-s32 func_00435B20(s32);
-s32 func_00438E28(u32, void *, s32, s32, s32, s32);
+void *_sceRpcGetPacket(void *);
+s32 _sceRpcFreePacket(void *);
+s32 CreateSema(SemaParam *);
+s32 DeleteSema(s32);
+s32 WaitSema(s32);
+s32 sceSifSendCmd(u32, void *, s32, s32, s32, s32);
 
 s32 sceSifGetOtherData(RecvData *rd, void *src, void *dest, s32 size, u32 mode)
 {
     OtherPkt *pkt;
     SemaParam sp;
 
-    pkt = func_00439268(D_0076BF40);
+    pkt = _sceRpcGetPacket(D_0076BF40);
     if (pkt == NULL) {
         return -1;
     }
@@ -58,22 +58,22 @@ s32 sceSifGetOtherData(RecvData *rd, void *src, void *dest, s32 size, u32 mode)
         sp.maxCount = 1;
         sp.initCount = 0;
         sp.option = (u32)D_0072B598;
-        rd->sema = func_00435AE0(&sp);
+        rd->sema = CreateSema(&sp);
         if (rd->sema < 0) {
-            func_00439310(pkt);
+            _sceRpcFreePacket(pkt);
             return -3;
         }
-        if (func_00438E28(0x8000000C, pkt, 0x40, 0, 0, 0) == 0) {
-            func_00439310(pkt);
-            func_00435AF0(rd->sema);
+        if (sceSifSendCmd(0x8000000C, pkt, 0x40, 0, 0, 0) == 0) {
+            _sceRpcFreePacket(pkt);
+            DeleteSema(rd->sema);
             return -2;
         }
-        func_00435B20(rd->sema);
-        func_00435AF0(rd->sema);
+        WaitSema(rd->sema);
+        DeleteSema(rd->sema);
     } else {
         rd->sema = -1;
-        if (func_00438E28(0x8000000C, pkt, 0x40, 0, 0, 0) == 0) {
-            func_00439310(pkt);
+        if (sceSifSendCmd(0x8000000C, pkt, 0x40, 0, 0, 0) == 0) {
+            _sceRpcFreePacket(pkt);
             return -2;
         }
     }

@@ -1,10 +1,18 @@
 #include "common.h"
-#include "m2c_macros.h"
 
-void func_00349778(void *arg0, s32 arg1, s32 arg2, f32 fparg0) {
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg2;
-    M2C_FIELD(arg0, f32 *, 0x28) = fparg0;
-    M2C_FIELD(arg0, f32 *, 0x2C) = 0.001f;
-    M2C_FIELD(arg0, f32 *, 0x24) = 1.0f;
-    M2C_FIELD(arg0, s32 *, 0x20) = arg1;
+/* The sound part of the player, as in func_00349A38, which plays the line. */
+typedef struct {
+    u8 pad[0x1C];
+    s32 remaining, line;
+    f32 volume, interval, timer;
+} SoundState;
+
+/* Plays a voice line with an echo: count times, each time at half the volume. */
+void func_00349778(SoundState *state, s32 line, s32 count, f32 interval)
+{
+    state->remaining = count;
+    state->interval = interval;
+    state->timer = 0.001f;
+    state->volume = 1.0f;
+    state->line = line;
 }

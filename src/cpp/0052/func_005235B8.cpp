@@ -1,80 +1,38 @@
-#include "common.h"
-
-/* Layout inferred from the allocation sizes and two subobject constructors. */
-struct Settings {
-    void *first;
-    s32 firstCount;
-    void *second;
-    s32 secondCount;
-    u8 partA[4], partB[4];
-};
-struct Name { u128 a, b; };
-struct Second;
-struct First {
-    Name name;
-    Second *begin;
-    s32 count;
-    s32 values[2];
-    s32 percent[3];
-    char *text;
-};
-struct Second {
-    Name names[3];
-    bool enabled;
-    char *text;
-    First *owner;
-};
-struct Output { s32 pad[2]; First *first; Second *second; };
+// Reads an element "area" of the file worldinfo3 (a member function of WorldInfoParser whose name is unknown).
+#include "world_info.h"
 
 extern "C" {
-extern Settings D_00772748;
-extern s8 D_0072D4B8;
-extern char D_006EF7D8[], D_006EF7E0[], D_006EF7E8[];
-extern char D_006EF778[], D_006EF7C8[];
-void func_00291148(void);
-s32 func_00523008(void *);
-s32 func_0052301C(void *);
-s32 atexit(void (*)());
+extern const char D_006EF778[]; /* "name" */
+extern const char D_006EF7C8[]; /* "note" */
+extern const char D_006EF7D8[]; /* "bgm" */
+extern const char D_006EF7E0[]; /* "se" */
+extern const char D_006EF7E8[]; /* "frameskip" */
 s32 strcmp(const char *, const char *);
 u32 strlen(const char *);
 char *strcpy(char *, const char *);
-Name func_0035AB88(const char *);
-void func_0036D610(void *, void *, void *);
+WorldName func_0035AB88(const char *);
+void func_0036D610(void **map, const WorldName *key, void *value); /* adds an entry */
 }
 
-static inline Settings *settings()
+extern "C" void func_005235B8(WorldInfoParser *self, const char **attributes)
 {
-    if (!D_0072D4B8) {
-        D_00772748.second = 0;
-        D_00772748.first = 0;
-        func_00523008(D_00772748.partA);
-        func_0052301C(D_00772748.partB);
-        /* matching device: publish the guard before registering cleanup. */
-        *(volatile s8 *)&D_0072D4B8 = 1;
-        atexit(func_00291148);
-    }
-    return &D_00772748;
-}
-
-extern "C" void func_005235B8(Output *out, const char **fields)
-{
-    Settings *s = settings();
-    for (; *fields; fields += 2) {
-        if (strcmp(fields[0], D_006EF778) == 0) {
-            out->second->names[0] = func_0035AB88(fields[1]);
-        } else if (strcmp(fields[0], D_006EF7D8) == 0) {
-            out->second->names[1] = func_0035AB88(fields[1]);
-        } else if (strcmp(fields[0], D_006EF7E0) == 0) {
-            out->second->names[2] = func_0035AB88(fields[1]);
-        } else if (strcmp(fields[0], D_006EF7E8) == 0) {
-            out->second->enabled = fields[1][0] == 't';
-        } else if (strcmp(fields[0], D_006EF7C8) == 0) {
-            out->second->text = new char[strlen(fields[1]) + 1];
-            strcpy(out->second->text, fields[1]);
+    WorldInfo *world = worldInfo();
+    for (; *attributes; attributes += 2) {
+        if (strcmp(attributes[0], D_006EF778) == 0) {
+            self->area->name = func_0035AB88(attributes[1]);
+        } else if (strcmp(attributes[0], D_006EF7D8) == 0) {
+            self->area->bgm = func_0035AB88(attributes[1]);
+        } else if (strcmp(attributes[0], D_006EF7E0) == 0) {
+            self->area->se = func_0035AB88(attributes[1]);
+        } else if (strcmp(attributes[0], D_006EF7E8) == 0) {
+            self->area->frameskip = attributes[1][0] == 't';
+        } else if (strcmp(attributes[0], D_006EF7C8) == 0) {
+            self->area->note = new char[strlen(attributes[1]) + 1];
+            strcpy(self->area->note, attributes[1]);
         }
     }
-    Second *entry = out->second;
-    entry->owner = out->first;
-    out->first->count++;
-    func_0036D610(s->partB, entry, entry);
+    AreaInfo *entry = self->area;
+    entry->stage = self->stage;
+    self->stage->areaCount++;
+    func_0036D610(&world->areasByName, &entry->name, entry);
 }

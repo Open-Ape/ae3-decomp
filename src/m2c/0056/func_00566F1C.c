@@ -5,7 +5,7 @@ M2C_UNK func_0030FFD0(void *, s32);
 s32 func_003161B8(void *, s32, u8, u8);
 M2C_UNK func_00317DFC(void *, void *);
 M2C_UNK func_00566304(void *, void *, s128, M2C_UNK, f32);
-void **_Znwj(M2C_UNK);                              /* extern */
+void **_Znwj(M2C_UNK);
 
 s32 func_00566F1C(void *arg0, s32 arg1) {
     s32 var_v0;

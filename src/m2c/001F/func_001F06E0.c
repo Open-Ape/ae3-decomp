@@ -1,14 +1,11 @@
-#include "common.h"
+#include "gs_color.h"
 
-void func_001F071C(void *);                   /* static */
+void func_001F071C(void *);
 
 typedef struct {
     s8 m0;
-#ifdef VERSION_SCPS_15096
-    s32 m8 __attribute__((aligned(16)));
-#else
-    s32 m8 __attribute__((aligned(8)));
-#endif
+    Color color;
+    s32 m8;
     s32 mC;
     s32 m10;
     s32 m14;

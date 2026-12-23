@@ -1,8 +1,7 @@
-#include "common.h"
+#include "text_command.h"
 
 // Constructor kept twice by retail: base-object copy (C2) at 0x001F03A4, complete-object copy (C1) at 0x001F0430.
-// The member at 0x10 (0x14 in the Japanese version) is an empty std::string (GCC 3.2 libstdc++ shape, placeholder
-// names); func_00626C70 = ~allocator.
+// The last member is an empty std::string (GCC 3.2 libstdc++ shape, placeholder names); func_00626C70 = ~allocator.
 struct Alloc { char pad; } __attribute__((aligned(16)));
 struct Rep {
     int length;
@@ -33,23 +32,20 @@ struct String {
     }
 };
 
+/* TextCommand with its string as a member of a class. */
 struct B_001F03A4 {
-    s32 owner;
-    s32 f4;
-#ifdef VERSION_SCPS_15096
-    u64 color; /* the older class keeps all 64 bits of the packed color */
-#else
-    s32 color;
-#endif
-    s32 size;
-    String text;
+    s32 type;
+    char *letters;
+    Color color;
+    s32 value;
+    String word;
     B_001F03A4(s32);
 };
 
-B_001F03A4::B_001F03A4(s32 parent)
+B_001F03A4::B_001F03A4(s32 kind)
 {
-    owner = parent;
-    f4 = 0;
+    type = kind;
+    letters = 0;
     color = func_003B11D0(0xFF, 0xFF, 0xFF, 0x80, 1.0f);
-    size = 10;
+    value = 10;
 }

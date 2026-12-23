@@ -1,11 +1,11 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_0020B114();                            /* extern */
-M2C_UNK func_003622A8(s32, M2C_UNK);                /* extern */
-s32 func_0037052C(s32);                             /* extern */
-M2C_UNK func_00378190(M2C_UNK **);                  /* extern */
-M2C_UNK func_0041A3B0(M2C_UNK **);                  /* extern */
+M2C_UNK func_0020B114();
+M2C_UNK func_003622A8(s32, M2C_UNK);
+s32 func_0037052C(s32);
+M2C_UNK func_00378190(M2C_UNK **);
+M2C_UNK func_0041A3B0(M2C_UNK **);
 extern M2C_UNK D_006ADC40;
 
 static inline __attribute__((always_inline)) void destroy(M2C_UNK **arg0, int release) {

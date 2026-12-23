@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void *func_003513D0();                              /* extern */
-void func_00351324(void *arg0, void *arg1);         /* static */
+void *func_003513D0();
+void func_00351324(void *arg0, void *arg1);
 
 void func_00351398(void *arg0) {
     func_00351324(arg0, func_003513D0());

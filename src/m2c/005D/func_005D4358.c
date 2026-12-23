@@ -1,12 +1,12 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_00252C38(s32);                         /* extern */
-s32 func_00252E1C();                                /* extern */
-M2C_UNK func_002801EC(s32, s32);                    /* extern */
-s32 func_00281870();                                /* extern */
-s32 func_00281994(s32);                             /* extern */
-M2C_UNK func_005D3DEC(void *);                      /* extern */
+M2C_UNK func_00252C38(s32);
+s32 func_00252E1C();
+M2C_UNK func_002801EC(s32, s32);
+s32 func_00281870();
+s32 func_00281994(s32);
+M2C_UNK func_005D3DEC(void *);
 extern M2C_UNK D_006A2E98;
 extern M2C_UNK D_006B4C48;
 

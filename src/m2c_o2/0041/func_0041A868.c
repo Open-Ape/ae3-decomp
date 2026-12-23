@@ -3,7 +3,7 @@
 extern s32 D_0069E688;
 extern s32 D_0069E68C;
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 void func_0041A830(void);
 
 static inline s32 gthread_once(s32 *once, void (*func)(void)) {
@@ -15,7 +15,7 @@ static inline s32 gthread_once(s32 *once, void (*func)(void)) {
         done = 1;
     }
     if (st) {
-        func_0043FBF0();
+        EIntr();
     }
     if (done) {
         func();

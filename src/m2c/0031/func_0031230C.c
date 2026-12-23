@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 struct Name;
-M2C_UNK func_00311318(s32, M2C_UNK);                /* extern */
+M2C_UNK func_00311318(s32, M2C_UNK);
 
 void func_0031230C(void *arg0) {
     s32 temp_a0;

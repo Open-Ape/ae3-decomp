@@ -3,6 +3,6 @@
 
 s32 func_004BCA44(void **arg0, s32 arg1, void **arg2, s8 *arg3) {
     *arg3 = 0;
-    M2C_FIELD(*arg2, void (**)(void **, s32, M2C_UNK), 0x34)(arg2, M2C_FIELD(*arg0, s32 (**)(), 8)(), 2);
+    M2C_FIELD(*arg2, void (**)(void **, s32, M2C_UNK), 0x34)(arg2, M2C_FIELD(*arg0, s32 (**)(void **), 8)(arg0), 2);
     return 0;
 }

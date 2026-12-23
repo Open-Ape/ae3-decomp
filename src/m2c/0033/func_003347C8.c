@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void *_Znwj(M2C_UNK);                               /* extern */
-M2C_UNK func_0032593C(void *, s128, s32);           /* extern */
+void *_Znwj(M2C_UNK);
+M2C_UNK func_0032593C(void *, s128, s32);
 extern M2C_UNK D_006B2DC0;
 extern s128 D_0070E720;
 extern M2C_UNK D_0070E730;

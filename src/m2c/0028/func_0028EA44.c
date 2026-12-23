@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_0028EA8C();             /* static */
+void func_0028EA8C();
 
 void func_0028EA44(s32 arg0) {
     s32 i;

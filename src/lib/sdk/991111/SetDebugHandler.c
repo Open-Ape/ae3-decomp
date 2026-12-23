@@ -2,20 +2,17 @@
 
 typedef void (*DebugHandler)(void);
 extern DebugHandler debugHandlers[] __asm__("D_006A1B78");
-extern void func_0043F980(void);
+void _kDebugException(void); /* src/asm/exception_handlers.S */
 
-/* The debug entry is 0x100 bytes into the exception vector in both releases. */
-#define DEBUG_ENTRY ((DebugHandler)((char *)func_0043F980 + 0x100))
-
-void func_00435790(int exception, DebugHandler);
-void func_004357A0(int exception, DebugHandler);
+void SetVTLBRefillHandler(int exception, DebugHandler);
+void SetVCommonHandler(int exception, DebugHandler);
 DebugHandler SetDebugHandler(unsigned exception, DebugHandler handler)
 {
     DebugHandler previous;
     if (exception - 1 >= 13) return (DebugHandler)-1;
     previous = debugHandlers[exception];
     debugHandlers[exception] = handler;
-    if (exception - 1 < 3) func_00435790(exception, DEBUG_ENTRY);
-    else func_004357A0(exception, DEBUG_ENTRY);
+    if (exception - 1 < 3) SetVTLBRefillHandler(exception, _kDebugException);
+    else SetVCommonHandler(exception, _kDebugException);
     return previous;
 }

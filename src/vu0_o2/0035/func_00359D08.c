@@ -35,6 +35,7 @@ v4sf func_00359D08(void)
         r = __builtin_mips5900_vrnext(4, R, r);
         r = __builtin_mips5900_vrnext(4, R, r);
         r = __builtin_mips5900_vrnext(4, R, r);
+        /* The original reads the W lane of r before it is set; subtracting it from itself clears it. */
         r = __builtin_mips5900_vsub(8, r, r, r);
         /* matching device: read the seed after clearing w */
         __asm__ volatile("vrget.x %0,R" : "=j"(state) : "j"(r));

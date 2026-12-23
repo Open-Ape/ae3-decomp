@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_ee_packed.h"
+#include "screen_layout.h"
 
 /* Inferred from the page, list navigation and two-quadword key copies. */
 struct Key { u128 lo, hi; };
@@ -57,13 +58,6 @@ extern Layout D_006E5868[];
 void func_001E45A0(s32, s32);
 s32 func_001E497C(s32);
 void func_001E744C(s32, s32);
-#ifdef VERSION_SCPS_15096
-void func_001E7614(s32, s128);
-#define PLACE_LABEL(label, position) func_001E7614(label, position)
-#else
-void func_001E7614(s32, s128, u8);
-#define PLACE_LABEL(label, position) func_001E7614(label, position, 0)
-#endif
 s32 func_001E8BE8(const char *, const char *, const Key *);
 void func_001F0268(s32);
 void func_0022235C(void *, s32, u8);

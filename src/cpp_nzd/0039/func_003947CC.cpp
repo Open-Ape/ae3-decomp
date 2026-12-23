@@ -33,7 +33,6 @@ struct Panel {
 extern "C" {
 int sprintf(char *, const char *, ...);
 Panel *func_002A8FFC(void *, const char *);
-/* matching device: the caller also passes the name, which the callee does not read. */
 void func_002A89A0(Panel *, const char *, f32);
 /* matching device: the caller passes the name as a pointer and the flag as a bool. */
 void func_002A88C0(Panel *, const char *, bool);

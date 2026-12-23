@@ -1,16 +1,12 @@
-#include "common.h"
+#include "text_panel.h"
 
-extern s32 func_001E4940(void *);
+s32 func_001E4940(TextLabel *);
 
-s32 func_001E497C(s32 addr)
+/* Has the text ended, by itself or by a button? */
+s32 func_001E497C(TextLabel *self)
 {
-    void *p = (void *)addr;
     s32 result = 0;
-#ifdef VERSION_SCPS_15096
-    if (((u8 **)p)[6][0xD4] || func_001E4940(p))
-#else
-    if (((u8 **)p)[6][0xE4] || func_001E4940(p))
-#endif
+    if (self->panel->ended || func_001E4940(self))
         result = 1;
     return result;
 }

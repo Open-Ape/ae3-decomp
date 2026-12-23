@@ -2,8 +2,8 @@
 #include "m2c_macros.h"
 
 void func_0035AB88(void *, void *);
-M2C_UNK func_0037D820(s32, void *);                 /* extern */
-M2C_UNK func_0037DD8C(s32, void *, s128);           /* extern */
+M2C_UNK func_0037D820(s32, void *);
+M2C_UNK func_0037DD8C(s32, void *, s128);
 extern M2C_UNK D_00719488;
 extern M2C_UNK D_00719490;
 extern M2C_UNK D_00719498;

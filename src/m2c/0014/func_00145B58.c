@@ -45,7 +45,6 @@ extern int func_0026CC60(void);
 
 extern char D_00699D38[];
 extern u8 D_00632748;
-extern void *D_006A59F8;
 extern CinemaName D_006CA490, D_006CA4B0, D_006CA4D0, D_006CA4F0, D_006CA510;
 extern char D_006CA530[], D_006C9D40[], D_006C9D50[];
 

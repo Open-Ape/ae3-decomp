@@ -1,4 +1,4 @@
-#include "common.h"
+#include "save_names.h"
 #include <stdio.h>
 
 /* Inferred from the five file reads and the directory lookup helpers. */
@@ -45,17 +45,11 @@ static inline Request *storage(void) {
     return (Request *)D_00771530;
 }
 
-/* The older version has one language and names the files directly. Its icon file is larger. */
+/* The icon file of the older version is larger. */
 #ifdef VERSION_SCPS_15096
 enum { ICON_SIZE = 0xEFB8 };
-#define FOLDER_NAME "BISCPS-15096-M00"
-#define SAVE_NAME "BISCPS-15096-M0%d"
 #else
 enum { ICON_SIZE = 0xEDE6 };
-extern const char *func_002CF278(void);
-extern const char *func_002CF2B8(void);
-#define FOLDER_NAME func_002CF278()
-#define SAVE_NAME func_002CF2B8()
 #endif
 
 static inline void clearSlots(LoadState *state) {
@@ -77,7 +71,7 @@ void func_0054DBD8(char *self) {
         ++state->step;
         break;
     case 1: {
-        const char *path = FOLDER_NAME;
+        const char *path = MGS_FOLDER_NAME;
         Request *req = storage();
         void *out = state->directory;
         func_002569E0(req, path);
@@ -110,7 +104,7 @@ void func_0054DBD8(char *self) {
             state->hasIcon = 0;
         state->mask = 0;
         for (i = 0; i < 5; ++i) {
-            sprintf(name, SAVE_NAME, i);
+            sprintf(name, MGS_SAVE_NAME, i);
             if (func_0054EC8C(self, name, state->count))
                 state->mask |= 1U << i;
             if (!func_0054ED04(self, name, state->count, 0x1000))
@@ -125,7 +119,7 @@ void func_0054DBD8(char *self) {
             state->next = 3;
             break;
         }
-        sprintf(name, SAVE_NAME, state->index);
+        sprintf(name, MGS_SAVE_NAME, state->index);
         if (func_0054EC8C(self, name, state->count)) {
             FileHeader *slot = &state->slots[state->index];
             if (func_00256A60(storage(), name, slot, sizeof(FileHeader)) & 0xFF)

@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK _ZdlPv(M2C_UNK **);                         /* extern */
-M2C_UNK func_00325A74();                            /* extern */
+M2C_UNK _ZdlPv(M2C_UNK **);
+M2C_UNK func_00325A74();
 extern void *D_006971D8;
 extern M2C_UNK D_006B2BC8;
 

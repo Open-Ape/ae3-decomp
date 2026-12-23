@@ -10,7 +10,7 @@ extern char D_00727BE0[];
 extern char D_0072C5C8[];
 
 void func_00403AF0(void);
-s32 func_004387C8(const char *fmt, ...);
+s32 scePrintf(const char *fmt, ...);
 s32 func_004326F8(char *buf, const char *fmt, va_list ap);
 
 void func_00403B00(const char *file, s32 line, const char *func, const char *fmt, ...) {
@@ -21,9 +21,9 @@ void func_00403B00(const char *file, s32 line, const char *func, const char *fmt
         func_00403AF0();
     }
     va_start(ap, fmt);
-    func_004387C8(D_00727BE0, file, line, func);
+    scePrintf(D_00727BE0, file, line, func);
     func_004326F8(buf, fmt, ap);
-    func_004387C8(buf);
-    func_004387C8(D_0072C5C8);
+    scePrintf(buf);
+    scePrintf(D_0072C5C8);
     __asm__ volatile("break 0");
 }

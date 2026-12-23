@@ -3,7 +3,7 @@
 
 f32 fabsf(f32);
 
-f32 func_00331D18(f32, f32);                        /* extern */
+f32 func_00331D18(f32, f32);
 
 f32 func_00331E8C(void *arg0, f32 fparg0, f32 fparg1) {
     f32 var_f1;

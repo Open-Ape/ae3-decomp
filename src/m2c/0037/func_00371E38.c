@@ -1,11 +1,11 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_002716BC();                                /* extern */
-s32 func_00271764();                                /* extern */
-s8 func_003713F8();                      /* extern */
-void *func_0041B800(s32);                 /* extern */
-void func_005BEF2C(void *, void *);              /* extern */
+s32 func_002716BC();
+s32 func_00271764();
+s8 func_003713F8();
+void *func_0041B800(s32);
+void func_005BEF2C(void *, void *);
 
 void *func_00371E38(void *arg0) {
     void *var_s0;

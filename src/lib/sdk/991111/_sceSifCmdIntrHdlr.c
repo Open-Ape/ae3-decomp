@@ -26,7 +26,7 @@ typedef struct {
 
 extern SifCmdData D_0076A518;
 
-s32 func_00435ED0(void);
+s32 isceSifSetDChain(void);
 
 static inline void *set_gp(void *gp) {
     void *old;
@@ -62,7 +62,7 @@ s32 _sceSifCmdIntrHdlr(void)
         } while (--i);
     }
 
-    func_00435ED0();
+    isceSifSetDChain();
 
     vh = (volatile SifCmdHeader *)packet;
     if (vh->cid < 0) {

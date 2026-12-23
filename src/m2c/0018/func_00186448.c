@@ -2,8 +2,8 @@
 #include "m2c_macros.h"
 
 struct Name;
-struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);   /* extern */
-s128 func_004C1B3C(s32, s128, s128, s128 *);      /* extern */
+struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);
+s128 func_004C1B3C(s32, s128, s128, s128 *);
 
 s128 func_00186448(void *arg0, s128 arg1) {
     s128 sp0;

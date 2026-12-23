@@ -9,7 +9,7 @@ typedef struct _Bigint {
 struct _reent;
 
 extern _Bigint *_Balloc(struct _reent *, int);
-extern void func_00434040(struct _reent *, _Bigint *);
+extern void _Bfree(struct _reent *, _Bigint *);
 /* Declared with a non-standard type, as in the neighbouring libc file
    func_00432A30.c: the library was built without builtin memcpy, and this
    keeps GCC from treating the call as __builtin_memcpy. */
@@ -36,7 +36,7 @@ _Bigint *_multadd(struct _reent *ptr, _Bigint *b, int m, int a)
         if (wds >= b->_maxwds) {
             b1 = _Balloc(ptr, b->_k + 1);
             memcpy(&b1->_sign, &b->_sign, b->_wds * sizeof(int) + 2 * sizeof(int));
-            func_00434040(ptr, b);
+            _Bfree(ptr, b);
             b = b1;
         }
         b->_x[wds++] = a;

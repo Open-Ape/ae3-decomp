@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_00159C04(s32 arg0);                       /* static */
+void func_00159C04(s32 arg0);
 extern s32 D_006354CC;
 
 void func_00159BEC(void) {

@@ -1,6 +1,6 @@
 #include "cinema_state.h"
 
-extern void *D_006A59F8, *D_006A5AA8;
+extern void *D_006A5AA8;
 extern f32 D_00731134, D_00731138;
 extern void func_0013273C(void *, f32, f32, f32);
 extern void func_0014D800(int);

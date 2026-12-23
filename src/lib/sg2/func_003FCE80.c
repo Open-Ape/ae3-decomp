@@ -18,14 +18,14 @@ typedef struct {
 } SgTrack;
 
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 s32 func_00403118(void *);
 s32 sh_next_class(void);
 s32 sh_iterator(void);
 s32 func_00403808(s32);
 SgTrack *func_00403410(s32);
 s32 func_003F90D0(s32);
-s32 func_004387C8(const char *);
+s32 scePrintf(const char *);
 s32 func_003FC6F8(s32);
 s32 func_003FC268(s32);
 s32 func_003FD380(s32);
@@ -64,7 +64,7 @@ void func_003FCE80(void) {
             func_003FC268(it);
         } else if (t->done == 0 && t->mode == 1 && t->frames >= 31) {
             t->done = t->mode;
-            func_004387C8(D_00727828);
+            scePrintf(D_00727828);
             func_003FC6F8(it);
             func_003FC268(it);
         }
@@ -114,6 +114,6 @@ void func_003FCE80(void) {
         D_0072C640 = 0;
     }
     if (old) {
-        func_0043FBF0();
+        EIntr();
     }
 }

@@ -5,14 +5,14 @@
 
 extern s32 D_00697D6C;
 extern s32 D_00697D60;
-extern s32 func_00435A40(s32 thid);
+extern s32 iCancelWakeupThread(s32 thid);
 extern s32 iWakeupThread(s32 thid);
 
 /* INTC handler: count, then wake the waiting thread. */
 s32 func_0035F4C4(s32 cause)
 {
     D_00697D6C++;
-    func_00435A40(D_00697D60);
+    iCancelWakeupThread(D_00697D60);
     iWakeupThread(D_00697D60);
     ExitHandler();
     return 0;

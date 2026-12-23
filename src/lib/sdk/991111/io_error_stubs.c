@@ -8,7 +8,7 @@ static inline int ioError(void)
     return -1;
 }
 
-int func_004361A0(int fd, void *buffer, int count)
+int _open(int fd, void *buffer, int count)
 {
     return ioError();
 }

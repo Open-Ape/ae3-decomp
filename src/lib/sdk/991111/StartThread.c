@@ -8,11 +8,11 @@ typedef struct {
     u32 otherAttributes[8];
 } ThreadStatus;
 
-int func_004365B0(void);
+int QueryIntrContext(void);
 int DIntr(void);
-int func_0043FBF0(void);
-int func_004359E0(int thread, ThreadStatus *status);
-int func_00435900(int thread, void *argument);
+int EIntr(void);
+int ReferThreadStatus(int thread, ThreadStatus *status);
+int _StartThread(int thread, void *argument);
 
 int StartThread(int thread, void *argument)
 {
@@ -20,15 +20,15 @@ int StartThread(int thread, void *argument)
     int result;
     u8 *context;
 
-    if (func_004365B0() || !DIntr())
+    if (QueryIntrContext() || !DIntr())
         return -1;
-    result = func_004359E0(thread, &status);
+    result = ReferThreadStatus(thread, &status);
     if (result < 0) {
-        func_0043FBF0();
+        EIntr();
         return result;
     }
     if (status.status != 0x10) { /* THS_DORMANT */
-        func_0043FBF0();
+        EIntr();
         return -1;
     }
     context = status.stack + status.stackSize - 0x2a0;
@@ -49,6 +49,6 @@ int StartThread(int thread, void *argument)
         ".endr"
         : : "r"(context), "r"(argument) : "$8", "memory");
 
-    func_0043FBF0();
-    return func_00435900(thread, argument);
+    EIntr();
+    return _StartThread(thread, argument);
 }

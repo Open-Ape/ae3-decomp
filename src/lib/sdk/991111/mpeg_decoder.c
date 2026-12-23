@@ -82,7 +82,7 @@ typedef struct { u8 reserved[8]; int frameNumber; u8 reserved00C[0x34]; Decoder 
 
 u32 _sceMpegNextBit(Decoder *state, int count);
 void _extensionAndUserData(Decoder *state);
-void waitIpu(Decoder *state) __asm__("func_00412108");
+void _waitIpuIdle_00412108(Decoder *state);
 void _sceMpegError(Decoder *state, const char *message);
 extern const char unsupportedChroma[] __asm__("D_00728730");
 extern const char unsupportedProfile[] __asm__("D_00728758");
@@ -96,7 +96,7 @@ int _decodeOrSkipFrame(Mpeg *, int, int);
 
 int sceSnprintf(char *, int, const char *, ...);
 int DIntr(void);
-int enableInterrupts(void) __asm__("func_0043FBF0");
+int EIntr(void);
 int sceIpuSync(int, int);
 extern const char invalidSkippedMb[] __asm__("D_00728640");
 void _sequenceHeader(Decoder *);
@@ -104,11 +104,11 @@ extern const char bdecError[] __asm__("D_00728530");
 #define REG32(address) (*(volatile u32 *)(address))
 typedef struct { int type; const char *message; } ErrorEvent;
 int _sceMpegDispatchMpegCallback(Mpeg *mpeg, void *event);
-void printError(const char *message) __asm__("func_0040D540");
+void _ErrMessage(const char *message);
 
-void waitCommand(Decoder *) __asm__("func_0040FFD8");
+void _waitIpuIdle_0040FFD8(Decoder *);
 u64 _sceMpegWaitIpuIdle64(Decoder *);
-void skipBits(Decoder *, int) __asm__("func_00412140");
+void _flushBuf_00412140(Decoder *, int);
 
 void _motionVector(Decoder *, int *, int *, int, int, int, int, int);
 void _dispRefImage(Decoder *, RefPicture *, int);
@@ -138,7 +138,7 @@ void _clearEach(Decoder *s)
     REG32(0x1000d400) = 0;
     REG32(0x1000f590) = REG32(0x1000f520) & ~0x10000u;
     if (enabled)
-        enableInterrupts();
+        EIntr();
     REG32(0x1000b020) = 0;
     REG32(0x1000b420) = 0;
     REG32(0x1000d420) = 0;
@@ -202,18 +202,18 @@ void _groupOfPicturesHeader(Decoder *s)
 void _quantMatrixExtension(Decoder *s)
 {
     if ((s->hasIntraMatrix = _sceMpegNextBit(s, 1)) != 0) {
-        waitIpu(s);
+        _waitIpuIdle_00412108(s);
         IPU_COMMAND = 0x50000000;
         s->ipuCommand = 0x50000000;
         s->ipuPending = 1;
-        waitIpu(s);
+        _waitIpuIdle_00412108(s);
     }
     if ((s->hasNonIntraMatrix = _sceMpegNextBit(s, 1)) != 0) {
-        waitIpu(s);
+        _waitIpuIdle_00412108(s);
         IPU_COMMAND = 0x58000000;
         s->ipuCommand = 0x50000000;
         s->ipuPending = 1;
-        waitIpu(s);
+        _waitIpuIdle_00412108(s);
     }
     if (_sceMpegNextBit(s, 1))
         _sceMpegError(s, intraChromaError);
@@ -245,10 +245,10 @@ void _pictureDisplayExtension(Decoder *s)
 void flushByteBoundary(Decoder *s)
 {
     int count;
-    waitIpu(s);
+    _waitIpuIdle_00412108(s);
     count = (0 - (REG32(0x10002020) & 7)) & 7;
     if (count)
-        skipBits(s, count);
+        _flushBuf_00412140(s, count);
 }
 
 int sceMpegGetPicture(Mpeg *mpeg, void *output, int blocks)
@@ -300,7 +300,7 @@ void _sceMpegError(Decoder *s, const char *message)
         event.message = message;
         _sceMpegDispatchMpegCallback(mpeg, &event);
     } else {
-        printError(message);
+        _ErrMessage(message);
     }
 }
 
@@ -329,7 +329,7 @@ int _copyrightExtension(Decoder *s)
 u32 _sceMpegPeepBit(Decoder *s, int count)
 {
     if (s->ipuPending || s->bitCount < count) {
-        waitCommand(s);
+        _waitIpuIdle_0040FFD8(s);
         IPU_COMMAND = 0x40000000;
         s->ipuPending = 0;
         s->ipuCommand = 0x40000000;
@@ -342,7 +342,7 @@ u32 _sceMpegPeepBit(Decoder *s, int count)
 void _sceMpegFlushBuf(Decoder *s, int count)
 {
     u32 command;
-    waitCommand(s);
+    _waitIpuIdle_0040FFD8(s);
     command = count | 0x40000000u;
     IPU_COMMAND = command;
     s->ipuCommand = command & 0xf0000000;
@@ -424,7 +424,7 @@ int _sceMpegFlush(Mpeg *mpeg)
     return result;
 }
 
-MpegHandler func_00408EE8(Mpeg *mpeg, int type, MpegHandler handler, void *argument)
+MpegHandler sceMpegAddCallback(Mpeg *mpeg, int type, MpegHandler handler, void *argument)
 {
     Decoder *s = mpeg->state;
     MpegHandler old = s->callbacks[type].handler;
@@ -465,7 +465,7 @@ int _sceMpegDispatchMpegCbNodata(Mpeg *mpeg)
 
 typedef struct { u32 start, size, next; } MpegArena;
 extern const char exhaustedArena[] __asm__("D_00728468");
-void *func_004092F8(Decoder *s, MpegArena *arena, u32 size, u32 align)
+void *_sceMpegAlalcAlloc(Decoder *s, MpegArena *arena, u32 size, u32 align)
 {
     u32 address = ((arena->next + align - 1) / align) * align;
     if (address + size <= arena->start + arena->size) {
@@ -535,7 +535,7 @@ void receiveDataFromIPU(void *dest, int bytes)
     REG32(0x1000b020) = bytes >> 4;
     REG32(0x1000b000) = 0x100;
     if (enabled)
-        enableInterrupts();
+        EIntr();
 }
 
 void sceIpuInit(void);
@@ -548,7 +548,7 @@ int sceMpegInit(void)
     REG32(0x1000b400) &= ~0x100u;
     REG32(0x1000f590) = REG32(0x1000f520) & ~0x10000u;
     if (enabled)
-        enableInterrupts();
+        EIntr();
     {
         volatile u32 *fromIpu = (volatile u32 *)0x1000b020;
         u32 *toIpu = (u32 *)0x1000b420;
@@ -569,7 +569,7 @@ void _sceMpegStopIpuDma(void)
     REG32(0x1000b400) = 0;
     REG32(0x1000f590) = REG32(0x1000f520) & ~0x10000u;
     if (enabled)
-        enableInterrupts();
+        EIntr();
     REG32(0x1000b020) = 0;
     REG32(0x1000b420) = 0;
     IPU_CONTROL = 0x40000000;
@@ -590,14 +590,14 @@ void _sceMpegErrorBdec(Decoder *s)
     REG32(0x1000b000) = 0;
     REG32(0x1000f590) = REG32(0x1000f520) & ~0x10000u;
     if (enabled)
-        enableInterrupts();
+        EIntr();
     REG32(0x1000b020) = 0;
 }
 
 u32 _sceMpegNextBit(Decoder *s, int count)
 {
     u32 result, command;
-    waitCommand(s);
+    _waitIpuIdle_0040FFD8(s);
     if (s->ipuPending || s->bitCount < count) {
         IPU_COMMAND = 0x40000000;
         s->ipuPending = 0;
@@ -758,7 +758,7 @@ void _pictureHeader(Decoder *s)
         s->backwardFCode = _sceMpegNextBit(s, 3);
     }
     while (_sceMpegNextBit(s, 1))
-        skipBits(s, 8);
+        _flushBuf_00412140(s, 8);
     _extensionAndUserData(s);
     lastTemporal = wrapped = 0;
     if (s->pictureType != 3 && temporal) {
@@ -778,7 +778,7 @@ int _sceMpegNextHeader(Decoder *s)
         if (s->endOfStream) return -1;
         flushByteBoundary(s);
         while (_sceMpegPeepBit(s, 24) != 1 && !s->endOfStream)
-            skipBits(s, 8);
+            _flushBuf_00412140(s, 8);
         switch (_sceMpegNextBit(s, 32)) {
         case 0x1b3:
             _sequenceHeader(s);

@@ -2,8 +2,8 @@
 #include "m2c_macros.h"
 
 void func_003466E4(void *, s32, s32);
-M2C_UNK _ZdlPv(void *);                             /* extern */
-M2C_UNK func_00325A74(void *);                      /* extern */
+M2C_UNK _ZdlPv(void *);
+M2C_UNK func_00325A74(void *);
 extern void *D_006971D8;
 extern M2C_UNK D_006B2B10;
 

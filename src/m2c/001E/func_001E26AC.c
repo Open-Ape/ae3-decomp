@@ -1,7 +1,6 @@
-#include "common.h"
-#include "m2c_macros.h"
+#include "text_letter.h"
 
-void func_001E26AC(void *arg0, f32 fparg0, f32 fparg1) {
-    M2C_FIELD(arg0, f32 *, 0x18) = fparg0;
-    M2C_FIELD(arg0, f32 *, 0x1C) = fparg1;
+void func_001E26AC(LetterSprite *sprite, f32 width, f32 height) {
+    sprite->width = width;
+    sprite->height = height;
 }

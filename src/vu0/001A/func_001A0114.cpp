@@ -81,7 +81,7 @@ static inline v4sf normalized(v4sf v)
     return d;
 }
 
-extern "C" s128 func_0019EDF4();
+extern "C" s128 func_0019EDF4(void *);
 extern "C" Words func_0019DB3C(const v4sf *, s32, f32);
 
 struct Self {
@@ -119,7 +119,7 @@ extern "C" int func_001A0114(Self *p)
         D_00733B28 = 1;
     }
     Name name;
-    v4sf start = (v4sf)func_0019EDF4();
+    v4sf start = (v4sf)func_0019EDF4(p);
     p->hit = (Words)start;
     v4sf dir = normalized(__builtin_mips5900_vsub(15, p->body->pos, start, start));
     v4sf target = __builtin_mips5900_vmulf(15, dir, p->param->distance, dir);

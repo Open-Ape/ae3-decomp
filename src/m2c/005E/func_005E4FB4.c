@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK *func_00101584();             /* extern */
-M2C_UNK *func_0044E280();                        /* extern */
+M2C_UNK *func_00101584();
+M2C_UNK *func_0044E280();
 
 typedef struct Node5E4 { struct Node5E4 *next; struct Node5E4 *prev; s32 pad; } Node5E4;
 

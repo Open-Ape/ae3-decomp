@@ -20,7 +20,7 @@ int _decodeOrSkip(Mpeg *, int, int);
 int _sceMpegNextHeader(Decoder *);
 int _sceMpegFlush(Mpeg *);
 void _sceMpegError1(Decoder *, const char *, u32);
-void logMessage(const char *) __asm__("func_004387C8");
+void scePrintf(const char *);
 extern const char misalignedImage[] __asm__("D_00728370");
 extern const char abortedStream[] __asm__("D_007283B0");
 extern const char abortedPicture[] __asm__("D_007283F0");
@@ -36,7 +36,7 @@ int _getpic(Mpeg *mpeg)
         return -1;
     }
     if (s->endOfStream) {
-        logMessage(abortedStream);
+        scePrintf(abortedStream);
         return -1;
     }
     s->pictureReady = 0;
@@ -68,7 +68,7 @@ int _getpic(Mpeg *mpeg)
             break;
         }
         if (s->endOfStream) {
-            logMessage(abortedPicture);
+            scePrintf(abortedPicture);
             return -1;
         }
     if (s->pictureReady || s->flushed) break;

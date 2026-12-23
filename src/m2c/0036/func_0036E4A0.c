@@ -17,7 +17,7 @@ extern Header *D_00744DB4;
 extern Header *D_00744DB8;
 
 s32 DIntr(void);
-void func_0043FBF0(void);
+void EIntr(void);
 void *func_0036E178(void *, char *, char *);
 void *func_0036E368(u32);
 void func_0036E8B8(void *);
@@ -35,12 +35,12 @@ void *func_0036E4A0(void *ap, u32 nbytes)
 
     if (!bp) {
         if (intr)
-            func_0043FBF0();
+            EIntr();
         return 0;
     }
     if (nbytes == 0) {
         if (intr)
-            func_0043FBF0();
+            EIntr();
         func_0036E8B8(ap);
         return 0;
     }
@@ -92,6 +92,6 @@ void *func_0036E4A0(void *ap, u32 nbytes)
         D_00744DB8 = D_00744DB4;
     }
     if (intr)
-        func_0043FBF0();
+        EIntr();
     return ap;
 }

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_00627E60(); /* extern */
+s32 func_00627E60();
 
 void **func_005B3DA4(void **out, void **tree, void *key) {
     void *candidate = *tree;

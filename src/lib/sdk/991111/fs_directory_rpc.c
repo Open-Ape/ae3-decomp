@@ -83,13 +83,13 @@ Iob *get_iob(s32 fd);
 Iob *new_iob(void);
 s32 sceFsInit(void);
 s32 use_iob_cnt(void);
-s32 func_0043AB70(void);
-s32 lockFs(s32 command) __asm__("func_0043A840");
-s32 unlockFs(void) __asm__("func_0043A870");
-s32 createSema(SemaParam *) __asm__("func_00435AE0");
-s32 deleteSema(s32) __asm__("func_00435AF0");
-s32 waitSema(s32) __asm__("func_00435B20");
-s32 signalSema(s32) __asm__("func_00435B00");
+s32 _fs_version(void);
+s32 _sceFsWaitS(s32 command);
+s32 _sceFsSigSema(void);
+s32 CreateSema(SemaParam *);
+s32 DeleteSema(s32);
+s32 WaitSema(s32);
+s32 SignalSema(s32);
 s32 sceFsSifCallRpc(void *, s32, s32, void *, s32, void *, s32, void *, void *, s32);
 void sceSifWriteBackDCache(void *, s32);
 
@@ -124,33 +124,33 @@ s32 sceDclose(s32 fd) {
     s32 ok;
 
     iob = get_iob(fd);
-    lockFs(10);
+    _sceFsWaitS(10);
     if (initialized == 0 || iob == NULL || iob->mode == 0) {
-        unlockFs();
+        _sceFsSigSema();
         return -9;
     }
     rd->fd = iob->fd;
     sp.max_count = 1;
     sp.option = (u32)closeSemaName;
     sp.init_count = 0;
-    sema = createSema(&sp);
+    sema = CreateSema(&sp);
     rd->reply.sema = sema;
     rd->reply.rbuf = &result;
     rd->reply.rsize = 4;
     if (sceFsSifCallRpc(client, 10, 0, rd, 0x14, response, 4, 0, 0, 0) < 0) {
-        deleteSema(sema);
-        unlockFs();
+        DeleteSema(sema);
+        _sceFsSigSema();
         return -11;
     }
     iob->mode = 0;
     ok = *(s32 *)((u32)response | 0x20000000);
-    unlockFs();
+    _sceFsSigSema();
     if (ok == 0) {
-        deleteSema(sema);
+        DeleteSema(sema);
         return -11;
     }
-    waitSema(sema);
-    deleteSema(sema);
+    WaitSema(sema);
+    DeleteSema(sema);
     if (result < 0) {
         return result;
     }
@@ -166,9 +166,9 @@ s32 sceDread(s32 fd, void *entry) {
     s32 ok;
 
     iob = get_iob(fd);
-    lockFs(11);
+    _sceFsWaitS(11);
     if (initialized == 0 || iob == NULL || iob->mode == 0) {
-        unlockFs();
+        _sceFsSigSema();
         return -9;
     }
     rd->fd = iob->fd;
@@ -176,23 +176,23 @@ s32 sceDread(s32 fd, void *entry) {
     sp.max_count = 1;
     sp.option = (u32)readSemaName;
     sp.init_count = 0;
-    sema = createSema(&sp);
+    sema = CreateSema(&sp);
     rd->reply.sema = sema;
     rd->reply.rbuf = &result;
     rd->reply.rsize = 4;
     if (sceFsSifCallRpc(client, 11, 0, rd, sizeof(*rd), response, 4, 0, 0, 0) < 0) {
-        waitSema(sema);
-        unlockFs();
+        WaitSema(sema);
+        _sceFsSigSema();
         return -11;
     }
     ok = *(s32 *)((u32)response | 0x20000000);
-    unlockFs();
+    _sceFsSigSema();
     if (ok == 0) {
-        deleteSema(sema);
+        DeleteSema(sema);
         return -11;
     }
-    waitSema(sema);
-    deleteSema(sema);
+    WaitSema(sema);
+    DeleteSema(sema);
     return result;
 }
 
@@ -203,7 +203,7 @@ s32 sceAddDrv(void *driver) {
     s32 sema;
     s32 ok;
 
-    lockFs(15);
+    _sceFsWaitS(15);
     if (!initialized) {
         sceFsInit();
     }
@@ -211,23 +211,23 @@ s32 sceAddDrv(void *driver) {
     sp.max_count = 1;
     sp.option = (u32)addDriverSemaName;
     sp.init_count = 0;
-    sema = createSema(&sp);
+    sema = CreateSema(&sp);
     rd->reply.sema = sema;
     rd->reply.rbuf = &result;
     rd->reply.rsize = 4;
     if (sceFsSifCallRpc(client, 15, 0, rd, sizeof(*rd), response, 4, 0, 0, 0) < 0) {
-        deleteSema(sema);
-        unlockFs();
+        DeleteSema(sema);
+        _sceFsSigSema();
         return -11;
     }
     ok = *(s32 *)((u32)response | 0x20000000);
-    unlockFs();
+    _sceFsSigSema();
     if (ok == 0) {
-        deleteSema(sema);
+        DeleteSema(sema);
         return -11;
     }
-    waitSema(sema);
-    deleteSema(sema);
+    WaitSema(sema);
+    DeleteSema(sema);
     return result;
 }
 
@@ -239,7 +239,7 @@ s32 _sceCallCode(const char *name, s32 code) {
     s32 ok;
     s32 i;
 
-    lockFs(code);
+    _sceFsWaitS(code);
     if (initialized == 0) {
         sceFsInit();
     }
@@ -251,48 +251,48 @@ s32 _sceCallCode(const char *name, s32 code) {
     sp.max_count = 1;
     sp.option = (u32)pathSemaName;
     sp.init_count = 0;
-    sema = createSema(&sp);
+    sema = CreateSema(&sp);
     rd->reply.rbuf = &result;
     rd->reply.sema = sema;
     rd->reply.rsize = 4;
     if (sceFsSifCallRpc(client, code, 0, &request, i + 0xD, response, 4, 0, 0, 0) < 0) {
-        deleteSema(sema);
-        unlockFs();
+        DeleteSema(sema);
+        _sceFsSigSema();
         return -11;
     }
     ok = *(s32 *)((u32)response | 0x20000000);
-    unlockFs();
+    _sceFsSigSema();
     if (ok == 0) {
-        deleteSema(sema);
+        DeleteSema(sema);
         return -11;
     }
-    waitSema(sema);
-    deleteSema(sema);
+    WaitSema(sema);
+    DeleteSema(sema);
     return result;
 }
 
 s32 sceDopen(const char *path) {
     Iob *iob;
     s32 result;
-    lockFs(9);
+    _sceFsWaitS(9);
     if (!initialized)
         sceFsInit();
-    unlockFs();
+    _sceFsSigSema();
     iob = new_iob();
     if (!iob)
         return -19;
     result = _sceCallCode(path, 9);
     if (result < 0) {
-        waitSema(D_006A1828);
+        WaitSema(D_006A1828);
         iob->mode = 0;
-        signalSema(D_006A1828);
+        SignalSema(D_006A1828);
         return result;
     }
     {
-        waitSema(D_006A1828);
+        WaitSema(D_006A1828);
         iob->fd = result;
         result = iob - D_0076D4C0;
-        signalSema(D_006A1828);
+        SignalSema(D_006A1828);
     }
     return result;
 }
@@ -305,7 +305,7 @@ s32 sceSymlink(const char *name, const char *target) {
     s32 ok;
     s32 i;
 
-    lockFs(0x11);
+    _sceFsWaitS(0x11);
     if (initialized == 0) {
         sceFsInit();
     }
@@ -320,23 +320,23 @@ s32 sceSymlink(const char *name, const char *target) {
     sp.max_count = 1;
     sp.option = (u32)linkSemaName;
     sp.init_count = 0;
-    sema = createSema(&sp);
+    sema = CreateSema(&sp);
     rd->reply.rbuf = &result;
     rd->reply.sema = sema;
     rd->reply.rsize = 4;
     if (sceFsSifCallRpc(client, 0x18, 0, &request, sizeof(*rd), response, 4, 0, 0, 0) < 0) {
-        deleteSema(sema);
-        unlockFs();
+        DeleteSema(sema);
+        _sceFsSigSema();
         return -11;
     }
     ok = *(s32 *)((u32)response | 0x20000000);
-    unlockFs();
+    _sceFsSigSema();
     if (ok == 0) {
-        deleteSema(sema);
+        DeleteSema(sema);
         return -11;
     }
-    waitSema(sema);
-    deleteSema(sema);
+    WaitSema(sema);
+    DeleteSema(sema);
     return result;
 }
 
@@ -348,7 +348,7 @@ s32 sceRename(const char *name, const char *target) {
     s32 ok;
     s32 i;
 
-    lockFs(0x11);
+    _sceFsWaitS(0x11);
     if (initialized == 0) {
         sceFsInit();
     }
@@ -363,24 +363,24 @@ s32 sceRename(const char *name, const char *target) {
     sp.max_count = 1;
     sp.option = (u32)renameSemaName;
     sp.init_count = 0;
-    sema = createSema(&sp);
+    sema = CreateSema(&sp);
     rd->reply.rbuf = &result;
     rd->reply.sema = sema;
     rd->reply.rsize = 4;
     sceSifWriteBackDCache(&request, sizeof(*rd));
     if (sceFsSifCallRpc(client, 0x11, 0, &request, sizeof(*rd), response, 4, 0, 0, 0) < 0) {
-        deleteSema(sema);
-        unlockFs();
+        DeleteSema(sema);
+        _sceFsSigSema();
         return -11;
     }
     ok = *(s32 *)((u32)response | 0x20000000);
-    unlockFs();
+    _sceFsSigSema();
     if (ok == 0) {
-        deleteSema(sema);
+        DeleteSema(sema);
         return -11;
     }
-    waitSema(sema);
-    deleteSema(sema);
+    WaitSema(sema);
+    DeleteSema(sema);
     return result;
 }
 
@@ -392,7 +392,7 @@ s32 sceReadlink(const char *name, char *out, u32 size) {
     s32 ok;
     s32 i;
 
-    lockFs(0x11);
+    _sceFsWaitS(0x11);
     if (initialized == 0) {
         sceFsInit();
     }
@@ -408,74 +408,74 @@ s32 sceReadlink(const char *name, char *out, u32 size) {
     sp.max_count = 1;
     sp.option = (u32)readlinkSemaName;
     sp.init_count = 0;
-    sema = createSema(&sp);
+    sema = CreateSema(&sp);
     rd->reply.rbuf = &result;
     rd->reply.sema = sema;
     rd->reply.rsize = 4;
     if (sceFsSifCallRpc(client, 0x19, 0, &request, 0x80C, response, 4, 0, 0, 0) < 0) {
-        deleteSema(sema);
-        unlockFs();
+        DeleteSema(sema);
+        _sceFsSigSema();
         return -11;
     }
     ok = *(s32 *)((u32)response | 0x20000000);
-    unlockFs();
+    _sceFsSigSema();
     if (ok == 0) {
-        deleteSema(sema);
+        DeleteSema(sema);
         return -11;
     }
-    waitSema(sema);
-    deleteSema(sema);
+    WaitSema(sema);
+    DeleteSema(sema);
     return result;
 }
 
 s32 sceFsSetIopPrio(s32 priority) {
     s32 ok;
-    lockFs(0xFD);
+    _sceFsWaitS(0xFD);
     if (initialized == 0)
         sceFsInit();
-    if (func_0043AB70()) {
-        unlockFs();
+    if (_fs_version()) {
+        _sceFsSigSema();
         return -65540;
     }
     if (use_iob_cnt()) {
-        unlockFs();
+        _sceFsSigSema();
         return -16;
     }
     request.config[0] = priority;
     if (sceFsSifCallRpc(client, 0xFD, 0, request.config, 8, response, 4, 0, 0, 0) < 0) {
-        unlockFs();
+        _sceFsSigSema();
         return -11;
     }
     ok = *(s32 *)((u32)response | 0x20000000);
-    unlockFs();
+    _sceFsSigSema();
     return ok;
 }
 
 s32 sceFsSetIopBuf(u32 bytes, u32 count) {
     s32 ok;
-    lockFs(0xFE);
+    _sceFsWaitS(0xFE);
     if (initialized == 0)
         sceFsInit();
-    if (func_0043AB70()) {
-        unlockFs();
+    if (_fs_version()) {
+        _sceFsSigSema();
         return -65540;
     }
     if (use_iob_cnt()) {
-        unlockFs();
+        _sceFsSigSema();
         return -16;
     }
     if ((bytes & 0x3FFF) || !bytes || bytes >= 0x100000 || !count || count > 32) {
-        unlockFs();
+        _sceFsSigSema();
         return -22;
     }
     request.config[0] = bytes;
     request.config[1] = count;
     if (sceFsSifCallRpc(client, 0xFE, 0, request.config, 8, response, 4, 0, 0, 0) < 0) {
-        unlockFs();
+        _sceFsSigSema();
         return -11;
     }
     ok = *(s32 *)((u32)response | 0x20000000);
-    unlockFs();
+    _sceFsSigSema();
     return ok;
 }
 
@@ -487,7 +487,7 @@ s32 sceFormat(const char *name, const char *target, const u8 *options, s32 size)
     s32 ok;
     s32 i;
 
-    lockFs(0xe);
+    _sceFsWaitS(0xe);
     if (initialized == 0) {
         sceFsInit();
     }
@@ -504,7 +504,7 @@ s32 sceFormat(const char *name, const char *target, const u8 *options, s32 size)
         }
     }
     if (size > 1024) {
-        unlockFs();
+        _sceFsSigSema();
         return -7;
     }
     for (i = 0; i < size; ++i)
@@ -513,24 +513,24 @@ s32 sceFormat(const char *name, const char *target, const u8 *options, s32 size)
     sp.max_count = 1;
     sp.option = (u32)formatSemaName;
     sp.init_count = 0;
-    sema = createSema(&sp);
+    sema = CreateSema(&sp);
     rd->reply.rbuf = &result;
     rd->reply.sema = sema;
     rd->reply.rsize = 4;
     sceSifWriteBackDCache(&request, sizeof(*rd));
     if (sceFsSifCallRpc(client, 0xe, 0, &request, sizeof(*rd), response, 4, 0, 0, 0) < 0) {
-        deleteSema(sema);
-        unlockFs();
+        DeleteSema(sema);
+        _sceFsSigSema();
         return -11;
     }
     ok = *(s32 *)((u32)response | 0x20000000);
-    unlockFs();
+    _sceFsSigSema();
     if (ok == 0) {
-        deleteSema(sema);
+        DeleteSema(sema);
         return -11;
     }
-    waitSema(sema);
-    deleteSema(sema);
+    WaitSema(sema);
+    DeleteSema(sema);
     return result;
 }
 
@@ -542,7 +542,7 @@ s32 sceMount(const char *name, const char *target, s32 flags, const u8 *options,
     s32 ok;
     s32 i;
 
-    lockFs(0x14);
+    _sceFsWaitS(0x14);
     if (initialized == 0) {
         sceFsInit();
     }
@@ -555,7 +555,7 @@ s32 sceMount(const char *name, const char *target, s32 flags, const u8 *options,
         rd->target[0x3FF] = 0;
     }
     if (size > 1024) {
-        unlockFs();
+        _sceFsSigSema();
         return -7;
     }
     for (i = 0; i < size; ++i)
@@ -565,24 +565,24 @@ s32 sceMount(const char *name, const char *target, s32 flags, const u8 *options,
     sp.max_count = 1;
     sp.option = (u32)mountSemaName;
     sp.init_count = 0;
-    sema = createSema(&sp);
+    sema = CreateSema(&sp);
     rd->reply.rbuf = &result;
     rd->reply.sema = sema;
     rd->reply.rsize = 4;
     sceSifWriteBackDCache(&request, sizeof(*rd));
     if (sceFsSifCallRpc(client, 0x14, 0, &request, sizeof(*rd), response, 4, 0, 0, 0) < 0) {
-        deleteSema(sema);
-        unlockFs();
+        DeleteSema(sema);
+        _sceFsSigSema();
         return -11;
     }
     ok = *(s32 *)((u32)response | 0x20000000);
-    unlockFs();
+    _sceFsSigSema();
     if (ok == 0) {
-        deleteSema(sema);
+        DeleteSema(sema);
         return -11;
     }
-    waitSema(sema);
-    deleteSema(sema);
+    WaitSema(sema);
+    DeleteSema(sema);
     return result;
 }
 
@@ -599,9 +599,9 @@ int sceRead(int fd, void *buffer, int length)
     int ret;
 
     iob = get_iob(fd);
-    lockFs(2);
+    _sceFsWaitS(2);
     if (initialized == 0 || iob == 0 || (mode = iob->mode) == 0) {
-        unlockFs();
+        _sceFsSigSema();
         return -9;
     }
     arg->fd = iob->fd;
@@ -611,13 +611,13 @@ int sceRead(int fd, void *buffer, int length)
     sp.max_count = 1;
     sp.init_count = 0;
     sp.option = (u32)readFileSemaName;
-    sema = createSema(&sp);
+    sema = CreateSema(&sp);
     flags = mode;
     arg->reply.sema = sema;
     arg->reply.rbuf = &result;
     arg->reply.rsize = 4;
     if (flags & 0x8000) {
-        waitSema(asyncSema);
+        WaitSema(asyncSema);
         for (i = 0; i < 32; i++) {
             if (asyncRequests[i] == -1) {
                 asyncRequests[i] = arg->reply.sema;
@@ -625,28 +625,28 @@ int sceRead(int fd, void *buffer, int length)
                 break;
             }
         }
-        signalSema(asyncSema);
+        SignalSema(asyncSema);
     }
     if (!(mode & 0x20000000))
         sceSifWriteBackDCache(buffer, length);
     sceSifWriteBackDCache(arg, sizeof(*arg));
     if (sceFsSifCallRpc(client, 2, 0, &request, sizeof(*arg), response, 4, 0, 0, flags & 0x8000) < 0) {
-        deleteSema(sema);
-        unlockFs();
+        DeleteSema(sema);
+        _sceFsSigSema();
         return -11;
     }
     ret = *(int *)((u32)response | 0x20000000);
-    unlockFs();
+    _sceFsSigSema();
     if (ret == 0) {
-        deleteSema(sema);
+        DeleteSema(sema);
         return -11;
     }
     if (flags & 0x8000) {
-        deleteSema(sema);
+        DeleteSema(sema);
         return 0;
     }
-    waitSema(sema);
-    deleteSema(sema);
+    WaitSema(sema);
+    DeleteSema(sema);
     return result;
 }
 
@@ -665,9 +665,9 @@ int sceWrite(int fd, unsigned char *buffer, int length)
     int prefix;
 
     iob = get_iob(fd);
-    lockFs(3);
+    _sceFsWaitS(3);
     if (initialized == 0 || iob == 0 || (mode = iob->mode) == 0) {
-        unlockFs();
+        _sceFsSigSema();
         return -9;
     }
     arg->fd = iob->fd;
@@ -677,13 +677,13 @@ int sceWrite(int fd, unsigned char *buffer, int length)
     sp.max_count = 1;
     sp.init_count = 0;
     sp.option = (u32)writeFileSemaName;
-    sema = createSema(&sp);
+    sema = CreateSema(&sp);
     flags = mode;
     arg->reply.sema = sema;
     arg->reply.rbuf = &result;
     arg->reply.rsize = 4;
     if (flags & 0x8000) {
-        waitSema(asyncSema);
+        WaitSema(asyncSema);
         for (i = 0; i < 32; i++) {
             if (asyncRequests[i] == -1) {
                 asyncRequests[i] = arg->reply.sema;
@@ -691,7 +691,7 @@ int sceWrite(int fd, unsigned char *buffer, int length)
                 break;
             }
         }
-        signalSema(asyncSema);
+        SignalSema(asyncSema);
     }
     if (((u32)buffer & 15) == 0)
         prefix = 0;
@@ -706,22 +706,22 @@ int sceWrite(int fd, unsigned char *buffer, int length)
     for (j = 0; j < prefix; ++j)
         arg->prefix[j] = buffer[j];
     if (sceFsSifCallRpc(client, 3, 0, &request, sizeof(*arg), response, 4, 0, 0, flags & 0x8000) < 0) {
-        deleteSema(sema);
-        unlockFs();
+        DeleteSema(sema);
+        _sceFsSigSema();
         return -11;
     }
     ret = *(int *)((u32)response | 0x20000000);
-    unlockFs();
+    _sceFsSigSema();
     if (ret == 0) {
-        deleteSema(sema);
+        DeleteSema(sema);
         return -11;
     }
     if (flags & 0x8000) {
-        deleteSema(sema);
+        DeleteSema(sema);
         return 0;
     }
-    waitSema(sema);
-    deleteSema(sema);
+    WaitSema(sema);
+    DeleteSema(sema);
     return result;
 }
 
@@ -738,9 +738,9 @@ long long sceLseek64(int fd, long long offset, int whence)
     int ret;
 
     iob = get_iob(fd);
-    lockFs(0x16);
+    _sceFsWaitS(0x16);
     if (initialized == 0 || iob == 0 || (mode = iob->mode) == 0) {
-        unlockFs();
+        _sceFsSigSema();
         return -9;
     }
     arg->fd = iob->fd;
@@ -750,13 +750,13 @@ long long sceLseek64(int fd, long long offset, int whence)
     sp.max_count = 1;
     sp.init_count = 0;
     sp.option = (u32)seek64SemaName;
-    sema = createSema(&sp);
+    sema = CreateSema(&sp);
     flags = mode;
     arg->reply.sema = sema;
     arg->reply.rbuf = &result;
     arg->reply.rsize = 8;
     if (flags & 0x8000) {
-        waitSema(asyncSema);
+        WaitSema(asyncSema);
         for (i = 0; i < 32; i++) {
             if (asyncRequests[i] == -1) {
                 asyncRequests[i] = arg->reply.sema;
@@ -764,25 +764,25 @@ long long sceLseek64(int fd, long long offset, int whence)
                 break;
             }
         }
-        signalSema(asyncSema);
+        SignalSema(asyncSema);
     }
     if (sceFsSifCallRpc(client, 0x16, 0, &request, sizeof(*arg), response, 4, 0, 0, flags & 0x8000) < 0) {
-        deleteSema(sema);
-        unlockFs();
+        DeleteSema(sema);
+        _sceFsSigSema();
         return -11;
     }
     ret = *(int *)((u32)response | 0x20000000);
-    unlockFs();
+    _sceFsSigSema();
     if (ret == 0) {
-        deleteSema(sema);
+        DeleteSema(sema);
         return -11;
     }
     if (flags & 0x8000) {
-        deleteSema(sema);
+        DeleteSema(sema);
         return 0;
     }
-    waitSema(sema);
-    deleteSema(sema);
+    WaitSema(sema);
+    DeleteSema(sema);
     return result;
 }
 
@@ -795,7 +795,7 @@ s32 sceDevctl(const char *name, int command, const unsigned char *input, u32 inp
     s32 rpcCommand;
     s32 i;
 
-    lockFs(0x17);
+    _sceFsWaitS(0x17);
     if (initialized == 0) {
         sceFsInit();
     }
@@ -804,17 +804,17 @@ s32 sceDevctl(const char *name, int command, const unsigned char *input, u32 inp
         rd->name[0x3FF] = 0;
     }
     if (inputSize > 1024 || outputSize > 1024) {
-        unlockFs();
+        _sceFsSigSema();
         return -22;
     }
     if (command == 0x4601) {
         const u32 *parameters = (const u32 *)input;
         if (parameters[1] == 0) {
-            unlockFs();
+            _sceFsSigSema();
             return 0;
         }
         if (parameters[3] == 0) {
-            unlockFs();
+            _sceFsSigSema();
             return -22;
         }
     }
@@ -825,7 +825,7 @@ s32 sceDevctl(const char *name, int command, const unsigned char *input, u32 inp
     sp.max_count = 1;
     sp.option = (u32)deviceSemaName;
     sp.init_count = 0;
-    sema = createSema(&sp);
+    sema = CreateSema(&sp);
     rd->reply.rbuf = &result;
     rd->reply.sema = sema;
     rd->reply.rsize = 4;
@@ -840,18 +840,18 @@ s32 sceDevctl(const char *name, int command, const unsigned char *input, u32 inp
     }
     sceSifWriteBackDCache(&request, sizeof(*rd));
     if (sceFsSifCallRpc(client, rpcCommand, 0, &request, sizeof(*rd), response, 4, 0, 0, 0) < 0) {
-        deleteSema(sema);
-        unlockFs();
+        DeleteSema(sema);
+        _sceFsSigSema();
         return -11;
     }
     ok = *(s32 *)((u32)response | 0x20000000);
-    unlockFs();
+    _sceFsSigSema();
     if (ok == 0) {
-        deleteSema(sema);
+        DeleteSema(sema);
         return -11;
     }
-    waitSema(sema);
-    deleteSema(sema);
+    WaitSema(sema);
+    DeleteSema(sema);
     return result;
 }
 
@@ -860,7 +860,7 @@ typedef struct { PowerHandler handler; void *argument; } PowerRecord;
 extern PowerRecord powerOff __asm__("D_0076D740");
 extern void *savedGp __asm__("D_0076D780");
 int DIntr(void);
-int enableInterrupts(void) __asm__("func_0043FBF0");
+int EIntr(void);
 
 PowerHandler scePowerOffHandler(PowerHandler callback, void *argument)
 {
@@ -868,7 +868,7 @@ PowerHandler scePowerOffHandler(PowerHandler callback, void *argument)
     PowerHandler previous;
     register void *gp __asm__("$28");
     int enabled;
-    lockFs(27);
+    _sceFsWaitS(27);
     if (!initialized)
         sceFsInit();
     enabled = DIntr();
@@ -877,8 +877,8 @@ PowerHandler scePowerOffHandler(PowerHandler callback, void *argument)
     record->handler = callback;
     savedGp = gp;
     if (enabled)
-        enableInterrupts();
-    unlockFs();
+        EIntr();
+    _sceFsSigSema();
     return previous;
 }
 
@@ -889,12 +889,12 @@ s32 use_iob_cnt(void)
     Iob *iob;
     s32 count = 0;
     _sceFsIobSemaMK();
-    waitSema(D_006A1828);
+    WaitSema(D_006A1828);
     for (iob = D_0076D4C0; iob < D_0076D4C0 + 32; iob++) {
         if (iob->mode)
             ++count;
     }
-    signalSema(D_006A1828);
+    SignalSema(D_006A1828);
     return count;
 }
 
@@ -913,7 +913,7 @@ s32 sceIoctl(int fd, int command, void *argument)
     SemaParam sp;
     s32 result, sema, ok, i;
     iob = get_iob(fd);
-    lockFs(5);
+    _sceFsWaitS(5);
     __asm__("" : : "r"(pending));
     *slot = argument;
     {
@@ -923,14 +923,14 @@ s32 sceIoctl(int fd, int command, void *argument)
             sceFsInit();
     }
     if (!iob || !iob->mode) {
-        unlockFs();
+        _sceFsSigSema();
         return -9;
     }
     rd->reserved[0] = 0;
     rd->reserved[1] = 0;
     switch (command) {
     case POLL_ASYNC:
-        waitSema(asyncSema);
+        WaitSema(asyncSema);
         for (i = 0; i < 32; ++i) {
             if (asyncRequests[i] != -1)
                 break;
@@ -939,16 +939,16 @@ s32 sceIoctl(int fd, int command, void *argument)
             *ioctlResult = 0;
         else
             *ioctlResult = 1;
-        signalSema(asyncSema);
-        unlockFs();
+        SignalSema(asyncSema);
+        _sceFsSigSema();
         return 0;
     case 2:
         *(s32 *)argument = *(s32 *)((u32)&ioReplies[ringSlot] | 0x20000000);
-        unlockFs();
+        _sceFsSigSema();
         return 0;
     case 3:
         *(s64 *)argument = *(s64 *)((u32)&ioReplies[ringSlot] | 0x20000000);
-        unlockFs();
+        _sceFsSigSema();
         return 0;
     }
     rd->fd = iob->fd;
@@ -962,23 +962,23 @@ s32 sceIoctl(int fd, int command, void *argument)
     sp.max_count = 1;
     sp.option = (u32)ioctlSemaName;
     sp.init_count = 0;
-    sema = createSema(&sp);
+    sema = CreateSema(&sp);
     rd->reply.sema = sema;
     rd->reply.rbuf = &result;
     rd->reply.rsize = 4;
     sceSifWriteBackDCache(&request, sizeof(*rd));
     if (sceFsSifCallRpc(client, 5, 0, &request, sizeof(*rd), response, 4, 0, 0, 0) < 0) {
-        deleteSema(sema);
-        unlockFs();
+        DeleteSema(sema);
+        _sceFsSigSema();
         return -11;
     }
     ok = *(s32 *)((u32)response | 0x20000000);
-    unlockFs();
+    _sceFsSigSema();
     if (ok == 0) {
-        deleteSema(sema);
+        DeleteSema(sema);
         return -11;
     }
-    waitSema(sema);
-    deleteSema(sema);
+    WaitSema(sema);
+    DeleteSema(sema);
     return result;
 }

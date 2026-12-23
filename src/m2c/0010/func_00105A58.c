@@ -1,6 +1,6 @@
 #include "common.h"
 
-f32 func_00105A18(s32, s32);                        /* extern */
+f32 func_00105A18(s32, s32);
 
 void func_00105A58(f32 *arg0, s32 arg1, s32 arg2) {
     s32 i;

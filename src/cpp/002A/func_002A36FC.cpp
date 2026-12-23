@@ -1,5 +1,6 @@
 #include "m2c_ee_packed.h"
 #include "quadword_pair.h"
+#include "screen_layout.h"
 
 /* Inferred from the group name and the three message tables. */
 struct MessageMonitor {
@@ -14,11 +15,6 @@ s32 func_003704E8(s32);
 void func_001F0268(void *);
 s32 func_001E8BE8(const char *, const char *, QuadwordPair);
 void func_001E744C(void *, s32);
-#ifdef VERSION_SCPS_15096
-void func_001E7614(void *, m2c_ee_v4si);
-#else
-void func_001E7614(void *, m2c_ee_v4si, u8);
-#endif
 extern char D_006F4D60[], D_006F4D68[], D_006F4D78[], D_006F4D88[];
 extern char D_006F4D98[], D_006F4DA8[], D_006F4DB8[], D_006F4DC8[];
 extern char D_006F4DD8[], D_006F4DE8[], D_006F4DF8[], D_006F4E08[];
@@ -82,12 +78,6 @@ extern "C" void func_002A36FC(MessageMonitor *monitor, u8 clear)
 
     if ((u8)func_0037052C(monitor->handle)) {
         func_001E744C((void *)func_003704E8(monitor->handle), 1);
-#ifdef VERSION_SCPS_15096
-        func_001E7614((void *)func_003704E8(monitor->handle),
-                      (m2c_ee_v4si)m2c_ee_vec4_bits(72, 298, 1, 0));
-#else
-        func_001E7614((void *)func_003704E8(monitor->handle),
-                      (m2c_ee_v4si)m2c_ee_vec4_bits(72, 298, 1, 0), 0);
-#endif
+        PLACE_LABEL(func_003704E8(monitor->handle), m2c_ee_vec4_bits(72, 298, 1, 0));
     }
 }

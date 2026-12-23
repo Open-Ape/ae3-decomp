@@ -6,7 +6,7 @@ extern s8 D_0072CC40;
 extern M2C_UNK *D_0072CF98;
 
 M2C_UNK **func_004BD3C4(void **arg0) {
-    M2C_FIELD(*arg0, void (**)(), 4)();
+    M2C_FIELD(*arg0, void (**)(void **), 4)(arg0);
     if (D_0072CC40 == 0) {
         D_0072CF98 = &D_006A9EE0;
         D_0072CC40 = 1;

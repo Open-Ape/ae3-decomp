@@ -11,7 +11,7 @@ typedef struct {
 } Sg2Voice;
 
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 s32 func_00400848(s32);
 s32 func_00400900(s32);
 extern Sg2Voice D_0074B700[48];
@@ -36,6 +36,6 @@ void func_003FF698(s32 arg0, s32 arg1, s32 arg2) {
         D_0072C650[i < 24 ? 0 : 1] |= (i < 24) ? (1 << i) : (1 << (i - 24));
     }
     if (old) {
-        func_0043FBF0();
+        EIntr();
     }
 }

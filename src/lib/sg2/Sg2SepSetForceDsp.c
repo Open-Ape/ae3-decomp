@@ -32,7 +32,7 @@ s32 func_003F8FF0(s32, s32);
 s32 func_00403478(s32, void *);
 s32 func_003FC268(s32);
 s32 func_003F63C0(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 s32 func_003FC290(s32, s32, s32, s32);
 
 extern u8 D_007277E0[];
@@ -70,7 +70,7 @@ s32 Sg2SepSetForceDsp(s32 vab, s32 prog, s32 flags, s32 dsp, s32 port)
     func_00403408();
 end:
     if (intr != 0) {
-        func_0043FBF0();
+        EIntr();
     }
     return id;
 ok:

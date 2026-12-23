@@ -62,7 +62,7 @@ s32 func_0035FE34(void *) throw();
 s32 func_00360040(void *, s32, void *, s32) throw();
 s32 func_003F6440(void *, s32, s32) throw();
 int func_003F64B8(s32) throw();
-s32 func_0043DF80(void *) throw();
+s32 sceSifFreeIopHeap(void *) throw();
 extern void *D_006B3EB0 __attribute__((weak));
 extern s32 D_00697F10;
 extern s32 D_006981D8;
@@ -276,7 +276,7 @@ extern "C" void func_00369964(Loader *self)
             if (self->remain > 0) {
                 self->sub = 0;
             } else {
-                func_0043DF80(e->iop);
+                sceSifFreeIopHeap(e->iop);
                 self->mgr->state = 5;
                 self->mgr->cnt = 0;
             }

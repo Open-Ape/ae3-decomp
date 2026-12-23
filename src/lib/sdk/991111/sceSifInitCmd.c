@@ -37,16 +37,16 @@ extern SifCmdHandlerData D_0076A540[32];
 extern s32 D_0076A6C0[32];
 
 void DIntr(void);
-void func_0043FBF0(void);
-void func_00435D60(s32);
-void func_00435EC0(void);
-s32 func_004357F0(s32, void *, s32);
-s32 func_004366F8(s32);
-u32 func_00435EF0(u32);
-u32 func_00435EE0(u32, u32);
-s32 func_00438E28(u32, void *, s32, void *, void *, s32);
-void func_004388E8(void *, void *);
-void func_004388C8(void *, void *);
+void EIntr(void);
+void FlushCache(s32);
+void sceSifSetDChain(void);
+s32 AddDmacHandler(s32, void *, s32);
+s32 EnableDmac(s32);
+u32 sceSifGetReg(u32);
+u32 sceSifSetReg(u32, u32);
+s32 sceSifSendCmd(u32, void *, s32, void *, void *, s32);
+void _change_addr(void *, void *);
+void _set_sreg(void *, void *);
 void _sceSifCmdIntrHdlr(void);
 
 void sceSifInitCmd(void) {
@@ -54,7 +54,7 @@ void sceSifInitCmd(void) {
 
     DIntr();
     if (D_006A1790 != 0) {
-        func_0043FBF0();
+        EIntr();
         return;
     }
     D_006A1790 = 1;
@@ -73,32 +73,32 @@ void sceSifInitCmd(void) {
     for (i = 0; i < 32; i++) {
         D_0076A6C0[i] = 0;
     }
-    D_0076A540[0].func = func_004388E8;
+    D_0076A540[0].func = _change_addr;
     D_0076A540[0].data = &D_0076A518;
-    D_0076A540[1].func = func_004388C8;
+    D_0076A540[1].func = _set_sreg;
     D_0076A540[1].data = &D_0076A518;
-    func_0043FBF0();
-    func_00435D60(0);
+    EIntr();
+    FlushCache(0);
     if (*(volatile u32 *)0x1000E010 & 0x20) {
         *(volatile u32 *)0x1000E010 = 0x20;
     }
     if (!(*(volatile u32 *)0x1000C000 & 0x100)) {
-        func_00435EC0();
+        sceSifSetDChain();
     }
-    D_0076A514 = func_004357F0(5, _sceSifCmdIntrHdlr, 0);
-    func_004366F8(5);
-    D_0076A518.iopbuf = (void *)func_00435EF0(0x80000000);
+    D_0076A514 = AddDmacHandler(5, _sceSifCmdIntrHdlr, 0);
+    EnableDmac(5);
+    D_0076A518.iopbuf = (void *)sceSifGetReg(0x80000000);
     if (D_0076A518.iopbuf != 0) {
         D_0076A500.buf = D_0076A440;
-        func_00438E28(0x80000000, &D_0076A500, 0x14, 0, 0, 0);
+        sceSifSendCmd(0x80000000, &D_0076A500, 0x14, 0, 0, 0);
         return;
     }
-    while (!(func_00435EF0(4) & 0x20000)) {
+    while (!(sceSifGetReg(4) & 0x20000)) {
     }
-    D_0076A518.iopbuf = (void *)func_00435EF0(2);
-    func_00435EE0(0x80000000, (u32)D_0076A518.iopbuf);
-    func_00435EE0(0x80000001, (u32)&D_0076A518);
+    D_0076A518.iopbuf = (void *)sceSifGetReg(2);
+    sceSifSetReg(0x80000000, (u32)D_0076A518.iopbuf);
+    sceSifSetReg(0x80000001, (u32)&D_0076A518);
     D_0076A500.buf = D_0076A440;
     D_0076A500.unkC = 0;
-    func_00438E28(0x80000002, &D_0076A500, 0x14, 0, 0, 0);
+    sceSifSendCmd(0x80000002, &D_0076A500, 0x14, 0, 0, 0);
 }

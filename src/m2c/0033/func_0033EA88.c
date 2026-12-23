@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-f32 *func_005AC960(s32);                            /* extern */
+f32 *func_005AC960(s32);
 extern void **D_00697CF0;
 extern s128 D_00710DB0;
 

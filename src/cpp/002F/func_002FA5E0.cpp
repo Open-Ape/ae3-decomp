@@ -1,5 +1,6 @@
 /* The option screen of the two-player ape fist game: rounds, time and life, with a camera and a menu cursor. */
 #include "common.h"
+#include "screen_layout.h"
 
 typedef int v4si __attribute__((vector_size(16)));
 
@@ -171,7 +172,6 @@ u8 func_001E7470(void *);
 void func_001E7484(void *, s32);
 void func_001E7490(void *, s32);
 /* matching device: the matched definition types the vector as v4si. */
-void func_001E7510(void *, s128);
 /* matching device: the matched definition types the vector as v4si. */
 void func_001E7708(void *, s128);
 /* matching device: the matched definition takes the name by value; it is passed by address either way. */
@@ -194,19 +194,11 @@ void *func_0038AA78(Pad *, s32);
 void *func_0055520C(Obj *, const char *, Handler, s32);
 }
 
-/* Places on a screen of 512 x 448. The Japanese version places a text by pixels, the later versions by parts of the
-   screen. The lines of the list go by parts of the screen in all versions, but only the Japanese one asks for its
-   height. */
+/* The lines of the list go by parts of the screen in all versions, but only the Japanese one asks for its height. */
 #ifdef VERSION_SCPS_15096
-extern "C" {
-extern s32 D_00649DC4; /* screen height */
-void func_001E7614(void *, s128);
-}
-#define PLACE_TEXT(text, x, y) func_001E7614(text, Vec4(x, y, 1.0f, 1.0f))
 #define LINE_PLACE(y) ((y) / D_00649DC4)
 #else
 extern "C" s32 D_006354CC; /* language */
-#define PLACE_TEXT(text, x, y) func_001E7510(text, Vec4((x) * (1.0f / 512.0f), (y) * (1.0f / 448.0f), 1.0f, 1.0f))
 #define LINE_PLACE(y) ((y) * (1.0f / 448.0f))
 #endif
 
@@ -584,7 +576,7 @@ extern "C" void func_002FA5E0(Obj *self, Step *step)
                     func_001E7484(item.text(), 1);
                     func_001E7490(item.text(), 0);
 #ifdef VERSION_SCPS_15096
-                    func_001E7614(item.text(), positions[i][j].v);
+                    PLACE_LABEL(item.text(), positions[i][j].v);
 #else
                     func_001E7510(item.text(), (positions[language][i] + j)->v);
                     func_001E7708(item.text(), (scales[language][i] + j)->v);

@@ -29,7 +29,7 @@ extern Mgr D_00771798;
 s32 func_00159E10(void);
 s32 sprintf(char *buf, const char *fmt, ...);
 void func_0049A688(Mgr *m);
-s32 func_00435D60(s32);
+s32 FlushCache(s32);
 s32 func_001DA940(Mgr *m, s32 *id, const char *path, FileInfo *info);
 #ifdef VERSION_SCPS_15096
 s32 func_001DAC20(Mgr *m, s32 *id, const char *path, void *buf, s32 a, s32 size);
@@ -72,14 +72,14 @@ void Preference::initialize()
     sprintf(path, D_006CCB10, D_0063526C);
     m = GetMgr();
     s32 *pid = &id;
-    func_00435D60(0);
+    FlushCache(0);
     if (!func_001DA940(m, pid, path, &info) || !func_001DA880(m, id, 1, 0) || !GetRes(m, id, &res))
         res = -1;
     func_001DB798(m, id);
     if (res < 0)
         return;
     buf = func_0036EDAC(info.size, D_006CCB28, D_006CCAE8);
-    func_00435D60(0);
+    FlushCache(0);
 #ifdef VERSION_SCPS_15096
     if (!func_001DAC20(m, pid, path, buf, 0, info.size) || !func_001DA880(m, id, 1, 0) || !GetRes(m, id, &res))
         res = -1;

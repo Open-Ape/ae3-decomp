@@ -5,9 +5,12 @@
 
 ## Names
 
-- `config/symbol_addrs.txt` holds known names. 466 Sony SDK / C library functions were named by
-  `tools/name_sdk_functions.py` (code hash against PS2Recomp's symbol database; ambiguous names and matches under 64
-  bytes are left out). Re-run splat after adding names so `asm/` uses them.
+- `config/symbol_addrs.txt` holds known names. 811 Sony SDK / C library functions were named by
+  `tools/name_sdk_functions.py`: 466 long ones by their code hash in PS2Recomp's symbol database alone, 345 short ones
+  (`--short`) by hash, SDK release and place among the functions of the same library. Where that left two names or more,
+  the text of an error message or the way the function is used decided; such a line says "and use". Names of open source
+  libraries (newlib, libgcc, Lua, ...) come from their sources. Re-run splat after adding names so `asm/` uses them.
+- A static function that several library files have (`setup`, `Copy`) carries its address as well: `setup_0043F460`.
 - The tools find a function's address from its name (`tools/symbols.py`), so a matched function counts the same
   whether it is called `func_XXXXXXXX` or has a real name.
 - Calls to C library functions the compiler knows as built-ins (`memcpy`, `strcpy`, ...) can compile differently once

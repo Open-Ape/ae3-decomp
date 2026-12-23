@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_0043FBA0();                                /* extern */
-M2C_UNK func_0043FBF0();                            /* extern */
-s32 func_003FBCE8(); /* static */
+s32 func_0043FBA0();
+M2C_UNK EIntr();
+s32 func_003FBCE8();
 extern s32 (*D_0072C610)(void *, s32, s32, s32);
 extern M2C_UNK (*D_00746E40)();
 extern M2C_UNK D_00746EC0;
@@ -29,7 +29,7 @@ s32 func_003F6768(s32 arg0) {
     M2C_FIELD(temp_s1, s32 *, 4) = temp_a2;
     func_003FBCE8((temp_t6 & 0x100) ? 0xD : 0xC, arg0, temp_a2, 0);
     if (temp_s4 != 0) {
-        func_0043FBF0();
+        EIntr();
     }
     return 0;
 }

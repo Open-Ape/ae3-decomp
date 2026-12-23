@@ -23,10 +23,10 @@ extern char D_0072B388[];
 extern char D_0072B3A0[];
 extern char D_0072B3B8[];
 
-int func_00438848(const char *fmt, ...);
-int func_00436EE0(int s, void *buf, unsigned short len);
-int func_00436F18(int s, void *buf, unsigned short len);
-void func_00437020(TtyQueue *q);
+int kprintf(const char *fmt, ...);
+int sceDeci2ExRecv(int s, void *buf, unsigned short len);
+int sceDeci2ExSend(int s, void *buf, unsigned short len);
+void QueuePeekWriteDone(TtyQueue *q);
 
 void sceTtyHandler(int event, int param, TtyInfo *info)
 {
@@ -38,26 +38,26 @@ void sceTtyHandler(int event, int param, TtyInfo *info)
     case 2:
         if (param != 0) {
             if (info->rlen + param > 0x140) {
-                func_00438848(D_0072B360);
+                kprintf(D_0072B360);
             }
-            param = func_00436EE0(info->socket, info->rbuf + info->rlen, param);
+            param = sceDeci2ExRecv(info->socket, info->rbuf + info->rlen, param);
             if (param < 0) {
-                func_00438848(D_0072B388);
+                kprintf(D_0072B388);
             }
             info->rlen += param;
         } else {
             hdr = info->rbuf;
             for (param = 12; param < *(unsigned short *)hdr; param++) {
                 *info->q->wp = info->rbuf[param];
-                func_00437020(info->q);
+                QueuePeekWriteDone(info->q);
             }
             info->rlen = 0;
         }
         break;
     case 3:
-        n = func_00436F18(info->socket, info->wptr, info->wlen);
+        n = sceDeci2ExSend(info->socket, info->wptr, info->wlen);
         if (n < 0) {
-            func_00438848(D_0072B3A0, n);
+            kprintf(D_0072B3A0, n);
             info->busy = 0;
         } else {
             info->wptr += n;
@@ -66,7 +66,7 @@ void sceTtyHandler(int event, int param, TtyInfo *info)
         break;
     case 4:
         if (info->wlen != 0) {
-            func_00438848(D_0072B3B8, info->wlen);
+            kprintf(D_0072B3B8, info->wlen);
         }
         info->busy = 0;
         break;

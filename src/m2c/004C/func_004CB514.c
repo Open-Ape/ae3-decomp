@@ -1,5 +1,4 @@
-#include "common.h"
-#include "m2c_macros.h"
+#include "text_panel.h"
 
 void func_001E34E8(s32, f32, f32);
 void func_001E3510(s32, int);
@@ -8,7 +7,8 @@ s32 func_0037052C(s32);
 
 extern f32 D_006DBBB4;
 
-void func_004CB514(void *self) {
+/* Puts the letters of a reading side by side above the middle of their word. */
+void func_004CB514(TextPanel *self) {
     f32 spacing;
     f32 left;
     s32 id;
@@ -17,10 +17,10 @@ void func_004CB514(void *self) {
     u32 i;
 
     i = 0;
-    spacing = M2C_FIELD(self, f32 *, 0x138) * 12.0f;
-    s32 count = M2C_FIELD(self, s32 **, 0x68) - M2C_FIELD(self, s32 **, 0x64);
-    left = M2C_FIELD(self, f32 *, 0x60) - spacing * (f32)count * 0.5f
-         + M2C_FIELD(self, f32 *, 0x1B4);
+    spacing = self->style.readingSpacing * 12.0f;
+    s32 count = self->reading.last - self->reading.first;
+    left = self->wordMiddle - spacing * (f32)count * 0.5f
+         + self->style.readingX;
     goto test;
 visit:
     {
@@ -36,7 +36,7 @@ visit:
         i += 1;
     }
 test:
-    begin = M2C_FIELD(self, s32 **, 0x64);
-    if (i < (u32)(M2C_FIELD(self, s32 **, 0x68) - begin))
+    begin = self->reading.first;
+    if (i < (u32)(self->reading.last - begin))
         goto visit;
 }

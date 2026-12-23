@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s128 *func_002564AC();           /* extern */
-void *func_00268AA4();                        /* extern */
-s32 func_00275ED4();                 /* extern */
+s128 *func_002564AC();
+void *func_00268AA4();
+s32 func_00275ED4();
 
 s128 *func_00277D0C(void *arg0, s32 arg1, s128 *arg2) {
     s128 *var_s1;

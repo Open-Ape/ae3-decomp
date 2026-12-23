@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 *func_00238BF8();                               /* extern */
+s32 *func_00238BF8();
 struct Name;
 
 s32 func_00317764(u128 arg0) {

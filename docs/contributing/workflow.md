@@ -128,8 +128,7 @@ they are compiled code and match from C.
 - **Names.** Most functions and variables are only known by their address. A name needs a reason that others can check
   ([style.md](style.md)).
 - **Types.** About half of the sources still use the placeholder types of the decompiler (`M2C_FIELD`, `M2C_UNK`), and
-  prototypes differ between files: some calls leave out arguments that the callee reads, because the bytes are the
-  same either way. Shared headers with the real structs replace both.
+  prototypes differ between files. Shared headers with the real structs replace both.
 - **Devices.** Replace a matching device by the plain form that gives the same code, and take a function out of a
   folder with an extra option if it matches without.
 - **Data.** The tables, strings and other data of the game are not in the sources. Defining them, in the order of the
@@ -168,8 +167,13 @@ These patterns come from functions that were a few instructions off.
   vtable into `t6`; the same call written directly gives `t7`.
 - **Function-local statics.** Guard byte, initialisation, guard = 1: a `*(volatile s8 *)&guard = 1` store keeps
   retail's order.
-- **Tail calls that retail does not take.** A wrapper with `jal` and an epilogue where the C gives `j`: the callee
-  returns a narrower type (`u8`), or the call stands in a destructor (g++ never makes a tail call there).
+- **Tail calls that retail does not take.** A wrapper with `jal` and an epilogue where the C gives `j`. Three causes
+  are known:
+  - Several calls share one exit: one variable for the result and one `return` at the end
+    (`T *r; if (c) r = f(); else r = g(); return r;`), not a `return` in each branch.
+  - The callee returns a narrower type (`bool`, `u8`). Use this only where the value really is one. A pointer or a
+    number declared as `u8` gives the same bytes here and loses its upper bits on every other machine.
+  - The call stands in a destructor (g++ never makes a tail call there).
 - **Constants.** A constant enters the function's list when the source first needs it. A block that ends up last in
   the executable can have come first in the source, and a statement that was written twice and merged later counts at
   its first copy.

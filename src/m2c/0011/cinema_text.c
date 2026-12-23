@@ -1438,34 +1438,12 @@ void func_0013D7B8(void) {
         func_0013296C(cinema(), func_0013D990);
 }
 
-/* The clock of the cinema mode. */
-typedef struct {
-    int unk0;
-    f32 seconds;
-    int unk8, unkC;
-    int frame;
-    int unk14;
-#ifndef VERSION_SCPS_15096
-    f32 frame_f; /* the frame as a float; the Japanese version does not keep it */
-#endif
-} CinemaClock;
-
-extern CinemaClock *D_006A59F8;
 extern void *D_006A5AB0;
 extern u8 D_007306EC;
 extern void func_0013B0B4(void);
 extern int func_001162BC(void *);
 extern void func_0013B238(int);
 extern void func_0013B4C8(void);
-
-static inline void set_clock(int frame) {
-    CinemaClock *clock = D_006A59F8;
-    clock->frame = frame;
-    clock->seconds = (frame + 1) * 0.016666666f;
-#ifndef VERSION_SCPS_15096
-    clock->frame_f = frame;
-#endif
-}
 
 void func_0013B2D0(void) {
     if (start(cinema())) {

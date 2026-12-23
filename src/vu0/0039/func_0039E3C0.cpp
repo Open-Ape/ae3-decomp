@@ -14,7 +14,11 @@ struct Matrix {
 };
 struct Name { s128 lo, hi; };
 /* The handle is copied as one unaligned word. */
-struct Handle { char id[4]; };
+/* The nontrivial copy returns it through a hidden pointer, the first parameter in the definition of func_0016563C. */
+struct Handle {
+    char id[4];
+    Handle(const Handle &h) { *this = h; }
+};
 struct Part { u8 pad[0x70]; };
 struct Owner {
     u8 pad0[0x30];
@@ -61,7 +65,7 @@ s32 func_003A62AC(void *);
 s32 func_003A62B8(void *, s128 *, f32 *);
 void func_00276274(void *, s128, f32);
 void func_002762A0(void *);
-s32 func_003A6A90(void *);
+u8 func_003A6A90(void *);
 s32 func_003A6A38(void *, s128 *, f32 *);
 void *func_0015BDE0();
 void *func_0015BA58(void *, s32);

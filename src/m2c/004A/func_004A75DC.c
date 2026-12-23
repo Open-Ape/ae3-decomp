@@ -4,6 +4,6 @@
 extern s32 D_0063DA98;
 
 void func_004A75DC(void **arg0) {
-    M2C_FIELD(*arg0, void (**)(), 0x48)();
+    M2C_FIELD(*arg0, void (**)(void **), 0x48)(arg0);
     D_0063DA98 -= 1;
 }

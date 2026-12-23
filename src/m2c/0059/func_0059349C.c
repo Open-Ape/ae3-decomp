@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_00352A6C();                      /* extern */
+M2C_UNK func_00352A6C();
 extern M2C_UNK D_006A2E98;
 extern M2C_UNK D_006B28B8;
 

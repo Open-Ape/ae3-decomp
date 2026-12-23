@@ -1,6 +1,6 @@
 #include "common.h"
 
-f32 func_0036DEC8(f32);                             /* extern */
+f32 func_0036DEC8(f32);
 extern f32 D_0071CA88;
 extern f32 D_0071CA8C;
 

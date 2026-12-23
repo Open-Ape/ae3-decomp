@@ -1,7 +1,7 @@
 /* matching device: -fforce-addr to preserve the menu address */
 #include "common.h"
 
-extern int D_006A3638, D_006A3878, D_006A5B48, D_006A5B78, D_006A3848, D_006A5B18;
+extern int D_006A3638, D_006A5B78;
 
 struct Menu;
 struct Control { u8 state; };

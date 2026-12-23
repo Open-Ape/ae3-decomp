@@ -1,8 +1,8 @@
 #include "common.h"
 
 int DIntr(void);
-int enableInterrupts(void) __asm__("func_0043FBF0");
-int setTimerMode(u32) __asm__("func_00440490");
+int EIntr(void);
+int SetT2_MODE(u32);
 typedef struct Counter {
     struct Counter *next;
     u32 reserved;
@@ -13,7 +13,7 @@ typedef struct Counter {
 typedef struct { u8 reserved[0x10]; int used; Counter *freeList; u32 reserved18; volatile s32 current; } TimerState;
 extern TimerState timers __asm__("D_006A2E20");
 u64 iGetTimerSystemTime(void);
-void removeAlarm(Counter *) __asm__("func_00440A18");
+void UnlinkAlarm(Counter *);
 int SetNextComp(u64);
 
 static inline Counter *counterFor(s32 id)
@@ -27,12 +27,12 @@ int StopTimerSystemTime(void)
     u32 mode = *(volatile u32 *)0x10001010;
     if (!(mode & 0x80)) {
         if (intr)
-            enableInterrupts();
+            EIntr();
         return 0;
     }
-    setTimerMode(mode & ~0xc80u);
+    SetT2_MODE(mode & ~0xc80u);
     if (intr)
-        enableInterrupts();
+        EIntr();
     return 1;
 }
 
@@ -64,7 +64,7 @@ int iStopTimerCounter(s32 id)
     flags = counter->flags;
     counter->flags = flags & ~1u;
     if (flags & 2) {
-        removeAlarm(counter);
+        UnlinkAlarm(counter);
         SetNextComp(now);
     }
     return 1;
@@ -78,7 +78,7 @@ int iFreeTimerCounter(s32 id)
     if (timers.current == id)
         return 0x80000010u;
     if (counter->flags & 2)
-        removeAlarm(counter);
+        UnlinkAlarm(counter);
     ((volatile Counter *)counter)->key = 0;
     counter->flags = 0;
     counter->next = timers.freeList;
@@ -94,7 +94,7 @@ u64 SetTimerCount(s32 id, u64 value)
     u64 old, now;
     if (id < 0 || (id & 0x3ff) != counter->key || timers.current == id) {
         if (intr)
-            enableInterrupts();
+            EIntr();
         return -1;
     }
     old = counter->accumulated;
@@ -107,6 +107,6 @@ u64 SetTimerCount(s32 id, u64 value)
         counter->accumulated = value;
     }
     if (intr)
-        enableInterrupts();
+        EIntr();
     return old;
 }

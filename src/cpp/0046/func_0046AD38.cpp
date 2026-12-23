@@ -58,6 +58,7 @@ Effect *func_0046AD38(Owner *self, const char *name)
     } else {
         position = vec(0.0f, 0.0f, 0.0f, 0.0f);
     }
+    /* The original reads scale before it is set when the marker is missing. */
     Effect *effect = func_00180F28(func_0035AB88(name), D_006BDF88, D_006BD2E0, position, self->direction, scale);
     effect->path(D_006BDF60)->start();
     return effect;

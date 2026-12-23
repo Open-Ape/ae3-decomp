@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_0023CE90();                             /* extern */
+s32 func_0023CE90();
 
 void *func_0010F634(void *arg0, void *arg1, s32 arg2) {
     void *temp_t6;

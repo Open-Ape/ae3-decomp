@@ -9,8 +9,8 @@ extern char D_006DB380[];
 s32 sceSifAddCmdHandler(s32 cmd, void *func, void *data);
 void func_001DCEE0(void *pkt, void *data);
 s32 func_001DD130(void *self, s32 cmd, s32 value);
-s32 func_00435E80(s32 id);
-s32 func_004388F8(s32 reg);
+s32 sceSifDmaStat(s32 id);
+s32 sceSifGetSreg(s32 reg);
 void *func_0036EDAC(s32 size, const char *file, const char *func);
 }
 
@@ -59,35 +59,35 @@ extern "C" bool _ZN19FileControl_default16initializeSifCmdEiiii(FileControl_defa
     sceSifAddCmdHandler(cmd, (void *)func_001DCEE0, self);
     if (!(id = func_001DD130(self, 0x19, SifParam::instance().d)))
         return false;
-    while (func_00435E80(id) >= 0)
+    while (sceSifDmaStat(id) >= 0)
         ;
     if (!(id = func_001DD130(self, 0x1A, SifParam::instance().c)))
         return false;
-    while (func_00435E80(id) >= 0)
+    while (sceSifDmaStat(id) >= 0)
         ;
     if (!(id = func_001DD130(self, 0x1B, cmd)))
         return false;
-    while (func_00435E80(id) >= 0)
+    while (sceSifDmaStat(id) >= 0)
         ;
     if (!(id = func_001DD130(self, 0x1C, size1)))
         return false;
-    while (func_00435E80(id) >= 0)
+    while (sceSifDmaStat(id) >= 0)
         ;
     if (!(id = func_001DD130(self, 0x1D, size2)))
         return false;
-    while (func_00435E80(id) >= 0)
+    while (sceSifDmaStat(id) >= 0)
         ;
     if (!(id = func_001DD130(self, 0x1E, arg4)))
         return false;
-    while (func_00435E80(id) >= 0)
+    while (sceSifDmaStat(id) >= 0)
         ;
     if (!(id = func_001DD130(self, 0x1F, 1)))
         return false;
-    while (func_00435E80(id) >= 0)
+    while (sceSifDmaStat(id) >= 0)
         ;
-    while (!func_004388F8(0x1F))
+    while (!sceSifGetSreg(0x1F))
         ;
-    if (!(self->f8 = func_004388F8(0x1E)))
+    if (!(self->f8 = sceSifGetSreg(0x1E)))
         return false;
     if (!(self->fC = (u8 *)func_0036EDAC(size2, D_006DB3C0, D_006DB380)))
         return false;

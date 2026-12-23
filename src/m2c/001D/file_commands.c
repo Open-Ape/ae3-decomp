@@ -21,17 +21,17 @@ typedef struct {
     int args[4];
 } Packet;
 extern int DIntr(void);
-extern void func_0043FBF0(void);
+extern void EIntr(void);
 extern Packet *func_001DB9A4(FileControl *, int);
 extern void func_004C594C(Request *);
-extern void func_004363D8(void *, void *);
+extern void SyncDCache(void *, void *);
 
 int func_001DBEC4(FileControl *self, Request *r, int a)
 {
     int enabled = DIntr();
     Packet *p = func_001DB9A4(self, 32);
     if (!p) {
-        if (enabled) func_0043FBF0();
+        if (enabled) EIntr();
         return 0;
     }
     func_004C594C(r);
@@ -41,8 +41,8 @@ int func_001DBEC4(FileControl *self, Request *r, int a)
     p->client = r;
     p->id = r->id;
     p->args[0] = a;
-    func_004363D8(p, (char *)p + 31);
-    if (enabled) func_0043FBF0();
+    SyncDCache(p, (char *)p + 31);
+    if (enabled) EIntr();
     return 1;
 }
 int func_001DBF94(FileControl *self, Request *r)
@@ -50,7 +50,7 @@ int func_001DBF94(FileControl *self, Request *r)
     int enabled = DIntr();
     Packet *p = func_001DB9A4(self, 32);
     if (!p) {
-        if (enabled) func_0043FBF0();
+        if (enabled) EIntr();
         return 0;
     }
     r->opcode = 5;
@@ -58,8 +58,8 @@ int func_001DBF94(FileControl *self, Request *r)
     p->opcode = 5;
     p->client = r;
     p->id = r->id;
-    func_004363D8(p, (char *)p + 31);
-    if (enabled) func_0043FBF0();
+    SyncDCache(p, (char *)p + 31);
+    if (enabled) EIntr();
     return 1;
 }
 int func_001DC044(FileControl *self, Request *r, int a, int b, int c)
@@ -67,7 +67,7 @@ int func_001DC044(FileControl *self, Request *r, int a, int b, int c)
     int enabled = DIntr();
     Packet *p = func_001DB9A4(self, 32);
     if (!p) {
-        if (enabled) func_0043FBF0();
+        if (enabled) EIntr();
         return 0;
     }
     func_004C594C(r);
@@ -79,8 +79,8 @@ int func_001DC044(FileControl *self, Request *r, int a, int b, int c)
     p->args[0] = a;
     p->args[1] = b;
     p->args[2] = c;
-    func_004363D8(p, (char *)p + 31);
-    if (enabled) func_0043FBF0();
+    SyncDCache(p, (char *)p + 31);
+    if (enabled) EIntr();
     return 1;
 }
 static inline int submit_transfer(FileControl *self, Request *r, int handle, int buffer, int bytes, u8 option, int opcode)
@@ -88,7 +88,7 @@ static inline int submit_transfer(FileControl *self, Request *r, int handle, int
     int enabled = DIntr();
     Packet *p = func_001DB9A4(self, 32);
     if (!p) {
-        if (enabled) func_0043FBF0();
+        if (enabled) EIntr();
         return 0;
     }
     func_004C594C(r);
@@ -102,8 +102,8 @@ static inline int submit_transfer(FileControl *self, Request *r, int handle, int
     p->args[0] = handle;
     p->args[2] = bytes;
     p->args[3] = option != 0;
-    func_004363D8(p, (char *)p + 31);
-    if (enabled) func_0043FBF0();
+    SyncDCache(p, (char *)p + 31);
+    if (enabled) EIntr();
     return 1;
 }
 
@@ -144,7 +144,7 @@ int func_001DC498(FileControl *self, Request *r, int a, int b)
     int enabled = DIntr();
     Packet *p = func_001DB9A4(self, 32);
     if (!p) {
-        if (enabled) func_0043FBF0();
+        if (enabled) EIntr();
         return 0;
     }
     func_004C594C(r);
@@ -155,7 +155,7 @@ int func_001DC498(FileControl *self, Request *r, int a, int b)
     p->id = r->id;
     p->args[0] = a;
     p->args[1] = b;
-    func_004363D8(p, (char *)p + 31);
-    if (enabled) func_0043FBF0();
+    SyncDCache(p, (char *)p + 31);
+    if (enabled) EIntr();
     return 1;
 }

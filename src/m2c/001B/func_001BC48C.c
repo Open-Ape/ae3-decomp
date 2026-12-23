@@ -1,15 +1,15 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_001BC2A8();                 /* extern */
+M2C_UNK func_001BC2A8();
 struct Name;
-struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);   /* extern */
-void *func_002BA170(void);                              /* extern */
-M2C_UNK func_002BB03C();                    /* extern */
-M2C_UNK func_002BB0A8();                         /* extern */
-s32 func_002BB0D0();                                /* extern */
-void func_0036D498(void *);                      /* extern */
-s128 *func_0041B800();                       /* extern */
+struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);
+void *func_002BA170(void);
+M2C_UNK func_002BB03C();
+M2C_UNK func_002BB0A8();
+s32 func_002BB0D0();
+void func_0036D498(void *);
+s128 *func_0041B800();
 extern M2C_UNK D_006D65D0;
 
 void func_001BC48C(void **arg0, s32 arg1, s32 arg2) {

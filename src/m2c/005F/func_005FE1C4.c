@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_0023C898(s32, f32);                    /* extern */
-M2C_UNK func_00267F8C(void *, s128 *);              /* extern */
-s128 *func_0037A1CC(s32);                           /* extern */
+M2C_UNK func_0023C898(s32, f32);
+M2C_UNK func_00267F8C(void *, s128 *);
+s128 *func_0037A1CC(s32);
 
 void func_005FE1C4(void *arg0) {
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x44), s8 *, 0x30) = 1;

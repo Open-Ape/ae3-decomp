@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_003C8560();                         /* extern */
-M2C_UNK Sg2SepSetParam();  /* extern */
-s32 func_00403808();                             /* extern */
+M2C_UNK func_003C8560();
+M2C_UNK Sg2SepSetParam();
+s32 func_00403808();
 
 void func_0035C44C(void *arg0, s32 arg1) {
     if (M2C_FIELD(arg0, u8 *, 0xC) == 0) {

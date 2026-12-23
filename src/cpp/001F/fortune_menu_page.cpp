@@ -1,4 +1,5 @@
 #include "m2c_ee_packed.h"
+#include "screen_layout.h"
 
 struct Name {
     s128 a, b;
@@ -91,7 +92,6 @@ void func_001E7464(void *, s32);
 void func_001E7484(void *, s32);
 void func_001E7490(void *, s32);
 void func_001E74CC(void *, s32);
-void func_001E7510(void *, s128);
 void func_001E7708(void *, s128);
 void func_001F0268(void *);
 /* matching device: the result is compared as a number; the definition returns a pointer. */
@@ -144,7 +144,6 @@ extern Language D_006354CC;
 extern People *D_0064968C;
 extern Album D_00649910;
 extern void *D_0064943C; /* camera */
-extern s32 D_00649DC4; /* screen height */
 extern s32 D_00649DC8; /* screen shape */
 extern f32 D_00635488; /* frame time */
 extern const Name D_006DD710, D_006DD730; /* the names of two motions */
@@ -252,31 +251,16 @@ static inline s128 vec(f32 x, f32 y, f32 z, f32 w)
 }
 
 /* The places of the mark at the chosen fortune: one row in the Japanese version, one for each language in the later
-   ones. PLACE_TEXT takes the pixels of a screen of 512 x 448; the later versions turn them into parts of the screen. */
+   ones. */
 #ifdef VERSION_SCPS_15096
-extern "C" {
-extern Place D_00647280[];
-void func_001E7614(void *, s128);
-}
+extern "C" Place D_00647280[];
 #define MARK_PLACE(row) D_00647280[row]
-#define PLACE_TEXT(text, x, y) func_001E7614(text, vec(x, y, 1.0f, 1.0f))
 #define UNKNOWN_NAME "？？？"
 #else
 extern "C" Place D_00647280[][3];
 #define MARK_PLACE(row) D_00647280[D_006354CC][row]
-#define PLACE_TEXT(text, x, y) func_001E7510(text, vec((x) * (1.0f / 512.0f), (y) * (1.0f / 448.0f), 1.0f, 1.0f))
 #define UNKNOWN_NAME "???"
 #endif
-
-/* Pictures are drawn for a screen of 448 lines. The Japanese version does not fit them to other heights. */
-static inline void fitHeight(Anim *s)
-{
-#ifndef VERSION_SCPS_15096
-    f32 height = D_00649DC4;
-    s->width = s->width * height * (1.0f / 448.0f);
-    s->height = s->height * height * (1.0f / 448.0f);
-#endif
-}
 
 static inline void setUv(Anim *s, f32 left, f32 top, f32 right, f32 bottom)
 {

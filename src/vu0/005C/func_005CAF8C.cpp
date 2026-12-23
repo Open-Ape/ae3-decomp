@@ -237,6 +237,7 @@ void func_005CAF8C(Self *self,Params *p)
     self->f2B0 = angle;
     Name *name = &self->params.n60;
     if (self->not60(Name())) func_0023C3D8(self->model->fFC,name);
+    /* The original reads offset before it is set here: only the loop below sets it. */
     self->marker = Marker(self->model,origin,(u128)offset);
     self->id = func_0025F14C(func_0025F0CC(),&p->n80);
     if (self->id != -1) {

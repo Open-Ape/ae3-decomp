@@ -1,4 +1,5 @@
 #include "m2c_ee_packed.h"
+#include "screen_layout.h"
 
 struct Name {
     s128 a, b;
@@ -109,7 +110,6 @@ void func_001F7A90(Date *, s32, s32, s32);
 extern u8 D_00699D38[];
 extern Place D_00646790[], D_00646830[];
 extern bool D_006354D0; /* set for the European languages, numbers 4 to 13 */
-extern s32 D_00649DC4; /* screen height */
 extern f32 D_00635484; /* frames per second */
 extern f32 D_00635488; /* frame time */
 }
@@ -119,16 +119,6 @@ static inline s128 vec(f32 x, f32 y, f32 z, f32 w)
     s128 xy = m2c_ee_ppacw_bits(y, x);
     s128 zw = m2c_ee_ppacw_bits(w, z);
     return m2c_ee_ppacw(zw, xy);
-}
-
-/* Pictures are drawn for a screen of 448 lines. The Japanese version does not fit them to other heights. */
-static inline void fitHeight(Anim *s)
-{
-#ifndef VERSION_SCPS_15096
-    f32 height = D_00649DC4;
-    s->width = s->width * height * (1.0f / 448.0f);
-    s->height = s->height * height * (1.0f / 448.0f);
-#endif
 }
 
 /* The European languages show the day in front of the month. */

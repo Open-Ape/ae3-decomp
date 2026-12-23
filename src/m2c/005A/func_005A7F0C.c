@@ -1,10 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK _ZdlPv(void *);                             /* extern */
-M2C_UNK func_00332428(s32, M2C_UNK);                /* extern */
-M2C_UNK func_00344EA4(s32, f32);                    /* extern */
-M2C_UNK func_00351358(void *);                      /* extern */
+M2C_UNK _ZdlPv(void *);
+M2C_UNK func_00332428(s32, M2C_UNK);
+M2C_UNK func_00344EA4(s32, f32);
+M2C_UNK func_00351358(void *);
 extern M2C_UNK D_006B1BC0;
 extern M2C_UNK D_006B35D0;
 

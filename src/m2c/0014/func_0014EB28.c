@@ -2,12 +2,6 @@
 
 typedef struct Panel Panel;
 typedef struct { s128 name[2]; } CinemaName;
-typedef struct {
-    u8 pad[4]; f32 f4; u8 pad8[8]; int f10; u8 pad14[4];
-#ifndef VERSION_SCPS_15096
-    f32 f18;
-#endif
-} Camera;
 
 void func_0013296C(CinemaState *, void (*)(void));
 void *func_00497C90(int);
@@ -27,7 +21,6 @@ void func_0014E220(void);
 
 extern char D_00699D38[], D_006CB618[];
 extern CinemaName D_006CB700, D_006CB720, D_006CB740;
-extern Camera *D_006A59F8;
 extern Panel *D_00731128;
 extern int D_00731124;
 extern int D_0073112C;
@@ -75,15 +68,7 @@ void func_0014EB28(void)
     }
 
     if (in_phase(cinema(), 3)) {
-        Camera *cam;
-        int v;
         func_0014D800(D_0073112C);
-        v = D_0073112C;
-        cam = D_006A59F8;
-        cam->f10 = v;
-#ifndef VERSION_SCPS_15096
-        cam->f18 = v;
-#endif
-        cam->f4 = (v + 1) * (1.0f / 60.0f);
+        set_clock(D_0073112C);
     }
 }

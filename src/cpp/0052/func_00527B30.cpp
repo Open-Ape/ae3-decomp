@@ -1,5 +1,5 @@
-#include "common.h"
 #include "m2c_ee_packed.h"
+#include "text_message.h"
 
 /* Layouts inferred from the initializers called here and the stores below. */
 struct Name { s128 a, b; };
@@ -16,15 +16,6 @@ struct Group {
     u8 pad58[8];
 };
 
-struct Effect {
-    u8 pad00[0x10];
-    s128 color;
-    char name[0x20];
-    s32 handle;
-    s32 unk44;
-    bool unk48, unk49, unk4A, unk4B;
-};
-
 struct Screen {
     u8 pad000[0x10];
     s64 savedMode;
@@ -33,7 +24,7 @@ struct Screen {
     u8 pad020[8];
     Group groups[4];
     u8 pad1A8[8];
-    Effect effect;
+    TextMessage message;
     Matrix matrix;
 };
 
@@ -41,14 +32,13 @@ struct ModeOwner {
     u8 pad00[0x58];
     s64 mode;
 };
-struct Instance;
 struct Reader;
 
 extern "C" {
-void func_001E4A64(Instance *, u32, f32, f32, f32, f32, f32);
-void func_001E4BC4(Instance *, u32, f32, f32, f32, f32, f32);
-void func_001E744C(Instance *, s32);
-void func_001E7708(Instance *, s128);
+void func_001E4A64(TextLabel *, u32, f32, f32, f32, f32, f32);
+void func_001E4BC4(TextLabel *, u32, f32, f32, f32, f32, f32);
+void func_001E744C(TextLabel *, s32);
+void func_001E7708(TextLabel *, s128);
 void **func_00252E1C();
 s32 func_00252C18(void **);
 s32 func_00252B3C(void **, const char *, s32, s32);
@@ -64,7 +54,7 @@ void func_002ABCA0(void *, f32, f32);
 void func_002B8354(void *, f32, f32);
 void func_002B43A0(Group *, const char *, const char *, s32);
 /* matching device: the definition takes both addresses as s32. */
-void func_002B574C(Effect *, const char *);
+void func_002B574C(TextMessage *, const char *);
 s32 func_00362178(const Name &);
 s32 func_003704E8(s32);
 s32 func_0037052C(s32);
@@ -80,7 +70,7 @@ struct Reader {
     ~Reader() { func_0026DDC8(this); }
 };
 
-/* Set up the screen: dim the stage, load the four picture groups, choose the first state and start the effect. */
+/* Set up the screen: dim the stage, load the four picture groups, choose the first state and hide the message. */
 extern "C" void func_00527B30(Screen *self, bool a, bool b, const Matrix *matrix)
 {
     bool on = true;
@@ -129,19 +119,19 @@ extern "C" void func_00527B30(Screen *self, bool a, bool b, const Matrix *matrix
         self->groups[2].value = 1;
     }
 
-    func_002B574C(&self->effect, D_006EFE38);
-    s128 color = m2c_ee_vec4_bits(0.65f, 0.65f, 0.75f, 0.75f);
-    self->effect.color = color;
-    if ((u8)func_0037052C(self->effect.handle))
-        func_001E7708((Instance *)func_003704E8(self->effect.handle), color);
-    self->effect.unk48 = true;
-    if ((u8)func_0037052C(self->effect.handle))
-        func_001E744C((Instance *)func_003704E8(self->effect.handle), 1);
-    self->effect.unk4B = false;
-    if ((u8)func_0037052C(self->effect.handle)) {
-        Instance *instance = (Instance *)func_003704E8(self->effect.handle);
-        func_001E4BC4(instance, 2, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
-        func_001E4A64(instance, 2, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+    func_002B574C(&self->message, D_006EFE38);
+    s128 size = m2c_ee_vec4_bits(0.65f, 0.65f, 0.75f, 0.75f);
+    self->message.size = size;
+    if ((u8)func_0037052C(self->message.handle))
+        func_001E7708((TextLabel *)func_003704E8(self->message.handle), size);
+    self->message.stays = true;
+    if ((u8)func_0037052C(self->message.handle))
+        func_001E744C((TextLabel *)func_003704E8(self->message.handle), 1);
+    self->message.visible = false;
+    if ((u8)func_0037052C(self->message.handle)) {
+        TextLabel *label = (TextLabel *)func_003704E8(self->message.handle);
+        func_001E4BC4(label, 2, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+        func_001E4A64(label, 2, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
     }
 
     Name name = D_006EFDA0;

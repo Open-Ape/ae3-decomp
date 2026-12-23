@@ -1,7 +1,7 @@
 #include "common.h"
 
 /* A packed decimal byte equals its binary value plus six for each ten. */
-u8 func_003C4DE0(u8 bcd)
+u8 frombcd(u8 bcd)
 {
     unsigned tens = bcd >> 4;
     int correction;

@@ -1,5 +1,6 @@
 #include "quadword_pair.h"
 #include "m2c_ee_packed.h"
+#include "screen_layout.h"
 
 /* Layout inferred from the two consecutive handles in each visible row. */
 typedef struct {
@@ -29,11 +30,6 @@ void func_001E744C(void *, s32);
 void func_001E7484(void *, s32);
 void func_001E7490(void *, s32);
 f32 func_001E74AC(void *, f32);
-#ifdef VERSION_SCPS_15096
-void func_001E7614(void *, s128);
-#else
-void func_001E7614(void *, s128, u8);
-#endif
 void func_001E7708(void *, s128);
 s32 func_001E8BE8(const char *, const char *, QuadwordPair);
 QuadwordPair func_0035AB88(const char *);
@@ -45,6 +41,17 @@ s32 sprintf(char *, const char *, ...);
 extern u8 D_00649910[];
 extern char D_006F27B8[], D_006F2A00[], D_006F2B70[], D_006F2B80[];
 extern char D_006F2B90[], D_006F2B98[];
+
+/* The later versions have narrower letters and another place for the first column. */
+#ifdef VERSION_SCPS_15096
+#define LETTER_WIDTH 0.6f
+#define LETTER_HEIGHT 0.73f
+#define FIRST_COLUMN 206.0f
+#else
+#define LETTER_WIDTH 0.35f
+#define LETTER_HEIGHT 1.0f
+#define FIRST_COLUMN 196.0f
+#endif
 
 void func_005349B0(Panel *self)
 {
@@ -65,38 +72,26 @@ void func_005349B0(Panel *self)
                 line->first = func_001E8BE8(D_006F2B90, D_006F2B98, key);
             }
             if (func_0037052C(line->first) & 0xFF) {
-#ifdef VERSION_SCPS_15096
-                func_001E7708((void *)func_003704E8(line->first), m2c_ee_vec4_bits(0.6f, 0.73f, 1.0f, 1.0f));
-#else
-                func_001E7708((void *)func_003704E8(line->first), m2c_ee_vec4_bits(0.35f, 1.0f, 1.0f, 1.0f));
-#endif
+                func_001E7708((void *)func_003704E8(line->first),
+                              m2c_ee_vec4_bits(LETTER_WIDTH, LETTER_HEIGHT, 1.0f, 1.0f));
                 func_001E744C((void *)func_003704E8(line->first), 1);
                 func_001E7490((void *)func_003704E8(line->first), 0);
                 func_001E7484((void *)func_003704E8(line->first), 1);
-#ifdef VERSION_SCPS_15096
-                func_001E7614((void *)func_003704E8(line->first), m2c_ee_vec4_bits(206.0f, row * 27.0f + 120.0f, 1.0f, 1.0f));
-#else
-                func_001E7614((void *)func_003704E8(line->first), m2c_ee_vec4_bits(196.0f, row * 27.0f + 120.0f, 1.0f, 1.0f), 0);
-#endif
+                PLACE_LABEL(func_003704E8(line->first),
+                            m2c_ee_vec4_bits(FIRST_COLUMN, row * 27.0f + 120.0f, 1.0f, 1.0f));
                 func_001E74AC((void *)func_003704E8(line->first), 0.0f);
             }
             sprintf(text, D_006F2B80, id);
             key = func_0035AB88(D_006F2B70);
             line->second = func_001E8BE8(D_006F27B8, text, key);
             if (func_0037052C(line->second) & 0xFF) {
-#ifdef VERSION_SCPS_15096
-                func_001E7708((void *)func_003704E8(line->second), m2c_ee_vec4_bits(0.6f, 0.73f, 1.0f, 1.0f));
-#else
-                func_001E7708((void *)func_003704E8(line->second), m2c_ee_vec4_bits(0.35f, 1.0f, 1.0f, 1.0f));
-#endif
+                func_001E7708((void *)func_003704E8(line->second),
+                              m2c_ee_vec4_bits(LETTER_WIDTH, LETTER_HEIGHT, 1.0f, 1.0f));
                 func_001E744C((void *)func_003704E8(line->second), 1);
                 func_001E7490((void *)func_003704E8(line->second), 0);
                 func_001E7484((void *)func_003704E8(line->second), 1);
-#ifdef VERSION_SCPS_15096
-                func_001E7614((void *)func_003704E8(line->second), m2c_ee_vec4_bits(56.0f, row * 27.0f + 120.0f, 1.0f, 1.0f));
-#else
-                func_001E7614((void *)func_003704E8(line->second), m2c_ee_vec4_bits(56.0f, row * 27.0f + 120.0f, 1.0f, 1.0f), 0);
-#endif
+                PLACE_LABEL(func_003704E8(line->second),
+                            m2c_ee_vec4_bits(56.0f, row * 27.0f + 120.0f, 1.0f, 1.0f));
                 func_001E74AC((void *)func_003704E8(line->second), 0.0f);
             }
         }

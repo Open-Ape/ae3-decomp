@@ -30,10 +30,10 @@ typedef Vec VecB, VecC, VecD, VecE, VecF, VecG;
 
 extern "C" void func_0024B92C(void *) throw();
 extern char D_006AF558[];
-struct C_006AF550 {
+struct MotStreamChunkHandler {
     void *vt;
     u8 pad04[0x10];
-    ~C_006AF550() throw() { vt = D_006AF558; func_0024B92C(this); }
+    ~MotStreamChunkHandler() throw() { vt = D_006AF558; func_0024B92C(this); }
 };
 struct Tree {
     s32 f0;
@@ -52,7 +52,7 @@ struct Range {
 struct B_00263840 {
     u8 pad[0x20];
     VecA a;
-    C_006AF550 base;
+    MotStreamChunkHandler base;
     VecB b;
     Tree tree;
     VecC c;

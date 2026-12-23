@@ -1,10 +1,7 @@
-#include "common.h"
+#include "dropped_gadget.h"
 
-struct Name;
-extern s8 D_00696CA5;
-extern s8 D_00696CD5;
-
+/* Lets both gadgets be looked up again. */
 void func_00316F28(void) {
-    D_00696CA5 = 0;
-    D_00696CD5 = 0;
+    D_00696CA0.known = 0;
+    D_00696CD0.known = 0;
 }

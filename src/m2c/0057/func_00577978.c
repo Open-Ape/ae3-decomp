@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void **_Znwj(M2C_UNK);                              /* extern */
-M2C_UNK func_00316174(void **, s32);                /* extern */
-M2C_UNK func_00578898(void **, s32, s32);           /* extern */
+void **_Znwj(M2C_UNK);
+M2C_UNK func_00316174(void **, s32);
+M2C_UNK func_00578898(void **, s32, s32);
 
 void func_00577978(void *arg0, s32 arg1) {
     s32 var_s2;

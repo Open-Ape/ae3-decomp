@@ -1,20 +1,12 @@
-#include "common.h"
-#include "m2c_macros.h"
+#include "demo_player.h"
 
-extern M2C_UNK *D_00649DB0;
-
+/* Can the demo start? */
 s32 func_0027A568(void) {
-    M2C_UNK *temp_t7;
-    s32 var_v0;
+    DemoStream *stream = D_00649DB0->stream;
+    s32 ready = 0;
 
-    temp_t7 = *D_00649DB0;
-    var_v0 = 0;
-    if (temp_t7 != NULL) {
-#ifdef VERSION_SCPS_15096
-        var_v0 = M2C_FIELD(temp_t7, s32 *, 8) == 3;
-#else
-        var_v0 = M2C_FIELD(temp_t7, s32 *, 8) == 7;
-#endif
+    if (stream != NULL) {
+        ready = stream->state == STREAM_READY;
     }
-    return var_v0 & 0xFF;
+    return ready & 0xFF;
 }

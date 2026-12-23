@@ -59,7 +59,7 @@ void func_00363AA0();
 void func_001EAB00(s32);
 void func_0036825C(s32);
 s64 GetTimerSystemTime();
-void func_004415D8(s64, s32 *, s32 *);
+void TimerBusClock2USec(s64, s32 *, s32 *);
 void func_00371424(void *, const Name &, s32);
 Name *func_003714A0(Name *, void *, const Name &);
 s32 func_0025C8D0(const Name &, s32);
@@ -111,7 +111,7 @@ extern "C" void *func_00237FC0()
     }
 
     func_0036825C(state->fieldB0);
-    func_004415D8(GetTimerSystemTime(), &seconds, &micros);
+    TimerBusClock2USec(GetTimerSystemTime(), &seconds, &micros);
     void *dest = func_00271668();
     func_00371424(dest, current = D_006E97C0, seconds);
     dest = func_00271668();

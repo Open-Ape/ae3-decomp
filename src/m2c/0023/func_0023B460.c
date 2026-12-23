@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_0041A3D8();                       /* extern */
-s32 *func_0041B8B0();                            /* extern */
+M2C_UNK func_0041A3D8();
+s32 *func_0041B8B0();
 
 void func_0023B460(void *arg0, s32 arg1) {
     s32 *temp_t7;

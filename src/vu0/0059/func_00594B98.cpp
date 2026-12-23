@@ -1,4 +1,5 @@
 #include "common.h"
+#include "voice_line.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 
@@ -77,11 +78,7 @@ void *func_00594B98(Self *self)
         cone.width = 20.0f;
         func_003501C8(actor, &cone, 1, 0x12);
         func_0032DFB8(self->owner);
-#ifdef VERSION_SCPS_15096
-        func_003497A8(actor->sound, 0x2B);
-#else
-        func_003497A8(actor->sound, 0x2C);
-#endif
+        func_003497A8(actor->sound, VOICE_LINE(44));
         self->fired = true;
     }
     if (self->fired) {

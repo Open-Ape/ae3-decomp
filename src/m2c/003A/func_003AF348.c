@@ -1,9 +1,9 @@
 #include "common.h"
 
-s32 *func_003A9448(s32);                            /* extern */
-s32 func_003A9458(s32);                             /* extern */
-s32 func_003A9660(s32);                             /* extern */
-s32 func_003A9670();                                /* extern */
+s32 *func_003A9448(s32);
+s32 func_003A9458(s32);
+s32 func_003A9660(s32);
+s32 func_003A9670();
 
 s32 func_003AF348(s32 arg0, s32 arg1)
 {

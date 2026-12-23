@@ -30,7 +30,7 @@ struct Matrix {
 struct Part {
     u8 pad[0x80];
     Matrix m;
-    u128 x, y, z;
+    u128 eye, target, up;
 };
 struct Obj {
     Part *f0;
@@ -41,8 +41,8 @@ s128 func_0044BD3C(f32, f32, f32, f32);
 f32 func_0036DA14(f32);
 f32 func_0036DBF4(f32);
 v4sf *func_00441F70(Matrix *, const Matrix *, const Matrix *);
-void func_00359EF8(Matrix *);
-void func_002540E4(Obj *self, u128 x, u128 y, u128 z, f32 a);
+Matrix *func_00359EF8(Matrix *, u128 eye, u128 target, u128 up);
+void func_002540E4(Obj *self, u128 eye, u128 target, u128 up, f32 a);
 }
 
 static inline Matrix RotZ(f32 a)
@@ -66,11 +66,11 @@ static inline Matrix operator*(const Matrix &a, const Matrix &b)
     return r;
 }
 
-void func_002540E4(Obj *self, u128 x, u128 y, u128 z, f32 a)
+void func_002540E4(Obj *self, u128 eye, u128 target, u128 up, f32 a)
 {
-    func_00359EF8(&self->f0->m);
+    func_00359EF8(&self->f0->m, eye, target, up);
     self->f0->m = RotZ(a) * self->f0->m;
-    self->f0->x = x;
-    self->f0->y = y;
-    self->f0->z = z;
+    self->f0->eye = eye;
+    self->f0->target = target;
+    self->f0->up = up;
 }

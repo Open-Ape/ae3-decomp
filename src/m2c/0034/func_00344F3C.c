@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_00292DDC();                                /* extern */
+s32 func_00292DDC();
 void func_00344EA4(void *, f32);
 
 void func_00344F3C(M2C_UNK **arg0) {

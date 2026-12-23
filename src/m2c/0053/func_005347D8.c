@@ -1,11 +1,11 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_0025D738();             /* extern */
-s32 func_0025DEE4();                 /* extern */
-M2C_UNK func_0025DF0C();             /* extern */
-M2C_UNK func_00275C90();                  /* extern */
-M2C_UNK func_0041A3B0();                  /* extern */
+M2C_UNK func_0025D738();
+s32 func_0025DEE4();
+M2C_UNK func_0025DF0C();
+M2C_UNK func_00275C90();
+M2C_UNK func_0041A3B0();
 
 /* The Japanese version has this code inside func_00534188 and no separate function. */
 #ifndef VERSION_SCPS_15096

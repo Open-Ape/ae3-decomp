@@ -43,7 +43,7 @@ LEAF(sceSifWriteBackDCache)
 next_line:
     write_line 0
     sync.l
-    nop                                 /* most likely for the EE's fault with loops of six instructions or fewer */
+    nop                                 /* most likely because the EE can leave a loop of six instructions too early */
     addiu   t1, t1, -1
     bgtz    t1, next_line
      addiu  t0, t0, LINE_SIZE

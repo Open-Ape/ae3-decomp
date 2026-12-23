@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "voice_line.h"
 void * _Znwj(u32);
 void func_0032143C(void *, s32);
 extern M2C_UNK D_006B34F8;
@@ -27,11 +28,7 @@ void *func_0033E1F8(s32 arg0) {
     M2C_FIELD(temp_v0, M2C_UNK **, 0x38) = &D_00710648;
     M2C_FIELD(temp_v0, _Bool *, 0x29) = 0;
     M2C_FIELD(temp_v0, _Bool *, 0x2A) = 0;
-#ifdef VERSION_SCPS_15096
-    M2C_FIELD(temp_v0, s32 *, 0x3C) = 0x20;
-#else
-    M2C_FIELD(temp_v0, s32 *, 0x3C) = 0x21;
-#endif
+    M2C_FIELD(temp_v0, s32 *, 0x3C) = VOICE_LINE(33);
     M2C_FIELD(temp_v0, M2C_UNK **, 0) = &D_006B34F8;
     func_0032143C(temp_v0 + 0x40, 0x12C);
     M2C_FIELD(var_s0, void **, 0x4C) = var_s0;

@@ -9,7 +9,7 @@ typedef struct Header {
 } Header;
 extern Header *D_00744DB8;
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 s32 func_0036EC30(void);
 
 s32 func_0036ECA8(void *ap)
@@ -31,7 +31,7 @@ s32 func_0036ECA8(void *ap)
         n += p->next->size;
 
     if (intr)
-        func_0043FBF0();
+        EIntr();
     n = (n << 7) - 128;
     r = func_0036EC30();
     return r < n ? n : r;

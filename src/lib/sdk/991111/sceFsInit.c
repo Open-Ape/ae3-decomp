@@ -13,12 +13,12 @@ typedef struct {
 
 extern s32 sceSifInitRpc(s32);
 extern s32 DIntr(void);
-extern s32 func_0043FBF0(void);
+extern s32 EIntr(void);
 extern void *sceSifAddCmdHandler(u32, void *, void *);
 extern s32 sceSifBindRpc(ClientData *, u32, s32);
 extern s32 _sceFsIobSemaMK(void);
-extern s32 func_00435B20(s32);
-extern s32 func_00435B00(s32);
+extern s32 WaitSema(s32);
+extern s32 SignalSema(s32);
 extern s32 sceFsSifCallRpc(ClientData *, s32, s32, void *, s32, void *, s32, void *, void *, s32);
 extern void _sceFs_Rcv_Intr(void);
 extern void _sceFs_Poff_Intr(void);
@@ -54,7 +54,7 @@ s32 sceFsInit(void) {
     sceSifAddCmdHandler(0x80000011, _sceFs_Rcv_Intr, D_0076D700);
     sceSifAddCmdHandler(0x80000013, _sceFs_Poff_Intr, q);
     if (oldi) {
-        func_0043FBF0();
+        EIntr();
     }
     while (1) {
         if (sceSifBindRpc(&D_0076D6C0, 0x80000001, 0) < 0) {
@@ -68,11 +68,11 @@ s32 sceFsInit(void) {
         }
     }
     _sceFsIobSemaMK();
-    func_00435B20(D_006A1828);
+    WaitSema(D_006A1828);
     for (p = D_0076D4C0; p < D_0076D4C0 + 32; p++) {
         p->used = 0;
     }
-    func_00435B00(D_006A1828);
+    SignalSema(D_006A1828);
     D_0076BF80[0] = D_0076CC40;
     D_0076BF80[1] = D_0076CC40 + 0x440;
     if (sceFsSifCallRpc(&D_0076D6C0, 0xFF, 0, D_0076BF80, 8, D_0076CC00, 8, 0, 0, 0) < 0) {

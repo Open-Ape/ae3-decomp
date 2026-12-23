@@ -1,11 +1,11 @@
 /* matching device: -fno-optimize-sibling-calls for instruction selection and scheduling */
 #include "common.h"
 #include "m2c_macros.h"
-void func_0027EFE4();                    /* extern */
-void func_0027F0BC();                    /* extern */
-s32 func_00512278();                      /* extern */
-void func_00513AE0();                      /* extern */
-void func_00513B98();           /* extern */
+void func_0027EFE4();
+void func_0027F0BC();
+s32 func_00512278();
+void func_00513AE0();
+void func_00513B98();
 
 void func_00513388(void *arg0) {
     void *var_s0;

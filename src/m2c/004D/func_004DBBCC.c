@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_0037A8AC();                             /* extern */
+s32 func_0037A8AC();
 
 void func_004DBBCC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (M2C_FIELD(arg0, u8 *, 0x440) != 0 && func_0037A8AC(arg1) != 0) {

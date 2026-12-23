@@ -138,8 +138,8 @@ struct State {
     u8 pad12C[0x144 - 0x12C];
     f32 low, high, power;
     u8 *tip;
-    s32 kind;
-    const char *combo;
+    s32 voiceLine;
+    const char *soundName;
     s32 level;
     u8 pad160[8];
     Owner *owner;
@@ -157,10 +157,10 @@ struct Swing : State {
         vtable = D_006B2728;
         low = 13.0f;
         tip = D_00697168->tip;
-        kind = 3;
+        voiceLine = 3;
         level = 3;
         high = 17.0f;
-        combo = D_0070C620;
+        soundName = D_0070C620;
         chained = true;
     }
 };
@@ -174,8 +174,8 @@ struct Thrust : State {
         power = D_00697CF4->settings->thrust;
         low = 13.0f;
         high = 25.0f;
-        kind = 3;
-        combo = D_0070C620;
+        voiceLine = 3;
+        soundName = D_0070C620;
         tip = D_00697168->tip;
         level = 2;
     }

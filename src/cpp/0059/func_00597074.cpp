@@ -13,8 +13,8 @@ struct Sound {
     u8 pad68[0x78];
     u8 *source;
     u8 padE4[0x30];
-    s32 size;
-    const char *name;
+    s32 voiceLine;
+    const char *soundName;
     s32 step;
 };
 struct Object {
@@ -65,8 +65,8 @@ void func_00597074(Object *self, void *actor, u8 swing, u8 flag)
         /* matching device: the barrier keeps the two arms as a branch. */
         asm volatile("");
     }
-    sound->size = 3;
-    sound->name = name;
+    sound->voiceLine = 3;
+    sound->soundName = name;
     sound->handle = func_00349604();
     sound->x = 7.0f;
     sound->active = 0;

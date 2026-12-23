@@ -8,7 +8,7 @@ typedef struct {
 } Sg2Req;
 
 s32 DIntr(void);
-s32 func_0043FBF0(void);
+s32 EIntr(void);
 
 s32 D_0072C624;
 extern Sg2Req D_00747080[];
@@ -25,7 +25,7 @@ s32 func_003FBCE8(s32 a, s32 b, s32 c, s32 d) {
         D_0072C624 = n + 1;
     }
     if (intr) {
-        func_0043FBF0();
+        EIntr();
     }
     return 0;
 }

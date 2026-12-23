@@ -1,18 +1,15 @@
-#include "common.h"
+/* Deletes the maps of the stages and areas at the end of the program. */
+#include "world_info.h"
 
-typedef struct {
-    u8 pad0[0x10];
-    u8 m10[4];
-    u8 m14[1];
-} S_00772748;
+s32 func_0052322C(void **map);
+u8 func_0036D5A8(void **map);
 
-extern S_00772748 D_00772748;
-s32 func_0052322C(void *p);
-u8 func_0036D5A8(void *p);
+/* matching device: declared void in the header, for atexit; the retail code returns the result of the last call. */
+s32 destroyMaps(void) __asm__("func_00291148");
 
-s32 func_00291148(void)
+s32 destroyMaps(void)
 {
-    S_00772748 *s = &D_00772748;
-    func_0052322C(s->m14);
-    return func_0036D5A8(s->m10);
+    WorldInfo *world = &D_00772748;
+    func_0052322C(&world->areasByName);
+    return func_0036D5A8(&world->stagesByName);
 }

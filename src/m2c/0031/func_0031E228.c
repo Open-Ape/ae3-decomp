@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 (***func_0020B754(s64))(M2C_UNK);               /* extern */
+s32 (***func_0020B754(s64))(M2C_UNK);
 struct Name;
-struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);         /* extern */
+struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);
 
 void func_0031E228(void *arg0, f32 fparg0) {
     if (M2C_FIELD(arg0, s32 *, 0x8C) != 0) {
