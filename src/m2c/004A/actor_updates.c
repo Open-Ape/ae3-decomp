@@ -7,7 +7,7 @@ extern void EntityHandle_constructOrEmpty(Reference *, void *);
 extern void EntityHandle_assign(void *, void *);
 extern void ***func_0020B468(Reference *);
 extern void EntityHandle_destruct(Reference *);
-extern void Entity_kill(void *, void *);
+extern void Entity_kill(void *);
 extern s128 D_006CF4B0;
 
 extern void func_0016FBFC(void *);
@@ -29,12 +29,11 @@ static __inline__ __attribute__((always_inline)) void update(u8 *obj, int pendin
     }
     u8 *slot = obj+childOffset;
     if (ready && !obj[ready]) {
-        Entity_kill(obj,slot);
+        Entity_kill(obj);
     } else {
         void ***child = *(void ****)slot;
         if (source) *(s128 *)(obj+0x30) = (*(s128 **)(obj+source))[4];
-        if (ready) ((int (*)())(*child)[method/4])(child);
-        else ((int (*)())(*child)[method/4])(child,slot);
+        ((int (*)())(*child)[method/4])(child,slot);
     }
 }
 

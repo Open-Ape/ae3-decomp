@@ -46,7 +46,7 @@ struct Name {
 struct __attribute__((aligned(16))) NameArg {
     char c[32];
     NameArg(const char *text);
-    NameArg(const Name &n) { *this = (const NameArg &)n; }
+    NameArg(const Name &n) { *this = *(const NameArg *)&n; }
 };
 
 struct Handle {
