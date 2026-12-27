@@ -2,7 +2,7 @@
 #include "allocator_vector_records.h"
 
 namespace std {
-typedef Record00510FE0 R;
+typedef MotStreamKey R;
 typedef AllocatorRecordVector V;
 template<> void V::reserve(size_type);
 template<> R* __uninitialized_copy_aux(V::const_iterator, V::const_iterator, R*, __false_type);

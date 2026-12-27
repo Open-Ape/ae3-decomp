@@ -1,26 +1,17 @@
 #include "common.h"
+#include "game/entity/parts.h"
+#include "game/entity/ReviveExEntity.h"
 
-typedef struct ReviveExEntity ReviveExEntity;
-typedef struct {
-    void *f0;
-    void *f4;
-    void *(*find)(ReviveExEntity *, u128);
-} ObjVtbl;
-struct ReviveExEntity {
-    ObjVtbl *vt;
-    u8 pad4[0xA4];
-    s32 count;
-};
 
-extern const u128 D_00718280;
-void func_003762EC(void *);
-void func_0037640C(void *);
+extern const u128 D_00718280; /* "IfcReviveEx" */
+void IfcReviveEx_start(void *);
+void IfcReviveEx_addTouchBoxes(void *);
 
 void ReviveExEntity_preDraw(ReviveExEntity *self)
 {
-    if (self->count == 0) {
-        func_003762EC(self->vt->find(self, D_00718280));
+    if (self->frames == 0) {
+        IfcReviveEx_start(((const EntityMethods *)self->vtable)->query((Entity *)&self->vtable, D_00718280));
     }
-    self->count++;
-    func_0037640C(self->vt->find(self, D_00718280));
+    self->frames++;
+    IfcReviveEx_addTouchBoxes(((const EntityMethods *)self->vtable)->query((Entity *)&self->vtable, D_00718280));
 }

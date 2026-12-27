@@ -2,7 +2,7 @@
 
 Matched code only: every function here that has an address in the game compiles to the retail bytes, in every version
 of the game that has it (`tools/build.sh` checks this). zlib's own `crc32` is the one exception: the game has another
-function of that name (`m2c/0010/func_00101460.c`). The sources also produce functions that are not compared, because
+function of that name (`game/system/game_crc32.cpp`). The sources also produce functions that are not compared, because
 the game has no copy of them or none that is identified: extra constructor and destructor copies that g++ writes,
 templates, and library functions that the game does not use.
 
@@ -10,18 +10,19 @@ templates, and library functions that the game does not use.
 
 | Folder | What is in it |
 |---|---|
+| `game/<area>/` | The game's own source files, as far as they are together again: one file for each file of the original, in readable C++ ([docs/game/files.md](../docs/game/files.md)). Its headers are in `include/game/<area>/`. A folder with the name of a file holds the functions of that file that match only with another option or as C |
 | `m2c/` | Mostly C. Most files started as m2c drafts and hold one function |
 | `cpp/` | C++: classes, constructors and destructors (`tools/cpp_dtors.py`), libstdc++ templates, pointer-to-member calls |
 | `vu0/` | C and C++ with VU0 macro code, built with `-mvu0-use-vf1-vf31`; see its README and docs/contributing/vu0_and_128bit.md |
 | `m2c_<options>/`, `cpp_<options>/`, `vu0_<options>/` | The same three kinds, built with other options than the rest (next section) |
 | `auto/` | The simplest functions (empty, return a constant, read or write one field), first written by `tools/gen_trivial.py`; many functions per file |
-| `jp/` | Functions that only the Japanese version has |
+| `jp/` | Functions that only the Japanese version has (three more stand in `game/bosses/red.cpp`) |
 | `asm/` | Assembly, only for functions that were assembly in the original program (28) |
 | `lib/` | The libraries inside the game (last section) |
 
-Below these, a folder named by four hex digits holds the functions whose address starts with them (`func_0045xxxx` in
-`0045/`); a file with several functions is normally in the folder of its first one. In `jp/` it is the Japanese address.
-A few folders are named after their content instead (`cpp/circular_list/`).
+Below `m2c*/`, `cpp*/` and `vu0*/`, a folder named by four hex digits holds the functions whose address starts with them
+(0x0045xxxx in `0045/`); a file with several functions is normally in the folder of its first one. In `jp/` it is the
+Japanese address. A few folders are named after their content instead (`cpp/circular_list/`).
 
 ## Compiler options
 
@@ -46,23 +47,24 @@ game's code. The other options say how the code can be reproduced, not that the 
 
 ## Files and names
 
-- A file is named after its function (`func_00123456.c`), or after what it does when it holds several functions or its
-  purpose is known (`ape_throw_play.cpp`). No two sources have the same name, in the whole tree: the build names an
-  object after its source alone, and `tools/stage_sources.py` and `tools/check_repo.py` refuse a second one.
-- `tools/build.sh` fails when two files define the same `func_XXXXXXXX`. Some functions have a second source under
+- A file is named after its function (`I3dCollisionData_findKey.c`), or after what it does when it holds several functions
+  (`ape_throw_play.cpp`). No two sources have the same name: the build names an object after its
+  source alone, and `tools/stage_sources.py` and `tools/check_repo.py` refuse a second one. Only below `game/` the folders
+  belong to the name of the object, because the original has a `create` in three areas.
+- `tools/build.sh` fails when two files define the same function. Some functions have a second source under
   another name or in a library template (the build prints how many). They count once.
-- `func_XXXXXXXX` and `D_XXXXXXXX` carry the NTSC-U address, in every version. Real names are in
-  config/symbol_addrs.txt. A name with a tag belongs to one version and carries its address there
-  (`func_JP_001E80D0`, `D_PAL_006F7860`).
+- The names of all functions are in config/symbol_addrs.txt; those of the functions that only the Japanese version has are
+  in config/SCPS_150.96.symbol_addrs.txt. Data without a name carries its NTSC-U address (`D_XXXXXXXX`), in every version.
+  With a tag it belongs to one version and carries its address there (`D_JP_006BD440`, `D_PAL_006F7860`).
 - Methods of game objects are called `<Class>_<method>` ([style.md](../docs/contributing/style.md#names)).
-- C++ placeholder names (`C_<vtable address>`, `B_<destructor address>`) and other C++ names are mapped to addresses in
+- The encoded C++ names (constructors, destructors, tables of virtual functions) are mapped to addresses in
   config/cpp_symbols*.txt, which only the comparison tools read. A constructor or destructor that the game holds in two
   or three copies (`C2`/`C1`, `D2`/`D1`/`D0`) is written once as a class member; those files list each copy.
 - One file serves all versions of the game. Lines that differ stand in `#ifdef VERSION_SCES_53642` (PAL) or
   `#ifdef VERSION_SCPS_15096` (NTSC-J), see docs/build/versions.md. The files in `jp/` have their whole content inside
   the second one.
 - A comment `matching device` marks a statement that only steers the compiler to the retail code
-  (docs/contributing/vu0_and_128bit.md). About half of the files still have m2c's placeholder types and macros
+  (docs/contributing/vu0_and_128bit.md). About 4,500 of the 11,600 files still have m2c's placeholder types and macros
   (`M2C_UNK`, `M2C_FIELD`, include/m2c_macros.h).
 
 ## Libraries

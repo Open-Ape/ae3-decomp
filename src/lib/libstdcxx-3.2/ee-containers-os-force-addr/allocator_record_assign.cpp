@@ -2,7 +2,7 @@
 #include "allocator_vector_records.h"
 
 namespace std {
-typedef Record00510FE0 R;
+typedef MotStreamKey R;
 typedef AllocatorRecordVector V;
 /* defined in another source */
 extern template R* __copy(const R*, const R*, R*, random_access_iterator_tag);

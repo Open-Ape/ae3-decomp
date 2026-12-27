@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_GrenadeParam_load, ExdbTable_GrenadeParam_vtable, ExdbGrenadeParam_constructWithAllocator, ExdbGrenadeParam_getTypeName)

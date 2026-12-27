@@ -1,9 +1,9 @@
 #pragma interface
 #include "common.h"
 
-struct B_0020B3B8 {
+struct EntityHandle {
     s32 raw[2];
-    ~B_0020B3B8() throw();
+    ~EntityHandle() throw();
 };
 
 extern "C" char Entity_vtable[];
@@ -13,7 +13,7 @@ struct MGSGeneratorEntity {
     unsigned char reserved_4[0x1AC];
     char *buf;
     s32 pad1B4;
-    B_0020B3B8 *items;
+    EntityHandle *items;
 };
 
 MGSGeneratorEntity::~MGSGeneratorEntity() {

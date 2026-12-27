@@ -4,6 +4,7 @@
 // to four debug points.
 #include "game/entity/CarEntity.h"
 #include "m2c_ee_packed.h"
+#include "name_compare.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 /* matching device: vf0 supplies the constant (0, 0, 0, 1). */
@@ -19,14 +20,14 @@ struct Name {
 };
 extern "C" void Timer_set(f32 *, f32);
 /* matching device: the quadword type here differs from the definition; the register use is the same. */
-extern "C" void func_0037A450(s128 *, f32, f32);
+extern "C" void shortShake_getOffset(s128 *, f32, f32);
 struct Angle {
     f32 value;
     Angle(f32 v) { Timer_set(&value, v); }
 };
 struct Point {
     s128 v;
-    Point(f32 phase, f32 size) { func_0037A450(&v, phase, size); }
+    Point(f32 phase, f32 size) { shortShake_getOffset(&v, phase, size); }
 };
 struct Anim;
 struct Model {
@@ -37,37 +38,37 @@ struct Model {
 };
 
 extern "C" {
-void func_00372300(void *);
-void func_00441F40(Matrix *);
+void CarInterface_clearTouched(void *);
+void Matrix_construct(Matrix *);
 /* matching device: the definition uses other argument or result types; the register use is the same. */
-Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
-s32 func_00267F8C(Model *, const Matrix *);
+Matrix *Matrix_multiply(Matrix *, const Matrix *, const Matrix *);
+s32 Model_setMatrix(Model *, const Matrix *);
 /* matching device: the quadword type here differs from the definition; the register use is the same. */
-s128 func_00468E24(const Matrix *, s128);
-void func_00285EEC(s128, void *, f32, f32);
-void func_00377EF8(void *, const Matrix *);
-void func_00377E78(void *);
+s128 multiplyMatrixVector(const Matrix *, s128);
+void shadow_addBelow(s128, void *, f32, f32);
+void InfTransmitter_setMatrix(void *, const Matrix *);
+void InfTransmitter_transmit(void *);
 /* matching device: the quadword type here differs from the definition; the register use is the same. */
-Vec func_0037A948();
-f32 func_004748AC(s128, s128);
-void *func_002689F8(Model *);
-s32 func_00285C44(void *, void *, s32, s32);
-void *func_00268A50(Model *);
-s32 func_002460A0(void *, void *);
+Vec getPlayerPosition();
+f32 Vector_dot(s128, s128);
+void *Model_getShapes(Model *);
+s32 SensorSet_submit(void *, void *, s32, s32);
+void *Model_getCollision(Model *);
+s32 ModelCollision_submit(void *, void *);
 s32 isDebugDisplayOn();
-void func_00285C7C(void *, s32);
+void SensorSet_draw(void *, s32);
 /* matching device: the definition uses other argument or result types; the register use is the same. */
-void func_00285774(s32, s128, f32, void *, s32);
+void collision_addSphere(s32, s128, f32, void *, s32);
 void Timer_advance(Angle *, f32);
 f32 Timer_get(const Angle *);
 /* matching device: the definition uses other argument or result types; the register use is the same. */
-f32 func_0023CAE8(Anim *, s32);
-void func_0023C898(Anim *, f32);
-s128 func_0044BD3C(f32, f32, f32, f32);
+f32 Animator_getLength(Anim *, s32);
+void Animator_setFirstTime(Anim *, f32);
+s128 simd_Vector_make(f32, f32, f32, f32);
 /* matching device: the quadword type here differs from the definition; the register use is the same. */
-void func_003794F8(s128, s128, f32);
+void drawDebugSphere(s128, s128, f32);
 /* matching device: the quadword type here differs from the definition; the register use is the same. */
-void func_00379150(s128, s128, s128);
+void drawDebugLine(s128, s128, s128);
 }
 
 static inline s128 raw(Vec v) { return (s128)v; }
@@ -82,7 +83,7 @@ static inline Vec Transform(Vec x, Vec y, Vec z, Vec w, Vec v)
 static inline f32 distance(Vec a, Vec b)
 {
     s128 away = raw(Sub(a, b));
-    return __builtin_sqrtf(func_004748AC(away, away));
+    return __builtin_sqrtf(Vector_dot(away, away));
 }
 static inline f32 getX(s128 v)
 {
@@ -105,14 +106,14 @@ static inline s128 packLowFirst(f32 x, f32 y, f32 z, f32 w)
 static inline Matrix operator*(const Matrix &a, const Matrix &b)
 {
     Matrix r;
-    func_00441F40(&r);
-    func_00441F70(&r, &a, &b);
+    Matrix_construct(&r);
+    Matrix_multiply(&r, &a, &b);
     return r;
 }
 static inline Matrix Translation(s128 t)
 {
     Matrix m;
-    func_00441F40(&m);
+    Matrix_construct(&m);
     /* The two masked moves write all four lanes. */
     Vec w;
     w = __builtin_mips5900_vmove(7, (Vec)t, w);
@@ -129,20 +130,11 @@ static inline Matrix Translation(s128 t)
     return Matrix(m);
 }
 
-static inline s32 equalHalf(s128 a, s128 b)
-{
-    s128 words = m2c_ee_pceqw(a, b);
-    s32 same;
-    /* matching device: test all four comparison results at once. */
-    asm("ppach %0,$0,%1\n\tnor %0,$0,%0\n\tsltiu %0,%0,1" : "=r"(same) : "r"(words));
-    return same;
-}
-
 static inline bool isVisible(CarEntity *self)
 {
     if (self->settings.monkeyCar)
         return true;
-    return distance(func_0037A948(), self->position) < 500.0f;
+    return distance(getPlayerPosition(), self->position) < 500.0f;
 }
 
 /* matching device: the inverted flag stays a value of its own before the branch. */
@@ -151,7 +143,7 @@ static inline bool isFalse(bool value) { return !value; }
 extern "C" void CarEntity_preDraw(CarEntity *self)
 {
     self->hit = 0;
-    func_00372300(&self->car);
+    CarInterface_clearTouched(&self->car);
     if (self->hidden)
         ((Model *)self->model)->active = 0;
     else
@@ -159,65 +151,65 @@ extern "C" void CarEntity_preDraw(CarEntity *self)
     Point offset(self->bobTime, 3.0f);
     if (self->settings.monkeyCar) {
         if (!self->onGround) {
-            func_00267F8C((Model *)self->model, (*(Matrix *)self->world * Translation(offset.v)
+            Model_setMatrix((Model *)self->model, (*(Matrix *)self->world * Translation(offset.v)
                                    * Translation(packLowFirst(0.0f, self->height, 0.0f, 1.0f))).address());
         } else {
-            (s128 &)self->world[3] = m2c_ee_vec4_bits(getX((s128)self->world[3]), getY((s128)self->ground),
-                                                  getZ((s128)self->world[3]), 1.0f);
-            func_00267F8C((Model *)self->model, (*(Matrix *)self->world * Translation(offset.v)
+            self->world[3] = m2c_ee_vec4_bits(getX(self->world[3]), getY(self->ground),
+                                                  getZ(self->world[3]), 1.0f);
+            Model_setMatrix((Model *)self->model, (*(Matrix *)self->world * Translation(offset.v)
                                    * Translation(packLowFirst(0.0f, self->height, 0.0f, 1.0f))).address());
         }
         *(Matrix *)self->lastWorld = *(Matrix *)self->world;
         if (self->phase != 3)
-            func_00285EEC(func_00468E24((Matrix *)self->lastWorld, raw(unit)), 0, 30.0f, 20.0f);
+            shadow_addBelow(multiplyMatrixVector((Matrix *)self->lastWorld, raw(unit)), 0, 30.0f, 20.0f);
     } else {
-        func_00267F8C((Model *)self->model, (*(Matrix *)self->world * Translation(offset.v)
+        Model_setMatrix((Model *)self->model, (*(Matrix *)self->world * Translation(offset.v)
                                * Translation(packLowFirst(0.0f, self->height, 0.0f, 1.0f))).address());
     }
     self->position = Transform(self->world[0], self->world[1], self->world[2], self->world[3], unit);
-    func_00377EF8(self->transmitter, (Matrix *)self->lastWorld);
-    func_00377E78(self->transmitter);
+    InfTransmitter_setMatrix(self->transmitter, (Matrix *)self->lastWorld);
+    InfTransmitter_transmit(self->transmitter);
     if (!self->hidden) {
         bool visible = isVisible(self);
         if (visible) {
-            func_00285C44(func_002689F8((Model *)self->model), self, -1, 0);
-            func_002460A0(func_00268A50((Model *)self->model), self);
+            SensorSet_submit(Model_getShapes((Model *)self->model), self, -1, 0);
+            ModelCollision_submit(Model_getCollision((Model *)self->model), self);
         }
         if (isDebugDisplayOn())
-            func_00285C7C(func_002689F8((Model *)self->model), 2);
+            SensorSet_draw(Model_getShapes((Model *)self->model), 2);
         if (self->settings.monkeyCar) {
-            func_00285774(4, raw(self->position), 35.0f, self, 0);
-            func_00285774(1, raw(self->position), 20.0f, self, 0);
+            collision_addSphere(4, raw(self->position), 35.0f, self, 0);
+            collision_addSphere(1, raw(self->position), 20.0f, self, 0);
         }
     }
     /* matching device: the name is held as an array so both of its stores conflict with the loads alike. */
     Name none;
-    bool same = equalHalf((s128)self->settings.animation.lo, none.half[0]) && equalHalf((s128)self->settings.animation.hi, none.half[1]);
+    bool same = sameNameAsm2(self->settings.animation.lo, none.half[0]) && sameNameAsm2(self->settings.animation.hi, none.half[1]);
     if (isFalse(same)) {
         Anim *anim = ((Model *)self->model)->anim;
         Timer_advance((Angle *)&self->animationTime, 1.0f);
-        if (Timer_get((Angle *)&self->animationTime) > func_0023CAE8(anim, 0))
-            *(Angle *)&self->animationTime = Angle(Timer_get((Angle *)&self->animationTime) - func_0023CAE8(anim, 0));
-        func_0023C898(anim, Timer_get((Angle *)&self->animationTime));
+        if (Timer_get((Angle *)&self->animationTime) > Animator_getLength(anim, 0))
+            *(Angle *)&self->animationTime = Angle(Timer_get((Angle *)&self->animationTime) - Animator_getLength(anim, 0));
+        Animator_setFirstTime(anim, Timer_get((Angle *)&self->animationTime));
     }
     self->trigger.on = self->trigger.next;
     for (s32 i = 0; i < 4; ++i) {
         CarEntityPoint *point = self->points[i];
         if (point && isDebugDisplayOn()) {
-            func_003794F8((s128)point->position, func_0044BD3C(1.0f, 0.0f, 0.0f, 1.0f), 5.0f);
-            s128 blue = func_0044BD3C(0.0f, 0.0f, 1.0f, 1.0f);
+            drawDebugSphere(point->position, simd_Vector_make(1.0f, 0.0f, 0.0f, 1.0f), 5.0f);
+            s128 blue = simd_Vector_make(0.0f, 0.0f, 1.0f, 1.0f);
             {
-                s128 position = (s128)point->position, direction = (s128)point->direction;
-                s128 scale = func_0044BD3C(10.0f, 10.0f, 10.0f, 1.0f);
+                s128 position = point->position, direction = point->direction;
+                s128 scale = simd_Vector_make(10.0f, 10.0f, 10.0f, 1.0f);
                 Vec step = __builtin_mips5900_vmul(15, (Vec)direction, (Vec)scale, (Vec)scale);
-                func_00379150((s128)point->position, raw(__builtin_mips5900_vadd(15, (Vec)position, step, step)), blue);
+                drawDebugLine((s128)point->position, raw(__builtin_mips5900_vadd(15, (Vec)position, step, step)), blue);
             }
-            s128 red = func_0044BD3C(1.0f, 0.0f, 0.0f, 1.0f);
+            s128 red = simd_Vector_make(1.0f, 0.0f, 0.0f, 1.0f);
             {
-                s128 position = (s128)point->position, direction = (s128)point->direction;
-                s128 scale = func_0044BD3C(10.0f, 10.0f, 10.0f, 1.0f);
+                s128 position = point->position, direction = point->direction;
+                s128 scale = simd_Vector_make(10.0f, 10.0f, 10.0f, 1.0f);
                 Vec step = __builtin_mips5900_vmul(15, (Vec)direction, (Vec)scale, (Vec)scale);
-                func_003794F8(raw(__builtin_mips5900_vadd(15, (Vec)position, step, step)), red, 1.0f);
+                drawDebugSphere(raw(__builtin_mips5900_vadd(15, (Vec)position, step, step)), red, 1.0f);
             }
         }
     }

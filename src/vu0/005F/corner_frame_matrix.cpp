@@ -25,15 +25,15 @@ struct Object {
 };
 
 extern "C" {
-s128 func_0044BD80(s128, s32, f32);
-void func_0044D264(Matrix *, s128, s128, s128, s128);
+s128 simd_Vector_with(s128, s32, f32);
+void boss_Matrix_construct(Matrix *, s128, s128, s128, s128);
 }
 
 struct Lane {
     s128 *const vector;
     const s32 index;
     Lane(s128 *v, s32 i) : vector(v), index(i) {}
-    void operator=(f32 value) const { s128 *v = vector; *v = func_0044BD80(*v, index, value); }
+    void operator=(f32 value) const { s128 *v = vector; *v = simd_Vector_with(*v, index, value); }
 };
 
 static inline s128 MakeVec4(f32 x, f32 y, f32 z, f32 w)
@@ -70,7 +70,9 @@ static inline s128 normalized(s128 q)
     return (s128)d;
 }
 
-extern "C" Matrix *func_005F710C(Matrix *out, Object *self)
+/* Matrix that tilts the platform by the different offsets of the springs at its four edges and shifts its height a
+ * little. */
+extern "C" Matrix *FloatFlorePlugin_getTilt(Matrix *out, Object *self)
 {
     f32 rise = self->y1 - self->y0;
     f32 height = rise * 0.5f - self->base;
@@ -83,6 +85,6 @@ extern "C" Matrix *func_005F710C(Matrix *out, Object *self)
     side = normalized(side);
     front = cross(side, up);
     front = normalized(front);
-    func_0044D264(out, side, up, front, MakeVec4(0.0f, height, 0.0f, 1.0f));
+    boss_Matrix_construct(out, side, up, front, MakeVec4(0.0f, height, 0.0f, 1.0f));
     return out;
 }

@@ -40,7 +40,7 @@ output_iterator insertInteger(const num_put<char>*, output_iterator, ios_base&, 
     __asm__("_ZNKSt7num_putIcSt19ostreambuf_iteratorIcSt11char_traitsIcEEE9_M_insertES3_RSt8ios_basecPKci");
 
 // num_put<char>::_M_widen_float from GCC 3.2, with the EE locale layout.
-extern "C" output_iterator func_0061EEE8(const num_put<char>* facet, output_iterator out,
+extern "C" output_iterator std_num_put_char_M_widen_float(const num_put<char>* facet, output_iterator out,
                                          ios_base& io, char fill, char* digits, int length)
 {
     const locale loc = io.getloc();

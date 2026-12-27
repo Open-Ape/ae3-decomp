@@ -21,21 +21,21 @@ static inline s128 setY(s128 p, f32 y)
 }
 
 extern "C" {
-void func_0029023C(Ground *, s128, s128, s32, s32, s32);
-void func_005ED148(SaruCar2Entity *);
+void LineHit_construct(Ground *, s128, s128, s32, s32, s32);
+void SaruCar2Entity_touchNearby(SaruCar2Entity *);
 
 void SaruCar2Entity_interact(SaruCar2Entity *self)
 {
     Ground hit;
-    s128 start = (s128)self->position;
+    s128 start = self->position;
     Vec p = (Vec)start;
     Vec up = (Vec)m2c_ee_vec4_bits(0.0f, 15.0f, 0.0f, 1.0f);
     Vec down = (Vec)m2c_ee_vec4_bits(0.0f, -15.0f, 0.0f, 1.0f);
     Vec from = __builtin_mips5900_vadd(15, p, up, p);
     Vec to = __builtin_mips5900_vadd(15, p, down, p);
     self->groundKnown = true;
-    func_0029023C(&hit, point((s128)from), point((s128)to), 0, 0, 0);
-    self->ground = (simd::Vector)(hit.valid ? point(hit.point) : setY(start, -120.0f));
-    func_005ED148(self);
+    LineHit_construct(&hit, point((s128)from), point((s128)to), 0, 0, 0);
+    (Vec &)self->ground = (Vec)(hit.valid ? point(hit.point) : setY(start, -120.0f));
+    SaruCar2Entity_touchNearby(self);
 }
 }

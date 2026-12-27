@@ -1,22 +1,11 @@
 #include "game/entity/BreathEntity.h"
+#include "name_compare.h"
 
 typedef float v4sf __attribute__((vector_size(16)));
 typedef int v4si __attribute__((vector_size(16)));
 typedef long long v2di __attribute__((vector_size(16)));
 
 register v4sf vz asm("vf0");
-
-typedef short v8hi __attribute__((vector_size(16)));
-
-/* matching device: nor/sltiu asm in the 128-bit compare (as src/vu0/0048/boss_Rock_getMatrix.cpp) */
-static inline s64 Eq128(v4si a, v4si b)
-{
-    v4si t = __builtin_mips5900_pceqw(a, b);
-    v8hi p = __builtin_mips5900_ppach((v8hi)(__int128_t)0, (v8hi)t);
-    s64 r;
-    __asm__("nor %0,$0,%1\n\tsltiu %0,%0,1" : "=r"(r) : "r"(p));
-    return r;
-}
 
 struct Matrix {
     v4si x, y, z;
@@ -30,8 +19,8 @@ struct Matrix {
 };
 
 extern "C" {
-extern v4si D_00716810;
-void func_00441F40(Matrix *);
+extern u128 D_00716810;
+void Matrix_construct(Matrix *);
 }
 
 static inline v4si Vec4(f32 x, f32 y, f32 z, f32 w)
@@ -46,7 +35,7 @@ static inline v4si Vec4(f32 x, f32 y, f32 z, f32 w)
 static inline Matrix Translate(v4si t)
 {
     Matrix m;
-    func_00441F40(&m);
+    Matrix_construct(&m);
     v4sf w;
     w = __builtin_mips5900_vmove(7, (v4sf)t, w);
     w = __builtin_mips5900_vmove(8, vz, w);
@@ -62,9 +51,9 @@ static inline Matrix Translate(v4si t)
     return Matrix(m);
 }
 
-extern "C" s32 BreathEntity_getMatrix(BreathEntity *self, v4si name, Matrix *out)
+extern "C" s32 BreathEntity_getMatrix(BreathEntity *self, u128 name, Matrix *out)
 {
-    if (Eq128(name, D_00716810)) {
+    if (sameName(name, D_00716810)) {
         *out = Translate(Vec4(0.0f, 0.0f, -3.0f, 1.0f));
         return 1;
     }

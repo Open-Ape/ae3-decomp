@@ -17,7 +17,7 @@ typedef struct TimerState {
     s32 cur;
 } TimerState;
 
-extern volatile TimerState D_006A2E20;
+extern volatile TimerState g_Timer;
 
 s32 UnlinkAlarm(Counter *p);
 s32 InsertAlarm(Counter *p);
@@ -32,7 +32,7 @@ s32 iSetTimerHandler(s32 id, u64 schedule, void *handler, void *common)
     if (id < 0 || (id & 0x3FF) != p->key) {
         return 0x80008002;
     }
-    if (D_006A2E20.cur == id) {
+    if (g_Timer.cur == id) {
         return 0x80000010;
     }
     if (p->flags & 2) {

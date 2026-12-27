@@ -15,7 +15,7 @@ struct Matrix {
     Vec position;
     Matrix();
 };
-extern "C" void func_0044BE94(struct HitList *) throw();
+extern "C" void EntityHitList_destruct(struct HitList *) throw();
 /* matching device: the calls are declared as not throwing; otherwise the hit list gets cleanup code around them. */
 struct Target : Entity {
     Target();
@@ -33,7 +33,7 @@ struct HitList {
     HitEntry *data;
     s32 count;
     u8 active;
-    ~HitList() { func_0044BE94(this); }
+    ~HitList() { EntityHitList_destruct(this); }
 };
 
 /* The noise other objects react to, with its priority. */
@@ -44,21 +44,21 @@ extern s64 D_006A2F28;
 extern Noise D_00693E90;
 extern const s128 D_006FB720;
 extern const char D_006FB730[];
-void func_002BD410(s128) throw();
+void mgsCamera_shake(s128) throw();
 /* matching device: the list is returned by value here; the definition takes its address as the first argument. */
-HitList func_0028552C(s128, f32, Entity *, s32) throw();
-void func_00441F40(Matrix *) throw();
+HitList FoundObjects_constructInSphere(s128, f32, Entity *, s32) throw();
+void Matrix_construct(Matrix *) throw();
 void Octaword_fromText(Name *, const char *) throw();
 /* matching device: the last vector is passed as floats and the result is unused here; the definition takes integers and returns a pointer. */
-void func_00165494(Handle *, const Name *, s128, s128, Vec) throw();
-s32 func_0036252C(const Name *, s128, s32, s32, s32, s32, s32, f32) throw();
+void effects_playAlong(Handle *, const Name *, s128, s128, Vec) throw();
+s32 sound_playAt(const Name *, s128, s32, s32, s32, s32, s32, f32) throw();
 void Entity_kill(Entity *) throw();
 /* matching device: the vector is returned as floats here; the definition returns integers. */
-Vec func_002EA5F4() throw();
-f32 func_004748AC(Vec, Vec) throw();
+Vec mgsPlayer_getPosition() throw();
+f32 Vector_dot(Vec, Vec) throw();
 }
 
-inline Matrix::Matrix() { func_00441F40(this); }
+inline Matrix::Matrix() { Matrix_construct(this); }
 
 static inline Vec sub(Vec a, Vec b) { return __builtin_mips5900_vsub(15, a, b, a); }
 
@@ -108,11 +108,11 @@ extern "C" void MGSMineEntity_interact(MGSMineEntity *self)
         Handle effect;
         {
             Name name = *(Name *)&self->record->explosionEffect;
-            func_00165494(&effect, &name, *(s128 *)&self->place, pack(3.0f, 3.0f, 3.0f, 0.0f), axisZ());
+            effects_playAlong(&effect, &name, self->place, pack(3.0f, 3.0f, 3.0f, 0.0f), axisZ());
         }
-        func_0036252C((Name *)&self->record->explosionSound, (s128)self->place, 64, 64, 0, 0, 0, 1.0f);
-        func_002BD410((s128)self->place);
-        HitList hits = func_0028552C((s128)self->place, self->record->explosionRadius, self, 4);
+        sound_playAt((Name *)&self->record->explosionSound, self->place, 64, 64, 0, 0, 0, 1.0f);
+        mgsCamera_shake(self->place);
+        HitList hits = FoundObjects_constructInSphere(self->place, self->record->explosionRadius, self, 4);
         for (s32 i = 0; i < hits.count; i++) {
             Target *target = hits.data[i].target;
             Matrix joint;
@@ -122,8 +122,8 @@ extern "C" void MGSMineEntity_interact(MGSMineEntity *self)
                 f32 strength = self->record->power;
                 s128 key = self->record->damageKind;
                 Vec direction = normalized(sub(joint.position, self->place));
-                *(s128 *)&message.direction = (s128)direction;
-                *(s128 *)&message.position = (s128)self->place;
+                message.direction = (s128)direction;
+                message.position = (s128)(Vec &)self->place;
                 message.power = strength;
                 message.kind = key;
                 message.serial = serial;
@@ -131,15 +131,15 @@ extern "C" void MGSMineEntity_interact(MGSMineEntity *self)
             }
         }
         Entity_kill(self);
-        makeNoise(*(s128 *)&self->place, 9);
+        makeNoise(self->place, 9);
     } else if (!isTriggered(self)) {
-        Vec offset = sub(func_002EA5F4(), self->place);
-        if (!(func_004748AC(offset, offset) > 100.0f)) {
+        Vec offset = sub(mgsPlayer_getPosition(), self->place);
+        if (!(Vector_dot(offset, offset) > 100.0f)) {
             Name name;
             self->flags |= 1;
             self->timer = -1.0f;
             Octaword_fromText(&name, D_006FB730);
-            func_0036252C(&name, (s128)self->place, 64, 64, 0, 0, 0, 1.0f);
+            sound_playAt(&name, self->place, 64, 64, 0, 0, 0, 1.0f);
         }
     }
 }

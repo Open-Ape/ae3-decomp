@@ -2,19 +2,20 @@
 #include "m2c_macros.h"
 #include "record_state.h"
 
-M2C_UNK func_00288498(M2C_UNK, M2C_UNK, M2C_UNK);
-void func_0038D280(RecordState *);
-void func_0038D2DC(RecordState *, void *);
-M2C_UNK func_0038D610(RecordState *, s32);
-void func_0038DA5C(RecordState *, s32);
-void *func_0038FCC4(void *, const void *, const void *, const void *);
+M2C_UNK spriteLayers_create(M2C_UNK, M2C_UNK, M2C_UNK);
+void Layout_visitPictures(RecordState *);
+void Layout_setFile(RecordState *, void *);
+M2C_UNK Layout_createSprites(RecordState *, s32);
+void Layout_clearFlags(RecordState *, s32);
+void *LayoutFinder_find(void *, const void *, const void *, const void *);
 
-extern void *D_006A3320;
+extern void *boss_cutinLoader;
 extern M2C_UNK D_006CB9C0;
 extern M2C_UNK D_006CB9D8;
 extern M2C_UNK D_006CB9E0;
 
-void func_00499A68(void *arg0) {
+/* Sets up the list of sound effects: loads its pictures and starts on the first of three pages. */
+void SoundMenu_construct(void *arg0) {
     s32 *var_t6;
     s32 var_t5;
     RecordState *state;
@@ -26,16 +27,16 @@ void func_00499A68(void *arg0) {
         var_t5 -= 1;
         var_t6 += 1;
     } while (var_t5 != -1);
-    func_00288498(0x11, 0x10, 0);
+    spriteLayers_create(0x11, 0x10, 0);
     state = allocate_record_state();
     M2C_FIELD(arg0, RecordState **, 0) = state;
-    if (D_006A3320 == NULL) {
-        D_006A3320 = _Znwj(1);
+    if (boss_cutinLoader == NULL) {
+        boss_cutinLoader = _Znwj(1);
     }
-    func_0038D2DC(state, func_0038FCC4(D_006A3320, &D_006CB9E0, &D_006CB9C0, &D_006CB9D8));
-    func_0038D610(state, 0x11);
-    func_0038DA5C(M2C_FIELD(arg0, RecordState **, 0), 0xC);
-    func_0038D280(M2C_FIELD(arg0, RecordState **, 0));
+    Layout_setFile(state, LayoutFinder_find(boss_cutinLoader, &D_006CB9E0, &D_006CB9C0, &D_006CB9D8));
+    Layout_createSprites(state, 0x11);
+    Layout_clearFlags(M2C_FIELD(arg0, RecordState **, 0), 0xC);
+    Layout_visitPictures(M2C_FIELD(arg0, RecordState **, 0));
     M2C_FIELD(arg0, s32 *, 0x14) = 0;
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 1;

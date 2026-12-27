@@ -1,6 +1,7 @@
 /* matching device: enable VU0 vector operations with -mvu0-use-vf1-vf31. */
 #include "game/entity/ButtonEntity.h"
 #include "m2c_ee_packed.h"
+#include "name_compare.h"
 
 typedef float v4sf __attribute__((vector_size(16)));
 typedef int v4si __attribute__((vector_size(16)));
@@ -20,12 +21,12 @@ struct Matrix {
     }
 };
 
-extern "C" void func_00441F40(void *);
+extern "C" void Matrix_construct(void *);
 
 static inline Matrix Translate(u128 t)
 {
     Matrix m;
-    func_00441F40(&m);
+    Matrix_construct(&m);
     v4sf w;
     /* matching device: reserve a VU destination. The two moves define all lanes before use. */
     __asm__ volatile("" : "=j"(w));
@@ -43,28 +44,19 @@ static inline Matrix Translate(u128 t)
     return Matrix(m);
 }
 
-static inline s32 Equal(v4si a, v4si b)
-{
-    v4si bits = __builtin_mips5900_pceqw(a, b);
-    s32 result;
-    /* matching device: reduce the four lane masks to a single result. */
-    __asm__("ppach %0,$0,%1\n\tnor %0,$0,%0\n\tsltiu %0,%0,1" : "=r"(result) : "r"(bits));
-    return result;
-}
-
-extern "C" v4si D_00716B50, D_00716B60, D_00716B70;
+extern "C" u128 D_00716B50, D_00716B60, D_00716B70;
 
 /* The three key paths select a stored matrix or a translation from position. */
-extern "C" s32 ButtonEntity_getMatrix(ButtonEntity *self, v4si key, Matrix *out)
+extern "C" s32 ButtonEntity_getMatrix(ButtonEntity *self, u128 key, Matrix *out)
 {
-    if (Equal(key, D_00716B50)) {
-        out->x = (v4si &)self->motionMatrix[0];
-        out->y = (v4si &)self->motionMatrix[1];
-        out->z = (v4si &)self->motionMatrix[2];
-        out->wBits = (v4si &)self->motionMatrix[3];
+    if (sameName(key, D_00716B50)) {
+        out->x = (v4si)self->motionMatrix[0].quad;
+        out->y = (v4si)self->motionMatrix[1].quad;
+        out->z = (v4si)self->motionMatrix[2].quad;
+        out->wBits = (v4si)self->motionMatrix[3].quad;
         return 1;
     }
-    if (Equal(key, D_00716B60)) {
+    if (sameName(key, D_00716B60)) {
         /* matching device: use t5 for the offset until the vector is ready. */
         register u128 offset asm("t5") = (u128)vz;
         /* matching device: materialize the default offset before the mode tests. */
@@ -74,7 +66,7 @@ extern "C" s32 ButtonEntity_getMatrix(ButtonEntity *self, v4si key, Matrix *out)
         if (mode == 1)
             offset = m2c_ee_vec4_bits(0.0f, 7.0f, 0.0f, 0.0f);
         /* matching device: keep the sampled position for the matrix constructor. */
-        register u128 bits asm("s0") = (u128 &)self->position;
+        register u128 bits asm("s0") = self->position;
         /* matching device: hold the offset in vf2 so the sum can reuse vf1. */
         register v4sf delta asm("vf2") = (v4sf)offset;
         v4sf p = (v4sf)bits;
@@ -82,8 +74,8 @@ extern "C" s32 ButtonEntity_getMatrix(ButtonEntity *self, v4si key, Matrix *out)
         *out = Translate((u128)r);
         return 1;
     }
-    if (Equal(key, D_00716B70)) {
-        *out = Translate((u128 &)self->position);
+    if (sameName(key, D_00716B70)) {
+        *out = Translate(self->position);
         return 1;
     }
     return 0;

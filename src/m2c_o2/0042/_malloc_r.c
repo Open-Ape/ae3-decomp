@@ -9,13 +9,13 @@ typedef struct malloc_chunk {
 } *mchunkptr;
 typedef struct malloc_chunk *mbinptr;
 
-extern mbinptr D_006A1310[];
+extern mbinptr __malloc_av_[];
 
 void __malloc_lock(struct _reent *);
 void __malloc_unlock(struct _reent *);
 void malloc_extend_top(struct _reent *, size_t);
 
-#define av_ D_006A1310
+#define av_ __malloc_av_
 #define SIZE_SZ 4
 #define MALLOC_ALIGNMENT 16
 #define MALLOC_ALIGN_MASK 15

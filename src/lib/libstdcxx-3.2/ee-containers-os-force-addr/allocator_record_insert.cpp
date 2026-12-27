@@ -8,10 +8,10 @@ inline T* RecordAllocator<T>::allocate(std::size_t count)
 }
 
 /* defined in another source */
-extern template Record00510FE0* RecordAllocator<Record00510FE0>::allocate(std::size_t);
+extern template MotStreamKey* RecordAllocator<MotStreamKey>::allocate(std::size_t);
 
 namespace std {
-typedef Record00510FE0 R;
+typedef MotStreamKey R;
 typedef AllocatorRecordVector V;
 template void V::_M_insert_aux(iterator, const R&);
 template V::iterator __uninitialized_copy_aux(V::iterator, V::iterator, V::iterator, __false_type);

@@ -1,6 +1,7 @@
 /* matching device: enable VU0 vector arithmetic with -mvu0-use-vf1-vf31. */
 #include "game/entity/TieEntity.h"
 #include "m2c_ee_packed.h"
+#include "name_compare.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 typedef int v4si __attribute__((vector_size(16)));
@@ -39,9 +40,9 @@ extern const s128 D_0071CD80;
 extern const char D_0071CD90[];
 extern char D_0071CCC0[];
 void _ZSt20__throw_out_of_rangePKc(const char *);
-void func_00441F40(Rows *);
-void func_0037C384(TieEntity *);
-s32 func_0037BBAC(const char *);
+void Matrix_construct(Rows *);
+void luaParam_setNamespaceFromEntity(TieEntity *);
+s32 luaParam_getFlag(const char *);
 }
 
 static inline TieEntityJoint *&at(TieEntity *self, u32 i)
@@ -52,15 +53,6 @@ static inline TieEntityJoint *&at(TieEntity *self, u32 i)
     /* matching device: keep the index in the first saved register. */
     __asm__("" : "+r"(i));
     return nodes[i];
-}
-
-static inline bool same(s128 a, s128 b)
-{
-    s128 equal = m2c_ee_pceqw(a, b);
-    s32 r;
-    /* matching device: reduce the packed equality mask to a word-sized flag. */
-    __asm__("ppach %0,$0,%1\n\tnor %0,$0,%0\n\tsltiu %0,%0,1" : "=r"(r) : "r"(equal));
-    return r;
 }
 
 /* matching device: pack the offset from four float bit patterns, the low pair first. */
@@ -80,7 +72,7 @@ static inline s128 point(s128 p)
 static inline Rows Translate(Vec t)
 {
     Rows m;
-    func_00441F40(&m);
+    Matrix_construct(&m);
     Vec w;
     w = __builtin_mips5900_vmove(7, t, w);
     w = __builtin_mips5900_vmove(8, unit, w);
@@ -99,9 +91,9 @@ static inline Rows Translate(Vec t)
 /* Gives the transform of the first target: ten units below the last node of the chain. */
 extern "C" bool TieEntity_getMatrix(TieEntity *self, s128 name, Rows *out)
 {
-    if (same(name, D_0071CD80)) {
-        func_0037C384(self);
-        if (func_0037BBAC(D_0071CD90)) {
+    if (sameName(name, D_0071CD80)) {
+        luaParam_setNamespaceFromEntity(self);
+        if (luaParam_getFlag(D_0071CD90)) {
             Vec p = (Vec)point(at(self, size(self) - 1)->position);
             Vec offset = (Vec)pack(0.0f, -10.0f, 0.0f, 0.0f);
             *out = Translate(__builtin_mips5900_vadd(15, p, offset, p));

@@ -51,9 +51,9 @@ s32 QUERY(const Sweep *sweep, const u16 *indices, const Vector *vertices, Contac
 
     /* All three half-space tests passed. Project onto the face. */
     if (i == 3) {
-        func_003BD3B0(side, center, a);
-        func_003BD338(side, normal, func_003BD470(normal, side));
-        func_003BD3B0(point, center, side);
+        vu0_subtractVectors(side, center, a);
+        vu0_scaleVector(side, normal, vu0_dotProduct(normal, side));
+        vu0_subtractVectors(point, center, side);
         id = (id << 16) + 3;
     } else {
         /* Search the remaining edges, starting at the first failed test. */

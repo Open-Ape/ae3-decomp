@@ -86,26 +86,26 @@ extern Name D_0071EF70, D_0071EF90, D_0071EFB0;
 extern Name D_0071EFD0, D_0071EFF0, D_0071F010;
 extern Name D_0071F030, D_0071F050, D_0071F070;
 extern Name D_0071F090, D_0071F0B0, D_0071F0D0;
-extern char VehicleEntity_006B7328_vtable[], D_006B7380[], D_006B7398[], D_0071F0F0[];
+extern char VehicleEntity_robot_vtable[], RobotPuppetListener_vtable[], RobotCamera_vtable[], D_0071F0F0[];
 extern Name D_00699E10;
-extern s32 D_00649D60;
+extern s32 stagePlaceholders;
 void VehicleEntity_construct_base(VehicleEntity *, Params *, u32, const Name &, s32);
-void func_0039FF78(Motion *);
-void func_00441F40(Matrix *);
+void RigidBody_construct(Motion *);
+void Matrix_construct(Matrix *);
 void Octaword_fromText(Name *, const char *);
-void func_00619890(Record *);
-void func_003A0038(Motion *, f32, f32, f32, f32);
-s32 func_003A59C0(Params *);
-Actor *func_0027240C(s32, s32);
-Matrix *func_00359E74(Matrix *, s128);
-void func_00275460(Model *, VehicleEntity *, s128, s128, const Name &, const Name &);
-void func_00275DD8(Model *, const Name &);
-f32 func_003A5F8C(f32);
-Info *func_003A5EA8(VehicleEntity *);
-void func_003A69E4(void *, s128);
-void func_0039D108(VehicleEntity *, s32);
-void func_0020B498(Camera *, const Name &);
-void func_0020B8F0(Camera *);
+void RobotJet_construct(Record *);
+void RigidBody_setBoxMass(Motion *, f32, f32, f32, f32);
+s32 VehicleEntitySettings_getSpawnName(Params *);
+Actor *PlaceholderTable_find(s32, s32);
+Matrix *Matrix_fromQuaternion(Matrix *, s128);
+void Puppet_construct(Model *, VehicleEntity *, s128, s128, const Name &, const Name &);
+void Puppet_addShapes(Model *, const Name &);
+f32 vehicle_speedFromKmh(f32);
+Info *VehicleEntity_getConfig(VehicleEntity *);
+void VehicleWarpIn_start(void *, s128);
+void VehicleEntity_robot_playMotion(VehicleEntity *, s32);
+void Camera_construct_base(Camera *, const Name &);
+void cameras_add(Camera *);
 }
 
 static inline s128 add(s128 a, s128 b)
@@ -118,10 +118,10 @@ static inline Name readName(const Name &src) { return src; }
 
 /* matching device: compile the two constructor entries separately so they share
    source without inlining their local copies into a wrapper. */
-#define CAMERA_OWNER_CTOR VehicleEntity_006B7328_construct_base
+#define CAMERA_OWNER_CTOR VehicleEntity_robot_construct_base
 #include "camera_owner_0039.cpp"
 #undef CAMERA_OWNER_CTOR
-#define CAMERA_OWNER_CTOR VehicleEntity_006B7328_construct
+#define CAMERA_OWNER_CTOR VehicleEntity_robot_construct
 #include "camera_owner_0039.cpp"
 #undef CAMERA_OWNER_CTOR
 #else
@@ -131,10 +131,10 @@ extern "C" void CAMERA_OWNER_CTOR(VehicleEntity *self, Params *params)
     {
         Name key = D_0071EDD0;
         VehicleEntity_construct_base(self, params, sizeof(VehicleEntity), key, 3);
-        self->vt = VehicleEntity_006B7328_vtable;
-        func_0039FF78(&self->motion);
-        func_00441F40(&self->first);
-        func_00441F40(&self->second);
+        self->vt = VehicleEntity_robot_vtable;
+        RigidBody_construct(&self->motion);
+        Matrix_construct(&self->first);
+        Matrix_construct(&self->second);
         self->field998 = 0;
         self->field9A0 = 0;
         Octaword_fromText(&self->name, D_0071F0F0);
@@ -145,10 +145,10 @@ extern "C" void CAMERA_OWNER_CTOR(VehicleEntity *self, Params *params)
         Record *entry = self->records;
         s32 i = 6;
         do {
-            func_00619890(entry++);
+            RobotJet_construct(entry++);
         } while (--i != -1);
         self->fieldD70 = 0;
-        func_003A0038(&self->motion, 1.0f, 20.0f, 40.0f, 20.0f);
+        RigidBody_setBoxMass(&self->motion, 1.0f, 20.0f, 40.0f, 20.0f);
 
         /* matching device: pack the six signed axes from scalar float pairs. */
         self->axes[0] = m2c_ee_vec4_bits(1, 0, 0, -10);
@@ -159,7 +159,7 @@ extern "C" void CAMERA_OWNER_CTOR(VehicleEntity *self, Params *params)
         self->axes[5] = m2c_ee_vec4_bits(0, -1, 0, -10);
         self->zero = m2c_ee_vec4_bits(0, 0, 0, 0);
 
-        Actor *actor = func_0027240C(D_00649D60, func_003A59C0(params));
+        Actor *actor = PlaceholderTable_find(stagePlaceholders, VehicleEntitySettings_getSpawnName(params));
         self->motion.pos = add(actor->pos, m2c_ee_vec4_bits(0, 20, 0, 0));
         if (params->raised)
             self->motion.pos = add(self->motion.pos, m2c_ee_vec4_bits(0, 30, 0, 0));
@@ -167,8 +167,8 @@ extern "C" void CAMERA_OWNER_CTOR(VehicleEntity *self, Params *params)
             self->motion.pos = add(params->pos, m2c_ee_vec4_bits(0, 50, 0, 0));
         self->motion.direction = actor->direction;
         Matrix transform;
-        func_00441F40(&transform);
-        func_00359E74(&transform, actor->direction);
+        Matrix_construct(&transform);
+        Matrix_fromQuaternion(&transform, actor->direction);
         s128 pos = actor->pos;
         /* matching device: replace the W lane while preserving XYZ. */
         s128 pair = m2c_ee_ppacw_bits(1.0f, pos);
@@ -178,19 +178,19 @@ extern "C" void CAMERA_OWNER_CTOR(VehicleEntity *self, Params *params)
         s128 z = transform.z;
         s128 w = transform.w;
         key = D_0071EDF0;
-        func_00275460(model, self, w, z, key, D_00699E10);
+        Puppet_construct(model, self, w, z, key, D_00699E10);
         self->model = model;
         key = D_0071EE10;
-        func_00275DD8(model, key);
+        Puppet_addShapes(model, key);
         self->model->active = false;
         self->model->rate = 0.3f;
         self->model->size = 15.0f;
         Link *link = new Link;
-        link->vt = D_006B7380;
+        link->vt = RobotPuppetListener_vtable;
         link->owner = self;
         self->link = link;
         self->model->link = link;
-        self->motion.speed = func_003A5F8C(150.1f);
+        self->motion.speed = vehicle_speedFromKmh(150.1f);
         self->motion.range = 800.0f;
         self->active = false;
         self->field978 = 0;
@@ -202,24 +202,24 @@ extern "C" void CAMERA_OWNER_CTOR(VehicleEntity *self, Params *params)
         self->field96C = 0;
         self->field964 = 0;
         self->field994 = 0;
-        self->count = self->initial = func_003A5EA8(self)->count;
+        self->count = self->initial = VehicleEntity_getConfig(self)->count;
         if (params->raised) {
             self->state = 0;
-            func_003A69E4((u8 *)self + 0x7A0, self->motion.pos);
-            func_0039D108(self, 10);
+            VehicleWarpIn_start((u8 *)self + 0x7A0, self->motion.pos);
+            VehicleEntity_robot_playMotion(self, 10);
         } else {
             self->state = 1;
         }
 
         Camera *cam = new Camera;
         key = D_0071EE30;
-        func_0020B498(cam, key);
-        cam->vt = D_006B7398;
+        Camera_construct_base(cam, key);
+        cam->vt = RobotCamera_vtable;
         cam->owner = self;
         cam->active = false;
         cam->state = 0;
         self->camera = cam;
-        func_0020B8F0(cam);
+        cameras_add(cam);
     }
 
     self->records[0].first = readName(D_0071EE50);

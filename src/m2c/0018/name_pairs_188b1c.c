@@ -14,7 +14,9 @@ extern const char D_006D0320[];
 extern Pair D_00732590[];
 extern Pair D_00732650[];
 
-void func_00188B1C(int init, int priority)
+/* At startup, initializes a forward vector and four motion and option pairs for the elephant sequences in the rider
+ * file. */
+void rider_initStatics(int init, int priority)
 {
     Name names[8];
     int skip = (priority ^ 65535) | (init ^ 1);

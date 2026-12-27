@@ -1,19 +1,7 @@
 #include "common.h"
+#include "name_compare.h"
 
 typedef int v4si __attribute__((vector_size(16)));
-typedef short v8hi __attribute__((vector_size(16)));
-
-static inline s32 Eq128(v4si a, v4si b)
-{
-    v4si t = __builtin_mips5900_pceqw(a, b);
-    v8hi p = __builtin_mips5900_ppach((v8hi)(__int128_t)0, (v8hi)t);
-    __int128_t w = (__int128_t)p;
-    u64 lo = w;
-    s32 r;
-    /* matching device: reduce all four packed equalities to a scalar test. */
-    __asm__("nor %0,$0,%1\n\tsltiu %0,%0,1" : "=r"(r) : "r"(lo));
-    return r;
-}
 
 struct Key {
     v4si low, high;
@@ -33,7 +21,7 @@ struct Key {
         high = rhs.high;
     }
     bool operator==(const Key &rhs) const {
-        return Eq128(low, rhs.low) && Eq128(high, rhs.high);
+        return sameName((u128)low, (u128)rhs.low) && sameName((u128)high, (u128)rhs.high);
     }
 };
 
@@ -70,7 +58,7 @@ static inline Key check_name(const Key &key)
 }
 
 extern "C" {
-void func_004E0D88(void *);
+void CarEntitySettings_construct(void *);
 u8 script_getFlag(void *, int, const char *, u8);
 f32 script_getNumber(void *, int, const char *, f32);
 void *SaruCar2Entity_create(void *);
@@ -80,7 +68,7 @@ void script_new_ent_Car(void *state)
 {
     /* The initializer and subsequent accesses suggest a 16-byte aligned record. */
     u8 data[0x140] __attribute__((aligned(16)));
-    func_004E0D88(data);
+    CarEntitySettings_construct(data);
     FIELD(Key, 0x20) = script_getName(state, 2, D_006E0AB8, 0);
     FIELD(Key, 0x40) = script_getName(state, 2, D_006E0AE0, 0);
     FIELD(Key, 0x60) = script_getName(state, 2, D_006E0A80, 0);

@@ -2,7 +2,7 @@
 #include "record_vector_owners.h"
 
 /* Empties every record list of the group and frees the tree built over the last one. */
-extern "C" void func_0027C00C(RecordVectors0051CAD4* group)
+extern "C" void LightManager_clear(RecordVectors0051CAD4* group)
 {
     group->records0051A980.clear();
     group->records0051AC10.clear();

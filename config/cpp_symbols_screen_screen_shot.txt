@@ -1,0 +1,3 @@
+// src/game/screen/screen_shot.cpp: the one FineShot of getFineShot() and its guard.
+_ZZ11getFineShotvE4shot = 0x007726B8; // type:data
+_ZGVZ11getFineShotvE4shot = 0x0072D4A8; // type:data

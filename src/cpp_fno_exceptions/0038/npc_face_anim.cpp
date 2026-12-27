@@ -37,11 +37,11 @@ struct FaceParts {
 
 extern "C" {
 extern const FaceParts D_00699CE0[];
-MotionHandle func_0025F5DC(s32);
+MotionHandle I3dMotionHandle_construct(s32);
 Name Octaword_fromText(const char *) throw();
-void *func_0036EDAC(s32, const char *, const char *);
-void func_0036EDE8(void *);
-void func_0027718C(Puppet *, const Name &, const Name &, const Name &);
+void *MemoryManager_allocate(s32, const char *, const char *);
+void MemoryManager_free(void *);
+void Puppet_replaceMaterialTexture(Puppet *, const Name &, const Name &, const Name &);
 s32 sprintf(char *, const char *, ...);
 }
 
@@ -59,8 +59,8 @@ static inline s32 findTrack(const MotionHandle &motion, const Name &name)
 void NpcFaceAnimManager::set(NpcType type, Puppet *puppet, s32 animation, f32 time, s32 parts)
 {
     char text[64];
-    MotionHandle motion = func_0025F5DC(animation);
-    FaceKey *keys = (FaceKey *)func_0036EDAC(motion->trackCount() * sizeof(FaceKey), "FACEANIM", "static void NpcFaceAnimManager::set(NpcFaceAnimManager::NpcType, Puppet*, int, float, int)");
+    MotionHandle motion = I3dMotionHandle_construct(animation);
+    FaceKey *keys = (FaceKey *)MemoryManager_allocate(motion->trackCount() * sizeof(FaceKey), "FACEANIM", "static void NpcFaceAnimManager::set(NpcFaceAnimManager::NpcType, Puppet*, int, float, int)");
     motion->sample(keys, 0, time);
     bool eye = parts & 1;
     if (eye) {
@@ -69,7 +69,7 @@ void NpcFaceAnimManager::set(NpcType type, Puppet *puppet, s32 animation, f32 ti
             sprintf(text, D_00699CE0[type].eye.format, (s32)(keys[track].texture + 0.5f));
             Name material = Octaword_fromText(D_00699CE0[type].eye.material);
             Name texture = Octaword_fromText(D_00699CE0[type].eye.texture);
-            func_0027718C(puppet, material, Octaword_fromText(text), texture);
+            Puppet_replaceMaterialTexture(puppet, material, Octaword_fromText(text), texture);
         }
     }
     if (parts & 2) {
@@ -78,8 +78,8 @@ void NpcFaceAnimManager::set(NpcType type, Puppet *puppet, s32 animation, f32 ti
             sprintf(text, D_00699CE0[type].mouth.format, (s32)(keys[track].texture + 0.5f));
             Name material = Octaword_fromText(D_00699CE0[type].mouth.material);
             Name texture = Octaword_fromText(D_00699CE0[type].mouth.texture);
-            func_0027718C(puppet, material, Octaword_fromText(text), texture);
+            Puppet_replaceMaterialTexture(puppet, material, Octaword_fromText(text), texture);
         }
     }
-    func_0036EDE8(keys);
+    MemoryManager_free(keys);
 }

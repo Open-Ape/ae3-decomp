@@ -4,7 +4,7 @@
 
 /* Private syscall entry points used by the SDK TLB initializer. */
 
-int Copy_0043F408(u32 destination, void *source, int size)
+int Copy_tlb(u32 destination, void *source, int size)
 {
     register u32 a0 __asm__("$4") = destination;
     register void *a1 __asm__("$5") = source;
@@ -12,9 +12,9 @@ int Copy_0043F408(u32 destination, void *source, int size)
     TRAP(0x5a, "r"(a0), "r"(a1), "r"(a2));
 }
 
-CALL1(GetEntryAddress_0043F450, 0x5b, int, index)
+CALL1(GetEntryAddress_tlb, 0x5b, int, index)
 
-void setup_0043F460(int number, int handler)
+void setup_tlb(int number, int handler)
 {
     register int a0 __asm__("$4") = number;
     register int a1 __asm__("$5") = handler;

@@ -1,7 +1,7 @@
 #include "common.h"
 
 typedef struct { u128 a, b; } Name;
-extern char D_0071CA00[], D_0071C9E0[], VWaitingForEscape_006B6E90_vtable[];
+extern char D_0071CA00[], D_0071C9E0[], StationCamera_VWaitingForEscape_vtable[];
 void Timer_advance(void *, f32);
 void EntityStateMachine_update(void *);
 int isDebugDisplayOn(void);
@@ -26,7 +26,7 @@ void StationCameraEntity_update(u8 *self)
         register const Name *param asm("a1") = &key;
         __asm__("" : : "r"(param));
         EntityState_construct_base(task, param);
-        *(void **)task = VWaitingForEscape_006B6E90_vtable;
+        *(void **)task = StationCamera_VWaitingForEscape_vtable;
         Timer_set(task + 0x40, 0.0f);
         /* matching device: issue the flag constant before reloading the target. */
         int on;

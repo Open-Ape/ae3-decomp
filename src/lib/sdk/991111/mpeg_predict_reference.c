@@ -36,8 +36,8 @@ typedef struct { u8 *pixels; u8 reserved4[0xc]; int macroblockHeight; } Referenc
 enum { MACROBLOCK_BYTES = 0x180, CHROMA_START = 0x100, RIGHT_COLUMN = 2 * MACROBLOCK_BYTES };
 
 /* Interpolation routines, indexed by blend, horizontal half-pel and vertical half-pel. */
-extern MotionCompensate lumaKernels[8] __asm__("D_0069E458");
-extern MotionCompensate chromaKernels[8] __asm__("D_0069E478");
+extern MotionCompensate lumaKernels[8] __asm__("Mpeg_LumaPredictors");
+extern MotionCompensate chromaKernels[8] __asm__("Mpeg_ChromaPredictors");
 
 /*
  * Queue one motion-compensated prediction for the current macroblock. The luma part is set up first, then the same

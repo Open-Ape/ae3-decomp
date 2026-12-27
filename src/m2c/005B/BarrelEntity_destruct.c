@@ -3,13 +3,13 @@
 #include "quadword_pair.h"
 
 void _ZdlPv(void *);
-M2C_UNK func_002801EC(s32, s32);
-s32 func_00281870();
-s32 func_0028197C(s32, const QuadwordPair *);
-M2C_UNK func_00373D30(void ***);
-M2C_UNK func_00385258(void ***);
+M2C_UNK Scene_deleteModel(s32, s32);
+s32 getSceneManager();
+s32 SceneManager_find(s32, const QuadwordPair *);
+M2C_UNK DamageRecord_destruct(void ***);
+M2C_UNK TrapShadow_destruct(void ***);
 extern void *Entity_vtable;
-extern M2C_UNK D_006A3298;
+extern M2C_UNK boss_ColorFlashBase_vtable;
 extern void *BarrelEntity_vtable;
 extern QuadwordPair D_00715D30;
 
@@ -24,17 +24,17 @@ static inline __attribute__((always_inline)) void release_members(void *object)
     M2C_FIELD(object, void ***, 0) = &BarrelEntity_vtable;
     temp_s0 = M2C_FIELD(object, void ****, 0x27C);
     if (temp_s0 != NULL) {
-        func_00373D30(temp_s0);
+        DamageRecord_destruct(temp_s0);
         _ZdlPv(temp_s0);
         M2C_FIELD(object, void ****, 0x27C) = NULL;
     }
     temp_s0_2 = M2C_FIELD(object, void ****, 0x278);
     if (temp_s0_2 != NULL) {
-        func_00385258(temp_s0_2);
+        TrapShadow_destruct(temp_s0_2);
         _ZdlPv(temp_s0_2);
     }
     if (M2C_FIELD(object, s32 *, 0x1EC) != 0) {
-        func_002801EC(func_0028197C(func_00281870(), (key = D_00715D30, &key)), M2C_FIELD(object, s32 *, 0x1EC));
+        Scene_deleteModel(SceneManager_find(getSceneManager(), (key = D_00715D30, &key)), M2C_FIELD(object, s32 *, 0x1EC));
     }
     temp_s0_3 = M2C_FIELD(object, void ****, 0x154);
     if (temp_s0_3 != NULL) {
@@ -44,7 +44,7 @@ static inline __attribute__((always_inline)) void release_members(void *object)
         }
         _ZdlPv(temp_s0_3);
     }
-    M2C_FIELD(object, M2C_UNK **, 0x290) = &D_006A3298;
+    M2C_FIELD(object, M2C_UNK **, 0x290) = &boss_ColorFlashBase_vtable;
     M2C_FIELD(object, void ***, 0) = &Entity_vtable;
 }
 

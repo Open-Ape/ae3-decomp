@@ -1,6 +1,7 @@
 /* Prepares the music manager for a record's track: picks the mode from the record name, opens the track when the
    manager is idle and starts it on request. Field and method names are inferred. */
 #include "common.h"
+#include "name_compare.h"
 
 typedef int v4si __attribute__((vector_size(16)));
 typedef short v8hi __attribute__((vector_size(16)));
@@ -10,15 +11,6 @@ static inline s64 MismatchBits(v4si eq)
 {
     __int128_t w = (__int128_t)__builtin_mips5900_ppach((v8hi)(__int128_t)0, (v8hi)eq);
     return ~(s64)w;
-}
-
-static inline bool Eq128(v4si a, v4si b)
-{
-    s64 inverted = MismatchBits(__builtin_mips5900_pceqw(a, b));
-    s32 r;
-    /* matching device: sltiu written directly so the flag is not folded into the branch. */
-    __asm__("sltiu %0,%1,1" : "=r"(r) : "r"(inverted));
-    return r;
 }
 
 static inline s32 Same128(v4si a, v4si b)
@@ -69,13 +61,13 @@ struct Name {
         return same;
     }
 
-    bool empty() const { return Eq128(a.v, (v4si)(__int128_t)0) && Eq128(b.v, (v4si)(__int128_t)0); }
+    bool empty() const { return emptyName((u128)a.v) && emptyName((u128)b.v); }
 };
 
 extern "C" {
-s32 func_0037052C(s32);
-s32 func_00362B2C(const Name *, s32);
-void func_00362C94(s32);
+s32 SHandle_isAlive(s32);
+s32 bgm_loadForArea(const Name *, s32);
+void bgm_play(s32);
 }
 
 struct Music {
@@ -100,50 +92,50 @@ struct Music {
         playing = false;
         unk4C = unk50 = unk5C = 1.0f;
         name = next;
-        if (!(u8)func_0037052C(handle) && !next.empty()) {
-            handle = func_00362B2C(&next, 1);
+        if (!(u8)SHandle_isAlive(handle) && !next.empty()) {
+            handle = bgm_loadForArea(&next, 1);
         }
     }
 
     void play()
     {
         if (!playing) {
-            func_00362C94(handle);
+            bgm_play(handle);
             playing = true;
         }
     }
 };
 
 extern "C" {
-extern const u8 D_006354FB;
+extern const u8 preference_disable_bgm;
 extern Music *D_006477E8;
 extern s32 D_006981D0;
 extern Name D_006DE0A0; /* "boss4_a" */
-Name func_002029C0(const Name *id);
-bool func_00202A8C(const Name *id);
-u8 func_00202B78(const Name *id);
-s32 func_003695E4(s32);
+Name area_getMusicName(const Name *id);
+bool music_isBossArea(const Name *id);
+u8 music_isOrdinaryArea(const Name *id);
+s32 SpuCache_requestExchange(s32);
 }
 
-extern "C" void func_00203460(const Name *id, u8 play)
+extern "C" void music_prepare(const Name *id, u8 play)
 {
     /* matching device: the first call reuses the incoming argument register without a new copy. */
     register const Name *arg asm("a0") = id;
 
     if (id->is(D_006DE0A0)) {
         D_006477E8->mode = 2;
-    } else if (func_00202A8C(arg)) {
+    } else if (music_isBossArea(arg)) {
         D_006477E8->mode = 1;
     } else {
         D_006477E8->mode = 0;
     }
-    if (D_006354FB || D_006477E8->state) {
+    if (preference_disable_bgm || D_006477E8->state) {
         return;
     }
     if (D_006477E8->mode != 2) {
-        D_006477E8->open(func_002029C0(id));
+        D_006477E8->open(area_getMusicName(id));
     } else {
-        func_003695E4(D_006981D0);
+        SpuCache_requestExchange(D_006981D0);
         D_006477E8->notified = 1;
     }
     if (play) {
@@ -152,5 +144,5 @@ extern "C" void func_00203460(const Name *id, u8 play)
     } else {
         D_006477E8->state = 2;
     }
-    D_006477E8->unk58 = func_00202B78(id);
+    D_006477E8->unk58 = music_isOrdinaryArea(id);
 }

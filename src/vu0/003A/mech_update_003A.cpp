@@ -9,10 +9,10 @@ register Vec unit asm("vf0");
 typedef int Words __attribute__((vector_size(16)));
 
 struct Matrix;
-extern "C" void func_00441F40(Matrix *);
+extern "C" void Matrix_construct(Matrix *);
 struct Matrix {
     s128 x, y, z, w;
-    Matrix() { func_00441F40(this); }
+    Matrix() { Matrix_construct(this); }
 };
 /* matching device: the float view keeps the name copies in order with the float stores around them. */
 union Bits { s128 q; f32 f[4]; };
@@ -24,7 +24,7 @@ struct Pad {
 };
 /* The handle is copied as one unaligned word. */
 /* The nontrivial copy returns it through a hidden pointer, the first parameter in the definitions of
-   func_0016563C and func_00165578. */
+   effects_playWithMatrix and effects_playAt. */
 struct Handle {
     char id[4];
     Handle(const Handle &h) { *this = h; }
@@ -75,60 +75,60 @@ struct VehicleEntity_tank {
 };
 
 extern "C" {
-extern const Pad D_006496F8;
-extern const f32 D_00635488;
+extern const Pad pads_states;
+extern const f32 game_pictureTime;
 extern const Name D_0071FB70, D_0071FB90, D_0071FBB0, D_0071FBD0, D_0071FBF0, D_0071FC10;
 extern const char D_0071FC30[], D_0071FC48[];
 /* matching device: this call passes more arguments than the matched definition takes. */
-void func_003A6AF0(VehicleEntity_tank *);
-void func_003A6224(void *, f32);
-void func_003A640C(void *, f32);
-void func_003A6700(void *, f32);
-void func_003A60C8(VehicleEntity_tank *);
-void func_003A0028(Motion *);
-void func_003A02D8(Motion *, void *);
-void func_003A0670(Motion *, Vec, s128);
-void func_003A06F8(Motion *, Vec, s128);
-void func_003A0328(Motion *, f32);
-void func_003A05D0(Motion *, f32);
-void func_003A1ED4(VehicleEntity_tank *);
-void func_003A2558(VehicleEntity_tank *, f32);
-void *func_003A5AC4();
-void *func_003A5AB8();
-void BulletEntity_006AEAB8_create(void *, void *, s128, s128, VehicleEntity_tank *);
-void *func_00268AA4(void *);
-s32 func_002564AC(void *, const Name &, Matrix *);
-s32 func_00256490(void *, s32, Matrix *);
+void vehicleMarker_updateDelay(VehicleEntity_tank *);
+void VehicleFlash_update(void *, f32);
+void VehicleExplosion_update(void *, f32);
+void VehicleWarpIn_update(void *, f32);
+void VehicleEntity_updateDamageFlash(VehicleEntity_tank *);
+void RigidBody_clearForces(Motion *);
+void RigidBody_getMatrix(Motion *, void *);
+void RigidBody_addForceAt(Motion *, Vec, s128);
+void RigidBody_addTorqueAt(Motion *, Vec, s128);
+void RigidBody_updateVelocities(Motion *, f32);
+void RigidBody_move(Motion *, f32);
+void VehicleEntity_tank_collide(VehicleEntity_tank *);
+void VehicleEntity_tank_drive(VehicleEntity_tank *, f32);
+void *VehicleEntity_tank_getGunName();
+void *VehicleEntity_tank_getMissileName();
+void Bullet_create(void *, void *, s128, s128, VehicleEntity_tank *);
+void *Model_getMarks(void *);
+s32 LocatorSet_getMatrixByName(void *, const Name &, Matrix *);
+s32 LocatorSet_getMatrix(void *, s32, Matrix *);
 Name Octaword_fromText(const char *);
-Handle func_0016563C(const Name &, const Matrix *);
-Handle func_00165578(const Name &, s128);
-s32 func_001651E4(Handle *);
-void *func_001652A8(Handle *);
-void func_0015DF6C(void *, const Matrix *);
-void func_0016525C(Handle *, s32);
-void func_00362178(const Name &);
-void func_0028FA34(s32, const Name &, f32, f32);
-void func_00619918(f32 *);
-f32 func_003A5E1C(VehicleEntity_tank *);
-f32 func_003A5F8C(f32);
-f32 func_003A6694(void *);
-u8 func_003A668C(void *);
-void func_003A63F0(void *, s128, s128);
-void func_003A58E4(Params *, const void *);
+Handle effects_playWithMatrix(const Name &, const Matrix *);
+Handle effects_playAt(const Name &, s128);
+s32 EffectHandle_isAlive(Handle *);
+void *EffectHandle_placement(Handle *);
+void EffectPlacement_setMatrix(void *, const Matrix *);
+void EffectHandle_stop(Handle *, s32);
+void sound_play(const Name &);
+void vibration_play(s32, const Name &, f32, f32);
+void TankAim_update(f32 *);
+f32 VehicleEntity_getSpeedFactor(VehicleEntity_tank *);
+f32 vehicle_speedFromKmh(f32);
+f32 VehicleExplosion_getOpacity(void *);
+u8 VehicleExplosion_isActive(void *);
+void VehicleExplosion_start(void *, s128, s128);
+void VehicleEntitySettings_constructCopy(Params *, const void *);
 void VehicleEntity_tank_create(Params *);
 void Entity_kill(VehicleEntity_tank *);
-u8 func_003A6A90(void *);
-f32 func_003A69F4(void *);
-void func_0026B524(void *, s32);
-void func_0026AEEC(void *, s128, f32);
+u8 VehicleWarpIn_isActive(void *);
+f32 VehicleWarpIn_getOpacity(void *);
+void Model_setContext(void *, s32);
+void Model_setTint(void *, s128, f32);
 /* matching device: this call passes more arguments than the matched definition takes. */
-void func_0026B594(void *);
-void func_0026AF80(void *, s32);
-void func_0026B3A4(void *, s32);
-Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
-Matrix *func_00359E74(Matrix *, s128);
-s128 func_0044BD3C(f32, f32, f32, f32);
-s128 func_0044C3C8(Vec, f32);
+void Model_clearContext(void *);
+void Model_enableTint(void *, s32);
+void Model_enableFog(void *, s32);
+Matrix *Matrix_multiply(Matrix *, const Matrix *, const Matrix *);
+Matrix *Matrix_fromQuaternion(Matrix *, s128);
+s128 simd_Vector_make(f32, f32, f32, f32);
+s128 simd_withW(Vec, f32);
 f32 fastSin(f32);
 f32 fastCos(f32);
 }
@@ -196,7 +196,7 @@ static inline s128 between(Vec from, Vec b)
     f32 d = low(products(a, b)) + 1.0f;
     f32 len = __builtin_sqrtf(d + d);
     Vec axis = __builtin_mips5900_vopmsub(__builtin_mips5900_vopmula(a, b), b, a);
-    return func_0044C3C8(__builtin_mips5900_vmulf(15, axis, 1.0f / len, axis), len * 0.5f);
+    return simd_withW(__builtin_mips5900_vmulf(15, axis, 1.0f / len, axis), len * 0.5f);
 }
 
 static inline s128 transform(const Vec &x, const Vec &y, const Vec &z, const Vec &w, Vec v)
@@ -218,7 +218,7 @@ static inline s128 transform(const Matrix &m, Vec v)
 static inline Matrix operator*(const Matrix &a, const Matrix &b)
 {
     Matrix m;
-    func_00441F70(&m, &a, &b);
+    Matrix_multiply(&m, &a, &b);
     return m;
 }
 
@@ -228,9 +228,9 @@ static inline Matrix rotateX(f32 angle)
     f32 s = fastSin(angle);
     f32 c = fastCos(angle);
     s128 x = vec4(1.0f, 0.0f, 0.0f, 0.0f);
-    s128 y = func_0044BD3C(0.0f, c, s, 0.0f);
-    s128 z = func_0044BD3C(0.0f, -s, c, 0.0f);
-    s128 w = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
+    s128 y = simd_Vector_make(0.0f, c, s, 0.0f);
+    s128 z = simd_Vector_make(0.0f, -s, c, 0.0f);
+    s128 w = simd_Vector_make(0.0f, 0.0f, 0.0f, 1.0f);
     m.x = x;
     m.y = y;
     m.z = z;
@@ -249,56 +249,56 @@ static inline Matrix facing(VehicleEntity_tank *b, s128 direction)
 {
     s128 rotation = between((Vec)vec4(0.0f, 0.0f, 1.0f, 0.0f), normalized((Vec)flat(direction)));
     Matrix m;
-    func_00359E74(&m, rotation);
+    Matrix_fromQuaternion(&m, rotation);
     m.w = withW(withW(b->aim->origin, 1.0f), 1.0f);
     return m;
 }
 
 static inline void fire(VehicleEntity_tank *b, const s128 &position, const s128 &direction)
 {
-    void *effect = func_003A5AC4();
-    BulletEntity_006AEAB8_create(func_003A5AC4(), effect, position, direction, b);
+    void *effect = VehicleEntity_tank_getGunName();
+    Bullet_create(VehicleEntity_tank_getGunName(), effect, position, direction, b);
 }
 
 static inline void trail(VehicleEntity_tank *b, Matrix &m, void *skeleton, s32 slot, const char *const key)
 {
-    func_00256490(skeleton, b->joints[slot], &m);
+    LocatorSet_getMatrix(skeleton, b->joints[slot], &m);
     Handle *effect = &b->effects[slot];
-    if (func_001651E4(effect))
-        func_0015DF6C(func_001652A8(effect), &m);
+    if (EffectHandle_isAlive(effect))
+        EffectPlacement_setMatrix(EffectHandle_placement(effect), &m);
     else
-        *effect = func_00165578(Octaword_fromText(key), m.w);
+        *effect = effects_playAt(Octaword_fromText(key), m.w);
 }
 
 static inline void stop(Handle *effect)
 {
-    if (func_001651E4(effect))
-        func_0016525C(effect, 1);
+    if (EffectHandle_isAlive(effect))
+        EffectHandle_stop(effect, 1);
 }
 
 static inline void shade(VehicleEntity_tank *b, f32 amount)
 {
-    func_0026B524(b->model, 11);
-    func_0026AEEC(b->model, vec4(0.5f, 0.5f, 0.5f, amount), 1.0f - amount);
+    Model_setContext(b->model, 11);
+    Model_setTint(b->model, vec4(0.5f, 0.5f, 0.5f, amount), 1.0f - amount);
 }
 
 extern "C" void VehicleEntity_tank_update(VehicleEntity_tank *b)
 {
-    func_003A6AF0(b);
-    f32 dt = D_00635488;
-    func_003A6224(b->shake, dt);
-    func_003A640C(b->fade, dt);
-    func_003A6700(b->blink, dt);
-    func_003A60C8(b);
-    func_003A0028(&b->motion);
-    func_003A02D8(&b->motion, &b->worldX);
+    vehicleMarker_updateDelay(b);
+    f32 dt = game_pictureTime;
+    VehicleFlash_update(b->shake, dt);
+    VehicleExplosion_update(b->fade, dt);
+    VehicleWarpIn_update(b->blink, dt);
+    VehicleEntity_updateDamageFlash(b);
+    RigidBody_clearForces(&b->motion);
+    RigidBody_getMatrix(&b->motion, &b->worldX);
 
     if (b->active) {
-        const Pad *pad = &D_006496F8;
+        const Pad *pad = &pads_states;
         if (pad->isHeld(0x1000)) {
             Matrix joint;
             Point dir[2], pos[2];
-            b->rapid -= D_00635488;
+            b->rapid -= game_pictureTime;
             if (b->rapid < 0.0f) {
                 if (b->manual) {
                     dir[1].q = dir[0].q = aimDirection(b, 3.0f);
@@ -308,27 +308,27 @@ extern "C" void VehicleEntity_tank_update(VehicleEntity_tank *b)
                 } else {
                     {
                         Name name = D_0071FB70;
-                        func_002564AC(func_00268AA4(b->model), name, &joint);
+                        LocatorSet_getMatrixByName(Model_getMarks(b->model), name, &joint);
                         dir[0].q = joint.z;
                         pos[0].q = joint.w;
-                        func_0016563C(b->rapidEffect, &(const Matrix &)(joint * rotateX(1.570796f)));
+                        effects_playWithMatrix(b->rapidEffect, &(const Matrix &)(joint * rotateX(1.570796f)));
                     }
                     {
                         Name name = D_0071FB90;
-                        func_002564AC(func_00268AA4(b->model), name, &joint);
+                        LocatorSet_getMatrixByName(Model_getMarks(b->model), name, &joint);
                         dir[1].q = joint.z;
                         pos[1].q = joint.w;
-                        func_0016563C(b->rapidEffect, &(const Matrix &)(joint * rotateX(1.570796f)));
+                        effects_playWithMatrix(b->rapidEffect, &(const Matrix &)(joint * rotateX(1.570796f)));
                     }
                 }
                 b->rapid = 0.2f;
                 fire(b, pos[0].q, dir[0].q);
                 fire(b, pos[1].q, dir[1].q);
-                func_00362178(Name(D_0071FBB0));
+                sound_play(Name(D_0071FBB0));
             }
         }
         if (b->heavy > 0.0f)
-            b->heavy -= D_00635488;
+            b->heavy -= game_pictureTime;
         if (pad->isPressed(0x8000)) {
             Matrix joint;
             if (b->heavy <= 0.0f) {
@@ -339,34 +339,34 @@ extern "C" void VehicleEntity_tank_update(VehicleEntity_tank *b)
                     pos = transform(m, (Vec)vec4(0.0f, -5.0f, 7.0f, 1.0f));
                 } else {
                     Name name = D_0071FBD0;
-                        func_002564AC(func_00268AA4(b->model), name, &joint);
+                        LocatorSet_getMatrixByName(Model_getMarks(b->model), name, &joint);
                     pos = joint.w;
                     dir = joint.z;
-                    func_0016563C(b->heavyEffect, &(const Matrix &)(joint * rotateX(1.570796f)));
-                    func_003A06F8(&b->motion, scale((Vec &)b->worldY, 100000.0f), pos);
-                    func_003A0670(&b->motion,
+                    effects_playWithMatrix(b->heavyEffect, &(const Matrix &)(joint * rotateX(1.570796f)));
+                    RigidBody_addTorqueAt(&b->motion, scale((Vec &)b->worldY, 100000.0f), pos);
+                    RigidBody_addForceAt(&b->motion,
                                   (Vec)transform((Vec &)b->worldX, (Vec &)b->worldY, (Vec &)b->worldZ, (Vec &)b->worldW,
                                                  (Vec)vec4(0.0f, 1000.0f, -1000.0f, 1.0f)),
                                   b->motion.position);
                 }
                 b->heavy = 0.5f;
                 Name sound = D_0071FBF0;
-                func_00362178(sound);
-                void *effect = func_003A5AB8();
-                BulletEntity_006AEAB8_create(func_003A5AB8(), effect, pos, dir, b);
+                sound_play(sound);
+                void *effect = VehicleEntity_tank_getMissileName();
+                Bullet_create(VehicleEntity_tank_getMissileName(), effect, pos, dir, b);
                 sound = D_0071FC10;
-                func_0028FA34(0, sound, 1.0f, 1.0f);
+                vibration_play(0, sound, 1.0f, 1.0f);
             }
         }
     }
 
-    b->elapsed += D_00635488;
-    func_00619918(b->timers);
+    b->elapsed += game_pictureTime;
+    TankAim_update(b->timers);
     if (b->active)
-        b->motion.speed = func_003A5F8C(func_003A5E1C(b) * 20.0f);
+        b->motion.speed = vehicle_speedFromKmh(VehicleEntity_getSpeedFactor(b) * 20.0f);
     if (b->health > 0.0f && b->health / b->maximum < 0.8f) {
         Matrix m;
-        void *skeleton = func_00268AA4(b->model);
+        void *skeleton = Model_getMarks(b->model);
         trail(b, m, skeleton, 0, D_0071FC48);
         if (b->health / b->maximum < 0.6f) {
             trail(b, m, skeleton, 1, D_0071FC48);
@@ -379,34 +379,34 @@ extern "C" void VehicleEntity_tank_update(VehicleEntity_tank *b)
         if (b->health <= 0.0f) {
             if (b->state == 3) {
                 b->fadePosition = b->motion.position;
-                shade(b, func_003A6694(b->fade));
-                if (!func_003A668C(b->fade)) {
+                shade(b, VehicleExplosion_getOpacity(b->fade));
+                if (!VehicleExplosion_isActive(b->fade)) {
                     Params params;
-                    func_003A58E4(&params, b->params);
+                    VehicleEntitySettings_constructCopy(&params, b->params);
                     params.raised = true;
                     VehicleEntity_tank_create(&params);
                     Entity_kill(b);
                 }
             } else {
-                func_003A63F0(b->fade, b->motion.position, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+                VehicleExplosion_start(b->fade, b->motion.position, vec4(1.0f, 1.0f, 1.0f, 0.0f));
                 b->state = 3;
                 stop(&b->effects[0]);
                 stop(&b->effects[1]);
                 stop(&b->effects[2]);
             }
         } else if (b->state == 0) {
-            if (!func_003A6A90(b->blink)) {
+            if (!VehicleWarpIn_isActive(b->blink)) {
                 b->state = 1;
-                func_0026B594(b->model);
-                func_0026AF80(b->model, 0);
-                func_0026B3A4(b->model, 0);
+                Model_clearContext(b->model);
+                Model_enableTint(b->model, 0);
+                Model_enableFog(b->model, 0);
             } else {
-                shade(b, func_003A69F4(b->blink));
+                shade(b, VehicleWarpIn_getOpacity(b->blink));
             }
         }
     }
-    func_003A1ED4(b);
-    func_003A2558(b, dt);
-    func_003A0328(&b->motion, dt);
-    func_003A05D0(&b->motion, dt);
+    VehicleEntity_tank_collide(b);
+    VehicleEntity_tank_drive(b, dt);
+    RigidBody_updateVelocities(&b->motion, dt);
+    RigidBody_move(&b->motion, dt);
 }

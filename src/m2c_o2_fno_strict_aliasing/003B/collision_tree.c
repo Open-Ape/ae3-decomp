@@ -69,13 +69,13 @@ typedef struct {
 } Walk;
 
 extern f32 D_00721760;
-void func_003BD3B0(Vector, const Vector, const Vector);
-void func_003BD538(Matrix, Matrix);
-void func_003BD690(Matrix, Matrix, Matrix);
-void func_003BE618(Sweep *, Matrix, const Sweep *);
+void vu0_subtractVectors(Vector, const Vector, const Vector);
+void vu0_invertAffineMatrix(Matrix, Matrix);
+void vu0_multiplyMatrices(Matrix, Matrix, Matrix);
+void i3d_transformPointAndDirection(Sweep *, Matrix, const Sweep *);
 
 /* Counts the hits below one node, or returns -1 when a callback stops the query. */
-s32 func_003BF9A0(Walk *walk, const Vector *vertices, const Vector parentCenter, const Vector parentExtent,
+s32 i3d_queryNode(Walk *walk, const Vector *vertices, const Vector parentCenter, const Vector parentExtent,
                   const Node *node, u8 twoSided)
 {
     Vector center, extent, offset;
@@ -93,7 +93,7 @@ s32 func_003BF9A0(Walk *walk, const Vector *vertices, const Vector parentCenter,
     extent[1] = y * node->extent[1];
     extent[2] = z * node->extent[2];
     extent[3] = 0.0f;
-    func_003BD3B0(offset, walk->sweep->origin, center);
+    vu0_subtractVectors(offset, walk->sweep->origin, center);
     hits = walk->boxTest(offset, walk->sweep->delta, extent) != 0;
     if (hits) {
         query = walk->query;
@@ -117,7 +117,7 @@ s32 func_003BF9A0(Walk *walk, const Vector *vertices, const Vector parentCenter,
         } else {
             const Node *children = node->items;
             for (i = 0; i < count; i++) {
-                result = func_003BF9A0(walk, vertices, center, extent, &children[i], twoSided);
+                result = i3d_queryNode(walk, vertices, center, extent, &children[i], twoSided);
                 if (result < 0) {
                     hits = -1;
                     break;
@@ -130,7 +130,7 @@ s32 func_003BF9A0(Walk *walk, const Vector *vertices, const Vector parentCenter,
 }
 
 /* Tests a sweep against every mesh of a model, in the space of the bone that moves it. */
-s32 func_003BFBF8(Query *query, const Sweep *sweep, Matrix world, BoxTest boxTest, TriangleTest triangleTest)
+s32 i3d_queryModel(Query *query, const Sweep *sweep, Matrix world, BoxTest boxTest, TriangleTest triangleTest)
 {
     Matrix inverse;
     Sweep local;
@@ -152,8 +152,8 @@ s32 func_003BFBF8(Query *query, const Sweep *sweep, Matrix world, BoxTest boxTes
     walk.triangleTest = triangleTest;
     twoSided = model->twoSided != 0;
     if (!query->boneOfPart || !query->bones) {
-        func_003BD538(inverse, world);
-        func_003BE618(&local, inverse, sweep);
+        vu0_invertAffineMatrix(inverse, world);
+        i3d_transformPointAndDirection(&local, inverse, sweep);
         boned = 0;
     }
     for (i = 0; i < partCount; i++) {
@@ -162,16 +162,16 @@ s32 func_003BFBF8(Query *query, const Sweep *sweep, Matrix world, BoxTest boxTes
             if (boned) {
                 if (query->boneOfPart[i] == 0xFFFF)
                     continue;
-                func_003BD690(inverse, world, query->bones[query->boneOfPart[i]]);
-                func_003BD538(inverse, inverse);
-                func_003BE618(&local, inverse, sweep);
+                vu0_multiplyMatrices(inverse, world, query->bones[query->boneOfPart[i]]);
+                vu0_invertAffineMatrix(inverse, inverse);
+                i3d_transformPointAndDirection(&local, inverse, sweep);
             }
             walk.part = i;
             for (j = 0; j < count; j++) {
                 Mesh *mesh = &model->parts[i].meshes[j];
                 if (allMeshes || mesh->key == query->key) {
                     query->mesh = mesh;
-                    total += func_003BF9A0(&walk, mesh->vertices, mesh->center, mesh->extent, mesh->root, twoSided);
+                    total += i3d_queryNode(&walk, mesh->vertices, mesh->center, mesh->extent, mesh->root, twoSided);
                 }
             }
         }

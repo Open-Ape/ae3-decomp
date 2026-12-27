@@ -37,7 +37,7 @@ from symbols import (BASE_VERSION, BASEROM, VERSION, function_sizes, named_addre
 LIST = ROOT / "docs" / "game" / "files.tsv"
 COLUMNS = ("first", "area", "name", "sure", "subject", "why", "functions", "bytes", "last", "inline_first", "inline",
            "inline_bytes", "border", "sign", "place", "inline_place", "versions")
-KEPT = ("area", "name", "sure", "subject")  # written by people, kept by --write
+KEPT = ("area", "name", "sure", "subject")  # not from the tool, kept by --write
 VERSION_LETTER = {"SCUS_975.01": "U", "SCES_536.42": "E", "SCPS_150.96": "J"}
 
 # NTSC-U addresses where the parts of the executable begin; to_version() moves them for another version.

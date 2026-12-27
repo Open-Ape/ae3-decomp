@@ -58,12 +58,13 @@ static inline void transpose_matrix(Vector *out, const Vector *in)
 }
 
 /* The linked executable contains three copies of this SDK routine. */
-void func_003BD648(Vector *out, const Vector *in)
+void vu0_transposeMatrix(Vector *out, const Vector *in)
 {
     transpose_matrix(out, in);
 }
 
-void func_003BE0B8(Vector *out, const Vector *in)
+/* Exchanges rows and columns of a matrix. No caller in the game. */
+void I3dMatrix_transpose(Vector *out, const Vector *in)
 {
     transpose_matrix(out, in);
 }

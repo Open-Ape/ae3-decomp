@@ -46,8 +46,8 @@ typedef struct {
     } cfa_how;
 } _Unwind_FrameState;
 
-extern void func_00428B28(void) __attribute__((noreturn));
-extern const unsigned char *read_uleb128_00424628(const unsigned char *p, _Unwind_Word *val);
+extern void abort(void) __attribute__((noreturn));
+extern const unsigned char *read_uleb128_unwind(const unsigned char *p, _Unwind_Word *val);
 extern _Unwind_Word execute_stack_op(const unsigned char *op_ptr, const unsigned char *op_end,
                                   struct _Unwind_Context *context, _Unwind_Word initial);
 
@@ -73,12 +73,12 @@ void uw_update_context_1(struct _Unwind_Context *context, _Unwind_FrameState *fs
     case CFA_EXP: {
         const unsigned char *exp = fs->cfa_exp;
         _Unwind_Word len;
-        exp = read_uleb128_00424628(exp, &len);
+        exp = read_uleb128_unwind(exp, &len);
         cfa = (void *)(_Unwind_Ptr)execute_stack_op(exp, exp + len, context, 0);
         break;
     }
     default:
-        func_00428B28();
+        abort();
     }
     context->cfa = cfa;
 
@@ -96,7 +96,7 @@ void uw_update_context_1(struct _Unwind_Context *context, _Unwind_FrameState *fs
             const unsigned char *exp = fs->regs.reg[i].loc.exp;
             _Unwind_Word len;
             _Unwind_Ptr val;
-            exp = read_uleb128_00424628(exp, &len);
+            exp = read_uleb128_unwind(exp, &len);
             val = execute_stack_op(exp, exp + len, &orig_context, (_Unwind_Ptr)cfa);
             context->reg[i] = (void *)val;
             break;

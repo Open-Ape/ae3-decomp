@@ -1,0 +1,18 @@
+// C++ names of src/game/enemies/manager.cpp, for the comparison tools only (see cpp_symbols.txt).
+_ZN12EnemyManagerD2Ev = 0x00183510; // type:func
+_ZN12EnemyManagerD1Ev = 0x00183574; // type:func
+_ZN12EnemyManager10initializeEP6Entity = 0x001835D8; // type:func
+_ZN12EnemyManager5queryEo = 0x001835E8; // type:func
+_ZN12EnemyManager7preDrawEv = 0x0018360C; // type:func
+_ZN12EnemyManager8interactEv = 0x00183670; // type:func
+_ZN12EnemyManager6updateEv = 0x00183678; // type:func
+_ZN12EnemyManager12countEnemiesEv = 0x00183E74; // type:func
+_ZN21EnemyManagerInterface10setOptionsEiPKPKc = 0x00183F00; // type:func
+_ZN21EnemyManagerInterface5startEv = 0x00184124; // type:func
+_ZN21EnemyManagerInterface10setEnabledEi = 0x00184398; // type:func
+_ZN21EnemyManagerInterface12requestEnemyEPKoS1_ = 0x001843A4; // type:func
+_ZN21EnemyManagerInterface10virtual_10Ev = 0x00184408; // type:func
+_ZTV21EnemyManagerInterface = 0x006AA820; // type:data
+_ZZN12EnemyManager6updateEvE6motion = 0x0063DB08; // type:data
+_ZZN12EnemyManager6updateEvE4jump = 0x0063DB10; // type:data
+_ZZN21EnemyManagerInterface5startEvE9entrances = 0x006AA810; // type:data

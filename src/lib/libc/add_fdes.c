@@ -33,8 +33,8 @@ void add_fdes(UnwObj *ob, UnwAccu *accu, UnwFde *f)
         } else {
             u32 pc, mask;
 
-            read_encoded_value_with_base_00426F30(enc, base, f->pc_begin, &pc);
-            mask = size_of_encoded_value_00426E38(enc);
+            read_encoded_value_with_base_fde(enc, base, f->pc_begin, &pc);
+            mask = size_of_encoded_value_fde(enc);
             if (mask < 4)
                 mask = (1L << (mask << 3)) - 1;
             else

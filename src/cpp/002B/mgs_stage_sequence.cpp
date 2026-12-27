@@ -1,13 +1,5 @@
 #include "m2c_ee_packed.h"
-
-static inline s32 equal(s128 a, s128 b)
-{
-    s32 result;
-    m2c_ee_v4si words = __builtin_mips5900_pceqw((m2c_ee_v4si)a, (m2c_ee_v4si)b);
-    /* matching device: reduce the four word results to one flag. */
-    asm("ppach %0,$0,%1\n\tnor %0,$0,%0\n\tsltiu %0,%0,1" : "=r"(result) : "r"(words));
-    return result;
-}
+#include "name_compare.h"
 
 /* A stage name of up to 32 characters, compared 16 bytes at a time. */
 struct Name {
@@ -16,8 +8,8 @@ struct Name {
     Name(const Name &o) { q[0] = o.q[0]; q[1] = o.q[1]; }
     Name &operator=(const Name &o) { q[0] = o.q[0]; q[1] = o.q[1]; return *this; }
     operator const char *() const { return (const char *)this; }
-    bool operator==(const Name &o) const { return equal(q[0], o.q[0]) && equal(q[1], o.q[1]); }
-    bool isEmpty() const { return equal(q[0], 0) && equal(q[1], 0); }
+    bool operator==(const Name &o) const { return sameName(q[0], o.q[0]) && sameName(q[1], o.q[1]); }
+    bool isEmpty() const { return emptyName(q[0]) && emptyName(q[1]); }
 };
 
 struct Entry {
@@ -41,22 +33,22 @@ extern "C" {
 extern const Name D_006F9170, D_006F9190, D_006F91B0;
 extern const char D_006F91D0[];
 extern const Sequence D_006F9270;
-Name func_002BD5B4();
-EntryList *func_00290E3C(Name);
+Name mgsCodec_getProgress();
+EntryList *findStage(Name);
 Name Octaword_fromText(const char *);
-void func_002CF14C(const Name &, s32);
+void mgsCodecScreen_startCall(const Name &, s32);
 s32 strcmp(const char *, const char *);
 }
 
 /* Returns the name that follows the current stage in the list, or an empty name at its end. */
-extern "C" Name func_002BD604()
+extern "C" Name mgsCodec_getNextArea()
 {
-    Name current = func_002BD5B4();
-    if (func_002BD5B4().isEmpty())
+    Name current = mgsCodec_getProgress();
+    if (mgsCodec_getProgress().isEmpty())
         return D_006F9170;
-    if (strcmp(func_002BD5B4(), D_006F91D0) == 0)
+    if (strcmp(mgsCodec_getProgress(), D_006F91D0) == 0)
         return D_006F9190;
-    EntryList *list = func_00290E3C(D_006F91B0);
+    EntryList *list = findStage(D_006F91B0);
     for (s32 i = 0; i < list->count - 1; i++) {
         if (current == list->at(i).name)
             return list->at(i + 1).name;
@@ -65,13 +57,13 @@ extern "C" Name func_002BD604()
 }
 
 /* Starts the stage that follows the current one. Returns 1 when there is none. */
-extern "C" s32 func_002BD784()
+extern "C" s32 mgsCodec_startCall()
 {
     s32 mode = 1;
-    Name current = func_002BD5B4();
+    Name current = mgsCodec_getProgress();
     Name next;
     Sequence sequence = D_006F9270;
-    if (func_002BD5B4().isEmpty()) {
+    if (mgsCodec_getProgress().isEmpty()) {
         mode = 3;
         next = Octaword_fromText(sequence.rows[0][1]);
     }
@@ -83,6 +75,6 @@ extern "C" s32 func_002BD784()
     }
     if (next.isEmpty())
         return 1;
-    func_002CF14C(next, mode);
+    mgsCodecScreen_startCall(next, mode);
     return 0;
 }

@@ -10,31 +10,33 @@ typedef struct {
 } Action10;
 
 extern const State D_00704A00;
-int func_003176AC(void *);
-void *func_0030C1D4(void *);
-int func_003161B8(void **, int, int, int);
-int func_00316174(void *, int);
+int monkeyBody_runsFast(void *);
+void *monkeyProcess_createBrake(void *);
+int monkeyTask_update(void **, int, int, int);
+int monkeyProcess_update(void *, int);
 
-int func_00558354(Action10 *p, int arg)
+/* First step of a turn: lets a monkey that runs fast brake before it turns; goes on with the turn at once if it does
+ * not. */
+int monkey_TurnProcess_brake(Action10 *p, int arg)
 {
     char *actor = p->actor;
     if (!p->task) {
-        if (!func_003176AC(actor))
+        if (!monkeyBody_runsFast(actor))
             goto skip;
-        void *task = func_0030C1D4(actor);
+        void *task = monkeyProcess_createBrake(actor);
         void *old = p->task;
         if (old)
             (*(void (***)(void *))old)[1](old);
         p->task = task;
     }
-    if (func_003161B8(&p->task, arg, 0, 0)) {
+    if (monkeyTask_update(&p->task, arg, 0, 0)) {
         State next, copy;
         next = D_00704A00;
         p->state.first = next.first;
         copy.first = next.first;
         p->state.second = next.second;
         copy.second = next.second;
-        return func_00316174(p, arg);
+        return monkeyProcess_update(p, arg);
     }
     /* Keep the two transition paths separate in the EE optimizer. */
     __asm__ volatile("" ::: "memory");
@@ -47,6 +49,6 @@ skip:
         copy.first = next.first;
         p->state.second = next.second;
         copy.second = next.second;
-        return func_00316174(p, arg);
+        return monkeyProcess_update(p, arg);
     }
 }

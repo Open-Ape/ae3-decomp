@@ -2,20 +2,20 @@
 #include "common.h"
 
 typedef f32 Vector[4] __attribute__((aligned(16)));
-void func_003BD3B0(Vector, const Vector, const Vector);
-void func_003BD338(Vector, const Vector, f32);
-void func_003BD498(Vector, const Vector);
-void func_003C2AA8(Vector, Vector, const Vector);
-f32 func_003BD470(const Vector, const Vector);
+void vu0_subtractVectors(Vector, const Vector, const Vector);
+void vu0_scaleVector(Vector, const Vector, f32);
+void vu0_normalizeVector(Vector, const Vector);
+void i3d_makePerpendicularAxes(Vector, Vector, const Vector);
+f32 vu0_dotProduct(const Vector, const Vector);
 
 static inline f32 difference(f32 a, f32 b, f32 c, f32 d) { return a * b - c * d; }
 static inline f32 sum(f32 a, f32 b, f32 c, f32 d) { return a * b + c * d; }
 
 static inline void project(Vector out, const Vector u, const Vector v, const Vector w, const Vector in)
 {
-    out[0] = func_003BD470(u, in);
-    out[1] = func_003BD470(v, in);
-    out[2] = func_003BD470(w, in);
+    out[0] = vu0_dotProduct(u, in);
+    out[1] = vu0_dotProduct(v, in);
+    out[2] = vu0_dotProduct(w, in);
 }
 
 static inline void orderHits(const f32 *hit, f32 *near, f32 *far)
@@ -30,7 +30,7 @@ static inline void orderHits(const f32 *hit, f32 *near, f32 *far)
 }
 
 /* Intersections with a finite cylinder, in the basis of its axis. */
-s32 func_003C2B88(const Vector origin, const Vector delta, const Vector center,
+s32 i3d_intersectCenteredCylinderLine(const Vector origin, const Vector delta, const Vector center,
                   const Vector axis, f32 *near, f32 *far, f32 height, f32 radius)
 {
     Vector u, v, w, d, p, offset;
@@ -39,12 +39,12 @@ s32 func_003C2B88(const Vector origin, const Vector delta, const Vector center,
     f32 radius2;
     f32 inverse, half, z;
 
-    func_003BD498(w, axis);
-    func_003C2AA8(u, v, w);
+    vu0_normalizeVector(w, axis);
+    i3d_makePerpendicularAxes(u, v, w);
     project(d, u, v, w, delta);
-    inverse = 1.0f / __builtin_sqrtf(func_003BD470(d, d));
-    func_003BD338(d, d, inverse);
-    func_003BD3B0(offset, origin, center);
+    inverse = 1.0f / __builtin_sqrtf(vu0_dotProduct(d, d));
+    vu0_scaleVector(d, d, inverse);
+    vu0_subtractVectors(offset, origin, center);
     project(p, u, v, w, offset);
 
     radius2 = radius * radius;
@@ -126,7 +126,7 @@ s32 func_003C2B88(const Vector origin, const Vector delta, const Vector center,
 }
 
 /* Intersections with the cylinder and the two hemispheres of a capsule. */
-s32 func_003C3008(const Vector origin, const Vector delta, const Vector base,
+s32 i3d_intersectCapsuleLine(const Vector origin, const Vector delta, const Vector base,
                   const Vector axis, f32 *near, f32 *far)
 {
     Vector d, p;
@@ -135,20 +135,20 @@ s32 func_003C3008(const Vector origin, const Vector delta, const Vector base,
     s32 count = 0;
     f32 length, inverse, radius2, height, a, b, c, disc, scale, t, z;
 
-    func_003BD498(w, axis);
-    func_003C2AA8(u, v, w);
+    vu0_normalizeVector(w, axis);
+    i3d_makePerpendicularAxes(u, v, w);
     project(d, u, v, w, delta);
-    length = __builtin_sqrtf(func_003BD470(d, d));
+    length = __builtin_sqrtf(vu0_dotProduct(d, d));
     inverse = 1.0f / length;
-    func_003BD338(d, d, inverse);
-    func_003BD3B0(offset, origin, base);
+    vu0_scaleVector(d, d, inverse);
+    vu0_subtractVectors(offset, origin, base);
     project(p, u, v, w, offset);
 
     radius2 = base[3] * base[3];
-    height = __builtin_sqrtf(func_003BD470(axis, axis));
+    height = __builtin_sqrtf(vu0_dotProduct(axis, axis));
     /* The axial case returns directly, without writing the output pointers. */
     if (__builtin_fabsf(d[2]) >= 1.0f - 1e-7f || length < 1e-7f) {
-        f32 dot = func_003BD470(delta, axis);
+        f32 dot = vu0_dotProduct(delta, axis);
         f32 radial = radius2 - p[0] * p[0] - p[1] * p[1];
         if (dot < 0.0f && radial >= 0.0f) {
             f32 span = __builtin_sqrtf(radial);

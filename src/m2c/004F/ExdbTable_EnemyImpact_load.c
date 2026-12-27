@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_EnemyImpact_load, ExdbTable_EnemyImpact_vtable, ExdbEnemyImpact_constructWithAllocator, ExdbEnemyImpact_getTypeName)

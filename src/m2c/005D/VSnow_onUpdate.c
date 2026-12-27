@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_00378D5C(void *);
+M2C_UNK EntityOwnedEffectList_update(void *);
 
 void VSnow_onUpdate(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x40) = (s32) (M2C_FIELD(arg0, s32 *, 0x40) + 1);
-    func_00378D5C(arg0 + 0x44);
+    EntityOwnedEffectList_update(arg0 + 0x44);
 }

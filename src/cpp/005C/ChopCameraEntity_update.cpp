@@ -26,12 +26,12 @@ void _ZSt20__throw_out_of_rangePKc(const char *);
 }
 
 extern "C" {
-ChopCameraEntityView *func_005CF624(ChopCameraEntity *);
+ChopCameraEntityView *ChopCameraEntity_getActiveProcess(ChopCameraEntity *);
 s32 MessagePipe_takeText(void *, const char *);
-void func_0020BD78(void *, s32, f32);
-Context *func_0032161C();
-void *func_003216BC();
-void func_0020BC3C(void *, s32, f32);
+void cameras_changeByName(void *, s32, f32);
+Context *playerCamera_findInterface();
+void *playerCamera_find();
+void cameras_change(void *, s32, f32);
 }
 
 static inline ChopCameraEntityView *&at(ChopCameraEntity *self, u32 index)
@@ -48,20 +48,20 @@ extern "C" void ChopCameraEntity_update(ChopCameraEntity *self)
         if (at(self, i))
             at(self, i)->update();
     }
-    ChopCameraEntityView *entry = func_005CF624(self);
+    ChopCameraEntityView *entry = ChopCameraEntity_getActiveProcess(self);
     if (entry) {
         ((Output *)self->camera)->first = entry->first;
         ((Output *)self->camera)->second = entry->second;
     }
     if (!self->active) {
         if (MessagePipe_takeText(self->messages, D_007173B8)) {
-            func_0020BD78(&self->settings, 0, self->settings.timeEnabled);
+            cameras_changeByName(&self->settings, 0, self->settings.timeEnabled);
             self->active = 1;
         }
     } else {
-        func_0032161C()->update();
+        playerCamera_findInterface()->update();
         if (MessagePipe_takeText(self->messages, D_007173C0)) {
-            func_0020BC3C(func_003216BC(), 0, self->settings.timeDisabled);
+            cameras_change(playerCamera_find(), 0, self->settings.timeDisabled);
             self->active = 0;
         }
     }

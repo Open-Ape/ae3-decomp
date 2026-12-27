@@ -31,7 +31,7 @@ struct State_waitfortouch { u8 pad[0x14]; Owner *owner; };
 
 extern "C" {
 extern const Name D_0071B380;
-void func_0023C3D8(s32, s32);
+void Animator_setMotionByName(s32, s32);
 }
 
 extern "C" void State_waitfortouch_onFirstPreDraw(State_waitfortouch *self)
@@ -52,6 +52,6 @@ extern "C" void State_waitfortouch_onFirstPreDraw(State_waitfortouch *self)
             : "=&r"(target), "=r"(next)
             : "r"(data), "m"(data->target), "r"(hi));
     data->active = data->next;
-    func_0023C3D8(target->id, (s32)next);
+    Animator_setMotionByName(target->id, (s32)next);
     self->owner->data->counter = 0;
 }

@@ -13,7 +13,7 @@ typedef struct {
 } VifSource;
 
 /* Raw V4-32 data needs a VIF UNPACK, while a command stream supplies its own. */
-Tag *func_003BA7D8(const VifSource *src, Tag *tag, u32 offset, u8 relative)
+Tag *I3dVertexStream_addToPacket(const VifSource *src, Tag *tag, u32 offset, u8 relative)
 {
     if (src->addr != 0) {
         switch (src->kind) {

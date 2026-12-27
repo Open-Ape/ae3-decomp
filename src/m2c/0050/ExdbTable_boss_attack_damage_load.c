@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_boss_attack_damage_load, ExdbTable_boss_attack_damage_vtable, Exdbboss_attack_damage_constructWithAllocator, Exdbboss_attack_damage_getTypeName)

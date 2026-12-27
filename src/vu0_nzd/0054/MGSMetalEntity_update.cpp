@@ -7,18 +7,18 @@ typedef float Vec __attribute__((vector_size(16)));
 typedef void (*Update)(MGSMetalBody *);
 
 extern "C" {
-extern f32 D_00635488;
-extern const Update D_00693A80[];
+extern f32 game_pictureTime;
+extern const Update MGSMetalStateHandlers[];
 extern simd::Octaword D_006FB4B0;
-void func_002C691C(MGSMetalBody *);
-void func_002C5FBC(MGSMetalBody *, const simd::Octaword *);
-void func_002CA064(MGSMetalBody *);
-void func_002C76C0(MGSMetalBody *, void *);
-void func_002C6DA0(MGSMetalBody *);
-void func_002C705C(MGSMetalBody *);
-void func_002C73F8(MGSMetalBody *);
-void func_002C68B4(MGSMetalBody *);
-void func_002464D0(void *);
+void MGSMetalBody_lookAtPlayer(MGSMetalBody *);
+void MGSMetalBody_glideCamera(MGSMetalBody *, const simd::Octaword *);
+void MGSMetalBody_updateCorners(MGSMetalBody *);
+void MGSMetalBody_updateEyeLight(MGSMetalBody *, void *);
+void MGSMetalBody_updateGuns(MGSMetalBody *);
+void MGSMetalBody_updateCannons(MGSMetalBody *);
+void MGSMetalBody_updateMissiles(MGSMetalBody *);
+void MGSMetalBody_turnDrills(MGSMetalBody *);
+void boss_ColorFlash_update(void *);
 }
 
 static inline s128 setW(s128 v, f32 w)
@@ -37,27 +37,27 @@ extern "C" void MGSMetalEntity_update(MGSMetalEntity *self)
 {
     MGSMetalBody *body = &self->body;
     if (self->body.flash > 0.0f)
-        self->body.flash -= D_00635488;
+        self->body.flash -= game_pictureTime;
     if (self->body.stun > 0.0f)
-        self->body.stun -= D_00635488;
+        self->body.stun -= game_pictureTime;
     self->body.options = 0;
-    func_002C691C(body);
+    MGSMetalBody_lookAtPlayer(body);
     s32 stage = 3 - (self->body.health - 1) / 330;
     self->body.stage = stage;
     if (stage >= 4)
         self->body.stage = 3;
     else if (stage < 0)
         self->body.stage = 0;
-    D_00693A80[self->body.mode](body);
+    MGSMetalStateHandlers[self->body.mode](body);
     Vec point = blend(body->start, body->end, (body->progress + body->progressOffset) * 0.01f);
     body->position = (Vec)setW((s128)point, 1.0f);
     simd::Octaword name = D_006FB4B0;
-    func_002C5FBC(body, &name);
-    func_002CA064(body);
-    func_002C76C0(body, &self->blender);
-    func_002C6DA0(body);
-    func_002C705C(body);
-    func_002C73F8(body);
-    func_002C68B4(body);
-    func_002464D0(body->hitEffect);
+    MGSMetalBody_glideCamera(body, &name);
+    MGSMetalBody_updateCorners(body);
+    MGSMetalBody_updateEyeLight(body, &self->blender);
+    MGSMetalBody_updateGuns(body);
+    MGSMetalBody_updateCannons(body);
+    MGSMetalBody_updateMissiles(body);
+    MGSMetalBody_turnDrills(body);
+    boss_ColorFlash_update(body->hitEffect);
 }

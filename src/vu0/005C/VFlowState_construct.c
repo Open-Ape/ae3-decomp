@@ -8,7 +8,7 @@ typedef struct { s128 a, b; } Name;
 Name Octaword_fromText(const char *);
 void EntityState_construct_base(void *, const Name *);
 void Timer_set(f32 *, f32);
-Vec func_00359D08(void);
+Vec randomDirectionInSpace(void);
 extern int VFlowState_vtable;
 extern char D_007168E0[];
 
@@ -31,7 +31,7 @@ void VFlowState_construct(u8 *p)
     *(f32 *)(p + 0x48) = 0.8f;
     *(_Bool *)(p + 0x60) = 0;
     Timer_set((f32 *)(p + 0x80), 0.0f);
-    Vec v = func_00359D08();
+    Vec v = randomDirectionInSpace();
     Vec value = __builtin_mips5900_vmulf(15, v, 1.3f, v);
     /* matching device: share the upper pair between the scale and the offset. */
     Words hi;
@@ -41,7 +41,7 @@ void VFlowState_construct(u8 *p)
     Vec scale = (Vec)(u128)__builtin_mips5900_ppacw(hi, low);
 
     *(Vec *)(p + 0x50) = value;
-    Vec r = func_00359D08();
+    Vec r = randomDirectionInSpace();
     Vec offset = (Vec)(u128)__builtin_mips5900_ppacw(hi, hi);
     r = __builtin_mips5900_vadd(15, r, offset, r);
     *(Vec *)(p + 0x70) = __builtin_mips5900_vmul(15, scale, r, r);

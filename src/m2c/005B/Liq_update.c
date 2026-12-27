@@ -1,6 +1,6 @@
 #include "common.h"
-#include "m2c_macros.h"
+#include "game/entity/Liq.h"
 
-void Liq_update(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x94) = (s32) (M2C_FIELD(arg0, s32 *, 0x94) + 1);
+void Liq_update(Liq *self) {
+    self->frames = (s32) (self->frames + 1);
 }

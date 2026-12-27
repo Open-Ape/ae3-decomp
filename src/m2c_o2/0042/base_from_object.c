@@ -6,7 +6,7 @@ struct object {
     void *dbase;
 };
 
-void func_00428B28(void) __attribute__((noreturn));
+void abort(void) __attribute__((noreturn));
 
 u32 base_from_object(u8 encoding, struct object *ob)
 {
@@ -23,5 +23,5 @@ u32 base_from_object(u8 encoding, struct object *ob)
     case 0x30:
         return (u32)ob->dbase;
     }
-    func_00428B28();
+    abort();
 }

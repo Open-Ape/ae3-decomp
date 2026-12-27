@@ -1,0 +1,4 @@
+// The methods of VibrationReader (src/game/game/vibration.cpp).
+_ZN15VibrationReader12startElementEPKcPS1_ = 0x0028F684; // type:func
+_ZN15VibrationReader10endElementEPKc = 0x0028F88C; // type:func
+_ZN15VibrationReaderD0Ev = 0x00522B08; // type:func

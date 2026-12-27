@@ -63,7 +63,7 @@ static inline f32 Y(s128 v) { return low(rotate(v)); }
 static inline f32 Z(s128 v) { return low(upper(v)); }
 static inline f32 W(s128 v) { return low(rotate(upper(v))); }
 
-extern "C" u128 func_0044BD80(u128, s32, f32) throw();
+extern "C" u128 simd_Vector_with(u128, s32, f32) throw();
 
 struct Vec4;
 /* A reference to one float lane of a vector. */
@@ -79,8 +79,8 @@ struct Vec4 {
     u128 q;
     Lane operator[](s32 i) { return Lane(this, i); }
 };
-inline void Lane::operator=(f32 value) { vector->q = func_0044BD80(vector->q, index, value); }
-/* The lane write expanded in place; func_0044BD80 is the out-of-line copy of the same helper. */
+inline void Lane::operator=(f32 value) { vector->q = simd_Vector_with(vector->q, index, value); }
+/* The lane write expanded in place; simd_Vector_with is the out-of-line copy of the same helper. */
 inline void Lane::set(f32 value)
 {
     /* matching device: the shifted word stays in t5. */
@@ -167,62 +167,62 @@ void _ZdlPv(void *) throw();
 s32 strcmp(const char *, const char *) throw();
 char *strcpy(char *, const char *) throw();
 char *strncpy(char *, const char *, u32) throw();
-void func_001E3F70(s32) throw();
-s128 func_001E3FD4(s32, u32) throw();
-void func_001E744C(s32, s32) throw();
-void func_001E7484(s32, s32) throw();
-void func_001E7510(s32, v4si) throw();
+void TextLabel_allowMoving(s32) throw();
+s128 TextLabel_getLetterBox(s32, u32) throw();
+void TextLabel_setStays(s32, s32) throw();
+void TextLabel_setInstant(s32, s32) throw();
+void TextLabel_setScreenPlace(s32, v4si) throw();
 /* matching device: text buffers and a size are passed here; the definition names other pointer types. */
-void func_001E8728(const char *, const char *, char *, s32) throw();
-s32 func_001E8BE8(const char *, const char *, const Name &) throw();
+void text_copy(const char *, const char *, char *, s32) throw();
+s32 text_create(const char *, const char *, const Name &) throw();
 /* matching device: the name is passed as a pointer; the definition takes a word. */
-s32 func_001E8D68(const char *, const char *) throw();
+s32 text_createUtf8(const char *, const char *) throw();
 /* matching device: the object is passed as a word; the definition takes a pointer. */
-void func_001F0268(s32) throw();
-const Cell *func_00256F00(Grid *) throw();
-s32 func_002570A0(Grid *, s32, s32, u8) throw();
-s32 func_00257DA0(Grid *, s32, s32, u8, s32) throw();
-void func_00257FD8(Grid *, s32, u8, v4si) throw();
-void func_002580AC(Grid *) throw();
-s32 func_0025B1E0(State *) throw();
-void func_0025B208(State *, s32, s32) throw();
-void func_0025B284(State *, s32) throw();
-void func_0025B2AC(State *) throw();
-void func_0025B2E0(State *) throw();
-void func_0025B844(Panel *) throw();
-s32 func_0026CC60(void) throw();
-void func_0026CCF0(f32) throw();
-void func_0026CD6C(f32) throw();
-void func_00288530(s32) throw();
-void func_0028B2E4(Panel *) throw();
-void func_0028B4B8(Panel *, f32) throw();
-void func_0028B4CC(Panel *, f32) throw();
+void CTask_kill(s32) throw();
+const Cell *CursorGrid_getPlace(Grid *) throw();
+s32 CursorGrid_update(Grid *, s32, s32, u8) throw();
+s32 YesNoMenu_update(Grid *, s32, s32, u8, s32) throw();
+void YesNoMenu_open(Grid *, s32, u8, v4si) throw();
+void YesNoMenu_close(Grid *) throw();
+s32 Task_getStep(State *) throw();
+void Task_pushStep(State *, s32, s32) throw();
+void Task_setStep(State *, s32) throw();
+void Task_nextStep(State *) throw();
+void Task_popStep(State *) throw();
+void TaskList_deleteAll(Panel *) throw();
+s32 screenFade_isBusy(void) throw();
+void screenFade_toBlack(f32) throw();
+void screenFade_fromBlack(f32) throw();
+void spriteLayers_delete(s32) throw();
+void TextEditor_updateLabel(Panel *) throw();
+void TextEditor_fadeIn(Panel *, f32) throw();
+void TextEditor_fadeOut(Panel *, f32) throw();
 /* matching device: the result is unused and declared void here; the definition returns f32. */
-f32 func_0028B4F8(Panel *) throw();
-void func_0028E3EC(Panel *, const char *) throw();
-const char *func_0028E500(Panel *) throw();
-s32 func_0028E5E4(Panel *) throw();
+f32 TextEditor_stepFade(Panel *) throw();
+void TextEditor_setText(Panel *, const char *) throw();
+const char *TextEditor_getText(Panel *) throw();
+s32 TextEditor_getLength(Panel *) throw();
 /* matching device: the result is unused and declared void here; the definition returns s32. */
-void func_00362178(const Name &) throw();
-s32 func_003704E8(s32) throw();
-s32 func_0037052C(s32) throw();
+void sound_play(const Name &) throw();
+s32 SHandle_h2p(s32) throw();
+s32 SHandle_isAlive(s32) throw();
 /* matching device: the result is a button number here; the definition returns a pointer. */
-s32 func_0038AA78(Controls *, s32) throw();
-void func_0038D4FC(Layout *) throw();
-void func_0038D9CC(Layout *, s32) throw();
-void func_0038DBF8(Layout *, f32, u8) throw();
-void func_0038DC78(Layout *, s32, u8, f32) throw();
-f32 func_0038DDF0(Layout *, s32) throw();
-void func_0038DE20(Layout *, f32, f32, f32) throw();
-void func_0038DEB0(Layout *, s32, u8, f32, f32, f32) throw();
-Part *func_0038EBA0(Layout *, s32) throw();
-void func_0038EBB8(Layout *, f32, f32) throw();
-void func_0038EFC8(Layout *, f32) throw();
-void func_0038F10C(Layout *, f32) throw();
-void func_0038F560(Layout *, f32) throw();
-void func_0038F5D4(Layout *, s32, f32) throw();
-extern u8 D_006354D0;
-extern Input D_006496F8;
+s32 MenuKeys_get(Controls *, s32) throw();
+void Layout_clear(Layout *) throw();
+void Layout_setFlags(Layout *, s32) throw();
+void Layout_setOpacity(Layout *, f32, u8) throw();
+void Layout_setPictureOpacity(Layout *, s32, u8, f32) throw();
+f32 Layout_getPictureOpacity(Layout *, s32) throw();
+void Layout_setColor(Layout *, f32, f32, f32) throw();
+void Layout_setPictureColor(Layout *, s32, u8, f32, f32, f32) throw();
+Part *Layout_getSprite(Layout *, s32) throw();
+void Layout_setOffset(Layout *, f32, f32) throw();
+void Layout_setFrame(Layout *, f32) throw();
+void Layout_setPlaceFrame(Layout *, f32) throw();
+void Layout_setTextureFrame(Layout *, f32) throw();
+void Layout_setPictureTextureFrame(Layout *, s32, f32) throw();
+extern u8 language_isEuropean;
+extern Input pads_states;
 /* The keys of each mode. The later versions choose between two lists by the language. */
 #ifdef VERSION_SCPS_15096
 extern Key *D_JP_00670AE0[];
@@ -230,20 +230,20 @@ extern Key *D_JP_00670AE0[];
 extern Key *D_00691FA0[], *D_00691FB0[];
 #endif
 extern const char D_00691FC0[]; /* an empty place: a space, in the Japanese version a full-width one */
-extern Controls D_00699D38;
+extern Controls menuKeys;
 extern const char D_006EEA18[];
 extern const NameWords D_006EF1D0, D_006EF240, D_006EF260;
 extern const KeyPairs D_006EF1F0;
 extern const char D_006EF280[], D_006EF2A0[], D_006EF2C0[], D_006EF2D0[], D_006EF2E8[], D_006EF300[];
 }
 
-static inline void SetOpacity(Layout *layout, f32 value) { func_0038DBF8(layout, value, 0); }
-static inline void Sound(const char *name) { func_00362178(Name(name)); }
-static inline bool Alive(s32 sprite) { return func_0037052C(sprite) & 0xFF; }
+static inline void SetOpacity(Layout *layout, f32 value) { Layout_setOpacity(layout, value, 0); }
+static inline void Sound(const char *name) { sound_play(Name(name)); }
+static inline bool Alive(s32 sprite) { return SHandle_isAlive(sprite) & 0xFF; }
 static inline void Release(const s32 &sprite)
 {
-    if (func_0037052C(sprite) & 0xFF)
-        func_001F0268(func_003704E8(sprite));
+    if (SHandle_isAlive(sprite) & 0xFF)
+        CTask_kill(SHandle_h2p(sprite));
 }
 /* How long the text may get: the lines of the panel times the length of a line, which is always 10 in the Japanese
    version. */
@@ -255,22 +255,22 @@ static inline s32 Capacity(Panel *self) { return self->lineLength * (self->side 
 
 static inline void PlaceIcon(Panel *self)
 {
-    Part *part = func_0038EBA0(self->layouts[DIGITS_LAYOUT], self->digitParts[0]);
+    Part *part = Layout_getSprite(self->layouts[DIGITS_LAYOUT], self->digitParts[0]);
     s128 at = bits(Add(MakePoint(part->x, part->y), MakeOffset(0.03125f, 0.0513392799f)));
-    func_001E7510(func_003704E8(self->sprite), (v4si)at);
+    TextLabel_setScreenPlace(SHandle_h2p(self->sprite), (v4si)at);
 }
 static inline void ShowIcon(Panel *self, s32 i, const NameWords &font)
 {
     Release(self->sprite);
     if (self->icon[i].texture) {
-        self->sprite = func_001E8BE8(self->icon[i].texture, self->icon[i].name, Name(font));
-        func_001E3F70(func_003704E8(self->sprite));
+        self->sprite = text_create(self->icon[i].texture, self->icon[i].name, Name(font));
+        TextLabel_allowMoving(SHandle_h2p(self->sprite));
     } else {
-        self->sprite = func_001E8D68(D_006EEA18, self->icon[i].name);
+        self->sprite = text_createUtf8(D_006EEA18, self->icon[i].name);
     }
     PlaceIcon(self);
-    func_001E744C(func_003704E8(self->sprite), 1);
-    func_001E7484(func_003704E8(self->sprite), 1);
+    TextLabel_setStays(SHandle_h2p(self->sprite), 1);
+    TextLabel_setInstant(SHandle_h2p(self->sprite), 1);
 }
 static inline void FadeOut(Panel *self)
 {
@@ -281,23 +281,23 @@ static inline void FadeOut(Panel *self)
 /* Grows the panel from half size while it opens. */
 static inline void Grow(Panel *self)
 {
-    func_0028B4F8(self);
+    TextEditor_stepFade(self);
     f32 size = self->opacity * 0.5f + 0.5f;
-    func_0038DE20(self->layouts[BASE_LAYOUT], size, size, size);
-    func_0038DE20(self->layouts[DIGITS_LAYOUT], size, size, size);
-    func_0038DE20(self->layouts[GAUGE_LAYOUT], size, size, size);
+    Layout_setColor(self->layouts[BASE_LAYOUT], size, size, size);
+    Layout_setColor(self->layouts[DIGITS_LAYOUT], size, size, size);
+    Layout_setColor(self->layouts[GAUGE_LAYOUT], size, size, size);
     SetOpacity(self->layouts[MARK_LAYOUT], self->opacity);
     for (s32 i = 0; i < 9; i++)
-        func_0038DEB0(self->layouts[DIGITS_LAYOUT], self->digitParts[i], 1, 1.0f, 1.0f, 1.0f);
-    func_0038DEB0(self->layouts[GAUGE_LAYOUT], self->m318, 1, 1.0f, 1.0f, 1.0f);
+        Layout_setPictureColor(self->layouts[DIGITS_LAYOUT], self->digitParts[i], 1, 1.0f, 1.0f, 1.0f);
+    Layout_setPictureColor(self->layouts[GAUGE_LAYOUT], self->m318, 1, 1.0f, 1.0f, 1.0f);
 }
 static inline void ShowFull(Panel *self)
 {
     self->active = true;
-    func_0038DE20(self->layouts[BASE_LAYOUT], 1.0f, 1.0f, 1.0f);
-    func_0038DE20(self->layouts[DIGITS_LAYOUT], 1.0f, 1.0f, 1.0f);
-    func_0038DE20(self->layouts[GAUGE_LAYOUT], 1.0f, 1.0f, 1.0f);
-    func_0038DBF8(self->layouts[MARK_LAYOUT], 1.0f, 0);
+    Layout_setColor(self->layouts[BASE_LAYOUT], 1.0f, 1.0f, 1.0f);
+    Layout_setColor(self->layouts[DIGITS_LAYOUT], 1.0f, 1.0f, 1.0f);
+    Layout_setColor(self->layouts[GAUGE_LAYOUT], 1.0f, 1.0f, 1.0f);
+    Layout_setOpacity(self->layouts[MARK_LAYOUT], 1.0f, 0);
 }
 static inline void Forget(Panel *self, s32 value)
 {
@@ -310,18 +310,18 @@ static inline void Advance(Panel *self)
     if (self->cursor > Capacity(self) - 1)
         self->cursor = Capacity(self) - 1;
 }
-extern "C" void func_0028C16C(Panel *self, State *state)
+extern "C" void TextEditor_step(Panel *self, State *state)
 {
 #ifdef VERSION_SCPS_15096
     Key *(&tables)[] = D_JP_00670AE0;
 #else
-    Key **tables = D_006354D0 ? D_00691FB0 : D_00691FA0;
+    Key **tables = language_isEuropean ? D_00691FB0 : D_00691FA0;
 #endif
     Input input;
-    input = D_006496F8;
-    Controls *controls = &D_00699D38;
+    input = pads_states;
+    Controls *controls = &menuKeys;
     s32 column;
-    switch (func_0025B1E0(state)) {
+    switch (Task_getStep(state)) {
     case 0: {
         self->hold = 0.0f;
         self->active = true;
@@ -331,11 +331,11 @@ extern "C" void func_0028C16C(Panel *self, State *state)
         self->left = 0.0f;
         self->right = 0.0f;
         f32 closed = self->hold;
-        func_0038DBF8(self->layouts[BASE_LAYOUT], closed, 0);
-        func_0038DBF8(self->layouts[BAR_LAYOUT], closed, 0);
-        func_0038DBF8(self->layouts[GAUGE_LAYOUT], closed, 0);
-        func_0038DBF8(self->layouts[MARK_LAYOUT], closed, 0);
-        func_0025B2AC(state);
+        Layout_setOpacity(self->layouts[BASE_LAYOUT], closed, 0);
+        Layout_setOpacity(self->layouts[BAR_LAYOUT], closed, 0);
+        Layout_setOpacity(self->layouts[GAUGE_LAYOUT], closed, 0);
+        Layout_setOpacity(self->layouts[MARK_LAYOUT], closed, 0);
+        Task_nextStep(state);
         break;
     }
     case 1:
@@ -343,26 +343,26 @@ extern "C" void func_0028C16C(Panel *self, State *state)
         self->time = 0.0f;
         for (s32 i = 0; i < 5; i++)
             self->dirty[i] = 1;
-        func_0028B4B8(self, 0.25f);
-        func_0025B2AC(state);
+        TextEditor_fadeIn(self, 0.25f);
+        Task_nextStep(state);
         break;
     case 2:
-        func_0028B4F8(self);
+        TextEditor_stepFade(self);
         SetOpacity(self->layouts[BASE_LAYOUT], self->opacity);
         SetOpacity(self->layouts[BAR_LAYOUT], self->opacity);
         SetOpacity(self->layouts[GAUGE_LAYOUT], self->opacity);
         SetOpacity(self->layouts[MARK_LAYOUT], self->opacity);
         if (self->opacity > 0.1f)
-            func_0028B2E4(self);
+            TextEditor_updateLabel(self);
         for (s32 i = 0; i < 5; i++)
-            func_0038F10C(self->layouts[i], self->time);
+            Layout_setPlaceFrame(self->layouts[i], self->time);
         if (Alive(self->sprite))
             PlaceIcon(self);
         if (self->end <= self->time) {
             self->time = 0.0f;
             self->end = self->layouts[MARK_LAYOUT]->header[2];
-            func_0028B2E4(self);
-            func_0025B2AC(state);
+            TextEditor_updateLabel(self);
+            Task_nextStep(state);
         } else {
             self->time = self->time + 1.0f;
         }
@@ -376,7 +376,7 @@ extern "C" void func_0028C16C(Panel *self, State *state)
 #ifdef VERSION_SCPS_15096
                 self->mode = 0;
 #else
-                if (D_006354D0)
+                if (language_isEuropean)
                     self->mode = 1;
                 else
                     self->mode = 2;
@@ -386,16 +386,16 @@ extern "C" void func_0028C16C(Panel *self, State *state)
             if (self->last.c.x != -1)
                 self->last.c.y = self->last.c.x = -2;
         }
-        if ((self->mode == 4 && (func_0038AA78(controls, 0) == 5 || input.hit(0x1000))) || input.hit(2)) {
+        if ((self->mode == 4 && (MenuKeys_get(controls, 0) == 5 || input.hit(0x1000))) || input.hit(2)) {
             s32 found = 0;
             s32 accepted = 1;
             if (self->icon) {
-                const char *entered = func_0028E500(self);
+                const char *entered = TextEditor_getText(self);
                 char code[256];
                 for (;; found++) {
                     if (self->icon[found].code) {
                         if (self->icon[found].key)
-                            func_001E8728(self->icon[found].key, self->icon[found].code, code, 256);
+                            text_copy(self->icon[found].key, self->icon[found].code, code, 256);
                         else
                             strncpy(code, self->icon[found].code, 256);
                     }
@@ -419,30 +419,30 @@ extern "C" void func_0028C16C(Panel *self, State *state)
                     self->result = found;
                 else
                     self->result = 1;
-                func_0025B2AC(state);
+                Task_nextStep(state);
                 if (self->icon && self->icon[found].name) {
                     if (!self->icon[found].code && found > 0) {
-                        func_0025B208(state, 8, 0);
+                        Task_pushStep(state, 8, 0);
                     } else {
                         self->active = false;
-                        func_0028B4CC(self, 0.1f);
-                        func_0025B208(state, 7, 0);
+                        TextEditor_fadeOut(self, 0.1f);
+                        Task_pushStep(state, 7, 0);
                     }
                 }
             } else {
                 Sound(D_006EF2D0);
                 if (self->icon && self->icon[found].name) {
                     self->active = false;
-                    func_0028B4CC(self, 0.1f);
-                    func_0025B208(state, 6, 0);
+                    TextEditor_fadeOut(self, 0.1f);
+                    Task_pushStep(state, 6, 0);
                 }
             }
-        } else if (self->mode == 5 && (func_0038AA78(controls, 0) == 5 || input.hit(0x1000))) {
+        } else if (self->mode == 5 && (MenuKeys_get(controls, 0) == 5 || input.hit(0x1000))) {
             Sound(D_006EF2C0);
             self->result = 0;
-            func_0025B2AC(state);
+            Task_nextStep(state);
         } else if (self->mode != 4 && self->mode != 5) {
-            if (func_002570A0(&self->keys, 0, 4, 0)) {
+            if (CursorGrid_update(&self->keys, 0, 4, 0)) {
                 Sound(D_006EF2E8);
                 self->tap = 0;
             }
@@ -465,7 +465,7 @@ extern "C" void func_0028C16C(Panel *self, State *state)
                 }
                 Forget(self, -1);
             }
-            if (func_0038AA78(controls, 0) == 6) {
+            if (MenuKeys_get(controls, 0) == 6) {
                 Sound(D_006EF300);
                 for (column = self->cursor; column < NAME_SLOTS - 1; column++)
                     if (strcmp(self->text[column], D_00691FC0))
@@ -479,21 +479,21 @@ extern "C" void func_0028C16C(Panel *self, State *state)
                     if (self->cursor < 0) {
                         self->cursor = 0;
                         self->result = 0;
-                        func_0025B2AC(state);
+                        Task_nextStep(state);
                     }
                     for (column = self->cursor; column < NAME_SLOTS - 1; column++)
                         strcpy(self->text[column], self->text[column + 1]);
                     strcpy(self->text[column], D_00691FC0);
                 }
-                func_0028B2E4(self);
+                TextEditor_updateLabel(self);
                 Forget(self, -1);
-            } else if (func_0038AA78(controls, 0) == 5 || input.hit(0x1000)) {
+            } else if (MenuKeys_get(controls, 0) == 5 || input.hit(0x1000)) {
                 if (self->mode < 4) {
-                    Cell at = *func_00256F00(&self->keys);
+                    Cell at = *CursorGrid_getPlace(&self->keys);
                     if (tables[self->mode][at.y * 3 + at.x].count > 0) {
                         bool fits = true;
                         if (self->last.c.x != at.x || self->last.c.y != at.y) {
-                            if (func_0028E5E4(self) < Capacity(self)) {
+                            if (TextEditor_getLength(self) < Capacity(self)) {
                                 if (IS_SET(self->last))
                                     Advance(self);
                                 if (self->cursor < Capacity(self) - 1) {
@@ -524,7 +524,7 @@ extern "C" void func_0028C16C(Panel *self, State *state)
                                     self->last.c.y = self->last.c.x = -2;
                                 self->tap = 0;
                             }
-                            func_0028B2E4(self);
+                            TextEditor_updateLabel(self);
                         } else {
                             Sound(D_006EF2D0);
                         }
@@ -547,12 +547,12 @@ extern "C" void func_0028C16C(Panel *self, State *state)
                         }
                         if (changed) {
                             Sound(D_006EF2C0);
-                            func_0028B2E4(self);
+                            TextEditor_updateLabel(self);
                         } else {
                             Sound(D_006EF2D0);
                         }
                     } else if (tables[self->mode][at.y * 3 + at.x].count == -2) {
-                        if (func_0028E5E4(self) < Capacity(self)) {
+                        if (TextEditor_getLength(self) < Capacity(self)) {
                             Sound(D_006EF2C0);
                             if ((self->last.c.x != at.x || self->last.c.y != at.y) && IS_SET(self->last))
                                 Advance(self);
@@ -570,7 +570,7 @@ extern "C" void func_0028C16C(Panel *self, State *state)
                             strcpy(self->text[self->cursor], D_00691FC0);
                             Advance(self);
                             Forget(self, -1);
-                            func_0028B2E4(self);
+                            TextEditor_updateLabel(self);
                         } else {
                             Sound(D_006EF2D0);
                         }
@@ -579,7 +579,7 @@ extern "C" void func_0028C16C(Panel *self, State *state)
                 self->hold = 8.0f;
             }
             self->hold = self->hold - 1.0f;
-            func_0038F560(self->layouts[MARK_LAYOUT], self->time);
+            Layout_setTextureFrame(self->layouts[MARK_LAYOUT], self->time);
             if (self->end <= self->time)
                 self->time = 0.0f;
             else
@@ -590,138 +590,138 @@ extern "C" void func_0028C16C(Panel *self, State *state)
         self->blink = false;
         self->time = self->layouts[BASE_LAYOUT]->header[2] - 1.0f;
         self->end = 0.0f;
-        func_0028B4CC(self, 0.25f);
-        func_0025B2AC(state);
+        TextEditor_fadeOut(self, 0.25f);
+        Task_nextStep(state);
         break;
     case 5:
         FadeOut(self);
-        func_0028B4F8(self);
+        TextEditor_stepFade(self);
         SetOpacity(self->layouts[BASE_LAYOUT], self->opacity);
         SetOpacity(self->layouts[BAR_LAYOUT], self->opacity);
         SetOpacity(self->layouts[GAUGE_LAYOUT], self->opacity);
-        if (func_0038DDF0(self->layouts[MARK_LAYOUT], self->markPart) > 0.0f)
+        if (Layout_getPictureOpacity(self->layouts[MARK_LAYOUT], self->markPart) > 0.0f)
             SetOpacity(self->layouts[MARK_LAYOUT], self->opacity);
         if (self->opacity < 0.1f)
             Release(self->label);
         for (s32 i = 0; i < 5; i++)
-            func_0038F10C(self->layouts[i], self->time);
+            Layout_setPlaceFrame(self->layouts[i], self->time);
         if (Alive(self->sprite))
             PlaceIcon(self);
         if (self->end >= self->time) {
             for (s32 i = 0; i < 5; i++)
                 self->dirty[i] = 0;
-            func_0025B284(state, 13);
+            Task_setStep(state, 13);
         } else {
             self->time = self->time - 1.0f;
         }
         break;
     case 6:
         Grow(self);
-        if (func_0038AA78(controls, 0) == 5 || func_0038AA78(controls, 0) == 6) {
+        if (MenuKeys_get(controls, 0) == 5 || MenuKeys_get(controls, 0) == 6) {
             Sound(D_006EF2C0);
             ShowFull(self);
             Forget(self, -1);
-            func_0028E3EC(self, D_006EEA18);
-            func_0028B2E4(self);
+            TextEditor_setText(self, D_006EEA18);
+            TextEditor_updateLabel(self);
             if (self->icon && !self->icon->code && self->icon->name)
                 ShowIcon(self, 0, D_006EF240);
-            func_0025B2E0(state);
+            Task_popStep(state);
         }
         break;
     case 7:
         Grow(self);
-        if (func_0038AA78(controls, 0) == 5 || func_0038AA78(controls, 0) == 6) {
+        if (MenuKeys_get(controls, 0) == 5 || MenuKeys_get(controls, 0) == 6) {
             Sound(D_006EF2C0);
-            func_0025B284(state, 4);
+            Task_setStep(state, 4);
         }
         break;
     case 8:
         self->tap = 0;
         self->active = false;
         self->last.c.y = self->last.c.x = -2;
-        func_0028B4CC(self, 0.1f);
+        TextEditor_fadeOut(self, 0.1f);
         self->fadeTime = 0.0f;
-        func_00257FD8(&self->choice, self->banks[0], 1, MakeVec4(self->fadeTime, 0.0267857127f, self->fadeTime, self->fadeTime));
-        func_0025B2AC(state);
+        YesNoMenu_open(&self->choice, self->banks[0], 1, MakeVec4(self->fadeTime, 0.0267857127f, self->fadeTime, self->fadeTime));
+        Task_nextStep(state);
         break;
     case 9:
         self->fadeTime = self->fadeTime + 1.0f;
         if (self->fadeTime > self->fadeEnd)
             self->fadeTime = self->fadeEnd;
         Grow(self);
-        if (func_00257DA0(&self->choice, 0, 0, 1, 0))
+        if (YesNoMenu_update(&self->choice, 0, 0, 1, 0))
             Sound(D_006EF2E8);
         {
-            Cell at = *func_00256F00(&self->choice);
-            if ((func_0038AA78(controls, 0) == 5 && at.x == 1) || func_0038AA78(controls, 0) == 6) {
-                if (func_0038AA78(controls, 0) == 5)
+            Cell at = *CursorGrid_getPlace(&self->choice);
+            if ((MenuKeys_get(controls, 0) == 5 && at.x == 1) || MenuKeys_get(controls, 0) == 6) {
+                if (MenuKeys_get(controls, 0) == 5)
                     Sound(D_006EF2C0);
                 else
                     Sound(D_006EF300);
-                func_002580AC(&self->choice);
+                YesNoMenu_close(&self->choice);
                 if (self->icon && !self->icon->code && self->icon->name) {
                     ShowFull(self);
                     ShowIcon(self, 0, D_006EF260);
                 }
-                func_0025B284(state, 3);
-            } else if (func_0038AA78(controls, 0) == 5) {
+                Task_setStep(state, 3);
+            } else if (MenuKeys_get(controls, 0) == 5) {
                 Sound(D_006EF2C0);
-                func_002580AC(&self->choice);
-                func_0025B284(state, 4);
+                YesNoMenu_close(&self->choice);
+                Task_setStep(state, 4);
             }
         }
         break;
     case 10:
-        func_0026CD6C(0.25f);
-        func_0025B284(state, 12);
+        screenFade_fromBlack(0.25f);
+        Task_setStep(state, 12);
         break;
     case 11:
-        func_0026CCF0(0.25f);
-        func_0025B284(state, 12);
+        screenFade_toBlack(0.25f);
+        Task_setStep(state, 12);
         break;
     case 12:
-        if (!func_0026CC60())
-            func_0025B2E0(state);
+        if (!screenFade_isBusy())
+            Task_popStep(state);
         break;
     case 13:
         Release(self->label);
         Release(self->sprite);
-        func_002580AC(&self->choice);
+        YesNoMenu_close(&self->choice);
         for (s32 i = 0; i < 5; i++) {
             Layout *layout = self->layouts[i];
             if (layout) {
-                func_0038D4FC(layout);
+                Layout_clear(layout);
                 _ZdlPv(layout);
                 self->layouts[i] = 0;
             }
         }
         for (s32 i = 0; i < 2; i++) {
             if (self->loaded[i] != 34) {
-                func_00288530(self->loaded[i]);
+                spriteLayers_delete(self->loaded[i]);
                 self->loaded[i] = 34;
             }
         }
-        func_0025B844(self);
+        TaskList_deleteAll(self);
         return;
     }
 
     for (s32 i = 0; i < 6; i++) {
         if (i == self->mode && self->active)
-            func_0038F5D4(self->layouts[BASE_LAYOUT], self->modeParts[i], 1.0f);
+            Layout_setPictureTextureFrame(self->layouts[BASE_LAYOUT], self->modeParts[i], 1.0f);
         else
-            func_0038F5D4(self->layouts[BASE_LAYOUT], self->modeParts[i], 0.0f);
+            Layout_setPictureTextureFrame(self->layouts[BASE_LAYOUT], self->modeParts[i], 0.0f);
     }
     for (s32 y = 0; y < 4; y++) {
         for (s32 x = 0; x < 3; x++) {
-            Cell at = *func_00256F00(&self->keys);
+            Cell at = *CursorGrid_getPlace(&self->keys);
             f32 time = self->mode < 4 ? (f32)(self->mode * 3) : 9.0f;
             if (((x ^ at.x) | (y ^ at.y)) == 0 && self->mode < 4 && self->active) {
                 time = time + 1.0f;
                 if (self->hold > 0.0f)
                     time = time + 1.0f;
-                func_0038F5D4(self->layouts[BASE_LAYOUT], self->keyParts[y * 3 + x], time);
+                Layout_setPictureTextureFrame(self->layouts[BASE_LAYOUT], self->keyParts[y * 3 + x], time);
             } else {
-                func_0038F5D4(self->layouts[BASE_LAYOUT], self->keyParts[y * 3 + x], time);
+                Layout_setPictureTextureFrame(self->layouts[BASE_LAYOUT], self->keyParts[y * 3 + x], time);
             }
         }
     }
@@ -732,21 +732,21 @@ extern "C" void func_0028C16C(Panel *self, State *state)
             row = 0.0f;
         f32 x = (f32)(self->cursor % 10) * 0.06640625f + (-0.033203125f);
         row = (row + (-0.0446428545f)) + (1.0f - (f32)self->side) * 0.0446428545f;
-        func_0038EBB8(self->layouts[MARK_LAYOUT], x, row);
+        Layout_setOffset(self->layouts[MARK_LAYOUT], x, row);
     }
 #else
     if (Alive(self->label)) {
-        s32 count = func_0028E5E4(self);
+        s32 count = TextEditor_getLength(self);
         bool moved = false;
         f32 x = -34.0f;
         f32 y = -22.0f;
-        if (D_006354D0)
+        if (language_isEuropean)
             y = -20.0f;
         if (self->cursor < count) {
-            s128 glyph = func_001E3FD4(func_003704E8(self->label), self->cursor);
+            s128 glyph = TextLabel_getLetterBox(SHandle_h2p(self->label), self->cursor);
             if (X(glyph) > 0.0f) {
                 x = X(glyph) + x - 128.0f + 41.0f;
-                if (D_006354D0)
+                if (language_isEuropean)
                     y = y + Y(glyph) - 64.0f - 4.5f;
                 else
                     y = y + Y(glyph) - 64.0f + 10.0f;
@@ -754,7 +754,7 @@ extern "C" void func_0028C16C(Panel *self, State *state)
             }
         } else if (count == 0) {
             x = self->offset + x + (f32)(self->cursor % self->lineLength) * letterWidth(self);
-            if (D_006354D0)
+            if (language_isEuropean)
                 y = y + (1.0f - (f32)self->side) * 16.0f;
             else
                 y = y + (1.0f - (f32)self->side) * 20.0f;
@@ -762,18 +762,18 @@ extern "C" void func_0028C16C(Panel *self, State *state)
                 y = y + 40.0f;
             moved = true;
         } else {
-            s128 glyph = func_001E3FD4(func_003704E8(self->label), count - 1);
+            s128 glyph = TextLabel_getLetterBox(SHandle_h2p(self->label), count - 1);
             if (X(glyph) > 0.0f) {
                 if (self->cursor >= self->lineLength && self->lineLength >= count) {
                     x = self->offset + x + (f32)(self->cursor - self->lineLength) * letterWidth(self);
-                    if (D_006354D0)
+                    if (language_isEuropean)
                         y = y + Y(glyph) + W(glyph) - 64.0f + 6.5f;
                     else
                         y = y + Y(glyph) + W(glyph) - 64.0f + 21.0f;
                 } else {
                     x = x + (f32)(self->cursor - count) * letterWidth(self);
                     x = x + X(glyph) + Z(glyph) - 128.0f + 41.0f;
-                    if (D_006354D0)
+                    if (language_isEuropean)
                         y = y + Y(glyph) - 64.0f - 4.5f;
                     else
                         y = y + Y(glyph) - 64.0f + 10.0f;
@@ -787,7 +787,7 @@ extern "C" void func_0028C16C(Panel *self, State *state)
                 y = markPlace(self)[1];
             } else {
                 x = x + self->offset;
-                if (D_006354D0)
+                if (language_isEuropean)
                     y = y + (1.0f - (f32)self->side) * 16.0f;
                 else
                     y = y + (1.0f - (f32)self->side) * 20.0f;
@@ -796,7 +796,7 @@ extern "C" void func_0028C16C(Panel *self, State *state)
             markPlace(self)[0].set(x);
             markPlace(self)[1] = y;
         }
-        func_0038EBB8(self->layouts[MARK_LAYOUT], x * 0.001953125f, y * 0.002232142724f);
+        Layout_setOffset(self->layouts[MARK_LAYOUT], x * 0.001953125f, y * 0.002232142724f);
     }
 #endif
     if (!self->cursor || !self->blink) {
@@ -815,9 +815,9 @@ extern "C" void func_0028C16C(Panel *self, State *state)
             self->left = 1.0f;
 #endif
     }
-    func_0038DC78(self->layouts[GAUGE_LAYOUT], self->leftParts[0], 0, self->left);
-    func_0038DC78(self->layouts[GAUGE_LAYOUT], self->leftParts[1], 0, self->left);
-    func_0038DC78(self->layouts[GAUGE_LAYOUT], self->leftParts[2], 0, self->left);
+    Layout_setPictureOpacity(self->layouts[GAUGE_LAYOUT], self->leftParts[0], 0, self->left);
+    Layout_setPictureOpacity(self->layouts[GAUGE_LAYOUT], self->leftParts[1], 0, self->left);
+    Layout_setPictureOpacity(self->layouts[GAUGE_LAYOUT], self->leftParts[2], 0, self->left);
     if (self->cursor == Capacity(self) - 1 || !self->blink) {
         self->right = self->right - 0.2f;
         if (self->right < 0.0f)
@@ -827,13 +827,13 @@ extern "C" void func_0028C16C(Panel *self, State *state)
         if (self->right > 1.0f)
             self->right = 1.0f;
     }
-    func_0038DC78(self->layouts[GAUGE_LAYOUT], self->rightParts[0], 0, self->right);
-    func_0038DC78(self->layouts[GAUGE_LAYOUT], self->rightParts[1], 0, self->right);
-    func_0038DC78(self->layouts[GAUGE_LAYOUT], self->rightParts[2], 0, self->right);
+    Layout_setPictureOpacity(self->layouts[GAUGE_LAYOUT], self->rightParts[0], 0, self->right);
+    Layout_setPictureOpacity(self->layouts[GAUGE_LAYOUT], self->rightParts[1], 0, self->right);
+    Layout_setPictureOpacity(self->layouts[GAUGE_LAYOUT], self->rightParts[2], 0, self->right);
     for (s32 i = 0; i < 5; i++) {
         if (self->dirty[i])
-            func_0038D9CC(self->layouts[i], 8);
+            Layout_setFlags(self->layouts[i], 8);
     }
-    func_0038EFC8(self->fade, self->fadeTime);
-    func_0038D9CC(self->fade, 8);
+    Layout_setFrame(self->fade, self->fadeTime);
+    Layout_setFlags(self->fade, 8);
 }

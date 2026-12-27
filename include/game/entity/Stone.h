@@ -2,17 +2,9 @@
 #define GAME_ENTITY_STONE_H
 
 #include "game/entity.h"
+#include "game/entity/parts.h"
 
-/* What query("Trigger") returns: a switch with its own table. */
-struct StoneTrigger {
-    const void *vtable;
-    bool on;                /* the state of this frame */
-    s32 f08, f0C;           /* both 9 at first */
-    f32 time;
-    bool next;              /* preDraw copies it to on */
-};
-
-/* A place in the world; func_0037A1CC makes the matrix from the three vectors. */
+/* A place in the world; EntityTransform_makeMatrix makes the matrix from the three vectors. */
 struct StoneTransform {
     simd::Vector position, rotation, scale;
     simd::Vector matrix[4];
@@ -40,7 +32,7 @@ struct Stone : Entity {
     StoneSettings settings;             /* 0x060 */
     StoneParts parts;                   /* 0x150: body is the first */
     StoneParts moreParts;               /* 0x15C */
-    StoneTrigger trigger;               /* 0x168 */
+    TriggerPart trigger;                /* 0x168 */
     void *path;                         /* 0x180, or 0 */
     void *body;                         /* 0x184: the model with its position */
     s32 state;                          /* 0x188: 2 while it moves along the path */

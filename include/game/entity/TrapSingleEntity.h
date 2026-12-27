@@ -7,7 +7,12 @@
 #pragma interface
 
 /* The one object with the name "single": it holds parts that all objects share, query gives them out. */
+#ifdef __cplusplus
 struct TrapSingleEntity : Entity {
+#else
+typedef struct TrapSingleEntity {
+    ENTITY_FIELDS
+#endif
     s32 frames;             /* 0x58 */
     f32 clock;              /* 0x5C: counts up by 1 */
     f32 time;               /* 0x60: copy of clock; query("iTrapTracker") */
@@ -19,8 +24,10 @@ struct TrapSingleEntity : Entity {
     s32 f84, f88, f8C;      /* begin, end and limit of a vector */
     s32 f90, f94, f98;      /* another one */
     u8 pad9C[0x8A0 - 0x9C];
-    bool f8A0;
+    b8 f8A0;
     s32 messages[2];        /* 0x8A4: query("MessagePipe") */
+    u8 pad8AC[0x8B0 - 0x8AC];
+#ifdef __cplusplus
 
     TrapSingleEntity();
     virtual ~TrapSingleEntity() throw();
@@ -28,5 +35,8 @@ struct TrapSingleEntity : Entity {
     virtual void draw();
     virtual void update();
 };
+#else
+} TrapSingleEntity;
+#endif
 
 #endif

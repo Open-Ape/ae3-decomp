@@ -1,22 +1,11 @@
 #include "game/entity/PersonalPhoneEntity.h"
+#include "name_compare.h"
 
 typedef float v4sf __attribute__((vector_size(16)));
 typedef int v4si __attribute__((vector_size(16)));
 typedef long long v2di __attribute__((vector_size(16)));
 
 register v4sf vz asm("vf0"); /* matching device: use the VU constant register. */
-
-typedef short v8hi __attribute__((vector_size(16)));
-
-static inline s64 Eq128(v4si a, v4si b)
-{
-    v4si t = __builtin_mips5900_pceqw(a, b);
-    v8hi p = __builtin_mips5900_ppach((v8hi)(__int128_t)0, (v8hi)t);
-    s64 r;
-    /* matching device: reduce the packed comparison to one bit. */
-    __asm__("nor %0,$0,%1\n\tsltiu %0,%0,1" : "=r"(r) : "r"(p));
-    return r;
-}
 
 struct Matrix {
     v4si x, y, z;
@@ -30,8 +19,8 @@ struct Matrix {
 };
 
 extern "C" {
-extern v4si D_0071A480;
-void func_00441F40(Matrix *);
+extern u128 D_0071A480;
+void Matrix_construct(Matrix *);
 }
 
 static inline v4si Vec4(f32 x, f32 y, f32 z, f32 w)
@@ -55,7 +44,7 @@ static inline v4si VSub(v4si a, v4si b)
 static inline Matrix Translate(v4si t)
 {
     Matrix m;
-    func_00441F40(&m);
+    Matrix_construct(&m);
     v4sf w; /* xyz and w are overwritten by successive masked moves. */
     w = __builtin_mips5900_vmove(7, (v4sf)t, w);
     w = __builtin_mips5900_vmove(8, vz, w);
@@ -71,10 +60,10 @@ static inline Matrix Translate(v4si t)
     return Matrix(m);
 }
 
-extern "C" s32 PersonalPhoneEntity_getMatrix(PersonalPhoneEntity *self, v4si name, Matrix *out)
+extern "C" s32 PersonalPhoneEntity_getMatrix(PersonalPhoneEntity *self, u128 name, Matrix *out)
 {
-    if (Eq128(name, D_0071A480)) {
-        v4si position = (v4si)self->position;
+    if (sameName(name, D_0071A480)) {
+        v4si position = (v4si)self->position.quad;
         *out = Translate(VSub(position, Vec4(0.0f, 0.0f, 0.0f, 0.0f)));
         return 1;
     }

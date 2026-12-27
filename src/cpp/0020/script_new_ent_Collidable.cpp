@@ -1,10 +1,10 @@
 #include "common.h"
-#include "mmi.h"
+#include "name_compare.h"
 
 struct Key {
     u128 low, high;
 
-    bool empty() const { return EQ128_ZERO(low) && EQ128_ZERO(high); }
+    bool empty() const { return emptyNameAsm4(low) && emptyNameAsm4(high); }
     Key() {}
     Key(const Key &rhs) { low = rhs.low; high = rhs.high; }
     Key &operator=(const Key &rhs) {
@@ -14,7 +14,7 @@ struct Key {
     }
 };
 
-/* Layout inferred from the aligned name copies and the initialization in func_004E059C. */
+/* Layout inferred from the aligned name copies and the initialization in CollidableEntitySettings_construct. */
 struct Record {
     u8 base[0x70];
     Key first, second, third, field, related;
@@ -30,7 +30,7 @@ Key script_getName(lua_State *, int, const char *, const char *);
 /* matching device: pass the hidden result buffer explicitly so the fallback can use a separate slot. */
 void script_getNameOr(Key *, lua_State *, int, const char *, const Key *);
 Key Octaword_fromText(const char *);
-void func_004E059C(void *);
+void CollidableEntitySettings_construct(void *);
 void *lua_touserdata(lua_State *, int);
 s32 script_findPlacement(const Key &);
 s32 *CollidableEntity_create(s32);
@@ -40,7 +40,7 @@ extern char D_006E0A90[];
 void script_new_ent_Collidable(lua_State *state, const char *a, const char *b, const char *c)
 {
     Record data;
-    func_004E059C(&data);
+    CollidableEntitySettings_construct(&data);
     data.first = Octaword_fromText(a);
     data.second = Octaword_fromText(b);
     data.third = Octaword_fromText(c);

@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_00378E4C(s32);
+M2C_UNK EntityOwnedEffectList_draw(s32);
 
 void VSnow_onDraw(s32 arg0) {
-    func_00378E4C(arg0 + 0x44);
+    EntityOwnedEffectList_draw(arg0 + 0x44);
 }

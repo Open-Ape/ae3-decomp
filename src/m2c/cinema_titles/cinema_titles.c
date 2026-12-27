@@ -2,8 +2,8 @@
 #include "common.h"
 
 typedef struct { s128 name[2]; } CinemaName;
-extern void func_00371424(void *, CinemaName *, int);
-extern void *func_002716BC(void);
+extern void Variables_setNumber(void *, CinemaName *, int);
+extern void *getGameValues(void);
 
 typedef struct {
     char title[32], unknown[32], director[32];
@@ -12,12 +12,14 @@ typedef struct {
 } CinemaTitleEntry;
 
 extern CinemaTitleEntry D_00631AF8[];
-extern u8 func_0012FF24(void *, int);
+extern u8 FilmList_isSetUnlocked(void *, int);
 
-CinemaTitleEntry *func_0012FE40(void *owner, int id) {
+/* Ready-made film in which the monkey with this number acts, if that film is unlocked; the actor selection shows its
+ * title. 0 if none. */
+CinemaTitleEntry *FilmList_findReadyMadeFilmWithMonkey(void *owner, int id) {
     int i, j;
     for (i = 0; i < 22; i++) {
-        if (func_0012FF24(owner, i)) {
+        if (FilmList_isSetUnlocked(owner, i)) {
             for (j = 0; j < 4; j++) {
                 if (id == D_00631AF8[i].ids[j])
                     return &D_00631AF8[i];
@@ -29,22 +31,24 @@ CinemaTitleEntry *func_0012FE40(void *owner, int id) {
 
 extern char D_006C7690[], D_0072FA00[];
 extern CinemaName D_0072F700[];
-extern void func_001E8728(char *, char *, char *, int);
-extern int func_0042C44C(const char *, const char *);
+extern void text_copy(char *, char *, char *, int);
+extern int strcmp(const char *, const char *);
 
-void func_00130268(void *owner, const char *title) {
+/* Remembers that the ready-made film with this title was watched; called when the theater starts a film that is not
+ * the player's own. */
+void FilmList_markShown(void *owner, const char *title) {
     int i;
     /* Retail probes 24 addresses even though only 22 entries have title keys. */
     for (i = 0; i < 24; i++) {
         /* The Japanese version compares the title itself and goes on after a hit; the later versions look its text up. */
 #ifdef VERSION_SCPS_15096
-        if (!func_0042C44C(D_00631AF8[i].title, title)) {
-            func_00371424(func_002716BC(), &D_0072F700[i], 1);
+        if (!strcmp(D_00631AF8[i].title, title)) {
+            Variables_setNumber(getGameValues(), &D_0072F700[i], 1);
         }
 #else
-        func_001E8728(D_006C7690, D_00631AF8[i].title, D_0072FA00, 64);
-        if (!func_0042C44C(D_0072FA00, title)) {
-            func_00371424(func_002716BC(), &D_0072F700[i], 1);
+        text_copy(D_006C7690, D_00631AF8[i].title, D_0072FA00, 64);
+        if (!strcmp(D_0072FA00, title)) {
+            Variables_setNumber(getGameValues(), &D_0072F700[i], 1);
             break;
         }
 #endif
@@ -69,10 +73,12 @@ typedef struct {
 
 extern char D_0072FA40[];
 extern CinemaName D_006C7980;
-extern int func_0042BE90(char *, const char *, ...);
-extern int func_003713F8(void *, CinemaName *);
+extern int sprintf(char *, const char *, ...);
+extern int Variables_getNumber(void *, CinemaName *);
 
-void func_00130318(CinemaCatalog *owner) {
+/* Adds every unlocked ready-made film with title, director, actors and settings to the end of the list, when studio or
+ * theater opens. */
+void FilmList_addReadyMadeFilms(CinemaCatalog *owner) {
 #ifdef VERSION_SCPS_15096
     /* matching device: here the catalog is in s3 and the byte offset of its current record in s4. */
     register CinemaCatalog *catalog asm("s3") = owner;
@@ -83,7 +89,7 @@ void func_00130318(CinemaCatalog *owner) {
     int count = catalog->count;
     int i;
     for (i = 0; i < 24; i++) {
-        if (func_0012FF24(catalog, i) == 1) {
+        if (FilmList_isSetUnlocked(catalog, i) == 1) {
             void *text;
             CinemaName key;
             catalog->records[count].tag[0] = 's';
@@ -91,12 +97,12 @@ void func_00130318(CinemaCatalog *owner) {
             catalog->records[count].tag[2] = 5;
             catalog->records[count].tag[3] = 0;
 #ifdef VERSION_SCPS_15096
-            func_0042BE90(catalog->records[count].title, D_00631AF8[i].title);
+            sprintf(catalog->records[count].title, D_00631AF8[i].title);
 #else
-            func_001E8728(D_006C7690, D_00631AF8[i].title, D_0072FA40, 64);
-            func_0042BE90(catalog->records[count].title, D_0072FA40);
+            text_copy(D_006C7690, D_00631AF8[i].title, D_0072FA40, 64);
+            sprintf(catalog->records[count].title, D_0072FA40);
 #endif
-            func_0042BE90(catalog->records[count].director, D_00631AF8[i].director);
+            sprintf(catalog->records[count].director, D_00631AF8[i].director);
             catalog->records[count].ids[0] = D_00631AF8[i].ids[0];
             catalog->records[count].ids[1] = D_00631AF8[i].ids[1];
             catalog->records[count].ids[2] = D_00631AF8[i].ids[2];
@@ -113,9 +119,9 @@ void func_00130318(CinemaCatalog *owner) {
             catalog->records[count].options[1] = D_00631AF8[i].extra[5];
             catalog->records[count].options[2] = D_00631AF8[i].extra[5];
             catalog->records[count].options[3] = D_00631AF8[i].extra[5];
-            text = func_002716BC();
+            text = getGameValues();
             key = D_006C7980;
-            if (func_003713F8(text, &key) == 2)
+            if (Variables_getNumber(text, &key) == 2)
                 catalog->records[count].mode = 3;
             else
                 catalog->records[count].mode = 0;

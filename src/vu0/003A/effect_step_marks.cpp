@@ -19,7 +19,7 @@ struct Name {
         q[1] = p[1];
     }
 };
-/* The nontrivial copy returns it through a hidden pointer, the first parameter in the definition of func_00165518. */
+/* The nontrivial copy returns it through a hidden pointer, the first parameter in the definition of effects_playScaled. */
 struct Handle {
     u16 id, generation;
     Handle(const Handle &h) : id(h.id), generation(h.generation) {}
@@ -39,15 +39,15 @@ struct Bursts {
 };
 
 extern "C" {
-extern u32 D_00698E48;
+extern u32 gameRandom;
 extern const char D_0071FF00[], D_0071FF20[], D_0071FF40[];
 extern const char D_0071FF80[], D_0071FFA0[], D_0071FFC0[], D_0071FFE0[], D_0071FFF8[];
 Name Octaword_fromText(const char *);
-f32 func_0036F548(void *, f32, f32);
+f32 Random_float(void *, f32, f32);
 /* matching device: declared as returning the handle, so its stack slot comes before the name temporary. The
    definition takes the result address as its first argument. */
-Handle func_00165518(const Name &, s128, s128);
-s32 func_0036252C(const Name &, s128, s32, s32, s32, s32, s32, f32);
+Handle effects_playScaled(const Name &, s128, s128);
+s32 sound_playAt(const Name &, s128, s32, s32, s32, s32, s32, f32);
 }
 
 /* matching device: ppacw builds the vector from the raw float words, X and Y first. */
@@ -70,17 +70,17 @@ static inline bool passes(f32 time, f32 end, f32 mark)
     return time <= mark && end > mark;
 }
 
-static inline f32 between(f32 low, f32 high) { return func_0036F548(&D_00698E48, low, high); }
+static inline f32 between(f32 low, f32 high) { return Random_float(&gameRandom, low, high); }
 
 /* One large burst when the step passes 4 seconds, then small ones at random points after random delays. */
-extern "C" void func_003A640C(Sparks *self, f32 step)
+extern "C" void VehicleExplosion_update(Sparks *self, f32 step)
 {
     if (!self->active)
         return;
     s128 size = pack(self->size, self->size, self->size, 0.0f);
     if (passes(self->time, self->time + step, 4.0f)) {
-        func_00165518(Octaword_fromText(D_0071FF40), self->position, scale(size, 3.0f));
-        func_0036252C(Name(D_0071FF00), self->position, 64, 64, 0, 0, 0, 1.0f);
+        effects_playScaled(Octaword_fromText(D_0071FF40), self->position, scale(size, 3.0f));
+        sound_playAt(Name(D_0071FF00), self->position, 64, 64, 0, 0, 0, 1.0f);
     }
     self->delay -= step;
     self->time += step;
@@ -91,8 +91,8 @@ extern "C" void func_003A640C(Sparks *self, f32 step)
         Vec offset = (Vec)pack(x, y, z, 0.0f);
         Vec point = __builtin_mips5900_vmul(15, offset, self->spread, offset);
         point = __builtin_mips5900_vadd(15, point, (Vec)self->position, point);
-        func_00165518(Octaword_fromText(D_0071FF40), (s128)point, size);
-        func_0036252C(Name(D_0071FF20), self->position, 64, 64, 0, 0, 0, 1.0f);
+        effects_playScaled(Octaword_fromText(D_0071FF40), (s128)point, size);
+        sound_playAt(Name(D_0071FF20), self->position, 64, 64, 0, 0, 0, 1.0f);
         self->delay = between(0.1f, 0.3f);
         if (self->time > 5.0f)
             self->active = 0;
@@ -100,23 +100,23 @@ extern "C" void func_003A640C(Sparks *self, f32 step)
 }
 
 /* Plays one of three effect and sound pairs as the step passes each time mark. */
-extern "C" void func_003A6700(Bursts *self, f32 step)
+extern "C" void VehicleWarpIn_update(Bursts *self, f32 step)
 {
     if (!self->active)
         return;
     if (self->time < 1.4f) {
         if (passes(self->time, self->time + step, 0.0f) || passes(self->time, self->time + step, 0.8f)) {
-            func_00165518(Octaword_fromText(D_0071FFE0), self->position, pack(5.0f, 5.0f, 5.0f, 0.0f));
-            func_0036252C(Name(D_0071FF80), self->position, 64, 64, 0, 0, 0, 1.0f);
+            effects_playScaled(Octaword_fromText(D_0071FFE0), self->position, pack(5.0f, 5.0f, 5.0f, 0.0f));
+            sound_playAt(Name(D_0071FF80), self->position, 64, 64, 0, 0, 0, 1.0f);
         }
         if (passes(self->time, self->time + step, 1.0f) || passes(self->time, self->time + step, 0.5f)) {
-            func_00165518(Octaword_fromText(D_0071FFF8), self->position, pack(2.0f, 2.0f, 2.0f, 0.0f));
-            func_0036252C(Name(D_0071FFA0), self->position, 64, 64, 0, 0, 0, 1.0f);
+            effects_playScaled(Octaword_fromText(D_0071FFF8), self->position, pack(2.0f, 2.0f, 2.0f, 0.0f));
+            sound_playAt(Name(D_0071FFA0), self->position, 64, 64, 0, 0, 0, 1.0f);
         }
     }
     if (passes(self->time, self->time + step, 1.4f)) {
-        func_00165518(Octaword_fromText(D_0071FFF8), self->position, pack(3.0f, 3.0f, 3.0f, 0.0f));
-        func_0036252C(Name(D_0071FFC0), self->position, 64, 64, 0, 0, 0, 1.0f);
+        effects_playScaled(Octaword_fromText(D_0071FFF8), self->position, pack(3.0f, 3.0f, 3.0f, 0.0f));
+        sound_playAt(Name(D_0071FFC0), self->position, 64, 64, 0, 0, 0, 1.0f);
     }
     self->time += step;
     if (self->time > 2.0f)

@@ -1,25 +1,26 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/entity/MGSBombEntity.h"
 
-M2C_UNK func_002801EC();
-s32 func_00281870();
-s32 func_0028197C();
+M2C_UNK Scene_deleteModel();
+s32 getSceneManager();
+s32 SceneManager_find();
 M2C_UNK Octaword_fromText();
-M2C_UNK func_00544F58();
+M2C_UNK MGSBombEntity_removeFromList();
 extern M2C_UNK Entity_vtable;
 extern M2C_UNK MGSBombEntity_vtable;
 extern M2C_UNK D_006F9918;
 
-void MGSBombEntity_destruct(M2C_UNK **arg0) {
+void MGSBombEntity_destruct(MGSBombEntity *self) {
     u8 sp[0x20];
     s32 temp_s0;
 
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &MGSBombEntity_vtable;
-    if (M2C_FIELD(arg0, s32 *, 0x7C) != 0) {
-        temp_s0 = func_00281870();
+    self->vtable = &MGSBombEntity_vtable;
+    if ((s32)self->model != 0) {
+        temp_s0 = getSceneManager();
         Octaword_fromText(sp, &D_006F9918);
-        func_002801EC(func_0028197C(temp_s0, sp), M2C_FIELD(arg0, s32 *, 0x7C));
+        Scene_deleteModel(SceneManager_find(temp_s0, sp), (s32)self->model);
     }
-    func_00544F58(arg0);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &Entity_vtable;
+    MGSBombEntity_removeFromList(self);
+    self->vtable = &Entity_vtable;
 }

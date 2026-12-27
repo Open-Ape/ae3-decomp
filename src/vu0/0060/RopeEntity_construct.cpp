@@ -1,6 +1,7 @@
 /* matching device: -mvu0-use-vf1-vf31 enables the identity matrix basis. */
 #include "game/entity/RopeEntity.h"
 #include "m2c_ee_packed.h"
+#include "name_compare.h"
 
 /* Field roles inferred from the name lookups and copies of the seven result quadwords. */
 typedef float Vec __attribute__((vector_size(16)));
@@ -21,15 +22,6 @@ static inline void identity(Matrix &m)
     m.w = w;
     m.x = x;
     m.z = z;
-}
-
-static inline int Equal(u128 a, u128 b)
-{
-    s128 packed = m2c_ee_ppach(0, m2c_ee_pceqw(a, b));
-    int result;
-    /* matching device: reduce the packed mask in a general purpose register. */
-    asm("nor %0,$0,%1\n\tsltiu %0,%0,1" : "=r"(result) : "r"(packed));
-    return result;
 }
 
 typedef RopeEntitySettings Settings;
@@ -77,44 +69,46 @@ static inline RopeEntityPoint *&pointAt(RopeEntity *self, u32 index)
 }
 static inline bool noModel(RopeEntity *self)
 {
-    return Equal(self->settings.model.lo, 0) && Equal(self->settings.model.hi, 0);
+    return emptyName(self->settings.model.lo) && emptyName(self->settings.model.hi);
 }
 
 /* matching device: these prototypes use the local types; some differ from the matched definitions: 0027F8CC (pointers
    instead of references), 0028197C (pointer result) and 0060A1C0 (pointer second argument). */
 extern "C" {
-extern const char D_0071C210[], RopeEntity_vtable[], D_006B6B48[], D_006B6810[], D_006B67F8[],
-                  D_006B6A90[], D_0071C220[], VIdleState_006B6AD8_vtable[], D_0071C230[],
-                  VWaitingForTouchState_006B6B10_vtable[], D_0071C248[], VThrowingState_vtable[];
+extern const char D_0071C210[], RopeEntity_vtable[], RopeTrigger_vtable[], Posture_vtable[], BufferedPosture_vtable[],
+                  RopeTrapRender_vtable[], D_0071C220[], Rope_VIdleState_vtable[], D_0071C230[],
+                  Rope_VWaitingForTouchState_vtable[], D_0071C248[], VThrowingState_vtable[];
 extern const Name D_0071C150, D_0071C170, D_0071C190, D_0071C1B0, D_0071C1D0, D_0071C1F0;
 void Entity_construct_base(RopeEntity *, const char *, s32, const void *, s32);
-void func_00379864(Entry *);
+void EntityTransform_construct(Entry *);
 void Timer_set(f32 *, f32);
-void func_00441F40(Matrix *);
-void func_00379B9C(Entry *, const Name &, s32);
-Matrix *func_0037A1CC(Entry *);
-void *func_00281870();
-void *func_0028197C(void *, const Name &);
-Model *func_0027F8CC(void *, const Name *, Matrix *, s32);
+void Matrix_construct(Matrix *);
+void EntityTransform_constructFromName(Entry *, const Name &, s32);
+Matrix *EntityTransform_makeMatrix(Entry *);
+void *getSceneManager();
+void *SceneManager_find(void *, const Name &);
+Model *Scene_createModel(void *, const Name *, Matrix *, s32);
 void Octaword_fromText(Name *, const char *);
 void EntityState_construct_base(State *, const Name &);
 void EntityStateMachine_change(void *, State *);
-void func_0060A0E0(void *);
-void func_0037D5C0(void *);
-void func_00497B20(void *, const Name &, u128);
-f32 func_004748AC(Vec, Vec);
-void func_0060A1C0(RopeEntitySegment *, RopeEntity *, s32);
-void func_00609BF8(RopeEntitySegments *, RopeEntitySegment **);
-void func_00609C50(RopeEntityPoints *, RopeEntityPoint **);
-Vec func_0044C3C8(Vec, f32);
-void func_00378A9C(void *, RopeEntity *);
+void VectorMap_construct(void *);
+void MessagePipe_construct(void *);
+void VectorMap_set(void *, const Name &, u128);
+f32 Vector_dot(Vec, Vec);
+void RopeEntitySegment_construct(RopeEntitySegment *, RopeEntity *, s32);
+void vector_pushBack_RopeEntitySegment(RopeEntitySegments *, RopeEntitySegment **);
+void vector_pushBack_RopeEntityPoint(RopeEntityPoints *, RopeEntityPoint **);
+Vec simd_withW(Vec, f32);
+void EntityStateMachineHandle_construct_base(void *, RopeEntity *);
 void MessagePipe_send(void *, const Name &);
 }
 
+/* Moves a loose point of a rope by its velocity, at most 10 units per frame, and for some ropes bounces it back at
+ * height 0. */
 inline void RopeEntityPoint::move(Vec to, f32 scale)
 {
     if (!owner->ending) {
-        pos = func_0044C3C8(to, scale);
+        pos = simd_withW(to, scale);
         if (!ready) {
             initial = pos;
             ready = true;
@@ -142,35 +136,35 @@ extern "C" void RopeEntity_construct(RopeEntity *self, const Settings *settings)
     Entity_construct_base(self, D_0071C210, 0x4E0, &settings->name, 5);
     *(const char **)self = RopeEntity_vtable;
     self->settings = *settings;
-    func_00379864((Entry *)&self->start);
-    func_00379864((Entry *)&self->end);
+    EntityTransform_construct((Entry *)&self->start);
+    EntityTransform_construct((Entry *)&self->end);
     self->segments.begin = 0;
     self->segments.end = 0;
     self->segments.limit = 0;
     self->points.begin = 0;
     self->points.end = 0;
     self->points.limit = 0;
-    self->trigger.vtable = D_006B6B48;
+    self->trigger.vtable = (const TriggerPartMethods *)RopeTrigger_vtable;
     self->trigger.on = false;
     self->trigger.f0C = 9;
     self->trigger.f08 = 9;
     f32 zero = 0;
-    self->trigger.time = zero;
+    self->trigger.value = zero;
     self->trigger.next = false;
     self->owner = self;
-    self->trigger.locked = false;
-    func_00441F40((Matrix *)self->playerMatrix);
+    self->trigger.fixed = false;
+    Matrix_construct((Matrix *)self->playerMatrix);
     self->started = false;
     Timer_set(&self->touchTime, zero);
     self->kicked = false;
-    ((Posture &)self->posture).vt = (void (**)(Posture *, Entry *))D_006B6810;
-    func_00379864(&((Posture &)self->posture).entry);
-    ((Posture &)self->posture).vt = (void (**)(Posture *, Entry *))D_006B67F8;
-    func_00379864(&((Posture &)self->posture).other);
-    func_0060A0E0(self->vectorMap);
-    func_0037D5C0(self->messages);
+    ((Posture &)self->posture).vt = (void (**)(Posture *, Entry *))Posture_vtable;
+    EntityTransform_construct(&((Posture &)self->posture).entry);
+    ((Posture &)self->posture).vt = (void (**)(Posture *, Entry *))BufferedPosture_vtable;
+    EntityTransform_construct(&((Posture &)self->posture).other);
+    VectorMap_construct(self->vectorMap);
+    MessagePipe_construct(self->messages);
     self->ending = false;
-    self->trapRender = D_006B6A90;
+    self->trapRender = RopeTrapRender_vtable;
     self->trapOwner = self;
     self->frames = 0;
     self->playerNear = false;
@@ -183,31 +177,31 @@ extern "C" void RopeEntity_construct(RopeEntity *self, const Settings *settings)
     self->touchedSegment = 0;
     if (!self->settings.runtime) {
         key = self->settings.start;
-        func_00379B9C(&first, key, 1);
+        EntityTransform_constructFromName(&first, key, 1);
         (Entry &)self->start = first;
         key = self->settings.end;
-        func_00379B9C(&first, key, 1);
+        EntityTransform_constructFromName(&first, key, 1);
         (Entry &)self->end = first;
     } else {
-        ((Entry &)self->start).pos = (u128 &)self->settings.startPoint = point((u128 &)self->settings.startPoint);
-        ((Entry &)self->end).pos = (u128 &)self->settings.endPoint = point((u128 &)self->settings.endPoint);
+        ((Entry &)self->start).pos = self->settings.startPoint = point(self->settings.startPoint);
+        ((Entry &)self->end).pos = self->settings.endPoint = point(self->settings.endPoint);
     }
     key = D_0071C150;
-    func_00497B20(self->vectorMap, key, ((Entry &)self->start).pos);
+    VectorMap_set(self->vectorMap, key, ((Entry &)self->start).pos);
     key = D_0071C170;
-    func_00497B20(self->vectorMap, key, ((Entry &)self->end).pos);
-    func_00379864(&first);
-    func_00379864(&second);
+    VectorMap_set(self->vectorMap, key, ((Entry &)self->end).pos);
+    EntityTransform_construct(&first);
+    EntityTransform_construct(&second);
     key = self->settings.start;
-    func_00379B9C(&result, key, 1);
+    EntityTransform_constructFromName(&result, key, 1);
     first = result;
     key = self->settings.end;
-    func_00379B9C(&result, key, 1);
+    EntityTransform_constructFromName(&result, key, 1);
     second = result;
     key = D_0071C190;
-    func_00497B20(self->vectorMap, key, first.pos);
+    VectorMap_set(self->vectorMap, key, first.pos);
     key = D_0071C1B0;
-    func_00497B20(self->vectorMap, key, second.pos);
+    VectorMap_set(self->vectorMap, key, second.pos);
     u128 pos = ((Entry &)self->start).pos;
     result = ((Posture &)self->posture).entry;
     result.pos = pos;
@@ -215,12 +209,12 @@ extern "C" void RopeEntity_construct(RopeEntity *self, const Settings *settings)
     vt[0]((Posture *)&self->posture, &result);
     self->step = 7;
     Vec delta = __builtin_mips5900_vsub(15, (Vec)((Entry &)self->start).pos, (Vec)((Entry &)self->end).pos, basis);
-    self->length = __builtin_sqrtf(func_004748AC(delta, delta));
+    self->length = __builtin_sqrtf(Vector_dot(delta, delta));
 
     int i = 0;
     for (f32 distance = 0; distance < self->length; distance += self->step, ++i) {
         RopeEntitySegment *part = (RopeEntitySegment *)::operator new(sizeof(RopeEntitySegment));
-        func_0060A1C0(part, self, i);
+        RopeEntitySegment_construct(part, self, i);
         /* matching device: copy the entry through locals, last row first, to keep the store order. */
         u128 place = m2c_ee_vec4_bits(0, 0, distance, 1);
         u128 dir = part->first.dir;
@@ -239,7 +233,7 @@ extern "C" void RopeEntity_construct(RopeEntity *self, const Settings *settings)
         part->origin = place;
         part->first.pos = place;
         part->second.pos = place;
-        func_00609BF8(&self->segments, &segment);
+        vector_pushBack_RopeEntitySegment(&self->segments, &segment);
         if (i > 0)
             segmentAt(self, i - 1)->next = segment;
         RopeEntityPoint *made = (RopeEntityPoint *)::operator new(sizeof(RopeEntityPoint));
@@ -252,7 +246,7 @@ extern "C" void RopeEntity_construct(RopeEntity *self, const Settings *settings)
         made->ready = false;
         *(s128 *)&made->initial = (s128)basis;
         node = made;
-        func_00609C50(&self->points, &node);
+        vector_pushBack_RopeEntityPoint(&self->points, &node);
         if (i > 0)
             pointAt(self, i - 1)->next = node;
         if (i == 0) {
@@ -269,20 +263,20 @@ extern "C" void RopeEntity_construct(RopeEntity *self, const Settings *settings)
         }
     }
     void *manager = ::operator new(4);
-    func_00378A9C(manager, self);
+    EntityStateMachineHandle_construct_base(manager, self);
     self->states = manager;
     State *listener;
     if (self->settings.idle) {
         listener = (State *)::operator new(0x40);
         Octaword_fromText(&key, D_0071C220);
         EntityState_construct_base(listener, key);
-        listener->vt = VIdleState_006B6AD8_vtable;
+        listener->vt = Rope_VIdleState_vtable;
         EntityStateMachine_change(self->states, listener);
     } else if (!self->settings.runtime) {
         listener = (State *)::operator new(0x50);
         Octaword_fromText(&key, D_0071C230);
         EntityState_construct_base(listener, key);
-        listener->vt = VWaitingForTouchState_006B6B10_vtable;
+        listener->vt = Rope_VWaitingForTouchState_vtable;
         Timer_set(&listener->timer, 0);
         listener->flag = false;
         EntityStateMachine_change(self->states, listener);
@@ -296,7 +290,7 @@ extern "C" void RopeEntity_construct(RopeEntity *self, const Settings *settings)
         listener->active = false;
         EntityStateMachine_change(self->states, listener);
     }
-    func_00441F40(&temp);
+    Matrix_construct(&temp);
     identity(temp);
     /* matching device: the entry buffer is reused for the matrix without a union, which would order its stores. */
     Matrix &copy = *(Matrix *)&result;
@@ -308,9 +302,9 @@ extern "C" void RopeEntity_construct(RopeEntity *self, const Settings *settings)
     }
     const Name *model = &self->settings.model;
     if (!noModel(self)) {
-        Matrix *matrix = func_0037A1CC((Entry *)&self->start);
-        void *registry = func_00281870();
+        Matrix *matrix = EntityTransform_makeMatrix((Entry *)&self->start);
+        void *registry = getSceneManager();
         key = D_0071C1F0;
-        self->model = func_0027F8CC(func_0028197C(registry, key), model, matrix, 0);
+        self->model = Scene_createModel(SceneManager_find(registry, key), model, matrix, 0);
     }
 }

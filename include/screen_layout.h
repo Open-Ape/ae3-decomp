@@ -8,7 +8,7 @@
      PLACE_TEXT(label, x, y)        the same with two numbers; the later versions turn them into parts of the screen
      fitHeight(picture)             fits the width and the height of a picture (only for C++)
 
-   A label is what func_003704E8 gives for the handle of a text (text_panel.h). */
+   A label is what SHandle_h2p gives for the handle of a text (text_panel.h). */
 
 #include "common.h"
 #include "m2c_ee_packed.h"
@@ -20,17 +20,17 @@ extern "C" {
 #define NO_EXCEPTION
 #endif
 
-extern s32 D_00649DC4; /* the height of the screen in pixels */
+extern s32 pictureHeight; /* the height of the screen in pixels */
 
 #ifdef VERSION_SCPS_15096
-void func_001E7614(void *label, s128 position) NO_EXCEPTION;
-#define SET_LABEL_PLACE(label, position, fitted) func_001E7614((void *)(label), (s128)(position))
+void TextLabel_setPlace(void *label, s128 position) NO_EXCEPTION;
+#define SET_LABEL_PLACE(label, position, fitted) TextLabel_setPlace((void *)(label), (s128)(position))
 #else
-/* With "fitted" set the position is one of the real screen. Otherwise func_001E7614 fits it to a European screen. */
-void func_001E7614(void *label, s128 position, u8 fitted) NO_EXCEPTION;
-#define SET_LABEL_PLACE(label, position, fitted) func_001E7614((void *)(label), (s128)(position), fitted)
+/* With "fitted" set the position is one of the real screen. Otherwise TextLabel_setPlace fits it to a European screen. */
+void TextLabel_setPlace(void *label, s128 position, u8 fitted) NO_EXCEPTION;
+#define SET_LABEL_PLACE(label, position, fitted) TextLabel_setPlace((void *)(label), (s128)(position), fitted)
 #endif
-void func_001E7510(void *label, s128 position) NO_EXCEPTION; /* takes parts of the screen, from 0 to 1 */
+void TextLabel_setScreenPlace(void *label, s128 position) NO_EXCEPTION; /* takes parts of the screen, from 0 to 1 */
 
 #undef NO_EXCEPTION
 #ifdef __cplusplus
@@ -52,7 +52,7 @@ static inline s128 labelPosition(f32 x, f32 y)
 #define PLACE_TEXT_WITH(vector, label, x, y) PLACE_LABEL(label, vector(x, y))
 #else
 #define PLACE_TEXT_WITH(vector, label, x, y) \
-    func_001E7510((void *)(label), (s128)vector((x) * (1.0f / 512.0f), (y) * (1.0f / 448.0f)))
+    TextLabel_setScreenPlace((void *)(label), (s128)vector((x) * (1.0f / 512.0f), (y) * (1.0f / 448.0f)))
 #endif
 #define PLACE_TEXT(label, x, y) PLACE_TEXT_WITH(labelPosition, label, x, y)
 
@@ -62,7 +62,7 @@ template <class Picture>
 static inline void fitHeight(Picture *picture)
 {
 #ifndef VERSION_SCPS_15096
-    f32 height = D_00649DC4;
+    f32 height = pictureHeight;
     picture->width = picture->width * height * (1.0f / 448.0f);
     picture->height = picture->height * height * (1.0f / 448.0f);
 #endif

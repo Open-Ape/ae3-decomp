@@ -1,4 +1,6 @@
 /* matching device: -mvu0-use-vf1-vf31 enables the vector arithmetic. */
+/* matching device: vectors as a plain vector type (see game/entity.h). */
+#define SIMD_VECTOR_AS_FLOATS
 #include "game/entity/MGSMMissileEntity.h"
 #include "m2c_ee_packed.h"
 
@@ -11,19 +13,19 @@ struct Matrix { s128 x, y, z, pos; };
 struct Random;
 
 extern "C" {
-extern f32 D_00635488;
-extern Random D_00698E48;
+extern f32 game_pictureTime;
+extern Random gameRandom;
 extern const s128 D_006FB620;
 extern const char D_006FB630[], D_006FB648[];
-void func_00441F40(Matrix *);
+void Matrix_construct(Matrix *);
 Entity *getPlayer();
-f32 func_002EA620();
+f32 mgsPlayer_getGroundHeight();
 void Octaword_fromText(Name *, const char *);
-void func_00165578(MGSMMissileHandle *, const Name *, s128);
-void func_003622A8(s32, s32);
-s32 func_0036252C(const Name *, s128, s32, s32, s32, s32, s32, f32);
-f32 func_004748AC(Vec, Vec);
-f32 func_0036F548(Random *, f32, f32);
+void effects_playAt(MGSMMissileHandle *, const Name *, s128);
+void sound_stop(s32, s32);
+s32 sound_playAt(const Name *, s128, s32, s32, s32, s32, s32, f32);
+f32 Vector_dot(Vec, Vec);
+f32 Random_float(Random *, f32, f32);
 void Entity_kill(Entity *);
 }
 
@@ -71,19 +73,19 @@ extern "C" void MGSMMissileEntity_update(MGSMMissileEntity *self)
     switch (self->phase) {
     case 0: {
         Matrix m;
-        func_00441F40(&m);
+        Matrix_construct(&m);
         Entity *target = getPlayer();
         target->getMatrix(D_006FB620, &m);
         s128 base = m.pos;
         self->target = (simd::Vector)base;
-        self->ground = (simd::Vector)setY(base, func_002EA620());
+        self->ground = (simd::Vector)setY(base, mgsPlayer_getGroundHeight());
         self->current = add(self->current, scale(self->direction, self->speed));
         self->speed -= 0.1f;
         if (self->speed > 6.0f)
             self->speed = 6.0f;
         if (self->speed < -6.0f)
             self->speed = -6.0f;
-        self->timer -= D_00635488;
+        self->timer -= game_pictureTime;
         f32 full = 1.0f;
         self->markScale = full <? full - self->timer;
         if (self->timer < 0.0f) {
@@ -91,19 +93,19 @@ extern "C" void MGSMMissileEntity_update(MGSMMissileEntity *self)
             Name name;
             self->phase++;
             Octaword_fromText(&name, D_006FB630);
-            func_00165578(&handle, &name, (s128)self->current);
+            effects_playAt(&handle, &name, (s128)self->current);
             self->jet = handle;
             self->markScale = 1.0f;
-            func_003622A8(self->sound, 1);
+            sound_stop(self->sound, 1);
             Octaword_fromText(&name, D_006FB648);
-            func_0036252C(&name, (s128)self->current, 64, 64, 0, 0, 0, 1.0f);
+            sound_playAt(&name, (s128)self->current, 64, 64, 0, 0, 0, 1.0f);
         }
         break;
     }
     case 1: {
-        f32 x = func_0036F548(&D_00698E48, -1.0f, 1.0f);
-        f32 y = func_0036F548(&D_00698E48, 0.1f, 1.0f);
-        f32 z = func_0036F548(&D_00698E48, -1.0f, 1.0f);
+        f32 x = Random_float(&gameRandom, -1.0f, 1.0f);
+        f32 y = Random_float(&gameRandom, 0.1f, 1.0f);
+        f32 z = Random_float(&gameRandom, -1.0f, 1.0f);
         self->spread = normalized((Vec)m2c_ee_vec4_bits(x, y, z, 0.0f));
         self->timer = 0.4f;
         self->phase++;
@@ -111,7 +113,7 @@ extern "C" void MGSMMissileEntity_update(MGSMMissileEntity *self)
     case 2: {
         Vec d = sub(self->current, self->target);
         /* The distance to the target becomes the spread around it. */
-        f32 radius = __builtin_sqrtf(func_004748AC(d, d));
+        f32 radius = __builtin_sqrtf(Vector_dot(d, d));
         if (radius < 50.0f) {
             self->flags |= 2;
             if (radius < 10.0f)
@@ -124,7 +126,7 @@ extern "C" void MGSMMissileEntity_update(MGSMMissileEntity *self)
         }
         if (!(self->flags & 2)) {
             Vec aim = normalized(sub(add(self->target, scale(self->spread, radius)), self->current));
-            self->speed += func_004748AC(self->direction, aim) * 0.25f;
+            self->speed += Vector_dot(self->direction, aim) * 0.25f;
             if (self->speed < -6.0f)
                 self->speed = -6.0f;
             if (self->speed > 6.0f)
@@ -134,7 +136,7 @@ extern "C" void MGSMMissileEntity_update(MGSMMissileEntity *self)
             self->direction = (Vec)setW((s128)turned, 0.0f);
         }
         self->current = add(self->current, scale(self->direction, self->speed));
-        self->timer -= D_00635488;
+        self->timer -= game_pictureTime;
         if (self->timer < 0.0f)
             self->phase = 1;
         break;
@@ -143,7 +145,7 @@ extern "C" void MGSMMissileEntity_update(MGSMMissileEntity *self)
     self->markAngle += 0.31415927f;
     if (self->markAngle > 3.1415927f)
         self->markAngle -= 6.2831855f;
-    self->life -= D_00635488;
+    self->life -= game_pictureTime;
     if (self->life < 0.0f)
         Entity_kill(self);
 }

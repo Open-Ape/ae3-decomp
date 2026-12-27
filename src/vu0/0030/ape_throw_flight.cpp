@@ -1,8 +1,8 @@
 #include "common.h"
+#include "name_compare.h"
 
 typedef float v4sf __attribute__((vector_size(16)));
 typedef int v4si __attribute__((vector_size(16)));
-typedef short v8hi __attribute__((vector_size(16)));
 typedef long long v2di __attribute__((vector_size(16)));
 
 /* matching device: use VU registers and the fixed vf0 basis. */
@@ -40,7 +40,7 @@ struct Vec4 {
     ElemRef operator[](s32 i) { return ElemRef(this, i); }
 };
 
-extern "C" u128 func_0044BD80(u128, s32, f32);
+extern "C" u128 simd_Vector_with(u128, s32, f32);
 
 inline ElemRef::operator f32() const
 {
@@ -55,7 +55,7 @@ inline ElemRef::operator f32() const
 
 inline void ElemRef::operator=(f32 f)
 {
-    p->q = func_0044BD80(p->q, i, f);
+    p->q = simd_Vector_with(p->q, i, f);
 }
 
 struct Matrix {
@@ -136,31 +136,31 @@ struct Self {
 };
 
 extern "C" {
-s128 func_0044BD3C(f32, f32, f32, f32);
+s128 simd_Vector_make(f32, f32, f32, f32);
 f32 fastSin(f32);
 f32 fastCos(f32);
-f32 func_00304ED4(f32, f32);
-v4sf *func_00441F70(Matrix *, const Matrix *, const Matrix *);
+f32 apeThrowGame_angleOfXY(f32, f32);
+v4sf *Matrix_multiply(Matrix *, const Matrix *, const Matrix *);
 /* matching device: the definition returns s32; the result is not used here. */
-void func_00275F78(Part *, Matrix *);
-void func_00276234(Part *, Vec4 *);
-void func_0028FFB0(Hit *, v4sf, v4sf, s32, f32, s32, s32);
-f32 func_00300A44(Self *, u128, u128, f32, f32);
-s32 func_0025B1E0(Step *);
-void func_0025B2AC(Step *);
-void func_0025B208(Step *, s32, s32);
-void func_0025B284(Step *, s32);
-void func_0025B2E0(Step *);
+void Puppet_setMatrix(Part *, Matrix *);
+void Puppet_setPosition(Part *, Vec4 *);
+void LineHit_constructAnyRadius(Hit *, v4sf, v4sf, s32, f32, s32, s32);
+f32 ApeThrowGame_turnTowards(Self *, u128, u128, f32, f32);
+s32 Task_getStep(Step *);
+void Task_nextStep(Step *);
+void Task_pushStep(Step *, s32, s32);
+void Task_setStep(Step *, s32);
+void Task_popStep(Step *);
 void Octaword_fromText(Name *, const char *);
-s32 func_00276B68(Part *, const Name &, s32, s32, f32);
-void func_002767F4(Part *);
-f32 func_002773D4(Part *, s32, s32);
+s32 Puppet_setMotion(Part *, const Name &, s32, s32, f32);
+void Puppet_applyMotions(Part *);
+f32 Puppet_getMotionLength(Part *, s32, s32);
 /* matching device: the definition takes the channel as u32. */
-void func_00277118(Part *, s32, f32);
-s32 func_00364818(const Name &);
+void Puppet_setRate(Part *, s32, f32);
+s32 sound_playUnfiltered(const Name &);
 /* matching device: the definition takes a plain result pointer and a quadword pointer, and returns the result pointer; it is not used here. */
-void func_00165578(void *, const EffectName &, u128);
-extern f32 D_00635484;
+void effects_playAt(void *, const EffectName &, u128);
+extern f32 game_pictureRate;
 extern Tuning D_00696690[];
 extern const Name D_00703BB0;
 }
@@ -173,17 +173,17 @@ struct Rows {
     Rows() {}
     Rows(const Rows &m) { x = m.x; y = m.y; z = m.z; w = m.w; }
 };
-extern "C" void func_00441F40(Rows *);
+extern "C" void Matrix_construct(Rows *);
 
 static inline Rows Translate(u128 t)
 {
     Rows m;
-    func_00441F40(&m);
+    Matrix_construct(&m);
     v4sf w;
     w = __builtin_mips5900_vmove(7, (v4sf)t, w);
     w = __builtin_mips5900_vmove(8, vz, w);
     v2di z = (v2di)(__int128_t)0;
-    /* The axis variable is reused for the Z row, as in VehicleEntity_tank_virtual_30. */
+    /* The axis variable is reused for the Z row, as in VehicleEntity_tank_onLeave. */
     u128 axis = (u128)vz;
     v2di r3 = __builtin_mips5900_pcpyud(z, (v2di)__builtin_mips5900_prot3w((v4si)axis));
     v2di r1 = __builtin_mips5900_pcpyud(r3, z);
@@ -220,7 +220,7 @@ static inline M44 ScaleV(u128 v)
 {
     ScaleMatrix m;
     M44 t;
-    func_00441F40((Rows *)&m);
+    Matrix_construct((Rows *)&m);
     t.r3 = vz;
     m.scale((v4sf)v);
     t.r0 = m.r[0];
@@ -232,21 +232,21 @@ static inline M44 ScaleV(u128 v)
 static inline Matrix operator*(const Matrix &a, const M44 &b)
 {
     Matrix r;
-    func_00441F70(&r, &a, (const Matrix *)&b);
+    Matrix_multiply(&r, &a, (const Matrix *)&b);
     return r;
 }
 
 static inline Matrix operator*(const Rows &a, const Matrix &b)
 {
     Matrix r;
-    func_00441F70(&r, (const Matrix *)&a, &b);
+    Matrix_multiply(&r, (const Matrix *)&a, &b);
     return r;
 }
 
 static inline Matrix operator*(const Matrix &a, const Matrix &b)
 {
     Matrix r;
-    func_00441F70(&r, &a, &b);
+    Matrix_multiply(&r, &a, &b);
     return r;
 }
 
@@ -255,8 +255,8 @@ static inline Matrix RotY(f32 a)
     Matrix m;
     f32 s = fastSin(a);
     f32 c = fastCos(a);
-    u128 r0 = MakeVec4(c, 0.0f, -s, 0.0f), r1 = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f),
-         r2 = func_0044BD3C(s, 0.0f, c, 0.0f), r3 = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
+    u128 r0 = MakeVec4(c, 0.0f, -s, 0.0f), r1 = simd_Vector_make(0.0f, 1.0f, 0.0f, 0.0f),
+         r2 = simd_Vector_make(s, 0.0f, c, 0.0f), r3 = simd_Vector_make(0.0f, 0.0f, 0.0f, 1.0f);
     m.r[0].q = r0;
     m.r[1].q = r1;
     m.r[2].q = r2;
@@ -269,36 +269,13 @@ static inline Matrix RotX(f32 a)
     Matrix m;
     f32 s = fastSin(a);
     f32 c = fastCos(a);
-    u128 r0 = MakeVec4(1.0f, 0.0f, 0.0f, 0.0f), r1 = func_0044BD3C(0.0f, c, s, 0.0f),
-         r2 = func_0044BD3C(0.0f, -s, c, 0.0f), r3 = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
+    u128 r0 = MakeVec4(1.0f, 0.0f, 0.0f, 0.0f), r1 = simd_Vector_make(0.0f, c, s, 0.0f),
+         r2 = simd_Vector_make(0.0f, -s, c, 0.0f), r3 = simd_Vector_make(0.0f, 0.0f, 0.0f, 1.0f);
     m.r[0].q = r0;
     m.r[1].q = r1;
     m.r[2].q = r2;
     m.r[3].q = r3;
     return Matrix(m);
-}
-
-/* The packed mask of a four-lane compare. */
-static inline u128 EqualLanes(u128 a, u128 b)
-{
-    v4si mask = __builtin_mips5900_pceqw((v4si)a, (v4si)b);
-    return (u128)__builtin_mips5900_ppach((v8hi)(__int128_t)0, (v8hi)mask);
-}
-
-static inline s32 Equal(u128 a, u128 b)
-{
-    s32 equal;
-    /* matching device: reduce the inverted mask to a flag. */
-    __asm__("nor %0,$0,%1\n\tsltiu %0,%0,1" : "=r"(equal) : "r"(EqualLanes(a, b)));
-    return equal;
-}
-
-static inline s32 NotEqual(u128 a, u128 b)
-{
-    s32 differs;
-    /* matching device: reduce the inverted mask to a flag. */
-    __asm__("nor %0,$0,%1\n\tsltu %0,$0,%0" : "=r"(differs) : "r"(EqualLanes(a, b)));
-    return differs;
 }
 
 /* The same value in all four lanes. */
@@ -359,9 +336,9 @@ static inline f32 Begin(Self *self, s32 set, const char *name)
     Part *part = self->part[set][1];
     Name key;
     Octaword_fromText(&key, name);
-    if (func_00276B68(part, key, 0, 0, 0.0f))
-        func_002767F4(part);
-    return func_002773D4(part, 0, 0);
+    if (Puppet_setMotion(part, key, 0, 0, 0.0f))
+        Puppet_applyMotions(part);
+    return Puppet_getMotionLength(part, 0, 0);
 }
 
 /* The wheel rows follow the eight tool rows. */
@@ -371,7 +348,7 @@ static inline const Tuning &Wheel(Self *self)
     return row[8];
 }
 
-static inline void Place(Part *part, Vec4 *position) { func_00276234(part, position); }
+static inline void Place(Part *part, Vec4 *position) { Puppet_setPosition(part, position); }
 
 static inline f32 FallRate(Self *self)
 {
@@ -391,88 +368,88 @@ static inline void PlaySound(const char *name)
 {
     Name key;
     Octaword_fromText(&key, name);
-    func_00364818(key);
+    sound_playUnfiltered(key);
 }
 
 static inline void SpawnEffect(const Name &name, u128 position)
 {
     s32 handle[4];
     EffectName copy(name);
-    func_00165578(handle, copy, position);
+    effects_playAt(handle, copy, position);
 }
 
 /* Throws the ape, bounces it off the ground and leaves it dizzy where it stops. */
-extern "C" void func_00302BF4(Self *self, Step *step)
+extern "C" void ApeThrowGame_runFlyingApe(Self *self, Step *step)
 {
     f32 limit = 0.08f;
-    switch (func_0025B1E0(step)) {
+    switch (Task_getStep(step)) {
     case 0: {
         self->flying = true;
         s32 set = self->set;
         self->last[set][1] = Begin(self, set, "ape_mng_fly0_b");
-        func_00277118(self->part[self->set][1], 0, 1.0f);
+        Puppet_setRate(self->part[self->set][1], 0, 1.0f);
         self->part[self->set][1]->looping = false;
-        func_0025B2AC(step);
-        func_0025B208(step, 10, 0);
+        Task_nextStep(step);
+        Task_pushStep(step, 10, 0);
         break;
     }
     case 1:
         Begin(self, self->set, "ape_mng_fly2_b");
-        func_00277118(self->part[self->set][1], 0, 1.0f);
+        Puppet_setRate(self->part[self->set][1], 0, 1.0f);
         self->part[self->set][1]->looping = true;
-        func_0025B2AC(step);
+        Task_nextStep(step);
         break;
     case 2:
         limit = limit - FallRate(self) * (0.01f * 0.01f);
         if (self->velocity[1] <= -limit || self->velocity[1] == 0.0f)
-            func_0025B2AC(step);
+            Task_nextStep(step);
         break;
     case 3:
         Begin(self, self->set, "ape_mng_fly1_b");
-        func_00277118(self->part[self->set][1], 0, 1.0f);
+        Puppet_setRate(self->part[self->set][1], 0, 1.0f);
         self->part[self->set][1]->looping = true;
-        func_0025B2AC(step);
+        Task_nextStep(step);
         break;
     case 4:
         if (self->landings) {
             /* matching device: both arms are the same; the test keeps the unused lane reference. */
             if (self->firstNormal[1] > 0.999f && self->rotation[0] > 0.0f)
-                func_0025B284(step, 7);
+                Task_setStep(step, 7);
             else
-                func_0025B284(step, 7);
+                Task_setStep(step, 7);
         }
         break;
     case 5:
         self->part[self->set][1]->looping = false;
-        func_0025B2AC(step);
+        Task_nextStep(step);
         break;
     case 6:
-        func_0025B284(step, 11);
+        Task_setStep(step, 11);
         break;
     case 7: {
         s32 set = self->set;
         self->last[set][1] = Begin(self, set, "ape_mng_land_b");
         self->part[self->set][1]->looping = false;
         self->rotation[0] = 0.0f;
-        func_0025B2AC(step);
+        Task_nextStep(step);
         break;
     }
     case 8:
-        if (Equal(self->velocity.q, Splat(0.0f))) {
-            func_0025B2AC(step);
-            func_0025B208(step, 10, 0);
+        if (sameName(self->velocity.q, Splat(0.0f))) {
+            Task_nextStep(step);
+            Task_pushStep(step, 10, 0);
         }
         break;
     case 9: {
         s32 set = self->set;
         self->last[set][1] = Begin(self, set, "ape_nrm_piyo1_b");
         self->part[self->set][1]->looping = true;
-        func_0025B284(step, 11);
+        Task_setStep(step, 11);
         break;
     }
     case 10:
         if (self->last[self->set][1] == self->part[self->set][1]->length)
-            func_0025B2E0(step);
+            Task_popStep(step);
         break;
     case 11:
         if (step)
@@ -480,13 +457,13 @@ extern "C" void func_00302BF4(Self *self, Step *step)
         break;
     }
 
-    if (NotEqual(self->velocity.q, Splat(0.0f))) {
+    if (differentName(self->velocity.q, Splat(0.0f))) {
         Matrix result;
         Matrix rot;
         Vec4 next, normal;
         v4sf position;
         if (self->flying) {
-            f32 turn = (self->mode == 6 ? 1.5707964f : 0.15707962f) / D_00635484;
+            f32 turn = (self->mode == 6 ? 1.5707964f : 0.15707962f) / game_pictureRate;
             /* One variable holds the turn rate and then the speed loss, in percent. */
             f32 rate;
             if (self->mode == 2 || self->mode == 5)
@@ -494,7 +471,7 @@ extern "C" void func_00302BF4(Self *self, Step *step)
             else
                 rate = Wheel(self).turnRate;
             turn = turn * rate * 0.01f;
-            self->rotation[1] = func_00300A44(self, self->part[self->set][1]->position,
+            self->rotation[1] = ApeThrowGame_turnTowards(self, self->part[self->set][1]->position,
                                               MakeVec4(1000.0f, 0.0f, 0.0f, 0.0f), self->rotation[1], turn);
             self->velocity[0] = self->speed * fastSin(self->rotation[1]);
             self->velocity[2] = self->speed * fastCos(self->rotation[1]);
@@ -509,11 +486,11 @@ extern "C" void func_00302BF4(Self *self, Step *step)
 #ifdef VERSION_SCPS_15096
         next = self->velocity + Vec4((u128)position);
 #else
-        next = Vec4((u128)position) + self->velocity * (59.94f / D_00635484);
+        next = Vec4((u128)position) + self->velocity * (59.94f / game_pictureRate);
 #endif
         Place(self->part[self->set][1], &next);
         Hit hit;
-        func_0028FFB0(&hit, position, (v4sf)next.q, 0, 0.0f, 0, 0);
+        LineHit_constructAnyRadius(&hit, position, (v4sf)next.q, 0, 0.0f, 0, 0);
         if (hit.found || next[1] < -5.0f) {
             self->flying = false;
             Place(self->part[self->set][1], (Vec4 *)&position);
@@ -552,13 +529,13 @@ extern "C" void func_00302BF4(Self *self, Step *step)
 #ifdef VERSION_SCPS_15096
             self->velocity[1] = self->velocity[1] - self->gravity;
 #else
-            self->velocity[1] = self->velocity[1] - self->gravity * (59.94f / D_00635484);
+            self->velocity[1] = self->velocity[1] - self->gravity * (59.94f / game_pictureRate);
 #endif
         }
         if (self->landings == 0)
-            self->rotation[0] = -func_00304ED4(Length(WithY(self->velocity.q, 0.0f)), LaneY(self->velocity.q));
+            self->rotation[0] = -apeThrowGame_angleOfXY(Length(WithY(self->velocity.q, 0.0f)), LaneY(self->velocity.q));
         rot = RotY(self->rotation[1]) * RotX(self->rotation[0]);
         result = Translate(self->part[self->set][1]->position) * rot * ScaleV(self->part[self->set][1]->scale);
-        func_00275F78(self->part[self->set][1], &result);
+        Puppet_setMatrix(self->part[self->set][1], &result);
     }
 }

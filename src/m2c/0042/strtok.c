@@ -1,9 +1,9 @@
 #include "common.h"
 
-char *func_0042E428();
-extern void *D_006A1300;
+char *strtok_r();
+extern void *_impure_ptr;
 
 /* strtok: strtok_r with the place kept in the C library state. */
 char *strtok(char *a0, const char *a1) {
-    return func_0042E428(a0, a1, (u8 *)D_006A1300 + 0x5C);
+    return strtok_r(a0, a1, (u8 *)_impure_ptr + 0x5C);
 }

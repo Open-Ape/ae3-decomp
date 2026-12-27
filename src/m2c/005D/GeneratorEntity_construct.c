@@ -16,10 +16,10 @@ typedef struct {
     u8 end;
 } Task;
 
-extern char D_00718720[], GeneratorEntity_vtable[], D_006B5138[];
+extern char D_00718720[], GeneratorEntity_vtable[], GeneratorTrigger_vtable[];
 void Entity_construct_base(Task *, char *, int, const Data *, int);
 void Timer_set(f32 *, f32);
-void func_0037A778(u8 *, int);
+void RequestFlag_construct(u8 *, int);
 
 void GeneratorEntity_construct(Task *p, const Data *data)
 {
@@ -27,13 +27,13 @@ void GeneratorEntity_construct(Task *p, const Data *data)
     Entity_construct_base(p, D_00718720, 0x200, data, 5);
     p->vt = GeneratorEntity_vtable;
     Timer_set(&p->timer, zero);
-    p->vt2 = D_006B5138;
+    p->vt2 = GeneratorTrigger_vtable;
     p->flag = 0;
     p->limit = 9;
     p->count = 9;
     p->time = zero;
     p->done = 0;
-    func_0037A778(p->sub, 0);
+    RequestFlag_construct(p->sub, 0);
     p->data = *data;
     p->end = 0;
 }

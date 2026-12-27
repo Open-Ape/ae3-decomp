@@ -29,7 +29,7 @@ void lua_pushlightuserdata(lua_State *, void *);
 
 extern const char D_006E0AB8[];
 extern const Key D_006E2DB0;
-void *func_003732FC(const Key &);
+void *OrderSeStop_create(const Key &);
 
 s32 script_c_ctrl_se_stop(lua_State *L)
 {
@@ -43,7 +43,7 @@ s32 script_c_ctrl_se_stop(lua_State *L)
             lua_settop(L, -2);
         }
     }
-    lua_pushlightuserdata(L, func_003732FC(name));
+    lua_pushlightuserdata(L, OrderSeStop_create(name));
     return 1;
 }
 }

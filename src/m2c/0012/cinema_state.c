@@ -1,10 +1,12 @@
 #include "common.h"
-extern int func_00126F94(void);
+extern int CinemaDebug_isLocked(void);
 
-int func_00126F2C(u8 *state) {
-    return func_00126F94() ? 0 : state[8];
+/* Tells the audition whether the debug menu has switched on the load test that goes through the monkeys. */
+int CinemaDebug_isMonkeyTestOn(u8 *state) {
+    return CinemaDebug_isLocked() ? 0 : state[8];
 }
 
-int func_00126F60(u8 *state) {
-    return func_00126F94() ? 0 : state[24];
+/* Tells the film player whether the debug menu has switched on the load test that plays films without end. */
+int CinemaDebug_isScreeningTestOn(u8 *state) {
+    return CinemaDebug_isLocked() ? 0 : state[24];
 }

@@ -13,18 +13,18 @@ struct Matrix { s128 x, y, z, w; };
 extern "C" {
 extern const Name D_00715C60;
 void Entity_kill(void *);
-void func_002464D0(BarrelEntityShake *);
-void func_0026B310(void *, s128, f32);
-void func_0026B3A4(void *, s32);
-void func_002801EC(void *, void *);
-void *func_00281870();
-void *func_0028197C(void *, const Name &);
+void boss_ColorFlash_update(BarrelEntityShake *);
+void Model_setFog(void *, s128, f32);
+void Model_enableFog(void *, s32);
+void Scene_deleteModel(void *, void *);
+void *getSceneManager();
+void *SceneManager_find(void *, const Name &);
 f32 Timer_get(f32 *);
 void Timer_advance(f32 *, f32);
-s128 func_0044C3C8(s128, f32);
-s128 func_005BD628(BarrelEntity *, f32);
-s32 func_005BE540(BarrelEntity *);
-void func_005BE7C8(BarrelEntity *);
+s128 simd_withW(s128, f32);
+s128 BarrelEntity_findGroundAt(BarrelEntity *, f32);
+s32 BarrelEntity_checkDisappear(BarrelEntity *);
+void BarrelEntity_bounce(BarrelEntity *);
 }
 
 template <class T> static inline f32 low(T v)
@@ -93,7 +93,7 @@ static inline s128 between(Vec a, Vec to)
     __asm__("" : "+j"(axis) : "j"(to));
     f32 length = __builtin_sqrtf(d + d);
     axis = __builtin_mips5900_vmulf(15, axis, 1.0f / length, axis);
-    return func_0044C3C8((s128)axis, length * 0.5f);
+    return simd_withW((s128)axis, length * 0.5f);
 }
 
 extern "C" void BarrelEntity_update(BarrelEntity *self)
@@ -105,29 +105,29 @@ extern "C" void BarrelEntity_update(BarrelEntity *self)
     Timer_advance(&self->hitTime, 1.0f);
     self->fallSpeed += self->gravity;
     self->height += self->fallSpeed;
-    if (self->height < getY(func_005BD628(self, Timer_get(&self->pathTime))) + self->settings.radius)
-        func_005BE7C8(self);
-    s128 position = setY(func_005BD628(self, Timer_get(&self->pathTime)), self->height);
-    (s128 &)self->transform.position = position;
-    Vec delta = sub((Vec)position, (Vec)(s128 &)self->previous.position);
+    if (self->height < getY(BarrelEntity_findGroundAt(self, Timer_get(&self->pathTime))) + self->settings.radius)
+        BarrelEntity_bounce(self);
+    s128 position = setY(BarrelEntity_findGroundAt(self, Timer_get(&self->pathTime)), self->height);
+    self->transform.position = position;
+    Vec delta = sub((Vec)position, (Vec)self->previous.position.quad);
     Vec up = (Vec)m2c_ee_vec4_bits(0.0f, 0.0f, 1.0f, 1.0f);
     Vec direction = normalize((Vec)setY((s128)delta, 0.0f));
-    (s128 &)self->rotation = between(up, direction);
-    if (func_005BE540(self)) {
+    self->rotation = between(up, direction);
+    if (BarrelEntity_checkDisappear(self)) {
         if (self->model) {
-            void *registry = func_00281870();
+            void *registry = getSceneManager();
             Name name = D_00715C60;
-            func_002801EC(func_0028197C(registry, name), self->model);
+            Scene_deleteModel(SceneManager_find(registry, name), self->model);
             self->model = 0;
         }
         Entity_kill(self);
     } else {
-        func_002464D0(&self->shake);
-        s128 offset = (s128 &)self->shake.offset;
+        boss_ColorFlash_update(&self->shake);
+        s128 offset = self->shake.offset;
         if (self->shake.active) {
-            func_0026B310(self->model, setW(offset, 1.0f), getW(offset));
+            Model_setFog(self->model, setW(offset, 1.0f), getW(offset));
         } else {
-            func_0026B3A4(self->model, 0);
+            Model_enableFog(self->model, 0);
         }
     }
 }

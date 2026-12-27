@@ -13,7 +13,7 @@ typedef struct TimerSys {
     s32 cur;
 } TimerSys;
 
-extern volatile TimerSys D_006A2E20;
+extern volatile TimerSys g_Timer;
 
 u64 iGetTimerSystemTime(void);
 s32 InsertAlarm(Counter *);
@@ -28,7 +28,7 @@ s32 iStartTimerCounter(s32 id)
     if (id < 0 || (id & 0x3FF) != c->id) {
         return 0x80008002;
     }
-    if (D_006A2E20.cur == id) {
+    if (g_Timer.cur == id) {
         return 0x80000010;
     }
     if (c->flags & 1) {

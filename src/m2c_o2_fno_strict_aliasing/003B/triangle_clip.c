@@ -17,8 +17,8 @@ typedef struct {
 } Sweep;
 
 extern f32 D_0069A4B0;
-f32 func_003C1030(const Vector, const Vector, const Vector, const Vector, f32 *, f32 *);
-f32 func_003C1470(const Vector, const Vector, const Vector, const Vector, f32 *, f32 *);
+f32 i3d_distanceSqLineSegment(const Vector, const Vector, const Vector, const Vector, f32 *, f32 *);
+f32 i3d_distanceSqRaySegment(const Vector, const Vector, const Vector, const Vector, f32 *, f32 *);
 
 /* matching device: the query keeps its vectors in fixed VU0 registers between
  * the helpers below, as the library does.
@@ -196,17 +196,17 @@ static inline void pointOnEdge(Vector out, const Vector edge, const Vector verte
 
 /* matching device: specialize both queries before optimization, as in the other
  * triangle sweeps. */
-#define QUERY func_003BF238
+#define QUERY i3d_queryTriangleSphereAlongLine
 #define SEGMENT 1
-#define EDGE_DISTANCE func_003C1030
+#define EDGE_DISTANCE i3d_distanceSqLineSegment
 #include "triangle_clip.h"
 #undef QUERY
 #undef SEGMENT
 #undef EDGE_DISTANCE
 
-#define QUERY func_003BF5F0
+#define QUERY i3d_queryTriangleSphereAlongRay
 #define SEGMENT 0
-#define EDGE_DISTANCE func_003C1470
+#define EDGE_DISTANCE i3d_distanceSqRaySegment
 #include "triangle_clip.h"
 #undef QUERY
 #undef SEGMENT

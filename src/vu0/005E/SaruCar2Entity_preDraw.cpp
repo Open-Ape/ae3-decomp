@@ -29,15 +29,15 @@ struct Matrix {
 };
 
 extern "C" {
-s128 func_0044BD3C(f32, f32, f32, f32);
-f32 func_0044C39C(v4sf);
-f32 func_0044C3A8(v4sf);
-f32 func_0044C3B8(v4sf);
-s128 func_0044C3C8(s128, f32);
-v4sf func_0044C3DC(v4sf, v4sf);
+s128 simd_Vector_make(f32, f32, f32, f32);
+f32 simd_getX(v4sf);
+f32 simd_getY(v4sf);
+f32 simd_getZ(v4sf);
+s128 simd_withW(s128, f32);
+v4sf simd_multiplyQuaternions(v4sf, v4sf);
 f32 fastSin(f32);
 f32 fastCos(f32);
-Matrix *func_00359E74(Matrix *, u128);
+Matrix *Matrix_fromQuaternion(Matrix *, u128);
 }
 
 static inline u128 AxisAngle(u128 axis, f32 rad)
@@ -46,17 +46,17 @@ static inline u128 AxisAngle(u128 axis, f32 rad)
     f32 sn = fastSin(half);
     v4sf xyz = F(axis);
     u128 scaled = Q(__builtin_mips5900_vmulf(15, xyz, sn, xyz));
-    return func_0044C3C8(scaled, fastCos(half));
+    return simd_withW(scaled, fastCos(half));
 }
 
 static inline u128 Euler(u128 angle, bool first = false)
 {
-    u128 axis = Q((v4si)func_0044BD3C(1.0f,0.0f,0.0f,0.0f));
-    u128 x = AxisAngle(axis, func_0044C39C(F(angle)));
-    axis = Q((v4si)func_0044BD3C(0.0f,1.0f,0.0f,0.0f));
-    u128 y = AxisAngle(axis, func_0044C3A8(F(angle)));
-    axis = Q((v4si)func_0044BD3C(0.0f,0.0f,1.0f,0.0f));
-    u128 z = AxisAngle(axis, func_0044C3B8(F(angle)));
+    u128 axis = Q((v4si)simd_Vector_make(1.0f,0.0f,0.0f,0.0f));
+    u128 x = AxisAngle(axis, simd_getX(F(angle)));
+    axis = Q((v4si)simd_Vector_make(0.0f,1.0f,0.0f,0.0f));
+    u128 y = AxisAngle(axis, simd_getY(F(angle)));
+    axis = Q((v4si)simd_Vector_make(0.0f,0.0f,1.0f,0.0f));
+    u128 z = AxisAngle(axis, simd_getZ(F(angle)));
     /* matching device: keep the first axis rotation in s6 */
     if (first) {
         register u128 held asm("s6") = x;
@@ -69,24 +69,24 @@ static inline u128 Euler(u128 angle, bool first = false)
         asm("" : "+r"(second));
         y = second;
     }
-    return Q(func_0044C3DC(func_0044C3DC(F(z), F(y)), F(x)));
+    return Q(simd_multiplyQuaternions(simd_multiplyQuaternions(F(z), F(y)), F(x)));
 }
 
 static inline Matrix Rotation(u128 q)
 {
     Matrix tmp;
-    return *func_00359E74(&tmp, q);
+    return *Matrix_fromQuaternion(&tmp, q);
 }
 
 extern "C" {
-v4sf *func_00441F70(Matrix *,const Matrix *, const Matrix *);
-s32 func_00267F8C(void *, void *);
+v4sf *Matrix_multiply(Matrix *,const Matrix *, const Matrix *);
+s32 Model_setMatrix(void *, void *);
 }
 
 static inline Matrix operator*(const Matrix &a, const Matrix &b)
 {
     Matrix r;
-    func_00441F70(&r,&a,&b);
+    Matrix_multiply(&r,&a,&b);
     return r;
 }
 
@@ -127,8 +127,8 @@ static inline Matrix RotZ(f32 a)
     Matrix m;
     f32 s = fastSin(a);
     f32 c = fastCos(a);
-    u128 r0 = MakeVec4(c, s, 0.0f, 0.0f), r1 = Q((v4si)func_0044BD3C(-s, c, 0.0f, 0.0f)),
-         r2 = Q((v4si)func_0044BD3C(0.0f, 0.0f, 1.0f, 0.0f)), r3 = Q((v4si)func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f));
+    u128 r0 = MakeVec4(c, s, 0.0f, 0.0f), r1 = Q((v4si)simd_Vector_make(-s, c, 0.0f, 0.0f)),
+         r2 = Q((v4si)simd_Vector_make(0.0f, 0.0f, 1.0f, 0.0f)), r3 = Q((v4si)simd_Vector_make(0.0f, 0.0f, 0.0f, 1.0f));
     /* matching device: preserve the rotation rows across conversion */
     register u128 row1 asm("s3") = r1;
     register u128 row2 asm("s1") = r2;
@@ -177,20 +177,20 @@ struct Motion {
 struct Fn {};
 struct iterator { void **p; };
 extern "C" {
-Matrix *func_0047DAE4(Matrix *,u128);
-s32 func_0037EE30(s32 *, Matrix *,s32);
-void func_00377EF8(void *, void *);
-void func_00377E78(void *);
-Fn func_005DFC38(iterator,iterator,Fn);
-void func_005EC41C(SaruCar2Entity *);
-void func_005EC4A0(SaruCar2Entity *);
-void func_005ED074(SaruCar2Entity *);
-void func_005EB6C0(SaruCar2Entity *);
+Matrix *Matrix_makeTranslation(Matrix *,u128);
+s32 EntityModel_setExtraMatrix(s32 *, Matrix *,s32);
+void InfTransmitter_setMatrix(void *, void *);
+void InfTransmitter_transmit(void *);
+Fn EntityModels_preDraw(iterator,iterator,Fn);
+void SaruCar2Entity_placeLamp(SaruCar2Entity *);
+void SaruCar2Entity_placeSparks(SaruCar2Entity *);
+void SaruCar2Entity_addCollision(SaruCar2Entity *);
+void SaruCar2Entity_placeTailLamps(SaruCar2Entity *);
 }
 static inline Matrix Scale(u128 q)
 {
     Matrix tmp;
-    return *func_0047DAE4(&tmp,q);
+    return *Matrix_makeTranslation(&tmp,q);
 }
 extern "C" void SaruCar2Entity_preDraw(SaruCar2Entity *self)
 {
@@ -199,12 +199,12 @@ extern "C" void SaruCar2Entity_preDraw(SaruCar2Entity *self)
     u8 *lights = self->transmitter;
     f32 t = reduce_period(self->pathTime,(*(Motion **)self->path)->duration());
     (*(Motion **)self->path)->sample(&key,0x111,t);
-    base = Rotation(Q((v4si)func_0044BD3C(key.quat[0],key.quat[1],key.quat[2],key.quat[3])));
-    Matrix a = Scale((u128)self->drawPosition) * base;
+    base = Rotation(Q((v4si)simd_Vector_make(key.quat[0],key.quat[1],key.quat[2],key.quat[3])));
+    Matrix a = Scale(self->drawPosition) * base;
     Matrix b = Rotation(Euler(MakeVec4(0,self->yaw,0,0),true)) * RotZ(self->yaw * 0.22f);
     Matrix c = Rotation(Euler(MakeVec4(0,self->hitTurn,0,0)));
     Matrix m = a * b * c;
-    func_0037EE30((s32 *)self->model,&m,0);
+    EntityModel_setExtraMatrix((s32 *)self->model,&m,0);
     v4sf p = point(m,vz);
     v4sf d = __builtin_mips5900_vsub(15,p,self->lastPosition,self->lastPosition);
     self->lastPosition = p;
@@ -213,13 +213,13 @@ extern "C" void SaruCar2Entity_preDraw(SaruCar2Entity *self)
     prod = __builtin_mips5900_vaddbc(11,prod,prod,2,prod);
     prod = __builtin_mips5900_vaddbc(15,prod,prod,4,prod);
     self->speed = __builtin_sqrtf(GetX((v4si)prod));
-    func_00377EF8(lights,self->transform);
-    func_00377E78(lights);
+    InfTransmitter_setMatrix(lights,self->transform);
+    InfTransmitter_transmit(lights);
     iterator last = (iterator &)self->modelsEnd;
     iterator first = (iterator &)self->modelsBegin;
-    func_005DFC38(first,last,Fn());
-    func_005EC41C(self);
-    func_005EC4A0(self);
-    func_005ED074(self);
-    func_005EB6C0(self);
+    EntityModels_preDraw(first,last,Fn());
+    SaruCar2Entity_placeLamp(self);
+    SaruCar2Entity_placeSparks(self);
+    SaruCar2Entity_addCollision(self);
+    SaruCar2Entity_placeTailLamps(self);
 }

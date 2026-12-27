@@ -67,11 +67,11 @@ struct lsda_header_info {
 extern "C" {
 void *__cxa_begin_catch(void *) throw();
 void __cxa_end_catch();
-void func_0041B600(std::unexpected_handler) __attribute__((noreturn));   /* __unexpected */
-void func_0041B5C0(std::terminate_handler) __attribute__((noreturn));    /* __terminate */
+void cxxabiv1_unexpected(std::unexpected_handler) __attribute__((noreturn));   /* __unexpected */
+void cxxabiv1_terminate(std::terminate_handler) __attribute__((noreturn));    /* __terminate */
 __cxa_eh_globals *__cxa_get_globals_fast() throw();
-const unsigned char *func_0041AE90(void *context, const unsigned char *p, lsda_header_info *info);
-bool func_0041AFF0(lsda_header_info *info, const std::type_info *throw_type, s64 filter_value);
+const unsigned char *parse_lsda_header(void *context, const unsigned char *p, lsda_header_info *info);
+bool check_exception_spec(lsda_header_info *info, const std::type_info *throw_type, s64 filter_value);
 }
 
 static inline __cxa_exception *__get_exception_header_from_ue(_Unwind_Exception *exc)
@@ -93,22 +93,22 @@ extern "C" void __cxa_call_unexpected(void *exc_obj_in)
     __cxa_exception *xh = __get_exception_header_from_ue(exc_obj);
 
     try {
-        func_0041B600(xh->unexpectedHandler);
+        cxxabiv1_unexpected(xh->unexpectedHandler);
     } catch (...) {
         __cxa_eh_globals *globals = __cxa_get_globals_fast();
         __cxa_exception *new_xh = globals->caughtExceptions;
 
         lsda_header_info info;
-        func_0041AE90(0, xh->languageSpecificData, &info);
+        parse_lsda_header(0, xh->languageSpecificData, &info);
         info.ttype_base = (u32)xh->catchTemp;
 
-        if (func_0041AFF0(&info, new_xh->exceptionType, xh->handlerSwitchValue))
+        if (check_exception_spec(&info, new_xh->exceptionType, xh->handlerSwitchValue))
             throw;
 
         const std::type_info &bad_exc = typeid(std::bad_exception);
-        if (func_0041AFF0(&info, &bad_exc, xh->handlerSwitchValue))
+        if (check_exception_spec(&info, &bad_exc, xh->handlerSwitchValue))
             throw std::bad_exception();
 
-        func_0041B5C0(xh->terminateHandler);
+        cxxabiv1_terminate(xh->terminateHandler);
     }
 }

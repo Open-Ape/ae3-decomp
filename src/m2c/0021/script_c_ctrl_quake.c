@@ -3,7 +3,7 @@
 typedef struct { u128 q[2]; } Name;
 extern char D_006E2B20[];
 void script_getNameOr(Name *, void *, s32, char *, Name *);
-void *func_00373888(Name *);
+void *OrderQuake_create(Name *);
 void lua_pushlightuserdata(void *, void *);
 
 s32 script_c_ctrl_quake(void *L) {
@@ -16,6 +16,6 @@ s32 script_c_ctrl_quake(void *L) {
     c.q[1] = 0;
     script_getNameOr(&a, L, 2, D_006E2B20, &c);
     b = a;
-    lua_pushlightuserdata(L, func_00373888(&b));
+    lua_pushlightuserdata(L, OrderQuake_create(&b));
     return 1;
 }

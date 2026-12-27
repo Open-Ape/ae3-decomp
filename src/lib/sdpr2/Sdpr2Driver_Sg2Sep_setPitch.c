@@ -1,0 +1,8 @@
+#include "common.h"
+
+s32 Sg2SepSetParam(s32, s32, s32, s32);
+
+void Sdpr2Driver_Sg2Sep_setPitch(s32 arg0, s32 arg1)
+{
+    Sg2SepSetParam(arg0, 0x40, arg1, 0);
+}

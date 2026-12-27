@@ -1,118 +1,58 @@
-/* Small functions. Most of them were generated and have placeholder names and types; those with a struct or a version
+/* Small functions. Most of them were generated and have placeholder types; those with a struct or a version
    switch are written by hand. */
 #include "text_letter.h"
 
-void func_001E1998(void) {
+/* Empty; belongs to the debug menu of the scroll consoles, where it probably had no work to do. Nobody calls it. */
+void scrollConsoleMenu_doNothing(void) {
 }
 
-void func_001E19C8(void) {
+/* Empty; the last function of the debug menu of the scroll consoles, probably for its closing. Nobody calls it. */
+void scrollConsoleMenu_doNothingAtEnd(void) {
 }
 
-void func_001E1F78(void) {
+/* Empty function that nothing calls; its purpose is no longer visible. */
+void textMemory_unusedEmptyFirst(void) {
 }
 
-void func_001E1F80(void) {
+/* Empty function that nothing calls; its purpose is no longer visible. */
+void textMemory_unusedEmptySecond(void) {
 }
 
-void func_001E1F9C(void) {
+/* Empty function that nothing calls; its purpose is no longer visible. */
+void textMemory_unusedEmptyThird(void) {
 }
 
-void func_001E26A4(LetterSprite *p, Color v) {
-    p->color = v;
+/* Constructor of the empty object of the text system; copy for derived classes, which nothing calls. */
+void TextSystem_construct_base(void) {
 }
 
-void func_001E26C4(LetterSprite *p, int v) {
-    p->z = v;
+/* Constructor of the object of the text system, which has no contents of its own. */
+void TextSystem_construct(void) {
 }
 
-void func_001E26CC(LetterSprite *p, int v) {
-    p->mode = v;
+/* Destructor of the empty object of the text system; copy for derived classes, which nothing calls. */
+void TextSystem_destruct_base(void) {
 }
 
-void func_001E2740(char *p) {
-    *(int *)(p + 4) = 0;
-}
-
-void func_001E2748(void) {
-}
-
-void func_001E2A84(void) {
-}
-
-void func_001E2A8C(void) {
-}
-
-void func_001E2A94(void) {
-}
-
-void func_001E2A9C(void) {
-}
-
-void func_001E2AA4(void) {
-}
-
-void func_001E2AAC(void) {
-}
-
-void func_001E3510(TextLetter *p, int v) {
-    SET_TEXT_FLAG(p->style.visible, v);
-}
-
-void func_001E3A44(void) {
-}
-
-void func_001E3A4C(void) {
-}
-
-int func_001E4934(TextLabel *p) {
-    return p->panel->field0E8;
-}
-
-void func_001E7444(void) {
-}
-
-void func_001E81C8(void) {
-}
-
-void func_001E823C(void) {
-}
-
-void func_001E8244(void) {
-}
-
-void func_001E824C(void) {
-}
-
-void func_001E8254(void) {
-}
-
-void func_001E8378(void) {
-}
-
-void func_001E9300(void) {
-}
-
-void func_001E9308(void) {
-}
-
-void func_001E9310(void) {
-}
-
-void func_001E9318(void) {
+/* Destructor of the object of the text system; there is nothing to do. */
+void TextSystem_destruct(void) {
 }
 
 extern unsigned char D_0063F934;
-unsigned char func_001E9518(void) {
+/* Tells whether the small readings above Japanese signs are to be shown. */
+unsigned char textSystem_showsReadings(void) {
     return D_0063F934;
 }
 
 extern int D_0063F920;
-int func_001E9664(void) {
+/* Gives the object of the text system; nothing calls it. */
+int textSystem_get(void) {
     return D_0063F920;
 }
 
 extern int D_0063F930;
-int func_001E96DC(void) {
+/* Gives the cache that keeps the letters ready for drawing. */
+int textSystem_getFontCache(void) {
     return D_0063F930;
 }
 
@@ -121,50 +61,57 @@ int func_001E96DC(void) {
 extern char **D_0063F968;
 extern unsigned char D_0072BFB4;
 extern const char D_006DBD90[], D_006DBDB0[];
-void func_001EA9E4(const char *);
-char **func_00627718(char **, char **);
+void fontFiles_loadMain(const char *);
+char **string_assign(char **, char **);
 
-void func_001EAB00(int mode) {
+/* Does nothing; called with a number for boy, girl, start or end of the minigame Mesal Gear Solid, probably once to
+ * change the font. */
+void fontFiles_onPlayModeChosen(int mode) {
     switch (mode) {
     case 0:
-        func_001EA9E4(D_006DBDB0);
+        fontFiles_loadMain(D_006DBDB0);
         break;
     case 1:
-        func_001EA9E4(D_006DBD90);
+        fontFiles_loadMain(D_006DBD90);
         break;
     case 2:
-        func_00627718(&D_0063F968[2], D_0063F968);
-        func_001EA9E4("mgs_rodin_18x18.apefnt");
+        string_assign(&D_0063F968[2], D_0063F968);
+        fontFiles_loadMain("mgs_rodin_18x18.apefnt");
         break;
     case 3: {
         char **fonts = D_0063F968;
         char *name = fonts[2];
         name[((int *)name)[-3]] = D_0072BFB4;
-        func_001EA9E4(fonts[2]);
+        fontFiles_loadMain(fonts[2]);
         break;
     }
     }
 }
 #else
-void func_001EAB00(void) {
+/* Does nothing; called with a number for boy, girl, start or end of the minigame Mesal Gear Solid, probably once to
+ * change the font. */
+void fontFiles_onPlayModeChosen(void) {
 }
 #endif
 
 /* The body is left out of all versions; only the Japanese one still has a trace of it. */
 #ifdef VERSION_SCPS_15096
-void func_001EAE68(void *font) {
+/* Does nothing; called when a font has been loaded and has got its number. */
+void Font_onLoaded(void *font) {
     /* matching device: the text buffer of the missing body, which still takes stack space. */
     char text[0x20];
 }
 #else
-void func_001EAE68(void) {
+/* Does nothing; called when a font has been loaded and has got its number. */
+void Font_onLoaded(void) {
 }
 #endif
 
-void func_001EAE70(int entry, int id) {
+/* Does nothing; called when a sign from 0x2000 to 0x30FE is to be drawn, for example punctuation or a Japanese syllable. */
+void Font_onSymbolAdded(int entry, int id) {
 }
 
-/* The class of the fonts in src/cpp/001E/func_001EB964.cpp. */
+/* The class of the fonts in src/cpp/001E/fonts_load.cpp. */
 struct Font {
     char pad[0x1C];
 #ifndef VERSION_SCPS_15096
@@ -174,31 +121,8 @@ struct Font {
     char *a;
 };
 
-char *func_001EB0CC(struct Font *p) {
+/* Address of the table of pages in a font file, which stands behind the header of 128 bytes. */
+char *Font_getPageTable(struct Font *p) {
     return p->a + 128;
 }
 
-void func_001EC584(void) {
-}
-
-int func_001ECD78(char *p) {
-    return *(int *)(p + 0);
-}
-
-void func_001ED8F8(void) {
-}
-
-int func_001EEAF0(char *p) {
-    return *(int *)(*(char **)(p + 20) + 4);
-}
-
-void func_001EEE24(void) {
-}
-
-void func_001EEE2C(void) {
-}
-
-extern int D_0063F9B0;
-int func_001EEE34(void) {
-    return D_0063F9B0;
-}

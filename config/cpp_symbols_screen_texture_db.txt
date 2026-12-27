@@ -1,0 +1,8 @@
+// The visitor that hides the names of the textures (src/game/screen/texture_db.cpp).
+_ZN12TextureHiderD0Ev = 0x0052123C; // type:func
+_ZN12TextureHiderD1Ev = 0x00521290; // type:func
+_ZN12TextureHider5visitERKN4simd8OctawordEP12TextureEntry = 0x005213BC; // type:func
+_ZN14TextureVisitor4callERKN4simd8OctawordEPv = 0x005220F8; // type:func
+_ZTV11NameVisitor = 0x006AE288; // type:data
+_ZN11NameVisitorD1Ev = 0x004E41E0; // type:func
+_ZN11NameVisitorD0Ev = 0x004E41F0; // type:func

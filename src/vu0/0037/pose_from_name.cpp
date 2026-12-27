@@ -1,7 +1,7 @@
-// func_003798E8 / func_00379B9C: the two copies of the constructor Pose(Name name, s32 mode). A name that is empty or
+// EntityTransform_constructFromName_base / EntityTransform_constructFromName: the two copies of the constructor Pose(Name name, s32 mode). A name that is empty or
 // equal to D_00719220 gives the identity pose; one equal to D_00719200 gives the unit rotation in all three vectors;
-// any other name takes position, rotation and scale from the record func_0027240C finds (modes 0 and 1 only).
-// func_003797E0 is the default constructor of the same class; func_0037A1CC builds the matrix from the vectors.
+// any other name takes position, rotation and scale from the record PlaceholderTable_find finds (modes 0 and 1 only).
+// EntityTransform_construct_base is the default constructor of the same class; EntityTransform_makeMatrix builds the matrix from the vectors.
 #include "common.h"
 
 typedef float v4sf __attribute__((vector_size(16)));
@@ -17,10 +17,11 @@ static inline bool Eq128(v4si a, v4si b)
 {
     v8hi p = __builtin_mips5900_ppach((v8hi)(__int128_t)0, (v8hi)__builtin_mips5900_pceqw(a, b));
     /* matching device: keep the inverted mask in t7 so that the zero test stays separate from the branch. */
-    register s32 r asm("t7");
+    register u64 difference asm("t7");
     /* matching device: invert the packed comparison results together. */
-    __asm__("nor %0,$0,%1" : "=r"(r) : "r"(p));
-    r = !r;
+    __asm__("nor %0,$0,%1" : "=r"(difference) : "r"(p));
+    register u64 wide asm("t7") = difference == 0;
+    register s32 r asm("t7");
     return r;
 }
 
@@ -59,11 +60,11 @@ struct Record {
 extern "C" {
 extern const char D_00719220[];
 extern const Name D_00719200;
-extern void *D_00649D60;
+extern void *stagePlaceholders;
 Name Octaword_fromText(const char *) throw();
-void func_00441F40(void *);
-const Record *func_0027240C(void *, const Name &);
-const Matrix *func_0037A1CC(Pose *);
+void Matrix_construct(void *);
+const Record *PlaceholderTable_find(void *, const Name &);
+const Matrix *EntityTransform_makeMatrix(Pose *);
 }
 
 static inline u128 Prot3w(u128 a) { return (u128)__builtin_mips5900_prot3w((v4si)a); }
@@ -72,7 +73,7 @@ static inline u128 Pcpyud(u128 a, u128 b) { return (u128)__builtin_mips5900_pcpy
 static inline Matrix Identity()
 {
     Matrix m;
-    func_00441F40(&m);
+    Matrix_construct(&m);
     u128 zero = 0;
     m.w = Pcpyud(zero, Prot3w((u128)vz));
     m.y = Pcpyud(m.w, zero);
@@ -114,7 +115,7 @@ static inline void SetUnit(Pose *self)
     self->pos = MakeVec4(0, 0, 0, 1);
     self->rotation = MakeVec4(0, 0, 0, 1);
     self->scale = MakeVec4(0, 0, 0, 1);
-    self->transform = *func_0037A1CC(self);
+    self->transform = *EntityTransform_makeMatrix(self);
 }
 
 static inline void SetFromRecord(Pose *self, const Record *r)
@@ -127,9 +128,10 @@ static inline void SetFromRecord(Pose *self, const Record *r)
     self->scale = r->scale;
 }
 
-extern "C" void func_003798E8(Pose *self, Name name, s32 mode)
+/* Copy of the constructor for derived classes: takes position, rotation and scale from a named place of the stage. */
+extern "C" void EntityTransform_constructFromName_base(Pose *self, Name name, s32 mode)
 {
-    func_00441F40(&self->transform);
+    Matrix_construct(&self->transform);
     if (IsNone(name)) {
         SetIdentity(self);
     } else if (IsUnit(name)) {
@@ -137,15 +139,17 @@ extern "C" void func_003798E8(Pose *self, Name name, s32 mode)
     } else {
         /* matching device: two separate tests; `||` becomes one range test. */
         if (mode == 0 ? 1 : mode == 1) {
-            SetFromRecord(self, func_0027240C(D_00649D60, name));
+            SetFromRecord(self, PlaceholderTable_find(stagePlaceholders, name));
         }
-        func_0037A1CC(self);
+        EntityTransform_makeMatrix(self);
     }
 }
 
-extern "C" void func_00379B9C(Pose *self, Name name, s32 mode)
+/* Takes position, rotation and scale from a named place of the stage; the name 'orgin' stands for the origin and
+ * 'none' for a scale of zero. */
+extern "C" void EntityTransform_constructFromName(Pose *self, Name name, s32 mode)
 {
-    func_00441F40(&self->transform);
+    Matrix_construct(&self->transform);
     if (IsNone(name)) {
         SetIdentity(self);
     } else if (IsUnit(name)) {
@@ -153,8 +157,8 @@ extern "C" void func_00379B9C(Pose *self, Name name, s32 mode)
     } else {
         /* matching device: two separate tests; `||` becomes one range test. */
         if (mode == 0 ? 1 : mode == 1) {
-            SetFromRecord(self, func_0027240C(D_00649D60, name));
+            SetFromRecord(self, PlaceholderTable_find(stagePlaceholders, name));
         }
-        func_0037A1CC(self);
+        EntityTransform_makeMatrix(self);
     }
 }

@@ -9,13 +9,13 @@ static inline int ipuBusyWithoutError(void)
     return (control & 0x80004000) == 0x80000000;
 }
 
-void _waitIpuIdle_0040FFD8(Decoder *s)
+void mpeg_waitIpuIdle_picture(Decoder *s)
 {
     if (ipuBusyWithoutError())
         _sceMpegWaitIpuIdle(s);
 }
 
-void _waitIpuIdle_00412108(Decoder *s)
+void mpeg_waitIpuIdle_header(Decoder *s)
 {
     if (ipuBusyWithoutError())
         _sceMpegWaitIpuIdle(s);

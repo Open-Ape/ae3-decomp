@@ -1,0 +1,146 @@
+#include "cinema_state.h"
+#include "m2c_ee_packed.h"
+
+typedef struct MenuManager MenuManager;
+typedef struct CinemaChoice CinemaChoice;
+typedef struct { s128 name[2]; } CinemaName;
+
+extern MenuManager *windowManager;
+extern void WindowManager_construct(MenuManager *);
+extern int WindowManager_open(MenuManager *, int, int);
+extern void WindowManager_showMessage(MenuManager *, int, char *, char *, CinemaName *);
+extern void WindowManager_setTextStays(MenuManager *, int, int);
+extern void WindowManager_close(MenuManager *, int);
+extern void YesNoAnswers_construct(CinemaChoice *);
+extern void YesNoAnswers_destruct(CinemaChoice *);
+extern void YesNoAnswers_load(CinemaChoice *, int, int, int);
+extern void YesNoAnswers_setOffset(CinemaChoice *, s128);
+extern void YesNoAnswers_choose(CinemaChoice *, int, float);
+extern int YesNoAnswers_isYes(CinemaChoice *);
+extern void YesNoAnswers_update(CinemaChoice *);
+extern void YesNoAnswers_draw(CinemaChoice *);
+extern void *buttonHelp_getInstance(int);
+extern void ButtonHelp_setText(void *, int, void *, int, float);
+extern void ButtonHelp_setKind(void *, int);
+extern void *MenuKeys_get(void *, int);
+extern void sound_play(CinemaName *);
+extern void CinemaState_setNext(CinemaState *, void (*)(void));
+extern void CinemaClock_draw(void *, float, float, float);
+extern void _ZdlPv(void *);
+extern void monkeyScreen_slideMenuIn(void);
+extern void monkeyScreen_choosePlace(void);
+extern void monkeyScreen_abort(void);
+extern void monkeyScreen_poseOthers(int);
+extern f32 castKeeper_playMotion(void *, int, int, float);
+extern int screenFade_isBusy(void);
+
+extern char menuKeys[];
+extern u8 D_00632748;
+extern void *D_006A5AA4;
+extern CinemaName D_006C9EC0, D_006C9EE0, D_006C9F00, D_006C9F20, D_006C9F40;
+extern char D_006C9F60[], D_006C9D40[], D_006C9D50[];
+extern int D_007307C4;
+extern int D_007308A0;
+extern int D_007308AC;
+/* The accepted flag is the third byte of this record. */
+extern u8 D_007308F4[];
+#define ACCEPTED (*((u8 *)D_007308F4 + 2))
+extern CinemaChoice *D_007308F8;
+
+static inline MenuManager *manager(void) {
+    if (!windowManager) {
+        MenuManager *m = _Znwj(0x1000);
+        WindowManager_construct(m);
+        windowManager = m;
+    }
+    return windowManager;
+}
+
+static inline u8 skipped(void) {
+    if (D_00632748) {
+        return screenFade_isBusy() ^ 1;
+    }
+    return 0;
+}
+
+/* Asks whether the chosen starting place of the monkey is right. */
+void monkeyScreen_askPlaceOk(void) {
+    CinemaName name;
+    MenuManager *m = manager();
+    if (start(cinema())) {
+        CinemaChoice *item;
+        CinemaName *key = &name;
+        ACCEPTED = 0;
+        D_007308AC = WindowManager_open(m, 4, 16);
+        __builtin_memcpy(key, &D_006C9EC0, sizeof(*key));
+        WindowManager_showMessage(m, D_007308AC, D_006C9D40, D_006C9F60, key);
+        WindowManager_setTextStays(m, D_007308AC, 1);
+        castKeeper_playMotion(D_006A5AA4, D_007307C4, 1, 1.0f);
+        item = _Znwj(0x30);
+        YesNoAnswers_construct(item);
+        D_007308F8 = item;
+        YesNoAnswers_load(item, 16, 1, 0);
+        YesNoAnswers_setOffset(D_007308F8, m2c_ee_vec4_bits(-0.12f, 0.02f, 0, 0));
+        YesNoAnswers_choose(D_007308F8, 1, 1.0f);
+        ButtonHelp_setText(buttonHelp_getInstance(0), 0, D_006C9D50, 0, -1.0f);
+        ButtonHelp_setKind(buttonHelp_getInstance(0), 1);
+    }
+    cinema();
+    if (in_phase(cinema(), 1)) {
+        char *pad;
+        if (D_00632748) return;
+        pad = menuKeys;
+        if (MenuKeys_get(pad, 0) == (void *)5) {
+            name = D_006C9EE0;
+            sound_play(&name);
+            ACCEPTED = 1;
+            if (YesNoAnswers_isYes(D_007308F8)) {
+                WindowManager_close(m, D_007308AC);
+                D_007308AC = -1;
+                CinemaState_setNext(cinema(), monkeyScreen_slideMenuIn);
+            } else {
+                WindowManager_close(m, D_007308AC);
+                D_007308AC = -1;
+                CinemaState_setNext(cinema(), monkeyScreen_choosePlace);
+            }
+        } else if (MenuKeys_get(pad, 0) == (void *)6) {
+            YesNoAnswers_choose(D_007308F8, 1, 0.2f);
+            name = D_006C9F00;
+            sound_play(&name);
+        } else if (MenuKeys_get(pad, 0) == (void *)3) {
+            YesNoAnswers_choose(D_007308F8, 0, 0.2f);
+            name = D_006C9F20;
+            sound_play(&name);
+        } else if (MenuKeys_get(pad, 0) == (void *)4) {
+            YesNoAnswers_choose(D_007308F8, 1, 0.2f);
+            name = D_006C9F40;
+            sound_play(&name);
+        } else {
+            MenuKeys_get(pad, 0);
+        }
+    }
+    if (in_phase(cinema(), 2)) {
+        release_state_register();
+        CinemaClock_draw(D_006A59F8, 0.0f, 0.0f, 1.0f);
+        monkeyScreen_poseOthers(D_007308A0);
+        YesNoAnswers_draw(D_007308F8);
+    }
+    if (in_phase(cinema(), 3)) {
+        YesNoAnswers_update(D_007308F8);
+        if (skipped()) {
+            CinemaChoice *item = D_007308F8;
+            if (item) {
+                YesNoAnswers_destruct(item);
+                _ZdlPv(item);
+            }
+            CinemaState_setNext(cinema(), monkeyScreen_abort);
+        }
+        if (ACCEPTED) {
+            CinemaChoice *item = D_007308F8;
+            if (item) {
+                YesNoAnswers_destruct(item);
+                _ZdlPv(item);
+            }
+        }
+    }
+}

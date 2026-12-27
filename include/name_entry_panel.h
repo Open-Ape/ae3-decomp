@@ -1,8 +1,8 @@
 #ifndef NAME_ENTRY_PANEL_H
 #define NAME_ENTRY_PANEL_H
 
-/* The panel on which a player enters a name, one for each side of the screen. func_0028AD58 constructs it,
-   func_0028B560 loads its layouts and func_0028C16C runs it.
+/* The panel on which a player enters a name, one for each side of the screen. TextEditor_construct_base constructs it,
+   TextEditor_open loads its layouts and TextEditor_step runs it.
 
    The layout and the names are inferred from the accesses in those functions. Every offset behind a member that the
    Japanese version does not have is lower there. */
@@ -77,13 +77,13 @@ typedef struct Panel {
     s32 tap;
     CellBits last;
     f32 hold, m3AC;
-    char joined[NAME_SLOTS][8]; /* the whole text in one piece, from func_0028E500 */
+    char joined[NAME_SLOTS][8]; /* the whole text in one piece, from TextEditor_getText */
     char text[NAME_SLOTS][8];
     s32 label, sprite;
     PanelFlag active;
     Grid choice __attribute__((aligned(16))); /* it holds vectors */
     u8 pad6DC[0x74];
-    /* The panel appears with func_0028B4B8 and disappears with func_0028B4CC; func_0028B4F8 moves it on. */
+    /* The panel appears with TextEditor_fadeIn and disappears with TextEditor_fadeOut; TextEditor_stepFade moves it on. */
     f32 opacity;       /* from 0 to 1 */
     f32 opacityPeriod; /* the seconds this takes, negative while the panel disappears */
     PanelFlag opacityMoves;

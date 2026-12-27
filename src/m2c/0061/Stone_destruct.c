@@ -3,14 +3,14 @@
 
 typedef struct { u8 unused; } DeleteObject;
 void _ZdlPv(void *);
-DeleteObject func_00525358();
-void func_0052549C();
-DeleteObject func_005DFCE0();
-void func_005DFD50();
-void func_00612FE8();
-void func_00626C68();
-void func_00626C70();
-void func_00626D48();
+DeleteObject TrackList_delete();
+void TrackList_free();
+DeleteObject EntityModels_deleteAll();
+void vector_free_EntityModel();
+void StoneTrigger_destruct();
+void allocator_destruct_base_Char();
+void allocator_destruct_Char();
+void string_Rep_M_dispose();
 extern M2C_UNK Entity_vtable;
 extern M2C_UNK Stone_vtable;
 
@@ -36,15 +36,15 @@ void Stone_destruct(void *arg0) {
         _ZdlPv(var_s1);
         M2C_FIELD(var_s0, void ****, 0x180) = NULL;
     }
-    func_005DFCE0(M2C_FIELD(var_s0, s32 *, 0x150), M2C_FIELD(var_s0, s32 *, 0x154), 0);
-    func_00525358(M2C_FIELD(var_s0, s32 *, 0x15C), M2C_FIELD(var_s0, s32 *, 0x160), 0);
-    func_00626D48(M2C_FIELD(var_s0, s32 *, 0x1A0) - 0xC, sp);
-    func_00626C70(sp);
-    func_00626C68(var_s2);
-    func_00612FE8(var_s0 + 0x168);
+    EntityModels_deleteAll(M2C_FIELD(var_s0, s32 *, 0x150), M2C_FIELD(var_s0, s32 *, 0x154), 0);
+    TrackList_delete(M2C_FIELD(var_s0, s32 *, 0x15C), M2C_FIELD(var_s0, s32 *, 0x160), 0);
+    string_Rep_M_dispose(M2C_FIELD(var_s0, s32 *, 0x1A0) - 0xC, sp);
+    allocator_destruct_Char(sp);
+    allocator_destruct_base_Char(var_s2);
+    StoneTrigger_destruct(var_s0 + 0x168);
     temp_t7_2 = M2C_FIELD(var_s0, s32 *, 0x15C);
-    func_0052549C(temp_t7_2, (s32) (M2C_FIELD(var_s0, s32 *, 0x164) - temp_t7_2) >> 2);
+    TrackList_free(temp_t7_2, (s32) (M2C_FIELD(var_s0, s32 *, 0x164) - temp_t7_2) >> 2);
     temp_t7_3 = M2C_FIELD(var_s0, s32 *, 0x150);
-    func_005DFD50(temp_t7_3, (s32) (M2C_FIELD(var_s0, s32 *, 0x158) - temp_t7_3) >> 2);
+    vector_free_EntityModel(temp_t7_3, (s32) (M2C_FIELD(var_s0, s32 *, 0x158) - temp_t7_3) >> 2);
     M2C_FIELD(var_s0, M2C_UNK **, 0) = &Entity_vtable;
 }

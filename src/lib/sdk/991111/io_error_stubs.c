@@ -13,12 +13,12 @@ int _open(int fd, void *buffer, int count)
     return ioError();
 }
 
-int func_004362E0(void)
+int newlib_eioStubFirst(void)
 {
     return ioError();
 }
 
-int func_00436308(void)
+int newlib_eioStubSecond(void)
 {
     return ioError();
 }

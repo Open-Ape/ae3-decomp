@@ -15,9 +15,9 @@ struct Owner {
 };
 extern "C" {
 extern void *D_006999F0;
-void func_0060DFF0(void *, u32) throw();
-s128 func_0044BD3C(f32, f32, f32, f32) throw();
-void func_00378190(void *) throw();
+void vector_checkIndex_RopeEntitySegment(void *, u32) throw();
+s128 simd_Vector_make(f32, f32, f32, f32) throw();
+void EntityState_destruct_base(void *) throw();
 }
 
 struct VBindingState {
@@ -36,12 +36,12 @@ VBindingState::~VBindingState() throw()
     goto test;
 visit:
     {
-        func_0060DFF0(&p->begin, i);
+        vector_checkIndex_RopeEntitySegment(&p->begin, i);
         Item **base = p->begin;
         u32 off = i * sizeof(*base);
         Item *item = *(Item **)((u8 *)base + off);
         ++i;
-        Vec offset = (Vec)func_0044BD3C(0.0f, 0.0f, 0.0f, 0.0f);
+        Vec offset = (Vec)simd_Vector_make(0.0f, 0.0f, 0.0f, 0.0f);
         offset = __builtin_mips5900_vmulf(15, offset, 0.2f, offset);
         Vec pos = item->origin;
         item->dest = __builtin_mips5900_vadd(15, pos, offset, pos);
@@ -50,5 +50,5 @@ test:
     p = owner;
     if (i < (u32)(p->end - p->begin))
         goto visit;
-    func_00378190(this);
+    EntityState_destruct_base(this);
 }

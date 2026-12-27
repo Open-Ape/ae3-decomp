@@ -1,11 +1,12 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/entity/ControllerEntity.h"
 
 M2C_UNK EntityStateMachine_preDraw(s32);
-M2C_UNK func_0038A42C(void *);
+M2C_UNK ValueInterface_drawDebug(void *);
 
-void ControllerEntity_preDraw(void *arg0) {
-    M2C_FIELD(arg0, u8 *, 0x5C) = (u8) M2C_FIELD(arg0, u8 *, 0x6C);
-    EntityStateMachine_preDraw(M2C_FIELD(arg0, s32 *, 0x70));
-    func_0038A42C(arg0 + 0x100);
+void ControllerEntity_preDraw(ControllerEntity *self) {
+    M2C_FIELD(self, u8 *, 0x5C) = (u8) M2C_FIELD(self, u8 *, 0x6C);
+    EntityStateMachine_preDraw((s32)self->states);
+    ValueInterface_drawDebug(&self->value[0]);
 }

@@ -3,8 +3,8 @@
 
 typedef float v4sf __attribute__((vector_size(16)));
 
-s32 func_005CCE74(void *, u128);
-void func_005CCDBC(void *);
+s32 CarEntity_findGround(void *, u128);
+void CarEntity_touchNearby(void *);
 
 typedef struct { v4sf r[4]; } M;
 
@@ -35,7 +35,7 @@ void CarEntity_interact(CarEntity *self)
             "vmaddaz.xyzw ACC,%2,vf0z\n\t"
             "vmaddw.xyzw %0,%3,vf0w"
             : "=j"(r) : "j"(b), "j"(c), "j"(d));
-        self->flag = func_005CCE74(self, (u128)r);
-        func_005CCDBC(self);
+        self->flag = CarEntity_findGround(self, (u128)r);
+        CarEntity_touchNearby(self);
     }
 }

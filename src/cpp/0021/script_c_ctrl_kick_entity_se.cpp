@@ -20,7 +20,7 @@ struct Options {
 extern "C" {
 Key script_getNameOr(void *, int, const char *, Key);
 void lua_pushlightuserdata(void *, void *);
-void *func_00373960(Options *);
+void *OrderKickEntitySe_create(Options *);
 extern char D_006E2E08[], D_006E1648[], D_006E2E48[];
 
 int script_c_ctrl_kick_entity_se(void *state)
@@ -30,7 +30,7 @@ int script_c_ctrl_kick_entity_se(void *state)
     data.first = script_getNameOr(state, 2, D_006E2E08, data.first);
     data.second = script_getNameOr(state, 2, D_006E1648, data.second);
     data.third = script_getNameOr(state, 2, D_006E2E48, data.third);
-    lua_pushlightuserdata(state, func_00373960(&data));
+    lua_pushlightuserdata(state, OrderKickEntitySe_create(&data));
     return 1;
 }
 }

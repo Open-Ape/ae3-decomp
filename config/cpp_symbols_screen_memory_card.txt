@@ -1,0 +1,13 @@
+// The classes of src/game/screen/memory_card.cpp.
+_ZN14ScriptFunctionC2EPKc = 0x00255BD8; // type:func
+_ZN14ScriptFunctionC1EPKc = 0x00255C1C; // type:func
+_ZN14ScriptFunctionC2ERKN4simd8OctawordE = 0x00255C60; // type:func
+_ZN14ScriptFunctionC1ERKN4simd8OctawordE = 0x00255C80; // type:func
+_ZTV14ScriptFunction = 0x006ADF88; // type:data
+_ZN8LuaTableC2EP9lua_State = 0x00255F3C; // type:func
+_ZN8LuaTableC1EP9lua_State = 0x00255F4C; // type:func
+_ZN8LuaTableD2Ev = 0x00255F5C; // type:func
+_ZN8LuaTableD1Ev = 0x00255F64; // type:func
+_ZN15FunctionsByNameC1Ev = 0x0036D498; // type:func
+_ZN15FunctionsByNameD1Ev = 0x0036D5A8; // type:func
+_ZN7LocatorC1ERKN4simd8OctawordES3_RK7Matrix4 = 0x0050C88C; // type:func

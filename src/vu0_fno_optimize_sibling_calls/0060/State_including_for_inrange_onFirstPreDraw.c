@@ -23,10 +23,10 @@ typedef struct {
     Body *body;
 } State_including_for_inrange;
 
-extern s128 D_0071B9C0;
-Finder *func_0032D214(void);
-void *entities_find_0020B150(const void *);
-void func_0037C62C(void *, s128, s128);
+extern s128 D_0071B9C0; /* "MajinPipe" */
+Finder *getGenie(void);
+void *entities_findByName(const void *);
+void MajinPipe_sendInhale(void *, s128, s128);
 
 /* matching device: ppacw pair packing of a float vector */
 static inline s128 Vec4(f32 x, f32 y, f32 z, f32 w)
@@ -38,7 +38,7 @@ static inline s128 Vec4(f32 x, f32 y, f32 z, f32 w)
 
 static inline void *Find(void)
 {
-    Finder *finder = func_0032D214();
+    Finder *finder = getGenie();
     if (finder != NULL) {
         return finder->vtbl->find(finder, D_0071B9C0);
     }
@@ -50,12 +50,12 @@ void State_including_for_inrange_onFirstPreDraw(State_including_for_inrange *sel
 {
     if (Find() != NULL) {
         s128 offset = Vec4(0.0f, 20.0f, 0.0f, 0.0f);
-        Vec *target = entities_find_0020B150(self->body->model + 0x400);
+        Vec *target = entities_findByName(self->body->model + 0x400);
         Vec to = __builtin_mips5900_vadd(15, target[3], (Vec)offset, target[3]);
         Vec *model = (Vec *)self->body->model;
         Vec from = __builtin_mips5900_vadd(15, model[3], (Vec)offset, model[3]);
         s128 a = (s128)from;
         s128 b = (s128)to;
-        func_0037C62C(Find(), a, b);
+        MajinPipe_sendInhale(Find(), a, b);
     }
 }

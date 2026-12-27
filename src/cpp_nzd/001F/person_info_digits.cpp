@@ -1,5 +1,5 @@
 /* Shows the entered birth date and blood type of one person. Names are inferred from the date limits used by
-   func_001F9D60 and from the texture windows set here. */
+   FortuneSynastry_readPerson and from the texture windows set here. */
 #include "common.h"
 
 struct Sprite {
@@ -40,7 +40,7 @@ struct PersonInfo {
 };
 
 /* matching device: -mno-check-zero-division for the nonzero digit divisors. */
-extern "C" void func_001F9F68(PersonInfo *self)
+extern "C" void FortuneSynastry_showPerson(PersonInfo *self)
 {
 #ifdef VERSION_SCPS_15096
     s32 value = self->year;

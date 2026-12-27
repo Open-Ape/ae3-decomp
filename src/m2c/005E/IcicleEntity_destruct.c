@@ -1,29 +1,30 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "quadword_pair.h"
+#include "game/entity/IcicleEntity.h"
 
 void _ZdlPv(void *);
-M2C_UNK func_002801EC(s32, s32);
-s32 func_00281870();
-s32 func_0028197C(s32, QuadwordPair);
-M2C_UNK func_00378B88(void *);
-void func_0037D6B8(void *);
-M2C_UNK func_005E2BD4(void *);
+M2C_UNK Scene_deleteModel(s32, s32);
+s32 getSceneManager();
+s32 SceneManager_find(s32, QuadwordPair);
+M2C_UNK EntityStateMachineHandle_destruct(void *);
+void MessagePipe_destruct(void *);
+M2C_UNK IcicleTrigger_destruct(void *);
 extern M2C_UNK Entity_vtable;
 extern M2C_UNK IcicleEntity_vtable;
 extern QuadwordPair D_00718FB0;
 
-void IcicleEntity_destruct(void *arg0) {
+void IcicleEntity_destruct(IcicleEntity *self) {
     void *temp_s0;
 
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &IcicleEntity_vtable;
-    func_002801EC(func_0028197C(func_00281870(), COPY_QUADWORD_PAIR(D_00718FB0)), M2C_FIELD(arg0, s32 *, 0x1A0));
-    temp_s0 = M2C_FIELD(arg0, void **, 0x110);
+    self->vtable = &IcicleEntity_vtable;
+    Scene_deleteModel(SceneManager_find(getSceneManager(), COPY_QUADWORD_PAIR(D_00718FB0)), (s32)self->model);
+    temp_s0 = self->states;
     if (temp_s0 != NULL) {
-        func_00378B88(temp_s0);
+        EntityStateMachineHandle_destruct(temp_s0);
         _ZdlPv(temp_s0);
     }
-    func_005E2BD4(arg0 + 0x1B8);
-    func_0037D6B8(arg0 + 0x1A8);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &Entity_vtable;
+    IcicleTrigger_destruct((u8 *)self + 0x1B8);
+    MessagePipe_destruct(&self->messages[0]);
+    self->vtable = &Entity_vtable;
 }

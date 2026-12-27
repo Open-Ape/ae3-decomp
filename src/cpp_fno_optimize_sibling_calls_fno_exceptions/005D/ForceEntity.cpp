@@ -5,12 +5,12 @@
 struct List;
 /* matching device: -fno-exceptions omits the cleanup path for the indirect call. */
 extern "C" {
-void func_00378B88(void **) throw();
-void func_005DBCD8(List *) throw();
-void func_005DBF40(u8 *, u8 *, s32) throw();
-void func_005DBF84(s32, s32) throw();
-void func_005DBFA4(s32, s32) throw();
-void func_005DBFC4(s32, s32) throw();
+void EntityStateMachineHandle_destruct(void **) throw();
+void list_clear_ForceTouch(List *) throw();
+void vector_destroyPointers_ForceFlake(u8 *, u8 *, s32) throw();
+void vector_free_ForceFlake(s32, s32) throw();
+void list_freeNode_ForceTouch(s32, s32) throw();
+void vector_free_ForceSegment(s32, s32) throw();
 void *memmove(void *, const void *, u32) throw();
 }
 
@@ -31,7 +31,7 @@ ForceEntity::~ForceEntity() throw()
 
     temp_s0 = M2C_FIELD(arg0, void ****, 0x108);
     if (temp_s0 != NULL) {
-        func_00378B88((void **)temp_s0);
+        EntityStateMachineHandle_destruct((void **)temp_s0);
         ::operator delete(temp_s0);
     }
     temp_t6 = M2C_FIELD(arg0, void *****, 0x5C);
@@ -58,11 +58,11 @@ ForceEntity::~ForceEntity() throw()
         }
         ::operator delete(temp_s0_3);
     }
-    func_005DBF40(M2C_FIELD(arg0, u8 **, 0x10C), M2C_FIELD(arg0, u8 **, 0x110), 0);
+    vector_destroyPointers_ForceFlake(M2C_FIELD(arg0, u8 **, 0x10C), M2C_FIELD(arg0, u8 **, 0x110), 0);
     temp_t7 = M2C_FIELD(arg0, s32 *, 0x10C);
-    func_005DBF84(temp_t7, (s32) ((s32)M2C_FIELD(arg0, s32 *, 0x114) - (s32)temp_t7) >> 5);
-    func_005DBCD8((List *)((u8 *)arg0 + 0x68));
-    func_005DBFA4(M2C_FIELD(arg0, s32 *, 0x68), 1);
+    vector_free_ForceFlake(temp_t7, (s32) ((s32)M2C_FIELD(arg0, s32 *, 0x114) - (s32)temp_t7) >> 5);
+    list_clear_ForceTouch((List *)((u8 *)arg0 + 0x68));
+    list_freeNode_ForceTouch(M2C_FIELD(arg0, s32 *, 0x68), 1);
     temp_t7_2 = M2C_FIELD(arg0, void *****, 0x5C);
-    func_005DBFC4((s32)temp_t7_2, (s32) ((s32)M2C_FIELD(arg0, s32 *, 0x64) - (s32)temp_t7_2) >> 2);
+    vector_free_ForceSegment((s32)temp_t7_2, (s32) ((s32)M2C_FIELD(arg0, s32 *, 0x64) - (s32)temp_t7_2) >> 2);
 }

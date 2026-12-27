@@ -17,10 +17,10 @@ struct Vec4 {
 };
 
 struct Matrix;
-extern "C" void func_00441F40(Matrix *);
+extern "C" void Matrix_construct(Matrix *);
 struct Matrix {
     s128 x, y, z, w;
-    Matrix() { func_00441F40(this); }
+    Matrix() { Matrix_construct(this); }
     Matrix(const Matrix &m)
     {
         x = m.x;
@@ -59,30 +59,30 @@ struct Motion {
     virtual void sample(Key *, s32, f32) = 0;
 };
 extern "C" {
-extern s128 D_007188E0;
-void func_00441F70(Matrix *, const Matrix *, const Matrix *);
-Matrix *func_00359E74(Matrix *, s128);
-s128 func_0044BD3C(f32, f32, f32, f32);
-f32 func_0044C39C(s128);
-f32 func_0044C3A8(s128);
-f32 func_0044C3B8(s128);
-s128 func_0044C3C8(Vec, f32);
-s128 func_0044C3DC(s128, s128);
+extern s128 D_007188E0; /* "iHanger" */
+void Matrix_multiply(Matrix *, const Matrix *, const Matrix *);
+Matrix *Matrix_fromQuaternion(Matrix *, s128);
+s128 simd_Vector_make(f32, f32, f32, f32);
+f32 simd_getX(s128);
+f32 simd_getY(s128);
+f32 simd_getZ(s128);
+s128 simd_withW(Vec, f32);
+s128 simd_multiplyQuaternions(s128, s128);
 f32 fastSin(f32);
 f32 fastCos(f32);
 Entity *getPlayer();
-void func_003819E8(void *, HangerEntity *);
-void *func_005DE660(HangerEntity *);
-void func_0038A460(void *, f32, f32);
+void PlayerGrip_addTarget(void *, HangerEntity *);
+void *HangerEntity_getValueSource(HangerEntity *);
+void ValueInterface_reqLimX(void *, f32, f32);
 f32 Timer_get(f32 *);
-void func_00267F8C(void *, const Matrix *);
-void func_0028572C(s32, Vec, const Turn *, s128, HangerEntity *, s32);
-s32 func_002689F8(void *);
-void func_00285C44(s32, HangerEntity *, s32, s32);
-f32 func_003779E8(f32, f32);
+void Model_setMatrix(void *, const Matrix *);
+void collision_addBox(s32, Vec, const Turn *, s128, HangerEntity *, s32);
+s32 Model_getShapes(void *);
+void SensorSet_submit(s32, HangerEntity *, s32, s32);
+f32 hanger_angleOfXZ(f32, f32);
 s32 isDebugDisplayOn();
-void func_003794F8(Vec, s128, f32);
-void func_00379150(Vec, Vec, s128);
+void drawDebugSphere(Vec, s128, f32);
+void drawDebugLine(Vec, Vec, s128);
 void EntityStateMachine_preDraw(void *);
 }
 
@@ -134,19 +134,19 @@ static inline s128 AxisAngle(s128 axis, f32 angle)
 {
     f32 s = fastSin(angle);
     Vec v = __builtin_mips5900_vmulf(15, (Vec)axis, s, (Vec)axis);
-    return func_0044C3C8(v, fastCos(angle));
+    return simd_withW(v, fastCos(angle));
 }
 static inline s128 Euler(s128 a)
 {
-    s128 x = AxisAngle(func_0044BD3C(1.0f, 0.0f, 0.0f, 0.0f), func_0044C39C(a) * 0.5f);
-    s128 y = AxisAngle(func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f), func_0044C3A8(a) * 0.5f);
-    s128 z = AxisAngle(func_0044BD3C(0.0f, 0.0f, 1.0f, 0.0f), func_0044C3B8(a) * 0.5f);
-    return func_0044C3DC(func_0044C3DC(z, y), x);
+    s128 x = AxisAngle(simd_Vector_make(1.0f, 0.0f, 0.0f, 0.0f), simd_getX(a) * 0.5f);
+    s128 y = AxisAngle(simd_Vector_make(0.0f, 1.0f, 0.0f, 0.0f), simd_getY(a) * 0.5f);
+    s128 z = AxisAngle(simd_Vector_make(0.0f, 0.0f, 1.0f, 0.0f), simd_getZ(a) * 0.5f);
+    return simd_multiplyQuaternions(simd_multiplyQuaternions(z, y), x);
 }
 static inline Turn Rotation(s128 q)
 {
     Matrix m;
-    return Turn(*func_00359E74(&m, q));
+    return Turn(*Matrix_fromQuaternion(&m, q));
 }
 static inline Matrix Translate(s128 t, s128 zero)
 {
@@ -182,14 +182,14 @@ static inline Matrix ScaleBy(Vec v)
 static inline Matrix operator*(const Matrix &a, const Matrix &b)
 {
     Matrix r;
-    func_00441F70(&r, &a, &b);
+    Matrix_multiply(&r, &a, &b);
     return r;
 }
 static inline s32 Wrap(s32 i, s32 n) { return i % n; }
 
 static inline void Face(HangerEntity *self, s128 side)
 {
-    self->heading = 3.14159274f - func_003779E8(GetX(side), GetZ(side));
+    self->heading = 3.14159274f - hanger_angleOfXZ(GetX(side), GetZ(side));
 }
 
 extern "C" void HangerEntity_preDraw(HangerEntity *self)
@@ -197,10 +197,10 @@ extern "C" void HangerEntity_preDraw(HangerEntity *self)
     /* matching device: one zero shared by both translations reaches them as an immediate. */
     s128 zero = 0;
     if (!self->started) {
-        func_003819E8(getPlayer()->query((u128)D_007188E0), self);
-        void *listener = func_005DE660(self);
+        PlayerGrip_addTarget(getPlayer()->query((u128)D_007188E0), self);
+        void *listener = HangerEntity_getValueSource(self);
         if (listener)
-            func_0038A460(listener, 0.0f, (*(Motion **)self->motion)->duration());
+            ValueInterface_reqLimX(listener, 0.0f, (*(Motion **)self->motion)->duration());
         self->started = true;
     }
     self->trigger.on = self->trigger.next;
@@ -219,7 +219,7 @@ extern "C" void HangerEntity_preDraw(HangerEntity *self)
     /* matching device: integer address arithmetic adds the object after the scaled index. */
     u32 frame = Wrap(self->historyFrame, frames) * sizeof(Matrix) + (u32)self;
     *(Matrix *)((HangerEntity *)frame)->history[0] = world;
-    func_00267F8C(self->model, (Matrix *)self->history[Wrap(self->historyFrame - 2, frames)]);
+    Model_setMatrix(self->model, (Matrix *)self->history[Wrap(self->historyFrame - 2, frames)]);
 
     Vec old = self->position;
     self->position = Transform(world, (Vec)MakeVec4(0.0f, 0.0f, 0.0f, 1.0f));
@@ -228,7 +228,7 @@ extern "C" void HangerEntity_preDraw(HangerEntity *self)
     Vec size = PackVec(45.0f, 10.0f, 5.0f, 0.0f);
     if (self->settings.boxed) {
         Vec center = Add(self->origin, (Vec)MakeVec4(0.0f, -40.0f, 0.0f, 0.0f));
-        func_0028572C(1, center, &rotation, (s128)size, self, 0);
+        collision_addBox(1, center, &rotation, (s128)size, self, 0);
         Matrix box = Translate((s128)center, zero) * rotation * ScaleBy(size);
         /* matching device: an unused rotation reserves the slot that the other branch reuses. */
         Turn spare;
@@ -237,7 +237,7 @@ extern "C" void HangerEntity_preDraw(HangerEntity *self)
         Vec4 side(Bits(Sub(self->right, self->left)));
         Face(self, WithY(side.q, 0.0f));
     } else {
-        func_00285C44(func_002689F8(self->model), self, -1, 0);
+        SensorSet_submit(Model_getShapes(self->model), self, -1, 0);
         f32 height = self->settings.height, width = self->settings.width;
         Turn turn = Rotation(Euler(MakeVec4(0.0f, self->settings.angle * 0.0174532905f, 0.0f, 0.0f)));
         self->left = Transform(world * turn, (Vec)MakeVec4(-width, height, 0.0f, 1.0f));
@@ -246,9 +246,9 @@ extern "C" void HangerEntity_preDraw(HangerEntity *self)
     }
     if (isDebugDisplayOn()) {
         s128 color = MakeVec4(0.0f, 0.0f, 1.0f, 1.0f);
-        func_003794F8(self->left, color, 5.0f);
-        func_003794F8(self->right, MakeVec4(1.0f, 0.0f, 0.0f, 1.0f), 5.0f);
-        func_00379150(self->left, self->right, color);
+        drawDebugSphere(self->left, color, 5.0f);
+        drawDebugSphere(self->right, MakeVec4(1.0f, 0.0f, 0.0f, 1.0f), 5.0f);
+        drawDebugLine(self->left, self->right, color);
     }
     EntityStateMachine_preDraw(self->states);
 }

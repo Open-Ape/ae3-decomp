@@ -20,14 +20,6 @@ static __inline__ __attribute__((always_inline)) int split_tokens(signed char *l
     return count;
 }
 
-int func_00187E30(signed char *line, signed char **tokens, int limit) {
-    return split_tokens(line, tokens, limit);
-}
-
-int func_00189C04(signed char *line, signed char **tokens, int limit) {
-    return split_tokens(line, tokens, limit);
-}
-
-int func_0025E198(signed char *line, signed char **tokens, int limit) {
+int enemySystem_splitWords(signed char *line, signed char **tokens, int limit) {
     return split_tokens(line, tokens, limit);
 }

@@ -1,6 +1,6 @@
 /* matching device: -fforce-addr keeps name accesses relative to the owner. */
 #include "common.h"
-#include "mmi.h"
+#include "name_compare.h"
 
 struct Name {
     /* matching device: order both key loads after the empty-name stores. */
@@ -14,13 +14,13 @@ struct Name {
 
         zero.a = z;
         zero.b = z;
-        if (EQ128_ZERO(a))
-            empty = EQ128_ZERO(b) != 0;
+        if (emptyName(a))
+            empty = emptyName(b) != 0;
         return empty ^ 1;
     }
     int nonempty() const
     {
-        bool empty = EQ128_ZERO(a) && EQ128_ZERO(b);
+        bool empty = emptyName(a) && emptyName(b);
         return !empty;
     }
 };
@@ -58,25 +58,25 @@ struct VBrokenState {
 
 extern "C" {
 void Timer_advance(f32 *, f32);
-void func_00378D5C(void *);
+void EntityOwnedEffectList_update(void *);
 f32 Timer_get(f32 *);
 void Entity_kill(Owner *);
 void **_Znwj(u32);
 void Octaword_fromText(Name *, const char *);
 void EntityState_construct_base(void **, const Name *);
-void func_003781D0(VBrokenState *, void **);
-void func_0023C898(void *, f32);
-f32 func_0023CAE8(void *, s32);
+void EntityState_changeTo(VBrokenState *, void **);
+void Animator_setFirstTime(void *, f32);
+f32 Animator_getLength(void *, s32);
 void Timer_set(f32 *, f32);
 extern char D_007163D8[];
-extern u8 VIdleState_006B4540_vtable[];
+extern u8 VIdleState_vtable[];
 }
 
 extern "C" void VBrokenState_onUpdate(VBrokenState *self)
 {
     Name scratch;
     Timer_advance(&self->elapsed, 1.0f);
-    func_00378D5C(&self->field48);
+    EntityOwnedEffectList_update(&self->field48);
     if (!self->started)
         self->started = 1;
 
@@ -95,8 +95,8 @@ extern "C" void VBrokenState_onUpdate(VBrokenState *self)
         void **next = _Znwj(0x40);
         Octaword_fromText(&scratch, D_007163D8);
         EntityState_construct_base(next, &scratch);
-        *next = VIdleState_006B4540_vtable;
-        func_003781D0(self, next);
+        *next = VIdleState_vtable;
+        EntityState_changeTo(self, next);
         return;
     }
 
@@ -109,13 +109,13 @@ extern "C" void VBrokenState_onUpdate(VBrokenState *self)
         Timer_advance(&self->time, 1.0f);
         Owner *owner = self->owner;
         f32 time = Timer_get(&self->time);
-        func_0023C898(owner->model->handle, time);
+        Animator_setFirstTime(owner->model->handle, time);
         owner->time = time;
         void *handle = self->owner->model->handle;
         time = Timer_get(&self->time);
-        if (time > func_0023CAE8(handle, 0)) {
+        if (time > Animator_getLength(handle, 0)) {
             f32 clamped;
-            Timer_set(&clamped, func_0023CAE8(handle, 0));
+            Timer_set(&clamped, Animator_getLength(handle, 0));
             self->time = clamped;
         }
     }

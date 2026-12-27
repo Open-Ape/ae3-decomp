@@ -1,28 +1,12 @@
 #include "common.h"
-typedef int v4si __attribute__((vector_size(16)));
+#include "name_compare.h"
 
-extern v4si D_00718040;
-extern v4si D_00718050;
+extern u128 D_00718040; /* "Trigger" */
+extern u128 D_00718050; /* "MessagePipe" */
 
-static inline s64 Ne128(v4si a, v4si b)
+void *DropableEntity_query(u8 *a0, u128 a1)
 {
-    v4si t = __builtin_mips5900_pceqw(a, b);
-    s64 r;
-    __asm__("ppach %0,$0,%1\n\tnor %0,$0,%0" : "=r"(r) : "r"(t));
-    return r;
-}
-
-static inline s64 Eq128(v4si a, v4si b)
-{
-    v4si t = __builtin_mips5900_pceqw(a, b);
-    s64 r;
-    __asm__("ppach %0,$0,%1\n\tnor %0,$0,%0\n\tsltiu %0,%0,1" : "=r"(r) : "r"(t));
-    return r;
-}
-
-void *DropableEntity_query(u8 *a0, v4si a1)
-{
-    if (Eq128(a1, D_00718040)) return a0 + 0x58;
-    if (Ne128(a1, D_00718050) == 0) return a0 + 0x420;
+    if (sameName(a1, D_00718040)) return a0 + 0x58;
+    if (nameDifference(a1, D_00718050) == 0) return a0 + 0x420;
     return 0;
 }

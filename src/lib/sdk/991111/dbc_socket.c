@@ -41,7 +41,7 @@ SOCKET_REQUEST(sceDbcInitSocket, 0x80001315, initError, 1)
 SOCKET_REQUEST(sceDbcResetSocket, 0x80001316, resetError, 1)
 SOCKET_REQUEST(sceDbcGetDeviceStatus, 0x80001317, statusError, 1)
 
-s32 func_004076E0(const s32 *device)
+s32 dbc_queryPortAndSlot(const s32 *device)
 {
     s32 result;
     WaitSema(dbcSema);

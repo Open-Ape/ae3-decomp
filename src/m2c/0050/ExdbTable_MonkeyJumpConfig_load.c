@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_MonkeyJumpConfig_load, ExdbTable_MonkeyJumpConfig_vtable, ExdbMonkeyJumpConfig_constructWithAllocator, ExdbMonkeyJumpConfig_getTypeName)

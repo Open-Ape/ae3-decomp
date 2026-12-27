@@ -1,4 +1,4 @@
 // Loads at a plain 0x10 offset that splat pairs with an unrelated lui and prints as %lo(symbol).
-rom:0x4A2C4 reloc:MIPS_NONE symbol:none // func_0014A204
-rom:0x293F88 reloc:MIPS_NONE symbol:none // VehicleEntity_006B7328_construct_base
-rom:0x2945B4 reloc:MIPS_NONE symbol:none // VehicleEntity_006B7328_construct
+rom:0x4A2C4 reloc:MIPS_NONE symbol:none // audition_initStatics
+rom:0x293F88 reloc:MIPS_NONE symbol:none // VehicleEntity_robot_construct_base
+rom:0x2945B4 reloc:MIPS_NONE symbol:none // VehicleEntity_robot_construct

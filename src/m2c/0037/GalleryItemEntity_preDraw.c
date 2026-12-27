@@ -1,15 +1,8 @@
 #include "common.h"
+#include "game/entity/GalleryItemEntity.h"
 
-typedef struct {
-    u8 pad[0xA0];
-    void *items[3];
-    u8 active;
-    u8 padAD[3];
-    s32 counter;
-} GalleryItemEntity;
-
-void func_0026B310(void *, s128, f32);
-void func_0026B3A4(s32, s32);
+void Model_setFog(void *, s128, f32);
+void Model_enableFog(s32, s32);
 
 typedef int v4si __attribute__((vector_size(16)));
 
@@ -30,21 +23,21 @@ void GalleryItemEntity_preDraw(GalleryItemEntity *obj)
 {
     s32 i;
     void **p;
-    if (obj->active) {
-        f32 factor = magnitude((f32)(15 - obj->counter)) * 0.1f + 1.0f;
+    if ((u8)obj->blinks) {
+        f32 factor = magnitude((f32)(15 - obj->blinkFrame)) * 0.1f + 1.0f;
         f32 alpha = 0.8f / (factor * factor);
-        p = obj->items;
+        p = (void **)obj->models;
         for (i = 0; i < 3; ++i) {
             void *item = *p++;
             if (item)
-                func_0026B310(item, scaleVector(1.0f), alpha);
+                Model_setFog(item, scaleVector(1.0f), alpha);
         }
     } else {
-        p = obj->items;
+        p = (void **)obj->models;
         for (i = 2; i >= 0; --i) {
             void *item = *p++;
             if (item)
-                func_0026B3A4((s32)item, 0);
+                Model_enableFog((s32)item, 0);
         }
     }
 }

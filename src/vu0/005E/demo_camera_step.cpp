@@ -1,6 +1,7 @@
 /* matching device: -mvu0-use-vf1-vf31 enables the vector math. */
 #include "game/entity/LimitCameraEntity.h"
 #include "m2c_ee_packed.h"
+#include "name_compare.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 /* matching device: vf0.w supplies one for the reciprocal square root. */
@@ -20,35 +21,26 @@ struct DirectorMethods { void *slots[6]; void (*release)(Director *); };
 struct Director { DirectorMethods *vt; };
 
 extern "C" {
-extern const s128 D_00719340;
+extern const s128 D_00719340; /* "MessagePipe" */
 extern const char D_007193B8[], D_007193C0[], D_007193C8[];
-void func_005E623C(LimitCameraEntity *, s128 *, s128 *);
-View *func_003216BC();
-Director *func_0032161C();
-s128 func_0044C3C8(s128, f32);
-s128 func_0037A948();
-f32 func_0037B6E4(f32);
-void func_0020BD78(void *, s32, f32);
-void func_0020BC3C(View *, s32, f32);
+void LimitCameraEntity_computeView(LimitCameraEntity *, s128 *, s128 *);
+View *playerCamera_find();
+Director *playerCamera_findInterface();
+s128 simd_withW(s128, f32);
+s128 getPlayerPosition();
+f32 limitCamera_getBlendTime(f32);
+void cameras_changeByName(void *, s32, f32);
+void cameras_change(View *, s32, f32);
 f32 Timer_get(f32 *);
 void Timer_advance(f32 *, f32);
 s32 MessagePipe_takeText(void *, const char *);
-void func_0037C384(LimitCameraEntity *);
-f32 func_0037B960(const char *, f32);
-}
-
-static inline s32 Zero(s128 n)
-{
-    s128 mask = m2c_ee_ppach(0, m2c_ee_pceqw(n, 0));
-    s32 result;
-    /* matching device: reduce the packed equality mask to a boolean. */
-    __asm__("nor %0,$0,%1\n\tsltiu %0,%0,1" : "=r"(result) : "r"(mask));
-    return result;
+void luaParam_setNamespaceFromEntity(LimitCameraEntity *);
+f32 luaParam_getNumber(const char *, f32);
 }
 
 static inline bool Empty(const LimitCameraEntity *self)
 {
-    return Zero(self->settings.place.lo) && Zero(self->settings.place.hi);
+    return emptyName(self->settings.place.lo) && emptyName(self->settings.place.hi);
 }
 
 static inline s128 setW(s128 v, f32 w)
@@ -86,10 +78,10 @@ static inline bool finish(LimitCameraEntity *self)
 {
     if (Timer_get(&self->touchTime) > 0.1f || MessagePipe_takeText(self->query((u128)D_00719340), D_007193C0)) {
         self->step = 0;
-        Director *director = func_0032161C();
+        Director *director = playerCamera_findInterface();
         director->vt->release(director);
-        View *view = func_003216BC();
-        func_0020BC3C(view, 0, func_0037B6E4(self->settings.blendOut));
+        View *view = playerCamera_find();
+        cameras_change(view, 0, limitCamera_getBlendTime(self->settings.blendOut));
         return true;
     }
     return false;
@@ -106,14 +98,14 @@ extern "C" void LimitCameraEntity_update(LimitCameraEntity *self)
         break;
     case 1: {
         s128 from, to;
-        func_005E623C(self, &from, &to);
+        LimitCameraEntity_computeView(self, &from, &to);
         Vec direction = normalize(sub((Vec)to, (Vec)from));
-        s128 target = setW(func_003216BC()->target, 1.0f);
-        s128 position = setW(func_003216BC()->position, 1.0f);
+        s128 target = setW(playerCamera_find()->target, 1.0f);
+        s128 position = setW(playerCamera_find()->position, 1.0f);
         Vec toward = sub((Vec)target, (Vec)position);
-        func_0037C384(self);
+        luaParam_setNamespaceFromEntity(self);
         f32 facing = dot(normalize(direction), normalize(toward));
-        if (func_0037B960(D_007193C8, 0.0f) < facing) {
+        if (luaParam_getNumber(D_007193C8, 0.0f) < facing) {
             self->alike = true;
             self->step = 2;
             self->placed = false;
@@ -125,22 +117,22 @@ extern "C" void LimitCameraEntity_update(LimitCameraEntity *self)
     }
     case 2: {
         s128 position, target;
-        func_005E623C(self, &position, &target);
+        LimitCameraEntity_computeView(self, &position, &target);
         if (!self->placed) {
-            View *current = func_003216BC();
+            View *current = playerCamera_find();
             if (current) {
                 ((Camera *)self->camera)->position = setW(current->position, 1.0f);
-                ((Camera *)self->camera)->target = func_0044C3C8(current->target, 1.0f);
-                ((Camera *)self->camera)->side = func_0044C3C8(current->side, 0.0f);
-                ((Camera *)self->camera)->up = func_0044C3C8(current->up, 0.0f);
+                ((Camera *)self->camera)->target = simd_withW(current->target, 1.0f);
+                ((Camera *)self->camera)->side = simd_withW(current->side, 0.0f);
+                ((Camera *)self->camera)->up = simd_withW(current->up, 0.0f);
             }
-            (s128 &)self->origin = func_0037A948();
-            View *latest = func_003216BC();
+            self->origin = getPlayerPosition();
+            View *latest = playerCamera_find();
             if (Empty(self))
                 self->offset = sub((Vec)setW(latest->position, 1.0f), self->origin);
             else
                 self->offset = sub(self->place.position, self->origin);
-            func_0020BD78(&self->settings, 0, func_0037B6E4(self->settings.blendIn));
+            cameras_changeByName(&self->settings, 0, limitCamera_getBlendTime(self->settings.blendIn));
             self->placed = true;
         }
         ((Camera *)self->camera)->position = position;

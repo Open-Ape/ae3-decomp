@@ -52,12 +52,12 @@ extern const char State_cooldown_vtable[];
 void Timer_advance(f32 *, f32);
 f32 Timer_clamp(f32 *, f32, f32);
 void Timer_set(f32 *, f32);
-void func_00441F40(Matrix *);
-void *func_00207574(Name *);
-void func_00207650(s32, s128, s128, void *, s32, Body *, f32);
+void Matrix_construct(Matrix *);
+void *chipKind_fromText(Name *);
+void chipItems_drop(s32, s128, s128, void *, s32, Body *, f32);
 void Octaword_fromText(Name *, const char *);
 void EntityState_construct_base(EntityState *, Name *);
-void func_003781D0(State_spawn_item *, EntityState *);
+void EntityState_changeTo(State_spawn_item *, EntityState *);
 }
 
 static inline s128 vec4(f32 x, f32 y, f32 z, f32 w)
@@ -68,7 +68,7 @@ static inline s128 vec4(f32 x, f32 y, f32 z, f32 w)
 static inline Matrix identity()
 {
     Matrix m;
-    func_00441F40(&m);
+    Matrix_construct(&m);
     s128 w = m2c_ee_pcpyud(0, m2c_ee_prot3w((s128)unit));
     s128 y = m2c_ee_pcpyud(w, 0);
     s128 x = m2c_ee_prot3w(y);
@@ -117,7 +117,7 @@ extern "C" void State_spawn_item_onUpdate(State_spawn_item *self)
             direction = transform(turn.x, turn.y, turn.z, turn.w, (Vec)vec4(0.0f, 0.0f, 1.0f, 0.0f));
         Body *body = self->owner->body;
         Name name = D_0071BB90;
-        func_00207650(1, (s128)position, (s128)direction, func_00207574(&name), 1, body, 0.0f);
+        chipItems_drop(1, (s128)position, (s128)direction, chipKind_fromText(&name), 1, body, 0.0f);
         self->fired = true;
         self->phase = 2;
         break;
@@ -132,7 +132,7 @@ extern "C" void State_spawn_item_onUpdate(State_spawn_item *self)
             EntityState_construct_base(next, &name);
             next->table = State_cooldown_vtable;
             Timer_set(&next->timer, 0.0f);
-            func_003781D0(self, next);
+            EntityState_changeTo(self, next);
         }
         break;
     }

@@ -27,11 +27,11 @@ struct WaitingForComeInState {
 };
 
 extern "C" {
-void func_0028572C(s32, u128, Matrix *, u128, Owner *, s32);
-Matrix *func_00359E74(Matrix *, u128);
-u8 func_00381A78(void *);
-void func_00441F40(Matrix *);
-bool func_005F875C(Owner *);
+void collision_addBox(s32, u128, Matrix *, u128, Owner *, s32);
+Matrix *Matrix_fromQuaternion(Matrix *, u128);
+u8 EntitySwitches_isSensorOn(void *);
+void Matrix_construct(Matrix *);
+bool RangeCameraEntity_isPlayerNotRiding(Owner *);
 }
 
 /* matching device: -fforce-addr keeps the row offset across the two tests. */
@@ -44,16 +44,16 @@ extern "C" void WaitingForComeInState_onPreDraw(WaitingForComeInState *self)
             /* matching device: form the byte offset before the first access. */
             u32 offset = i * sizeof(Entry);
             Entry *current = (Entry *)((u8 *)base->entries + offset);
-            if (current->active && func_00381A78(base->state) &&
-                func_005F875C(self->owner)) {
+            if (current->active && EntitySwitches_isSensorOn(base->state) &&
+                RangeCameraEntity_isPlayerNotRiding(self->owner)) {
                 Owner *owner = self->owner;
                 Entry *entry = &owner->entries[i];
                 Matrix copy;
                 Matrix m;
                 u128 rot = entry->rot;
-                func_00441F40(&m);
-                copy = *func_00359E74(&m, rot);
-                func_0028572C(1, entry->pos, &copy, entry->size, owner, i + 100);
+                Matrix_construct(&m);
+                copy = *Matrix_fromQuaternion(&m, rot);
+                collision_addBox(1, entry->pos, &copy, entry->size, owner, i + 100);
             }
         }
     }

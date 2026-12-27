@@ -3,7 +3,7 @@
 #include "mpeg2_stream.h"
 
 extern "C" {
-extern bool D_006354D0;
+extern bool language_isEuropean;
 extern bool D_00696D50;
 extern bool D_00696D51;
 extern bool D_00696D52;
@@ -12,12 +12,12 @@ extern void *D_00696D60[2];
 extern s32 D_00696E88;
 extern s32 D_00696E8C;
 extern void *D_006981A8;
-void func_0024CCBC(DemoStream *, f32);
-void *func_00319CDC(s32, s32, bool, s32 *);
-void func_0031A110(Mpeg2Stream *);
-DemoHandler *func_0031A334(void);
-f32 func_00367B10(void *, f32);
-void *func_0036EDAC(s32 size, const char *file, const char *func);
+void DemoStream_setVolume(DemoStream *, f32);
+void *mpeg2Stream_createTim2(s32, s32, bool, s32 *);
+void Mpeg2Stream_resetDecoder(Mpeg2Stream *);
+DemoHandler *mpeg2VideoChunkHandler_get(void);
+f32 SoundConfig_scaleDemoStreamA(void *, f32);
+void *MemoryManager_allocate(s32 size, const char *file, const char *func);
 s32 sceMpegCreate(u64 *, void *, s32);
 s32 sceMpegInit(void);
 }
@@ -43,12 +43,12 @@ void Mpeg2Stream::initialize(const char *name, int width, int height, bool inter
         height += 16;
     macroblocks = (width / 16) * (height / 16);
 #ifndef VERSION_SCPS_15096
-    if (!D_006354D0)
+    if (!language_isEuropean)
         size = 0xFE800;
 #endif
-    work = func_0036EDAC(size, "mpeg buffer", __PRETTY_FUNCTION__);
+    work = MemoryManager_allocate(size, "mpeg buffer", __PRETTY_FUNCTION__);
     sceMpegCreate(decoder, work, size);
-    func_0031A110(this);
+    Mpeg2Stream_resetDecoder(this);
     nextTime = 0;
     decodeIndex = 0;
     D_00696D60[0] = 0;
@@ -59,12 +59,12 @@ void Mpeg2Stream::initialize(const char *name, int width, int height, bool inter
     D_00696D52 = false;
     D_00696D54 = 0;
     for (s32 i = 0; i < 3; i++)
-        pictures[i] = func_00319CDC(width, height, interlaced, &textures[i]);
+        pictures[i] = mpeg2Stream_createTim2(width, height, interlaced, &textures[i]);
     texture = -1;
     D_00696E8C = 0;
     D_00696E88 = 0;
     stream.initialize(name, true);
-    func_0024CCBC(&stream, func_00367B10(D_006981A8, 1.0f));
+    DemoStream_setVolume(&stream, SoundConfig_scaleDemoStreamA(D_006981A8, 1.0f));
     stream.startPosition = 0x4000;
-    func_0031A334()->active = true;
+    mpeg2VideoChunkHandler_get()->active = true;
 }

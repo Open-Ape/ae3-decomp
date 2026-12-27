@@ -1,6 +1,7 @@
 /* Moves the player to the point that the current handler computes from their position. */
 /* matching device: -mvu0-use-vf1-vf31 enables the VU vector operations. */
 #include "game/entity/MGSBossProcEntity.h"
+#include "game/entity/parts.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 typedef int Words __attribute__((vector_size(16)));
@@ -10,24 +11,19 @@ typedef long long Pair __attribute__((vector_size(16)));
 register Vec unit asm("vf0");
 
 struct Matrix;
-extern "C" void func_00441F40(Matrix *);
+extern "C" void Matrix_construct(Matrix *);
 
 struct Matrix {
     u128 x, y, z, w;
-    Matrix() { func_00441F40(this); }
-};
-
-/* The part of the player that moves it. */
-struct Mover {
-    virtual void move(const Matrix &m, s32 mode);
+    Matrix() { Matrix_construct(this); }
 };
 
 extern "C" {
 extern const u128 D_006F9B50, D_006F9B60;
 typedef s32 (*Handler)(u128 *, Entity *, u128);
-extern Handler D_006939F8[];
+extern Handler MGSBossPushHandlers[];
 Entity *getPlayer();
-s32 func_0054558C(MGSBossProcEntity *);
+s32 MGSBossProcEntity_findBoss(MGSBossProcEntity *);
 }
 
 static inline Matrix Translate(Vec t)
@@ -51,14 +47,14 @@ static inline Matrix Translate(Vec t)
 
 extern "C" void MGSBossProcEntity_interact(MGSBossProcEntity *self)
 {
-    if (func_0054558C(self)) {
+    if (MGSBossProcEntity_findBoss(self)) {
         Matrix place;
         Entity *player = getPlayer();
         player->getMatrix(D_006F9B50, &place);
         u128 point;
-        Handler handler = D_006939F8[self->bossKind];
+        Handler handler = MGSBossPushHandlers[self->bossKind];
         if (handler(&point, self->target, place.w)) {
-            ((Mover *)player->query(D_006F9B60))->move(Translate((Vec)point), 3);
+            ((ForcePart *)player->query(D_006F9B60))->push(Translate((Vec)point), 3);
         }
     }
 }

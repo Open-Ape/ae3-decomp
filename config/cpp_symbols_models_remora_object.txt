@@ -1,0 +1,9 @@
+// Constructors, destructors and methods of the classes in include/game/models/remora_object.h.
+_ZN5ModelC2Ev = 0x00267854; // type:func
+_ZN5ModelC1Ev = 0x00267888; // type:func
+_ZN5ModelD2Ev = 0x002678BC; // type:func
+_ZN5ModelD1Ev = 0x002678C4; // type:func
+_ZN16RemoraObjectImplC2ERKN4simd8OctawordEP5Model = 0x00268E7C; // type:func
+_ZN16RemoraObjectImplC1ERKN4simd8OctawordEP5Model = 0x002690A8; // type:func
+_ZZ13GetD_0072C6E0vE9debugDraw = 0x0072C6E0; // type:data
+_ZGVZ13GetD_0072C6E0vE9debugDraw = 0x0072C6C8; // type:data

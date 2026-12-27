@@ -1,15 +1,16 @@
 #include "common.h"
 #include "m2c_macros.h"
-s32 func_0023C8D0(s32, s32, s32, f32);
-void *func_00359F44();
+#include "game/entity/DropableEntity.h"
+s32 Animator_advance(s32, s32, s32, f32);
+void *Matrix_invert();
 void EntityStateMachine_update();
-s128 *func_0037A1CC();
-void func_00441F40();
+s128 *EntityTransform_makeMatrix();
+void Matrix_construct();
 typedef float v4sf __attribute__((vector_size(16)));
-v4sf *func_00441F70();
-extern f32 D_00635488;
+v4sf *Matrix_multiply();
+extern f32 game_pictureTime;
 
-void DropableEntity_update(void *arg0)
+void DropableEntity_update(DropableEntity *self)
 {
     s128 buffers[20];
     s128 *temp_s0;
@@ -21,36 +22,36 @@ void DropableEntity_update(void *arg0)
     void *temp_s5;
     void *temp_v0;
 
-    temp_s3 = arg0 + 0x200;
-    temp_s4 = arg0 + 0x1C0;
-    temp_s5 = arg0 + 0x350;
-    M2C_FIELD(arg0, f32 *, 0x414) = (f32)(M2C_FIELD(arg0, f32 *, 0x414) + D_00635488);
-    temp_s0 = func_0037A1CC(temp_s3);
-    func_00441F40(&buffers[4]);
-    func_00441F70(&buffers[4], temp_s4, temp_s0);
-    temp_s0_2 = func_0037A1CC(temp_s5);
-    func_00441F40(buffers);
-    func_00441F70(buffers, &buffers[4], temp_s0_2);
-    EntityStateMachine_update(M2C_FIELD(arg0, void ***, 0x410));
-    temp_s0_3 = func_0037A1CC(temp_s3);
-    func_00441F40(&buffers[8]);
-    func_00441F70(&buffers[8], temp_s4, temp_s0_3);
-    temp_s0_4 = func_0037A1CC(temp_s5);
-    func_00441F40(&buffers[4]);
-    func_00441F70(&buffers[4], &buffers[8], temp_s0_4);
-    func_00441F40(&buffers[16]);
-    temp_v0 = func_00359F44(&buffers[16], buffers);
+    temp_s3 = &self->carried.position;
+    temp_s4 = &self->base[0];
+    temp_s5 = &self->local.position;
+    self->time = (f32)(self->time + game_pictureTime);
+    temp_s0 = EntityTransform_makeMatrix(temp_s3);
+    Matrix_construct(&buffers[4]);
+    Matrix_multiply(&buffers[4], temp_s4, temp_s0);
+    temp_s0_2 = EntityTransform_makeMatrix(temp_s5);
+    Matrix_construct(buffers);
+    Matrix_multiply(buffers, &buffers[4], temp_s0_2);
+    EntityStateMachine_update((void **)self->states);
+    temp_s0_3 = EntityTransform_makeMatrix(temp_s3);
+    Matrix_construct(&buffers[8]);
+    Matrix_multiply(&buffers[8], temp_s4, temp_s0_3);
+    temp_s0_4 = EntityTransform_makeMatrix(temp_s5);
+    Matrix_construct(&buffers[4]);
+    Matrix_multiply(&buffers[4], &buffers[8], temp_s0_4);
+    Matrix_construct(&buffers[16]);
+    temp_v0 = Matrix_invert(&buffers[16], buffers);
     buffers[12] = M2C_FIELD(temp_v0, s128 *, 0);
     buffers[13] = M2C_FIELD(temp_v0, s128 *, 0x10);
     buffers[14] = M2C_FIELD(temp_v0, s128 *, 0x20);
     buffers[15] = M2C_FIELD(temp_v0, s128 *, 0x30);
-    func_00441F40(&buffers[8]);
-    func_00441F70(&buffers[8], &buffers[4], &buffers[12]);
-    M2C_FIELD(arg0, s128 *, 0x3D0) = buffers[8];
-    M2C_FIELD(arg0, s128 *, 0x3E0) = buffers[9];
-    M2C_FIELD(arg0, s128 *, 0x3F0) = buffers[10];
-    M2C_FIELD(arg0, s128 *, 0x400) = buffers[11];
-    if (M2C_FIELD(arg0, u8 *, 0x3C6) != 0) {
-        func_0023C8D0(M2C_FIELD(M2C_FIELD(arg0, void **, 0x3C0), s32 *, 0xFC), 0, 0, D_00635488);
+    Matrix_construct(&buffers[8]);
+    Matrix_multiply(&buffers[8], &buffers[4], &buffers[12]);
+    self->drag[0] = buffers[8];
+    self->drag[1] = buffers[9];
+    self->drag[2] = buffers[10];
+    self->drag[3] = buffers[11];
+    if (self->plays != 0) {
+        Animator_advance(M2C_FIELD(self->model, s32 *, 0xFC), 0, 0, game_pictureTime);
     }
 }

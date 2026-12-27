@@ -1,21 +1,21 @@
 #pragma interface
 #include "common.h"
 
-extern "C" void func_0052656C(void *) throw();
-extern "C" void func_005279AC(void *) throw();
+extern "C" void ConteEvent_destruct(void *) throw();
+extern "C" void ConteScreen_destruct(void *) throw();
 
-struct B_00275BC4 {
-    ~B_00275BC4() throw();
+struct Puppet {
+    ~Puppet() throw();
 };
 
 struct M60_00526E30 {
     unsigned char raw[0x250];
-    ~M60_00526E30() throw() { func_005279AC(this); }
+    ~M60_00526E30() throw() { ConteScreen_destruct(this); }
 };
 
 struct M2B0_00526E30 {
     unsigned char raw[0x2F8];
-    ~M2B0_00526E30() throw() { func_0052656C(this); }
+    ~M2B0_00526E30() throw() { ConteEvent_destruct(this); }
 };
 
 struct Entity {
@@ -30,7 +30,7 @@ struct ConteLauncherEntity : Entity {
     char *buf5A8;
     unsigned char pad5AC[8];
     s32 count;
-    B_00275BC4 **items;
+    Puppet **items;
     char *buf5BC;
 };
 

@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_b_PinkParam_load, ExdbTable_b_PinkParam_vtable, Exdbb_PinkParam_constructWithAllocator, Exdbb_PinkParam_getTypeName)

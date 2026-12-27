@@ -15,10 +15,10 @@ inline bool operator!=(const Iter &a, const Iter &b) { return a.base() != b.base
 static inline Iter begin(ReviveEntity *self) { return Iter((Elem *const &)self->begin); }
 static inline Iter end(ReviveEntity *self) { return Iter((Elem *const &)self->end); }
 
-extern "C" void func_00607874(s32);
+extern "C" void ReviveEntityPoint_draw(s32);
 
 extern "C" void ReviveEntity_draw(ReviveEntity *self)
 {
     for (Iter it = begin(self); it != end(self); ++it)
-        func_00607874(*it);
+        ReviveEntityPoint_draw(*it);
 }

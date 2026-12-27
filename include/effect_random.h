@@ -10,19 +10,19 @@ typedef float EffectVector __attribute__((vector_size(16)));
 
 #ifdef VERSION_SCPS_15096
 extern "C" {
-extern struct Random D_00698E48;
-f32 func_0036F4D4(struct Random *);
-EffectVector func_00359DE4();
+extern struct Random gameRandom;
+f32 Random_nextFloat(struct Random *);
+EffectVector randomVectorZeroToOne();
 }
-static inline f32 randomUnit() { return func_0036F4D4(&D_00698E48); }
-static inline EffectVector randomVector() { return func_00359DE4(); }
+static inline f32 randomUnit() { return Random_nextFloat(&gameRandom); }
+static inline EffectVector randomVector() { return randomVectorZeroToOne(); }
 #else
 extern "C" {
-f32 func_00168DAC();
-EffectVector func_00168DF0();
+f32 effects_random();
+EffectVector effects_randomVector();
 }
-static inline f32 randomUnit() { return func_00168DAC(); }
-static inline EffectVector randomVector() { return func_00168DF0(); }
+static inline f32 randomUnit() { return effects_random(); }
+static inline EffectVector randomVector() { return effects_randomVector(); }
 #endif
 
 #endif

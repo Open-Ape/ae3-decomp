@@ -1,12 +1,9 @@
 #include "common.h"
 #include "m2c_ee_packed.h"
+#include "game/entity/DropableEntity.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 typedef struct { s128 x, y, z, w; } Matrix;
-typedef struct {
-    u8 pad[0x3D0];
-    Matrix saved;
-} DropableEntity;
 
 s32 DropableEntity_getMatrix(DropableEntity *self, s32 unused, Matrix *out)
 {
@@ -21,16 +18,16 @@ s32 DropableEntity_getMatrix(DropableEntity *self, s32 unused, Matrix *out)
     s128 z;
 
     w = m2c_ee_pcpyud(0, m2c_ee_prot3w((s128)unit));
-    *out = self->saved;
+    *out = *(Matrix *)&self->drag;
     y = m2c_ee_pcpyud(w, 0);
     x = m2c_ee_prot3w(y);
     z = m2c_ee_prot3w(x);
 
-    self->saved.z = z;
-    self->saved.y = y;
+    self->drag[2] = z;
+    self->drag[1] = y;
     /* matching device: delay the X store until after Z. */
-    asm("" : "+r"(x) : "m"(self->saved.z));
-    self->saved.x = x;
-    self->saved.w = w;
+    asm("" : "+r"(x) : "m"(self->drag[2]));
+    self->drag[0] = x;
+    self->drag[3] = w;
     return 1;
 }

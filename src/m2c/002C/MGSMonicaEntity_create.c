@@ -5,7 +5,7 @@ typedef struct { s128 lo, hi; } Name;
 void *_Znwj(u32);
 void Entity_construct_base(void *, const void *, s32, const Name *, s32);
 Name Octaword_fromText(const char *);
-void func_0054AC58(void *, s32, s128, s128, s128, f32, f32, f32);
+void MGSMonicaCamera_construct(void *, s32, s128, s128, s128, f32, f32, f32);
 extern M2C_UNK **D_00693C80;
 extern M2C_UNK **D_00693C84;
 extern s32 D_00693C88;
@@ -30,7 +30,7 @@ M2C_UNK **MGSMonicaEntity_create(s32 arg0, s128 arg1, s128 arg2, s128 arg3, f32 
     }
 
     node = _Znwj(0xF0);
-    func_0054AC58(node, arg0, arg1, arg2, arg3, fparg0, fparg1, fparg2);
+    MGSMonicaCamera_construct(node, arg0, arg1, arg2, arg3, fparg0, fparg1, fparg2);
     M2C_UNK **result = D_00693C80;
     M2C_UNK **previous = D_00693C84;
     /* matching device: increment in t7 before restoring the first packed argument. */

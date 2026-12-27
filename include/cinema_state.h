@@ -1,7 +1,7 @@
 #ifndef CINEMA_STATE_H
 #define CINEMA_STATE_H
 
-/* The state of the cinema mode, for C and C++. A scene of this mode is a function. func_00132988 calls the current one
+/* The state of the cinema mode, for C and C++. A scene of this mode is a function. CinemaState_runPhase calls the current one
    once for each phase of a frame, and after phase 4, the last one, it goes on to the next scene if there is one. */
 
 #include "common.h"
@@ -11,8 +11,8 @@ typedef struct {
     void (*scene)(void);
     u8 pending;         /* the scene has not been called yet; start() tells this once */
     int phase;
-    void (*next)(void); /* set by func_0013296C */
-    u8 unk10;           /* set by func_001329F4 and read by func_001329FC */
+    void (*next)(void); /* set by CinemaState_setNext */
+    u8 unk10;           /* set by CinemaState_showScene and read by CinemaState_isSceneShown */
 } CinemaState;
 
 #ifdef __cplusplus
@@ -21,7 +21,7 @@ extern "C" {
 /* matching device: weak linkage preserves the conditional loads in the branch delay slots. */
 extern CinemaState *D_006A5A98 __attribute__((weak));
 extern void *_Znwj(unsigned int);
-extern void func_00132930(CinemaState *);
+extern void CinemaState_construct(CinemaState *);
 #ifdef __cplusplus
 }
 #endif
@@ -29,7 +29,7 @@ extern void func_00132930(CinemaState *);
 static inline CinemaState *cinema(void) {
     if (!D_006A5A98) {
         CinemaState *state = (CinemaState *)_Znwj(sizeof(CinemaState));
-        func_00132930(state);
+        CinemaState_construct(state);
         D_006A5A98 = state;
     }
     return D_006A5A98;

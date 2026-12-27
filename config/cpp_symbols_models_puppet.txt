@@ -1,0 +1,26 @@
+// Constructors, destructors, vtables and local statics of src/game/models/puppet.cpp.
+_ZN11PuppetGroupC2EP5Scene = 0x00274C30; // type:func
+_ZN11PuppetGroupC1EP5Scene = 0x00274D28; // type:func
+_ZN11PuppetGroupD2Ev = 0x00274E20; // type:func
+_ZN11PuppetGroupD1Ev = 0x00274E84; // type:func
+_ZN10PuppetLinkI11PuppetGroupED1Ev = 0x005194A0; // type:func
+_ZN10PuppetLinkI6PuppetED1Ev = 0x0051972C; // type:func
+_ZTV15PuppetGroupRing = 0x006AF668; // type:data
+_ZTV10PuppetRing = 0x006AF678; // type:data
+_ZZ12puppetGroupsvE6groups = 0x0072D488; // type:data
+_ZGVZ12puppetGroupsvE6groups = 0x0072C6A8; // type:data
+_ZN6PuppetC2EP6EntityN4simd6VectorES3_RKNS2_8OctawordES6_ = 0x00275344; // type:func
+_ZN6PuppetC1EP6EntityN4simd6VectorES3_RKNS2_8OctawordES6_ = 0x00275460; // type:func
+_ZN6PuppetC2EP6EntityRKN4simd8OctawordENS2_6VectorES6_S5_S5_ = 0x0027557C; // type:func
+_ZN6PuppetC1EP6EntityRKN4simd8OctawordENS2_6VectorES6_S5_S5_ = 0x00275688; // type:func
+_ZN6PuppetC2EP6EntityN4simd6VectorES3_RKNS2_8OctawordES6_S6_ = 0x00275794; // type:func
+_ZN6PuppetC1EP6EntityN4simd6VectorES3_RKNS2_8OctawordES6_S6_ = 0x002758AC; // type:func
+_ZN6PuppetC2EP6EntityRKN4simd8OctawordENS2_6VectorES6_S5_S5_S5_ = 0x002759C4; // type:func
+_ZN6PuppetC1EP6EntityRKN4simd8OctawordENS2_6VectorES6_S5_S5_S5_ = 0x00275AC4; // type:func
+_ZN6PuppetD2Ev = 0x00275BC4; // type:func
+_ZN6PuppetD1Ev = 0x00275C90; // type:func
+_ZZ20Puppet_getMotionNameE4none = 0x0073F840; // type:data
+_ZGVZ20Puppet_getMotionNameE4none = 0x0073F830; // type:data
+_ZZ16Puppet_getMatrixE6result = 0x0073F870; // type:data
+_ZGVZ16Puppet_getMatrixE6result = 0x0073F860; // type:data
+_ZN4TurnC1Ev = 0x00441F40; // type:func

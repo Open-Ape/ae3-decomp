@@ -19,8 +19,9 @@ handles instructions as 32-bit values; with the change, 24 more functions are id
 that matched before is lost, while making `long` itself 32 bits (`-mlong32`, or `lu_mem` as `unsigned int`) breaks
 dozens of others. In `lmem.c`, the game counts the bytes Lua has allocated:
 after each `l_realloc` it adds the size change to a global `int`, and a small function right after `luaM_growaux`
-returns it. Their original names are unknown, so they are named after their addresses (`D_0072C600`,
-`func_003EAF48`). The counter is read through `$gp`, and the short strings, the 8-byte `luaO_nilobject` and the pointer
+returns it. Their original names are unknown: the variable is named after its address (`D_0072C600`),
+the function after what it does
+(`luaMem_getAllocatedBytes`). The counter is read through `$gp`, and the short strings, the 8-byte `luaO_nilobject` and the pointer
 tables of up to 8 bytes lie in `.sdata`: Lua was built with `-G8`. Every change is marked `ae3-decomp:` in its file.
 
 The game's float divisions load the divisor before the dividend (`OP_DIV` in `luaV_execute`, and `Arith`): that is

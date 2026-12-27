@@ -9,9 +9,9 @@ enum {
     ARENA_CURSOR = 5, ARENA_TOP = 6
 };
 
-extern s32 func_003B90B0(void *work, void *node);
-extern s32 func_003B9158(void *work, void *node);
-extern s32 func_003B9270(void *work, void *node);
+extern s32 DrawQueueNode_linkSetupCall(void *work, void *node);
+extern s32 DrawQueueNode_linkPacketWithSetup(void *work, void *node);
+extern s32 DrawQueueNode_linkPacket(void *work, void *node);
 
 static inline u32 *reserve_node(u32 *arena, u32 bytes)
 {
@@ -28,7 +28,7 @@ static inline void advance_tail(volatile u32 *queue, u32 *node)
     queue[QUEUE_COUNT]++;
 }
 
-u32 func_003B8740(u32 *queue, u32 key)
+u32 DrawQueue_beginUnalignedPlainPacket(u32 *queue, u32 key)
 {
     u32 *arena = (u32 *)queue[QUEUE_ARENA];
     u32 *node = reserve_node(arena, 16);
@@ -42,7 +42,7 @@ u32 func_003B8740(u32 *queue, u32 key)
     return cursor;
 }
 
-u32 func_003B87A0(u32 *queue, u32 key, s32 slot, u32 address)
+u32 DrawQueue_beginPacketWithSetup(u32 *queue, u32 key, s32 slot, u32 address)
 {
     u32 *arena = (u32 *)queue[QUEUE_ARENA];
     u32 *node = reserve_node(arena, 32);
@@ -55,7 +55,7 @@ u32 func_003B87A0(u32 *queue, u32 key, s32 slot, u32 address)
     node[NODE_SLOT] = slot;
     node[NODE_ADDRESS] = address;
     node[NODE_NEXT_ADDRESS] = cursor;
-    node[NODE_CALLBACK] = (u32)func_003B9158;
+    node[NODE_CALLBACK] = (u32)DrawQueueNode_linkPacketWithSetup;
     node[NODE_KEY] = key;
     node[NODE_DMA] = 0;
     u32 *previous = (u32 *)queue[QUEUE_TAIL];
@@ -64,7 +64,7 @@ u32 func_003B87A0(u32 *queue, u32 key, s32 slot, u32 address)
     return cursor;
 }
 
-u32 func_003B8958(u32 *queue, u32 key, s32 slot)
+u32 DrawQueue_beginUnalignedPacket(u32 *queue, u32 key, s32 slot)
 {
     u32 *arena = (u32 *)queue[QUEUE_ARENA];
     u32 *node = reserve_node(arena, 32);
@@ -72,7 +72,7 @@ u32 func_003B8958(u32 *queue, u32 key, s32 slot)
     u32 cursor = arena[ARENA_CURSOR];
     node[NODE_SLOT] = slot;
     ((volatile u32 *)node)[NODE_ADDRESS] = cursor;
-    node[NODE_CALLBACK] = (u32)func_003B9270;
+    node[NODE_CALLBACK] = (u32)DrawQueueNode_linkPacket;
     node[NODE_KEY] = key;
     u32 *previous = (u32 *)queue[QUEUE_TAIL];
     ((volatile u32 *)node)[NODE_DMA] = 0;
@@ -81,13 +81,13 @@ u32 func_003B8958(u32 *queue, u32 key, s32 slot)
     return cursor;
 }
 
-void func_003B9530(u32 *queue, u32 key, s32 slot, u32 address)
+void DrawQueue_addSetupCall(u32 *queue, u32 key, s32 slot, u32 address)
 {
     u32 *arena = (u32 *)queue[QUEUE_ARENA];
     u32 *node = reserve_node(arena, 32);
     node[NODE_SLOT] = slot;
     node[NODE_ADDRESS] = address;
-    node[NODE_CALLBACK] = (u32)func_003B90B0;
+    node[NODE_CALLBACK] = (u32)DrawQueueNode_linkSetupCall;
     node[NODE_KEY] = key;
     u32 *previous = (u32 *)queue[QUEUE_TAIL];
     node[NODE_DMA] = 0;
@@ -95,7 +95,7 @@ void func_003B9530(u32 *queue, u32 key, s32 slot, u32 address)
     advance_tail(queue, node);
 }
 
-void func_003B9578(u32 *queue, u32 key, s32 slot, u32 address, u32 next, u32 tail)
+void DrawQueue_addPacketWithSetup(u32 *queue, u32 key, s32 slot, u32 address, u32 next, u32 tail)
 {
     u32 *arena = (u32 *)queue[QUEUE_ARENA];
     u32 *node = reserve_node(arena, 32);
@@ -103,7 +103,7 @@ void func_003B9578(u32 *queue, u32 key, s32 slot, u32 address, u32 next, u32 tai
     node[NODE_ADDRESS] = address;
     node[NODE_NEXT_ADDRESS] = next;
     node[NODE_TAIL] = tail;
-    node[NODE_CALLBACK] = (u32)func_003B9158;
+    node[NODE_CALLBACK] = (u32)DrawQueueNode_linkPacketWithSetup;
     node[NODE_KEY] = key;
     u32 *previous = (u32 *)queue[QUEUE_TAIL];
     node[NODE_DMA] = 0;

@@ -18,13 +18,13 @@
  ***************************************************************/
 
 /* newlib mprec.c. The shared powers of ten also appear in _strtod_r. */
-extern const double D_0072B1E8[];
+extern const double __mprec_tens[];
 
 double _mprec_log10(int digits)
 {
     double value = 1.0;
     if (digits < 24)
-        return D_0072B1E8[digits];
+        return __mprec_tens[digits];
     while (digits > 0) {
         value *= 10;
         digits--;

@@ -43,17 +43,17 @@ struct VBindingState {
 };
 
 extern "C" {
-f32 func_004748AC(s128, s128);
-s128 func_0044BE04(s128);
-s128 func_0044C3C8(s128, f32);
-void func_00441F40(Matrix *);
+f32 Vector_dot(s128, s128);
+s128 simd_normalize(s128);
+s128 simd_withW(s128, f32);
+void Matrix_construct(Matrix *);
 /* matching device: the vector arguments of the math helpers are declared as quadwords, which keeps them in general registers. */
-Matrix *func_00359E74(Matrix *, s128);
-Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
-s128 func_00468E24(Matrix *, s128);
-Matrix func_0060C088(Joint *);
-u32 func_0060DFA0(Track *, f32);
-void func_0060DFF0(NodeList *, u32);
+Matrix *Matrix_fromQuaternion(Matrix *, s128);
+Matrix *Matrix_multiply(Matrix *, const Matrix *, const Matrix *);
+s128 multiplyMatrixVector(Matrix *, s128);
+Matrix RopeEntity_makeLineMatrix(Joint *);
+u32 RopeEntity_getSegmentIndexAt(Track *, f32);
+void vector_checkIndex_RopeEntitySegment(NodeList *, u32);
 }
 
 
@@ -77,15 +77,15 @@ static inline s128 packLowFirst(f32 x, f32 y, f32 z, f32 w)
 /* The rotation that turns one direction into the other. */
 static inline s128 Rotation(s128 from, s128 to)
 {
-    f32 dot = func_004748AC(from, to) + 1.0f;
+    f32 dot = Vector_dot(from, to) + 1.0f;
     f32 s = __builtin_sqrtf(dot + dot);
     Vec axis = Scale(Cross((Vec)from, (Vec)to), 1.0f / s);
-    return func_0044C3C8((s128)axis, s * 0.5f);
+    return simd_withW((s128)axis, s * 0.5f);
 }
 
 static inline Matrix &Translation(s128 t, Matrix &m)
 {
-    func_00441F40(&m);
+    Matrix_construct(&m);
     /* The two masked moves write all four lanes. */
     Vec w;
     w = __builtin_mips5900_vmove(7, (Vec)t, w);
@@ -104,8 +104,8 @@ static inline Matrix &Translation(s128 t, Matrix &m)
 static inline Matrix RotationMatrix(s128 rotation)
 {
     Matrix m;
-    func_00441F40(&m);
-    return *func_00359E74(&m, rotation);
+    Matrix_construct(&m);
+    return *Matrix_fromQuaternion(&m, rotation);
 }
 
 
@@ -123,26 +123,26 @@ extern "C" void VBindingState_onPreDraw(VBindingState *self)
     {
         Track *line = self->track;
         f32 length = self->distance;
-        Vec heading = (Vec)func_0044BE04(raw(Sub((Vec)line->end, (Vec)line->origin)));
+        Vec heading = (Vec)simd_normalize(raw(Sub((Vec)line->end, (Vec)line->origin)));
         self->position = raw(Add((Vec)line->origin, Scale(heading, length)));
     }
     f32 distance = self->distance;
     Track *track = self->track;
     Matrix &out = track->matrix;
-    u32 i = func_0060DFA0(track, distance);
+    u32 i = RopeEntity_getSegmentIndexAt(track, distance);
     u32 next = i + 1;
     s128 from, to;
     {
-        func_0060DFF0(&track->nodes, i);
+        vector_checkIndex_RopeEntitySegment(&track->nodes, i);
         Node *node = track->nodes[i];
-        Matrix m = func_0060C088(node->joint);
-        from = func_00468E24(&m, func_0044C3C8(node->offset, 1.0f));
+        Matrix m = RopeEntity_makeLineMatrix(node->joint);
+        from = multiplyMatrixVector(&m, simd_withW(node->offset, 1.0f));
     }
     if (next < (u32)(track->nodes.end - track->nodes.begin)) {
-        func_0060DFF0(&track->nodes, next);
+        vector_checkIndex_RopeEntitySegment(&track->nodes, next);
         Node *node = track->nodes[next];
-        Matrix m = func_0060C088(node->joint);
-        to = func_00468E24(&m, func_0044C3C8(node->offset, 1.0f));
+        Matrix m = RopeEntity_makeLineMatrix(node->joint);
+        to = multiplyMatrixVector(&m, simd_withW(node->offset, 1.0f));
     } else
         to = track->end;
     f32 t = Remainder(distance, track->interval) / track->interval;
@@ -152,11 +152,11 @@ extern "C" void VBindingState_onPreDraw(VBindingState *self)
         place = Translation(point, scratch);
     }
     s128 forward = packLowFirst(0.0f, 0.0f, 1.0f, 1.0f);
-    s128 ahead = func_0044BE04(raw(Sub((Vec)self->track->end, (Vec)self->track->origin)));
+    s128 ahead = simd_normalize(raw(Sub((Vec)self->track->end, (Vec)self->track->origin)));
     {
         Matrix turn = RotationMatrix(Rotation(forward, ahead));
-        func_00441F40(&result);
-        func_00441F70(&result, &place, &turn);
+        Matrix_construct(&result);
+        Matrix_multiply(&result, &place, &turn);
     }
     out = result;
 }

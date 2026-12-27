@@ -1,6 +1,7 @@
 /* matching device: -mvu0-use-vf1-vf31 for the vector math. */
 #include "game/entity/HangerEntity.h"
 #include "m2c_ee_packed.h"
+#include "name_compare.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 typedef int v4si __attribute__((vector_size(16)));
@@ -10,10 +11,10 @@ typedef long long v2di __attribute__((vector_size(16)));
 register Vec unit asm("vf0");
 
 struct Matrix;
-extern "C" void func_00441F40(void *);
+extern "C" void Matrix_construct(void *);
 struct Matrix {
     s128 r[4];
-    Matrix() { func_00441F40(this); }
+    Matrix() { Matrix_construct(this); }
 };
 struct Name {
     s128 lo, hi;
@@ -24,31 +25,23 @@ extern "C" {
 extern s128 D_00718910, D_00718920;
 extern const char D_00718870[], D_007188A0[];
 extern Vec D_00745140;
-void func_0037D93C(void *, const char *);
+void MessagePipe_sendText(void *, const char *);
 Entity *getPlayer();
-Name func_00378974(void *);
+Name EntityStateMachine_getStateName(void *);
 Name Octaword_fromText(const char *);
-s128 func_0044BD3C(f32, f32, f32, f32);
-f32 func_0044C39C(s128);
-f32 func_0044C3A8(s128);
-f32 func_0044C3B8(s128);
-s128 func_0044C3C8(s128, f32);
-s128 func_0044C3DC(s128, s128);
+s128 simd_Vector_make(f32, f32, f32, f32);
+f32 simd_getX(s128);
+f32 simd_getY(s128);
+f32 simd_getZ(s128);
+s128 simd_withW(s128, f32);
+s128 simd_multiplyQuaternions(s128, s128);
 f32 fastSin(f32);
 f32 fastCos(f32);
-Matrix *func_00359E74(Matrix *, s128);
-void func_00441F70(Matrix *, const void *, const void *);
+Matrix *Matrix_fromQuaternion(Matrix *, s128);
+void Matrix_multiply(Matrix *, const void *, const void *);
 }
 
-static inline s32 same(s128 a, s128 b)
-{
-    s32 r;
-    s128 t = m2c_ee_pceqw(a, b);
-    /* matching device: reduce all four equality lanes to one flag. */
-    __asm__("ppach %0,$0,%1\n\tnor %0,$0,%0\n\tsltiu %0,%0,1" : "=r"(r) : "r"(t));
-    return r;
-}
-inline s32 Name::operator==(const Name &o) const { return same(lo, o.lo) && same(hi, o.hi); }
+inline s32 Name::operator==(const Name &o) const { return sameName(lo, o.lo) && sameName(hi, o.hi); }
 
 static inline Vec sub(Vec a, Vec b) { return __builtin_mips5900_vsub(15, a, b, a); }
 static inline Vec add(Vec a, Vec b) { return __builtin_mips5900_vadd(15, a, b, a); }
@@ -92,19 +85,19 @@ static inline s128 axisAngle(s128 axis, f32 rad)
     f32 half = rad * 0.5f;
     f32 s = fastSin(half);
     Vec v = __builtin_mips5900_vmulf(15, (Vec)axis, s, __builtin_mips5900_vpromotef(s));
-    return func_0044C3C8((s128)v, fastCos(half));
+    return simd_withW((s128)v, fastCos(half));
 }
 static inline s128 euler(s128 a)
 {
-    s128 x = axisAngle(func_0044BD3C(1.0f, 0.0f, 0.0f, 0.0f), func_0044C39C(a));
-    s128 y = axisAngle(func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f), func_0044C3A8(a));
-    s128 z = axisAngle(func_0044BD3C(0.0f, 0.0f, 1.0f, 0.0f), func_0044C3B8(a));
-    return func_0044C3DC(func_0044C3DC(z, y), x);
+    s128 x = axisAngle(simd_Vector_make(1.0f, 0.0f, 0.0f, 0.0f), simd_getX(a));
+    s128 y = axisAngle(simd_Vector_make(0.0f, 1.0f, 0.0f, 0.0f), simd_getY(a));
+    s128 z = axisAngle(simd_Vector_make(0.0f, 0.0f, 1.0f, 0.0f), simd_getZ(a));
+    return simd_multiplyQuaternions(simd_multiplyQuaternions(z, y), x);
 }
 static inline Matrix rotation(s128 q)
 {
     Matrix m;
-    return *func_00359E74(&m, q);
+    return *Matrix_fromQuaternion(&m, q);
 }
 static inline Matrix translation(Vec t)
 {
@@ -128,19 +121,19 @@ static inline Matrix translation(Vec t)
 static inline Matrix operator*(const Matrix &a, const Matrix &b)
 {
     Matrix r;
-    func_00441F70(&r, &a, &b);
+    Matrix_multiply(&r, &a, &b);
     return r;
 }
 
 extern "C" bool HangerEntity_getMatrix(HangerEntity *self, s128 key, Matrix *out)
 {
-    if (same(key, D_00718910)) {
-        func_0037D93C(self->messages, D_00718870);
+    if (sameName(key, D_00718910)) {
+        MessagePipe_sendText(self->messages, D_00718870);
         Matrix m;
         Entity *player = getPlayer();
         player->getMatrix((u128)D_00718920, &m);
         m.r[3] = m2c_ee_vec4_bits(0.0f, 0.0f, 0.0f, 0.0f);
-        if (!(func_00378974(self->states) == Octaword_fromText(D_007188A0))) {
+        if (!(EntityStateMachine_getStateName(self->states) == Octaword_fromText(D_007188A0))) {
             Vec side = normalize(cross(normalize(sub(self->right, self->left)),
                                        (Vec)m2c_ee_vec4_bits(0.0f, 1.0f, 0.0f, 1.0f)));
             if (dot(side, transform(m, (Vec)m2c_ee_vec4_bits(0.0f, 0.0f, 1.0f, 0.0f))) > 0.0f)

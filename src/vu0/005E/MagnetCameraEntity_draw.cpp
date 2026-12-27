@@ -13,18 +13,18 @@ struct View {
 
 extern "C" {
 s32 isDebugDisplayOn();
-void func_00379EF8(Bounds *, s128, s32);
-s128 func_0037A948();
-s128 func_0037A350(Bounds *);
-void func_003791FC(s128, s128, s128, s128);
-View *func_003216BC();
-Matrix *func_0037A1CC(Bounds *);
-void func_00441F40(Matrix *);
-Matrix *func_00359F44(Matrix *, const Matrix *);
-s128 func_0044C3C8(s128, f32);
-s128 func_00468E24(const Matrix *, s128);
-s128 func_0047DACC(s128, f32);
-void func_003794F8(s128, s128, f32);
+void EntityTransform_drawBox(Bounds *, s128, s32);
+s128 getPlayerPosition();
+s128 EntityTransform_getPlaneNormal(Bounds *);
+void drawDebugArrow(s128, s128, s128, s128);
+View *playerCamera_find();
+Matrix *EntityTransform_makeMatrix(Bounds *);
+void Matrix_construct(Matrix *);
+Matrix *Matrix_invert(Matrix *, const Matrix *);
+s128 simd_withW(s128, f32);
+s128 multiplyMatrixVector(const Matrix *, s128);
+s128 Vector_withHeight(s128, f32);
+void drawDebugSphere(s128, s128, f32);
 void EntityStateMachine_draw(void *);
 }
 
@@ -45,8 +45,8 @@ static inline bool above(f32 value, f32 limit)
 static inline Matrix inverse(const Matrix &m)
 {
     Matrix tmp;
-    func_00441F40(&tmp);
-    return *func_00359F44(&tmp, &m);
+    Matrix_construct(&tmp);
+    return *Matrix_invert(&tmp, &m);
 }
 
 static inline s128 scale(s128 v, f32 k)
@@ -64,16 +64,16 @@ static inline s128 add(s128 a, s128 b)
 extern "C" void MagnetCameraEntity_draw(MagnetCameraEntity *self)
 {
     if ((u8)isDebugDisplayOn()) {
-        func_00379EF8(&self->plane, color4(1.0f, 0.0f, 0.0f, 1.0f), 0);
-        func_00379EF8(&self->area, above(self->touchTime, 0.1f) ? color4(1.0f, 0.0f, 1.0f, 1.0f)
+        EntityTransform_drawBox(&self->plane, color4(1.0f, 0.0f, 0.0f, 1.0f), 0);
+        EntityTransform_drawBox(&self->area, above(self->touchTime, 0.1f) ? color4(1.0f, 0.0f, 1.0f, 1.0f)
                                                        : color4(0.0f, 1.0f, 0.0f, 1.0f), 0);
-        func_003791FC(func_0037A948(), add(func_0037A948(), scale(func_0037A350(&self->plane), 20.0f)), color4(0.0f, 0.0f, 1.0f, 1.0f), color4(1.0f, 1.0f, 1.0f, 1.0f));
+        drawDebugArrow(getPlayerPosition(), add(getPlayerPosition(), scale(EntityTransform_getPlaneNormal(&self->plane), 20.0f)), color4(0.0f, 0.0f, 1.0f, 1.0f), color4(1.0f, 1.0f, 1.0f, 1.0f));
         s128 color = color4(1.0f, 0.0f, 0.0f, 1.0f);
-        View *view = func_003216BC();
-        Matrix m = *func_0037A1CC(&self->plane);
+        View *view = playerCamera_find();
+        Matrix m = *EntityTransform_makeMatrix(&self->plane);
         Matrix inv = inverse(m);
-        s128 local = func_00468E24(&inv, func_0044C3C8(func_0044C3C8(view->position, 1.0f), 1.0f));
-        func_003794F8(func_00468E24(&m, func_0047DACC(local, 0.0f)), color, 15.0f);
+        s128 local = multiplyMatrixVector(&inv, simd_withW(simd_withW(view->position, 1.0f), 1.0f));
+        drawDebugSphere(multiplyMatrixVector(&m, Vector_withHeight(local, 0.0f)), color, 15.0f);
     }
     EntityStateMachine_draw(self->states);
 }

@@ -35,19 +35,19 @@ struct Item {
 
 extern "C" {
 extern const Name D_0071BD80;
-s32 func_0037A8AC(Entity *);
-void *func_00271764(void);
-void func_003714F4(void *, Name *, void *);
+s32 entity_existsAndIsPlayer(Entity *);
+void *getAreaValues(void);
+void Variables_setText(void *, Name *, void *);
 }
 
-/* Passes the name D_0071BD80 and item shape >> 8 (vector::at) to func_003714F4 when the player touches it. */
+/* Passes the name D_0071BD80 and item shape >> 8 (vector::at) to Variables_setText when the player touches it. */
 extern "C" void ReviveEntity_onTouch(ReviveEntity *self, Entity *other, s32, s32 shape)
 {
-    if (func_0037A8AC(other) == 0)
+    if (entity_existsAndIsPlayer(other) == 0)
         return;
     s32 index = shape >> 8;
-    void *target = func_00271764();
+    void *target = getAreaValues();
     Name name;
     name = D_0071BD80;
-    func_003714F4(target, &name, ((vector<Item *> &)self->begin).at(index)->data);
+    Variables_setText(target, &name, ((vector<Item *> &)self->begin).at(index)->data);
 }

@@ -29,7 +29,7 @@ void uw_init_context_1(struct _Unwind_Context *context, void *outer_cfa, void *o
 long uw_install_context_1(struct _Unwind_Context *current, struct _Unwind_Context *target);
 _Unwind_Reason_Code _Unwind_RaiseException_Phase2(struct _Unwind_Exception *exc, struct _Unwind_Context *context);
 _Unwind_Reason_Code _Unwind_ForcedUnwind_Phase2(struct _Unwind_Exception *exc, struct _Unwind_Context *context);
-void func_00428B28(void) __attribute__((noreturn));
+void abort(void) __attribute__((noreturn));
 
 #define uw_init_context(CONTEXT)                                                   \
     do {                                                                           \
@@ -58,7 +58,7 @@ void _Unwind_Resume(struct _Unwind_Exception *exc)
         code = _Unwind_ForcedUnwind_Phase2(exc, &cur_context);
 
     if (code != _URC_INSTALL_CONTEXT)
-        func_00428B28();
+        abort();
 
     uw_install_context(&this_context, &cur_context);
 }

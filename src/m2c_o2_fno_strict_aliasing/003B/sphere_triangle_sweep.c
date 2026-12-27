@@ -17,7 +17,7 @@ typedef struct {
 } Sweep;
 
 extern f32 D_0069A4B0;
-f32 func_003C17B0(const Vector, const Vector, const Vector, const Vector, f32 *, f32 *);
+f32 i3d_distanceSqSegmentSegment(const Vector, const Vector, const Vector, const Vector, f32 *, f32 *);
 
 /* matching device: the query keeps its vectors in fixed VU0 registers between
  * the helpers below, as the library does.
@@ -174,7 +174,7 @@ static inline void pointOnEdge(Vector out, const Vector edge, const Vector verte
 
 /* Tests a moving sphere against a triangle: first the face, then its three edges. The low bits
  * of the reported ID distinguish the face, a vertex and the interior of an edge. */
-s32 func_003BEE20(const Sweep *sweep, const u16 *indices, const Vector *vertices, Contact *contact, u32 id, u8 twoSided)
+s32 i3d_queryTriangleSphereAlongSegment(const Sweep *sweep, const u16 *indices, const Vector *vertices, Contact *contact, u32 id, u8 twoSided)
 {
     Vector normal, edges[3], point;
     f32 along, near;
@@ -211,7 +211,7 @@ s32 func_003BEE20(const Sweep *sweep, const u16 *indices, const Vector *vertices
             crossLength(&length, edges[i]);
             if (length < D_0069A4B0)
                 continue;
-            if (func_003C17B0(vertices[indices[i]], edges[i], sweep->origin, sweep->delta, &along, &near) <= radius2) {
+            if (i3d_distanceSqSegmentSegment(vertices[indices[i]], edges[i], sweep->origin, sweep->delta, &along, &near) <= radius2) {
                 s32 feature = i;
                 if (along != 0.0f && along != 1.0f)
                     feature = i | 0x10;

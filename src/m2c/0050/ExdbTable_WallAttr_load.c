@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_WallAttr_load, ExdbTable_WallAttr_vtable, ExdbWallAttr_constructWithAllocator, ExdbWallAttr_getTypeName)

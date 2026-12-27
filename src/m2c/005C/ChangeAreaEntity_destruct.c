@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-void func_0037D6B8();
+void MessagePipe_destruct();
 struct Name;
-struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);
+struct Matrix_00277E6C Puppet_markMatrixByName(void *, const struct Name *);
 extern M2C_UNK ChangeAreaEntity_vtable;
 extern M2C_UNK Entity_vtable;
 
@@ -12,8 +12,8 @@ void ChangeAreaEntity_destruct(M2C_UNK **arg0) {
 
     var_s0 = arg0;
     *var_s0 = &ChangeAreaEntity_vtable;
-    func_0037D6B8((u8 *)arg0 + 0x1e8);
-    func_00381D38((u8 *)var_s0 + 0x1e4);
+    MessagePipe_destruct((u8 *)arg0 + 0x1e8);
+    EntitySwitches_destruct((u8 *)var_s0 + 0x1e4);
     *var_s0 = &Entity_vtable;
     return;
 }

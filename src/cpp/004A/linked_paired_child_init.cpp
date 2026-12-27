@@ -140,28 +140,28 @@ struct Self {
 
 extern "C" {
 extern s64 D_006A2F28;
-extern const u8 D_006A6A80[], D_006A6A90[], D_006A6AA8[], D_006A6AC0[], D_006A6B20[], D_006A8908[], D_006A8A50[],
-    D_006ABAB0[], D_006ABBA0[], D_006ABBF8[], D_006ABC50[], D_006ABC90[], D_006ABCA0[], D_006ABCB0[], D_006ABCC0[],
-    D_006ABCD8[], D_006ABCF0[], D_006ABD00[], D_006ABD18[], D_006ABD30[], D_006ABD48[], D_006ABD60[], D_006ABD78[];
+extern const u8 enemy_SignalHandler_vtable[], enemy_MoveGuide_vtable[], enemy_ActionListener_vtable[], enemy_ActionLogTracer_vtable[], enemy_ActionTracer_vtable[], monkey_rider_Tracer_vtable[], hit_level_Tracer_vtable[],
+    PowerLoader_vtable[], PowerLoaderSpinHammer_vtable[], PowerLoaderShoot_vtable[], PowerLoaderHitLevel_vtable[], PowerLoaderWallListener_vtable[], PowerLoaderPlayerInReach_vtable[], PowerLoaderPlayerSeen_vtable[], PowerLoaderFlashEnd_vtable[],
+    PowerLoaderJumpEnd_vtable[], PowerLoaderCommands_vtable[], PowerLoaderAnimEnd_vtable[], PowerLoaderRetreatGuide_vtable[], PowerLoaderMoveGuide_vtable[], PowerLoaderMoveEnd_vtable[], PowerLoaderTimerEnd_vtable[], PowerLoaderEnemyPart_vtable[];
 extern s64 D_0072C830, D_0072C840, D_0072C850, D_0072C8A8, D_0072C8C0, D_0072C8E0, D_0072C8E8, D_0072C900, D_0072CC78,
     D_0072D2D8;
 extern Handler D_0072C998, D_0072C9F0, D_0072CA40, D_0072CAF8, D_0072CB10, D_0072CB88, D_0072CC60, D_0072CC68,
     D_0072D138, D_0072D230;
-void func_0017CCB8(void *);
-void func_0017E008(void *);
-void func_0017E1A8(void *);
-void func_0017EA10(void *);
-void func_0017ECBC(void *);
-void func_0017F0E8(void *);
-void func_00441F40(void *);
-void func_004432CC(void *);
-void *func_004A0EE0(void);
-void func_004A14F0(Item *);
-void func_004B4D94(Entry *);
-void func_004B4DFC(void *);
-void *func_004B4ED4(void);
-void *func_004B585C(void);
-void func_004B58AC(void *);
+void ClutAnimation_construct(void *);
+void enemy_Timer_construct(void *);
+void enemy_Move_construct(void *);
+void enemy_Jump_construct(void *);
+void enemy_Anim_construct(void *);
+void enemy_Flash_construct(void *);
+void Matrix_construct(void *);
+void boss_HitHistory_construct(void *);
+void *enemy_ActionMachine_initialState(void);
+void Zenmai_construct(Item *);
+void SoftBall_construct(Entry *);
+void NavMover_construct(void *);
+void *hit_level_Machine_initialState(void);
+void *monkey_rider_Machine_initialState(void);
+void enemy_MonkeyRider_construct(void *);
 }
 
 /* matching device: a function-local static is guarded by the first byte of a 64-bit flag. The original names do not
@@ -180,14 +180,14 @@ void func_004B58AC(void *);
  * changes which addresses are formed again later. */
 static inline Handler *orShared(Handler *own)
 {
-    INIT_SHARED(D_0072C8A8, D_0072C9F0, D_006A6B20)
+    INIT_SHARED(D_0072C8A8, D_0072C9F0, enemy_ActionTracer_vtable)
     return own ? own : &D_0072C9F0;
 }
 
 #define INIT_LINK(link) \
     link.target = 0; \
     link.handler = orShared(0); \
-    link.id = func_004A0EE0();
+    link.id = enemy_ActionMachine_initialState();
 
 /* Stores the object's own handler, or the shared one when there is none. */
 #define SET_HANDLER(field, own, guard, object, table) \
@@ -226,84 +226,84 @@ static inline Handler *orShared(Handler *own)
         (*(const ChildMethods **)&self->child)->connect(part, to); \
     }
 
-extern "C" void func_004AC8EC(Self *self, Self *owner)
+extern "C" void PowerLoader_construct(Self *self, Self *owner)
 {
-    self->base.vtable = D_006ABAB0;
+    self->base.vtable = PowerLoader_vtable;
     self->count = 0;
-    INIT_PORT(self->port8, D_006ABD78)
+    INIT_PORT(self->port8, PowerLoaderEnemyPart_vtable)
     self->value10 = 0;
     self->values14[0] = 0;
     self->values14[1] = 0;
     self->values14[2] = 0;
     self->values14[3] = 0;
-    func_00441F40(self->matrix);
+    Matrix_construct(self->matrix);
     self->value78 = 0;
     self->value7C = 0;
-    func_004432CC(self->table);
+    boss_HitHistory_construct(self->table);
     s64 id = D_006A2F28++;
     self->scale = 0.0f;
     self->position = 0;
     self->direction = 0;
     self->rotation = 0;
     self->id = id;
-    func_004B4DFC(self->body360);
-    INIT_PORT(self->port3D0, D_006ABC90)
+    NavMover_construct(self->body360);
+    INIT_PORT(self->port3D0, PowerLoaderWallListener_vtable)
 
     Child *child0 = &self->child0;
-    func_0017E1A8(child0);
-    INIT_PORT(self->port450, D_006ABD48)
+    enemy_Move_construct(child0);
+    INIT_PORT(self->port450, PowerLoaderMoveEnd_vtable)
     self->port450.value = 0;
-    INIT_PORT(self->port45C, D_006ABD30)
+    INIT_PORT(self->port45C, PowerLoaderMoveGuide_vtable)
     INIT_LINK(self->link464)
     Child *child1 = &self->child1;
-    func_0017E1A8(child1);
-    INIT_PORT(self->port4E0, D_006ABD48)
+    enemy_Move_construct(child1);
+    INIT_PORT(self->port4E0, PowerLoaderMoveEnd_vtable)
     self->port4E0.value = 0;
-    INIT_PORT(self->port4EC, D_006ABD18)
+    INIT_PORT(self->port4EC, PowerLoaderRetreatGuide_vtable)
     INIT_LINK(self->link4F4)
     Child *child2 = &self->child2;
-    func_0017ECBC(child2);
-    INIT_PORT(self->port52C, D_006ABD00)
+    enemy_Anim_construct(child2);
+    INIT_PORT(self->port52C, PowerLoaderAnimEnd_vtable)
     self->port52C.value = 0;
-    INIT_PORT(self->port538, D_006ABCF0)
+    INIT_PORT(self->port538, PowerLoaderCommands_vtable)
     INIT_LINK(self->link540)
     Child *child3 = &self->child3;
-    func_0017EA10(child3);
-    INIT_PORT(self->port574, D_006ABCD8)
+    enemy_Jump_construct(child3);
+    INIT_PORT(self->port574, PowerLoaderJumpEnd_vtable)
     self->port574.value = 0;
     INIT_LINK(self->link580)
     Child *child4 = &self->child4;
-    func_0017F0E8(child4);
-    INIT_PORT(self->port5A4, D_006ABCC0)
+    enemy_Flash_construct(child4);
+    INIT_PORT(self->port5A4, PowerLoaderFlashEnd_vtable)
     self->port5A4.value = 0;
     INIT_LINK(self->link5B0)
     Child *child5 = &self->child5;
-    func_0017E008(child5);
-    INIT_PORT(self->port5D0, D_006ABD60)
+    enemy_Timer_construct(child5);
+    INIT_PORT(self->port5D0, PowerLoaderTimerEnd_vtable)
     self->port5D0.value = 0;
     /* matching device: this link address stays in a variable until the link is connected. */
     Link *link6 = &self->link5DC;
     INIT_LINK((*link6))
     Child *child6 = &self->child6;
-    func_0017E008(child6);
-    INIT_PORT(self->port5FC, D_006ABD60)
+    enemy_Timer_construct(child6);
+    INIT_PORT(self->port5FC, PowerLoaderTimerEnd_vtable)
     self->port5FC.value = 0;
     INIT_LINK(self->link608)
-    INIT_PORT(self->child7, D_006ABBF8)
+    INIT_PORT(self->child7, PowerLoaderShoot_vtable)
     INIT_LINK(self->link628)
-    INIT_PORT(self->child8, D_006ABBA0)
+    INIT_PORT(self->child8, PowerLoaderSpinHammer_vtable)
     INIT_LINK(self->link648)
 
-    self->base654.vtable = D_006A6AC0;
+    self->base654.vtable = enemy_ActionLogTracer_vtable;
     self->source658 = self->values14;
     self->link65C.target = 0;
-    INIT_SHARED(D_0072CC78, D_0072D138, D_006A8A50)
+    INIT_SHARED(D_0072CC78, D_0072D138, hit_level_Tracer_vtable)
     self->link65C.handler = &D_0072D138;
     Item *item = self->items;
-    self->link65C.id = func_004B4ED4();
-    INIT_PORT(self->port668, D_006ABC50)
-    INIT_PORT(self->port6A0, D_006ABCB0)
-    INIT_PORT(self->port6A8, D_006ABCA0)
+    self->link65C.id = hit_level_Machine_initialState();
+    INIT_PORT(self->port668, PowerLoaderHitLevel_vtable)
+    INIT_PORT(self->port6A0, PowerLoaderPlayerSeen_vtable)
+    INIT_PORT(self->port6A8, PowerLoaderPlayerInReach_vtable)
     self->floats670[0] = 0.0f;
     self->floats670[1] = 0.0f;
     self->floats670[2] = 0.0f;
@@ -322,26 +322,26 @@ extern "C" void func_004AC8EC(Self *self, Self *owner)
     self->value6D8 = 0;
     self->flag6EC = true;
     self->value6F0 = 0;
-    func_00441F40(self->matrix710);
+    Matrix_construct(self->matrix710);
     s32 itemsLeft = 0;
     do {
-        func_004A14F0(item);
+        Zenmai_construct(item);
         item++;
         itemsLeft--;
     } while (itemsLeft != -1);
 
-    func_0017CCB8(self->part820);
-    func_0017CCB8(self->part878);
+    ClutAnimation_construct(self->part820);
+    ClutAnimation_construct(self->part878);
     self->link8D0.target = 0;
-    INIT_SHARED(D_0072D2D8, D_0072D230, D_006A8908)
+    INIT_SHARED(D_0072D2D8, D_0072D230, monkey_rider_Tracer_vtable)
     self->link8D0.handler = &D_0072D230;
-    self->link8D0.id = func_004B585C();
-    func_004B58AC(self->body8E0);
+    self->link8D0.id = monkey_rider_Machine_initialState();
+    enemy_MonkeyRider_construct(self->body8E0);
     {
         Entry *entry = self->entries;
         s32 entriesLeft = 18;
         do {
-            func_004B4D94(entry);
+            SoftBall_construct(entry);
             entry->state = 0;
             entry->index = -1;
             entry->count = 0;
@@ -361,28 +361,28 @@ extern "C" void func_004AC8EC(Self *self, Self *owner)
     self->value70 = 0;
     self->value74 = 0;
 
-    SET_HANDLER(self->handler410, self->port450, D_0072C8C0, D_0072CA40, D_006A6AA8)
-    SET_HANDLER(self->handler414, self->port45C, D_0072C830, D_0072C998, D_006A6A90)
+    SET_HANDLER(self->handler410, self->port450, D_0072C8C0, D_0072CA40, enemy_ActionListener_vtable)
+    SET_HANDLER(self->handler414, self->port45C, D_0072C830, D_0072C998, enemy_MoveGuide_vtable)
     /* matching device: the first link address is formed before the handler address. */
     Link *link0 = &self->link464;
     Handler *linkHandler = &self->base654;
     CONNECT_TO(child0, self->link464, link0)
-    SET_HANDLER(self->handler4A0, self->port4E0, D_0072C8C0, D_0072CA40, D_006A6AA8)
-    SET_HANDLER(self->handler4A4, self->port4EC, D_0072C830, D_0072C998, D_006A6A90)
+    SET_HANDLER(self->handler4A0, self->port4E0, D_0072C8C0, D_0072CA40, enemy_ActionListener_vtable)
+    SET_HANDLER(self->handler4A4, self->port4EC, D_0072C830, D_0072C998, enemy_MoveGuide_vtable)
     CONNECT(child1, self->link4F4)
-    SET_HANDLER(self->handler514, self->port52C, D_0072C840, D_0072CAF8, D_006A6AA8)
-    SET_HANDLER(self->handler518, self->port538, D_0072C8E0, D_0072CB10, D_006A6A80)
+    SET_HANDLER(self->handler514, self->port52C, D_0072C840, D_0072CAF8, enemy_ActionListener_vtable)
+    SET_HANDLER(self->handler518, self->port538, D_0072C8E0, D_0072CB10, enemy_SignalHandler_vtable)
     CONNECT(child2, self->link540)
     /* matching device: a named flag gets a register of its own. */
     bool enabled = true;
     self->enabled529 = enabled;
-    SET_HANDLER(self->handler554, self->port574, D_0072C8E8, D_0072CB88, D_006A6AA8)
+    SET_HANDLER(self->handler554, self->port574, D_0072C8E8, D_0072CB88, enemy_ActionListener_vtable)
     CONNECT(child3, self->link580)
-    SET_HANDLER(self->handler594, self->port5A4, D_0072C850, D_0072CC60, D_006A6AA8)
+    SET_HANDLER(self->handler594, self->port5A4, D_0072C850, D_0072CC60, enemy_ActionListener_vtable)
     CONNECT(child4, self->link5B0)
-    SET_HANDLER(self->handler5C0, self->port5D0, D_0072C900, D_0072CC68, D_006A6AA8)
+    SET_HANDLER(self->handler5C0, self->port5D0, D_0072C900, D_0072CC68, enemy_ActionListener_vtable)
     CONNECT(child5, self->link608)
-    SET_HANDLER(self->handler5EC, self->port5FC, D_0072C900, D_0072CC68, D_006A6AA8)
+    SET_HANDLER(self->handler5EC, self->port5FC, D_0072C900, D_0072CC68, enemy_ActionListener_vtable)
     CONNECT_TO(child6, self->link5DC, link6)
     CONNECT_PART(child7, self->link628)
     CONNECT_PART(child8, self->link648)

@@ -1,9 +1,9 @@
 #include "cinema_state.h"
 
 extern void *D_006A5AAC;
-void func_0013296C(CinemaState *, void (*)(void));
-void func_0026CCF0(float);
-int func_0026CC60(void);
+void CinemaState_setNext(CinemaState *, void (*)(void));
+void screenFade_toBlack(float);
+int screenFade_isBusy(void);
 
 static inline float scalar(const float *p)
 {
@@ -13,24 +13,25 @@ static inline float scalar(const float *p)
 }
 
 extern const float D_006C9A48[];
-void *func_00498AB8(int);
-void func_001238A4(void *);
-signed char *func_0012FB3C(void *);
-void func_0013EEF0(void);
-void func_0013E960(void);
+void *filmSave_getInstance(int);
+void FilmSave_watchCard(void *);
+signed char *FilmList_getCurrentFilm(void *);
+void saveMessages_refuseBrokenSlot(void);
+void saveMessages_askSave(void);
 
-void func_0013E7F4(void)
+/* Fades out the list of places and goes on to the question about saving, or to a refusal if the chosen file is broken. */
+void saveMessages_leaveSlotList(void)
 {
     if (start(cinema()))
-        func_0026CCF0(scalar(D_006C9A48));
+        screenFade_toBlack(scalar(D_006C9A48));
     release_state_register();
     preserve_camera_register();
     if (in_phase(cinema(), 3)) {
-        func_001238A4(func_00498AB8(0));
-        if (func_0026CC60()) return;
-        if (func_0012FB3C(D_006A5AAC)[0x6F] == 4)
-            func_0013296C(cinema(), func_0013EEF0);
+        FilmSave_watchCard(filmSave_getInstance(0));
+        if (screenFade_isBusy()) return;
+        if (FilmList_getCurrentFilm(D_006A5AAC)[0x6F] == 4)
+            CinemaState_setNext(cinema(), saveMessages_refuseBrokenSlot);
         else
-            func_0013296C(cinema(), func_0013E960);
+            CinemaState_setNext(cinema(), saveMessages_askSave);
     }
 }

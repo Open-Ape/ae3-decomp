@@ -1,17 +1,18 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/entity/RangeCameraEntity.h"
 
-M2C_UNK func_0020B944();
-M2C_UNK func_00378B88();
-void func_0037D6B8();
-M2C_UNK func_00381D38();
-M2C_UNK func_0041A3B0();
-M2C_UNK func_0048C270();
-M2C_UNK func_005F8040();
+M2C_UNK cameras_remove();
+M2C_UNK EntityStateMachineHandle_destruct();
+void MessagePipe_destruct();
+M2C_UNK EntitySwitches_destruct();
+M2C_UNK operator_delete();
+M2C_UNK std_vector_s32_deallocate();
+M2C_UNK RangeCameraTrigger_destruct();
 extern void *Entity_vtable;
 extern void *RangeCameraEntity_vtable;
 
-void RangeCameraEntity_delete(void ***arg0) {
+void RangeCameraEntity_delete(RangeCameraEntity *self) {
     s32 temp_t7_2;
     s32 temp_t7_3;
     s32 temp_t7_4;
@@ -19,31 +20,31 @@ void RangeCameraEntity_delete(void ***arg0) {
     void ***temp_s0_2;
     void **temp_t7;
 
-    M2C_FIELD(arg0, void ***, 0) = &RangeCameraEntity_vtable;
-    temp_s0 = M2C_FIELD(arg0, void ****, 0x10A8);
+    self->vtable = &RangeCameraEntity_vtable;
+    temp_s0 = self->partStates;
     if (temp_s0 != NULL) {
-        func_00378B88(temp_s0);
-        func_0041A3B0(temp_s0);
+        EntityStateMachineHandle_destruct(temp_s0);
+        operator_delete(temp_s0);
     }
-    temp_s0_2 = M2C_FIELD(arg0, void ****, 0xF8C);
+    temp_s0_2 = self->states;
     if (temp_s0_2 != NULL) {
-        func_00378B88(temp_s0_2);
-        func_0041A3B0(temp_s0_2);
+        EntityStateMachineHandle_destruct(temp_s0_2);
+        operator_delete(temp_s0_2);
     }
-    temp_t7 = M2C_FIELD(arg0, void ***, 0x1004);
+    temp_t7 = self->target;
     if (temp_t7 != NULL) {
         M2C_FIELD(*temp_t7, void (**)(void **), 4)(temp_t7);
     }
-    func_0020B944(M2C_FIELD(arg0, s32 *, 0x1000));
-    func_00381D38((u8 *)arg0 + 0x10E8);
-    func_0037D6B8((u8 *)arg0 + 0x10D4);
-    temp_t7_2 = M2C_FIELD(arg0, s32 *, 0x10C4);
-    func_0048C270(temp_t7_2, (s32) (M2C_FIELD(arg0, s32 *, 0x10CC) - temp_t7_2) >> 2);
-    temp_t7_3 = M2C_FIELD(arg0, s32 *, 0x10B8);
-    func_0048C270(temp_t7_3, (s32) (M2C_FIELD(arg0, s32 *, 0x10C0) - temp_t7_3) >> 2);
-    temp_t7_4 = M2C_FIELD(arg0, s32 *, 0x10AC);
-    func_0048C270(temp_t7_4, (s32) (M2C_FIELD(arg0, s32 *, 0x10B4) - temp_t7_4) >> 2);
-    func_005F8040((u8 *)arg0 + 0xF74);
-    M2C_FIELD(arg0, void ***, 0) = &Entity_vtable;
-    func_0041A3B0(arg0);
+    cameras_remove((s32)self->camera);
+    EntitySwitches_destruct(&self->f10E8);
+    MessagePipe_destruct(&self->messages[0]);
+    temp_t7_2 = (s32)self->othersBegin;
+    std_vector_s32_deallocate(temp_t7_2, (s32) ((s32)self->othersLimit - temp_t7_2) >> 2);
+    temp_t7_3 = (s32)self->leavesBegin;
+    std_vector_s32_deallocate(temp_t7_3, (s32) ((s32)self->leavesLimit - temp_t7_3) >> 2);
+    temp_t7_4 = (s32)self->touchesBegin;
+    std_vector_s32_deallocate(temp_t7_4, (s32) ((s32)self->touchesLimit - temp_t7_4) >> 2);
+    RangeCameraTrigger_destruct((u8 *)self + 0xF74);
+    self->vtable = &Entity_vtable;
+    operator_delete(self);
 }

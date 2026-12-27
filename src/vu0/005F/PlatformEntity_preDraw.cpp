@@ -22,32 +22,32 @@ struct History {
 struct Model { u8 pad[0x30]; u8 active; };
 extern const char D_0071AC98[];
 extern "C" {
-void func_005F7528(PlatformEntity *);
-void func_005F6940(History *, const Rows *);
+void PlatformEntity_limitValueSources(PlatformEntity *);
+void deque_pushFront_PlatformMatrix(History *, const Rows *);
 void _ZSt19__throw_range_errorPKc(const char *);
-Iterator func_005F6DA0(const Iterator *, s32);
-s32 func_00267F8C(Model *, const Rows *);
-void func_005F69A0(History *);
-Vec func_0037A948();
-f32 func_004748AC(Vec, Vec);
-void *func_002689F8(Model *);
-s32 func_00285C44(void *, PlatformEntity *, s32, s32);
+Iterator deque_addToIterator_PlatformMatrix(const Iterator *, s32);
+s32 Model_setMatrix(Model *, const Rows *);
+void deque_popBack_PlatformMatrix(History *);
+Vec getPlayerPosition();
+f32 Vector_dot(Vec, Vec);
+void *Model_getShapes(Model *);
+s32 SensorSet_submit(void *, PlatformEntity *, s32, s32);
 s32 isDebugDisplayOn();
-void func_00285C7C(void *, s32);
-void *func_00268A50(Model *);
-s32 func_002460A0(void *, PlatformEntity *);
-void func_00384EF8(void *, Rows *, PlatformEntity *);
-void func_00441F40(Rows *);
-void func_00377EF8(void *, Rows *);
-void func_00377E78(void *);
-void func_00383024(void *);
-Vec func_0044BD3C(f32, f32, f32, f32);
+void SensorSet_draw(void *, s32);
+void *Model_getCollision(Model *);
+s32 ModelCollision_submit(void *, PlatformEntity *);
+void TrapShadow_draw(void *, Rows *, PlatformEntity *);
+void Matrix_construct(Rows *);
+void InfTransmitter_setMatrix(void *, Rows *);
+void InfTransmitter_transmit(void *);
+void SnapPlayer_preDraw(void *);
+Vec simd_Vector_make(f32, f32, f32, f32);
 
 static inline f32 distance(PlatformEntity *p)
 {
-    Vec eye = func_0037A948();
+    Vec eye = getPlayerPosition();
     Vec d = __builtin_mips5900_vsub(15, eye, p->position, eye);
-    return __builtin_sqrtf(func_004748AC(d, d));
+    return __builtin_sqrtf(Vector_dot(d, d));
 }
 
 static inline void scale(Rows &copy, Rows &m, Vec s)
@@ -67,7 +67,7 @@ static inline void scale(Rows &copy, Rows &m, Vec s)
 
 static inline void translate(Rows &copy, Rows &m, s128 pos)
 {
-    func_00441F40(&m);
+    Matrix_construct(&m);
     /* matching device: read the basis in t5 before the masked moves.
        XYZ and W are both overwritten before any lane is consumed. */
     register u128 basis asm("t5") = (u128)unit;
@@ -96,7 +96,7 @@ void PlatformEntity_preDraw(PlatformEntity *p)
 {
     Rows current, scratch;
     if (!p->frames)
-        func_005F7528(p);
+        PlatformEntity_limitValueSources(p);
     ++p->frames;
     bool show = p->updates > 0 && p->frames > 0;
     if (show) {
@@ -106,11 +106,11 @@ void PlatformEntity_preDraw(PlatformEntity *p)
         current.row[2] = z;
         current.row[3] = w;
     } else {
-        func_00441F40(&scratch);
-        scale(current, scratch, func_0044BD3C(0, 0, 0, 0));
+        Matrix_construct(&scratch);
+        scale(current, scratch, simd_Vector_make(0, 0, 0, 0));
     }
     History &queue = (History &)p->history;
-    func_005F6940(&queue, &current);
+    deque_pushFront_PlatformMatrix(&queue, &current);
     /* matching device: keep the upper bound in s3 across the range check. */
     register u32 index asm("s3") = 1;
     __asm__("" : "+r"(index));
@@ -119,25 +119,25 @@ void PlatformEntity_preDraw(PlatformEntity *p)
         index = size - 1;
     if (index >= size)
         _ZSt19__throw_range_errorPKc(D_0071AC98);
-    func_00267F8C((Model *)p->model, func_005F6DA0(&queue.begin, index).cur);
+    Model_setMatrix((Model *)p->model, deque_addToIterator_PlatformMatrix(&queue.begin, index).cur);
     ((Model *)p->model)->active = show & p->visible;
     if (queue.size() > 8)
-        func_005F69A0(&queue);
+        deque_popBack_PlatformMatrix(&queue);
     if (!p->settings.nearOnly || distance(p) < 300.0f) {
         if (p->f5BC)
-            func_00285C44(func_002689F8((Model *)p->model), p, -1, 0);
+            SensorSet_submit(Model_getShapes((Model *)p->model), p, -1, 0);
         if (isDebugDisplayOn())
-            func_00285C7C(func_002689F8((Model *)p->model), -1);
+            SensorSet_draw(Model_getShapes((Model *)p->model), -1);
     }
     if ((!p->settings.nearOnly || near(p)) && p->f470)
-        func_002460A0(func_00268A50((Model *)p->model), p);
+        ModelCollision_submit(Model_getCollision((Model *)p->model), p);
     p->trigger.on = p->trigger.next;
     if (p->shapes)
-        func_00384EF8(p->shapes, (Rows *)p->local, p);
-    translate(scratch, current, (s128)p->position);
-    func_00377EF8(p->transmitter, &scratch);
-    func_00377E78(p->transmitter);
+        TrapShadow_draw(p->shapes, (Rows *)p->local, p);
+    translate(scratch, current, p->position);
+    InfTransmitter_setMatrix(p->transmitter, &scratch);
+    InfTransmitter_transmit(p->transmitter);
     if (p->snap)
-        func_00383024(p->snap);
+        SnapPlayer_preDraw(p->snap);
 }
 }

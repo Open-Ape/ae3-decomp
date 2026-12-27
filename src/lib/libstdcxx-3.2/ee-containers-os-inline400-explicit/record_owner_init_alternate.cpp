@@ -11,5 +11,5 @@ template<> vector<Member0051B638*>::vector(const allocator_type&);
 template<> vector<Record0051B7FC>::vector(const allocator_type&);
 }
 
-#define AE3_RECORD_OWNER_INIT func_0027F238
+#define AE3_RECORD_OWNER_INIT Scene_construct
 #include "record_owner_init.inc"

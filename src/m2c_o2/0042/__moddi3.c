@@ -7,7 +7,7 @@ typedef int word_type __attribute__ ((mode (__word__)));
 struct DWstruct { SItype low, high; };
 typedef union { struct DWstruct s; DItype ll; } DWunion;
 
-UDItype func_00422680(UDItype n, UDItype d, UDItype *rp);
+UDItype udivmoddi4_moddi3(UDItype n, UDItype d, UDItype *rp);
 
 DItype __moddi3(DItype u, DItype v)
 {
@@ -32,7 +32,7 @@ DItype __moddi3(DItype u, DItype v)
         vv.ll = t.ll;
     }
 
-    (void) func_00422680(uu.ll, vv.ll, (UDItype *)&w);
+    (void) udivmoddi4_moddi3(uu.ll, vv.ll, (UDItype *)&w);
     if (c) {
         DWunion ww, t;
         ww.ll = w;

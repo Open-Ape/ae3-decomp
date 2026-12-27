@@ -11,7 +11,7 @@ typedef struct Counter {
     u64 start, accumulated;
 } Counter;
 typedef struct { u8 reserved[0x10]; int used; Counter *freeList; u32 reserved18; volatile s32 current; } TimerState;
-extern TimerState timers __asm__("D_006A2E20");
+extern TimerState timers __asm__("g_Timer");
 u64 iGetTimerSystemTime(void);
 void UnlinkAlarm(Counter *);
 void SetNextComp(u64);

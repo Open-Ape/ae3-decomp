@@ -1,86 +1,92 @@
 #include "cinema_state.h"
 
-void func_0013296C(CinemaState *, void (*)(void));
-void func_0014BB08(void);
-void func_0014CBF4(void);
+void CinemaState_setNext(CinemaState *, void (*)(void));
+void screening_setUpLoadTest(void);
+void screening_clearTestCast(void);
 
 extern void *D_006A5AAC, *D_006A5AB4;
-void func_0026CCF0(float);
-void func_001306F0(void *);
-int func_0026CC60(void);
-void func_001309FC(void *, int);
-void func_00130BE8(void *);
-void func_00130944(void *);
-int func_00126F60(void *);
-void func_0014CEC0(void);
-void func_0012EAAC(void);
-void func_00288530(int);
+void screenFade_toBlack(float);
+void FilmList_stepPlayback(void *);
+int screenFade_isBusy(void);
+void FilmList_loadMusic(void *, int);
+void FilmList_playMusic(void *);
+void FilmList_endPlayback(void *);
+int CinemaDebug_isScreeningTestOn(void *);
+void screening_open(void);
+void cinemaMenu_open(void);
+void spriteLayers_delete(int);
 
-signed char *func_0012FB3C(void *);
-void func_001305AC(void *);
-void func_0026CD6C(float);
-void func_0014D288(void);
-void func_0014D3F8(void);
+signed char *FilmList_getCurrentFilm(void *);
+void FilmList_beginPlayback(void *);
+void screenFade_fromBlack(float);
+void screening_rewind(void);
+void screening_play(void);
 
-void func_0014CACC(void)
+/* Loads music and monkeys of the freshly built test film and fades in before it is played. */
+void screening_loadTestFilm(void)
 {
     if (start(cinema())) {
-        func_001309FC(D_006A5AAC, func_0012FB3C(D_006A5AAC)[0x71]);
-        func_00130BE8(D_006A5AAC);
-        func_001305AC(D_006A5AAC);
-        func_001306F0(D_006A5AAC);
-        func_0026CD6C(0.3f);
+        FilmList_loadMusic(D_006A5AAC, FilmList_getCurrentFilm(D_006A5AAC)[0x71]);
+        FilmList_playMusic(D_006A5AAC);
+        FilmList_beginPlayback(D_006A5AAC);
+        FilmList_stepPlayback(D_006A5AAC);
+        screenFade_fromBlack(0.3f);
     }
     if (in_phase(cinema(), 3))
-        func_0013296C(cinema(), func_0014D288);
+        CinemaState_setNext(cinema(), screening_rewind);
 }
 
-void func_0014CBF4(void)
+/* Removes the monkeys that were loaded while the test film was built, so that the film can be loaded cleanly. */
+void screening_clearTestCast(void)
 {
     if (start(cinema()))
-        func_00130944(D_006A5AAC);
+        FilmList_endPlayback(D_006A5AAC);
     if (in_phase(cinema(), 3))
-        func_0013296C(cinema(), func_0014CACC);
+        CinemaState_setNext(cinema(), screening_loadTestFilm);
 }
 
-void func_0014CCE4(void)
+/* Step of the load test that builds the next test film. */
+void screening_makeTestFilm(void)
 {
     if (start(cinema()))
-        func_0014BB08();
+        screening_setUpLoadTest();
     if (in_phase(cinema(), 3))
-        func_0013296C(cinema(), func_0014CBF4);
+        CinemaState_setNext(cinema(), screening_clearTestCast);
 }
 
-void func_0014CDD0(void)
+/* Removes the monkeys of the film shown before, as the first step of each round of the load test. */
+void screening_clearLastCast(void)
 {
     if (start(cinema()))
-        func_00130944(D_006A5AAC);
+        FilmList_endPlayback(D_006A5AAC);
     if (in_phase(cinema(), 3))
-        func_0013296C(cinema(), func_0014CCE4);
+        CinemaState_setNext(cinema(), screening_makeTestFilm);
 }
 
-void func_0014D100(void)
+/* Fades to black at the end of a film and returns to the studio menu, or begins the next round of the load test. */
+void screening_close(void)
 {
     if (start(cinema())) {
-        func_0026CCF0(1.0f);
+        screenFade_toBlack(1.0f);
     }
     release_state_register();
     preserve_camera_register();
     if (in_phase(cinema(), 3)) {
-        func_001306F0(D_006A5AAC);
-        if (func_0026CC60()) return;
-        func_001309FC(D_006A5AAC, 99);
-        func_00130BE8(D_006A5AAC);
-        func_00130944(D_006A5AAC);
-        if (func_00126F60(D_006A5AB4))
-            func_0013296C(cinema(), func_0014CEC0);
+        FilmList_stepPlayback(D_006A5AAC);
+        if (screenFade_isBusy()) return;
+        FilmList_loadMusic(D_006A5AAC, 99);
+        FilmList_playMusic(D_006A5AAC);
+        FilmList_endPlayback(D_006A5AAC);
+        if (CinemaDebug_isScreeningTestOn(D_006A5AB4))
+            CinemaState_setNext(cinema(), screening_open);
         else
-            func_0013296C(cinema(), func_0012EAAC);
-        func_00288530(15);
+            CinemaState_setNext(cinema(), cinemaMenu_open);
+        spriteLayers_delete(15);
     }
 }
 
-void func_0014D288(void)
+/* Sets the film clock back to frame 0 just before the film is played. */
+void screening_rewind(void)
 {
     if (start(cinema())) {
         set_clock(0);
@@ -90,19 +96,20 @@ void func_0014D288(void)
     cinema();
     cinema();
     if (in_phase(cinema(), 3))
-        func_0013296C(cinema(), func_0014D3F8);
+        CinemaState_setNext(cinema(), screening_play);
 }
 
 extern void *D_006A5AA8;
 extern int D_00731124;
-void func_00131BAC(void *, int);
-void func_0014F1F0(void);
+void studioKeeper_playSound(void *, int);
+void soundScreen_askUseSound(void);
 
-void func_0014F0D4(void)
+/* Plays the chosen sound effect once before the player is asked whether to use it. */
+void soundScreen_playChosenSound(void)
 {
     if (start(cinema()))
-        func_00131BAC(D_006A5AA8, D_00731124);
+        studioKeeper_playSound(D_006A5AA8, D_00731124);
     cinema();
     if (in_phase(cinema(), 3))
-        func_0013296C(cinema(), func_0014F1F0);
+        CinemaState_setNext(cinema(), soundScreen_askUseSound);
 }

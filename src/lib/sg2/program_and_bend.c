@@ -17,34 +17,34 @@ typedef struct {
 
 unsigned char *D_0072C618;
 int D_0072C61C;
-void func_004037C0(int);
-Player *func_00403410(int);
-int func_003FE108(int *, int, int);
-int func_00402CF8(int, int);
-int func_00402D90(int);
-void func_003FE9E8(int, int);
+void sh_assertValid(int);
+Player *sh_getPointer(int);
+int Sg2Slot_listOfOwnerChannel(int *, int, int);
+int vab_getProgram(int, int);
+int vab_getTones(int);
+void Sg2Slot_setPitchBend(int, int);
 
-void func_003FA980(void) {
-    func_004037C0(D_0072C61C);
-    Player *p = func_00403410(D_0072C61C);
+void Sg2Midi_programChange(void) {
+    sh_assertValid(D_0072C61C);
+    Player *p = sh_getPointer(D_0072C61C);
     int ch = D_0072C618[0] & 15;
     p->ch[ch].program = D_0072C618[1];
-    p->ch[ch].instrument = func_00402CF8(p->bank, D_0072C618[1]);
-    p->ch[ch].data = func_00402D90(p->ch[ch].instrument);
+    p->ch[ch].instrument = vab_getProgram(p->bank, D_0072C618[1]);
+    p->ch[ch].data = vab_getTones(p->ch[ch].instrument);
 }
 
-void func_003FA9F0(void) {
+void Sg2Midi_pitchBend(void) {
     int list[48];
-    func_004037C0(D_0072C61C);
-    Player *p = func_00403410(D_0072C61C);
+    sh_assertValid(D_0072C61C);
+    Player *p = sh_getPointer(D_0072C61C);
     int ch = D_0072C618[0];
     ch &= 15;
     int bend = (D_0072C618[1] + (D_0072C618[2] << 7));
     bend >>= 7;
     p->ch[ch].bend = bend;
-    int i = func_003FE108(list, p->owner, ch) - 1;
+    int i = Sg2Slot_listOfOwnerChannel(list, p->owner, ch) - 1;
     __asm__("" : "+r"(bend));
     for (; i >= 0; i--) {
-        func_003FE9E8(list[i], bend);
+        Sg2Slot_setPitchBend(list[i], bend);
     }
 }

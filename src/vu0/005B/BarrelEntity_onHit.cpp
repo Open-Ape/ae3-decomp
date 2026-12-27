@@ -17,15 +17,15 @@ struct HitWords {
 };
 
 extern "C" {
-s32 func_00208CE8(void *, const Hit *);
-s32 func_002460BC(void);
-void func_002464B0(void *, s32, f32, f32);
-void func_00373C18(Item *, Entity *, s32, const Hit *, f32);
-void func_00373D30(Item *);
+s32 DamageReceiver_getReaction(void *, const Hit *);
+s32 colorFlash_getDamageKeys(void);
+void boss_ColorFlash_start(void *, s32, f32, f32);
+void DamageRecord_construct(Item *, Entity *, s32, const Hit *, f32);
+void DamageRecord_destruct(Item *);
 f32 Timer_get(f32 *);
-void func_0037A7D0(Name *);
-s32 func_0037A8AC(Entity *);
-f32 func_004748AC(Vec, Vec);
+void playSoundIfNamed(Name *);
+s32 entity_existsAndIsPlayer(Entity *);
+f32 Vector_dot(Vec, Vec);
 extern s64 D_006A2F28;
 extern s128 D_00715CF0;
 extern const Name D_00715D00;
@@ -42,9 +42,9 @@ static inline Words Pair(f32 y, f32 x)
 extern "C" s32 BarrelEntity_onHit(BarrelEntity *self, Entity *actor, s32 shape, const Hit *hit)
 {
     if (Timer_get(&self->hitTime) > 0.1f) {
-        if (func_0037A8AC(actor)) {
+        if (entity_existsAndIsPlayer(actor)) {
             Vec d = __builtin_mips5900_vsub(15, actor->position, self->position, actor->position);
-            if (__builtin_sqrtf(func_004748AC(d, d)) < 80.0f) {
+            if (__builtin_sqrtf(Vector_dot(d, d)) < 80.0f) {
                 s64 serial = D_006A2F28++;
                 Words xy = Pair(100.0f, 0.0f);
                 Words zw = Pair(0.0f, 0.0f);
@@ -61,19 +61,19 @@ extern "C" s32 BarrelEntity_onHit(BarrelEntity *self, Entity *actor, s32 shape, 
         }
         self->hitTime = 0.0f;
         self->broken = true;
-        func_002464B0(&self->shake, func_002460BC(), 1.0f, 1.0f);
+        boss_ColorFlash_start(&self->shake, colorFlash_getDamageKeys(), 1.0f, 1.0f);
         Name name = D_00715D00;
-        func_0037A7D0(&name);
+        playSoundIfNamed(&name);
         Item *old = (Item *)self->damage;
         if (old) {
-            func_00373D30(old);
+            DamageRecord_destruct(old);
             ::operator delete(old);
             self->damage = 0;
         }
-        func_00208CE8(self->reactions, hit);
+        DamageReceiver_getReaction(self->reactions, hit);
         f32 power = hit->power;
         Item *item = (Item *)::operator new(sizeof(Item));
-        func_00373C18(item, actor, shape, hit, power);
+        DamageRecord_construct(item, actor, shape, hit, power);
         self->damage = item;
         return 1;
     }

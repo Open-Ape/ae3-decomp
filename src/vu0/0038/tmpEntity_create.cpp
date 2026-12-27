@@ -37,15 +37,15 @@ struct Matrix {
 };
 
 extern "C" {
-extern u8 D_00698E48[];
+extern u8 gameRandom[];
 extern char tmpEntity_vtable[];
 Name Octaword_fromText(char *s) throw();
 void Entity_construct_base(tmpEntity *, char *, s32, Name, s32) throw();
-u128 func_0044BD3C(f32 x, f32 y, f32 z, f32 w) throw();
+u128 simd_Vector_make(f32 x, f32 y, f32 z, f32 w) throw();
 f32 fastSin(f32) throw();
 f32 fastCos(f32) throw();
-f32 func_0036F548(void *, f32, f32) throw();
-s32 func_0036F508(void *, s32, s32) throw();
+f32 Random_float(void *, f32, f32) throw();
+s32 Random_int(void *, s32, s32) throw();
 void tmpEntity_create(v4si pos);
 }
 
@@ -54,8 +54,8 @@ static inline Matrix RotY(f32 a)
     Matrix m;
     f32 s = fastSin(a);
     f32 c = fastCos(a);
-    u128 r0 = func_0044BD3C(c, 0.0f, -s, 0.0f), r1 = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f),
-         r2 = func_0044BD3C(s, 0.0f, c, 0.0f), r3 = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
+    u128 r0 = simd_Vector_make(c, 0.0f, -s, 0.0f), r1 = simd_Vector_make(0.0f, 1.0f, 0.0f, 0.0f),
+         r2 = simd_Vector_make(s, 0.0f, c, 0.0f), r3 = simd_Vector_make(0.0f, 0.0f, 0.0f, 1.0f);
     m.r[0].q = r0;
     m.r[1].q = r1;
     m.r[3].q = r3;
@@ -68,15 +68,15 @@ static inline void construct(tmpEntity *self, v4si pos, f32 one)
     Entity_construct_base(self, "tmp", sizeof(tmpEntity), Octaword_fromText("tmp"), 4);
     *(void **)self = tmpEntity_vtable;
     new (self->matrix) Matrix;
-    u128 k = func_0044BD3C(one, one, one, 0.0f);
-    f32 sc = func_0036F548(D_00698E48, one, 3.0f);
+    u128 k = simd_Vector_make(one, one, one, 0.0f);
+    f32 sc = Random_float(gameRandom, one, 3.0f);
     self->scale = __builtin_mips5900_vmulf(15, F(k), sc, self->scale);
-    Matrix r = RotY(func_0036F548(D_00698E48, -1.396263242f, 1.396263242f));
-    *(u128 *)&self->matrix[0] = r.r[0].q;
-    *(u128 *)&self->matrix[1] = r.r[1].q;
-    *(u128 *)&self->matrix[2] = r.r[2].q;
-    *(u128 *)&self->matrix[3] = Q(SetW1(pos));
-    self->round = func_0036F508(D_00698E48, 0, 3) == 0;
+    Matrix r = RotY(Random_float(gameRandom, -1.396263242f, 1.396263242f));
+    self->matrix[0].quad = r.r[0].q;
+    self->matrix[1].quad = r.r[1].q;
+    self->matrix[2].quad = r.r[2].q;
+    self->matrix[3].quad = Q(SetW1(pos));
+    self->round = Random_int(gameRandom, 0, 3) == 0;
 }
 
 void tmpEntity_create(v4si pos)

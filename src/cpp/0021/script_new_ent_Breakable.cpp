@@ -1,19 +1,6 @@
 #include "common.h"
+#include "name_compare.h"
 #include "m2c_ee_packed.h"
-
-static inline u64 difference(s128 a, s128 b)
-{
-    s128 packed = m2c_ee_ppach(0, m2c_ee_pceqw(a, b));
-    return ~(u64)packed;
-}
-
-static inline s32 equalHalf(s128 a, s128 b)
-{
-    s32 same;
-    /* matching device: reduce the four packed flags to a scalar. */
-    asm("sltiu %0,%1,1" : "=r"(same) : "r"(difference(a, b)));
-    return same;
-}
 
 struct Key {
     s128 low, high;
@@ -28,14 +15,14 @@ struct Key {
     bool matchesEmpty(const Key &key) {
         s128 hi = key.high;
         s128 zero = 0;
-        u64 mask = difference(key.low, zero);
+        u64 mask = nameDifference(key.low, zero);
         s32 match;
         low = zero;
         /* matching device: preserve the high input across the low test and
            keep the second clear in the branch delay slot. */
         asm("sltiu %0,%1,1" : "=r"(match) : "r"(mask), "m"(low) : "memory");
         high = zero;
-        return match && equalHalf(hi, zero);
+        return match && sameName(hi, zero);
     }
 };
 
@@ -77,12 +64,12 @@ extern const char D_006E1CA8[], D_006E1CB0[], D_006E1CC8[];
 
 u8 script_getFlag(lua_State *, int, const char *, u8);
 f32 script_getNumber(lua_State *, int, const char *, f32);
-Breakable func_00443378();
+Breakable BreakableEntitySettings_construct();
 void *BreakableEntity_create(Breakable &);
 
 void script_new_ent_Breakable(lua_State *state, const char *name, const char *model, const char *)
 {
-    Breakable data = func_00443378();
+    Breakable data = BreakableEntitySettings_construct();
     data.name = Octaword_fromText(name);
     data.model = Octaword_fromText(model);
     data.animation = script_getName(state, 2, D_006E1B50, 0);

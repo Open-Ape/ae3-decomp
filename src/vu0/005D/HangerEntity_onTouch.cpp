@@ -4,11 +4,11 @@ typedef float Vec __attribute__((vector_size(16)));
 register Vec unit asm("vf0");
 
 extern "C" {
-extern s128 D_007188E0;
-s32 func_0037A8AC(Entity *);
+extern s128 D_007188E0; /* "iHanger" */
+s32 entity_existsAndIsPlayer(Entity *);
 Entity *getPlayer();
-s32 func_00381848(void *);
-Vec func_0044BE04(Vec);
+s32 PlayerGrip_isHolding(void *);
+Vec simd_normalize(Vec);
 }
 
 static inline Vec sub(Vec a, Vec b) { return __builtin_mips5900_vsub(15, a, b, a); }
@@ -36,20 +36,20 @@ static inline Vec normal(Vec v)
 
 extern "C" void HangerEntity_onTouch(HangerEntity *self, Entity *other, s32, s32, s128 touch)
 {
-    if (func_0037A8AC(other))
+    if (entity_existsAndIsPlayer(other))
         self->touchTime = 0;
     Entity *player = getPlayer();
-    if (func_00381848(player->query((u128)D_007188E0)) == 0 && func_0037A8AC(other)) {
+    if (PlayerGrip_isHolding(player->query((u128)D_007188E0)) == 0 && entity_existsAndIsPlayer(other)) {
         self->touched = true;
         Vec dir = normal(sub(self->right, self->left));
         /* matching device: stored as the raw register, not as a float vector */
-        (s128 &)self->touch = touch;
+        self->touch = touch;
         Vec p = add(self->left, scale(dir, dot(dir, sub((Vec)touch, self->left))));
         self->touchOnBar = p;
         Vec d = sub(p, self->left);
         f32 distance = __builtin_sqrtf(dot(d, d));
         self->distance = distance;
-        Vec offset = scale(func_0044BE04(sub(self->right, self->left)), distance);
+        Vec offset = scale(simd_normalize(sub(self->right, self->left)), distance);
         self->playerPosition = add(self->left, offset);
     }
 }

@@ -7,12 +7,12 @@ typedef int v4si __attribute__((vector_size(16)));
 typedef long long v2di __attribute__((vector_size(16)));
 
 struct DbgDraw;
-extern "C" void func_002478EC(DbgDraw *) throw();
+extern "C" void DbgDraw_construct(DbgDraw *) throw();
 
-/* The debug-draw context: a function-local static built by func_002478EC on first use (guard D_0072C6C8). */
+/* The debug-draw context: a function-local static built by DbgDraw_construct on first use (guard D_0072C6C8). */
 struct DbgDraw {
     u8 data[0x10];
-    DbgDraw() { func_002478EC(this); }
+    DbgDraw() { DbgDraw_construct(this); }
 };
 
 inline DbgDraw &GetD_0072C6E0()
@@ -49,15 +49,15 @@ struct Matrix {
 };
 
 extern "C" {
-Matrix *func_00441F70(Matrix *dst, const Matrix *a, const Matrix *b) throw();
-v4sf func_0044BD3C(f32 x, f32 y, f32 z, f32 w) throw();
+Matrix *Matrix_multiply(Matrix *dst, const Matrix *a, const Matrix *b) throw();
+v4sf simd_Vector_make(f32 x, f32 y, f32 z, f32 w) throw();
 }
 
 /* Set the diagonal to (k, k, k, 1). */
 static inline Matrix Scale(f32 k)
 {
     Matrix m;
-    v4sf s = func_0044BD3C(k, k, k, 0.0f);
+    v4sf s = simd_Vector_make(k, k, k, 0.0f);
     m.r[0].v = __builtin_mips5900_vsub(14, s, s, s);
     m.r[1].v = __builtin_mips5900_vsub(13, s, s, s);
     m.r[2].v = __builtin_mips5900_vsub(11, s, s, s);
@@ -70,7 +70,7 @@ static inline Matrix Scale(f32 k)
 static inline Matrix operator*(const Matrix &a, const Matrix &b)
 {
     Matrix r;
-    func_00441F70(&r, &a, &b);
+    Matrix_multiply(&r, &a, &b);
     return r;
 }
 
@@ -85,10 +85,10 @@ struct Str {
 
 extern const Name D_007162D0;
 extern "C" {
-f32 func_005C1638(BreakableEntity *) throw();
-s32 func_0037A598(v4si pos, const char *fmt, ...) throw();
+f32 BreakableEntity_getMotionLength(BreakableEntity *) throw();
+s32 drawDebugTextAt(v4si pos, const char *fmt, ...) throw();
 s32 isDebugDisplayOn(void) throw();
-void func_00247FC8(DbgDraw *, const Matrix *, v4si) throw();
+void DbgDraw_addArrow(DbgDraw *, const Matrix *, v4si) throw();
 }
 
 static inline f32 timeOf(const BreakableEntity *self) { return self->animationTime; }
@@ -104,11 +104,11 @@ extern "C" void BreakableEntity_draw(BreakableEntity *self)
         /* matching device: hold the last name in s0 across the time conversion. */
         register const char *after asm("s0") = ((Str &)self->settings.brokenAnimation).Get();
         __asm__("" : "+r"(after));
-        func_0037A598((v4si)self->transform.position,
+        drawDebugTextAt((v4si)self->transform.position.quad,
                       "EntityName : [%s]\nmodel_name : [%s]\nanim : [%s]\n"
                       "anim_after_broken : [%s]\n---\nCurrentSts:[%s] %f/%f\n",
                       ((Str &)self->name).Get(), ((Str &)self->settings.model).Get(), ((Str &)self->settings.animation).Get(), after, reinterpret_cast<const char *>(&state),
-                      t, (double)func_005C1638(self));
+                      t, (double)BreakableEntity_getMotionLength(self));
         /* matching device: keep the converted time live so its move fills the call delay slot. */
         __asm__("" : : "r"(t));
     }
@@ -119,7 +119,7 @@ extern "C" void BreakableEntity_draw(BreakableEntity *self)
             DbgDraw &d = GetD_0072C6E0();
             v4si color = MakeVec4(1.0f, 0.0f, 0.0f, 1.0f);
             Matrix r = m * Scale(10.0f);
-            func_00247FC8(&d, &r, color);
+            DbgDraw_addArrow(&d, &r, color);
         }
     }
 }

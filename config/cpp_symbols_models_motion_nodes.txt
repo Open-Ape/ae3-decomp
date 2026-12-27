@@ -1,0 +1,7 @@
+// Constructors, destructors and local statics of src/game/models/motion_nodes.cpp.
+_ZN16MotionEventSlotsD2Ev = 0x0025E9C4; // type:func
+_ZN16MotionEventSlotsD1Ev = 0x0025E9EC; // type:func
+_ZN15I3dMotionHandleC2Ej = 0x0025F514; // type:func
+_ZN15I3dMotionHandleC1Ej = 0x0025F5DC; // type:func
+_ZZ22MotionEventPlayer_playE5table = 0x00772630; // type:data
+_ZGVZ22MotionEventPlayer_playE5table = 0x0072D460; // type:data

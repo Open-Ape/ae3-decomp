@@ -12,17 +12,17 @@ struct EntityState { const char *vt; u8 pad[0x3C]; };
 struct Timed : EntityState { f32 timer; u8 pad44[12]; };
 
 extern "C" {
-extern const char D_0071A2B0[], D_0071A130[], EndState_vtable[], IdleState_006B5AC0_vtable[];
+extern const char D_0071A2B0[], D_0071A130[], EndState_vtable[], DragPath_IdleState_vtable[];
 void Timer_advance(f32 *, f32);
-f32 func_0037FE68(Path *);
+f32 PathMotion_getLength(Path *);
 f32 Timer_clamp(f32 *, f32, f32);
-void func_0037FAF0(Path *, f32);
-Vec *func_0037FEF8(Path *);
+void PathMotion_moveToTime(Path *, f32);
+Vec *PathMotion_getPosition(Path *);
 void Timer_set(f32 *, f32);
 f32 Timer_get(f32 *);
 void Octaword_fromText(Name *, const char *);
 void EntityState_construct_base(EntityState *, const Name &);
-void func_003781D0(DraggingState *, EntityState *);
+void EntityState_changeTo(DraggingState *, EntityState *);
 }
 
 /* matching device: move the low word of the VU sum to the scalar unit. */
@@ -42,29 +42,29 @@ extern "C" void DraggingState_onUpdate(DraggingState *self)
     f32 copy;
     f32 zero = 0.0f;
     Timer_advance(&self->time, 1.0f);
-    Timer_clamp(&self->time, zero, func_0037FE68(self->owner->path));
-    func_0037FAF0(self->owner->path, self->time);
-    Vec pos = *func_0037FEF8(self->owner->path);
+    Timer_clamp(&self->time, zero, PathMotion_getLength(self->owner->path));
+    PathMotion_moveToTime(self->owner->path, self->time);
+    Vec pos = *PathMotion_getPosition(self->owner->path);
     Vec delta = __builtin_mips5900_vsub(15, self->point, pos, self->point);
     if (__builtin_fabsf(length(delta) - 6.5f) < 0.3f) {
         Owner *owner = self->owner;
         Timer_set(&copy, Timer_get(&self->time));
         owner->time = copy;
         f32 t = Timer_get(&self->time);
-        if (__builtin_fabsf(t - func_0037FE68(self->owner->path)) < 0.1f) {
+        if (__builtin_fabsf(t - PathMotion_getLength(self->owner->path)) < 0.1f) {
             self->owner->path->done = true;
             EntityState *event = (EntityState *)::operator new(sizeof(EntityState));
             Octaword_fromText(&name, D_0071A2B0);
             EntityState_construct_base(event, name);
             event->vt = EndState_vtable;
-            func_003781D0(self, event);
+            EntityState_changeTo(self, event);
         } else {
             Timed *event = (Timed *)::operator new(sizeof(Timed));
             Octaword_fromText(&name, D_0071A130);
             EntityState_construct_base(event, name);
-            event->vt = IdleState_006B5AC0_vtable;
+            event->vt = DragPath_IdleState_vtable;
             Timer_set(&event->timer, zero);
-            func_003781D0(self, event);
+            EntityState_changeTo(self, event);
         }
     }
 }

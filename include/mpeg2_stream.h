@@ -13,7 +13,7 @@
 #include "demo_stream.h"
 
 #ifdef __cplusplus
-extern "C" void func_0024BB00(DemoStream *) throw(); /* the constructor of DemoStream */
+extern "C" void DemoStream_construct(DemoStream *) throw(); /* the constructor of DemoStream */
 #endif
 
 typedef struct Mpeg2Stream {
@@ -32,7 +32,7 @@ typedef struct Mpeg2Stream {
 #ifdef __cplusplus
     bool interlaced;
 
-    Mpeg2Stream() throw() { func_0024BB00(&stream); work = 0; raw8 = 0; }
+    Mpeg2Stream() throw() { DemoStream_construct(&stream); work = 0; raw8 = 0; }
     void initialize(const char *path, int width, int height, bool interlaced);
 #else
     _Bool interlaced;

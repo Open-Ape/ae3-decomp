@@ -1,27 +1,15 @@
 /* Constructor: stores the settings, clears the transforms, starts the aiming state, finds the areas and targets
    by their names and loads the three models. */
 #include "game/entity/CannonEntity.h"
+#include "name_compare.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 typedef int Words __attribute__((vector_size(16)));
 typedef short Halves __attribute__((vector_size(16)));
 
-static inline s32 equal(u128 a, u128 b)
-{
-    Words eq = __builtin_mips5900_pceqw((Words)a, (Words)b);
-    Halves packed = __builtin_mips5900_ppach((Halves)(__int128_t)0, (Halves)eq);
-    __int128_t wide = (__int128_t)packed;
-    s64 lanes = wide;
-    lanes = ~lanes;
-    s32 flag;
-    /* matching device: keep the final test in a flag register. */
-    asm("sltiu %0,%1,1" : "=r"(flag) : "r"(lanes));
-    return flag;
-}
-
 struct Name {
     u128 a, b;
-    bool empty() const { return equal(a, 0) && equal(b, 0); }
+    bool empty() const { return emptyName(a) && emptyName(b); }
     /* Same test as empty(); the caller already compared the first quad with zero. */
     s32 restEmpty(Words same) const
     {
@@ -34,7 +22,7 @@ struct Name {
         asm("nor %0,$0,%2\n\tsltiu %0,%0,1" : "=r"(flag), "=r"(none) : "r"(lanes));
         none = false;
         if (flag)
-            none = equal(b, 0) != 0;
+            none = emptyName(b) != 0;
         return none;
     }
 };
@@ -51,34 +39,34 @@ void Entity_construct_base(CannonEntity *, const char *, s32, const void *, s32)
 void Timer_set(void *, f32);
 /* matching device: caller types; the matched definition is "f32 Timer_get(f32 *arg0)". */
 f32 Timer_get(void *);
-void func_00379864(void *);
-/* matching device: caller types; the matched definition is "void func_00379B9C(Pose *self, Name name, s32 mode)". */
-void func_00379B9C(Emitter *, const Name *, s32);
-/* matching device: caller types; the matched definition is "void func_00378AEC(s32 **arg0, s32 arg1)". */
-void func_00378AEC(void *, CannonEntity *);
+void EntityTransform_construct(void *);
+/* matching device: caller types; the matched definition is "void EntityTransform_constructFromName(Pose *self, Name name, s32 mode)". */
+void EntityTransform_constructFromName(Emitter *, const Name *, s32);
+/* matching device: caller types; the matched definition is "void EntityStateMachineHandle_construct(s32 **arg0, s32 arg1)". */
+void EntityStateMachineHandle_construct(void *, CannonEntity *);
 void Octaword_fromText(Name *, const char *);
 void EntityState_construct_base(void *, const Name *);
-/* matching device: caller types; the matched definition is "v4sf func_00359D08(void)". */
-u128 func_00359D08();
+/* matching device: caller types; the matched definition is "v4sf randomDirectionInSpace(void)". */
+u128 randomDirectionInSpace();
 f32 fastSin(f32);
 f32 fastCos(f32);
-/* matching device: caller types; the matched definition is "s128 func_0044BD3C(f32 x, f32 y, f32 z, f32 w)". */
-u128 func_0044BD3C(f32, f32, f32, f32);
+/* matching device: caller types; the matched definition is "s128 simd_Vector_make(f32 x, f32 y, f32 z, f32 w)". */
+u128 simd_Vector_make(f32, f32, f32, f32);
 /* matching device: caller types; the matched definition is "void EntityStateMachine_change(Machine *self, State *state)". */
 void EntityStateMachine_change(void *, void *);
-/* matching device: caller types; the matched definition is "Matrix *func_0037A1CC(Object *self)". */
-const Matrix *func_0037A1CC(Emitter *);
-/* matching device: caller types; the matched definition is "void ***func_00281870(void)". */
-void *func_00281870();
-/* matching device: caller types; the matched definition is "s32 func_0028197C(void ***p, const s128 *name)". */
-void *func_0028197C(void *, const Name &);
-/* matching device: caller types; the matched definition is "SceneItem *func_0027F8CC(SceneOwner *self, const SceneName &name, const SceneMatrix &matrix, s32 mode)". */
-struct Model *func_0027F8CC(void *, const Name &, const Matrix *, s32);
-/* matching device: caller types; the matched definition is "s32 func_00267F8C(void *arg0, void *arg1)". */
-void func_00267F8C(struct Model *, const Matrix *);
-/* matching device: caller types; the matched definition is "void func_0023C3D8(s32 arg0, s32 arg1)". */
-void func_0023C3D8(void *, const Name &);
-void func_0023C898(void *, f32);
+/* matching device: caller types; the matched definition is "Matrix *EntityTransform_makeMatrix(Object *self)". */
+const Matrix *EntityTransform_makeMatrix(Emitter *);
+/* matching device: caller types; the matched definition is "void ***getSceneManager(void)". */
+void *getSceneManager();
+/* matching device: caller types; the matched definition is "s32 SceneManager_find(void ***p, const s128 *name)". */
+void *SceneManager_find(void *, const Name &);
+/* matching device: caller types; the matched definition is "SceneItem *Scene_createModel(SceneOwner *self, const SceneName &name, const SceneMatrix &matrix, s32 mode)". */
+struct Model *Scene_createModel(void *, const Name &, const Matrix *, s32);
+/* matching device: caller types; the matched definition is "s32 Model_setMatrix(void *arg0, void *arg1)". */
+void Model_setMatrix(struct Model *, const Matrix *);
+/* matching device: caller types; the matched definition is "void Animator_setMotionByName(s32 arg0, s32 arg1)". */
+void Animator_setMotionByName(void *, const Name &);
+void Animator_setFirstTime(void *, f32);
 void *_Znwj(u32);
 }
 
@@ -136,7 +124,7 @@ static inline void setTarget(CannonEntity *o, const Emitter &e)
 static inline Emitter load(const Name &name, s32 mode)
 {
     Emitter e;
-    func_00379B9C(&e, &name, mode);
+    EntityTransform_constructFromName(&e, &name, mode);
     return e;
 }
 
@@ -154,25 +142,25 @@ extern "C" void CannonEntity_construct(CannonEntity *self, const CannonEntitySet
     self->settings = *settings;
     self->frames = 0;
     Timer_set(&self->time, 0.0f);
-    func_00379864((Emitter *)&self->transform);
-    func_00379864(&self->body);
-    func_00379864(&self->barrel);
+    EntityTransform_construct((Emitter *)&self->transform);
+    EntityTransform_construct(&self->body);
+    EntityTransform_construct(&self->barrel);
     Timer_set(&self->f460, 0.0f);
     Timer_set(&self->yaw, 0.0f);
     Timer_set(&self->pitch, 0.0f);
-    (u128 &)self->f470 = MakeVec4(0.0f, 0.0f, 0.0f, 1.0f);
+    self->f470 = MakeVec4(0.0f, 0.0f, 0.0f, 1.0f);
     self->touched = false;
     Emitter *e = (Emitter *)self->targets;
     s32 i = 5;
     do {
-        func_00379864(e);
+        EntityTransform_construct(e);
         e++;
         i--;
     } while (i != -1);
     Emitter *l = (Emitter *)self->areas;
     s32 k = 5;
     do {
-        func_00379864(l);
+        EntityTransform_construct(l);
         l++;
         k--;
     } while (k != -1);
@@ -182,7 +170,7 @@ extern "C" void CannonEntity_construct(CannonEntity *self, const CannonEntitySet
     (Emitter &)self->transform = load(Name((Name &)self->settings.place), 1);
     ((Emitter &)self->transform).q[2] = MakeVec4(20.0f, 5.0f, 40.0f, 0.0f);
     void *marker = _Znwj(4);
-    func_00378AEC(marker, self);
+    EntityStateMachineHandle_construct(marker, self);
     self->states = marker;
     Target *target = (Target *)_Znwj(0x50);
     f32 radius = self->settings.radius;
@@ -194,7 +182,7 @@ extern "C" void CannonEntity_construct(CannonEntity *self, const CannonEntitySet
     target->methods = AimingState_vtable;
     /* matching device: read lane X into the register that keeps the angle. */
     register f32 turn asm("$f1");
-    asm("sll %0,%1,0" : "=r"(turn) : "r"(func_00359D08()));
+    asm("sll %0,%1,0" : "=r"(turn) : "r"(randomDirectionInSpace()));
     f32 angle;
     if (turn < 0.0f) {
         turn -= 3.1415927f;
@@ -207,7 +195,7 @@ extern "C" void CannonEntity_construct(CannonEntity *self, const CannonEntitySet
     }
     f32 x = radius * fastCos(angle);
     f32 z = radius * fastSin(angle);
-    target->position = func_0044BD3C(x, 0.0f, z, 1.0f);
+    target->position = simd_Vector_make(x, 0.0f, z, 1.0f);
     EntityStateMachine_change(self->states, target);
     for (i = 0; i < 6; i++) {
         Name name;
@@ -275,23 +263,23 @@ extern "C" void CannonEntity_construct(CannonEntity *self, const CannonEntitySet
         }
     }
     {
-        const Matrix *place = func_0037A1CC((Emitter *)&self->transform);
+        const Matrix *place = EntityTransform_makeMatrix((Emitter *)&self->transform);
         Name file = D_00716E20;
-        self->standModel = func_0027F8CC(func_0028197C(func_00281870(), Name(D_00716E40)), file, place, 0);
+        self->standModel = Scene_createModel(SceneManager_find(getSceneManager(), Name(D_00716E40)), file, place, 0);
     }
-    func_00267F8C((Model *)self->standModel, func_0037A1CC((Emitter *)&self->transform));
+    Model_setMatrix((Model *)self->standModel, EntityTransform_makeMatrix((Emitter *)&self->transform));
     {
-        const Matrix *place = func_0037A1CC((Emitter *)&self->transform);
+        const Matrix *place = EntityTransform_makeMatrix((Emitter *)&self->transform);
         Name file = D_00716E60;
-        self->bodyModel = func_0027F8CC(func_0028197C(func_00281870(), Name(D_00716E80)), file, place, 0);
+        self->bodyModel = Scene_createModel(SceneManager_find(getSceneManager(), Name(D_00716E80)), file, place, 0);
     }
-    func_00267F8C((Model *)self->bodyModel, func_0037A1CC((Emitter *)&self->transform));
+    Model_setMatrix((Model *)self->bodyModel, EntityTransform_makeMatrix((Emitter *)&self->transform));
     {
-        const Matrix *place = func_0037A1CC((Emitter *)&self->transform);
+        const Matrix *place = EntityTransform_makeMatrix((Emitter *)&self->transform);
         Name file = D_00716EA0;
-        self->barrelModel = func_0027F8CC(func_0028197C(func_00281870(), Name(D_00716EC0)), file, place, 0);
+        self->barrelModel = Scene_createModel(SceneManager_find(getSceneManager(), Name(D_00716EC0)), file, place, 0);
     }
-    func_00267F8C((Model *)self->barrelModel, func_0037A1CC((Emitter *)&self->transform));
+    Model_setMatrix((Model *)self->barrelModel, EntityTransform_makeMatrix((Emitter *)&self->transform));
     const Name *source = &D_00716EE0;
     Model *last = (Model *)self->barrelModel;
     Words low = (const Words &)source->a;
@@ -300,6 +288,6 @@ extern "C" void CannonEntity_construct(CannonEntity *self, const CannonEntitySet
     Name file;
     (Words &)file.a = low;
     (Words &)file.b = high;
-    func_0023C3D8(motion, file);
-    func_0023C898(motion, Timer_get(&self->barrelTime));
+    Animator_setMotionByName(motion, file);
+    Animator_setFirstTime(motion, Timer_get(&self->barrelTime));
 }

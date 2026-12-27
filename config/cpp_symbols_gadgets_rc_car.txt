@@ -1,0 +1,63 @@
+// The RC Car: classes of src/game/gadgets/rc_car.cpp, rc_car.h and rc_car_entity.h. The readable names of the same
+// functions are in symbol_addrs.txt (RCCarEntity::drive is RCCarEntity_drive there).
+//
+// Bases and members (other areas)
+_ZN11GadgetModelC1Ev = 0x0033A08C; // type:func
+_ZN11GadgetModelD1Ev = 0x0033A1D0; // type:func
+_ZN9PlacementC1Ev = 0x003554D4; // type:func
+_ZN7HitTestC2EP6Entityxff = 0x00588B70; // type:func
+_ZN7HitTest7acceptsEP6Entity = 0x0057F3B0; // type:func
+_ZN7HitTest6updateEv = 0x0057F3C0; // type:func
+_ZN7HitTest10virtual_14Ev = 0x0057F3C8; // type:func
+_ZN9SphereHit5sweepEv = 0x0031BE0C; // type:func
+_ZN9SphereHit3hitEP6Entityi = 0x0035253C; // type:func
+_ZN9SphereHit7hitBackEooi = 0x00352830; // type:func
+_ZN9SphereHit4drawEv = 0x0031BEF4; // type:func
+_ZN6Entity9getMatrixEoP6Matrix = 0x00442020; // type:func
+_ZN6Entity6onKillEv = 0x00442028; // type:func
+_ZN6Entity7onTouchEPS_iio = 0x00442030; // type:func
+_ZN6Entity4drawEv = 0x00442048; // type:func
+// rc_car.cpp
+_ZN11RCCarRemote8onSelectEv = 0x00337D68; // type:func
+_ZN11RCCarRemote10onDeselectEv = 0x00337E00; // type:func
+_ZN11RCCarRemote6attachEv = 0x00337E50; // type:func
+_ZN11RCCarRemote8onUpdateEv = 0x00337F6C; // type:func
+_ZN11RCCarEntity7preDrawEv = 0x003380D0; // type:func
+_ZN11RCCarEntity8interactEv = 0x00338224; // type:func
+_ZN11RCCarEntity6updateEv = 0x00338350; // type:func
+_ZN11RCCarEntity6moveByEPK6Matrix = 0x00338674; // type:func
+_ZN11RCCarEntity5driveEv = 0x003386A4; // type:func
+_ZN11RCCarEntity5coastEv = 0x003389B8; // type:func
+_ZN11RCCarEntity7destroyEb = 0x00338A04; // type:func
+_ZN11RCCarEntity3ramEv = 0x00338B90; // type:func
+_ZN11RCCarEntity5onHitEP6EntityiPK3Hit = 0x00338C38; // type:func
+_ZN11RCCarEntity5queryEo = 0x00338C68; // type:func
+_ZN11RCCarEntity12updateGroundEPo = 0x00338D04; // type:func
+_ZN11RCCarEntity15slideAlongWallsEPo = 0x00338FB8; // type:func
+_ZN11RCCarEntity9playMotorEv = 0x00338FF8; // type:func
+_ZN11RCCarEntity9stopMotorEb = 0x0033905C; // type:func
+_ZN8RCCarHit5onHitEi = 0x00339288; // type:func
+_ZN11RCCarEntityD2Ev = 0x0059FA88; // type:func
+_ZN11RCCarEntityD1Ev = 0x0059FA88; // type:func
+_ZN11RCCarEntityD0Ev = 0x0059FAD0; // type:func
+_ZN11RCCarRemoteC2EP6Player = 0x0059FB1C; // type:func
+_ZN11RCCarRemoteC1EP10PlayerBody = 0x0059FB1C; // type:func
+_ZN11RCCarRemoteD2Ev = 0x0059FBBC; // type:func
+_ZN11RCCarRemoteD1Ev = 0x0059FBBC; // type:func
+_ZN11RCCarRemoteD0Ev = 0x0059FC34; // type:func
+_ZN11RCCarRemote8startCarEv = 0x0059FCB0; // type:func
+_ZN11RCCarRemote15setModelVisibleEb = 0x0059FE64; // type:func
+_ZN11RCCarEntityC2EP11RCCarRemoteRKN4simd8OctawordEoo = 0x0059FE80; // type:func
+_ZN11RCCarEntityC1EP11RCCarRemoteRKN4simd8OctawordEoo = 0x0059FE80; // type:func
+_ZN9RCCarPart6isFastEv = 0x005A004C; // type:func
+_ZN9RCCarPart6removeEv = 0x005A0058; // type:func
+_ZN14RCCarForcePart6moveByEPK6Matrix = 0x005A0074; // type:func
+// Variables inside of functions: the cosine that RCCarEntity::drive calculates once, and the byte that says it is done
+_ZZN11RCCarEntity5driveEvE9offCourse = 0x00741E48; // type:data
+_ZGVZN11RCCarEntity5driveEvE9offCourse = 0x00741E40; // type:data
+// Tables of virtual functions, from the two words in front of the first function on
+_ZTV8RCCarHit = 0x006B3080; // type:data
+_ZTV11RCCarRemote = 0x006B30A8; // type:data
+_ZTV11RCCarEntity = 0x006B30E8; // type:data
+_ZTV14RCCarForcePart = 0x006B3120; // type:data
+_ZTV9RCCarPart = 0x006B3130; // type:data

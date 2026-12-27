@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_MissileParam_load, ExdbTable_MissileParam_vtable, ExdbMissileParam_constructWithAllocator, ExdbMissileParam_getTypeName)

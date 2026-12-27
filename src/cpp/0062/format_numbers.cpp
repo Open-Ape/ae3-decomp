@@ -23,32 +23,40 @@ static inline __attribute__((always_inline)) s32 format_number(char *out, const 
     return count;
 }
 
-extern "C" s32 func_00622F40(char *out, const char *format, double value, const void *locale, s32 precision)
+/* Prints a double into a buffer with sprintf in the C locale, the only one this C library knows; returns the length. */
+extern "C" s32 std_convert_from_v_double(char *out, const char *format, double value, const void *locale, s32 precision)
 {
     return format_number(out, format, value, precision);
 }
 
-extern "C" s32 func_00622FE0(char *out, const char *format, long double value, const void *locale, s32 precision)
+/* Formats a long double into the caller's buffer with optional precision and returns the number of characters written. */
+extern "C" s32 std_convert_from_v_long_double(char *out, const char *format, long double value, const void *locale, s32 precision)
 {
     return format_number(out, format, value, precision);
 }
 
-extern "C" s32 func_00623080(char *out, const char *format, long value, const void *locale, s32 precision)
+/* Prints a long into a buffer with sprintf in the C locale, the only one this C library knows; returns the length. */
+extern "C" s32 std_convert_from_v_long(char *out, const char *format, long value, const void *locale, s32 precision)
 {
     return format_number(out, format, value, precision);
 }
 
-extern "C" s32 func_00623120(char *out, const char *format, unsigned long value, const void *locale, s32 precision)
+/* Prints an unsigned long into a buffer with sprintf in the C locale, the only one this C library knows; returns the
+ * length. */
+extern "C" s32 std_convert_from_v_unsigned_long(char *out, const char *format, unsigned long value, const void *locale, s32 precision)
 {
     return format_number(out, format, value, precision);
 }
 
-extern "C" s32 func_006231C0(char *out, const char *format, long long value, const void *locale, s32 precision)
+/* Prints a long long into a buffer with sprintf in the C locale, the only one this C library knows; returns the length. */
+extern "C" s32 std_convert_from_v_long_long(char *out, const char *format, long long value, const void *locale, s32 precision)
 {
     return format_number(out, format, value, precision);
 }
 
-extern "C" s32 func_00623260(char *out, const char *format, unsigned long long value, const void *locale, s32 precision)
+/* Prints an unsigned long long into a buffer with sprintf in the C locale, the only one this C library knows; returns
+ * the length. */
+extern "C" s32 std_convert_from_v_unsigned_long_long(char *out, const char *format, unsigned long long value, const void *locale, s32 precision)
 {
     return format_number(out, format, value, precision);
 }

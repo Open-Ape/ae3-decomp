@@ -1,11 +1,12 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/entity/DemoLauncherEntity.h"
 
 M2C_UNK EntityStateMachine_preDraw(s32);
-M2C_UNK func_004DBEFC(void *);
+M2C_UNK DemoFilmStrip_update(void *);
 
-void DemoLauncherEntity_preDraw(void *arg0) {
-    EntityStateMachine_preDraw(M2C_FIELD(arg0, s32 *, 0x434));
-    M2C_FIELD(arg0, u8 *, 0x5C) = (u8) M2C_FIELD(arg0, u8 *, 0x6C);
-    func_004DBEFC(arg0 + 0x448);
+void DemoLauncherEntity_preDraw(DemoLauncherEntity *self) {
+    EntityStateMachine_preDraw(*(s32 *)&self->states);
+    *(u8 *)&self->triggered = (u8) *(u8 *)&self->triggerNext;
+    DemoFilmStrip_update(&self->f448);
 }

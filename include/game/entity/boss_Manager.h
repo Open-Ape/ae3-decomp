@@ -6,7 +6,7 @@
 /* The base class of the managers of the boss stages (boss::Manager): one manager for each boss, which creates the boss.
  * With the debug functions switched on, update calls a virtual function for each of four buttons of the pad. */
 struct boss_Manager : Entity {
-    void *tasks;            /* 0x58: owner of the list D_00630278; update and preDraw call every item of it */
+    void *tasks;            /* 0x58: owner of the list boss_attachments; update and preDraw call every item of it */
 
     boss_Manager(const simd::Octaword &name);
 

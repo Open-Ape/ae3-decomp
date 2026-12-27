@@ -4,7 +4,7 @@
 - 2026-11-30: first split with splat 0.50.1: about 25,000 functions in `.text`, about 200 suggested file
   boundaries. Nothing matched yet.
 - 2026-11-30: toolchain: EE GCC 3.2 with `-Os` reproduces three retail functions exactly (as assembly text).
-- 2026-11-30: first byte-identical function: `func_0021AFB8` (92 bytes), EE GCC 3.2 `-Os`.
+- 2026-11-30: first byte-identical function: `NavMark_clearAll` (92 bytes), EE GCC 3.2 `-Os`.
 - 2026-11-30: tools/gen_trivial.py writes C for the simplest shapes (empty, return constant, one-field getters and
   setters, global reads): 2,770 functions, all reported OK by tools/build.sh (11.06 % of functions, 0.43 % of code
   bytes). Object-level comparison: relocated fields are masked until linking exists. Not yet in src/.
@@ -15,7 +15,7 @@
   instructions; 2,962 matched without edits (`src/m2c/`). Total 6,505 functions (25.96 %, 3.35 % of code bytes).
 - 2026-11-30: compare_obj.py now resolves relocations like a linker (symbols are named after retail addresses):
   8,370 relocated fields checked, 0 unresolved. It found one store-order mismatch the old masking hid
-  (`func_00159E10`), fixed. Still 6,505 functions, all OK with relocations.
+  (`preference_setDefaults`), fixed. Still 6,505 functions, all OK with relocations.
 - 2026-11-30: m2c_batch fills in parameters m2c leaves out (unused leading arguments kept the used ones in the
   wrong registers): +784 matches. 7,289 functions (29.09 %, 3.96 % of code bytes); 8,991 relocated fields, 0 unresolved.
 - 2026-11-30: m2c_batch --no-prototypes declares callees without parameter lists (one shared prototype per chunk
@@ -80,7 +80,7 @@
   functions match, none lost. 5 more merged functions split off (found inside longer located functions: resume,
   lua_resume, lua_getupvalue, deflateSetDictionary, ...), zlib's inflate found, external functions whose address
   is taken located (zcfree; the game supplies its own free). 8 more Sg2 functions named from their asserts
-  (sh_alloc, slot_on_se, ...). 464 library functions match. 8,867 functions (35.29 %, 6.81 % of code bytes).
+  (sh_alloc, Sg2Mod_queueBytes, ...). 464 library functions match. 8,867 functions (35.29 %, 6.81 % of code bytes).
 - 2026-12-01: include/libc/ctype.h follows the game's newlib-based C library: isspace() etc. are newlib's table
   macros over _ctype_, which is located at 0x0072A3FF (its contents are exactly newlib's class bits). 5 more
   library functions match. 8,872 functions (35.31 %, 6.89 % of code bytes).
@@ -89,7 +89,7 @@
   for function starts are declared jtbl_label and counted with their function (tools/symbols.py); deflateCopy and
   deflatePrime split off. 480 library functions match. 8,883 functions (35.35 %, 6.94 % of code bytes).
 - 2026-12-01: the game's Lua counts allocated bytes: lmem.c adds each l_realloc's size change to a global int and
-  has a function returning it (marked additions; named D_0072C600 and func_003EAF48). The counter is read through
+  has a function returning it (marked additions; named D_0072C600 and luaMem_getAllocatedBytes). The counter is read through
   $gp, so Lua was built with -G4. The game's own realloc located (0x00101618). 483 library functions match.
   8,886 functions (35.36 %, 6.95 % of code bytes).
 - 2026-12-01: the game's expat was built without XML_DTD (its parser structure is one pointer smaller): every
@@ -213,7 +213,7 @@ Four more C++ functions matched in the same objects. The base-object constructor
 
 Every previously matched symbol passed the saved-object recheck. The total is 16,434 of 27,124 functions (60.59%) and 1,397,320 of 5,399,252 bytes (25.88%). The next [function and code-byte milestone](../decomp-milestones.md) is 61% and 30%, respectively.
 
-The object checker now compares mapped functions in dedicated code sections as well as the main text section. Four 32-byte virtual destructor thunks emitted by EE GCC in `func_006268B8.o` matched at `0x00626030`, `0x006260A8`, `0x006269C8` and `0x00626B00`. Each adjusts the object pointer and jumps to its destructor. All four jump targets resolved. In two test copies of the object, changing an instruction and redirecting a relocation each caused the checker to reject the affected thunk.
+The object checker now compares mapped functions in dedicated code sections as well as the main text section. Four 32-byte virtual destructor thunks emitted by EE GCC in `std_ostringstream_destruct.o` matched at `0x00626030`, `0x006260A8`, `0x006269C8` and `0x00626B00`. Each adjusts the object pointer and jumps to its destructor. All four jump targets resolved. In two test copies of the object, changing an instruction and redirecting a relocation each caused the checker to reject the affected thunk.
 
 The retail vtable entry at `0x006B7C50` points to `0x00626B00`. A fresh split moved the start of this routine past four bytes of leading padding. All other function starts and sizes stayed the same. Rechecking 12,276 saved EE objects retained all previous matches. The checker reported 13 additional symbol names, representing four previously uncounted addresses and 128 newly matched bytes. The updated total is **16,438 of 27,124 functions (60.60%)** and **1,397,448 of 5,399,248 bytes (25.88%)**.
 
@@ -243,16 +243,16 @@ The daily steps up to December 12 are in [decomp-milestones.md](../decomp-milest
   ([what counts as a match](../contributing/workflow.md#what-counts-as-a-match)). The review found, and all of it is
   corrected:
   - Three functions had been counted although their data was wrong: a jump table that sent four cases to the wrong
-    place (`execute_stack_op`) and two texts that were cut off (`func_0022F058`, `func_003F8690`).
-  - One had got through by a loophole: `BulletEntity_006A4030_update` defined a second copy of a constant that retail has only once.
+    place (`execute_stack_op`) and two texts that were cut off (`Title_run`, `slot_on_se`).
+  - One had got through by a loophole: `BulletEntity_Goliac2_update` defined a second copy of a constant that retail has only once.
   - Some functions had their constants in another order than retail, because their sources were written in another
     order than the original.
-  - Four functions read a variable before it was set (`func_00224984`, `func_00225E28`, `func_002271BC`,
-    `func_0038AC18`). Their bytes were right, their C was not.
+  - Four functions read a variable before it was set (`SoundShop_updateGoods`, `BookShop_updateGoods`, `HobbyShop_updateGoods`,
+    `WindowManager_findFree`). Their bytes were right, their C was not.
   - Lua, zlib and a part of Sg2 were built with `-G8`, not with the options used here before.
 - 14 functions had been listed as assembly in the original although they are compiled code: `memchr`, `memcmp`,
   `memcpy`, `memmove`, `memset`, `strcat`, `strchr`, `strcmp`, `strcpy`, `strlen`, `strncmp` and `strncpy` of the C
-  library, and `func_00100400` and `func_003BDBA0` of the game. They match from C now. `func_003709A4`, which the
+  library, and `packedPixels_blend` and `I3dMatrix_isEqual` of the game. They match from C now. `perfCounters_start`, which the
   split had taken for data, is a function and matches too, and an exception handler turned out to be two.
 - That made 27,135 of 27,163 functions for NTSC-U and PAL. The other 28 were assembly in the original program: libmpeg's
   motion compensation, program entry, exception handlers, `setjmp`, `longjmp`, a cache routine and a kernel call. They
@@ -279,3 +279,17 @@ The daily steps up to December 12 are in [decomp-milestones.md](../decomp-milest
 - The remarks of the decompiler are gone from 6,100 files.
 - GCC's exception unwinder (47 functions from `0x00424510` on) has the names of its source, `unwind-dw2.c` and
   `unwind-dw2-fde.c` of GCC 3.2.
+
+### December 27, 2026
+
+- Every function has a name, 27,163 in NTSC-U and PAL and the 33 that only the Japanese version has. In the last published
+  state 4,488 had one. A name comes from the code itself, from the functions that call it and from the texts it uses, and
+  its reason stands in `config/symbol_addrs.txt`. The names that were still missing at the end, about 11,300, were all
+  looked at a second time. About 9,300 functions also got a sentence that says what they do. No compiled byte changed: all
+  three versions match as before.
+- The sources become the files of the original again, in readable C++. 167 of the 486 files are together in
+  `src/game/<area>/`, with the declarations of their classes in `include/game/<area>/`: 10,324 functions, 44 % of the
+  game's own code, among them all gadgets and nearly all bosses, menus and drawing code of the screen
+  ([files.md](../game/files.md)).
+- 55 new pages describe how parts of the game work, from the camera and the gadgets to the stages, the saves and the
+  effects of the screen ([game/README.md](../game/README.md)).

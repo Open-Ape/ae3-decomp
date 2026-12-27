@@ -1,16 +1,16 @@
 #include "common.h"
-#include "m2c_macros.h"
+#include "game/entity/MGSBossProcEntity.h"
 
-s32 func_00545614();
-extern void (*D_006939D8[])(s32, void *);
-extern s32 (*D_006939E8[])(s32, void *, s32, s32);
+s32 MGSBossProcEntity_readPlayerState();
+extern void (*MGSBossBeginHandlers[])(s32, void *);
+extern s32 (*MGSBossUpdateHandlers[])(s32, void *, s32, s32);
 
-void MGSBossProcEntity_update(void *arg0) {
-    if (func_00545614(arg0) != 0) {
-        if (M2C_FIELD(arg0, s32 *, 0xBC) < 0) {
-            D_006939D8[M2C_FIELD(arg0, s32 *, 0xB0)](M2C_FIELD(arg0, s32 *, 0xB8), arg0 + 0x80);
-            M2C_FIELD(arg0, s32 *, 0xBC) = (s32) (M2C_FIELD(arg0, s32 *, 0xBC) & 0x7FFFFFFF);
+void MGSBossProcEntity_update(MGSBossProcEntity *self) {
+    if (MGSBossProcEntity_readPlayerState(self) != 0) {
+        if (self->step < 0) {
+            MGSBossBeginHandlers[self->bossKind]((s32)self->target, &self->work[0]);
+            self->step = (s32) (self->step & 0x7FFFFFFF);
         }
-        M2C_FIELD(arg0, s32 *, 0xBC) = D_006939E8[M2C_FIELD(arg0, s32 *, 0xB0)](M2C_FIELD(arg0, s32 *, 0xB8), arg0 + 0x80, M2C_FIELD(arg0, s32 *, 0xB4), M2C_FIELD(arg0, s32 *, 0xBC));
+        self->step = MGSBossUpdateHandlers[self->bossKind]((s32)self->target, &self->work[0], self->playerState, self->step);
     }
 }

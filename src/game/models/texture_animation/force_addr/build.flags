@@ -1,0 +1,1 @@
+-Os -G0 -fforce-addr -mno-check-zero-division -mvu0-use-vf1-vf31 -fno-exceptions -fno-rtti

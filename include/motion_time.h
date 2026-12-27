@@ -6,7 +6,7 @@
      motionFrames(time)    the frame that a motion has reached at a time
      motionTime(frames)    the time at which it reaches a frame
 
-   Motions have 60 frames in a second. The factors are variables that func_0031AC84 sets. In the NTSC-U and PAL versions
+   Motions have 60 frames in a second. The factors are variables that motion_setFrameRate sets. In the NTSC-U and PAL versions
    they are always 60 and 1 / 60. The Japanese version, which is older, sets them to the frame rate of the screen and
    its inverse, and corrects the result with a third factor, 60 divided by the rate. */
 

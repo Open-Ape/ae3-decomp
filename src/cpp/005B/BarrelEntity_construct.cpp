@@ -1,14 +1,6 @@
 #include "game/entity/BarrelEntity.h"
 #include "m2c_ee_packed.h"
-
-/* matching device: test the packed comparison in the low 64 bits. */
-static inline s32 equalZero(s128 v)
-{
-    u64 inv = ~(u64)m2c_ee_ppach(0, m2c_ee_pceqw(v, 0));
-    s32 result;
-    asm("sltiu %0,%1,1" : "=r"(result) : "r"(inv));
-    return result;
-}
+#include "name_compare.h"
 
 struct Name {
     s128 lo, hi;
@@ -17,31 +9,31 @@ struct Child { u8 pad[0x30]; u8 active; };
 
 static inline bool noShape(const BarrelEntity *self)
 {
-    return equalZero(self->settings.shape.lo) && equalZero(self->settings.shape.hi);
+    return emptyName(self->settings.shape.lo) && emptyName(self->settings.shape.hi);
 }
 
 extern "C" {
-extern const char BarrelEntity_vtable[], D_00715C20[], D_00715C28[], D_006A3298[],
+extern const char BarrelEntity_vtable[], D_00715C20[], D_00715C28[], boss_ColorFlashBase_vtable[],
     D_00715C38[], D_00715C48[];
 extern Name D_00715C00;
 extern const f32 D_00715C4C, D_00715C50, D_00715C54;
 void Entity_construct_base(BarrelEntity *, const char *, s32, const Name *, s32);
 void Timer_set(f32 *, f32);
-void func_00379864(BarrelEntityTransform *);
+void EntityTransform_construct(BarrelEntityTransform *);
 void Octaword_fromText(Name *, const char *);
-s32 func_00208F2C(const Name *);
-void *func_0025F0CC();
-s32 func_0025F14C(void *, const Name *);
-void func_0025F5DC(void *, s32);
-s128 func_005BD628(BarrelEntity *, f32);
-void *func_0037A1CC(BarrelEntityTransform *);
-void *func_00281870();
-void *func_0028197C(void *, const Name &);
-Child *func_0027F8CC(void *, const Name *, void *, s32);
-void func_00267F8C(Child *, void *);
-void func_003851B8(void *, const Name &);
-void func_0037C0D8(const char *);
-s32 func_0037BA5C(const char *, s32);
+s32 findDamageReceiver(const Name *);
+void *getMotionTable();
+s32 MotionTable_find(void *, const Name *);
+void I3dMotionHandle_construct(void *, s32);
+s128 BarrelEntity_findGroundAt(BarrelEntity *, f32);
+void *EntityTransform_makeMatrix(BarrelEntityTransform *);
+void *getSceneManager();
+void *SceneManager_find(void *, const Name &);
+Child *Scene_createModel(void *, const Name *, void *, s32);
+void Model_setMatrix(Child *, void *);
+void TrapShadow_construct(void *, const Name &);
+void luaParam_setNamespace(const char *);
+s32 luaParam_getInteger(const char *, s32);
 
 /* matching device: inline the copy to keep t2 through t5 live. Finish all four
  * writes before fetching the next four doublewords of the settings block. */
@@ -104,33 +96,33 @@ void BarrelEntity_construct(BarrelEntity *self, const BarrelEntitySettings *sett
         self->gravity = *gravity;
         dst[5] = b;
     }
-    func_00379864(&self->transform);
+    EntityTransform_construct(&self->transform);
     self->drawn = 0;
     self->frames = 0;
     self->broken = 0;
-    func_00379864(&self->previous);
+    EntityTransform_construct(&self->previous);
     Timer_set(&self->time, zero);
     self->f274 = 0;
     self->shape = 0;
     self->damage = 0;
     Octaword_fromText(&key, D_00715C28);
-    self->reactions = (void *)func_00208F2C(&key);
+    self->reactions = (void *)findDamageReceiver(&key);
 
     /* matching device: pair the 1.0f address in t6 with the adjacent state reset. */
     register const f32 *one asm("t6");
     asm("la %0,%2\n\tsw $0,%1" : "=&r"(one), "=m"(self->shake.active) : "i"(&D_00715C50));
-    self->shake.vtable = D_006A3298;
-    (s128 &)self->shake.offset = 0;
+    self->shake.vtable = boss_ColorFlashBase_vtable;
+    self->shake.offset = 0;
     self->shake.f24 = 1;
     self->shake.f2C = self->shake.f28 = *one;
     self->shake.f30 = 0;
     self->shake.f34 = 0;
 
-    self->pathId = func_0025F14C(func_0025F0CC(), (const Name *)&self->settings.path);
+    self->pathId = MotionTable_find(getMotionTable(), (const Name *)&self->settings.path);
     void *handle = ::operator new(4);
-    func_0025F5DC(handle, self->pathId);
+    I3dMotionHandle_construct(handle, self->pathId);
     self->path = handle;
-    s128 sample = func_005BD628(self, zero);
+    s128 sample = BarrelEntity_findGroundAt(self, zero);
     /* matching device: keep the height in f1 while moving the rotated Y word
      * through t2 into f0. The early clobber keeps the sample in v0. */
     f32 height = self->settings.radius;
@@ -148,23 +140,23 @@ void BarrelEntity_construct(BarrelEntity *self, const BarrelEntitySettings *sett
     register f32 extra asm("$f1") = *offset;
     self->height = sum + extra;
 
-    void *matrix = func_0037A1CC(&self->transform);
-    void *registry = func_00281870();
+    void *matrix = EntityTransform_makeMatrix(&self->transform);
+    void *registry = getSceneManager();
     key = D_00715C00;
-    void *owner = func_0028197C(registry, key);
-    self->model = func_0027F8CC(owner, (const Name *)&self->settings.model, matrix, 0);
-    func_00267F8C((Child *)self->model, func_0037A1CC(&self->transform));
+    void *owner = SceneManager_find(registry, key);
+    self->model = Scene_createModel(owner, (const Name *)&self->settings.model, matrix, 0);
+    Model_setMatrix((Child *)self->model, EntityTransform_makeMatrix(&self->transform));
     ((Child *)self->model)->active = 0;
     if (!noShape(self)) {
         Octaword_fromText(&name, D_00715C38);
         key = (Name &)self->settings.shape;
         void *effect = ::operator new(0x30);
-        func_003851B8(effect, key);
+        TrapShadow_construct(effect, key);
         self->shape = effect;
     } else {
         self->shape = 0;
     }
-    func_0037C0D8(D_00715C20);
-    self->hitPoints = func_0037BA5C(D_00715C48, 10);
+    luaParam_setNamespace(D_00715C20);
+    self->hitPoints = luaParam_getInteger(D_00715C48, 10);
 }
 }

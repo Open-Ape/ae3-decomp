@@ -1,22 +1,14 @@
 #include "game/entity/ConteLauncherEntity.h"
 #include "m2c_ee_packed.h"
+#include "name_compare.h"
 
 /* matching device: -mvu0-use-vf1-vf31 enables the VU transform and the constant W vector. */
 typedef float Vec __attribute__((vector_size(16)));
 register Vec basis asm("vf0");
 
-/* matching device: test all four packed word comparisons at once. */
-static inline s32 equal(s128 a, s128 b)
-{
-    u64 inv = ~(u64)m2c_ee_ppach(0, m2c_ee_pceqw(a, b));
-    s32 result;
-    asm("sltiu %0,%1,1" : "=r"(result) : "r"(inv));
-    return result;
-}
-
 /* Inferred from the record queries, transform copies and animation calls. */
 typedef simd::Octaword Name;
-static inline bool operator==(const Name &a, const Name &b) { return equal(a.lo, b.lo) && equal(a.hi, b.hi); }
+static inline bool operator==(const Name &a, const Name &b) { return sameName(a.lo, b.lo) && sameName(a.hi, b.hi); }
 struct Matrix { s128 x, y, z, w; };
 struct Rows { Vec x, y, z, w; };
 struct ConteCommand {
@@ -75,28 +67,28 @@ struct Work {
 };
 
 extern "C" {
-extern const char D_006EFA60[], ConteLauncherEntity_vtable[], D_006AFBB0[], D_006AFBE8[], D_006AFBC0[];
+extern const char D_006EFA60[], ConteLauncherEntity_vtable[], ConteLauncherPart_vtable[], ConteEvent_vtable[], ConteCamera_vtable[];
 extern s128 D_006EF990, D_006EF9A0, D_006EF9B0;
 extern Name D_006EF9C0, D_006EF9E0, D_006EFA00;
 extern Work::Move D_006EFA20, D_006EFA40;
 void Entity_construct_base(ConteLauncherEntity *, const char *, s32, const Name *, s32);
-void func_005264FC(void *);
-void func_00441F40(Matrix *);
-void func_004432CC(void *);
-s32 func_00291E68(const s128 *);
-s32 func_00291EC8(const s128 *, ConteCommand **);
-Matrix *func_00359E74(Matrix *, s128);
+void ConteScreen_construct(void *);
+void Matrix_construct(Matrix *);
+void boss_HitHistory_construct(void *);
+s32 filmLauncher_countMarks(const s128 *);
+s32 filmLauncher_collectMarks(const s128 *, ConteCommand **);
+Matrix *Matrix_fromQuaternion(Matrix *, s128);
 f32 atoff(const char *);
-ConteModel *func_00291F2C(const Name *, s128 *, Vec *, s128 *);
-s32 func_00276B68(ConteModel *, const Name &, u8, u32, f32);
-void func_002767F4(ConteModel *);
-f32 func_002773D4(ConteModel *, s32, s32);
-s32 func_00277138(ConteModel *, const Work::Move *, const Work::Move *);
-void *func_0025F0CC();
-s32 func_0025F14C(void *, const Name *);
-void func_0027651C(ConteModel *, s32);
-void func_0020B498(Child *, const Name &);
-void func_0020B8F0(Child *);
+ConteModel *filmLauncher_createMonkey(const Name *, s128 *, Vec *, s128 *);
+s32 Puppet_setMotion(ConteModel *, const Name &, u8, u32, f32);
+void Puppet_applyMotions(ConteModel *);
+f32 Puppet_getMotionLength(ConteModel *, s32, s32);
+s32 Puppet_replaceTexture(ConteModel *, const Work::Move *, const Work::Move *);
+void *getMotionTable();
+s32 MotionTable_find(void *, const Name *);
+void Puppet_show(ConteModel *, s32);
+void Camera_construct_base(Child *, const Name &);
+void cameras_add(Child *);
 }
 
 static inline Vec forward(Vec rx, Vec ry, Vec rz, Vec rw)
@@ -116,14 +108,14 @@ extern "C" void ConteLauncherEntity_construct(ConteLauncherEntity *self, const N
     Work w;
     Entity_construct_base(self, D_006EFA60, sizeof(ConteLauncherEntity), &name, 1);
     *(const void **)self = ConteLauncherEntity_vtable;
-    self->partMethods = D_006AFBB0;
+    self->partMethods = ConteLauncherPart_vtable;
     self->partOwner = self;
-    func_005264FC(&self->scene);
-    self->area.methods = D_006AFBE8;
+    ConteScreen_construct(&self->scene);
+    self->area.methods = ConteEvent_vtable;
     self->area.scene = &self->scene;
     self->area.wasRunning = 0;
-    func_00441F40((Matrix *)self->area.matrix);
-    func_004432CC(&self->hits);
+    Matrix_construct((Matrix *)self->area.matrix);
+    boss_HitHistory_construct(&self->hits);
     self->triggered = 0;
     self->commandCount = 0;
     self->commands = 0;
@@ -133,26 +125,26 @@ extern "C" void ConteLauncherEntity_construct(ConteLauncherEntity *self, const N
     self->models = 0;
     self->secondMotions = 0;
     self->enabled = 0;
-    func_00441F40((Matrix *)self->matrix);
+    Matrix_construct((Matrix *)self->matrix);
     self->trigger = 0;
     w.type = D_006EF990;
-    func_00291E68(&w.type);
+    filmLauncher_countMarks(&w.type);
     ConteCommand **start = new ConteCommand *[1];
     w.query = D_006EF9A0;
-    func_00291EC8(&w.query, start);
+    filmLauncher_collectMarks(&w.query, start);
     s128 q = start[0]->rotation;
-    func_00441F40(&w.b);
-    w.a = *func_00359E74(&w.b, q);
+    Matrix_construct(&w.b);
+    w.a = *Matrix_fromQuaternion(&w.b, q);
     *(Matrix *)self->matrix = w.a;
     s128 p = start[0]->pos;
     s128 zw = m2c_ee_prot3w(m2c_ee_ppacw_bits(1.0f, p));
-    *(s128 *)&self->matrix[3] = m2c_ee_pcpyld(zw, p);
+    self->matrix[3].quad = m2c_ee_pcpyld(zw, p);
     delete[] start;
 
     w.group = D_006EF9B0;
-    self->commandCount = func_00291E68(&w.group);
+    self->commandCount = filmLauncher_countMarks(&w.group);
     self->commands = new ConteCommand *[self->commandCount];
-    func_00291EC8(&w.group, self->commands);
+    filmLauncher_collectMarks(&w.group, self->commands);
     for (s32 i = 0; i < self->commandCount; ++i) {
         if (self->commands[i]->count == 0)
             continue;
@@ -183,8 +175,8 @@ extern "C" void ConteLauncherEntity_construct(ConteLauncherEntity *self, const N
         if (matchesActor(self->commands, i, w.key)) {
             /* matching device: read the slot again to get the rotation for this actor. */
             s128 rotation = ((ConteCommand *volatile *)self->commands)[i]->rotation;
-            func_00441F40(&w.a);
-            Rows *rows = (Rows *)func_00359E74(&w.a, rotation);
+            Matrix_construct(&w.a);
+            Rows *rows = (Rows *)Matrix_fromQuaternion(&w.a, rotation);
             /* matching device: use vector loads and retain the packed matrix copy. */
             Vec rx = rows->x;
             w.b.x = (s128)rx;
@@ -199,32 +191,32 @@ extern "C" void ConteLauncherEntity_construct(ConteLauncherEntity *self, const N
             w.dir = (s128)dir;
             w.scale = row->scale;
             w.pos = row->pos;
-            ConteModel *actor = func_00291F2C(&row->args[1], &w.pos, (Vec *)&w.dir, &w.scale);
+            ConteModel *actor = filmLauncher_createMonkey(&row->args[1], &w.pos, (Vec *)&w.dir, &w.scale);
             actor->flag = 0;
             self->models[n] = actor;
-            if (func_00276B68(actor, self->commands[i]->args[2], 1, 0, 0.0f))
-                func_002767F4(actor);
-            func_002773D4(actor, 0, 0);
+            if (Puppet_setMotion(actor, self->commands[i]->args[2], 1, 0, 0.0f))
+                Puppet_applyMotions(actor);
+            Puppet_getMotionLength(actor, 0, 0);
             w.second = D_006EFA20;
             w.first = D_006EFA40;
-            func_00277138(self->models[n], &w.first, &w.second);
+            Puppet_replaceTexture(self->models[n], &w.first, &w.second);
             self->models[n]->rate = 0.166666f;
             if (self->commands[i]->count >= 4) {
                 Name *args = self->commands[i]->args;
-                self->secondMotions[n] = func_0025F14C(func_0025F0CC(), &args[3]);
+                self->secondMotions[n] = MotionTable_find(getMotionTable(), &args[3]);
             } else {
                 self->secondMotions[n] = -1;
             }
-            func_0027651C(self->models[n], 0);
+            Puppet_show(self->models[n], 0);
             ++n;
         }
     }
     Child *child = (Child *)::operator new(sizeof(Child));
-    func_0020B498(child, name);
-    child->vt = D_006AFBC0;
+    Camera_construct_base(child, name);
+    child->vt = ConteCamera_vtable;
     child->pos = self->cameraCommand->pos;
     child->scale = self->cameraCommand->scale;
     child->rate = self->cameraValue;
     self->area.camera = child;
-    func_0020B8F0(child);
+    cameras_add(child);
 }

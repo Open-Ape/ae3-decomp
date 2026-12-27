@@ -6,48 +6,48 @@
 typedef struct MenuManager MenuManager;
 typedef struct { s128 name[2]; } CinemaName;
 
-extern MenuManager *D_006A5B08;
+extern MenuManager *windowManager;
 extern int D_0072DF8C;
 extern char D_006C53B0[];
-extern void func_0038ADB4(MenuManager *);
-extern void func_0038B5C0(MenuManager *, int, char *, char *, CinemaName *);
-extern void *func_00497C90(int);
-extern int func_001256E0(void *);
-extern void *func_00498A38(int);
-extern void func_0038D0A8(void *, int, float, float, float, float);
-extern void func_0038B048(MenuManager *, int);
-extern void *func_00498AB8(int);
-extern void func_00123834(void *);
+extern void WindowManager_construct(MenuManager *);
+extern void WindowManager_showMessage(MenuManager *, int, char *, char *, CinemaName *);
+extern void *buttonHelp_getInstance(int);
+extern int ButtonHelp_isActionOrShoulderPressed(void *);
+extern void *filmEffect_getInstance(int);
+extern void FilmEffect_drawColor(void *, int, float, float, float, float);
+extern void WindowManager_close(MenuManager *, int);
+extern void *filmSave_getInstance(int);
+extern void FilmSave_fail(void *);
 
 static inline MenuManager *manager(void) {
-    if (!D_006A5B08) {
+    if (!windowManager) {
         MenuManager *m = _Znwj(0x1000);
-        func_0038ADB4(m);
-        D_006A5B08 = m;
+        WindowManager_construct(m);
+        windowManager = m;
     }
-    return D_006A5B08;
+    return windowManager;
 }
 
 extern s8 D_0072C798;
 extern char D_00771530[];
-extern void func_002565D8(void *);
-extern void func_00256640(void *);
-extern void func_0013296C(CinemaState *, void (*)(void));
-extern void func_00119500(void);
-extern void func_0011AFF8(void);
+extern void MemoryCard_construct(void *);
+extern void MemoryCard_update(void *);
+extern void CinemaState_setNext(CinemaState *, void (*)(void));
+extern void filmSave_checkCardAtEntry(void);
+extern void filmSave_checkCardForList(void);
 extern CinemaName D_006C5580, D_006C56B0, D_006C56E0;
 extern u8 D_0072E290, D_0072E2A1, D_0072E2A2;
 
 static inline void ensure_request(void) {
     if (!D_0072C798) {
-        func_002565D8(D_00771530);
+        MemoryCard_construct(D_00771530);
         D_0072C798 = 1;
     }
 }
 
 static inline void setup(void) {
     ensure_request();
-    func_00256640(D_00771530);
+    MemoryCard_update(D_00771530);
 }
 
 /* The retail handlers keep a local copy of the 32-byte cinema name.
@@ -61,7 +61,7 @@ enum TextAction { CLOSE_THEN_RETURN, SETUP_AND_CHAIN, CHAIN_ONLY, RETURN_THEN_CL
         CinemaName copy; \
         CinemaName *name = &copy; \
         *name = (key); \
-        func_0038B5C0(m, D_0072DF8C, D_006C53B0, label, name); \
+        WindowManager_showMessage(m, D_0072DF8C, D_006C53B0, label, name); \
         (accepted) = 0; \
     } \
     if (action == SETUP_AND_CHAIN) { \
@@ -69,19 +69,19 @@ enum TextAction { CLOSE_THEN_RETURN, SETUP_AND_CHAIN, CHAIN_ONLY, RETURN_THEN_CL
     } else { \
         cinema(); \
     } \
-    if (in_phase(cinema(), 1) && func_001256E0(func_00497C90(0))) \
+    if (in_phase(cinema(), 1) && ButtonHelp_isActionOrShoulderPressed(buttonHelp_getInstance(0))) \
         (accepted) = 1; \
     if (in_phase(cinema(), 2)) \
-        func_0038D0A8(func_00498A38(0), 0, 0.0f, 0.0f, 0.0f, 1.0f); \
+        FilmEffect_drawColor(filmEffect_getInstance(0), 0, 0.0f, 0.0f, 0.0f, 1.0f); \
     if (in_phase(cinema(), 3) && (accepted)) { \
         if (action == SETUP_AND_CHAIN || action == CHAIN_ONLY) { \
-            func_0013296C(cinema(), next); \
+            CinemaState_setNext(cinema(), next); \
         } else if (action == RETURN_THEN_CLOSE) { \
-            func_00123834(func_00498AB8(0)); \
-            func_0038B048(m, D_0072DF8C); \
+            FilmSave_fail(filmSave_getInstance(0)); \
+            WindowManager_close(m, D_0072DF8C); \
         } else { \
-            func_0038B048(m, D_0072DF8C); \
-            func_00123834(func_00498AB8(0)); \
+            WindowManager_close(m, D_0072DF8C); \
+            FilmSave_fail(filmSave_getInstance(0)); \
         } \
     } \
 } while (0)
@@ -109,54 +109,67 @@ extern u8 D_0072ECA7;
 extern CinemaName D_006C5D00;
 extern u8 D_0072F188;
 
-void func_0011D168(void) {
+/* Tells the player that the film cannot be loaded because the memory card is missing, unformatted or was changed. */
+void filmSave_showLoadImpossible(void) {
     UPDATE_TEXT(D_006C5810, D_006C5700, D_0072E79D, CLOSE_THEN_RETURN, NULL);
 }
 
-void func_0011D940(void) {
+/* Tells the player that reading the film from the memory card has failed. */
+void filmSave_showLoadFailed(void) {
     UPDATE_TEXT(D_006C5890, D_006C5700, D_0072E7A5, CLOSE_THEN_RETURN, NULL);
 }
 
-void func_0011F4F4(void) {
+/* Tells the player that the film cannot be saved because there is no memory card. */
+void filmSave_showNoCardForSave(void) {
     UPDATE_TEXT(D_006C59C0, D_006C59E0, D_0072EC99, CLOSE_THEN_RETURN, NULL);
 }
 
-void func_0011F728(void) {
+/* Tells the player that the memory card was changed or taken out before the film was saved, and gives up. */
+void filmSave_showSaveInterrupted(void) {
     UPDATE_TEXT(D_006C5A00, D_006C55A0, D_0072EC9A, CLOSE_THEN_RETURN, NULL);
 }
 
-void func_001201D4(void) {
+/* Tells the player that the memory card could not be formatted. */
+void filmSave_showFormatFailed(void) {
     UPDATE_TEXT(D_006C5B30, D_006C5B50, D_0072ECA5, CLOSE_THEN_RETURN, NULL);
 }
 
-void func_00120408(void) {
+/* Tells the player that the memory card has not enough free space for another film. */
+void filmSave_showNoSpace(void) {
     UPDATE_TEXT(D_006C5B70, D_006C5B90, D_0072ECA6, CLOSE_THEN_RETURN, NULL);
 }
 
-void func_0012063C(void) {
+/* Tells the player that saving the film has failed. */
+void filmSave_showSaveFailed(void) {
     UPDATE_TEXT(D_006C5BB0, D_006C5BD0, D_0072ECA7, CLOSE_THEN_RETURN, NULL);
 }
 
-void func_00123488(void) {
+/* Tells the player that the memory card was changed or taken out, waits for a button and then takes the step for
+ * failure. */
+void filmSave_showCardChanged(void) {
     UPDATE_TEXT(D_006C5D00, D_006C55A0, D_0072F188, CLOSE_THEN_RETURN, NULL);
 }
 
-void func_0011A8FC(void) {
-    UPDATE_TEXT(D_006C5580, D_006C55A0, D_0072E290, SETUP_AND_CHAIN, func_00119500);
+/* Tells the player that the memory card was changed or taken out, and starts the check from the beginning after a
+ * button. */
+void filmSave_showEntryCheckInterrupted(void) {
+    UPDATE_TEXT(D_006C5580, D_006C55A0, D_0072E290, SETUP_AND_CHAIN, filmSave_checkCardAtEntry);
 }
 
-void func_0011B3B8(void) {
-    UPDATE_TEXT(D_006C56B0, D_006C55A0, D_0072E2A1, SETUP_AND_CHAIN, func_0011AFF8);
+/* Tells the player that the memory card was changed or taken out, and starts the list from the beginning after a button. */
+void filmSave_showListInterrupted(void) {
+    UPDATE_TEXT(D_006C56B0, D_006C55A0, D_0072E2A1, SETUP_AND_CHAIN, filmSave_checkCardForList);
 }
 
-void func_0011B638(void) {
-    UPDATE_TEXT(D_006C56E0, D_006C5700, D_0072E2A2, SETUP_AND_CHAIN, func_0011AFF8);
+/* Tells the player that reading the films has failed, and starts the list from the beginning after a button. */
+void filmSave_showListReadFailed(void) {
+    UPDATE_TEXT(D_006C56E0, D_006C5700, D_0072E2A2, SETUP_AND_CHAIN, filmSave_checkCardForList);
 }
 
 extern u8 D_00771540;
-extern void func_00119D64(void);
-extern void func_0011BB3C(void);
-extern void func_0011E140(void);
+extern void filmSave_findSavedFilm(void);
+extern void filmSave_checkListFolder(void);
+extern void filmSave_checkSlotFolder(void);
 
 static inline u8 ready(void) {
     ensure_request();
@@ -168,21 +181,24 @@ static inline __attribute__((always_inline)) void wait_then_chain(void (*next)(v
     if (in_phase(cinema(), 0))
         setup();
     if (in_phase(cinema(), 2))
-        func_0038D0A8(func_00498A38(0), 0, 0.0f, 0.0f, 0.0f, 1.0f);
+        FilmEffect_drawColor(filmEffect_getInstance(0), 0, 0.0f, 0.0f, 0.0f, 1.0f);
     if (in_phase(cinema(), 3) && ready())
-        func_0013296C(cinema(), next);
+        CinemaState_setNext(cinema(), next);
 }
 
-void func_0011A2A4(void) {
-    wait_then_chain(func_00119D64);
+/* Waits until the memory card is free again before the next of the 20 film folders is looked at. */
+void filmSave_waitBeforeNextFind(void) {
+    wait_then_chain(filmSave_findSavedFilm);
 }
 
-void func_0011C82C(void) {
-    wait_then_chain(func_0011BB3C);
+/* Waits until the memory card is free again before the next folder is looked at for the film list. */
+void filmSave_waitBeforeNextFolder(void) {
+    wait_then_chain(filmSave_checkListFolder);
 }
 
-void func_0011EC8C(void) {
-    wait_then_chain(func_0011E140);
+/* Waits until the memory card is free again before the next of the 20 places is looked at. */
+void filmSave_waitBeforeNextSlot(void) {
+    wait_then_chain(filmSave_checkSlotFolder);
 }
 
 /* Callback names and field meanings are provisional. */
@@ -196,182 +212,196 @@ typedef struct {
 typedef struct { u8 pad[8]; int slot; s8 *record; } RecordOwner;
 extern RecordOwner *D_006A5AAC;
 extern char D_006C65B0[];
-extern void func_0012FAC0(void *, int);
-extern void func_00130318(void *);
-extern void func_0012371C(void *);
-extern void func_00123774(void *, int);
-extern void func_0012377C(void *);
-extern void func_0026CD6C(float);
-extern void func_00125F60(void *, int, void *, int, float);
-extern void func_001274AC(void), func_0012766C(void);
-extern void func_001294B0(void), func_00129640(void);
-extern void func_0013E174(void), func_0013E2F0(void);
-extern void func_00128A94(void), func_00128C1C(void);
-extern void func_00127134(void);
+extern void FilmList_setCount(void *, int);
+extern void FilmList_addReadyMadeFilms(void *);
+extern void FilmSave_reset(void *);
+extern void FilmSave_setTask(void *, int);
+extern void FilmSave_start(void *);
+extern void screenFade_fromBlack(float);
+extern void ButtonHelp_setText(void *, int, void *, int, float);
+extern void studio_takeFilmList(void), studio_startWithNewFilm(void);
+extern void theater_takeFilmList(void), theater_startWithNewFilm(void);
+extern void saveMessages_onCardRead(void), saveMessages_onCardReadFailed(void);
+extern void studio_takeLoadedFilm(void), studio_returnAfterFailure(void);
+extern void studio_enter(void);
 
 static inline void update_phase_two(void) {
     if (in_phase(cinema(), 2))
-        func_0038D0A8(func_00498A38(0), 0, 0.0f, 0.0f, 0.0f, 1.0f);
+        FilmEffect_drawColor(filmEffect_getInstance(0), 0, 0.0f, 0.0f, 0.0f, 1.0f);
 }
 
 #define INSTALL_CALLBACKS(a, b, mode) do { \
-    ((Callbacks *)func_00498AB8(0))->first = a; \
-    ((Callbacks *)func_00498AB8(0))->second = b; \
-    func_00123774(func_00498AB8(0), mode); \
-    func_0012377C(func_00498AB8(0)); \
+    ((Callbacks *)filmSave_getInstance(0))->first = a; \
+    ((Callbacks *)filmSave_getInstance(0))->second = b; \
+    FilmSave_setTask(filmSave_getInstance(0), mode); \
+    FilmSave_start(filmSave_getInstance(0)); \
 } while (0)
 
-void func_00127348(void) {
+/* Collects the ready-made films and those that this player saved on the memory card for the list of the studio. */
+void studio_listFilms(void) {
     if (start(cinema())) {
-        func_0012FAC0(D_006A5AAC, 0);
-        func_00130318(D_006A5AAC);
-        func_0012371C(func_00498AB8(0));
-        ((Callbacks *)func_00498AB8(0))->flag = 1;
-        INSTALL_CALLBACKS(func_001274AC, func_0012766C, 2);
+        FilmList_setCount(D_006A5AAC, 0);
+        FilmList_addReadyMadeFilms(D_006A5AAC);
+        FilmSave_reset(filmSave_getInstance(0));
+        ((Callbacks *)filmSave_getInstance(0))->flag = 1;
+        INSTALL_CALLBACKS(studio_takeFilmList, studio_startWithNewFilm, 2);
     }
     update_phase_two();
 }
 
-void func_00129340(void) {
+/* Collects the ready-made films and those of all players on the memory card for the list of the theater; also runs
+ * again after each film. */
+void theater_listFilms(void) {
     if (start(cinema())) {
-        func_0026CD6C(0.1f);
-        func_0012FAC0(D_006A5AAC, 0);
-        func_00130318(D_006A5AAC);
-        func_0012371C(func_00498AB8(0));
-        ((Callbacks *)func_00498AB8(0))->flag = 0;
-        INSTALL_CALLBACKS(func_001294B0, func_00129640, 2);
+        screenFade_fromBlack(0.1f);
+        FilmList_setCount(D_006A5AAC, 0);
+        FilmList_addReadyMadeFilms(D_006A5AAC);
+        FilmSave_reset(filmSave_getInstance(0));
+        ((Callbacks *)filmSave_getInstance(0))->flag = 0;
+        INSTALL_CALLBACKS(theater_takeFilmList, theater_startWithNewFilm, 2);
     }
     update_phase_two();
 }
 
-void func_0013E01C(void) {
+/* Starts reading the films on the memory card, so that the player can choose a place for the new one. */
+void saveMessages_readCard(void) {
     if (start(cinema())) {
-        func_0012FAC0(D_006A5AAC, 0);
-        func_0012371C(func_00498AB8(0));
-        ((Callbacks *)func_00498AB8(0))->flag = 0;
-        INSTALL_CALLBACKS(func_0013E174, func_0013E2F0, 7);
+        FilmList_setCount(D_006A5AAC, 0);
+        FilmSave_reset(filmSave_getInstance(0));
+        ((Callbacks *)filmSave_getInstance(0))->flag = 0;
+        INSTALL_CALLBACKS(saveMessages_onCardRead, saveMessages_onCardReadFailed, 7);
     }
     update_phase_two();
 }
 
-void func_001285B8(void) {
+/* Starts the message that the memory card was changed when a saved film was picked, instead of loading it. */
+void studio_reportCardChanged(void) {
     if (start(cinema())) {
-        func_0012371C(func_00498AB8(0));
-        INSTALL_CALLBACKS(func_00128A94, func_00128C1C, 6);
-        func_0026CD6C(0.2f);
-        func_00125F60(func_00497C90(0), 0, D_006C65B0, 0, -1.0f);
+        FilmSave_reset(filmSave_getInstance(0));
+        INSTALL_CALLBACKS(studio_takeLoadedFilm, studio_returnAfterFailure, 6);
+        screenFade_fromBlack(0.2f);
+        ButtonHelp_setText(buttonHelp_getInstance(0), 0, D_006C65B0, 0, -1.0f);
     }
     update_phase_two();
 }
 
-void func_00128734(void) {
+/* Starts to load the picked film from the memory card. */
+void studio_loadSavedFilm(void) {
     if (start(cinema())) {
-        func_0012371C(func_00498AB8(0));
-        INSTALL_CALLBACKS(func_00128A94, func_00128C1C, 3);
-        func_0026CD6C(0.2f);
-        func_00125F60(func_00497C90(0), 0, D_006C65B0, 0, -1.0f);
+        FilmSave_reset(filmSave_getInstance(0));
+        INSTALL_CALLBACKS(studio_takeLoadedFilm, studio_returnAfterFailure, 3);
+        screenFade_fromBlack(0.2f);
+        ButtonHelp_setText(buttonHelp_getInstance(0), 0, D_006C65B0, 0, -1.0f);
     }
     update_phase_two();
 }
 
-void func_00128C1C(void) {
+/* Runs when a film could not be loaded: starts the studio again from its beginning. */
+void studio_returnAfterFailure(void) {
     if (start(cinema())) {
-        func_00498AB8(1);
-        func_0013296C(cinema(), func_00127134);
+        filmSave_getInstance(1);
+        CinemaState_setNext(cinema(), studio_enter);
     }
     update_phase_two();
 }
 
-extern void func_0012FB50(void *, int);
-extern s8 *func_0012FB3C(void *);
-extern void func_0026CCF0(float);
-extern int func_0026CC60(void);
-extern void func_0012389C(void *);
-extern void func_001277A8(void), func_00129784(void);
-extern void func_00129148(void), func_001288B0(void), func_00128F08(void);
-extern void func_0013E464(void), func_0013F860(void);
+extern void FilmList_resetFilm(void *, int);
+extern s8 *FilmList_getCurrentFilm(void *);
+extern void screenFade_toBlack(float);
+extern int screenFade_isBusy(void);
+extern void FilmSave_clearCardChanged(void *);
+extern void studio_chooseFilm(void), theater_chooseFilm(void);
+extern void theater_enter(void), studio_reportOutdatedFilm(void), studio_leaveFilmList(void);
+extern void saveMessages_chooseSlot(void), saveMessages_close(void);
 
-void func_0012766C(void) {
+/* Runs when the films could not be listed: the list of the studio then holds nothing but a new film. */
+void studio_startWithNewFilm(void) {
     if (start(cinema())) {
-        func_0012FB50(D_006A5AAC, 0);
-        func_0012FAC0(D_006A5AAC, 1);
-        func_0026CCF0(0.0f);
-        func_0013296C(cinema(), func_001277A8);
+        FilmList_resetFilm(D_006A5AAC, 0);
+        FilmList_setCount(D_006A5AAC, 1);
+        screenFade_toBlack(0.0f);
+        CinemaState_setNext(cinema(), studio_chooseFilm);
     }
     update_phase_two();
 }
 
-void func_00129640(void) {
+/* Runs when the films could not be listed: the list of the theater then holds nothing but an entry for a new, empty
+ * film. */
+void theater_startWithNewFilm(void) {
     if (start(cinema())) {
-        func_0012FB50(D_006A5AAC, 0);
-        func_0012FAC0(D_006A5AAC, 1);
-        func_0026CCF0(0.1f);
-        func_0013296C(cinema(), func_00129784);
+        FilmList_resetFilm(D_006A5AAC, 0);
+        FilmList_setCount(D_006A5AAC, 1);
+        screenFade_toBlack(0.1f);
+        CinemaState_setNext(cinema(), theater_chooseFilm);
     }
     update_phase_two();
 }
 
-void func_0012A878(void) {
+/* Runs when a film could not be loaded: starts the theater again from its beginning. */
+void theater_returnAfterFailure(void) {
     if (start(cinema())) {
-        func_00498AB8(1);
-        func_0013296C(cinema(), func_00129148);
-        func_0026CCF0(0.1f);
+        filmSave_getInstance(1);
+        CinemaState_setNext(cinema(), theater_enter);
+        screenFade_toBlack(0.1f);
     }
     update_phase_two();
 }
 
-void func_00128A94(void) {
+/* Runs after a film was loaded from the memory card: checks its format, takes over its set and goes on into the studio. */
+void studio_takeLoadedFilm(void) {
     if (start(cinema())) {
-        func_00498AB8(1);
-        if (func_0012FB3C(D_006A5AAC)[2] != 5) {
-            func_0013296C(cinema(), func_001288B0);
+        filmSave_getInstance(1);
+        if (FilmList_getCurrentFilm(D_006A5AAC)[2] != 5) {
+            CinemaState_setNext(cinema(), studio_reportOutdatedFilm);
         } else {
-            s8 *src = func_0012FB3C(D_006A5AAC);
+            s8 *src = FilmList_getCurrentFilm(D_006A5AAC);
             int value = src[0x70];
             D_006A5AAC->record[0x70] = value;
-            func_0013296C(cinema(), func_00128F08);
+            CinemaState_setNext(cinema(), studio_leaveFilmList);
         }
     }
     update_phase_two();
 }
 
-void func_0013E174(void) {
+/* Runs when the films on the memory card have been read: fades out and shows the list of places. */
+void saveMessages_onCardRead(void) {
     if (start(cinema()))
-        func_0026CCF0(0.1f);
+        screenFade_toBlack(0.1f);
     update_phase_two();
-    if (in_phase(cinema(), 3) && !func_0026CC60()) {
-        func_0013296C(cinema(), func_0013E464);
-        func_0012389C(func_00498AB8(0));
+    if (in_phase(cinema(), 3) && !screenFade_isBusy()) {
+        CinemaState_setNext(cinema(), saveMessages_chooseSlot);
+        FilmSave_clearCardChanged(filmSave_getInstance(0));
     }
 }
 
-void func_0013E2F0(void) {
+/* Runs when the memory card could not be read: fades out and leaves the save screen. */
+void saveMessages_onCardReadFailed(void) {
     if (start(cinema()))
-        func_0026CCF0(0.1f);
+        screenFade_toBlack(0.1f);
     update_phase_two();
-    if (in_phase(cinema(), 3) && !func_0026CC60()) {
-        func_00498AB8(1);
-        func_0013296C(cinema(), func_0013F860);
+    if (in_phase(cinema(), 3) && !screenFade_isBusy()) {
+        filmSave_getInstance(1);
+        CinemaState_setNext(cinema(), saveMessages_close);
     }
 }
 
 typedef struct CinemaChoice CinemaChoice;
 extern void _ZdlPv(void *);
-extern void func_0038B954(MenuManager *, int, int);
-extern void func_0038C780(CinemaChoice *);
-extern void func_0038C7B4(CinemaChoice *, int, int, int);
-extern void func_0038CB18(CinemaChoice *, s128);
-extern void func_0038CB90(CinemaChoice *, int, float);
-extern char D_00699D38[];
-extern int func_0038AA78(void *, int);
-extern void func_00362178(CinemaName *);
-extern void func_0038CC98(CinemaChoice *);
-extern void func_0038CCB0(CinemaChoice *);
-extern int func_0038CC8C(CinemaChoice *);
-extern void func_001237D4(void *);
-extern void func_0038CA9C(CinemaChoice *);
-extern void func_0038C7A0(CinemaChoice *);
-extern void func_0011AB7C(void);
+extern void WindowManager_setTextStays(MenuManager *, int, int);
+extern void YesNoAnswers_construct(CinemaChoice *);
+extern void YesNoAnswers_load(CinemaChoice *, int, int, int);
+extern void YesNoAnswers_setOffset(CinemaChoice *, s128);
+extern void YesNoAnswers_choose(CinemaChoice *, int, float);
+extern char menuKeys[];
+extern int MenuKeys_get(void *, int);
+extern void sound_play(CinemaName *);
+extern void YesNoAnswers_update(CinemaChoice *);
+extern void YesNoAnswers_draw(CinemaChoice *);
+extern int YesNoAnswers_isYes(CinemaChoice *);
+extern void FilmSave_succeed(void *);
+extern void YesNoAnswers_unload(CinemaChoice *);
+extern void YesNoAnswers_destruct(CinemaChoice *);
+extern void filmSave_askLeaveCinema(void);
 
 /* The five names share one aligned stack slot. The explicit confirmation
  * copy keeps the flag store ahead of both quadword stores on EE GCC. */
@@ -379,50 +409,50 @@ extern void func_0011AB7C(void);
     CinemaChoice *item; \
     CinemaName *key = &name; \
     *key = title; \
-    func_0038B5C0(m, D_0072DF8C, D_006C53B0, label, key); \
-    func_0038B954(m, D_0072DF8C, 1); \
+    WindowManager_showMessage(m, D_0072DF8C, D_006C53B0, label, key); \
+    WindowManager_setTextStays(m, D_0072DF8C, 1); \
     item = _Znwj(0x30); \
-    func_0038C780(item); \
+    YesNoAnswers_construct(item); \
     choice = item; \
-    func_0038C7B4(choice, 0x1a, 1, 0); \
-    func_0038CB18(choice, m2c_ee_vec4_bits(0, -0.1f, 0, 0)); \
-    func_0038CB90(choice, 1, 1.0f); \
+    YesNoAnswers_load(choice, 0x1a, 1, 0); \
+    YesNoAnswers_setOffset(choice, m2c_ee_vec4_bits(0, -0.1f, 0, 0)); \
+    YesNoAnswers_choose(choice, 1, 1.0f); \
 } while (0)
 
 #define UPDATE_CHOICE(name, choice, accepted, ok, cancel, left, right) do { \
     if (in_phase(cinema(), 1)) { \
-        if (func_0038AA78(D_00699D38, 0) == 5) { \
+        if (MenuKeys_get(menuKeys, 0) == 5) { \
             CinemaName *key = &name; \
             accepted = 1; \
             __builtin_memcpy(key, &ok, sizeof(*key)); \
-            func_00362178(key); \
-        } else if (func_0038AA78(D_00699D38, 0) == 6) { \
-            func_0038CB90(choice, 1, 0.2f); \
+            sound_play(key); \
+        } else if (MenuKeys_get(menuKeys, 0) == 6) { \
+            YesNoAnswers_choose(choice, 1, 0.2f); \
             name = cancel; \
-            func_00362178(&name); \
-        } else if (func_0038AA78(D_00699D38, 0) == 3) { \
-            func_0038CB90(choice, 0, 0.2f); \
+            sound_play(&name); \
+        } else if (MenuKeys_get(menuKeys, 0) == 3) { \
+            YesNoAnswers_choose(choice, 0, 0.2f); \
             name = left; \
-            func_00362178(&name); \
-        } else if (func_0038AA78(D_00699D38, 0) == 4) { \
-            func_0038CB90(choice, 1, 0.2f); \
+            sound_play(&name); \
+        } else if (MenuKeys_get(menuKeys, 0) == 4) { \
+            YesNoAnswers_choose(choice, 1, 0.2f); \
             name = right; \
-            func_00362178(&name); \
+            sound_play(&name); \
         } \
-        func_0038CC98(choice); \
+        YesNoAnswers_update(choice); \
     } \
     if (in_phase(cinema(), 2)) { \
-        func_0038D0A8(func_00498A38(0), 0, 0.0f, 0.0f, 0.0f, 1.0f); \
-        func_0038CCB0(choice); \
+        FilmEffect_drawColor(filmEffect_getInstance(0), 0, 0.0f, 0.0f, 0.0f, 1.0f); \
+        YesNoAnswers_draw(choice); \
     } \
 } while (0)
 
 #define CLOSE_CHOICE(choice) do { \
     CinemaChoice *item; \
-    func_0038CA9C(choice); \
+    YesNoAnswers_unload(choice); \
     item = choice; \
     if (item) { \
-        func_0038C7A0(item); \
+        YesNoAnswers_destruct(item); \
         _ZdlPv(item); \
     } \
 } while (0)
@@ -437,11 +467,11 @@ extern void func_0011AB7C(void);
     if (in_phase(cinema(), 0)) setup(); \
     UPDATE_CHOICE(name, choice, accepted, ok, cancel, left, right); \
     if (in_phase(cinema(), 3) && accepted) { \
-        if (func_0038CC8C(choice)) { \
-            finish(func_00498AB8(0)); \
-            func_0038B048(m, D_0072DF8C); \
+        if (YesNoAnswers_isYes(choice)) { \
+            finish(filmSave_getInstance(0)); \
+            WindowManager_close(m, D_0072DF8C); \
         } else { \
-            func_0013296C(cinema(), next); \
+            CinemaState_setNext(cinema(), next); \
         } \
         CLOSE_CHOICE(choice); \
     } \
@@ -452,9 +482,10 @@ extern char D_006C5480[];
 extern CinemaChoice *D_0072DF9C;
 extern u8 D_0072DF99;
 
-void func_001198E8(void) {
+/* Asks whether the player wants to enter the film mode although there is no memory card. */
+void filmSave_askEnterWithoutCard(void) {
     CINEMA_CHOICE(D_006C53E0, D_006C5480, D_0072DF9C, D_0072DF99,
-                  D_006C5400, D_006C5420, D_006C5440, D_006C5460, func_001237D4, func_0011AB7C);
+                  D_006C5400, D_006C5420, D_006C5440, D_006C5460, FilmSave_succeed, filmSave_askLeaveCinema);
 }
 
 extern CinemaName D_006C54C0, D_006C54E0, D_006C5500, D_006C5520, D_006C5540;
@@ -462,9 +493,10 @@ extern char D_006C5560[];
 extern CinemaChoice *D_0072E28C;
 extern u8 D_0072E288;
 
-void func_0011A480(void) {
+/* Asks whether the player wants to enter the film mode although the memory card has no space for a film. */
+void filmSave_askEnterWithoutSpace(void) {
     CINEMA_CHOICE(D_006C54C0, D_006C5560, D_0072E28C, D_0072E288,
-                  D_006C54E0, D_006C5500, D_006C5520, D_006C5540, func_001237D4, func_0011AB7C);
+                  D_006C54E0, D_006C5500, D_006C5520, D_006C5540, FilmSave_succeed, filmSave_askLeaveCinema);
 }
 
 extern CinemaName D_006C55C0, D_006C55E0, D_006C5600, D_006C5620, D_006C5640;
@@ -472,9 +504,11 @@ extern char D_006C5660[];
 extern CinemaChoice *D_0072E294;
 extern u8 D_0072E291;
 
-void func_0011AB7C(void) {
+/* Asks whether the player wants to leave the film mode, after declining to enter without a card or without space on
+ * it; no starts the check again. */
+void filmSave_askLeaveCinema(void) {
     CINEMA_CHOICE(D_006C55C0, D_006C5660, D_0072E294, D_0072E291,
-                  D_006C55E0, D_006C5600, D_006C5620, D_006C5640, func_00123834, func_00119500);
+                  D_006C55E0, D_006C5600, D_006C5620, D_006C5640, FilmSave_fail, filmSave_checkCardAtEntry);
 }
 
 typedef struct {
@@ -501,9 +535,10 @@ extern CinemaName D_006C5A30, D_006C5A50, D_006C5A70, D_006C5A90, D_006C5AB0;
 extern char D_006C5AD0[];
 extern CinemaChoice *D_0072ECA0;
 extern u8 D_0072EC9B, D_0072EC9C;
-extern void func_0011F728(void), func_0011FE80(void);
+extern void filmSave_showSaveInterrupted(void), filmSave_formatCard(void);
 
-void func_0011F95C(void) {
+/* Asks whether the unformatted memory card shall be formatted so that the film can be saved. */
+void filmSave_askFormat(void) {
     CinemaName name;
     MenuManager *m = manager();
     if (start(cinema())) {
@@ -519,99 +554,110 @@ void func_0011F95C(void) {
     UPDATE_CHOICE(name, D_0072ECA0, D_0072EC9B, D_006C5A50, D_006C5A70, D_006C5A90, D_006C5AB0);
     if (in_phase(cinema(), 3) && D_0072EC9B) {
         if (D_0072EC9C) {
-            func_0013296C(cinema(), func_0011F728);
-        } else if (func_0038CC8C(D_0072ECA0)) {
-            func_0013296C(cinema(), func_0011FE80);
+            CinemaState_setNext(cinema(), filmSave_showSaveInterrupted);
+        } else if (YesNoAnswers_isYes(D_0072ECA0)) {
+            CinemaState_setNext(cinema(), filmSave_formatCard);
         } else {
-            func_0038B048(m, D_0072DF8C);
-            func_00123834(func_00498AB8(0));
+            WindowManager_close(m, D_0072DF8C);
+            FilmSave_fail(filmSave_getInstance(0));
         }
         CLOSE_CHOICE(D_0072ECA0);
     }
 }
 
-extern void func_001190F4(void), func_0012A6B0(void), func_0012C534(void);
-extern void func_00132974(CinemaState *);
+extern void filmSave_beginTask(void), theater_takeLoadedFilm(void), cinemaTitle_update(void);
+extern void CinemaState_end(CinemaState *);
 
-void func_00118FD0(void) {
+/* First step of every job on the memory card: notes that no message window is open yet, while the screen is black. */
+void filmSave_prepareTask(void) {
     if (start(cinema())) {
         D_0072DF8C = -1;
-        func_0013296C(cinema(), func_001190F4);
+        CinemaState_setNext(cinema(), filmSave_beginTask);
     }
     update_phase_two();
 }
 
-void func_0012377C(void *owner) {
-    func_0013296C(cinema(), func_00118FD0);
+/* Starts the chosen memory card job by handing the film mode over to the first state of the save steps. */
+void FilmSave_start(void *owner) {
+    CinemaState_setNext(cinema(), filmSave_prepareTask);
 }
 
-void func_0011CA08(void) {
+/* Ends the listing without films from the memory card; studio and theater open with the other films. */
+void filmSave_finishWithoutCard(void) {
     MenuManager *m = manager();
     if (start(cinema())) {
-        func_0038B048(m, D_0072DF8C);
-        func_001237D4(func_00498AB8(0));
+        WindowManager_close(m, D_0072DF8C);
+        FilmSave_succeed(filmSave_getInstance(0));
     }
     update_phase_two();
 }
 
-void func_0012A410(void) {
+/* Starts the message that the memory card was changed when a saved film was picked, instead of loading it. */
+void theater_reportCardChanged(void) {
     if (start(cinema())) {
-        func_0012371C(func_00498AB8(0));
-        INSTALL_CALLBACKS(func_0012A6B0, func_0012A878, 6);
-        func_0026CD6C(0.1f);
+        FilmSave_reset(filmSave_getInstance(0));
+        INSTALL_CALLBACKS(theater_takeLoadedFilm, theater_returnAfterFailure, 6);
+        screenFade_fromBlack(0.1f);
     }
     update_phase_two();
 }
 
-void func_0012A560(void) {
+/* Starts to load the picked film from the memory card. */
+void theater_loadSavedFilm(void) {
     if (start(cinema())) {
-        func_0012371C(func_00498AB8(0));
-        INSTALL_CALLBACKS(func_0012A6B0, func_0012A878, 3);
-        func_0026CD6C(0.1f);
+        FilmSave_reset(filmSave_getInstance(0));
+        INSTALL_CALLBACKS(theater_takeLoadedFilm, theater_returnAfterFailure, 3);
+        screenFade_fromBlack(0.1f);
     }
     update_phase_two();
 }
 
-void func_00131138(void) {
+/* Runs after the memory card screen has finished: closes it, fades out and starts the title screen of the film mode. */
+void cinemaEntry_goToTitle(void) {
     if (start(cinema())) {
-        func_00498AB8(1);
-        func_0026CCF0(0.1f);
+        filmSave_getInstance(1);
+        screenFade_toBlack(0.1f);
     }
     update_phase_two();
-    if (in_phase(cinema(), 3) && !func_0026CC60())
-        func_0013296C(cinema(), func_0012C534);
+    if (in_phase(cinema(), 3) && !screenFade_isBusy())
+        CinemaState_setNext(cinema(), cinemaTitle_update);
 }
 
-void func_001313F0(void) {
+/* Runs if the player chooses to leave at the memory card check: no step follows, so the film mode ends. */
+void cinemaEntry_cancel(void) {
     update_phase_two();
     if (in_phase(cinema(), 3))
-        func_00132974(cinema());
+        CinemaState_end(cinema());
 }
 
-void func_001312B0(void) {
+/* Starts the memory card screen at the entry of the film mode and tells it where to go on success and on cancelling. */
+void cinemaEntry_openCardScreen(void) {
     if (start(cinema())) {
-        func_0012371C(func_00498AB8(0));
-        INSTALL_CALLBACKS(func_00131138, func_001313F0, 1);
+        FilmSave_reset(filmSave_getInstance(0));
+        INSTALL_CALLBACKS(cinemaEntry_goToTitle, cinemaEntry_cancel, 1);
     }
     update_phase_two();
 }
 
-extern void func_0013BC54(void), func_0012EAAC(void);
+extern void wordScreen_chooseLineStart(void), cinemaMenu_open(void);
 extern int D_007307B0;
 
-void func_0013C550(void) {
-    func_0013296C(cinema(), func_0013BC54);
+/* Goes back to choosing the start of the line after the player has typed nothing. */
+void wordScreen_rejectEmptyLine(void) {
+    CinemaState_setNext(cinema(), wordScreen_chooseLineStart);
 }
 
-void func_0014A510(void) {
-    func_0013296C(cinema(), func_0012EAAC);
+/* Goes straight back to the studio menu; stands in for menu action 6, which probably never got a screen of its own. */
+void cinemaMenu_leaveUnusedChoice(void) {
+    CinemaState_setNext(cinema(), cinemaMenu_open);
 }
 
-void func_0013F3EC(void) {
+/* Runs when the film could not be saved: leaves the save screen without another message. */
+void saveMessages_onSaveFailed(void) {
     if (start(cinema()))
         D_007307B0 = 0;
     if (in_phase(cinema(), 3))
-        func_0013296C(cinema(), func_0013F860);
+        CinemaState_setNext(cinema(), saveMessages_close);
 }
 
 typedef struct {
@@ -621,171 +667,183 @@ typedef struct {
     int last;
 } CinemaOptions;
 
-extern void func_00123730(void *);
-extern void func_00284230(CinemaOptions *);
+extern void FilmSave_forgetCard(void *);
+extern void screen_setOptions(CinemaOptions *);
 
-void func_00130FB8(void) {
+/* First step of the film mode: sets the screen options, forgets what is known about the memory card and fades in from
+ * black. */
+void cinemaEntry_start(void) {
     if (start(cinema())) {
         CinemaOptions options;
-        func_00123730(func_00498AB8(0));
+        FilmSave_forgetCard(filmSave_getInstance(0));
         options.first = 0;
         options.mode = 1;
         options.a = 0;
         options.b = 0;
         options.last = 0;
-        func_00284230(&options);
-        func_0026CD6C(0.1f);
+        screen_setOptions(&options);
+        screenFade_fromBlack(0.1f);
     }
     update_phase_two();
     if (in_phase(cinema(), 3))
-        func_0013296C(cinema(), func_001312B0);
+        CinemaState_setNext(cinema(), cinemaEntry_openCardScreen);
 }
 
 extern CinemaName D_006C58F0, D_006C5960;
 extern char D_006C5910[];
 extern u8 D_0072E7AD, D_0072EC90;
-extern void func_0011DB74(void);
+extern void filmSave_checkCardForSlots(void);
 
-void func_0011DF08(void) {
+/* Tells the player that there is no memory card, so that no place for the film can be chosen. */
+void filmSave_showNoCardForSlots(void) {
     UPDATE_TEXT(D_006C58F0, D_006C5910, D_0072E7AD, RETURN_THEN_CLOSE, NULL);
 }
 
-void func_0011EE68(void) {
-    UPDATE_TEXT(D_006C5960, D_006C55A0, D_0072EC90, CHAIN_ONLY, func_0011DB74);
+/* Tells the player that the memory card was changed or taken out, and reads the places from the beginning after a
+ * button. */
+void filmSave_showSlotsInterrupted(void) {
+    UPDATE_TEXT(D_006C5960, D_006C55A0, D_0072EC90, CHAIN_ONLY, filmSave_checkCardForSlots);
 }
 
-extern void func_00125E90(void *, int);
-extern void func_00124AA0(void *);
-extern void func_00123D54(void *);
-extern void func_0012397C(void *);
+extern void ButtonHelp_setKind(void *, int);
+extern void FilmListMenu_draw(void *);
+extern void FilmListMenu_unload(void *);
+extern void FilmListMenu_destruct(void *);
 extern void _ZdlPv(void *);
-extern void func_00118EDC(void *);
-extern void func_00118E30(void *);
-extern void func_00288530(int);
+extern void CinemaFiles_closeSaveLoad(void *);
+extern void CinemaFiles_closeTheater(void *);
+extern void spriteLayers_delete(int);
 extern void *D_006A5A9C;
 extern char D_006C6860[];
 extern u8 D_0072F1F8;
 extern void *D_0072F1F4;
 
-void func_00129DE0(void) {
+/* Leaves the theater for the title screen of the film mode when the player goes back. */
+void theater_leave(void) {
     if (start(cinema())) {
-        func_00125F60(func_00497C90(0), 0, D_006C6860, 0, -1.0f);
-        func_00125E90(func_00497C90(0), 8);
-        func_0026CCF0(0.3f);
+        ButtonHelp_setText(buttonHelp_getInstance(0), 0, D_006C6860, 0, -1.0f);
+        ButtonHelp_setKind(buttonHelp_getInstance(0), 8);
+        screenFade_toBlack(0.3f);
     }
     if (in_phase(cinema(), 2) && D_0072F1F8)
-        func_00124AA0(D_0072F1F4);
-    if (in_phase(cinema(), 3) && !func_0026CC60()) {
+        FilmListMenu_draw(D_0072F1F4);
+    if (in_phase(cinema(), 3) && !screenFade_isBusy()) {
         void *obj;
-        func_00123D54(D_0072F1F4);
+        FilmListMenu_unload(D_0072F1F4);
         obj = D_0072F1F4;
         if (obj) {
-            func_0012397C(obj);
+            FilmListMenu_destruct(obj);
             _ZdlPv(obj);
         }
-        func_0013296C(cinema(), func_0012C534);
-        func_00118EDC(D_006A5A9C);
-        func_00118E30(D_006A5A9C);
-        func_00288530(15);
+        CinemaState_setNext(cinema(), cinemaTitle_update);
+        CinemaFiles_closeSaveLoad(D_006A5A9C);
+        CinemaFiles_closeTheater(D_006A5A9C);
+        spriteLayers_delete(15);
     }
 }
 
-extern void func_00126FE4(void);
-extern void func_00128D3C(void);
+extern void studio_turnCamera(void);
+extern void studio_waitForSet(void);
 extern int D_0072F1EC;
 extern u8 D_0072F1D4;
 extern void *D_0072F1D0;
 
-void func_00128F08(void) {
+/* Leaves the part of the studio with the film list, after a film is ready or the player went back. */
+void studio_leaveFilmList(void) {
     if (start(cinema())) {
-        func_00125F60(func_00497C90(0), 0, D_006C65B0, 0, -1.0f);
-        func_00125E90(func_00497C90(0), 8);
-        func_0026CCF0(0.3f);
+        ButtonHelp_setText(buttonHelp_getInstance(0), 0, D_006C65B0, 0, -1.0f);
+        ButtonHelp_setKind(buttonHelp_getInstance(0), 8);
+        screenFade_toBlack(0.3f);
         D_0072F1EC = 0;
     }
     if (in_phase(cinema(), 2)) {
         if (D_0072F1D4)
-            func_00124AA0(D_0072F1D0);
+            FilmListMenu_draw(D_0072F1D0);
         else
-            func_0038D0A8(func_00498A38(0), 0, 0.0f, 0.0f, 0.0f, 1.0f);
+            FilmEffect_drawColor(filmEffect_getInstance(0), 0, 0.0f, 0.0f, 0.0f, 1.0f);
     }
     if (in_phase(cinema(), 3)) {
-        func_00126FE4();
+        studio_turnCamera();
         if (D_0072F1EC++ >= 30) {
             if (D_0072F1D4) {
                 void *obj;
-                func_00123D54(D_0072F1D0);
+                FilmListMenu_unload(D_0072F1D0);
                 obj = D_0072F1D0;
                 if (obj) {
-                    func_0012397C(obj);
+                    FilmListMenu_destruct(obj);
                     _ZdlPv(obj);
                 }
             }
-            func_0013296C(cinema(), func_00128D3C);
-            func_00118EDC(D_006A5A9C);
-            func_00288530(15);
+            CinemaState_setNext(cinema(), studio_waitForSet);
+            CinemaFiles_closeSaveLoad(D_006A5A9C);
+            spriteLayers_delete(15);
         }
     }
 }
 
-void func_00123370(void) {
+/* Last step of saving a film: closes the message window and goes on with the step that the caller named for success. */
+void filmSave_finishSaving(void) {
     if (in_phase(cinema(), 2))
-        func_0038D0A8(func_00498A38(0), 0, 0.0f, 0.0f, 0.0f, 1.0f);
+        FilmEffect_drawColor(filmEffect_getInstance(0), 0, 0.0f, 0.0f, 0.0f, 1.0f);
     if (in_phase(cinema(), 3)) {
-        func_0038B048(manager(), D_0072DF8C);
-        func_001237D4(func_00498AB8(0));
+        WindowManager_close(manager(), D_0072DF8C);
+        FilmSave_succeed(filmSave_getInstance(0));
     }
 }
 
 extern void *D_0072F338;
-extern void func_00118D28(void *);
-extern void func_0012E434(void);
+extern void CinemaFiles_openStudio(void *);
+extern void cinemaMenu_create(void);
 
-void func_0012E2D0(void) {
+/* First step of the studio's icon menu: opens the pack directory with the studio pictures and clears the pointer to
+ * the menu. */
+void cinemaMenu_loadFiles(void) {
     if (start(cinema())) {
         void *owner = D_006A5A9C;
         D_0072F338 = 0;
-        func_00118D28(owner);
+        CinemaFiles_openStudio(owner);
     }
     /* Each intermediate phase still ensures that the cinema state exists. */
     cinema();
     cinema();
     cinema();
     if (in_phase(cinema(), 3))
-        func_0013296C(cinema(), func_0012E434);
+        CinemaState_setNext(cinema(), cinemaMenu_create);
 }
 
 extern char D_006C89D8[], D_006C8A58[];
 extern int D_00730378;
 extern void *D_00730374;
-extern void func_0038B320(MenuManager *, int, char *, char *);
-extern void func_0038D9CC(void *, int);
-extern void func_0013395C(void);
+extern void WindowManager_showText(MenuManager *, int, char *, char *);
+extern void Layout_setFlags(void *, int);
+extern void musicScreen_close(void);
 
-void func_001337DC(void) {
+/* Empties the text window after the player has declined the piece and goes on to closing the music screen. */
+void musicScreen_clearMessage(void) {
     MenuManager *m = manager();
     if (start(cinema()))
-        func_0038B320(m, D_00730378, D_006C89D8, D_006C8A58);
+        WindowManager_showText(m, D_00730378, D_006C89D8, D_006C8A58);
     if (in_phase(cinema(), 2))
-        func_0038D9CC(D_00730374, 8);
+        Layout_setFlags(D_00730374, 8);
     if (in_phase(cinema(), 3))
-        func_0013296C(cinema(), func_0013395C);
+        CinemaState_setNext(cinema(), musicScreen_close);
 }
 
 extern char D_006C9970[];
 extern int D_00730784;
 
-void func_0013DC80(void) {
+/* Fades out after the title was typed and returns to the studio menu. */
+void nameInput_close(void) {
     if (start(cinema())) {
-        func_00125F60(func_00497C90(0), 0, D_006C9970, 0, -1.0f);
-        func_00125E90(func_00497C90(0), 8);
-        func_0026CCF0(0.3f);
+        ButtonHelp_setText(buttonHelp_getInstance(0), 0, D_006C9970, 0, -1.0f);
+        ButtonHelp_setKind(buttonHelp_getInstance(0), 8);
+        screenFade_toBlack(0.3f);
         D_00730784 = 0;
     }
     cinema();
     if (in_phase(cinema(), 3) && D_00730784++ >= 20) {
-        func_00288530(19);
-        func_0013296C(cinema(), func_0012EAAC);
+        spriteLayers_delete(19);
+        CinemaState_setNext(cinema(), cinemaMenu_open);
     }
 }
 
@@ -794,57 +852,60 @@ extern char D_006C57C0[];
 extern u8 D_0072E298, D_0072E790;
 extern int D_0072E794;
 
-void func_0011CB3C(void) {
+/* Tells the player for two seconds that loading has worked, then takes the step for success; if the list has read no
+ * film, it waits without a message. */
+void filmSave_showLoaded(void) {
     MenuManager *m = manager();
     if (start(cinema())) {
         if (D_0072E298) {
             CinemaName copy;
             CinemaName *name = &copy;
             *name = D_006C57A0;
-            func_0038B5C0(m, D_0072DF8C, D_006C53B0, D_006C57C0, name);
-            func_0038B954(m, D_0072DF8C, 1);
+            WindowManager_showMessage(m, D_0072DF8C, D_006C53B0, D_006C57C0, name);
+            WindowManager_setTextStays(m, D_0072DF8C, 1);
         }
         D_0072E794 = 0;
         D_0072E790 = 0;
     }
     cinema();
     if (in_phase(cinema(), 1)) {
-        if (func_001256E0(func_00497C90(0)) || D_0072E794++ >= 120)
+        if (ButtonHelp_isActionOrShoulderPressed(buttonHelp_getInstance(0)) || D_0072E794++ >= 120)
             D_0072E790 = 1;
     }
     if (in_phase(cinema(), 2))
-        func_0038D0A8(func_00498A38(0), 0, 0.0f, 0.0f, 0.0f, 1.0f);
+        FilmEffect_drawColor(filmEffect_getInstance(0), 0, 0.0f, 0.0f, 0.0f, 1.0f);
     if (in_phase(cinema(), 3) && D_0072E790) {
-        func_0038B048(m, D_0072DF8C);
-        func_001237D4(func_00498AB8(0));
+        WindowManager_close(m, D_0072DF8C);
+        FilmSave_succeed(filmSave_getInstance(0));
     }
 }
 
 /* The remaining save steps share a request, but each keeps its own error latch. */
-extern char *func_00118F2C(void);
-extern int func_0042BE90(char *, const char *, ...);
-extern void func_002569E0(void *, char *);
-extern void func_00256B50(void *, char *);
-extern void func_00256BA4(void *, char *);
+extern char *filmSave_getProductCode(void);
+extern int sprintf(char *, const char *, ...);
+extern void MemoryCard_setFolder(void *, char *);
+extern void MemoryCard_makeFolder(void *, char *);
+extern void MemoryCard_remove(void *, char *);
 extern char D_006C5C28[], D_006C5C30[], D_006C5C38[], D_006C54A0[];
 extern char D_006C5870[], D_006C5C48[], D_006C5C58[];
 extern u8 D_0072ECA9, D_0072ECAA, D_0072ECAB, D_0072ECAC, D_0072ECAD;
-extern void func_00120EB0(void), func_00121228(void), func_0012156C(void);
-extern void func_001218B0(void), func_00121BF4(void);
+extern void filmSave_removeRecord(void), filmSave_removeRecording(void), filmSave_removeIconInfo(void);
+extern void filmSave_removeIcon(void), filmSave_writeIcon(void);
 
 extern CinemaName D_006C5BF0;
 extern char D_006C5C10[];
 extern u8 D_0072ECA8;
-extern void func_00120B3C(void);
+extern void filmSave_makeFolder(void);
 
-void func_00120870(void) {
+/* Shows the message that the film is being saved; it stays on the screen during all writing steps. */
+void filmSave_showSaving(void) {
     MenuManager *m = manager();
     if (start(cinema())) {
         CinemaName copy;
         CinemaName *name = &copy;
         *name = D_006C5BF0;
-        func_0038B5C0(m, D_0072DF8C, D_006C53B0, D_006C5C10, name);
-        func_0038B954(m, D_0072DF8C, 1);
+        WindowManager_showMessage(m, D_0072DF8C, D_006C53B0, D_006C5C10, name);
+        WindowManager_setTextStays(m, D_0072DF8C, 1);
         D_0072ECA8 = 0;
     }
     if (in_phase(cinema(), 0)) {
@@ -853,31 +914,33 @@ void func_00120870(void) {
             D_0072ECA8 = 1;
     }
     if (in_phase(cinema(), 2))
-        func_0038D0A8(func_00498A38(0), 0, 0.0f, 0.0f, 0.0f, 1.0f);
+        FilmEffect_drawColor(filmEffect_getInstance(0), 0, 0.0f, 0.0f, 0.0f, 1.0f);
     if (in_phase(cinema(), 3)) {
         if (D_0072ECA8)
-            func_0013296C(cinema(), func_0012063C);
+            CinemaState_setNext(cinema(), filmSave_showSaveFailed);
         else
-            func_0013296C(cinema(), func_00120B3C);
+            CinemaState_setNext(cinema(), filmSave_makeFolder);
     }
 }
 
 /* The Japanese format strings already include the product code, and the icon file has another size. */
 #ifdef VERSION_SCPS_15096
-#define FORMAT_SAVE_PATH(dest, format, slot) func_0042BE90(dest, format, slot)
+#define FORMAT_SAVE_PATH(dest, format, slot) sprintf(dest, format, slot)
 #define ICON_SIZE 0xAB38
 #else
-#define FORMAT_SAVE_PATH(dest, format, slot) func_0042BE90(dest, format, func_00118F2C(), slot)
+#define FORMAT_SAVE_PATH(dest, format, slot) sprintf(dest, format, filmSave_getProductCode(), slot)
 #define ICON_SIZE 0xA966
 #endif
 
-void func_00120B3C(void) {
+/* Makes the folder for the film on the memory card; if that is not possible because it exists, the files of the old
+ * film are removed next. */
+void filmSave_makeFolder(void) {
     char path[256];
     if (start(cinema())) {
-        int slot = 10 + ((int *)func_00498AB8(0))[6];
+        int slot = 10 + ((int *)filmSave_getInstance(0))[6];
         FORMAT_SAVE_PATH(path, D_006C5C28, slot);
-        func_002569E0(request(), D_006C5C30);
-        func_00256B50(request(), path);
+        MemoryCard_setFolder(request(), D_006C5C30);
+        MemoryCard_makeFolder(request(), path);
         D_0072ECA9 = 0;
     }
     if (in_phase(cinema(), 0)) {
@@ -886,28 +949,29 @@ void func_00120B3C(void) {
             D_0072ECA9 = 1;
     }
     if (in_phase(cinema(), 2))
-        func_0038D0A8(func_00498A38(0), 0, 0.0f, 0.0f, 0.0f, 1.0f);
+        FilmEffect_drawColor(filmEffect_getInstance(0), 0, 0.0f, 0.0f, 0.0f, 1.0f);
     if (in_phase(cinema(), 3) && request()->complete) {
         if (D_0072ECA9)
-            func_0013296C(cinema(), func_0012063C);
+            CinemaState_setNext(cinema(), filmSave_showSaveFailed);
         else if (!request()->result)
-            func_0013296C(cinema(), func_00121BF4);
+            CinemaState_setNext(cinema(), filmSave_writeIcon);
         else
-            func_0013296C(cinema(), func_00120EB0);
+            CinemaState_setNext(cinema(), filmSave_removeRecord);
     }
 }
 
-void func_00120EB0(void) {
+/* First of four steps that delete an old film before it is overwritten: removes the record with title and settings. */
+void filmSave_removeRecord(void) {
     char path[256], filename[64];
     if (start(cinema())) {
-        int slot = 10 + ((int *)func_00498AB8(0))[6];
+        int slot = 10 + ((int *)filmSave_getInstance(0))[6];
         FORMAT_SAVE_PATH(path, D_006C5C38, slot);
-        func_002569E0(request(), path);
+        MemoryCard_setFolder(request(), path);
         {
-            int file_slot = 10 + ((int *)func_00498AB8(0))[6];
+            int file_slot = 10 + ((int *)filmSave_getInstance(0))[6];
             FORMAT_SAVE_PATH(filename, D_006C54A0, file_slot);
         }
-        func_00256BA4(request(), filename);
+        MemoryCard_remove(request(), filename);
         D_0072ECAA = 0;
     }
     if (in_phase(cinema(), 0)) {
@@ -916,14 +980,14 @@ void func_00120EB0(void) {
             D_0072ECAA = 1;
     }
     if (in_phase(cinema(), 2))
-        func_0038D0A8(func_00498A38(0), 0, 0.0f, 0.0f, 0.0f, 1.0f);
+        FilmEffect_drawColor(filmEffect_getInstance(0), 0, 0.0f, 0.0f, 0.0f, 1.0f);
     if (in_phase(cinema(), 3) && request()->complete) {
         if (D_0072ECAA)
-            func_0013296C(cinema(), func_0012063C);
+            CinemaState_setNext(cinema(), filmSave_showSaveFailed);
         else if (!request()->result)
-            func_0013296C(cinema(), func_00121228);
+            CinemaState_setNext(cinema(), filmSave_removeRecording);
         else
-            func_0013296C(cinema(), func_0012063C);
+            CinemaState_setNext(cinema(), filmSave_showSaveFailed);
     }
 }
 
@@ -932,10 +996,10 @@ void func_00120EB0(void) {
 void handler(void) { \
     char path[256]; \
     if (start(cinema())) { \
-        int slot = 10 + ((int *)func_00498AB8(0))[6]; \
+        int slot = 10 + ((int *)filmSave_getInstance(0))[6]; \
         FORMAT_SAVE_PATH(path, D_006C5C38, slot); \
-        func_002569E0(request(), path); \
-        func_00256BA4(request(), file); \
+        MemoryCard_setFolder(request(), path); \
+        MemoryCard_remove(request(), file); \
         failed = 0; \
     } \
     if (in_phase(cinema(), 0)) { \
@@ -944,45 +1008,46 @@ void handler(void) { \
             failed = 1; \
     } \
     if (in_phase(cinema(), 2)) \
-        func_0038D0A8(func_00498A38(0), 0, 0.0f, 0.0f, 0.0f, 1.0f); \
+        FilmEffect_drawColor(filmEffect_getInstance(0), 0, 0.0f, 0.0f, 0.0f, 1.0f); \
     if (in_phase(cinema(), 3) && request()->complete) { \
         if (failed) \
-            func_0013296C(cinema(), func_0012063C); \
+            CinemaState_setNext(cinema(), filmSave_showSaveFailed); \
         else if (!request()->result) \
-            func_0013296C(cinema(), next); \
+            CinemaState_setNext(cinema(), next); \
         else \
-            func_0013296C(cinema(), func_0012063C); \
+            CinemaState_setNext(cinema(), filmSave_showSaveFailed); \
     } \
 }
 
 /* time.bin */
-SAVE_FILE_STEP(func_00121228, D_006C5870, D_0072ECAB, func_0012156C)
+SAVE_FILE_STEP(filmSave_removeRecording, D_006C5870, D_0072ECAB, filmSave_removeIconInfo)
 /* icon.sys */
-SAVE_FILE_STEP(func_0012156C, D_006C5C48, D_0072ECAC, func_001218B0)
+SAVE_FILE_STEP(filmSave_removeIconInfo, D_006C5C48, D_0072ECAC, filmSave_removeIcon)
 /* cinema.ico */
-SAVE_FILE_STEP(func_001218B0, D_006C5C58, D_0072ECAD, func_00121BF4)
+SAVE_FILE_STEP(filmSave_removeIcon, D_006C5C58, D_0072ECAD, filmSave_writeIcon)
 #undef SAVE_FILE_STEP
 
 extern u8 D_0072ECAE;
-extern void *D_006A3320 __attribute__((weak));
+extern void *boss_cutinLoader __attribute__((weak));
 extern char D_006C5C68[], D_006C5C70[], D_006C5C88[];
-extern void *func_0038FCC4(void *, char *, char *, char *);
-extern void func_00256AD8(void *, char *, void *, int);
-extern void func_00121F7C(void);
+extern void *LayoutFinder_find(void *, char *, char *, char *);
+extern void MemoryCard_write(void *, char *, void *, int);
+extern void filmSave_writeRecording(void);
 
-void func_00121BF4(void) {
+/* Writes the icon that the browser of the console shows for a film, the first of four files. */
+void filmSave_writeIcon(void) {
     char path[256];
     if (start(cinema())) {
         int slot;
         void *icon;
         D_0072ECAE = 0;
-        slot = 10 + ((int *)func_00498AB8(0))[6];
+        slot = 10 + ((int *)filmSave_getInstance(0))[6];
         FORMAT_SAVE_PATH(path, D_006C5C38, slot);
-        func_002569E0(request(), path);
-        if (!D_006A3320)
-            D_006A3320 = _Znwj(1);
-        icon = func_0038FCC4(D_006A3320, D_006C5C68, D_006C5C70, D_006C5C88);
-        func_00256AD8(request(), D_006C5C58, icon, ICON_SIZE);
+        MemoryCard_setFolder(request(), path);
+        if (!boss_cutinLoader)
+            boss_cutinLoader = _Znwj(1);
+        icon = LayoutFinder_find(boss_cutinLoader, D_006C5C68, D_006C5C70, D_006C5C88);
+        MemoryCard_write(request(), D_006C5C58, icon, ICON_SIZE);
     }
     if (in_phase(cinema(), 0)) {
         setup();
@@ -990,14 +1055,14 @@ void func_00121BF4(void) {
             D_0072ECAE = 1;
     }
     if (in_phase(cinema(), 2))
-        func_0038D0A8(func_00498A38(0), 0, 0.0f, 0.0f, 0.0f, 1.0f);
+        FilmEffect_drawColor(filmEffect_getInstance(0), 0, 0.0f, 0.0f, 0.0f, 1.0f);
     if (in_phase(cinema(), 3) && request()->complete) {
         if (D_0072ECAE)
-            func_0013296C(cinema(), func_0012063C);
+            CinemaState_setNext(cinema(), filmSave_showSaveFailed);
         else if (request()->result >= 0)
-            func_0013296C(cinema(), func_00121F7C);
+            CinemaState_setNext(cinema(), filmSave_writeRecording);
         else
-            func_0013296C(cinema(), func_0012063C);
+            CinemaState_setNext(cinema(), filmSave_showSaveFailed);
     }
 }
 
@@ -1012,36 +1077,38 @@ typedef struct {
     int slot;
 } CinemaRecord;
 extern CinemaRecord D_0072F088;
-extern void *func_0012FB04(void *);
-extern void *func_0042B16C(void *, void *, int);
-extern void *func_002716BC(void);
-extern void func_003714A0(CinemaName *, void *, CinemaName *);
+extern void *FilmList_getSpare(void *);
+extern void *memcpy(void *, void *, int);
+extern void *getGameValues(void);
+extern void Variables_getText(CinemaName *, void *, CinemaName *);
 
-void func_00122F58(void) {
+/* Last writing step: stores the record of the film with title, author and settings. It comes last, so an interrupted
+ * save counts as broken. */
+void filmSave_writeRecord(void) {
     char path[256];
     CinemaName name, copy;
     char filename[64];
     if (start(cinema())) {
-        int slot = 10 + ((int *)func_00498AB8(0))[6];
+        int slot = 10 + ((int *)filmSave_getInstance(0))[6];
         FORMAT_SAVE_PATH(path, D_006C5C38, slot);
-        func_002569E0(request(), path);
-        func_0042B16C(&D_0072F088, func_0012FB04(D_006A5AAC), 256);
+        MemoryCard_setFolder(request(), path);
+        memcpy(&D_0072F088, FilmList_getSpare(D_006A5AAC), 256);
         {
-            void *text = func_002716BC();
+            void *text = getGameValues();
             CinemaName *key = &copy;
             *key = D_006C5CD0;
-            func_003714A0(&name, text, key);
+            Variables_getText(&name, text, key);
         }
-        func_0042BE90(D_0072F088.name, D_006C5880, &name);
+        sprintf(D_0072F088.name, D_006C5880, &name);
         D_0072F088.active = 1;
         D_0072F088.flag = 0;
-        D_0072F088.slot = 10 + ((int *)func_00498AB8(0))[6];
+        D_0072F088.slot = 10 + ((int *)filmSave_getInstance(0))[6];
         D_0072F084 = 0;
         {
-            int fileSlot = 10 + ((int *)func_00498AB8(0))[6];
+            int fileSlot = 10 + ((int *)filmSave_getInstance(0))[6];
             FORMAT_SAVE_PATH(filename, D_006C54A0, fileSlot);
         }
-        func_00256AD8(request(), filename, &D_0072F088, 256);
+        MemoryCard_write(request(), filename, &D_0072F088, 256);
     }
     if (in_phase(cinema(), 0)) {
         setup();
@@ -1049,14 +1116,14 @@ void func_00122F58(void) {
             D_0072F084 = 1;
     }
     if (in_phase(cinema(), 2))
-        func_0038D0A8(func_00498A38(0), 0, 0.0f, 0.0f, 0.0f, 1.0f);
+        FilmEffect_drawColor(filmEffect_getInstance(0), 0, 0.0f, 0.0f, 0.0f, 1.0f);
     if (in_phase(cinema(), 3) && request()->complete) {
         if (D_0072F084)
-            func_0013296C(cinema(), func_0012063C);
+            CinemaState_setNext(cinema(), filmSave_showSaveFailed);
         else if (request()->result >= 0)
-            func_0013296C(cinema(), func_00123370);
+            CinemaState_setNext(cinema(), filmSave_finishSaving);
         else
-            func_0013296C(cinema(), func_0012063C);
+            CinemaState_setNext(cinema(), filmSave_showSaveFailed);
     }
 }
 
@@ -1066,16 +1133,17 @@ extern CinemaName D_006C5680;
 extern char D_006C53C0[];
 extern u8 D_0072E2A0;
 extern int D_0072E29C;
-extern void func_0011B8C8(void);
+extern void filmSave_beginList(void);
 
-void func_0011AFF8(void) {
+/* First step of listing films for studio and theater: checks the memory card for one second. */
+void filmSave_checkCardForList(void) {
     MenuManager *m = manager();
     if (start(cinema())) {
         CinemaName copy;
         CinemaName *name = &copy;
         *name = D_006C5680;
-        func_0038B5C0(m, D_0072DF8C, D_006C53B0, D_006C53C0, name);
-        func_0038B954(m, D_0072DF8C, 1);
+        WindowManager_showMessage(m, D_0072DF8C, D_006C53B0, D_006C53C0, name);
+        WindowManager_setTextStays(m, D_0072DF8C, 1);
         D_0072E2A0 = 0;
         D_0072E29C = 0;
     }
@@ -1086,29 +1154,30 @@ void func_0011AFF8(void) {
     }
     cinema();
     if (in_phase(cinema(), 2))
-        func_0038D0A8(func_00498A38(0), 0, 0.0f, 0.0f, 0.0f, 1.0f);
+        FilmEffect_drawColor(filmEffect_getInstance(0), 0, 0.0f, 0.0f, 0.0f, 1.0f);
     if (in_phase(cinema(), 3) && D_0072E29C++ >= 60) {
         if (D_0072E2A0) {
-            func_0013296C(cinema(), func_0011B3B8);
+            CinemaState_setNext(cinema(), filmSave_showListInterrupted);
         } else if (request()->mode != 2) {
-            func_0013296C(cinema(), func_0011CA08);
+            CinemaState_setNext(cinema(), filmSave_finishWithoutCard);
         } else if (!request()->available) {
-            func_0013296C(cinema(), func_0011CA08);
+            CinemaState_setNext(cinema(), filmSave_finishWithoutCard);
         } else {
-            func_0013296C(cinema(), func_0011B8C8);
+            CinemaState_setNext(cinema(), filmSave_beginList);
         }
     }
 }
 
 extern int D_0072DF84, D_0072DF88;
 extern u8 D_0072E2A3;
-extern int func_0012FAB8(void *);
+extern int FilmList_getCount(void *);
 
-void func_0011B8C8(void) {
+/* Starts the search for films: from the first of the 20 folders, adding behind the films that are in the list already. */
+void filmSave_beginList(void) {
     if (start(cinema())) {
         void *owner = D_006A5AAC;
         D_0072DF84 = 0;
-        D_0072DF88 = func_0012FAB8(owner);
+        D_0072DF88 = FilmList_getCount(owner);
         D_0072E2A3 = 0;
     }
     if (in_phase(cinema(), 0)) {
@@ -1117,13 +1186,13 @@ void func_0011B8C8(void) {
             D_0072E2A3 = 1;
     }
     if (in_phase(cinema(), 2))
-        func_0038D0A8(func_00498A38(0), 0, 0.0f, 0.0f, 0.0f, 1.0f);
+        FilmEffect_drawColor(filmEffect_getInstance(0), 0, 0.0f, 0.0f, 0.0f, 1.0f);
     if (in_phase(cinema(), 3)) {
         if (D_0072E2A3)
-            func_0013296C(cinema(), func_0011B3B8);
+            CinemaState_setNext(cinema(), filmSave_showListInterrupted);
         else {
             D_0072E298 = 0;
-            func_0013296C(cinema(), func_0011BB3C);
+            CinemaState_setNext(cinema(), filmSave_checkListFolder);
         }
     }
 }
@@ -1132,16 +1201,17 @@ extern CinemaName D_006C57E0;
 extern char D_006C5780[];
 extern u8 D_0072E79C;
 extern int D_0072E798;
-extern void func_0011D39C(void);
+extern void filmSave_loadRecording(void);
 
-void func_0011CDB4(void) {
+/* First step of loading a film: shows the loading message and checks the memory card for one second. */
+void filmSave_checkCardForLoad(void) {
     MenuManager *m = manager();
     if (start(cinema())) {
         CinemaName copy;
         CinemaName *name = &copy;
         *name = D_006C57E0;
-        func_0038B5C0(m, D_0072DF8C, D_006C53B0, D_006C5780, name);
-        func_0038B954(m, D_0072DF8C, 1);
+        WindowManager_showMessage(m, D_0072DF8C, D_006C53B0, D_006C5780, name);
+        WindowManager_setTextStays(m, D_0072DF8C, 1);
         D_0072E79C = 0;
         D_0072E798 = 0;
     }
@@ -1152,34 +1222,35 @@ void func_0011CDB4(void) {
     }
     cinema();
     if (in_phase(cinema(), 2))
-        func_0038D0A8(func_00498A38(0), 0, 0.0f, 0.0f, 0.0f, 1.0f);
+        FilmEffect_drawColor(filmEffect_getInstance(0), 0, 0.0f, 0.0f, 0.0f, 1.0f);
     if (in_phase(cinema(), 3) && D_0072E798++ >= 60) {
         if (D_0072E79C) {
-            func_0013296C(cinema(), func_0011D168);
+            CinemaState_setNext(cinema(), filmSave_showLoadImpossible);
         } else if (request()->mode != 2) {
-            func_0013296C(cinema(), func_0011D168);
+            CinemaState_setNext(cinema(), filmSave_showLoadImpossible);
         } else if (!request()->available) {
-            func_0013296C(cinema(), func_0011D168);
+            CinemaState_setNext(cinema(), filmSave_showLoadImpossible);
         } else {
-            func_0013296C(cinema(), func_0011D39C);
+            CinemaState_setNext(cinema(), filmSave_loadRecording);
         }
     }
 }
 
-extern void func_00256A3C(void *);
+extern void MemoryCard_format(void *);
 extern CinemaName D_006C5AF0;
 extern char D_006C5B10[];
 extern u8 D_0072ECA4;
 
-void func_0011FE80(void) {
+/* Formats the memory card with a message on the screen, then goes on with saving. */
+void filmSave_formatCard(void) {
     MenuManager *m = manager();
     if (start(cinema())) {
         CinemaName copy;
         CinemaName *name = &copy;
         *name = D_006C5AF0;
-        func_0038B5C0(m, D_0072DF8C, D_006C53B0, D_006C5B10, name);
-        func_0038B954(m, D_0072DF8C, 1);
-        func_00256A3C(request());
+        WindowManager_showMessage(m, D_0072DF8C, D_006C53B0, D_006C5B10, name);
+        WindowManager_setTextStays(m, D_0072DF8C, 1);
+        MemoryCard_format(request());
         D_0072ECA4 = 0;
     }
     if (in_phase(cinema(), 0)) {
@@ -1188,14 +1259,14 @@ void func_0011FE80(void) {
             D_0072ECA4 = 1;
     }
     if (in_phase(cinema(), 2))
-        func_0038D0A8(func_00498A38(0), 0, 0.0f, 0.0f, 0.0f, 1.0f);
+        FilmEffect_drawColor(filmEffect_getInstance(0), 0, 0.0f, 0.0f, 0.0f, 1.0f);
     if (in_phase(cinema(), 3) && request()->complete) {
         if (D_0072ECA4)
-            func_0013296C(cinema(), func_001201D4);
+            CinemaState_setNext(cinema(), filmSave_showFormatFailed);
         else if (!request()->result)
-            func_0013296C(cinema(), func_00120870);
+            CinemaState_setNext(cinema(), filmSave_showSaving);
         else
-            func_0013296C(cinema(), func_001201D4);
+            CinemaState_setNext(cinema(), filmSave_showFormatFailed);
     }
 }
 
@@ -1203,14 +1274,15 @@ extern CinemaName D_006C5990;
 extern u8 D_0072EC98;
 extern int D_0072EC94;
 
-void func_0011F0A8(void) {
+/* First step of saving a film: checks the memory card for one second; a film in a new place needs 157 KB of free space. */
+void filmSave_checkCardForSave(void) {
     MenuManager *m = manager();
     if (start(cinema())) {
         CinemaName copy;
         CinemaName *name = &copy;
         *name = D_006C5990;
-        func_0038B5C0(m, D_0072DF8C, D_006C53B0, D_006C53C0, name);
-        func_0038B954(m, D_0072DF8C, 1);
+        WindowManager_showMessage(m, D_0072DF8C, D_006C53B0, D_006C53C0, name);
+        WindowManager_setTextStays(m, D_0072DF8C, 1);
         D_0072EC98 = 0;
         D_0072EC94 = 0;
     }
@@ -1221,124 +1293,133 @@ void func_0011F0A8(void) {
     }
     cinema();
     if (in_phase(cinema(), 2))
-        func_0038D0A8(func_00498A38(0), 0, 0.0f, 0.0f, 0.0f, 1.0f);
+        FilmEffect_drawColor(filmEffect_getInstance(0), 0, 0.0f, 0.0f, 0.0f, 1.0f);
     if (in_phase(cinema(), 3) && D_0072EC94++ >= 60) {
         if (D_0072EC98) {
-            func_0013296C(cinema(), func_0011F728);
+            CinemaState_setNext(cinema(), filmSave_showSaveInterrupted);
         } else if (request()->mode != 2) {
-            func_0013296C(cinema(), func_0011F4F4);
+            CinemaState_setNext(cinema(), filmSave_showNoCardForSave);
         } else if (!request()->available) {
-            func_0013296C(cinema(), func_0011F95C);
+            CinemaState_setNext(cinema(), filmSave_askFormat);
         } else if (request()->limit >= 157) {
-            func_0013296C(cinema(), func_00120870);
-        } else if (((u8 *)func_00498AB8(0))[0x1C]) {
-            func_0013296C(cinema(), func_00120408);
+            CinemaState_setNext(cinema(), filmSave_showSaving);
+        } else if (((u8 *)filmSave_getInstance(0))[0x1C]) {
+            CinemaState_setNext(cinema(), filmSave_showNoSpace);
         } else {
-            func_0013296C(cinema(), func_00120870);
+            CinemaState_setNext(cinema(), filmSave_showSaving);
         }
     }
 }
 
-extern void func_001329F4(CinemaState *, int);
-extern void func_001317A4(void *, int);
-extern void func_00288498(int, int, int);
-extern void func_00118E80(void *);
-extern void func_00118DD4(void *);
+extern void CinemaState_showScene(CinemaState *, int);
+extern void studioKeeper_showAuditionRoom(void *, int);
+extern void spriteLayers_create(int, int, int);
+extern void CinemaFiles_openSaveLoad(void *);
+extern void CinemaFiles_openTheater(void *);
 extern void *D_006A5AA8;
 extern int D_0072F1CC;
 
-void func_00127134(void) {
+/* First state of the studio, where the player makes films: prepares screen and files, then lets the saved films be
+ * listed. */
+void studio_enter(void) {
     if (start(cinema())) {
-        func_001329F4(cinema(), 0);
-        func_001317A4(D_006A5AA8, 0);
-        func_00288498(15, 16, 0);
+        CinemaState_showScene(cinema(), 0);
+        studioKeeper_showAuditionRoom(D_006A5AA8, 0);
+        spriteLayers_create(15, 16, 0);
         D_0072F1CC = 0;
-        func_0026CD6C(0.1f);
-        func_00118E80(D_006A5A9C);
-        func_00125F60(func_00497C90(0), 0, D_006C65B0, 0, -1.0f);
-        func_00125E90(func_00497C90(0), 8);
+        screenFade_fromBlack(0.1f);
+        CinemaFiles_openSaveLoad(D_006A5A9C);
+        ButtonHelp_setText(buttonHelp_getInstance(0), 0, D_006C65B0, 0, -1.0f);
+        ButtonHelp_setKind(buttonHelp_getInstance(0), 8);
     }
     /* Empty phase handlers still ensure the state exists. */
     cinema();
     cinema();
     cinema();
     if (in_phase(cinema(), 3)) {
-        func_00126FE4();
-        func_0013296C(cinema(), func_00127348);
+        studio_turnCamera();
+        CinemaState_setNext(cinema(), studio_listFilms);
     }
 }
 
-void func_00129148(void) {
+/* First state of the theater, where the player watches films: prepares screen and files, then lets the films be listed. */
+void theater_enter(void) {
     if (start(cinema())) {
-        func_001329F4(cinema(), 0);
-        func_001317A4(D_006A5AA8, 0);
-        func_00288498(15, 16, 0);
-        func_00118DD4(D_006A5A9C);
-        func_00118E80(D_006A5A9C);
+        CinemaState_showScene(cinema(), 0);
+        studioKeeper_showAuditionRoom(D_006A5AA8, 0);
+        spriteLayers_create(15, 16, 0);
+        CinemaFiles_openTheater(D_006A5A9C);
+        CinemaFiles_openSaveLoad(D_006A5A9C);
     }
     cinema();
     cinema();
     update_phase_two();
     if (in_phase(cinema(), 3))
-        func_0013296C(cinema(), func_00129340);
+        CinemaState_setNext(cinema(), theater_listFilms);
 }
 
-extern void func_0012A9A8(void);
+extern void theater_showFilmTitle(void);
 
-void func_0012A6B0(void) {
+/* Runs after a film was loaded from the memory card: takes over its set and goes on to the title; hangs on purpose if
+ * the format is old. */
+void theater_takeLoadedFilm(void) {
     if (start(cinema())) {
-        func_00498AB8(1);
-        if (func_0012FB3C(D_006A5AAC)[2] != 5) {
+        filmSave_getInstance(1);
+        if (FilmList_getCurrentFilm(D_006A5AAC)[2] != 5) {
             /* Retail branches to itself at 0x0012A744 for this record type. */
             for (;;) {}
         } else {
-            s8 *src = func_0012FB3C(D_006A5AAC);
+            s8 *src = FilmList_getCurrentFilm(D_006A5AAC);
             int value = src[0x70];
             D_006A5AAC->record[0x70] = value;
         }
-        func_0026CCF0(0.1f);
+        screenFade_toBlack(0.1f);
     }
     update_phase_two();
-    if (in_phase(cinema(), 3) && !func_0026CC60())
-        func_0013296C(cinema(), func_0012A9A8);
+    if (in_phase(cinema(), 3) && !screenFade_isBusy())
+        CinemaState_setNext(cinema(), theater_showFilmTitle);
 }
 
 extern char D_006C9B30[];
-extern void func_0013F220(void);
+extern void saveMessages_onSaved(void);
 
-void func_0013F6F0(void) {
+/* Starts the message that the memory card was removed or changed while the player was choosing, then the save screen
+ * closes. */
+void saveMessages_reportCardChanged(void) {
     if (start(cinema())) {
-        INSTALL_CALLBACKS(func_0013F220, func_0013F3EC, 6);
-        func_00125F60(func_00497C90(0), 0, D_006C9B30, 0, -1.0f);
-        func_00125E90(func_00497C90(0), 8);
+        INSTALL_CALLBACKS(saveMessages_onSaved, saveMessages_onSaveFailed, 6);
+        ButtonHelp_setText(buttonHelp_getInstance(0), 0, D_006C9B30, 0, -1.0f);
+        ButtonHelp_setKind(buttonHelp_getInstance(0), 8);
     }
     update_phase_two();
 }
 
 extern CinemaName D_006C9BE0, D_006C9C00;
-extern int func_003713F8(void *, CinemaName *);
-extern void func_00371424(void *, CinemaName *, int);
+extern int Variables_getNumber(void *, CinemaName *);
+extern void Variables_setNumber(void *, CinemaName *, int);
 
-void func_0013F4D8(void) {
+/* Starts writing the film to the chosen place on the memory card; may also raise the progress of the film mode in the
+ * saved game values. */
+void saveMessages_startSave(void) {
     if (start(cinema())) {
-        ((Callbacks *)func_00498AB8(0))->first = func_0013F220;
-        ((Callbacks *)func_00498AB8(0))->second = func_0013F3EC;
-        if (func_0012FB3C(D_006A5AAC)[0x7B] == 3) {
-            void *text = func_002716BC();
+        ((Callbacks *)filmSave_getInstance(0))->first = saveMessages_onSaved;
+        ((Callbacks *)filmSave_getInstance(0))->second = saveMessages_onSaveFailed;
+        if (FilmList_getCurrentFilm(D_006A5AAC)[0x7B] == 3) {
+            void *text = getGameValues();
             CinemaName name = D_006C9BE0;
-            if (func_003713F8(text, &name) == 1) {
-                void *target = func_002716BC();
+            if (Variables_getNumber(text, &name) == 1) {
+                void *target = getGameValues();
                 CinemaName key = D_006C9C00;
-                func_00371424(target, &key, 2);
+                Variables_setNumber(target, &key, 2);
             }
         }
-        if (func_0012FB3C(D_006A5AAC)[0x6F] >= 10)
-            func_00123774(func_00498AB8(0), 4);
+        if (FilmList_getCurrentFilm(D_006A5AAC)[0x6F] >= 10)
+            FilmSave_setTask(filmSave_getInstance(0), 4);
         else
-            func_00123774(func_00498AB8(0), 5);
-        func_0012377C(func_00498AB8(0));
-        func_00125F60(func_00497C90(0), 0, D_006C9B30, 0, -1.0f);
-        func_00125E90(func_00497C90(0), 8);
+            FilmSave_setTask(filmSave_getInstance(0), 5);
+        FilmSave_start(filmSave_getInstance(0));
+        ButtonHelp_setText(buttonHelp_getInstance(0), 0, D_006C9B30, 0, -1.0f);
+        ButtonHelp_setKind(buttonHelp_getInstance(0), 8);
     }
     update_phase_two();
 }
@@ -1346,169 +1427,177 @@ void func_0013F4D8(void) {
 extern int D_007307A8, D_007307AC;
 extern CinemaName D_006C9BA0;
 extern char D_006C9B10[], D_006C9BC0[];
-extern int func_0038AE10(MenuManager *, int, int);
-extern void func_0038B260(MenuManager *, int, float, float);
-extern void func_0038B164(MenuManager *, int, float);
-extern void func_0013F860(void);
+extern int WindowManager_open(MenuManager *, int, int);
+extern void WindowManager_setOffset(MenuManager *, int, float, float);
+extern void WindowManager_setFrameOpacity(MenuManager *, int, float);
+extern void saveMessages_close(void);
 
-void func_0013F220(void) {
+/* Shows for two seconds that the film was saved and then leaves the save screen. */
+void saveMessages_onSaved(void) {
     MenuManager *m = manager();
     if (start(cinema())) {
         CinemaName copy;
         CinemaName *name = &copy;
-        D_007307A8 = func_0038AE10(m, 4, 15);
-        func_0038B260(m, D_007307A8, 0.1f, -0.2f);
-        func_0038B164(m, D_007307A8, 0.0f);
+        D_007307A8 = WindowManager_open(m, 4, 15);
+        WindowManager_setOffset(m, D_007307A8, 0.1f, -0.2f);
+        WindowManager_setFrameOpacity(m, D_007307A8, 0.0f);
         *name = D_006C9BA0;
-        func_0038B5C0(m, D_007307A8, D_006C9B10, D_006C9BC0, name);
+        WindowManager_showMessage(m, D_007307A8, D_006C9B10, D_006C9BC0, name);
         D_007307AC = 0;
     }
     if (in_phase(cinema(), 3) && D_007307AC++ >= 120) {
-        func_0038B048(m, D_007307A8);
-        func_0013296C(cinema(), func_0013F860);
+        WindowManager_close(m, D_007307A8);
+        CinemaState_setNext(cinema(), saveMessages_close);
     }
 }
 
 extern int D_007303DC;
 
-extern void func_001309FC(void *, int);
-extern void func_00130BE8(void *);
-extern void func_0038D4FC(void *);
-extern void func_0041A3B0(void *);
-extern void func_0012E614(void);
+extern void FilmList_loadMusic(void *, int);
+extern void FilmList_playMusic(void *);
+extern void Layout_clear(void *);
+extern void operator_delete(void *);
+extern void cinemaMenu_announceNewIcons(void);
 
-void func_0013395C(void) {
+/* Fades the music screen out, starts the menu music again and returns to the studio menu. */
+void musicScreen_close(void) {
     MenuManager *m = manager();
     if (start(cinema())) {
-        func_00125E90(func_00497C90(0), 8);
-        func_0026CCF0(0.3f);
+        ButtonHelp_setKind(buttonHelp_getInstance(0), 8);
+        screenFade_toBlack(0.3f);
         D_007303DC = 0;
     }
     if (in_phase(cinema(), 2))
-        func_0038D9CC(D_00730374, 8);
+        Layout_setFlags(D_00730374, 8);
     if (in_phase(cinema(), 3) && D_007303DC++ >= 20) {
         void *sound;
-        func_001309FC(D_006A5AAC, 99);
-        func_00130BE8(D_006A5AAC);
-        func_0038D4FC(D_00730374);
+        FilmList_loadMusic(D_006A5AAC, 99);
+        FilmList_playMusic(D_006A5AAC);
+        Layout_clear(D_00730374);
         sound = D_00730374;
         if (sound) {
-            func_0038D4FC(sound);
-            func_0041A3B0(sound);
+            Layout_clear(sound);
+            operator_delete(sound);
         }
-        func_0038B048(m, D_00730378);
-        func_00288530(16);
-        func_0013296C(cinema(), func_0012E614);
+        WindowManager_close(m, D_00730378);
+        spriteLayers_delete(16);
+        CinemaState_setNext(cinema(), cinemaMenu_announceNewIcons);
     }
 }
 
-extern void func_0012FAD8(void *, int);
+extern void FilmList_copyToSpare(void *, int);
 
-void func_0013DE0C(void) {
+/* First state for saving a film: loads the pictures of the save screen and keeps a copy of the current film's record. */
+void saveMessages_open(void) {
     if (start(cinema())) {
-        func_00288498(15, 16, 0);
-        func_001317A4(D_006A5AA8, 0);
-        func_001329F4(cinema(), 0);
-        func_00118E80(D_006A5A9C);
-        func_0012FAD8(D_006A5AAC, D_006A5AAC->slot);
-        func_0026CD6C(0.2f);
+        spriteLayers_create(15, 16, 0);
+        studioKeeper_showAuditionRoom(D_006A5AA8, 0);
+        CinemaState_showScene(cinema(), 0);
+        CinemaFiles_openSaveLoad(D_006A5A9C);
+        FilmList_copyToSpare(D_006A5AAC, D_006A5AAC->slot);
+        screenFade_fromBlack(0.2f);
     }
     cinema();
     cinema();
     update_phase_two();
     if (in_phase(cinema(), 3))
-        func_0013296C(cinema(), func_0013E01C);
+        CinemaState_setNext(cinema(), saveMessages_readCard);
 }
 
 extern char D_00730740[], D_006C9940[];
-extern void func_0013D990(void);
+extern void nameInput_editTitle(void);
 
-void func_0013D7B8(void) {
+/* First state for changing the title of a film: remembers the old title and goes on to the on-screen keyboard. */
+void nameInput_open(void) {
     if (start(cinema())) {
-        func_0026CD6C(0.3f);
-        func_00288498(19, 16, 0);
-        func_001317A4(D_006A5AA8, 0);
-        func_001329F4(cinema(), 1);
-        func_0042BE90(D_00730740, D_006C9940, func_0012FB3C(D_006A5AAC) + 4);
+        screenFade_fromBlack(0.3f);
+        spriteLayers_create(19, 16, 0);
+        studioKeeper_showAuditionRoom(D_006A5AA8, 0);
+        CinemaState_showScene(cinema(), 1);
+        sprintf(D_00730740, D_006C9940, FilmList_getCurrentFilm(D_006A5AAC) + 4);
     }
     cinema();
     cinema();
     cinema();
     if (in_phase(cinema(), 3))
-        func_0013296C(cinema(), func_0013D990);
+        CinemaState_setNext(cinema(), nameInput_editTitle);
 }
 
 extern void *D_006A5AB0;
 extern u8 D_007306EC;
-extern void func_0013B0B4(void);
-extern int func_001162BC(void *);
-extern void func_0013B238(int);
-extern void func_0013B4C8(void);
+extern void wordScreen_loadCast(void);
+extern int captionKeeper_isEmpty(void *);
+extern void wordScreen_showFrame(int);
+extern void wordScreen_slideClockIn(void);
 
-void func_0013B2D0(void) {
+/* First state of the screen for spoken lines: loads the actors, sets the clock to 0 and notes whether the film has any
+ * words yet. */
+void wordScreen_open(void) {
     if (start(cinema())) {
-        func_001317A4(D_006A5AA8, 0);
-        func_001329F4(cinema(), 1);
-        func_0026CD6C(0.3f);
-        func_00288498(15, 16, 0);
+        studioKeeper_showAuditionRoom(D_006A5AA8, 0);
+        CinemaState_showScene(cinema(), 1);
+        screenFade_fromBlack(0.3f);
+        spriteLayers_create(15, 16, 0);
         set_clock(0);
-        func_0013B0B4();
-        D_007306EC = func_001162BC(D_006A5AB0);
+        wordScreen_loadCast();
+        D_007306EC = captionKeeper_isEmpty(D_006A5AB0);
     }
     cinema();
     cinema();
     cinema();
     if (in_phase(cinema(), 3)) {
-        func_0013B238(0);
-        func_0013296C(cinema(), func_0013B4C8);
+        wordScreen_showFrame(0);
+        CinemaState_setNext(cinema(), wordScreen_slideClockIn);
     }
 }
 
 extern char D_006C7470[];
 extern int D_0072F368, D_0072F33C;
-extern void func_00152638(void *), func_00152E34(void *);
-extern void func_0012F7CC(void);
-extern void func_0014CEC0(void);
-extern void func_0014A510(void);
-extern void func_00140054(void);
-extern void func_001463B4(void);
-extern void func_0014A568(void);
-extern void func_001503A4(void);
-extern void func_00133E0C(void);
-extern void func_0013AEA8(void);
-extern void func_00132A04(void);
-extern void func_0014D898(void);
+extern void CinemaMenu_animate(void *), CinemaMenu_hideLists(void *);
+extern void cinemaMenu_leave(void);
+extern void screening_open(void);
+extern void cinemaMenu_leaveUnusedChoice(void);
+extern void monkeyScreen_open(void);
+extern void audition_open(void);
+extern void castRemoval_open(void);
+extern void setScreen_open(void);
+extern void cameraScreen_open(void);
+extern void cameraScreen_idle(void);
+extern void musicScreen_open(void);
+extern void soundScreen_open(void);
 
-void func_0012F2C4(void) {
+/* Fades the studio menu out, waits about 20 frames and then starts the screen that the player chose, such as camera,
+ * music, set or saving. */
+void cinemaMenu_openChoice(void) {
     if (start(cinema())) {
-        func_00125F60(func_00497C90(0), 0, D_006C7470, 0, -1.0f);
-        func_00125E90(func_00497C90(0), 8);
-        func_0026CCF0(0.3f);
+        ButtonHelp_setText(buttonHelp_getInstance(0), 0, D_006C7470, 0, -1.0f);
+        ButtonHelp_setKind(buttonHelp_getInstance(0), 8);
+        screenFade_toBlack(0.3f);
         D_0072F368 = 0;
     }
     cinema();
     cinema();
     if (in_phase(cinema(), 2))
-        func_00152638(D_0072F338);
+        CinemaMenu_animate(D_0072F338);
     if (in_phase(cinema(), 3) && D_0072F368++ >= 21) {
-        func_00152E34(D_0072F338);
+        CinemaMenu_hideLists(D_0072F338);
         switch (D_0072F33C) {
-        case 3: func_0013296C(cinema(), func_0014CEC0); break;
+        case 3: CinemaState_setNext(cinema(), screening_open); break;
         case 1:
-        case 2: func_0013296C(cinema(), func_0012F7CC); break;
-        case 4: func_0013296C(cinema(), func_0013DE0C); break;
-        case 6: func_0013296C(cinema(), func_0014A510); break;
-        case 7: func_0013296C(cinema(), func_00140054); break;
-        case 8: func_0013296C(cinema(), func_001463B4); break;
-        case 9: func_0013296C(cinema(), func_0014A568); break;
-        case 10: func_0013296C(cinema(), func_001503A4); break;
-        case 11: func_0013296C(cinema(), func_00133E0C); break;
-        case 12: func_0013296C(cinema(), func_0013AEA8); break;
+        case 2: CinemaState_setNext(cinema(), cinemaMenu_leave); break;
+        case 4: CinemaState_setNext(cinema(), saveMessages_open); break;
+        case 6: CinemaState_setNext(cinema(), cinemaMenu_leaveUnusedChoice); break;
+        case 7: CinemaState_setNext(cinema(), monkeyScreen_open); break;
+        case 8: CinemaState_setNext(cinema(), audition_open); break;
+        case 9: CinemaState_setNext(cinema(), castRemoval_open); break;
+        case 10: CinemaState_setNext(cinema(), setScreen_open); break;
+        case 11: CinemaState_setNext(cinema(), cameraScreen_open); break;
+        case 12: CinemaState_setNext(cinema(), cameraScreen_idle); break;
         case 5:
-        case 13: func_0013296C(cinema(), func_0013D7B8); break;
-        case 14: func_0013296C(cinema(), func_00132A04); break;
-        case 15: func_0013296C(cinema(), func_0014D898); break;
-        case 16: func_0013296C(cinema(), func_0013B2D0); break;
+        case 13: CinemaState_setNext(cinema(), nameInput_open); break;
+        case 14: CinemaState_setNext(cinema(), musicScreen_open); break;
+        case 15: CinemaState_setNext(cinema(), soundScreen_open); break;
+        case 16: CinemaState_setNext(cinema(), wordScreen_open); break;
         }
     }
 }
@@ -1521,7 +1610,9 @@ typedef struct {
     u8 flag;
 } CinemaMode;
 
-void func_001190F4(void) {
+/* Waits half a second so that the memory card is known, opens the message window and starts the job: check, list,
+ * load, save or report. */
+void filmSave_beginTask(void) {
     MenuManager *m = manager();
     if (start(cinema()))
         D_0072DF90 = 0;
@@ -1529,49 +1620,51 @@ void func_001190F4(void) {
         setup();
     update_phase_two();
     if (in_phase(cinema(), 3) && D_0072DF90++ >= 30) {
-        D_0072DF8C = func_0038AE10(m, 4, 26);
-        func_0038B260(m, D_0072DF8C, 0.1f, -0.2f);
-        func_0038B164(m, D_0072DF8C, 0.0f);
-        switch (((CinemaMode *)func_00498AB8(0))->mode) {
-        case 1: func_0013296C(cinema(), func_00119500); break;
-        case 2: func_0013296C(cinema(), func_0011AFF8); break;
-        case 3: func_0013296C(cinema(), func_0011CDB4); break;
+        D_0072DF8C = WindowManager_open(m, 4, 26);
+        WindowManager_setOffset(m, D_0072DF8C, 0.1f, -0.2f);
+        WindowManager_setFrameOpacity(m, D_0072DF8C, 0.0f);
+        switch (((CinemaMode *)filmSave_getInstance(0))->mode) {
+        case 1: CinemaState_setNext(cinema(), filmSave_checkCardAtEntry); break;
+        case 2: CinemaState_setNext(cinema(), filmSave_checkCardForList); break;
+        case 3: CinemaState_setNext(cinema(), filmSave_checkCardForLoad); break;
         case 4:
-            func_0013296C(cinema(), func_0011F0A8);
-            ((CinemaMode *)func_00498AB8(0))->flag = 1;
+            CinemaState_setNext(cinema(), filmSave_checkCardForSave);
+            ((CinemaMode *)filmSave_getInstance(0))->flag = 1;
             break;
         case 5:
-            func_0013296C(cinema(), func_0011F0A8);
-            ((CinemaMode *)func_00498AB8(0))->flag = 0;
+            CinemaState_setNext(cinema(), filmSave_checkCardForSave);
+            ((CinemaMode *)filmSave_getInstance(0))->flag = 0;
             break;
-        case 6: func_0013296C(cinema(), func_00123488); break;
-        case 7: func_0013296C(cinema(), func_0011DB74); break;
+        case 6: CinemaState_setNext(cinema(), filmSave_showCardChanged); break;
+        case 7: CinemaState_setNext(cinema(), filmSave_checkCardForSlots); break;
         }
     }
 }
 
 extern int D_0072F334;
-extern void func_001523A4(void *, int, int);
-extern void func_00152630(void *);
-extern void func_0012EC84(void);
+extern void CinemaMenu_setUnlockLevel(void *, int, int);
+extern void CinemaMenu_clearCommand(void *);
+extern void cinemaMenu_choose(void);
 
-void func_0012EAAC(void) {
+/* Shows the icon menu again after another screen, with the picture fading in, and hands over to the step where the
+ * player chooses. */
+void cinemaMenu_open(void) {
     if (start(cinema())) {
         s8 *record;
-        func_0026CD6C(1.0f);
-        record = func_0012FB3C(D_006A5AAC);
+        screenFade_fromBlack(1.0f);
+        record = FilmList_getCurrentFilm(D_006A5AAC);
         if (D_0072F334 != record[0x7B])
-            func_001523A4(D_0072F338, record[0x7B], 2);
+            CinemaMenu_setUnlockLevel(D_0072F338, record[0x7B], 2);
         D_0072F334 = record[0x7B];
-        func_00152630(D_0072F338);
-        func_00125E90(func_00497C90(0), 6);
+        CinemaMenu_clearCommand(D_0072F338);
+        ButtonHelp_setKind(buttonHelp_getInstance(0), 6);
     }
     cinema();
     cinema();
     if (in_phase(cinema(), 2))
-        func_00152638(D_0072F338);
+        CinemaMenu_animate(D_0072F338);
     if (in_phase(cinema(), 3))
-        func_0013296C(cinema(), func_0012EC84);
+        CinemaState_setNext(cinema(), cinemaMenu_choose);
 }
 
 typedef struct {
@@ -1586,16 +1679,17 @@ typedef struct {
 
 extern CinemaName D_006C6220, D_006C6240;
 
-void func_00125EC8(CinemaToggle *item) {
+/* Switches the running text line with the explanations on or off when the player presses select. */
+void ButtonHelp_toggleText(CinemaToggle *item) {
     CinemaName name;
     CinemaName *key = &name;
     item->enabled = !item->enabled;
     if (item->enabled) {
         *key = D_006C6220;
-        func_00362178(key);
+        sound_play(key);
     } else {
         *key = D_006C6240;
-        func_00362178(key);
+        sound_play(key);
     }
     item->position = 608.0f;
     item->speed = 0.16f;
@@ -1609,64 +1703,70 @@ typedef struct {
     int index;
 } CinemaList;
 
-extern void func_00131C10(CinemaName *, CinemaList *, int);
-extern int func_0042CE60(const void *);
+extern void studioKeeper_getSoundName(CinemaName *, CinemaList *, int);
+extern int strlen(const void *);
 
-void func_00131B04(CinemaList *list, int index) {
+/* Plays the sound effect that belongs to this frame of the film, once for each new frame. */
+void studioKeeper_playFrameSound(CinemaList *list, int index) {
     if (list->index != index) {
         CinemaName name;
-        func_00131C10(&name, list, list->entries[index]);
-        if (func_0042CE60(&name)) {
+        studioKeeper_getSoundName(&name, list, list->entries[index]);
+        if (strlen(&name)) {
             CinemaName key;
-            func_00131C10(&key, list, list->entries[index]);
-            func_00362178(&key);
+            studioKeeper_getSoundName(&key, list, list->entries[index]);
+            sound_play(&key);
         }
     }
     list->index = index;
 }
 
 extern void *D_006A5AA4;
-extern void func_001169DC(void *, int, int);
-extern void func_001177C8(void *, int, int, int);
-extern void func_0011783C(void *, int);
-extern void func_00117A28(void *, int, s128);
-extern void func_00117A68(void *, int, s128);
-extern float func_00117B04(void *, int, int, float);
-extern void func_0011866C(void *, int);
+extern void castKeeper_showActorFrame(void *, int, int);
+extern void castKeeper_requestActor(void *, int, int, int);
+extern void castKeeper_createActor(void *, int);
+extern void castKeeper_setActorPosition(void *, int, s128);
+extern void castKeeper_setActorDirection(void *, int, s128);
+extern float castKeeper_playMotion(void *, int, int, float);
+extern void castKeeper_afterCreateActor(void *, int);
 
 static inline __attribute__((always_inline)) void init_cinema_cast(void) {
-    short *ids = (short *)(func_0012FB3C(D_006A5AAC) + 0x64);
+    short *ids = (short *)(FilmList_getCurrentFilm(D_006A5AAC) + 0x64);
     int i;
     for (i = 0; i < 4; i++) {
         int id = *ids++;
         if (id != -1) {
             s128 zero;
-            func_001177C8(D_006A5AA4, i, id, 1);
-            func_0011783C(D_006A5AA4, i);
+            castKeeper_requestActor(D_006A5AA4, i, id, 1);
+            castKeeper_createActor(D_006A5AA4, i);
             zero = m2c_ee_ppacw_bits(0.0f, 0.0f);
-            func_00117A28(D_006A5AA4, i, m2c_ee_ppacw(zero, zero));
-            func_00117A68(D_006A5AA4, i, m2c_ee_ppacw(m2c_ee_ppacw_bits(0.0f, 1.0f), zero));
-            func_00117B04(D_006A5AA4, i, 0, 1.0f);
-            func_001169DC(D_006A5AA4, i, 0);
-            func_0011866C(D_006A5AA4, i);
+            castKeeper_setActorPosition(D_006A5AA4, i, m2c_ee_ppacw(zero, zero));
+            castKeeper_setActorDirection(D_006A5AA4, i, m2c_ee_ppacw(m2c_ee_ppacw_bits(0.0f, 1.0f), zero));
+            castKeeper_playMotion(D_006A5AA4, i, 0, 1.0f);
+            castKeeper_showActorFrame(D_006A5AA4, i, 0);
+            castKeeper_afterCreateActor(D_006A5AA4, i);
         }
     }
 }
 
-void func_00133C08(void) { init_cinema_cast(); }
-void func_0013B0B4(void) { init_cinema_cast(); }
-void func_0014D67C(void) { init_cinema_cast(); }
+/* Loads the actors of the film and places them as they stand at the first frame, when the camera screen opens. */
+void cameraScreen_loadCast(void) { init_cinema_cast(); }
+/* Loads the up to four monkeys of the film for the word screen, puts them at the origin in their first motion and
+ * poses them for frame 0. */
+void wordScreen_loadCast(void) { init_cinema_cast(); }
+/* Loads the up to four monkeys of the film for the screen where sound effects are added. */
+void soundScreen_loadCast(void) { init_cinema_cast(); }
 
 typedef struct {
     int buttons, unknown;
     float axis;
 } CinemaInput;
-extern CinemaInput D_006496F8;
+extern CinemaInput pads_states;
 
-int func_00124FCC(float *repeat) {
-    int alt = (D_006496F8.buttons & 0x400) > 0;
-    int held = (D_006496F8.buttons & 0x10) > 0;
-    if (D_006496F8.axis <= -0.4f || (alt | held)) {
+/* Tells by how many pictures the film position goes back while left is held; it grows from 1 to 10 the longer it lasts. */
+int ButtonHelp_getLeftSpeed(float *repeat) {
+    int alt = (pads_states.buttons & 0x400) > 0;
+    int held = (pads_states.buttons & 0x10) > 0;
+    if (pads_states.axis <= -0.4f || (alt | held)) {
         if (repeat[0] >= 10.0f)
             repeat[0] = 10.0f;
         else if (repeat[0] <= 8.0f)
@@ -1678,10 +1778,12 @@ int func_00124FCC(float *repeat) {
     return 0;
 }
 
-int func_00125078(float *repeat) {
-    int alt = (D_006496F8.buttons & 0x2000) > 0;
-    int held = (D_006496F8.buttons & 0x20) > 0;
-    if (D_006496F8.axis >= 0.4f || (alt | held)) {
+/* Tells by how many pictures the film position goes forward while right is held; it grows from 1 to 10 the longer it
+ * lasts. */
+int ButtonHelp_getRightSpeed(float *repeat) {
+    int alt = (pads_states.buttons & 0x2000) > 0;
+    int held = (pads_states.buttons & 0x20) > 0;
+    if (pads_states.axis >= 0.4f || (alt | held)) {
         if (repeat[1] >= 10.0f)
             repeat[1] = 10.0f;
         else if (repeat[1] <= 8.0f)
@@ -1694,37 +1796,42 @@ int func_00125078(float *repeat) {
 }
 
 extern void *D_006A5AA0;
-extern void func_001151C0(void *, int);
+extern void cameraKeeper_showFrame(void *, int);
 
 static inline __attribute__((always_inline)) void update_cinema_cast(int mode) {
     /* Keep the slot in s1 across updates and the shared frame in s2. */
     register int i asm("s1") = 0;
-    short *ids = (short *)(func_0012FB3C(D_006A5AAC) + 0x64);
+    short *ids = (short *)(FilmList_getCurrentFilm(D_006A5AAC) + 0x64);
     int frame = D_006A59F8->frame;
     for (; i < 4; i++) {
         int id = *ids++;
         if (id != -1)
-            func_001169DC(D_006A5AA4, i, frame);
+            castKeeper_showActorFrame(D_006A5AA4, i, frame);
     }
-    func_001151C0(D_006A5AA0, mode);
+    cameraKeeper_showFrame(D_006A5AA0, mode);
 }
 
-void func_0013B238(int mode) { update_cinema_cast(mode); }
-void func_0014D800(int mode) { update_cinema_cast(mode); }
+/* Shows the film at one frame while words are edited: actors stand as at the clock frame and the recorded camera of
+ * the given frame is used. */
+void wordScreen_showFrame(int mode) { update_cinema_cast(mode); }
+/* Shows one frame of the film: poses the monkeys at the time of the film clock and places the camera for the given
+ * frame. */
+void soundScreen_showFrame(int mode) { update_cinema_cast(mode); }
 
 extern char D_006CBCD0[], D_006CBD40[];
 extern int D_00731188;
 extern void *D_00731184;
-extern void func_00151450(void);
+extern void setScreen_close(void);
 
-void func_0015119C(void) {
+/* Empties the message window when the player turned the set down, then closes the screen. */
+void setScreen_clearMessage(void) {
     MenuManager *m = manager();
     if (start(cinema()))
-        func_0038B320(m, D_00731188, D_006CBCD0, D_006CBD40);
+        WindowManager_showText(m, D_00731188, D_006CBCD0, D_006CBD40);
     if (in_phase(cinema(), 2))
-        func_0038D9CC(D_00731184, 8);
+        Layout_setFlags(D_00731184, 8);
     if (in_phase(cinema(), 3))
-        func_0013296C(cinema(), func_00151450);
+        CinemaState_setNext(cinema(), setScreen_close);
 }
 
 typedef struct {
@@ -1733,77 +1840,80 @@ typedef struct {
 } StudioSelection;
 
 extern void *D_006A5BA0;
-extern StudioSelection *func_001524C0(void *, int);
+extern StudioSelection *CinemaMenu_getItem(void *, int);
 extern int D_007303C4;
 extern char D_006C88E0[], D_006C88F8[], D_006C8900[];
-extern void func_0038D280(RecordState *);
-extern void func_0038D2DC(RecordState *, void *);
-extern int func_0038D610(RecordState *, int);
-extern void func_0038DA5C(RecordState *, int);
-extern void func_00132CB0(void);
+extern void Layout_visitPictures(RecordState *);
+extern void Layout_setFile(RecordState *, void *);
+extern int Layout_createSprites(RecordState *, int);
+extern void Layout_clearFlags(RecordState *, int);
+extern void musicScreen_moveCameraIn(void);
 
-void func_00132A04(void) {
+/* First step of the music screen: plays the piece that the player chose in the studio menu, loads the picture and
+ * fades in. */
+void musicScreen_open(void) {
     if (start(cinema())) {
         StudioSelection *selection;
         RecordState *sound;
-        func_001317A4(D_006A5AA8, 0);
-        func_001329F4(cinema(), 1);
-        func_00288498(16, 16, 0);
-        selection = func_001524C0(D_006A5BA0, 6);
-        func_001309FC(D_006A5AAC, selection->index + 1);
-        func_00130BE8(D_006A5AAC);
+        studioKeeper_showAuditionRoom(D_006A5AA8, 0);
+        CinemaState_showScene(cinema(), 1);
+        spriteLayers_create(16, 16, 0);
+        selection = CinemaMenu_getItem(D_006A5BA0, 6);
+        FilmList_loadMusic(D_006A5AAC, selection->index + 1);
+        FilmList_playMusic(D_006A5AAC);
         D_007303C4 = selection->index + 1;
         D_00730374 = NULL;
         D_00730378 = -1;
         sound = allocate_record_state();
         D_00730374 = sound;
-        if (!D_006A3320)
-            D_006A3320 = _Znwj(1);
-        func_0038D2DC(sound, func_0038FCC4(D_006A3320, D_006C8900, D_006C88E0, D_006C88F8));
-        func_0038D610(sound, 16);
-        func_0038DA5C(D_00730374, 12);
-        func_0038D280(D_00730374);
-        func_0026CD6C(0.3f);
+        if (!boss_cutinLoader)
+            boss_cutinLoader = _Znwj(1);
+        Layout_setFile(sound, LayoutFinder_find(boss_cutinLoader, D_006C8900, D_006C88E0, D_006C88F8));
+        Layout_createSprites(sound, 16);
+        Layout_clearFlags(D_00730374, 12);
+        Layout_visitPictures(D_00730374);
+        screenFade_fromBlack(0.3f);
     }
     cinema();
     cinema();
     cinema();
     if (in_phase(cinema(), 3))
-        func_0013296C(cinema(), func_00132CB0);
+        CinemaState_setNext(cinema(), musicScreen_moveCameraIn);
 }
 
 extern char D_006CBBE0[], D_006CBBF8[], D_006CBC00[];
 extern int D_007311D4, D_007311D8, D_007311DC;
-extern void func_00131870(void *, int);
-extern int func_00131920(void *);
-extern void func_00150654(void);
+extern void studioKeeper_requestSet(void *, int);
+extern int studioKeeper_applyLoadedSet(void *);
+extern void setScreen_moveCameraIn(void);
 
-void func_001503A4(void) {
+/* First step of choosing the set of a film: loads the selected set, waits until it is there and fades in. */
+void setScreen_open(void) {
     if (start(cinema())) {
         StudioSelection *selection;
         RecordState *set;
-        func_001317A4(D_006A5AA8, 0);
-        func_001329F4(cinema(), 1);
+        studioKeeper_showAuditionRoom(D_006A5AA8, 0);
+        CinemaState_showScene(cinema(), 1);
         D_007311D8 = ((int *)D_006A5AA8)[2];
-        func_00288498(16, 16, 0);
-        selection = func_001524C0(D_006A5BA0, 3);
-        func_00131870(D_006A5AA8, selection->index);
+        spriteLayers_create(16, 16, 0);
+        selection = CinemaMenu_getItem(D_006A5BA0, 3);
+        studioKeeper_requestSet(D_006A5AA8, selection->index);
         D_007311D4 = selection->index;
         D_00731184 = NULL;
         D_00731188 = -1;
         set = allocate_record_state();
         D_00731184 = set;
-        if (!D_006A3320)
-            D_006A3320 = _Znwj(1);
-        func_0038D2DC(set, func_0038FCC4(D_006A3320, D_006CBC00, D_006CBBE0, D_006CBBF8));
-        func_0038D610(set, 16);
-        func_0038DA5C(D_00731184, 12);
-        func_0038D280(D_00731184);
+        if (!boss_cutinLoader)
+            boss_cutinLoader = _Znwj(1);
+        Layout_setFile(set, LayoutFinder_find(boss_cutinLoader, D_006CBC00, D_006CBBE0, D_006CBBF8));
+        Layout_createSprites(set, 16);
+        Layout_clearFlags(D_00731184, 12);
+        Layout_visitPictures(D_00731184);
         D_007311DC = 0;
     }
-    if (in_phase(cinema(), 0) && func_00131920(D_006A5AA8)) {
-        func_0026CD6C(0.3f);
-        func_0013296C(cinema(), func_00150654);
+    if (in_phase(cinema(), 0) && studioKeeper_applyLoadedSet(D_006A5AA8)) {
+        screenFade_fromBlack(0.3f);
+        CinemaState_setNext(cinema(), setScreen_moveCameraIn);
     }
     cinema();
     cinema();
@@ -1813,46 +1923,50 @@ void func_001503A4(void) {
 extern char D_006CBD48[];
 extern int D_007311F4;
 
-void func_0015131C(void) {
+/* Loads the set that the film now has while the picture is black, after a yes the new one, after a no the old one,
+ * then leaves the screen. */
+void setScreen_loadFilmSet(void) {
     if (start(cinema())) {
-        int studio = func_0012FB3C(D_006A5AAC)[0x70];
-        func_00131870(D_006A5AA8, studio);
+        int studio = FilmList_getCurrentFilm(D_006A5AAC)[0x70];
+        studioKeeper_requestSet(D_006A5AA8, studio);
     }
     release_state_register();
-    if (in_phase(cinema(), 0) && func_00131920(D_006A5AA8)) {
-        func_0012FB3C(D_006A5AAC);
+    if (in_phase(cinema(), 0) && studioKeeper_applyLoadedSet(D_006A5AA8)) {
+        FilmList_getCurrentFilm(D_006A5AAC);
         preserve_camera_register();
-        func_0013296C(cinema(), func_0012E614);
-        func_00288530(16);
+        CinemaState_setNext(cinema(), cinemaMenu_announceNewIcons);
+        spriteLayers_delete(16);
     }
 }
 
-void func_00151450(void) {
+/* Fades to black and frees the pictures and the message window of the set screen. */
+void setScreen_close(void) {
     MenuManager *m = manager();
     if (start(cinema())) {
-        func_00125F60(func_00497C90(0), 0, D_006CBD48, 0, -1.0f);
-        func_00125E90(func_00497C90(0), 8);
-        func_0026CCF0(0.3f);
+        ButtonHelp_setText(buttonHelp_getInstance(0), 0, D_006CBD48, 0, -1.0f);
+        ButtonHelp_setKind(buttonHelp_getInstance(0), 8);
+        screenFade_toBlack(0.3f);
         D_007311F4 = 0;
     }
     if (in_phase(cinema(), 2))
-        func_0038D9CC(D_00731184, 8);
+        Layout_setFlags(D_00731184, 8);
     if (in_phase(cinema(), 3) && D_007311F4++ >= 20) {
         void *set;
-        func_0038D4FC(D_00731184);
+        Layout_clear(D_00731184);
         set = D_00731184;
         if (set) {
-            func_0038D4FC(set);
-            func_0041A3B0(set);
+            Layout_clear(set);
+            operator_delete(set);
         }
-        func_0038B048(m, D_00731188);
-        func_0013296C(cinema(), func_0015131C);
+        WindowManager_close(m, D_00731188);
+        CinemaState_setNext(cinema(), setScreen_loadFilmSet);
     }
 }
 
 extern s128 D_00730380, D_00730390, D_007303A0, D_007303B0;
 
-void func_00133B70(int init, int priority) {
+/* Sets the start and end places of the camera movement of the music screen before the game starts. */
+void musicScreen_initStatics(int init, int priority) {
     if (!((priority ^ 0xFFFF) | (init ^ 1))) {
         D_00730380 = m2c_ee_vec4_bits(0, 35, 120, 0);
         D_00730390 = m2c_ee_vec4_bits(0, 30, 100, 0);
@@ -1862,7 +1976,8 @@ void func_00133B70(int init, int priority) {
 
 extern s128 D_00731190, D_007311A0, D_007311B0, D_007311C0;
 
-void func_00151670(int init, int priority) {
+/* Fills the positions and targets of the camera glide for the set screen at program start. */
+void setScreen_initStatics(int init, int priority) {
     if (!((priority ^ 0xFFFF) | (init ^ 1))) {
         D_00731190 = m2c_ee_vec4_bits(0, 35, 120, 0);
         D_007311A0 = m2c_ee_vec4_bits(0, 30, 100, 0);
@@ -1874,23 +1989,24 @@ extern CinemaName D_006CBD10;
 extern char D_006CBD30[];
 extern int D_007311F0;
 
-void func_00150F44(void) {
+/* Tells the player that the set is taken and goes on after a button or four seconds. */
+void setScreen_showSetChosen(void) {
     MenuManager *m = manager();
     if (start(cinema())) {
         CinemaName copy;
         CinemaName *name = &copy;
         D_007311DC = 1;
         D_007311F0 = 0;
-        func_00125E90(func_00497C90(0), 8);
+        ButtonHelp_setKind(buttonHelp_getInstance(0), 8);
         *name = D_006CBD10;
-        func_0038B5C0(m, D_00731188, D_006CBCD0, D_006CBD30, name);
+        WindowManager_showMessage(m, D_00731188, D_006CBCD0, D_006CBD30, name);
     }
-    if (in_phase(cinema(), 1) && func_001256E0(func_00497C90(0)))
-        func_0013296C(cinema(), func_00151450);
+    if (in_phase(cinema(), 1) && ButtonHelp_isActionOrShoulderPressed(buttonHelp_getInstance(0)))
+        CinemaState_setNext(cinema(), setScreen_close);
     if (in_phase(cinema(), 2))
-        func_0038D9CC(D_00731184, 8);
+        Layout_setFlags(D_00731184, 8);
     if (in_phase(cinema(), 3) && D_007311F0++ >= 240)
-        func_0013296C(cinema(), func_00151450);
+        CinemaState_setNext(cinema(), setScreen_close);
 }
 
 extern CinemaName D_006C58C0;
@@ -1901,17 +2017,18 @@ extern int D_0072E7A8;
  * preserves the request access and cinema state register allocation. */
 static inline void finish_request(void) {
     D_0072DF84 = 0;
-    func_0013296C(cinema(), func_0011E140);
+    CinemaState_setNext(cinema(), filmSave_checkSlotFolder);
 }
 
-void func_0011DB74(void) {
+/* First step before the 20 places for saving are shown: checks the memory card for one second. */
+void filmSave_checkCardForSlots(void) {
     MenuManager *m = manager();
     if (start(cinema())) {
         CinemaName copy;
         CinemaName *name = &copy;
         *name = D_006C58C0;
-        func_0038B5C0(m, D_0072DF8C, D_006C53B0, D_006C53C0, name);
-        func_0038B954(m, D_0072DF8C, 1);
+        WindowManager_showMessage(m, D_0072DF8C, D_006C53B0, D_006C53C0, name);
+        WindowManager_setTextStays(m, D_0072DF8C, 1);
         D_0072E7AC = 0;
         D_0072E7A8 = 0;
     }
@@ -1922,12 +2039,12 @@ void func_0011DB74(void) {
     }
     cinema();
     if (in_phase(cinema(), 2))
-        func_0038D0A8(func_00498A38(0), 0, 0.0f, 0.0f, 0.0f, 1.0f);
+        FilmEffect_drawColor(filmEffect_getInstance(0), 0, 0.0f, 0.0f, 0.0f, 1.0f);
     if (in_phase(cinema(), 3) && D_0072E7A8++ >= 60) {
         if (D_0072E7AC) {
-            func_0013296C(cinema(), func_0011EE68);
+            CinemaState_setNext(cinema(), filmSave_showSlotsInterrupted);
         } else if (request()->mode != 2) {
-            func_0013296C(cinema(), func_0011DF08);
+            CinemaState_setNext(cinema(), filmSave_showNoCardForSlots);
         } else if (!request()->available) {
             finish_request();
         } else {

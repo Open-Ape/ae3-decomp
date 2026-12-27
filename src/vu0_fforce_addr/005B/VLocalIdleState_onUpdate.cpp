@@ -1,6 +1,6 @@
 /* matching device: -mvu0-use-vf1-vf31 for the spawn position and -fforce-addr for owner loads. */
 #include "m2c_ee_packed.h"
-#include "mmi.h"
+#include "name_compare.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 
@@ -15,13 +15,13 @@ struct Name {
 
         zero.a = z;
         zero.b = z;
-        if (EQ128_ZERO(a))
-            empty = EQ128_ZERO(b) != 0;
+        if (emptyNameAsm4(a))
+            empty = emptyNameAsm4(b) != 0;
         return empty ^ 1;
     }
     int nonempty() const
     {
-        bool empty = EQ128_ZERO(a) && EQ128_ZERO(b);
+        bool empty = emptyNameAsm4(a) && emptyNameAsm4(b);
         return !empty;
     }
 };
@@ -85,29 +85,29 @@ struct EntityState {
 };
 
 extern "C" {
-void func_00378D5C(s32 *);
-void func_0037A450(void *, f32, f32);
+void EntityOwnedEffectList_update(s32 *);
+void shortShake_getOffset(void *, f32, f32);
 void Timer_advance(f32 *, f32);
-s32 func_005C1FC4(VLocalIdleState *);
-Request *func_00165578(Request *, const Name *, s128);
-Effect *func_001652A8(Request *);
-void *func_002716BC();
-void *func_00271764();
-void func_00371424(void *, const Name *, s32);
-s128 func_0044BD3C(f32, f32, f32, f32);
-void *func_00207574(Name *);
-void *func_00371DE4(void *);
-void func_00207650(s32, s128, s128, void *, s32, s32, f32);
+s32 VLocalIdleState_shouldBreak(VLocalIdleState *);
+Request *effects_playAt(Request *, const Name *, s128);
+Effect *EffectHandle_placement(Request *);
+void *getGameValues();
+void *getAreaValues();
+void Variables_setNumber(void *, const Name *, s32);
+s128 simd_Vector_make(f32, f32, f32, f32);
+void *chipKind_fromText(Name *);
+void *breakable_replaceEnergyInDemo(void *);
+void chipItems_drop(s32, s128, s128, void *, s32, s32, f32);
 EntityState *_Znwj(u32);
 void Octaword_fromText(Name *, const char *);
 void EntityState_construct_base(EntityState *, const Name *);
 void Timer_set(f32 *, f32);
-void func_00378C50(s32 *);
-void func_003781D0(VLocalIdleState *, EntityState *);
-f32 func_0023CAE8(void *, s32);
-void func_0037A6FC(f32 *, f32);
+void EntityOwnedEffectList_construct(s32 *);
+void EntityState_changeTo(VLocalIdleState *, EntityState *);
+f32 Animator_getLength(void *, s32);
+void Timer_wrap(f32 *, f32);
 f32 Timer_get(f32 *);
-void func_0023C898(void *, f32);
+void Animator_setFirstTime(void *, f32);
 extern char D_00715FE8[], D_00715F70[];
 extern u8 VBrokenState_vtable[], VLocalIdleState_vtable[];
 }
@@ -118,20 +118,20 @@ extern "C" void VLocalIdleState_onUpdate(VLocalIdleState *self)
     Request request;
     Name copy;
     f32 duration = self->owner->duration;
-    func_00378D5C(&self->field40);
+    EntityOwnedEffectList_update(&self->field40);
     if (self->elapsed > 0.0f) {
-        func_0037A450(self->owner->field550, self->elapsed, duration);
+        shortShake_getOffset(self->owner->field550, self->elapsed, duration);
         Timer_advance(&self->elapsed, 1.0f);
     }
-    if (func_005C1FC4(self))
+    if (VLocalIdleState_shouldBreak(self))
         Timer_advance(&self->elapsed, 1.0f);
     if (self->owner->active)
         self->ready = 1;
     if (self->owner->index < 0 && self->ready)
         Timer_advance(&self->elapsed, 1.0f);
 
-    if (self->elapsed > 0.0f || (self->owner->trigger.nonempty() && func_005C1FC4(self))) {
-        func_0037A450(self->owner->field550, self->elapsed, duration);
+    if (self->elapsed > 0.0f || (self->owner->trigger.nonempty() && VLocalIdleState_shouldBreak(self))) {
+        shortShake_getOffset(self->owner->field550, self->elapsed, duration);
         Owner *owner = self->owner;
         if (owner->index >= 0) {
             if (!owner->disabled) {
@@ -155,19 +155,19 @@ extern "C" void VLocalIdleState_onUpdate(VLocalIdleState *self)
                     copy = request.key;
                     request.extra.a = 0;
                     request.extra.b = 0;
-                    func_00165578(&request, &copy, pos);
-                    func_001652A8(&request)->scale = m2c_ee_vec4_bits(5.0f, 5.0f, 5.0f, 1.0f);
+                    effects_playAt(&request, &copy, pos);
+                    EffectHandle_placement(&request)->scale = m2c_ee_vec4_bits(5.0f, 5.0f, 5.0f, 1.0f);
                 }
             }
             Callback *cb = &self->owner->callback;
             cb->vt[0](cb, 1);
             if (self->owner->flagB) {
-                void *p = func_002716BC();
-                func_00371424(p, &self->owner->notify, 1);
+                void *p = getGameValues();
+                Variables_setNumber(p, &self->owner->notify, 1);
             }
             if (self->owner->flagA) {
-                void *p = func_00271764();
-                func_00371424(p, &self->owner->notify, 1);
+                void *p = getAreaValues();
+                Variables_setNumber(p, &self->owner->notify, 1);
             }
             Owner *source = self->owner;
             if (!source->disabled) {
@@ -181,15 +181,15 @@ extern "C" void VLocalIdleState_onUpdate(VLocalIdleState *self)
                 blank.b = z;
                 if (name->nonempty()) {
                     s128 pos = source->position;
-                    Vec offset = (Vec)func_0044BD3C(0.0f, 10.0f, 0.0f, 1.0f);
+                    Vec offset = (Vec)simd_Vector_make(0.0f, 10.0f, 0.0f, 1.0f);
                     Vec point = __builtin_mips5900_vadd(15, (Vec)pos, offset, offset);
-                    s128 rotation = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
+                    s128 rotation = simd_Vector_make(0.0f, 0.0f, 0.0f, 1.0f);
 #ifdef VERSION_SCPS_15096
-                    void *kind = func_00207574(name);
+                    void *kind = chipKind_fromText(name);
 #else
-                    void *kind = func_00371DE4(func_00207574(name));
+                    void *kind = breakable_replaceEnergyInDemo(chipKind_fromText(name));
 #endif
-                    func_00207650(0, (s128)point, rotation, kind, 1, 0, 0.0f);
+                    chipItems_drop(0, (s128)point, rotation, kind, 1, 0, 0.0f);
                 }
                 EntityState *next = _Znwj(0x50);
                 Octaword_fromText(extra, D_00715FE8);
@@ -197,9 +197,9 @@ extern "C" void VLocalIdleState_onUpdate(VLocalIdleState *self)
                 next->vt = VBrokenState_vtable;
                 next->flag40 = 0;
                 Timer_set(&next->elapsed, 0.0f);
-                func_00378C50(&next->field48);
+                EntityOwnedEffectList_construct(&next->field48);
                 Timer_set(&next->value, 0.0f);
-                func_003781D0(self, next);
+                EntityState_changeTo(self, next);
                 return;
             }
         } else {
@@ -207,11 +207,11 @@ extern "C" void VLocalIdleState_onUpdate(VLocalIdleState *self)
             Octaword_fromText(&request.extra, D_00715F70);
             EntityState_construct_base(next, &request.extra);
             next->vt = VLocalIdleState_vtable;
-            func_00378C50(&next->field40);
+            EntityOwnedEffectList_construct(&next->field40);
             Timer_set(&next->elapsed, 0.0f);
             Timer_set(&next->time, 0.0f);
             next->ready = 0;
-            func_003781D0(self, next);
+            EntityState_changeTo(self, next);
             return;
         }
     }
@@ -221,10 +221,10 @@ extern "C" void VLocalIdleState_onUpdate(VLocalIdleState *self)
     while (0) {}
     if (owner->animation.nonempty(request.extra)) {
         Timer_advance(&self->time, 1.0f);
-        func_0037A6FC(&self->time, func_0023CAE8(self->owner->model->handle, 0));
+        Timer_wrap(&self->time, Animator_getLength(self->owner->model->handle, 0));
         Owner *current = self->owner;
         f32 time = Timer_get(&self->time);
-        func_0023C898(current->model->handle, time);
+        Animator_setFirstTime(current->model->handle, time);
         current->time = time;
     }
 }

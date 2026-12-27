@@ -1,17 +1,17 @@
 extern "C" {
 extern char State_eaves_single_vtable[];
-void func_00378B88(void *) throw();
+void EntityStateMachineHandle_destruct(void *) throw();
 void _ZdlPv(void *) throw();
-void func_00378190(void *) throw();
+void EntityState_destruct_base(void *) throw();
 }
 
 struct Member {
-    ~Member() { func_00378B88(this); }
+    ~Member() { EntityStateMachineHandle_destruct(this); }
 };
 
 struct Base {
     void *table;
-    ~Base() { func_00378190(this); }
+    ~Base() { EntityState_destruct_base(this); }
 };
 
 struct State_eaves_single : Base {

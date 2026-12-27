@@ -1,30 +1,15 @@
 /* matching device: -mvu0-use-vf1-vf31 for the position arithmetic. */
 #include "common.h"
+#include "name_compare.h"
 #include "m2c_ee_packed.h"
 
 typedef float Vec __attribute__((vector_size(16)));
-typedef int Words __attribute__((vector_size(16)));
-typedef short Halves __attribute__((vector_size(16)));
 /* matching device: the constant vector (0,0,0,1) lives in vf0. */
 register Vec unit asm("vf0");
 
-/* matching device: compare four packed words and pack the comparison mask into the low 64 bits. */
-static inline bool equalHalf(s128 a, s128 b)
-{
-    Words mask = __builtin_mips5900_pceqw((Words)a, (Words)b);
-    Halves packed = __builtin_mips5900_ppach((Halves)(s128)0, (Halves)mask);
-    s128 full = (s128)packed;
-    u64 bits = full;
-    s32 result;
-    u64 n = ~bits;
-    /* matching device: reduce the packed comparison to a single flag. */
-    __asm__("sltiu %0,%1,1" : "=r"(result) : "r"(n));
-    return result;
-}
-
-/* Layouts inferred from the state selection, the motion setup and the tuning fields; shared with func_0017799C. */
+/* Layouts inferred from the state selection, the motion setup and the tuning fields; shared with GroundBehavior_startPatrol. */
 struct Name {
-    Words lo, hi;
+    u128 lo, hi;
 };
 struct Table {
     u8 pad[0x38];
@@ -57,7 +42,7 @@ struct Header {
     u8 pad23C[0x258 - 0x23C];
     s32 fixed;
     /* True when no effect is named. */
-    bool plain() const { return equalHalf((s128)effect.lo, 0) && equalHalf((s128)effect.hi, 0); }
+    bool plain() const { return emptyName(effect.lo) && emptyName(effect.hi); }
 };
 struct Target { u8 pad[0x30]; Vec position; };
 struct Handle { Target *ptr; s32 generation; };
@@ -144,30 +129,30 @@ struct Self {
 };
 
 extern "C" {
-extern const void *D_006A6738, *D_006A6758, *D_006A6768, *D_006A6A90;
+extern const void *GroundContinuation_FinishWander_vtable, *GroundContinuation_EndMotionAfterEscape_vtable, *GroundContinuation_EndMotionAfterApproach_vtable, *enemy_MoveGuide_vtable;
 extern s8 D_007320D8, D_007320E8, D_00732108;
 extern Guard D_0072C830;
 extern Handler D_0072C998, D_007320E0, D_007320F0, D_00732110;
-extern u8 D_006354E0, D_006354E9;
-extern s32 D_00698E48;
-s32 func_004A0F80(void *, s32);
-s32 func_0018B5E8(void *, s32);
-s32 func_0018BEDC(void *, const Name *, void *, s32);
-void *func_00275FF8(Body *);
+extern u8 preference_hideAll, preference_enemy_debug;
+extern s32 gameRandom;
+s32 enemy_event_motion_Machine_dispatch(void *, s32);
+s32 enemy_ActionMachine_dispatch(void *, s32);
+s32 enemyEffect_playWithMatrix(void *, const Name *, void *, s32);
+void *Puppet_getMatrix(Body *);
 /* matching device: the definition returns the target as an integer. */
-Target *func_0020B468(Handle *);
-s128 func_004A1FFC(Self *, const s128 *);
-s128 func_0044BD3C(f32, f32, f32, f32);
+Target *EntityHandle_get(Handle *);
+s128 GroundBehavior_findGround(Self *, const s128 *);
+s128 simd_Vector_make(f32, f32, f32, f32);
 f32 fastSin(f32);
 f32 fastCos(f32);
-f32 func_0036F4D4(void *);
-void func_0017E988(Motion *, f32, f32, f32);
+f32 Random_nextFloat(void *);
+void enemy_Move_begin(Motion *, f32, f32, f32);
 }
 
 static inline Handler *select(Handler *handler)
 {
     if (!D_0072C830.done) {
-        D_0072C998.vt = &D_006A6A90;
+        D_0072C998.vt = &enemy_MoveGuide_vtable;
         D_0072C830.done = 1;
     }
     return handler ? handler : &D_0072C998;
@@ -214,9 +199,9 @@ static inline Matrix RotY(f32 a)
     f32 s = fastSin(a);
     f32 c = fastCos(a);
     u128 r0 = m2c_ee_vec4_bits(c, 0.0f, -s, 0.0f);
-    u128 r1 = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f);
-    u128 r2 = func_0044BD3C(s, 0.0f, c, 0.0f);
-    u128 r3 = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
+    u128 r1 = simd_Vector_make(0.0f, 1.0f, 0.0f, 0.0f);
+    u128 r2 = simd_Vector_make(s, 0.0f, c, 0.0f);
+    u128 r3 = simd_Vector_make(0.0f, 0.0f, 0.0f, 1.0f);
     m.r[0].q = r0;
     m.r[1].q = r1;
     m.r[2].q = r2;
@@ -225,16 +210,16 @@ static inline Matrix RotY(f32 a)
 }
 
 /* Starts the approach to the point stored in the actor. */
-extern "C" s32 func_00176A38(Self *self)
+extern "C" s32 GroundBehavior_enterApproach(Self *self)
 {
     Actor *actor = self->actor;
     Header *data = actor->header;
     if (!data->plain()) {
-        void *matrix = func_00275FF8(actor->body);
-        func_0018BEDC(self->sequence, &self->actor->header->effect, matrix, 1);
+        void *matrix = Puppet_getMatrix(actor->body);
+        enemyEffect_playWithMatrix(self->sequence, &self->actor->header->effect, matrix, 1);
     }
     if (!D_007320D8) {
-        D_007320E0.vt = &D_006A6768;
+        D_007320E0.vt = &GroundContinuation_EndMotionAfterApproach_vtable;
         D_007320D8 = 1;
     }
     Actor *owner = self->actor;
@@ -249,7 +234,7 @@ extern "C" s32 func_00176A38(Self *self)
     self->sweep.angle = angle;
     self->sweep.radius = radius;
     self->sweep.limit = 40.0f;
-    bool alternate = D_006354E9 && !D_006354E0;
+    bool alternate = preference_enemy_debug && !preference_hideAll;
     f32 near = header->near;
     self->sweep.alternate = alternate;
     /* matching device: an int value keeps this constant apart from the byte flags below. */
@@ -267,38 +252,38 @@ extern "C" s32 func_00176A38(Self *self)
     self->motion.enabled = true;
     self->motion.mode = 2;
     Header *next = self->actor->header;
-    func_0017E988(motion, next->speed, next->boost, next->turn * 0.0174532905f);
+    enemy_Move_begin(motion, next->speed, next->boost, next->turn * 0.0174532905f);
     Header *last = self->actor->header;
     self->motion.flag = false;
     self->handler = &D_007320E0;
     self->motion.limit = last->limit;
     self->motion.duration = last->near;
     self->motion.reach = last->reach;
-    func_0018B5E8(self->steps, 3);
+    enemy_ActionMachine_dispatch(self->steps, 3);
     u8 *animation = self->animation;
-    func_004A0F80(animation, 5);
+    enemy_event_motion_Machine_dispatch(animation, 5);
     self->state.kind = 17;
     self->state.set(4);
-    func_004A0F80(animation, 4);
+    enemy_event_motion_Machine_dispatch(animation, 4);
     return 0;
 }
 
 /* Starts the move to a point beyond the actor, straight away from the enemy. */
-extern "C" s32 func_00176DF0(Self *self)
+extern "C" s32 GroundBehavior_enterEscape(Self *self)
 {
     if (!D_007320E8) {
-        D_007320F0.vt = &D_006A6758;
+        D_007320F0.vt = &GroundContinuation_EndMotionAfterEscape_vtable;
         D_007320E8 = 1;
     }
     Actor *actor = self->actor;
     Header *data = actor->header;
     if (!data->plain()) {
-        void *matrix = func_00275FF8(actor->body);
-        func_0018BEDC(self->sequence, &self->actor->header->effect, matrix, 1);
+        void *matrix = Puppet_getMatrix(actor->body);
+        enemyEffect_playWithMatrix(self->sequence, &self->actor->header->effect, matrix, 1);
     }
     Actor *now = self->actor;
     s128 pos = now->body->position;
-    Target *enemy = func_0020B468(&now->enemy);
+    Target *enemy = EntityHandle_get(&now->enemy);
     Vec delta = __builtin_mips5900_vsub(15, (Vec)pos, enemy->position, (Vec)pos);
     Vec direction = Normalized(Flat(delta, 0.0f));
     Actor *owner = self->actor;
@@ -317,7 +302,7 @@ extern "C" s32 func_00176DF0(Self *self)
     self->motion.body = self->actor->body;
     self->motion.mode = 2;
     Header *header = self->actor->header;
-    func_0017E988(motion, header->speed, header->boost, header->turn * 0.0174532905f);
+    enemy_Move_begin(motion, header->speed, header->boost, header->turn * 0.0174532905f);
     Actor *last = self->actor;
     Vec start = __builtin_mips5900_vadd(15, (Vec)last->body->position, offset, offset);
     self->motion.target = (s128)start;
@@ -326,20 +311,20 @@ extern "C" s32 func_00176DF0(Self *self)
     self->motion.duration = 0.0f;
     self->motion.reach = 1000.0f;
     self->handler = &D_007320F0;
-    func_0018B5E8(self->steps, 3);
+    enemy_ActionMachine_dispatch(self->steps, 3);
     u8 *animation = self->animation;
-    func_004A0F80(animation, 5);
+    enemy_event_motion_Machine_dispatch(animation, 5);
     self->state.kind = 17;
     self->state.set(9);
-    func_004A0F80(animation, 4);
+    enemy_event_motion_Machine_dispatch(animation, 4);
     return 0;
 }
 
 /* Starts the move to a random point around the actor. */
-extern "C" s32 func_00177624(Self *self)
+extern "C" s32 GroundBehavior_startWander(Self *self)
 {
     if (!D_00732108) {
-        D_00732110.vt = &D_006A6738;
+        D_00732110.vt = &GroundContinuation_FinishWander_vtable;
         D_00732108 = 1;
     }
     Header *header = self->actor->header;
@@ -353,11 +338,11 @@ extern "C" s32 func_00177624(Self *self)
     self->sweep.limit = 40.0f;
     self->sweep.radius = radius;
     u128 ahead = m2c_ee_vec4_bits(0.0f, 0.0f, header->reach, 1.0f);
-    f32 turn = func_0036F4D4(&D_00698E48) * 6.2831855f;
+    f32 turn = Random_nextFloat(&gameRandom) * 6.2831855f;
     Matrix m = RotY(turn);
     s128 point = (s128)__builtin_mips5900_vadd(15, (Vec)self->actor->body->position, Apply(m, F(ahead)),
                                                      (Vec)self->actor->body->position);
-    s128 target = func_004A1FFC(self, &point);
+    s128 target = GroundBehavior_findGround(self, &point);
     self->goal.position = target;
     self->goal.radius = 0.0f;
     self->goal.active = true;
@@ -370,7 +355,7 @@ extern "C" s32 func_00177624(Self *self)
     self->motion.body = self->actor->body;
     self->motion.mode = 2;
     header = self->actor->header;
-    func_0017E988(motion, header->fastSpeed, header->fastBoost, header->fastTurn * 0.0174532905f);
+    enemy_Move_begin(motion, header->fastSpeed, header->fastBoost, header->fastTurn * 0.0174532905f);
     header = self->actor->header;
     self->motion.target = target;
     self->motion.flag = true;
@@ -378,15 +363,15 @@ extern "C" s32 func_00177624(Self *self)
     self->motion.duration = 0.0f;
     self->handler = &D_00732110;
     self->motion.reach = header->reach;
-    func_0018B5E8(self->steps, 3);
+    enemy_ActionMachine_dispatch(self->steps, 3);
     u8 *animation = self->animation;
-    func_004A0F80(animation, 5);
+    enemy_event_motion_Machine_dispatch(animation, 5);
     self->state.kind = 0;
     State *state = &self->state;
     self->state.set(3);
     if (!state->item)
         self->state.set(2);
-    func_004A0F80(animation, 4);
+    enemy_event_motion_Machine_dispatch(animation, 4);
     /* matching device: self stays live to the end, which keeps the item pointer of the first selection out of a0. */
     asm("" : : "r"(self));
     return 0;

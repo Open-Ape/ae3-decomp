@@ -33,22 +33,22 @@ inline bool operator!=(const iterator &a, const iterator &b)
     return a.base() != b.base();
 }
 
-extern "C" int func_0041A3B0(void *p);
+extern "C" int operator_delete(void *p);
 
 struct Fn {
     void operator()(void *p)
     {
-        func_0041A3B0(p);
+        operator_delete(p);
     }
 };
 
 extern "C" {
 void _ZdlPv(void *);
-s32 func_0020B944(s32);
-void func_00378B88(void *);
-void func_0037D6B8(void *);
-Fn func_00612054(iterator, iterator, Fn);
-void func_006120A8(s32, s32);
+s32 cameras_remove(s32);
+void EntityStateMachineHandle_destruct(void *);
+void MessagePipe_destruct(void *);
+Fn vector_deleteEach_StationCameraEntitySector(iterator, iterator, Fn);
+void vector_free_StationCameraEntitySector(s32, s32);
 extern void *Entity_vtable;
 extern void *StationCameraEntity_vtable;
 
@@ -60,15 +60,15 @@ void StationCameraEntity_delete(StationCameraEntity *self)
     *(void ***)self = &StationCameraEntity_vtable;
     states = self->states;
     if (states) {
-        func_00378B88(states);
+        EntityStateMachineHandle_destruct(states);
         _ZdlPv(states);
     }
-    func_0020B944((s32)self->camera);
-    func_0020B944((s32)self->secondCamera);
-    func_00612054(iterator((void **)self->sectors.begin), iterator((void **)self->sectors.end), Fn());
-    func_0037D6B8(self->messages);
+    cameras_remove((s32)self->camera);
+    cameras_remove((s32)self->secondCamera);
+    vector_deleteEach_StationCameraEntitySector(iterator((void **)self->sectors.begin), iterator((void **)self->sectors.end), Fn());
+    MessagePipe_destruct(self->messages);
     begin = (s32)self->sectors.begin;
-    func_006120A8(begin, (s32)((s32)self->sectors.limit - begin) >> 2);
+    vector_free_StationCameraEntitySector(begin, (s32)((s32)self->sectors.limit - begin) >> 2);
     *(void ***)self = &Entity_vtable;
     _ZdlPv(self);
 }

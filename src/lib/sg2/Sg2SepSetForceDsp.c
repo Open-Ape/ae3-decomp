@@ -20,22 +20,22 @@ typedef struct SepTrack {
     s32 x44;  /* 0x44 */
 } SepTrack;
 
-s32 func_00403408(void);
+s32 sh_getNullHandle(void);
 s32 DIntr(void);
-s32 func_00402AB0(s32);
-s32 func_003FC1D0(void);
+s32 vab_isOpen(s32);
+s32 Sg2Sep_allocate(void);
 /* matching device: the definition returns a 32-bit 0 or 1. With long the test needs no widening before
    __builtin_expect. */
-long func_00403808(s32);
-SepTrack *func_00403410(s32);
+long sh_isValid(s32);
+SepTrack *sh_getPointer(s32);
 s32 Sg2SepSetParam(s32, s32, s32, s32);
 s32 vab_get_seseq(s32, s32, s32);
-s32 func_003F8FF0(s32, s32);
-s32 func_00403478(s32, void *);
-s32 func_003FC268(s32);
-s32 func_003F63C0(void);
+s32 Sg2Mod_openEffect(s32, s32);
+s32 sh_testHandle(s32, void *);
+s32 Sg2Sep_free(s32);
+s32 sg2_getTickRate(void);
 s32 EIntr(void);
-s32 func_003FC290(s32, s32, s32, s32);
+s32 Sg2Sep_collectSame(s32, s32, s32, s32);
 
 extern u8 D_007277E0[];
 
@@ -46,12 +46,12 @@ s32 Sg2SepSetForceDsp(s32 vab, s32 prog, s32 flags, s32 dsp, s32 port)
     SepTrack *t;
     s32 seq;
 
-    id = func_00403408();
+    id = sh_getNullHandle();
     intr = DIntr();
-    if (func_00402AB0(vab) != 0) {
-        id = func_003FC1D0();
-        if (func_00403808(id) != 0) {
-            t = func_00403410(id);
+    if (vab_isOpen(vab) != 0) {
+        id = Sg2Sep_allocate();
+        if (sh_isValid(id) != 0) {
+            t = sh_getPointer(id);
             if (flags & 0x10000) {
                 flags &= ~0x10000;
                 Sg2SepSetParam(id, 0x200, 1, 0);
@@ -60,16 +60,16 @@ s32 Sg2SepSetForceDsp(s32 vab, s32 prog, s32 flags, s32 dsp, s32 port)
             seq = vab_get_seseq(vab, prog, flags);
             t->x30 = seq;
             if (seq != 0) {
-                port = func_003F8FF0(vab, port);
-                func_00403478(port, D_007277E0);
-                if (__builtin_expect(func_00403808(port), 1)) {
+                port = Sg2Mod_openEffect(vab, port);
+                sh_testHandle(port, D_007277E0);
+                if (__builtin_expect(sh_isValid(port), 1)) {
                     goto ok;
                 }
             }
-            func_003FC268(id);
+            Sg2Sep_free(id);
         }
     }
-    func_00403408();
+    sh_getNullHandle();
 end:
     if (intr != 0) {
         EIntr();
@@ -80,7 +80,7 @@ ok:
     t->x2C = t->x30;
     t->x20 = 0;
     t->x24 = 0;
-    t->x1C = 480.0f / (f32)func_003F63C0();
+    t->x1C = 480.0f / (f32)sg2_getTickRate();
     t->x44 = 0;
     t->x28 = 0;
     t->x14 = prog;
@@ -90,7 +90,7 @@ ok:
     t->x3C = 0;
     t->x40 = 1;
     if (dsp != 0) {
-        func_003FC290(vab, prog, flags, dsp);
+        Sg2Sep_collectSame(vab, prog, flags, dsp);
     }
     goto end;
 }

@@ -5,9 +5,9 @@ typedef struct {
     Entry *entries;
 } Object;
 
-extern char D_006B3D28[], D_006B3D70[];
+extern char HomingList_vtable[], LockList_vtable[];
 extern void EntityHandle_destruct(Entry *);
-extern void func_00352A28(Object *);
+extern void AimList_destruct_base(Object *);
 extern void _ZdaPv(void *);
 extern void _ZdlPv(void *);
 
@@ -15,7 +15,7 @@ static inline __attribute__((always_inline)) void destroy(Object *p)
 {
     Entry *end;
 
-    p->vtable = D_006B3D28;
+    p->vtable = HomingList_vtable;
     if (p->entries) {
         end = p->entries + ((int *)p->entries)[-1];
         for (;;) {
@@ -25,23 +25,26 @@ static inline __attribute__((always_inline)) void destroy(Object *p)
         }
         _ZdaPv((int *)p->entries - 1);
     }
-    p->vtable = D_006B3D70;
-    func_00352A28(p);
+    p->vtable = LockList_vtable;
+    AimList_destruct_base(p);
     /* Keep the destructor epilogue after the last call. */
     __asm__ volatile ("" ::: "memory");
 }
 
-void func_00356E48(Object *p)
+/* Destructor copy for derived classes: gives up the handles of the shots and then the list. */
+void HomingList_destruct_base(Object *p)
 {
     destroy(p);
 }
 
-void func_00356ECC(Object *p)
+/* Gives up the handles of the shots and frees the list of targets. */
+void HomingList_destruct(Object *p)
 {
     destroy(p);
 }
 
-void func_00356F50(Object *p)
+/* Destroys the list of marked enemies with its handles of shots and frees its memory. */
+void HomingList_delete(Object *p)
 {
     destroy(p);
     _ZdlPv(p);

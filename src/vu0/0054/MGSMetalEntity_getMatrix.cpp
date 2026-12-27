@@ -1,19 +1,11 @@
 #include "game/entity/MGSMetalEntity.h"
 #include "game/entity/MGSSnakeEntity.h"
+#include "name_compare.h"
 
-typedef int v4si __attribute__((vector_size(16)));
 typedef short v8hi __attribute__((vector_size(16)));
 typedef long long v2di __attribute__((vector_size(16)));
 typedef float v4sf __attribute__((vector_size(16)));
 register v4sf vz asm("vf0");
-
-static inline s32 Eq128(u128 a, u128 b)
-{
-    v4si t = __builtin_mips5900_pceqw((v4si)a, (v4si)b);
-    s32 r;
-    __asm__("ppach %0,$0,%1\n\tnor %0,$0,%0\n\tsltiu %0,%0,1" : "=r"(r) : "r"(t));
-    return r;
-}
 
 struct Matrix {
     v2di r0, r1, r2;
@@ -24,7 +16,7 @@ extern const u128 D_006FB450, D_006FCEF0;
 /* Builds an identity matrix with row 3 = position + (0, 10, 0, 0) when key equals ref. */
 static inline __attribute__((always_inline)) s32 BuildIfKey(const v4sf &position, u128 key, Matrix *out, const u128 &ref)
 {
-    if (Eq128(key, ref)) {
+    if (sameName(key, ref)) {
         /* matching device: volatile asm helpers with register pins for the identity rows (order and registers) */
         v2di c = (v2di)vz;
         register v2di z asm("$13");

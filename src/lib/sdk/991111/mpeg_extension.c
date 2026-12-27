@@ -3,19 +3,19 @@
 typedef struct { u8 reserved[0x878]; int endOfStream; } Decoder;
 typedef void (*ExtensionHandler)(Decoder *);
 typedef struct { ExtensionHandler entries[11]; } ExtensionTable;
-extern const ExtensionTable extensionHandlers __asm__("D_00728888");
+extern const ExtensionTable extensionHandlers __asm__("Mpeg_ExtensionHandlers");
 
 void flushByteBoundary(Decoder *);
 u32 _sceMpegPeepBit(Decoder *, int);
 u32 _sceMpegNextBit(Decoder *, int);
-void _flushBuf_00412140(Decoder *, int);
+void mpeg_flushBuf_header(Decoder *, int);
 void flushBuf32(Decoder *);
 
 static inline void findStartCode(Decoder *s)
 {
     flushByteBoundary(s);
     while (_sceMpegPeepBit(s, 24) != 1 && !s->endOfStream)
-        _flushBuf_00412140(s, 8);
+        mpeg_flushBuf_header(s, 8);
 }
 
 void _extensionAndUserData(Decoder *s)

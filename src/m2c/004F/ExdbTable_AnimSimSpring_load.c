@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_AnimSimSpring_load, ExdbTable_AnimSimSpring_vtable, ExdbAnimSimSpring_constructWithAllocator, ExdbAnimSimSpring_getTypeName)

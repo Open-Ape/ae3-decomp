@@ -1,8 +1,8 @@
 #include "common.h"
+#include "name_compare.h"
 
 typedef float v4sf __attribute__((vector_size(16)));
 typedef int v4si __attribute__((vector_size(16)));
-typedef short v8hi __attribute__((vector_size(16)));
 typedef long long v2di __attribute__((vector_size(16)));
 
 /* matching device: use VU registers and the fixed vf0 basis. */
@@ -40,7 +40,7 @@ struct Vec4 {
     ElemRef operator[](s32 i) { return ElemRef(this, i); }
 };
 
-extern "C" u128 func_0044BD80(u128, s32, f32);
+extern "C" u128 simd_Vector_with(u128, s32, f32);
 
 inline ElemRef::operator f32() const
 {
@@ -55,7 +55,7 @@ inline ElemRef::operator f32() const
 
 inline void ElemRef::operator=(f32 f)
 {
-    p->q = func_0044BD80(p->q, i, f);
+    p->q = simd_Vector_with(p->q, i, f);
 }
 
 struct Matrix {
@@ -186,83 +186,83 @@ struct Self {
     u8 list[4];
 
     /* matching device: the labels name the step functions of the other objects, so that their member pointers are real constants. */
-    void Throw(Step *) asm("func_00303D40");
-    void Fly(Step *) asm("func_00302BF4");
-    void ShowResult(Step *) asm("func_0030135C");
-    void Pause(Step *) asm("func_003042C8");
+    void Throw(Step *) asm("ApeThrowGame_runThrower");
+    void Fly(Step *) asm("ApeThrowGame_runFlyingApe");
+    void ShowResult(Step *) asm("ApeThrowGame_runResult");
+    void Pause(Step *) asm("ApeThrowGame_runPause");
 };
 
 extern "C" {
-s128 func_0044BD3C(f32, f32, f32, f32);
+s128 simd_Vector_make(f32, f32, f32, f32);
 f32 fastSin(f32);
 f32 fastCos(f32);
-v4sf *func_00441F70(Matrix *, const Matrix *, const Matrix *);
-void func_00441F40(Matrix *);
-void func_00276234(Part *, Vec4 *);
-void func_00276598(Part *, f32);
-void func_0027651C(Part *, s32);
-void func_00278014(Part *);
-void func_002782D0(Part *);
-void func_002782E0(Part *);
-void func_00278550(Part *);
-s32 func_0025B1E0(Step *);
-void func_0025B2AC(Step *);
-void func_0025B208(Step *, s32, s32);
-void func_0025B284(Step *, s32);
-void func_0025B2E0(Step *);
-Step *func_0025B758(Self *, const char *);
+v4sf *Matrix_multiply(Matrix *, const Matrix *, const Matrix *);
+void Matrix_construct(Matrix *);
+void Puppet_setPosition(Part *, Vec4 *);
+void Puppet_setAngle(Part *, f32);
+void Puppet_show(Part *, s32);
+void Puppet_preDraw(Part *);
+void Puppet_draw(Part *);
+void Puppet_update(Part *);
+void Puppet_updateSimulations(Part *);
+s32 Task_getStep(Step *);
+void Task_nextStep(Step *);
+void Task_pushStep(Step *, s32, s32);
+void Task_setStep(Step *, s32);
+void Task_popStep(Step *);
+Step *TaskList_find(Self *, const char *);
 /* matching device: the definition returns the same address as an int. */
-void *func_0025B540(Step *);
-void func_0025B844(void *);
+void *Task_getOwner(Step *);
+void TaskList_deleteAll(void *);
 void Octaword_fromText(Name *, const char *);
-s32 func_00276B68(Part *, const Name &, s32, s32, f32);
-void func_002767F4(Part *);
-f32 func_002773D4(Part *, s32, s32);
-s32 func_00364818(const Name &);
-s32 func_00362178(const Name &);
+s32 Puppet_setMotion(Part *, const Name &, s32, s32, f32);
+void Puppet_applyMotions(Part *);
+f32 Puppet_getMotionLength(Part *, s32, s32);
+s32 sound_playUnfiltered(const Name &);
+s32 sound_play(const Name &);
 /* matching device: the definition takes the name address as an s32. */
-void func_0028FA34(s32, const Name &, f32, f32);
-s32 func_00370660(f32);
-f32 func_0036F4D4(void *);
-void func_00362C94(s32);
+void vibration_play(s32, const Name &, f32, f32);
+s32 secondsToFrames(f32);
+f32 Random_nextFloat(void *);
+void bgm_play(s32);
 /* matching device: the definition takes the handle as a pointer. */
-void func_00362DA4(s32, f32);
+void bgm_setVolume(s32, f32);
 /* matching device: the definition takes the color as u32. */
-void func_00274460(void *, s32, s32, f32);
-void func_0025AB24(void *, f32, f32);
+void drawZoomedPicture(void *, s32, s32, f32);
+void MenuMusic_fadeTo(void *, f32, f32);
 /* matching device: the definition takes the address as an s32 and returns a plain pointer. */
-Pair *func_00256F00(void *);
+Pair *CursorGrid_getPlace(void *);
 /* matching device: the definition takes the name address as an s32 and the handler as a plain pair, and returns the new object; the result is not used here. */
-void func_005562D8(Self *, const char *, Handler, s32);
-void func_00168A3C();
-void func_0026CD6C(f32);
-void func_0026CCF0(f32);
-s32 func_0026CC60();
-void func_0026F184();
-void func_003647B8();
-void func_002FD5D0(Self *);
-s32 func_002FD604(Self *);
-void func_002FD92C(Self *, f32, f32, f32);
-void func_002FDAFC(Self *, bool, f32, f32);
-void func_002FE41C(Self *, bool);
-void func_002FE96C(Self *, u8);
+void ApeThrowGame_addTask(Self *, const char *, Handler, s32);
+void effects_playFocusLines();
+void screenFade_fromBlack(f32);
+void screenFade_toBlack(f32);
+s32 screenFade_isBusy();
+void stickInputs_update();
+void sound_stopAll();
+void ApeThrowGame_resetSpin(Self *);
+s32 ApeThrowGame_spinByStick(Self *);
+void ApeThrowGame_addSpin(Self *, f32, f32, f32);
+void ApeThrowGame_spinThrower(Self *, bool, f32, f32);
+void ApeThrowGame_placeIndicator(Self *, bool);
+void ApeThrowGame_showScores(Self *, u8);
 /* matching device: the definition takes the flag as s32; callers narrow it to u8. */
-void func_002FEA6C(Self *, u8);
-void func_00300E5C(Self *, s32, s32, f32);
-void func_003011F8(Self *);
-extern f32 D_00635484, D_00635488;
-extern s32 D_00635470;
-extern PadInfo D_006496F8[];
-extern Stick D_00649730[];
-extern Bank *D_00649434;
+void ApeThrowGame_showGauge(Self *, u8);
+void ApeThrowGame_setScore(Self *, s32, s32, f32);
+void ApeThrowGame_showTimeLeft(Self *);
+extern f32 game_pictureRate, game_pictureTime;
+extern s32 game_buildKind;
+extern PadInfo pads_states[];
+extern Stick stickInputs[];
+extern Bank *renderContexts;
 extern Tuning D_00696690[];
-extern u8 D_00698E48[];
+extern u8 gameRandom[];
 }
 
 static inline Matrix operator*(const Matrix &a, const Matrix &b)
 {
     Matrix r;
-    func_00441F70(&r, &a, &b);
+    Matrix_multiply(&r, &a, &b);
     return r;
 }
 
@@ -271,8 +271,8 @@ static inline Matrix RotY(f32 a)
     Matrix m;
     f32 s = fastSin(a);
     f32 c = fastCos(a);
-    u128 r0 = MakeVec4(c, 0.0f, -s, 0.0f), r1 = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f),
-         r2 = func_0044BD3C(s, 0.0f, c, 0.0f), r3 = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
+    u128 r0 = MakeVec4(c, 0.0f, -s, 0.0f), r1 = simd_Vector_make(0.0f, 1.0f, 0.0f, 0.0f),
+         r2 = simd_Vector_make(s, 0.0f, c, 0.0f), r3 = simd_Vector_make(0.0f, 0.0f, 0.0f, 1.0f);
     m.r[0].q = r0;
     m.r[1].q = r1;
     m.r[2].q = r2;
@@ -285,8 +285,8 @@ static inline Matrix RotZ(f32 a)
     Matrix m;
     f32 s = fastSin(a);
     f32 c = fastCos(a);
-    u128 r0 = MakeVec4(c, s, 0.0f, 0.0f), r1 = func_0044BD3C(-s, c, 0.0f, 0.0f),
-         r2 = func_0044BD3C(0.0f, 0.0f, 1.0f, 0.0f), r3 = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
+    u128 r0 = MakeVec4(c, s, 0.0f, 0.0f), r1 = simd_Vector_make(-s, c, 0.0f, 0.0f),
+         r2 = simd_Vector_make(0.0f, 0.0f, 1.0f, 0.0f), r3 = simd_Vector_make(0.0f, 0.0f, 0.0f, 1.0f);
     m.r[0].q = r0;
     m.r[1].q = r1;
     m.r[2].q = r2;
@@ -304,18 +304,11 @@ static inline Vec4 operator*(const Matrix &m, Vec4 p)
     return Vec4(Q(o));
 }
 
-/* The packed mask of a four-lane compare. */
-static inline u128 EqualLanes(u128 a, u128 b)
-{
-    v4si mask = __builtin_mips5900_pceqw((v4si)a, (v4si)b);
-    return (u128)__builtin_mips5900_ppach((v8hi)(__int128_t)0, (v8hi)mask);
-}
-
 static inline bool operator!=(Vec4 a, Vec4 b)
 {
     s32 differs;
     /* matching device: reduce the inverted mask to a flag. */
-    __asm__("nor %0,$0,%1\n\tsltu %0,$0,%0" : "=r"(differs) : "r"(EqualLanes(a.q, b.q)));
+    __asm__("nor %0,$0,%1\n\tsltu %0,$0,%0" : "=r"(differs) : "r"(equalWords(a.q, b.q)));
     return differs;
 }
 
@@ -340,9 +333,9 @@ static inline f32 Begin(Part *part, const char *name, s32 loop)
 {
     Name key;
     Octaword_fromText(&key, name);
-    if (func_00276B68(part, key, loop, 0, 0.0f))
-        func_002767F4(part);
-    return func_002773D4(part, 0, 0);
+    if (Puppet_setMotion(part, key, loop, 0, 0.0f))
+        Puppet_applyMotions(part);
+    return Puppet_getMotionLength(part, 0, 0);
 }
 
 /* Starts a looping motion on a part. */
@@ -350,23 +343,23 @@ static inline void Restart(Part *part, const char *name)
 {
     Name key;
     Octaword_fromText(&key, name);
-    if (func_00276B68(part, key, 1, 0, 0.0f))
-        func_002767F4(part);
-    func_002773D4(part, 0, 0);
+    if (Puppet_setMotion(part, key, 1, 0, 0.0f))
+        Puppet_applyMotions(part);
+    Puppet_getMotionLength(part, 0, 0);
 }
 
 static inline void PlaySound(const char *name)
 {
     Name key;
     Octaword_fromText(&key, name);
-    func_00364818(key);
+    sound_playUnfiltered(key);
 }
 
 static inline void Rumble(Self *self, const char *name)
 {
     Name key;
     Octaword_fromText(&key, name);
-    func_0028FA34(self->set, key, 1.0f, 1.0f);
+    vibration_play(self->set, key, 1.0f, 1.0f);
 }
 
 static inline const Tuning &Tool(Self *self) { return D_00696690[self->loadout->slot[self->set].tool]; }
@@ -403,7 +396,7 @@ static inline f32 AngleGap(Self *self)
     return gap;
 }
 
-static inline void FadeOut(Music *sound, f32 seconds) { func_0025AB24(sound, 0.0f, seconds); }
+static inline void FadeOut(Music *sound, f32 seconds) { MenuMusic_fadeTo(sound, 0.0f, seconds); }
 
 /* The ape moves and has not landed yet. */
 static inline bool Flying(Self *self)
@@ -413,82 +406,82 @@ static inline bool Flying(Self *self)
     return false;
 }
 
-static inline void Wait(Step *step, f32 seconds) { func_0025B208(step, 0x80000000, func_00370660(seconds)); }
+static inline void Wait(Step *step, f32 seconds) { Task_pushStep(step, 0x80000000, secondsToFrames(seconds)); }
 
 static inline void CountDown(Self *self, Step *step)
 {
     if (self->time > 0.0f)
-        self->time -= D_00635488;
+        self->time -= game_pictureTime;
     else
-        func_0025B284(step, 12);
+        Task_setStep(step, 12);
 }
 
 /* Runs one round of the throwing game: spin, aim, throw, result and pause. */
-extern "C" void func_002FEAB8(Self *self, Step *step)
+extern "C" void ApeThrowGame_runThrow(Self *self, Step *step)
 {
     for (s32 i = 0; i < self->loadout->players; i++) {
-        if (i == 1 && D_00635470 == 0 && !(D_006496F8[1].held & 0x400))
+        if (i == 1 && game_buildKind == 0 && !(pads_states[1].held & 0x400))
             break;
-        if ((D_006496F8[i].pressed & 2) && func_0025B1E0(step) >= 2 && func_0025B1E0(step) < 17) {
-            func_003647B8();
+        if ((pads_states[i].pressed & 2) && Task_getStep(step) >= 2 && Task_getStep(step) < 17) {
+            sound_stopAll();
             Name key;
             Octaword_fromText(&key, "COM3_NSYS_OK");
-            func_00362178(key);
-            func_0025B208(step, 17, 0);
+            sound_play(key);
+            Task_pushStep(step, 17, 0);
             break;
         }
     }
-    if (func_0025B1E0(step) != 17 && func_0025B1E0(step) != 18)
-        func_0026F184();
+    if (Task_getStep(step) != 17 && Task_getStep(step) != 18)
+        stickInputs_update();
 
-    switch (func_0025B1E0(step)) {
+    switch (Task_getStep(step)) {
     case 0: {
         self->angle = 0.0f;
         self->wobble = 0.0f;
-        func_002FD5D0(self);
+        ApeThrowGame_resetSpin(self);
         self->landings = 0;
         self->firstPoint = Splat(0.0f);
         self->firstNormal = Splat(0.0f);
         self->lastPoint = Splat(0.0f);
         self->lastNormal = Splat(0.0f);
         if (self->loadout->players == 2) {
-            func_0027651C(self->part[1 - self->set][0], 0);
-            func_0027651C(self->part[1 - self->set][1], 0);
+            Puppet_show(self->part[1 - self->set][0], 0);
+            Puppet_show(self->part[1 - self->set][1], 0);
         }
-        func_0027651C(self->part[self->set][0], 1);
+        Puppet_show(self->part[self->set][0], 1);
         self->part[self->set][0]->Show(0);
         Restart(self->part[self->set][0], "ape_mng_senrot2_b");
         self->part[self->set][0]->Loop(1);
         self->part[self->set][0]->Show(1);
-        func_0027651C(self->part[self->set][1], 1);
+        Puppet_show(self->part[self->set][1], 1);
         self->part[self->set][1]->Show(0);
         Restart(self->part[self->set][1], "ape_mng_humrot2_b");
         self->part[self->set][1]->Loop(1);
         self->part[self->set][1]->Show(1);
-        func_002FDAFC(self, false, 0.0f, 0.0f);
+        ApeThrowGame_spinThrower(self, false, 0.0f, 0.0f);
 
         self->judge->Show(0);
         Restart(self->judge, "ape_nrm_std_b");
         self->judge->Loop(1);
         self->judge->Show(1);
-        func_00276598(self->judge, -2.3561945f);
+        Puppet_setAngle(self->judge, -2.3561945f);
         Vec4 judgeAt = MakeVec4(-490.0f, 0.0f, 50.0f, 1.0f);
-        func_00276234(self->judge, &judgeAt);
+        Puppet_setPosition(self->judge, &judgeAt);
         self->runner->Show(0);
         Restart(self->runner, "ape_nrm_std_b");
         self->runner->Loop(1);
         self->runner->Show(1);
-        func_00276598(self->runner, 0.78539819f);
+        Puppet_setAngle(self->runner, 0.78539819f);
         Vec4 runnerAt = MakeVec4(490.0f, 0.0f, -50.0f, 1.0f);
-        func_00276234(self->runner, &runnerAt);
+        Puppet_setPosition(self->runner, &runnerAt);
 
         self->eye = MakeVec4(-600.0f, 30.0f, 0.0f, 0.0f);
         self->target = MakeVec4(-520.0f, 20.0f, 0.0f, 0.0f);
-        func_0025B284(func_0025B758(self, "Camera"), 0);
+        Task_setStep(TaskList_find(self, "Camera"), 0);
         self->rotation = MakeVec4(0.0f, self->angle, 0.0f, 0.0f);
-        func_002FE41C(self, true);
-        func_002FE96C(self, true);
-        func_002FEA6C(self, true);
+        ApeThrowGame_placeIndicator(self, true);
+        ApeThrowGame_showScores(self, true);
+        ApeThrowGame_showGauge(self, true);
 
         self->panel.Play(3, 2, 30.0f, 59.0f);
         self->panel.Play(4, 2, 30.0f, 59.0f);
@@ -502,35 +495,35 @@ extern "C" void func_002FEAB8(Self *self, Step *step)
             self->panel.SetState(i + 16, 4);
         self->panel.state[15] = 4;
         self->time = 20.0f;
-        func_003011F8(self);
-        if (func_0036F4D4(D_00698E48) * 100.0f <= Wheel(self)[8].chance)
+        ApeThrowGame_showTimeLeft(self);
+        if (Random_nextFloat(gameRandom) * 100.0f <= Wheel(self)[8].chance)
             self->mode = (s32)Wheel(self)[8].mode;
         else
             self->mode = 0;
-        func_0025B2AC(step);
-        func_0025B208(step, 19, 0);
+        Task_nextStep(step);
+        Task_pushStep(step, 19, 0);
         break;
     }
     case 1:
         PlaySound("mini01_shot_count");
-        func_0025B2AC(step);
+        Task_nextStep(step);
         Wait(step, 0.5f);
         break;
     case 2:
         self->judgeLast = Begin(self->judge, "ape_mng_flagup0_b", 1);
         self->judge->looping = false;
-        func_0025B2AC(step);
+        Task_nextStep(step);
         break;
     case 3:
         if (self->judgeLast * 0.5f < self->judge->length) {
             PlaySound("mini01_start");
             Music *sound = self->sound;
             if (!sound->playing) {
-                func_00362C94(sound->handle);
-                func_00362DA4(sound->handle, sound->volume);
+                bgm_play(sound->handle);
+                bgm_setVolume(sound->handle, sound->volume);
                 sound->playing = true;
             }
-            func_0025B2AC(step);
+            Task_nextStep(step);
         }
         break;
     case 4:
@@ -544,23 +537,23 @@ extern "C" void func_002FEAB8(Self *self, Step *step)
             self->panel.from[7] = start;
             self->panel.to[7] = start + 20.0f;
             self->panel.state[7] = 2;
-            func_0025B2AC(step);
+            Task_nextStep(step);
         }
         break;
     case 5: {
-        s32 swing = func_002FD604(self);
+        s32 swing = ApeThrowGame_spinByStick(self);
         if (swing == 0) {
             if (self->power > 2.0f) {
                 self->rotation[2] = self->angle;
-                func_0025B2AC(step);
+                Task_nextStep(step);
             } else {
-                func_002FD92C(self, -0.05f, -0.05f, 0.7f);
+                ApeThrowGame_addSpin(self, -0.05f, -0.05f, 0.7f);
             }
         } else if (swing == 2) {
             f32 drag = Drag(self);
             f32 push = Tool(self).fallRate * 0.00019999998f;
             push = push + -0.03f - drag * 0.00019999998f;
-            func_002FD92C(self, push, push, 0.7f);
+            ApeThrowGame_addSpin(self, push, push, 0.7f);
         }
         f32 speed = fastSin(self->angle);
         if (speed > 0.1f) {
@@ -576,9 +569,9 @@ extern "C" void func_002FEAB8(Self *self, Step *step)
             self->spinning = false;
             speed = 1.0f;
         }
-        func_002FDAFC(self, true, speed, 0.6f);
+        ApeThrowGame_spinThrower(self, true, speed, 0.6f);
         self->rotation = MakeVec4(0.0f, self->angle, 0.0f, 0.0f);
-        func_002FE41C(self, true);
+        ApeThrowGame_placeIndicator(self, true);
         if (self->power == 10.0f)
             self->panel.state[6] = 2;
         else
@@ -596,15 +589,15 @@ extern "C" void func_002FEAB8(Self *self, Step *step)
         }
         self->lean = 0.8f;
         self->tilt = (fastCos(AngleGap(self)) + 1.0f) * 0.5f;
-        func_0025B2AC(step);
+        Task_nextStep(step);
     case 7: {
         self->lean -= 0.05f;
         f32 floor = 0.25f - Tool(self).bounce * 0.0019999999f;
         if (self->lean < floor)
             self->lean = floor;
-        func_002FDAFC(self, false, self->lean, self->tilt);
-        func_00274460(D_00649434->sound, (s32)(90.0f - self->lean * 90.0f), 0x808080, 1.0f);
-        self->wobble += 1.2499999f / D_00635484;
+        ApeThrowGame_spinThrower(self, false, self->lean, self->tilt);
+        drawZoomedPicture(renderContexts->sound, (s32)(90.0f - self->lean * 90.0f), 0x808080, 1.0f);
+        self->wobble += 1.2499999f / game_pictureRate;
         if (self->wobble > 0.9f)
             self->wobble = 0.0f;
         self->rotation = MakeVec4(absf(self->wobble) * -1.5707964f, self->rotation[1], 0.0f, 0.0f);
@@ -619,16 +612,16 @@ extern "C" void func_002FEAB8(Self *self, Step *step)
         self->tilt = (fastCos(gap) + 1.0f) * 0.5f;
         if (self->lean != floor)
             gap = 3.1415927f;
-        if (gap < 0.78539819f || D_00649730[self->set].tilt >= 1.0f) {
+        if (gap < 0.78539819f || stickInputs[self->set].tilt >= 1.0f) {
             if (gap < 0.78539819f) {
                 self->wobble = 0.0f;
                 self->rotation = MakeVec4(self->wobble, self->rotation[1], 0.0f, 0.0f);
             }
             PlaySound("mini01_throw");
             Rumble(self, "getyou");
-            func_0025B2AC(step);
+            Task_nextStep(step);
         }
-        func_002FE41C(self, true);
+        ApeThrowGame_placeIndicator(self, true);
         if (self->wobble > 0.45f && self->wobble < 0.55f)
             self->panel.Play(5, 10.0f, 19.0f);
         else if (self->wobble > 0.2f && self->wobble < 0.8f)
@@ -642,8 +635,8 @@ extern "C" void func_002FEAB8(Self *self, Step *step)
         self->lean += 0.05f;
         if (self->lean > 1.0f)
             self->lean = 1.0f;
-        func_002FDAFC(self, false, self->lean, self->tilt);
-        func_00274460(D_00649434->sound, (s32)(90.0f - self->lean * 90.0f), 0x808080, 1.0f);
+        ApeThrowGame_spinThrower(self, false, self->lean, self->tilt);
+        drawZoomedPicture(renderContexts->sound, (s32)(90.0f - self->lean * 90.0f), 0x808080, 1.0f);
         f32 gap = AngleGap(self);
         self->tilt = (fastCos(gap) + 1.0f) * 0.5f;
         if (gap < 0.31415927f) {
@@ -654,8 +647,8 @@ extern "C" void func_002FEAB8(Self *self, Step *step)
             self->velocity = turn * Vec4(MakeVec4(self->power, 0.0f, 0.0f, 1.0f));
             self->speed = self->thrown * fastCos(-self->rotation[0]);
             self->gravity = 0.0f;
-            func_005562D8(self, "ApeThrower", &Self::Throw, 16);
-            func_005562D8(self, "FlyingApe", &Self::Fly, 16);
+            ApeThrowGame_addTask(self, "ApeThrower", &Self::Throw, 16);
+            ApeThrowGame_addTask(self, "FlyingApe", &Self::Fly, 16);
             if (self->rotation[0] > -0.47123891f) {
                 self->panel.Play(3, shown, 0.0f, 29.0f);
                 self->panel.Play(4, shown, 0.0f, 29.0f);
@@ -663,41 +656,41 @@ extern "C" void func_002FEAB8(Self *self, Step *step)
                 self->panel.Play(3, shown, 60.0f, 90.0f);
                 self->panel.Play(4, shown, 60.0f, 90.0f);
             }
-            func_002FE96C(self, false);
-            func_002FEA6C(self, false);
-            func_002FE41C(self, false);
-            func_00168A3C();
-            func_0025B2AC(step);
+            ApeThrowGame_showScores(self, false);
+            ApeThrowGame_showGauge(self, false);
+            ApeThrowGame_placeIndicator(self, false);
+            effects_playFocusLines();
+            Task_nextStep(step);
         }
         break;
     }
     case 9: {
         if (Flying(self)) {
             if (self->velocity[1] > 0.0f) {
-                func_00274460(D_00649434->sound, 0x40, 0x808080, 1.0125f);
-                func_0025B284(func_0025B758(self, "Camera"), 1);
+                drawZoomedPicture(renderContexts->sound, 0x40, 0x808080, 1.0125f);
+                Task_setStep(TaskList_find(self, "Camera"), 1);
             } else {
                 self->eye = MakeVec4(0.0f, 200.0f, 400.0f, 0.0f);
-                func_0025B284(func_0025B758(self, "Camera"), 3);
+                Task_setStep(TaskList_find(self, "Camera"), 3);
             }
         } else {
             self->eye = MakeVec4(0.0f, 200.0f, 400.0f, 0.0f);
-            func_0025B284(func_0025B758(self, "Camera"), 3);
+            Task_setStep(TaskList_find(self, "Camera"), 3);
         }
-        if (!func_0025B758(self, "ApeThrower") && !func_0025B758(self, "FlyingApe")) {
-            func_0025B2AC(step);
+        if (!TaskList_find(self, "ApeThrower") && !TaskList_find(self, "FlyingApe")) {
+            Task_nextStep(step);
             Wait(step, 1.0f);
         }
         break;
     }
     case 10:
-        func_005562D8(self, "Result", &Self::ShowResult, 16);
-        func_0025B2AC(step);
+        ApeThrowGame_addTask(self, "Result", &Self::ShowResult, 16);
+        Task_nextStep(step);
         break;
     case 11:
-        if (!func_0025B758(self, "Result")) {
-            func_0025B284(step, 24);
-            func_0025B208(step, 21, 0);
+        if (!TaskList_find(self, "Result")) {
+            Task_setStep(step, 24);
+            Task_pushStep(step, 21, 0);
             if (!self->skipped)
                 Wait(step, 0.5f);
         }
@@ -705,99 +698,99 @@ extern "C" void func_002FEAB8(Self *self, Step *step)
     case 12:
         self->judgeLast = Begin(self->judge, "ape_mng_flagdown0_b", 1);
         self->judge->looping = false;
-        func_0025B2AC(step);
+        Task_nextStep(step);
         break;
     case 13:
         if (self->judgeLast * 0.8f < self->judge->length) {
             PlaySound("mini01_error");
-            func_0025B2AC(step);
+            Task_nextStep(step);
         }
     case 14:
-        func_002FD92C(self, -0.05f, 0.0f, 0.7f);
-        func_002FDAFC(self, false, 1.0f, 0.6f);
+        ApeThrowGame_addSpin(self, -0.05f, 0.0f, 0.7f);
+        ApeThrowGame_spinThrower(self, false, 1.0f, 0.6f);
         if (self->judgeLast == self->judge->length) {
             Begin(self->judge, "ape_mng_flagdown1_b", 1);
             self->judge->looping = true;
-            func_0025B2AC(step);
+            Task_nextStep(step);
         }
         break;
     case 15:
-        func_002FD92C(self, -0.05f, 0.0f, 0.7f);
-        func_002FDAFC(self, false, 1.0f, 0.6f);
+        ApeThrowGame_addSpin(self, -0.05f, 0.0f, 0.7f);
+        ApeThrowGame_spinThrower(self, false, 1.0f, 0.6f);
         if (self->turn < 0.05f) {
             PlaySound("mini01_score_no");
             self->panel.state[15] = 1;
             self->panel.frame[15] = 0.0f;
-            func_0025B2AC(step);
+            Task_nextStep(step);
         }
         break;
     case 16:
         if (self->panel.state[15] == 0) {
             self->panel.state[7] = 4;
-            func_00300E5C(self, self->set, self->round, -1.0f);
+            ApeThrowGame_setScore(self, self->set, self->round, -1.0f);
             PlaySound("mini01_cheer_booing");
-            func_0025B284(step, 24);
-            func_0025B208(step, 21, 0);
+            Task_setStep(step, 24);
+            Task_pushStep(step, 21, 0);
             Wait(step, 2.0f);
         }
         break;
     case 17: {
-        func_005562D8(self, "Pause", &Self::Pause, 16);
-        Step *other = func_0025B758(self, "ApeThrower");
+        ApeThrowGame_addTask(self, "Pause", &Self::Pause, 16);
+        Step *other = TaskList_find(self, "ApeThrower");
         if (other)
-            func_0025B208(other, 0x80000001, 0);
-        other = func_0025B758(self, "FlyingApe");
+            Task_pushStep(other, 0x80000001, 0);
+        other = TaskList_find(self, "FlyingApe");
         if (other)
-            func_0025B208(other, 0x80000001, 0);
-        other = func_0025B758(self, "Result");
+            Task_pushStep(other, 0x80000001, 0);
+        other = TaskList_find(self, "Result");
         if (other)
-            func_0025B208(other, 0x80000001, 0);
-        func_0025B2AC(step);
+            Task_pushStep(other, 0x80000001, 0);
+        Task_nextStep(step);
     }
     case 18:
-        if (!func_0025B758(self, "Pause")) {
-            Pair choice = *func_00256F00(self->list);
+        if (!TaskList_find(self, "Pause")) {
+            Pair choice = *CursorGrid_getPlace(self->list);
             if (choice.second == 0) {
                 FadeOut(self->sound, 0.25f);
                 self->music = -1;
-                func_0025B284(step, 23);
-                func_0025B208(step, 21, 0);
+                Task_setStep(step, 23);
+                Task_pushStep(step, 21, 0);
             } else {
-                Step *other = func_0025B758(self, "ApeThrower");
+                Step *other = TaskList_find(self, "ApeThrower");
                 if (other)
-                    func_0025B2E0(other);
-                other = func_0025B758(self, "FlyingApe");
+                    Task_popStep(other);
+                other = TaskList_find(self, "FlyingApe");
                 if (other)
-                    func_0025B2E0(other);
-                other = func_0025B758(self, "Result");
+                    Task_popStep(other);
+                other = TaskList_find(self, "Result");
                 if (other)
-                    func_0025B2E0(other);
-                func_0025B2E0(step);
+                    Task_popStep(other);
+                Task_popStep(step);
             }
         }
         break;
     case 19:
-        func_0026CD6C(0.25f);
-        func_0025B284(step, 20);
+        screenFade_fromBlack(0.25f);
+        Task_setStep(step, 20);
         break;
     case 20:
-        func_002FDAFC(self, false, 0.0f, 0.0f);
+        ApeThrowGame_spinThrower(self, false, 0.0f, 0.0f);
     case 22:
-        if (!func_0026CC60())
-            func_0025B2E0(step);
+        if (!screenFade_isBusy())
+            Task_popStep(step);
         break;
     case 21:
         if ((self->loadout->players == 1 && self->round == 2) ||
             (self->loadout->players == 2 && self->set == 1 && self->round == 2))
             FadeOut(self->sound, 0.25f);
-        func_0026CCF0(0.25f);
-        func_0025B284(step, 22);
+        screenFade_toBlack(0.25f);
+        Task_setStep(step, 22);
         break;
     case 23:
-        func_0025B844(func_0025B540(step));
+        TaskList_deleteAll(Task_getOwner(step));
         return;
     case 24:
-        func_003647B8();
+        sound_stopAll();
         if (step)
             step->finish();
         break;
@@ -806,32 +799,32 @@ extern "C" void func_002FEAB8(Self *self, Step *step)
     for (s32 i = 0; i < self->loadout->players; i++) {
         for (s32 j = 0; j < 2; j++) {
             if (self->part[i][j]) {
-                func_00278014(self->part[i][j]);
-                func_002782D0(self->part[i][j]);
-                if (func_0025B1E0(step) != 18) {
-                    func_002782E0(self->part[i][j]);
-                    func_00278550(self->part[i][j]);
+                Puppet_preDraw(self->part[i][j]);
+                Puppet_draw(self->part[i][j]);
+                if (Task_getStep(step) != 18) {
+                    Puppet_update(self->part[i][j]);
+                    Puppet_updateSimulations(self->part[i][j]);
                 }
             }
         }
     }
     for (s32 i = 0; i < 2; i++) {
         if ((&self->judge)[i]) {
-            func_00278014((&self->judge)[i]);
-            func_002782D0((&self->judge)[i]);
-            if (func_0025B1E0(step) != 18) {
-                func_002782E0((&self->judge)[i]);
-                func_00278550((&self->judge)[i]);
+            Puppet_preDraw((&self->judge)[i]);
+            Puppet_draw((&self->judge)[i]);
+            if (Task_getStep(step) != 18) {
+                Puppet_update((&self->judge)[i]);
+                Puppet_updateSimulations((&self->judge)[i]);
             }
         }
     }
     if (self->shadow) {
-        func_00278014(self->shadow);
-        func_002782D0(self->shadow);
-        if (func_0025B1E0(step) != 18)
-            func_002782E0(self->shadow);
+        Puppet_preDraw(self->shadow);
+        Puppet_draw(self->shadow);
+        if (Task_getStep(step) != 18)
+            Puppet_update(self->shadow);
     }
     self->panel.frame[1] = self->power * 9.999999f;
     self->panel.frame[2] = self->wobble * 100.0f;
-    func_003011F8(self);
+    ApeThrowGame_showTimeLeft(self);
 }

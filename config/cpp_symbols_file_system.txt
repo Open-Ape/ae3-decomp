@@ -1,0 +1,5 @@
+// The destructor and the table of virtual functions of FileId, as the compiler names them (src/game/files/file_system.cpp).
+_ZN6FileIdD2Ev = 0x001DB928; // type:func
+_ZN6FileIdD1Ev = 0x001DB944; // type:func
+_ZN6FileIdD0Ev = 0x001DB960; // type:func
+_ZTV6FileId = 0x006AD498; // type:data

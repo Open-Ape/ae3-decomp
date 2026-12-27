@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_DropItemProfile_load, ExdbTable_DropItemProfile_vtable, ExdbDropItemProfile_constructWithAllocator, ExdbDropItemProfile_getTypeName)

@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_ElephantProfile_load, ExdbTable_ElephantProfile_vtable, ExdbElephantProfile_constructWithAllocator, ExdbElephantProfile_getTypeName)

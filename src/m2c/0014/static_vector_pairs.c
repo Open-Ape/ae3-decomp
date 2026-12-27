@@ -1,7 +1,8 @@
 #include "m2c_ee_packed.h"
 extern s128 D_00730800, D_00730810;
 
-void func_0014634C(int init, int priority)
+/* Sets two static vectors, 18 units up and 100 or 30 units back; probably camera distances, but nothing reads them. */
+void monkeyScreen_initStatics(int init, int priority)
 {
     if (!((priority ^ 65535) | (init ^ 1))) {
         s128 xy = m2c_ee_ppacw_bits(18.0f, 0.0f);
@@ -14,7 +15,9 @@ void func_0014634C(int init, int priority)
 
 extern s128 D_007304C0, D_007304D0;
 
-void func_0013B04C(int init, int priority)
+/* Sets the two static vectors between which the camera glides when the screen opens: 18 units up and 135 or 80 units
+ * back. */
+void cameraScreen_initStatics(int init, int priority)
 {
     if (!((priority ^ 65535) | (init ^ 1))) {
         s128 xy = m2c_ee_ppacw_bits(18.0f, 0.0f);

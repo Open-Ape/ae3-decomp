@@ -1,0 +1,5 @@
+// C++ names of src/game/enemies/generator.cpp, for the comparison tools only (see cpp_symbols.txt).
+_ZN11ThrownEnemyD2Ev = 0x00182554; // type:func
+_ZN11ThrownEnemyD1Ev = 0x00182580; // type:func
+_ZN11ThrownEnemyD0Ev = 0x001825AC; // type:func
+_ZTV11ThrownEnemy = 0x006AA800; // type:data

@@ -22,11 +22,11 @@ struct Strip {
 
 extern "C" {
 extern Context *D_0064943C;
-void func_00441F40(Matrix *);
-void *func_003BAF48(void *);
-Matrix *func_00359F44(Matrix *, void *);
-f32 func_004748AC(s128, s128);
-s128 *func_003B2420(s128 *, Matrix *, s32, s128 *, s128 *, s128 *, s32);
+void Matrix_construct(Matrix *);
+void *I3dPreparedCamera_getWorldToView(void *);
+Matrix *Matrix_invert(Matrix *, void *);
+f32 Vector_dot(s128, s128);
+s128 *dmaPacket_addColoredTriangleStrip(s128 *, Matrix *, s32, s128 *, s128 *, s128 *, s32);
 }
 
 static inline s128 add(s128 a, s128 b)
@@ -112,17 +112,17 @@ static inline s128 *state(s128 *packet, u64 reg, u64 value)
 
 /* Draws a ribbon from start to end that begins as a point. Each half is one triangle strip: the outer edge is transparent
  * and the centre line has the full colour, except at both ends. */
-extern "C" s128 *func_002BF054(s128 *packet, const Strip *p)
+extern "C" s128 *LaserSight_drawGlow(s128 *packet, const Strip *p)
 {
     s128 *left = (s128 *)0x70000000;
     s128 *right = (s128 *)0x70000800;
     s128 *tex = (s128 *)0x70001000;
     s128 *colors = (s128 *)0x70001800;
     Matrix model;
-    func_00441F40(&model);
-    void *camera = func_003BAF48(D_0064943C->camera);
+    Matrix_construct(&model);
+    void *camera = I3dPreparedCamera_getWorldToView(D_0064943C->camera);
     Matrix view;
-    func_00441F40(&view);
+    Matrix_construct(&view);
     identity(model);
     s32 c = p->rgba;
     f32 r = c & 255;
@@ -135,10 +135,10 @@ extern "C" s128 *func_002BF054(s128 *packet, const Strip *p)
     b *= k;
     a *= k * 0.25f;
     s128 color = m2c_ee_vec4_bits(r, g, b, a);
-    func_00359F44(&view, camera);
+    Matrix_invert(&view, camera);
 
     s128 delta = sub(p->start, p->end);
-    f32 length = __builtin_sqrtf(func_004748AC(delta, delta));
+    f32 length = __builtin_sqrtf(Vector_dot(delta, delta));
     f32 v = length * 0.01f <? 1.0f;
     v *= 0.5f;
     f32 u = __builtin_fabsf(p->u);
@@ -195,12 +195,12 @@ extern "C" s128 *func_002BF054(s128 *packet, const Strip *p)
     set(colors + 1, withW(color, 0.0f));
     count += 2;
 
-    packet = func_003B2420(packet, &model, count, (s128 *)0x70001000, (s128 *)0x70001800, (s128 *)0x70000000, 0);
-    return func_003B2420(packet, &model, count, (s128 *)0x70001000, (s128 *)0x70001800, (s128 *)0x70000800, 0);
+    packet = dmaPacket_addColoredTriangleStrip(packet, &model, count, (s128 *)0x70001000, (s128 *)0x70001800, (s128 *)0x70000000, 0);
+    return dmaPacket_addColoredTriangleStrip(packet, &model, count, (s128 *)0x70001000, (s128 *)0x70001800, (s128 *)0x70000800, 0);
 }
 
 /* The same ribbon at full width from the start, drawn with TEST_1 = 0x53001 and ALPHA_1 = 0x8000000048. */
-extern "C" s128 *func_002BF4B0(s128 *packet, const Strip *p)
+extern "C" s128 *LaserSight_drawLine(s128 *packet, const Strip *p)
 {
     s128 *left = (s128 *)0x70000000;
     s128 *right = (s128 *)0x70000800;
@@ -209,10 +209,10 @@ extern "C" s128 *func_002BF4B0(s128 *packet, const Strip *p)
     void *input = D_0064943C->camera;
     f32 u = absolute(p->u);
     f32 du = absolute(p->du);
-    void *camera = func_003BAF48(input);
+    void *camera = I3dPreparedCamera_getWorldToView(input);
     Matrix view, model;
-    func_00441F40(&view);
-    func_00441F40(&model);
+    Matrix_construct(&view);
+    Matrix_construct(&model);
     s32 c = p->rgba;
     f32 r = c & 255;
     f32 g = (c >> 8) & 255;
@@ -224,11 +224,11 @@ extern "C" s128 *func_002BF4B0(s128 *packet, const Strip *p)
     b *= k;
     a *= k;
     s128 color = m2c_ee_vec4_bits(r, g, b, a);
-    func_00359F44(&view, camera);
+    Matrix_invert(&view, camera);
     identity(model);
 
     s128 delta = sub(p->start, p->end);
-    f32 length = __builtin_sqrtf(func_004748AC(delta, delta));
+    f32 length = __builtin_sqrtf(Vector_dot(delta, delta));
     f32 v = length * 0.01f <? 1.0f;
     v *= 0.5f;
     f32 width = p->width;
@@ -285,6 +285,6 @@ extern "C" s128 *func_002BF4B0(s128 *packet, const Strip *p)
 
     packet = state(packet, 0x42, 0x8000000048ULL);
     packet = state(packet, 0x47, 0x53001);
-    packet = func_003B2420(packet, &model, count, (s128 *)0x70001000, (s128 *)0x70001800, (s128 *)0x70000000, 0);
-    return func_003B2420(packet, &model, count, (s128 *)0x70001000, (s128 *)0x70001800, (s128 *)0x70000800, 0);
+    packet = dmaPacket_addColoredTriangleStrip(packet, &model, count, (s128 *)0x70001000, (s128 *)0x70001800, (s128 *)0x70000000, 0);
+    return dmaPacket_addColoredTriangleStrip(packet, &model, count, (s128 *)0x70001000, (s128 *)0x70001800, (s128 *)0x70000800, 0);
 }

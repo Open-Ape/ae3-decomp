@@ -9,8 +9,8 @@ every call: GCC 2.96 never fills the delay slot of a `jal`, so the retail code a
 builds used for the game and the other libraries never produce. See `docs/build/toolchain.md`.
 
 Many setters store a value after an inlined range check, `LimitRange(value, min, max)`: if the value is out of range
-and debug output is on (`func_003C6F78() == 1`), it prints the "Under"/"Over" message, then returns the value
-unchanged (`func_003C6DA0.c`). Written as a `static inline` function with the bounds as parameters, it reproduces the
+and debug output is on (`sdpr2_getDebugOutput() == 1`), it prints the "Under"/"Over" message, then returns the value
+unchanged (`sdpr2_setSurround.c`). Written as a `static inline` function with the bounds as parameters, it reproduces the
 retail code exactly, including the constant kept in a saved register; written with the constants in place it does not.
 
 The layer ends before `0x003CEF80`: the functions from there to `0x003CF2C8` (a boot-argument parser that reads a file

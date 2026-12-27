@@ -20,7 +20,7 @@ void setD3_CHCR(u32 control)
         EIntr();
 }
 
-void setD4_CHCR_00412590(u32 control)
+void setD4_CHCR_ipuDma(u32 control)
 {
     int enabled = DIntr();
     D_ENABLEW = D_ENABLER | 0x10000;

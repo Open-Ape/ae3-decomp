@@ -1,5 +1,7 @@
 #include "common.h"
+#include "name_compare.h"
 #include "m2c_ee_packed.h"
+#include "game/entity/HugeSpecterEntity.h"
 
 typedef float v4sf __attribute__((vector_size(16)));
 typedef int v4si __attribute__((vector_size(16)));
@@ -8,20 +10,10 @@ typedef long long v2di __attribute__((vector_size(16)));
 /* matching device: the VU constant register has xyz zero and w one. */
 register v4sf vz asm("vf0");
 
-static inline s32 Eq128(u128 a, u128 b)
-{
-    s128 equal = m2c_ee_pceqw(a, b);
-    u64 different = ~(u64)m2c_ee_ppach(0, equal);
-    s32 result;
-    /* matching device: test all four packed lanes with one unsigned comparison. */
-    __asm__("sltiu %0,%1,1" : "=r"(result) : "r"(different));
-    return result;
-}
-
 /* Names are compared as two consecutive 16-byte values. */
 struct Name {
     u128 words[2];
-    s32 operator==(const Name &o) const { return Eq128(words[0], o.words[0]) && Eq128(words[1], o.words[1]); }
+    s32 operator==(const Name &o) const { return sameName(words[0], o.words[0]) && sameName(words[1], o.words[1]); }
 };
 
 struct Rows {
@@ -32,36 +24,23 @@ struct Rows {
 };
 
 struct Model;
-/* Layout shared with HugeSpecterEntity_update. */
-struct Obj {
-    u8 pad[0x16C];
-    Model *a, *b, *c;
-    u8 pad178[0x190 - 0x178];
-    void *state;
-    u8 pad194[8];
-    f32 lift;
-    f32 speed;
-    v4sf offset;
-    u8 pad1C0[0x1F0 - 0x1C0];
-    f32 phase;
-};
 
 extern "C" {
 extern const char D_00718B08[], D_00718BB0[], D_00718C90[], D_00718CA0[];
-void func_0037C0D8(const char *);
-Name func_00378974(void *) throw();
+void luaParam_setNamespace(const char *);
+Name EntityStateMachine_getStateName(void *) throw();
 Name Octaword_fromText(const char *) throw();
-f32 func_0037B960(const char *, f32);
+f32 luaParam_getNumber(const char *, f32);
 f32 fastSin(f32);
-void func_00441F40(Rows *);
-void func_00441F70(Rows *, const Rows *, const Rows *);
-s32 func_0037EE30(Model *, Rows *, s32);
+void Matrix_construct(Rows *);
+void Matrix_multiply(Rows *, const Rows *, const Rows *);
+s32 EntityModel_setExtraMatrix(Model *, Rows *, s32);
 }
 
 static inline Rows Translate(u128 t)
 {
     Rows m;
-    func_00441F40(&m);
+    Matrix_construct(&m);
     v4sf w;
     w = __builtin_mips5900_vmove(7, (v4sf)t, w);
     w = __builtin_mips5900_vmove(8, vz, w);
@@ -80,27 +59,29 @@ static inline Rows Translate(u128 t)
 static inline Rows operator*(const Rows &a, const Rows &b)
 {
     Rows r;
-    func_00441F40(&r);
-    func_00441F70(&r, &a, &b);
+    Matrix_construct(&r);
+    Matrix_multiply(&r, &a, &b);
     return r;
 }
 
-extern "C" void func_005E13EC(Obj *self)
+/* Lets the three models of the giant Specter float and sway, and raises them during the laser attack; called in every
+ * update. */
+extern "C" void HugeSpecterEntity_updateHover(HugeSpecterEntity *self)
 {
-    func_0037C0D8(D_00718B08);
-    if (func_00378974(self->state) == Octaword_fromText(D_00718BB0)) {
+    luaParam_setNamespace(D_00718B08);
+    if (EntityStateMachine_getStateName(self->states) == Octaword_fromText(D_00718BB0)) {
         self->lift += 1.0f;
-        if (func_0037B960(D_00718C90, 0.0f) < self->lift)
-            self->lift = func_0037B960(D_00718C90, 0.0f);
+        if (luaParam_getNumber(D_00718C90, 0.0f) < self->lift)
+            self->lift = luaParam_getNumber(D_00718C90, 0.0f);
     } else {
         self->lift -= 1.0f;
         if (self->lift < 0.0f)
             self->lift = 0.0f;
     }
-    f32 wave = func_0037B960(D_00718CA0, 0.0f) * fastSin(self->phase);
-    Rows m = Translate(m2c_ee_vec4_bits(0.0f, self->lift, 0.0f, 1.0f)) * Translate((u128)self->offset)
+    f32 wave = luaParam_getNumber(D_00718CA0, 0.0f) * fastSin(self->wave);
+    Rows m = Translate(m2c_ee_vec4_bits(0.0f, self->lift, 0.0f, 1.0f)) * Translate((u128)*(v4sf *)&self->sway)
         * Translate(m2c_ee_vec4_bits(0.0f, wave, 0.0f, 0.0f));
-    func_0037EE30(self->a, &m, 2);
-    func_0037EE30(self->b, &m, 2);
-    func_0037EE30(self->c, &m, 2);
+    EntityModel_setExtraMatrix((Model *)self->firstModel, &m, 2);
+    EntityModel_setExtraMatrix((Model *)self->secondModel, &m, 2);
+    EntityModel_setExtraMatrix((Model *)self->thirdModel, &m, 2);
 }

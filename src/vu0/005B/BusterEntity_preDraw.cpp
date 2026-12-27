@@ -11,10 +11,10 @@ struct Matrix { s128 x, y, z, w; };
 
 extern "C" {
 extern Matrix D_00697C40;
-void func_0033A950(BusterModel *, u8);
-void func_0033A404(BusterModel *, Matrix *);
-void func_0033A9D8(BusterModel *);
-void func_00441F40(void *);
+void ModelNode_setShown(BusterModel *, u8);
+void ModelNode_setMatrix(BusterModel *, Matrix *);
+void ModelNode_preDraw(BusterModel *);
+void Matrix_construct(void *);
 }
 
 static inline s128 SetY(s128 p, f32 y)
@@ -55,7 +55,7 @@ static inline Matrix Identity()
 {
     /* matching device: keep the initialized matrix and its returned copy in separate slots. */
     Matrix tmp, m;
-    func_00441F40(&tmp);
+    Matrix_construct(&tmp);
     s128 w = m2c_ee_pcpyud(0, m2c_ee_prot3w((s128)unit));
     s128 y = m2c_ee_pcpyud(w, 0);
     s128 x = m2c_ee_prot3w(y);
@@ -70,27 +70,27 @@ static inline Matrix Identity()
 
 extern "C" void BusterEntity_preDraw(BusterEntity *self)
 {
-    *(s128 *)&self->position = SetY(*(s128 *)&self->path.value, self->height.value);
+    self->position = SetY(self->path.value, self->height.value);
     BusterModel *model = &self->model;
-    func_0033A950(model, 1);
-    s128 dir = Normalize((Vec)SetY(*(s128 *)&self->direction, 0.0f));
+    ModelNode_setShown(model, 1);
+    s128 dir = Normalize((Vec)SetY(self->direction, 0.0f));
     Matrix m = Identity();
     f32 x = GetX(dir);
     f32 z = GetX(m2c_ee_pcpyud(dir, 0));
     /* matching device: pack the perpendicular in the XZ plane. */
     m.x = m2c_ee_vec4_bits(z, 0, -x, 0);
     m.z = SetW(dir, 0.0f);
-    s128 p = SetY(*(s128 *)&self->path.value, self->height.value);
+    s128 p = SetY(self->path.value, self->height.value);
     if (self->countdown > 0) {
         Vec delta = __builtin_mips5900_vmulf(15, self->direction, -9.0f, self->direction);
         Vec shifted = __builtin_mips5900_vadd(15, (Vec)p, delta, delta);
         p = (s128)shifted;
     }
     m.w = SetW(p, 1.0f);
-    func_0033A404(model, &m);
+    ModelNode_setMatrix(model, &m);
     D_00697C40 = m;
-    D_00697C40.w = SetY(*(s128 *)&self->path.value, self->height.value);
+    D_00697C40.w = SetY(self->path.value, self->height.value);
     self->model.width = 6.0f;
     self->model.height = 15.0f;
-    func_0033A9D8(model);
+    ModelNode_preDraw(model);
 }

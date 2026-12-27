@@ -27,7 +27,7 @@ struct State_warpout {
 
 extern "C" {
 struct Result { s16 first, second; };
-Result *func_00165578(Result *, s128 *, m2c_ee_v4si);
+Result *effects_playAt(Result *, s128 *, m2c_ee_v4si);
 }
 
 extern "C" void State_warpout_onFirstUpdate(State_warpout *self)
@@ -48,5 +48,5 @@ extern "C" void State_warpout_onFirstUpdate(State_warpout *self)
     base = __builtin_mips5900_vadd(15, base, offset, base);
     /* matching device: finish copying the name before moving the sum from vf1 to a2. */
     __asm__("" : "+j"(base) : "m"(name.q[1]), "j"(offset));
-    func_00165578(&result, name.q, (m2c_ee_v4si)(u128)base);
+    effects_playAt(&result, name.q, (m2c_ee_v4si)(u128)base);
 }

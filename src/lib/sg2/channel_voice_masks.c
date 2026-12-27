@@ -12,15 +12,15 @@ typedef struct {
 
 unsigned char *D_0072C618;
 int D_0072C61C;
-void func_004037C0(int);
-Player *func_00403410(int);
-void func_003FAB98(int);
-void func_003FF3D0(int, int);
+void sh_assertValid(int);
+Player *sh_getPointer(int);
+void Sg2Midi_updateChannelMix(int);
+void Sg2Slot_releaseHeld(int, int);
 
-void func_003FA640(void)
+void Sg2Midi_ControlChange_volumePhase(void)
 {
-    func_004037C0(D_0072C61C);
-    Player *p = func_00403410(D_0072C61C);
+    sh_assertValid(D_0072C61C);
+    Player *p = sh_getPointer(D_0072C61C);
     short pair[2];
     int byte = D_0072C618[0];
     int ch = byte & 15;
@@ -40,40 +40,40 @@ void func_003FA640(void)
     p->channels[ch].half[29] = pair[1];
 }
 
-int func_003FE108(int *, int, int);
-void func_003FEC18(int, int, int);
-int func_00400890(int);
-void func_003FFA08(int, unsigned);
+int Sg2Slot_listOfOwnerChannel(int *, int, int);
+void Sg2Slot_setEnvelope(int, int, int);
+int Sg2SlotHandle_toIndex(int);
+void Sg2Slot_addKeyOff(int, unsigned);
 
-void func_003FA868(void)
+void Sg2Midi_ControlChange_allNotesOff(void)
 {
     int list[48];
-    func_004037C0(D_0072C61C);
-    Player *p = func_00403410(D_0072C61C);
+    sh_assertValid(D_0072C61C);
+    Player *p = sh_getPointer(D_0072C61C);
     int ch = D_0072C618[0];
     int i;
-    for (i = func_003FE108(list, p->owner, ch & 15) - 1; i >= 0; i--) {
-        int bank = func_00400890(list[i]) >= 24;
-        unsigned mask = func_00400890(list[i]) < 24
-            ? 1u << func_00400890(list[i])
-            : 1u << (func_00400890(list[i]) - 24);
-        func_003FFA08(bank, mask);
+    for (i = Sg2Slot_listOfOwnerChannel(list, p->owner, ch & 15) - 1; i >= 0; i--) {
+        int bank = Sg2SlotHandle_toIndex(list[i]) >= 24;
+        unsigned mask = Sg2SlotHandle_toIndex(list[i]) < 24
+            ? 1u << Sg2SlotHandle_toIndex(list[i])
+            : 1u << (Sg2SlotHandle_toIndex(list[i]) - 24);
+        Sg2Slot_addKeyOff(bank, mask);
     }
 }
 
-void func_003FA780(void)
+void Sg2Midi_ControlChange_allSoundOff(void)
 {
     int list[48];
-    func_004037C0(D_0072C61C);
-    Player *p = func_00403410(D_0072C61C);
+    sh_assertValid(D_0072C61C);
+    Player *p = sh_getPointer(D_0072C61C);
     int ch = D_0072C618[0];
     int i;
-    for (i = func_003FE108(list, p->owner, ch & 15) - 1; i >= 0; i--) {
-        func_003FEC18(list[i], 0, 8);
-        int bank = func_00400890(list[i]) >= 24;
-        unsigned mask = func_00400890(list[i]) < 24
-            ? 1u << func_00400890(list[i])
-            : 1u << (func_00400890(list[i]) - 24);
-        func_003FFA08(bank, mask);
+    for (i = Sg2Slot_listOfOwnerChannel(list, p->owner, ch & 15) - 1; i >= 0; i--) {
+        Sg2Slot_setEnvelope(list[i], 0, 8);
+        int bank = Sg2SlotHandle_toIndex(list[i]) >= 24;
+        unsigned mask = Sg2SlotHandle_toIndex(list[i]) < 24
+            ? 1u << Sg2SlotHandle_toIndex(list[i])
+            : 1u << (Sg2SlotHandle_toIndex(list[i]) - 24);
+        Sg2Slot_addKeyOff(bank, mask);
     }
 }

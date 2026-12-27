@@ -9,15 +9,15 @@ register Vec unit asm("vf0");
 typedef int Words __attribute__((vector_size(16)));
 
 struct Matrix;
-extern "C" void func_00441F40(Matrix *);
+extern "C" void Matrix_construct(Matrix *);
 struct Matrix {
     s128 x, y, z, w;
-    Matrix() { func_00441F40(this); }
+    Matrix() { Matrix_construct(this); }
 };
 struct Name { s128 lo, hi; };
 /* The handle is copied as one unaligned word. */
 /* The nontrivial copy returns it through a hidden pointer, the first parameter in the definitions of
-   func_0016563C and func_00165578. */
+   effects_playWithMatrix and effects_playAt. */
 struct Handle {
     char id[4];
     Handle(const Handle &h) { *this = h; }
@@ -52,31 +52,31 @@ struct VehicleEntity_boat {
 };
 
 extern "C" {
-void func_003A02D8(Motion *, Matrix *);
-Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
-s32 func_00267F8C(void *, const Matrix *);
-void *func_00268A50(void *);
-s32 func_002460A0(void *, VehicleEntity_boat *);
-void *func_002689F8(void *);
+void RigidBody_getMatrix(Motion *, Matrix *);
+Matrix *Matrix_multiply(Matrix *, const Matrix *, const Matrix *);
+s32 Model_setMatrix(void *, const Matrix *);
+void *Model_getCollision(void *);
+s32 ModelCollision_submit(void *, VehicleEntity_boat *);
+void *Model_getShapes(void *);
 /* matching device: the object is passed as a pointer here; the definition takes an integer. */
-s32 func_00285C44(void *, VehicleEntity_boat *, s32, s32);
-void *func_00268AA4(void *);
-s32 func_00256490(void *, s32, Matrix *);
+s32 SensorSet_submit(void *, VehicleEntity_boat *, s32, s32);
+void *Model_getMarks(void *);
+s32 LocatorSet_getMatrix(void *, s32, Matrix *);
 /* matching device: the result is an integer here; the definition returns a pointer. */
-s32 func_00238BF8(s128);
+s32 attrVolumes_find(s128);
 /* matching device: the object is a pointer and the ground an integer here; the definition has the types reversed. */
-s32 func_00393198(VehicleEntity_boat *, s32);
+s32 VehicleEntity_boat_canFloatIn(VehicleEntity_boat *, s32);
 /* matching device: the state is a full word here; the definition takes a byte. */
-void func_003921C0(VehicleEntity_boat *, s32, s128);
+void VehicleEntity_boat_playOarSound(VehicleEntity_boat *, s32, s128);
 /* matching device: the object is passed here; the definition takes no arguments. */
-s32 func_003A6B24(VehicleEntity_boat *);
-s128 func_0044BD3C(f32, f32, f32, f32);
-s32 func_001651E4(Handle *);
-void *func_001652A8(Handle *);
-void func_0015DF6C(void *, const Matrix *);
-void func_0016525C(Handle *, s32);
-Handle func_0016563C(const Name &, const Matrix *);
-Handle func_00165578(const Name &, s128);
+s32 vehicleMarker_isAllowed(VehicleEntity_boat *);
+s128 simd_Vector_make(f32, f32, f32, f32);
+s32 EffectHandle_isAlive(Handle *);
+void *EffectHandle_placement(Handle *);
+void EffectPlacement_setMatrix(void *, const Matrix *);
+void EffectHandle_stop(Handle *, s32);
+Handle effects_playWithMatrix(const Name &, const Matrix *);
+Handle effects_playAt(const Name &, s128);
 }
 
 /* matching device: always_inline and const parameters load each constant where it is packed. */
@@ -106,7 +106,7 @@ static inline s128 withW(s128 v, const f32 w)
 static inline Matrix operator*(const Matrix &a, const Matrix &b)
 {
     Matrix m;
-    func_00441F70(&m, &a, &b);
+    Matrix_multiply(&m, &a, &b);
     return m;
 }
 
@@ -141,7 +141,7 @@ static inline Matrix scaling(s128 factor)
 static inline Matrix scaling(f32 x, f32 y, f32 z)
 {
     Matrix m;
-    Vec s = (Vec)func_0044BD3C(x, y, z, 0.0f);
+    Vec s = (Vec)simd_Vector_make(x, y, z, 0.0f);
     m.x = (s128)__builtin_mips5900_vsub(14, s, s, s);
     m.y = (s128)__builtin_mips5900_vsub(13, s, s, s);
     m.z = (s128)__builtin_mips5900_vsub(11, s, s, s);
@@ -160,89 +160,89 @@ static inline s128 transform(const Vec &x, const Vec &y, const Vec &z, const Vec
 extern "C" void VehicleEntity_boat_preDraw(VehicleEntity_boat *self)
 {
     Matrix joint, target;
-    func_003A02D8(&self->motion, &joint);
+    RigidBody_getMatrix(&self->motion, &joint);
     joint = joint * translation(vec4(0.0f, 0.0f, 0.0f, 0.0f)) * scaling(vec4(1.25f, 1.25f, 1.25f, 0.0f));
-    func_00267F8C(self->model, &joint);
-    func_002460A0(func_00268A50(self->model), self);
-    func_00285C44(func_002689F8(self->model), self, -1, 0);
+    Model_setMatrix(self->model, &joint);
+    ModelCollision_submit(Model_getCollision(self->model), self);
+    SensorSet_submit(Model_getShapes(self->model), self, -1, 0);
     self->position = self->motion.position;
-    void *skeleton = func_00268AA4(self->model);
+    void *skeleton = Model_getMarks(self->model);
     if (self->active) {
         if (self->feet[0].target > 0)
-            func_00256490(skeleton, self->feet[0].target, &target);
+            LocatorSet_getMatrix(skeleton, self->feet[0].target, &target);
         if (self->feet[0].joint >= 0) {
-            func_00256490(skeleton, self->feet[0].joint, &joint);
-            s32 state = func_00393198(self, func_00238BF8(joint.w));
+            LocatorSet_getMatrix(skeleton, self->feet[0].joint, &joint);
+            s32 state = VehicleEntity_boat_canFloatIn(self, attrVolumes_find(joint.w));
             if (self->down[0] != state) {
                 if (absolute(self->speed) > 0.2f) {
-                    func_00165578(state ? self->land : self->lift, joint.w);
-                    func_003921C0(self, state, joint.w);
+                    effects_playAt(state ? self->land : self->lift, joint.w);
+                    VehicleEntity_boat_playOarSound(self, state, joint.w);
                 }
                 self->down[0] = state;
                 if (self->feet[0].target > 0) {
                     if (!state) {
-                        if (!func_001651E4(&self->trails[1]))
-                            self->trails[1] = func_00165578(self->dust, target.w);
+                        if (!EffectHandle_isAlive(&self->trails[1]))
+                            self->trails[1] = effects_playAt(self->dust, target.w);
                     } else {
                         Handle *trail = &self->trails[1];
-                        if (func_001651E4(trail))
-                            func_0016525C(trail, 1);
+                        if (EffectHandle_isAlive(trail))
+                            EffectHandle_stop(trail, 1);
                     }
                 }
             }
             if (self->feet[0].target > 0 && !state) {
                 Handle *trail = &self->trails[1];
-                if (func_001651E4(trail)) {
+                if (EffectHandle_isAlive(trail)) {
                     Matrix m = scaling(1.0f, 1.0f, 1.0f);
                     m.w = withW(target.w, 1.0f);
-                    func_0015DF6C(func_001652A8(trail), &m);
+                    EffectPlacement_setMatrix(EffectHandle_placement(trail), &m);
                 }
             }
         }
         if (self->feet[1].target > 0)
-            func_00256490(skeleton, self->feet[1].target, &target);
+            LocatorSet_getMatrix(skeleton, self->feet[1].target, &target);
         if (self->feet[1].joint >= 0) {
-            func_00256490(skeleton, self->feet[1].joint, &joint);
-            s32 state = func_00393198(self, func_00238BF8(joint.w));
+            LocatorSet_getMatrix(skeleton, self->feet[1].joint, &joint);
+            s32 state = VehicleEntity_boat_canFloatIn(self, attrVolumes_find(joint.w));
             if (self->down[1] != state) {
                 if (absolute(self->speed) > 0.2f) {
-                    func_00165578(state ? self->land : self->lift, joint.w);
-                    func_003921C0(self, state, joint.w);
+                    effects_playAt(state ? self->land : self->lift, joint.w);
+                    VehicleEntity_boat_playOarSound(self, state, joint.w);
                 }
                 self->down[1] = state;
                 if (self->feet[1].target > 0) {
                     if (!state) {
-                        if (!func_001651E4(&self->trails[0]))
-                            self->trails[0] = func_00165578(self->dust, target.w);
+                        if (!EffectHandle_isAlive(&self->trails[0]))
+                            self->trails[0] = effects_playAt(self->dust, target.w);
                     } else {
                         Handle *trail = &self->trails[0];
-                        if (func_001651E4(trail))
-                            func_0016525C(trail, 1);
+                        if (EffectHandle_isAlive(trail))
+                            EffectHandle_stop(trail, 1);
                     }
                 }
             }
             if (self->feet[1].target > 0 && !state) {
                 Handle *trail = &self->trails[0];
-                if (func_001651E4(trail)) {
+                if (EffectHandle_isAlive(trail)) {
                     Matrix m = scaling(1.0f, 1.0f, 1.0f);
                     m.w = withW(target.w, 1.0f);
-                    func_0015DF6C(func_001652A8(trail), &m);
+                    EffectPlacement_setMatrix(EffectHandle_placement(trail), &m);
                 }
             }
         }
     }
-    if (!self->active && func_003A6B24(self)) {
+    if (!self->active && vehicleMarker_isAllowed(self)) {
         Matrix m = translation(transform((Vec &)self->world.x, (Vec &)self->world.y, (Vec &)self->world.z,
                                          (Vec &)self->world.w, self->effectOffset));
         Handle *effect = &self->effect;
-        if (func_001651E4(effect))
-            func_0015DF6C(func_001652A8(effect), &m);
+        if (EffectHandle_isAlive(effect))
+            EffectPlacement_setMatrix(EffectHandle_placement(effect), &m);
         else
-            *effect = func_0016563C(self->effectName, &m);
+            *effect = effects_playWithMatrix(self->effectName, &m);
     } else {
         Handle *effect = &self->effect;
-        if (func_001651E4(effect))
-            func_0016525C(effect, 3);
+        if (EffectHandle_isAlive(effect))
+            EffectHandle_stop(effect, 3);
     }
     self->position = self->motion.position;
 }

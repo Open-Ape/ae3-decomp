@@ -3,8 +3,8 @@
 void *_Znwj(M2C_UNK);
 void Octaword_fromText(void *, void *);
 void EntityState_construct_base(void *, void *);
-void func_003781D0(void *, void *);
-void func_00379B9C();
+void EntityState_changeTo(void *, void *);
+void EntityTransform_constructFromName();
 void Timer_set(void *, f32);
 f32 Timer_get();
 void Timer_advance(void *, f32);
@@ -24,7 +24,7 @@ void BrokenState_onUpdate(void *arg0) {
         temp_s0_2 = M2C_FIELD(arg0, void **, 0x14);
         M2C_FIELD(sp, s128 *, 0x90) = M2C_FIELD(temp_s0_2, s128 *, 0xA0);
         M2C_FIELD(sp, s128 *, 0xA0) = M2C_FIELD(temp_s0_2, s128 *, 0xB0);
-        func_00379B9C((sp + 0x0), (sp + 0x90), 1);
+        EntityTransform_constructFromName((sp + 0x0), (sp + 0x90), 1);
         M2C_FIELD(temp_s0_2, s32 *, 0x1A4) = 0;
         M2C_FIELD(temp_s0_2, s32 *, 0x190) = 0;
         M2C_FIELD(temp_s0_2, _Bool *, 0x198) = 0;
@@ -45,6 +45,6 @@ void BrokenState_onUpdate(void *arg0) {
         Timer_set(temp_s0_3 + 0x40, zero);
         Timer_set(temp_s0_3 + 0x48, zero);
         M2C_FIELD(temp_s0_3, _Bool *, 0x44) = 0;
-        func_003781D0(arg0, temp_s0_3);
+        EntityState_changeTo(arg0, temp_s0_3);
     }
 }

@@ -18,7 +18,7 @@ extern "C" {
 Key script_getName(void *, int, const char *, const char *);
 Key script_getNameOr(void *, int, const char *, Key);
 f32 script_getNumber(void *, int, const char *, f32);
-void func_004E0E2C(void *);
+void StoneSettings_construct(void *);
 void *Stone_create(void *);
 extern char D_006E0AB8[];
 extern char D_006E0AE0[];
@@ -34,7 +34,7 @@ extern char D_006E14C8[];
 void script_new_ent_Stone(void *state) {
     u8 data[0xf0];
 
-    func_004E0E2C(data);
+    StoneSettings_construct(data);
     FIELD(Key, 0x0) = script_getName(state, 2, D_006E0AB8, 0);
     FIELD(Key, 0x20) = script_getName(state, 2, D_006E0AE0, 0);
     FIELD(Key, 0x40) = script_getName(state, 2, D_006E0A80, 0);

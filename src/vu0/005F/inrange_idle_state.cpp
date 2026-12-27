@@ -10,7 +10,7 @@ typedef long long Pair __attribute__((vector_size(16)));
 
 register Vec vz asm("vf0");
 
-/* Layouts inferred from the calls and field accesses, as in VIdleState_006B5E68_create. Field names are guesses. */
+/* Layouts inferred from the calls and field accesses, as in VInrangeEffective_onUpdate. Field names are guesses. */
 struct Name { s128 a, b; };
 struct Pose {
     u8 pad[0x30];
@@ -30,15 +30,15 @@ struct VInrangeButNotAcute {
 };
 
 extern "C" {
-Pose *func_003216BC();
+Pose *playerCamera_find();
 Name Octaword_fromText(const char *);
 void EntityState_construct_base(void *, const Name &);
-void func_003781D0(VInrangeButNotAcute *, void *);
-s128 func_0037A948();
-f32 func_0037B960(const char *, f32);
-void func_0037C384(Owner *);
-void func_005F9D6C(Owner *, s128 *from, s128 *to);
-extern const u8 VIdleState_006B5E68_vtable[], D_006B5FA8[];
+void EntityState_changeTo(VInrangeButNotAcute *, void *);
+s128 getPlayerPosition();
+f32 luaParam_getNumber(const char *, f32);
+void luaParam_setNamespaceFromEntity(Owner *);
+void RangeCameraEntity_computeView(Owner *, s128 *from, s128 *to);
+extern const u8 RangeCamera_VIdleState_vtable[], VInrangeEffective_vtable[];
 extern const char D_0071AE80[], D_0071AF70[], D_0071AF80[];
 }
 
@@ -84,27 +84,27 @@ static inline f32 dot(Vec a, Vec b)
 
 extern "C" void VInrangeButNotAcute_onUpdate(VInrangeButNotAcute *self)
 {
-    self->owner->f10F0 = func_0037A948();
+    self->owner->f10F0 = getPlayerPosition();
     if (!self->owner->fF70) {
         State *next = (State *)operator new(sizeof(State));
         EntityState_construct_base(next, Octaword_fromText(D_0071AE80));
         next->f40 = 0;
-        next->vt = VIdleState_006B5E68_vtable;
-        func_003781D0(self, next);
+        next->vt = RangeCamera_VIdleState_vtable;
+        EntityState_changeTo(self, next);
         return;
     }
     s128 from, to;
-    func_005F9D6C(self->owner, &from, &to);
+    RangeCameraEntity_computeView(self->owner, &from, &to);
     Vec direction = normalized(difference(to, from));
-    s128 target = point(func_003216BC()->rotation);
-    s128 eye = point(func_003216BC()->position);
+    s128 target = point(playerCamera_find()->rotation);
+    s128 eye = point(playerCamera_find()->position);
     Vec view = normalized(difference(target, eye));
-    func_0037C384(self->owner);
-    if (func_0037B960(D_0071AF70, 0.0f) < dot(direction, view)) {
+    luaParam_setNamespaceFromEntity(self->owner);
+    if (luaParam_getNumber(D_0071AF70, 0.0f) < dot(direction, view)) {
         TimedState *next = (TimedState *)operator new(sizeof(TimedState));
         EntityState_construct_base(next, Octaword_fromText(D_0071AF80));
         next->time = 0.0f;
-        next->vt = D_006B5FA8;
-        func_003781D0(self, next);
+        next->vt = VInrangeEffective_vtable;
+        EntityState_changeTo(self, next);
     }
 }

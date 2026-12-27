@@ -4,6 +4,7 @@
  * -fno-optimize-sibling-calls keeps the shared call of the two registration branches. */
 #include "game/entity/ButtonEntity.h"
 #include "m2c_ee_packed.h"
+#include "name_compare.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 /* matching device: vf0 supplies the constant (0, 0, 0, 1). */
@@ -12,15 +13,6 @@ register Vec unit asm("vf0");
 /* A 32-byte packed name, compared one quadword at a time. */
 struct Name { s128 lo, hi; };
 struct Matrix { s128 x, y, z, w; };
-
-/* matching device: reduce four equal lanes to a single flag. */
-static inline s32 equal(s128 a, s128 b)
-{
-    s128 halves = m2c_ee_ppach(0, m2c_ee_pceqw(a, b));
-    s32 result;
-    asm("sltiu %0,%1,1" : "=r"(result) : "r"(~(u64)halves));
-    return result;
-}
 
 /* Compares four lanes like equal; the zero test of the inverted mask stays a real comparison. */
 static inline s64 equalFirst(s128 a, s128 b)
@@ -45,9 +37,9 @@ static inline Name Empty() { Name n; *(V4 *)&n.lo = (V4)(s128)0; *(V4 *)&n.hi = 
 struct Model { u8 pad[0xFC]; s32 id; };
 struct Transform { s128 pos, dir, scale; Matrix matrix; };
 struct Sub { u8 bytes[0x30]; };
-static inline bool Modelled(const ButtonEntity *self, const Name &n) { return equalFirst(self->settings.model.lo, n.lo) && equal(self->settings.model.hi, n.hi); }
-static inline bool NoSecond(const ButtonEntity *self, const Name &) { return equalFirst(self->settings.secondModel.lo, 0) && equal(self->settings.secondModel.hi, 0); }
-static inline bool NoSub(const ButtonEntity *self, const Name &) { return equalFirst(self->settings.from.lo, 0) && equal(self->settings.from.hi, 0); }
+static inline bool Modelled(const ButtonEntity *self, const Name &n) { return equalFirst(self->settings.model.lo, n.lo) && sameName(self->settings.model.hi, n.hi); }
+static inline bool NoSecond(const ButtonEntity *self, const Name &) { return equalFirst(self->settings.secondModel.lo, 0) && emptyName(self->settings.secondModel.hi); }
+static inline bool NoSub(const ButtonEntity *self, const Name &) { return equalFirst(self->settings.from.lo, 0) && emptyName(self->settings.from.hi); }
 static inline bool Active(const ButtonEntity *self) { if (self->settings.once == 1 && self->settings.on == 1) return true; return false; }
 /* matching device: setting the flag through a helper keeps its constant out of a shared register. */
 static inline void Mark(bool &flag, bool value) { flag = value; }
@@ -56,58 +48,58 @@ static inline s32 Mode(const ButtonEntity *self) { return self->settings.lever ?
 /* matching device: names are passed by value or by reference as the calls here need them, and object
  * pointers use the local layouts, so some prototypes differ from the definitions. */
 extern "C" {
-void func_00441F40(Matrix *);
+void Matrix_construct(Matrix *);
 extern void *ButtonEntity_vtable[];
-extern void (*D_006B46F8[])(void *,s32);
+extern void (*ButtonTrigger_vtable[])(void *,s32);
 extern Name D_00716A30,D_00716A50,D_00716A70,D_00716A90,D_00716AB0,D_00716AD0,D_00716AF0;
 extern Name D_00745070,D_00745050;
 extern char D_00716B10[],D_00716B18[],D_00716B28[],D_00716B38[];
 void Entity_construct_base(ButtonEntity *,const char *,u32,Name *,s32);
-void func_00379864(Transform *);
+void EntityTransform_construct(Transform *);
 void Timer_set(f32 *,f32);
-void func_0037D5C0(s32 *);
-void func_00375FA4(s32 *);
-void func_004432CC(void *);
-void func_00379B9C(Transform *,Name,s32);
+void MessagePipe_construct(s32 *);
+void EvInterface_construct(s32 *);
+void boss_HitHistory_construct(void *);
+void EntityTransform_constructFromName(Transform *,Name,s32);
 Name Octaword_fromText(const char *) throw();
-Matrix *func_0037A1CC(Transform *);
-void ***func_00281870();
-s32 func_0028197C(void ***,const Name &);
-Model *func_0027F8CC(s32,const Name &,Matrix *,s32);
-s32 func_00267F8C(Model *,Matrix *);
-void func_0023C3D8(s32,const Name &);
-void func_0023C898(s32,f32);
-f32 func_0023CAE8(s32,s32);
-void **func_0023F4A0();
-s32 func_0023F6C4(void **,const Name &,Model *);
-void **func_002410F8();
-void func_00241200(void **,const Name &,Model *);
+Matrix *EntityTransform_makeMatrix(Transform *);
+void ***getSceneManager();
+s32 SceneManager_find(void ***,const Name &);
+Model *Scene_createModel(s32,const Name &,Matrix *,s32);
+s32 Model_setMatrix(Model *,Matrix *);
+void Animator_setMotionByName(s32,const Name &);
+void Animator_setFirstTime(s32,f32);
+f32 Animator_getLength(s32,s32);
+void **getShapeFiles();
+s32 ShapeFiles_applyTo(void **,const Name &,Model *);
+void **getCollisionMeshes();
+void CollisionMeshes_attachTo(void **,const Name &,Model *);
 void *_Znwj(unsigned);
-void func_003809E8(Sub *,Name,Name,Name,f32);
+void PathMotion_construct(Sub *,Name,Name,Name,f32);
 }
 
 static inline void LoadNamed(Model *&dest,Transform &t,const Name &key,const Name &name) {
-    Matrix *m = func_0037A1CC(&t);
-    s32 id = func_0028197C(func_00281870(),Copy(key));
+    Matrix *m = EntityTransform_makeMatrix(&t);
+    s32 id = SceneManager_find(getSceneManager(),Copy(key));
     /* matching device: a separate copy of the matrix pointer is passed before the name. */
     Matrix *place = m;
     asm("" : "+r"(place));
-    dest = func_0027F8CC(id,name,place,0);
-    func_00267F8C(dest,func_0037A1CC(&t));
+    dest = Scene_createModel(id,name,place,0);
+    Model_setMatrix(dest,EntityTransform_makeMatrix(&t));
 }
 
 static inline void Load(Model *&dest,Transform &t,const Name &key,const Name &name) {
-    Matrix *m = func_0037A1CC(&t);
-    dest = func_0027F8CC(func_0028197C(func_00281870(),Copy(key)),name,m,0);
-    func_00267F8C(dest,func_0037A1CC(&t));
+    Matrix *m = EntityTransform_makeMatrix(&t);
+    dest = Scene_createModel(SceneManager_find(getSceneManager(),Copy(key)),name,m,0);
+    Model_setMatrix(dest,EntityTransform_makeMatrix(&t));
 }
 
-static inline void Set(f32 &start, const bool &enabled, s32 id) { start = enabled ? func_0023CAE8(id, 0) : 0; }
+static inline void Set(f32 &start, const bool &enabled, s32 id) { start = enabled ? Animator_getLength(id, 0) : 0; }
 
 static inline void Start(Model *model,const Name &n) {
     s32 id = model->id;
-    func_0023C3D8(id,n);
-    func_0023C898(id,0);
+    Animator_setMotionByName(id,n);
+    Animator_setFirstTime(id,0);
 }
 
 extern "C" void ButtonEntity_construct(ButtonEntity *self,ButtonEntitySettings *p) {
@@ -119,71 +111,71 @@ extern "C" void ButtonEntity_construct(ButtonEntity *self,ButtonEntitySettings *
     bool enabled = p->on;
     s32 nine = 9;
     self->trigger.on = enabled;
-    self->trigger.time = zero;
+    self->trigger.value = zero;
     self->animationOn = p->animationOn;
     self->owner = self;
     self->trigger.f0C = nine;
     self->trigger.f08 = nine;
-    self->trigger.vtable = D_006B46F8;
+    self->trigger.vtable = (const TriggerPartMethods *)ButtonTrigger_vtable;
     self->animationOff = p->animationOff;
     self->trigger.next = enabled;
-    func_00379864((Transform *)&self->transform);
-    func_00379864((Transform *)&self->local);
+    EntityTransform_construct((Transform *)&self->transform);
+    EntityTransform_construct((Transform *)&self->local);
     self->motion = 0;
-    func_00441F40((Matrix *)self->motionMatrix);
-    func_00441F40((Matrix *)self->motionBase);
+    Matrix_construct((Matrix *)self->motionMatrix);
+    Matrix_construct((Matrix *)self->motionBase);
     self->f450 = false;
     Timer_set(&self->hitTime,0);
     self->pending = false;
     self->enabled = true;
-    func_0037D5C0(self->messages);
+    MessagePipe_construct(self->messages);
     Timer_set(&self->barTime,0);
     Timer_set(&self->switchTime,0);
     self->f46C = false;
-    func_00375FA4(self->events);
+    EvInterface_construct(self->events);
     self->hidden = false;
     self->soundHolder = 0;
     self->side = 0;
     self->f484 = 100;
     self->f488 = 0;
     self->blocked = false;
-    func_004432CC(&self->hits);
+    boss_HitHistory_construct(&self->hits);
     self->frames = 0;
     if (Active(self)) ((void (**)(void *,s32))self->trigger.vtable)[0](&self->trigger,1);
     self->side = self->trigger.on = self->trigger.next;
     self->thirdModel = 0;
-    func_00379B9C(&work.t,(Name &)self->settings.place,1);
+    EntityTransform_constructFromName(&work.t,(Name &)self->settings.place,1);
     (Transform &)self->transform = work.t;
-    (s128 &)self->position = ((Transform &)self->transform).pos;
+    self->position.quad = ((Transform &)self->transform).pos;
     if (Modelled(self,Octaword_fromText(D_00716B18))) Mark(self->settings.lever, true);
     if (Mode(self) == 1) {
         Load((Model *&)self->model,(Transform &)self->transform,D_00716A30,D_00745070);
         Start((Model *)self->model,D_00745070);
-        Matrix *m = func_0037A1CC((Transform *)&self->transform);
-        self->secondModel = func_0027F8CC(func_0028197C(func_00281870(),Copy(D_00716A50)),Octaword_fromText(D_00716B28),m,0);
-        func_00267F8C((Model *)self->secondModel,func_0037A1CC((Transform *)&self->transform));
+        Matrix *m = EntityTransform_makeMatrix((Transform *)&self->transform);
+        self->secondModel = Scene_createModel(SceneManager_find(getSceneManager(),Copy(D_00716A50)),Octaword_fromText(D_00716B28),m,0);
+        Model_setMatrix((Model *)self->secondModel,EntityTransform_makeMatrix((Transform *)&self->transform));
         Load((Model *&)self->thirdModel,(Transform &)self->transform,D_00716A70,D_00745050);
         Start((Model *)self->thirdModel,D_00745050);
-        if (self->model) func_0023F6C4(func_0023F4A0(),D_00745070,(Model *)self->model);
+        if (self->model) ShapeFiles_applyTo(getShapeFiles(),D_00745070,(Model *)self->model);
         if (self->secondModel) {
             Name n = D_00716A90;
-            func_0023F6C4(func_0023F4A0(),n,(Model *)self->secondModel);
+            ShapeFiles_applyTo(getShapeFiles(),n,(Model *)self->secondModel);
         }
-        if (self->thirdModel) func_0023F6C4(func_0023F4A0(),D_00745050,(Model *)self->thirdModel);
-        if (self->model) func_00241200(func_002410F8(),D_00745070,(Model *)self->model);
+        if (self->thirdModel) ShapeFiles_applyTo(getShapeFiles(),D_00745050,(Model *)self->thirdModel);
+        if (self->model) CollisionMeshes_attachTo(getCollisionMeshes(),D_00745070,(Model *)self->model);
         if (self->secondModel) {
             Name n = D_00716AB0;
-            func_00241200(func_002410F8(),n,(Model *)self->secondModel);
+            CollisionMeshes_attachTo(getCollisionMeshes(),n,(Model *)self->secondModel);
         }
-        if (self->thirdModel) func_00241200(func_002410F8(),D_00745050,(Model *)self->thirdModel);
+        if (self->thirdModel) CollisionMeshes_attachTo(getCollisionMeshes(),D_00745050,(Model *)self->thirdModel);
     } else {
         LoadNamed((Model *&)self->model,(Transform &)self->transform,D_00716AD0,(Name &)self->settings.model);
         if (Mode(self) != 2) {
             const Name &second = (Name &)self->settings.secondModel;
             if (!NoSecond(self,Empty())) {
-                work.m = *func_0037A1CC((Transform *)&self->transform);
-                self->secondModel = func_0027F8CC(func_0028197C(func_00281870(),Copy(D_00716AF0)),second,&work.m,0);
-                func_00267F8C((Model *)self->secondModel,&work.m);
+                work.m = *EntityTransform_makeMatrix((Transform *)&self->transform);
+                self->secondModel = Scene_createModel(SceneManager_find(getSceneManager(),Copy(D_00716AF0)),second,&work.m,0);
+                Model_setMatrix((Model *)self->secondModel,&work.m);
             } else {
                 self->secondModel = 0;
             }
@@ -201,18 +193,18 @@ extern "C" void ButtonEntity_construct(ButtonEntity *self,ButtonEntitySettings *
             mode = self->settings.playerOnly ? 2 : 0;
         }
         if (!mode) {
-            func_0023C3D8(id,self->settings.on ? (Name &)self->animationOn : (Name &)self->animationOff);
+            Animator_setMotionByName(id,self->settings.on ? (Name &)self->animationOn : (Name &)self->animationOff);
             self->animationTime = 0;
-            self->animationTime = func_0023CAE8(id,0);
+            self->animationTime = Animator_getLength(id,0);
         } else if (Again(self, (u8)marked) == 2) {
-            func_0023C3D8(id,Octaword_fromText(D_00716B38));
+            Animator_setMotionByName(id,Octaword_fromText(D_00716B38));
             Set(self->animationTime, self->settings.on, id);
         }
-        func_0023C898(id,self->animationTime);
-        if (self->model) func_0023F6C4(func_0023F4A0(),(Name &)self->settings.model,(Model *)self->model);
-        if (self->secondModel) func_0023F6C4(func_0023F4A0(),(Name &)self->settings.secondModel,(Model *)self->secondModel);
-        if (self->model) func_00241200(func_002410F8(),(Name &)self->settings.model,(Model *)self->model);
-        if (self->secondModel) func_00241200(func_002410F8(),(Name &)self->settings.secondModel,(Model *)self->secondModel);
+        Animator_setFirstTime(id,self->animationTime);
+        if (self->model) ShapeFiles_applyTo(getShapeFiles(),(Name &)self->settings.model,(Model *)self->model);
+        if (self->secondModel) ShapeFiles_applyTo(getShapeFiles(),(Name &)self->settings.secondModel,(Model *)self->secondModel);
+        if (self->model) CollisionMeshes_attachTo(getCollisionMeshes(),(Name &)self->settings.model,(Model *)self->model);
+        if (self->secondModel) CollisionMeshes_attachTo(getCollisionMeshes(),(Name &)self->settings.secondModel,(Model *)self->secondModel);
     }
     f32 nil = 0;
     f32 w = 1.0f;
@@ -224,7 +216,7 @@ extern "C" void ButtonEntity_construct(ButtonEntity *self,ButtonEntitySettings *
     /* matching device: build the zero half before the two halves are joined. */
     asm("" : "+r"(xy));
     s128 at = zw; at = m2c_ee_ppacw(at,xy);
-    *(Vec *)&self->local.position = (Vec)at;
+    self->local.position = at;
     self->f2BC = 2;
     self->f3B0 = 0;
     self->f2C4 = self->settings.f138;
@@ -248,22 +240,22 @@ extern "C" void ButtonEntity_construct(ButtonEntity *self,ButtonEntitySettings *
         *(V4 *)&from.lo = lowFrom;
         V4 highFrom = *(const V4 *)&self->settings.from.hi;
         *(V4 *)&from.hi = highFrom;
-        func_003809E8(sub,to,from,none,self->settings.f130);
+        PathMotion_construct(sub,to,from,none,self->settings.f130);
         self->motion = sub;
     } else self->motion = 0;
     Matrix scratch;
-    func_00441F40(&scratch);
+    Matrix_construct(&scratch);
     m2c_ee_v2di none = (m2c_ee_v2di)(s128)0;
     m2c_ee_v2di w3 = __builtin_mips5900_pcpyud(none, (m2c_ee_v2di)m2c_ee_prot3w((s128)unit));
     s128 y = (s128)__builtin_mips5900_pcpyud(w3, none);
     s128 x = m2c_ee_prot3w(y);
     s128 z = m2c_ee_prot3w(x);
-    (s128 &)self->motionBase[1] = y;
-    (s128 &)self->motionBase[0] = x;
-    (s128 &)self->motionBase[2] = z;
-    (s128 &)self->motionBase[3] = (s128)w3;
-    (s128 &)self->motionMatrix[0] = x;
-    (s128 &)self->motionMatrix[1] = y;
-    (s128 &)self->motionMatrix[2] = z;
-    (s128 &)self->motionMatrix[3] = (s128)w3;
+    self->motionBase[1] = y;
+    self->motionBase[0] = x;
+    self->motionBase[2] = z;
+    self->motionBase[3].quad = (s128)w3;
+    self->motionMatrix[0] = x;
+    self->motionMatrix[1] = y;
+    self->motionMatrix[2] = z;
+    self->motionMatrix[3].quad = (s128)w3;
 }

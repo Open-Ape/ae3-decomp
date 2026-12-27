@@ -4,6 +4,7 @@
 // top.
 #include "game/entity/MGSRadarEntity.h"
 #include "m2c_ee_packed.h"
+#include "game/entity/parts.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 /* matching device: vf0 supplies the constant W lane. */
@@ -15,7 +16,7 @@ register Vec unit asm("vf0");
 typedef simd::Octaword Name;
 
 struct Matrix;
-extern "C" void func_00441F40(Matrix *);
+extern "C" void Matrix_construct(Matrix *);
 struct Matrix {
     Vec r[4];
 };
@@ -47,11 +48,6 @@ struct Cone {
     ConeUv uv;
 };
 
-struct Part {
-    virtual void v0();
-    virtual s32 state();
-};
-
 struct Entry {
     Name name;
     u8 pad20[0x40];
@@ -62,28 +58,28 @@ struct Searcher;
 struct Random;
 
 extern "C" {
-extern Random D_00698E48;
-extern s32 D_00635480, D_00649098, D_00649DC4;
+extern Random gameRandom;
+extern s32 game_tvSystem, transmitters_count, pictureHeight;
 extern const s128 D_006FBE00, D_006FBE10;
 extern const ConeUv D_006FBE20, D_006FBE30;
-s32 func_00284178();
-void func_0024CF88(s32, MGSRadarTexture *, s32);
-void func_0024D030(s32, Quad *);
-Entry *func_00235278(s32);
-Entity *entities_find_0020B130(Name *);
-f32 func_004748AC(Vec, Vec);
-void func_002CCA30(Quad *, u16, u16, u16, u16, u16, u16, u16, u16, u32);
-void func_002CC6F0(Quad *, const Matrix *, const s128 *, const u16 *, u32, s32);
+s32 screen_isPictureDropped();
+void drawList_addTextures(s32, MGSRadarTexture *, s32);
+void drawList_addQuad(s32, Quad *);
+Entry *transmitters_get(s32);
+Entity *entities_find(Name *);
+f32 Vector_dot(Vec, Vec);
+void MGSRadarQuad_setRect(Quad *, u16, u16, u16, u16, u16, u16, u16, u16, u32);
+void MGSRadarQuad_drawStrip(Quad *, const Matrix *, const s128 *, const u16 *, u32, s32);
 f32 fastSin(f32);
 f32 fastCos(f32);
-f32 func_0036F548(Random *, f32, f32);
-void func_002CA73C();
-Searcher *func_002CA750();
-s128 func_002CA770(Searcher *);
-s128 func_002CA778(Searcher *);
-f32 func_002CA780(Searcher *);
-f32 func_002CA788(Searcher *);
-s32 func_002CA790(Searcher *);
+f32 Random_float(Random *, f32, f32);
+void MGSMonicaEntity_rewindCameras();
+Searcher *MGSMonicaEntity_nextCamera();
+s128 MGSMonicaCamera_getPosition(Searcher *);
+s128 MGSMonicaCamera_getAim(Searcher *);
+f32 MGSMonicaCamera_getDistance(Searcher *);
+f32 MGSMonicaCamera_getHalfAngle(Searcher *);
+s32 MGSMonicaCamera_getLampColor(Searcher *);
 }
 
 FORCE_INLINE s128 bits(Vec v) { return (s128)v; }
@@ -178,15 +174,15 @@ FORCE_INLINE f32 dot(Vec a, Vec b)
 
 FORCE_INLINE bool isOutside(Vec offset, f32 limit)
 {
-    return func_004748AC(offset, offset) > limit;
+    return Vector_dot(offset, offset) > limit;
 }
 
 /* The blinking dot, 3 pixels wide. */
 FORCE_INLINE void drawDot(Quad *quad, f32 x, f32 y, u32 color)
 {
-    func_002CCA30(quad, (s32)((x - 1.5f) * 16.0f), (s32)((y - 1.5f) * 16.0f), 0x100, 0x100,
+    MGSRadarQuad_setRect(quad, (s32)((x - 1.5f) * 16.0f), (s32)((y - 1.5f) * 16.0f), 0x100, 0x100,
                   (s32)((x + 1.5f) * 16.0f), (s32)((y + 1.5f) * 16.0f), 0x100, 0x100, color);
-    func_0024D030(21, quad);
+    drawList_addQuad(21, quad);
 }
 
 /* The four corners of a cone that opens away from the dot. */
@@ -222,23 +218,23 @@ FORCE_INLINE u32 coneColor(s32 state, const MGSRadarEntity *self)
 /* Half the height of a square on the wide display; 448 lines make the full picture. */
 FORCE_INLINE s32 halfHeight(const MGSRadarEntity *self)
 {
-    return (s32)((f32)self->radius * (f32)D_00649DC4 * 0.00223214272f);
+    return (s32)((f32)self->radius * (f32)pictureHeight * 0.00223214272f);
 }
 
 #ifdef VERSION_SCPS_15096
 /* A square around the radar's centre. */
 #define DRAW_SQUARE(quad, u0, v0, u1, v1, color) \
-    func_002CCA30(quad, (self->x - self->radius) << 4, (self->y - self->radius) << 4, u0, v0, \
+    MGSRadarQuad_setRect(quad, (self->x - self->radius) << 4, (self->y - self->radius) << 4, u0, v0, \
                   (self->x + self->radius) << 4, (self->y + self->radius) << 4, u1, v1, color)
 #else
 /* A square around the radar's centre; its height follows the display mode.
    matching device: a macro evaluates every argument in both branches. */
 #define DRAW_SQUARE(quad, u0, v0, u1, v1, color) do { \
-        if (D_00635480 == 1) { \
-            func_002CCA30(quad, (self->x - self->radius) << 4, (self->y - halfHeight(self)) << 4, u0, v0, \
+        if (game_tvSystem == 1) { \
+            MGSRadarQuad_setRect(quad, (self->x - self->radius) << 4, (self->y - halfHeight(self)) << 4, u0, v0, \
                           (self->x + self->radius) << 4, (self->y + halfHeight(self)) << 4, u1, v1, color); \
         } else { \
-            func_002CCA30(quad, (self->x - self->radius) << 4, (self->y - self->radius) << 4, u0, v0, \
+            MGSRadarQuad_setRect(quad, (self->x - self->radius) << 4, (self->y - self->radius) << 4, u0, v0, \
                           (self->x + self->radius) << 4, (self->y + self->radius) << 4, u1, v1, color); \
         } \
     } while (0)
@@ -246,10 +242,10 @@ FORCE_INLINE s32 halfHeight(const MGSRadarEntity *self)
 
 extern "C" void MGSRadarEntity_interact(MGSRadarEntity *self)
 {
-    if (func_00284178())
+    if (screen_isPictureDropped())
         return;
     Matrix view;
-    func_00441F40(&view);
+    Matrix_construct(&view);
     Vec corners[4];
     Quad quad;
     Name name;
@@ -261,9 +257,9 @@ extern "C" void MGSRadarEntity_interact(MGSRadarEntity *self)
     corners[3] = asVec(pack(6.0f, 0.0f, 6.0f, 1.0f));
     f32 limit = self->range * self->range * 2.25f;
     Vec origin = *self->playerPosition;
-    func_0024CF88(21, &self->frame, 5);
-    func_0024D030(21, (Quad *)&self->shade);
-    func_0024D030(21, (Quad *)&self->dial);
+    drawList_addTextures(21, &self->frame, 5);
+    drawList_addQuad(21, (Quad *)&self->shade);
+    drawList_addQuad(21, (Quad *)&self->dial);
     if (self->darkness != 0x80) {
         Vec forward = normalized(*self->playerDirection);
         view.r[2] = forward;
@@ -282,16 +278,16 @@ extern "C" void MGSRadarEntity_interact(MGSRadarEntity *self)
         }
 
         quad.init(5, 7, self->dot.id);
-        for (s32 i = 0; i < D_00649098; i++) {
-            Entry *entry = func_00235278(i);
+        for (s32 i = 0; i < transmitters_count; i++) {
+            Entry *entry = transmitters_get(i);
             if (entry->kind != 1)
                 continue;
             name = entry->name;
-            Entity *target = entities_find_0020B130(&name);
+            Entity *target = entities_find(&name);
             Vec position = target->position;
             if (isOutside(sub(position, origin), limit))
                 continue;
-            func_00441F40(&joint);
+            Matrix_construct(&joint);
             s128 offset = bits(sub(position, origin));
             target->getMatrix(D_006FBE00, &joint);
             f32 x = -(laneX(offset) / self->range) * (f32)self->radius;
@@ -308,17 +304,17 @@ extern "C" void MGSRadarEntity_interact(MGSRadarEntity *self)
             s128 key = D_006FBE10;
             ROW_BITS(view, 3) = pack((f32)self->x + x, 0.0f, (f32)self->y + y, 1.0f);
             f32 length = 80.0f;
-            Part *part = (Part *)target->query(key);
+            MonkeyPart *monkey = (MonkeyPart *)target->query(key);
             f32 angle = 0.523598731f;
-            s32 state = part->state();
+            s32 state = monkey->alert();
             setCone(targetCone.points, length / self->range * (f32)self->radius, angle);
             targetCone.uv = D_006FBE20;
-            func_002CC6F0(&quad, &view, targetCone.points, targetCone.uv.v, coneColor(state, self), 4);
+            MGSRadarQuad_drawStrip(&quad, &view, targetCone.points, targetCone.uv.v, coneColor(state, self), 4);
         }
-        func_002CA73C();
-        while (Searcher *searcher = func_002CA750()) {
-            s128 position = func_002CA770(searcher);
-            s128 direction = func_002CA778(searcher);
+        MGSMonicaEntity_rewindCameras();
+        while (Searcher *searcher = MGSMonicaEntity_nextCamera()) {
+            s128 position = MGSMonicaCamera_getPosition(searcher);
+            s128 direction = MGSMonicaCamera_getAim(searcher);
             /* matching device: fixed registers for the two operands of the difference. */
             register Vec centre asm("vf1");
             centre = origin;
@@ -345,22 +341,22 @@ extern "C" void MGSRadarEntity_interact(MGSRadarEntity *self)
             view.r[0] = side;
             ROW_BITS(view, 2) = bits(scaledToOne(cross(side, up)));
             ROW_BITS(view, 3) = pack((f32)self->x + x, 0.0f, (f32)self->y + y, 1.0f);
-            s32 state = func_002CA790(searcher);
-            f32 length = func_002CA780(searcher) * 1.1f;
-            f32 angle = func_002CA788(searcher);
+            s32 state = MGSMonicaCamera_getLampColor(searcher);
+            f32 length = MGSMonicaCamera_getDistance(searcher) * 1.1f;
+            f32 angle = MGSMonicaCamera_getHalfAngle(searcher);
             setCone(searcherCone.points, (length + 10.0f) / self->range * (f32)self->radius, angle * 0.0174532905f);
             searcherCone.uv = D_006FBE30;
-            func_002CC6F0(&quad, &view, searcherCone.points, searcherCone.uv.v, coneColor(state, self), 4);
+            MGSRadarQuad_drawStrip(&quad, &view, searcherCone.points, searcherCone.uv.v, coneColor(state, self), 4);
         }
-        func_0024D030(21, (Quad *)&self->mark);
+        drawList_addQuad(21, (Quad *)&self->mark);
     }
 
     quad.init(5, 1, self->frame.id);
     DRAW_SQUARE(&quad, 8, 8, 0x7F8, 0x7F8, self->darkness << 24);
-    func_0024D030(21, &quad);
+    drawList_addQuad(21, &quad);
     quad.init(0, 6, self->noise.id);
-    s32 u = (s32)(func_0036F548(&D_00698E48, 0.0f, 1.0f) * 31.0f);
-    s32 v = (s32)(func_0036F548(&D_00698E48, 0.0f, 1.0f) * 31.0f);
+    s32 u = (s32)(Random_float(&gameRandom, 0.0f, 1.0f) * 31.0f);
+    s32 v = (s32)(Random_float(&gameRandom, 0.0f, 1.0f) * 31.0f);
     DRAW_SQUARE(&quad, (u << 4) + 8, (v << 4) + 8, ((u + 47) << 4) + 8, ((v + 47) << 4) + 8, 0x80206010);
-    func_0024D030(21, &quad);
+    drawList_addQuad(21, &quad);
 }

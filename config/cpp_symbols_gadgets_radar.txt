@@ -1,0 +1,30 @@
+// The Monkey Radar: src/game/gadgets/radar.cpp, and what it inherits beside the bases in cpp_symbols_gadgets.txt.
+//
+_ZN9SceneView10virtual_10Ev = 0x00454394; // type:func
+_ZN10TurnTracksC2Ev = 0x0059FA30; // type:func
+_ZN10TurnTweensC1Ev = 0x0059FA30; // type:func
+_ZN5Radar8onSelectEv = 0x00336838; // type:func
+_ZN5Radar10onDeselectEv = 0x00336898; // type:func
+_ZN5Radar6attachEv = 0x003368D4; // type:func
+_ZN5Radar8onUpdateEv = 0x00336C04; // type:func
+_ZN5Radar12updateSignalEbb = 0x00336C38; // type:func
+_ZN5Radar6searchEv = 0x00336ECC; // type:func
+_ZN5RadarC2EP6Player = 0x0059F2E8; // type:func
+_ZN5RadarC1EP10PlayerBody = 0x0059F2E8; // type:func
+_ZN5RadarD2Ev = 0x0059F4A8; // type:func
+_ZN5RadarD1Ev = 0x0059F4A8; // type:func
+_ZN5RadarD0Ev = 0x0059F514; // type:func
+_ZN11RadarScreen4isOnEv = 0x00337A30; // type:func
+_ZN11RadarScreen6getEyeEv = 0x00337A3C; // type:func
+_ZN11RadarScreen9setCameraEP11SceneCamera = 0x00337A5C; // type:func
+_ZN11RadarScreen10getPictureEP11ViewPicture = 0x00337B2C; // type:func
+_ZN12MonkeyCameraD2Ev = 0x0059F584; // type:func
+_ZN12MonkeyCameraD1Ev = 0x0059F584; // type:func
+_ZN12MonkeyCameraD0Ev = 0x0059F650; // type:func
+_ZN12MonkeyCamera6updateEv = 0x0059F724; // type:func
+_ZN12MonkeyCamera5beginEv = 0x0059F780; // type:func
+_ZN12MonkeyCamera4lookEv = 0x0059F870; // type:func
+// Tables of virtual functions, from the two words in front of the first function on; the compiler makes them from the classes
+_ZTV12MonkeyCamera = 0x006B3000; // type:data
+_ZTV5Radar = 0x006B3020; // type:data
+_ZTV11RadarScreen = 0x006B3060; // type:data

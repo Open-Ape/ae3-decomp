@@ -14,7 +14,7 @@ typedef struct {
 u32 _sceMpegPeepBit(Decoder *, int);
 u32 _sceMpegNextBit(Decoder *, int);
 void flushByteBoundary(Decoder *);
-void _flushBuf_00412140(Decoder *, int);
+void mpeg_flushBuf_header(Decoder *, int);
 void flushBuf32(Decoder *);
 int _sceMpegMbAddressIncrement(Decoder *);
 void _sceMpegError1(Decoder *, const char *, int);
@@ -28,7 +28,7 @@ int _sceMpegSliceA0(Decoder *s, int unused, int *address, int *increment, int pr
     s->invalidCode = 0;
     flushByteBoundary(s);
     while (_sceMpegPeepBit(s, 24) != 1 && !s->endOfStream)
-        _flushBuf_00412140(s, 8);
+        mpeg_flushBuf_header(s, 8);
     code = _sceMpegPeepBit(s, 32);
     if (code < 0x101 || code > 0x1af) {
         _sceMpegError1(s, invalidSlice, code);
@@ -38,9 +38,9 @@ int _sceMpegSliceA0(Decoder *s, int unused, int *address, int *increment, int pr
     s->quantizer = _sceMpegNextBit(s, 5);
     if (_sceMpegNextBit(s, 1)) {
         _sceMpegNextBit(s, 1);
-        _flushBuf_00412140(s, 7);
+        mpeg_flushBuf_header(s, 7);
         while (_sceMpegNextBit(s, 1))
-            _flushBuf_00412140(s, 8);
+            mpeg_flushBuf_header(s, 8);
     }
     *increment = _sceMpegMbAddressIncrement(s);
     if (s->invalidCode) {

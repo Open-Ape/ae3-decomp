@@ -1,5 +1,6 @@
 /* matching device: -mvu0-use-vf1-vf31 for the distance and matrix calculations. */
 #include "game/entity/ButtonEntity.h"
+#include "name_compare.h"
 typedef float Vec __attribute__((vector_size(16)));
 typedef int Words __attribute__((vector_size(16)));
 typedef long long Pair __attribute__((vector_size(16)));
@@ -7,48 +8,39 @@ typedef long long Pair __attribute__((vector_size(16)));
 register Vec unit asm("vf0");
 struct Matrix { union { s128 row[4]; Vec v[4]; }; };
 
-struct Name { Words lo, hi; };
+struct Name { u128 lo, hi; };
 struct Model { u8 pad[0x30]; u8 active; };
 extern const char D_00716BD0[], D_00716BE0[];
 extern s32 D_0064991C;
 extern s8 D_0072C6C8;
 extern u8 D_0072C6E0[];
 extern "C" {
-void func_005C86B8(ButtonEntity *);
+void ButtonEntity_takeSensorMessages(ButtonEntity *);
 void Octaword_fromText(Name *, const char *);
 s32 MessagePipe_take(void *, Name *);
-Matrix *func_0037A1CC(void *);
-Matrix *func_0037FF04(void *);
-Entity *entities_find_0020B150(const Name *);
+Matrix *EntityTransform_makeMatrix(void *);
+Matrix *PathMotion_getMatrix(void *);
+Entity *entities_findByName(const Name *);
 /* matching device: the argument is a name record here; the definition takes its characters. */
-Words func_0035A17C(Name *);
-s32 func_00267F8C(void *, Matrix *);
-Words func_0037A948();
-void func_00379150(Words, Words, Words);
-void func_00285774(s32, Vec, f32, ButtonEntity *, s32);
-void *func_00268A50(void *);
-s32 func_002460A0(void *, ButtonEntity *);
-void *func_002689F8(void *);
-s32 func_00285C44(void *, ButtonEntity *, s32, s32);
+Words quadword_fromText(Name *);
+s32 Model_setMatrix(void *, Matrix *);
+Words getPlayerPosition();
+void drawDebugLine(Words, Words, Words);
+void collision_addSphere(s32, Vec, f32, ButtonEntity *, s32);
+void *Model_getCollision(void *);
+s32 ModelCollision_submit(void *, ButtonEntity *);
+void *Model_getShapes(void *);
+s32 SensorSet_submit(void *, ButtonEntity *, s32, s32);
 s32 isDebugDisplayOn();
-void func_00285C7C(void *, s32);
-void func_002478EC(void *);
-void func_00248AF4(void *, s32);
-void func_00248B10(void *, s32);
-void func_00247C1C(void *, Matrix *, Words, s32);
-void func_00441F40(Matrix *);
+void SensorSet_draw(void *, s32);
+void DbgDraw_construct(void *);
+void DbgDraw_setDepthWrite(void *, s32);
+void DbgDraw_setDepthTest(void *, s32);
+void DbgDraw_addBox(void *, Matrix *, Words, s32);
+void Matrix_construct(Matrix *);
 /* matching device: declared without its result, which is unused here. */
-void func_00441F70(Matrix *, Matrix *, Matrix *);
-Vec func_0044BD3C(f32, f32, f32, f32);
-
-static inline s32 emptyHalf(Words value)
-{
-    Words eq = __builtin_mips5900_pceqw(value, (Words)(s128)0);
-    s32 result;
-    /* matching device: narrow all four equality results into a single flag. */
-    __asm__("ppach %0,$0,%1\n\tnor %0,$0,%0\n\tsltiu %0,%0,1" : "=r"(result) : "r"(eq));
-    return result;
-}
+void Matrix_multiply(Matrix *, Matrix *, Matrix *);
+Vec simd_Vector_make(f32, f32, f32, f32);
 
 static inline void scale(Matrix &copy, Matrix &m, Vec s)
 {
@@ -97,24 +89,16 @@ static inline Vec origin(Matrix &m)
     return __builtin_mips5900_vmaddbc(15, a, m.v[3], unit, 8, m.v[3]);
 }
 
-static inline s32 equalHalf(Words a, Words b)
-{
-    Words eq = __builtin_mips5900_pceqw(a, b);
-    s32 result;
-    /* matching device: narrow all four equality results into a single flag. */
-    __asm__("ppach %0,$0,%1\n\tnor %0,$0,%0\n\tsltiu %0,%0,1" : "=r"(result) : "r"(eq));
-    return result;
-}
 static inline bool named(ButtonEntity *self, const Name &b)
 {
     bool result = false;
-    if (equalHalf((Words)self->name.lo, b.lo)) result = equalHalf((Words)self->name.hi, b.hi);
+    if (sameName(self->name.lo, b.lo)) result = sameName(self->name.hi, b.hi);
     return result;
 }
 static inline bool keyless(ButtonEntity *self)
 {
     bool result = false;
-    if (emptyHalf((Words)self->settings.parent.lo)) result = emptyHalf((Words)self->settings.parent.hi);
+    if (emptyName(self->settings.parent.lo)) result = emptyName(self->settings.parent.hi);
     return result;
 }
 static inline bool blocked(ButtonEntity *self)
@@ -143,17 +127,17 @@ void ButtonEntity_preDraw(ButtonEntity *self)
     Matrix m, from, zero, scratch;
     self->touched = self->hit = 0;
     self->trigger.on = self->trigger.next;
-    if (!self->hidden) func_005C86B8(self);
+    if (!self->hidden) ButtonEntity_takeSensorMessages(self);
     Octaword_fromText(&name, D_00716BD0);
     if (MessagePipe_take(self->messages, &name))
         self->hidden = 1;
     if (self->enabled && !self->hidden) {
         Octaword_fromText(&name, D_00716BE0);
         if (named(self, name)) {
-            Words target = func_0037A948();
-            if (leftOf((Words &)self->transform.position, target) && !blocked(self)) {
+            Words target = getPlayerPosition();
+            if (leftOf((Words)self->transform.position.quad, target) && !blocked(self)) {
                 Vec offset = (Vec)MakeVec4(10,0,0,0);
-                func_00285774(4, (Vec)__builtin_mips5900_vadd(15,self->position,offset,self->position), 4, self, 0);
+                collision_addSphere(4, (Vec)__builtin_mips5900_vadd(15,self->position,offset,self->position), 4, self, 0);
             }
         } else {
             s32 alarm = 0;
@@ -171,27 +155,27 @@ void ButtonEntity_preDraw(ButtonEntity *self)
                 f32 height = 0;
                 if (self->settings.lever) height = 7;
                 Vec offset = (Vec)MakeVec4(0, height, 0, 0);
-                func_00285774(4, (Vec)__builtin_mips5900_vadd(15,self->position,offset,self->position), 10, self, 0);
+                collision_addSphere(4, (Vec)__builtin_mips5900_vadd(15,self->position,offset,self->position), 10, self, 0);
             }
         }
     }
     if (!self->motion) {
-        func_00441F40(&m);
+        Matrix_construct(&m);
         const Name *key = (const Name *)&self->settings.parent;
         if (keyless(self)) {
-            Matrix *other = func_0037A1CC(&self->local);
-            func_00441F70(&m, func_0037A1CC(&self->transform), other);
+            Matrix *other = EntityTransform_makeMatrix(&self->local);
+            Matrix_multiply(&m, EntityTransform_makeMatrix(&self->transform), other);
         } else {
-            Entity *entry = entities_find_0020B150(key);
+            Entity *entry = entities_findByName(key);
             if (entry) {
-                func_00441F40(&from);
+                Matrix_construct(&from);
                 /* matching device: the result goes through a word and only its low byte is tested. */
-                s32 found = entry->getMatrix((u128)func_0035A17C((Name *)&self->settings.parentPoint), &from);
+                s32 found = entry->getMatrix((u128)quadword_fromText((Name *)&self->settings.parentPoint), &from);
                 if ((u8)found)
-                    func_00441F70(&m, &from, func_0037A1CC(&self->local));
+                    Matrix_multiply(&m, &from, EntityTransform_makeMatrix(&self->local));
                 else {
-                    func_00441F40(&scratch);
-                    scale(zero, scratch, func_0044BD3C(0, 0, 0, 0));
+                    Matrix_construct(&scratch);
+                    scale(zero, scratch, simd_Vector_make(0, 0, 0, 0));
                     m.v[0] = zero.v[0];
                     m.v[1] = zero.v[1];
                     m.v[2] = zero.v[2];
@@ -199,19 +183,19 @@ void ButtonEntity_preDraw(ButtonEntity *self)
                 }
             }
         }
-        func_00267F8C(self->model, &m);
-        if (self->secondModel) func_00267F8C(self->secondModel, &m);
-        if (self->thirdModel) func_00267F8C(self->thirdModel, &m);
+        Model_setMatrix(self->model, &m);
+        if (self->secondModel) Model_setMatrix(self->secondModel, &m);
+        if (self->thirdModel) Model_setMatrix(self->thirdModel, &m);
         Words pos = (Words)originRows(m, unit);
         Words color = MakeVec4(1, 0, 0, 1);
         self->position = (Vec)pos;
-        func_00379150(func_0037A948(), pos, color);
+        drawDebugLine(getPlayerPosition(), pos, color);
     } else {
-        func_00441F40(&scratch);
-        Matrix *other = func_0037A1CC(&self->local);
-        func_00441F70(&scratch, func_0037FF04(self->motion), other);
-        func_00267F8C(self->model, &scratch);
-        if (self->secondModel) func_00267F8C(self->secondModel, &scratch);
+        Matrix_construct(&scratch);
+        Matrix *other = EntityTransform_makeMatrix(&self->local);
+        Matrix_multiply(&scratch, PathMotion_getMatrix(self->motion), other);
+        Model_setMatrix(self->model, &scratch);
+        if (self->secondModel) Model_setMatrix(self->secondModel, &scratch);
         self->position = origin(scratch);
     }
     if (!self->hidden) ((Model *)self->model)->active = self->f450 != 1;
@@ -223,35 +207,35 @@ void ButtonEntity_preDraw(ButtonEntity *self)
     if (!self->f450 && !self->hidden) {
         Octaword_fromText(&name, D_00716BE0);
         if (otherName(self, name)) {
-            func_002460A0(func_00268A50(self->model), self);
+            ModelCollision_submit(Model_getCollision(self->model), self);
             if (self->enabled)
-                func_00285C44(func_002689F8(self->model), self, -1, 0);
+                SensorSet_submit(Model_getShapes(self->model), self, -1, 0);
         }
         if (self->settings.lever) {
-            if (self->secondModel) func_002460A0(func_00268A50(self->secondModel), self);
+            if (self->secondModel) ModelCollision_submit(Model_getCollision(self->secondModel), self);
             if (self->thirdModel) {
-                func_002460A0(func_00268A50(self->thirdModel), self);
-                func_00285C44(func_002689F8(self->thirdModel), self, -1, 0);
+                ModelCollision_submit(Model_getCollision(self->thirdModel), self);
+                SensorSet_submit(Model_getShapes(self->thirdModel), self, -1, 0);
             }
         }
         if (self->secondModel) {
-            func_002460A0(func_00268A50(self->secondModel), self);
+            ModelCollision_submit(Model_getCollision(self->secondModel), self);
             if (!blocked(self)) {
-                if (self->enabled) func_00285C44(func_002689F8(self->secondModel), self, -1, 0);
-                if (isDebugDisplayOn() && self->enabled) func_00285C7C(func_002689F8(self->secondModel), -1);
+                if (self->enabled) SensorSet_submit(Model_getShapes(self->secondModel), self, -1, 0);
+                if (isDebugDisplayOn() && self->enabled) SensorSet_draw(Model_getShapes(self->secondModel), -1);
             }
         }
     }
     if (isDebugDisplayOn()) {
         if (!D_0072C6C8) {
-            func_002478EC(D_0072C6E0);
+            DbgDraw_construct(D_0072C6E0);
             D_0072C6C8 = 1;
         }
         u8 *log = D_0072C6E0;
-        func_00248AF4(log, 1);
-        func_00248B10(log, 1);
+        DbgDraw_setDepthWrite(log, 1);
+        DbgDraw_setDepthTest(log, 1);
         Words color = self->trigger.on ? MakeVec4(1,0,0,1) : MakeVec4(0,0,1,1);
-        func_00247C1C(log, func_0037A1CC(&self->transform), color, 0);
+        DbgDraw_addBox(log, EntityTransform_makeMatrix(&self->transform), color, 0);
     }
 }
 }

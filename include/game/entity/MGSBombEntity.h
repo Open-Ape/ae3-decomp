@@ -4,16 +4,16 @@
 #include "game/entity.h"
 
 /* A record of the weapon tables; the bomb, the grenade and the mine read the same places. */
-struct MGSBombRecord {
+typedef struct MGSBombRecord {
     u8 pad0[0x40];
     u128 damageKind;            /* 0x40 */
     u8 pad50[0x30];
-    simd::Octaword explosionEffect; /* 0x80 */
+    SimdOctaword explosionEffect; /* 0x80 */
     u8 padA0[0x60];
     char modelName[0x20];       /* 0x100 */
-    simd::Octaword bounceSound; /* 0x120 */
+    SimdOctaword bounceSound; /* 0x120 */
     u8 pad140[0x20];
-    simd::Octaword explosionSound; /* 0x160 */
+    SimdOctaword explosionSound; /* 0x160 */
     u8 pad180[0x20];
     f32 hitRadius;              /* 0x1A0: of the flying grenade */
     f32 power;                  /* 0x1A4 */
@@ -24,19 +24,25 @@ struct MGSBombRecord {
     f32 scale;                  /* 0x1C0 */
     f32 shapeRadius;            /* 0x1C4 */
     f32 shadowRadius;           /* 0x1C8 */
-};
+} MGSBombRecord;
 
 /* A bomb that lies on the ground and explodes after a time, when it is hit, or when nothing is below it. Size 0x90. */
+#ifdef __cplusplus
 struct MGSBombEntity : Entity {
-    u8 pad58[8];
-    simd::Vector place;         /* 0x60 */
+#else
+typedef struct MGSBombEntity {
+    ENTITY_FIELDS
+#endif
+    u8 pad58[0x60 - 0x58];
+    SimdVector place;           /* 0x60 */
     s64 serial;                 /* 0x70 */
     MGSBombRecord *record;      /* 0x78 */
     void *model;                /* 0x7C */
     f32 timer;                  /* 0x80: it explodes when this is below 0 */
     s32 flags;                  /* 0x84: 1 = the timer runs */
     Entity *owner;              /* 0x88 */
-    MGSBombEntity *next;        /* 0x8C: the list of all bombs */
+    struct MGSBombEntity *next;        /* 0x8C: the list of all bombs */
+#ifdef __cplusplus
 
     MGSBombEntity();
     virtual ~MGSBombEntity() throw();
@@ -45,5 +51,8 @@ struct MGSBombEntity : Entity {
     virtual void interact();
     virtual void update();
 };
+#else
+} MGSBombEntity;
+#endif
 
 #endif

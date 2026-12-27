@@ -25,14 +25,24 @@ The executable itself names no compiler. Version strings such as `PsIIlibgraph30
 sections `.eh_frame` and `.jcr` point to GCC 3. The rest was found by compiling: a compiler counts as identified when it
 gives the retail bytes and its neighbours do not.
 
-**`-Os` for the game.** `func_0021AFB8`, a loop over records of 0x70 bytes, comes out identical only with `-Os`: `-O2`
+**`-Os` for the game.** `NavMark_clearAll`, a loop over records of 0x70 bytes, comes out identical only with `-Os`: `-O2`
 turns the multiplication into an addition per step, and `-O1` keeps a real call at the end. `-G0` fits as well: only 115
 functions of the executable address data through `$gp`, and none of them is game code (98 in Sg2, 15 in expat, 2 in
 Lua).
 
+**`-fno-exceptions -fno-rtti` for the game.** In front of a table of virtual functions stand two words: an offset and the address of
+the type information of the class. The second one is 0 in all 1,632 tables that the game's own functions store in an object. The PAL and the
+Japanese version agree. Of 44 tables of the libraries, 43 have type information: the C++ library was built with it. The executable has no table of exception ranges
+(`.gcc_except_table`), and its `.eh_frame` is empty. The code agrees: with exceptions, a destructor that also frees its object calls
+`operator delete`; the game's destructors end with a jump to it, 4 bytes shorter (`Net_delete`, `NetLying_delete`). With the two options
+the compiler makes the tables of `src/game/` itself, and they are the same as in the executable, both words in front included.
+The files directly in `src/game/<area>/` are built with
+`-Os -G0 -mno-check-zero-division -mvu0-use-vf1-vf31 -fno-exceptions -fno-rtti`; the folders beside them hold single
+functions, most of them with other options.
+
 **040921 for the game, 030926 for the libraries.** The two builds differ in small things. For a parameter of type
 `unsigned char`, 040921 truncates the value again inside the function (`andi a2,a2,0xff`), 030926 trusts the caller. The
-game's functions truncate (`func_001AC6E0`, `func_001E0444`, `func_00266F88`), the library functions do not (Lua's
+game's functions truncate (`enemy_MonkeyRobotMagazine_show`, `ScrollConsole_setShowFlag`, `motStream_setGallery`), the library functions do not (Lua's
 `luaC_link`). Built with the wrong one of the two, functions of both groups stop matching.
 
 **2.96 for SDPR2.** The sound layer at `0x003C6D9C`-`0x003CEF80` never fills the delay slot of a call: there is always
@@ -55,7 +65,7 @@ data that is read through `$gp`. That needs `-G8`.
 
 Some options are not a statement about the original build:
 
-- About 1,350 functions of the game compiler (5 % of all) stand in folders with more GCC options, such as
+- About 1,000 functions of the game compiler (4 % of all) stand in folders with more GCC options, such as
   `-fforce-addr`, `-fno-schedule-insns` or `--param max-pending-list-length=N`. The options steer the compiler to the
   retail order of instructions where the source as we have it does not. They are a
   [matching device](../contributing/workflow.md#matching-devices).

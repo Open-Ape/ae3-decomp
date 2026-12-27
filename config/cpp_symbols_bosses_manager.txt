@@ -1,0 +1,12 @@
+// C++ names of src/game/bosses/manager.cpp, for the comparison tools only (see cpp_symbols.txt).
+_ZN12boss_Manager12onDebugCrossEv = 0x00442138; // type:func
+_ZN12boss_Manager13onDebugCircleEv = 0x00442130; // type:func
+_ZN12boss_Manager13onDebugSquareEv = 0x00442140; // type:func
+_ZN12boss_Manager15onDebugTriangleEv = 0x00442148; // type:func
+_ZN12boss_Manager6updateEv = 0x00111D64; // type:func
+_ZN12boss_Manager7preDrawEv = 0x0011222C; // type:func
+_ZN12boss_ManagerC1ERKN4simd8OctawordE = 0x00111B8C; // type:func
+_ZN12boss_ManagerC2ERKN4simd8OctawordE = 0x00111B14; // type:func
+_ZN12boss_ManagerD0Ev = 0x00111CEC; // type:func
+_ZN12boss_ManagerD1Ev = 0x00111C78; // type:func
+_ZTV12boss_Manager = 0x006A43E8; // type:data

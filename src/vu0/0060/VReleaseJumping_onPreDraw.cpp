@@ -37,24 +37,24 @@ struct VReleaseJumping {
     f32 time;
 };
 
-/* matching device: func_00468E24, func_0044BE04, func_004748AC and func_00359E74 use other 128-bit types here than in their own files. */
+/* matching device: multiplyMatrixVector, simd_normalize, Vector_dot and Matrix_fromQuaternion use other 128-bit types here than in their own files. */
 extern "C" {
 extern Vec D_00745240;
-u32 func_0060DFA0(Track *, f32);
-void func_0060DFF0(Entry ***, u32);
-void func_0060C088(Matrix *, void *);
-Vec func_00468E24(Matrix *, s128);
-s128 func_0044C3C8(s128, f32);
-s128 func_0044BE04(Vec);
-f32 func_004748AC(s128, s128);
-void func_00441F40(Matrix *);
-void func_00441F70(Matrix *, const Matrix *, const Matrix *);
-Matrix *func_00359E74(Matrix *, s128);
+u32 RopeEntity_getSegmentIndexAt(Track *, f32);
+void vector_checkIndex_RopeEntitySegment(Entry ***, u32);
+void RopeEntity_makeLineMatrix(Matrix *, void *);
+Vec multiplyMatrixVector(Matrix *, s128);
+s128 simd_withW(s128, f32);
+s128 simd_normalize(Vec);
+f32 Vector_dot(s128, s128);
+void Matrix_construct(Matrix *);
+void Matrix_multiply(Matrix *, const Matrix *, const Matrix *);
+Matrix *Matrix_fromQuaternion(Matrix *, s128);
 }
 
 static inline void translate(Matrix &copy, Matrix &m, s128 position)
 {
-    func_00441F40(&m);
+    Matrix_construct(&m);
     Vec w;
     /* matching device: the two masked moves define all four lanes. */
     w = __builtin_mips5900_vmove(7, (Vec)position, w);
@@ -80,10 +80,10 @@ static inline Vec scale(Vec v, f32 k)
 /* The quaternion that turns the unit vector a onto the unit vector b. */
 static inline s128 between(s128 a, s128 b)
 {
-    f32 d = func_004748AC(a, b) + 1.0f;
+    f32 d = Vector_dot(a, b) + 1.0f;
     Vec cross = __builtin_mips5900_vopmsub(__builtin_mips5900_vopmula((Vec)a, (Vec)b), (Vec)b, (Vec)a);
     f32 len = __builtin_sqrtf(d + d);
-    return func_0044C3C8(raw(scale(cross, 1.0f / len)), len * 0.5f);
+    return simd_withW(raw(scale(cross, 1.0f / len)), len * 0.5f);
 }
 
 static inline f32 whole(f32 x)
@@ -96,7 +96,7 @@ static inline f32 whole(f32 x)
 
 static inline Entry *&at(Track *track, u32 i)
 {
-    func_0060DFF0(&track->first, i);
+    vector_checkIndex_RopeEntitySegment(&track->first, i);
     return track->first[i];
 }
 
@@ -106,16 +106,16 @@ extern "C" void VReleaseJumping_onPreDraw(VReleaseJumping *self)
     f32 time = self->time;
     Track *track = self->track;
     Matrix &out = track->matrix;
-    u32 i = func_0060DFA0(track, time);
+    u32 i = RopeEntity_getSegmentIndexAt(track, time);
     u32 next = i + 1;
     Entry *entry = at(track, i);
-    func_0060C088(&rotation, entry->transform);
-    Vec a = func_00468E24(&rotation, func_0044C3C8(entry->position, 1.0f));
+    RopeEntity_makeLineMatrix(&rotation, entry->transform);
+    Vec a = multiplyMatrixVector(&rotation, simd_withW(entry->position, 1.0f));
     Vec b;
     if (next < track->size()) {
         entry = at(track, next);
-        func_0060C088(&rotation, entry->transform);
-        b = func_00468E24(&rotation, func_0044C3C8(entry->position, 1.0f));
+        RopeEntity_makeLineMatrix(&rotation, entry->transform);
+        b = multiplyMatrixVector(&rotation, simd_withW(entry->position, 1.0f));
     } else {
         b = track->end;
     }
@@ -126,11 +126,11 @@ extern "C" void VReleaseJumping_onPreDraw(VReleaseJumping *self)
 
     s128 forward = m2c_ee_vec4_bits(0.0f, 0.0f, 1.0f, 1.0f);
     Track *line = self->track;
-    s128 direction = func_0044BE04(__builtin_mips5900_vsub(15, line->end, line->start, line->end));
+    s128 direction = simd_normalize(__builtin_mips5900_vsub(15, line->end, line->start, line->end));
     s128 q = between(forward, direction);
-    func_00441F40(&scratch);
-    rotation = *func_00359E74(&scratch, q);
-    func_00441F40(&result);
-    func_00441F70(&result, &base, &rotation);
+    Matrix_construct(&scratch);
+    rotation = *Matrix_fromQuaternion(&scratch, q);
+    Matrix_construct(&result);
+    Matrix_multiply(&result, &base, &rotation);
     out = result;
 }

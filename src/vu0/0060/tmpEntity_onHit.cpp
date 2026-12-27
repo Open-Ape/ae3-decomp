@@ -80,17 +80,17 @@ extern const u128 D_0071C780;
 extern const Pieces D_0071C7E0;
 extern const char D_0071C7F8[];
 Entity *getPlayer() throw();
-void func_00441F70(Matrix *, const void *, const Matrix *) throw();
-u128 func_0044BD3C(f32, f32, f32, f32) throw();
+void Matrix_multiply(Matrix *, const void *, const Matrix *) throw();
+u128 simd_Vector_make(f32, f32, f32, f32) throw();
 void PieceEntity_create(const Throw *, u128, u128) throw();
 void Octaword_fromText(Name *, const char *) throw();
-void func_00165518(Handle *, const Name *, u128, u128) throw();
+void effects_playScaled(Handle *, const Name *, u128, u128) throw();
 void Entity_kill(Entity *) throw();
 }
 
 static inline Vec4 Make(f32 x, f32 y, f32 z, f32 w)
 {
-    return Vec4(func_0044BD3C(x, y, z, w));
+    return Vec4(simd_Vector_make(x, y, z, w));
 }
 
 /* A scale matrix: the diagonal of the size and w = 1. */
@@ -108,7 +108,7 @@ static inline Matrix Scale(Vec4 size)
 static inline Matrix operator*(const Frame &a, const Matrix &b)
 {
     Matrix r;
-    func_00441F70(&r, &a, &b);
+    Matrix_multiply(&r, &a, &b);
     return r;
 }
 
@@ -139,7 +139,7 @@ extern "C" s32 tmpEntity_onHit(tmpEntity *self)
     Handle handle;
     Name name;
     Octaword_fromText(&name, D_0071C7F8);
-    func_00165518(&handle, &name, ((Frame *)self->matrix)->w.q, ((Vec4 *)&self->scale)->q);
+    effects_playScaled(&handle, &name, ((Frame *)self->matrix)->w.q, ((Vec4 *)&self->scale)->q);
     Entity_kill(self);
     return 1;
 }

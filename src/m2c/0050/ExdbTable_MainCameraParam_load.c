@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_MainCameraParam_load, ExdbTable_MainCameraParam_vtable, ExdbMainCameraParam_constructWithAllocator, ExdbMainCameraParam_getTypeName)

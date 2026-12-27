@@ -6,11 +6,11 @@ typedef struct {
     Team teams[5];
 } Object;
 
-extern char D_006B0AC0[], D_00703E70[], D_00703E80[];
+extern char ApeThrowRanking_vtable[], D_00703E70[], D_00703E80[];
 extern int sprintf(char *, const char *, ...);
-extern void *func_002716BC(void);
+extern void *getGameValues(void);
 extern void Octaword_fromText(Key *, const char *);
-extern void func_00371424(void *, Key *, int);
+extern void Variables_setNumber(void *, Key *, int);
 extern void _ZdlPv(void *);
 
 static inline __attribute__((always_inline)) void destroy(Object *p)
@@ -21,33 +21,36 @@ static inline __attribute__((always_inline)) void destroy(Object *p)
     char *row;
     void *archive, *second;
 
-    p->vtable = D_006B0AC0;
+    p->vtable = ApeThrowRanking_vtable;
     for (i = 0; i < 5; i++) {
         sprintf(name, D_00703E70, i + 1);
-        archive = func_002716BC();
+        archive = getGameValues();
         Octaword_fromText(&key, name);
         /* Keep the eight-byte stride separate from the 12-byte header. */
         row = (char *)p + (i << 3);
-        func_00371424(archive, &key, ((Team *)(row + 12))->record);
+        Variables_setNumber(archive, &key, ((Team *)(row + 12))->record);
         sprintf(name, D_00703E80, i + 1);
         pair = ((Team *)(row + 12))->left | ((unsigned)((Team *)(row + 12))->right << 16);
-        second = func_002716BC();
+        second = getGameValues();
         Octaword_fromText(&key, name);
-        func_00371424(second, &key, pair);
+        Variables_setNumber(second, &key, pair);
     }
 }
 
-void func_00305210(Object *p)
+/* Copy for derived classes: writes the five best throws and their teams back into the saved game values. */
+void ApeThrowRanking_destruct_base(Object *p)
 {
     destroy(p);
 }
 
-void func_00305308(Object *p)
+/* Writes the five best throws and their teams back into the saved game values when Ape Throw ends. */
+void ApeThrowRanking_destruct(Object *p)
 {
     destroy(p);
 }
 
-void func_00305400(Object *p)
+/* Writes the ranking back into the saved game values and frees its memory. */
+void ApeThrowRanking_delete(Object *p)
 {
     destroy(p);
     _ZdlPv(p);

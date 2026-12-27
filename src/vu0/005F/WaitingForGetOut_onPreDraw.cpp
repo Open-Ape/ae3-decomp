@@ -48,11 +48,11 @@ struct Player { u8 pad[0x30]; Vec position; };
 
 extern "C" {
 Player *getPlayer();
-u8 func_00381A78(s32 *);
-bool func_005F875C(Owner *);
-void func_00441F40(Matrix *);
-Matrix *func_00359E74(Matrix *, s128);
-void func_0028572C(s32, s128, const Matrix *, s128, Owner *, s32);
+u8 EntitySwitches_isSensorOn(s32 *);
+bool RangeCameraEntity_isPlayerNotRiding(Owner *);
+void Matrix_construct(Matrix *);
+Matrix *Matrix_fromQuaternion(Matrix *, s128);
+void collision_addBox(s32, s128, const Matrix *, s128, Owner *, s32);
 }
 
 static inline Vec MakeVec4(f32 x, f32 y, f32 z, f32 w)
@@ -70,8 +70,8 @@ static inline Vec sub(Vec a, Vec b) { return __builtin_mips5900_vsub(15, a, b, a
 static inline Matrix rotation(s128 q)
 {
     Matrix m;
-    func_00441F40(&m);
-    return *func_00359E74(&m, q);
+    Matrix_construct(&m);
+    return *Matrix_fromQuaternion(&m, q);
 }
 
 static inline void place(WaitingForGetOut *self, Owner *owner, const Vec &position, const Vec &target, m2c_ee_v4si d)
@@ -101,24 +101,24 @@ extern "C" void WaitingForGetOut_onPreDraw(WaitingForGetOut *self)
         Part *part = &owner->parts[self->index];
         place(self, owner, part->position, part->target, d);
     }
-    if (func_00381A78(&self->owner->timer) && func_005F875C(self->owner)) {
+    if (EntitySwitches_isSensorOn(&self->owner->timer) && RangeCameraEntity_isPlayerNotRiding(self->owner)) {
         Matrix m;
         s128 q = self->owner->volume.rot;
-        func_00441F40(&m);
-        body = *func_00359E74(&m, q);
+        Matrix_construct(&m);
+        body = *Matrix_fromQuaternion(&m, q);
         Owner *owner = self->owner;
         /* matching device: the size is read before the other arguments. */
         s128 size = owner->volume.size;
-        func_0028572C(1, owner->volume.pos, &body, size, owner, 99);
+        collision_addBox(1, owner->volume.pos, &body, size, owner, 99);
     }
     if (self->index != -1) {
         Part *part = &self->owner->parts[self->index];
         Volume *volumes[2] = { &part->body, &part->head };
-        if (func_005F875C(self->owner) && func_00381A78(&self->owner->timer)) {
+        if (RangeCameraEntity_isPlayerNotRiding(self->owner) && EntitySwitches_isSensorOn(&self->owner->timer)) {
             for (s32 i = 0; i < 2; i++) {
                 Owner *owner = self->owner;
                 Matrix m = rotation(volumes[i]->rot);
-                func_0028572C(1, volumes[i]->pos, &m, volumes[i]->size, owner, i + 0x50);
+                collision_addBox(1, volumes[i]->pos, &m, volumes[i]->size, owner, i + 0x50);
             }
         }
     }

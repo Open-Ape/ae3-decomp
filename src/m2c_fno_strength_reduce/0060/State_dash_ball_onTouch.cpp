@@ -23,13 +23,13 @@ struct Listener {
 };
 
 extern "C" {
-extern u128 D_0071BBC0;
-s32 func_0037A8AC(Listener *);
-void func_0060630C(Links *);
+extern u128 D_0071BBC0; /* "iDashBall" */
+s32 entity_existsAndIsPlayer(Listener *);
+void dashBallPart_clear(Links *);
 
 void State_dash_ball_onTouch(State_dash_ball *self, Listener *listener)
 {
-    if (!func_0037A8AC(listener))
+    if (!entity_existsAndIsPlayer(listener))
         return;
     Links *links = listener->vt[2](listener, D_0071BBC0);
     void *owner = self->owner;
@@ -42,7 +42,7 @@ void State_dash_ball_onTouch(State_dash_ball *self, Listener *listener)
             *(void **)((u8 *)links + (i << 2) + 8) = 0;
         } while (++i < 32);
     }
-    func_0060630C(links);
+    dashBallPart_clear(links);
     void **items = links->items;
     /* Reload the source owner after clearing the list. */
     void *current = self->owner;

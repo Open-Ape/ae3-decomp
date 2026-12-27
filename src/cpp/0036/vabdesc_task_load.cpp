@@ -16,61 +16,61 @@ extern s32 D_00697F10;
 extern Cache *D_006981D0;
 extern const char D_0072BFB4;    /* '\0' */
 extern const char D_00715418[]; /* "CVabdescTask::Load():" */
-void *func_001DD6B0() throw(); /* the default allocator for files */
-void func_001DD930(FileBuf *, const char *path, void *allocator, u8) throw(); /* reads a file */
-void func_001DDB60(FileBuf *) throw();                                        /* releases it */
+void *FileBuffer_getDefaultAllocator() throw(); /* the default allocator for files */
+void FileBuffer_construct(FileBuf *, const char *path, void *allocator, u8) throw(); /* reads a file */
+void FileBuffer_destruct(FileBuf *) throw();                                        /* releases it */
 /* matching device: operator new under its address name, so that it cannot throw here. */
-void *func_0041B800(u32 size) throw();
-void func_00361AD4(Sound *) throw(); /* the constructor */
-s32 func_0035FE34(Sound *) throw();
-s32 func_00360040(Sound *, const u8 *source, void *iopBuffer, s32 size) throw(); /* sends data to the IOP */
-s32 func_00360108(Sound *, s32 size, const char *name, s32) throw(); /* gets SPU memory; returns a handle */
-s32 func_00368C3C(Cache *, const u8 *source, s32 size) throw();
-s32 func_003704E8(s32 handle) throw();
-s32 func_00369918(s32) throw(); /* the address of a block of SPU memory */
-s32 func_003F6440(void *iopBuffer, s32 spuAddress, s32 size) throw(); /* starts a transfer; returns its number */
-int func_003F64B8(s32 transfer) throw(); /* is it running? */
-s32 func_00402E38(const u8 *header) throw(); /* opens a sound bank */
-s32 func_00402F18(s32 bank, s32 spuAddress) throw(); /* tells it where its samples are */
+void *operator_new(u32 size) throw();
+void Sound_construct(Sound *) throw(); /* the constructor */
+s32 Sound_createState(Sound *) throw();
+s32 Sound_sendToIop(Sound *, const u8 *source, void *iopBuffer, s32 size) throw(); /* sends data to the IOP */
+s32 Sound_createSpuMem(Sound *, s32 size, const char *name, s32) throw(); /* gets SPU memory; returns a handle */
+s32 SpuCache_loadAndWait(Cache *, const u8 *source, s32 size) throw();
+s32 SHandle_h2p(s32 handle) throw();
+s32 SpuMemTask_getAddress(s32) throw(); /* the address of a block of SPU memory */
+s32 sg2_transferIopToSpu(void *iopBuffer, s32 spuAddress, s32 size) throw(); /* starts a transfer; returns its number */
+int sg2_getTransferState(s32 transfer) throw(); /* is it running? */
+s32 vab_open(const u8 *header) throw(); /* opens a sound bank */
+s32 vab_setSpuAddress(s32 bank, s32 spuAddress) throw(); /* tells it where its samples are */
 s32 sceGsSyncV(s32) throw();
 void *sceSifAllocIopHeap(s32) throw();
 s32 sceSifFreeIopHeap(void *) throw();
 u32 strlen(const char *) throw();
 /* the string class of the C++ library */
-void func_00626FB0(String *, const String *) throw();
-String &func_00627600(String *, const char *, u32) throw();
-void func_00627128(String *, const char *, const Alloc *) throw();
-void func_00626D48(Rep *, Alloc *) throw();
-void func_00626C70(Alloc *) throw();
-void func_00626C68(String *) throw();
+void string_constructCopy(String *, const String *) throw();
+String &string_appendCharsN(String *, const char *, u32) throw();
+void string_constructWithCString(String *, const char *, const Alloc *) throw();
+void string_Rep_M_dispose(Rep *, Alloc *) throw();
+void allocator_destruct_Char(Alloc *) throw();
+void allocator_destruct_base_Char(String *) throw();
 }
 
 struct Sound { u8 unknown[0x34]; };
 
 struct String {
     char *p;
-    String(const char *s, const Alloc &a = Alloc()) { func_00627128(this, s, &a); }
-    String(const String &s) { func_00626FB0(this, &s); }
-    ~String() { Alloc a; func_00626D48((Rep *)p - 1, &a); func_00626C70(&a); func_00626C68(this); }
+    String(const char *s, const Alloc &a = Alloc()) { string_constructWithCString(this, s, &a); }
+    String(const String &s) { string_constructCopy(this, &s); }
+    ~String() { Alloc a; string_Rep_M_dispose((Rep *)p - 1, &a); allocator_destruct_Char(&a); allocator_destruct_base_Char(this); }
     const char *c_str() { p[((Rep *)p - 1)->len] = D_0072BFB4; return p; }
 } __attribute__((aligned(16)));
 
 static inline String operator+(const String &prefix, const char *suffix)
 {
     String name(prefix);
-    func_00627600(&name, suffix, strlen(suffix));
+    string_appendCharsN(&name, suffix, strlen(suffix));
     return name;
 }
 
 static inline Sound *getSound()
 {
     if (D_006B3EB0 == 0) {
-        Sound *sound = (Sound *)func_0041B800(sizeof(Sound));
-        func_00361AD4(sound);
+        Sound *sound = (Sound *)operator_new(sizeof(Sound));
+        Sound_construct(sound);
         D_006B3EB0 = sound;
     }
     if (D_00697F10 == 0)
-        func_0035FE34(D_006B3EB0);
+        Sound_createState(D_006B3EB0);
     return D_006B3EB0;
 }
 
@@ -93,21 +93,21 @@ enum { PART = 0x10000 };
 s32 CVabdescTask::Load(const u8 *header, const u8 *samples, s32 size, s32 kind, bool cached)
 {
     headerData = header;
-    bank = func_00402E38(header);
+    bank = vab_open(header);
     String name(D_00715418);
-    memory = func_00360108(getSound(), size, name.c_str(), kind);
+    memory = Sound_createSpuMem(getSound(), size, name.c_str(), kind);
     if (cached) {
-        func_00368C3C(D_006981D0, samples, size);
+        SpuCache_loadAndWait(D_006981D0, samples, size);
     } else if (samples != 0) {
         const u8 *source = samples;
         void *buffer = sceSifAllocIopHeap(PART);
         s32 left = size;
         s32 offset = 0;
         while (left > 0) {
-            func_00360040(getSound(), source, buffer, PART);
+            Sound_sendToIop(getSound(), source, buffer, PART);
             s32 part = left > PART ? PART : left;
-            s32 transfer = func_003F6440(buffer, func_00369918(func_003704E8(memory)) + offset, part);
-            while (func_003F64B8(transfer) != 0)
+            s32 transfer = sg2_transferIopToSpu(buffer, SpuMemTask_getAddress(SHandle_h2p(memory)) + offset, part);
+            while (sg2_getTransferState(transfer) != 0)
                 sceGsSyncV(0);
             source += part;
             offset += part;
@@ -115,36 +115,36 @@ s32 CVabdescTask::Load(const u8 *header, const u8 *samples, s32 size, s32 kind, 
         }
         sceSifFreeIopHeap(buffer);
     }
-    func_00402F18(bank, func_00369918(func_003704E8(memory)));
+    vab_setSpuAddress(bank, SpuMemTask_getAddress(SHandle_h2p(memory)));
     return bank;
 }
 
 s32 CVabdescTask::Load(const char *headerPath, const char *samplesPath, s32 kind)
 {
     FileBuf *file = new FileBuf;
-    func_001DD930(file, headerPath, func_001DD6B0(), 0);
+    FileBuffer_construct(file, headerPath, FileBuffer_getDefaultAllocator(), 0);
     header = file;
-    bank = func_00402E38(file->data);
+    bank = vab_open(file->data);
     FileBuf *samples = new FileBuf;
-    func_001DD930(samples, samplesPath, func_001DD6B0(), 0);
+    FileBuffer_construct(samples, samplesPath, FileBuffer_getDefaultAllocator(), 0);
     u32 size = samples->size;
     String name = String(D_00715418) + samplesPath;
-    memory = func_00360108(getSound(), size, name.c_str(), kind);
+    memory = Sound_createSpuMem(getSound(), size, name.c_str(), kind);
 
     void *buffer = sceSifAllocIopHeap(PART);
     const u8 *source = samples->data;
     u32 offset = 0;
     do {
-        func_00360040(getSound(), source, buffer, PART);
-        s32 transfer = func_003F6440(buffer, func_00369918(func_003704E8(memory)) + offset, PART);
-        while (func_003F64B8(transfer) != 0)
+        Sound_sendToIop(getSound(), source, buffer, PART);
+        s32 transfer = sg2_transferIopToSpu(buffer, SpuMemTask_getAddress(SHandle_h2p(memory)) + offset, PART);
+        while (sg2_getTransferState(transfer) != 0)
             sceGsSyncV(0);
         offset += PART;
         source += PART;
     } while (offset < samples->size);
     sceSifFreeIopHeap(buffer);
-    func_00402F18(bank, func_00369918(func_003704E8(memory)));
-    func_001DDB60(samples);
+    vab_setSpuAddress(bank, SpuMemTask_getAddress(SHandle_h2p(memory)));
+    FileBuffer_destruct(samples);
     operator delete(samples);
     return bank;
 }

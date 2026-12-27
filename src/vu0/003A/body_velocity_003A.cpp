@@ -5,10 +5,10 @@
 typedef float Vec __attribute__((vector_size(16)));
 
 struct Matrix;
-extern "C" void func_00441F40(Matrix *);
+extern "C" void Matrix_construct(Matrix *);
 struct Matrix {
     s128 x, y, z, w;
-    Matrix() { func_00441F40(this); }
+    Matrix() { Matrix_construct(this); }
 };
 
 /* Layout inferred from the integration steps and the two speed limits. */
@@ -21,8 +21,8 @@ struct Body {
 };
 
 extern "C" {
-void func_003A02D8(const Body *, Matrix *);
-Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
+void RigidBody_getMatrix(const Body *, Matrix *);
+Matrix *Matrix_multiply(Matrix *, const Matrix *, const Matrix *);
 }
 
 static inline Vec add(Vec a, Vec b) { return __builtin_mips5900_vadd(15, a, b, a); }
@@ -43,7 +43,7 @@ static inline f32 length(Vec v)
 static inline Matrix operator*(const Matrix &a, const Matrix &b)
 {
     Matrix m;
-    func_00441F70(&m, &a, &b);
+    Matrix_multiply(&m, &a, &b);
     return m;
 }
 
@@ -76,7 +76,9 @@ static inline bool longer(Vec v, f32 limit, f32 &size)
     return size > limit;
 }
 
-extern "C" void func_003A0328(Body *self, f32 dt)
+/* Turns the forces of this frame into speed and spin, not faster than the limits allow; called once per frame before
+ * the body moves. */
+extern "C" void RigidBody_updateVelocities(Body *self, f32 dt)
 {
     self->velocity = add(self->velocity, scale(self->force, dt));
     self->spin = add(self->spin, scale(self->spinForce, dt));
@@ -94,7 +96,7 @@ extern "C" void func_003A0328(Body *self, f32 dt)
 
     Matrix unused;
     Matrix turn;
-    func_003A02D8(self, &turn);
+    RigidBody_getMatrix(self, &turn);
     turn.w = m2c_ee_vec4_bits(0.0f, 0.0f, 0.0f, 1.0f);
     Matrix back = transpose(turn);
     Matrix world = turn * self->inertia * back;

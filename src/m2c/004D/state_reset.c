@@ -3,36 +3,39 @@ typedef struct { Quad slots[8]; float x, y; unsigned char flags[2]; } State;
 typedef struct { void *vtable; char pad[0x9C]; } Owner;
 extern State D_0073B3E0;
 extern int D_00647948;
-extern char D_006ADB60[], D_006A32A8[];
-extern void func_004DA704(State *);
-extern void func_004DB5F0(void *);
+extern char StageIntroEvent_vtable[], ModelEvent_vtable[];
+extern void StageIntroSettings_construct(State *);
+extern void DemoCameraPlayer_destruct(void *);
 extern void _ZdlPv(void *);
 
-void func_004DA748(Owner *self)
+/* Ends the intro of a stage: clears the stored settings and the pointer to the event and removes its camera. */
+void StageIntroEvent_destruct(Owner *self)
 {
     State empty;
-    self->vtable = D_006ADB60;
-    func_004DA704(&empty);
+    self->vtable = StageIntroEvent_vtable;
+    StageIntroSettings_construct(&empty);
     D_0073B3E0 = empty;
     D_00647948 = 0;
-    func_004DB5F0(self + 1);
-    self->vtable = D_006A32A8;
+    DemoCameraPlayer_destruct(self + 1);
+    self->vtable = ModelEvent_vtable;
 }
 
-void func_004DA804(Owner *self)
+/* Ends the intro of a stage as the destructor does and frees the event. */
+void StageIntroEvent_delete(Owner *self)
 {
     State empty;
-    self->vtable = D_006ADB60;
-    func_004DA704(&empty);
+    self->vtable = StageIntroEvent_vtable;
+    StageIntroSettings_construct(&empty);
     D_0073B3E0 = empty;
     D_00647948 = 0;
-    func_004DB5F0(self + 1);
-    self->vtable = D_006A32A8;
+    DemoCameraPlayer_destruct(self + 1);
+    self->vtable = ModelEvent_vtable;
     _ZdlPv(self);
     __asm__ volatile("");
 }
 
-void func_004DA704(State *state)
+/* Start values for the settings of a stage intro: no motions, both blend times one second. */
+void StageIntroSettings_construct(State *state)
 {
     /* Preserve the two-quadword temporary area in the retail frame. */
     Quad pair[2];
@@ -49,7 +52,8 @@ void func_004DA704(State *state)
     state->slots[6] = 0;
 }
 
-void func_004DAE44(State *state)
+/* Start values for the settings of a camera player: no motions, blend times of one second, no fades and no skipping. */
+void DemoCameraSettings_construct(State *state)
 {
     /* Preserve the two-quadword temporary area in the retail frame. */
     Quad pair[2];
@@ -80,16 +84,18 @@ typedef struct {
     char pad[15];
     int field440;
 } Context;
-extern char D_006ADC78[], D_006DFE88[];
-extern void func_0037C27C(Quad *);
-extern int func_0037BBAC(const char *);
+extern char DemoLauncherEvent_vtable[], D_006DFE88[];
+extern void luaParam_setNamespaceFromName(Quad *);
+extern int luaParam_getFlag(const char *);
 
-void func_004DB658(Context *self, const Config *config)
+/* Prepares the event of a demo launcher and reads "flg_copy_cam": whether the play camera takes over the last view of
+ * the demo. */
+void DemoLauncherEvent_construct(Context *self, const Config *config)
 {
     Quad key[2];
-    self->vtable = D_006ADC78;
+    self->vtable = DemoLauncherEvent_vtable;
     self->config = *config;
-    func_004DAE44(&self->state);
+    DemoCameraSettings_construct(&self->state);
     key[0] = config->key[0];
     key[1] = config->key[1];
     /* Keep the temporary key address in the first argument register. */
@@ -101,6 +107,6 @@ void func_004DB658(Context *self, const Config *config)
     self->field38C = 0;
     self->field390 = 0;
     self->field440 = 0;
-    func_0037C27C(ptr);
-    if (func_0037BBAC(D_006DFE88)) self->enabled = 1;
+    luaParam_setNamespaceFromName(ptr);
+    if (luaParam_getFlag(D_006DFE88)) self->enabled = 1;
 }

@@ -30,19 +30,19 @@ typedef struct {
 } Menu;
 
 extern "C" {
-void func_002D148C(void *, Tracks *, s32, s32);
-void func_002D15A8(void *, Tracks *, s32, s32);
-void func_002D1620(void *, Tracks *, s32, s32);
-void func_0038DA38(void *, s32, u32);
-void func_0038F180(void *, s32, f32);
-void func_0038F440(void *, s32, f32);
-void func_002D1648(void *ui, Tracks *tracks, Menu *menu);
+void mgsSaveScreen_showPlayTime(void *, Tracks *, s32, s32);
+void mgsSaveScreen_showClearCount(void *, Tracks *, s32, s32);
+void mgsSaveScreen_showDifficulty(void *, Tracks *, s32, s32);
+void Layout_setPictureFlags(void *, s32, u32);
+void Layout_setPicturePlaceFrame(void *, s32, f32);
+void Layout_setPictureOpacityFrame(void *, s32, f32);
+void mgsSaveScreen_drawList(void *ui, Tracks *tracks, Menu *menu);
 }
 
 static inline void setFrame(void *ui, Track& track, s32 frame)
 {
-    func_0038F180(ui, track.id, (f32)frame);
-    func_0038F440(ui, track.id, (f32)frame);
+    Layout_setPicturePlaceFrame(ui, track.id, (f32)frame);
+    Layout_setPictureOpacityFrame(ui, track.id, (f32)frame);
     track.frame = frame;
 }
 
@@ -55,49 +55,51 @@ static inline Tracks *cellAt(Tracks *tracks, s32 rowOffset, s32 columnOffset)
 
 static inline void setTime(void *ui, Tracks *cell, s32 frame)
 {
-    func_0038F180(ui, cell->times[0][0].id, (f32)frame);
-    func_0038F440(ui, cell->times[0][0].id, (f32)frame);
+    Layout_setPicturePlaceFrame(ui, cell->times[0][0].id, (f32)frame);
+    Layout_setPictureOpacityFrame(ui, cell->times[0][0].id, (f32)frame);
     cell->times[0][0].frame = frame;
 }
 
 static inline void setCount(void *ui, Tracks *cell, s32 frame)
 {
-    func_0038F180(ui, cell->counts[0][0].id, (f32)frame);
-    func_0038F440(ui, cell->counts[0][0].id, (f32)frame);
+    Layout_setPicturePlaceFrame(ui, cell->counts[0][0].id, (f32)frame);
+    Layout_setPictureOpacityFrame(ui, cell->counts[0][0].id, (f32)frame);
     cell->counts[0][0].frame = frame;
 }
 
 static inline void setMedal(void *ui, Tracks *cell, s32 frame)
 {
-    func_0038F180(ui, cell->medals[0][0].id, (f32)frame);
-    func_0038F440(ui, cell->medals[0][0].id, (f32)frame);
+    Layout_setPicturePlaceFrame(ui, cell->medals[0][0].id, (f32)frame);
+    Layout_setPictureOpacityFrame(ui, cell->medals[0][0].id, (f32)frame);
     cell->medals[0][0].frame = frame;
 }
 
-void func_002D1648(void *ui, Tracks *tracks, Menu *menu)
+/* Shows the opened list of save files for one frame, with play time, difficulty and number of clears of each file that
+ * is in use. */
+void mgsSaveScreen_drawList(void *ui, Tracks *tracks, Menu *menu)
 {
     for (s32 line = 0; line < 12; line++)
-        func_0038DA38(ui, tracks->lines[line].id, 8);
-    func_0038DA38(ui, tracks->title.id, 8);
+        Layout_setPictureFlags(ui, tracks->lines[line].id, 8);
+    Layout_setPictureFlags(ui, tracks->title.id, 8);
     for (s32 i = 0; i < 5; i++) {
         if (menu->records[i].used) {
-            func_002D148C(ui, tracks, i, menu->records[i].ticks);
-            func_002D15A8(ui, tracks, i, menu->records[i].count);
-            func_002D1620(ui, tracks, i, menu->records[i].rank);
+            mgsSaveScreen_showPlayTime(ui, tracks, i, menu->records[i].ticks);
+            mgsSaveScreen_showClearCount(ui, tracks, i, menu->records[i].count);
+            mgsSaveScreen_showDifficulty(ui, tracks, i, menu->records[i].rank);
             for (s32 j = 0; j < 6; j++) {
                 setTime(ui, cellAt(tracks, i * sizeof(tracks->times[0]), j * sizeof(Track)), 15);
-                func_0038DA38(ui, tracks->times[i][j].id, 8);
+                Layout_setPictureFlags(ui, tracks->times[i][j].id, 8);
                 if (j < 2) {
                     if (menu->records[i].count) {
                         setCount(ui, cellAt(tracks, i * sizeof(tracks->counts[0]), j * sizeof(Track)), 15);
-                        func_0038DA38(ui, tracks->counts[i][j].id, 8);
+                        Layout_setPictureFlags(ui, tracks->counts[i][j].id, 8);
                     }
                     setMedal(ui, cellAt(tracks, i * sizeof(tracks->medals[0]), j * sizeof(Track)), 15);
-                    func_0038DA38(ui, tracks->medals[i][j].id, 8);
+                    Layout_setPictureFlags(ui, tracks->medals[i][j].id, 8);
                 }
             }
             setFrame(ui, tracks->ranks[i], 15);
-            func_0038DA38(ui, tracks->ranks[i].id, 8);
+            Layout_setPictureFlags(ui, tracks->ranks[i].id, 8);
         }
     }
 }

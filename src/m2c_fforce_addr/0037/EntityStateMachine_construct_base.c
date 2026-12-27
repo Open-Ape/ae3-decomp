@@ -4,9 +4,9 @@
 void *_Znwj(unsigned);
 void Octaword_fromText(void *, const char *);
 void EntityState_construct_base(void *, void *);
-void func_004C7480(void *, unsigned);
-void func_004C8C6C(char *);
-extern M2C_UNK VIdleState_006B4540_vtable;
+void deque_initializeMap_Octaword(void *, unsigned);
+void deque_constructIterator_Octaword(char *);
+extern M2C_UNK VIdleState_vtable;
 extern const char D_007191E0[];
 
 void EntityStateMachine_construct_base(void *arg0) {
@@ -24,12 +24,12 @@ void EntityStateMachine_construct_base(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x24) = 0;
     M2C_FIELD(arg0, s32 *, 0x28) = 0;
     M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-    func_004C8C6C(arg0 + 0x30);
-    func_004C7480(arg0 + 0x18, 0);
+    deque_constructIterator_Octaword(arg0 + 0x30);
+    deque_initializeMap_Octaword(arg0 + 0x18, 0);
     M2C_FIELD(arg0, s8 *, 4) = 0;
     object = _Znwj(0x40);
     Octaword_fromText(frame.name, D_007191E0);
     EntityState_construct_base(object, frame.name);
     M2C_FIELD(arg0, M2C_UNK ***, 0x14) = object;
-    *object = &VIdleState_006B4540_vtable;
+    *object = &VIdleState_vtable;
 }

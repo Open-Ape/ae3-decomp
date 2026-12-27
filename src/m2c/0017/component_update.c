@@ -1,22 +1,23 @@
-typedef struct { int pad[2]; char *data; } Owner;
-void func_0017D92C(void *);
-void func_00199AE0(void *);
-void func_00199EA4(void *);
-void func_0019A108(void *);
-void func_001A7134(void *);
-void func_0019A4C4(void *);
+#include "game/enemies/GroundBehavior.h"
+void Zenmai_update(void *);
+void enemy_Drill_update(void *);
+void enemy_Scope_update(void *);
+void enemy_Punch_update(void *);
+void enemy_Propel_update(void *);
+void enemy_Flame_update(void *);
 
-void func_00174CB0(Owner *p)
+/* Runs the windup key and other component updates after the current state's update. */
+void GroundBehavior_updateComponents(GroundBehavior *p)
 {
     int i;
-    func_0017D92C(p->data + 0x610);
+    Zenmai_update((char *)p->actor + 0x610);
     for (i = 0; i < 2; i++)
-        func_00199AE0(p->data + i * 0x1C + 0x6E0);
-    func_00199EA4(p->data + 0x720);
-    func_0019A108(p->data + 0x780);
+        enemy_Drill_update((char *)p->actor + i * 0x1C + 0x6E0);
+    enemy_Scope_update((char *)p->actor + 0x720);
+    enemy_Punch_update((char *)p->actor + 0x780);
     for (i = 0; i < 3; i++)
-        func_001A7134(p->data + i * 0x60 + 0x790);
-    func_0019A4C4(p->data + 0x8B0);
+        enemy_Propel_update((char *)p->actor + i * 0x60 + 0x790);
+    enemy_Flame_update((char *)p->actor + 0x8B0);
     /* The EE caller returns here instead of tail-calling the final update. */
     __asm__ volatile("" ::: "memory");
 }

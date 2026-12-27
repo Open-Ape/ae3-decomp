@@ -21,33 +21,33 @@ typedef struct {
 } Timer;
 
 /* matching device: the pointer types are inferred here; the definitions use other types. */
-void func_0038D9CC(void *, s32);
-void func_0038DAC8(void *, s32, s32);
-void func_0038DBF8(void *, f32, u8);
-void func_0038EBB8(void *, f32, f32);
-void func_0038EFC8(void *, f32);
-void func_0038F028(void *, s32, f32);
-void func_0038F5D4(void *, s32, f32);
+void Layout_setFlags(void *, s32);
+void Layout_clearPictureFlags(void *, s32, s32);
+void Layout_setOpacity(void *, f32, u8);
+void Layout_setOffset(void *, f32, f32);
+void Layout_setFrame(void *, f32);
+void Layout_setPictureFrame(void *, s32, f32);
+void Layout_setPictureTextureFrame(void *, s32, f32);
 
 /* Draws the cinema clock: tens of seconds, seconds and tenths, up to 15 seconds. */
-void func_0013273C(Timer *timer, f32 x, f32 y, f32 alpha) {
+void CinemaClock_draw(Timer *timer, f32 x, f32 y, f32 alpha) {
     f32 progress = timer->speed / timer->length;
     s32 frame;
     s32 seconds;
 
-    func_0038D9CC(timer->group, 8);
-    func_0038EBB8(timer->group, x, y);
-    func_0038DBF8(timer->group, alpha, 0);
-    func_0038EFC8(timer->group, progress);
+    Layout_setFlags(timer->group, 8);
+    Layout_setOffset(timer->group, x, y);
+    Layout_setOpacity(timer->group, alpha, 0);
+    Layout_setFrame(timer->group, progress);
     if (timer->frame > 0) {
-        func_0038F028(timer->group, timer->start_mark, timer->anim_frame);
+        Layout_setPictureFrame(timer->group, timer->start_mark, timer->anim_frame);
     } else {
-        func_0038DAC8(timer->group, timer->start_mark, 8);
+        Layout_clearPictureFlags(timer->group, timer->start_mark, 8);
     }
     if (timer->frame < 900) {
-        func_0038F028(timer->group, timer->end_mark, timer->anim_frame);
+        Layout_setPictureFrame(timer->group, timer->end_mark, timer->anim_frame);
     } else {
-        func_0038DAC8(timer->group, timer->end_mark, 8);
+        Layout_clearPictureFlags(timer->group, timer->end_mark, 8);
     }
     if (timer->anim_frame >= timer->anim_length) {
         timer->anim_frame = 0.0f;
@@ -58,8 +58,8 @@ void func_0013273C(Timer *timer, f32 x, f32 y, f32 alpha) {
     if (frame >= 899) {
         frame = 900;
     }
-    func_0038F5D4(timer->group, timer->tens, frame / 600);
+    Layout_setPictureTextureFrame(timer->group, timer->tens, frame / 600);
     seconds = frame / 60;
-    func_0038F5D4(timer->group, timer->seconds, seconds % 10);
-    func_0038F5D4(timer->group, timer->tenths, (s32)((frame * 0.0166666657f - seconds) * 10.0f));
+    Layout_setPictureTextureFrame(timer->group, timer->seconds, seconds % 10);
+    Layout_setPictureTextureFrame(timer->group, timer->tenths, (s32)((frame * 0.0166666657f - seconds) * 10.0f));
 }

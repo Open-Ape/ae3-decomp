@@ -10,7 +10,8 @@ static inline Vec4Bits packVector(float x, float y, float z, float w)
 
 extern Vec4Bits D_00730DC0, D_00730DD0;
 
-void func_0014BA98(int init, int priority)
+/* Fills the start and end point of the camera glide for the removal screen at program start. */
+void castRemoval_initStatics(int init, int priority)
 {
     if (!((priority ^ 0xFFFF) | (init ^ 1))) {
         D_00730DC0 = packVector(0, 14, 100, 0);
@@ -20,24 +21,10 @@ void func_0014BA98(int init, int priority)
 
 extern Vec4Bits D_00745280;
 
-void func_00383610(int init, int priority)
+/* Sets the constant step of 2.5 units downwards per frame with which a stone falls; runs once at the start of the game. */
+void stone_initStatics(int init, int priority)
 {
     if (!((priority ^ 0xFFFF) | (init ^ 1))) {
         D_00745280 = packVector(0, -2.5, 0, 0);
     }
-}
-
-typedef struct { void *table; int value; char flag; } Obj22E144;
-extern Obj22E144 D_00647C98;
-extern char D_006AE8C8[], D_006AE6C8[];
-
-void func_0022E144(int init, int priority)
-{
-    if (!((priority ^ 0xFFFF) | (init ^ 1))) {
-        D_00647C98.table = D_006AE8C8;
-        D_00647C98.value = 0;
-        D_00647C98.flag = 0;
-    }
-    if (!((priority ^ 0xFFFF) | init))
-        D_00647C98.table = D_006AE6C8;
 }

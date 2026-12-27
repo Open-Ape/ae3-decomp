@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_AnimAttribute_load, ExdbTable_AnimAttribute_vtable, ExdbAnimAttribute_constructWithAllocator, ExdbAnimAttribute_getTypeName)

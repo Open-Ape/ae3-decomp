@@ -12,87 +12,87 @@ typedef struct {
 
 unsigned char *D_0072C618;
 int D_0072C61C;
-void func_004037C0(int);
-Player *func_00403410(int);
-void func_003FAB98(int);
-void func_003FF3D0(int, int);
+void sh_assertValid(int);
+Player *sh_getPointer(int);
+void Sg2Midi_updateChannelMix(int);
+void Sg2Slot_releaseHeld(int, int);
 
-void func_003FA290(void)
+void Sg2Midi_ControlChange_volume(void)
 {
     int ch = D_0072C618[0];
     ch &= 15;
-    Player *p = func_00403410(D_0072C61C);
+    Player *p = sh_getPointer(D_0072C61C);
     p->channels[ch].word[2] = D_0072C618[2];
-    func_003FAB98(ch);
+    Sg2Midi_updateChannelMix(ch);
 }
 
-void func_003FA2E0(void)
+void Sg2Midi_ControlChange_pan(void)
 {
     int ch = D_0072C618[0];
     ch &= 15;
-    Player *p = func_00403410(D_0072C61C);
+    Player *p = sh_getPointer(D_0072C61C);
     p->channels[ch].word[0] = D_0072C618[2];
-    func_003FAB98(ch);
+    Sg2Midi_updateChannelMix(ch);
 }
 
-void func_003FA330(void)
+void Sg2Midi_ControlChange_expression(void)
 {
     int ch = D_0072C618[0];
     ch &= 15;
-    Player *p = func_00403410(D_0072C61C);
+    Player *p = sh_getPointer(D_0072C61C);
     p->channels[ch].word[5] = D_0072C618[2];
-    func_003FAB98(ch);
+    Sg2Midi_updateChannelMix(ch);
 }
 
-void func_003FA408(void)
+void Sg2Midi_ControlChange_portamentoSwitch(void)
 {
-    func_004037C0(D_0072C61C);
-    Player *p = func_00403410(D_0072C61C);
+    sh_assertValid(D_0072C61C);
+    Player *p = sh_getPointer(D_0072C61C);
     int ch = D_0072C618[0];
     ch &= 15;
     p->channels[ch].word[11] = D_0072C618[2];
 }
 
-void func_003FA5F8(void)
+void Sg2Midi_ControlChange_reverbDepth(void)
 {
-    func_004037C0(D_0072C61C);
-    Player *p = func_00403410(D_0072C61C);
+    sh_assertValid(D_0072C61C);
+    Player *p = sh_getPointer(D_0072C61C);
     int ch = D_0072C618[0];
     ch &= 15;
     p->channels[ch].word[6] = D_0072C618[2];
 }
 
-void func_003FA6F0(void)
+void Sg2Midi_ControlChange_parameterLow(void)
 {
-    func_004037C0(D_0072C61C);
-    Player *p = func_00403410(D_0072C61C);
+    sh_assertValid(D_0072C61C);
+    Player *p = sh_getPointer(D_0072C61C);
     int ch = D_0072C618[0];
     ch &= 15;
     p->channels[ch].byte[89] = D_0072C618[2];
 }
 
-void func_003FA738(void)
+void Sg2Midi_ControlChange_parameterHigh(void)
 {
-    func_004037C0(D_0072C61C);
-    Player *p = func_00403410(D_0072C61C);
+    sh_assertValid(D_0072C61C);
+    Player *p = sh_getPointer(D_0072C61C);
     int ch = D_0072C618[0];
     ch &= 15;
     p->channels[ch].byte[88] = D_0072C618[2];
 }
 
-void func_003FA0A0(void)
+void Sg2Midi_ControlChange_portamentoTime(void)
 {
-    func_004037C0(D_0072C61C);
-    Player *p = func_00403410(D_0072C61C);
+    sh_assertValid(D_0072C61C);
+    Player *p = sh_getPointer(D_0072C61C);
     int ch = D_0072C618[0];
     ch &= 15;
     p->channels[ch].scalar[12] = D_0072C618[2] * 0.08333333f;
 }
 
-void func_003FA4B8(void)
+void Sg2Midi_ControlChange_decayRate(void)
 {
-    func_004037C0(D_0072C61C);
-    Player *p = func_00403410(D_0072C61C);
+    sh_assertValid(D_0072C61C);
+    Player *p = sh_getPointer(D_0072C61C);
     int ch = D_0072C618[0];
     ch &= 15;
     if (D_0072C618[2] > 15)
@@ -100,10 +100,10 @@ void func_003FA4B8(void)
     p->channels[ch].half[41] = (D_0072C618[2] << 1) & 0xF0;
 }
 
-void func_003FA520(void)
+void Sg2Midi_ControlChange_releaseRate(void)
 {
-    func_004037C0(D_0072C61C);
-    Player *p = func_00403410(D_0072C61C);
+    sh_assertValid(D_0072C61C);
+    Player *p = sh_getPointer(D_0072C61C);
     int ch = D_0072C618[0];
     ch &= 15;
     if (D_0072C618[2] > 31)
@@ -116,10 +116,10 @@ void func_003FA520(void)
     p->channels[ch].half[43] = bits & 31;
 }
 
-void func_003FA588(void)
+void Sg2Midi_ControlChange_attackRate(void)
 {
-    func_004037C0(D_0072C61C);
-    Player *p = func_00403410(D_0072C61C);
+    sh_assertValid(D_0072C61C);
+    Player *p = sh_getPointer(D_0072C61C);
     int ch = D_0072C618[0];
     ch &= 15;
     if (D_0072C618[2] > 127)
@@ -127,24 +127,24 @@ void func_003FA588(void)
     p->channels[ch].half[40] = (D_0072C618[2] << 8) & 0x7F00;
 }
 
-void func_003FA390(void)
+void Sg2Midi_ControlChange_sustainPedal(void)
 {
     int ch = D_0072C618[0];
     ch &= 15;
-    func_004037C0(D_0072C61C);
-    Player *p = func_00403410(D_0072C61C);
+    sh_assertValid(D_0072C61C);
+    Player *p = sh_getPointer(D_0072C61C);
     if (D_0072C618[2] < 126) {
         p->channels[ch].word[9] = 0;
-        func_003FF3D0(p->owner, ch);
+        Sg2Slot_releaseHeld(p->owner, ch);
     } else {
         p->channels[ch].word[9] = 1;
     }
 }
 
-void func_003FA450(void)
+void Sg2Midi_ControlChange_sustainRate(void)
 {
-    func_004037C0(D_0072C61C);
-    Player *p = func_00403410(D_0072C61C);
+    sh_assertValid(D_0072C61C);
+    Player *p = sh_getPointer(D_0072C61C);
     int ch = D_0072C618[0] & 15;
     int value = D_0072C618[2] * 2 - 128;
     if (value < 0)
@@ -153,42 +153,42 @@ void func_003FA450(void)
 }
 
 int D_0072C614;
-void func_003F9158(int, int, int, int);
-void func_003F6540(int, int);
-void func_003F65A8(int, int);
-void func_003F6698(int, int);
-void func_003F6700(int, int);
-void func_003F6768(int);
+void Sg2Mod_setParam(int, int, int, int);
+void Sg2Reverb_setMode(int, int);
+void Sg2Reverb_setDepth(int, int);
+void Sg2Reverb_setDelay(int, int);
+void Sg2Reverb_setFeedback(int, int);
+void Sg2Reverb_apply(int);
 
-void func_003FA100(void)
+void Sg2Midi_ControlChange_dataEntry(void)
 {
-    func_004037C0(D_0072C61C);
-    Player *p = func_00403410(D_0072C61C);
+    sh_assertValid(D_0072C61C);
+    Player *p = sh_getPointer(D_0072C61C);
     int ch = D_0072C618[0] & 15;
     signed char *params = (signed char *)&p->channels[ch].byte[88];
     p->channels[ch].byte[90] = D_0072C618[2];
     switch (params[0]) {
     case 0:
         switch (params[1]) {
-        case 0: func_003F6540(0, params[2]); break;
-        case 1: func_003F65A8(0, params[2]); break;
-        case 2: func_003F6698(0, params[2]); break;
-        case 3: func_003F6700(0, params[2]); break;
-        case 127: func_003F6768(0); break;
+        case 0: Sg2Reverb_setMode(0, params[2]); break;
+        case 1: Sg2Reverb_setDepth(0, params[2]); break;
+        case 2: Sg2Reverb_setDelay(0, params[2]); break;
+        case 3: Sg2Reverb_setFeedback(0, params[2]); break;
+        case 127: Sg2Reverb_apply(0); break;
         }
         break;
     case 1:
         switch (params[1]) {
-        case 0: func_003F6540(1, params[2]); break;
-        case 1: func_003F65A8(1, params[2]); break;
-        case 2: func_003F6698(1, params[2]); break;
-        case 3: func_003F6700(1, params[2]); break;
-        case 127: func_003F6768(1); break;
+        case 0: Sg2Reverb_setMode(1, params[2]); break;
+        case 1: Sg2Reverb_setDepth(1, params[2]); break;
+        case 2: Sg2Reverb_setDelay(1, params[2]); break;
+        case 3: Sg2Reverb_setFeedback(1, params[2]); break;
+        case 127: Sg2Reverb_apply(1); break;
         }
         break;
     case 2:
         if (!params[1])
-            func_003F9158(D_0072C614, 0x800, params[2], 0);
+            Sg2Mod_setParam(D_0072C614, 0x800, params[2], 0);
         break;
     }
 }

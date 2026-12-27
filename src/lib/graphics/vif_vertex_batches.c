@@ -7,9 +7,9 @@ typedef union {
 } Qword;
 
 extern const u8 D_007207D0[], D_00720A70[];
-void func_003B18B8(u64 *packet, u8 alternate);
-void func_003BDC50(void *dst, const void *src);
-u32 *func_003B1C18(u32 *out, const u8 *marked, s32 count);
+void i3dStripBatch_addSetup(u64 *packet, u8 alternate);
+void I3dMatrix_copy(void *dst, const void *src);
+u32 *i3dStripBatch_packIndices(u32 *out, const u8 *marked, s32 count);
 
 static inline u64 vif_pair(u32 a, u32 b)
 {
@@ -41,16 +41,16 @@ static inline void copy(Qword *p, s32 offset, const u128 *src, s32 count)
 
 /* Build one batch of up to 20 vertices with room for its streams in the packet. A stream without
    data keeps its space, and without texture coordinates the chain skips theirs. */
-Qword *func_003B18F0(Qword *p, const void *matrix, u32 count, u8 textured, const u128 *tex,
+Qword *i3dStripBatch_buildCopied(Qword *p, const void *matrix, u32 count, u8 textured, const u128 *tex,
                      const u128 *colors, const u128 *points, const u8 *marked)
 {
     Qword *matrix_data, *tex_tag, *color_tag, *index_tag;
 
-    func_003B18B8(p->dw, textured);
+    i3dStripBatch_addSetup(p->dw, textured);
     emit(&p[1], 0, 0x10000000, 4, count, 0x6C048006);
     matrix_data = &p[2];
     if (matrix)
-        func_003BDC50(matrix_data, matrix);
+        I3dMatrix_copy(matrix_data, matrix);
     emit(&p[6], (u32)&p[27], 0x20000000, count + 1, 0, (count << 16) | 0x6C0001DC);
     if (points)
         copy(p, 7, points, count);
@@ -75,7 +75,7 @@ Qword *func_003B18F0(Qword *p, const void *matrix, u32 count, u8 textured, const
     } else {
         u32 qwc = (count + 3) / 4;
         emit(index_tag, (u32)&p[75], 0x20000000, qwc, 0, (qwc << 18) | 0x65008050);
-        func_003B1C18(p[70].w, marked, count);
+        i3dStripBatch_packIndices(p[70].w, marked, count);
     }
     emit(&p[75], (u32)(textured ? D_00720A70 + 0x40 : D_00720A70), 0x30000000, 4, 0x68048000, 0x190);
     p[76].dw[0] = 0x60000000;
@@ -85,11 +85,11 @@ Qword *func_003B18F0(Qword *p, const void *matrix, u32 count, u8 textured, const
 
 /* Reference the vertex streams of one batch in place and end the chain with DMA RET.
    Without texture coordinates the third tag skips to the next one. */
-Qword *func_003B1C80(Qword *p, u32 matrix, u32 count, u32 tex, u32 colors, u32 points, u32 marked)
+Qword *i3dStripBatch_buildReferenced(Qword *p, u32 matrix, u32 count, u32 tex, u32 colors, u32 points, u32 marked)
 {
     Qword *tex_tag, *color_tag, *index_tag;
 
-    func_003B18B8(p->dw, tex != 0);
+    i3dStripBatch_addSetup(p->dw, tex != 0);
     emit(&p[1], matrix, 0x30000000, 4, count, 0x6C048006);
     emit(&p[2], points, 0x30000000, count, 0, (count << 16) | 0x6C0001DC);
     tex_tag = &p[3];

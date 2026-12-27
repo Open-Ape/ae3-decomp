@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/objects/LaserState.h"
 
 void Octaword_fromText(void *, void *);
 void EntityState_construct_base(void *, void *);
@@ -7,17 +8,17 @@ void Timer_set(void *, f32);
 extern M2C_UNK LaserState_vtable;
 extern M2C_UNK D_00718C68;
 
-void LaserState_construct(void *arg0) {
+void LaserState_construct(LaserState *self) {
     u8 sp[32];
     Octaword_fromText(sp, &D_00718C68);
-    EntityState_construct_base(arg0, sp);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &LaserState_vtable;
-    Timer_set(arg0 + 0x40, 0.0f);
-    Timer_set(arg0 + 0x4C, 0.0f);
-    Timer_set(arg0 + 0x50, 0.0f);
-    M2C_FIELD(arg0, s32 *, 0x5C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    M2C_FIELD(arg0, s8 *, 0x48) = 0;
-    M2C_FIELD(arg0, s32 *, 0x58) = 0;
-    M2C_FIELD(arg0, s32 *, 0x54) = 1;
+    EntityState_construct_base(self, sp);
+    self->vtable = &LaserState_vtable;
+    Timer_set((u8 *)self + 0x40, 0.0f);
+    Timer_set(&self->unknown_4C, 0.0f);
+    Timer_set(&self->clock, 0.0f);
+    self->count = 0;
+    self->unknown_44 = 0;
+    self->unknown_48 = 0;
+    self->frame = 0;
+    self->unknown_54 = 1;
 }

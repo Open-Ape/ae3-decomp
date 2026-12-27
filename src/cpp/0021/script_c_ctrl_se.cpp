@@ -39,7 +39,7 @@ void lua_pushlightuserdata(lua_State *, void *);
 
 extern const char D_006E0AB8[], D_006E2D90[], D_006E2DF0[];
 extern const Key D_006E2DD0;
-void *func_00373264(void *, void *, f32);
+void *OrderSe_create(void *, void *, f32);
 
 s32 script_c_ctrl_se(lua_State *L)
 {
@@ -62,7 +62,7 @@ s32 script_c_ctrl_se(lua_State *L)
             lua_settop(L, -2);
         }
     }
-    lua_pushlightuserdata(L, func_00373264(&name, &other, scale));
+    lua_pushlightuserdata(L, OrderSe_create(&name, &other, scale));
     return 1;
 }
 }

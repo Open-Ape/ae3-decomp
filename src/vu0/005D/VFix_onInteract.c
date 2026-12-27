@@ -14,8 +14,8 @@ struct Target { Callback *vt; };
 typedef struct { Target *target; s32 value; } Record;
 typedef struct { Record *items; s32 count; u8 status; u8 pad[7]; } Results;
 
-void func_0028552C(Results *, s128, f32, Model *, u8);
-void func_0044BE94(Results *);
+void FoundObjects_constructInSphere(Results *, s128, f32, Model *, u8);
+void EntityHitList_destruct(Results *);
 
 void VFix_onInteract(VFix *self)
 {
@@ -28,7 +28,7 @@ void VFix_onInteract(VFix *self)
     acc = __builtin_mips5900_vmaddbc(15, acc, y, unit, 2, y);
     acc = __builtin_mips5900_vmaddbc(15, acc, z, unit, 4, z);
     Vec pos = __builtin_mips5900_vmaddbc(15, acc, model->row[3], unit, 8, model->row[3]);
-    func_0028552C(&results, (s128)pos, 10.0f, model, 1);
+    FoundObjects_constructInSphere(&results, (s128)pos, 10.0f, model, 1);
 
     s32 i = 0;
     while (i < results.count) {
@@ -53,5 +53,5 @@ void VFix_onInteract(VFix *self)
         Vec point = __builtin_mips5900_vmaddbc(15, sum, odd, unit, 8, odd);
         vt[5](target, source, 0, value, (s128)point);
     }
-    func_0044BE94(&results);
+    EntityHitList_destruct(&results);
 }

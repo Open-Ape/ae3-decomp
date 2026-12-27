@@ -1,20 +1,14 @@
 #include "quadword_pair.h"
-
-typedef struct {
-    void *vtable;
-    u8 pad04[0xBC];
-    s32 handles[3];
-    u8 memberCC[1];
-} MGSMMissileEntity;
+#include "game/entity/MGSMMissileEntity.h"
 
 extern s32 MGSMMissileEntity_vtable;
 extern s32 Entity_vtable;
 extern QuadwordPair D_006FB5B0;
-s32 func_001651E4(void *);
-void func_00165220(void *);
-void *func_00281870(void);
-s32 func_0028197C(void *, const QuadwordPair *);
-void func_002801EC(s32, s32);
+s32 EffectHandle_isAlive(void *);
+void EffectHandle_remove(void *);
+void *getSceneManager(void);
+s32 SceneManager_find(void *, const QuadwordPair *);
+void Scene_deleteModel(s32, s32);
 void _ZdlPv(void *);
 
 static inline __attribute__((always_inline)) void release_handles(MGSMMissileEntity *object)
@@ -24,18 +18,18 @@ static inline __attribute__((always_inline)) void release_handles(MGSMMissileEnt
     void *context;
 
     object->vtable = &MGSMMissileEntity_vtable;
-    if (func_001651E4(object->memberCC))
-        func_00165220(object->memberCC);
+    if (EffectHandle_isAlive((u8 *)&object->jet.id))
+        EffectHandle_remove((u8 *)&object->jet.id);
 
-    context = func_00281870();
+    context = getSceneManager();
     key = D_006FB5B0;
-    group = func_0028197C(context, &key);
-    if (object->handles[0])
-        func_002801EC(group, object->handles[0]);
-    if (object->handles[1])
-        func_002801EC(group, object->handles[1]);
-    if (object->handles[2])
-        func_002801EC(group, object->handles[2]);
+    group = SceneManager_find(context, &key);
+    if (((s32 *)&object->missileModel)[0])
+        Scene_deleteModel(group, ((s32 *)&object->missileModel)[0]);
+    if (((s32 *)&object->missileModel)[1])
+        Scene_deleteModel(group, ((s32 *)&object->missileModel)[1]);
+    if (((s32 *)&object->missileModel)[2])
+        Scene_deleteModel(group, ((s32 *)&object->missileModel)[2]);
     object->vtable = &Entity_vtable;
 }
 

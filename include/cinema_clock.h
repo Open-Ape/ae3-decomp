@@ -13,7 +13,7 @@ typedef struct {
     int frame;
     int unk14;
 #ifndef VERSION_SCPS_15096
-    /* The frame with a fraction. func_001306F0 needs it for a screen with 50 pictures in a second, which the Japanese
+    /* The frame with a fraction. FilmList_stepPlayback needs it for a screen with 50 pictures in a second, which the Japanese
        version does not know. */
     f32 position;
 #endif

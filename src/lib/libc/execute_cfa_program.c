@@ -71,21 +71,21 @@ static inline int read_1u(const void *p) { return *(const unsigned char *)p; }
 static inline int read_2u(const void *p) { const union unaligned *up = p; return up->u2; }
 static inline unsigned int read_4u(const void *p) { const union unaligned *up = p; return up->u4; }
 
-extern void func_00428B28(void) __attribute__((noreturn));
-extern const unsigned char *read_uleb128_00424628(const unsigned char *p, _Unwind_Word *val);
-extern const unsigned char *read_sleb128_00424660(const unsigned char *p, _Unwind_Sword *val);
-extern _Unwind_Ptr base_of_encoded_value(unsigned char encoding, struct _Unwind_Context *context);
-extern const unsigned char *read_encoded_value_with_base_004246B8(unsigned char encoding, _Unwind_Ptr base, const unsigned char *p,
+extern void abort(void) __attribute__((noreturn));
+extern const unsigned char *read_uleb128_unwind(const unsigned char *p, _Unwind_Word *val);
+extern const unsigned char *read_sleb128_unwind(const unsigned char *p, _Unwind_Sword *val);
+extern _Unwind_Ptr base_of_encoded_value_unwind(unsigned char encoding, struct _Unwind_Context *context);
+extern const unsigned char *read_encoded_value_with_base_unwind(unsigned char encoding, _Unwind_Ptr base, const unsigned char *p,
                                           _Unwind_Ptr *val);
 
-#define read_uleb128 read_uleb128_00424628
-#define read_sleb128 read_sleb128_00424660
-#define abort func_00428B28
+#define read_uleb128 read_uleb128_unwind
+#define read_sleb128 read_sleb128_unwind
+#define abort abort
 
 static inline const unsigned char *read_encoded_value(struct _Unwind_Context *context, unsigned char encoding,
                                                       const unsigned char *p, _Unwind_Ptr *val)
 {
-    return read_encoded_value_with_base_004246B8(encoding, base_of_encoded_value(encoding, context), p, val);
+    return read_encoded_value_with_base_unwind(encoding, base_of_encoded_value_unwind(encoding, context), p, val);
 }
 
 enum {

@@ -15,15 +15,15 @@ extern "C" {
 extern const s128 D_006F9930;
 extern s64 D_006A2F28;
 extern Candidate D_00693E90;
-void func_0028552C(List *, Vec, f32, Entity *, s32);
-void func_0044BE94(List *);
-void func_00441F40(Matrix *);
+void FoundObjects_constructInSphere(List *, Vec, f32, Entity *, s32);
+void EntityHitList_destruct(List *);
+void Matrix_construct(Matrix *);
 /* matching device: the point is a vector and the two flags are full words; the definition reads the same registers as a quadword and bytes. */
-s32 func_0036252C(const Name *, Vec, s32, s32, s32, s32, s32, f32);
+s32 sound_playAt(const Name *, Vec, s32, s32, s32, s32, s32, f32);
 /* matching device: the two points are passed as vectors; the definition reads the same registers as integer quadwords. */
-void *func_00165494(Handle *, Name *, Vec, s128, Vec);
+void *effects_playAlong(Handle *, Name *, Vec, s128, Vec);
 /* matching device: the point is passed as a vector; the definition reads the same register as an integer quadword. */
-void func_002BD410(Vec);
+void mgsCamera_shake(Vec);
 void Entity_kill(Entity *);
 void MGSBombEntity_interact(MGSBombEntity *self);
 }
@@ -62,13 +62,13 @@ void MGSBombEntity_interact(MGSBombEntity *self)
         s128 size = m2c_ee_vec4_bits(3.0f, 3.0f, 3.0f, 0.0f);
         /* matching device: the position is read as an integer quadword for this
          * call, which lets the load move above the copy of the effect name. */
-        func_00165494(&handle, &name, (Vec)*(s128 *)&self->place, size, unitZ());
-        func_0036252C((Name *)&self->record->explosionSound, self->place, 64, 64, 0, 0, 0, 1.0f);
-        func_002BD410(self->place);
-        func_0028552C(&nearby, self->place, self->record->explosionRadius, self, 4);
+        effects_playAlong(&handle, &name, (Vec)self->place.quad, size, unitZ());
+        sound_playAt((Name *)&self->record->explosionSound, self->place, 64, 64, 0, 0, 0, 1.0f);
+        mgsCamera_shake(self->place);
+        FoundObjects_constructInSphere(&nearby, self->place, self->record->explosionRadius, self, 4);
         for (s32 i = 0; i < nearby.count; ++i) {
             Entity *t = nearby.items[i].target;
-            func_00441F40(&m);
+            Matrix_construct(&m);
             if (t != self) {
                 t->getMatrix(D_006F9930, &m);
                 Hit msg;
@@ -77,10 +77,10 @@ void MGSBombEntity_interact(MGSBombEntity *self)
                 f32 strength = self->record->power;
                 s128 key = self->record->damageKind;
                 Vec dir = normalized(d);
-                *(s128 *)&msg.position = (s128)self->place;
+                msg.position = (s128)(Vec &)self->place;
                 msg.power = strength;
                 msg.kind = key;
-                *(s128 *)&msg.direction = (s128)dir;
+                msg.direction = (s128)dir;
                 msg.serial = serial;
                 t->onHit(self, part, &msg);
             }
@@ -91,6 +91,6 @@ void MGSBombEntity_interact(MGSBombEntity *self)
             D_00693E90.position = blast;
             D_00693E90.priority = 9;
         }
-        func_0044BE94(&nearby);
+        EntityHitList_destruct(&nearby);
     }
 }

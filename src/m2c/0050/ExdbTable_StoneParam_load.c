@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_StoneParam_load, ExdbTable_StoneParam_vtable, ExdbStoneParam_constructWithAllocator, ExdbStoneParam_getTypeName)

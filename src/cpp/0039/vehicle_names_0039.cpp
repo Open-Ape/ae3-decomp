@@ -9,7 +9,8 @@ extern const Name D_0071F740, D_0071F760, D_0071F780, D_0071F7A0, D_0071F7C0;
 extern const Name D_0071F7E0, D_0071F800, D_0071F820, D_0071F840;
 extern Name D_00699E10[19];
 
-void func_0039FA10(s32 init, s32 priority)
+/* Sets up the static objects of this file at the start of the program: the names of the robot's motions. */
+void robot_initStatics(s32 init, s32 priority)
 {
     if (((priority ^ 0xFFFF) | (init ^ 1)) == 0) {
         Name *names = D_00699E10;

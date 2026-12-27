@@ -28,46 +28,46 @@ extern "C" {
 extern const char D_006C7EF0[]; /* "studioKeeper::studioKeeper()" */
 extern const char D_006C7F10[]; /* "se data" */
 extern const char D_006C7F18[]; /* "/cinema/static/str/studio_sel.bin" */
-void *func_0036EDAC(u32 size, const char *name, const char *function);
-FileManager *func_00252E1C();
-s32 func_00252C18(FileManager *);
-s32 func_00252C70(FileManager *, const char *path, s32, s32, s32, s32);
-s32 func_00252CF0(FileManager *, u8);
-Archive *func_00252D10(FileManager *, s32 archive);
-void func_00252D28(FileManager *, s32 archive, s32, s32, s32);
-s32 func_001317A4(studioKeeper *, u8);
-void func_0036EDE8(void *);
-s32 func_00252CD8(FileManager *, s32 archive, s32 set);
-void func_00252C88(FileManager *, s32 archive); /* closes it */
-void func_0026E704(StudioSet *, s32);
-void func_0026EA7C(StudioSet *);
-void func_0026E7D8(StudioSet *);
-void func_00131778(studioKeeper *); /* clears the list of sound effects */
+void *MemoryManager_allocate(u32 size, const char *name, const char *function);
+FileManager *fileReader();
+s32 FileReader_getDefaultAllocator(FileManager *);
+s32 FileReader_openChunkFile(FileManager *, const char *path, s32, s32, s32, s32);
+s32 FileReader_updateChunkFiles(FileManager *, u8);
+Archive *FileReader_getChunkFileHead(FileManager *, s32 archive);
+void FileReader_setChunkSize(FileManager *, s32 archive, s32, s32, s32);
+s32 studioKeeper_showAuditionRoom(studioKeeper *, u8);
+void MemoryManager_free(void *);
+s32 FileReader_getChunk(FileManager *, s32 archive, s32 set);
+void FileReader_closeChunkFile(FileManager *, s32 archive); /* closes it */
+void ArchiveReader_construct(StudioSet *, s32);
+void ArchiveReader_removeResources(StudioSet *);
+void ArchiveReader_destruct(StudioSet *);
+void studioKeeper_init(studioKeeper *); /* clears the list of sound effects */
 }
 
 studioKeeper::studioKeeper()
 {
-    effects = (s8 *)func_0036EDAC(D_006A59F8->frames, D_006C7F10, D_006C7EF0);
-    FileManager *files = func_00252E1C();
-    archive = func_00252C70(files, D_006C7F18, func_00252C18(func_00252E1C()), 64, -1, -1);
-    func_00252CF0(files, 1);
-    Archive *opened = func_00252D10(files, archive);
-    func_00252D28(files, archive, opened->field14, 1, opened->field18);
+    effects = (s8 *)MemoryManager_allocate(D_006A59F8->frames, D_006C7F10, D_006C7EF0);
+    FileManager *files = fileReader();
+    archive = FileReader_openChunkFile(files, D_006C7F18, FileReader_getDefaultAllocator(fileReader()), 64, -1, -1);
+    FileReader_updateChunkFiles(files, 1);
+    Archive *opened = FileReader_getChunkFileHead(files, archive);
+    FileReader_setChunkSize(files, archive, opened->field14, 1, opened->field18);
     state = 0;
     set = 0;
-    func_001317A4(this, 0);
-    func_00131778(this);
+    studioKeeper_showAuditionRoom(this, 0);
+    studioKeeper_init(this);
 }
 
 studioKeeper::~studioKeeper()
 {
-    func_0036EDE8(effects);
-    FileManager *files = func_00252E1C();
+    MemoryManager_free(effects);
+    FileManager *files = fileReader();
     if (state != 0) {
         StudioSet loaded;
-        func_0026E704(&loaded, func_00252CD8(files, archive, set));
-        func_0026EA7C(&loaded);
-        func_0026E7D8(&loaded);
+        ArchiveReader_construct(&loaded, FileReader_getChunk(files, archive, set));
+        ArchiveReader_removeResources(&loaded);
+        ArchiveReader_destruct(&loaded);
     }
-    func_00252C88(files, archive);
+    FileReader_closeChunkFile(files, archive);
 }

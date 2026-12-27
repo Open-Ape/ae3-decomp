@@ -7,14 +7,14 @@ struct Item { void (**vt)(Item *); };
 
 extern "C" {
 void _ZdlPv(void *);
-void ***func_00281870();
-s32 func_0028197C(void ***, const s128 *);
-void func_002801EC(void *, s32);
-void func_0037A7D0(const Name &);
-void func_0037D6B8(void *);
-void func_00381320(void *);
-void func_00378D08(void *);
-void func_005C4A74(void *);
+void ***getSceneManager();
+s32 SceneManager_find(void ***, const s128 *);
+void Scene_deleteModel(void *, s32);
+void playSoundIfNamed(const Name &);
+void MessagePipe_destruct(void *);
+void PathMotion_destruct(void *);
+void EntityOwnedEffectList_destruct(void *);
+void BreathTrigger_destruct(void *);
 extern const Name D_00716820, D_00716840;
 }
 
@@ -29,18 +29,18 @@ static inline __attribute__((always_inline)) void cleanup(BreathEntity *obj)
     name.lo = lo;
     *(void **)obj = BreathEntity_vtable;
     name.hi = hi;
-    func_0037A7D0(name);
+    playSoundIfNamed(name);
 
-    void ***context = func_00281870();
+    void ***context = getSceneManager();
     name = D_00716840;
-    func_002801EC((void *)func_0028197C(context, &name.lo), (s32)obj->model);
+    Scene_deleteModel((void *)SceneManager_find(context, &name.lo), (s32)obj->model);
 
     if (obj->callback)
         ((Item *)obj->callback)->vt[3]((Item *)obj->callback);
-    func_0037D6B8(obj->messages);
-    func_00381320(obj->motion);
-    func_00378D08(obj->states);
-    func_005C4A74(&obj->trigger);
+    MessagePipe_destruct(obj->messages);
+    PathMotion_destruct(obj->motion);
+    EntityOwnedEffectList_destruct(obj->states);
+    BreathTrigger_destruct(&obj->trigger);
     *(void **)obj = Entity_vtable;
 }
 

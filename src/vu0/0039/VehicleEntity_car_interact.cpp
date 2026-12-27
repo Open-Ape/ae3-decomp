@@ -1,5 +1,6 @@
 #include "common.h"
 #include "m2c_ee_packed.h"
+#include "game/entity/parts.h"
 
 /* matching device: -mvu0-use-vf1-vf31 and vf0 for the transformed points. */
 typedef float Vec __attribute__((vector_size(16)));
@@ -60,8 +61,8 @@ struct Actor {
 };
 struct Entry { Actor *target; s32 part; };
 extern "C" {
-void func_0028552C(struct List *, Vec, f32, VehicleEntity_car *, s32);
-void func_0028565C(struct List *, Vec, Vec, f32, VehicleEntity_car *, s32);
+void FoundObjects_constructInSphere(struct List *, Vec, f32, VehicleEntity_car *, s32);
+void FoundObjects_constructInCapsule(struct List *, Vec, Vec, f32, VehicleEntity_car *, s32);
 }
 struct List {
     Entry *items;
@@ -69,11 +70,11 @@ struct List {
     u8 active;
     List(Vec at, VehicleEntity_car *self, s32 mask, f32 radius)
     {
-        func_0028552C(this, at, radius, self, mask);
+        FoundObjects_constructInSphere(this, at, radius, self, mask);
     }
     List(Vec from, Vec to, VehicleEntity_car *self, s32 mask, f32 radius)
     {
-        func_0028565C(this, from, to, radius, self, mask);
+        FoundObjects_constructInCapsule(this, from, to, radius, self, mask);
     }
 };
 struct VehicleEntity_car {
@@ -92,9 +93,9 @@ struct VehicleEntity_car {
 extern "C" {
 extern const s128 D_0071E8A0, D_0071EC70;
 Actor *getPlayer();
-void func_0044BE94(List *);
-f32 func_004748AC(Vec, Vec);
-s32 *func_00238BF8(Vec);
+void EntityHitList_destruct(List *);
+f32 Vector_dot(Vec, Vec);
+s32 *attrVolumes_find(Vec);
 }
 
 static inline Vec transform(Vec x, Vec y, Vec z, Vec w, Vec v)
@@ -118,14 +119,14 @@ static inline Vec flat(Vec v)
     return (Vec)m2c_ee_pcpyld(m2c_ee_pcpyud((s128)v, (s128)v), lo);
 }
 
-static inline f32 length(Vec v) { return __builtin_sqrtf(func_004748AC(v, v)); }
+static inline f32 length(Vec v) { return __builtin_sqrtf(Vector_dot(v, v)); }
 
 extern "C" void VehicleEntity_car_interact(VehicleEntity_car *self)
 {
     if (self->active) {
         Actor *player = getPlayer();
-        Actor *part = player->vt->find(player, D_0071E8A0);
-        part->vt->show(part, 1, 0);
+        MainPlayerPart *mainPlayer = (MainPlayerPart *)player->vt->find(player, D_0071E8A0);
+        mainPlayer->ride(true, 0);
     }
 
     List near(self->position.q, self, 1, 20.0f);
@@ -147,7 +148,7 @@ extern "C" void VehicleEntity_car_interact(VehicleEntity_car *self)
                 Actor *t = hits.items[n].target;
                 t->vt->touch(t, getPlayer(), 0, hits.items[n].part, self->body.w);
             }
-            func_0044BE94(&hits);
+            EntityHitList_destruct(&hits);
         }
         if (length(flat(self->direction)) * 0.35999995f > 30.0f) {
             List hits(front, back, self, 4, 16.0f);
@@ -171,17 +172,17 @@ extern "C" void VehicleEntity_car_interact(VehicleEntity_car *self)
                 scaleBy(self->velocity, 0.6f);
                 scaleBy(self->direction, 0.6f);
             }
-            func_0044BE94(&hits);
+            EntityHitList_destruct(&hits);
         }
     }
 
     Vec4 &position = self->position;
-    s32 *ground = func_00238BF8(position.q);
+    s32 *ground = attrVolumes_find(position.q);
     if (ground) {
         if (!*ground && !self->active)
             self->health = 0.0f;
     } else if (position[1] < -500.0f) {
         self->health = 0.0f;
     }
-    func_0044BE94(&near);
+    EntityHitList_destruct(&near);
 }

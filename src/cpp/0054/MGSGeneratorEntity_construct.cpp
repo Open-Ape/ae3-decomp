@@ -5,13 +5,13 @@ extern "C" {
 extern u8 MGSGeneratorEntity_vtable[];
 extern char D_006F95C0[];
 void Entity_construct_base(MGSGeneratorEntity *, const char *, s32, const Name *, s32);
-void func_00544480(void *);
+void MGSGeneratorAreas_construct(void *);
 
 void MGSGeneratorEntity_construct(MGSGeneratorEntity *p, const Name *key, const Name *names, s32 count)
 {
     Entity_construct_base(p, D_006F95C0, sizeof(MGSGeneratorEntity), key, 5);
     *(u8 **)p = MGSGeneratorEntity_vtable;
-    func_00544480(&p->areas);
+    MGSGeneratorAreas_construct(&p->areas);
 
     {
         /* matching device: preserve the name slot in s3 across the first allocation. */

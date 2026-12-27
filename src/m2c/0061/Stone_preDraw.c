@@ -26,13 +26,13 @@ typedef struct { s128 v[7]; } Sample;
 
 extern const char D_0071CAB8[];
 /* The iterator and empty functor each occupy one argument register. */
-s32 func_005DFC38(void **, void **, s32);
-s32 func_005252B0(void **, void **, s32);
-u128 func_0037E7F4(void **);
-void func_00379864(void *);
-s128 *func_00613718(s128 *, Stone *, f32);
-void func_00379150(s128, s128, s128);
-void func_0037A598(s128, const char *, ...);
+s32 EntityModels_preDraw(void **, void **, s32);
+s32 TrackList_preDraw(void **, void **, s32);
+u128 EntityModel_getPosition(void **);
+void EntityTransform_construct(void *);
+s128 *Stone_samplePath(s128 *, Stone *, f32);
+void drawDebugLine(s128, s128, s128);
+void drawDebugTextAt(s128, const char *, ...);
 
 void Stone_preDraw(Stone *self)
 {
@@ -42,21 +42,21 @@ void Stone_preDraw(Stone *self)
     self->current = value;
     void **first = self->begin;
     self->flag = 0;
-    func_005DFC38(first, last, 0);
-    func_005252B0(self->first, self->last, 0);
-    self->position = func_0037E7F4(self->node);
-    func_00379864(&start);
-    func_00379864(&end);
-    func_00613718(tmp.v, self, 0.0f);
+    EntityModels_preDraw(first, last, 0);
+    TrackList_preDraw(self->first, self->last, 0);
+    self->position = EntityModel_getPosition(self->node);
+    EntityTransform_construct(&start);
+    EntityTransform_construct(&end);
+    Stone_samplePath(tmp.v, self, 0.0f);
     Path *path = *self->path;
     start = tmp;
-    func_00613718(tmp.v, self, path->vt[6](path));
+    Stone_samplePath(tmp.v, self, path->vt[6](path));
     /* matching device: pack the debug color from two pairs of words. */
     s128 color = m2c_ee_vec4_bits(0.0f, 0.0f, 1.0f, 1.0f);
     end = tmp;
-    func_00379150(start.v[0], end.v[0], color);
-    func_0037A598(start.v[0], D_0071CAB8, 0.0);
+    drawDebugLine(start.v[0], end.v[0], color);
+    drawDebugTextAt(start.v[0], D_0071CAB8, 0.0);
     Path *again = *self->path;
-    func_0037A598(end.v[0], D_0071CAB8, again->vt[6](again));
+    drawDebugTextAt(end.v[0], D_0071CAB8, again->vt[6](again));
     self->active = 0;
 }

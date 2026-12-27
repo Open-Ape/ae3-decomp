@@ -1,6 +1,6 @@
 #include "common.h"
-#include "m2c_macros.h"
+#include "game/entity/StrDemoLauncherEntity.h"
 
-void StrDemoLauncherEntity_preDraw(void *arg0) {
-    M2C_FIELD(arg0, u8 *, 0xD8) = (u8) M2C_FIELD(arg0, u8 *, 0xE8);
+void StrDemoLauncherEntity_preDraw(StrDemoLauncherEntity *self) {
+    self->triggered = (u8) self->triggerNext;
 }

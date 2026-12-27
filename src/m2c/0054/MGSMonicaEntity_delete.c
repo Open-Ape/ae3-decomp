@@ -1,12 +1,12 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_00165220();
-M2C_UNK func_002801EC();
-s32 func_00281870();
-s32 func_0028197C();
+M2C_UNK EffectHandle_remove();
+M2C_UNK Scene_deleteModel();
+s32 getSceneManager();
+s32 SceneManager_find();
 M2C_UNK Octaword_fromText();
-M2C_UNK func_0041A3B0();
+M2C_UNK operator_delete();
 extern s32 D_00693C80;
 extern M2C_UNK **D_00693C84;
 extern s32 D_00693C88;
@@ -28,12 +28,12 @@ void MGSMonicaEntity_delete(M2C_UNK **arg0) {
             temp_s3 = M2C_FIELD(var_s1, M2C_UNK ***, 0xE0);
             if (var_s1 != NULL) {
                 if (M2C_FIELD(var_s1, s32 *, 0xC8) != 0) {
-                    temp_s0 = func_00281870();
+                    temp_s0 = getSceneManager();
                     Octaword_fromText(sp, &D_006FB810);
-                    func_002801EC(func_0028197C(temp_s0, sp), M2C_FIELD(var_s1, s32 *, 0xC8));
+                    Scene_deleteModel(SceneManager_find(temp_s0, sp), M2C_FIELD(var_s1, s32 *, 0xC8));
                 }
-                func_00165220((u8 *)var_s1 + 0x40);
-                func_0041A3B0(var_s1);
+                EffectHandle_remove((u8 *)var_s1 + 0x40);
+                operator_delete(var_s1);
             }
             var_s1 = temp_s3;
         } while (temp_s3 != NULL);
@@ -43,5 +43,5 @@ void MGSMonicaEntity_delete(M2C_UNK **arg0) {
     D_00693C88 = 0;
     D_00693C8C = 0;
     *arg0 = &Entity_vtable;
-    func_0041A3B0(arg0);
+    operator_delete(arg0);
 }

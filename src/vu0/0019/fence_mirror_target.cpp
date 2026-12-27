@@ -40,13 +40,13 @@ struct ActorB {
 template <class Actor> struct Task { s32 unk0; Actor *actor; };
 
 extern "C" {
-extern bool D_006354E9, D_006354E0;
+extern bool preference_enemy_debug, preference_hideAll;
 extern s8 D_0072C6C8;
 extern u8 D_0072C6E0[];
-f32 func_004748AC(s128, s128);
-f32 func_0049E974(s128);
-void func_002478EC(void *);
-void func_00247D84(void *, s128, Vec, f32);
+f32 Vector_dot(s128, s128);
+f32 Vector_getW(s128);
+void DbgDraw_construct(void *);
+void DbgDraw_addMarker(void *, s128, Vec, f32);
 }
 
 static inline Vec sub(Vec a, Vec b) { return __builtin_mips5900_vsub(15, a, b, a); }
@@ -129,13 +129,13 @@ static inline bool crossed(f32 a, f32 b)
     return (a < 0.0f && b >= 0.0f) || (a >= 0.0f && b < 0.0f);
 }
 
-static inline bool debugShown() { return D_006354E9 && !D_006354E0; }
+static inline bool debugShown() { return preference_enemy_debug && !preference_hideAll; }
 
 /* The debug-draw context, built on first use. */
 static inline u8 *debugContext()
 {
     if (!D_0072C6C8) {
-        func_002478EC(D_0072C6E0);
+        DbgDraw_construct(D_0072C6E0);
         D_0072C6C8 = 1;
     }
     return D_0072C6E0;
@@ -165,7 +165,7 @@ template <class Actor> static inline s128 retreatPoint(Task<Actor> *task)
             if (bitSet(mask, i)) {
                 s128 plane = planeOf(*fence, i);
                 f32 before = dot((Vec)plane, (Vec)position) + getW((Vec)plane) + 5.0f;
-                f32 after = func_004748AC(plane, end) + func_0049E974(planeOf(*fence, i)) + 5.0f;
+                f32 after = Vector_dot(plane, end) + Vector_getW(planeOf(*fence, i)) + 5.0f;
                 if (crossed(before, after)) {
                     Vec normal = withW((Vec)planeOf(*fence, i), 1.0f);
                     f32 d = dot(normal, (Vec)away);
@@ -179,11 +179,15 @@ template <class Actor> static inline s128 retreatPoint(Task<Actor> *task)
     }
     if (debugShown()) {
         u8 *context = debugContext();
-        func_00247D84(context, result, pack(1.0f, 0.0f, 0.0f, 1.0f), 1.0f);
+        DbgDraw_addMarker(context, result, pack(1.0f, 0.0f, 0.0f, 1.0f), 1.0f);
     }
     return result;
 }
 
-extern "C" s128 func_0019B70C(Task<ActorA> *task) { return retreatPoint(task); }
+/* Returns the goal at zero retreat distance, otherwise a retreat point with the direction reflected at the first
+ * marked boundary found to be crossed. */
+extern "C" s128 enemy_CameraMoveGuide_getTarget(Task<ActorA> *task) { return retreatPoint(task); }
 
-extern "C" s128 func_001A2EFC(Task<ActorB> *task) { return retreatPoint(task); }
+/* Returns the stored goal at zero reach, otherwise a point that far away from it, with the direction reflected if the
+ * route crosses a navigation edge without a neighbor. */
+extern "C" s128 ShieldRobotMoveGuide_getTarget(Task<ActorB> *task) { return retreatPoint(task); }

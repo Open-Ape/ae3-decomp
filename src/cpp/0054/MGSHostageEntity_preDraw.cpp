@@ -12,15 +12,15 @@ struct Matrix_00277E6C {
 
 extern Name D_006FA630;
 extern "C" {
-void func_00278014(void *) throw();
-Matrix_00277E6C func_00277E6C(void *, const Name &);
-void *func_001652A8(void *) throw();
-void func_0015DF6C(void *, const Matrix_00277E6C &) throw();
+void Puppet_preDraw(void *) throw();
+Matrix_00277E6C Puppet_markMatrixByName(void *, const Name &);
+void *EffectHandle_placement(void *) throw();
+void EffectPlacement_setMatrix(void *, const Matrix_00277E6C &) throw();
 }
 
 extern "C" void MGSHostageEntity_preDraw(MGSHostageEntity *self)
 {
-    func_00278014(self->model);
-    *(Matrix_00277E6C *)self->effect.matrix = func_00277E6C(self->model, Name(D_006FA630));
-    func_0015DF6C(func_001652A8(&self->effect.id), *(Matrix_00277E6C *)self->effect.matrix);
+    Puppet_preDraw(self->model);
+    *(Matrix_00277E6C *)self->effect.matrix = Puppet_markMatrixByName(self->model, Name(D_006FA630));
+    EffectPlacement_setMatrix(EffectHandle_placement(&self->effect.id), *(Matrix_00277E6C *)self->effect.matrix);
 }

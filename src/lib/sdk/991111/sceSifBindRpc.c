@@ -27,7 +27,7 @@ typedef struct {
     s32 server;     /* 0x24 */
 } ClientData;
 
-extern u8 D_0076BF40[];
+extern u8 _sif_rpc_data[];
 extern u8 D_0072B5A8[];
 BindPkt *_sceRpcGetPacket(void *);
 s32 _sceRpcFreePacket(void *);
@@ -43,7 +43,7 @@ s32 sceSifBindRpc(ClientData *bd, u32 request, u32 mode)
 
     bd->command = 0;
     bd->server = 0;
-    bind = _sceRpcGetPacket(D_0076BF40);
+    bind = _sceRpcGetPacket(_sif_rpc_data);
     if (bind == 0)
         return -1;
     bd->pid = bind->rec_id;

@@ -5,19 +5,19 @@ extern "C" char D_006EDCE8[];
 extern "C" char D_006EDCF8[];
 template<> inline Record0051A980* RecordAllocator<Record0051A980>::allocate(std::size_t count)
 {
-    return static_cast<Record0051A980*>(func_0036EDAC(count * sizeof(Record0051A980), D_006EDCE8, D_006EDCF8));
+    return static_cast<Record0051A980*>(MemoryManager_allocate(count * sizeof(Record0051A980), D_006EDCE8, D_006EDCF8));
 }
 
 extern "C" char D_006EDD40[];
 template<> inline Record0051AC10* RecordAllocator<Record0051AC10>::allocate(std::size_t count)
 {
-    return static_cast<Record0051AC10*>(func_0036EDAC(count * sizeof(Record0051AC10), D_006EDCE8, D_006EDD40));
+    return static_cast<Record0051AC10*>(MemoryManager_allocate(count * sizeof(Record0051AC10), D_006EDCE8, D_006EDD40));
 }
 
 extern "C" char D_006EDD90[];
 template<> inline Record0051AEA0* RecordAllocator<Record0051AEA0>::allocate(std::size_t count)
 {
-    return static_cast<Record0051AEA0*>(func_0036EDAC(count * sizeof(Record0051AEA0), D_006EDCE8, D_006EDD90));
+    return static_cast<Record0051AEA0*>(MemoryManager_allocate(count * sizeof(Record0051AEA0), D_006EDCE8, D_006EDD90));
 }
 
 namespace std {

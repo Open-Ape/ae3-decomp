@@ -1,14 +1,14 @@
-void func_004173B0(void *id);
+void std_locale_id_construct(void *id);
 extern char ctypeFacetId[] __asm__("_ZNSt5ctypeIcE2idE");
 extern char codecvtFacetId[] __asm__("_ZNSt7codecvtIcciE2idE");
 extern double hexadecimalLogRatio __asm__("D_0069E678"), octalLogRatio __asm__("D_0069E680");
 double naturalLog(double) __asm__("log");
-void func_00417B50(int initialize, int priority)
+void std_locale_initStatics(int initialize, int priority)
 {
     if (priority == 65535 && initialize == 1)
-        func_004173B0(ctypeFacetId);
+        std_locale_id_construct(ctypeFacetId);
     if (priority == 65535 && initialize == 1)
-        func_004173B0(codecvtFacetId);
+        std_locale_id_construct(codecvtFacetId);
     if (priority == 65535 && initialize == 1)
         hexadecimalLogRatio = naturalLog(10.0) / naturalLog(16.0);
     if (priority == 65535 && initialize == 1)

@@ -1,5 +1,5 @@
 #include "common.h"
-#include "mmi.h"
+#include "name_compare.h"
 
 typedef struct { s128 low, high; } Name;
 typedef struct { int id; const char *key; int data[3]; } Entry;
@@ -12,12 +12,13 @@ static inline __attribute__((always_inline)) unsigned char matches(Name *wanted,
     Name name;
     Octaword_fromText(&name, key);
     register u128 low __asm__("t7") = wanted->low;
-    int same = EQ128(low, name.low) && EQ128(wanted->high, name.high);
+    int same = sameName(low, name.low) && sameName(wanted->high, name.high);
     __asm__("" : "+r"(same));
     return same;
 }
 
-int func_0022C970(Name *wanted)
+/* Tells whether a real-time demo is one of the five after a boss fight that probably play in the room of the commander. */
+int strDemo_isCommanderDemo(Name *wanted)
 {
     int i;
     for (i = 0; i < 5; i++) {
@@ -31,7 +32,8 @@ int func_0022C970(Name *wanted)
     return 0;
 }
 
-int func_0022CA1C(Name *wanted)
+/* Tells whether a real-time demo is the one at the end of Mesal Gear Solid. */
+int strDemo_isMesalGearDemo(Name *wanted)
 {
     return matches(wanted, D_006E6D08);
 }

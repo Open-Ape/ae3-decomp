@@ -1,6 +1,7 @@
 /* matching device: -mvu0-use-vf1-vf31 enables the VU0 vector arithmetic. */
 #include "game/entity/RopeEntity.h"
 #include "m2c_ee_packed.h"
+#include "name_compare.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 /* matching device: vf0 supplies the constant W unit vector. */
@@ -10,18 +11,9 @@ typedef simd::Octaword Name;
 struct Matrix { u128 x, y, z, w; };
 struct Entry { u128 pos, dir, scale; Matrix matrix; };
 
-static inline int Equal(u128 a, u128 b)
-{
-    s128 packed = m2c_ee_ppach(0, m2c_ee_pceqw(a, b));
-    int result;
-    /* matching device: reduce the packed mask in a general purpose register. */
-    asm("nor %0,$0,%1\n\tsltiu %0,%0,1" : "=r"(result) : "r"(packed));
-    return result;
-}
-
 static inline bool same(const Name &a, const Name &b)
 {
-    return Equal(a.lo, b.lo) && Equal(a.hi, b.hi);
+    return sameName(a.lo, b.lo) && sameName(a.hi, b.hi);
 }
 
 struct Model { u8 pad[0x30]; u8 active; };
@@ -38,7 +30,7 @@ struct RopeEntityPoint { u8 pad[0x10]; u128 pos; };
 extern "C" {
 extern const char D_0071C218[], D_0071C220[], D_0071C248[];
 extern Name D_0071C300, D_0071C320, D_0071C340, D_0071C370;
-extern u128 D_0071C360;
+extern u128 D_0071C360; /* "iRope" */
 void _ZSt20__throw_out_of_rangePKc(const char *);
 }
 
@@ -78,35 +70,35 @@ struct Vector {
 /* matching device: these prototypes use the local types; some differ from the matched definitions: 0037AC30 (unused
    result), 00384CB4 (pointer second argument), 00359E74 and 00468E24 (128-bit integer instead of vector types). */
 extern "C" {
-void *func_00384D90();
-void func_00384CB4(void *, RopeEntity *);
-u128 func_0060625C(void *, const Name &);
+void *trapRender_get();
+void TrapRender_add(void *, RopeEntity *);
+u128 VectorMap_get(void *, const Name &);
 s32 MessagePipe_take(void *, const Name &);
 Entity *getPlayer();
-void func_003819E8(s32, RopeEntity *);
-void func_0037AC30(Name *, Name *, Name *);
+void PlayerGrip_addTarget(s32, RopeEntity *);
+void messagePipe_sendNameToEntity(Name *, Name *, Name *);
 void EntityStateMachine_preDraw(void *);
-f32 func_004748AC(u128, u128);
-void func_00285774(s32, u128, f32, RopeEntity *, s32);
-void func_00441F40(Matrix *);
-void func_00378974(Name *, void *);
+f32 Vector_dot(u128, u128);
+void collision_addSphere(s32, u128, f32, RopeEntity *, s32);
+void Matrix_construct(Matrix *);
+void EntityStateMachine_getStateName(Name *, void *);
 void Octaword_fromText(Name *, const char *);
-void func_0060C088(Matrix *, RopeEntity *);
-u128 func_00468E24(Matrix *, u128);
-u128 func_0044C3C8(u128, f32);
-Matrix *func_00359E74(Matrix *, u128);
-void func_00441F70(Matrix *, const Matrix *, const Matrix *);
-void func_00267F8C(Model *, Matrix *);
-void func_00379EF8(Entry *, u128, s32);
-u128 func_0044BD3C(f32, f32, f32, f32);
-f32 func_0060D260(RopeEntitySegment *);
-u128 func_0044BE04(u128);
-void func_0028572C(s32, u128, const Matrix &, u128, RopeEntity *, s32);
+void RopeEntity_makeLineMatrix(Matrix *, RopeEntity *);
+u128 multiplyMatrixVector(Matrix *, u128);
+u128 simd_withW(u128, f32);
+Matrix *Matrix_fromQuaternion(Matrix *, u128);
+void Matrix_multiply(Matrix *, const Matrix *, const Matrix *);
+void Model_setMatrix(Model *, Matrix *);
+void EntityTransform_drawBox(Entry *, u128, s32);
+u128 simd_Vector_make(f32, f32, f32, f32);
+f32 RopeEntitySegment_getLength(RopeEntitySegment *);
+u128 simd_normalize(u128);
+void collision_addBox(s32, u128, const Matrix &, u128, RopeEntity *, s32);
 }
 
 static inline bool silent(RopeEntity *self, u128 lo)
 {
-    return Equal(lo, 0) && Equal(self->settings.target.hi, 0);
+    return emptyName(lo) && emptyName(self->settings.target.hi);
 }
 
 static inline u128 pack(f32 x, f32 y, f32 z, f32 w)
@@ -138,18 +130,18 @@ static inline u128 arc(Vec a, Vec b, f32 dot)
     s = __builtin_sqrtf(s + s);
     Vec axis = __builtin_mips5900_vopmsub(__builtin_mips5900_vopmula(a, b), b, a);
     axis = __builtin_mips5900_vmulf(15, axis, 1.0f / s, axis);
-    return func_0044C3C8((u128)axis, s * 0.5f);
+    return simd_withW((u128)axis, s * 0.5f);
 }
 
 static inline void rotation(Matrix &out, Matrix &m, u128 q)
 {
-    func_00441F40(&m);
-    out = *func_00359E74(&m, q);
+    Matrix_construct(&m);
+    out = *Matrix_fromQuaternion(&m, q);
 }
 
 static inline void translation(Matrix &out, Matrix &copy, Matrix &m, u128 p)
 {
-    func_00441F40(&m);
+    Matrix_construct(&m);
     u128 w = m2c_ee_pcpyud(0, m2c_ee_prot3w((u128)unit));
     u128 y = m2c_ee_pcpyud(w, 0);
     u128 x = m2c_ee_prot3w(y);
@@ -173,7 +165,7 @@ static inline void translation(Matrix &out, Matrix &copy, Matrix &m, u128 p)
 
 static inline void scaling(Matrix &out, Matrix &m, u128 s)
 {
-    func_00441F40(&m);
+    Matrix_construct(&m);
     Vec v = (Vec)s;
     Vec x = __builtin_mips5900_vsub(14, v, v, v);
     Vec y = __builtin_mips5900_vsub(13, v, v, v);
@@ -190,23 +182,23 @@ static inline void scaling(Matrix &out, Matrix &m, u128 s)
 
 static inline u128 world(Matrix &m, RopeEntitySegment *segment)
 {
-    func_0060C088(&m, segment->owner);
-    return func_00468E24(&m, func_0044C3C8(segment->pos, 1.0f));
+    RopeEntity_makeLineMatrix(&m, segment->owner);
+    return multiplyMatrixVector(&m, simd_withW(segment->pos, 1.0f));
 }
 
 extern "C" void RopeEntity_preDraw(RopeEntity *self)
 {
     Name names[4];
     Matrix placed, base, final, turn, scaled, temp;
-    func_00384CB4(func_00384D90(), self);
-    if (!self->trigger.locked)
+    TrapRender_add(trapRender_get(), self);
+    if (!self->trigger.fixed)
         self->trigger.on = self->trigger.next;
     (Entry &)self->posture.last = (Entry &)self->posture.next;
     names[0].lo = D_0071C300.lo;
     names[0].hi = D_0071C300.hi;
-    ((Entry &)self->start).pos = func_0060625C(self->vectorMap, names[0]);
+    ((Entry &)self->start).pos = VectorMap_get(self->vectorMap, names[0]);
     names[0] = D_0071C320;
-    ((Entry &)self->end).pos = func_0060625C(self->vectorMap, names[0]);
+    ((Entry &)self->end).pos = VectorMap_get(self->vectorMap, names[0]);
     if (!self->kicked) {
         names[0] = D_0071C340;
         if (MessagePipe_take(self->messages, names[0]))
@@ -217,7 +209,7 @@ extern "C" void RopeEntity_preDraw(RopeEntity *self)
         s32 handle = 0;
         if (source)
             handle = (s32)source->query(D_0071C360);
-        func_003819E8(handle, self);
+        PlayerGrip_addTarget(handle, self);
         u128 sound = self->settings.target.lo;
         if (!silent(self, sound)) {
             u128 nameLo = self->name.lo;
@@ -231,7 +223,7 @@ extern "C" void RopeEntity_preDraw(RopeEntity *self)
             names[1].hi = hi;
             names[3].lo = sound;
             names[3].hi = soundHi;
-            func_0037AC30(&names[3], &names[1], &names[0]);
+            messagePipe_sendNameToEntity(&names[3], &names[1], &names[0]);
         }
         self->started = true;
     }
@@ -239,18 +231,18 @@ extern "C" void RopeEntity_preDraw(RopeEntity *self)
         RopeEntitySegment *segment = ((Vector<RopeEntitySegment *> &)self->segments).at(i);
         RopeEntity *shown = segment->owner;
         if (shown->playerNear) {
-            u128 size = func_0044BD3C(3.0f, 3.0f, func_0060D260(segment), 0);
+            u128 size = simd_Vector_make(3.0f, 3.0f, RopeEntitySegment_getLength(segment), 0);
             u128 b = world(base, segment->next);
             u128 a = world(base, segment);
             Vec d = __builtin_mips5900_vsub(15, (Vec)b, (Vec)a, (Vec)b);
-            u128 up = func_0044BD3C(0, 0, 1.0f, 0);
-            u128 heading = func_0044BE04((u128)d);
-            f32 dot = func_004748AC(up, heading);
+            u128 up = simd_Vector_make(0, 0, 1.0f, 0);
+            u128 heading = simd_normalize((u128)d);
+            f32 dot = Vector_dot(up, heading);
             rotation(placed, base, arc((Vec)up, (Vec)heading, dot));
             u128 p = world(base, segment);
             u128 q = world(base, segment->next);
             Vec sum = __builtin_mips5900_vadd(15, (Vec)p, (Vec)q, (Vec)p);
-            func_0028572C(1, (u128)__builtin_mips5900_vmulf(15, sum, 0.5f, sum), placed, size, shown,
+            collision_addBox(1, (u128)__builtin_mips5900_vmulf(15, sum, 0.5f, sum), placed, size, shown,
                           segment->index + 100);
         }
     }
@@ -261,19 +253,19 @@ extern "C" void RopeEntity_preDraw(RopeEntity *self)
     u128 total = point((u128)__builtin_mips5900_vadd(15, a, b, a));
     u128 middle = (u128)__builtin_mips5900_vmulf(15, (Vec)total, 0.5f, (Vec)total);
     Vec d = __builtin_mips5900_vsub(15, a, b, a);
-    f32 half = __builtin_sqrtf(func_004748AC((u128)d, (u128)d)) * 0.5f;
-    func_00285774(1, middle, half * 1.1f, self, 0x78);
+    f32 half = __builtin_sqrtf(Vector_dot((u128)d, (u128)d)) * 0.5f;
+    collision_addSphere(1, middle, half * 1.1f, self, 0x78);
     self->playerAround = false;
-    func_00285774(1, middle, half * 5.0f, self, 0x8C);
+    collision_addSphere(1, middle, half * 5.0f, self, 0x8C);
     if (self->model) {
         self->model->active = !self->modelHidden;
         u128 scale = pack(0.8f, 0.8f, 0.8f, 0.0f);
         u32 count = ((Vector<RopeEntityPoint *> &)self->points).size();
-        func_00441F40(&base);
+        Matrix_construct(&base);
         void *state = self->states;
         s32 free = 0;
-        if ((func_00378974(&names[3], state), Octaword_fromText(&names[2], D_0071C248), same(names[3], names[2])) ||
-            (func_00378974(&names[1], state), Octaword_fromText(&names[0], D_0071C220), same(names[1], names[0])))
+        if ((EntityStateMachine_getStateName(&names[3], state), Octaword_fromText(&names[2], D_0071C248), same(names[3], names[2])) ||
+            (EntityStateMachine_getStateName(&names[1], state), Octaword_fromText(&names[0], D_0071C220), same(names[1], names[0])))
             /* matching device: hide the value so that the test of the low bit stays. */
             asm("" : "=r"(free) : "0"(1));
         u128 to, from;
@@ -286,23 +278,23 @@ extern "C" void RopeEntity_preDraw(RopeEntity *self)
         } else {
             to = ((Entry &)self->end).pos;
             RopeEntitySegment *segment = ((Vector<RopeEntitySegment *> &)self->segments).at(count - 2);
-            func_0060C088(&final, segment->owner);
-            from = func_00468E24(&final, point(segment->pos));
+            RopeEntity_makeLineMatrix(&final, segment->owner);
+            from = multiplyMatrixVector(&final, point(segment->pos));
             translation(base, final, placed, ((Entry &)self->end).pos);
         }
         Vec direction = __builtin_mips5900_vsub(15, (Vec)to, (Vec)from, (Vec)to);
         u128 up = pack(0.0f, 0.0f, 1.0f, 0.0f);
         Vec ahead = normalized(direction);
         u128 heading = (u128)ahead;
-        f32 dot = func_004748AC(up, heading);
+        f32 dot = Vector_dot(up, heading);
         rotation(turn, scaled, arc((Vec)up, (Vec)heading, dot));
-        func_00441F40(&placed);
-        func_00441F70(&placed, &base, &turn);
+        Matrix_construct(&placed);
+        Matrix_multiply(&placed, &base, &turn);
         scaling(scaled, temp, scale);
-        func_00441F40(&final);
-        func_00441F70(&final, &placed, &scaled);
-        func_00267F8C(self->model, &final);
+        Matrix_construct(&final);
+        Matrix_multiply(&final, &placed, &scaled);
+        Model_setMatrix(self->model, &final);
     }
-    func_00379EF8((Entry *)&self->start, pack(1.0f, 0.0f, 0.0f, 1.0f), 0);
-    func_00379EF8((Entry *)&self->end, func_0044BD3C(0, 0, 1.0f, 1.0f), 0);
+    EntityTransform_drawBox((Entry *)&self->start, pack(1.0f, 0.0f, 0.0f, 1.0f), 0);
+    EntityTransform_drawBox((Entry *)&self->end, simd_Vector_make(0, 0, 1.0f, 1.0f), 0);
 }

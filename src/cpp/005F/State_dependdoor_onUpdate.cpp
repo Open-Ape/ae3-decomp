@@ -1,15 +1,6 @@
 #include "m2c_ee_packed.h"
-
-/* Nonzero when both quadwords are equal. */
-static inline s32 equal(s128 a, s128 b)
-{
-    s128 packed = m2c_ee_ppach(0, m2c_ee_pceqw((s128)a, (s128)b));
-    u64 low = packed;
-    s32 result;
-    /* matching device: nor and sltiu reduce the packed mask to 0 or 1. */
-    __asm__("nor %0,$0,%1\n\tsltiu %0,%0,1" : "=r"(result) : "r"(low));
-    return result;
-}
+#include "name_compare.h"
+#include "game/entity/parts.h"
 
 /* A name is two quadwords. */
 /* matching device: the words view keeps these copies apart from the s128 stores. */
@@ -31,14 +22,12 @@ struct Name {
     {
         /* matching device: keeps the stores above ahead of the test. */
         __asm__ volatile("");
-        s32 none = equal(lo.bits, 0) && equal(hi.bits, 0);
+        s32 none = emptyName(lo.bits) && emptyName(hi.bits);
         return none ^ 1;
     }
 };
 
 /* Layouts inferred from the calls and field accesses. Field names are guesses. */
-struct Item { void *vt; bool on; };
-struct Registry { Item *(**vt)(Registry *, s128); };
 struct Actor {
     u8 pad0[0x10];
     char model[0x20];
@@ -64,29 +53,29 @@ struct State_dependdoor {
 };
 
 extern "C" {
-Registry *entities_find_0020B150(void *);
-void func_003622A8(s32, s32);
-s32 func_0036252C(const Name *, s128, s32, s32, s32, s32, s32, f32);
-s32 func_0037052C(s32);
+Entity *entities_findByName(void *);
+void sound_stop(s32, s32);
+s32 sound_playAt(const Name *, s128, s32, s32, s32, s32, s32, f32);
+s32 SHandle_isAlive(s32);
 void Timer_advance(f32 *, f32);
 f32 Timer_clamp(f32 *, f32, f32);
 /* matching device: the matched definition returns a Name by value. The result pointer is explicit here. */
-void func_0037BDC8(Name *, const char *, const char *);
-void func_0037C0D8(const char *);
-extern s128 D_0071B200;
+void luaParam_getName(Name *, const char *, const char *);
+void luaParam_setNamespace(const char *);
+extern s128 D_0071B200; /* "Trigger" */
 extern const char D_0071B490[], D_0071B4A8[], D_0071B4C0[];
 }
 
 static inline u8 switched(State_dependdoor *self)
 {
     u8 state;
-    Registry *r = entities_find_0020B150(self->actor->link);
+    Entity *r = entities_findByName(self->actor->link);
     if (r) {
-        Item *item = r->vt[2](r, D_0071B200);
-        if (item) {
+        TriggerPart *trigger = (TriggerPart *)r->query(D_0071B200);
+        if (trigger) {
             /* matching device: keeps this arm separate from the two zero arms. */
             __asm__ volatile("");
-            state = item->on;
+            state = trigger->on;
         } else {
             state = 0;
         }
@@ -97,8 +86,8 @@ static inline u8 switched(State_dependdoor *self)
 }
 static inline void stopSound(State_dependdoor *self)
 {
-    if ((u8)func_0037052C(self->sound))
-        func_003622A8(self->sound, 0);
+    if ((u8)SHandle_isAlive(self->sound))
+        sound_stop(self->sound, 0);
 }
 
 /* Plays the on or off sound when the switch changes, moves the value towards its limit or zero, and plays the
@@ -113,7 +102,7 @@ extern "C" void State_dependdoor_onUpdate(State_dependdoor *self)
         Actor *actor = self->actor;
         /* matching device: the position is read before the sound name is chosen. */
         s128 position = actor->position;
-        self->sound = func_0036252C(actor->name(on), position, 64, 64, 0, 0, 0, 1.0f);
+        self->sound = sound_playAt(actor->name(on), position, 64, 64, 0, 0, 0, 1.0f);
     }
     Actor *actor = self->actor;
     if (on)
@@ -124,17 +113,17 @@ extern "C" void State_dependdoor_onUpdate(State_dependdoor *self)
     if (!self->done && (value == self->actor->limit || value == 0.0f)) {
         Name key;
         key.clear();
-        func_0037C0D8(self->actor->model);
+        luaParam_setNamespace(self->actor->model);
         Name found;
         if (on)
-            func_0037BDC8(&found, D_0071B4A8, D_0071B4C0);
+            luaParam_getName(&found, D_0071B4A8, D_0071B4C0);
         else
-            func_0037BDC8(&found, D_0071B490, D_0071B4C0);
+            luaParam_getName(&found, D_0071B490, D_0071B4C0);
         key.take(found);
         if (key.valid()) {
             stopSound(self);
             if (self->count > 10)
-                self->sound = func_0036252C(&key, self->actor->position, 64, 64, 0, 0, 0, 1.0f);
+                self->sound = sound_playAt(&key, self->actor->position, 64, 64, 0, 0, 0, 1.0f);
         }
         self->done = true;
     }

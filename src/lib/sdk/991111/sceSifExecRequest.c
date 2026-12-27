@@ -30,7 +30,7 @@ typedef struct {
     int size, attr;
 } SifTransfer;
 
-extern u8 rpcData[] __asm__("D_0076BF40");
+extern u8 rpcData[] __asm__("_sif_rpc_data");
 int DIntr(void);
 int EIntr(void);
 void sceSifWriteBackDCache(void *, int);

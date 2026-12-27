@@ -43,7 +43,7 @@ struct SemaParam {
 };
 
 extern char D_0072B5B8[];
-extern char D_0076BF40[];
+extern char _sif_rpc_data[];
 
 void *_sceRpcGetPacket(void *);
 void _sceRpcFreePacket(void *);
@@ -60,7 +60,7 @@ int sceSifCallRpc(sceSifClientData *bd, unsigned int fno, unsigned int mode, voi
     struct SemaParam sp;
     void *gp;
 
-    rpc = _sceRpcGetPacket(D_0076BF40);
+    rpc = _sceRpcGetPacket(_sif_rpc_data);
     if (rpc == 0)
         return -1;
 

@@ -51,16 +51,16 @@ extern const Name D_006C7660;
 extern char D_0072F378[];
 
 /* matching device: the caller passes an argument that the definition does not use. */
-s32 func_001317FC(void *);
+s32 studioKeeper_pickRandomSet(void *);
 /* matching device: the definition has pointer types for the last three arguments. */
-void func_001E8728(const char *, const char *, char *, s32);
-void *func_002716BC();
+void text_copy(const char *, const char *, char *, s32);
+void *getGameValues();
 /* matching device: the key is passed by value, so that the caller makes the stack copy; the definitions take its
  * address. */
-s32 func_003713F8(void *, Name);
-Name func_003714A0(void *, Name);
+s32 Variables_getNumber(void *, Name);
+Name Variables_getText(void *, Name);
 int sprintf(char *, const char *, ...);
-void func_0012FB50(RecordTable *table, s32 index);
+void FilmList_resetFilm(RecordTable *table, s32 index);
 }
 
 /* The records are 0x100 bytes apart. */
@@ -86,7 +86,7 @@ static inline s32 number_is_free(RecordTable *table, s32 slot) {
 }
 
 /* Fills one record with its default values and gives it the first free number from 10 to 29. */
-void func_0012FB50(RecordTable *table, s32 index) {
+void FilmList_resetFilm(RecordTable *table, s32 index) {
     s32 offset = index * (s32)sizeof(Record);
     s32 rest;
     void *owner;
@@ -109,15 +109,15 @@ void func_0012FB50(RecordTable *table, s32 index) {
     record_at(table, offset)->unk6E = 0;
     /* matching device: load the argument before the record address. */
     owner = D_006A5AA8;
-    record_at(table, offset)->unk70 = func_001317FC(owner);
+    record_at(table, offset)->unk70 = studioKeeper_pickRandomSet(owner);
     record_at(table, rest)->unk71 = 0;
     record_at(table, rest)->unk72 = -1;
     record_at(table, rest)->unk74 = -1;
     record_at(table, rest)->unk76 = -1;
     record_at(table, rest)->unk78 = -1;
     record_at(table, rest)->unk7A = -1;
-    void *names = func_002716BC();
-    if (func_003713F8(names, D_006C7640) == 2) {
+    void *names = getGameValues();
+    if (Variables_getNumber(names, D_006C7640) == 2) {
         record_at(table, rest)->phase = 3;
     } else {
         record_at(table, rest)->phase = 0;
@@ -137,11 +137,11 @@ void func_0012FB50(RecordTable *table, s32 index) {
     sprintf(text_record_at(table, rest)->title, "\xe3\x81\x82\xe3\x81\x9f\xe3\x82\x89\xe3\x81\x97\xe3\x81\x84\xe4\xbd\x9c\xe5\x93\x81");
 #else
     sprintf(text_record_at(table, rest)->title, "cinema_add_001");
-    func_001E8728("cinema_text", "cinema_add_001", D_0072F378, 0x40);
+    text_copy("cinema_text", "cinema_add_001", D_0072F378, 0x40);
     sprintf(text_record_at(table, rest)->title, D_0072F378);
 #endif
     {
-        Name player = func_003714A0(func_002716BC(), D_006C7660);
+        Name player = Variables_getText(getGameValues(), D_006C7660);
         sprintf(text_record_at(table, rest)->player, (const char *)&player);
     }
     for (s32 i = 0; i < 20; i++) {

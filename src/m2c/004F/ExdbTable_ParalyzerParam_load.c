@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_ParalyzerParam_load, ExdbTable_ParalyzerParam_vtable, ExdbParalyzerParam_constructWithAllocator, ExdbParalyzerParam_getTypeName)

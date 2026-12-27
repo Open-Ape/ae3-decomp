@@ -22,41 +22,43 @@ struct Digits {
 };
 
 extern "C" {
-s32 func_002EB150();
-f32 func_002EB1A8();
-void func_0038D9CC(void *ui, s32 flags);
-void func_0038F028(void *ui, s32 index, f32 time);
-void func_0038F440(void *ui, s32 index, f32 time);
-void func_0038F5D4(void *ui, s32 index, f32 time);
+s32 mgsStage_getAlertState();
+f32 mgsStage_getAlertTime();
+void Layout_setFlags(void *ui, s32 flags);
+void Layout_setPictureFrame(void *ui, s32 index, f32 time);
+void Layout_setPictureOpacityFrame(void *ui, s32 index, f32 time);
+void Layout_setPictureTextureFrame(void *ui, s32 index, f32 time);
 }
 
 static inline void setMark(void *ui, TimeTracks *tracks, f32 color)
 {
-    func_0038F028(ui, tracks->mark.id, color);
-    func_0038F028(ui, tracks->panel.id, color);
+    Layout_setPictureFrame(ui, tracks->mark.id, color);
+    Layout_setPictureFrame(ui, tracks->panel.id, color);
 }
 
-extern "C" void func_002C2184(void *ui, TimeTracks *tracks)
+/* Draws the alarm panel in every frame: name of the alarm state and a countdown in seconds with two decimals; fades
+ * out when there is no alarm. */
+extern "C" void mgsStatus_drawAlert(void *ui, TimeTracks *tracks)
 {
-    s32 state = func_002EB150();
+    s32 state = mgsStage_getAlertState();
     if (state == 0) {
         if (tracks->fade >= 0) {
-            func_0038F028(ui, tracks->fadeTrack.id, tracks->fade);
-            func_0038F028(ui, tracks->fadeLabel.id, tracks->fade);
-            func_0038D9CC(ui, 8);
+            Layout_setPictureFrame(ui, tracks->fadeTrack.id, tracks->fade);
+            Layout_setPictureFrame(ui, tracks->fadeLabel.id, tracks->fade);
+            Layout_setFlags(ui, 8);
             tracks->fade--;
         }
         return;
     }
-    f32 time = func_002EB1A8();
+    f32 time = mgsStage_getAlertTime();
     if (state == 1)
         time = 10.0f;
     f32 fraction = time - (s32)time;
     if (++tracks->fade > 10)
         tracks->fade = 10;
-    func_0038F028(ui, tracks->fadeTrack.id, tracks->fade);
-    func_0038F028(ui, tracks->fadeLabel.id, tracks->fade);
-    switch (func_002EB150()) {
+    Layout_setPictureFrame(ui, tracks->fadeTrack.id, tracks->fade);
+    Layout_setPictureFrame(ui, tracks->fadeLabel.id, tracks->fade);
+    switch (mgsStage_getAlertState()) {
     case 1:
     case 2:
         setMark(ui, tracks, 0.0f);
@@ -70,10 +72,10 @@ extern "C" void func_002C2184(void *ui, TimeTracks *tracks)
         }
         break;
     }
-    func_0038F028(ui, tracks->loop.id, tracks->loop.frame);
+    Layout_setPictureFrame(ui, tracks->loop.id, tracks->loop.frame);
     if (++tracks->loop.frame >= tracks->loop.length)
         tracks->loop.frame = 0;
-    func_0038F440(ui, tracks->panel.id, tracks->panel.frame);
+    Layout_setPictureOpacityFrame(ui, tracks->panel.id, tracks->panel.frame);
     if (++tracks->panel.frame >= tracks->panel.length)
         tracks->panel.frame = 0;
 
@@ -88,9 +90,9 @@ extern "C" void func_002C2184(void *ui, TimeTracks *tracks)
         if (d.ones > 9.0f)
             d.tens += roll;
     }
-    func_0038F5D4(ui, tracks->digits[0].id, d.ones);
-    func_0038F5D4(ui, tracks->digits[1].id, d.tens);
-    func_0038F028(ui, tracks->digits[2].id, (s32)d.hundredths);
-    func_0038F028(ui, tracks->digits[3].id, (s32)d.tenths);
-    func_0038D9CC(ui, 8);
+    Layout_setPictureTextureFrame(ui, tracks->digits[0].id, d.ones);
+    Layout_setPictureTextureFrame(ui, tracks->digits[1].id, d.tens);
+    Layout_setPictureFrame(ui, tracks->digits[2].id, (s32)d.hundredths);
+    Layout_setPictureFrame(ui, tracks->digits[3].id, (s32)d.tenths);
+    Layout_setFlags(ui, 8);
 }

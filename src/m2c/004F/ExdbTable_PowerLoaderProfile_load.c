@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_PowerLoaderProfile_load, ExdbTable_PowerLoaderProfile_vtable, ExdbPowerLoaderProfile_constructWithAllocator, ExdbPowerLoaderProfile_getTypeName)

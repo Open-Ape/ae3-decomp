@@ -1,5 +1,5 @@
 /* matching device: -fno-gcse keeps the zero argument in a register through the first scheduling pass, as the
- * value parameter is in func_0037DEB4. */
+ * value parameter is in MessagePipe_sendNumber. */
 #include "common.h"
 
 union Quad { u128 q; f32 f[4]; };
@@ -7,15 +7,15 @@ struct Name { u128 a, b; };
 struct Entry;
 struct Block;
 extern "C" {
-Entry *func_005E9A20(void *, const Name &);
-void func_005E9ABC(void *, const Name &);
+Entry *MessageList_find(void *, const Name &);
+void MessageList_remove(void *, const Name &);
 void _ZdlPv(void *);
-void func_00379864(Block *) throw();
+void EntityTransform_construct(Block *) throw();
 }
 
 struct Block {
     u128 v[7];
-    Block() { func_00379864(this); }
+    Block() { EntityTransform_construct(this); }
 };
 
 struct Entry {
@@ -55,9 +55,9 @@ struct Owner {
 static inline void Remove(Owner *self, Name name)
 {
     Table *t = self->table;
-    Entry *e = func_005E9A20(&t->n, name);
+    Entry *e = MessageList_find(&t->n, name);
     if (e) {
-        func_005E9ABC(&t->n, name);
+        MessageList_remove(&t->n, name);
         _ZdlPv(e);
         --t->count;
     }
@@ -75,7 +75,7 @@ static inline void Replace(Owner *self, const Name &key, f32 value)
     ++t->count;
 }
 
-/* The form of func_0037DEB4 without a value. */
+/* The form of MessagePipe_sendNumber without a value. */
 extern "C" void MessagePipe_send(Owner *self, const Name &key)
 {
     Replace(self, key, 0.0f);

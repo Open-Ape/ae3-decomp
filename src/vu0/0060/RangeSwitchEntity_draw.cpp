@@ -1,14 +1,12 @@
 #include "game/entity/RangeSwitchEntity.h"
+#include "name_compare.h"
 
 typedef int Words __attribute__((vector_size(16)));
 
 /* matching device: reduce the four equality masks to one scalar flag. */
 static inline s32 Eq128(const s128 &a, s128 b)
 {
-    Words mask = __builtin_mips5900_pceqw((Words)a, (Words)b);
-    s32 equal;
-    asm("ppach %0,$0,%1\n\tnor %0,$0,%0\n\tsltiu %0,%0,1" : "=r"(equal) : "r"(mask));
-    return equal;
+    return sameNameAsm2(a, b);
 }
 
 struct Name;
@@ -40,7 +38,7 @@ static inline bool IsNamed(const Name &name, const EmptyName &none)
 {
     Words zero = (Words)(s128)0;
     Words mask = __builtin_mips5900_pceqw((Words)name.half[0], (Words)(s128)0);
-    s32 first;
+    u64 first;
     asm("ppach %0,$0,%1" : "=r"(first) : "r"(mask), "m"(none.half[0]));
     none.half[0] = zero;
     asm("nor %0,$0,%0" : "+r"(first) : "m"(none.half[0]), "m"(none.half[1]));
@@ -63,11 +61,11 @@ extern "C" {
 extern const char D_0071B198[], D_0071B1C0[], D_0071B1E8[], D_0071B590[], D_0071B5A0[], D_0071B5B0[];
 extern const char D_0071B5C8[], D_0071B5D8[], D_0071B5E8[], D_0071B5F8[], D_0071B608[], D_0071B618[];
 extern const char D_0071B6C0[], D_0071B708[], D_0071B758[], D_0071B778[], D_0071B800[];
-f32 func_0023CAC8(Body *, s32);
-f32 func_0023CAE8(Body *, s32);
-Name func_00378578(void *, s32);
+f32 Animator_getTime(Body *, s32);
+f32 Animator_getLength(Body *, s32);
+Name EntityStateMachine_getNestedStateName(void *, s32);
 void EntityStateMachine_draw(void *);
-void func_0037A598(s128, const char *, ...);
+void drawDebugTextAt(s128, const char *, ...);
 s32 isDebugDisplayOn();
 
 /* Prints the state of an actor as debug text. */
@@ -79,9 +77,9 @@ void RangeSwitchEntity_draw(RangeSwitchEntity *p)
     if (!(Owner *)p->model) {
         const char *state = ((const Name &)p->settings.state).text();
         if (((const Name &)p->settings.state) == Octaword_fromText(D_0071B1E8))
-            func_0037A598((s128)p->transform.position, D_0071B6C0, ((const Name &)p->settings.name).text(), ((const Name &)p->settings.next[0]).text(), ((const Name &)p->settings.next[1]).text(), ((const Name &)p->settings.next[2]).text(), ((const Name &)p->settings.next[3]).text());
+            drawDebugTextAt(p->transform.position, D_0071B6C0, ((const Name &)p->settings.name).text(), ((const Name &)p->settings.next[0]).text(), ((const Name &)p->settings.next[1]).text(), ((const Name &)p->settings.next[2]).text(), ((const Name &)p->settings.next[3]).text());
         else
-            func_0037A598((s128)p->transform.position, D_0071B800, ((const Name &)p->settings.name).text(), state);
+            drawDebugTextAt(p->transform.position, D_0071B800, ((const Name &)p->settings.name).text(), state);
     }
     if ((Owner *)p->model) {
         Body *body = ((Owner *)p->model)->body;
@@ -89,23 +87,23 @@ void RangeSwitchEntity_draw(RangeSwitchEntity *p)
         if (IsNamed(((const Name &)p->settings.animation), EmptyName())) if (body) {
             const char *state = ((const Name &)p->settings.state).text();
             if (((const Name &)p->settings.state) == Octaword_fromText(D_0071B198)) {
-                Name n0 = func_00378578(p->states, 0);
-                Name n1 = func_00378578(p->states, 1);
-                Name n2 = func_00378578(p->states, 2);
-                Name n3 = func_00378578(p->states, 3);
-                Name n4 = func_00378578(p->states, 4);
-                Name n5 = func_00378578(p->states, 5);
-                func_0037A598((s128)p->transform.position, D_0071B708, n5.text(), n4.text(), n3.text(), n2.text(), n1.text(),
+                Name n0 = EntityStateMachine_getNestedStateName(p->states, 0);
+                Name n1 = EntityStateMachine_getNestedStateName(p->states, 1);
+                Name n2 = EntityStateMachine_getNestedStateName(p->states, 2);
+                Name n3 = EntityStateMachine_getNestedStateName(p->states, 3);
+                Name n4 = EntityStateMachine_getNestedStateName(p->states, 4);
+                Name n5 = EntityStateMachine_getNestedStateName(p->states, 5);
+                drawDebugTextAt(p->transform.position, D_0071B708, n5.text(), n4.text(), n3.text(), n2.text(), n1.text(),
                               n0.text());
             } else if (((const Name &)p->settings.state) == Octaword_fromText(D_0071B1C0)) {
                 s32 count = p->trigger.on;
-                func_0037A598((s128)p->transform.position, D_0071B758, ((const Name &)p->settings.name).text(), count);
+                drawDebugTextAt(p->transform.position, D_0071B758, ((const Name &)p->settings.name).text(), count);
             } else {
                 const char *name = ((const Name &)p->settings.name).text();
                 const char *request = ((const Name &)p->settings.model).text();
                 const char *mode = ((const Name &)p->settings.touchMeaning).text();
-                double start = func_0023CAC8(body, 0);
-                double end = func_0023CAE8(body, 0);
+                double start = Animator_getTime(body, 0);
+                double end = Animator_getLength(body, 0);
                 /* The branches only selected a label that is no longer printed. */
                 if (((const Name &)p->settings.touchMeaning) == Name()) {
                 } else if (((const Name &)p->settings.touchMeaning) == Octaword_fromText(D_0071B5A0)) {
@@ -120,7 +118,7 @@ void RangeSwitchEntity_draw(RangeSwitchEntity *p)
                 } else if (((const Name &)p->settings.touchMeaning) == Octaword_fromText(D_0071B608)) {
                 } else if (((const Name &)p->settings.touchMeaning) == Octaword_fromText(D_0071B618)) {
                 }
-                func_0037A598((s128)p->transform.position, D_0071B778, name, state, request, animation,
+                drawDebugTextAt(p->transform.position, D_0071B778, name, state, request, animation,
                               start, end, (double)p->settings.animationSpeed, mode);
             }
         }

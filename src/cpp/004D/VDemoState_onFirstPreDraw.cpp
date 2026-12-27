@@ -7,7 +7,7 @@ struct Name {
 
 extern "C" {
 extern Name D_006DFF80;
-s32 func_00362178(const Name &);
+s32 sound_play(const Name &);
 }
 
 struct Owner {
@@ -30,6 +30,6 @@ extern "C" void VDemoState_onFirstPreDraw(VDemoState *self)
     if (o->b3A2) {
         o->i44C = 1;
         Name tmp(D_006DFF80);
-        o->i454 = func_00362178(tmp);
+        o->i454 = sound_play(tmp);
     }
 }

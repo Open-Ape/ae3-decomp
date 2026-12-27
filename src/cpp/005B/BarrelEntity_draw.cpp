@@ -5,12 +5,12 @@
 typedef int v4si __attribute__((vector_size(16)));
 
 struct DbgDraw;
-extern "C" void func_002478EC(DbgDraw *) throw();
+extern "C" void DbgDraw_construct(DbgDraw *) throw();
 
-/* The debug-draw context: a function-local static built by func_002478EC on first use (guard D_0072C6C8). */
+/* The debug-draw context: a function-local static built by DbgDraw_construct on first use (guard D_0072C6C8). */
 struct DbgDraw {
     u8 data[0x10];
-    DbgDraw() { func_002478EC(this); }
+    DbgDraw() { DbgDraw_construct(this); }
 };
 
 inline DbgDraw &GetD_0072C6E0()
@@ -56,16 +56,16 @@ struct PathRef {
 };
 
 extern "C" {
-void func_00285EEC(s128, s32, f32, f32) throw();
+void shadow_addBelow(s128, s32, f32, f32) throw();
 s32 isDebugDisplayOn(void) throw();
-void func_0037A598(v4si pos, const char *fmt, ...) throw();
-void func_003794F8(v4si pos, v4si color, f32 size) throw();
-void func_00247A9C(DbgDraw *, v4si, v4si, v4si, v4si) throw();
+void drawDebugTextAt(v4si pos, const char *fmt, ...) throw();
+void drawDebugSphere(v4si pos, v4si color, f32 size) throw();
+void DbgDraw_addLine(DbgDraw *, v4si, v4si, v4si, v4si) throw();
 }
 
 static inline void Box(const v4si &pos)
 {
-    func_003794F8(pos, Vec4(0.0f, 1.0f, 0.0f, 1.0f), 10.0f);
+    drawDebugSphere(pos, Vec4(0.0f, 1.0f, 0.0f, 1.0f), 10.0f);
 }
 
 extern "C" void BarrelEntity_draw(BarrelEntity *self)
@@ -73,7 +73,7 @@ extern "C" void BarrelEntity_draw(BarrelEntity *self)
     if (!self->drawn)
         return;
     if (self->shape == 0)
-        func_00285EEC((s128)self->position, 0, (self->settings.radius + self->settings.radius) * self->settings.shapeScale, 500.0f);
+        shadow_addBelow(self->position, 0, (self->settings.radius + self->settings.radius) * self->settings.shapeScale, 500.0f);
     if (!isDebugDisplayOn())
         return;
     f32 len = ((PathRef *)self->path)->path->Length();
@@ -87,14 +87,14 @@ extern "C" void BarrelEntity_draw(BarrelEntity *self)
         v4si v = cur.v;
         if (i > 0) {
             DbgDraw &d = GetD_0072C6E0();
-            func_00247A9C(&d, prev, Vec4(1.0f, 1.0f, 1.0f, 1.0f), v, Vec4(1.0f, 1.0f, 1.0f, 1.0f));
+            DbgDraw_addLine(&d, prev, Vec4(1.0f, 1.0f, 1.0f, 1.0f), v, Vec4(1.0f, 1.0f, 1.0f, 1.0f));
         }
         prev = v;
         if (i == 0) {
-            func_0037A598(v, "[%s] starts", &self->settings.path);
+            drawDebugTextAt(v, "[%s] starts", &self->settings.path);
             Box(v);
         }
     }
-    func_0037A598(prev, "[%s] ends", &self->settings.path);
+    drawDebugTextAt(prev, "[%s] ends", &self->settings.path);
     Box(prev);
 }

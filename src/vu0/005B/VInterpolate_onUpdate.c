@@ -8,10 +8,10 @@ typedef struct { s128 low, high; } Name;
 void *_Znwj(u32);
 void Octaword_fromText(Name *, const char *);
 void EntityState_construct_base(void *, const Name *);
-void func_003781D0(void *, void *);
+void EntityState_changeTo(void *, void *);
 void Timer_set(f32 *, f32);
 void Timer_advance(f32 *, f32);
-extern u8 VStop_006B4210_vtable[];
+extern u8 AttrVolSwitch_VStop_vtable[];
 extern const char D_007158C8[];
 
 static inline f32 magnitude(f32 v)
@@ -48,9 +48,9 @@ void VInterpolate_onUpdate(void *self)
             void *object = _Znwj(0x50);
             Octaword_fromText(&key, D_007158C8);
             EntityState_construct_base(object, &key);
-            *(void **)object = VStop_006B4210_vtable;
+            *(void **)object = AttrVolSwitch_VStop_vtable;
             Timer_set(object + 0x40, 0.0f);
-            func_003781D0(self, object);
+            EntityState_changeTo(self, object);
         }
     }
 }

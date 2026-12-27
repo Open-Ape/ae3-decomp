@@ -1,5 +1,4 @@
 // VInitState_destruct: destructor of the class whose vtable is at 0x006B4610
-// (placeholder class names; see tools/cpp_dtors.py)
-struct B_00378190 { virtual void key(); virtual ~B_00378190(); };
-struct VInitState : B_00378190 { virtual void key(); virtual ~VInitState(); };
+struct EntityState { virtual void key(); virtual ~EntityState(); };
+struct VInitState : EntityState { virtual void key(); virtual ~VInitState(); };
 VInitState::~VInitState() {}

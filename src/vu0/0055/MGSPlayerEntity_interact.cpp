@@ -17,14 +17,14 @@ struct List { Entry *items; s32 count; u8 active; };
 extern "C" {
 extern const Name D_00700B00, D_00700B20, D_00700B40;
 extern const s128 D_00700B60, D_00700B70;
-void func_002E5A84(void *, MGSPlayerBody *);
-void func_002E30AC(MGSPlayerBody *);
-Matrix func_00277E6C(MGSPlayerBody *, const Name &);
-void func_0028552C(List *, Vec, f32, MGSPlayerEntity *, s32);
-void func_0028565C(List *, Vec, Vec, f32, MGSPlayerEntity *, s32);
-void func_0044BE94(List *);
-void func_00441F40(Matrix *);
-void func_0028FFB0(Ray *, Vec, Vec, Entity *, f32, s32, s32);
+void MGSPlayerBody_findAimPoint(void *, MGSPlayerBody *);
+void MGSPlayerBody_collectItems(MGSPlayerBody *);
+Matrix Puppet_markMatrixByName(MGSPlayerBody *, const Name &);
+void FoundObjects_constructInSphere(List *, Vec, f32, MGSPlayerEntity *, s32);
+void FoundObjects_constructInCapsule(List *, Vec, Vec, f32, MGSPlayerEntity *, s32);
+void EntityHitList_destruct(List *);
+void Matrix_construct(Matrix *);
+void LineHit_constructAnyRadius(Ray *, Vec, Vec, Entity *, f32, s32, s32);
 }
 
 static inline Vec origin(const Matrix &m)
@@ -62,13 +62,13 @@ struct Contact {
                       Vec start, f32 strength, const s128 &lookupKey, s32 i)
     {
         Entity *t = hits.items[i].target;
-        func_00441F40(&other);
+        Matrix_construct(&other);
         if (!findMatrix(t, lookupKey, &other))
             other.pos = t->position;
-        func_0028FFB0(&ray, m.pos, other.pos, t, 0.0f, 0, 0);
+        LineHit_constructAnyRadius(&ray, m.pos, other.pos, t, 0.0f, 0, 0);
         if (!ray.hit) {
-            *(s128 *)&msg.direction = *(s128 *)&body->direction;
-            *(s128 *)&msg.position = (s128)start;
+            msg.direction = body->direction;
+            msg.position = (s128)start;
             msg.power = strength;
             msg.kind = 0;
             msg.serial = body->attackSerial;
@@ -81,12 +81,12 @@ struct Contact {
 extern "C" void MGSPlayerEntity_interact(MGSPlayerEntity *self)
 {
     MGSPlayerBody *body = &self->body;
-    func_002E5A84((u8 *)&body->aim, body);
+    MGSPlayerBody_findAimPoint((u8 *)&body->aim, body);
     Matrix m;
     Name key;
     if (self->body.mode != 15 && !self->body.dead) {
         key = D_00700B00;
-        new (&m) Matrix(func_00277E6C(body, key));
+        new (&m) Matrix(Puppet_markMatrixByName(body, key));
         Vec temp = origin(m);
         /* matching device: reuse the key address register for the low half. */
         register s128 lo asm("t7") = D_00700B20.lo;
@@ -100,44 +100,44 @@ extern "C" void MGSPlayerEntity_interact(MGSPlayerEntity *self)
         asm("" : "+m"(key) : "j"(temp) : "vf1");
         /* matching device: reuse the previous key pointer register across the lookup. */
         register Vec first asm("s0") = temp;
-        new (&m) Matrix(func_00277E6C(arg, key));
+        new (&m) Matrix(Puppet_markMatrixByName(arg, key));
         Vec second = origin(m);
         Vec sum = __builtin_mips5900_vadd(15, second, first, second);
         Vec mid = __builtin_mips5900_vmulf(15, sum, 0.5f, sum);
         List nearby;
-        func_0028552C(&nearby, mid, 10.0f, self, 1);
+        FoundObjects_constructInSphere(&nearby, mid, 10.0f, self, 1);
         for (s32 i = 0; i < nearby.count; ++i) {
             Entity *t = nearby.items[i].target;
             t->onTouch(self, 0, nearby.items[i].part, *(u128 *)&mid);
         }
-        func_0044BE94(&nearby);
+        EntityHitList_destruct(&nearby);
     }
-    func_002E30AC(body);
+    MGSPlayerBody_collectItems(body);
     if (body->flags & 0x400) {
         key = D_00700B40;
-        new (&m) Matrix(func_00277E6C(body, key));
+        new (&m) Matrix(Puppet_markMatrixByName(body, key));
         List hits;
         Contact contact;
         List swept;
         if (body->flags & 0x20000) {
-            Vec start = point((s128)body->attackStart);
-            f32 radius = getW((s128)body->attackStart);
-            f32 strength = getW((s128)body->attackEnd);
-            func_0028552C(&hits, start, radius, self, 4);
+            Vec start = point(body->attackStart);
+            f32 radius = getW(body->attackStart);
+            f32 strength = getW(body->attackEnd);
+            FoundObjects_constructInSphere(&hits, start, radius, self, 4);
             for (s32 i = 0; i < hits.count; ++i) {
                 contact.notifyTarget(self, body, hits, m, start, strength, D_00700B60, i);
             }
-            func_0044BE94(&hits);
+            EntityHitList_destruct(&hits);
         } else if (!body->weapon) {
-            Vec end = point((s128)body->attackEnd);
-            Vec start = point((s128)body->attackStart);
-            f32 strength = getW((s128)body->attackEnd);
-            f32 radius = getW((s128)body->attackStart);
-            func_0028565C(&swept, start, end, radius, self, 4);
+            Vec end = point(body->attackEnd);
+            Vec start = point(body->attackStart);
+            f32 strength = getW(body->attackEnd);
+            f32 radius = getW(body->attackStart);
+            FoundObjects_constructInCapsule(&swept, start, end, radius, self, 4);
             for (s32 i = 0; i < swept.count; ++i) {
                 contact.notifyTarget(self, body, swept, m, start, strength, D_00700B70, i);
             }
-            func_0044BE94(&swept);
+            EntityHitList_destruct(&swept);
         }
     }
 }

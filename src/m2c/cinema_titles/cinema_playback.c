@@ -5,12 +5,12 @@
 
 extern void *D_006A5AA0, *D_006A5AA8;
 extern void *D_006A5AA4;
-extern void func_001177C8(void *, int, int, int);
-extern void func_0011783C(void *, int);
-extern void func_00117A28(void *, int, s128);
-extern void func_00117A68(void *, int, s128);
-extern float func_00117B04(void *, int, int, float);
-extern void func_0011866C(void *, int);
+extern void castKeeper_requestActor(void *, int, int, int);
+extern void castKeeper_createActor(void *, int);
+extern void castKeeper_setActorPosition(void *, int, s128);
+extern void castKeeper_setActorDirection(void *, int, s128);
+extern float castKeeper_playMotion(void *, int, int, float);
+extern void castKeeper_afterCreateActor(void *, int);
 
 typedef struct {
     int unused[2], current;
@@ -20,23 +20,25 @@ typedef struct {
         u8 tail[0x94];
     } *records;
 } CastCatalog;
-extern void func_0011587C(void *, int);
-extern void func_00131AF8(void *);
+extern void cameraKeeper_select(void *, int);
+extern void studioKeeper_restartSounds(void *);
 
-void func_001305AC(CastCatalog *catalog) {
+/* Prepares the current film for playing: loads and places its actors and sets camera, clock and sounds back to the
+ * start. */
+void FilmList_beginPlayback(CastCatalog *catalog) {
     int i;
-    func_0011587C(D_006A5AA0, 0);
+    cameraKeeper_select(D_006A5AA0, 0);
     for (i = 0; i < 4; i++) {
         int id = catalog->records[catalog->current].ids[i];
         if (id != -1) {
             s128 zero;
-            func_001177C8(D_006A5AA4, i, id, 1);
-            func_0011783C(D_006A5AA4, i);
+            castKeeper_requestActor(D_006A5AA4, i, id, 1);
+            castKeeper_createActor(D_006A5AA4, i);
             zero = m2c_ee_ppacw_bits(0.0f, 0.0f);
-            func_00117A28(D_006A5AA4, i, m2c_ee_ppacw(zero, zero));
-            func_00117A68(D_006A5AA4, i, m2c_ee_ppacw(zero, m2c_ee_ppacw_bits(0.0f, 1.0f)));
-            func_00117B04(D_006A5AA4, i, 1, 1.0f);
-            func_0011866C(D_006A5AA4, i);
+            castKeeper_setActorPosition(D_006A5AA4, i, m2c_ee_ppacw(zero, zero));
+            castKeeper_setActorDirection(D_006A5AA4, i, m2c_ee_ppacw(zero, m2c_ee_ppacw_bits(0.0f, 1.0f)));
+            castKeeper_playMotion(D_006A5AA4, i, 1, 1.0f);
+            castKeeper_afterCreateActor(D_006A5AA4, i);
         }
     }
 #ifndef VERSION_SCPS_15096
@@ -44,29 +46,31 @@ void func_001305AC(CastCatalog *catalog) {
 #endif
     D_006A59F8->frame = 0;
     D_006A59F8->seconds = 0.016666666f;
-    func_00131AF8(D_006A5AA8);
+    studioKeeper_restartSounds(D_006A5AA8);
 }
 
-extern int D_00635480;
+extern int game_tvSystem;
 extern void *D_006A5AB0;
-extern void func_001151E4(void *, float);
-extern void func_001151C0(void *, int);
-extern void func_00116970(void *, int);
-extern void func_00116320(void *, int);
-extern void func_00131B04(void *, int);
+extern void cameraKeeper_showTime(void *, float);
+extern void cameraKeeper_showFrame(void *, int);
+extern void castKeeper_showFrame(void *, int);
+extern void captionKeeper_showFrame(void *, int);
+extern void studioKeeper_playFrameSound(void *, int);
 
 #ifdef VERSION_SCPS_15096
-int func_001306F0(void) {
+/* Shows one frame of the film and moves the clock on, probably by 1.2 frames on 50 Hz televisions; returns 1 once the
+ * end is reached. */
+int FilmList_stepPlayback(void) {
     int done = 0;
     int frame = D_006A59F8->frame;
     if (frame >= D_006A59F8->frames - 1) {
         frame = D_006A59F8->frames - 1;
         done = 1;
     }
-    func_001151C0(D_006A5AA0, frame);
-    func_00116970(D_006A5AA4, frame);
-    func_00116320(D_006A5AB0, frame);
-    func_00131B04(D_006A5AA8, frame);
+    cameraKeeper_showFrame(D_006A5AA0, frame);
+    castKeeper_showFrame(D_006A5AA4, frame);
+    captionKeeper_showFrame(D_006A5AB0, frame);
+    studioKeeper_playFrameSound(D_006A5AA8, frame);
     frame++;
     D_006A59F8->frame = frame;
     D_006A59F8->seconds = (frame + 1) * 0.016666666f;
@@ -75,9 +79,9 @@ int func_001306F0(void) {
 #else
 /* Both paths advance the same scene. Mode 1 samples a fractional position
  * and uses its integer part for the cast and event tracks. */
-int func_001306F0(void) {
+int FilmList_stepPlayback(void) {
     int done = 0;
-    if (D_00635480 == 1) {
+    if (game_tvSystem == 1) {
         float pos = D_006A59F8->position;
         int frame;
         if (pos >= D_006A59F8->frames - 1) {
@@ -85,10 +89,10 @@ int func_001306F0(void) {
             done = 1;
         }
         frame = (int)pos;
-        func_001151E4(D_006A5AA0, pos);
-        func_00116970(D_006A5AA4, frame);
-        func_00116320(D_006A5AB0, frame);
-        func_00131B04(D_006A5AA8, frame);
+        cameraKeeper_showTime(D_006A5AA0, pos);
+        castKeeper_showFrame(D_006A5AA4, frame);
+        captionKeeper_showFrame(D_006A5AB0, frame);
+        studioKeeper_playFrameSound(D_006A5AA8, frame);
         pos += 1.19999993f;
         D_006A59F8->frame = (int)D_006A59F8->position;
         D_006A59F8->position = pos;
@@ -99,10 +103,10 @@ int func_001306F0(void) {
             frame = D_006A59F8->frames - 1;
             done = 1;
         }
-        func_001151C0(D_006A5AA0, frame);
-        func_00116970(D_006A5AA4, frame);
-        func_00116320(D_006A5AB0, frame);
-        func_00131B04(D_006A5AA8, frame);
+        cameraKeeper_showFrame(D_006A5AA0, frame);
+        castKeeper_showFrame(D_006A5AA4, frame);
+        captionKeeper_showFrame(D_006A5AB0, frame);
+        studioKeeper_playFrameSound(D_006A5AA8, frame);
         frame++;
         D_006A59F8->frame = frame;
         D_006A59F8->seconds = (frame + 1) * 0.016666666f;

@@ -1,3 +1,5 @@
+/* matching device: vectors as a plain vector type (see game/entity.h). */
+#define SIMD_VECTOR_AS_FLOATS
 #include "game/entity/MGSGrenadeEntity.h"
 #include "m2c_ee_packed.h"
 
@@ -17,15 +19,15 @@ extern "C" {
 extern const s128 D_006FA2A0, D_006FA2B0;
 extern s64 D_006A2F28;
 extern Candidate D_00693E90;
-void func_0028552C(List *, Vec, f32, Entity *, s32);
-void func_0028565C(List *, Vec, Vec, f32, Entity *, s32);
-void func_0044BE94(List *);
-void func_00441F40(Matrix *);
-void func_0028FFB0(Ray *, Vec, Vec, f32, Entity *, s32, s32);
-f32 func_004748AC(Vec, Vec);
-s32 func_0036252C(const Name *, Vec, s32, s32, s32, s32, s32, f32);
-void *func_00165494(Handle *, Name *, Vec, s128, Vec);
-void func_002BD410(Vec);
+void FoundObjects_constructInSphere(List *, Vec, f32, Entity *, s32);
+void FoundObjects_constructInCapsule(List *, Vec, Vec, f32, Entity *, s32);
+void EntityHitList_destruct(List *);
+void Matrix_construct(Matrix *);
+void LineHit_constructAnyRadius(Ray *, Vec, Vec, f32, Entity *, s32, s32);
+f32 Vector_dot(Vec, Vec);
+s32 sound_playAt(const Name *, Vec, s32, s32, s32, s32, s32, f32);
+void *effects_playAlong(Handle *, Name *, Vec, s128, Vec);
+void mgsCamera_shake(Vec);
 void Entity_kill(Entity *);
 }
 
@@ -137,7 +139,7 @@ extern "C" void MGSGrenadeEntity_interact(MGSGrenadeEntity *self)
         register Vec end asm("vf2") = add(pos, extent);
         /* matching device: keep the direction live through the endpoint add. */
         asm("" : "+j"(end) : "j"(dir));
-        func_0028FFB0(&ray, self->current, end, 0.0f, 0, 3, 0);
+        LineHit_constructAnyRadius(&ray, self->current, end, 0.0f, 0, 3, 0);
 
         if (ray.hit) {
             Vec surface = point(ray.point);
@@ -176,11 +178,11 @@ extern "C" void MGSGrenadeEntity_interact(MGSGrenadeEntity *self)
                 self->velocity = __builtin_mips5900_vmulbc(15, self->velocity, unit, 1, self->velocity);
                 self->flags |= 1;
             } else {
-                func_0036252C(&self->record->bounceSound, old, 64, 64, 0, 0, 0, 1.0f);
+                sound_playAt(&self->record->bounceSound, old, 64, 64, 0, 0, 0, 1.0f);
             }
         }
 
-        func_0028565C(&path, self->current, self->next, self->record->hitRadius, self, 4);
+        FoundObjects_constructInCapsule(&path, self->current, self->next, self->record->hitRadius, self, 4);
         /* matching device: load the endpoints into vf3 and vf4 before subtracting into vf2. */
         register Vec current asm("vf3") = self->next;
         register Vec start asm("vf4") = self->current;
@@ -192,11 +194,11 @@ extern "C" void MGSGrenadeEntity_interact(MGSGrenadeEntity *self)
         register Vec travel asm("vf3") = __builtin_mips5900_vmove(15, delta, delta);
         /* matching device: finish normalization before transferring the distance arguments. */
         asm("" : "+j"(travel) : "j"(axis));
-        f32 distance = __builtin_sqrtf(func_004748AC(travel, travel));
+        f32 distance = __builtin_sqrtf(Vector_dot(travel, travel));
         /* matching device: reserve s2 for the index and leave s3 for the axis. */
         for (register s32 i asm("s2") = 0; i < path.count; ++i) {
             Entity *t = path.items[i].target;
-            func_00441F40(&m);
+            Matrix_construct(&m);
             if (t == self->owner)
                 continue;
             t->getMatrix(D_006FA2A0, &m);
@@ -210,7 +212,7 @@ extern "C" void MGSGrenadeEntity_interact(MGSGrenadeEntity *self)
             contact = true;
             break;
         }
-        func_0044BE94(&path);
+        EntityHitList_destruct(&path);
     }
 
     self->current = self->next;
@@ -222,14 +224,14 @@ extern "C" void MGSGrenadeEntity_interact(MGSGrenadeEntity *self)
         name = self->record->explosionEffect;
         /* matching device: pack the effect scale with a zero W lane. */
         s128 size = m2c_ee_vec4_bits(3.0f, 3.0f, 3.0f, 0.0f);
-        func_00165494(&handle, &name, self->current, size, unitZ());
-        func_0036252C(&self->record->explosionSound, self->current, 64, 64, 0, 0, 0, 1.0f);
-        func_002BD410(self->current);
+        effects_playAlong(&handle, &name, self->current, size, unitZ());
+        sound_playAt(&self->record->explosionSound, self->current, 64, 64, 0, 0, 0, 1.0f);
+        mgsCamera_shake(self->current);
 
-        func_0028552C(&nearby, self->current, self->record->explosionRadius, self, 4);
+        FoundObjects_constructInSphere(&nearby, self->current, self->record->explosionRadius, self, 4);
         for (s32 i = 0; i < nearby.count; ++i) {
             Entity *t = nearby.items[i].target;
-            func_00441F40(&m);
+            Matrix_construct(&m);
             if (t != self) {
                 t->getMatrix(D_006FA2B0, &m);
                 Hit msg;
@@ -252,6 +254,6 @@ extern "C" void MGSGrenadeEntity_interact(MGSGrenadeEntity *self)
             D_00693E90.priority = 9;
         }
         Entity_kill(self);
-        func_0044BE94(&nearby);
+        EntityHitList_destruct(&nearby);
     }
 }

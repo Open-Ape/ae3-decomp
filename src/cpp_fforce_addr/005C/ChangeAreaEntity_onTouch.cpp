@@ -1,33 +1,22 @@
 /* matching device: -fforce-addr keeps the address of the key in a0 before the empty test. */
 #include "game/entity/ChangeAreaEntity.h"
 #include "m2c_ee_packed.h"
+#include "name_compare.h"
+#include "game/entity/parts.h"
 
 struct Name {
     s128 lo, hi;
     Name() : lo(0), hi(0) {}
 };
-struct Part {
-    s32 unk0;
-    u8 enabled;
-};
 
 extern "C" {
-extern s128 D_00717360;
-s32 func_0037A8AC(void *);
-Entity *entities_find_0020B150(const simd::Octaword *);
-void func_00255A4C(const simd::Octaword *);
-void func_00385368(void *, s32);
-void func_00208470(s32);
-void func_002082CC(const simd::Octaword *, const simd::Octaword *);
-}
-
-static inline s32 equal(s128 a, s128 b)
-{
-    u64 inv = ~(u64)m2c_ee_ppach(0, m2c_ee_pceqw(a, b));
-    s32 result;
-    /* matching device: reduce four comparison lanes to one flag. */
-    asm("sltiu %0,%1,1" : "=r"(result) : "r"(inv));
-    return result;
+extern s128 D_00717360; /* "Trigger" */
+s32 entity_existsAndIsPlayer(void *);
+Entity *entities_findByName(const simd::Octaword *);
+void stageFiles_preload(const simd::Octaword *);
+void flags_setInStage(void *, s32);
+void stageCommand_clearStage(s32);
+void stageCommand_changeArea(const simd::Octaword *, const simd::Octaword *);
 }
 
 /* matching device: "same" is an extra input of the low test, so its clear stays in the delay slot. The memory
@@ -42,32 +31,32 @@ static inline bool isNamed(ChangeAreaEntity *self, const Name &empty)
     asm("sltiu %0,%1,1" : "=r"(low) : "r"(inv), "m"(empty.lo), "r"(same));
     same = 0;
     if (low)
-        same = equal(self->untilTrigger.hi, empty.hi) != 0;
+        same = sameName(self->untilTrigger.hi, empty.hi) != 0;
     return same ^ 1;
 }
 
 /* Shape 1 leaves the area and shape 2 prepares the next one, unless the trigger with the name untilTrigger is still off. */
 extern "C" void ChangeAreaEntity_onTouch(ChangeAreaEntity *self, Entity *actor, s32 otherShape, s32 shape)
 {
-    if (func_0037A8AC(actor)) {
+    if (entity_existsAndIsPlayer(actor)) {
         self->touched = 1;
         if (isNamed(self, Name())) {
-            if (!((Part *)entities_find_0020B150(&self->untilTrigger)->query(D_00717360))->enabled)
+            if (!((TriggerPart *)entities_findByName(&self->untilTrigger)->query(D_00717360))->on)
                 return;
         }
         switch (shape) {
         case 1:
             self->leaving = 1;
-            func_00385368(&self->name, 1);
+            flags_setInStage(&self->name, 1);
             if (self->forceClear)
-                func_00208470(0);
+                stageCommand_clearStage(0);
             else
-                func_002082CC(&self->nextArea, &self->nextSpawn);
+                stageCommand_changeArea(&self->nextArea, &self->nextSpawn);
             break;
         case 2:
             if (!self->preloading) {
                 self->preloading = 1;
-                func_00255A4C(&self->nextArea);
+                stageFiles_preload(&self->nextArea);
             }
             break;
         }

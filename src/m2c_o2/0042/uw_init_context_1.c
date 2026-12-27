@@ -18,7 +18,7 @@ typedef struct {
 
 void *memset(void *, int, unsigned int);
 int uw_frame_state_for(_Unwind_Context *context, _Unwind_FrameState *fs);
-void func_00428B28(void) __attribute__((noreturn));
+void abort(void) __attribute__((noreturn));
 void uw_update_context_1(_Unwind_Context *context, _Unwind_FrameState *fs);
 
 void uw_init_context_1(_Unwind_Context *context, void *outer_cfa, void *outer_ra)
@@ -30,7 +30,7 @@ void uw_init_context_1(_Unwind_Context *context, void *outer_cfa, void *outer_ra
     context->ra = ra;
 
     if (uw_frame_state_for(context, &fs) != 0) {
-        func_00428B28();
+        abort();
     }
 
     context->cfa = outer_cfa;

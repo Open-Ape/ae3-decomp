@@ -9,12 +9,12 @@ typedef long long v2di __attribute__((vector_size(16)));
 register v4sf vf0 asm("vf0");
 
 struct DbgDraw;
-extern "C" void func_002478EC(DbgDraw *) throw();
+extern "C" void DbgDraw_construct(DbgDraw *) throw();
 
-/* The debug-draw context: a function-local static built by func_002478EC on first use (guard D_0072C6C8). */
+/* The debug-draw context: a function-local static built by DbgDraw_construct on first use (guard D_0072C6C8). */
 struct DbgDraw {
     u8 data[0x10];
-    DbgDraw() { func_002478EC(this); }
+    DbgDraw() { DbgDraw_construct(this); }
 };
 
 inline DbgDraw &GetD_0072C6E0()
@@ -54,20 +54,20 @@ struct Matrix {
 };
 
 extern "C" {
-Matrix *func_00441F70(Matrix *dst, const Matrix *a, const Matrix *b) throw();
-s128 func_0044BD3C(f32, f32, f32, f32) throw();
-void func_0037A598(v4si pos, const char *fmt, s32 v) throw();
-const Matrix *func_0037A1CC(void *) throw();
-void func_00248AF4(DbgDraw *, s32) throw();
-void func_00248B10(DbgDraw *, s32) throw();
-void func_00247C1C(DbgDraw *, const Matrix *, v4si, s32) throw();
+Matrix *Matrix_multiply(Matrix *dst, const Matrix *a, const Matrix *b) throw();
+s128 simd_Vector_make(f32, f32, f32, f32) throw();
+void drawDebugTextAt(v4si pos, const char *fmt, s32 v) throw();
+const Matrix *EntityTransform_makeMatrix(void *) throw();
+void DbgDraw_setDepthWrite(DbgDraw *, s32) throw();
+void DbgDraw_setDepthTest(DbgDraw *, s32) throw();
+void DbgDraw_addBox(DbgDraw *, const Matrix *, v4si, s32) throw();
 }
 
 /* A scale matrix: the diagonal of (k, k, k) and w = 1. */
 static inline Matrix Scale(f32 k)
 {
     Matrix m;
-    v4sf s = (v4sf)func_0044BD3C(k, k, k, 0.0f);
+    v4sf s = (v4sf)simd_Vector_make(k, k, k, 0.0f);
     m.r[0].v = __builtin_mips5900_vsub(14, s, s, s);
     m.r[1].v = __builtin_mips5900_vsub(13, s, s, s);
     m.r[2].v = __builtin_mips5900_vsub(11, s, s, s);
@@ -79,7 +79,7 @@ static inline Matrix Scale(f32 k)
 static inline Matrix operator*(const Matrix &a, const Matrix &b)
 {
     Matrix r;
-    func_00441F70(&r, &a, &b);
+    Matrix_multiply(&r, &a, &b);
     return r;
 }
 
@@ -87,16 +87,16 @@ extern "C" void CounterSwitchEntity_draw(CounterSwitchEntity *self)
 {
     Scope scope;
     s32 counter = self->trigger.count;
-    v4si pos = (v4si)self->transform.position;
-    func_0037A598(pos, "CounterSwitch : %d\n", counter);
+    v4si pos = (v4si)self->transform.position.quad;
+    drawDebugTextAt(pos, "CounterSwitch : %d\n", counter);
     DbgDraw &d = GetD_0072C6E0();
-    func_00248AF4(&d, 1);
-    func_00248B10(&d, 1);
+    DbgDraw_setDepthWrite(&d, 1);
+    DbgDraw_setDepthTest(&d, 1);
     v4si color;
     if (self->phase == 3)
         color = MakeVec4(0.0f, 0.0f, 1.0f, 1.0f);
     else
         color = MakeVec4(1.0f, 0.0f, 0.0f, 1.0f);
-    Matrix m = *func_0037A1CC(&self->transform) * Scale(5.0f);
-    func_00247C1C(&d, &m, color, 0);
+    Matrix m = *EntityTransform_makeMatrix(&self->transform) * Scale(5.0f);
+    DbgDraw_addBox(&d, &m, color, 0);
 }

@@ -1,6 +1,6 @@
 /* matching device: -mvu0-use-vf1-vf31 enables the vector math. */
 #include "game/entity/MGSPlayerEntity.h"
-#include "mmi.h"
+#include "name_compare.h"
 
 typedef int v4si __attribute__((vector_size(16)));
 typedef long long v2di __attribute__((vector_size(16)));
@@ -13,10 +13,10 @@ typedef simd::Octaword Name;
 struct Matrix { v4sf x, y, z; v4si pos; };
 
 extern "C" {
-extern s32 D_00635470;
+extern s32 game_buildKind;
 extern const u128 D_007008F0, D_00700940, D_00700970, D_007009A0;
 extern const Name D_00700900, D_00700920, D_00700950, D_00700980, D_007009B0;
-s32 func_00277D0C(MGSPlayerBody *, const Name &, Matrix *);
+s32 Puppet_getMarkMatrixByName(MGSPlayerBody *, const Name &, Matrix *);
 }
 
 static inline v4si setW(v4si v, f32 w)
@@ -63,33 +63,33 @@ static inline void setIdentity(Matrix *m)
 static inline void lookup(MGSPlayerBody *body, const Name &source, Matrix *out)
 {
     Name name = source;
-    func_00277D0C(body, name, out);
+    Puppet_getMarkMatrixByName(body, name, out);
 }
 
 extern "C" s32 MGSPlayerEntity_getMatrix(MGSPlayerEntity *self, u128 key, Matrix *out)
 {
     MGSPlayerBody *body = &self->body;
-    if (D_00635470 != 2 && bool(self->body.debug & 1)) {
+    if (game_buildKind != 2 && bool(self->body.debug & 1)) {
         setIdentity(out);
         out->pos = makeVector(1.0e8f, 1.0e8f, 1.0e8f, 1.0f);
         return 1;
     }
-    if (EQ128(key, D_007008F0)) {
+    if (sameName(key, D_007008F0)) {
         if (body->flags & 0x404000)
             lookup(body, D_00700900, out);
         else
             lookup(body, D_00700920, out);
         return 1;
     }
-    if (EQ128(key, D_00700940)) {
+    if (sameName(key, D_00700940)) {
         lookup(body, D_00700950, out);
         return 1;
     }
-    if (EQ128(key, D_00700970)) {
+    if (sameName(key, D_00700970)) {
         lookup(body, D_00700980, out);
         return 1;
     }
-    if (EQ128(key, D_007009A0)) {
+    if (sameName(key, D_007009A0)) {
         lookup(body, D_007009B0, out);
         out->x = normalized(out->x);
         out->y = normalized(out->y);

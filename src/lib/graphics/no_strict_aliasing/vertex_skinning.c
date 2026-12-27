@@ -2,7 +2,7 @@
 
 /* matching device: -fno-strict-aliasing keeps the tag writes in source order. */
 
-/* Layouts inferred from the loads here and in func_003BA268. Each influence names a point by its byte offset. */
+/* Layouts inferred from the loads here and in I3dVertexStream_reserveCopy. Each influence names a point by its byte offset. */
 typedef struct { u128 row[4]; } Matrix;
 typedef struct { u32 offset, weight; } Influence;
 typedef struct { Influence *influences; u16 bone; u8 count; } Batch;
@@ -10,8 +10,8 @@ typedef struct { Batch *batch; u8 pad[12]; } Slot;
 typedef struct { u128 *data; u32 left, count, position, active; } Buffer;
 typedef struct { u16 count; u8 pad, id; u32 address; u32 pad8[2]; } __attribute__((aligned(16))) Tag;
 
-extern void func_003B9FA8(u128 *p, u32 count);
-extern u128 *func_003BA268(Buffer *buffer, u128 *next);
+extern void i3d_clearQuadwords(u128 *p, u32 count);
+extern u128 *I3dVertexStream_reserveCopy(Buffer *buffer, u128 *next);
 
 static inline u32 physical(u32 address)
 {
@@ -86,7 +86,7 @@ static inline void addInfluences(Influence *influence, const Influence *stop, u3
 
 /* Skins two point sets on the scratchpad. Copies both inputs in, clears the two sums, adds every weighted
  * influence and sends the sums to the output buffers with a two-tag chain. Returns the uncached end address. */
-u32 func_003BA2A0(Buffer *points, Buffer *normals, u32 end, Slot *slot, Slot *last,
+u32 I3dVertexStream_skin(Buffer *points, Buffer *normals, u32 end, Slot *slot, Slot *last,
                   const Matrix *parents, const Matrix *locals, const u16 *bones)
 {
     u32 count = points->count;
@@ -99,9 +99,9 @@ u32 func_003BA2A0(Buffer *points, Buffer *normals, u32 end, Slot *slot, Slot *la
     const Tag *chain;
 
     toScratchpad(0x70000000, points->data, count);
-    func_003B9FA8(pointSums, count);
+    i3d_clearQuadwords(pointSums, count);
     toScratchpad(normalInput, normals->data, count);
-    func_003B9FA8(normalSums, count);
+    i3d_clearQuadwords(normalSums, count);
     /* matching device: wait for the DMA condition on COP0. */
     __asm__ volatile("1:\tnop\n\tnop\n\tnop\n\tnop\n\tnop\n\tbc0f 1b" : : : "memory");
     scratchpad = 0x70000000;
@@ -116,8 +116,8 @@ u32 func_003BA2A0(Buffer *points, Buffer *normals, u32 end, Slot *slot, Slot *la
         addInfluences(influences, influences + batch->count - 2, scratchpad, normalSums);
     } while (++slot != last);
     __asm__ volatile("vlqi.xyzw $vf16,($vi0++)" : : : "memory");
-    next = func_003BA268(points, (u128 *)physical((end + 127) & ~127));
-    next = func_003BA268(normals, next);
+    next = I3dVertexStream_reserveCopy(points, (u128 *)physical((end + 127) & ~127));
+    next = I3dVertexStream_reserveCopy(normals, next);
     end = physical(((u32)next + 127) & ~127) | 0x30000000;
     head = (Tag *)(pointSums - 1);
     chain = head;

@@ -1,37 +1,38 @@
 #include "common.h"
 #include "m2c_macros.h"
 #include "quadword_pair.h"
+#include "game/entity/ScalesEntity.h"
 
 void _ZdlPv(void *);
-M2C_UNK func_00240E50(void *);
-M2C_UNK func_002801EC(s32, s32);
-s32 func_00281870();
-s32 func_0028197C(s32, QuadwordPair);
-M2C_UNK func_00378B88(void *);
-M2C_UNK func_00610614(void *);
+M2C_UNK CollisionBody_destruct(void *);
+M2C_UNK Scene_deleteModel(s32, s32);
+s32 getSceneManager();
+s32 SceneManager_find(s32, QuadwordPair);
+M2C_UNK EntityStateMachineHandle_destruct(void *);
+M2C_UNK ScalesTrigger_destruct(void *);
 extern M2C_UNK Entity_vtable;
 extern M2C_UNK ScalesEntity_vtable;
 extern QuadwordPair D_0071C900;
 
-void ScalesEntity_destruct(void *arg0) {
+void ScalesEntity_destruct(ScalesEntity *self) {
     void *temp_s0;
     void *temp_s0_2;
 
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &ScalesEntity_vtable;
-    temp_s0 = M2C_FIELD(arg0, void **, 0x1C0);
+    self->vtable = &ScalesEntity_vtable;
+    temp_s0 = self->collision;
     if (temp_s0 != NULL) {
-        func_00240E50(temp_s0);
+        CollisionBody_destruct(temp_s0);
         _ZdlPv(temp_s0);
-        M2C_FIELD(arg0, s32 *, 0x1C0) = 0;
+        *(s32 *)&self->collision = 0;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x2D4) != 0) {
-        func_002801EC(func_0028197C(func_00281870(), COPY_QUADWORD_PAIR(D_0071C900)), M2C_FIELD(arg0, s32 *, 0x2D4));
+    if ((s32)self->model != 0) {
+        Scene_deleteModel(SceneManager_find(getSceneManager(), COPY_QUADWORD_PAIR(D_0071C900)), (s32)self->model);
     }
-    temp_s0_2 = M2C_FIELD(arg0, void **, 0x214);
+    temp_s0_2 = self->states;
     if (temp_s0_2 != NULL) {
-        func_00378B88(temp_s0_2);
+        EntityStateMachineHandle_destruct(temp_s0_2);
         _ZdlPv(temp_s0_2);
     }
-    func_00610614(arg0 + 0x218);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &Entity_vtable;
+    ScalesTrigger_destruct((u8 *)self + 0x218);
+    self->vtable = &Entity_vtable;
 }

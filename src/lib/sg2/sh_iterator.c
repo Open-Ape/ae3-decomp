@@ -8,7 +8,7 @@ typedef struct {
 
 s32 DIntr(void);
 s32 EIntr(void);
-void func_00403B00(const char *, s32, const char *, const char *);
+void sg2_fatalError(const char *, s32, const char *, const char *);
 extern ShStack D_0074FDC0;
 extern char D_00727AC0[];
 extern char D_00727AE0[];
@@ -18,7 +18,7 @@ s32 sh_iterator(void) {
     s32 old = DIntr();
     s32 ret;
     if (!(D_0074FDC0.count < 0x200)) {
-        func_00403B00(D_00727AC0, 0x81, D_00727AE0, D_0072C5B0);
+        sg2_fatalError(D_00727AC0, 0x81, D_00727AE0, D_0072C5B0);
     }
     ret = D_0074FDC0.stack[D_0074FDC0.count];
     if (old) {

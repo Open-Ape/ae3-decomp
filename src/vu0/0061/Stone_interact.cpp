@@ -63,12 +63,12 @@ struct LineHit {
 
 extern "C" {
 extern const f32 D_0071CAC0;
-void func_00614C60(Stone *);
-void func_00614A94(Stone *);
-void func_006139A0(void *, void *, s32);
-void func_0037E820(Matrix *, void *);
-void func_003794F8(u128, u128, f32);
-void func_0029023C(LineHit *, u128, u128, s32, s32, s32);
+void Stone_touchNearObjects(Stone *);
+void Stone_triggerIfEnclosed(Stone *);
+void Stone_interactModels(void *, void *, s32);
+void EntityModel_getMatrix(Matrix *, void *);
+void drawDebugSphere(u128, u128, f32);
+void LineHit_construct(LineHit *, u128, u128, s32, s32, s32);
 }
 
 static inline Vec4 operator*(const Matrix &m, Vec4 p)
@@ -87,16 +87,16 @@ extern "C" void Stone_interact(Stone *self)
 {
     if (self->betweenPlaces) {
         if (self->moved)
-            func_00614C60(self);
+            Stone_touchNearObjects(self);
         return;
     }
     if (self->moved) {
         void *last = self->parts.end, *first = self->parts.begin;
         self->moved = 0;
         self->grounded = 0;
-        func_006139A0(first, last, 0);
+        Stone_interactModels(first, last, 0);
         Matrix frame;
-        func_0037E820(&frame, self->body);
+        EntityModel_getMatrix(&frame, self->body);
         f32 r = self->settings.size;
         Vec4 corner[4] = {
             Vec4(-r, 0.0f, -r, 1.0f),
@@ -108,7 +108,7 @@ extern "C" void Stone_interact(Stone *self)
         s32 i;
         for (i = 0; i < 4; i++) {
             world[i] = frame * corner[i];
-            func_003794F8(world[i].q, Vec4(0.0f, 1.0f, 0.0f, 1.0f).q, 7.0f);
+            drawDebugSphere(world[i].q, Vec4(0.0f, 1.0f, 0.0f, 1.0f).q, 7.0f);
         }
         f32 lowest = D_0071CAC0;
         s32 hits = 0;
@@ -116,7 +116,7 @@ extern "C" void Stone_interact(Stone *self)
             LineHit hit;
             Vec4 bottom = (world[i] + Vec4(0.0f, -3.0f, 0.0f, 1.0f)).withW(1.0f);
             Vec4 top = (world[i] + Vec4(0.0f, 3.0f, 0.0f, 1.0f)).withW(1.0f);
-            func_0029023C(&hit, top.q, bottom.q, 0, 0, 0);
+            LineHit_construct(&hit, top.q, bottom.q, 0, 0, 0);
             if (hit.hit) {
                 f32 y = hit.point.y();
                 hits++;
@@ -129,7 +129,7 @@ extern "C" void Stone_interact(Stone *self)
             Vec4 center = frame * Vec4((u128)unit);
             (Vec4 &)self->ground = Vec4(center.x(), lowest, center.z(), 0.0f);
         }
-        func_00614A94(self);
+        Stone_triggerIfEnclosed(self);
     }
-    func_00614C60(self);
+    Stone_touchNearObjects(self);
 }

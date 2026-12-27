@@ -12,7 +12,7 @@ typedef struct {
 } Object;
 extern void *_Znwj(unsigned);
 extern void Octaword_fromText(Key *, int);
-extern void func_00274F94(Object *, void *, const Key *, Quad, Quad, int, const Key *, int);
+extern void Puppet_initialize(Object *, void *, const Key *, Quad, Quad, int, const Key *, int);
 
 /* All overloads allocate the same two blocks and two 36-byte buffers.
  * Keep the object and selected arguments in the retail saved registers. */
@@ -42,7 +42,7 @@ void name(Object *obj, void *owner, const Key *key, Quad a, Quad b, int x, int a
     __asm__("" : "+r"(y)); \
     for (i = 0; i < 2; i++) self->slots[i].buffer = _Znwj(36); \
     Octaword_fromText(&empty, 0); \
-    func_00274F94(self, owner, key, a, b, x, &empty, y); \
+    Puppet_initialize(self, owner, key, a, b, x, &empty, y); \
 }
 
 #define DEFINE_TWO_KEYS(name) \
@@ -52,10 +52,10 @@ void name(Object *obj, void *owner, const Key *key, Quad a, Quad b, int x, const
     INIT_COMMON(); \
     for (i = 0; i < 2; i++) self->slots[i].buffer = _Znwj(36); \
     __asm__("" : : "r"(y)); \
-    func_00274F94(self, owner, key, a, b, x, other, y); \
+    Puppet_initialize(self, owner, key, a, b, x, other, y); \
 }
 
-extern Key D_006ED800;
+extern Key Puppet_defaultSceneFar;
 #define DEFINE_DEFAULT_KEY(name) \
 void name(Object *obj, void *in_owner, Quad a, Quad b, int x, const Key *other, int y) \
 { \
@@ -65,13 +65,13 @@ void name(Object *obj, void *in_owner, Quad a, Quad b, int x, const Key *other, 
     __asm__("" : "+r"(owner)); \
     for (i = 0; i < 2; i++) self->slots[i].buffer = _Znwj(36); \
     Key *p = &key; \
-    *p = D_006ED800; \
-    func_00274F94(self, owner, p, a, b, x, other, y); \
+    *p = Puppet_defaultSceneFar; \
+    Puppet_initialize(self, owner, p, a, b, x, other, y); \
 }
 
-DEFINE_SINGLE_KEY(func_0027557C)
-DEFINE_SINGLE_KEY(func_00275688)
-DEFINE_DEFAULT_KEY(func_00275794)
-DEFINE_DEFAULT_KEY(func_002758AC)
-DEFINE_TWO_KEYS(func_002759C4)
-DEFINE_TWO_KEYS(func_00275AC4)
+DEFINE_SINGLE_KEY(Puppet_constructInScene_base)
+DEFINE_SINGLE_KEY(Puppet_constructInScene)
+DEFINE_DEFAULT_KEY(Puppet_constructWithFar_base)
+DEFINE_DEFAULT_KEY(Puppet_constructWithFar)
+DEFINE_TWO_KEYS(Puppet_constructWithFarInScene_base)
+DEFINE_TWO_KEYS(Puppet_constructWithFarInScene)

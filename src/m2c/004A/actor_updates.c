@@ -5,12 +5,12 @@ extern void *getPlayer(void);
 typedef struct { void *object; s32 time; } Reference;
 extern void EntityHandle_constructOrEmpty(Reference *, void *);
 extern void EntityHandle_assign(void *, void *);
-extern void ***func_0020B468(Reference *);
+extern void ***EntityHandle_get(Reference *);
 extern void EntityHandle_destruct(Reference *);
 extern void Entity_kill(void *);
-extern s128 D_006CF4B0;
+extern s128 enemy_NAME_player; /* "player" */
 
-extern void func_0016FBFC(void *);
+extern void SkyEnemy_findLeader(void *);
 extern void EntityHandle_copy_construct(Reference *, Reference *);
 
 static __inline__ __attribute__((always_inline)) void update(u8 *obj, int pending, int dest,
@@ -18,12 +18,12 @@ static __inline__ __attribute__((always_inline)) void update(u8 *obj, int pendin
     if (obj[pending]) {
         Reference ref;
         void ***target;
-        if (resetOffset) func_0016FBFC(obj+resetOffset);
+        if (resetOffset) SkyEnemy_findLeader(obj+resetOffset);
         EntityHandle_constructOrEmpty(&ref, getPlayer());
         EntityHandle_assign(obj+dest,ref.object);
         if (second) EntityHandle_assign(obj+second,ref.object);
-        target = func_0020B468(&ref);
-        *(int *)(obj+result) = ((int (*)())(*target)[2])(target,D_006CF4B0);
+        target = EntityHandle_get(&ref);
+        *(int *)(obj+result) = ((int (*)())(*target)[2])(target,enemy_NAME_player);
         EntityHandle_destruct(&ref);
         if (clear) obj[pending] = 0;
     }
@@ -80,8 +80,8 @@ void EnemyEntity_zak_zou_nrm_preDraw(u8 *obj) {
         void ***target;
         EntityHandle_constructOrEmpty(&ref, getPlayer());
         EntityHandle_assign(obj+0x720,ref.object);
-        target = func_0020B468(&ref);
-        *(int *)(obj+0x728) = ((int (*)())(*target)[2])(target,D_006CF4B0);
+        target = EntityHandle_get(&ref);
+        *(int *)(obj+0x728) = ((int (*)())(*target)[2])(target,enemy_NAME_player);
         EntityHandle_copy_construct(&copy, &ref);
         EntityHandle_assign(obj+0xE48,copy.object);
         EntityHandle_destruct(&copy);

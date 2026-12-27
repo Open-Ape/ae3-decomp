@@ -16,7 +16,7 @@ include tree (`include/libstdcxx/`, which has libsupc++'s public headers `except
 newlib's headers.
 
 Not here: `eh_alloc.cc`, which Sony patched (its two functions are in `src/m2c_o2/0041/`), and `new_handler.cc`, whose
-`std::nothrow` is not where link order would put it (`std::set_new_handler` is in `src/m2c_o2/0041/func_0041B720.cpp`,
+`std::nothrow` is not where link order would put it (`std::set_new_handler` is in `src/m2c_o2/0041/__cxa_rethrow.cpp`,
 the destructors of `std::bad_alloc` are in `src/cpp/0041/`). The per-thread exception data (`eh_globals.cc`) and the
 personality routine's helpers are in `src/lib/libc/`, `src/m2c_o2/0041/` and `src/m2c/0041/`.
 

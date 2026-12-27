@@ -3,11 +3,11 @@ typedef int v4si __attribute__((vector_size(16)));
 typedef long long v2di __attribute__((vector_size(16)));
 
 struct DbgDraw;
-extern "C" void func_002478EC(DbgDraw *) throw();
+extern "C" void DbgDraw_construct(DbgDraw *) throw();
 
 struct DbgDraw {
     u8 data[0x10];
-    DbgDraw() { func_002478EC(this); }
+    DbgDraw() { DbgDraw_construct(this); }
 };
 
 inline DbgDraw &GetD_0072C6E0()
@@ -58,18 +58,18 @@ struct VSleepState {
 };
 
 extern "C" {
-Matrix *func_0037A1CC(void *) throw();
-Matrix *func_00359E74(Matrix *, v4si) throw();
-void func_0028572C(s32, v4si, Matrix, v4si, Entry *, s32) throw();
+Matrix *EntityTransform_makeMatrix(void *) throw();
+Matrix *Matrix_fromQuaternion(Matrix *, v4si) throw();
+void collision_addBox(s32, v4si, Matrix, v4si, Entry *, s32) throw();
 s32 isDebugDisplayOn(void) throw();
-void func_00247C1C(DbgDraw *, const Matrix *, v4si, s32) throw();
-void func_00247918(DbgDraw *, v4si, const char *, s32) throw();
+void DbgDraw_addBox(DbgDraw *, const Matrix *, v4si, s32) throw();
+void DbgDraw_addTextWithDepth(DbgDraw *, v4si, const char *, s32) throw();
 }
 
 static inline Matrix RotMatrix(v4si rot)
 {
     Matrix m;
-    return *func_00359E74(&m, rot);
+    return *Matrix_fromQuaternion(&m, rot);
 }
 
 extern "C" void VSleepState_onPreDraw(VSleepState *o)
@@ -79,20 +79,20 @@ extern "C" void VSleepState_onPreDraw(VSleepState *o)
   {
     return;
   }
-  func_0037A1CC(&o->e->pos);
+  EntityTransform_makeMatrix(&o->e->pos);
   Entry *e = o->e;
   v4si scale = e->scale;
   v4si rot = e->rot;
   const Matrix m = RotMatrix(rot);
   v4si pos0 = o->e->pos;
-  func_0028572C(1, pos0, m, scale, e, 0);
+  collision_addBox(1, pos0, m, scale, e, 0);
   if (isDebugDisplayOn())
   {
     v4si color = MakeVec4(1.0f, 0.0f, 1.0f, 1.0f);
     const Matrix *em = &o->e->m;
-    func_00247C1C(&GetD_0072C6E0(), em, color, 0);
+    DbgDraw_addBox(&GetD_0072C6E0(), em, color, 0);
     v4si pos = o->e->pos;
     const char *name = o->e->name;
-    func_00247918(&GetD_0072C6E0(), pos, name, 0);
+    DbgDraw_addTextWithDepth(&GetD_0072C6E0(), pos, name, 0);
   }
 }

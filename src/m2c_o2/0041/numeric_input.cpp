@@ -27,23 +27,29 @@ static inline __attribute__((always_inline)) void read_integer(
     }
 }
 
-extern "C" void func_0041CD18(const char *text, long *out, int *state, const void *locale, int base) {
+/* Parses a signed long in the requested base for stream input and sets failbit on incomplete or out-of-range input. */
+extern "C" void std_convert_to_v_long(const char *text, long *out, int *state, const void *locale, int base) {
     read_integer<long, strtol>(text, out, state, base);
 }
 
-extern "C" void func_0041CDC8(const char *text, unsigned long *out, int *state, const void *locale, int base) {
+/* Parses an unsigned long in the requested base for stream input and sets failbit on incomplete or out-of-range input. */
+extern "C" void std_convert_to_v_unsigned_long(const char *text, unsigned long *out, int *state, const void *locale, int base) {
     read_integer<unsigned long, strtoul>(text, out, state, base);
 }
 
-extern "C" void func_0041CE78(const char *text, long long *out, int *state, const void *locale, int base) {
+/* Parses a signed long long in the requested base for stream input and sets failbit on incomplete or out-of-range input. */
+extern "C" void std_convert_to_v_long_long(const char *text, long long *out, int *state, const void *locale, int base) {
     read_integer<long long, strtoll>(text, out, state, base);
 }
 
-extern "C" void func_0041CF28(const char *text, unsigned long long *out, int *state, const void *locale, int base) {
+/* Parses an unsigned long long in the requested base for stream input and sets failbit on incomplete or out-of-range
+ * input. */
+extern "C" void std_convert_to_v_unsigned_long_long(const char *text, unsigned long long *out, int *state, const void *locale, int base) {
     read_integer<unsigned long long, strtoull>(text, out, state, base);
 }
 
-extern "C" void func_0041CFD8(const char *text, float *out, int *state, const void *locale) {
+/* Parses stream input as a float in the C locale and sets failbit for invalid, nonfinite or out-of-range values. */
+extern "C" void std_convert_to_v_float(const char *text, float *out, int *state, const void *locale) {
     char *end;
     float value;
     if (*state & failbit) return;
@@ -62,7 +68,8 @@ extern "C" void func_0041CFD8(const char *text, float *out, int *state, const vo
     setlocale(0, saved);
 }
 
-extern "C" void func_0041D0D0(const char *text, double *out, int *state, const void *locale) {
+/* Parses stream input as a double in the C locale and sets failbit if conversion is incomplete or out of range. */
+extern "C" void std_convert_to_v_double(const char *text, double *out, int *state, const void *locale) {
     char *end;
     double value;
     if (*state & failbit) return;
@@ -78,7 +85,8 @@ extern "C" void func_0041D0D0(const char *text, double *out, int *state, const v
     setlocale(0, saved);
 }
 
-extern "C" void func_0041D1A0(const char *text, long double *out, int *state, const void *locale) {
+/* Reads a long double from numeric or monetary text in the C locale and sets failbit on conversion or range failure. */
+extern "C" void std_convert_to_v_long_double(const char *text, long double *out, int *state, const void *locale) {
     long double value;
     unsigned long count;
     char *saved;

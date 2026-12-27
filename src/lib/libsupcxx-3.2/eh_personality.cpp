@@ -36,7 +36,7 @@
 using namespace __cxxabiv1;
 
 // The other exception-runtime routines are compiled separately.
-_Unwind_Ptr base_of_encoded_value(unsigned char, _Unwind_Context*);
+_Unwind_Ptr base_of_encoded_value_unwind(unsigned char, _Unwind_Context*);
 const unsigned char* read_uleb128(const unsigned char*, _Unwind_Word*);
 const unsigned char* read_sleb128(const unsigned char*, _Unwind_Sword*);
 const unsigned char* read_encoded_value_with_base(unsigned char, _Unwind_Ptr,
@@ -46,7 +46,7 @@ static inline const unsigned char*
 read_encoded_value(_Unwind_Context* context, unsigned char encoding,
                    const unsigned char* p, _Unwind_Ptr* val)
 {
-  return read_encoded_value_with_base(encoding, base_of_encoded_value(encoding, context), p, val);
+  return read_encoded_value_with_base(encoding, base_of_encoded_value_unwind(encoding, context), p, val);
 }
 
 
@@ -122,7 +122,7 @@ PERSONALITY_FUNCTION (int version,
 
   // Parse the LSDA header.
   p = parse_lsda_header (context, language_specific_data, &info);
-  info.ttype_base = base_of_encoded_value (info.ttype_encoding, context);
+  info.ttype_base = base_of_encoded_value_unwind (info.ttype_encoding, context);
   ip = _Unwind_GetIP (context) - 1;
   landing_pad = 0;
   action_record = 0;
@@ -329,7 +329,7 @@ PERSONALITY_FUNCTION (int version,
   if (handler_switch_value < 0)
     {
       parse_lsda_header (context, xh->languageSpecificData, &info);
-      xh->catchTemp = (void *) base_of_encoded_value (info.ttype_encoding,
+      xh->catchTemp = (void *) base_of_encoded_value_unwind (info.ttype_encoding,
                                                       context);
     }
 

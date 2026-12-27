@@ -3,16 +3,23 @@
 
 #include "game/entity.h"
 
-/* Throws a grenade again and again while the state of the alarm (func_002EB150) is 2. Size 0xA0. */
+/* Throws a grenade again and again while the state of the alarm (mgsStage_getAlertState) is 2. Size 0xA0. */
+#ifdef __cplusplus
 struct MGSGenBombEntity : Entity {
-    u8 pad58[8];
-    simd::Vector place;         /* 0x60 */
-    simd::Vector direction;     /* 0x70 */
+#else
+typedef struct MGSGenBombEntity {
+    ENTITY_FIELDS
+#endif
+    u8 pad58[0x60 - 0x58];
+    SimdVector place;           /* 0x60 */
+    SimdVector direction;       /* 0x70 */
     f32 f80;
     f32 minimumSpeed;           /* 0x84 */
     f32 maximumSpeed;           /* 0x88 */
     f32 interval;               /* 0x8C: seconds between two grenades */
     f32 timer;                  /* 0x90 */
+    u8 pad94[0xA0 - 0x94];
+#ifdef __cplusplus
 
     MGSGenBombEntity();
     virtual ~MGSGenBombEntity() throw();
@@ -20,5 +27,8 @@ struct MGSGenBombEntity : Entity {
     virtual void interact();
     virtual void update();
 };
+#else
+} MGSGenBombEntity;
+#endif
 
 #endif

@@ -30,40 +30,40 @@ struct Panel {
 struct FilmMenu;
 
 extern "C" {
-extern f32 D_00635488;
+extern f32 game_pictureTime;
 extern bool D_00647930;
-extern s32 D_00649910;
-extern u8 D_00699D38[];
+extern s32 playerStatus;
+extern u8 menuKeys[];
 extern const Name D_006EFB60, D_006EFB80, D_006EFBA0, D_006EFBC0, D_006EFBE0, D_006EFC00;
 extern const Name D_006EFC20, D_006EFC40, D_006EFC60, D_006EFC80, D_006EFCA0;
 extern const char D_006EFCC0[], D_006EFCD0[], D_006EFCD8[], D_006EFCF8[], D_006EFD10[], D_006EFD28[], D_006EFD38[];
 int snprintf(char *, u32, const char *, ...);
 char *strrchr(const char *, int);
-s32 func_001E497C(void *);
-void func_001E4A64(void *, f32, f32, f32, f32, f32, s32);
-void func_001E4BC4(void *, f32, f32, f32, f32, f32, s32);
-void func_001E744C(void *, s32);
-void func_001E7464(void *, s32);
-void func_001E7484(void *, s32);
-s32 func_001E85CC(const char *, const char *);
-void func_00202DE8(f32, f32);
-const char *func_00207F78();
-void *func_002716BC();
-void func_002B4490(Panel *);
-void func_002B5508(Panel *);
-s32 func_002B55C0(Panel *);
-void func_002B5774(TextMessage *, const char *, const char *);
-void func_002B592C(TextMessage *, const char *);
-void func_002B5AB0(TextMessage *);
-void func_0035C4D0(void *, s32);
-s32 func_00362178(const Name &);
-void *func_003704E8(s32);
-s32 func_0037052C(s32);
-void func_00371424(void *, const Name &, s32);
-s32 func_0038AA78(void *, s32);
-void func_0038F560(Panel *, f32);
-void func_00527EA8(FilmMenu *);
-void func_00527054(FilmMenu *self);
+s32 TextLabel_hasEnded(void *);
+void TextLabel_fadeShade(void *, f32, f32, f32, f32, f32, s32);
+void TextLabel_fadeTint(void *, f32, f32, f32, f32, f32, s32);
+void TextLabel_setStays(void *, s32);
+void TextLabel_setCentred(void *, s32);
+void TextLabel_setInstant(void *, s32);
+s32 text_exists(const char *, const char *);
+void music_fadeTo(f32, f32);
+const char *stage_getAreaName();
+void *getGameValues();
+void NamedLayout_free(Panel *);
+void NamedLayout_advance(Panel *);
+s32 NamedLayout_hasEnded(Panel *);
+void TextMessage_showKey(TextMessage *, const char *, const char *);
+void TextMessage_showText(TextMessage *, const char *);
+void TextMessage_remove(TextMessage *);
+void SoundEffect_stop(void *, s32);
+s32 sound_play(const Name &);
+void *SHandle_h2p(s32);
+s32 SHandle_isAlive(s32);
+void Variables_setNumber(void *, const Name &, s32);
+s32 MenuKeys_get(void *, s32);
+void Layout_setTextureFrame(Panel *, f32);
+void ConteScreen_close(FilmMenu *);
+void ConteScreen_update(FilmMenu *self);
 }
 
 static inline u128 Pack(f32 x, f32 y, f32 z, f32 w)
@@ -95,49 +95,49 @@ static inline void enable(void *flags, const Name &name)
 {
     /* matching device: set the value argument before the name argument. */
     register s32 on asm("a2") = 1;
-    func_00371424(flags, name, on);
+    Variables_setNumber(flags, name, on);
 }
 
 static inline void setPosition(FilmMenu *self, u128 v)
 {
     self->message.place = v;
-    if ((u8)func_0037052C(self->message.handle))
-        PLACE_LABEL(func_003704E8(self->message.handle), v);
+    if ((u8)SHandle_isAlive(self->message.handle))
+        PLACE_LABEL(SHandle_h2p(self->message.handle), v);
 }
 
 static inline void setStays(FilmMenu *self, bool on)
 {
     self->message.stays = on;
-    if ((u8)func_0037052C(self->message.handle))
-        func_001E744C(func_003704E8(self->message.handle), on);
+    if ((u8)SHandle_isAlive(self->message.handle))
+        TextLabel_setStays(SHandle_h2p(self->message.handle), on);
 }
 
 static inline void setInstant(FilmMenu *self, bool on)
 {
     self->message.instant = on;
-    if ((u8)func_0037052C(self->message.handle))
-        func_001E7484(func_003704E8(self->message.handle), on);
+    if ((u8)SHandle_isAlive(self->message.handle))
+        TextLabel_setInstant(SHandle_h2p(self->message.handle), on);
 }
 
 static inline void setCentred(FilmMenu *self, bool on)
 {
     self->message.centred = on;
-    if ((u8)func_0037052C(self->message.handle))
-        func_001E7464(func_003704E8(self->message.handle), on);
+    if ((u8)SHandle_isAlive(self->message.handle))
+        TextLabel_setCentred(SHandle_h2p(self->message.handle), on);
 }
 
 /* Shows the message at full level. */
 static inline void showOn(FilmMenu *self)
 {
     self->message.visible = true;
-    if ((u8)func_0037052C(self->message.handle)) {
-        void *label = func_003704E8(self->message.handle);
+    if ((u8)SHandle_isAlive(self->message.handle)) {
+        void *label = SHandle_h2p(self->message.handle);
         /* matching device: set a1 before the label goes into a0. */
         register s32 channel asm("a1") = 2;
-        func_001E4BC4(label, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, channel);
+        TextLabel_fadeTint(label, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, channel);
         /* matching device: separate the two sets of outgoing arguments. */
         asm("");
-        func_001E4A64(label, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 2);
+        TextLabel_fadeShade(label, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 2);
         /* matching device: keep both constants live through the second call. */
         asm("" :: "f"(0.0f), "f"(1.0f));
     }
@@ -147,31 +147,31 @@ static inline void showOn(FilmMenu *self)
 static inline void showOff(FilmMenu *self)
 {
     self->message.visible = false;
-    if ((u8)func_0037052C(self->message.handle)) {
-        void *label = func_003704E8(self->message.handle);
-        func_001E4BC4(label, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 2);
-        func_001E4A64(label, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 2);
+    if ((u8)SHandle_isAlive(self->message.handle)) {
+        void *label = SHandle_h2p(self->message.handle);
+        TextLabel_fadeTint(label, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 2);
+        TextLabel_fadeShade(label, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 2);
     }
 }
 
 /* Advances the film menu: opens the panels, shows the message and leaves when it ends. */
-void func_00527054(FilmMenu *self)
+void ConteScreen_update(FilmMenu *self)
 {
     if (!self->active)
         return;
-    func_00202DE8(0.4f, 0.33f);
-    void *manager = D_00699D38;
+    music_fadeTo(0.4f, 0.33f);
+    void *manager = menuKeys;
     switch (self->state) {
     case 0:
-        if (func_0038AA78(manager, 0) == 5) {
-            func_00362178(Name(D_006EFB60));
+        if (MenuKeys_get(manager, 0) == 5) {
+            sound_play(Name(D_006EFB60));
             self->panel[3].visible = false;
             self->state = 1;
             self->timer = 0.5f;
         }
         break;
     case 1:
-        self->timer -= D_00635488;
+        self->timer -= game_pictureTime;
         if (self->timer < 0.0f) {
             self->panel[1].playing = 1;
             self->panel[1].last = 60.0f;
@@ -181,50 +181,50 @@ void func_00527054(FilmMenu *self)
         break;
     case 2:
         if (self->panel[1].frame > 30.0f) {
-            func_00362178(Name(D_006EFB80));
-            func_0038F560(&self->panel[0], 0.0f);
+            sound_play(Name(D_006EFB80));
+            Layout_setTextureFrame(&self->panel[0], 0.0f);
             self->panel[0].visible = true;
             self->state = 3;
         }
         break;
     case 3:
-        if (func_002B55C0(&self->panel[1])) {
-            self->sound = func_00362178(Name(D_006EFBA0));
+        if (NamedLayout_hasEnded(&self->panel[1])) {
+            self->sound = sound_play(Name(D_006EFBA0));
             Name file;
-            snprintf(file.text(), sizeof(file), D_006EFCC0, func_00207F78());
-            if (func_001E85CC(D_006EFCD0, file.text())) {
-                func_002B5774(&self->message, D_006EFCD0, file.text());
+            snprintf(file.text(), sizeof(file), D_006EFCC0, stage_getAreaName());
+            if (text_exists(D_006EFCD0, file.text())) {
+                TextMessage_showKey(&self->message, D_006EFCD0, file.text());
             } else {
                 char message[128];
                 snprintf(message, sizeof(message), D_006EFCD8, file.text());
-                func_002B592C(&self->message, message);
+                TextMessage_showText(&self->message, message);
             }
             setPosition(self, Pack(256.0f, 320.0f, 1.0f, 1.0f));
             setInstant(self, true);
             setStays(self, true);
             setCentred(self, true);
             showOn(self);
-            func_0038F560(&self->panel[3], 1.0f);
-            func_00362178(Name(D_006EFBC0));
+            Layout_setTextureFrame(&self->panel[3], 1.0f);
+            sound_play(Name(D_006EFBC0));
             self->state = 4;
             self->timer = 20.0f;
         }
         break;
     case 4: {
         bool done = false;
-        self->timer -= D_00635488;
+        self->timer -= game_pictureTime;
         if (self->timer < 0.0f) {
             done = true;
         } else if (self->timer < 19.0f) {
             self->panel[3].visible = true;
-            done = func_0038AA78(manager, 0) == 5;
+            done = MenuKeys_get(manager, 0) == 5;
         }
         if (done) {
-            func_00362178(Name(D_006EFBE0));
-            func_00362178(Name(D_006EFC00));
+            sound_play(Name(D_006EFBE0));
+            sound_play(Name(D_006EFC00));
             showOff(self);
-            func_002B5AB0(&self->message);
-            func_0038F560(&self->panel[0], 2.0f);
+            TextMessage_remove(&self->message);
+            Layout_setTextureFrame(&self->panel[0], 2.0f);
             self->panel[3].visible = false;
             self->panel[1].playing = 1;
             self->panel[1].last = 85.0f;
@@ -234,33 +234,33 @@ void func_00527054(FilmMenu *self)
         break;
     }
     case 5:
-        if (func_002B55C0(&self->panel[1])) {
-            if ((u8)func_0037052C(self->sound))
-                func_0035C4D0(func_003704E8(self->sound), 1);
+        if (NamedLayout_hasEnded(&self->panel[1])) {
+            if ((u8)SHandle_isAlive(self->sound))
+                SoundEffect_stop(SHandle_h2p(self->sound), 1);
             self->state = 6;
             self->timer = 0.5f;
         }
         break;
     case 6:
-        self->timer -= D_00635488;
+        self->timer -= game_pictureTime;
         if (self->timer < 0.0f) {
             self->panel[2].playing = 1;
             self->state = 7;
         }
         break;
     case 7:
-        if (func_002B55C0(&self->panel[2])) {
-            if (D_00649910 == 0)
-                func_00362178(Name(D_006EFC20));
+        if (NamedLayout_hasEnded(&self->panel[2])) {
+            if (playerStatus == 0)
+                sound_play(Name(D_006EFC20));
             else
-                func_00362178(Name(D_006EFC40));
-            func_00362178(Name(D_006EFC60));
+                sound_play(Name(D_006EFC40));
+            sound_play(Name(D_006EFC60));
 #ifdef VERSION_SCPS_15096
             const char *demo = D_006EFCF8;
 #else
             const char *demo = D_00647930 ? D_006EFCF8 : D_006EFD10;
 #endif
-            func_002B5774(&self->message, D_006EFCD0, demo);
+            TextMessage_showKey(&self->message, D_006EFCD0, demo);
             setCentred(self, false);
             setPosition(self, Pack(48.0f, 200.0f, 1.0f, 1.0f));
             setStays(self, false);
@@ -269,18 +269,18 @@ void func_00527054(FilmMenu *self)
         }
         break;
     case 8:
-        if ((u8)func_001E497C(func_003704E8(self->message.handle))) {
-            func_00362178(Name(D_006EFC80));
-            func_002B4490(&self->panel[3]);
-            func_002B4490(&self->panel[2]);
-            func_002B4490(&self->panel[1]);
-            func_002B4490(&self->panel[0]);
+        if ((u8)TextLabel_hasEnded(SHandle_h2p(self->message.handle))) {
+            sound_play(Name(D_006EFC80));
+            NamedLayout_free(&self->panel[3]);
+            NamedLayout_free(&self->panel[2]);
+            NamedLayout_free(&self->panel[1]);
+            NamedLayout_free(&self->panel[0]);
             self->state = 10;
         }
         break;
     case 9:
-        if (func_002B55C0(&self->panel[2])) {
-            func_002B5774(&self->message, D_006EFCD0, self->failed ? D_006EFD28 : D_006EFD38);
+        if (NamedLayout_hasEnded(&self->panel[2])) {
+            TextMessage_showKey(&self->message, D_006EFCD0, self->failed ? D_006EFD28 : D_006EFD38);
             setPosition(self, Pack(48.0f, 200.0f, 1.0f, 1.0f));
             setCentred(self, false);
             setStays(self, false);
@@ -291,21 +291,21 @@ void func_00527054(FilmMenu *self)
     case 10:
         if (self->cleared && !self->failed) {
             Name file;
-            snprintf(file.text(), sizeof(file), D_006EFCC0, func_00207F78());
+            snprintf(file.text(), sizeof(file), D_006EFCC0, stage_getAreaName());
             char *tail = strrchr(file.text(), '_');
             if (tail)
                 *tail = 0;
-            void *flags = func_002716BC();
+            void *flags = getGameValues();
             enable(flags, Name(file.text()));
-            enable(func_002716BC(), Name(D_006EFCA0));
+            enable(getGameValues(), Name(D_006EFCA0));
         }
         setStays(self, true);
-        func_00527EA8(self);
+        ConteScreen_close(self);
         self->active = false;
         break;
     }
-    func_002B5508(&self->panel[0]);
-    func_002B5508(&self->panel[1]);
-    func_002B5508(&self->panel[2]);
-    func_002B5508(&self->panel[3]);
+    NamedLayout_advance(&self->panel[0]);
+    NamedLayout_advance(&self->panel[1]);
+    NamedLayout_advance(&self->panel[2]);
+    NamedLayout_advance(&self->panel[3]);
 }

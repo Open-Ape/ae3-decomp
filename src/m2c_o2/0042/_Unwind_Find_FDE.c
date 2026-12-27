@@ -17,7 +17,7 @@ extern s32 EIntr(void);
 extern u8 *search_object(Block *b, u32 addr);
 extern s32 get_cie_encoding(u8 *p);
 extern s32 base_from_object(u8 kind, Block *b);
-extern s32 read_encoded_value_with_base_00426F30(u8 kind, s32 a, u8 *src, s32 *dst);
+extern s32 read_encoded_value_with_base_fde(u8 kind, s32 a, u8 *src, s32 *dst);
 
 extern s32 D_00769784;
 extern Block *D_00769788;
@@ -61,7 +61,7 @@ found:
         kind = b->kind;
         if (b->flag)
             kind = get_cie_encoding(res - *(s32 *)(res + 4) + 4);
-        read_encoded_value_with_base_00426F30(kind, base_from_object(kind, b), res + 8, out + 2);
+        read_encoded_value_with_base_fde(kind, base_from_object(kind, b), res + 8, out + 2);
     }
     return res;
 }

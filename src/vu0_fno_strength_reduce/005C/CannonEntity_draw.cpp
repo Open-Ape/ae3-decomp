@@ -11,17 +11,17 @@ struct Pose { s128 position, rotation, scale; Matrix matrix; };
 
 extern "C" {
 extern f32 D_006B4778;
-void func_00441F40(Matrix *);
-Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
-void func_00379864(Pose *);
-Matrix *func_0037A0B8(Pose *);
-Matrix *func_0037A1CC(Pose *);
-void func_00379EF8(Pose *, s128, s32);
+void Matrix_construct(Matrix *);
+Matrix *Matrix_multiply(Matrix *, const Matrix *, const Matrix *);
+void EntityTransform_construct(Pose *);
+Matrix *EntityTransform_makeUnscaledMatrix(Pose *);
+Matrix *EntityTransform_makeMatrix(Pose *);
+void EntityTransform_drawBox(Pose *, s128, s32);
 f32 fastSin(f32);
 f32 fastCos(f32);
-s128 func_0044C3C8(s128, f32);
+s128 simd_withW(s128, f32);
 void EntityStateMachine_draw(void *);
-void func_003794F8(s128, s128, f32);
+void drawDebugSphere(s128, s128, f32);
 }
 
 static inline s128 raw(Vec v) { return (s128)v; }
@@ -49,21 +49,21 @@ static inline s128 Rotation(s128 from, s128 to)
 {
     f32 s = __builtin_sqrtf((getX(sumXYZ(Mul((Vec)from, (Vec)to))) + 1.0f) * 2.0f);
     Vec axis = Scale(Cross((Vec)from, (Vec)to), 1.0f / s);
-    return func_0044C3C8((s128)axis, s * 0.5f);
+    return simd_withW((s128)axis, s * 0.5f);
 }
 
 static inline Matrix operator*(const Matrix &a, const Matrix &b)
 {
     Matrix r;
-    func_00441F40(&r);
-    func_00441F70(&r, &a, &b);
+    Matrix_construct(&r);
+    Matrix_multiply(&r, &a, &b);
     return r;
 }
 
 static inline Matrix Scaling(s128 v)
 {
     Matrix m;
-    func_00441F40(&m);
+    Matrix_construct(&m);
     Vec x = __builtin_mips5900_vsub(14, (Vec)v, (Vec)v, (Vec)v);
     Vec y = __builtin_mips5900_vsub(13, (Vec)v, (Vec)v, (Vec)v);
     Vec z = __builtin_mips5900_vsub(11, (Vec)v, (Vec)v, (Vec)v);
@@ -86,39 +86,39 @@ static inline s128 Color(f32 r, f32 g, f32 b) { return packLowFirst(r, g, b, 1.0
 /* Draws the parts, areas and targets for debugging. */
 extern "C" void CannonEntity_draw(CannonEntity *self)
 {
-    func_00379EF8((Pose *)&self->transform, Color(1.0f, 1.0f, 0.0f), 0);
+    EntityTransform_drawBox((Pose *)&self->transform, Color(1.0f, 1.0f, 0.0f), 0);
     Matrix world;
-    func_00441F40(&world);
+    Matrix_construct(&world);
     Pose *body = (Pose *)&self->body;
     Pose pose;
-    func_00379864(&pose);
-    pose.matrix = *func_0037A0B8((Pose *)&self->transform) * *func_0037A0B8(body) * Scaling(m2c_ee_vec4_bits(20.0f, 3.0f, 30.0f, 1.0f));
+    EntityTransform_construct(&pose);
+    pose.matrix = *EntityTransform_makeUnscaledMatrix((Pose *)&self->transform) * *EntityTransform_makeUnscaledMatrix(body) * Scaling(m2c_ee_vec4_bits(20.0f, 3.0f, 30.0f, 1.0f));
     s128 red = Color(1.0f, 0.0f, 0.0f);
     /* matching device: extra uses of the body pose keep its address in a saved register. */
     asm("" : "+r"(red) : "r"(body), "r"(body));
-    func_00379EF8(&pose, red, 1);
+    EntityTransform_drawBox(&pose, red, 1);
 
-    world = *func_0037A0B8((Pose *)&self->transform) * *func_0037A0B8(body);
+    world = *EntityTransform_makeUnscaledMatrix((Pose *)&self->transform) * *EntityTransform_makeUnscaledMatrix(body);
     D_006B4778 += 0.01f;
     s128 forward = m2c_ee_vec4_bits(0.0f, 0.0f, 1.0f, 1.0f);
     f32 y = fastSin(self->pitch);
     f32 z = fastCos(self->pitch);
-    (s128 &)self->barrel.rotation = Rotation(forward, m2c_ee_vec4_bits(0.0f, y, z, 1.0f));
-    func_00379864(&pose);
-    pose.matrix = world * *func_0037A1CC((Pose *)&self->barrel);
-    func_00379EF8(&pose, Color(0.0f, 1.0f, 0.0f), 1);
+    self->barrel.rotation = Rotation(forward, m2c_ee_vec4_bits(0.0f, y, z, 1.0f));
+    EntityTransform_construct(&pose);
+    pose.matrix = world * *EntityTransform_makeMatrix((Pose *)&self->barrel);
+    EntityTransform_drawBox(&pose, Color(0.0f, 1.0f, 0.0f), 1);
 
     EntityStateMachine_draw(self->states);
     for (s32 i = 0; i < 6; i++) {
         if (self->hasArea[i])
-            func_00379EF8((Pose *)&self->areas[i], Color(1.0f, 0.0f, 1.0f), 0);
+            EntityTransform_drawBox((Pose *)&self->areas[i], Color(1.0f, 0.0f, 1.0f), 0);
     }
     for (s32 i = 0; i < 6; i++) {
         if (self->hasTarget[i])
-            func_00379EF8((Pose *)&self->targets[i], Color(1.0f, 0.0f, 0.0f), 0);
+            EntityTransform_drawBox((Pose *)&self->targets[i], Color(1.0f, 0.0f, 0.0f), 0);
     }
     if ((self->frames >> 2) & 3) {
         if (self->target < 6)
-            func_003794F8((s128 &)self->targets[self->target].position, Color(1.0f, 0.0f, 0.0f), 5.0f);
+            drawDebugSphere(self->targets[self->target].position.quad, Color(1.0f, 0.0f, 0.0f), 5.0f);
     }
 }

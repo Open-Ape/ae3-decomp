@@ -1,14 +1,6 @@
 #include "game/entity/ObjspawnEntity.h"
 #include "m2c_ee_packed.h"
-
-/* matching device: collapse the four EE word comparisons into one flag. */
-static inline s32 equal(u128 a, u128 b)
-{
-    s128 packed = m2c_ee_ppach(0, m2c_ee_pceqw(a, b));
-    s32 result;
-    __asm__("nor %0,$0,%1\n\tsltiu %0,%0,1" : "=r"(result) : "r"(packed));
-    return result;
-}
+#include "name_compare.h"
 
 typedef simd::Octaword Name;
 
@@ -23,18 +15,18 @@ struct SpawnState {
 
 static inline bool matches(const ObjspawnEntity *self, const Name &key)
 {
-    return equal(self->settings.kind.lo, key.lo) && equal(self->settings.kind.hi, key.hi);
+    return sameName(self->settings.kind.lo, key.lo) && sameName(self->settings.kind.hi, key.hi);
 }
 
 static inline bool empty(const ObjspawnEntity *self, int i)
 {
-    return equal(self->settings.entries[i].lo, 0) && equal(self->settings.entries[i].hi, 0);
+    return emptyName(self->settings.entries[i].lo) && emptyName(self->settings.entries[i].hi);
 }
 
 extern "C" {
 extern const char D_0071A040[], ObjspawnEntity_vtable[], D_0071A050[], D_0071A058[], BarrelClass_vtable[];
 void Entity_construct_base(ObjspawnEntity *, const char *, s32, const Name *, s32);
-void func_00378AEC(void *, ObjspawnEntity *);
+void EntityStateMachineHandle_construct(void *, ObjspawnEntity *);
 void Octaword_fromText(Name *, const char *);
 void EntityState_construct_base(SpawnState *, const Name &);
 void Timer_set(f32 *, f32);
@@ -47,7 +39,7 @@ void ObjspawnEntity_construct(ObjspawnEntity *self, const ObjspawnEntitySettings
     *(const char **)self = ObjspawnEntity_vtable;
     self->settings = *settings;
     void *manager = ::operator new(4);
-    func_00378AEC(manager, self);
+    EntityStateMachineHandle_construct(manager, self);
     self->states = manager;
     Octaword_fromText(&key, D_0071A050);
     if (matches(self, key)) {

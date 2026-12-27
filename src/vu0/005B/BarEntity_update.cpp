@@ -34,12 +34,12 @@ inline LaneRef::operator f32() const
 }
 
 extern "C" {
-extern f32 D_00635488;
-Matrix *func_0037A1CC(Entry *);
+extern f32 game_pictureTime;
+Matrix *EntityTransform_makeMatrix(Entry *);
 void Timer_subtract(f32 *, f32);
 void Timer_advance(f32 *, f32);
 f32 Timer_clamp(f32 *, f32, f32);
-void func_005BD014(BarEntity *);
+void BarEntity_updateCamera(BarEntity *);
 }
 
 static inline Vec F(s128 q) { return (Vec)q; }
@@ -74,12 +74,12 @@ extern "C" void BarEntity_update(BarEntity *self)
 {
     Countdown start = { &self->blockTime };
     f32 step = 1.0f;
-    start.advance(D_00635488);
+    start.advance(game_pictureTime);
     start.clamp(0.0f, 10.0f);
     Timer_advance(&self->f2F8, step);
     Timer_advance(&self->freeTime, step);
     Timer_advance(&self->f308, step);
-    Matrix m = *func_0037A1CC((Entry *)&self->transform);
+    Matrix m = *EntityTransform_makeMatrix((Entry *)&self->transform);
     ((Entry &)self->lower).pos = m * MakeVec4(0.0f, -0.5f, 0.0f, 1.0f);
     ((Entry &)self->upper).pos = m * MakeVec4(0.0f, 0.5f, 0.0f, 1.0f);
     ((Entry &)self->upper).scale = ((Entry &)self->lower).scale = MakeVec4(10.0f, 10.0f, 10.0f, 1.0f);
@@ -89,5 +89,5 @@ extern "C" void BarEntity_update(BarEntity *self)
         ((Entry &)self->upper) = t;
     }
     if (self->camera)
-        func_005BD014(self);
+        BarEntity_updateCamera(self);
 }

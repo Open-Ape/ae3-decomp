@@ -1,0 +1,8 @@
+// The methods of DamageConfigReader (src/game/game/damage_config.cpp).
+_ZN18DamageConfigReaderC2Ev = 0x004D9FC8; // type:func
+_ZN18DamageConfigReaderD0Ev = 0x004D9F70; // type:func
+_ZN18DamageConfigReader12startElementEPKcPS1_ = 0x004DA02C; // type:func
+_ZN18DamageConfigReader10endElementEPKc = 0x004DA134; // type:func
+_ZN14DamageReceiverD2Ev = 0x00208CBC; // type:func
+_ZGVZN12DamageConfig8instanceEvE6config = 0x0072D3D8; // type:data
+_ZZN12DamageConfig8instanceEvE6config = 0x00772110; // type:data

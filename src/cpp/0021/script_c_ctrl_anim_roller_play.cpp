@@ -18,7 +18,7 @@ Key script_getNameOr(void *, int, const char *, Key);
 u8 script_getFlag(void *, int, const char *, u8);
 f32 script_getNumber(void *, int, const char *, f32);
 void lua_pushlightuserdata(void *, void *);
-void *func_00373174(const Key &, int, const Key &, f32);
+void *OrderAnimRollerPlay_create(const Key &, int, const Key &, f32);
 extern char D_006E0AB8[];
 extern char D_006E2AE0[];
 extern char D_006E2AF0[];
@@ -34,7 +34,7 @@ int script_c_ctrl_anim_roller_play(void *state)
     /* matching device: preserve argument preparation order. */
     const Key *key = &first;
     register int n asm("a1") = count;
-    lua_pushlightuserdata(state, func_00373174(*key, n, second, scale));
+    lua_pushlightuserdata(state, OrderAnimRollerPlay_create(*key, n, second, scale));
     return 1;
 }
 }

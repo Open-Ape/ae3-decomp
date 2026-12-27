@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game/objects/EntityTable.h"
 
 typedef struct Item Item;
 struct Item {
@@ -9,13 +10,13 @@ struct Item {
     u8 active;
 };
 
-void EntityTable_interact(u8 *arg0)
+void EntityTable_interact(EntityTable *self)
 {
-    Item **p = (Item **)(arg0 + 8);
-    Item **end = (Item **)(arg0 + 0x408);
+    Item **p = (Item **)(self->entries);
+    Item **end = (Item **)(&self->unknown_408);
     for (; p != end; ++p) {
         Item *o = *p;
-        u32 mask = *(u32 *)(arg0 + 0x408);
+        u32 mask = self->unknown_408;
         s32 ok = 0;
         if (o != NULL) {
             s32 enabled = o->state < 2U;

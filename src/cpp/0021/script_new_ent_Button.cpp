@@ -24,7 +24,7 @@ Key script_getNameOr(void *, int, const char *, Key);
 u8 script_getFlag(void *, int, const char *, u8);
 f32 script_getNumber(void *, int, const char *, f32);
 extern char D_006E0F90[], D_006E1D78[];
-void func_004E0EA0(void *);
+void ButtonEntitySettings_construct(void *);
 void *ButtonEntity_create(void *);
 extern char D_006E1D60[];
 extern char D_006E1D68[];
@@ -46,7 +46,7 @@ extern char D_006E1C88[];
 void script_new_ent_Button(void *state, const char *first, const char *second, const char *third) {
     u8 data[0x1f0];
 
-    func_004E0EA0(data);
+    ButtonEntitySettings_construct(data);
     FIELD(Key, 0x20) = Key(first);
     FIELD(Key, 0x40) = Key(second);
     FIELD(Key, 0x60) = Key(third);

@@ -39,15 +39,15 @@ struct AimingState {
 extern "C" {
 extern const char D_00716F20[];
 extern const char FireingState_vtable[];
-s128 func_005CA178(Actor *);
-void func_003794F8(s128, s128, f32);
-f32 func_00372254(f32, f32);
-f32 func_00372090(f32, f32);
-f32 func_004748AC(s128, s128);
+s128 CannonEntity_getTargetPoint(Actor *);
+void drawDebugSphere(s128, s128, f32);
+f32 cannon_angleOfXZ(f32, f32);
+f32 cannon_angleDifference(f32, f32);
+f32 Vector_dot(s128, s128);
 /* matching device: the definition returns the name by value; an explicit result pointer lets both calls share it. */
 void Octaword_fromText(Name *, const char *);
 void EntityState_construct_base(EntityState *, const Name &);
-void func_003781D0(AimingState *, EntityState *);
+void EntityState_changeTo(AimingState *, EntityState *);
 }
 
 static inline f32 reduce(f32 value, f32 period)
@@ -79,11 +79,11 @@ static inline f32 getZ(s128 v)
     return getX(m2c_ee_pcpyud(v, 0));
 }
 
-static inline f32 difference(const Angle &a, const Angle &b) { return func_00372090(a.get(), b.get()); }
+static inline f32 difference(const Angle &a, const Angle &b) { return cannon_angleDifference(a.get(), b.get()); }
 static inline f32 distance(s128 a, s128 b)
 {
     s128 away = raw(Sub((Vec)a, (Vec)b));
-    return __builtin_sqrtf(func_004748AC(away, away));
+    return __builtin_sqrtf(Vector_dot(away, away));
 }
 static inline f32 absolute(f32 v)
 {
@@ -100,7 +100,7 @@ static inline void report(AimingState *self, s128 point, Name &name)
     event->vt = FireingState_vtable;
     Timer_set(&event->angle.value, 0.0f);
     event->point = point;
-    func_003781D0(self, event);
+    EntityState_changeTo(self, event);
 }
 static inline bool isNear(AimingState *self, s128 point)
 {
@@ -112,12 +112,12 @@ extern "C" void AimingState_onUpdate(AimingState *self)
     Name name;
     Angle &heading = self->actor->heading;
     heading = Angle(wrap(heading.value));
-    s128 point = func_005CA178(self->actor);
-    func_003794F8(point, m2c_ee_vec4_bits(0.0f, 1.0f, 0.0f, 1.0f), 10.0f);
+    s128 point = CannonEntity_getTargetPoint(self->actor);
+    drawDebugSphere(point, m2c_ee_vec4_bits(0.0f, 1.0f, 0.0f, 1.0f), 10.0f);
     s128 target = raw(Add((Vec)point, (Vec)self->offset));
     Angle &wanted = self->actor->wanted;
     s128 delta = raw(Sub((Vec)target, (Vec)self->actor->position));
-    wanted = Angle(wrap(func_00372254(getX(delta), getZ(delta))));
+    wanted = Angle(wrap(cannon_angleOfXZ(getX(delta), getZ(delta))));
     f32 turn = difference(self->actor->heading, self->actor->wanted);
     if (0.0f < turn)
         self->actor->heading = Angle(self->actor->heading.value + 0.006283185f);

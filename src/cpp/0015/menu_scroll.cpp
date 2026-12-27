@@ -8,31 +8,31 @@ struct State { int group; char name[32]; int selected; float x; u8 forward; u8 p
 struct Menu { u8 pad[0x17c]; u8 active; };
 
 extern "C" {
-extern void *D_006A5B08;
+extern void *windowManager;
 extern State D_00633C18[];
 extern float D_00633EA0[], D_00633EC0[];
 extern Entry D_00634918[], D_00634970[], D_00633FE0[], D_00634130[];
 extern int D_00731224, D_00731228, D_0073122C, D_00731230;
-int func_001531D4(Menu *, int);
-State *func_001524C0(Menu *, int);
+int CinemaMenu_getItemIndex(Menu *, int);
+State *CinemaMenu_getItem(Menu *, int);
 void *_Znwj(unsigned);
-void func_0038ADB4(void *);
-void func_0038BC98(void *, int, s128);
-float func_0038BB7C(void *, int, float);
-void func_0038BA34(void *, int, s128);
-void func_0038D9CC(Object *, int);
-void func_0038EBB8(Object *, float, float);
-void func_0038DBF8(Object *, float, u8);
+void WindowManager_construct(void *);
+void WindowManager_setTextPlace(void *, int, s128);
+float WindowManager_setTextOpacity(void *, int, float);
+void WindowManager_setTextColor(void *, int, s128);
+void Layout_setFlags(Object *, int);
+void Layout_setOffset(Object *, float, float);
+void Layout_setOpacity(Object *, float, u8);
 }
 
 static inline void *manager()
 {
-    if (!D_006A5B08) {
+    if (!windowManager) {
         void *p = _Znwj(4096);
-        func_0038ADB4(p);
-        D_006A5B08 = p;
+        WindowManager_construct(p);
+        windowManager = p;
     }
-    return D_006A5B08;
+    return windowManager;
 }
 
 static inline void fadeOut(Entry *e)
@@ -58,17 +58,17 @@ static inline void fadeIn(Entry *e)
 #define DEFINE_SCROLL(fn, Group, Rows, Options, rows, options, selectedOption, direction) \
 extern "C" void fn(Menu *menu, float scale) \
 { \
-    int index = func_001531D4(menu, Group); \
-    State *state = func_001524C0(menu, Group); \
+    int index = CinemaMenu_getItemIndex(menu, Group); \
+    State *state = CinemaMenu_getItem(menu, Group); \
     void *mgr = manager(); \
     for (int i = 0; i < Rows; ++i) { \
         Entry *e = &rows[i]; \
-        func_0038BC98(mgr, e->id, m2c_ee_vec4_bits(D_00633C18[index].x + .05f, e->pos + .5f - .02f, 1, 1)); \
+        WindowManager_setTextPlace(mgr, e->id, m2c_ee_vec4_bits(D_00633C18[index].x + .05f, e->pos + .5f - .02f, 1, 1)); \
         if (i == state->selected && !menu->active) \
             fadeIn(e); \
         else \
             fadeOut(&rows[i]); \
-        func_0038BB7C(mgr, rows[i].id, rows[i].alpha * scale); \
+        WindowManager_setTextOpacity(mgr, rows[i].id, rows[i].alpha * scale); \
     } \
  \
     for (int i = 0; i < Rows; ++i) { \
@@ -80,9 +80,9 @@ extern "C" void fn(Menu *menu, float scale) \
         else \
             rows[i].pos -= (rows[i].pos - D_00633EA0[n]) * .16f; \
         Entry *e = &rows[i]; \
-        func_0038D9CC(e->obj, 12); \
-        func_0038EBB8(e->obj, D_00633C18[index].x - .51f, e->pos); \
-        func_0038DBF8(e->obj, scale, 0); \
+        Layout_setFlags(e->obj, 12); \
+        Layout_setOffset(e->obj, D_00633C18[index].x - .51f, e->pos); \
+        Layout_setOpacity(e->obj, scale, 0); \
     } \
  \
     int i; \
@@ -96,28 +96,28 @@ extern "C" void fn(Menu *menu, float scale) \
             else \
                 options[i].pos -= (options[i].pos - D_00633EC0[n]) * .16f; \
             Entry *e = &options[i]; \
-            func_0038BC98(mgr, e->id, m2c_ee_vec4_bits(.3f, e->pos, 0, 1)); \
+            WindowManager_setTextPlace(mgr, e->id, m2c_ee_vec4_bits(.3f, e->pos, 0, 1)); \
             fadeIn(e); \
-            func_0038BB7C(mgr, options[i].id, options[i].alpha * scale); \
+            WindowManager_setTextOpacity(mgr, options[i].id, options[i].alpha * scale); \
             if (i == D_00731224) { \
                 /* matching device: Pack XY first. Group 2 schedules the last pack as an inline instruction. */ \
                 s128 xy = m2c_ee_ppacw_bits(1.f, 1.f); \
                 s128 zw = m2c_ee_ppacw_bits(1.f, 0.f); \
                 if (Group == 2) \
-                    func_0038BA34(mgr, D_00634130[i].id, m2c_ee_ppacw_bits(zw, xy)); \
+                    WindowManager_setTextColor(mgr, D_00634130[i].id, m2c_ee_ppacw_bits(zw, xy)); \
                 else \
-                    func_0038BA34(mgr, D_00634130[i].id, m2c_ee_ppacw(zw, xy)); \
+                    WindowManager_setTextColor(mgr, D_00634130[i].id, m2c_ee_ppacw(zw, xy)); \
             } else { \
-                func_0038BA34(mgr, D_00634130[i].id, m2c_ee_vec4_bits(1, 1, 1, 1)); \
+                WindowManager_setTextColor(mgr, D_00634130[i].id, m2c_ee_vec4_bits(1, 1, 1, 1)); \
             } \
         } \
     } else { \
         for (i = 0; i < Options; ++i) { \
             fadeOut(&options[i]); \
-            func_0038BB7C(mgr, options[i].id, options[i].alpha * scale); \
+            WindowManager_setTextOpacity(mgr, options[i].id, options[i].alpha * scale); \
         } \
     } \
 }
 
-DEFINE_SCROLL(func_0015623C, 4, 1, 1, D_00634918, D_00634970, D_0073122C, D_00731230)
-DEFINE_SCROLL(func_001549D0, 2, 4, 3, D_00633FE0, D_00634130, D_00731224, D_00731228)
+DEFINE_SCROLL(CinemaMenu_animateCamera, 4, 1, 1, D_00634918, D_00634970, D_0073122C, D_00731230)
+DEFINE_SCROLL(CinemaMenu_animateActors, 2, 4, 3, D_00633FE0, D_00634130, D_00731224, D_00731228)

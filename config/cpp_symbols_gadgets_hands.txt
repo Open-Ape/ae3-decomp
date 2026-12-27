@@ -1,0 +1,25 @@
+// hands.cpp: no gadget in the hand (src/game/gadgets/hands.cpp). The bases are in cpp_symbols_gadgets.txt.
+_ZN5Hands8onSelectEv = 0x003346E4; // type:func
+_ZN15HandsStandSwingD2Ev = 0x0059A39C; // type:func
+_ZN15HandsStandSwingD1Ev = 0x0059A39C; // type:func
+_ZN15HandsStandSwingD0Ev = 0x0059A3C0; // type:func
+_ZN13HandsLieSwingD2Ev = 0x0059A3F4; // type:func
+_ZN13HandsLieSwingD1Ev = 0x0059A3F4; // type:func
+_ZN13HandsLieSwingD0Ev = 0x0059A418; // type:func
+_ZN14HandsJumpSwingD2Ev = 0x0059A44C; // type:func
+_ZN14HandsJumpSwingD1Ev = 0x0059A44C; // type:func
+_ZN14HandsJumpSwingD0Ev = 0x0059A470; // type:func
+_ZN5HandsD2Ev = 0x0059A4A4; // type:func
+_ZN5HandsD1Ev = 0x0059A4A4; // type:func
+_ZN5HandsD0Ev = 0x0059A4C8; // type:func
+_ZN15HandsStandSwing10beginSwingEv = 0x0059A4FC; // type:func
+_ZN15HandsStandSwing11updateSwingEv = 0x0059A55C; // type:func
+_ZN13HandsLieSwing10beginSwingEv = 0x0059A590; // type:func
+_ZN13HandsLieSwing11updateSwingEv = 0x0059A618; // type:func
+_ZN14HandsJumpSwing10beginSwingEv = 0x0059A64C; // type:func
+_ZN14HandsJumpSwing11updateSwingEv = 0x0059A6C0; // type:func
+_ZN14HandsJumpSwing4landEv = 0x0059A70C; // type:func
+_ZTV14HandsJumpSwing = 0x006B2D68; // type:data
+_ZTV13HandsLieSwing = 0x006B2D90; // type:data
+_ZTV15HandsStandSwing = 0x006B2DB8; // type:data
+_ZTV5Hands = 0x006B2DE0; // type:data

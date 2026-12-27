@@ -3,14 +3,14 @@
 M2C_UNK **_Znwj(M2C_UNK);
 typedef struct Entry Entry;
 typedef struct Key Key;
-Entry *entities_find_0020B130(const Key *);
+Entry *entities_find(const Key *);
 typedef struct {
     s128 a, b;
 } Name;
 Name Octaword_fromText(const char *);
 void EntityState_construct_base();
-void func_003781D0();
-extern f32 D_00635488;
+void EntityState_changeTo();
+extern f32 game_pictureTime;
 extern M2C_UNK VDeactiveState_vtable;
 extern M2C_UNK D_006DFEB8;
 
@@ -28,7 +28,7 @@ void VDemoState_onPreDraw(void *arg0) {
 
     owner = M2C_FIELD(arg0, void **, 0x14);
 
-    M2C_FIELD(owner, f32 *, 0x3B0) = (f32)(M2C_FIELD(owner, f32 *, 0x3B0) + D_00635488);
+    M2C_FIELD(owner, f32 *, 0x3B0) = (f32)(M2C_FIELD(owner, f32 *, 0x3B0) + game_pictureTime);
     void *base = owner + 0x80;
     /* matching device: form the table base before testing its count. */
     asm("" : "+r"(base));
@@ -41,7 +41,7 @@ void VDemoState_onPreDraw(void *arg0) {
         key = cursor;
         do {
             cursor += 0x20;
-            entry = entities_find_0020B130(key);
+            entry = entities_find(key);
             if (entry != NULL) {
                 M2C_FIELD(entry, _Bool *, 0x50) = 1;
             }
@@ -54,6 +54,6 @@ void VDemoState_onPreDraw(void *arg0) {
         *(Name *)sp = Octaword_fromText((const char *)&D_006DFEB8);
         EntityState_construct_base(object, sp);
         *object = &VDeactiveState_vtable;
-        func_003781D0(arg0, object);
+        EntityState_changeTo(arg0, object);
     }
 }

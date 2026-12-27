@@ -7,7 +7,7 @@ typedef union {
 } Qword;
 
 /* DMA CALL with STCYCL(1, 1) and FLUSHE. */
-u64 *func_003B1BE8(u64 *packet, u32 address)
+u64 *dmaPacket_addFlushedCall(u64 *packet, u32 address)
 {
     packet[0] = ((u64)address << 32) | 0x50000000;
     u64 cycle = 0x01000101;
@@ -18,7 +18,7 @@ u64 *func_003B1BE8(u64 *packet, u32 address)
 }
 
 /* Upload two V4-32 vectors followed by S-32 data and MSCAL(8). */
-Qword *func_003B2F98(Qword *packet, const u128 *second, const u128 *first)
+Qword *dmaPacket_addBillboard(Qword *packet, const u128 *second, const u128 *first)
 {
     packet->dw[0] = 0x10000003;
     u32 cycle = 0x01000101;

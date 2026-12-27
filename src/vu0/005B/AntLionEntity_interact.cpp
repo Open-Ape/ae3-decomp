@@ -1,5 +1,6 @@
 /* matching device: -mvu0-use-vf1-vf31 enables the VU0 vector operations. */
 #include "game/entity/AntLionEntity.h"
+#include "game/entity/parts.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 typedef int Words __attribute__((vector_size(16)));
@@ -85,19 +86,15 @@ struct Matrix {
     Matrix() throw();
 };
 
-struct Node {
-    void (**vt)(Node *, const Matrix &, s32);
-};
-
 extern "C" {
-extern const u128 D_00715880;
+extern const u128 D_00715880; /* "force" */
 Entity *getPlayer() throw();
-void func_00441F40(Matrix *) throw();
-void func_003794F8(u128, u128, f32) throw();
+void Matrix_construct(Matrix *) throw();
+void drawDebugSphere(u128, u128, f32) throw();
 void AntLionEntity_interact(AntLionEntity *self);
 }
 
-inline Matrix::Matrix() throw() { func_00441F40(this); }
+inline Matrix::Matrix() throw() { Matrix_construct(this); }
 
 /* An identity rotation and a position. */
 static inline Matrix Translate(const Vec4 &t)
@@ -125,8 +122,8 @@ void AntLionEntity_interact(AntLionEntity *self)
     Entity *player = getPlayer();
     if (!player)
         return;
-    Vec4 there = (u128)player->position;
-    Vec4 here = (u128)self->center;
+    Vec4 there = player->position.quad;
+    Vec4 here = self->center.quad;
     if (less(length(there.withY(0.0f) - here.withY(0.0f)), self->radius)) {
         f32 y = there.y();
         f32 base = here.y();
@@ -134,10 +131,10 @@ void AntLionEntity_interact(AntLionEntity *self)
             Vec4 delta = here - there;
             f32 force = self->force;
             Vec4 push = normalize(delta) * force;
-            func_003794F8(there.q, Vec4(0.0f, 1.0f, 0.0f, 1.0f).q, 10.0f);
+            drawDebugSphere(there.q, Vec4(0.0f, 1.0f, 0.0f, 1.0f).q, 10.0f);
             Entity *target = getPlayer();
-            Node *node = (Node *)target->query(D_00715880);
-            node->vt[0](node, Translate(push), 3);
+            ForcePart *part = (ForcePart *)target->query(D_00715880);
+            part->push(Translate(push), 3);
         }
     }
 }

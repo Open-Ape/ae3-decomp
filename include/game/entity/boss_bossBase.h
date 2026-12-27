@@ -6,7 +6,7 @@
 struct Name;    /* the 32 bytes of simd::Octaword; the constructor has this name in its signature */
 
 /* The base class of the bosses, their weapons and their helpers (boss::bossBase). An object runs through states, and each
- * state through steps: func_001043E8 sets the state, func_00104470 goes on to the next state or step, func_001044B8 gives
+ * state through steps: boss_bossBase_setState sets the state, boss_bossBase_advance goes on to the next state or step, boss_bossBase_getTime gives
  * the time since the last change. */
 struct boss_bossBase : Entity {
     s32 bossState;          /* 0x58: the number of the state */
@@ -18,7 +18,7 @@ struct boss_bossBase : Entity {
     f32 pause;              /* 0x70: while it runs, the other times stand still */
     const char *awaitedMotion; /* 0x74 */
     bool awaitsMotion;      /* 0x78: until model has played awaitedMotion */
-    bool f79, f7A;          /* 0x79: preDraw hands the scenery to func_002460A0 and func_00285C44 */
+    bool f79, f7A;          /* 0x79: preDraw hands the scenery to ModelCollision_submit and SensorSet_submit */
     bool f7B;
     f32 cooldown;           /* 0x7C: runs down also during a pause */
     bool blinks;            /* 0x80 */

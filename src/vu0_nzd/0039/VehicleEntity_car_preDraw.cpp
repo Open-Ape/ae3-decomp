@@ -54,58 +54,58 @@ struct VehicleEntity_car {
 };
 
 extern "C" {
-extern s32 D_006354CC;
+extern s32 language_current;
 extern Name D_0071EB80, D_0071EBA0, D_0071EBC0, D_0071EBE0;
 extern const char D_0071EC00[], D_0071EC08[], D_0071EC10[], D_0071EC18[], D_0071EC20[];
 extern const char D_0071E8F0[], D_0071EC28[], D_0071EC38[], D_0071EC48[];
-void func_00441F40(Matrix *);
-Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
-void func_003A02D8(void *, Matrix *);
-s128 func_0044BD3C(f32, f32, f32, f32);
-s32 func_00267F8C(Model *, Matrix *);
-void *func_00268A50(Model *);
-s32 func_002460A0(void *, VehicleEntity_car *);
-void *func_002689F8(Model *);
+void Matrix_construct(Matrix *);
+Matrix *Matrix_multiply(Matrix *, const Matrix *, const Matrix *);
+void RigidBody_getMatrix(void *, Matrix *);
+s128 simd_Vector_make(f32, f32, f32, f32);
+s32 Model_setMatrix(Model *, Matrix *);
+void *Model_getCollision(Model *);
+s32 ModelCollision_submit(void *, VehicleEntity_car *);
+void *Model_getShapes(Model *);
 /* matching device: declared as this caller uses it; the definition is int (void **object, int a, int b, int c). */
-void func_00285C44(void *, VehicleEntity_car *, s32, s32);
-void func_0023CF88(void *);
+void SensorSet_submit(void *, VehicleEntity_car *, s32, s32);
+void Animator_onPostureChanged(void *);
 /* matching device: declared as this caller uses it; the definition is s32 (void *). */
-Matrix *func_0023CE90(void *);
-s32 func_0023C168(void *, const Name &);
+Matrix *Animator_getModelMtxArray(void *);
+s32 Animator_findNode(void *, const Name &);
 /* matching device: declared as this caller uses it; the definition is void (void). */
-void func_0023CF78(void *);
+void Animator_onModelMtxChanged(void *);
 /* matching device: declared as this caller uses it; the definition is s128 (s128, f32). */
-s128 func_0044C3C8(Vec, f32);
+s128 simd_withW(Vec, f32);
 /* matching device: declared as this caller uses it; the definition is Matrix * (Matrix *out, v4sf q). */
-void func_00359E74(Matrix *, s128);
+void Matrix_fromQuaternion(Matrix *, s128);
 f32 fastSin(f32);
 f32 fastCos(f32);
-void *func_0015BDE0();
-void *func_0015BA58(void *, s32);
-void func_0015BE88(void *, s32, s32);
-void func_0015BE30(void *, const char *, ...);
+void *debugConsoles_get();
+void *DebugConsoles_getConsole(void *, s32);
+void Console_moveTo(void *, s32, s32);
+void Console_print(void *, const char *, ...);
 /* matching device: declared as this caller uses it; the definition is float (Vec a, Vec b). */
-f32 func_004748AC(s128, s128);
+f32 Vector_dot(s128, s128);
 void Octaword_fromText(Name *, const char *);
-void *func_002A8F60(void *, const Name &);
-void func_002A89A0(void *, const char *, f32);
-void func_003947CC(void *, void *);
+void *LayoutSet_find(void *, const Name &);
+void AnimatedLayout_setPartFrame(void *, const char *, f32);
+void CarLapTimer_updateDisplay(void *, void *);
 /* matching device: declared as this caller uses it; the definition is void (void). */
-void func_003947C4(void *);
+void CarLapTimer_emptyAfterDisplay(void *);
 /* matching device: declared as this caller uses it; the definition is void (s32 *). */
-void func_003A5778(void *, s128, f32);
+void SkidMark_draw(void *, s128, f32);
 /* matching device: declared as this caller uses it; the definition is void (s128, s32, f32, f32 fparg1). */
-void func_00285EEC(Vec, VehicleEntity_car *, f32, f32);
+void shadow_addBelow(Vec, VehicleEntity_car *, f32, f32);
 /* matching device: declared as this caller uses it; the definition is s32 (void). */
-s32 func_003A6B24(VehicleEntity_car *);
-s32 func_001651E4(Handle *);
-void func_0016525C(Handle *, s32);
-void *func_001652A8(Handle *);
-void func_0015DF6C(void *, const Matrix *);
-Handle *func_0016563C(Handle *, Name *, Matrix *);
-s32 func_002A1988();
-void func_002A90FC(void *, f32);
-void func_002A8C18(void *);
+s32 vehicleMarker_isAllowed(VehicleEntity_car *);
+s32 EffectHandle_isAlive(Handle *);
+void EffectHandle_stop(Handle *, s32);
+void *EffectHandle_placement(Handle *);
+void EffectPlacement_setMatrix(void *, const Matrix *);
+Handle *effects_playWithMatrix(Handle *, Name *, Matrix *);
+s32 pauseMenu_isOpen();
+void LayoutSet_setOpacity(void *, f32);
+void LayoutSet_draw(void *);
 }
 
 static inline s128 pack(f32 x, f32 y, f32 z, f32 w)
@@ -146,13 +146,13 @@ static inline s128 between(Vec a, Vec b)
     f32 d = dot3(a, b) + 1.0f;
     f32 len = __builtin_sqrtf(d + d);
     Vec axis = cross(a, b);
-    return func_0044C3C8(__builtin_mips5900_vmulf(15, axis, 1.0f / len, axis), len * 0.5f);
+    return simd_withW(__builtin_mips5900_vmulf(15, axis, 1.0f / len, axis), len * 0.5f);
 }
 
 static inline f32 speed(s128 v)
 {
     s128 flat = withY(v, 0.f);
-    return __builtin_sqrtf(func_004748AC(flat, flat)) * 0.359999955f;
+    return __builtin_sqrtf(Vector_dot(flat, flat)) * 0.359999955f;
 }
 
 static inline Vec transform(VehicleEntity_car *self, Vec p)
@@ -167,7 +167,7 @@ static inline Vec transform(VehicleEntity_car *self, Vec p)
 
 static inline void translate(Matrix &dst, Matrix &m, s128 pos)
 {
-    func_00441F40(&m);
+    Matrix_construct(&m);
     /* matching device: the two masked moves define all four lanes. */
     Vec w;
     w = __builtin_mips5900_vmove(7, (Vec)pos, w);
@@ -194,13 +194,13 @@ static inline void scaling(Matrix &dst, Matrix &m, s128 s)
 
 static inline void rotateX(Matrix &dst, Matrix &m, f32 angle)
 {
-    func_00441F40(&m);
+    Matrix_construct(&m);
     f32 sine = fastSin(angle);
     f32 cosine = fastCos(angle);
     s128 x = pack(1.f, 0.f, 0.f, 0.f);
-    s128 y = func_0044BD3C(0.f, cosine, sine, 0.f);
-    s128 z = func_0044BD3C(0.f, -sine, cosine, 0.f);
-    s128 w = func_0044BD3C(0.f, 0.f, 0.f, 1.f);
+    s128 y = simd_Vector_make(0.f, cosine, sine, 0.f);
+    s128 z = simd_Vector_make(0.f, -sine, cosine, 0.f);
+    s128 w = simd_Vector_make(0.f, 0.f, 0.f, 1.f);
     m.x = x;
     m.y = y;
     m.z = z;
@@ -213,20 +213,20 @@ static inline Matrix &at(Matrix *m, s32 i) { return *(Matrix *)(i * sizeof(Matri
 
 static inline void append(Matrix &joint, Matrix &out, Matrix &m)
 {
-    func_00441F40(&out);
-    func_00441F70(&out, &joint, &m);
+    Matrix_construct(&out);
+    Matrix_multiply(&out, &joint, &m);
     joint = out;
 }
 
 static inline void shadow(VehicleEntity_car *self, s128 at)
 {
-    func_00285EEC(transform(self, vector(at)), self, 8.f, 8.f);
+    shadow_addBelow(transform(self, vector(at)), self, 8.f, 8.f);
 }
 
 static inline void stop(Handle *h, s32 mode)
 {
-    if (func_001651E4(h))
-        func_0016525C(h, mode);
+    if (EffectHandle_isAlive(h))
+        EffectHandle_stop(h, mode);
 }
 
 extern "C" void VehicleEntity_car_preDraw(VehicleEntity_car *self)
@@ -235,21 +235,21 @@ extern "C" void VehicleEntity_car_preDraw(VehicleEntity_car *self)
     Name name;
     Handle result;
 
-    func_00441F40(&world);
-    func_003A02D8(self->body, &world);
+    Matrix_construct(&world);
+    RigidBody_getMatrix(self->body, &world);
     translate(c, d, pack(0.f, -5.f, 0.f, 0.f));
-    func_00441F40(&b);
-    func_00441F70(&b, &world, &c);
-    func_00441F40(&e);
-    scaling(d, e, func_0044BD3C(1.f, 1.f, 1.f, 0.f));
-    func_00441F40(&a);
-    func_00441F70(&a, &b, &d);
+    Matrix_construct(&b);
+    Matrix_multiply(&b, &world, &c);
+    Matrix_construct(&e);
+    scaling(d, e, simd_Vector_make(1.f, 1.f, 1.f, 0.f));
+    Matrix_construct(&a);
+    Matrix_multiply(&a, &b, &d);
     world = a;
-    func_00267F8C(self->model, &world);
+    Model_setMatrix(self->model, &world);
 
     translate(d, c, pack(0.f, 0.f, -4.98999977f, 0.f));
-    func_00441F40(&e);
-    func_00441F70(&e, &world, &d);
+    Matrix_construct(&e);
+    Matrix_multiply(&e, &world, &d);
     {
         VMatrix &from = (VMatrix &)e;
         s128 x = bits(from.v[0]), y = bits(from.v[1]), z = bits(from.v[2]), w = bits(from.v[3]);
@@ -259,104 +259,104 @@ extern "C" void VehicleEntity_car_preDraw(VehicleEntity_car *self)
         self->drawTransform.w = w;
     }
     if (self->state > 0) {
-        func_002460A0(func_00268A50(self->model), self);
-        func_00285C44(func_002689F8(self->model), self, -1, 0);
+        ModelCollision_submit(Model_getCollision(self->model), self);
+        SensorSet_submit(Model_getShapes(self->model), self, -1, 0);
     }
 
     void *animation = self->model->animation;
-    func_0023CF88(animation);
-    Matrix *joints = func_0023CE90(animation);
+    Animator_onPostureChanged(animation);
+    Matrix *joints = Animator_getModelMtxArray(animation);
     s32 id;
     name = D_0071EB80;
-    id = func_0023C168(animation, name);
+    id = Animator_findNode(animation, name);
     if (id >= 0) {
-        func_00441F40(&e);
+        Matrix_construct(&e);
         Vec axis = vector(pack(0.f, 0.f, 1.f, 0.f));
         Vec factor = vector(pack(0.5f, 1.f, 1.f, 1.f));
         Vec dir = __builtin_mips5900_vmul(15, self->up, factor, self->up);
-        func_00359E74(&e, between(axis, dir));
+        Matrix_fromQuaternion(&e, between(axis, dir));
         append(at(joints, id), d, e);
         rotateX(d, c, self->spin);
         e = d;
         append(at(joints, id), d, e);
     }
     name = D_0071EBA0;
-    id = func_0023C168(animation, name);
+    id = Animator_findNode(animation, name);
     if (id >= 0) {
-        func_00441F40(&e);
+        Matrix_construct(&e);
         Vec factor = vector(pack(0.5f, 1.f, 1.f, 1.f));
         Vec dir = __builtin_mips5900_vmul(15, self->up, factor, self->up);
-        func_00359E74(&e, between(dir, vector(pack(0.f, 0.f, 1.f, 0.f))));
+        Matrix_fromQuaternion(&e, between(dir, vector(pack(0.f, 0.f, 1.f, 0.f))));
         append(at(joints, id), d, e);
         rotateX(d, c, self->spin);
         e = d;
         append(at(joints, id), d, e);
     }
     name = D_0071EBC0;
-    id = func_0023C168(animation, name);
+    id = Animator_findNode(animation, name);
     rotateX(e, d, self->wheelAngle);
     append(at(joints, id), d, e);
     name = D_0071EBE0;
-    id = func_0023C168(animation, name);
+    id = Animator_findNode(animation, name);
     rotateX(e, d, self->wheelAngle);
     append(at(joints, id), d, e);
-    func_0023CF78(animation);
+    Animator_onModelMtxChanged(animation);
 
     if (self->player) {
-        void *text = func_0015BA58(func_0015BDE0(), 2);
+        void *text = DebugConsoles_getConsole(debugConsoles_get(), 2);
         if (self->contact) {
-            func_0015BE88(text, 400, 228);
-            func_0015BE30(text, D_0071EC00);
+            Console_moveTo(text, 400, 228);
+            Console_print(text, D_0071EC00);
         }
         if (self->boost) {
-            func_0015BE88(text, 400, 252);
-            func_0015BE30(text, D_0071EC08);
+            Console_moveTo(text, 400, 252);
+            Console_print(text, D_0071EC08);
         }
         if (self->flag9B1) {
-            func_0015BE88(text, 400, 276);
-            func_0015BE30(text, D_0071EC10);
+            Console_moveTo(text, 400, 276);
+            Console_print(text, D_0071EC10);
         }
         if (self->brake) {
-            func_0015BE88(text, 400, 300);
-            func_0015BE30(text, D_0071EC18);
+            Console_moveTo(text, 400, 300);
+            Console_print(text, D_0071EC18);
         }
-        func_0015BE88(text, 400, 324);
-        func_0015BE30(text, D_0071EC20, (s32)speed(self->velocity));
+        Console_moveTo(text, 400, 324);
+        Console_print(text, D_0071EC20, (s32)speed(self->velocity));
 #ifdef VERSION_SCPS_15096
         s32 value = (s32)speed(self->velocity);
 #else
-        s32 value = (s32)(D_006354CC == 2 ? speed(self->velocity) * 0.621371210f : speed(self->velocity));
+        s32 value = (s32)(language_current == 2 ? speed(self->velocity) * 0.621371210f : speed(self->velocity));
 #endif
         Octaword_fromText(&name, D_0071E8F0);
-        void *digits = func_002A8F60(self->page, name);
-        func_002A89A0(digits, D_0071EC28, (f32)(value / 100));
-        func_002A89A0(digits, D_0071EC38, (f32)(value / 10 % 10));
-        func_002A89A0(digits, D_0071EC48, (f32)(value % 10));
-        func_003947CC(self->motion, self->page);
-        func_003947C4(self->motion);
+        void *digits = LayoutSet_find(self->page, name);
+        AnimatedLayout_setPartFrame(digits, D_0071EC28, (f32)(value / 100));
+        AnimatedLayout_setPartFrame(digits, D_0071EC38, (f32)(value / 10 % 10));
+        AnimatedLayout_setPartFrame(digits, D_0071EC48, (f32)(value % 10));
+        CarLapTimer_updateDisplay(self->motion, self->page);
+        CarLapTimer_emptyAfterDisplay(self->motion);
     }
 
     s128 color = pack(0.f, 0.f, 0.f, 0.3f);
-    func_003A5778(self->left, color, 3.f);
-    func_003A5778(self->right, color, 3.f);
-    func_003A02D8(self->body, &self->transform);
+    SkidMark_draw(self->left, color, 3.f);
+    SkidMark_draw(self->right, color, 3.f);
+    RigidBody_getMatrix(self->body, &self->transform);
     shadow(self, pack(10.f, 0.f, 7.f, 1.f));
     shadow(self, pack(-10.f, 0.f, 7.f, 1.f));
     shadow(self, pack(10.f, 0.f, -21.f, 1.f));
     shadow(self, pack(-10.f, 0.f, -21.f, 1.f));
 
-    if (!self->player && self->state == 1 && func_003A6B24(self)) {
+    if (!self->player && self->state == 1 && vehicleMarker_isAllowed(self)) {
         translate(e, d, bits(transform(self, self->exhaustOffset)));
-        if (func_001651E4(&self->exhaust))
-            func_0015DF6C(func_001652A8(&self->exhaust), &e);
+        if (EffectHandle_isAlive(&self->exhaust))
+            EffectPlacement_setMatrix(EffectHandle_placement(&self->exhaust), &e);
         else {
-            func_0016563C(&result, &self->exhaustName, &e);
+            effects_playWithMatrix(&result, &self->exhaustName, &e);
             self->exhaust = result;
         }
     } else {
         stop(&self->exhaust, 3);
     }
-    func_002A90FC(self->page, func_002A1988() ? 0.f : 1.f);
-    func_002A8C18(self->page);
+    LayoutSet_setOpacity(self->page, pauseMenu_isOpen() ? 0.f : 1.f);
+    LayoutSet_draw(self->page);
     self->drawn = self->position;
 }

@@ -9,7 +9,7 @@ data through `$gp` are here. With this compiler `$gp` accesses only come out for
 sources here define the engine's variables they use.
 
 This folder is built with EE GCC 3.2 build 030926 (`build.compiler`) and `-O2 -G8` (`build.flags`), like Lua, zlib and
-expat. `func_003FD488.c` matches only with this build, not with the game's 040921; all other files here match with both.
+expat. `Sg2Sep_EventHandlers_command.c` matches only with this build, not with the game's 040921; all other files here match with both.
 
 All 345 functions of the engine are matched. The ones that need no small data are partly elsewhere: in `src/m2c_o2/`
 and, where `-Os` gives the same code, in `src/m2c/` and `src/auto/`.

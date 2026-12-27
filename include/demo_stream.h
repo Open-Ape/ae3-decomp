@@ -6,7 +6,7 @@
    The file begins with a sector for the header. Blocks follow, each with pieces of data for several handlers
    (demo_handler.h). The stream reads the blocks into two or three buffers in turn. It shows each piece to its handler
    when the block has arrived, and again when the time of the piece has come. Sound comes from the same file: the sound
-   library asks for it through func_0024CD04.
+   library asks for it through DemoStream_onAudioRequest.
 
    The game's own texts give the class name, initialize and allocateBuffer, and what header ("str header"), map ("str
    map") and buffer ("demo stream buffer") are. The first piece of each block has the key "GroupOfDataInfo". All other
@@ -28,7 +28,7 @@ enum {
     STREAM_OPENING,
 #endif
     STREAM_PRELOADING, /* the first blocks and sound data */
-    STREAM_READY,      /* waits for func_0024CB38 */
+    STREAM_READY,      /* waits for DemoStream_play */
     STREAM_STARTING,   /* the sound plays, the handlers wait until it has come to startPosition */
     STREAM_PLAYING,
     STREAM_ENDED /* the end of the file or an error */
@@ -120,7 +120,7 @@ typedef struct DemoStream {
 #endif
 
 #ifdef __cplusplus
-    /* func_004E2730 tests the state through functions like these. */
+    /* MpegDemoScene_update tests the state through functions like these. */
     bool isReady() const { return state == STREAM_READY; }
     bool isEnded() const { return state == STREAM_ENDED; }
     bool initialize(const char *path, bool large);

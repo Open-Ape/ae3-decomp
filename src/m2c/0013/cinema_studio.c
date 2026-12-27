@@ -3,40 +3,42 @@
 typedef struct { int state, group, file; } Studio;
 typedef struct { s128 data[2]; } Name;
 extern char D_006C7F50[], D_006C7F60[], D_006C7F70[];
-extern void *func_00252E1C(void);
-extern void *func_00252CD8(void *, int, int);
-extern void func_0026E704(void *, void *);
-extern void func_0026EA64(void *);
-extern void *func_00281870(void);
-extern void *func_00281994(void *);
+extern void *fileReader(void);
+extern void *FileReader_getChunk(void *, int, int);
+extern void ArchiveReader_construct(void *, void *);
+extern void ArchiveReader_addResources(void *);
+extern void *getSceneManager(void);
+extern void *SceneManager_getFirst(void *);
 extern void Octaword_fromText(Name *, char *);
-extern void *func_00280190(void *, Name *);
-extern void *func_0026E8BC(void *, int);
-extern void func_0026AFD8(void *, Name *, void *);
-extern void *func_0028A31C(void);
-extern void func_0028ACAC(void *);
-extern void func_0026E7D8(void *);
+extern void *Scene_findModel(void *, Name *);
+extern void *ArchiveReader_getTexture(void *, int);
+extern void Model_replaceTexture(void *, Name *, void *);
+extern void *getTexDb(void);
+extern void TexDb_visitNames(void *);
+extern void ArchiveReader_destruct(void *);
 
-int func_00131920(Studio *studio) {
-    register void *resource asm("s0") = func_00252E1C();
+/* Checked every frame after a request: once the set is loaded, puts its two pictures, one of them for the floor, on
+ * the studio model and returns 1. */
+int studioKeeper_applyLoadedSet(Studio *studio) {
+    register void *resource asm("s0") = fileReader();
     Name name;
     s128 pack[1];
-    if (studio->state == 1 && func_00252CD8(resource, studio->group, studio->file)) {
-        func_0026E704(pack, func_00252CD8(resource, studio->group, studio->file));
-        func_0026EA64(pack);
-        resource = func_00281994(func_00281870());
+    if (studio->state == 1 && FileReader_getChunk(resource, studio->group, studio->file)) {
+        ArchiveReader_construct(pack, FileReader_getChunk(resource, studio->group, studio->file));
+        ArchiveReader_addResources(pack);
+        resource = SceneManager_getFirst(getSceneManager());
         Octaword_fromText(&name, D_006C7F50);
-        resource = func_00280190(resource, &name);
+        resource = Scene_findModel(resource, &name);
         Octaword_fromText(&name, D_006C7F60);
-        func_0026AFD8(resource, &name, func_0026E8BC(pack, 0));
-        resource = func_00281994(func_00281870());
+        Model_replaceTexture(resource, &name, ArchiveReader_getTexture(pack, 0));
+        resource = SceneManager_getFirst(getSceneManager());
         Octaword_fromText(&name, D_006C7F50);
-        resource = func_00280190(resource, &name);
-        func_0028ACAC(func_0028A31C());
+        resource = Scene_findModel(resource, &name);
+        TexDb_visitNames(getTexDb());
         Octaword_fromText(&name, D_006C7F70);
-        func_0026AFD8(resource, &name, func_0026E8BC(pack, 1));
+        Model_replaceTexture(resource, &name, ArchiveReader_getTexture(pack, 1));
         studio->state = 2;
-        func_0026E7D8(pack);
+        ArchiveReader_destruct(pack);
         return 1;
     }
     return 0;
@@ -48,10 +50,12 @@ typedef struct {
     int lastFrame;
 } VoiceTrack;
 
-void func_00131B8C(VoiceTrack *track, int frame, int cue) {
+/* Places a sound effect at one frame of the film; 0 means none. */
+void studioKeeper_setFrameSound(VoiceTrack *track, int frame, int cue) {
     track->cues[frame] = cue;
 }
 
-int func_00131B9C(VoiceTrack *track, int frame) {
+/* Number of the sound effect at one frame of the film, 0 for none; nothing calls it. */
+int studioKeeper_getFrameSound(VoiceTrack *track, int frame) {
     return track->cues[frame];
 }

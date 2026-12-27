@@ -6,8 +6,8 @@ typedef simd::Octaword Name;
 enum Mode { Default = 9 };
 
 extern "C" {
-extern s32 D_00649910;
-extern u8 StrDemoLauncherEntity_vtable[], D_006AE640[], D_006AE628[];
+extern s32 playerStatus;
+extern u8 StrDemoLauncherEntity_vtable[], StrDemoEvent_vtable[], StrDemoLauncherTrigger_vtable[];
 extern const char D_006E6D38[], D_006E6D48[], D_006E6D50[], D_006E6D58[], D_006E6D60[];
 void Entity_construct_base(StrDemoLauncherEntity *, const char *, s32, const char *, s32);
 char *strcpy(char *, const char *);
@@ -21,7 +21,7 @@ extern "C" void StrDemoLauncherEntity_construct(StrDemoLauncherEntity *self, con
 {
     char buffer[32];
     Entity_construct_base(self, D_006E6D38, sizeof(StrDemoLauncherEntity), text, 1);
-    bool useFirst = D_00649910 == 0;
+    bool useFirst = playerStatus == 0;
     self->triggered = 0;
     *(Mode *)&self->triggerOn = Default;
     self->triggerOff = 9;
@@ -29,8 +29,8 @@ extern "C" void StrDemoLauncherEntity_construct(StrDemoLauncherEntity *self, con
     self->triggerTicks = 0;
     self->triggerNext = false;
     *(void **)self = StrDemoLauncherEntity_vtable;
-    self->demoMethods = D_006AE640;
-    self->triggerMethods = D_006AE628;
+    self->demoMethods = StrDemoEvent_vtable;
+    self->triggerMethods = StrDemoLauncherTrigger_vtable;
 
     /* The caller must supply at least two characters and leave room for the suffix. */
     strcpy(buffer, text);

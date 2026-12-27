@@ -21,18 +21,18 @@ struct Holder {
 extern "C" {
 extern Name D_0071AD20;
 extern char Entity_vtable[], PlatformEntity_vtable[];
-void func_00383170(void *) throw();
-void func_00385258(void *) throw();
-void ***func_00281870() throw();
-s32 func_0028197C(void ***, const Name &) throw();
-void func_002801EC(s32, s32) throw();
-void func_005F6B38(Iterator *, const Iterator *) throw();
-void func_005F6BA8(Iterator *, Iterator *, int) throw();
-void func_005F6AE4(Deque *) throw();
-void func_0025E9EC(void *) throw();
-void func_0037D6B8(void *) throw();
-void func_00381320(void *) throw();
-void func_005F2818(void *) throw();
+void SnapPlayer_destruct(void *) throw();
+void TrapShadow_destruct(void *) throw();
+void ***getSceneManager() throw();
+s32 SceneManager_find(void ***, const Name &) throw();
+void Scene_deleteModel(s32, s32) throw();
+void deque_copyIterator_PlatformMatrix(Iterator *, const Iterator *) throw();
+void deque_destroyRange_PlatformMatrix(Iterator *, Iterator *, int) throw();
+void deque_destruct_base_PlatformMatrix(Deque *) throw();
+void MotionEventSlots_destruct(void *) throw();
+void MessagePipe_destruct(void *) throw();
+void PathMotion_destruct(void *) throw();
+void PlatformTrigger_destruct(void *) throw();
 }
 
 /* matching device: inline cleanup into both destructor variants for the stack layout. */
@@ -42,21 +42,21 @@ static inline void cleanup(PlatformEntity *self, bool deleting) throw()
     *(void **)self = PlatformEntity_vtable;
     if (self->snap) {
         void *old = self->snap;
-        func_00383170(old);
+        SnapPlayer_destruct(old);
         ::operator delete(old);
         self->snap = 0;
     }
     delete (Object *)self->soundHolder;
     if (self->shapes) {
         void *old = self->shapes;
-        func_00385258(old);
+        TrapShadow_destruct(old);
         ::operator delete(old);
     }
     if (self->plugin)
         ((Object *)self->plugin)->release();
-    void ***context = func_00281870();
+    void ***context = getSceneManager();
     Name name = D_0071AD20;
-    func_002801EC(func_0028197C(context, name), (s32)self->model);
+    Scene_deleteModel(SceneManager_find(context, name), (s32)self->model);
     if (self->settings.listener)
         ((Object *)self->settings.listener)->release();
     delete (Holder *)self->pathMotion;
@@ -85,21 +85,21 @@ static inline void cleanup(PlatformEntity *self, bool deleting) throw()
     first.last = upper;
     first.node = node;
     Iterator last, a, b;
-    func_005F6B38(&last, (Iterator *)&self->history.end);
+    deque_copyIterator_PlatformMatrix(&last, (Iterator *)&self->history.end);
     {
         /* matching device: keep the a0 argument live during call setup. */
         register __typeof__(&a) arg asm("a0") = &a;
         /* matching device: preserve the address through call setup. */
         __asm__("" : "+r"(arg));
-        func_005F6B38(arg, &first);
+        deque_copyIterator_PlatformMatrix(arg, &first);
     }
-    func_005F6B38(&b, &last);
-    func_005F6BA8(&a, &b, 0);
-    func_005F6AE4(q);
-    func_0025E9EC(self->motionEvents);
-    func_0037D6B8(self->messages);
-    func_00381320(self->mover);
-    func_005F2818(&self->trigger);
+    deque_copyIterator_PlatformMatrix(&b, &last);
+    deque_destroyRange_PlatformMatrix(&a, &b, 0);
+    deque_destruct_base_PlatformMatrix(q);
+    MotionEventSlots_destruct(self->motionEvents);
+    MessagePipe_destruct(self->messages);
+    PathMotion_destruct(self->mover);
+    PlatformTrigger_destruct(&self->trigger);
     *(void **)self = Entity_vtable;
 }
 

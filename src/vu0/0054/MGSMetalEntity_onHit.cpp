@@ -11,13 +11,13 @@ static inline s64 serialOf(const Hit *hit) { return hit->serial; }
 
 extern "C" {
 extern u8 D_00740DA0[];
-void func_00441F40(Matrix *);
-s32 func_002BFE18(void *);
-void func_002464B0(void *, void *, f32, f32);
-s128 func_0044BE04(s128);
-s128 func_0044C3C8(s128, f32);
-void func_00359F44(Matrix *, const Matrix *);
-void func_002CA28C(MGSMetalBody *, s128, f32);
+void Matrix_construct(Matrix *);
+s32 MGSBombEntity_isBomb(void *);
+void boss_ColorFlash_start(void *, void *, f32, f32);
+s128 simd_normalize(s128);
+s128 simd_withW(s128, f32);
+void Matrix_invert(Matrix *, const Matrix *);
+void MGSMetalBody_pushCorners(MGSMetalBody *, s128, f32);
 }
 
 /* matching device: use the VU accumulator for XYZ and clear W separately. */
@@ -53,29 +53,29 @@ static inline s128 setW(s128 v, f32 w)
 extern "C" s32 MGSMetalEntity_onHit(MGSMetalEntity *self, Entity *source, s32, const Hit *hit)
 {
     Matrix m;
-    func_00441F40(&m);
+    Matrix_construct(&m);
     MGSMetalBody *body = &self->body;
     if (!(self->body.flags & 0x20000000) || self->body.serial == serialOf(hit) || self->body.stun > 0.0f)
         return 0;
-    if ((bool)(self->body.options & 1) && !func_002BFE18(source))
+    if ((bool)(self->body.options & 1) && !MGSBombEntity_isBomb(source))
         return 0;
     body->serial = hit->serial;
-    func_002464B0(body->hitEffect, D_00740DA0, 1.0f, 1.0f);
+    boss_ColorFlash_start(body->hitEffect, D_00740DA0, 1.0f, 1.0f);
     body->health -= (s32)hit->power;
     if (!(body->flags & 0x40000000) && body->health < 0) {
         body->mode = 0x23;
         body->flags |= 0x40000000;
     }
-    s128 point = setW((s128)hit->position, 1.0f);
-    m.z = (Vec)func_0044BE04((s128)self->body.direction);
+    s128 point = setW(hit->position, 1.0f);
+    m.z = (Vec)simd_normalize(self->body.direction);
     Vec side = Cross(UnitY(), m.z);
-    s128 x = func_0044BE04((s128)side);
+    s128 x = simd_normalize((s128)side);
     m.x = (Vec)x;
     m.y = Cross(m.z, (Vec)x);
-    m.pos = (Vec)func_0044C3C8((s128)self->body.position, 1.0f);
-    func_00359F44(&m, &m);
+    m.pos = (Vec)simd_withW(self->body.position, 1.0f);
+    Matrix_invert(&m, &m);
     Vec local = transform(m, (Vec)point);
-    func_002CA28C(body, (s128)local, hit->power * 0.14999999f);
+    MGSMetalBody_pushCorners(body, (s128)local, hit->power * 0.14999999f);
     body->flash = 2.0f;
     if (hit->power > 15.0f)
         body->stun = 1.0f;

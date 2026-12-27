@@ -1,21 +1,5 @@
 #include "common.h"
-
-typedef int Words __attribute__((vector_size(16)));
-typedef short Halves __attribute__((vector_size(16)));
-
-/* matching device: compare four packed words and pack the comparison mask into the low 64 bits. */
-static inline s32 equalHalf(s128 a, s128 b)
-{
-    Words mask = __builtin_mips5900_pceqw((Words)a, (Words)b);
-    Halves packed = __builtin_mips5900_ppach((Halves)(s128)0, (Halves)mask);
-    s128 full = (s128)packed;
-    u64 bits = full;
-    s32 result;
-    u64 n = ~bits;
-    /* matching device: reduce the packed comparison to a single flag. */
-    __asm__("sltiu %0,%1,1" : "=r"(result) : "r"(n));
-    return result;
-}
+#include "name_compare.h"
 
 /* Layout inferred from the step handlers, name checks and tracked positions. */
 /* 32 characters, copied and compared as two quadwords. */
@@ -36,7 +20,7 @@ struct Name {
 struct Header {
     u8 pad[0x20];
     Name name;
-    bool matches(const Name &n) const { return equalHalf(name.lo, n.lo) && equalHalf(name.hi, n.hi); }
+    bool matches(const Name &n) const { return sameName(name.lo, n.lo) && sameName(name.hi, n.hi); }
 };
 struct Part;
 struct Methods {
@@ -66,7 +50,7 @@ struct Actor {
     s32 mode;
     u8 pad154[0x14];
     Handle track;
-    bool keyEmpty() const { return equalHalf(key.lo, 0) && equalHalf(key.hi, 0); }
+    bool keyEmpty() const { return emptyName(key.lo) && emptyName(key.hi); }
 };
 struct Action {
     u8 pad[8];
@@ -81,14 +65,16 @@ struct Self { void *vt; Action *action; };
 
 extern "C" {
 extern const Name D_006CEF10, D_006CEF30;
-extern const s128 D_006CE780;
+extern const s128 D_006CE780; /* "enemy" */
 s32 EntityHandle_isValid(Handle *);
-Part *func_0020B468(Handle *);
-s32 func_00183240(void *, s32);
-s32 func_0017C39C(void *, s32);
-s32 func_0018B2C4(void *, s128 *);
+Part *EntityHandle_get(Handle *);
+s32 enemy_idle_Machine_dispatch(void *, s32);
+s32 zak_gnd_Machine_dispatch(void *, s32);
+s32 enemyPoints_findContainingTriangle(void *, s128 *);
 
-s32 func_004A197C(Self *self, void *ctx)
+/* While waiting in ambush, may change idle behavior based on the march leader or target area, or request a jump for
+ * other profiles. */
+s32 enemy_Idle_updateAmbush(Self *self, void *ctx)
 {
     s128 first, second;
     Name name = D_006CEF10;
@@ -97,33 +83,33 @@ s32 func_004A197C(Self *self, void *ctx)
     name = D_006CEF30;
     if (header->matches(name)) {
         if (EntityHandle_isValid(&action->source)) {
-            if (func_0020B468(&self->action->source)->valid()) {
-                Part *part = func_0020B468(&self->action->source);
+            if (EntityHandle_get(&self->action->source)->valid()) {
+                Part *part = EntityHandle_get(&self->action->source);
                 Part *child = part->vt->find(part, D_006CE780);
                 if (child->vt->state(child) != 1) {
                     self->action->set(2);
-                    func_00183240(ctx, 1);
-                    func_0017C39C(self->action->actor->step, 11);
+                    enemy_idle_Machine_dispatch(ctx, 1);
+                    zak_gnd_Machine_dispatch(self->action->actor->step, 11);
                 }
             }
         } else if (!self->action->actor->keyEmpty()) {
             self->action->set(0);
-            func_00183240(ctx, 1);
-            func_0017C39C(self->action->actor->step, 11);
+            enemy_idle_Machine_dispatch(ctx, 1);
+            zak_gnd_Machine_dispatch(self->action->actor->step, 11);
         }
         if (self->action->actor->target) {
-            first = func_0020B468(&self->action->actor->track)->position;
-            if (func_0018B2C4(self->action->actor->target, &first)) {
+            first = EntityHandle_get(&self->action->actor->track)->position;
+            if (enemyPoints_findContainingTriangle(self->action->actor->target, &first)) {
                 self->action->set(2);
-                func_00183240(ctx, 1);
-                func_0017C39C(self->action->actor->step, 11);
+                enemy_idle_Machine_dispatch(ctx, 1);
+                zak_gnd_Machine_dispatch(self->action->actor->step, 11);
                 self->action->actor->mode = 2;
             }
         }
     } else if (action->actor->target) {
-        second = func_0020B468(&action->actor->track)->position;
-        if (func_0018B2C4(self->action->actor->target, &second))
-            func_00183240(ctx, 2);
+        second = EntityHandle_get(&action->actor->track)->position;
+        if (enemyPoints_findContainingTriangle(self->action->actor->target, &second))
+            enemy_idle_Machine_dispatch(ctx, 2);
     }
     return 0;
 }

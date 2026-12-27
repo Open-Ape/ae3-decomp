@@ -23,9 +23,9 @@ template <class T, class V>
 inline void construct(T *p, const V &value) { new (p) T(value); }
 
 extern "C" {
-void func_005E46DC(StateList *, State **, State *const &);
-void func_004C6E58(History *, const Name &);
-void func_005E4838(History *);
+void vector_insert_EntityState(StateList *, State **, State *const &);
+void deque_pushBackAux_Octaword(History *, const Name &);
+void deque_popFrontAux_StateName(History *);
 }
 
 /* std::vector<State *> */
@@ -38,7 +38,7 @@ struct StateList {
             construct(last, x);
             ++last;
         } else
-            func_005E46DC(this, last, x);
+            vector_insert_EntityState(this, last, x);
     }
 };
 
@@ -68,14 +68,14 @@ struct History {
             construct(finish.cur, x);
             ++finish.cur;
         } else
-            func_004C6E58(this, x);
+            deque_pushBackAux_Octaword(this, x);
     }
     void pop_front()
     {
         if (start.cur != start.last - 1)
             ++start.cur;
         else
-            func_005E4838(this);
+            deque_popFrontAux_StateName(this);
     }
 };
 

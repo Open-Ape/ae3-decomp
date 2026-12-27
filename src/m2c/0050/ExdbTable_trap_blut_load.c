@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_trap_blut_load, ExdbTable_trap_blut_vtable, Exdbtrap_blut_constructWithAllocator, Exdbtrap_blut_getTypeName)

@@ -1,6 +1,7 @@
 /* matching device: -mvu0-use-vf1-vf31 enables the identity matrix basis. */
 #include "game/entity/BarEntity.h"
 #include "m2c_ee_packed.h"
+#include "game/entity/parts.h"
 
 /* Field roles inferred from the name lookups and copies of the seven result quadwords. */
 typedef float Vec __attribute__((vector_size(16)));
@@ -47,15 +48,6 @@ struct Child {
     Entry entry;
     u128 origin;
 };
-struct State {
-    f32 value;
-    u128 a, b, c;
-    Matrix matrix;
-    s32 count;
-    u8 pad[12];
-    bool enabled, active;
-    f32 range, speed;
-};
 /* matching device: the word at 0x490 is a union member, so its clear waits for the key copy like the
    vector store in front of it (a plain s32 is stored before the vector). The second member is a guess. */
 union Count {
@@ -64,22 +56,22 @@ union Count {
 };
 
 extern "C" {
-extern const char D_00715B10[], BarEntity_vtable[], D_006B4320[], D_006B4348[];
+extern const char D_00715B10[], BarEntity_vtable[], EntityCamera_vtable[], BarCameraTarget_vtable[];
 extern const u128 D_00715AD0, D_00715AE0;
 extern const Name D_00715AF0;
 void Entity_construct_base(BarEntity *, const char *, s32, const void *, s32);
-void func_00379864(Entry *);
+void EntityTransform_construct(Entry *);
 void Timer_set(f32 *, f32);
-void func_00441F40(Matrix *);
-void func_00379B9C(Entry *, const Name &, s32);
-void *func_002410F8();
-void *func_00241218(void *, const Name &);
-void func_00240ADC(void *, void *, Matrix *);
-void func_0020B498(Child *, const Name &);
-void func_0020B8F0(Child *);
+void Matrix_construct(Matrix *);
+void EntityTransform_constructFromName(Entry *, const Name &, s32);
+void *getCollisionMeshes();
+void *CollisionMeshes_find(void *, const Name &);
+void CollisionBody_construct(void *, void *, Matrix *);
+void Camera_construct_base(Child *, const Name &);
+void cameras_add(Child *);
 Entity *getPlayer();
-Entity *func_0037D348() throw();
-u128 func_0044BD3C(f32, f32, f32, f32);
+Entity *getTrapSingle() throw();
+u128 simd_Vector_make(f32, f32, f32, f32);
 }
 
 extern "C" void BarEntity_construct(BarEntity *self, const BarEntitySettings *settings)
@@ -91,11 +83,11 @@ extern "C" void BarEntity_construct(BarEntity *self, const BarEntitySettings *se
     Entity_construct_base(self, D_00715B10, 0x4A0, &settings->name, 5);
     *(const char **)self = BarEntity_vtable;
     self->settings = *settings;
-    func_00379864((Entry *)&self->transform);
+    EntityTransform_construct((Entry *)&self->transform);
     self->model = 0;
-    func_00379864((Entry *)&self->grip);
-    func_00379864((Entry *)&self->lower);
-    func_00379864((Entry *)&self->upper);
+    EntityTransform_construct((Entry *)&self->grip);
+    EntityTransform_construct((Entry *)&self->lower);
+    EntityTransform_construct((Entry *)&self->upper);
     Timer_set(&self->gripRatio, 0);
     self->items[0] = 0;
     self->items[1] = 0;
@@ -109,69 +101,69 @@ extern "C" void BarEntity_construct(BarEntity *self, const BarEntitySettings *se
     Timer_set(&self->f308, 0);
     self->camera = 0;
     self->cameraTarget = 0;
-    func_00379864((Entry *)&self->cameraMarker);
-    func_00379864((Entry *)&self->cameraPlace);
-    func_00379864((Entry *)&self->cameraAim);
+    EntityTransform_construct((Entry *)&self->cameraMarker);
+    EntityTransform_construct((Entry *)&self->cameraPlace);
+    EntityTransform_construct((Entry *)&self->cameraAim);
     self->f470 = false;
     key = (const Name &)settings->place;
     self->cameraPosition = basis;
     ((Count &)self->f490).n = 0;
-    func_00379B9C(&work.entry, key, 0);
+    EntityTransform_constructFromName(&work.entry, key, 0);
     (Entry &)self->transform = work.entry;
-    (u128 &)self->position = ((Entry &)self->transform).pos;
+    self->position.quad = ((Entry &)self->transform).pos;
 
     Entity *player = getPlayer();
-    State *state = (State *)player->query(D_00715AD0);
-    state->count = 0;
-    state->value = 0;
-    state->a = state->b = state->c = func_0044BD3C(0, 0, 0, 1);
-    func_00441F40(&tmp);
+    BarPart *bar = (BarPart *)player->query(D_00715AD0);
+    bar->bar = 0;
+    bar->grip = 0;
+    bar->position = bar->from = bar->to = simd_Vector_make(0, 0, 0, 1);
+    Matrix_construct(&tmp);
     identity(tmp);
     work.matrix = tmp;
-    state->matrix = work.matrix;
-    state->enabled = state->active = false;
-    state->range = 0;
-    state->speed = 0;
-    if (func_0037D348()) {
-        state->range = *(f32 *)func_0037D348()->query(D_00715AE0);
+    *(Matrix *)bar->matrix = work.matrix;
+    bar->held = bar->near = false;
+    bar->releaseTime = 0;
+    bar->touchTime = 0;
+    if (getTrapSingle()) {
+        bar->releaseTime = ((TrapTrackerPart *)getTrapSingle()->query(D_00715AE0))->time;
     }
     key = D_00715AF0;
-    void *resource = func_00241218(func_002410F8(), key);
+    void *resource = CollisionMeshes_find(getCollisionMeshes(), key);
     void *item0 = ::operator new(0x14);
-    func_00441F40(&work.matrix);
+    Matrix_construct(&work.matrix);
     childIdentity(work.matrix);
     tmp = work.matrix;
-    func_00240ADC(item0, resource, &tmp);
+    CollisionBody_construct(item0, resource, &tmp);
     self->items[0] = item0;
     void *item1 = ::operator new(0x14);
-    func_00441F40(&work.matrix);
+    Matrix_construct(&work.matrix);
     childIdentity(work.matrix);
     tmp = work.matrix;
-    func_00240ADC(item1, resource, &tmp);
+    CollisionBody_construct(item1, resource, &tmp);
     self->items[1] = item1;
     void *item2 = ::operator new(0x14);
-    func_00441F40(&work.matrix);
+    Matrix_construct(&work.matrix);
     childIdentity(work.matrix);
     tmp = work.matrix;
-    func_00240ADC(item2, resource, &tmp);
+    CollisionBody_construct(item2, resource, &tmp);
     self->items[2] = item2;
     if (self->settings.cameraLimit >= 0) {
         Child *child = (Child *)::operator new(sizeof(Child));
         key = (Name &)self->settings.name;
-        func_0020B498(child, key);
-        child->vt = D_006B4320;
-        func_00379864(&child->entry);
+        Camera_construct_base(child, key);
+        child->vt = EntityCamera_vtable;
+        EntityTransform_construct(&child->entry);
         self->camera = child;
         child->pos = ((Entry &)self->cameraPlace).pos;
         child->dir = ((Entry &)self->cameraAim).pos;
         child->origin = ((Entry &)self->transform).pos;
-        func_0020B8F0(child);
+        cameras_add(child);
         Link *link = (Link *)::operator new(sizeof(Link));
-        link->vt = D_006B4348;
-        func_00379864(&link->entry);
+        link->vt = BarCameraTarget_vtable;
+        EntityTransform_construct(&link->entry);
         self->cameraTarget = link;
         link->entry = (Entry &)self->cameraAim;
-        func_00379864(&result);
+        EntityTransform_construct(&result);
         ((Link *)self->cameraTarget)->entry = result;
         ((Child *)self->camera)->link = (Link *)self->cameraTarget;
     }

@@ -18,7 +18,7 @@ typedef struct {
 
 
 /* Set the first VIF UNPACK address and relocate subsequent UNPACKs in this stream. */
-s32 func_003BA680(const VifSource *src, u32 offset, u8 relative)
+s32 I3dVertexStream_setUnpackAddress(const VifSource *src, u32 offset, u8 relative)
 {
     VifWord *cursor;
     VifWord *end;

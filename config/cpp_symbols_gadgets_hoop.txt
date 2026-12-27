@@ -1,0 +1,47 @@
+// The Dash Hoop: classes of src/game/gadgets/hoop.cpp. The readable names of the same functions are in symbol_addrs.txt
+// (Hoop::attach is Hoop_attach there).
+//
+// Bases (other areas)
+_ZTV10StickMeter = 0x006B3C80; // type:data
+// hoop.cpp
+_ZN4Hoop8onSelectEv = 0x00334B74; // type:func
+_ZN4Hoop10onDeselectEv = 0x00334C88; // type:func
+_ZN4Hoop6attachEv = 0x00334D04; // type:func
+_ZN4Hoop8onUpdateEv = 0x00335014; // type:func
+_ZN4Hoop10updateSwayEv = 0x0033543C; // type:func
+_ZN4HoopC2EP6Player = 0x0059A748; // type:func
+_ZN4HoopC1EP10PlayerBody = 0x0059A748; // type:func
+_ZN4HoopD2Ev = 0x0059A850; // type:func
+_ZN4HoopD1Ev = 0x0059A850; // type:func
+_ZN4HoopD0Ev = 0x0059A8EC; // type:func
+_ZN4Hoop15setModelVisibleEb = 0x0059A98C; // type:func
+_ZN10HoopChargeD2Ev = 0x0059AA1C; // type:func
+_ZN10HoopChargeD1Ev = 0x0059AA1C; // type:func
+_ZN10HoopChargeD0Ev = 0x0059AA40; // type:func
+_ZN10HoopCharge6updateEv = 0x0059AA74; // type:func
+_ZN10HoopCharge5beginEv = 0x0059AAD0; // type:func
+_ZN10HoopCharge6chargeEv = 0x0059ABA0; // type:func
+_ZN8HoopDashC2EP6Player = 0x0059AE60; // type:func
+_ZN8HoopDashC1EP10PlayerBody = 0x0059AE60; // type:func
+_ZN8HoopDash5beginEv = 0x0059AF10; // type:func
+_ZN8HoopDash9beginWaitEv = 0x0059AFD4; // type:func
+_ZN8HoopDash4waitEv = 0x0059B044; // type:func
+_ZN8HoopDash8beginRunEv = 0x0059B12C; // type:func
+_ZN8HoopDash3runEv = 0x0059B240; // type:func
+_ZN8HoopDash3hitEv = 0x0059B6C0; // type:func
+_ZN8HoopDash6refillEv = 0x0059B9E8; // type:func
+_ZN14HoopDashCameraD0Ev = 0x0059BA9C; // type:func
+_ZN14HoopDashCameraD2Ev = 0x0059BAD0; // type:func
+_ZN14HoopDashCameraD1Ev = 0x0059BAD0; // type:func
+_ZN8HoopDashD2Ev = 0x0059BAF4; // type:func
+_ZN8HoopDashD1Ev = 0x0059BAF4; // type:func
+_ZN8HoopDashD0Ev = 0x0059BB9C; // type:func
+_ZN8HoopDash6updateEv = 0x0059BC48; // type:func
+_ZN7HoopHit5onHitEi = 0x0059BCA4; // type:func
+_ZN14HoopDashCamera3aimEP12FollowCamera = 0x0059BD38; // type:func
+// Tables of virtual functions, from the two words in front of the first function on; the compiler makes them from the classes
+_ZTV10HoopCharge = 0x006B2E20; // type:data
+_ZTV4Hoop = 0x006B2E40; // type:data
+_ZTV8HoopDash = 0x006B2E80; // type:data
+_ZTV14HoopDashCamera = 0x006B2EA0; // type:data
+_ZTV7HoopHit = 0x006B2EC8; // type:data

@@ -5,18 +5,20 @@ typedef struct DirectoryEntry {
     u8 pad04[0x3C];
 } DirectoryEntry;
 
-s32 func_00100994(void *archive, const char *path);
-s32 func_00100A88(void *archive, s32 directory);
-s32 func_00100AD4(void *archive, s32 directory);
-s32 func_00100B24(void *archive, s32 directory, s32 previous);
-s32 func_00100B64(void *archive, s32 directory, s32 previous);
-char *func_00100BBC(void *archive, s32 directory);
-char *func_00100BD4(void *archive, s32 file);
+s32 vfi_openDirectory(void *archive, const char *path);
+s32 vfi_countDirectories(void *archive, s32 directory);
+s32 vfi_countFiles(void *archive, s32 directory);
+s32 vfi_nextDirectory(void *archive, s32 directory, s32 previous);
+s32 vfi_nextFile(void *archive, s32 directory, s32 previous);
+char *vfi_getDirectoryName(void *archive, s32 directory);
+char *vfi_getFileName(void *archive, s32 file);
 void *memset(void *, s32, u32);
 char *strcpy(char *, const char *);
 u32 strlen(const char *);
 
-s32 func_001D908C(void **archive, s32 *result, const char *path, DirectoryEntry *entries, s32 maxEntries,
+/* Lists the folders, then the files in a folder of the archive, names behind the entries; the result is their number,
+ * below 0 if folder or room is missing. */
+s32 CdvdFile_readFolder(void **archive, s32 *result, const char *path, DirectoryEntry *entries, s32 maxEntries,
                   u32 maxNameBytes) {
     s32 directory;
     s32 count;
@@ -28,25 +30,25 @@ s32 func_001D908C(void **archive, s32 *result, const char *path, DirectoryEntry 
     char *text;
     char *name;
 
-    directory = func_00100994(*archive, path);
+    directory = vfi_openDirectory(*archive, path);
     *result = directory;
     if (directory >= 0) {
-        count = func_00100A88(*archive, directory);
-        count += func_00100AD4(*archive, directory);
+        count = vfi_countDirectories(*archive, directory);
+        count += vfi_countFiles(*archive, directory);
         if (maxEntries < count) {
             *result = -2;
             return 1;
         }
         used = 0;
-        for (child = 0; (child = func_00100B24(*archive, directory, child)) >= 0;) {
-            used += strlen(func_00100BBC(*archive, child)) + 1;
+        for (child = 0; (child = vfi_nextDirectory(*archive, directory, child)) >= 0;) {
+            used += strlen(vfi_getDirectoryName(*archive, child)) + 1;
             if (maxNameBytes < used) {
                 *result = -3;
                 return 1;
             }
         }
-        for (file = 0; (file = func_00100B64(*archive, directory, file)) >= 0;) {
-            used += strlen(func_00100BD4(*archive, file)) + 1;
+        for (file = 0; (file = vfi_nextFile(*archive, directory, file)) >= 0;) {
+            used += strlen(vfi_getFileName(*archive, file)) + 1;
             if (maxNameBytes < used) {
                 *result = -4;
                 return 1;
@@ -56,23 +58,23 @@ s32 func_001D908C(void **archive, s32 *result, const char *path, DirectoryEntry 
         entry = entries;
         names = (char **)(entries + count);
         text = (char *)(names + count);
-        for (child = 0; (child = func_00100B24(*archive, directory, child)) >= 0;) {
+        for (child = 0; (child = vfi_nextDirectory(*archive, directory, child)) >= 0;) {
             memset(entry, 0, sizeof(*entry));
             *names = text;
             entry->mode = 0x1000;
             names++;
             entry++;
-            name = func_00100BBC(*archive, child);
+            name = vfi_getDirectoryName(*archive, child);
             strcpy(text, name);
             text += strlen(name) + 1;
         }
-        for (file = 0; (file = func_00100B64(*archive, directory, file)) >= 0;) {
+        for (file = 0; (file = vfi_nextFile(*archive, directory, file)) >= 0;) {
             memset(entry, 0, sizeof(*entry));
             *names = text;
             entry->mode = 0x2000;
             names++;
             entry++;
-            name = func_00100BD4(*archive, file);
+            name = vfi_getFileName(*archive, file);
             strcpy(text, name);
             text += strlen(name) + 1;
         }

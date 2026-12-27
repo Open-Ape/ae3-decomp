@@ -16,7 +16,7 @@ struct Key {
 
 extern "C" {
 Key script_getNameOr(void *, int, const char *, Key);
-void func_004E165C(void *);
+void HugeSpecterEntitySettings_construct(void *);
 void *HugeSpecterEntity_create(s32);
 extern char D_006E0AB8[];
 extern char D_006E1430[];
@@ -30,7 +30,7 @@ extern char D_006E1498[];
 void script_new_ent_HugeSpecter(void *state) {
     u8 data[0x100];
 
-    func_004E165C(data);
+    HugeSpecterEntitySettings_construct(data);
     FIELD(Key, 0x0) = script_getNameOr(state, 2, D_006E0AB8, FIELD(Key, 0x0));
     FIELD(Key, 0x40) = script_getNameOr(state, 2, D_006E1430, FIELD(Key, 0x40));
     FIELD(Key, 0x60) = script_getNameOr(state, 2, D_006E1440, FIELD(Key, 0x60));

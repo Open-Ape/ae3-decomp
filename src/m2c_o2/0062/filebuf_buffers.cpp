@@ -15,8 +15,9 @@ struct Filebuf {
     bool _M_buf_allocated; /* 0x84 */
 };
 
+/* Allocates the file stream's main character buffer if a size is configured and no buffer has been supplied. */
 /* _M_allocate_internal_buffer() */
-extern "C" void func_00624B90(Filebuf *self)
+extern "C" void std_basic_filebuf_char_M_allocate_internal_buffer(Filebuf *self)
 {
     if (!self->_M_buf && self->_M_buf_size_opt) {
         self->_M_buf_size = self->_M_buf_size_opt;
@@ -31,7 +32,7 @@ extern "C" void func_00624B90(Filebuf *self)
 }
 
 /* the same for the second buffer */
-extern "C" void func_00624C78(Filebuf *self)
+extern "C" void std_basic_filebuf_char_M_allocate_pback_buffer(Filebuf *self)
 {
     if (!self->_M_pback && self->_M_pback_size) {
         try {

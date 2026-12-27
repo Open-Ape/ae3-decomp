@@ -26,10 +26,10 @@ typedef struct {
 struct Context;
 
 unsigned int strlen(const char *);
-const u8 *read_uleb128_00424628(const u8 *p, _Unwind_Word *val);
-const u8 *read_sleb128_00424660(const u8 *p, _Unwind_Sword *val);
-_Unwind_Ptr base_of_encoded_value(u8 encoding, struct Context *context);
-const u8 *read_encoded_value_with_base_004246B8(u8 encoding, _Unwind_Ptr base, const u8 *p, _Unwind_Ptr *val);
+const u8 *read_uleb128_unwind(const u8 *p, _Unwind_Word *val);
+const u8 *read_sleb128_unwind(const u8 *p, _Unwind_Sword *val);
+_Unwind_Ptr base_of_encoded_value_unwind(u8 encoding, struct Context *context);
+const u8 *read_encoded_value_with_base_unwind(u8 encoding, _Unwind_Ptr base, const u8 *p, _Unwind_Ptr *val);
 
 static inline void *read_pointer(const void *p)
 {
@@ -41,7 +41,7 @@ static inline void *read_pointer(const void *p)
 
 static inline const u8 *read_encoded_value(struct Context *context, u8 encoding, const u8 *p, _Unwind_Ptr *val)
 {
-    return read_encoded_value_with_base_004246B8(encoding, base_of_encoded_value(encoding, context), p, val);
+    return read_encoded_value_with_base_unwind(encoding, base_of_encoded_value_unwind(encoding, context), p, val);
 }
 
 const u8 *extract_cie_info(const Cie *cie, struct Context *context, FrameState *fs)
@@ -57,13 +57,13 @@ const u8 *extract_cie_info(const Cie *cie, struct Context *context, FrameState *
         aug += 2;
     }
 
-    p = read_uleb128_00424628(p, &fs->code_align);
-    p = read_sleb128_00424660(p, &fs->data_align);
+    p = read_uleb128_unwind(p, &fs->code_align);
+    p = read_sleb128_unwind(p, &fs->data_align);
     fs->retaddr_column = *p++;
     fs->lsda_encoding = 0xff;
 
     if (*aug == 'z') {
-        p = read_uleb128_00424628(p, &utmp);
+        p = read_uleb128_unwind(p, &utmp);
         ret = p + utmp;
         fs->saw_z = 1;
         ++aug;

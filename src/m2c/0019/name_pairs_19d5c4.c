@@ -34,7 +34,8 @@ extern Name D_007334F0;
 extern Name D_00733510;
 extern Pair D_007333B0[];
 
-void func_0019D5C4(int init, int priority)
+/* Builds shared joint, mark and effect identifiers and five motion and command pairs during static initialization. */
+void cameraEnemy_initStatics(int init, int priority)
 {
     Name names[10];
     int skip = (priority ^ 65535) | (init ^ 1);

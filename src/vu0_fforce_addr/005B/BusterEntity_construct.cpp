@@ -25,26 +25,26 @@ struct Node { u8 pad[0x140]; Control *control; };
 
 extern "C" {
 extern BusterEntity *D_00697C34;
-extern u32 D_00698E48;
+extern u32 gameRandom;
 extern u8 BusterEntity_vtable[];
 extern const char D_007130C8[], D_007130D8[], D_007130E0[], D_00712A68[];
 void Octaword_fromText(Name *, const char *);
 void Entity_construct_base(BusterEntity *, const char *, s32, Name *, s32);
-void func_0033A08C(BusterModel *);
-void func_0033A270(BusterModel *, const Name *, const Name *, s32);
-void func_0033A950(BusterModel *, u8);
-f32 func_003317FC(f32);
-void func_00331C80(BusterVectorTrack *, s128, s128, f32 (*)(f32), f32);
-s32 func_00350970();
-s32 func_00350988();
-void func_00350C18(Name *, const char *, s32, s32, const char *);
-void func_0031AD24(Params *);
-void func_0031AE68(Descriptor *, const Name *, const Params *);
-void *func_0031B15C(s32);
-Node *func_0031AF8C(void *, Descriptor *, s32, f32);
-f32 func_0036F548(void *, f32, f32);
-void *func_00165494(void *, s128 *, s128, s128, s128);
-void *func_001652F0(u16 *);
+void ModelNode_construct(BusterModel *);
+void ModelNode_load(BusterModel *, const Name *, const Name *, s32);
+void ModelNode_setShown(BusterModel *, u8);
+f32 easeInOutEarly(f32);
+void PointTween_startFrom(BusterVectorTrack *, s128, s128, f32 (*)(f32), f32);
+s32 player_getCharacter();
+s32 player_getCostume();
+void playerFile_make(Name *, const char *, s32, s32, const char *);
+void MotionPart_construct(Params *);
+void MotionClip_construct(Descriptor *, const Name *, const Params *);
+void *MotionPlayer_clearQueue(s32);
+Node *MotionPlayer_queueMotion(void *, Descriptor *, s32, f32);
+f32 Random_float(void *, f32, f32);
+void *effects_playAlong(void *, s128 *, s128, s128, s128);
+void *EffectHandle_playback(u16 *);
 
 void BusterEntity_construct(BusterEntity *self, s32 owner, const Name *key, s128 pos, s128 dir,
                    const char *effect, f32 distance, f32 scale)
@@ -60,14 +60,14 @@ void BusterEntity_construct(BusterEntity *self, s32 owner, const Name *key, s128
     Octaword_fromText(&name, D_007130C8);
     Entity_construct_base(self, D_007130D8, 0x120, &name, 2);
     *(void **)self = BusterEntity_vtable;
-    func_0033A08C(&self->model);
+    ModelNode_construct(&self->model);
     *(s32 *)&self->owner = owner;
     Track *track = (Track *)&self->path;
     track->points[0] = 0;
     D_00697C34 = self;
     track->points[1] = 0;
     track->points[2] = 0;
-    *(s128 *)&self->direction = dir;
+    self->direction = dir;
     self->distance = distance;
     track->counters[0] = 0;
     track->counters[1] = 0;
@@ -82,24 +82,24 @@ void BusterEntity_construct(BusterEntity *self, s32 owner, const Name *key, s128
     self->fading = false;
     self->found = false;
     self->countdown = 0;
-    func_0033A270(&self->model, key, key, 1);
-    func_0033A950(&self->model, 1);
+    ModelNode_load(&self->model, key, key, 1);
+    ModelNode_setShown(&self->model, 1);
 
     Vec delta = __builtin_mips5900_vmulf(15, (Vec)dir, distance, delta);
     Vec target = __builtin_mips5900_vadd(15, (Vec)pos, delta, delta);
     f32 step = distance * 0.0076923072f;
     self->time = step;
     self->duration = step;
-    func_00331C80(&self->path, pos, (s128)target, func_003317FC, step);
-    s32 index = func_00350970();
-    func_00350C18(&formatted, D_00712A68, index, func_00350988(), D_007130E0);
+    PointTween_startFrom(&self->path, pos, (s128)target, easeInOutEarly, step);
+    s32 index = player_getCharacter();
+    playerFile_make(&formatted, D_00712A68, index, player_getCostume(), D_007130E0);
     name = formatted;
-    func_0031AD24(&params);
-    func_0031AE68(&desc, &name, &params);
-    void *group = func_0031B15C(((Link *)self->model.player)->id);
-    func_0031AF8C(group, &desc, 0, one)->control->enabled = 1;
+    MotionPart_construct(&params);
+    MotionClip_construct(&desc, &name, &params);
+    void *group = MotionPlayer_clearQueue(((Link *)self->model.player)->id);
+    MotionPlayer_queueMotion(group, &desc, 0, one)->control->enabled = 1;
 
-    f32 radius = scale * func_0036F548(&D_00698E48, 0.8f, 1.2f);
+    f32 radius = scale * Random_float(&gameRandom, 0.8f, 1.2f);
     Octaword_fromText(&particle, effect);
     /* matching device: keep the radius in an FPU register until the scale pack. */
     asm("" : "+f"(radius));
@@ -107,7 +107,7 @@ void BusterEntity_construct(BusterEntity *self, s32 owner, const Name *key, s128
     s128 zw = m2c_ee_ppacw_bits(0.0f, one);
     Vec unit = (Vec)m2c_ee_ppacw(zw, xy);
     Vec size = __builtin_mips5900_vmulf(15, unit, radius, size);
-    func_00165494(&handle, (s128 *)&particle.lo, pos, (s128)size, dir);
-    ((u8 *)func_001652F0(&handle.id))[1] = 1;
+    effects_playAlong(&handle, (s128 *)&particle.lo, pos, (s128)size, dir);
+    ((u8 *)EffectHandle_playback(&handle.id))[1] = 1;
 }
 }

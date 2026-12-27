@@ -1,10 +1,10 @@
 // void sound::ImplResource::allocHD(int): loads "/sound/se/<name>.hd" through the file manager, finds the entry
 // <name> in the "hd" archive of "/sound/se", copies it into the resource's buffer (allocated on first use, tagged
-// "SoundResource:<name>") and keeps the handle func_00402E38 returns for it.
+// "SoundResource:<name>") and keeps the handle vab_open returns for it.
 // Notes: c_str() stores the terminator through a char_traits::assign-style reference helper, which makes
 // D_0072BFB4 addressable (alias set 0, as with libstdc++'s _Rep::_S_terminal) and gives the sched2 order after the
 // hd store. The allocator default argument of the "SoundResource:" string has an empty inline destructor (Alloc2,
-// a base of Alloc so the temporary shares Alloc's stack slot), so retail never calls func_00626C70 for it.
+// a base of Alloc so the temporary shares Alloc's stack slot), so retail never calls allocator_destruct_Char for it.
 #include "common.h"
 
 typedef unsigned int size_t;
@@ -13,8 +13,8 @@ extern "C" void *memcpy(void *, const void *, size_t) throw();
 
 struct Alloc2 { Alloc2() throw() {} ~Alloc2() throw() {} } __attribute__((aligned(16)));
 struct Alloc : Alloc2 { Alloc() throw() {} Alloc(const Alloc &) throw() {} ~Alloc() throw(); } __attribute__((aligned(16)));
-extern "C" void func_00626C70(Alloc *a) throw();
-inline Alloc::~Alloc() throw() { func_00626C70(this); }
+extern "C" void allocator_destruct_Char(Alloc *a) throw();
+inline Alloc::~Alloc() throw() { allocator_destruct_Char(this); }
 
 struct Rep {
     s32 len, cap, ref;
@@ -32,11 +32,11 @@ extern char D_00713CF0[];
 extern char D_00713CF8[];
 extern char D_00713D00[];
 extern char D_00713D28[];
-void func_00627128(TStr *s, const char *p, const Alloc &a) throw();
-void func_006271F8(TStr *s) throw();
-String *func_00627248(String *s, const char *p, size_t n) throw();
-String *func_00627718(String *s, const TStr &o) throw();
-void func_00626D48(Rep *r, const Alloc &a) throw();
+void string_constructWithCString(TStr *s, const char *p, const Alloc &a) throw();
+void string_destruct(TStr *s) throw();
+String *string_assignCharsN(String *s, const char *p, size_t n) throw();
+String *string_assign(String *s, const TStr &o) throw();
+void string_Rep_M_dispose(Rep *r, const Alloc &a) throw();
 }
 inline void char_assign(char &a, const char &b) { a = b; }
 struct Hider {
@@ -44,27 +44,27 @@ struct Hider {
     Hider(char *d, const Alloc &) : p(d) {}
     ~Hider() throw();
 };
-extern "C" void func_00626C68(Hider *h) throw();
-inline Hider::~Hider() throw() { func_00626C68(this); }
+extern "C" void allocator_destruct_base_Char(Hider *h) throw();
+inline Hider::~Hider() throw() { allocator_destruct_base_Char(this); }
 
 struct String {
     Hider h;
     String() : h(D_00772900.refcopy(), Alloc()) {}
-    ~String() { func_00626D48(rep(), get_allocator()); }
+    ~String() { string_Rep_M_dispose(rep(), get_allocator()); }
     Rep *rep() const { return &((Rep *)h.p)[-1]; }
     Alloc get_allocator() const { return *(const Alloc *)&h; }
     size_t size() const { return rep()->len; }
     const char *c_str() const { size_t n = size(); char_assign(h.p[n], D_0072BFB4); return h.p; }
-    String &operator=(const char *s) { func_00627248(this, s, strlen(s)); return *this; }
-    String &operator=(const TStr &o) { func_00627718(this, o); return *this; }
+    String &operator=(const char *s) { string_assignCharsN(this, s, strlen(s)); return *this; }
+    String &operator=(const TStr &o) { string_assign(this, o); return *this; }
     const TStr &str() const { return *(const TStr *)this; }
 } __attribute__((aligned(16)));
 
 // Temporaries: destroyed by the out-of-line std::string destructor.
 struct TStr {
     char *p;
-    TStr(const char *s, const Alloc &a = Alloc()) { func_00627128(this, s, a); }
-    ~TStr() { func_006271F8(this); }
+    TStr(const char *s, const Alloc &a = Alloc()) { string_constructWithCString(this, s, a); }
+    ~TStr() { string_destruct(this); }
     Rep *rep() const { return &((Rep *)p)[-1]; }
     const char *c_str() const { size_t n = rep()->len; char_assign(p[n], D_0072BFB4); return p; }
 } __attribute__((aligned(16)));
@@ -72,8 +72,8 @@ struct TStr2 : TStr {
     TStr2(const char *s, const Alloc2 &a = Alloc2()) : TStr(s, *(const Alloc *)&a) {}
 };
 // operator+(const string &, const char *) and operator+(const string &, const string &)
-extern "C" TStr func_005B5F38(const TStr &a, const char *b) throw();
-extern "C" TStr func_0049BF08(const TStr &a, const TStr &b) throw();
+extern "C" TStr string_concat_StringAndCString(const TStr &a, const char *b) throw();
+extern "C" TStr string_concat(const TStr &a, const TStr &b) throw();
 
 // std::string member of the resource (no alignment of its own).
 struct NameStr {
@@ -87,23 +87,23 @@ struct Iter {
     Iter();
     ~Iter();
 };
-extern "C" void func_0024DA28(Iter *it) throw();
-extern "C" void func_0024DAC0(Iter *it) throw();
-inline Iter::Iter() { func_0024DA28(this); }
-inline Iter::~Iter() { func_0024DAC0(this); }
+extern "C" void FileList_construct(Iter *it) throw();
+extern "C" void FileList_destruct(Iter *it) throw();
+inline Iter::Iter() { FileList_construct(this); }
+inline Iter::~Iter() { FileList_destruct(this); }
 
 struct FileMgr;
 extern "C" {
-FileMgr *func_00252E1C(void) throw();
-s32 func_00252B54(FileMgr *m, const char *path) throw();
-s32 func_00252C18(FileMgr *m) throw();
-s32 func_00252B3C(FileMgr *m, const char *path, s32 buf, s32 flag) throw();
-s32 func_00252BC4(FileMgr *m, Iter *it, const char *dir, const char *ext) throw();
-s32 func_00252B8C(FileMgr *m, const char *path) throw();
-void *func_0024DC84(Iter *it, const char *name) throw();
-s32 func_0024DC9C(Iter *it, const char *name) throw();
-void *func_0036EDAC(s32 size, const char *tag, const char *func) throw();
-s32 func_00402E38(void *hd) throw();
+FileMgr *fileReader(void) throw();
+s32 FileReader_exists(FileMgr *m, const char *path) throw();
+s32 FileReader_getDefaultAllocator(FileMgr *m) throw();
+s32 FileReader_load(FileMgr *m, const char *path, s32 buf, s32 flag) throw();
+s32 FileReader_listDirectory(FileMgr *m, Iter *it, const char *dir, const char *ext) throw();
+s32 FileReader_free(FileMgr *m, const char *path) throw();
+void *FileList_findData(Iter *it, const char *name) throw();
+s32 FileList_findSize(Iter *it, const char *name) throw();
+void *MemoryManager_allocate(s32 size, const char *tag, const char *func) throw();
+s32 vab_open(void *hd) throw();
 }
 
 namespace sound {
@@ -119,26 +119,26 @@ struct ImplResource {
 
 void sound::ImplResource::allocHD(int)
 {
-    FileMgr *m = func_00252E1C();
+    FileMgr *m = fileReader();
     Iter it;
     String path;
     String dir;
     dir = D_00713CA8;
     {
-        TStr base = func_005B5F38(dir.str(), D_00713CF0);
-        path = func_0049BF08(func_0049BF08(base, name.str()), TStr(D_00713CF8));
+        TStr base = string_concat_StringAndCString(dir.str(), D_00713CF0);
+        path = string_concat(string_concat(base, name.str()), TStr(D_00713CF8));
     }
-    if (func_00252B54(m, path.c_str())) {
-        func_00252B3C(m, path.c_str(), func_00252C18(m), 0);
-        func_00252BC4(m, &it, dir.c_str(), D_00713CC0);
-        void *data = func_0024DC84(&it, name.c_str());
-        s32 size = func_0024DC9C(&it, name.c_str());
+    if (FileReader_exists(m, path.c_str())) {
+        FileReader_load(m, path.c_str(), FileReader_getDefaultAllocator(m), 0);
+        FileReader_listDirectory(m, &it, dir.c_str(), D_00713CC0);
+        void *data = FileList_findData(&it, name.c_str());
+        s32 size = FileList_findSize(&it, name.c_str());
         if (buf == 0) {
-            buf = func_0036EDAC(size, func_0049BF08(TStr2(D_00713D28), name.str()).c_str(), D_00713D00);
+            buf = MemoryManager_allocate(size, string_concat(TStr2(D_00713D28), name.str()).c_str(), D_00713D00);
             owned = 1;
         }
         memcpy(buf, data, size);
-        hd = func_00402E38(buf);
-        func_00252B8C(m, path.c_str());
+        hd = vab_open(buf);
+        FileReader_free(m, path.c_str());
     }
 }

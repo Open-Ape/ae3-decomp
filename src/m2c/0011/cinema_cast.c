@@ -30,14 +30,16 @@ typedef struct {
     Name names[4];
 } Cast;
 
-extern int func_0025D6A4(void *, int);
-extern s32 func_0025D878(void *, int, int);
-extern void func_00276234(CastActor *, s128 *);
+extern int MonkeyPacks_request(void *, int);
+extern s32 MonkeyPacks_isLoaded(void *, int, int);
+extern void Puppet_setPosition(CastActor *, s128 *);
 
-void func_001177C8(Cast *cast, int slot, int id, u8 mode) {
+/* Starts loading the monkey with this number for a slot of the cast; with the last argument set it waits until the
+ * monkey is loaded. */
+void castKeeper_requestActor(Cast *cast, int slot, int id, u8 mode) {
     if (!cast->slots[slot].state) {
-        cast->slots[slot].handle = func_0025D6A4(cast->manager, id);
-        func_0025D878(cast->manager, cast->slots[slot].handle, mode);
+        cast->slots[slot].handle = MonkeyPacks_request(cast->manager, id);
+        MonkeyPacks_isLoaded(cast->manager, cast->slots[slot].handle, mode);
         if (mode)
             cast->slots[slot].state = 2;
         else
@@ -45,11 +47,13 @@ void func_001177C8(Cast *cast, int slot, int id, u8 mode) {
     }
 }
 
-void func_00117A28(Cast *cast, int slot, s128 value) {
-    func_00276234(cast->slots[slot].actor, &value);
+/* Places an actor in the world; the slot must have an actor. */
+void castKeeper_setActorPosition(Cast *cast, int slot, s128 value) {
+    Puppet_setPosition(cast->slots[slot].actor, &value);
 }
 
-s128 func_00117AA0(Cast *cast, int slot) {
+/* Direction in which an actor looks, or zero if the slot is empty. */
+s128 castKeeper_getActorDirection(Cast *cast, int slot) {
     CastActor *actor = cast->slots[slot].actor;
     if (!actor)
         return m2c_ee_vec4_bits(0, 0, 0, 0);
@@ -57,70 +61,77 @@ s128 func_00117AA0(Cast *cast, int slot) {
 }
 
 typedef struct { u8 pad[0x48]; s8 *switchData; } Camera; /* cameraKeeper, see camera_keeper.cpp */
-extern void func_001155EC(Camera *, int, int);
+extern void cameraKeeper_showTrackFrame(Camera *, int, int);
 
-void func_001151C0(Camera *camera, int frame) {
-    func_001155EC(camera, camera->switchData[frame], frame);
+/* Puts the film camera where it was recorded for this frame, 60 frames to a second; used while a film plays or is
+ * edited. */
+void cameraKeeper_showFrame(Camera *camera, int frame) {
+    cameraKeeper_showTrackFrame(camera, camera->switchData[frame], frame);
 }
 
-extern void func_0025DF0C(void *, int);
-extern void func_0025D738(void *, int);
+extern void MonkeyPacks_deletePuppet(void *, int);
+extern void MonkeyPacks_release(void *, int);
 
-void func_001179A8(Cast *cast, int slot) {
+/* Deletes the figure in a slot of the cast and releases its loaded files. */
+void castKeeper_removeActor(Cast *cast, int slot) {
     switch (cast->slots[slot].state) {
     case 1:
         break;
     case 3:
-        func_0025DF0C(cast->manager, cast->slots[slot].handle);
+        MonkeyPacks_deletePuppet(cast->manager, cast->slots[slot].handle);
         /* fall through */
     case 2:
-        func_0025D738(cast->manager, cast->slots[slot].handle);
+        MonkeyPacks_release(cast->manager, cast->slots[slot].handle);
     }
     cast->slots[slot].actor = 0;
     cast->slots[slot].state = 0;
 }
 
-extern void func_0036EDE8(void *);
-extern void func_0025D618(void *);
-extern void func_0025D548(void *);
-extern void func_0041A3B0(void *);
+extern void MemoryManager_free(void *);
+extern void MonkeyPacks_close(void *);
+extern void MonkeyPacks_destruct(void *);
+extern void operator_delete(void *);
 
-void func_00116760(Cast *cast) {
+/* Frees the recordings of the actors and all loaded monkeys when the film mode ends. */
+void castKeeper_exit(Cast *cast) {
     int i;
     for (i = 0; i < 4; ++i)
-        func_0036EDE8(cast->tracks[i]);
+        MemoryManager_free(cast->tracks[i]);
     for (i = 0; i < 6; ++i)
         if (cast->slots[i].state)
-            func_0025D738(cast->manager, cast->slots[i].handle);
+            MonkeyPacks_release(cast->manager, cast->slots[i].handle);
     if (cast->manager) {
         void *manager;
-        func_0025D618(cast->manager);
+        MonkeyPacks_close(cast->manager);
         manager = cast->manager;
         if (manager) {
-            func_0025D548(manager);
-            func_0041A3B0(manager);
+            MonkeyPacks_destruct(manager);
+            operator_delete(manager);
         }
         cast->manager = 0;
     }
 }
 
 typedef struct { u16 a, b; char text[64]; } Entry;
-extern int func_0042CE60(const char *);
-int func_001162BC(Entry **entries) {
+extern int strlen_call(const char *) __asm__("strlen"); /* Tells whether the film has no spoken lines yet; the word screen asks about replacing them otherwise. */
+/* a call of strlen; under its own name the compiler would only look at the first letter */
+int captionKeeper_isEmpty(Entry **entries) {
     int i;
     for (i = 0; i < 15; ++i)
-        if (func_0042CE60((*entries)[i].text))
+        if (strlen_call((*entries)[i].text))
             return 0;
     return 1;
 }
 
-extern void func_00117A68(Cast *, int, s128);
-extern void *func_00116B30(void *, Cast *, int);
-extern int func_00276B68(CastActor *, void *, int, int, float);
-extern void func_002767F4(CastActor *);
-extern f32 func_002773D4(CastActor *, int, int);
+extern void castKeeper_setActorDirection(Cast *, int, s128);
+extern void *castKeeper_getMotionName(void *, Cast *, int);
+extern int Puppet_setMotion(CastActor *, void *, int, int, float);
+extern void Puppet_applyMotions(CastActor *);
+extern f32 Puppet_getMotionLength(CastActor *, int, int);
 
-void func_001169DC(Cast *cast, int slot, int frame) {
+/* Puts one actor into the place, direction and motion recorded for this frame, or stops its motion if the frame is
+ * behind the end of the film. */
+void castKeeper_showActorFrame(Cast *cast, int slot, int frame) {
     if (cast->slots[slot].actor) {
         if (frame >= D_006A59F8->frames) {
             cast->slots[slot].actor->hidden = 1;
@@ -128,14 +139,14 @@ void func_001169DC(Cast *cast, int slot, int frame) {
             CastActor *actor;
             s128 name[2];
             CastFrame **track = (CastFrame **)(slot * 4 + (unsigned)cast + 0x60);
-            func_00117A28(cast, slot, m2c_ee_vec4_bits(track[1][frame].x, 0, track[1][frame].z, 0));
-            func_00117A68(cast, slot, m2c_ee_vec4_bits(track[1][frame].dirX, 0, track[1][frame].dirZ, 0));
+            castKeeper_setActorPosition(cast, slot, m2c_ee_vec4_bits(track[1][frame].x, 0, track[1][frame].z, 0));
+            castKeeper_setActorDirection(cast, slot, m2c_ee_vec4_bits(track[1][frame].dirX, 0, track[1][frame].dirZ, 0));
             actor = cast->slots[slot].actor;
-            func_00116B30(name, cast, track[1][frame].motion);
-            if (func_00276B68(actor, name, 0, 0, track[1][frame].time)) {
-                func_002767F4(actor);
+            castKeeper_getMotionName(name, cast, track[1][frame].motion);
+            if (Puppet_setMotion(actor, name, 0, 0, track[1][frame].time)) {
+                Puppet_applyMotions(actor);
             }
-            func_002773D4(actor, 0, 0);
+            Puppet_getMotionLength(actor, 0, 0);
             cast->slots[slot].actor->time = track[1][frame].time;
             cast->slots[slot].actor->hidden = 0;
         }
@@ -144,27 +155,29 @@ void func_001169DC(Cast *cast, int slot, int frame) {
 
 extern char D_006C40B8[], D_006C4090[], D_006C40A8[];
 extern void Octaword_fromText(Name *, char *);
-extern void *func_0041B800(int);
-extern void func_0025D4FC(void *);
-extern void func_0025D55C(void *, int, int);
-extern void *func_0036EDAC(int, char *, char *);
-extern void func_00116860(Cast *);
+extern void *operator_new(int);
+extern void MonkeyPacks_construct(void *);
+extern void MonkeyPacks_open(void *, int, int);
+extern void *MemoryManager_allocate(int, char *, char *);
+extern void castKeeper_clearTracks(Cast *);
 
-void func_0011666C(Cast *cast) {
+/* Opens the loader for six monkeys, empties the six actor slots and allocates four tracks with one record of place and
+ * motion per frame. */
+void castKeeper_init(Cast *cast) {
     int i, j;
-    void *manager = func_0041B800(200);
-    func_0025D4FC(manager);
+    void *manager = operator_new(200);
+    MonkeyPacks_construct(manager);
     cast->manager = manager;
-    func_0025D55C(manager, 0, 6);
+    MonkeyPacks_open(manager, 0, 6);
     for (i = 0; i < 6; ++i) {
         cast->slots[i].state = 0;
         cast->slots[i].actor = 0;
     }
     for (j = 0; j < 4; ++j) {
         Name name;
-        cast->tracks[j] = func_0036EDAC(sizeof(CastFrame) * D_006A59F8->frames, D_006C40A8, D_006C4090);
+        cast->tracks[j] = MemoryManager_allocate(sizeof(CastFrame) * D_006A59F8->frames, D_006C40A8, D_006C4090);
         Octaword_fromText(&name, D_006C40B8);
         cast->names[j] = name;
     }
-    func_00116860(cast);
+    castKeeper_clearTracks(cast);
 }

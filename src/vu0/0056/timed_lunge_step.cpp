@@ -1,8 +1,8 @@
 #include "common.h"
+#include "name_compare.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 typedef int Words __attribute__((vector_size(16)));
-typedef short Halves __attribute__((vector_size(16)));
 
 /* Field roles inferred from the timer, map and position updates. */
 struct Name {
@@ -32,18 +32,6 @@ struct Action {
     void *hit;
 };
 
-static inline s32 hasDirection(s128 direction)
-{
-    Words mask = __builtin_mips5900_pceqw((Words)direction, (Words)(s128)0);
-    s128 full = (s128)__builtin_mips5900_ppach((Halves)(s128)0, (Halves)mask);
-    u64 bits = full;
-    u64 n = ~bits;
-    s32 result;
-    /* matching device: reduce the packed comparison to a single flag. */
-    asm("sltu %0,$0,%1" : "=r"(result) : "r"(n));
-    return result;
-}
-
 static inline s128 MakeVec4(f32 x, f32 y, f32 z, f32 w)
 {
     Words xy, zw;
@@ -65,21 +53,21 @@ static inline Vec blend(Vec start, Vec end, f32 t)
 
 extern "C" {
 extern const Name D_007070B0;
-void *func_0030FFD0(Actor *, void *);
-void func_00276538(Model *, s128);
-Timer func_003138C4(Model *, const Name *, f32);
-s128 func_004C1B3C(void *, s128, s128, void **);
-void func_003167E0(void *, s32);
-void func_003103A8(Actor *, s32);
-void func_00317EB4(s128);
-s32 func_00313A88(Timer *);
-f32 func_00313B20(Timer *);
-f32 func_00313B4C(Timer *);
-void func_00276234(Model *, s128 *);
+void *monkeyBody_findTriangle(Actor *, void *);
+void Puppet_setDirection(Model *, s128);
+Timer MonkeyMotion_construct(Model *, const Name *, f32);
+s128 navTriangle_followLine(void *, s128, s128, void **);
+void senses_reset(void *, s32);
+void monkeyBody_setMood(Actor *, s32);
+void monkey_playHurtSounds(s128);
+s32 MonkeyMotion_isOver(Timer *);
+f32 MonkeyMotion_getTime(Timer *);
+f32 MonkeyMotion_getLength(Timer *);
+void Puppet_setPosition(Model *, s128 *);
 f32 fastSin(f32);
 f32 fastCos(f32);
-s128 func_0044BD3C(f32, f32, f32, f32);
-void func_0030FDCC(Actor *, Name, Matrix);
+s128 simd_Vector_make(f32, f32, f32, f32);
+void monkeyBody_turnJoint(Actor *, Name, Matrix);
 
 static inline Matrix RotX(f32 angle)
 {
@@ -87,9 +75,9 @@ static inline Matrix RotX(f32 angle)
     f32 s = fastSin(angle);
     f32 c = fastCos(angle);
     s128 x = MakeVec4(1.0f, 0.0f, 0.0f, 0.0f);
-    s128 y = func_0044BD3C(0.0f, c, s, 0.0f);
-    s128 z = func_0044BD3C(0.0f, -s, c, 0.0f);
-    s128 w = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
+    s128 y = simd_Vector_make(0.0f, c, s, 0.0f);
+    s128 z = simd_Vector_make(0.0f, -s, c, 0.0f);
+    s128 w = simd_Vector_make(0.0f, 0.0f, 0.0f, 1.0f);
     m.row[0] = x;
     m.row[1] = y;
     m.row[2] = z;
@@ -99,44 +87,46 @@ static inline Matrix RotX(f32 angle)
     return Matrix(m);
 }
 
-s32 func_0056A7BC(Action *p, s32 flags)
+/* Pushes a flying monkey up to 20 units after a hit; its body is strongly tilted at first and upright again when the
+ * hurt motion ends. */
+s32 monkey_FlyingHurtProcess_update(Action *p, s32 flags)
 {
     Actor *actor = p->actor;
     Model *model = actor->model;
     if ((flags >> 1) & 1) {
-        func_0030FFD0(actor, 0);
+        monkeyBody_findTriangle(actor, 0);
         return 1;
     }
 
     Timer *timer = &p->timer;
     if (!timer->model) {
-        if (hasDirection(p->direction))
-            func_00276538(model, p->direction);
-        Timer t = func_003138C4(model, &actor->param->animation, 1.0f);
+        if (differentName(p->direction, 0))
+            Puppet_setDirection(model, p->direction);
+        Timer t = MonkeyMotion_construct(model, &actor->param->animation, 1.0f);
         *timer = t;
         p->start = model->pos;
         Vec dir = F(model->dir);
         Vec offset = __builtin_mips5900_vmulf(15, dir, 20.0f, dir);
         p->end = Q(__builtin_mips5900_vadd(15, F(p->start), offset, offset));
         void *map = actor->map;
-        p->end = func_004C1B3C(map, p->start, p->end, &p->hit);
+        p->end = navTriangle_followLine(map, p->start, p->end, &p->hit);
         void *source = actor->source;
-        func_003167E0(source, 1);
-        func_003103A8(actor, 2);
-        func_00317EB4(p->start);
+        senses_reset(source, 1);
+        monkeyBody_setMood(actor, 2);
+        monkey_playHurtSounds(p->start);
         return 0;
     }
 
-    if (!func_00313A88(timer)) {
-        f32 remaining = 1.0f - func_00313B20(timer) / func_00313B4C(timer);
+    if (!MonkeyMotion_isOver(timer)) {
+        f32 remaining = 1.0f - MonkeyMotion_getTime(timer) / MonkeyMotion_getLength(timer);
         remaining *= remaining;
         s128 point = Q(blend(F(p->start), F(p->end), 1.0f - remaining));
-        func_00276234(model, &point);
-        func_0030FDCC(actor, D_007070B0, RotX(remaining * -1.7f));
+        Puppet_setPosition(model, &point);
+        monkeyBody_turnJoint(actor, D_007070B0, RotX(remaining * -1.7f));
         return 0;
     }
-    func_00276234(model, &p->end);
-    func_0030FFD0(actor, p->hit);
+    Puppet_setPosition(model, &p->end);
+    monkeyBody_findTriangle(actor, p->hit);
     return 2;
 }
 }

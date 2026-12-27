@@ -9,7 +9,7 @@ f32 lua_tonumber(void *, int);
 s32 lua_gettop(void *);
 void *lua_touserdata(void *, int);
 void lua_pushlightuserdata(void *, void *);
-void *func_00373720(Args *);
+void *OrderSequence_create(Args *);
 
 s32 script_c_order(void *state)
 {
@@ -27,6 +27,6 @@ s32 script_c_order(void *state)
     for (j = 0; j < lua_gettop(state) - 1; ++j) {
         args.items[j] = lua_touserdata(state, j + 2);
     }
-    lua_pushlightuserdata(state, func_00373720(&args));
+    lua_pushlightuserdata(state, OrderSequence_create(&args));
     return 1;
 }

@@ -10,32 +10,32 @@ struct Node {
     } *ops;
 };
 extern "C" {
-extern const u8 D_006A6A80[], D_006A6AA8[], D_006A6AC0[], D_006A6B20[], D_006AC338[], D_006AC3A0[], D_006AC3B8[],
-    D_006AC3C8[], D_006AC3E0[];
+extern const u8 enemy_SignalHandler_vtable[], enemy_ActionListener_vtable[], enemy_ActionLogTracer_vtable[], enemy_ActionTracer_vtable[], enemy_Shield_vtable[], enemy_ShieldFlashEnd_vtable[], enemy_ShieldCommands_vtable[],
+    enemy_ShieldAnimEnd_vtable[], enemy_ShieldTimerEnd_vtable[];
 extern s64 D_006A2F28;
 /* Guards of the default objects: eight-byte objects of which only the first byte is used. */
 extern s8 D_0072C840[8], D_0072C850[8], D_0072C8A8[8], D_0072C8E0[8], D_0072C900[8];
 extern Default D_0072C9F0, D_0072CAF8, D_0072CB10, D_0072CC60, D_0072CC68;
-void func_0017E008(void *);
-void func_0017ECBC(void *);
-void func_0017F0E8(void *);
-void func_004432CC(void *);
+void enemy_Timer_construct(void *);
+void enemy_Anim_construct(void *);
+void enemy_Flash_construct(void *);
+void boss_HitHistory_construct(void *);
 /* matching device: the getter returns a pointer to an untyped pointer in its matched definition. */
-Kind *func_004A0EE0(void);
+Kind *enemy_ActionMachine_initialState(void);
 }
 
 /* Each default object gets its table on first use. */
 #define DEFAULT(name, guard, object, table) \
     static inline void name() { if (!guard[0]) { object.ops = table; guard[0] = 1; } }
-DEFAULT(prepareLink, D_0072C8A8, D_0072C9F0, D_006A6B20)
-DEFAULT(prepareFirst, D_0072C840, D_0072CAF8, D_006A6AA8)
-DEFAULT(prepareSecond, D_0072C8E0, D_0072CB10, D_006A6A80)
+DEFAULT(prepareLink, D_0072C8A8, D_0072C9F0, enemy_ActionTracer_vtable)
+DEFAULT(prepareFirst, D_0072C840, D_0072CAF8, enemy_ActionListener_vtable)
+DEFAULT(prepareSecond, D_0072C8E0, D_0072CB10, enemy_SignalHandler_vtable)
 
 /* matching device: these guards store a constant 1 the caller already holds in a register. */
 #define DEFAULT_WITH(name, guard, object, table) \
     static inline void name(s32 one) { if (!guard[0]) { object.ops = table; guard[0] = one; } }
-DEFAULT_WITH(prepareThird, D_0072C850, D_0072CC60, D_006A6AA8)
-DEFAULT_WITH(prepareShared, D_0072C8A8, D_0072C9F0, D_006A6B20)
+DEFAULT_WITH(prepareThird, D_0072C850, D_0072CC60, enemy_ActionListener_vtable)
+DEFAULT_WITH(prepareShared, D_0072C8A8, D_0072C9F0, enemy_ActionTracer_vtable)
 
 /* matching device: these guards load their own constant 1 (the one-instruction asm) after the table store; the memory operand
    keeps that order and the register is the one just used for the table. */
@@ -49,15 +49,15 @@ DEFAULT_WITH(prepareShared, D_0072C8A8, D_0072C9F0, D_006A6B20)
             guard[0] = one; \
         } \
     }
-DEFAULT_OWN(prepareFourth, D_0072C900, D_0072CC68, D_006A6AA8)
-DEFAULT_OWN(prepareLast, D_0072C8A8, D_0072C9F0, D_006A6B20)
+DEFAULT_OWN(prepareFourth, D_0072C900, D_0072CC68, enemy_ActionListener_vtable)
+DEFAULT_OWN(prepareLast, D_0072C8A8, D_0072C9F0, enemy_ActionTracer_vtable)
 
 /* A link connects a node to a kind and a hook; without a hook it uses the default object of its type. */
 struct Link {
     Node *node;
     Kind *kind;
     Default *hook;
-    void init() { node = 0; Default *none = 0; setHook(none); kind = func_004A0EE0(); }
+    void init() { node = 0; Default *none = 0; setHook(none); kind = enemy_ActionMachine_initialState(); }
     void setHook(Default *p) { prepareLink(); hook = p ? p : &D_0072C9F0; }
     /* matching device: the same connection with the constant 1 loaded on its own or handed in. */
     void connectLast(Node *n, Default *p) { prepareLast(); finish(n, p); }
@@ -124,14 +124,14 @@ struct Group {
 };
 
 /* Constructor of a group: builds its three parts and links, then connects each link to its part. */
-extern "C" void func_004B64A4(Group *self, void *current)
+extern "C" void enemy_Shield_construct(Group *self, void *current)
 {
     self->value = 0;
-    self->ops = D_006AC338;
+    self->ops = enemy_Shield_vtable;
     self->base.first = 0;
     self->base.second = 0;
     self->base.third = 0;
-    func_004432CC(self->body);
+    boss_HitHistory_construct(self->body);
     s64 serial = D_006A2F28++;
     self->c = 0.0f;
     s128 empty = 0;
@@ -139,23 +139,23 @@ extern "C" void func_004B64A4(Group *self, void *current)
     self->b = empty;
     self->d = (s128)0;
     self->serial = serial;
-    func_0017ECBC(&self->partA);
+    enemy_Anim_construct(&self->partA);
     /* Each member first gets the table of its base type, then its own. */
-    self->stateA.ops = D_006A6AA8;
-    self->stateA.init(D_006AC3C8, current);
-    self->eventA.ops = D_006A6A80;
-    self->eventA.init(D_006AC3B8, current);
+    self->stateA.ops = enemy_ActionListener_vtable;
+    self->stateA.init(enemy_ShieldAnimEnd_vtable, current);
+    self->eventA.ops = enemy_SignalHandler_vtable;
+    self->eventA.init(enemy_ShieldCommands_vtable, current);
     self->linkA.init();
-    func_0017F0E8(&self->partB);
-    self->stateB.ops = D_006A6AA8;
-    self->stateB.init(D_006AC3A0, current);
+    enemy_Flash_construct(&self->partB);
+    self->stateB.ops = enemy_ActionListener_vtable;
+    self->stateB.init(enemy_ShieldFlashEnd_vtable, current);
     self->linkB.init();
-    func_0017E008(&self->partC);
-    self->stateC.ops = D_006A6AA8;
-    self->stateC.init(D_006AC3E0, current);
+    enemy_Timer_construct(&self->partC);
+    self->stateC.ops = enemy_ActionListener_vtable;
+    self->stateC.init(enemy_ShieldTimerEnd_vtable, current);
     self->linkC.init();
-    self->view.ops = D_006A6B20;
-    self->view.init(D_006A6AC0, &self->base);
+    self->view.ops = enemy_ActionTracer_vtable;
+    self->view.init(enemy_ActionLogTracer_vtable, &self->base);
     self->enabled = 1;
 
     self->partA.setFirst((Default *)&self->stateA);

@@ -18,7 +18,7 @@ extern "C" {
 Key script_getName(void *, int, const char *, const char *);
 Key script_getNameOr(void *, int, const char *, Key);
 f32 script_getNumber(void *, int, const char *, f32);
-void func_004E0690(void *);
+void StationCameraEntitySettings_construct(void *);
 void *StationCameraEntity_create(void *);
 extern char D_006E0AB8[];
 extern char D_006E0AC0[];
@@ -63,7 +63,7 @@ extern char D_006E0F70[];
 void script_new_ent_StationCamera(void *state) {
     u8 data[0x210];
 
-    func_004E0690(data);
+    StationCameraEntitySettings_construct(data);
     FIELD(Key, 0x20) = script_getName(state, 2, D_006E0AB8, 0);
     FIELD(Key, 0x40) = script_getName(state, 2, D_006E0AC0, 0);
     FIELD(f32, 0x60) = script_getNumber(state, 2, D_006E0D60, FIELD(f32, 0x60));

@@ -1,11 +1,10 @@
 /* matching device: enable VU0 operations with -mvu0-use-vf1-vf31. */
 #include "m2c_ee_packed.h"
+#include "game/entity/parts.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 struct Name { s128 lo, hi; };
 /* The timer, entry offsets and endpoint calculations suggest these layouts. */
-struct Actor { u8 pad[0x10]; s128 direction; f32 speed; };
-struct Target { Actor *(**vt)(Target *, s128); };
 struct Entry {
     u8 pad[0xA0];
     Vec position;
@@ -59,31 +58,31 @@ extern "C" {
 extern s32 D_0064991C;
 extern void *D_00699A00;
 extern Name D_0071C460, D_0071C480, D_0071C4A0, D_0071C4C0;
-extern s128 D_0071C360;
+extern s128 D_0071C360; /* "iRope" */
 extern char D_0071C218[], D_0071C4E0[], D_0071C4F8[], D_0071C508[], D_0071C518[], D_0071C230[];
-extern u8 VReleaseJumping_vtable[], VWaitingForTouchState_006B6B10_vtable[];
+extern u8 VReleaseJumping_vtable[], Rope_VWaitingForTouchState_vtable[];
 void Timer_advance(f32 *, f32);
-s32 func_00382718();
-s32 func_00362178(const Name &);
-s32 func_0037052C(s32);
-void *func_003704E8(s32);
-s32 func_00384444(void *, const char *);
-void func_0035C44C(void *, s32);
-s32 func_0020C0F8(f32, f32, f32, f32);
-s32 func_0028FA34(s32, const Name &, f32, f32);
-Target *getPlayer();
+s32 rope_isPlayerNotRunning();
+s32 sound_play(const Name &);
+s32 SHandle_isAlive(s32);
+void *SHandle_h2p(s32);
+s32 TrapConfig_getInteger(void *, const char *);
+void SoundEffect_setPitch(void *, s32);
+s32 cameras_shake(f32, f32, f32, f32);
+s32 vibration_play(s32, const Name &, f32, f32);
+Entity *getPlayer();
 void _ZSt20__throw_out_of_rangePKc(const char *);
-s32 func_0038270C(Actor *);
+s32 PlayerRope_isJumpOffRequested(RopePart *);
 void *_Znwj(u32);
 void Octaword_fromText(Name *, const char *);
 void EntityState_construct_base(void *, const Name &);
 void Timer_set(f32 *, f32);
-void func_003781D0(VBindingState *, void *);
-f32 func_004748AC(s128, s128);
-s128 func_0044BE04(s128);
-s32 func_00381848(Actor *);
-void func_0037C384(Owner *);
-s32 func_0037BA5C(const char *, s32);
+void EntityState_changeTo(VBindingState *, void *);
+f32 Vector_dot(s128, s128);
+s128 simd_normalize(s128);
+s32 PlayerGrip_isHolding(RopePart *);
+void luaParam_setNamespaceFromEntity(Owner *);
+s32 luaParam_getInteger(const char *, s32);
 }
 
 inline Entry **Owner::at(u32 index)
@@ -115,10 +114,10 @@ static inline s128 horizontal(Vec v, s32 bits)
 static inline void apply(Name &name, const Name &key, s32 adjustment)
 {
     name = key;
-    s32 handle = func_00362178(name);
-    if ((u8)func_0037052C(handle)) {
-        void *obj = func_003704E8(handle);
-        func_0035C44C(obj, func_00384444(D_00699A00, D_0071C4E0) + adjustment);
+    s32 handle = sound_play(name);
+    if ((u8)SHandle_isAlive(handle)) {
+        void *obj = SHandle_h2p(handle);
+        SoundEffect_setPitch(obj, TrapConfig_getInteger(D_00699A00, D_0071C4E0) + adjustment);
     }
 }
 
@@ -129,19 +128,19 @@ extern "C" void VBindingState_onUpdate(VBindingState *self)
     Timer_advance(&self->time, 1.0f);
     if (self->count == 3) {
         if (!self->started) {
-            if (D_0064991C == 3 && func_00382718())
+            if (D_0064991C == 3 && rope_isPlayerNotRunning())
                 apply(name, D_0071C460, 0);
             self->started = 1;
         }
-        func_0020C0F8(2.3f, 0.1f, 2.16f, 0.0f);
+        cameras_shake(2.3f, 0.1f, 2.16f, 0.0f);
         name = D_0071C480;
-        func_0028FA34(0, name, 1.0f, 0.3f);
+        vibration_play(0, name, 1.0f, 0.3f);
     }
 
-    Actor *actor = 0;
-    Target *target = getPlayer();
-    if (target)
-        actor = target->vt[2](target, D_0071C360);
+    RopePart *actor = 0;
+    Entity *player = getPlayer();
+    if (player)
+        actor = (RopePart *)player->query(D_0071C360);
     if (!actor)
         return;
 
@@ -190,8 +189,8 @@ extern "C" void VBindingState_onUpdate(VBindingState *self)
             goto reset;
     }
 
-    if (func_0038270C(actor)) {
-        if (D_0064991C == 3 && func_00382718())
+    if (PlayerRope_isJumpOffRequested(actor)) {
+        if (D_0064991C == 3 && rope_isPlayerNotRunning())
             apply(name, D_0071C4A0, 0);
         Child *child = (Child *)_Znwj(0x50);
         f32 distance = self->distance;
@@ -201,16 +200,16 @@ extern "C" void VBindingState_onUpdate(VBindingState *self)
         child->distance = distance;
         Timer_set(&child->timer, 0.0f);
         child->active = 0;
-        func_003781D0(self, child);
+        EntityState_changeTo(self, child);
     } else {
         Owner *p = self->owner;
-        f32 speed = actor->speed;
+        f32 speed = actor->unknown_20;
         f32 distance = self->distance;
         distance += speed;
         /* matching device: clamp the distance before passing the two vector arguments. */
         __asm__("max.s %0,%0,%1" : "+f"(distance) : "f"(0.0f));
         Vec delta = __builtin_mips5900_vsub(15, p->start, p->end, p->start);
-        f32 lenSq = func_004748AC((s128)delta, (s128)delta);
+        f32 lenSq = Vector_dot((s128)delta, (s128)delta);
         p = self->owner;
         /* matching device: load the owner before the square root. */
         __asm__("" : "+f"(lenSq) : "r"(p));
@@ -227,22 +226,22 @@ extern "C" void VBindingState_onUpdate(VBindingState *self)
         __asm__("min.s %0,%0,%1" : "+f"(distance) : "f"(length));
         self->distance = distance;
         Vec dir = __builtin_mips5900_vsub(15, b, a, b);
-        actor->direction = func_0044BE04(horizontal(dir, bits));
-        if (actor && !func_00381848(actor)) {
-            if (D_0064991C == 3 && func_00382718()) {
+        actor->unknown_10 = simd_normalize(horizontal(dir, bits));
+        if (actor && !PlayerGrip_isHolding(actor)) {
+            if (D_0064991C == 3 && rope_isPlayerNotRunning()) {
                 s32 n = self->owner->size();
-                func_0037C384(self->owner);
-                if (self->owner->index > func_0037BA5C(D_0071C508, 3) &&
-                    self->owner->index < n - func_0037BA5C(D_0071C518, 3))
+                luaParam_setNamespaceFromEntity(self->owner);
+                if (self->owner->index > luaParam_getInteger(D_0071C508, 3) &&
+                    self->owner->index < n - luaParam_getInteger(D_0071C518, 3))
                     apply(name, D_0071C4C0, -1000);
             }
             Other *child = (Other *)_Znwj(0x50);
             Octaword_fromText(&name, D_0071C230);
             EntityState_construct_base(child, name);
-            child->vt = VWaitingForTouchState_006B6B10_vtable;
+            child->vt = Rope_VWaitingForTouchState_vtable;
             Timer_set(&child->timer, 0.0f);
             child->active = 0;
-            func_003781D0(self, child);
+            EntityState_changeTo(self, child);
         }
     }
 }

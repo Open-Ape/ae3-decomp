@@ -34,7 +34,8 @@ extern Name D_00732E60;
 extern Pair D_00732D80[];
 extern Pair D_00732DC0[];
 
-void func_00193C8C(int init, int priority)
+/* Prepares the thief's joint, mark and effect names along with flight and teleport motion options at startup. */
+void thief_initStatics(int init, int priority)
 {
     Name names[6];
     int skip = (priority ^ 65535) | (init ^ 1);

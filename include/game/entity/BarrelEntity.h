@@ -3,13 +3,13 @@
 
 #include "game/entity.h"
 
-/* A place in the world; func_0037A1CC makes the matrix from the three vectors. */
+/* A place in the world; EntityTransform_makeMatrix makes the matrix from the three vectors. */
 struct BarrelEntityTransform {
     simd::Vector position, rotation, scale;
     simd::Vector matrix[4];
 };
 
-/* A tremble of the model after a hit (func_002464B0 starts it, func_002464D0 moves it on). */
+/* A tremble of the model after a hit (boss_ColorFlash_start starts it, boss_ColorFlash_update moves it on). */
 struct BarrelEntityShake {
     const void *vtable;
     u8 pad04[0xC];
@@ -30,8 +30,8 @@ struct BarrelEntitySettings {
     f32 rate;               /* 0xA0: speed along the path */
     f32 bounce;             /* 0xA4 */
     f32 radius;             /* 0xA8 */
-    u8 fixedAxis;           /* 0xAC: func_005BE3C8 makes the matrix; otherwise it rolls about its own axis */
-    f32 shapeScale;         /* 0xB0: func_00285EEC gets twice the radius times this */
+    u8 fixedAxis;           /* 0xAC: BarrelEntity_getPathMatrix makes the matrix; otherwise it rolls about its own axis */
+    f32 shapeScale;         /* 0xB0: shadow_addBelow gets twice the radius times this */
     u8 padB4[0xC0 - 0xB4];
     simd::Octaword shape;   /* 0xC0: name of its collision shape, or empty */
     f32 spin;               /* 0xE0: speed of the rolling */

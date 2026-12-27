@@ -3,7 +3,7 @@
 
 void *_Znwj(u32);
 void Entity_construct_base(void *, const char *, s32, const s128 *, s32);
-void func_00382184(char *, int);
+void IReviveEntity_construct(char *, int);
 
 extern u8 ReviveEntity_vtable[];
 extern const char D_0071BD60[];
@@ -25,7 +25,7 @@ void *ReviveEntity_create(const s128 *src)
     M2C_FIELD(object, s128 *, 0x90) = src[3];
 
     link = _Znwj(4);
-    func_00382184(link, (int)object);
+    IReviveEntity_construct(link, (int)object);
     M2C_FIELD(object, char **, 0xA0) = link;
     return object;
 }

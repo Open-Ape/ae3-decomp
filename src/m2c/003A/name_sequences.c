@@ -1,7 +1,7 @@
 #include "quadword_pair.h"
 
-s32 func_00362178(const QuadwordPair *name);
-void func_003A6AE4(s32 value);
+s32 sound_play(const QuadwordPair *name);
+void vehicleMarker_hideForFrames(s32 value);
 
 extern QuadwordPair D_0071FE30;
 extern QuadwordPair D_0071FE50;
@@ -9,21 +9,23 @@ extern QuadwordPair D_0071FE70;
 extern QuadwordPair D_0071FE90;
 extern QuadwordPair D_0071FEB0;
 
-void func_003A5FA0(void)
+/* Plays the two sounds that are heard when the player gets into a vehicle. */
+void vehicle_playBoardingSounds(void)
 {
     QuadwordPair name = D_0071FE30;
-    func_00362178(&name);
+    sound_play(&name);
     name = D_0071FE50;
-    func_00362178(&name);
+    sound_play(&name);
 }
 
-void func_003A5FF4(void)
+/* Plays the three sounds of getting out of a vehicle and hides the marker over the vehicles for 60 frames. */
+void vehicle_playLeavingSounds(void)
 {
     QuadwordPair name = D_0071FE70;
-    func_00362178(&name);
+    sound_play(&name);
     name = D_0071FE90;
-    func_00362178(&name);
+    sound_play(&name);
     name = D_0071FEB0;
-    func_00362178(&name);
-    func_003A6AE4(0x3C);
+    sound_play(&name);
+    vehicleMarker_hideForFrames(0x3C);
 }

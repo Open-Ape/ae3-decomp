@@ -1,0 +1,48 @@
+#include "common.h"
+#include "m2c_macros.h"
+
+M2C_UNK ExdbBgmDesc_readRows();
+struct Name;
+struct Matrix_00277E6C Puppet_markMatrixByName(void *, const struct Name *);
+s128 *exdb_getDefaultAllocator();
+M2C_UNK exdb_open();
+M2C_UNK exdb_close();
+s32 exdb_getRowCount();
+void NameMap_construct(void *);
+s128 *operator_new();
+extern M2C_UNK D_006D64A0;
+
+typedef struct {
+    void *f0;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    void ****f14;
+} Obj_func_001BB63C;
+
+/* Builds the table of background music from a file in memory, using the memory manager; called when the sound system
+ * starts, for bgm_desc.exdb. */
+void ExdbBgmDesc_construct(Obj_func_001BB63C **arg0, s32 arg1, s32 arg2) {
+    void ****q;
+    Obj_func_001BB63C *r;
+    Obj_func_001BB63C *p;
+
+    *arg0 = 0;
+    if (arg1 == 0) {
+        return;
+    }
+    exdb_open(arg1, arg2);
+    p = (Obj_func_001BB63C *)operator_new(0x18);
+    q = (void ****)exdb_getDefaultAllocator();
+    NameMap_construct(&p->f10);
+    p->f14 = q;
+    p->f0 = arg0;
+    *arg0 = p;
+    p->f8 = exdb_getRowCount();
+    r = *arg0;
+    r->f4 = ((s32 (*)(void *, s32, void *))**r->f14)(r->f14, r->f8 * 0xB0, &D_006D64A0);
+    ExdbBgmDesc_readRows(*arg0, arg1);
+    ExdbBgmDesc_addRowNames(*arg0);
+    exdb_close(arg1);
+}

@@ -4,14 +4,14 @@
 typedef void **Iterator;
 
 struct Fn {};
-typedef void (*SetOn)(InfraredRaysEntityTrigger *, s32);
+typedef void (*SetOn)(TriggerPart *, s32);
 
 extern "C" {
     f32 Timer_get(f32 *);
     void Timer_advance(f32 *, f32);
-    Fn func_00525304(Iterator, Iterator, Fn);
-    Fn func_005DFC8C(Iterator, Iterator, Fn);
-    void func_005E4340(InfraredRaysEntity *);
+    Fn TrackList_update(Iterator, Iterator, Fn);
+    Fn EntityModels_update(Iterator, Iterator, Fn);
+    void InfraredRaysEntity_passDisplayMessage(InfraredRaysEntity *);
 }
 
 static inline Iterator ModelsEnd(InfraredRaysEntity *self)
@@ -26,7 +26,7 @@ static inline Iterator PartsBegin(InfraredRaysEntity *self)
 
 extern "C" void InfraredRaysEntity_update(InfraredRaysEntity *self)
 {
-    InfraredRaysEntityTrigger *trigger = &self->trigger;
+    TriggerPart *trigger = &self->trigger;
     f32 *timer = &self->touchTime;
     f32 value;
     s32 on;
@@ -39,7 +39,7 @@ extern "C" void InfraredRaysEntity_update(InfraredRaysEntity *self)
         on = 0;
     }
     (*(const SetOn *)self->trigger.vtable)(trigger, on);
-    func_005E4340(self);
-    func_005DFC8C(self->models, ModelsEnd(self), Fn());
-    func_00525304(PartsBegin(self), self->partsEnd, Fn());
+    InfraredRaysEntity_passDisplayMessage(self);
+    EntityModels_update(self->models, ModelsEnd(self), Fn());
+    TrackList_update(PartsBegin(self), self->partsEnd, Fn());
 }

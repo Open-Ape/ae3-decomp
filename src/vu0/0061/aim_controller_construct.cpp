@@ -1,5 +1,6 @@
 #include "game/entity/StationCameraEntity.h"
 #include "m2c_ee_packed.h"
+#include "name_compare.h"
 
 /* Constructor of an aiming controller: copies the settings, looks up the joint, creates the two
  * children and collects one item for each of the eight records whose angles are in range.
@@ -40,45 +41,36 @@ struct StationCameraEntitySector {
 
 /* matching device: some of these return a struct here where the matched definitions take its address. */
 extern "C" {
-extern const char D_0071C980[], StationCameraEntity_vtable[], D_006B6E68[], D_0071C990[], VWaitingForTouchState_006B6E30_vtable[],
+extern const char D_0071C980[], StationCameraEntity_vtable[], StationCamera_vtable[], D_0071C990[], StationCamera_VWaitingForTouchState_vtable[],
                   D_0071C9A8[], D_0071C9B8[], D_0071C9C8[];
 void Entity_construct_base(StationCameraEntity *, const char *, s32, const void *, s32);
-void func_00379864(Entry *);
+void EntityTransform_construct(Entry *);
 void Timer_set(f32 *, f32);
-Entry func_00379B9C(const Name &, s32);
-void func_00378AEC(void *, StationCameraEntity *);
+Entry EntityTransform_constructFromName(const Name &, s32);
+void EntityStateMachineHandle_construct(void *, StationCameraEntity *);
 Name Octaword_fromText(const char *);
 void EntityState_construct_base(State *, const Name &);
 void EntityStateMachine_change(void *, State *);
-void func_0020B498(Child *, const Name &);
-void func_0020B8F0(Child *);
-void func_0037D5C0(void *);
-void func_0037C384(StationCameraEntity *);
-f32 func_0037B960(const char *, f32);
-void func_00611970(StationCameraEntitySector ***, StationCameraEntitySector **);
+void Camera_construct_base(Child *, const Name &);
+void cameras_add(Child *);
+void MessagePipe_construct(void *);
+void luaParam_setNamespaceFromEntity(StationCameraEntity *);
+f32 luaParam_getNumber(const char *, f32);
+void vector_pushBack_StationCameraEntitySector(StationCameraEntitySector ***, StationCameraEntitySector **);
 }
 
-static inline Entry locate(Name n) { return func_00379B9C(n, 1); }
+static inline Entry locate(Name n) { return EntityTransform_constructFromName(n, 1); }
 static inline Entry locateRow(const Name &k)
 {
     /* matching device: the unused slot keeps the copied name out of the slot used by locate. */
     Name spare, n = k;
-    return func_00379B9C(n, 1);
+    return EntityTransform_constructFromName(n, 1);
 }
-static inline void startChild(Child *c, Name n) { func_0020B498(c, n); }
-
-static inline int Equal(u128 a, u128 b)
-{
-    s128 packed = m2c_ee_ppach(0, m2c_ee_pceqw(a, b));
-    int result;
-    /* matching device: reduce the packed mask in a general purpose register. */
-    asm("nor %0,$0,%1\n\tsltiu %0,%0,1" : "=r"(result) : "r"(packed));
-    return result;
-}
+static inline void startChild(Child *c, Name n) { Camera_construct_base(c, n); }
 
 static inline bool present(const Name &key)
 {
-    bool same = Equal(key.lo, 0) && Equal(key.hi, 0);
+    bool same = emptyName(key.lo) && emptyName(key.hi);
     return !same;
 }
 
@@ -157,48 +149,48 @@ extern "C" void StationCameraEntity_construct(StationCameraEntity *self, const S
     Entity_construct_base(self, D_0071C980, 0x340, &settings->name, 5);
     *(const char **)self = StationCameraEntity_vtable;
     self->settings = *settings;
-    func_00379864((Entry *)&self->transform);
+    EntityTransform_construct((Entry *)&self->transform);
     self->f2F0 = basis;
     Timer_set(&self->time, 0);
     self->sectors.begin = 0;
     self->sectors.end = 0;
     self->sectors.limit = 0;
     self->frames = 0;
-    func_0037D5C0(self->messages);
+    MessagePipe_construct(self->messages);
     self->escaping = false;
     (Entry &)self->transform = locate(self->settings.place);
     ((Entry &)self->transform).scale = m2c_ee_vec4_bits(5, 5, 5, 1);
     void *manager = ::operator new(4);
-    func_00378AEC(manager, self);
+    EntityStateMachineHandle_construct(manager, self);
     self->states = manager;
     State *listener = (State *)::operator new(sizeof(State));
     EntityState_construct_base(listener, Octaword_fromText(D_0071C990));
-    listener->vt = VWaitingForTouchState_006B6E30_vtable;
+    listener->vt = StationCamera_VWaitingForTouchState_vtable;
     Timer_set(&listener->timer, 0);
     EntityStateMachine_change(self->states, listener);
-    func_0037C384(self);
-    self->settings.timeEnabled = func_0037B960(D_0071C9A8, 0);
-    self->settings.timeDisabled = func_0037B960(D_0071C9B8, 0);
+    luaParam_setNamespaceFromEntity(self);
+    self->settings.timeEnabled = luaParam_getNumber(D_0071C9A8, 0);
+    self->settings.timeDisabled = luaParam_getNumber(D_0071C9B8, 0);
     Child *left = (Child *)::operator new(sizeof(Child));
     startChild(left, self->settings.name);
-    left->vt = D_006B6E68;
-    func_00379864(&left->entry);
+    left->vt = StationCamera_vtable;
+    EntityTransform_construct(&left->entry);
     self->camera = left;
     left->pos = ((Entry &)self->transform).pos;
-    left->dir = (u128)self->f2F0;
-    left->origin = (u128)self->f2F0;
-    func_0020B8F0(left);
-    (u128 &)self->eye = ((Entry &)self->transform).pos;
-    (u128 &)self->look = (u128)self->f2F0;
+    left->dir = self->f2F0;
+    left->origin = self->f2F0;
+    cameras_add(left);
+    self->eye = ((Entry &)self->transform).pos;
+    self->look = self->f2F0;
     Child *right = (Child *)::operator new(sizeof(Child));
-    func_0020B498(right, Octaword_fromText(D_0071C9C8));
-    right->vt = D_006B6E68;
-    func_00379864(&right->entry);
+    Camera_construct_base(right, Octaword_fromText(D_0071C9C8));
+    right->vt = StationCamera_vtable;
+    EntityTransform_construct(&right->entry);
     self->secondCamera = right;
     right->pos = ((Entry &)self->transform).pos;
-    right->dir = (u128)self->f2F0;
-    right->origin = (u128)self->f2F0;
-    func_0020B8F0(right);
+    right->dir = self->f2F0;
+    right->origin = self->f2F0;
+    cameras_add(right);
     for (int i = 0; i < 8; ++i) {
         f32 *x = angleX(self->settings, i);
         f32 *y = angleY(self->settings, i);
@@ -213,6 +205,6 @@ extern "C" void StationCameraEntity_construct(StationCameraEntity *self, const S
         item->valid = present(*n);
         item->weight = *weight;
         item->pos = e.pos;
-        func_00611970(&self->sectors.begin, &item);
+        vector_pushBack_StationCameraEntitySector(&self->sectors.begin, &item);
     }
 }

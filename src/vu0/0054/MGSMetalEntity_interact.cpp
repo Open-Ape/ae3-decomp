@@ -1,29 +1,28 @@
 #include "game/entity/MGSMetalEntity.h"
 #include "m2c_ee_packed.h"
+#include "game/entity/parts.h"
 
 typedef simd::Octaword Name;
 typedef float Vec __attribute__((vector_size(16)));
 struct Matrix;
 struct Entry { Entity *actor; s32 part; };
 struct Results { Entry *items; s32 count; u8 pad[8]; };
-struct Receiver { void (**vt)(Receiver *, const Matrix &, s32); };
 extern "C" {
 extern const char D_006FB480[], D_006FB490[];
-extern const s128 D_006FB470;
+extern const s128 D_006FB470; /* "force" */
 void Octaword_fromText(Name *, const char *) throw();
-void func_00441F40(Matrix *) throw();
-void *func_00268AA4(void *);
+void Matrix_construct(Matrix *) throw();
+void *Model_getMarks(void *);
 /* matching device: pointer parameters instead of integers. */
-s32 func_002564AC(void *, const Name &, Matrix *);
+s32 LocatorSet_getMatrixByName(void *, const Name &, Matrix *);
 /* matching device: vector and pointer parameters for the full sweep call. */
-void func_0028565C(Results *, Vec, Vec, f32, MGSMetalEntity *, s32);
-void func_0044BE94(Results *);
+void FoundObjects_constructInCapsule(Results *, Vec, Vec, f32, MGSMetalEntity *, s32);
+void EntityHitList_destruct(Results *);
 /* matching device: integer result here. */
-s32 func_002C5EC0(s128 *, s128);
+s32 mgsMetal_findPlayerPush(s128 *, s128);
 Entity *getPlayer();
 void MGSMetalEntity_interact(MGSMetalEntity *);
 }
-
 
 /* matching device: the same matrix with every row accessed as a plain quadword, so its stores do not wait
    for other loads. */
@@ -45,16 +44,16 @@ static inline Vec ahead(const Matrix &m, f32 length) { return add(m.w, scale(m.z
 
 static inline void find(Matrix &out, Matrix &m, void *model, const Name &name)
 {
-    void *skeleton = func_00268AA4(model);
-    func_00441F40(&m);
-    func_002564AC(skeleton, name, &m);
+    void *skeleton = Model_getMarks(model);
+    Matrix_construct(&m);
+    LocatorSet_getMatrixByName(skeleton, name, &m);
     out = m;
 }
 
 /* An identity rotation and a position. */
 static inline void translation(Rows &out, Rows &m, s128 t)
 {
-    func_00441F40((Matrix *)&m);
+    Matrix_construct((Matrix *)&m);
     s128 zero = 0;
     s128 row = m2c_ee_pcpyud(m2c_ee_pcpyud(zero, m2c_ee_prot3w((s128)unit)), zero);
     s128 x = m2c_ee_prot3w(row);
@@ -84,24 +83,24 @@ void MGSMetalEntity_interact(MGSMetalEntity *self)
     Name *cursor;
     MGSMetalBody *body = &self->body;
     if (self->body.options & 1) {
-        func_00441F40(&first);
+        Matrix_construct(&first);
         Octaword_fromText(&name, D_006FB480);
         find(first, second, self->body.model, name);
         Vec start = ahead(first, 20.0f);
         Octaword_fromText(&name, D_006FB490);
         find(first, second, self->body.model, name);
-        func_0028565C(&hits, start, ahead(first, 20.0f), 15.0f, self, 4);
+        FoundObjects_constructInCapsule(&hits, start, ahead(first, 20.0f), 15.0f, self, 4);
         for (s32 i = 0; i < hits.count; ++i) {
             Entity *actor = hits.items[i].actor;
             s32 part = hits.items[i].part;
-            *(s128 *)&message.direction = raw(scale(body->direction, 5.0f));
-            *(s128 *)&message.position = (s128)start;
+            message.direction = raw(scale(body->direction, 5.0f));
+            message.position = (s128)start;
             message.power = 40.0f;
             message.kind = 0;
             message.serial = body->attackSerial;
             actor->onHit(self, part, &message);
         }
-        func_0044BE94(&hits);
+        EntityHitList_destruct(&hits);
     }
 
     for (s32 i = 0; i < 2; ++i) {
@@ -112,28 +111,28 @@ void MGSMetalEntity_interact(MGSMetalEntity *self)
         ++cursor;
         Octaword_fromText(cursor, D_006FB490);
         ++cursor;
-        func_00441F40(&second);
+        Matrix_construct(&second);
         find(second, first, body->model, base[i]);
         Vec start = second.w;
-        func_0028565C(&hits, start, ahead(second, 23.0f), 9.0f, self, 4);
+        FoundObjects_constructInCapsule(&hits, start, ahead(second, 23.0f), 9.0f, self, 4);
         for (s32 j = 0; j < hits.count; ++j) {
             Entity *actor = hits.items[j].actor;
             /* The original takes the part from the outer index. */
             s32 part = hits.items[i].part;
-            *(s128 *)&message.direction = ((Rows &)second).z;
-            *(s128 *)&message.position = (s128)start;
+            message.direction = ((Rows &)second).z;
+            message.position = (s128)start;
             message.power = 20.0f;
             message.kind = 0;
             message.serial = body->attackSerial;
             actor->onHit(self, part, &message);
         }
-        func_0044BE94(&hits);
+        EntityHitList_destruct(&hits);
     }
 
-    if (func_002C5EC0((s128 *)cursor, (s128)body->position)) {
+    if (mgsMetal_findPlayerPush((s128 *)cursor, body->position)) {
         Entity *player = getPlayer();
-        Receiver *receiver = (Receiver *)player->query(D_006FB470);
+        ForcePart *force = (ForcePart *)player->query(D_006FB470);
         translation((Rows &)second, (Rows &)first, local.position);
-        receiver->vt[0](receiver, second, 3);
+        force->push(second, 3);
     }
 }

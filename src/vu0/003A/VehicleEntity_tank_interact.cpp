@@ -100,12 +100,12 @@ struct VehicleEntity_tank {
 
 extern "C" {
 extern const u128 D_0071FCC0;
-void func_0029023C(Hit *, Vec, Vec, s32, s32, s32);
-void func_0028552C(List *, u128, f32, void *, u8);
-void func_0044BE94(List *);
-s32 *func_00238BF8(u128);
+void LineHit_construct(Hit *, Vec, Vec, s32, s32, s32);
+void FoundObjects_constructInSphere(List *, u128, f32, void *, u8);
+void EntityHitList_destruct(List *);
+s32 *attrVolumes_find(u128);
 void *getPlayer();
-void func_00441F40(Matrix *);
+void Matrix_construct(Matrix *);
 }
 
 extern "C" void VehicleEntity_tank_interact(VehicleEntity_tank *self)
@@ -114,32 +114,32 @@ extern "C" void VehicleEntity_tank_interact(VehicleEntity_tank *self)
     Matrix joint;
     List near, far;
 
-    func_0029023C(&ground, (Vec)self->position, add((Vec)self->position, vec4(0.0f, -5.0f, 0.0f, 0.0f)), 0, 0, 0);
+    LineHit_construct(&ground, (Vec)self->position, add((Vec)self->position, vec4(0.0f, -5.0f, 0.0f, 0.0f)), 0, 0, 0);
     if (ground.hit && ground.object) {
-        func_00441F40(&joint);
+        Matrix_construct(&joint);
         if (ground.object->findJoint(D_0071FCC0, &joint)) {
             Vec moved = transformPoint(joint, (Vec)self->position);
             self->position = (u128)moved;
         }
     }
 
-    func_0028552C(&near, self->position, 8.0f, self, 1);
+    FoundObjects_constructInSphere(&near, self->position, 8.0f, self, 1);
     for (s32 i = 0; i < near.count;) {
         Object *object = near.entries[i].object;
         s32 id = near.entries[i++].id;
         object->notify(self, 0, id, self->position);
     }
 
-    s32 *zone = func_00238BF8(self->position);
+    s32 *zone = attrVolumes_find(self->position);
     if (self->busy) {
-        func_0028552C(&far, self->position, 10.0f, self, 1);
+        FoundObjects_constructInSphere(&far, self->position, 10.0f, self, 1);
         for (s32 i = 0; i < far.count;) {
             Object *object = far.entries[i].object;
             void *source = getPlayer();
             s32 id = far.entries[i++].id;
             object->notify(source, 0, id, self->target);
         }
-        func_0044BE94(&far);
+        EntityHitList_destruct(&far);
     }
 
     if (zone) {
@@ -148,5 +148,5 @@ extern "C" void VehicleEntity_tank_interact(VehicleEntity_tank *self)
     } else if (Lane(&self->position, 1) < -500.0f) {
         self->active = 0;
     }
-    func_0044BE94(&near);
+    EntityHitList_destruct(&near);
 }

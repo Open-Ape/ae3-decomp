@@ -3,7 +3,7 @@
 void *_Znwj(u32);
 s32 Octaword_fromText();
 void EntityState_construct_base();
-void func_003781D0();
+void EntityState_changeTo();
 void Timer_set(void *, f32);
 void Timer_advance(void *, f32);
 f32 Timer_get(void *);
@@ -24,6 +24,6 @@ void State_omen_onUpdate(void *arg0) {
         M2C_FIELD(temp_s0, M2C_UNK **, 0) = &State_falling_vtable;
         Timer_set((u8 *)temp_s0 + 0x40, 0.0f);
         M2C_FIELD(temp_s0, s8 *, 0x44) = 0;
-        func_003781D0(arg0, temp_s0);
+        EntityState_changeTo(arg0, temp_s0);
     }
 }

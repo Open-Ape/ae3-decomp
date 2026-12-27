@@ -10,7 +10,7 @@ extern const volatile u128 vectorQuantizationTable[] __asm__("D_0069E5A0");
 int DIntr(void);
 int EIntr(void);
 
-void setD4_CHCR_004128A8(u32 control)
+void setD4_CHCR_ipuInit(u32 control)
 {
     int enabled = DIntr();
     REG32(0x1000f590) = REG32(0x1000f520) | 0x10000;
@@ -31,7 +31,7 @@ static inline void waitForIpu(void)
 
 void sceIpuInit(void)
 {
-    setD4_CHCR_004128A8(1);
+    setD4_CHCR_ipuInit(1);
     IPU_CONTROL = 0x40000000;
     waitForIpu();
     IPU_COMMAND = 0;

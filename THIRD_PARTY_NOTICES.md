@@ -36,12 +36,16 @@ Their original sources are here because they compile to the game's code. The cha
   - **libsupc++** of GCC 3.2, in `src/lib/libsupcxx-3.2/`. Unmodified, except for `eh_personality.cpp`: it comes from
     the earlier revision `1bc59af5` ([gcc-mirror](https://github.com/gcc-mirror/gcc)) and is adapted.
   - **libstdc++** of GCC 3.2, in `src/lib/libstdcxx-3.2/` and `include/libstdcxx/`. Four sources are unmodified, and so
-    are the headers except for `basic_ios.h`, `ios_base.h`, `cpu_limits.h`, `sstream` and those that GCC's build
-    generates (`c++config.h`, `gthr*.h`). The headers in `include/libstdcxx-ee-file/`, `-ee-locale/` and `-ee-stream/`
-    and `ee-file/basic_file_stdio.cpp` come from the revisions `1bc59af5` and `c7bbe0c4` and are adapted to the library
-    in the game. The other sources in the folder are written for this project and use these headers or repeat parts of
-    them. Many headers also carry the permissive notices of Hewlett-Packard and Silicon Graphics, and
+    are the headers except for `basic_ios.h`, `ios_base.h`, `cpu_limits.h`, `sstream`, `unwind-pe.h` (one function has
+    another name) and those that GCC's build generates (`c++config.h`, `gthr*.h`). The headers in
+    `include/libstdcxx-ee-file/`, `-ee-locale/`, `-ee-stream/`, `-ee-string/` and `ee-file/basic_file_stdio.cpp` come
+    from the revisions `1bc59af5` and `c7bbe0c4` and are adapted to the library in the game. The other sources in the
+    folder are written for this project and use these headers or repeat parts of them. Many headers also carry the permissive notices of Hewlett-Packard and Silicon Graphics, and
     `boost_concept_check.h` carries that of Jeremy Siek (Boost).
+
+The game's memory allocator (`src/game/system/dlmalloc_heap.c`) is Doug Lea's
+[malloc](http://gee.cs.oswego.edu/dl/html/malloc.html), version 2.7, which is in the public domain. It is reconstructed
+from the game, with the names of the original source.
 
 Some other sources repeat small parts of newlib, libgcc and libstdc++, where the game's copy of a function does not
 come from the unchanged file (for example in `src/lib/libc/` and the container templates in `src/cpp/`). The licenses

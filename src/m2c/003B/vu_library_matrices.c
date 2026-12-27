@@ -17,12 +17,14 @@ void identity(Matrix out)
     __asm__ volatile("sqc2 $vf7, 0(%0)" : : "r"(out) : "memory");
 }
 
-void func_003BD318(Matrix out)
+/* Sets a matrix to the identity, from which rotations and view matrices are built. */
+void vu0_setIdentityMatrix(Matrix out)
 {
     identity(out);
 }
 
-void func_003BDCA0(Matrix out)
+/* Sets a matrix to the identity; the view matrix is built from it. */
+void I3dMatrix_setIdentity(Matrix out)
 {
     identity(out);
 }
@@ -47,12 +49,14 @@ void translate(Matrix out, const Matrix in, const Vector offset)
     __asm__ volatile("sqc2 $vf5, 48(%0)" : : "r"(out) : "memory");
 }
 
-void func_003BD500(Matrix out, const Matrix in, const Vector offset)
+/* Moves a matrix by an offset; the directions stay as they are. */
+void vu0_translateMatrix(Matrix out, const Matrix in, const Vector offset)
 {
     translate(out, in, offset);
 }
 
-void func_003BDF70(Matrix out, const Matrix in, const Vector offset)
+/* Moves a matrix by an offset; the directions stay as they are. */
+void I3dMatrix_translate(Matrix out, const Matrix in, const Vector offset)
 {
     translate(out, in, offset);
 }
@@ -81,22 +85,27 @@ void scale_matrix(Matrix out, const Matrix in, const Vector scale, int affine)
     __asm__ volatile("sqc2 $vf4, 48(%0)" : : "r"(out) : "memory");
 }
 
-void func_003BD8C0(Matrix out, const Matrix in, const Vector scale)
+/* Multiplies the four rows of a matrix by x, y, z and w of a vector, so the offset is scaled too. No caller. */
+void vu0_scaleMatrixRows(Matrix out, const Matrix in, const Vector scale)
 {
     scale_matrix(out, in, scale, 0);
 }
 
-void func_003BE370(Matrix out, const Matrix in, const Vector scale)
+/* Multiplies each of the four rows of a matrix by one component of a vector, the translation by w. Second copy of the
+ * same code in this library. */
+void I3dMatrix_scaleRows(Matrix out, const Matrix in, const Vector scale)
 {
     scale_matrix(out, in, scale, 0);
 }
 
-void func_003BD8F8(Matrix out, const Matrix in, const Vector scale)
+/* Scales the three axes of a matrix and keeps its offset. No caller in the game. */
+void vu0_scaleMatrixAxes(Matrix out, const Matrix in, const Vector scale)
 {
     scale_matrix(out, in, scale, 1);
 }
 
-void func_003BE3A8(Matrix out, const Matrix in, const Vector scale)
+/* Scales the three axes of a matrix by x, y and z and keeps its translation. */
+void I3dMatrix_scaleAxes(Matrix out, const Matrix in, const Vector scale)
 {
     scale_matrix(out, in, scale, 1);
 }
@@ -139,12 +148,14 @@ void inverse_rigid(Matrix out, const Matrix in)
     __asm__ volatile("sqc2 $vf4, 48(%0)" : : "r"(out) : "memory");
 }
 
-void func_003BD5D8(Matrix out, const Matrix in)
+/* Calculates the inverse of a matrix that only rotates and moves, faster than the general way. No caller in the game. */
+void vu0_invertRigidMatrix(Matrix out, const Matrix in)
 {
     inverse_rigid(out, in);
 }
 
-void func_003BE048(Matrix out, const Matrix in)
+/* Calculates the inverse of a matrix that only rotates and moves, faster than the general way. No caller in the game. */
+void I3dMatrix_invertRigid(Matrix out, const Matrix in)
 {
     inverse_rigid(out, in);
 }

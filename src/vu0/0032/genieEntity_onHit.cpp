@@ -2,13 +2,14 @@
 #include "game/entity/genieEntity.h"
 #include "m2c_ee_packed.h"
 #include "random_range.h"
+#include "name_compare.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 /* matching device: vf0.w provides the numerator for the reciprocal square root. */
 register Vec unit asm("vf0");
 
 extern "C" {
-extern f32 D_00635484;
+extern f32 game_pictureRate;
 }
 
 namespace {
@@ -45,7 +46,7 @@ static inline s128 setY(s128 v, f32 y)
 
 static inline s32 frames(f32 count)
 {
-    return (s32)(D_00635484 * count * 0.016666666f);
+    return (s32)(game_pictureRate * count * 0.016666666f);
 }
 
 static inline Vec setYv(Vec v, f32 y)
@@ -92,30 +93,30 @@ static inline f32 smaller(f32 a, f32 b)
 extern "C" {
 extern const s128 D_0070C9E0, D_0070C9F0, D_0070CA00;
 extern const char D_0070CA10[];
-extern f32 D_00635484;
-s32 func_002216C0(Entity *);
-s32 func_0044BE58(GenieHits *, const Hit *);
-void func_0032AA58(genieEntity *, f32);
-f32 func_003317FC(f32);
-s128 func_0047DACC(s128, f32);
-void func_00355A50(s128 *, s128, f32);
-void func_003319A4(GenieVectorTrack *, s128, Curve, f32);
+extern f32 game_pictureRate;
+s32 isSlingshot(Entity *);
+s32 boss_HitHistory_isNew(GenieHits *, const Hit *);
+void genieEntity_leave(genieEntity *, f32);
+f32 easeInOutEarly(f32);
+s128 Vector_withHeight(s128, f32);
+void Heading_turnTo(s128 *, s128, f32);
+void VectorTween_start(GenieVectorTrack *, s128, Curve, f32);
 void Octaword_fromText(Name *, const char *);
-void *func_00165494(void *, s128 *, Vec, Vec, Vec);
-s32 func_00246370();
-void func_002464B0(void *, s32, f32, f32);
+void *effects_playAlong(void *, s128 *, Vec, Vec, Vec);
+s32 colorFlash_getWhiteKeys();
+void boss_ColorFlash_start(void *, s32, f32, f32);
 
 /* Handles a hit: returns 0 when it is ignored and 1 when it was taken. */
 s32 genieEntity_onHit(genieEntity *self, Entity *source, s32, const Hit *hit)
 {
     GenieHits *ring;
     s32 state;
-    if (source == self || source->kind == 2 || func_002216C0(source) ||
-        !func_0044BE58(ring = &self->hits, hit) || (state = self->mode) == 0 || state == 2)
+    if (source == self || source->kind == 2 || isSlingshot(source) ||
+        !boss_HitHistory_isNew(ring = &self->hits, hit) || (state = self->mode) == 0 || state == 2)
         return 0;
-    if (m2c_ee_eq128(hit->kind, D_0070C9E0) || m2c_ee_eq128(hit->kind, D_0070C9F0) ||
-        m2c_ee_eq128(hit->kind, D_0070CA00)) {
-        func_0032AA58(self, 0.5f);
+    if (sameName(hit->kind, D_0070C9E0) || sameName(hit->kind, D_0070C9F0) ||
+        sameName(hit->kind, D_0070CA00)) {
+        genieEntity_leave(self, 0.5f);
         return 1;
     }
     s32 light = 0;
@@ -128,10 +129,10 @@ s32 genieEntity_onHit(genieEntity *self, Entity *source, s32, const Hit *hit)
     /* matching device: empty; both order the vector setup and the index load after the first quadword. */
     asm("" : "+r"(high) : "m"(self->hits.next));
     asm("" : "=m"(self->hits.next) : "m"(*(Words *)&ring->entry[0]));
-    *(s128 *)&entry->position = *(const s128 *)&hit->position;
+    entry->position.quad = hit->position;
     *(Tail *)&entry->power = *(const Tail *)&hit->power;
     s32 index = self->hits.next;
-    s128 position = *(s128 *)&self->path.value;
+    s128 position = self->path.value;
     f32 height = self->height.value;
     Vec base = (Vec)setY(position, height);
     s128 low = m2c_ee_ppacw_bits(16.0f, no);
@@ -157,7 +158,7 @@ s32 genieEntity_onHit(genieEntity *self, Entity *source, s32, const Hit *hit)
     s128 spot = owner->position;
     f32 first = smaller(zero, third);
     self->shake.time = first;
-    Curve curve = func_003317FC;
+    Curve curve = easeInOutEarly;
     self->shake.value = amount;
     self->shake.duration = third;
     self->shake.curve = curve;
@@ -176,17 +177,17 @@ s32 genieEntity_onHit(genieEntity *self, Entity *source, s32, const Hit *hit)
     Vec target = (Vec)m2c_ee_por(0, at);
     /* matching device: empty; keeps the store of the start value before the call. */
     asm("" : "+f"(zero) : "m"(self->shake.start));
-    Vec here = (Vec)func_0047DACC(position, height);
+    Vec here = (Vec)Vector_withHeight(position, height);
     if (length(__builtin_mips5900_vsub(15, target, here, here)) < 30.0f) {
         height = self->height.value;
-        here = (Vec)func_0047DACC((s128)self->path.value, height);
+        here = (Vec)Vector_withHeight(self->path.value, height);
         Vec turn = __builtin_mips5900_vsub(15, here, target, target);
         turn = normalize((Vec)setY((s128)turn, zero));
-        func_00355A50((s128 *)&self->forward, (s128)turn, 12.566369f);
+        Heading_turnTo((s128 *)&self->forward, (s128)turn, 12.566369f);
     }
     if (!light) {
         self->velocity.value = __builtin_mips5900_vmulf(15, away, 0.7f, away);
-        func_003319A4(&self->velocity, 0, curve, 0.4f);
+        VectorTween_start(&self->velocity, 0, curve, 0.4f);
         Handle handle;
         Name name;
         f32 scale = randomRange(1.7f, 2.0f);
@@ -194,12 +195,12 @@ s32 genieEntity_onHit(genieEntity *self, Entity *source, s32, const Hit *hit)
         s128 low = m2c_ee_ppacw_bits(scale, scale);
         s128 high = m2c_ee_ppacw_bits(zero, scale);
         s128 size = m2c_ee_ppacw(high, low);
-        func_00165494(&handle, (s128 *)&name.lo, (Vec)middle, (Vec)size, away);
+        effects_playAlong(&handle, (s128 *)&name.lo, (Vec)middle, (Vec)size, away);
         self->mode = 8;
-        self->wait = (s32)(D_00635484 * 24.499998f * 0.016666666f);
+        self->wait = (s32)(game_pictureRate * 24.499998f * 0.016666666f);
     }
     void *model = ((ModelLink *)self->model)->model->target;
-    func_002464B0(model, func_00246370(), 1.0f, 0.35f);
+    boss_ColorFlash_start(model, colorFlash_getWhiteKeys(), 1.0f, 0.35f);
     self->idle = zero;
     return 1;
 }

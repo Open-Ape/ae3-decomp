@@ -11,22 +11,17 @@ static inline __attribute__((always_inline)) Node *advance(List *list, Node *nod
 
 using namespace CircularList;
 
-extern "C" Node *func_004A916C(List *list, Node *node) {
+/* The handler behind the given one, the first one for 0, and 0 behind the last one. */
+extern "C" Node *DemoChunkHandlerRing_next(List *list, Node *node) {
     return advance(list, node);
 }
 
-extern "C" Node *func_00508684(List *list, Node *node) {
+/* The stream behind the given one, the first one for 0, and 0 behind the last one. */
+extern "C" Node *DemoStreamRing_next(List *list, Node *node) {
     return advance(list, node);
 }
 
-extern "C" Node *func_005086D4(List *list, Node *node) {
-    return advance(list, node);
-}
-
-extern "C" Node *func_00519620(List *list, Node *node) {
-    return advance(list, node);
-}
-
-extern "C" Node *func_0057F1E4(List *list, Node *node) {
+/* The stream behind the given one, the first one for 0, and 0 behind the last one. */
+extern "C" Node *IpicStreamRing_next(List *list, Node *node) {
     return advance(list, node);
 }

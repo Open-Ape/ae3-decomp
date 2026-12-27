@@ -1,4 +1,4 @@
-// _Unwind_RaiseException_Phase2 (libgcc unwind.inc, GCC 3.2 -O2): phase-2 unwind loop. func_00428B28 = abort.
+// _Unwind_RaiseException_Phase2 (libgcc unwind.inc, GCC 3.2 -O2): phase-2 unwind loop. abort = abort.
 #include "common.h"
 
 typedef u64 _Unwind_Word;
@@ -31,7 +31,7 @@ typedef struct {
 
 _Unwind_Reason_Code uw_frame_state_for(struct _Unwind_Context *context, _Unwind_FrameState *fs);
 void uw_update_context(struct _Unwind_Context *context, _Unwind_FrameState *fs);
-void func_00428B28(void) __attribute__((noreturn));
+void abort(void) __attribute__((noreturn));
 
 static inline _Unwind_Word uw_identify_context(struct _Unwind_Context *context)
 {
@@ -62,7 +62,7 @@ _Unwind_Reason_Code _Unwind_RaiseException_Phase2(struct _Unwind_Exception *exc,
         }
 
         if (match_handler)
-            func_00428B28();
+            abort();
 
         uw_update_context(context, &fs);
     }

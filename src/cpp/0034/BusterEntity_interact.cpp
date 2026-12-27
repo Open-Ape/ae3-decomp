@@ -1,5 +1,6 @@
 #include "game/entity/BusterEntity.h"
 #include "m2c_ee_packed.h"
+#include "game/entity/parts.h"
 
 namespace {
 
@@ -14,27 +15,24 @@ struct Descriptor;
 }
 
 extern "C" {
-void func_0031AD24(Params *);
-void func_0031AE68(Descriptor *, const Name *, const Params *);
+void MotionPart_construct(Params *);
+void MotionClip_construct(Descriptor *, const Name *, const Params *);
 }
 
 namespace {
 
 struct Params {
     f32 a, b, c;
-    Params() { func_0031AD24(this); }
+    Params() { MotionPart_construct(this); }
 };
 struct Descriptor {
     Name name;
     f32 params[3];
     u8 pad[0x14];
-    Descriptor(const Name &n, const Params &p) { func_0031AE68(this, &n, &p); }
+    Descriptor(const Name &n, const Params &p) { MotionClip_construct(this, &n, &p); }
 };
 struct Control { u8 pad[0x40]; s32 enabled; };
 struct Node { u8 pad[0x140]; Control *control; };
-struct Player;
-struct PlayerMethods { u8 pad[0x14]; void (*place)(Player *, s32, const Matrix *); };
-struct Player { PlayerMethods *vt; };
 
 /* The search volume: a point, a direction and four shape values. */
 struct Cone {
@@ -59,18 +57,18 @@ struct Link { u8 pad[8]; s32 id; };
 }
 
 extern "C" {
-extern f32 D_00635484;
-extern const s128 D_00712A50;
+extern f32 game_pictureRate;
+extern const s128 D_00712A50; /* "main_player" */
 extern const char D_00712A60[], D_00712A68[];
 extern const Matrix D_00697C40;
-s32 func_003531A4(Targets *, const Cone *, s32, s32);
+s32 AimList_findTargets(Targets *, const Cone *, s32, s32);
 Entity *getPlayer();
-s32 func_00350970();
-s32 func_00350988();
-Name func_00350C18(const char *, s32, s32, const char *);
-void *func_0031B15C(s32);
-Node *func_0031AF8C(void *, Descriptor *, s32, f32);
-void func_0026B524(void *, s32);
+s32 player_getCharacter();
+s32 player_getCostume();
+Name playerFile_make(const char *, s32, s32, const char *);
+void *MotionPlayer_clearQueue(s32);
+Node *MotionPlayer_queueMotion(void *, Descriptor *, s32, f32);
+void Model_setContext(void *, s32);
 
 /* Starts the object once: looks for targets in front of it, places the player, starts its timer and shows it. */
 void BusterEntity_interact(BusterEntity *self)
@@ -81,7 +79,7 @@ void BusterEntity_interact(BusterEntity *self)
     Body *body = ((Holder *)self->owner)->body;
     Cone cone;
     /* The position with its Y word replaced by the height. */
-    s128 low, point = *(s128 *)&self->path.value;
+    s128 low, point = self->path.value;
     f32 height = self->height.value;
     s128 upper = m2c_ee_pcpyud(point, point);
     /* matching device: replace the Y word without converting the float; the result reuses the point's register. */
@@ -99,18 +97,18 @@ void BusterEntity_interact(BusterEntity *self)
     cone.angle = 3.1415923f;
     cone.height = 16.0f;
     targets->type = 18;
-    func_003531A4(targets, &cone, one, one);
+    AimList_findTargets(targets, &cone, one, one);
     if (body->targets->count <= 0)
         return;
-    Player *player = (Player *)getPlayer()->query(D_00712A50);
-    player->vt->place(player, 0, &D_00697C40);
-    self->countdown = (s32)(D_00635484 * 60.499996f * 0.016666666f);
-    s32 index = func_00350970();
+    MainPlayerPart *player = (MainPlayerPart *)getPlayer()->query(D_00712A50);
+    player->virtual_14(0, &D_00697C40);
+    self->countdown = (s32)(game_pictureRate * 60.499996f * 0.016666666f);
+    s32 index = player_getCharacter();
     Name name;
-    name = func_00350C18(D_00712A68, index, func_00350988(), D_00712A60);
+    name = playerFile_make(D_00712A68, index, player_getCostume(), D_00712A60);
     Descriptor desc(name, Params());
-    func_0031AF8C(func_0031B15C(((Link *)self->model.player)->id), &desc, 0, 1.0f)->control->enabled = one;
-    func_0026B524(self->model.model, 13);
+    MotionPlayer_queueMotion(MotionPlayer_clearQueue(((Link *)self->model.player)->id), &desc, 0, 1.0f)->control->enabled = one;
+    Model_setContext(self->model.model, 13);
     self->runsAlways = true;
     self->model.visible = true;
     self->model.remaining = 0;

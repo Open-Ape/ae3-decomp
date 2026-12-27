@@ -1,8 +1,0 @@
-#include "common.h"
-#include "m2c_macros.h"
-
-void *func_0041B800(M2C_UNK);
-
-void func_002478C0(void **arg0) {
-    *arg0 = func_0041B800(2);
-}

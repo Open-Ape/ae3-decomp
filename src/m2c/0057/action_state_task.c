@@ -2,13 +2,13 @@
 typedef struct { int first, second; } State;
 typedef struct { void *vt; int actor; State state; void *task; int pad; unsigned char flag; char gap[7]; void *value; } Action;
 typedef struct { void *vt; int actor; State state; int first; void *second; void *value; } Task;
-extern const State D_007085C8, D_00708600;
-extern char D_006B16A0[];
+extern const State monkey_RouteProcess_Step_ChooseNextPoint, D_00708600;
+extern char monkey_RouteAmbushProcess_vtable[];
 void *_Znwj(unsigned);
-int func_003161B8(void **, int, int, int);
-int func_00316174(void *, int);
+int monkeyTask_update(void **, int, int, int);
+int monkeyProcess_update(void *, int);
 
-int func_00577FA0(Action *p, int arg)
+int monkey_RouteProcess_ambush(Action *p, int arg)
 {
     int actor = p->actor;
     State init;
@@ -19,7 +19,7 @@ int func_00577FA0(Action *p, int arg)
         task->second = 0;
         task->first = 0;
         task->value = value;
-        task->vt = D_006B16A0;
+        task->vt = monkey_RouteAmbushProcess_vtable;
         init = D_00708600;
         task->state.first = init.first;
         task->state.second = init.second;
@@ -28,14 +28,14 @@ int func_00577FA0(Action *p, int arg)
             (*(void (***)(void *))old)[1](old);
         p->task = task;
     }
-    if (func_003161B8(&p->task, arg, 0, 0)) {
+    if (monkeyTask_update(&p->task, arg, 0, 0)) {
         State copy, next;
-        next = D_007085C8;
+        next = monkey_RouteProcess_Step_ChooseNextPoint;
         p->state.first = next.first;
         copy.first = next.first;
         p->state.second = next.second;
         copy.second = next.second;
-        return func_00316174(p, arg);
+        return monkeyProcess_update(p, arg);
     }
     return 0;
 }

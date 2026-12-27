@@ -1,11 +1,11 @@
 extern "C" {
 extern char LaserState_vtable[];
-void func_00378190(void *) throw();
+void EntityState_destruct_base(void *) throw();
 }
 
 struct Base {
     void *table;
-    ~Base() { func_00378190(this); }
+    ~Base() { EntityState_destruct_base(this); }
 };
 
 struct LaserState : Base {

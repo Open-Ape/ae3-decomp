@@ -1,5 +1,6 @@
 /* matching device: -mvu0-use-vf1-vf31 enables the VU0 moves in the translation matrix. */
 #include "m2c_ee_packed.h"
+#include "game/entity/parts.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 /* matching device: vf0 supplies the homogeneous origin. */
@@ -13,8 +14,7 @@ struct Matrix {
 struct Block { s128 rows[4]; };
 
 /* Layouts inferred from the calls and field accesses. Names are guesses. */
-struct Pipe;
-struct Entry { Pipe *(**table)(Entry *, s128); };
+struct MessagePipePart;
 struct Body {
     u8 pad0[0x400];
     Name name;
@@ -25,7 +25,7 @@ struct Owner {
     u8 pad0[0x14];
     Body *body;
 };
-struct EntityState {
+struct StateBase {
     const void *table;
     u8 pad4[0x3C];
     bool active;
@@ -47,20 +47,20 @@ extern const char D_0071B1A8[]; /* waiting_ */
 extern const char D_0071B2B8[]; /* warpout */
 extern const char State_waiting_for_inrange_vtable[];
 void Timer_advance(f32 *, f32);
-void func_0037A450(s128 *, f32, f32);
-void func_00441F40(Matrix *);
-Entry *func_0032D214();
-void func_0037C7DC(Pipe *);
-s32 func_0037E45C(const Name *, const Name *);
+void shortShake_getOffset(s128 *, f32, f32);
+void Matrix_construct(Matrix *);
+Entity *getGenie();
+void MajinPipe_sendWarpout(MessagePipePart *);
+s32 messagePipe_sendToEntity(const Name *, const Name *);
 void Octaword_fromText(Name *, const char *);
-void EntityState_construct_base(EntityState *, const Name &);
+void EntityState_construct_base(StateBase *, const Name &);
 void Timer_set(f32 *, f32);
-void func_003781D0(State_included *, EntityState *);
+void EntityState_changeTo(State_included *, StateBase *);
 }
 
 static inline void translate(Matrix &out, Matrix &m, s128 position)
 {
-    func_00441F40(&m);
+    Matrix_construct(&m);
     Vec w;
     w = __builtin_mips5900_vmove(7, (Vec)position, w);
     w = __builtin_mips5900_vmove(8, unit, w);
@@ -78,28 +78,28 @@ static inline void translate(Matrix &out, Matrix &m, s128 position)
     out.w = m.w;
 }
 
-static inline Pipe *findPipe()
+static inline MessagePipePart *findPipe()
 {
-    Entry *entry = func_0032D214();
-    return entry ? entry->table[2](entry, D_0071B9C0) : 0;
+    Entity *entry = getGenie();
+    return entry ? (MessagePipePart *)entry->query(D_0071B9C0) : 0;
 }
 
 static inline void wait(State_included *self)
 {
-    EntityState *next = (EntityState *)::operator new(sizeof(EntityState));
+    StateBase *next = (StateBase *)::operator new(sizeof(StateBase));
     Name name;
     Octaword_fromText(&name, D_0071B1A8);
     EntityState_construct_base(next, name);
     next->table = State_waiting_for_inrange_vtable;
     Timer_set(&next->timer, 0.0f);
     next->active = false;
-    func_003781D0(self, next);
+    EntityState_changeTo(self, next);
 }
 
 extern "C" void State_included_onUpdate(State_included *self)
 {
     Timer_advance(&self->timer, 1.0f);
-    func_0037A450(&self->offset, self->timer, 0.5f);
+    shortShake_getOffset(&self->offset, self->timer, 0.5f);
     Body *body = self->owner->body;
     Matrix m, work;
     translate(m, work, self->offset);
@@ -112,12 +112,12 @@ extern "C" void State_included_onUpdate(State_included *self)
         return;
     }
     if (self->timer > 1.0f) {
-        func_0037C7DC(findPipe());
+        MajinPipe_sendWarpout(findPipe());
         Name name = self->owner->body->name;
         {
             Name key;
             Octaword_fromText(&key, D_0071B2B8);
-            func_0037E45C(&name, &key);
+            messagePipe_sendToEntity(&name, &key);
         }
         wait(self);
     }

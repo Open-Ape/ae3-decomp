@@ -1,19 +1,11 @@
 /* matching device: -mvu0-use-vf1-vf31 enables the VU0 vector operations. */
 #include "game/entity/BreakableEntity.h"
 #include "m2c_ee_packed.h"
+#include "name_compare.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 /* matching device: vf0 supplies the origin and unit W. */
 register Vec unit asm("vf0");
-
-static inline s32 equalWords(s128 a, s128 b)
-{
-    u64 inverse = ~(u64)m2c_ee_ppach(0, m2c_ee_pceqw(a, b));
-    s32 result;
-    /* matching device: reduce the packed comparison to a single flag. */
-    asm("sltiu %0,%1,1" : "=r"(result) : "r"(inverse));
-    return result;
-}
 
 struct Name {
     s128 lo, hi;
@@ -23,7 +15,7 @@ struct Name {
 
 typedef s128 Row;
 struct Matrix;
-extern "C" void func_00441F40(Matrix *) throw();
+extern "C" void Matrix_construct(Matrix *) throw();
 struct Rows {
     Vec x, y, z, w;
     Rows() {}
@@ -37,7 +29,7 @@ struct Rows {
 };
 struct Matrix {
     Row x, y, z, w;
-    Matrix() throw() { func_00441F40(this); }
+    Matrix() throw() { Matrix_construct(this); }
     Matrix(const Rows &m) : x((s128)m.x), y((s128)m.y), z((s128)m.z), w((s128)m.w) {}
     Matrix(s128 a, s128 b, s128 c, s128 d) { z = c;
     w = d;
@@ -49,26 +41,26 @@ struct Quad { s128 x, y, z, w; };
 struct Model { u8 pad[0x30]; bool visible; };
 
 extern "C" {
-void func_00381ACC(void *);
-void func_005C2D2C(BreakableEntity *);
-void func_005C2C78(BreakableEntity *);
-void func_00379EF8(BreakableEntityTransform *, s128, u8);
-Matrix func_005C2DB8(BreakableEntity *);
-const Matrix &func_0037A1CC(BreakableEntityTransform *);
-Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
-void func_00267F8C(Model *, const Matrix &);
-u8 func_00381AB0(void *);
+void EntitySwitches_takeMessages(void *);
+void BreakableEntity_takeMessages(BreakableEntity *);
+void BreakableEntity_updateInView(BreakableEntity *);
+void EntityTransform_drawBox(BreakableEntityTransform *, s128, u8);
+Matrix BreakableEntity_getSnapMatrix(BreakableEntity *);
+const Matrix &EntityTransform_makeMatrix(BreakableEntityTransform *);
+Matrix *Matrix_multiply(Matrix *, const Matrix *, const Matrix *);
+void Model_setMatrix(Model *, const Matrix &);
+u8 EntitySwitches_isDisplayOn(void *);
 void Timer_advance(f32 *, f32);
-s32 func_002799C4(void *, s128);
+s32 ZoneTracker_update(void *, s128);
 void EntityStateMachine_preDraw(void *);
-void func_00377EF8(void *, Matrix *);
-void func_00377E78(void *);
+void InfTransmitter_setMatrix(void *, Matrix *);
+void InfTransmitter_transmit(void *);
 }
 
 static inline Matrix operator*(const Matrix &a, const Matrix &b)
 {
     Matrix r;
-    func_00441F70(&r, &a, &b);
+    Matrix_multiply(&r, &a, &b);
     return r;
 }
 
@@ -128,7 +120,7 @@ static inline void draw(BreakableEntity *self)
     Vec w = (Vec)M(self->world).w;
     Drawn copy(x, y, z, w);
     Model *p = (Model *)self->model;
-    func_00267F8C(p, (const Matrix &)copy);
+    Model_setMatrix(p, (const Matrix &)copy);
 }
 static inline bool place(BreakableEntity *self)
 {
@@ -149,15 +141,15 @@ static inline bool place(BreakableEntity *self)
     r.y = y;
     r.z = z;
     r.w = w;
-    (s128 &)self->position = q;
+    self->position = q;
     return picked;
 }
 
 static inline bool free(BreakableEntity *self)
 {
     bool empty = false;
-    if (equalWords(self->settings.parent.lo, 0))
-        empty = equalWords(self->settings.parent.hi, 0);
+    if (emptyName(self->settings.parent.lo))
+        empty = emptyName(self->settings.parent.hi);
     return empty;
 }
 
@@ -168,7 +160,7 @@ static inline bool finished(BreakableEntity *self)
     bool empty = false;
     p.v[0] = 0;
     p.v[1] = 0;
-    if (equalWords(self->settings.brokenAnimation.lo, p.v[0])) empty = equalWords(self->settings.brokenAnimation.hi, p.v[1]);
+    if (sameName(self->settings.brokenAnimation.lo, p.v[0])) empty = sameName(self->settings.brokenAnimation.hi, p.v[1]);
     return empty;
 }
 
@@ -185,7 +177,7 @@ static inline void resetScale(BreakableEntity *self, f32 zero)
     if (finished(self))
         {
         s128 pair = m2c_ee_ppacw_bits(zero, zero);
-        (s128 &)self->transform.scale = m2c_ee_ppacw(pair, pair);
+        self->transform.scale = m2c_ee_ppacw(pair, pair);
     }
 }
 inline void *operator new(__SIZE_TYPE__, void *place) throw() { return place; }
@@ -198,13 +190,12 @@ static inline bool finishedFirst(BreakableEntity *self)
        wait for the name load that follows them. */
     new (&p.v[0]) Clear();
     new (&p.v[1]) Clear();
-    s128 equal = m2c_ee_pceqw(self->settings.brokenAnimation.lo, p.v[0]);
-    u64 inverse = ~(u64)m2c_ee_ppach(0, equal);
+    u64 inverse = nameDifference(self->settings.brokenAnimation.lo, p.v[0]);
     /* matching device: a fixed register keeps the comparison out of the branch. */
     register s64 same asm("t7") = !inverse;
     bool empty = false;
     if (same)
-        empty = equalWords(self->settings.brokenAnimation.hi, p.v[1]);
+        empty = sameName(self->settings.brokenAnimation.hi, p.v[1]);
     return empty;
 }
 static inline void resetScaleFirst(BreakableEntity *self, f32 zero)
@@ -212,39 +203,39 @@ static inline void resetScaleFirst(BreakableEntity *self, f32 zero)
     if (finishedFirst(self))
         {
         s128 pair = m2c_ee_ppacw_bits(zero, zero);
-        (s128 &)self->transform.scale = m2c_ee_ppacw(pair, pair);
+        self->transform.scale = m2c_ee_ppacw(pair, pair);
     }
 }
 
 extern "C" void BreakableEntity_preDraw(BreakableEntity *self)
 {
-    func_00381ACC(&self->visibility);
-    func_005C2D2C(self);
+    EntitySwitches_takeMessages(&self->visibility);
+    BreakableEntity_takeMessages(self);
     if (!self->started)
         self->started = true;
-    func_005C2C78(self);
+    BreakableEntity_updateInView(self);
     f32 zero = 0;
     s128 xy = m2c_ee_ppacw_bits(1.0f, 1.0f);
     s128 zw = m2c_ee_ppacw_bits(1.0f, zero);
-    func_00379EF8(&self->transform, m2c_ee_ppacw(zw, xy), 0);
+    EntityTransform_drawBox(&self->transform, m2c_ee_ppacw(zw, xy), 0);
 
     if (!self->trigger.on) {
         if (!free(self))
-            M(self->world) = func_005C2DB8(self) * translation((s128 &)self->swing) * func_0037A1CC(&self->local) * *(Matrix *)self->base;
+            M(self->world) = BreakableEntity_getSnapMatrix(self) * translation(self->swing) * EntityTransform_makeMatrix(&self->local) * *(Matrix *)self->base;
         else
-            M(self->world) = func_0037A1CC(&self->transform) * translation((s128 &)self->swing) * func_0037A1CC(&self->local) * *(Matrix *)self->base;
+            M(self->world) = EntityTransform_makeMatrix(&self->transform) * translation(self->swing) * EntityTransform_makeMatrix(&self->local) * *(Matrix *)self->base;
     } else if (!free(self)) {
         resetScaleFirst(self, zero);
-        Matrix scale = scaling((s128 &)self->transform.scale);
-        M(self->world) = func_005C2DB8(self) * scale * *(Matrix *)self->base;
+        Matrix scale = scaling(self->transform.scale);
+        M(self->world) = BreakableEntity_getSnapMatrix(self) * scale * *(Matrix *)self->base;
     } else {
         resetScale(self, zero);
-        M(self->world) = func_0037A1CC(&self->transform) * *(Matrix *)self->base;
+        M(self->world) = EntityTransform_makeMatrix(&self->transform) * *(Matrix *)self->base;
     }
 
     draw(self);
     bool picked = place(self);
-    if (!shown(self, picked) || self->hidden || !func_00381AB0(&self->visibility)) {
+    if (!shown(self, picked) || self->hidden || !EntitySwitches_isDisplayOn(&self->visibility)) {
         ((Model *)self->model)->visible = false;
     } else if (!self->blinks) {
         ((Model *)self->model)->visible = true;
@@ -253,10 +244,10 @@ extern "C" void BreakableEntity_preDraw(BreakableEntity *self)
         ((Model *)self->model)->visible = self->blinkTime <= 0.1f;
     }
     if (self->region)
-        self->regionState = func_002799C4(self->region, (s128 &)self->position);
+        self->regionState = ZoneTracker_update(self->region, self->position);
     self->trigger.on = self->trigger.next;
     self->touched = false;
     EntityStateMachine_preDraw(self->states);
-    func_00377EF8(self->transmitter, (Matrix *)self->targetMatrix);
-    func_00377E78(self->transmitter);
+    InfTransmitter_setMatrix(self->transmitter, (Matrix *)self->targetMatrix);
+    InfTransmitter_transmit(self->transmitter);
 }

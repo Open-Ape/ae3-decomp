@@ -1,11 +1,11 @@
 #ifndef DATA_SELECT_H
 #define DATA_SELECT_H
 
-/* DataSelect: the six places for saved games in the menu of the memory card, for C and C++. func_00532014 sets it up,
-   func_00530C7C moves the choice, and func_00530544 shows what is in the chosen saved game.
+/* DataSelect: the six places for saved games in the menu of the memory card, for C and C++. DataSelect_open sets it up,
+   DataSelect_update moves the choice, and DataSelect_updatePlayInfo shows what is in the chosen saved game.
 
-   The name is from the game's own debug text "void <unnamed>::DataSelect::updatePlayInfo()" (func_00530544). The names
-   of the members are inferred: from what func_0053141C hands to func_00532014, and from the parts of the pictures, such
+   The name is from the game's own debug text "void <unnamed>::DataSelect::updatePlayInfo()" (DataSelect_updatePlayInfo). The names
+   of the members are inferred: from what MemoryCardMenu_open hands to DataSelect_open, and from the parts of the pictures, such
    as "per%03d". */
 
 #include "mc_access.h"
@@ -30,7 +30,7 @@ typedef struct DataSelect {
 #endif
 
 #ifdef __cplusplus
-    void updatePlayInfo() __asm__("func_00530544");
+    void updatePlayInfo() __asm__("DataSelect_updatePlayInfo");
 #endif
 } DataSelect;
 

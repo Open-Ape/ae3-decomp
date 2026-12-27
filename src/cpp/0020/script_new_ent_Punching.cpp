@@ -19,8 +19,8 @@ Key script_getName(void *, int, const char *, const char *);
 Key script_getNameOr(void *, int, const char *, Key);
 u8 script_getFlag(void *, int, const char *, u8);
 f32 script_getNumber(void *, int, const char *, f32);
-void func_004E08C0(void *);
-int func_00381D50(void *);
+void PunchingEntitySettings_construct(void *);
+int PunchingEntity_create(void *);
 extern char D_006E0AB8[];
 extern char D_006E0AC0[];
 extern char D_006E0C48[];
@@ -35,7 +35,7 @@ extern char D_006E0FE0[];
 void script_new_ent_Punching(void *state)
 {
     u8 data[0x80];
-    func_004E08C0(data);
+    PunchingEntitySettings_construct(data);
     FIELD(Key, 0x20) = script_getName(state, 2, D_006E0AB8, 0);
     FIELD(Key, 0x40) = script_getName(state, 2, D_006E0AC0, 0);
     FIELD(s32, 0x60) = script_getNumber(state, 2, D_006E0C48, 0);
@@ -46,6 +46,6 @@ void script_new_ent_Punching(void *state)
     FIELD(f32, 0x74) = script_getNumber(state, 2, D_006E0FC8, FIELD(f32, 0x74));
     FIELD(f32, 0x78) = script_getNumber(state, 2, D_006E0FD8, FIELD(f32, 0x78));
     FIELD(f32, 0x7C) = script_getNumber(state, 2, D_006E0FE0, FIELD(f32, 0x7C));
-    func_00381D50(data);
+    PunchingEntity_create(data);
 }
 }

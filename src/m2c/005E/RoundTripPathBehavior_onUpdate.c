@@ -12,16 +12,16 @@ typedef struct {
 void Timer_set(f32 *, f32);
 f32 Timer_get(f32 *);
 void Timer_advance(f32 *, f32);
-void func_0037FAF0(void *, f32);
-f32 func_0037FE68(void *);
-f32 func_00380030(void **);
-s32 func_0038003C(void *);
+void PathMotion_moveToTime(void *, f32);
+f32 PathMotion_getLength(void *);
+f32 PathMotion_getSpeed(void **);
+s32 PathMotion_isStartAllowed(void *);
 
 void RoundTripPathBehavior_onUpdate(RoundTripPathBehavior *self)
 {
     switch (self->stage) {
     case 0:
-        if (func_0038003C(self->object))
+        if (PathMotion_isStartAllowed(self->object))
             self->stage = 1;
         break;
     case 1:
@@ -31,9 +31,9 @@ void RoundTripPathBehavior_onUpdate(RoundTripPathBehavior *self)
         break;
     case 2: {
         f32 current;
-        Timer_advance(&self->value, func_00380030(self->object));
+        Timer_advance(&self->value, PathMotion_getSpeed(self->object));
         current = Timer_get(&self->value);
-        if (func_0037FE68(self->object) < current) {
+        if (PathMotion_getLength(self->object) < current) {
             f32 zero;
             self->stage = 3;
             Timer_set(&zero, 0.0f);
@@ -47,7 +47,7 @@ void RoundTripPathBehavior_onUpdate(RoundTripPathBehavior *self)
             self->stage = 4;
         break;
     case 4:
-        Timer_advance(&self->value, -func_00380030(self->object));
+        Timer_advance(&self->value, -PathMotion_getSpeed(self->object));
         if (self->value < 0.0f) {
             f32 zero;
             Timer_set(&zero, 0.0f);
@@ -56,5 +56,5 @@ void RoundTripPathBehavior_onUpdate(RoundTripPathBehavior *self)
         }
         break;
     }
-    func_0037FAF0(self->object, self->value);
+    PathMotion_moveToTime(self->object, self->value);
 }

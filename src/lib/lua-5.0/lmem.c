@@ -65,7 +65,7 @@ void *luaM_growaux (lua_State *L, void *block, int *size, int size_elems,
 
 
 /* ae3-decomp: added in the game (see l_realloc above) */
-int func_003EAF48 (void) {
+int luaMem_getAllocatedBytes (void) {
   return D_0072C600;
 }
 

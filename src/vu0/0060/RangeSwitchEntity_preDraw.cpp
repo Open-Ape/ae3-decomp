@@ -1,27 +1,16 @@
 /* matching device: -mvu0-use-vf1-vf31 enables the vector transforms. */
 #include "game/entity/RangeSwitchEntity.h"
 #include "m2c_ee_packed.h"
+#include "name_compare.h"
+#include "game/entity/parts.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 /* matching device: vf0 supplies the homogeneous origin (0, 0, 0, 1). */
 register Vec unit asm("vf0");
 
-static inline s32 Eq128(s128 a, s128 b)
-{
-    u64 different = ~(u64)m2c_ee_ppach(0, m2c_ee_pceqw(a, b));
-    s32 result;
-    /* matching device: test all four packed lanes with one unsigned comparison. */
-    __asm__("sltiu %0,%1,1" : "=r"(result) : "r"(different));
-    return result;
-}
-
 static inline s32 IsZero(s128 a, s128 b = 0)
 {
-    s128 equal = m2c_ee_pceqw(a, b);
-    s32 result;
-    /* matching device: reduce all four comparison masks to a scalar flag. */
-    __asm__("ppach %0,$0,%1\n\tnor %0,$0,%0\n\tsltiu %0,%0,1" : "=r"(result) : "r"(equal));
-    return result;
+    return sameNameAsm2(a, b);
 }
 
 /* Names are compared as two consecutive 16-byte values. */
@@ -33,7 +22,7 @@ struct None {
 
 struct Name {
     s128 lo, hi;
-    bool operator==(const Name &o) const { return Eq128(lo, o.lo) && Eq128(hi, o.hi); }
+    bool operator==(const Name &o) const { return sameName(lo, o.lo) && sameName(hi, o.hi); }
     bool operator!=(const Name &o) const { return !(*this == o); }
 };
 
@@ -43,7 +32,6 @@ struct Matrix {
 } __attribute__((aligned(16)));
 
 struct Rows { s128 row[4]; };
-struct Value { u8 pad[4]; bool set; };
 struct Model { u8 pad[0x30]; bool active; };
 struct Switch { s32 words[4]; };
 
@@ -52,45 +40,45 @@ struct Switch { s32 words[4]; };
 extern "C" {
 extern const char D_0071B5A0[], D_0071B5B0[], D_0071B5C8[], D_0071B5D8[], D_0071B5E8[], D_0071B5F8[], D_0071B590[],
     D_0071B608[], D_0071B618[], D_0071B100[], D_0071B198[];
-extern s128 D_0071B200;
-void func_00381ACC(Switch *);
-s32 func_00381A78(Switch *);
-s32 func_00381A94(Switch *);
-s32 func_00381AB0(Switch *);
+extern s128 D_0071B200; /* "Trigger" */
+void EntitySwitches_takeMessages(Switch *);
+s32 EntitySwitches_isSensorOn(Switch *);
+s32 EntitySwitches_isCollisionOn(Switch *);
+s32 EntitySwitches_isDisplayOn(Switch *);
 Name Octaword_fromText(const char *);
-void func_00441F40(Matrix *);
-Matrix *func_00359E74(Matrix *, s128);
-void func_0028572C(s32, s128, const Matrix &, s128, void *, s32);
+void Matrix_construct(Matrix *);
+Matrix *Matrix_fromQuaternion(Matrix *, s128);
+void collision_addBox(s32, s128, const Matrix &, s128, void *, s32);
 void EntityStateMachine_preDraw(void *);
-void func_0026B5B4(Matrix *, Model *, s32);
-Matrix *func_0037A1CC(void *);
-void func_00441F70(Matrix *, const Matrix *, const Matrix *);
-void func_00267F8C(Model *, Matrix *);
-Entity *entities_find_0020B150(const Name *);
-s128 func_0035A17C(const Name *);
-void *func_00268A50(Model *);
-void func_002460A0(void *, void *);
-void *func_002689F8(Model *);
-void func_00285C44(void *, void *, s32, s32);
+void Model_getDrawMatrix(Matrix *, Model *, s32);
+Matrix *EntityTransform_makeMatrix(void *);
+void Matrix_multiply(Matrix *, const Matrix *, const Matrix *);
+void Model_setMatrix(Model *, Matrix *);
+Entity *entities_findByName(const Name *);
+s128 quadword_fromText(const Name *);
+void *Model_getCollision(Model *);
+void ModelCollision_submit(void *, void *);
+void *Model_getShapes(Model *);
+void SensorSet_submit(void *, void *, s32, s32);
 s32 isDebugDisplayOn();
-void func_00285C7C(void *, s32);
-void func_00384EF8(void *, Matrix *, void *);
-void func_00383024(void *);
+void SensorSet_draw(void *, s32);
+void TrapShadow_draw(void *, Matrix *, void *);
+void SnapPlayer_preDraw(void *);
 }
 
-static inline bool named(const RangeSwitchEntity *self, const Name &o) { return Eq128(self->settings.touchMeaning.lo, o.lo) && Eq128(self->settings.touchMeaning.hi, o.hi); }
-static inline bool inState(const RangeSwitchEntity *self, const Name &o) { return Eq128(self->settings.state.lo, o.lo) && Eq128(self->settings.state.hi, o.hi); }
-static inline bool seenBy(const RangeSwitchEntity *self, const Name &o) { return Eq128(self->settings.visibleTrigger.lo, o.lo) && Eq128(self->settings.visibleTrigger.hi, o.hi); }
+static inline bool named(const RangeSwitchEntity *self, const Name &o) { return sameName(self->settings.touchMeaning.lo, o.lo) && sameName(self->settings.touchMeaning.hi, o.hi); }
+static inline bool inState(const RangeSwitchEntity *self, const Name &o) { return sameName(self->settings.state.lo, o.lo) && sameName(self->settings.state.hi, o.hi); }
+static inline bool seenBy(const RangeSwitchEntity *self, const Name &o) { return sameName(self->settings.visibleTrigger.lo, o.lo) && sameName(self->settings.visibleTrigger.hi, o.hi); }
 static inline bool seenBy(const RangeSwitchEntity *self, const None &o) { return IsZero(self->settings.visibleTrigger.lo, (s128)o.q[0]) && IsZero(self->settings.visibleTrigger.hi, (s128)o.q[1]); }
 static inline bool named(const RangeSwitchEntity *self, const None &o) { return IsZero(self->settings.touchMeaning.lo, (s128)o.q[0]) && IsZero(self->settings.touchMeaning.hi, (s128)o.q[1]); }
 static inline bool unseenBy(const RangeSwitchEntity *self, const None &o) { return !seenBy(self, o); }
 static inline bool isRoot(const RangeSwitchEntity *self) { return IsZero(self->settings.parent.lo) && IsZero(self->settings.parent.hi); }
-static inline bool powered(RangeSwitchEntity *self, s32 on) { return on && func_00381AB0((Switch *)&self->activity); }
-static inline s32 unlocked(RangeSwitchEntity *self, Value *value)
+static inline bool powered(RangeSwitchEntity *self, s32 on) { return on && EntitySwitches_isDisplayOn((Switch *)&self->activity); }
+static inline s32 unlocked(RangeSwitchEntity *self, TriggerPart *value)
 {
     s32 on = 0;
-    if (value->set)
-        on = func_00381AB0((Switch *)&self->activity) != 0;
+    if (value->on)
+        on = EntitySwitches_isDisplayOn((Switch *)&self->activity) != 0;
     return on;
 }
 static inline void show(RangeSwitchEntity *self, s32 on)
@@ -99,7 +87,7 @@ static inline void show(RangeSwitchEntity *self, s32 on)
         ((Model *)self->model)->active = powered(self, on);
 }
 
-extern "C" s32 func_006058FC(RangeSwitchEntity *);
+extern "C" s32 RangeSwitchEntity_needsCollision(RangeSwitchEntity *);
 
 static inline Vec transform(Vec x, Vec y, Vec z, Vec w, Vec p)
 {
@@ -114,27 +102,27 @@ static inline bool findMatrix(Entity *object, u128 point, Matrix *out) { return 
 static inline Matrix rotation(s128 q)
 {
     Matrix tmp;
-    func_00441F40(&tmp);
-    return *func_00359E74(&tmp, q);
+    Matrix_construct(&tmp);
+    return *Matrix_fromQuaternion(&tmp, q);
 }
 
 static inline void multiply(Matrix *out, const Matrix &a, const Matrix &b)
 {
-    func_00441F40(out);
-    func_00441F70(out, &a, &b);
+    Matrix_construct(out);
+    Matrix_multiply(out, &a, &b);
 }
 
 extern "C" void RangeSwitchEntity_preDraw(RangeSwitchEntity *self)
 {
     self->touched = false;
     ++self->frames;
-    if (self->trigger.always)
+    if (self->trigger.fixed)
         self->trigger.on = 1;
     else
         self->trigger.on = self->trigger.next;
-    func_00381ACC((Switch *)&self->activity);
-    s32 ready = func_006058FC(self);
-    if (func_00381A78((Switch *)&self->activity) && ready) {
+    EntitySwitches_takeMessages((Switch *)&self->activity);
+    s32 ready = RangeSwitchEntity_needsCollision(self);
+    if (EntitySwitches_isSensorOn((Switch *)&self->activity) && ready) {
         Name *name = (Name *)&self->settings.touchMeaning;
         /* The name constructors are conditional even though the final result is discarded. */
 #ifdef VERSION_SCPS_15096
@@ -162,7 +150,7 @@ extern "C" void RangeSwitchEntity_preDraw(RangeSwitchEntity *self)
         if (*name != Octaword_fromText(D_0071B5C8)) {
             if (self->settings.box) {
                 if (!inState(self, Octaword_fromText(D_0071B100)))
-                    func_0028572C(1, *(s128 *)&self->boxPosition, rotation(*(s128 *)&self->boxRotation), (s128)self->boxSize, self, 0);
+                    collision_addBox(1, self->boxPosition, rotation(self->boxRotation), (s128)(Vec &)self->boxSize, self, 0);
             }
         }
     }
@@ -171,7 +159,7 @@ extern "C" void RangeSwitchEntity_preDraw(RangeSwitchEntity *self)
     EntityStateMachine_preDraw(self->extraStates);
     if (inState(self, Octaword_fromText(D_0071B198))) {
         Matrix m;
-        func_0026B5B4(&m, (Model *)self->model, 0);
+        Model_getDrawMatrix(&m, (Model *)self->model, 0);
         self->position = transform(m.row(0), m.row(1), m.row(2), m.row(3), unit);
     } else {
         self->position = transform(((Matrix *)self->world)->row(0), ((Matrix *)self->world)->row(1), ((Matrix *)self->world)->row(2), ((Matrix *)self->world)->row(3), unit);
@@ -180,7 +168,7 @@ extern "C" void RangeSwitchEntity_preDraw(RangeSwitchEntity *self)
         Name *parent = (Name *)&self->settings.parent;
         if (isRoot(self)) {
             Matrix m;
-            multiply(&m, *(Matrix *)self->world, *func_0037A1CC(&self->start));
+            multiply(&m, *(Matrix *)self->world, *EntityTransform_makeMatrix(&self->start));
             /* matching device: the volatile read keeps the first row load ahead of the other three. */
             s128 x = *(volatile s128 *)&m;
             s128 y = ((Rows &)m).row[1];
@@ -190,32 +178,32 @@ extern "C" void RangeSwitchEntity_preDraw(RangeSwitchEntity *self)
             ((Rows *)self->modelMatrix)->row[1] = y;
             ((Rows *)self->modelMatrix)->row[2] = z;
             ((Rows *)self->modelMatrix)->row[3] = w;
-            func_00267F8C((Model *)self->model, &m);
+            Model_setMatrix((Model *)self->model, &m);
         } else {
-            Entity *node = entities_find_0020B150(parent);
+            Entity *node = entities_findByName(parent);
             if (node) {
                 Matrix m;
-                func_00441F40(&m);
-                if (findMatrix(node, func_0035A17C((Name *)&self->settings.parentPoint), &m)) {
-                    func_00267F8C((Model *)self->model, &m);
+                Matrix_construct(&m);
+                if (findMatrix(node, quadword_fromText((Name *)&self->settings.parentPoint), &m)) {
+                    Model_setMatrix((Model *)self->model, &m);
                     *(Matrix *)self->world = m;
                 }
             }
         }
-        show(self, func_00381AB0((Switch *)&self->activity));
+        show(self, EntitySwitches_isDisplayOn((Switch *)&self->activity));
         Name *visibility = (Name *)&self->settings.visibleTrigger;
         if (unseenBy(self, None()))
-            show(self, unlocked(self, (Value *)entities_find_0020B150(visibility)->query(D_0071B200)));
-        if (ready && func_00381A94((Switch *)&self->activity))
-            func_002460A0(func_00268A50((Model *)self->model), self);
-        if (func_00381A78((Switch *)&self->activity) && ready) {
-            func_00285C44(func_002689F8((Model *)self->model), self, -1, 0);
+            show(self, unlocked(self, (TriggerPart *)entities_findByName(visibility)->query(D_0071B200)));
+        if (ready && EntitySwitches_isCollisionOn((Switch *)&self->activity))
+            ModelCollision_submit(Model_getCollision((Model *)self->model), self);
+        if (EntitySwitches_isSensorOn((Switch *)&self->activity) && ready) {
+            SensorSet_submit(Model_getShapes((Model *)self->model), self, -1, 0);
             if (isDebugDisplayOn())
-                func_00285C7C(func_002689F8((Model *)self->model), -1);
+                SensorSet_draw(Model_getShapes((Model *)self->model), -1);
         }
     }
-    if (self->shapes && func_00381AB0((Switch *)&self->activity))
-        func_00384EF8(self->shapes, (Matrix *)self->world, self);
+    if (self->shapes && EntitySwitches_isDisplayOn((Switch *)&self->activity))
+        TrapShadow_draw(self->shapes, (Matrix *)self->world, self);
     if (self->snap)
-        func_00383024(self->snap);
+        SnapPlayer_preDraw(self->snap);
 }

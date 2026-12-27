@@ -1,0 +1,11 @@
+_ZN12MenuTaskListD2Ev = 0x0025B5F0; // type:func
+_ZN5TitleD2Ev = 0x0022E72C; // type:func
+_ZN5TitleD1Ev = 0x0022EA00; // type:func
+_ZN5TitleD0Ev = 0x0022ECD4; // type:func
+_ZTV5Title = 0x006AE780; // type:data
+_ZN12StatusEnergyC2Ev = 0x002A923C; // type:func
+_ZN12StatusEnergyC1Ev = 0x002A982C; // type:func
+_ZN12StatusEnergyD2Ev = 0x002A9E1C; // type:func
+_ZN12StatusEnergyD1Ev = 0x002A9E90; // type:func
+_ZZ9debugDrawvE4draw = 0x0072C6E0; // type:data
+_ZGVZ9debugDrawvE4draw = 0x0072C6C8; // type:data

@@ -27,17 +27,17 @@ struct Header {
 struct Owner;
 
 extern "C" {
-void func_00441F40(void *);
-void func_00441F70(Matrix *, const Rows *, const Matrix *);
-Matrix *func_00359E74(Matrix *, s128);
-s32 func_002789F8(Owner *, const s128 *, const Matrix *, v4sf);
-void func_00279438(Owner **);
+void Matrix_construct(void *);
+void Matrix_multiply(Matrix *, const Rows *, const Matrix *);
+Matrix *Matrix_fromQuaternion(Matrix *, s128);
+s32 SceneZonesImpl_add(Owner *, const s128 *, const Matrix *, v4sf);
+void SceneZones_numberAndLink(Owner **);
 }
 
 static inline Rows Translate(s128 t)
 {
     Rows m;
-    func_00441F40(&m);
+    Matrix_construct(&m);
     v4sf w;
     w = __builtin_mips5900_vmove(7, (v4sf)t, w);
     w = __builtin_mips5900_vmove(8, vz, w);
@@ -56,25 +56,26 @@ static inline Rows Translate(s128 t)
 static inline Matrix operator*(const Rows &a, const Matrix &b)
 {
     Matrix r;
-    func_00441F40(&r);
-    func_00441F70(&r, &a, &b);
+    Matrix_construct(&r);
+    Matrix_multiply(&r, &a, &b);
     return r;
 }
 
-extern "C" void func_0027947C(Owner **self, Header *header)
+/* Reads the zones of a stage from an RSV file: name, position, rotation and size of each box. */
+extern "C" void SceneZones_load(Owner **self, Header *header)
 {
     if ((header->magic & 0xFFFFFF) != 0x565352)
         return;
     Record *record = header->records;
     for (s32 i = 0; i < header->count; i++) {
         Matrix rotation, placement;
-        func_00441F40(&rotation);
-        func_00441F40(&placement);
-        func_00359E74(&rotation, record->rotation);
+        Matrix_construct(&rotation);
+        Matrix_construct(&placement);
+        Matrix_fromQuaternion(&rotation, record->rotation);
         placement = Translate(record->position) * rotation;
         v4sf half = __builtin_mips5900_vmulf(15, record->size, 0.5f, record->size);
-        func_002789F8(*self, record->name, &placement, half);
+        SceneZonesImpl_add(*self, record->name, &placement, half);
         record++;
     }
-    func_00279438(self);
+    SceneZones_numberAndLink(self);
 }

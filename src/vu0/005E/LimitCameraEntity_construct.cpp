@@ -1,6 +1,7 @@
 /* matching device: -mvu0-use-vf1-vf31 for the initial position. */
 #include "game/entity/LimitCameraEntity.h"
 #include "m2c_ee_packed.h"
+#include "name_compare.h"
 
 typedef simd::Octaword Name;
 typedef LimitCameraEntityTransform Entry;
@@ -15,28 +16,19 @@ struct Record {
 };
 extern "C" {
 extern const char D_00719330[], LimitCameraEntity_vtable[];
-extern void *D_00649D60;
+extern void *stagePlaceholders;
 /* The lookup passes the key in a1 and returns a record pointer in v0. */
-Record *func_0027240C(void *, const Name *);
-void func_0037D5C0(void *);
+Record *PlaceholderTable_find(void *, const Name *);
+void MessagePipe_construct(void *);
 void Entity_construct_base(LimitCameraEntity *, const char *, s32, const void *, s32);
-void func_00379864(Entry *);
+void EntityTransform_construct(Entry *);
 void Timer_set(f32 *, f32);
-void func_00379B9C(Entry *, const Name &, s32);
-}
-
-static inline s32 Zero(u128 n)
-{
-    s128 mask = m2c_ee_ppach(0, m2c_ee_pceqw(n, 0));
-    s32 result;
-    /* matching device: reduce the packed equality mask to a boolean. */
-    __asm__("nor %0,$0,%1\n\tsltiu %0,%0,1" : "=r"(result) : "r"(mask));
-    return result;
+void EntityTransform_constructFromName(Entry *, const Name &, s32);
 }
 
 static inline bool Empty(LimitCameraEntity *self)
 {
-    return Zero(self->settings.place.lo) && Zero(self->settings.place.hi);
+    return sameNameAsm2(self->settings.place.lo, 0) && sameNameAsm2(self->settings.place.hi, 0);
 }
 
 extern "C" void LimitCameraEntity_construct(LimitCameraEntity *self, const LimitCameraEntitySettings *settings)
@@ -52,13 +44,13 @@ extern "C" void LimitCameraEntity_construct(LimitCameraEntity *self, const Limit
     self->started = 0;
     self->camera = 0;
     self->origin = basis;
-    func_00379864(&self->place);
-    func_0037D5C0(self->messages);
+    EntityTransform_construct(&self->place);
+    MessagePipe_construct(self->messages);
     self->hasArea = false;
     self->alike = false;
     self->placed = false;
     self->sensor = true;
-    Record *r = func_0027240C(D_00649D60, &self->settings.area);
+    Record *r = PlaceholderTable_find(stagePlaceholders, &self->settings.area);
     if (r) {
         u128 first = r->first;
         u128 second = r->second;
@@ -78,7 +70,7 @@ extern "C" void LimitCameraEntity_construct(LimitCameraEntity *self, const Limit
     __asm__("swc1 %1,%0" : "=m"(self->touchTime) : "f"(time));
     if (!Empty(self)) {
         name = self->settings.place;
-        func_00379B9C(&result, name, 1);
+        EntityTransform_constructFromName(&result, name, 1);
         self->place = result;
     }
 }

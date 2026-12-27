@@ -1,8 +1,8 @@
 #include "common.h"
 
 struct Name;
-struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);
-s128 *func_0041B800();
+struct Matrix_00277E6C Puppet_markMatrixByName(void *, const struct Name *);
+s128 *operator_new();
 void MGSRadarEntity_construct(void *, s32, s32, s32);
 
 s128 *MGSRadarEntity_create(s32 arg0, s32 arg1, s32 arg2) {
@@ -15,7 +15,7 @@ s128 *MGSRadarEntity_create(s32 arg0, s32 arg1, s32 arg2) {
     var_s1 = arg0;
     var_s2 = arg1;
     var_s3 = arg2;
-    temp_v0 = func_0041B800(0x130);
+    temp_v0 = operator_new(0x130);
     var_s0 = temp_v0;
     MGSRadarEntity_construct(temp_v0, var_s1, var_s2, var_s3);
     return var_s0;

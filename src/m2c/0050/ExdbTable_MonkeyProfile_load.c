@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_MonkeyProfile_load, ExdbTable_MonkeyProfile_vtable, ExdbMonkeyProfile_constructWithAllocator, ExdbMonkeyProfile_getTypeName)

@@ -1,26 +1,15 @@
 #include "common.h"
-#include "mmi.h"
+#include "name_compare.h"
 typedef unsigned int size_t;
 
 typedef float Vec __attribute__((vector_size(16)));
 /* matching device: vf0 supplies the constant vector (0, 0, 0, 1). */
 register Vec unit asm("vf0");
 
-typedef int Words __attribute__((vector_size(16)));
-/* The builtin compare can move between the stores that clear a name. */
-static inline s32 Zero(u128 a)
-{
-    Words t = __builtin_mips5900_pceqw((Words)a, (Words)(u128)0);
-    s32 r;
-    /* matching device: reduce the lane masks to one flag, which has no C form. */
-    __asm__("ppach %0,$0,%1\n\tnor %0,$0,%0\n\tsltiu %0,%0,1" : "=r"(r) : "r"(t));
-    return r;
-}
-
 struct Name {
     u128 v[2];
     Name() { v[0] = 0; v[1] = 0; }
-    bool empty() const { return Zero(v[0]) && Zero(v[1]); }
+    bool empty() const { return sameNameAsm2(v[0], 0) && sameNameAsm2(v[1], 0); }
 };
 
 struct Matrix {
@@ -64,11 +53,11 @@ inline void *operator new(size_t, void *p) throw() { return p; }
 
 struct Deque;
 extern "C" {
-u128 func_0035A17C(const char *);
-s32 func_0036252C(const void *, Vec, s32, s32, s32, s32, s32, f32);
-void func_00441F40(Matrix *);
-void func_005D78EC(Deque *, const s32 &);
-void func_005D7990(Deque *);
+u128 quadword_fromText(const char *);
+s32 sound_playAt(const void *, Vec, s32, s32, s32, s32, s32, f32);
+void Matrix_construct(Matrix *);
+void deque_pushFrontAux_SeHandle(Deque *, const s32 &);
+void deque_popBackAux_SeHandle(Deque *);
 }
 
 struct Deque {
@@ -82,7 +71,7 @@ struct Deque {
             new (start.cur - 1) s32(x);
             --start.cur;
         } else {
-            func_005D78EC(this, x);
+            deque_pushFrontAux_SeHandle(this, x);
         }
     }
     void pop_back()
@@ -90,7 +79,7 @@ struct Deque {
         if (finish.cur != finish.first)
             --finish.cur;
         else
-            func_005D7990(this);
+            deque_popBackAux_SeHandle(this);
     }
 };
 
@@ -113,40 +102,40 @@ struct Emitter {
     Events *events;
 };
 
-extern "C" void func_0037437C(Emitter *);
+extern "C" void SeEntityHolder_stopAll(Emitter *);
 
 /* The first half is read through the reference and the second through the list, which keeps retail's address order. */
 static inline bool same(const Events *events, s32 i, const Event &event, const Name &effect)
 {
-    return EQ128(event.effect.v[0], effect.v[0]) && EQ128(events->event[i].effect.v[1], effect.v[1]);
+    return sameName(event.effect.v[0], effect.v[0]) && sameName(events->event[i].effect.v[1], effect.v[1]);
 }
 
 // SeEntityHolder_kick: starts the requested effect for each matching event at the bone, or at the part when it has
-// no such bone, and drops the oldest id beyond six. func_0037437C stops all running effects, func_0035A17C packs the
-// bone text, func_0036252C starts an effect, func_005D78EC and func_005D7990 are deque::_M_push_front_aux and
+// no such bone, and drops the oldest id beyond six. SeEntityHolder_stopAll stops all running effects, quadword_fromText packs the
+// bone text, sound_playAt starts an effect, deque_pushFrontAux_SeHandle and deque_popBackAux_SeHandle are deque::_M_push_front_aux and
 // _M_pop_back_aux.
 extern "C" void SeEntityHolder_kick(Emitter *self, const Request *request, Node *node)
 {
     {
         Name zero;
         if (request->effect.empty())
-            func_0037437C(self);
+            SeEntityHolder_stopAll(self);
     }
 
     for (s32 i = 0; i < self->events->count; i++) {
         const Events *events = self->events;
         const Event &event = events->event[i];
         if (same(events, i, event, request->effect)) {
-            u128 bone = func_0035A17C(request->bone);
+            u128 bone = quadword_fromText(request->bone);
             Matrix matrix;
-            func_00441F40(&matrix);
+            Matrix_construct(&matrix);
             Vec position;
             if (node->vt->bone(node, bone, &matrix) & 0xFF)
                 position = matrix.transform(unit);
             else
                 position = node->position;
             Events *list = self->events;
-            list->running.push_front(func_0036252C(&list->event[i].effect, position, 0x40, 0x40, 0, 0, 0, 1.0f));
+            list->running.push_front(sound_playAt(&list->event[i].effect, position, 0x40, 0x40, 0, 0, 0, 1.0f));
             if (self->events->running.size() > 6)
                 self->events->running.pop_back();
         }

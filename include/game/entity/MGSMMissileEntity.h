@@ -3,19 +3,24 @@
 
 #include "game/entity.h"
 
-struct MGSMMissileHandle {
+typedef struct MGSMMissileHandle {
     s16 id, generation;
-};
+} MGSMMissileHandle;
 
 /* A homing missile of the metal boss. Size 0xF0. */
+#ifdef __cplusplus
 struct MGSMMissileEntity : Entity {
-    u8 pad58[8];
-    simd::Vector previous;      /* 0x60: where it was in the last frame */
-    simd::Vector current;       /* 0x70 */
-    simd::Vector direction;     /* 0x80 */
-    simd::Vector spread;        /* 0x90: how it misses the target, renewed every 0.4 seconds */
-    simd::Vector target;        /* 0xA0 */
-    simd::Vector ground;        /* 0xB0: below the target; the two marks are drawn there */
+#else
+typedef struct MGSMMissileEntity {
+    ENTITY_FIELDS
+#endif
+    u8 pad58[0x60 - 0x58];
+    SimdVector previous;        /* 0x60: where it was in the last frame */
+    SimdVector current;         /* 0x70 */
+    SimdVector direction;       /* 0x80 */
+    SimdVector spread;          /* 0x90: how it misses the target, renewed every 0.4 seconds */
+    SimdVector target;          /* 0xA0 */
+    SimdVector ground;          /* 0xB0: below the target; the two marks are drawn there */
     void *missileModel;         /* 0xC0 */
     void *markModel;            /* 0xC4 */
     void *turningMarkModel;     /* 0xC8 */
@@ -29,6 +34,7 @@ struct MGSMMissileEntity : Entity {
     f32 markScale;              /* 0xE4 */
     f32 markAngle;              /* 0xE8 */
     s32 sound;                  /* 0xEC */
+#ifdef __cplusplus
 
     MGSMMissileEntity();
     virtual ~MGSMMissileEntity() throw();
@@ -38,5 +44,8 @@ struct MGSMMissileEntity : Entity {
     virtual void interact();
     virtual void update();
 };
+#else
+} MGSMMissileEntity;
+#endif
 
 #endif

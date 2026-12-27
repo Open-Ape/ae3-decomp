@@ -1,6 +1,7 @@
 /* matching device: compile with -Os -G0 -mvu0-use-vf1-vf31 -fforce-addr for the vector member loads. */
 #include "game/entity/ForceEntity.h"
 #include "m2c_ee_packed.h"
+#include "game/entity/parts.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 typedef int v4si __attribute__((vector_size(16)));
@@ -68,38 +69,35 @@ typedef list<u32> Links;
 struct Box;
 struct Matrix;
 extern "C" {
-void func_00379864(Box *);
-void func_00441F40(Matrix *);
+void EntityTransform_construct(Box *);
+void Matrix_construct(Matrix *);
 }
 struct Box {
     s128 pos;
     s128 pad;
     s128 size;
     s128 rows[4];
-    Box() { func_00379864(this); }
+    Box() { EntityTransform_construct(this); }
 };
 struct Matrix {
     v4si x, y, z;
     Vec w;
-    Matrix() { func_00441F40(this); }
+    Matrix() { Matrix_construct(this); }
     Matrix(const Matrix &m) { x = m.x; y = m.y; z = m.z; w = m.w; }
 };
-struct Body;
-struct BodyMethods { void (*move)(Body *, const Matrix *, s32); };
-struct Body { BodyMethods *vt; };
 
 extern "C" {
-extern const s128 D_00718440;
-void func_005DBBF8(Links *);
-void func_005DBC80(Nodes *, Node *const &);
-void func_005DBFC4(Node **, s32);
-void func_00379EF8(Box *, s128, s32);
-void func_003794F8(Vec, s128, f32);
-void func_003791FC(s128, Vec, s128, s128);
+extern const s128 D_00718440; /* "force" */
+void list_unique_ForceTouch(Links *);
+void vector_pushBack_ForceSegment(Nodes *, Node *const &);
+void vector_free_ForceSegment(Node **, s32);
+void EntityTransform_drawBox(Box *, s128, s32);
+void drawDebugSphere(Vec, s128, f32);
+void drawDebugArrow(s128, Vec, s128, s128);
 u32 fptoui(f32);
 Entity *getPlayer(void);
-s128 func_0037A948(void);
-s32 func_0037687C(void);
+s128 getPlayerPosition(void);
+s32 force_isPlayerNotRiding(void);
 void ForceEntity_interact(ForceEntity *self);
 }
 
@@ -158,14 +156,14 @@ static inline Matrix translation(Vec t)
 void ForceEntity_interact(ForceEntity *self)
 {
     Nodes nearest;
-    func_005DBBF8((Links *)&self->touched);
+    list_unique_ForceTouch((Links *)&self->touched);
     s32 count = 0;
     for (Links::iterator it = ((Links &)self->touched).begin(); it != ((Links &)self->touched).end(); ++it) {
         Node *node = ((Nodes &)self->segments).at(*it);
         bool wanted = count < 2;
         ++count;
         if (wanted)
-            func_005DBC80(&nearest, node);
+            vector_pushBack_ForceSegment(&nearest, node);
     }
     if (nearest.size() != 0) {
         s32 index;
@@ -185,17 +183,17 @@ void ForceEntity_interact(ForceEntity *self)
         f32 distance = low(dot3(normalize(node->forward), __builtin_mips5900_vsub(15, node->touch, node->center, node->touch)));
 
         Box origin;
-        origin.pos = (s128)node->center;
+        origin.pos = node->center;
         origin.size = pack(8.0f, 8.0f, 8.0f, 1.0f);
-        func_00379EF8(&origin, pack(1.0f, 1.0f, 0.0f, 1.0f), 0);
+        EntityTransform_drawBox(&origin, pack(1.0f, 1.0f, 0.0f, 1.0f), 0);
         Box probe;
-        probe.pos = (s128)node->touch;
+        probe.pos = node->touch;
         probe.size = pack(5.0f, 5.0f, 5.0f, 1.0f);
-        func_00379EF8(&probe, pack(1.0f, 0.0f, 1.0f, 1.0f), 0);
+        EntityTransform_drawBox(&probe, pack(1.0f, 0.0f, 1.0f, 1.0f), 0);
         Box projected;
         projected.pos = (s128)__builtin_mips5900_vadd(15, (Vec)origin.pos, __builtin_mips5900_vmulf(15, normalize(node->forward), distance, (Vec)origin.pos), node->forward);
         projected.size = pack(7.0f, 7.0f, 7.0f, 1.0f);
-        func_00379EF8(&projected, pack(0.0f, 0.0f, 1.0f, 1.0f), 0);
+        EntityTransform_drawBox(&projected, pack(0.0f, 0.0f, 1.0f, 1.0f), 0);
 
         Vec delta = __builtin_mips5900_vsub(15, (Vec)projected.pos, node->center, node->center);
         f32 offset = node->step * (__builtin_sqrtf(low(dot3(delta, delta))) / (node->length * 0.5f)) * 0.5f;
@@ -208,24 +206,24 @@ void ForceEntity_interact(ForceEntity *self)
         if (place < ((Nodes &)self->segments).size() - 1) {
             Node *from = ((Nodes &)self->segments).at(place);
             Node *to = ((Nodes &)self->segments).at(place + 1);
-            func_003794F8(from->center, pack(0.0f, 1.0f, 0.0f, 1.0f), 10.0f);
-            func_003794F8(to->center, pack(0.0f, 1.0f, 0.0f, 1.0f), 10.0f);
+            drawDebugSphere(from->center, pack(0.0f, 1.0f, 0.0f, 1.0f), 10.0f);
+            drawDebugSphere(to->center, pack(0.0f, 1.0f, 0.0f, 1.0f), 10.0f);
             Vec step = __builtin_mips5900_vsub(15, to->center, from->center, to->center);
             Vec push = __builtin_mips5900_vmulf(15, step, self->settings.force, step);
             if (getPlayer()) {
                 Entity *player = getPlayer();
-                Body *body = (Body *)player->query((u128)D_00718440);
-                s128 start = func_0037A948();
-                s128 finish = func_0037A948();
+                ForcePart *force = (ForcePart *)player->query((u128)D_00718440);
+                s128 start = getPlayerPosition();
+                s128 finish = getPlayerPosition();
                 Vec arrow = normalize(push);
                 arrow = __builtin_mips5900_vmulf(15, arrow, 10.0f, arrow);
-                func_003791FC(start, __builtin_mips5900_vadd(15, (Vec)finish, arrow, arrow),
+                drawDebugArrow(start, __builtin_mips5900_vadd(15, (Vec)finish, arrow, arrow),
                               pack(1.0f, 0.0f, 0.0f, 1.0f), pack(3.0f, 3.0f, 3.0f, 1.0f));
                 Matrix m = translation(push);
-                if (func_0037687C())
-                    body->vt->move(body, &m, 2);
+                if (force_isPlayerNotRiding())
+                    force->push(&m, 2);
             }
         }
     }
-    func_005DBFC4(nearest._M_start, nearest._M_end_of_storage - nearest._M_start);
+    vector_free_ForceSegment(nearest._M_start, nearest._M_end_of_storage - nearest._M_start);
 }

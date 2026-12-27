@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_boss_float_tbl_load, ExdbTable_boss_float_tbl_vtable, Exdbboss_float_tbl_constructWithAllocator, Exdbboss_float_tbl_getTypeName)

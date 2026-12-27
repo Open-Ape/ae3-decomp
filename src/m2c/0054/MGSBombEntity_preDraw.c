@@ -1,9 +1,10 @@
 #include "common.h"
-void func_00285774(int, u128, float, void *, int);
-void func_00285EEC(u128, void *, float, float);
+#include "game/entity/MGSBombEntity.h"
+void collision_addSphere(int, u128, float, void *, int);
+void shadow_addBelow(u128, void *, float, float);
 
-void MGSBombEntity_preDraw(u8 *p) {
-    *(u128 *)(p + 0x30) = *(u128 *)(p + 0x60);
-    func_00285774(4, *(u128 *)(p + 0x60), *(float *)(*(u8 **)(p + 0x78) + 0x1C4), p, 0);
-    func_00285EEC(*(u128 *)(p + 0x60), 0, *(float *)(*(u8 **)(p + 0x78) + 0x1C8), 80.0f);
+void MGSBombEntity_preDraw(MGSBombEntity *p) {
+    p->position = p->place;
+    collision_addSphere(4, p->place, *(float *)((u8 *)p->record + 0x1C4), p, 0);
+    shadow_addBelow(p->place, 0, *(float *)((u8 *)p->record + 0x1C8), 80.0f);
 }

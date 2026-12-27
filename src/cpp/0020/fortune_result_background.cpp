@@ -13,16 +13,16 @@ struct Sprite {
 struct Step;
 
 extern "C" {
-extern s32 D_00649DC4;
-s32 func_0025B1E0(Step *);
-void func_0025B284(Step *, s32);
-void func_00288498(s32, s32, s32);
-void func_00288530(s32);
-s32 func_002885D8(s32, const char *);
-s32 func_00288684(s32, const char *);
-Sprite *func_002886C0(s32);
-void func_00288AB0(Sprite *, s32, s32, s32);
-void func_00288BD4(Sprite *, s32, u8);
+extern s32 pictureHeight;
+s32 Task_getStep(Step *);
+void Task_setStep(Step *, s32);
+void spriteLayers_create(s32, s32, s32);
+void spriteLayers_delete(s32);
+s32 spriteLayers_addTexture(s32, const char *);
+s32 spriteLayers_findTexture(s32, const char *);
+Sprite *spriteLayers_newSprite(s32);
+void Sprite_setTexture(Sprite *, s32, s32, s32);
+void Sprite_setPriority(Sprite *, s32, u8);
 }
 
 struct Result {
@@ -34,30 +34,30 @@ static inline void fit(Sprite *sprite)
 {
     sprite->flags &= ~2;
 #ifndef VERSION_SCPS_15096
-    sprite->sy = sprite->sy * D_00649DC4 * 0.002232142724f;
-    sprite->otherY = sprite->otherY * D_00649DC4 * 0.002232142724f;
+    sprite->sy = sprite->sy * pictureHeight * 0.002232142724f;
+    sprite->otherY = sprite->otherY * pictureHeight * 0.002232142724f;
 #endif
 }
 
-extern "C" void func_002027A4(Result *self, Step *step)
+extern "C" void FortuneToday_runBackGround(Result *self, Step *step)
 {
     s32 texture;
     Sprite *sprite;
-    s32 state = func_0025B1E0(step);
+    s32 state = Task_getStep(step);
     if (state < 0)
         return;
     if (state < 2) {
-        func_00288530(0x21);
-        func_00288498(0x21, 0x10, 0x20);
-        texture = func_002885D8(0x21, "back1");
-        self->background = func_002886C0(0x21);
+        spriteLayers_delete(0x21);
+        spriteLayers_create(0x21, 0x10, 0x20);
+        texture = spriteLayers_addTexture(0x21, "back1");
+        self->background = spriteLayers_newSprite(0x21);
         self->background->y = self->background->x = 0.0f;
-        func_00288AB0(self->background, texture, -1, -1);
+        Sprite_setTexture(self->background, texture, -1, -1);
         fit(self->background);
-        func_00288BD4(self->background, 0, 1);
-        if (func_0025B1E0(step) == 1) {
-            func_002885D8(0x21, "base");
-            sprite = func_002886C0(0x21);
+        Sprite_setPriority(self->background, 0, 1);
+        if (Task_getStep(step) == 1) {
+            spriteLayers_addTexture(0x21, "base");
+            sprite = spriteLayers_newSprite(0x21);
 #ifdef VERSION_SCPS_15096
             sprite->x = 175.0f;
             sprite->y = 232.0f;
@@ -65,11 +65,11 @@ extern "C" void func_002027A4(Result *self, Step *step)
             sprite->cx = 0.341796875f;
             sprite->cy = 0.5178570747f;
 #endif
-            texture = func_00288684(0x21, "base");
-            func_00288AB0(sprite, texture, -1, -1);
+            texture = spriteLayers_findTexture(0x21, "base");
+            Sprite_setTexture(sprite, texture, -1, -1);
             fit(sprite);
-            func_00288BD4(sprite, 0, 1);
+            Sprite_setPriority(sprite, 0, 1);
         }
-        func_0025B284(step, 2);
+        Task_setStep(step, 2);
     }
 }

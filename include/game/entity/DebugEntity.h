@@ -2,43 +2,46 @@
 #define GAME_ENTITY_DEBUGENTITY_H
 
 #include "game/entity.h"
+#include "game/entity/parts.h"
 
-/* What query("Trigger") returns: a switch with its own table. */
-struct DebugEntityTrigger {
-    const void *vtable;
-    bool on;                        /* the state of this frame */
-    s32 f08, f0C;                   /* both 9 at first */
-    f32 time;
-    bool next;                      /* preDraw copies it to on */
-};
-
-/* A place in the world; func_0037A1CC makes the matrix from the three vectors. */
-struct DebugEntityTransform {
-    simd::Vector position, rotation, scale;
-    simd::Vector matrix[4];
-};
+/* A place in the world; EntityTransform_makeMatrix makes the matrix from the three vectors. */
+typedef struct DebugEntityTransform {
+    SimdVector position, rotation, scale;
+    SimdVector matrix[4];
+} DebugEntityTransform;
 
 /* What the object is made from. 0xA0 bytes. */
-struct DebugEntitySettings {
-    simd::Octaword name;
-    simd::Octaword type;            /* 0x20: "dbgtype": "parts", "sarubook", ... */
-    simd::Octaword place;           /* 0x40: name of its transform */
-    simd::Octaword model;           /* 0x60 */
-    simd::Octaword animation;       /* 0x80, or empty */
-};
+typedef struct DebugEntitySettings {
+    SimdOctaword name;
+    SimdOctaword type;            /* 0x20: "dbgtype": "parts", "sarubook", ... */
+    SimdOctaword place;           /* 0x40: name of its transform */
+    SimdOctaword model;           /* 0x60 */
+    SimdOctaword animation;       /* 0x80, or empty */
+} DebugEntitySettings;
 
 /* Shows a model for tests. 0x1A0 bytes. */
+#ifdef __cplusplus
 struct DebugEntity : Entity {
-    DebugEntityTrigger trigger;     /* 0x058 */
+#else
+typedef struct DebugEntity {
+    ENTITY_FIELDS
+#endif
+#ifdef __cplusplus
+    TriggerPart trigger;            /* 0x058 */
+#else
+    u8 trigger[0x18];
+#endif
     DebugEntitySettings settings;   /* 0x070 */
     DebugEntityTransform transform; /* 0x110 */
     void *model;                    /* 0x180 */
-    bool touched, hit;              /* 0x184 */
-    bool plays;                     /* 0x186: update moves the animation on */
-    bool f187;
+    b8 touched, hit;                /* 0x184 */
+    b8 plays;                       /* 0x186: update moves the animation on */
+    b8 f187;
     f32 angle;                      /* 0x188 */
     s32 texture;                    /* 0x18C: only for "sarubook" */
     s32 f190, f194, f198;
+    u8 pad19C[0x1A0 - 0x19C];
+#ifdef __cplusplus
 
     DebugEntity(const DebugEntitySettings &settings);
     virtual ~DebugEntity() throw();
@@ -48,5 +51,8 @@ struct DebugEntity : Entity {
     virtual void draw();
     virtual void update();
 };
+#else
+} DebugEntity;
+#endif
 
 #endif

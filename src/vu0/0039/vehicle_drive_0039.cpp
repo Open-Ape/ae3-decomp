@@ -57,30 +57,30 @@ struct Owner {
 };
 
 extern "C" {
-extern const Pad D_006496F8;
-extern const f32 D_00635488;
+extern const Pad pads_states;
+extern const f32 game_pictureTime;
 extern const Name D_0071F310, D_0071F330;
-void func_0029023C(Hit *, Vec, Vec, Owner *, s32, s32);
-s128 func_0044BD80(s128, s32, f32);
-void func_0039CD40(Owner *, s32);
+void LineHit_construct(Hit *, Vec, Vec, Owner *, s32, s32);
+s128 simd_Vector_with(s128, s32, f32);
+void VehicleEntity_robot_setState(Owner *, s32);
 /* matching device: this call passes more arguments than the matched definition takes. */
-void func_0039F7D8(Owner *);
+void VehicleEntity_robot_playLanding01Sound(Owner *);
 /* matching device: this call passes more arguments than the matched definition takes. */
-void func_0039F80C(Owner *);
-void func_0039F874(Owner *);
-void func_0039F8B0(Owner *);
-void func_0039F8EC(Owner *);
+void VehicleEntity_robot_playLanding02Sound(Owner *);
+void VehicleEntity_robot_playWalkSound(Owner *);
+void VehicleEntity_robot_playSidestepSound(Owner *);
+void VehicleEntity_robot_playTurnSound(Owner *);
 /* matching device: this call passes more arguments than the matched definition takes. */
-void func_0039F998(Owner *);
-void func_0039D108(Owner *, s32);
-void func_0039CACC(Owner *);
-void func_0039C738(Owner *, const Matrix *, f32, f32);
-void func_003A02D8(Motion *, Matrix *);
-void func_003A0670(Motion *, Vec, Vec);
-void func_003A06F8(Motion *, Vec, Vec);
-s32 func_00277D0C(void *, const Name *, Matrix *);
-void func_00441F40(Matrix *);
-Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
+void VehicleEntity_robot_playBoostNormalSound(Owner *);
+void VehicleEntity_robot_playMotion(Owner *, s32);
+void VehicleEntity_robot_turnToTarget(Owner *);
+void VehicleEntity_robot_hitInSphere(Owner *, const Matrix *, f32, f32);
+void RigidBody_getMatrix(Motion *, Matrix *);
+void RigidBody_addForceAt(Motion *, Vec, Vec);
+void RigidBody_addTorqueAt(Motion *, Vec, Vec);
+s32 Puppet_getMarkMatrixByName(void *, const Name *, Matrix *);
+void Matrix_construct(Matrix *);
+Matrix *Matrix_multiply(Matrix *, const Matrix *, const Matrix *);
 }
 
 /* matching device: always_inline and const parameters load each constant where it is packed. */
@@ -126,15 +126,15 @@ static inline Vec transform(const Vec &x, const Vec &y, const Vec &z, const Vec 
 static inline Matrix operator*(const Matrix &a, const Matrix &b)
 {
     Matrix m;
-    func_00441F40(&m);
-    func_00441F70(&m, &a, &b);
+    Matrix_construct(&m);
+    Matrix_multiply(&m, &a, &b);
     return m;
 }
 
 static inline Matrix Translate(s128 offset)
 {
     Matrix m;
-    func_00441F40(&m);
+    Matrix_construct(&m);
     Vec w;
     /* matching device: the two masked moves define all four lanes. */
     w = __builtin_mips5900_vmove(7, (Vec)offset, w);
@@ -154,7 +154,7 @@ struct Lane {
     s128 *vector;
     s32 index;
     Lane(s128 *v, s32 i) : vector(v), index(i) {}
-    void operator=(f32 value) { s128 &v = *vector; v = func_0044BD80(v, index, value); }
+    void operator=(f32 value) { s128 &v = *vector; v = simd_Vector_with(v, index, value); }
 };
 
 /* One stick drives the paddle on its side: a push along the stick and a turn about the paddle point. */
@@ -165,10 +165,10 @@ static inline void paddle(Owner *b, const f32 amount, const f32 x, const f32 y, 
                           point4(side, 0.0f, 0.0f, 1.0f));
     f32 force = y > 0.0f ? 400.0f : 600.0f;
     if (b->state == 3)
-        func_003A0670(&b->motion, scale(rotate((Vec &)b->world.x, (Vec &)b->world.y, (Vec &)b->world.z, (Vec)(Words)direction), amount * force), b->motion.position);
+        RigidBody_addForceAt(&b->motion, scale(rotate((Vec &)b->world.x, (Vec &)b->world.y, (Vec &)b->world.z, (Vec)(Words)direction), amount * force), b->motion.position);
     else
-        func_003A0670(&b->motion, scale(rotate((Vec &)b->world.x, (Vec &)b->world.y, (Vec &)b->world.z, (Vec)(Words)direction), amount * 50.0f), b->motion.position);
-    func_003A06F8(&b->motion, scale(scale(rotate((Vec &)b->world.x, (Vec &)b->world.y, (Vec &)b->world.z, (Vec)(Words)direction), 4000.0f), amount),
+        RigidBody_addForceAt(&b->motion, scale(rotate((Vec &)b->world.x, (Vec &)b->world.y, (Vec &)b->world.z, (Vec)(Words)direction), amount * 50.0f), b->motion.position);
+    RigidBody_addTorqueAt(&b->motion, scale(scale(rotate((Vec &)b->world.x, (Vec &)b->world.y, (Vec &)b->world.z, (Vec)(Words)direction), 4000.0f), amount),
                   point);
 }
 
@@ -186,23 +186,25 @@ static inline void setSide(Owner *b, s32 side, s32 state)
     b->parts[5 + side].set(state);
 }
 
-extern "C" void func_0039E818(Owner *b, f32 dt)
+/* Lets the robot stand on the ground and drives it: sticks for the legs and jumps, two buttons for punches, both
+ * together for the boosted attack. */
+extern "C" void VehicleEntity_robot_drive(Owner *b, f32 dt)
 {
     Hit hit;
-    func_0029023C(&hit, b->motion.position, add(b->motion.position, point4(0.0f, -20.0f, 0.0f, 0.0f)), b, 6, 0);
+    LineHit_construct(&hit, b->motion.position, add(b->motion.position, point4(0.0f, -20.0f, 0.0f, 0.0f)), b, 6, 0);
     if (hit.found) {
         b->motion.position = add(hit.point, point4(0.0f, 20.0f, 0.0f, 0.0f));
         Lane((s128 *)&b->motion.velocity, 1) = 0.0f;
         if (b->state == 4) {
-            func_0039CD40(b, 3);
-            func_0039F7D8(b);
+            VehicleEntity_robot_setState(b, 3);
+            VehicleEntity_robot_playLanding01Sound(b);
         } else if (b->state == 0) {
-            func_0039CD40(b, 1);
-            func_0039F7D8(b);
+            VehicleEntity_robot_setState(b, 1);
+            VehicleEntity_robot_playLanding01Sound(b);
         }
         if (!b->grounded) {
             if (b->state != 1)
-                func_0039F80C(b);
+                VehicleEntity_robot_playLanding02Sound(b);
             b->grounded = 1;
         }
     } else {
@@ -214,13 +216,13 @@ extern "C" void func_0039E818(Owner *b, f32 dt)
     else
         b->motion.velocity = scale(b->motion.velocity, 0.99f);
     if (b->state)
-        func_003A0670(&b->motion, scale(b->motion.mass, point4(0.0f, -294.0f, 0.0f, 0.0f)), b->motion.position);
+        RigidBody_addForceAt(&b->motion, scale(b->motion.mass, point4(0.0f, -294.0f, 0.0f, 0.0f)), b->motion.position);
 
     /* matching device: the named zero stays in a register for the paddle vectors. */
     f32 zero = 0.0f;
     b->turn = zero;
     if (b->active) {
-        const Pad *pad = &D_006496F8;
+        const Pad *pad = &pads_states;
         f32 l = __builtin_sqrtf(pad->ly * pad->ly + pad->lx * pad->lx);
         f32 r = __builtin_sqrtf(pad->ry * pad->ry + pad->rx * pad->rx);
         if (!b->locked) {
@@ -232,19 +234,19 @@ extern "C" void func_0039E818(Owner *b, f32 dt)
                 f32 x = pad->lx + pad->rx;
                 f32 y = pad->ly + pad->ry;
                 if (x > 1.0f) {
-                    func_0039D108(b, 9);
+                    VehicleEntity_robot_playMotion(b, 9);
                     b->turn = x * -0.05f;
                     setSide(b, 0, 3);
                     setSide(b, 1, 0);
                     if (!b->turning)
-                        func_0039F8B0(b);
+                        VehicleEntity_robot_playSidestepSound(b);
                 } else if (x < -1.0f) {
-                    func_0039D108(b, 8);
+                    VehicleEntity_robot_playMotion(b, 8);
                     b->turn = x * -0.05f;
                     setSide(b, 1, 3);
                     setSide(b, 0, 0);
                     if (!b->turning)
-                        func_0039F8B0(b);
+                        VehicleEntity_robot_playSidestepSound(b);
                 } else {
                     setEnds(b, 2);
                     b->parts[1].set(0);
@@ -252,24 +254,24 @@ extern "C" void func_0039E818(Owner *b, f32 dt)
                     b->parts[3].set(0);
                     b->parts[4].set(0);
                     if (y < -1.0f) {
-                        func_0039D108(b, 4);
+                        VehicleEntity_robot_playMotion(b, 4);
                         if (!b->turning)
-                            func_0039F874(b);
+                            VehicleEntity_robot_playWalkSound(b);
                     } else if (y > 1.0f) {
-                        func_0039D108(b, 5);
+                        VehicleEntity_robot_playMotion(b, 5);
                         if (!b->turning)
-                            func_0039F874(b);
+                            VehicleEntity_robot_playWalkSound(b);
                     } else if (pad->ly > 0.2f && pad->ry < -0.2f) {
-                        func_0039D108(b, 6);
+                        VehicleEntity_robot_playMotion(b, 6);
                         if (!b->turning)
-                            func_0039F8EC(b);
+                            VehicleEntity_robot_playTurnSound(b);
                     } else if (pad->ly < -0.2f && pad->ry > 0.2f) {
-                        func_0039D108(b, 7);
+                        VehicleEntity_robot_playMotion(b, 7);
                         if (!b->turning)
-                            func_0039F8EC(b);
+                            VehicleEntity_robot_playTurnSound(b);
                     } else {
                         b->turning = 0;
-                        func_0039D108(b, 3);
+                        VehicleEntity_robot_playMotion(b, 3);
                     }
                 }
             }
@@ -287,25 +289,25 @@ extern "C" void func_0039E818(Owner *b, f32 dt)
             case 3:
                 if (b->grounded && b->left > 0.0f && b->right > 0.0f &&
                     (b->left < 0.3f || b->right < 0.3f)) {
-                    func_0039CD40(b, 4);
+                    VehicleEntity_robot_setState(b, 4);
                 } else if (b->cooldown <= 0.0f) {
                     if (pad->pressed & 0x1000)
-                        func_0039CD40(b, 6);
+                        VehicleEntity_robot_setState(b, 6);
                     else if (pad->pressed & 0x8000)
-                        func_0039CD40(b, 5);
+                        VehicleEntity_robot_setState(b, 5);
                 }
                 break;
             case 4:
                 b->lift += dt;
                 if (b->lift < 0.1f)
-                    func_003A0670(&b->motion, point4(0.0f, 2000.0f, 0.0f, 0.0f), b->motion.position);
+                    RigidBody_addForceAt(&b->motion, point4(0.0f, 2000.0f, 0.0f, 0.0f), b->motion.position);
                 if (b->lift > 0.5f)
                     setEnds(b, 2);
                 if (b->cooldown <= 0.0f) {
                     if (pad->pressed & 0x1000)
-                        func_0039CD40(b, 9);
+                        VehicleEntity_robot_setState(b, 9);
                     else if (pad->pressed & 0x8000)
-                        func_0039CD40(b, 8);
+                        VehicleEntity_robot_setState(b, 8);
                 }
                 break;
             case 5:
@@ -313,55 +315,55 @@ extern "C" void func_0039E818(Owner *b, f32 dt)
             case 8:
             case 9:
                 if (b->elapsed > 0.8f) {
-                    func_0039CD40(b, 3);
+                    VehicleEntity_robot_setState(b, 3);
                     break;
                 }
                 if (b->elapsed > 0.4f && b->elapsed < 1.0f) {
-                    func_003A0670(&b->motion, scale((Vec &)b->world.z, 3000.0f), b->motion.position);
+                    RigidBody_addForceAt(&b->motion, scale((Vec &)b->world.z, 3000.0f), b->motion.position);
                     setEnds(b, 3);
                 }
                 if (b->elapsed < 0.5f && pad->isHeld(0x1000) && pad->isHeld(0x8000) &&
                     !b->locked && b->cooldown <= 0.0f) {
-                    func_0039CD40(b, 7);
+                    VehicleEntity_robot_setState(b, 7);
                     break;
                 }
                 if (b->elapsed > 0.5f) {
                     name = D_0071F310;
                     if (b->state == 5 || b->state == 8)
                         name = other = D_0071F330;
-                    func_00441F40(&m);
-                    func_00277D0C(b->model, &name, &m);
-                    func_0039C738(b, &m, 30.0f, 30.0f);
+                    Matrix_construct(&m);
+                    Puppet_getMarkMatrixByName(b->model, &name, &m);
+                    VehicleEntity_robot_hitInSphere(b, &m, 30.0f, 30.0f);
                 }
                 if (b->spark->active)
-                    func_0039CACC(b);
+                    VehicleEntity_robot_turnToTarget(b);
                 break;
             case 7:
                 b->cooldown = 0.2f;
                 if (pad->isHeld(0x1000) && pad->isHeld(0x8000) && b->charge * 0.5f < 1.0f) {
                     b->charge += dt + 0.01f;
-                    func_003A0670(&b->motion, scale((Vec &)b->world.z, 2000.0f), b->motion.position);
+                    RigidBody_addForceAt(&b->motion, scale((Vec &)b->world.z, 2000.0f), b->motion.position);
                     if (b->spark->active)
-                        func_0039CACC(b);
+                        VehicleEntity_robot_turnToTarget(b);
                 } else {
                     if (b->charge * 0.5f >= 1.0f)
-                        func_0039CD40(b, 11);
+                        VehicleEntity_robot_setState(b, 11);
                     else
-                        func_0039CD40(b, 3);
+                        VehicleEntity_robot_setState(b, 3);
                     break;
                 }
                 if (b->elapsed > 0.1f) {
-                    func_00441F40(&m);
-                    func_003A02D8(&b->motion, &m);
+                    Matrix_construct(&m);
+                    RigidBody_getMatrix(&b->motion, &m);
                     m = m * Translate(vec4(0.0f, 0.0f, 30.0f, 0.0f));
-                    func_0039C738(b, &m, 40.0f, 40.0f);
+                    VehicleEntity_robot_hitInSphere(b, &m, 40.0f, 40.0f);
                 }
                 break;
             case 12:
                 if (b->elapsed < 0.1f)
-                    func_003A0670(&b->motion, point4(0.0f, 500.0f, 0.0f, 0.0f), b->motion.position);
+                    RigidBody_addForceAt(&b->motion, point4(0.0f, 500.0f, 0.0f, 0.0f), b->motion.position);
                 if (b->elapsed > 0.5f)
-                    func_0039CD40(b, 3);
+                    VehicleEntity_robot_setState(b, 3);
                 break;
             }
         }
@@ -370,11 +372,11 @@ extern "C" void func_0039E818(Owner *b, f32 dt)
     if (b->charge < 0.0f) {
         b->charge = 0.0f;
         if (b->state == 11) {
-            func_0039F998(b);
-            func_0039CD40(b, 3);
+            VehicleEntity_robot_playBoostNormalSound(b);
+            VehicleEntity_robot_setState(b, 3);
         }
     }
     b->elapsed += dt;
     if (b->cooldown > 0.0f)
-        b->cooldown -= D_00635488;
+        b->cooldown -= game_pictureTime;
 }

@@ -6,7 +6,7 @@ typedef std::string::allocator_type StringAllocator;
 
 extern char *constructRange(StringIterator first, StringIterator last,
                             const StringAllocator& allocator, std::forward_iterator_tag)
-    __asm__("func_00628158");
+    __asm__("string_S_construct_iterator");
 extern void constructStorage(std::string* destination, char* data, const StringAllocator& allocator)
     __asm__("_ZNSs12_Alloc_hiderC1EPcRKSaIcE");
 

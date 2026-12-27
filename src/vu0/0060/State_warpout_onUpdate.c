@@ -2,16 +2,16 @@
 #include "common.h"
 #include "m2c_macros.h"
 void * _Znwj(u32);
-int func_0032D214();
+int getGenie();
 /* Name constructor with explicit destination storage. */
 void Octaword_fromText(void *, const void *);
 void EntityState_construct_base(void *, const void *);
-void func_003781D0();
+void EntityState_changeTo();
 void Timer_set(void *, f32);
 f32 Timer_get();
 void Timer_advance(void *, f32);
-f32 func_003843F8();
-f32 func_004748AC();
+f32 TrapConfig_getNumber();
+f32 Vector_dot();
 extern s32 D_00699A00;
 extern M2C_UNK State_waiting_for_inrange_vtable;
 extern M2C_UNK D_0071B1A8;
@@ -33,12 +33,12 @@ void State_warpout_onUpdate(void *arg0) {
     Timer_advance(temp_s0, 1.0f);
     Timer_advance(arg0 + 0x44, 1.0f);
     if (M2C_FIELD(arg0, u8 *, 0x48) == 0) {
-        if (func_0032D214() != NULL) {
-            temp_vf1 = EE_vsub_xyzw((s128) M2C_FIELD(func_0032D214(), s128 *, 0x30), (s128) M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0x14), s128 *, 0x30));
-            temp_f20 = EE_sqrtt(func_004748AC(EE_qmfc2_ni(temp_vf1), EE_qmfc2_ni(temp_vf1)));
+        if (getGenie() != NULL) {
+            temp_vf1 = EE_vsub_xyzw((s128) M2C_FIELD(getGenie(), s128 *, 0x30), (s128) M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0x14), s128 *, 0x30));
+            temp_f20 = EE_sqrtt(Vector_dot(EE_qmfc2_ni(temp_vf1), EE_qmfc2_ni(temp_vf1)));
             /* matching device: preserve the control-flow boundary after sqrt.s. */
             while (0) {}
-            if (func_003843F8(D_00699A00, &D_0071B998) < temp_f20) {
+            if (TrapConfig_getNumber(D_00699A00, &D_0071B998) < temp_f20) {
                 M2C_FIELD(arg0, u8 *, 0x48) = 1U;
             }
         }
@@ -51,7 +51,7 @@ void State_warpout_onUpdate(void *arg0) {
             M2C_FIELD(temp_s0_2, M2C_UNK **, 0) = &State_waiting_for_inrange_vtable;
             Timer_set(temp_s0_2 + 0x44, 0.0f);
             M2C_FIELD(temp_s0_2, s8 *, 0x40) = 0;
-            func_003781D0(arg0, temp_s0_2);
+            EntityState_changeTo(arg0, temp_s0_2);
         }
     }
 }

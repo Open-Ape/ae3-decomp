@@ -1,27 +1,31 @@
 #include "quadword_pair.h"
 
 extern const QuadwordPair D_0071F540;
-void *func_00362178(QuadwordPair);
+void *sound_play(QuadwordPair);
 extern const QuadwordPair D_0071F560;
 extern const QuadwordPair D_0071F580;
 extern const QuadwordPair D_0071F5A0;
 
-void func_0039F874(u8 *object) {
+/* Plays the sound once when the robot begins to move forward or backward and notes that it is moving. */
+void VehicleEntity_robot_playWalkSound(u8 *object) {
     object[0x992] = 1;
-    func_00362178(COPY_QUADWORD_PAIR(D_0071F540));
+    sound_play(COPY_QUADWORD_PAIR(D_0071F540));
 }
 
-void func_0039F8B0(u8 *object) {
+/* Plays the sound once when the robot begins to move sideways and notes that it is moving. */
+void VehicleEntity_robot_playSidestepSound(u8 *object) {
     object[0x992] = 1;
-    func_00362178(COPY_QUADWORD_PAIR(D_0071F560));
+    sound_play(COPY_QUADWORD_PAIR(D_0071F560));
 }
 
-void func_0039F8EC(u8 *object) {
+/* Plays the sound once when the robot begins to turn on the spot and notes that it is moving. */
+void VehicleEntity_robot_playTurnSound(u8 *object) {
     object[0x992] = 1;
-    func_00362178(COPY_QUADWORD_PAIR(D_0071F580));
+    sound_play(COPY_QUADWORD_PAIR(D_0071F580));
 }
 
-void func_0039F928(u8 *object) {
+/* Plays the sound for the start of the boosted attack and notes that the robot is moving. */
+void VehicleEntity_robot_playBoostAttackSound(u8 *object) {
     object[0x992] = 1;
-    func_00362178(COPY_QUADWORD_PAIR(D_0071F5A0));
+    sound_play(COPY_QUADWORD_PAIR(D_0071F5A0));
 }

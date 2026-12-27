@@ -10,7 +10,7 @@ typedef struct {
     u8 hit;
 } ProbeResult;
 
-extern void func_0029023C(ProbeResult *out, Vec4 start, Vec4 end, s32, s32, s32);
+extern void LineHit_construct(ProbeResult *out, Vec4 start, Vec4 end, s32, s32, s32);
 
 /* Keep X, Z and W from the input and insert the hit position's Y bits. */
 static inline Words replace_y(Words point, Words hit)
@@ -36,128 +36,127 @@ static inline Words probe_vertical(const Words *point, f32 height, s32 option, i
     delta = __builtin_mips5900_vmulf(15, axis, height, axis);
     end = __builtin_mips5900_vsub(15, (Vec4)*point, delta, delta);
     start = start_above_point ? __builtin_mips5900_vadd(15, (Vec4)*point, delta, delta) : (Vec4)*point;
-    func_0029023C(&result, start, end, option, 0, 0);
+    LineHit_construct(&result, start, end, option, 0, 0);
     if (result.hit)
         return replace_y(*point, result.point);
     return *point;
 }
 
-Words func_0016F584(const Words *point)
-{
-    return probe_vertical(point, 10.0f, 0, 1);
-}
-
-Words func_0016F64C(const Words *point, f32 height)
+/* For a proposed rush destination, checks the given distance above and below it and returns the original point if no
+ * surface is found. */
+Words groundEnemy_findGroundWithin(const Words *point, f32 height)
 {
     return probe_vertical(point, height, 0, 1);
 }
 
-Words func_00179BAC(const Words *point, f32 height)
+/* Probes from ten units above the point to ten below, replacing its height on a hit and keeping it unchanged otherwise. */
+Words butanko_findGround(const Words *point)
+{
+    return probe_vertical(point, 10.0f, 0, 1);
+}
+
+/* Checks the specified distance above and below a prospective landing point and returns the original point on a miss. */
+Words butanko_findGroundWithin(const Words *point, f32 height)
 {
     return probe_vertical(point, height, 0, 1);
 }
 
-Words func_00183398(const Words *point)
+/* Probes from ten units above the point to ten below, keeping its original height if nothing is hit. */
+Words thief_findGround(const Words *point)
 {
     return probe_vertical(point, 10.0f, 0, 1);
 }
 
-Words func_00183460(const Words *point, f32 height)
+/* Probes the specified distance above and below a proposed landing point and replaces its height only on a hit. */
+Words thief_findGroundWithin(const Words *point, f32 height)
 {
     return probe_vertical(point, height, 0, 1);
 }
 
-Words func_0018C268(const Words *point)
+/* Traces from 10 units above the point to 10 below and returns the point with the hit height, or unchanged on a miss. */
+Words groundGenerator_findGround(const Words *point)
 {
     return probe_vertical(point, 10.0f, 0, 1);
 }
 
-Words func_0018C330(const Words *point, f32 height)
+/* Traces from 10 units above the point to 10 below and returns the point with the hit height, or unchanged on a miss. */
+Words skyGenerator_findGround(const Words *point)
+{
+    return probe_vertical(point, 10.0f, 0, 1);
+}
+
+/* Traces from 10 units above the point to 10 below and returns the point with the hit height, or unchanged on a miss. */
+Words cameraEnemy_findGround(const Words *point)
+{
+    return probe_vertical(point, 10.0f, 0, 1);
+}
+
+/* Traces from the specified height above the point to the same distance below, replacing only the height on a hit. */
+Words cameraEnemy_findGroundWithin(const Words *point, f32 height)
 {
     return probe_vertical(point, height, 0, 1);
 }
 
-Words func_00190900(const Words *point)
-{
-    return probe_vertical(point, 10.0f, 0, 1);
-}
-
-Words func_001909C8(const Words *point, f32 height)
-{
-    return probe_vertical(point, height, 0, 1);
-}
-
-Words func_0019478C(const Words *point)
-{
-    return probe_vertical(point, 10.0f, 0, 1);
-}
-
-Words func_00195E50(const Words *point)
-{
-    return probe_vertical(point, 10.0f, 0, 1);
-}
-
-Words func_0019A738(const Words *point)
-{
-    return probe_vertical(point, 10.0f, 0, 1);
-}
-
-Words func_0019A800(const Words *point, f32 height)
-{
-    return probe_vertical(point, height, 0, 1);
-}
-
-Words func_0019DB3C(const Words *point, s32 option, f32 height)
+/* Probes from the specified height above the point to the same distance below, returning the point with its height
+ * adjusted only on a hit. */
+Words powerLoader_findGroundWithin(const Words *point, s32 option, f32 height)
 {
     return probe_vertical(point, height, option, 1);
 }
 
-Words func_001A20C8(const Words *point)
+/* Probes from 10 units above the point to 10 below, replacing only its height on a hit and returning it unchanged on a
+ * miss. */
+Words shieldRobot_findGround(const Words *point)
 {
     return probe_vertical(point, 10.0f, 0, 1);
 }
 
-Words func_001A727C(const Words *point)
+/* Probes ten units above and below the point, replacing its height on a hit and returning it unchanged on a miss. */
+Words srb_findGround(const Words *point)
 {
     return probe_vertical(point, 10.0f, 0, 1);
 }
 
-Words func_001A7344(const Words *point, f32 height)
+/* Probes the supplied distance above and below the point and changes only its height if the probe hits. */
+Words srb_findGroundWithin(const Words *point, f32 height)
 {
     return probe_vertical(point, height, 0, 1);
 }
 
-Words func_001AE648(const Words *point, f32 height)
+/* Probes above and below a laser target by the requested distance, keeping its original height if nothing is hit. */
+Words sufo_findLaserGroundWithin(const Words *point, f32 height)
 {
     return probe_vertical(point, height, 0, 1);
 }
 
-Words func_001AE6D0(const Words *point)
+/* Returns a point at ground height within ten units above or below the input or the original point on a miss. */
+Words sufo_findGround(const Words *point)
 {
     return probe_vertical(point, 10.0f, 0, 1);
 }
 
-Words func_001AE798(const Words *point, f32 height)
+/* Probes the requested distance above and below a point and changes only its height on a hit. */
+Words sufo_findGroundWithin(const Words *point, f32 height)
 {
     return probe_vertical(point, height, 0, 1);
 }
 
-Words func_001B351C(const Words *point)
+/* Probes from ten units above the point to ten below and returns the original point if the probe misses. */
+Words elephant_findGround(const Words *point)
 {
     return probe_vertical(point, 10.0f, 0, 1);
 }
 
-Words func_00180E2C(const Words *point)
-{
-    return probe_vertical(point, 100.0f, 0, 0);
-}
-
-Words func_0019A888(const Words *point, f32 height)
+/* Traces downward from the supplied point for the requested distance and returns the point at the hit height or
+ * unchanged on a miss. */
+Words cameraEnemy_findGroundBelow(const Words *point, f32 height)
 {
     return probe_vertical(point, height, 0, 0);
 }
 
-Words func_004A1FFC(const void *object, const Words *point)
+/* Adjusts a destination to the surface within the configured vertical reach, preserving it in mode 2 or when no
+ * surface is found. */
+Words GroundBehavior_findGround(const void *object, const Words *point)
 {
     const u8 *data = *(const u8 *const *)((const u8 *)object + 8);
     if (*(const s32 *)(data + 0x6C) == 2)
@@ -165,7 +164,9 @@ Words func_004A1FFC(const void *object, const Words *point)
     return probe_vertical(point, *(const f32 *)(data + 0x8C), 0, 1);
 }
 
-Words func_004A2094(const void *object, const Words *point, f32 height)
+/* Checks the supplied distance above and below a destination, preserving it in mode 2 or on a miss and otherwise
+ * replacing its height. */
+Words GroundBehavior_findGroundWithin(const void *object, const Words *point, f32 height)
 {
     const u8 *data = *(const u8 *const *)((const u8 *)object + 8);
     if (*(const s32 *)(data + 0x6C) == 2)

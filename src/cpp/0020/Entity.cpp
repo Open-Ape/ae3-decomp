@@ -13,12 +13,12 @@ extern "C" {
 extern EntityTable *D_00647A58;
 /* matching device: std::find passes its iterator category as a fourth argument, which the matched definition leaves
    out because it does not use it. */
-Entity **func_004DD030(Entity **first, Entity **last, Entity *const &value, s32 category) throw();
+Entity **find_EntityPointer(Entity **first, Entity **last, Entity *const &value, s32 category) throw();
 }
 
 inline Entity **find(Entity **first, Entity **last, Entity *const &value)
 {
-    return func_004DD030(first, last, value, 0);
+    return find_EntityPointer(first, last, value, 0);
 }
 
 static inline void addToTable(Entity *entity)

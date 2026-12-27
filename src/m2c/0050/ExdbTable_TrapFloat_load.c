@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_TrapFloat_load, ExdbTable_TrapFloat_vtable, ExdbTrapFloat_constructWithAllocator, ExdbTrapFloat_getTypeName)

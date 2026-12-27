@@ -1,13 +1,13 @@
 #include "common.h"
+#include "name_compare.h"
 #include "placeholder.h"
-#include "mmi.h"
 
 extern s128 D_0071FAB0;
 
 extern "C" s32 VehicleEntity_tank_getMatrix(u8 *arg0, s128 arg1, u8 *arg2) {
     u8 *temp_14;
 
-    if (EQ128(arg1, D_0071FAB0) != 0) {
+    if (sameName(arg1, D_0071FAB0)) {
         temp_14 = FIELD(arg0, u8 *, 0xA30);
         FIELD(arg2, s128, 0) = (s128) FIELD(temp_14, s128, 0x50);
         FIELD(arg2, s128, 0x10) = (s128) FIELD(temp_14, s128, 0x60);

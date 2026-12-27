@@ -1,28 +1,12 @@
 #include "common.h"
-typedef int v4si __attribute__((vector_size(16)));
+#include "name_compare.h"
 
-extern v4si D_00718F90;
-extern v4si D_00718FA0;
+extern u128 D_00718F90; /* "MessagePipe" */
+extern u128 D_00718FA0; /* "Trigger" */
 
-static inline s64 Ne128(v4si a, v4si b)
+void *IcicleEntity_query(u8 *a0, u128 a1)
 {
-    v4si t = __builtin_mips5900_pceqw(a, b);
-    s64 r;
-    __asm__("ppach %0,$0,%1\n\tnor %0,$0,%0" : "=r"(r) : "r"(t));
-    return r;
-}
-
-static inline s64 Eq128(v4si a, v4si b)
-{
-    v4si t = __builtin_mips5900_pceqw(a, b);
-    s64 r;
-    __asm__("ppach %0,$0,%1\n\tnor %0,$0,%0\n\tsltiu %0,%0,1" : "=r"(r) : "r"(t));
-    return r;
-}
-
-void *IcicleEntity_query(u8 *a0, v4si a1)
-{
-    if (Eq128(a1, D_00718F90)) return a0 + 0x1A8;
-    if (Ne128(a1, D_00718FA0) == 0) return a0 + 0x1B8;
+    if (sameName(a1, D_00718F90)) return a0 + 0x1A8;
+    if (nameDifference(a1, D_00718FA0) == 0) return a0 + 0x1B8;
     return 0;
 }

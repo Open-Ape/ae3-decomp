@@ -21,7 +21,7 @@ struct Key {
 extern "C" {
 Key script_getNameOr(void *, int, const char *, Key);
 f32 script_getNumber(void *, int, const char *, f32);
-void func_004E1554(void *);
+void LightHandlerEntitySettings_construct(void *);
 void *LightHandlerEntity_create(void *);
 extern char D_006E15A0[];
 extern char D_006E15C0[];
@@ -34,7 +34,7 @@ extern char D_006E1638[];
 void script_new_ent_LightHandler(void *state, const char *name) {
     u8 data[0xf0];
 
-    func_004E1554(data);
+    LightHandlerEntitySettings_construct(data);
     FIELD(Key, 0) = Key(name);
     FIELD(Key, 0x20) = script_getNameOr(state, 2, D_006E15A0, FIELD(Key, 0x20));
     FIELD(Key, 0x40) = script_getNameOr(state, 2, D_006E15C0, FIELD(Key, 0x40));

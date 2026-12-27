@@ -1,18 +1,19 @@
 #include "common.h"
-#include "m2c_macros.h"
+#include "game/entity/parts.h"
+#include "game/vehicles/VehicleEntity_boat.h"
 
 void **getPlayer();
-extern s128 D_0071E4E0;
+extern s128 D_0071E4E0; /* "main_player" */
 
-void VehicleEntity_boat_onTouch(void *arg0, s32 arg1) {
-    void **temp_v0;
-    void **temp_v0_2;
+void VehicleEntity_boat_onTouch(VehicleEntity_boat *self, s32 arg1) {
+    Entity *player;
+    MainPlayerPart *mainPlayer;
 
-    if (M2C_FIELD(arg0, u8 *, 0x9C0) == 0) {
-        temp_v0 = getPlayer();
-        if (temp_v0 == arg1) {
-            temp_v0_2 = M2C_FIELD(*temp_v0, void **(**)(void **, s128), 8)(temp_v0, D_0071E4E0);
-            M2C_FIELD(*temp_v0_2, M2C_UNK (**)(void **, M2C_UNK, void *), 0xC)(temp_v0_2, 1, arg0 + 0x9D0);
+    if (self->active == 0) {
+        player = getPlayer();
+        if (player == arg1) {
+            mainPlayer = player->vtable->query(player, D_0071E4E0);
+            mainPlayer->vtable->ride(mainPlayer, 1, &self->unknown_9D0);
         }
     }
 }

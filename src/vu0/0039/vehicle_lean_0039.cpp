@@ -1,30 +1,25 @@
 #include "common.h"
 #include "m2c_ee_packed.h"
+#include "game/vehicles/VehicleEntity_robot.h"
 
 /* matching device: -mvu0-use-vf1-vf31 and vf0 for the reciprocal square roots. */
 typedef float Vec __attribute__((vector_size(16)));
 register Vec unit asm("vf0");
 
 struct Matrix;
-extern "C" void func_00441F40(Matrix *);
+extern "C" void Matrix_construct(Matrix *);
 struct Matrix {
     Vec x, y, z, w;
-    Matrix() { func_00441F40(this); }
+    Matrix() { Matrix_construct(this); }
 };
 
 /* Layout inferred from the field accesses. */
 struct Body { Vec rotation, position; };
 struct Target { u8 pad0[0x30]; Vec position; };
-struct Vehicle {
-    u8 pad0[0x7C0];
-    Body body;
-    u8 pad7E0[0x1B8];
-    Target *target;
-};
 
 extern "C" {
-void func_003A02D8(const Body *, Matrix *);
-Vec func_0044C3C8(Vec, f32);
+void RigidBody_getMatrix(const Body *, Matrix *);
+Vec simd_withW(Vec, f32);
 f32 fastSin(f32);
 f32 fastCos(f32);
 }
@@ -97,7 +92,7 @@ static inline Vec between(Vec a, Vec b)
     f32 d = low(products(a, b)) + 1.0f;
     f32 len = __builtin_sqrtf(d + d);
     Vec axis = cross(a, b);
-    return func_0044C3C8(__builtin_mips5900_vmulf(15, axis, 1.0f / len, axis), len * 0.5f);
+    return simd_withW(__builtin_mips5900_vmulf(15, axis, 1.0f / len, axis), len * 0.5f);
 }
 
 static inline Vec axisAngle(s128 axis, f32 half)
@@ -105,13 +100,13 @@ static inline Vec axisAngle(s128 axis, f32 half)
     f32 sine = fastSin(half);
     Vec v = (Vec)axis;
     Vec xyz = __builtin_mips5900_vmulf(15, v, sine, v);
-    return func_0044C3C8(xyz, fastCos(half));
+    return simd_withW(xyz, fastCos(half));
 }
 
-/* Quaternion product, the inline form of func_0044C3DC. */
+/* Quaternion product, the inline form of simd_multiplyQuaternions. */
 static inline Vec compose(Vec a_, Vec b)
 {
-    /* matching device: hold the first operand in vf1, as func_0044C3DC pins its operands. */
+    /* matching device: hold the first operand in vf1, as simd_multiplyQuaternions pins its operands. */
     register Vec a asm("vf1") = a_;
     Vec m, r, t;
     r = __builtin_mips5900_vopmsub(__builtin_mips5900_vopmula(a, b), b, a);
@@ -127,16 +122,17 @@ static inline Vec compose(Vec a_, Vec b)
 static inline bool above(f32 a, f32 b) { return a > b; }
 static inline bool below(f32 a, f32 b) { return a < b; }
 
-extern "C" void func_0039CACC(Vehicle *self)
+/* Turns the robot towards the locked target during an attack, at most 4 degrees per frame. */
+extern "C" void VehicleEntity_robot_turnToTarget(VehicleEntity_robot *self)
 {
     Matrix m;
-    Vec to = normalized(sub(self->target->position, self->body.position));
-    func_003A02D8(&self->body, &m);
+    Vec to = normalized(sub(((Target *)self->spark)->position, *(Vec *)&self->motion_position));
+    RigidBody_getMatrix((Body *)&self->motion, &m);
     Quat q;
     q.v = between(normalized(m.z), to);
     if (above(q[1], fastSin(0.03490657359f)))
         q.v = axisAngle(vec4(0.0f, 1.0f, 0.0f, 0.0f), 0.03490657359f);
     else if (below(q[1], -fastSin(0.03490657359f)))
         q.v = axisAngle(vec4(0.0f, 1.0f, 0.0f, 0.0f), -0.03490657359f);
-    self->body.rotation = compose(q.v, self->body.rotation);
+    *(Vec *)&self->motion = compose(q.v, *(Vec *)&self->motion);
 }

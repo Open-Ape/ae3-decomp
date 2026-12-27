@@ -3,16 +3,17 @@
 usage: python3 tools/check_repo.py
 
 Fails on: game files (the executable, disc images), generated disassembly or extracted data, compiler binaries,
-binary files in general (images in docs/images/ excepted), files over 1 MB, local paths or personal addresses in text
-files, two sources whose objects would have the same name, and assembly outside src/asm/ or with bytes written as data. Run it before
-every push (tools/prepush.sh does, together with the build).
+binary files in general (images in docs/images/ excepted), files over 1 MB (the list of names: 4 MB), local paths or personal addresses in text
+files, two sources whose objects would have the same name, assembly outside src/asm/ or with bytes written as data, and a
+list of names that splat cannot read: two names for one address, or an encoded C++ name (those are in
+config/cpp_symbols*.txt). Run it before every push (tools/prepush.sh does, together with the build).
 """
 import pathlib
 import re
 import subprocess
 import sys
 
-from symbols import ROOT, object_name
+from symbols import ENTRY, ROOT, object_name
 
 FORBIDDEN_PATH = re.compile(r"^(asm/|assets/|build/|linker/|baserom/(?!README\.md$)|toolchain/(?!README\.md$))|"
                             r"(^|/)S[CL][UEP][SM]_\d{3}\.\d{2}$|\.(iso|bin|elf|o|a|exe|dll|s|S)$", re.I)
@@ -22,6 +23,7 @@ ASM_DATA = re.compile(r"\.(byte|[248]byte|word|long|int|dword|quad|octa|incbin|a
 LOCAL_TEXT = re.compile(r"[A-Za-z]:[\\/](Users|Recomps)|/mnt/[a-z]/|/home/[a-z]+/|@(gmail|icloud|outlook|hotmail)\.",
                         re.I)
 MAX_SIZE = 1 << 20
+LIST_OF_NAMES = "config/symbol_addrs.txt"  # one line for each of the 27,163 functions: up to 4 MB
 
 
 def is_skipped(rel):
@@ -42,8 +44,8 @@ def main():
         if not path.exists():
             continue
         data = path.read_bytes()
-        if len(data) > MAX_SIZE:
-            problems.append(f"{rel}: larger than 1 MB")
+        if len(data) > (4 * MAX_SIZE if rel == LIST_OF_NAMES else MAX_SIZE):
+            problems.append(f"{rel}: larger than {4 if rel == LIST_OF_NAMES else 1} MB")
         if re.match(r"^docs/images/[\w.-]+\.(png|jpg|jpeg|gif|svg|webp)$", rel, re.I):
             continue  # the project's own images (logo): allowed, still subject to the size limit above
         if b"\0" in data[:8192]:
@@ -64,6 +66,13 @@ def main():
             if name in seen and not is_skipped(rel) and not is_skipped(seen[name]):
                 problems.append(f"{rel}: same file name as {seen[name]} (their objects would overwrite each other)")
             seen.setdefault(name, rel)
+    names = {}
+    for m in filter(None, map(ENTRY.match, (ROOT / LIST_OF_NAMES).read_text(encoding="utf-8").splitlines())):
+        name, address = m[1], int(m[2], 16)
+        if name.startswith("_Z"):
+            problems.append(f"{LIST_OF_NAMES}: {name} belongs in config/cpp_symbols.txt, a plain name here")
+        if names.setdefault(address, name) != name:
+            problems.append(f"{LIST_OF_NAMES}: 0x{address:08X} is {names[address]} and {name}")
     for problem in problems:
         print(problem)
     print(f"{len(files)} tracked files checked: {'OK' if not problems else str(len(problems)) + ' problem(s)'}")

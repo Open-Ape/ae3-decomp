@@ -1,20 +1,20 @@
 /* matching device: -mvu0-use-vf1-vf31 enables the vector operations. */
 #include "game/entity/PlatformEntity.h"
 #include "m2c_ee_packed.h"
+#include "name_compare.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 typedef int Words __attribute__((vector_size(16)));
-typedef short Halves __attribute__((vector_size(16)));
 typedef long long Longs __attribute__((vector_size(16)));
 
 struct Context;
 /* matching device: pointer types of this caller. */
-extern "C" void func_002478EC(Context *) throw();
+extern "C" void DbgDraw_construct(Context *) throw();
 
 /* The debug drawing context: a function-local static built on first use (guard D_0072C6C8). */
 struct Context {
     u8 data[0x10];
-    Context() { func_002478EC(this); }
+    Context() { DbgDraw_construct(this); }
 };
 
 /* matching device: pack each pair of float words, held as two doublewords, before combining the lanes. */
@@ -24,16 +24,6 @@ static inline Words vec(f32 x, f32 y, f32 z, f32 w)
     asm("ppacw %0,%1,%2" : "=r"(xy) : "r"(y), "r"(x));
     asm("ppacw %0,%1,%2" : "=r"(zw) : "r"(w), "r"(z));
     return __builtin_mips5900_ppacw((Words)zw, (Words)xy);
-}
-
-static inline bool equal(s128 a, s128 b)
-{
-    Halves p = (Halves)m2c_ee_ppach(0, m2c_ee_pceqw(a, b));
-    /* matching device: invert the packed comparison in t7 so that the zero test stays apart from the branch. */
-    register s32 r asm("t7");
-    asm("nor %0,$0,%1" : "=r"(r) : "r"(p));
-    r = !r;
-    return r;
 }
 
 struct Name;
@@ -66,28 +56,28 @@ extern const char D_0071A9C0[], D_0071A9D0[], D_0071A9E8[], D_0071A9F8[], D_0071
 extern const char D_0071AA28[], D_0071AA38[], D_0071AA48[], D_0071ABE8[];
 s32 isDebugDisplayOn();
 /* matching device: argument types as this caller passes them. */
-void func_003794F8(Vec, Words, f32);
+void drawDebugSphere(Vec, Words, f32);
 /* matching device: argument types as this caller passes them. */
-f32 func_0023CAC8(Handle *, s32);
+f32 Animator_getTime(Handle *, s32);
 /* matching device: argument types as this caller passes them. */
-f32 func_0023CAE8(Handle *, s32);
+f32 Animator_getLength(Handle *, s32);
 /* matching device: pointer types of this caller. */
-s32 func_0037AB94(const Name &);
+s32 isTriggerOn(const Name &);
 /* matching device: pointer types of this caller. */
-f32 func_0037FCC0(void *);
+f32 PathMotion_getTime(void *);
 /* matching device: pointer types of this caller. */
-f32 func_0037FE68(void *);
-void func_0037A598(s128, const char *, ...);
+f32 PathMotion_getLength(void *);
+void drawDebugTextAt(s128, const char *, ...);
 /* matching device: the caller uses the result through its own type. */
-Vec func_0037A948();
-f32 func_004748AC(Vec, Vec);
+Vec getPlayerPosition();
+f32 Vector_dot(Vec, Vec);
 /* matching device: argument types as this caller passes them. */
-void func_00247A9C(Context *, s128, Words, s128, Words);
+void DbgDraw_addLine(Context *, s128, Words, s128, Words);
 }
 
 static inline bool hasAction(const PlatformEntity *a, const Name &o)
 {
-    return equal(a->settings.touchMeaning.lo, o.lo) && equal(a->settings.touchMeaning.hi, o.hi);
+    return sameNameAsm2(a->settings.touchMeaning.lo, o.lo) && sameNameAsm2(a->settings.touchMeaning.hi, o.hi);
 }
 
 /* The retail code tests the action name here but does not use the result. */
@@ -107,7 +97,7 @@ static inline bool special(const PlatformEntity *a)
 
 static inline s32 hasJoint(const PlatformEntity *a)
 {
-    s32 none = equal(a->settings.animation.lo, 0) && equal(a->settings.animation.hi, 0);
+    s32 none = emptyName(a->settings.animation.lo) && emptyName(a->settings.animation.hi);
     return none ^ 1;
 }
 
@@ -132,7 +122,7 @@ inline Context &GetD_0072C6E0()
 extern "C" void PlatformEntity_draw(PlatformEntity *self)
 {
     if (isDebugDisplayOn())
-        func_003794F8(toWorld(self, (Vec)vec(0, 0, 0, 1)), vec(0, 1, 0, 1), 10.0f);
+        drawDebugSphere(toWorld(self, (Vec)vec(0, 0, 0, 1)), vec(0, 1, 0, 1), 10.0f);
     if (!isDebugDisplayOn())
         return;
     s128 last;
@@ -150,26 +140,26 @@ extern "C" void PlatformEntity_draw(PlatformEntity *self)
             if (model && hasJoint(self)) {
                 Handle *handle = model->handle;
                 if (handle) {
-                    now = func_0023CAC8(handle, 0);
-                    end = func_0023CAE8(handle, 0);
+                    now = Animator_getTime(handle, 0);
+                    end = Animator_getLength(handle, 0);
                 }
             }
             simd::Octaword *roller = &self->settings.roller, *name = &self->name, *pathName = &self->settings.path;
             simd::Octaword *modelName = &self->settings.model;
             simd::Octaword *trigger = &self->settings.trigger, *meaning = &self->settings.touchMeaning;
-            s32 kind = func_0037AB94(Name(self->settings.roller.lo, self->settings.roller.hi));
-            f64 elapsed = func_0037FCC0(self->mover);
-            f64 length = func_0037FE68(self->mover);
+            s32 kind = isTriggerOn(Name(self->settings.roller.lo, self->settings.roller.hi));
+            f64 elapsed = PathMotion_getTime(self->mover);
+            f64 length = PathMotion_getLength(self->mover);
             special(self);
-            func_0037A598(position, D_0071ABE8, name, pathName, modelName, elapsed, length, now, end, roller, kind,
+            drawDebugTextAt(position, D_0071ABE8, name, pathName, modelName, elapsed, length, now, end, roller, kind,
                           trigger, meaning);
         }
         if (i > 0) {
-            Vec d = func_0037A948();
+            Vec d = getPlayerPosition();
             d = __builtin_mips5900_vsub(15, (Vec)position, d, d);
-            if (__builtin_sqrtf(func_004748AC(d, d)) < 800.0f) {
+            if (__builtin_sqrtf(Vector_dot(d, d)) < 800.0f) {
                 Context &c = GetD_0072C6E0();
-                func_00247A9C(&c, last, vec(1, 1, 1, 1), position, vec(1, 1, 1, 1));
+                DbgDraw_addLine(&c, last, vec(1, 1, 1, 1), position, vec(1, 1, 1, 1));
             }
         }
         i++;

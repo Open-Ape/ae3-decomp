@@ -1,7 +1,7 @@
 // cameraKeeper::cameraKeeper() (name from the game's own debug text at 0x006C3FB0): makes the camera track of a cinema
 // scene and the list that says which camera is on, both with one entry per frame. Both copies of the constructor and
 // of the destructor come from here. The names of the members are inferred: from the names of the two allocations and
-// from what func_001151C0, func_001151E4 and func_0011591C do with them.
+// from what cameraKeeper_showFrame, cameraKeeper_showTime and cameraKeeper_applyToView do with them.
 #include "cinema_clock.h"
 
 struct Vector { s128 q; Vector() {} };
@@ -36,22 +36,22 @@ extern "C" {
 extern const char D_006C3FB0[]; /* "cameraKeeper::cameraKeeper()" */
 extern const char D_006C3FD0[]; /* "camera data" */
 extern const char D_006C3FE0[]; /* "camera sw data" */
-void *func_0036EDAC(u32 size, const char *name, const char *function);
-void func_0036EDE8(void *);
-void func_00115008(cameraKeeper *); /* sets the cameras and the tracks to their defaults */
+void *MemoryManager_allocate(u32 size, const char *name, const char *function);
+void MemoryManager_free(void *);
+void cameraKeeper_init(cameraKeeper *); /* sets the cameras and the tracks to their defaults */
 }
 
 cameraKeeper::cameraKeeper()
 {
     for (s32 i = 0; i < CAMERAS; i++)
-        tracks[i] = (CameraKey *)func_0036EDAC(D_006A59F8->frames * sizeof(CameraKey), D_006C3FD0, D_006C3FB0);
-    switchData = (s8 *)func_0036EDAC(D_006A59F8->frames, D_006C3FE0, D_006C3FB0);
-    func_00115008(this);
+        tracks[i] = (CameraKey *)MemoryManager_allocate(D_006A59F8->frames * sizeof(CameraKey), D_006C3FD0, D_006C3FB0);
+    switchData = (s8 *)MemoryManager_allocate(D_006A59F8->frames, D_006C3FE0, D_006C3FB0);
+    cameraKeeper_init(this);
 }
 
 cameraKeeper::~cameraKeeper()
 {
     for (s32 i = 0; i < CAMERAS; i++)
-        func_0036EDE8(tracks[i]);
-    func_0036EDE8(switchData);
+        MemoryManager_free(tracks[i]);
+    MemoryManager_free(switchData);
 }

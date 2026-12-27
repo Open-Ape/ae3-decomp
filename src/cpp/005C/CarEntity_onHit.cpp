@@ -27,8 +27,8 @@ extern const char D_00717198[]; /* "fx_com_Bomb1" */
 f32 Timer_get(f32 *);
 Timer Timer_set(f32);
 Name Octaword_fromText(const char *);
-Handle func_00165578(const Name &, s128);
-Effect *func_001652A8(const Handle &);
+Handle effects_playAt(const Name &, s128);
+Effect *EffectHandle_placement(const Handle &);
 }
 
 static inline s128 pack(f32 x, f32 y, f32 z, f32 w)
@@ -42,8 +42,8 @@ static inline s128 pack(f32 x, f32 y, f32 z, f32 w)
 extern "C" s32 CarEntity_onHit(CarEntity *self)
 {
     if (Timer_get(&self->hitTime) > 1.0f) {
-        func_001652A8(func_00165578(Octaword_fromText(D_00717188), (s128)self->position))->scale = pack(5.0f, 5.0f, 5.0f, 1.0f);
-        func_001652A8(func_00165578(Octaword_fromText(D_00717198), (s128)self->position))->scale = pack(5.0f, 5.0f, 5.0f, 1.0f);
+        EffectHandle_placement(effects_playAt(Octaword_fromText(D_00717188), self->position))->scale = pack(5.0f, 5.0f, 5.0f, 1.0f);
+        EffectHandle_placement(effects_playAt(Octaword_fromText(D_00717198), self->position))->scale = pack(5.0f, 5.0f, 5.0f, 1.0f);
         self->bobTime = 0.0f;
         self->heightSpeed = 2.0f;
         self->settings.hitPoints--;

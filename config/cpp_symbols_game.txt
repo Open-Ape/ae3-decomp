@@ -1,0 +1,8 @@
+// Classes of src/game/game/ whose constructors and destructors are written as class members.
+// status_marshaler.cpp: C2 and D2 are the copies for a derived class, C1 and D1 those for an object.
+_ZN15StatusMarshalerC2EPKvi = 0x00237B90; // type:func
+_ZN15StatusMarshalerC1EPKvi = 0x00237BE4; // type:func
+_ZN15StatusMarshalerD2Ev = 0x00237C38; // type:func
+_ZN15StatusMarshalerD1Ev = 0x00237C64; // type:func
+_ZN12SoundLimiterC2Ev = 0x00237D34; // type:func
+_ZN12SoundLimiterC1Ev = 0x00237D48; // type:func

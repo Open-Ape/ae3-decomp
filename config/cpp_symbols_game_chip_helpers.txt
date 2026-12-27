@@ -1,0 +1,3 @@
+// What draws marks for testing (src/game/game/chip_helpers.cpp).
+_ZZ9debugDrawvE4draw = 0x0072C6E0; // type:data
+_ZGVZ9debugDrawvE4draw = 0x0072C6C8; // type:data

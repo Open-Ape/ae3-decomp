@@ -25,9 +25,9 @@ u32 classify_object_over_fdes(UnwObj *ob, UnwFde *f)
                 ob->s.b.mixed_encoding = 1;
         }
 
-        read_encoded_value_with_base_00426F30(enc, base, f->pc_begin, &pc);
+        read_encoded_value_with_base_fde(enc, base, f->pc_begin, &pc);
 
-        mask = size_of_encoded_value_00426E38(enc);
+        mask = size_of_encoded_value_fde(enc);
         if (mask < 4)
             mask = (1L << (mask << 3)) - 1;
         else

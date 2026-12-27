@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_MonkeyMotionConfig_load, ExdbTable_MonkeyMotionConfig_vtable, ExdbMonkeyMotionConfig_constructWithAllocator, ExdbMonkeyMotionConfig_getTypeName)

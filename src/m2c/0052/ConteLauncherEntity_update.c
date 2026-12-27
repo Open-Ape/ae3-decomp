@@ -1,12 +1,12 @@
 #include "common.h"
 #include "m2c_macros.h"
-void *func_0025F0CC(void);
-void *func_0025F26C(void *, unsigned);
-void func_0027651C();
-void func_002767F4(void *);
-s32 func_00276B68(void *, void *, s32, s32, f32);
-f32 func_002773D4(void *, s32, s32);
-void func_002782E0();
+void *getMotionTable(void);
+void *MotionTable_getName(void *, unsigned);
+void Puppet_show();
+void Puppet_applyMotions(void *);
+s32 Puppet_setMotion(void *, void *, s32, s32, f32);
+f32 Puppet_getMotionLength(void *, s32, s32);
+void Puppet_update();
 
 void ConteLauncherEntity_update(void *input) {
     /* matching device: keep the incoming object in s0 outside the indexed loop. */
@@ -29,7 +29,7 @@ void ConteLauncherEntity_update(void *input) {
         do {
             temp_t7 = var_s1 * 4;
             var_s1 += 1;
-            func_002782E0(*(s32 *)(temp_t7 + M2C_FIELD(arg0, s32 *, 0x5B8)));
+            Puppet_update(*(s32 *)(temp_t7 + M2C_FIELD(arg0, s32 *, 0x5B8)));
         } while (var_s1 < M2C_FIELD(arg0, s32 *, 0x5B4));
     }
     if (M2C_FIELD(arg0, s32 *, 0x5B4) > 0) {
@@ -37,7 +37,7 @@ void ConteLauncherEntity_update(void *input) {
         do {
             temp_t7_2 = var_s1_2 * 4;
             var_s1_2 += 1;
-            func_0027651C(*(s32 *)(temp_t7_2 + M2C_FIELD(arg0, s32 *, 0x5B8)), 0);
+            Puppet_show(*(s32 *)(temp_t7_2 + M2C_FIELD(arg0, s32 *, 0x5B8)), 0);
         } while (var_s1_2 < M2C_FIELD(arg0, s32 *, 0x5B4));
     }
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void (**)(void *), 0xC)(arg0 + 0x60);
@@ -53,10 +53,10 @@ void ConteLauncherEntity_update(void *input) {
                 if (*(s32 *)(temp_s0 + M2C_FIELD(owner, s32 *, 0x5BC)) >= 0) {
                     temp_s1 = *(void **)(temp_s0 + M2C_FIELD(owner, s32 *, 0x5B8));
                     M2C_FIELD(temp_s1, _Bool *, 0x121) = 1;
-                    if (func_00276B68(temp_s1, func_0025F26C(func_0025F0CC(), *(s32 *)(temp_s0 + M2C_FIELD(owner, s32 *, 0x5BC))), 0, 0, 0) != 0) {
-                        func_002767F4(temp_s1);
+                    if (Puppet_setMotion(temp_s1, MotionTable_getName(getMotionTable(), *(s32 *)(temp_s0 + M2C_FIELD(owner, s32 *, 0x5BC))), 0, 0, 0) != 0) {
+                        Puppet_applyMotions(temp_s1);
                     }
-                    func_002773D4(temp_s1, 0, 0);
+                    Puppet_getMotionLength(temp_s1, 0, 0);
                 }
             } while (var_s3 < M2C_FIELD(owner, s32 *, 0x5B4));
             arg0 = owner;

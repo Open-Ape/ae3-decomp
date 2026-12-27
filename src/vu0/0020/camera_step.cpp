@@ -57,7 +57,7 @@ struct Shake {
 };
 
 extern "C" {
-extern f32 D_00635488;
+extern f32 game_pictureTime;
 extern CameraList D_00647A78;
 extern Camera *D_00647A84;
 extern f32 D_00647AB0, D_00647AB4, D_00647AE0, D_00647B20;
@@ -66,13 +66,13 @@ extern Vector D_00647AF0, D_00647B00;
 extern s128 D_00647B10;
 extern Shake D_00647B30;
 extern v4sf D_00647B40;
-void func_0024B820(const char *, u32);
-void func_0024B828(const char *);
-void func_004DD8DC(Shake *);
-void func_0020BE6C();
+void profiler_beginSection(const char *, u32);
+void profiler_endSection(const char *);
+void CameraShake_update(Shake *);
+void cameras_step();
 extern u8 D_00635548;
 f32 fastSin(f32);
-Camera *func_0020BA94();
+Camera *cameras_getCurrent();
 }
 
 static inline v4sf withW(v4sf v, f32 w)
@@ -115,9 +115,10 @@ static inline v4sf normalize(v4sf v)
     return d;
 }
 
-void func_0020BE6C()
+/* Moves all cameras on and calculates the view from the current one, the running blend and the shake. */
+void cameras_step()
 {
-    func_0024B820("camera step", 0x8030C0F0);
+    profiler_beginSection("camera step", 0x8030C0F0);
     for (iterator it = D_00647A78.begin(); it != D_00647A78.end(); it++)
         (*it)->step();
 
@@ -126,7 +127,7 @@ void func_0020BE6C()
         now = 1.0f;
         before = 0.0f;
     } else {
-        D_00647AB0 = maximum(D_00647AB0 - D_00635488, 0.0f);
+        D_00647AB0 = maximum(D_00647AB0 - game_pictureTime, 0.0f);
         before = D_00647AB4 * D_00647AB0 * D_00647AB0 * 0.5f;
         now = 1.0f - before;
     }
@@ -143,12 +144,12 @@ void func_0020BE6C()
     D_00647B20 = angle * now + D_00647AE0 * before;
     D_00647B10 = camera->up;
 
-    func_004DD8DC(&D_00647B30);
+    CameraShake_update(&D_00647B30);
     if (D_00647B30.active()) {
         D_00647AF0.v = add(D_00647AF0.v, D_00647B40);
         D_00647B00.v = add(D_00647B00.v, D_00647B30.target);
     }
-    func_0024B828("camera step");
+    profiler_endSection("camera step");
 }
 
 static inline f32 minimum(f32 a, f32 b)
@@ -207,7 +208,7 @@ static inline f32 length(v4sf v)
 }
 
 /* Advances a camera shake: a decaying sine, weaker when the camera is close to its target. */
-void func_004DD8DC(Shake *self)
+void CameraShake_update(Shake *self)
 {
     if (self->duration == 0.0f || self->time == 0.0f || D_00635548)
         return;
@@ -217,13 +218,13 @@ void func_004DD8DC(Shake *self)
     f32 envelope = (progress - progress * progress) * 4.0f;
     f32 wave = fastSin(wrapAngle(self->frequency * envelope * cycle));
     f32 offset = wave * (self->amplitude * maximum(1.0f - envelope, 0.5f));
-    Camera *camera = func_0020BA94();
+    Camera *camera = cameras_getCurrent();
     v4sf to = withW(camera->target, 1.0f);
     v4sf from = withW(camera->position, 1.0f);
     v4sf delta;
     delta = __builtin_mips5900_vsub(15, to, from, delta);
     self->offset = offset;
-    self->time = larger(0.0f, self->time - D_00635488);
+    self->time = larger(0.0f, self->time - game_pictureTime);
     f32 height = offset * (minimum(length(horizontal(delta)), 55.0f) * 0.018181818f);
     self->position = makeVec(0.0f, height, 0.0f, 0.0f);
     self->target = makeVec(0.0f, height + height, 0.0f, 0.0f);

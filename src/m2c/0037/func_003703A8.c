@@ -1,8 +1,0 @@
-#include "common.h"
-#include "m2c_macros.h"
-
-M2C_UNK func_003700FC(M2C_UNK, M2C_UNK);
-
-void func_003703A8(void) {
-    func_003700FC(1, 0xFFFF);
-}

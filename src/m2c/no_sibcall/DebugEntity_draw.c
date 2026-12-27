@@ -12,11 +12,11 @@ static inline u128 MakeVec4(f32 x, f32 y, f32 z, f32 w)
     return (u128)__builtin_mips5900_ppacw((v4si)zw, xy);
 }
 
-void func_00379EF8(void *, u128, s32);
+void EntityTransform_drawBox(void *, u128, s32);
 
 void DebugEntity_draw(u8 *self)
 {
-    func_00379EF8(self + 0x110, MakeVec4(1.0f, 1.0f, 0.0f, 1.0f), 0);
+    EntityTransform_drawBox(self + 0x110, MakeVec4(1.0f, 1.0f, 0.0f, 1.0f), 0);
 }
 
 

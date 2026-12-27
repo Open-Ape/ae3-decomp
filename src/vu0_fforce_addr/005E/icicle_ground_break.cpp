@@ -48,28 +48,28 @@ struct State {
 extern "C" {
 extern const char D_00718FD0[], D_00718FE8[];
 extern char BrokenState_vtable[];
-s128 func_0044BD3C(f32, f32, f32, f32);
-Hit func_0029023C(s128, s128, void *, s32, s32) throw();
-void func_0044BEC0(Hit *);
-void func_005E347C(Icicle *);
+s128 simd_Vector_make(f32, f32, f32, f32);
+Hit LineHit_construct(s128, s128, void *, s32, s32) throw();
+void SegmentHit_destruct(Hit *);
+void IcicleEntity_hitPlayer(Icicle *);
 Name Octaword_fromText(const char *) throw();
-void func_00165578(Handle *, const Name *, s128);
-s32 func_001651E4(Handle *);
-Effect *func_001652A8(Handle *);
-s32 func_0036252C(const Name *, s128, s32, s32, u8, s32, u8, f32);
+void effects_playAt(Handle *, const Name *, s128);
+s32 EffectHandle_isAlive(Handle *);
+Effect *EffectHandle_placement(Handle *);
+s32 sound_playAt(const Name *, s128, s32, s32, u8, s32, u8, f32);
 void EntityState_construct_base(State *, const Name &);
 void Timer_set(f32 *, f32);
-void func_003781D0(State *, State *);
+void EntityState_changeTo(State *, State *);
 }
 
-inline Hit::~Hit() { func_0044BEC0(this); }
+inline Hit::~Hit() { SegmentHit_destruct(this); }
 
 static inline bool nearGround(Icicle *icicle)
 {
     s128 start = icicle->position;
-    Vec down = (Vec)func_0044BD3C(0.0f, -10.0f, 0.0f, 1.0f);
+    Vec down = (Vec)simd_Vector_make(0.0f, -10.0f, 0.0f, 1.0f);
     Vec end = __builtin_mips5900_vadd(15, (Vec)start, down, down);
-    Hit hit = func_0029023C(icicle->position, (s128)end, 0, 0, 0);
+    Hit hit = LineHit_construct(icicle->position, (s128)end, 0, 0, 0);
     if (hit.hit)
         return true;
     return false;
@@ -80,20 +80,20 @@ extern "C" void DropState_onUpdate(State *self)
     if (!nearGround(self->owner))
         return;
     self->owner->collision.vt->set(&self->owner->collision, 1);
-    func_005E347C(self->owner);
+    IcicleEntity_hitPlayer(self->owner);
     {
         Icicle *icicle = self->owner;
         Name name = Octaword_fromText(D_00718FD0);
         Handle handle;
-        func_00165578(&handle, &name, icicle->position);
-        if (func_001651E4(&handle))
-            func_001652A8(&handle)->scale = func_0044BD3C(5.0f, 5.0f, 5.0f, 1.0f);
+        effects_playAt(&handle, &name, icicle->position);
+        if (EffectHandle_isAlive(&handle))
+            EffectHandle_placement(&handle)->scale = simd_Vector_make(5.0f, 5.0f, 5.0f, 1.0f);
     }
-    func_0036252C(&self->owner->sound, self->owner->place, 64, 64, 0, 0, 0, 1.0f);
+    sound_playAt(&self->owner->sound, self->owner->place, 64, 64, 0, 0, 0, 1.0f);
     State *next = new State;
     EntityState_construct_base(next, Octaword_fromText(D_00718FE8));
     next->vptr = BrokenState_vtable;
     Timer_set(&next->clock, 0.0f);
-    func_003781D0(self, next);
+    EntityState_changeTo(self, next);
     self->owner->body->active = false;
 }

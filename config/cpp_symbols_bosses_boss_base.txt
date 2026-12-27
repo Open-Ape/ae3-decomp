@@ -1,0 +1,18 @@
+// C++ names of src/game/bosses/boss_base.cpp, for the comparison tools only (see cpp_symbols.txt).
+_ZN13boss_bossBase12getStateNameEi = 0x004420D0; // type:func
+_ZN13boss_bossBase14getWorldMatrixEv = 0x00103998; // type:func
+_ZN13boss_bossBase19preDrawWithoutModelEv = 0x00103DD0; // type:func
+_ZN13boss_bossBase6updateEv = 0x00103FE4; // type:func
+_ZN13boss_bossBase7preDrawEv = 0x001040FC; // type:func
+_ZN13boss_bossBase8doUpdateEv = 0x004420C0; // type:func
+_ZN13boss_bossBase9doPreDrawEv = 0x004420C8; // type:func
+_ZN13boss_bossBaseD0Ev = 0x00103D80; // type:func
+_ZN13boss_bossBaseD1Ev = 0x00103D34; // type:func
+_ZN6Entity4drawEv = 0x00442048; // type:func
+_ZN6Entity5onHitEPS_iPK3Hit = 0x00442038; // type:func
+_ZN6Entity5queryEo = 0x00442018; // type:func
+_ZN6Entity6onKillEv = 0x00442028; // type:func
+_ZN6Entity7onTouchEPS_iio = 0x00442030; // type:func
+_ZN6Entity8interactEv = 0x00442050; // type:func
+_ZN6Entity9getMatrixEoP6Matrix = 0x00442020; // type:func
+_ZTV13boss_bossBase = 0x006A2E48; // type:data

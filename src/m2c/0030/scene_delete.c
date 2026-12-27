@@ -1,51 +1,55 @@
 #include "scene_cleanup.h"
 
-void func_0030596C(u8 *obj) {
+/* Tears down the record screen and frees its memory. */
+void ApeThrowRecord_delete(u8 *obj) {
     destroy_3057F4(obj);
     _ZdlPv(obj);
 }
 
-void func_0030AA00(u8 *obj) {
+/* Tears down the winner screen and frees its memory. */
+void ApeThrowWinner_delete(u8 *obj) {
     destroy_30A820(obj);
     _ZdlPv(obj);
 }
 
-void func_00309BA4(u8 *obj) {
+/* Tears down the versus screen and frees its memory. */
+void ApeThrowVs_delete(u8 *obj) {
     destroy_309964(obj);
     _ZdlPv(obj);
 }
 
-void func_002FC22C(u8 *obj) {
+/* Ends an Ape Throw match and frees its memory. */
+void ApeThrowGame_delete(u8 *obj) {
     destroy_2FBE74(obj);
     _ZdlPv(obj);
 }
 
-void func_0030690C(u8 *obj) {
+/* Tears down the selection of the monkeys and frees its memory. */
+void ApeThrowSelect_delete(u8 *obj) {
     destroy_3065CC(obj);
     _ZdlPv(obj);
 }
 
-void func_001F81E4(u8 *obj) {
+/* Destroys the menu that compares two persons and frees its memory; called when Fortune_run closes it. */
+void FortuneSynastry_delete(u8 *obj) {
     destroy_1F7F4C(obj);
     _ZdlPv(obj);
 }
 
-void func_001FE85C(u8 *obj) {
+/* Destroys the menu of the fortune of the day and frees its memory; called when Fortune_run closes it. */
+void FortuneToday_delete(u8 *obj) {
     destroy_1FE63C(obj);
     _ZdlPv(obj);
 }
 
-void func_004DFD7C(u8 *obj) {
-    destroy_4DFCA0(obj);
-    _ZdlPv(obj);
-}
-
-void func_002FA49C(u8 *obj) {
+/* Removes the Ape Fist option screen and frees its memory. */
+void ApeFistOption_delete(u8 *obj) {
     destroy_2FA21C(obj);
     _ZdlPv(obj);
 }
 
-void func_001F3590(u8 *obj) {
+/* Destroys the menu of the fortune by star sign and frees its memory; called when Fortune_run closes it. */
+void Fortune12Signs_delete(u8 *obj) {
     destroy_1F32D0(obj);
     _ZdlPv(obj);
 }

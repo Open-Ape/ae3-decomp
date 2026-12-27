@@ -75,29 +75,29 @@ struct IpicStream {
 };
 
 extern "C" {
-bool func_001DA880(Mgr *, s32, bool, s32);
+bool FileSystem_wait(Mgr *, s32, bool, s32);
 #ifdef VERSION_SCPS_15096
-bool func_001DB074(Mgr *, s32 *, const char *, s32, s32);
+bool FileSystem_openOnDisc(Mgr *, s32 *, const char *, s32, s32);
 #else
-bool func_001DB074(Mgr *, s32 *, const char *, s32, s32, s32, s32);
+bool FileSystem_openOnDisc(Mgr *, s32 *, const char *, s32, s32, s32, s32);
 #endif
-bool func_001DB31C(Mgr *, s32 *, s32, void *, s32, bool);
-u8 func_001DB6A4(Mgr *, s32, s32 *);
-bool func_001DB798(Mgr *, s32);
-void func_0031A4A0(void);
-TexDb *func_0028A31C(void);
-Texture *func_0028A3D0(TexDb *, const char *, void *, s32);
-void func_0028A444(TexDb *, Texture *);
-s32 func_00319720(s32, u32, s32);
-s32 func_0031A9D8(s32, s32);
-void func_0031A9EC(void *, s32, s32);
-void func_0035E75C(s32 *, s32 *, s32 *, s32 *);
-s32 func_0035E788(s32 (*)(s32, u32, s32));
-void *func_0036EDAC(s32 size, const char *file, const char *func);
-void func_003F6B88(AudioWork *, s32);
-s32 func_003F6EF8(AudioWork *, AudioHeader *, s32, s32, s32, s32);
-s32 func_003F7008(AudioWork *, void *);
-s32 func_003F7CC8(AudioWork *);
+bool FileSystem_read(Mgr *, s32 *, s32, void *, s32, bool);
+u8 FileSystem_getResult(Mgr *, s32, s32 *);
+bool FileSystem_release(Mgr *, s32);
+void MovieSystem_openIpuQueue(void);
+TexDb *getTexDb(void);
+Texture *TexDb_add(TexDb *, const char *, void *, s32);
+void TexDb_uploadInStrips(TexDb *, Texture *);
+s32 IpicStream_onAudioRequest(s32, u32, s32);
+s32 tim2_getSize(s32, s32);
+void tim2_writeHeader(void *, s32, s32);
+void SoundStream_getBuffers(s32 *, s32 *, s32 *, s32 *);
+s32 SoundStream_setCallback(s32 (*)(s32, u32, s32));
+void *MemoryManager_allocate(s32 size, const char *file, const char *func);
+void Sg2ExSt_clearWork(AudioWork *, s32);
+s32 Sg2ExSt_open(AudioWork *, AudioHeader *, s32, s32, s32, s32);
+s32 Sg2ExSt_setUserData(AudioWork *, void *);
+s32 Sg2ExSt_startPreload(AudioWork *);
 s32 snprintf(char *, u32, const char *, ...);
 }
 
@@ -118,22 +118,22 @@ bool IpicStream::initialize(const char *name, bool tiled)
     unk40 = 0;
     unk4C = 0;
     unk63 = false;
-    func_0031A4A0();
+    MovieSystem_openIpuQueue();
     Mgr *files = &Mgr::instance();
 #ifdef VERSION_SCPS_15096
-    func_001DB074(files, &id0C, name, 1, 0666);
+    FileSystem_openOnDisc(files, &id0C, name, 1, 0666);
 #else
-    func_001DB074(files, &id0C, name, 1, 0666, 0, 0);
+    FileSystem_openOnDisc(files, &id0C, name, 1, 0666, 0, 0);
 #endif
-    func_001DA880(files, id0C, true, 0);
-    func_001DB6A4(files, id0C, &result);
-    func_001DB798(files, id0C);
+    FileSystem_wait(files, id0C, true, 0);
+    FileSystem_getResult(files, id0C, &result);
+    FileSystem_release(files, id0C);
     if (result < 0)
         return false;
     id14 = result;
     state = 1;
-    info = (StreamInfo *)func_0036EDAC(0x800, "ipm header", __PRETTY_FUNCTION__);
-    func_001DB31C(files, &id0C, id14, info, 0x800, false);
+    info = (StreamInfo *)MemoryManager_allocate(0x800, "ipm header", __PRETTY_FUNCTION__);
+    FileSystem_read(files, &id0C, id14, info, 0x800, false);
     return true;
 }
 
@@ -145,7 +145,7 @@ void IpicStream::allocateBuffer()
     s32 audioOffset = 0;
     s32 blocks = info->width / 16;
     s32 columns = tiled ? blocks : 1;
-    s32 textureSize = func_0031A9D8(tiled ? 16 : info->width, info->height);
+    s32 textureSize = tim2_getSize(tiled ? 16 : info->width, info->height);
     s32 packets = blocks * 4 + textureSize * columns;
     s32 tables = info->frameSize + columns * 4;
     s32 size = (packets + tables) * 2;
@@ -154,10 +154,10 @@ void IpicStream::allocateBuffer()
         audioOffset = size;
         size += 0x358;
     }
-    u8 *next = (u8 *)func_0036EDAC(size, "ipic stream buffer", __PRETTY_FUNCTION__);
+    u8 *next = (u8 *)MemoryManager_allocate(size, "ipic stream buffer", __PRETTY_FUNCTION__);
     buffer = next;
     for (s32 i = 0; i < columns * 2; i++) {
-        func_0031A9EC(next, tiled ? 16 : info->width, info->height);
+        tim2_writeHeader(next, tiled ? 16 : info->width, info->height);
         next += textureSize;
     }
     frames[0] = next;
@@ -167,14 +167,14 @@ void IpicStream::allocateBuffer()
     shown[0] = (s32 *)(textures[1] + columns);
     shown[1] = shown[0] + blocks;
 
-    TexDb *db = func_0028A31C();
+    TexDb *db = getTexDb();
     next = buffer;
     for (s32 i = 0; i < columns * 2; i++) {
         char label[32];
         snprintf(label, sizeof(label), "ipic_%08x", next);
-        textures[0][i] = func_0028A3D0(db, label, next, 0);
+        textures[0][i] = TexDb_add(db, label, next, 0);
         if (!tiled)
-            func_0028A444(db, textures[0][i]);
+            TexDb_uploadInStrips(db, textures[0][i]);
         next += textureSize;
     }
     for (s32 i = 0; i < blocks; i++) {
@@ -183,7 +183,7 @@ void IpicStream::allocateBuffer()
     this->columns = columns;
     if (!hasAudio)
         return;
-    if (!func_0035E788(func_00319720)) {
+    if (!SoundStream_setCallback(IpicStream_onAudioRequest)) {
         hasAudio = false;
         return;
     }
@@ -203,13 +203,13 @@ void IpicStream::allocateBuffer()
     }
     h->right[1] = 0x407F;
     h->left[0] = 0x407F;
-    func_003F6B88(audioWork, 0x38);
+    Sg2ExSt_clearWork(audioWork, 0x38);
     s32 a, b, c, d;
-    func_0035E75C(&a, &b, &c, &d);
-    if (func_003F6EF8(audioWork, audioHeader, c, d, a, b)) {
+    SoundStream_getBuffers(&a, &b, &c, &d);
+    if (Sg2ExSt_open(audioWork, audioHeader, c, d, a, b)) {
         hasAudio = false;
         return;
     }
-    func_003F7008(audioWork, this);
-    func_003F7CC8(audioWork);
+    Sg2ExSt_setUserData(audioWork, this);
+    Sg2ExSt_startPreload(audioWork);
 }

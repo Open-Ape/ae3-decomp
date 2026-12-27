@@ -1,14 +1,15 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/entity/HugeSpecterEntity.h"
 
 M2C_UNK EntityStateMachine_preDraw();
-M2C_UNK func_005DFC38();
+M2C_UNK EntityModels_preDraw();
 
-void HugeSpecterEntity_preDraw(void *arg0) {
-    EntityStateMachine_preDraw(M2C_FIELD(arg0, s32 *, 0x190));
-    EntityStateMachine_preDraw(M2C_FIELD(arg0, s32 *, 0x188));
-    s32 b = M2C_FIELD(arg0, s32 *, 0x164);
-    s32 a = M2C_FIELD(arg0, s32 *, 0x160);
-    func_005DFC38(a, b, 0);
+void HugeSpecterEntity_preDraw(HugeSpecterEntity *self) {
+    EntityStateMachine_preDraw((s32)self->states);
+    EntityStateMachine_preDraw((s32)self->turnStates);
+    s32 b = (s32)self->modelsEnd;
+    s32 a = (s32)self->models;
+    EntityModels_preDraw(a, b, 0);
 }
 

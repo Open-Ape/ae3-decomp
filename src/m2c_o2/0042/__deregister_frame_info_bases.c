@@ -7,7 +7,7 @@ typedef struct Node {
 
 extern int DIntr(void);
 extern int EIntr(void);
-extern void func_00428B28(void) __attribute__((noreturn));
+extern void abort(void) __attribute__((noreturn));
 extern void free(void *);
 
 extern int D_00769784;
@@ -44,7 +44,7 @@ Node *__deregister_frame_info_bases(void **arg0)
     }
     if (D_00769784)
         EIntr();
-    func_00428B28();
+    abort();
 unlink:
     *pp = ret->next;
 done:

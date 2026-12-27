@@ -1,14 +1,15 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/entity/MGSSnakeEntity.h"
 
 struct Name;
-struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);
-M2C_UNK func_00278014(void *);
+struct Matrix_00277E6C Puppet_markMatrixByName(void *, const struct Name *);
+M2C_UNK Puppet_preDraw(void *);
 
-void MGSSnakeEntity_preDraw(void *arg0) {
+void MGSSnakeEntity_preDraw(MGSSnakeEntity *self) {
     void *temp_a0;
 
-    temp_a0 = M2C_FIELD(arg0, void **, 0x80);
+    temp_a0 = self->model;
     M2C_FIELD(temp_a0, s8 *, 0xA2) = 1;
-    func_00278014(temp_a0);
+    Puppet_preDraw(temp_a0);
 }

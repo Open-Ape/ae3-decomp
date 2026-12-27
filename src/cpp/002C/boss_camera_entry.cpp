@@ -25,38 +25,42 @@ extern "C" {
 extern const Name D_006F99A0, D_006F99C0, D_006F99E0; /* "BossCamera" */
 extern const Name D_006F9A10, D_006F9A30, D_006F9A50; /* "BossCamera" */
 extern const char D_006F9990[];                       /* "mgm_c02" */
-s32 func_002BD2A0(Name, const Vec &, const Vec &, const Vec &, s32);
-void func_002EA63C(s32);
-void func_002EA688();
-void func_002BD438(s32);
-void func_002C0038(Camera *, s32);
-void func_002BFFD0(Camera *, s32);
-void func_002BFE44(Camera *, Name);
-void func_002BD378(Name, s32);
+s32 mgsCamera_addView(Name, const Vec &, const Vec &, const Vec &, s32);
+void mgsPlayer_setCollisionFilter(s32);
+void mgsPlayer_takeWeapons();
+void mgsCamera_ignoreObject(s32);
+void MGSBossCamera_followPlayer(Camera *, s32);
+void MGSBossCamera_followNear(Camera *, s32);
+void MGSBossCamera_apply(Camera *, Name);
+void mgsCamera_startView(Name, s32);
 Name Octaword_fromText(const char *);
-void func_002EB344(Name);
+void mgsStage_setMusic(Name);
 }
 
-extern "C" void func_002C04D8(s32 id, Camera *camera)
+/* Starts the fight against the elephant: collision tests leave it out, a camera of its own follows the player, and the
+ * boss music begins. */
+extern "C" void mgsBoss_beginElephant(s32 id, Camera *camera)
 {
-    func_002EA63C(id);
-    func_002BD438(id);
-    func_002BD2A0(D_006F99A0, Vec(0.0f, 0.0f, 0.0f, 0.0f), Vec(0.0f, 10.0f, 10.0f, 0.0f),
+    mgsPlayer_setCollisionFilter(id);
+    mgsCamera_ignoreObject(id);
+    mgsCamera_addView(D_006F99A0, Vec(0.0f, 0.0f, 0.0f, 0.0f), Vec(0.0f, 10.0f, 10.0f, 0.0f),
                   Vec(0.0f, -1.0f, 0.0f, 0.0f), 0x7F);
     camera->blend = 0.2f;
-    func_002C0038(camera, 0);
-    func_002BFE44(camera, D_006F99C0);
-    func_002BD378(D_006F99E0, 0);
-    func_002EB344(Octaword_fromText(D_006F9990));
+    MGSBossCamera_followPlayer(camera, 0);
+    MGSBossCamera_apply(camera, D_006F99C0);
+    mgsCamera_startView(D_006F99E0, 0);
+    mgsStage_setMusic(Octaword_fromText(D_006F9990));
 }
 
-extern "C" void func_002C05F0(s32 id, Camera *camera)
+/* Starts the last fight, probably against the Ocelot monkey: a near camera follows the player, whose weapons are all
+ * put away and blocked. */
+extern "C" void mgsBoss_beginOcelot(s32 id, Camera *camera)
 {
-    func_002BD2A0(D_006F9A10, Vec(0.0f, 0.0f, 0.0f, 0.0f), Vec(0.0f, 10.0f, 10.0f, 0.0f),
+    mgsCamera_addView(D_006F9A10, Vec(0.0f, 0.0f, 0.0f, 0.0f), Vec(0.0f, 10.0f, 10.0f, 0.0f),
                   Vec(0.0f, -1.0f, 0.0f, 0.0f), 0x7F);
     camera->blend = 0.2f;
-    func_002BFFD0(camera, 0);
-    func_002BFE44(camera, D_006F9A30);
-    func_002BD378(D_006F9A50, 2);
-    func_002EA688();
+    MGSBossCamera_followNear(camera, 0);
+    MGSBossCamera_apply(camera, D_006F9A30);
+    mgsCamera_startView(D_006F9A50, 2);
+    mgsPlayer_takeWeapons();
 }

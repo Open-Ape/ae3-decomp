@@ -16,7 +16,7 @@ struct AlarmCtl {
     int f1C;
 };
 
-extern struct AlarmCtl D_006A2E20;
+extern struct AlarmCtl g_Timer;
 extern int SetT2_MODE(unsigned int);
 extern int SetT2_COMP(unsigned int);
 
@@ -29,8 +29,8 @@ void SetNextComp(u_long now)
     u_long t, next;
     unsigned int mode;
 
-    a = D_006A2E20.head;
-    if (D_006A2E20.f1C >= 0)
+    a = g_Timer.head;
+    if (g_Timer.f1C >= 0)
         return;
     mode = *T2_MODE;
     if (a == 0) {

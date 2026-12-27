@@ -18,14 +18,14 @@ struct Rows {
 };
 
 extern "C" {
-void func_00441F40(void *);
-v4sf *func_00441F70(void *, const void *, const void *);
-Matrix *func_00359E74(Matrix *, v4sf);
+void Matrix_construct(void *);
+v4sf *Matrix_multiply(void *, const void *, const void *);
+Matrix *Matrix_fromQuaternion(Matrix *, v4sf);
 }
 
 static inline void Translate(Rows &m, Rows &copy, u128 t)
 {
-    func_00441F40(&m);
+    Matrix_construct(&m);
     v2di z = (v2di)(__int128_t)0;
     v2di r3 = __builtin_mips5900_pcpyud(z, (v2di)__builtin_mips5900_prot3w((v4si)vz));
     v2di r1 = __builtin_mips5900_pcpyud(r3, z);
@@ -68,15 +68,15 @@ struct EntityState { void *vt; u8 pad[0x3C]; f32 timer; };
 
 extern "C" {
 Target *getPlayer();
-s128 func_0044C3C8(s128, f32);
-s32 func_0060EA84(Owner *);
+s128 simd_withW(s128, f32);
+s32 RoundCameraEntity_isPlayerInside(Owner *);
 EntityState *_Znwj(u32);
 void Octaword_fromText(Name *, const char *);
 void EntityState_construct_base(EntityState *, const Name &);
 void Timer_set(f32 *, f32);
-void func_003781D0(VWorking *, EntityState *);
+void EntityState_changeTo(VWorking *, EntityState *);
 extern const char D_0071C5B8[];
-extern u8 VWaitingForTouchState_006B6C20_vtable[];
+extern u8 RoundCamera_VWaitingForTouchState_vtable[];
 }
 
 static inline v4sf flat(v4sf v)
@@ -143,7 +143,7 @@ static inline s128 adjustHeading(v4sf from, v4sf to)
     v4sf cross = __builtin_mips5900_vopmsub(acc, b, a);
     f32 len = __builtin_sqrtf(d + d);
     v4sf scaled = scale(cross, 1.0f / len);
-    return func_0044C3C8((s128)scaled, len * 0.5f);
+    return simd_withW((s128)scaled, len * 0.5f);
 }
 
 static inline s128 aimAtTarget(v4sf from, v4sf to)
@@ -160,7 +160,7 @@ static inline s128 aimAtTarget(v4sf from, v4sf to)
     __asm__("" : "+j"(cross) : "j"(a), "j"(b));
     f32 len = __builtin_sqrtf(d + d);
     v4sf scaled = scale(cross, 1.0f / len);
-    return func_0044C3C8((s128)scaled, len * 0.5f);
+    return simd_withW((s128)scaled, len * 0.5f);
 }
 
 static inline v4sf transform(const Matrix &m, v4sf p)
@@ -189,11 +189,11 @@ extern "C" void VWorking_onUpdate(VWorking *self)
     /* matching device: reuse each matrix slot for the translation rows. */
     union { Matrix m; Rows rows; } tmp, first;
     s128 q = aimAtTarget(forward, to);
-    func_00441F40(&tmp);
-    pitch = *func_00359E74(&tmp.m, (v4sf)q);
+    Matrix_construct(&tmp);
+    pitch = *Matrix_fromQuaternion(&tmp.m, (v4sf)q);
     Translate(first.rows, tmp.rows, (u128)self->owner->position);
-    func_00441F40(&first);
-    func_00441F70(&first, &tmp, &pitch);
+    Matrix_construct(&first);
+    Matrix_multiply(&first, &tmp, &pitch);
 
     /* matching device: retain the target position in s1 across the vector transfer. */
     register v4sf pos asm("s1") = getPlayer()->position;
@@ -207,10 +207,10 @@ extern "C" void VWorking_onUpdate(VWorking *self)
     v4sf next = sub(add(getPlayer()->position, change), self->owner->position);
     Matrix yaw, second;
     q = adjustHeading(flat(current), next);
-    func_00441F40(&second);
-    yaw = *func_00359E74(&second, (v4sf)q);
-    func_00441F40(&second);
-    func_00441F70(&second, &first, &yaw);
+    Matrix_construct(&second);
+    yaw = *Matrix_fromQuaternion(&second, (v4sf)q);
+    Matrix_construct(&second);
+    Matrix_multiply(&second, &first, &yaw);
 
     Owner *owner = self->owner;
     Output *out = owner->out;
@@ -226,13 +226,13 @@ extern "C" void VWorking_onUpdate(VWorking *self)
     self->eye = add(eye, scale(step, 0.1f));
     out->eye = self->eye;
     out->center = (s128)owner->position;
-    if (!func_0060EA84(owner)) {
+    if (!RoundCameraEntity_isPlayerInside(owner)) {
         EntityState *child = _Znwj(0x50);
         Octaword_fromText(&name, D_0071C5B8);
         EntityState_construct_base(child, name);
-        child->vt = VWaitingForTouchState_006B6C20_vtable;
+        child->vt = RoundCamera_VWaitingForTouchState_vtable;
         Timer_set(&child->timer, 0.0f);
-        func_003781D0(self, child);
+        EntityState_changeTo(self, child);
     } else {
         __builtin_memcpy(&self->previous, &getPlayer()->position, 16);
     }

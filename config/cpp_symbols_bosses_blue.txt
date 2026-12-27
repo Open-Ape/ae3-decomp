@@ -1,0 +1,2 @@
+// C++ names of src/game/bosses/blue.cpp, for the comparison tools only (see cpp_symbols.txt).
+_ZN16boss_ManagerBlueD0Ev = 0x004420FC; // type:func

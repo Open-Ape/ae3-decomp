@@ -69,6 +69,7 @@ class RenameTest(unittest.TestCase):
         self.assertIn("given twice", self.errors(("func_00100000", "a", "r"), ("known", "a", "r")))
         self.assertIn("x is taken", self.errors(("func_00100000", "x", "r")))
         self.assertIn("not a name", self.errors(("func_00100000", "a b", "r")))
+        self.assertIn("is known in config", self.errors(("func_00100010", "a", "r")))
 
     def test_reasons_that_the_splitter_cannot_read(self):
         self.assertIn("without colon", self.errors(("func_00100000", "a", "r: s")))

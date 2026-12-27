@@ -13,11 +13,11 @@ typedef struct {
     s32 state;
 } Controller;
 
-Entry *func_001524C0(Controller *, s16);
-s32 func_0012FF24(s32, s32);
-s32 func_00152250(Controller *, s32);
-s32 func_00362178(const QuadwordPair *);
-s32 func_0038AA78(s32 *, s32);
+Entry *CinemaMenu_getItem(Controller *, s16);
+s32 FilmList_isSetUnlocked(s32, s32);
+s32 CinemaMenu_isDirectionPressed(Controller *, s32);
+s32 sound_play(const QuadwordPair *);
+s32 MenuKeys_get(s32 *, s32);
 extern QuadwordPair D_006CBF00;
 extern QuadwordPair D_006CBF20;
 extern QuadwordPair D_006CBF40;
@@ -36,43 +36,45 @@ extern QuadwordPair D_006CC6B0;
 extern QuadwordPair D_006CC710;
 extern QuadwordPair D_006CC730;
 extern QuadwordPair D_006CC750;
-extern s32 D_00699D38;
+extern s32 menuKeys;
 extern s32 D_006A5AAC;
 
-void func_00153804(Controller *controller)
+/* Reads the buttons while Screening is selected; the accept button starts the playback of the film. */
+void CinemaMenu_updateScreening(Controller *controller)
 {
     QuadwordPair key;
     Entry *entry;
 
-    entry = func_001524C0(controller, 0);
-    if (func_0038AA78(&D_00699D38, 0) == 5) {
+    entry = CinemaMenu_getItem(controller, 0);
+    if (MenuKeys_get(&menuKeys, 0) == 5) {
         key = D_006CBF00;
-        func_00362178(&key);
+        sound_play(&key);
         controller->state = 3;
-    } else if (func_00152250(controller, 1) != 0) {
+    } else if (CinemaMenu_isDirectionPressed(controller, 1) != 0) {
         if (entry->value != 0) {
             key = D_006CBF20;
-            func_00362178(&key);
+            sound_play(&key);
             entry->increasing = 1;
             entry->value++;
         }
-    } else if ((func_00152250(controller, 0) != 0) && (entry->value != 0)) {
+    } else if ((CinemaMenu_isDirectionPressed(controller, 0) != 0) && (entry->value != 0)) {
         key = D_006CBF40;
-        func_00362178(&key);
+        sound_play(&key);
         entry->increasing = 0;
         entry->value--;
     }
 }
 
-void func_00153FA0(Controller *controller)
+/* Reads the buttons while File is selected: moves between Rename and Save and gives the command of the chosen row. */
+void CinemaMenu_updateFile(Controller *controller)
 {
     QuadwordPair key;
     s32 input;
     s32 value;
     Entry *entry;
 
-    entry = func_001524C0(controller, 1);
-    input = func_0038AA78(&D_00699D38, 0);
+    entry = CinemaMenu_getItem(controller, 1);
+    input = MenuKeys_get(&menuKeys, 0);
     if (input == 5) {
         value = entry->value;
         if (value == 0) {
@@ -81,119 +83,125 @@ void func_00153FA0(Controller *controller)
             controller->state = 4;
         }
         key = D_006CBFA0;
-        func_00362178(&key);
-    } else if (func_00152250(controller, 1) != 0) {
+        sound_play(&key);
+    } else if (CinemaMenu_isDirectionPressed(controller, 1) != 0) {
         if (entry->value != 1) {
             key = D_006CBFC0;
-            func_00362178(&key);
+            sound_play(&key);
             entry->increasing = 1;
             entry->value++;
         }
-    } else if ((func_00152250(controller, 0) != 0) && (entry->value != 0)) {
+    } else if ((CinemaMenu_isDirectionPressed(controller, 0) != 0) && (entry->value != 0)) {
         key = D_006CBFE0;
-        func_00362178(&key);
+        sound_play(&key);
         entry->increasing = 0;
         entry->value--;
     }
 }
 
-void func_001559EC(Controller *controller)
+/* Reads the buttons while Movie Set is selected: moves through the 21 stages and accepts only a set that the player
+ * has unlocked. */
+void CinemaMenu_updateSets(Controller *controller)
 {
     QuadwordPair key;
     Entry *entry;
 
-    entry = func_001524C0(controller, 3);
-    if (func_0038AA78(&D_00699D38, 0) == 5) {
-        if (func_0012FF24(D_006A5AAC, entry->value) != 0) {
+    entry = CinemaMenu_getItem(controller, 3);
+    if (MenuKeys_get(&menuKeys, 0) == 5) {
+        if (FilmList_isSetUnlocked(D_006A5AAC, entry->value) != 0) {
             key = D_006CC2B0;
-            func_00362178(&key);
+            sound_play(&key);
             controller->state = 0xA;
         }
-    } else if (func_00152250(controller, 1) != 0) {
+    } else if (CinemaMenu_isDirectionPressed(controller, 1) != 0) {
         if (entry->value != 0x14) {
             key = D_006CC2D0;
-            func_00362178(&key);
+            sound_play(&key);
             entry->increasing = 1;
             entry->value++;
         }
-    } else if ((func_00152250(controller, 0) != 0) && (entry->value != 0)) {
+    } else if ((CinemaMenu_isDirectionPressed(controller, 0) != 0) && (entry->value != 0)) {
         key = D_006CC2F0;
-        func_00362178(&key);
+        sound_play(&key);
         entry->increasing = 0;
         entry->value--;
     }
 }
 
-void func_00157078(Controller *controller)
+/* Reads the buttons while the item Rename is selected; probably never runs, because no unlock level puts this item
+ * into the menu. */
+void CinemaMenu_updateRename(Controller *controller)
 {
     QuadwordPair key;
     Entry *entry;
 
-    entry = func_001524C0(controller, 5);
-    if (func_0038AA78(&D_00699D38, 0) == 5) {
+    entry = CinemaMenu_getItem(controller, 5);
+    if (MenuKeys_get(&menuKeys, 0) == 5) {
         key = D_006CC4D0;
-        func_00362178(&key);
+        sound_play(&key);
         controller->state = 0xD;
-    } else if (func_00152250(controller, 1) != 0) {
+    } else if (CinemaMenu_isDirectionPressed(controller, 1) != 0) {
         if (entry->value != 0) {
             key = D_006CC4F0;
-            func_00362178(&key);
+            sound_play(&key);
             entry->increasing = 1;
             entry->value++;
         }
-    } else if ((func_00152250(controller, 0) != 0) && (entry->value != 0)) {
+    } else if ((CinemaMenu_isDirectionPressed(controller, 0) != 0) && (entry->value != 0)) {
         key = D_006CC510;
-        func_00362178(&key);
+        sound_play(&key);
         entry->increasing = 0;
         entry->value--;
     }
 }
 
-void func_001580D0(Controller *controller)
+/* Reads the buttons while Sound effects is selected; the accept button opens the screen for the sounds of the film. */
+void CinemaMenu_updateSounds(Controller *controller)
 {
     QuadwordPair key;
     Entry *entry;
 
-    entry = func_001524C0(controller, 7);
-    if (func_0038AA78(&D_00699D38, 0) == 5) {
+    entry = CinemaMenu_getItem(controller, 7);
+    if (MenuKeys_get(&menuKeys, 0) == 5) {
         key = D_006CC670;
-        func_00362178(&key);
+        sound_play(&key);
         controller->state = 0xF;
-    } else if (func_00152250(controller, 1) != 0) {
+    } else if (CinemaMenu_isDirectionPressed(controller, 1) != 0) {
         if (entry->value != 0) {
             key = D_006CC690;
-            func_00362178(&key);
+            sound_play(&key);
             entry->increasing = 1;
             entry->value++;
         }
-    } else if ((func_00152250(controller, 0) != 0) && (entry->value != 0)) {
+    } else if ((CinemaMenu_isDirectionPressed(controller, 0) != 0) && (entry->value != 0)) {
         key = D_006CC6B0;
-        func_00362178(&key);
+        sound_play(&key);
         entry->increasing = 0;
         entry->value--;
     }
 }
 
-void func_00158864(Controller *controller)
+/* Reads the buttons while Subtitles is selected; the accept button opens the screen for the subtitles of the film. */
+void CinemaMenu_updateSubtitles(Controller *controller)
 {
     QuadwordPair key;
     Entry *entry;
 
-    entry = func_001524C0(controller, 8);
-    if (func_0038AA78(&D_00699D38, 0) == 5) {
+    entry = CinemaMenu_getItem(controller, 8);
+    if (MenuKeys_get(&menuKeys, 0) == 5) {
         key = D_006CC710;
-        func_00362178(&key);
+        sound_play(&key);
         controller->state = 0x10;
-    } else if (func_00152250(controller, 1) != 0) {
+    } else if (CinemaMenu_isDirectionPressed(controller, 1) != 0) {
         if (entry->value != 0) {
             key = D_006CC730;
-            func_00362178(&key);
+            sound_play(&key);
             entry->increasing = 1;
             entry->value++;
         }
-    } else if ((func_00152250(controller, 0) != 0) && (entry->value != 0)) {
+    } else if ((CinemaMenu_isDirectionPressed(controller, 0) != 0) && (entry->value != 0)) {
         key = D_006CC750;
-        func_00362178(&key);
+        sound_play(&key);
         entry->increasing = 0;
         entry->value--;
     }

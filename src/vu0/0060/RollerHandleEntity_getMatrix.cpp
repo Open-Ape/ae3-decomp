@@ -1,6 +1,7 @@
 /* matching device: -mvu0-use-vf1-vf31 enables the vector operations. */
 #include "game/entity/RollerHandleEntity.h"
 #include "m2c_ee_packed.h"
+#include "name_compare.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 /* matching device: vf0 supplies the homogeneous origin. */
@@ -20,18 +21,18 @@ extern s128 D_0071BE60, D_0071BE70, D_0071BE80, D_0071BE90, D_0071BEA0, D_0071BE
 extern Name D_0071BEB0, D_0071BEE0, D_0071BF10, D_0071BF30;
 extern const char D_0071BF50[];
 extern Vec D_00745200;
-void func_00441F40(Matrix *);
-Vec *func_00441F70(Matrix *, const Matrix *, const Matrix *);
-void *func_00268AA4(Model *);
-s32 func_00256444(void *, const Name &);
-s32 func_00256490(void *, s32, Matrix *);
-void func_0037C384(RollerHandleEntity *);
-f32 func_0037B960(const char *, f32);
+void Matrix_construct(Matrix *);
+Vec *Matrix_multiply(Matrix *, const Matrix *, const Matrix *);
+void *Model_getMarks(Model *);
+s32 LocatorSet_find(void *, const Name &);
+s32 LocatorSet_getMatrix(void *, s32, Matrix *);
+void luaParam_setNamespaceFromEntity(RollerHandleEntity *);
+f32 luaParam_getNumber(const char *, f32);
 }
 
 static inline void translate(Matrix &copy, Matrix &m, s128 position, bool lifted = false)
 {
-    func_00441F40(&m);
+    Matrix_construct(&m);
     Vec w;
     /* matching device: reserve a destination for the two masked moves. */
     if (lifted) {
@@ -75,45 +76,45 @@ extern "C" bool RollerHandleEntity_getMatrix(RollerHandleEntity *self, s128 key,
 {
     Work w;
     if (!self->secondModel) {
-        translate(w.base, w.joint, (s128)self->position);
+        translate(w.base, w.joint, self->position);
         *out = w.base;
         return true;
     }
-    if (m2c_ee_eq128(key, D_0071BE60)) {
-        func_0037C384(self);
-        f32 scale = func_0037B960(D_0071BF50, 1.0f);
+    if (sameName(key, D_0071BE60)) {
+        luaParam_setNamespaceFromEntity(self);
+        f32 scale = luaParam_getNumber(D_0071BF50, 1.0f);
         Vec delta = __builtin_mips5900_vmulf(15, D_00745200, scale, D_00745200);
         s128 pos = transform(self, (Vec)point((s128)delta));
         translate(w.joint, w.base, point(pos));
         *out = w.joint;
         return true;
     }
-    if (m2c_ee_eq128(key, D_0071BE70) || m2c_ee_eq128(key, D_0071BE80) || m2c_ee_eq128(key, D_0071BE90)) {
+    if (sameName(key, D_0071BE70) || sameName(key, D_0071BE80) || sameName(key, D_0071BE90)) {
         Matrix *joint = &w.joint;
-        func_00441F40(joint);
+        Matrix_construct(joint);
         if (!self->model)
             return false;
-        void *parts = func_00268AA4(self->model);
+        void *parts = Model_getMarks(self->model);
         if (!parts) {
-            translate(w.base, w.result, (s128)self->position);
+            translate(w.base, w.result, self->position);
             *out = w.base;
             return true;
         }
         /* matching device: keep the key and parts pointer in distinct registers. */
         asm("" : : "r"(parts));
-        if (m2c_ee_eq128(key, D_0071BEA0))
+        if (sameName(key, D_0071BEA0))
             w.name = D_0071BEB0;
-        else if (m2c_ee_eq128(key, D_0071BED0))
+        else if (sameName(key, D_0071BED0))
             w.name = D_0071BEE0;
-        else if (m2c_ee_eq128(key, D_0071BF00))
+        else if (sameName(key, D_0071BF00))
             w.name = D_0071BF10;
         else
             w.name = D_0071BF30;
-        s32 index = func_00256444(parts, w.name);
+        s32 index = LocatorSet_find(parts, w.name);
         if (index < 0) {
             Matrix *result = &w.result;
             Matrix *offset = &w.offset;
-            translate(w.base, *offset, (s128)self->position);
+            translate(w.base, *offset, self->position);
             /* matching device: stage the constant pairs while the base is still being stored. */
             register f32 zero asm("t5") = 0.0f;
             /* matching device: hold the fallback height in the XY destination. */
@@ -125,12 +126,12 @@ extern "C" bool RollerHandleEntity_getMatrix(RollerHandleEntity *self, s128 key,
             /* matching device: reuse the zero word for both Z and W. */
             asm("ppacw %0,%1,%1" : "=r"(zw) : "r"(zero));
             translate(*offset, w.temp, m2c_ee_ppacw(zw, xy), true);
-            func_00441F40(result);
-            func_00441F70(result, &w.base, offset);
+            Matrix_construct(result);
+            Matrix_multiply(result, &w.base, offset);
             *out = w.result;
             return true;
         }
-        func_00256490(parts, index, joint);
+        LocatorSet_getMatrix(parts, index, joint);
         *out = w.joint;
         return true;
     }

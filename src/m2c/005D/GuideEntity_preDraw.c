@@ -1,30 +1,23 @@
 #include "common.h"
+#include "game/entity/GuideEntity.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 typedef int Words __attribute__((vector_size(16)));
 typedef long long Pair __attribute__((vector_size(16)));
-typedef struct {
-    u8 pad[0xA0];
-    Vec position;
-    u8 padB0[0x60];
-    void **group;
-    f32 time;
-    u8 active;
-} GuideEntity;
 
-s32 func_00254304(void *, Vec, f32 *);
-Vec func_002544B4(void *, Vec);
-void *func_002559A0(void);
-void func_003773C8(void);
-f32 func_00377440(void);
-void func_0037A598(Vec, const void *, void *);
-void func_0038D9CC(void *, s32);
-void func_0038DBF8(void *, f32, u8);
-void func_0038EBB8(void **, f32, f32);
-void func_0038F10C(void **, f32);
-void func_0038F3CC(void **, f32);
-void func_0038F560(void **, f32);
-void func_0038F858(void **, f32, f32, f32);
+s32 SceneCamera_isVisible(void *, Vec, f32 *);
+Vec SceneCamera_toScreen(void *, Vec);
+void *stageFiles_getDirectory(void);
+void guide_updateOpacity(void);
+f32 guide_getOpacity(void);
+void drawDebugTextAt(Vec, const void *, void *);
+void Layout_setFlags(void *, s32);
+void Layout_setOpacity(void *, f32, u8);
+void Layout_setOffset(void **, f32, f32);
+void Layout_setPlaceFrame(void **, f32);
+void Layout_setOpacityFrame(void **, f32);
+void Layout_setTextureFrame(void **, f32);
+void Layout_setScaleFrame(void **, f32, f32, f32);
 extern void *D_0064943C;
 extern char D_007187B0[];
 
@@ -58,23 +51,23 @@ static inline f32 clamp(f32 value)
 
 void GuideEntity_preDraw(GuideEntity *self)
 {
-    func_0037A598(self->position, D_007187B0, func_002559A0());
-    if (self->group) {
+    drawDebugTextAt(*(Vec *)&self->transform.position, D_007187B0, stageFiles_getDirectory());
+    if (self->sign) {
         f32 range;
-        func_0038D9CC(self->group, 8);
-        func_0038F10C(self->group, self->time);
-        func_0038F560(self->group, self->time);
-        func_0038F858(self->group, self->time, 1.0f, 1.0f);
-        func_0038F3CC(self->group, self->time);
+        Layout_setFlags(self->sign, 8);
+        Layout_setPlaceFrame(self->sign, self->time);
+        Layout_setTextureFrame(self->sign, self->time);
+        Layout_setScaleFrame(self->sign, self->time, 1.0f, 1.0f);
+        Layout_setOpacityFrame(self->sign, self->time);
         range = 100.0f;
-        if (func_00254304(D_0064943C, point(self->position), &range)) {
+        if (SceneCamera_isVisible(D_0064943C, point(*(Vec *)&self->transform.position), &range)) {
             f32 alpha = 1.0f;
             f32 half = 0.5f;
-            Vec v = func_002544B4(D_0064943C, point(self->position));
+            Vec v = SceneCamera_toScreen(D_0064943C, point(*(Vec *)&self->transform.position));
             /* matching device: retain the projected coordinate in f20. */
             register f32 x asm("$f20") = low(v);
             x *= half;
-            func_0038EBB8(self->group, x, low((Vec)__builtin_mips5900_prot3w((Words)v)) * half);
+            Layout_setOffset(self->sign, x, low((Vec)__builtin_mips5900_prot3w((Words)v)) * half);
             /* matching device: keep the coordinate update after the call. */
             __asm__ volatile ("" ::: "memory");
             /* matching device: preserve x across the display update. */
@@ -85,13 +78,13 @@ void GuideEntity_preDraw(GuideEntity *self)
                 alpha = coordinate * 3.333333f;
             else if (coordinate > 0.7f)
                 alpha -= (coordinate - 0.7f) * 3.333333f;
-            alpha *= func_00377440();
+            alpha *= guide_getOpacity();
             alpha = clamp(alpha);
-            func_0038DBF8(self->group, alpha, 0);
+            Layout_setOpacity(self->sign, alpha, 0);
         } else {
-            func_0038DBF8(self->group, 0.0f, 0);
+            Layout_setOpacity(self->sign, 0.0f, 0);
         }
     }
-    if (self->active)
-        func_003773C8();
+    if ((u8)self->f118)
+        guide_updateOpacity();
 }

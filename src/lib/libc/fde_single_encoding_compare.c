@@ -32,15 +32,15 @@ struct object {
 };
 
 _Unwind_Ptr base_from_object(unsigned char encoding, struct object *ob);
-const unsigned char *read_encoded_value_with_base_00426F30(unsigned char encoding, _Unwind_Ptr base, const unsigned char *p, _Unwind_Ptr *val);
+const unsigned char *read_encoded_value_with_base_fde(unsigned char encoding, _Unwind_Ptr base, const unsigned char *p, _Unwind_Ptr *val);
 
 int fde_single_encoding_compare(struct object *ob, fde *x, fde *y)
 {
     _Unwind_Ptr base, x_ptr, y_ptr;
 
     base = base_from_object(ob->s.b.encoding, ob);
-    read_encoded_value_with_base_00426F30(ob->s.b.encoding, base, x->pc_begin, &x_ptr);
-    read_encoded_value_with_base_00426F30(ob->s.b.encoding, base, y->pc_begin, &y_ptr);
+    read_encoded_value_with_base_fde(ob->s.b.encoding, base, x->pc_begin, &x_ptr);
+    read_encoded_value_with_base_fde(ob->s.b.encoding, base, y->pc_begin, &y_ptr);
 
     if (x_ptr > y_ptr)
         return 1;

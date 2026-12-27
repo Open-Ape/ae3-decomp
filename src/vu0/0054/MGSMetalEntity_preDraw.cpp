@@ -24,46 +24,46 @@ static inline v4sf UnitY()
 /* Inferred from the basis updates and model calls. */
 struct Matrix { v4sf x, y, z, pos; };
 extern "C" {
-void func_00441F40(Matrix *);
-u128 func_0044BE04(u128);
-u128 func_0044C3C8(u128, f32);
-void func_002CA174(Matrix *, simd::Vector *);
-s32 func_0026B0CC(void *, s32, s32);
-void func_00267F8C(void *, Matrix *);
-void func_002C7874(simd::Vector *);
-void *func_002689F8(void *);
-void *func_00268A50(void *);
-s32 func_00285C44(void *, MGSMetalEntity *, s32, s32);
-s32 func_002460A0(void *, MGSMetalEntity *);
-void func_00246604(void *);
-void func_0026B3A4(void *, s32);
+void Matrix_construct(Matrix *);
+u128 simd_normalize(u128);
+u128 simd_withW(u128, f32);
+void MGSMetalBody_tiltMatrix(Matrix *, simd::Vector *);
+s32 Model_replaceTextureNumber(void *, s32, s32);
+void Model_setMatrix(void *, Matrix *);
+void MGSMetalBody_turnDrillJoints(simd::Vector *);
+void *Model_getShapes(void *);
+void *Model_getCollision(void *);
+s32 SensorSet_submit(void *, MGSMetalEntity *, s32, s32);
+s32 ModelCollision_submit(void *, MGSMetalEntity *);
+void boss_ColorFlash_apply(void *);
+void Model_enableFog(void *, s32);
 
 void MGSMetalEntity_preDraw(MGSMetalEntity *self)
 {
     Matrix m;
-    func_00441F40(&m);
+    Matrix_construct(&m);
     simd::Vector *pos = &self->body.position;
-    m.z = (v4sf)func_0044BE04((u128)self->body.direction);
+    m.z = (v4sf)simd_normalize(self->body.direction);
     v4sf v = Cross(UnitY(), m.z);
-    u128 x = func_0044BE04((u128)v);
+    u128 x = simd_normalize((u128)v);
     /* matching device: reload the Z row into vf2 before transferring the new X row. */
     register v4sf z asm("vf2") = m.z;
     asm("" : "+r"(x) : "j"(z));
 
     m.x = (v4sf)x;
     m.y = Cross(z, (v4sf)x);
-    m.pos = (v4sf)func_0044C3C8((u128)*pos, 1.0f);
-    *(u128 *)&self->position = (u128)*pos;
-    func_002CA174(&m, pos);
+    m.pos = (v4sf)simd_withW((u128)*pos, 1.0f);
+    self->position = *pos;
+    MGSMetalBody_tiltMatrix(&m, pos);
     s32 texture = self->blender.texture;
     /* The slot table starts at 0x348 and is indexed in eight-byte steps. */
-    func_0026B0CC(self->body.model, texture, *(s32 *)((u32)self + ((u32)self->blender.index << 3) + 0x348));
-    func_00267F8C(self->body.model, &m);
-    func_002C7874(pos);
-    func_00285C44(func_002689F8(self->body.model), self, -1, 0);
-    func_002460A0(func_00268A50(self->body.model), self);
-    func_00246604(self->body.hitEffect);
+    Model_replaceTextureNumber(self->body.model, texture, *(s32 *)((u32)self + ((u32)self->blender.index << 3) + 0x348));
+    Model_setMatrix(self->body.model, &m);
+    MGSMetalBody_turnDrillJoints(pos);
+    SensorSet_submit(Model_getShapes(self->body.model), self, -1, 0);
+    ModelCollision_submit(Model_getCollision(self->body.model), self);
+    boss_ColorFlash_apply(self->body.hitEffect);
     if (!self->body.hitEffectRuns)
-        func_0026B3A4(self->body.model, 0);
+        Model_enableFog(self->body.model, 0);
 }
 }

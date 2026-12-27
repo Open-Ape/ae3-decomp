@@ -13,13 +13,13 @@ typedef struct {
     Sub sub;
 } AlertTriggerEntity;
 
-s32 func_00207F84(AlertTriggerEntity *);
-s32 func_002EB150(void);
+s32 stage_isSnakeGame(AlertTriggerEntity *);
+s32 mgsStage_getAlertState(void);
 
 void AlertTriggerEntity_update(AlertTriggerEntity *self)
 {
-    if (func_00207F84(self)) {
-        if (func_002EB150() == 2 || func_002EB150() == 3) {
+    if (stage_isSnakeGame(self)) {
+        if (mgsStage_getAlertState() == 2 || mgsStage_getAlertState() == 3) {
             self->sub.vt->set(&self->sub, 1);
         } else {
             self->sub.vt->set(&self->sub, 0);

@@ -23,10 +23,10 @@ void *memset(void *, s32, u32);
 u8 *_Unwind_Find_FDE(s32, void *);
 u8 *extract_cie_info(u8 *, Ctx *, Out *);
 s32 execute_cfa_program(void *, u8 *, Ctx *, Out *);
-s32 size_of_encoded_value_00424510(u8);
-u8 *read_uleb128_00424628(u8 *, u64 *);
-s32 base_of_encoded_value(u8, Ctx *);
-u8 *read_encoded_value_with_base_004246B8(u8, s32, u8 *, s32 *);
+s32 size_of_encoded_value_unwind(u8);
+u8 *read_uleb128_unwind(u8 *, u64 *);
+s32 base_of_encoded_value_unwind(u8, Ctx *);
+u8 *read_encoded_value_with_base_unwind(u8, s32, u8 *, s32 *);
 
 s32 uw_frame_state_for(Ctx *ctx, Out *out)
 {
@@ -57,15 +57,15 @@ s32 uw_frame_state_for(Ctx *ctx, Out *out)
     execute_cfa_program(q, e, ctx, out);
     p = blk + 8;
     q = NULL;
-    p += size_of_encoded_value_00424510(out->unkB49) * 2;
+    p += size_of_encoded_value_unwind(out->unkB49) * 2;
     if (out->unkB4B != 0) {
-        p = read_uleb128_00424628(p, &len);
+        p = read_uleb128_unwind(p, &len);
         q = p + len;
     }
     idx = out->unkB4A;
     if (idx != 0xFF) {
         s32 *cnt = &ctx->unk2CC;
-        p = read_encoded_value_with_base_004246B8(idx, base_of_encoded_value(idx, ctx), p, cnt);
+        p = read_encoded_value_with_base_unwind(idx, base_of_encoded_value_unwind(idx, ctx), p, cnt);
     }
     if (q == NULL) {
         q = p;

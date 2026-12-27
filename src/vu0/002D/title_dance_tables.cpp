@@ -26,11 +26,11 @@ struct Dance {
 
 extern "C" {
 void Octaword_fromText(Name *, const char *) throw();
-void func_002D53A4(void *, const void *);
-void func_002D54D4(void *, const void *);
-void func_002D566C(void *);
-void func_002D5820(void *);
-void func_002D5A60(void *);
+void mgsTitleScreen_startPairDance(void *, const void *);
+void mgsTitleScreen_startGroupDance(void *, const void *);
+void mgsTitleScreen_turnPair(void *);
+void mgsTitleScreen_circlePair(void *);
+void mgsTitleScreen_circleGroup(void *);
 extern Vec4 D_00740E30[16];
 extern Dance D_00740F30[11];
 extern const char D_006FD398[], D_006FD440[], D_006FD450[], D_006FD468[], D_006FD480[], D_006FD490[], D_006FD4A8[], D_006FD4C0[], D_006FD4D0[], D_006FD4E0[], D_006FD4F8[], D_006FD508[], D_006FD520[], D_006FD538[], D_006FD548[], D_006FD558[], D_006FD570[], D_006FD588[], D_006FD5A0[], D_006FD5B8[];
@@ -42,7 +42,7 @@ inline Name::Name(const char *text) { Octaword_fromText(this, text); }
 inline void *operator new(__SIZE_TYPE__, void *p) { return p; }
 
 /* Static initializer of the title screen tables: 16 model colours and 11 dances. */
-extern "C" void func_002D6DDC(s32 init, s32 priority)
+extern "C" void mgsTitleScreen_initStatics(s32 init, s32 priority)
 {
     if (((priority ^ 0xFFFF) | (init ^ 1)) == 0) {
         Vec4 *colors = D_00740E30;
@@ -68,16 +68,16 @@ extern "C" void func_002D6DDC(s32 init, s32 priority)
         register v4sf zero asm("vf0");
         const char *partner;
         asm("" : "=r"(partner) : "0"(D_006FD398), "r"(D_00740F30), "j"(zero));
-        new (dances) Dance((Dance){ Name(D_006FD398), Name(partner), Vec4(0, 0, 0, 1.0f), Vec4(0, 0, 1.0f, 0), Vec4(5.0f, 0, 2.0f, 1.0f), Vec4(-5.0f, 0, -2.0f, 1.0f), Vec4(0, 0, 1.0f, 0), Vec4(0, 0, 1.0f, 0), func_002D53A4, func_002D566C }), ++dances,
-        new (dances) Dance((Dance){ Name(D_006FD440), Name(D_006FD450), Vec4(0, 0, 0, 1.0f), Vec4(0, 0, 1.0f, 0), Vec4(5.0f, 0, 2.0f, 1.0f), Vec4(-5.0f, 0, -2.0f, 1.0f), Vec4(0, 0, 1.0f, 0), Vec4(0, 0, 1.0f, 0), func_002D53A4, func_002D566C }), ++dances,
-        new (dances) Dance((Dance){ Name(D_006FD468), Name(D_006FD480), Vec4(0, 0, 0, 1.0f), Vec4(0, 0, 1.0f, 0), Vec4(3.0f, 0, 0, 1.0f), Vec4(-3.0f, 0, 0, 1.0f), Vec4(-1.0f, 0, 0, 0), Vec4(1.0f, 0, 0, 0), func_002D53A4, func_002D5820 }), ++dances,
-        new (dances) Dance((Dance){ Name(D_006FD490), Name(D_006FD4A8), Vec4(0, 0, 0, 1.0f), Vec4(0, 0, 1.0f, 0), Vec4(5.0f, 0, 0, 1.0f), Vec4(-5.0f, 0, 0, 1.0f), Vec4(-1.0f, 0, 0, 0), Vec4(1.0f, 0, 0, 0), func_002D53A4, func_002D5820 }), ++dances,
-        new (dances) Dance((Dance){ Name(D_006FD4C0), Name(D_006FD4D0), Vec4(0, 0, 0, 1.0f), Vec4(0, 0, 1.0f, 0), Vec4(5.0f, 0, 0, 1.0f), Vec4(-5.0f, 0, 0, 1.0f), Vec4(-1.0f, 0, 0, 0), Vec4(1.0f, 0, 0, 0), func_002D53A4, func_002D5820 }), ++dances,
-        new (dances) Dance((Dance){ Name(D_006FD4E0), Name(D_006FD4F8), Vec4(0, 0, 0, 1.0f), Vec4(0, 0, 1.0f, 0), Vec4(5.0f, 0, 0, 1.0f), Vec4(-5.0f, 0, 0, 1.0f), Vec4(-1.0f, 0, 0, 0), Vec4(1.0f, 0, 0, 0), func_002D53A4, func_002D5820 }), ++dances,
-        new (dances) Dance((Dance){ Name(D_006FD508), Name(D_006FD520), Vec4(0, 0, 0, 1.0f), Vec4(0, 0, 1.0f, 0), Vec4(5.0f, 0, 0, 1.0f), Vec4(-5.0f, 0, 0, 1.0f), Vec4(-1.0f, 0, 0, 0), Vec4(1.0f, 0, 0, 0), func_002D53A4, func_002D5820 }), ++dances,
-        new (dances) Dance((Dance){ Name(D_006FD538), Name(D_006FD548), Vec4(0, 0, 0, 1.0f), Vec4(0, 0, 1.0f, 0), Vec4(5.0f, 0, 0, 1.0f), Vec4(-5.0f, 0, 0, 1.0f), Vec4(-1.0f, 0, 0, 0), Vec4(1.0f, 0, 0, 0), func_002D53A4, func_002D5820 }), ++dances,
-        new (dances) Dance((Dance){ Name(D_006FD558), Name(D_006FD570), Vec4(0, 0, 0, 1.0f), Vec4(0, 0, 1.0f, 0), Vec4(3.0f, 0, 0, 1.0f), Vec4(-3.0f, 0, -3.0f, 1.0f), Vec4(0, 0, 1.0f, 0), Vec4(0, 0, 1.0f, 0), func_002D53A4, func_002D5820 }), ++dances,
-        new (dances) Dance((Dance){ Name(D_006FD588), Name(D_006FD588), Vec4(0, 0, 0, 1.0f), Vec4(0, 0, 1.0f, 0), Vec4(4.0f, 0, -1.0f, 1.0f), Vec4(-4.0f, 0, -1.0f, 1.0f), Vec4(0, 0, 1.0f, 0), Vec4(0, 0, -1.0f, 0), func_002D53A4, func_002D566C }), ++dances,
-        new (dances) Dance((Dance){ Name(D_006FD5A0), Name(D_006FD5B8), Vec4(0, 0, -30.0f, 1.0f), Vec4(0, 0, 1.0f, 0), Vec4(0, 0, 0, 1.0f), Vec4(0, 0, 20.0f, 1.0f), Vec4(0, 0, 1.0f, 0), Vec4(0, 0, -1.0f, 0), func_002D54D4, func_002D5A60 }), ++dances;
+        new (dances) Dance((Dance){ Name(D_006FD398), Name(partner), Vec4(0, 0, 0, 1.0f), Vec4(0, 0, 1.0f, 0), Vec4(5.0f, 0, 2.0f, 1.0f), Vec4(-5.0f, 0, -2.0f, 1.0f), Vec4(0, 0, 1.0f, 0), Vec4(0, 0, 1.0f, 0), mgsTitleScreen_startPairDance, mgsTitleScreen_turnPair }), ++dances,
+        new (dances) Dance((Dance){ Name(D_006FD440), Name(D_006FD450), Vec4(0, 0, 0, 1.0f), Vec4(0, 0, 1.0f, 0), Vec4(5.0f, 0, 2.0f, 1.0f), Vec4(-5.0f, 0, -2.0f, 1.0f), Vec4(0, 0, 1.0f, 0), Vec4(0, 0, 1.0f, 0), mgsTitleScreen_startPairDance, mgsTitleScreen_turnPair }), ++dances,
+        new (dances) Dance((Dance){ Name(D_006FD468), Name(D_006FD480), Vec4(0, 0, 0, 1.0f), Vec4(0, 0, 1.0f, 0), Vec4(3.0f, 0, 0, 1.0f), Vec4(-3.0f, 0, 0, 1.0f), Vec4(-1.0f, 0, 0, 0), Vec4(1.0f, 0, 0, 0), mgsTitleScreen_startPairDance, mgsTitleScreen_circlePair }), ++dances,
+        new (dances) Dance((Dance){ Name(D_006FD490), Name(D_006FD4A8), Vec4(0, 0, 0, 1.0f), Vec4(0, 0, 1.0f, 0), Vec4(5.0f, 0, 0, 1.0f), Vec4(-5.0f, 0, 0, 1.0f), Vec4(-1.0f, 0, 0, 0), Vec4(1.0f, 0, 0, 0), mgsTitleScreen_startPairDance, mgsTitleScreen_circlePair }), ++dances,
+        new (dances) Dance((Dance){ Name(D_006FD4C0), Name(D_006FD4D0), Vec4(0, 0, 0, 1.0f), Vec4(0, 0, 1.0f, 0), Vec4(5.0f, 0, 0, 1.0f), Vec4(-5.0f, 0, 0, 1.0f), Vec4(-1.0f, 0, 0, 0), Vec4(1.0f, 0, 0, 0), mgsTitleScreen_startPairDance, mgsTitleScreen_circlePair }), ++dances,
+        new (dances) Dance((Dance){ Name(D_006FD4E0), Name(D_006FD4F8), Vec4(0, 0, 0, 1.0f), Vec4(0, 0, 1.0f, 0), Vec4(5.0f, 0, 0, 1.0f), Vec4(-5.0f, 0, 0, 1.0f), Vec4(-1.0f, 0, 0, 0), Vec4(1.0f, 0, 0, 0), mgsTitleScreen_startPairDance, mgsTitleScreen_circlePair }), ++dances,
+        new (dances) Dance((Dance){ Name(D_006FD508), Name(D_006FD520), Vec4(0, 0, 0, 1.0f), Vec4(0, 0, 1.0f, 0), Vec4(5.0f, 0, 0, 1.0f), Vec4(-5.0f, 0, 0, 1.0f), Vec4(-1.0f, 0, 0, 0), Vec4(1.0f, 0, 0, 0), mgsTitleScreen_startPairDance, mgsTitleScreen_circlePair }), ++dances,
+        new (dances) Dance((Dance){ Name(D_006FD538), Name(D_006FD548), Vec4(0, 0, 0, 1.0f), Vec4(0, 0, 1.0f, 0), Vec4(5.0f, 0, 0, 1.0f), Vec4(-5.0f, 0, 0, 1.0f), Vec4(-1.0f, 0, 0, 0), Vec4(1.0f, 0, 0, 0), mgsTitleScreen_startPairDance, mgsTitleScreen_circlePair }), ++dances,
+        new (dances) Dance((Dance){ Name(D_006FD558), Name(D_006FD570), Vec4(0, 0, 0, 1.0f), Vec4(0, 0, 1.0f, 0), Vec4(3.0f, 0, 0, 1.0f), Vec4(-3.0f, 0, -3.0f, 1.0f), Vec4(0, 0, 1.0f, 0), Vec4(0, 0, 1.0f, 0), mgsTitleScreen_startPairDance, mgsTitleScreen_circlePair }), ++dances,
+        new (dances) Dance((Dance){ Name(D_006FD588), Name(D_006FD588), Vec4(0, 0, 0, 1.0f), Vec4(0, 0, 1.0f, 0), Vec4(4.0f, 0, -1.0f, 1.0f), Vec4(-4.0f, 0, -1.0f, 1.0f), Vec4(0, 0, 1.0f, 0), Vec4(0, 0, -1.0f, 0), mgsTitleScreen_startPairDance, mgsTitleScreen_turnPair }), ++dances,
+        new (dances) Dance((Dance){ Name(D_006FD5A0), Name(D_006FD5B8), Vec4(0, 0, -30.0f, 1.0f), Vec4(0, 0, 1.0f, 0), Vec4(0, 0, 0, 1.0f), Vec4(0, 0, 20.0f, 1.0f), Vec4(0, 0, 1.0f, 0), Vec4(0, 0, -1.0f, 0), mgsTitleScreen_startGroupDance, mgsTitleScreen_circleGroup }), ++dances;
     }
 }

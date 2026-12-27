@@ -2,7 +2,7 @@
 #define TEXT_MESSAGE_H
 
 /* TextMessage: a place on the screen where one text after another is shown, for C and C++. It keeps the settings of the
-   text, func_002B5774 and func_002B592C make a new label (text_panel.h) from them. func_002B55CC is the constructor.
+   text, TextMessage_showKey and TextMessage_showText make a new label (text_panel.h) from them. TextMessage_construct_base is the constructor.
    The names of the settings are those of the members of TextPanel and TextStyle that they are copied to. */
 
 #include "text_panel.h"

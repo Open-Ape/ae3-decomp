@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game/entity/BarEntity.h"
 
 typedef int v4si __attribute__((vector_size(16)));
 
@@ -12,18 +13,12 @@ static inline u128 MakeVec4(f32 x, f32 y, f32 z, f32 w)
     return (u128)__builtin_mips5900_ppacw((v4si)zw, xy);
 }
 
-void func_00379EF8(void *, u128, s32);
-
-typedef struct {
-    u8 pad[0x200];
-    u8 a[0x70];
-    u8 b[1];
-} BarEntity;
+void EntityTransform_drawBox(void *, u128, s32);
 
 void BarEntity_draw(BarEntity *self)
 {
     u128 v;
     v = MakeVec4(1.0f, 0.0f, 0.0f, 1.0f);
-    func_00379EF8(self->a, v, 0);
-    func_00379EF8(self->b, v, 0);
+    EntityTransform_drawBox((u8 *)&self->lower.position, v, 0);
+    EntityTransform_drawBox((u8 *)&self->upper.position, v, 0);
 }

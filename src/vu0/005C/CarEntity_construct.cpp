@@ -1,6 +1,7 @@
 /* matching device: -mvu0-use-vf1-vf31 makes the vector register file available. */
 #include "game/entity/CarEntity.h"
 #include "m2c_ee_packed.h"
+#include "name_compare.h"
 typedef int v4si __attribute__((vector_size(16)));
 typedef float v4sf __attribute__((vector_size(16)));
 typedef long long v2di __attribute__((vector_size(16)));
@@ -9,15 +10,6 @@ struct Name {
     s128 q[2];
     Name() { ((v4si *)q)[0] = (v4si)(s128)0; ((v4si *)q)[1] = (v4si)(s128)0; }
 };
-
-static inline bool Eq128(s128 a, s128 b)
-{
-    u64 bits = (u64)m2c_ee_ppach(0, m2c_ee_pceqw(a, b));
-    s32 result;
-    /* matching device: the all-lanes test keeps its result in a register before the branch. */
-    asm("sltiu %0,%1,1" : "=r"(result) : "r"(~bits));
-    return result;
-}
 
 /* matching device: VF0 is the constant vector (0, 0, 0, 1). */
 register v4sf vz asm("vf0");
@@ -39,48 +31,48 @@ struct Marker {
 };
 extern "C" {
 extern char D_00717078[], D_00717080[];
-extern void *CarEntity_vtable[], *D_006B47F8[];
+extern void *CarEntity_vtable[], *CarTrigger_vtable[];
 void Entity_construct_base(void *,const char *,u32,void *,s32);
-void func_00372418(void ***);
-void ***func_00281870();
-s32 func_0028197C(void ***,const Name &);
+void CarInterface_construct(void ***);
+void ***getSceneManager();
+s32 SceneManager_find(void ***,const Name &);
 Name Octaword_fromText(const char *);
-Model *func_0027F8CC(s32,Name *,const Matrix &,s32);
+Model *Scene_createModel(s32,Name *,const Matrix &,s32);
 void Timer_set(f32 *,f32);
-void func_00441F40(Matrix *);
-void func_00377FA4(Track *);
-void func_00377EF0(char *,int);
-void func_00377E50(Track *,Name *,int);
-void func_0023C3D8(s32,Name *);
-s32 *func_0025F0CC();
-s32 func_0025F14C(s32 *,Name *);
-void func_003809E8(void **,Name,Name,Name,f32);
-void func_00380024(void **,f32);
-void **func_0023F4A0();
-s32 func_0023F6C4(void **,Name *,Model *);
-void **func_002410F8();
+void Matrix_construct(Matrix *);
+void InfTransmitter_construct(Track *);
+void InfTransmitter_setOwner(char *,int);
+void InfTransmitter_setMonkey(Track *,Name *,int);
+void Animator_setMotionByName(s32,Name *);
+s32 *getMotionTable();
+s32 MotionTable_find(s32 *,Name *);
+void PathMotion_construct(void **,Name,Name,Name,f32);
+void PathMotion_setSpeed(void **,f32);
+void **getShapeFiles();
+s32 ShapeFiles_applyTo(void **,Name *,Model *);
+void **getCollisionMeshes();
 /* matching device: this caller also passes the name and the model. */
-void func_00241200(s32 *,Name *,Model *);
-void func_005CB68C(CarEntityPoint *,Place *);
-void func_003724E4(CarEntityLink *);
-void func_005CB808(Quad *,CarEntityPoint *,CarEntityPoint *,CarEntityPoint *,CarEntityPoint *);
+void CollisionMeshes_attachTo(s32 *,Name *,Model *);
+void CarEntityPoint_construct(CarEntityPoint *,Place *);
+void CarEntityLink_measureLength(CarEntityLink *);
+void CarEntitySurface_construct(Quad *,CarEntityPoint *,CarEntityPoint *,CarEntityPoint *,CarEntityPoint *);
 void CarEntity_construct(CarEntity *,CarEntitySettings *);
 }
 
 static inline bool hasNoMonkey(const CarEntity *self)
 {
-    return Eq128(self->settings.monkey.lo, 0) && Eq128(self->settings.monkey.hi, 0);
+    return emptyName(self->settings.monkey.lo) && emptyName(self->settings.monkey.hi);
 }
 
 static inline s32 hasAnimation(const CarEntity *self, const Name &k)
 {
-    u64 bits = (u64)m2c_ee_ppach(0, m2c_ee_pceqw(self->settings.animation.lo, (s128)((const v4si *)&k)[0]));
+    u64 bits = equalWords(self->settings.animation.lo, (s128)((const v4si *)&k)[0]);
     s32 first, both;
     /* matching device: same lane test as Eq128; the unused second output
        keeps the clear of `both` after the test. */
     asm("sltiu %0,%2,1" : "=r"(first), "=r"(both) : "r"(~bits));
     both = 0;
-    if (first) both = Eq128(self->settings.animation.hi, (s128)((const v4si *)&k)[1]);
+    if (first) both = sameName(self->settings.animation.hi, (s128)((const v4si *)&k)[1]) != 0;
     return both ^ 1;
 }
 
@@ -108,10 +100,10 @@ static inline Matrix Identity()
 
 static inline void link(CarEntityPoint *p,CarEntityPoint *x,CarEntityPoint *y)
 {
-    p->links[0].to = (v4sf *)x;
-    p->links[1].to = (v4sf *)y;
-    func_003724E4(&p->links[0]);
-    func_003724E4(&p->links[1]);
+    p->links[0].to = (simd::Vector *)x;
+    p->links[1].to = (simd::Vector *)y;
+    CarEntityLink_measureLength(&p->links[0]);
+    CarEntityLink_measureLength(&p->links[1]);
 }
 
 void CarEntity_construct(CarEntity *self,CarEntitySettings *p)
@@ -119,24 +111,24 @@ void CarEntity_construct(CarEntity *self,CarEntitySettings *p)
     v4si offset;
     Entity_construct_base(self,D_00717078,0x430,&p->name,5);
     *(void **)self = CarEntity_vtable;
-    func_00372418((void ***)&self->car);
-    self->trigger.vtable = D_006B47F8;
+    CarInterface_construct((void ***)&self->car);
+    self->trigger.vtable = (const TriggerPartMethods *)CarTrigger_vtable;
     self->trigger.on = false;
     self->trigger.f0C = 9;
     self->trigger.f08 = 9;
-    self->trigger.time = 0;
+    self->trigger.value = 0;
     self->trigger.next = false;
     self->settings = *p;
-    self->model = func_0027F8CC(func_0028197C(func_00281870(),Octaword_fromText(D_00717080)),(Name *)&p->model,Identity(),0);
+    self->model = Scene_createModel(SceneManager_find(getSceneManager(),Octaword_fromText(D_00717080)),(Name *)&p->model,Identity(),0);
     f32 one = 1.0f;
     self->marker.model = self->model;
     u128 origin = pack(0.0f,0.0f,0.0f,one);
-    (u128 &)self->marker.position = origin;
-    (u128 &)self->marker.axis = pack(0.0f,0.0f,one,0.0f);
+    self->marker.position = origin;
+    self->marker.axis = pack(0.0f,0.0f,one,0.0f);
     Timer_set(&self->time,0.0f);
     Timer_set(&self->f208,1000.0f);
-    func_00441F40((Matrix *)self->world);
-    func_00441F40((Matrix *)self->drag);
+    Matrix_construct((Matrix *)self->world);
+    Matrix_construct((Matrix *)self->drag);
     Timer_set(&self->dragTime,0.0f);
     self->path = 0;
     Timer_set(&self->animationTime,0.0f);
@@ -167,18 +159,18 @@ void CarEntity_construct(CarEntity *self,CarEntitySettings *p)
     self->moved = 0.0f;
     self->jumpTriggerOn = false;
     self->onGround = false;
-    func_00441F40((Matrix *)self->lastWorld);
+    Matrix_construct((Matrix *)self->lastWorld);
     self->f3A0 = 0;
-    func_00377FA4((Track *)self->transmitter);
-    func_00377EF0((char *)self->transmitter,(s32)self);
+    InfTransmitter_construct((Track *)self->transmitter);
+    InfTransmitter_setOwner((char *)self->transmitter,(s32)self);
     Name *monkey = (Name *)&self->settings.monkey;
     if (!hasNoMonkey(self)) {
         ((Track *)self->transmitter)->active = true;
-        func_00377E50((Track *)self->transmitter,monkey,1);
+        InfTransmitter_setMonkey((Track *)self->transmitter,monkey,1);
     }
     self->points[0] = self->points[1] = self->points[2] = self->points[3] = 0;
     *(Matrix *)self->lastWorld = Identity();
-    self->ground = self->f340 = vz;
+    self->ground = (v4sf &)self->f340 = vz;
     self->sway = 0.0f;
     /* matching device: an unused local keeps the retail stack slot of `angle`. */
     s32 spare[4];
@@ -186,18 +178,18 @@ void CarEntity_construct(CarEntity *self,CarEntitySettings *p)
     Timer_set(&angle,self->settings.startTime);
     self->pathTime = angle;
     Name *name = (Name *)&self->settings.animation;
-    if (hasAnimation(self,Name())) func_0023C3D8(((Model *)self->model)->fFC,name);
+    if (hasAnimation(self,Name())) Animator_setMotionByName(((Model *)self->model)->fFC,name);
     /* The original reads offset before it is set here: only the loop below sets it. */
     *(Marker *)&self->marker = Marker((Model *)self->model,origin,(u128)offset);
-    self->pathId = func_0025F14C(func_0025F0CC(),(Name *)&p->path);
+    self->pathId = MotionTable_find(getMotionTable(),(Name *)&p->path);
     if (self->pathId != -1) {
         void **item = (void **)::operator new(0x30);
-        func_003809E8(item,*(Name *)&p->tripBehavior,*(Name *)&p->path,Name(),p->startTime);
+        PathMotion_construct(item,*(Name *)&p->tripBehavior,*(Name *)&p->path,Name(),p->startTime);
         self->path = item;
-        func_00380024(item,self->settings.speed);
+        PathMotion_setSpeed(item,self->settings.speed);
     }
-    func_0023F6C4(func_0023F4A0(),(Name *)&p->model,(Model *)self->model);
-    func_00241200((s32 *)func_002410F8(),(Name *)&p->model,(Model *)self->model);
+    ShapeFiles_applyTo(getShapeFiles(),(Name *)&p->model,(Model *)self->model);
+    CollisionMeshes_attachTo((s32 *)getCollisionMeshes(),(Name *)&p->model,(Model *)self->model);
     *(Matrix *)self->world = Identity();
     *(Matrix *)self->drag = *(Matrix *)self->world;
     if (self->settings.monkeyCar) {
@@ -215,7 +207,7 @@ void CarEntity_construct(CarEntity *self,CarEntitySettings *p)
             s128 q = pos.position.q;
             pos.position.q = m2c_ee_pcpyld(m2c_ee_prot3w(m2c_ee_ppacw_bits(0x3F800000,q)),q);
             CarEntityPoint *node = new CarEntityPoint;
-            func_005CB68C(node,&pos);
+            CarEntityPoint_construct(node,&pos);
             self->points[i] = node;
         }
         link(self->points[0],self->points[1],self->points[2]);
@@ -223,7 +215,7 @@ void CarEntity_construct(CarEntity *self,CarEntitySettings *p)
         link(self->points[2],self->points[0],self->points[3]);
         link(self->points[3],self->points[1],self->points[2]);
         Quad *quad = new Quad;
-        func_005CB808(quad,self->points[0],self->points[1],self->points[2],self->points[3]);
+        CarEntitySurface_construct(quad,self->points[0],self->points[1],self->points[2],self->points[3]);
         self->surface = quad;
         self->points[0]->fixed = self->points[1]->fixed = true;
     }

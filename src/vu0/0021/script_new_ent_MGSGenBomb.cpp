@@ -46,8 +46,8 @@ extern char D_006E1E88[];
 Key script_getName(void *, int, const char *, const char *);
 f32 script_getNumber(void *, int, const char *, f32);
 s128 *script_findPlacement(const Key *);
-void func_00441F40(Matrix *);
-Matrix *func_00359E74(Matrix *, s128);
+void Matrix_construct(Matrix *);
+Matrix *Matrix_fromQuaternion(Matrix *, s128);
 void MGSGenBombEntity_create(const Key *, s128, v4sf, f32, f32, f32, f32);
 
 void script_new_ent_MGSGenBomb(void *state)
@@ -59,8 +59,8 @@ void script_new_ent_MGSGenBomb(void *state)
     s128 pos = p[3];
     Matrix r;
     Matrix m;
-    func_00441F40(&m);
-    r = *func_00359E74(&m, pos);
+    Matrix_construct(&m);
+    r = *Matrix_fromQuaternion(&m, pos);
     v4sf v = r * MakeVec4(0, 0, 1.0f, 1.0f);
     f32 a = script_getNumber(state, 2, D_006E1E68, 0);
     f32 b = script_getNumber(state, 2, D_006E1E78, 0);

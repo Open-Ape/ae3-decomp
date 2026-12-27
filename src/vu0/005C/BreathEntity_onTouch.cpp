@@ -15,8 +15,8 @@ struct HitWords {
 extern "C" {
 extern s64 D_006A2F28;
 extern s128 D_007167F0;
-Entity *func_0032D214(void);
-s32 func_0037A8AC(Entity *);
+Entity *getGenie(void);
+s32 entity_existsAndIsPlayer(Entity *);
 }
 
 /* matching device: accumulate the three squared components in the low lane. */
@@ -49,8 +49,8 @@ static inline Vec flatten(Vec v)
 
 extern "C" void BreathEntity_onTouch(BreathEntity *self, Entity *actor, s32 shape, s32 otherShape, s128 position)
 {
-    s32 match = actor == func_0032D214();
-    if (func_0037A8AC(actor) || match) {
+    s32 match = actor == getGenie();
+    if (entity_existsAndIsPlayer(actor) || match) {
         Vec a = self->middle.position;
         Vec b = self->start.position;
         Vec direction = normal(flatten(__builtin_mips5900_vsub(15, a, b, b)));
@@ -64,7 +64,7 @@ extern "C" void BreathEntity_onTouch(BreathEntity *self, Entity *actor, s32 shap
         hit.kind = D_007167F0;
         msg->serial = serial;
         actor->onHit(self, shape, (const Hit *)msg);
-        (s128 &)self->touchPosition = position;
+        self->touchPosition = position;
         self->touching = 1;
     }
 }

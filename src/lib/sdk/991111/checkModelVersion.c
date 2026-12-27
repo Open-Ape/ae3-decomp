@@ -4,7 +4,7 @@ extern char D_00727F90[];
 s32 sceOpen(const char *, s32, ...);
 s32 sceRead(s32, void *, s32);
 s32 sceClose(s32);
-s32 func_00428C48(const char *);
+s32 atoi(const char *);
 
 s32 checkModelVersion(void)
 {
@@ -25,5 +25,5 @@ s32 checkModelVersion(void)
         }
     }
     sceClose(fd);
-    return func_00428C48(&buf[i - 9]) > 20010608;
+    return atoi(&buf[i - 9]) > 20010608;
 }

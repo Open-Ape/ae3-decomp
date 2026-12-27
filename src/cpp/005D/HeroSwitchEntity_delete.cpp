@@ -3,20 +3,20 @@
 #include "game/entity/HeroSwitchEntity.h"
 
 extern "C" {
-void func_005DFCE0(s32, s32, s32) throw();
-void func_00525358(s32, s32, s32) throw();
-void func_005DF1FC(void *) throw();
-void func_0037D6B8(void *) throw();
-void func_0052549C(s32, s32) throw();
-void func_005DFD50(s32, s32) throw();
+void EntityModels_deleteAll(s32, s32, s32) throw();
+void TrackList_delete(s32, s32, s32) throw();
+void HeroSwitchTrigger_destruct(void *) throw();
+void MessagePipe_destruct(void *) throw();
+void TrackList_free(s32, s32) throw();
+void vector_free_EntityModel(s32, s32) throw();
 }
 
 HeroSwitchEntity::~HeroSwitchEntity() throw()
 {
-    func_005DFCE0((s32)models, (s32)modelsEnd, 0);
-    func_00525358((s32)values, (s32)valuesEnd, 0);
-    func_005DF1FC(&trigger);
-    func_0037D6B8(messages);
-    func_0052549C((s32)values, valuesLimit - values);
-    func_005DFD50((s32)models, modelsLimit - models);
+    EntityModels_deleteAll((s32)models, (s32)modelsEnd, 0);
+    TrackList_delete((s32)values, (s32)valuesEnd, 0);
+    HeroSwitchTrigger_destruct(&trigger);
+    MessagePipe_destruct(messages);
+    TrackList_free((s32)values, valuesLimit - values);
+    vector_free_EntityModel((s32)models, modelsLimit - models);
 }

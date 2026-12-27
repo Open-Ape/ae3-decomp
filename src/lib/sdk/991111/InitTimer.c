@@ -13,7 +13,7 @@ typedef struct {
     TimerAlarm *free;
 } TimerState;
 
-extern TimerState D_006A2E20;
+extern TimerState g_Timer;
 extern TimerAlarm D_0076EE80[128];
 
 extern void *memset(void *, s32, u32);
@@ -29,7 +29,7 @@ extern s32 EIntr(void);
 
 s32 InitTimer(s32 mode)
 {
-    TimerState *st = &D_006A2E20;
+    TimerState *st = &g_Timer;
     s32 i;
     s32 id;
     s32 oldi;
@@ -38,7 +38,7 @@ s32 InitTimer(s32 mode)
     if (st->handler >= 0) {
         return 0x80008001;
     }
-    D_006A2E20.count = 0;
+    g_Timer.count = 0;
     st->num = 0;
     memset(D_0076EE80, 0, sizeof(D_0076EE80));
     st->free = D_0076EE80;
@@ -51,7 +51,7 @@ s32 InitTimer(s32 mode)
     if (id < 0) {
         return 0x80009021;
     }
-    D_006A2E20.handler = id;
+    g_Timer.handler = id;
     oldi = DIntr();
     m = *(volatile u32 *)0x10001010;
     m = (m & ~3) | mode;

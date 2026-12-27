@@ -1,0 +1,6 @@
+// C++ names of src/game/bosses/create.cpp, for the comparison tools only (see cpp_symbols.txt).
+_ZN19boss_ManagerCreator6updateEv = 0x00461E94; // type:func
+_ZN19boss_ManagerCreatorD0Ev = 0x00461E74; // type:func
+_ZN19boss_ManagerCreatorD1Ev = 0x00461E64; // type:func
+_ZN6Entity7preDrawEv = 0x00442040; // type:func
+_ZTV19boss_ManagerCreator = 0x006A43B0; // type:data

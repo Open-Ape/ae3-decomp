@@ -48,14 +48,14 @@ struct VFlowState {
 };
 
 extern "C" {
-Vec *func_0037FEF8(u8 *);
+Vec *PathMotion_getPosition(u8 *);
 void Timer_advance(f32 *, f32);
 f32 Timer_get(f32 *);
-s32 func_001651E4(s32 *);
-void func_0016525C(s32 *, s32);
-Effect *func_001652F0(s32 *);
-Effect *func_001652A8(s32 *);
-void func_00378BD4(Bullet *);
+s32 EffectHandle_isAlive(s32 *);
+void EffectHandle_stop(s32 *, s32);
+Effect *EffectHandle_playback(s32 *);
+Effect *EffectHandle_placement(s32 *);
+void EntityOwnedEffect_finish(Bullet *);
 }
 
 static inline Vec add(Vec a, Vec b) { return __builtin_mips5900_vadd(15, a, b, a); }
@@ -129,7 +129,7 @@ extern "C" void VFlowState_onUpdate(VFlowState *self)
     }
     Vec step = __builtin_mips5900_vmulf(15, normal(sub(to, from)), self->speed, to);
     if (self->owner->target[0x44D]) {
-        Vec aim = add(*func_0037FEF8(self->owner->target + 0x390), self->owner->pos);
+        Vec aim = add(*PathMotion_getPosition(self->owner->target + 0x390), self->owner->pos);
         f32 range = __builtin_sqrtf(length2(sub(*(Vec *)(self->owner->target + 0x450), aim)));
         if (range < 40.0f)
             self->homing = 1;
@@ -138,9 +138,9 @@ extern "C" void VFlowState_onUpdate(VFlowState *self)
         step = self->velocity;
         Timer_advance(&self->timer, 1.0f);
         if (Timer_get(&self->timer) > 0.0f) {
-            if (func_001651E4(&self->owner->effect))
-                func_0016525C(&self->owner->effect, 3);
-            func_00378BD4(self->owner);
+            if (EffectHandle_isAlive(&self->owner->effect))
+                EffectHandle_stop(&self->owner->effect, 3);
+            EntityOwnedEffect_finish(self->owner);
         }
     }
     Bullet *owner = self->owner;
@@ -150,15 +150,15 @@ extern "C" void VFlowState_onUpdate(VFlowState *self)
         __asm__("" : "=m"(owner->frame));
     }
     if (owner->frame < 57) {
-        func_001652F0(&owner->effect)->rate = self->rate;
-        Effect *effect = func_001652A8(&self->owner->effect);
-        effect->pos = setW(add(*func_0037FEF8(self->owner->target + 0x390), self->owner->pos), 1.0f);
+        EffectHandle_playback(&owner->effect)->rate = self->rate;
+        Effect *effect = EffectHandle_placement(&self->owner->effect);
+        effect->pos = setW(add(*PathMotion_getPosition(self->owner->target + 0x390), self->owner->pos), 1.0f);
     }
     /* matching device: move the start point to the VU before the end point. */
     __asm__("" : "+r"(to) : "j"(from));
     owner = self->owner;
     if (passed(length2(sub(owner->pos, from)), length2(sub(to, from)))) {
         if (++self->stage >= 2)
-            func_00378BD4(owner);
+            EntityOwnedEffect_finish(owner);
     }
 }

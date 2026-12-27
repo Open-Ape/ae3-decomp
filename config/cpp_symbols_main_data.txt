@@ -1,0 +1,7 @@
+// C++ names of src/game/files/main_data.cpp: the compiler makes them from the classes used there.
+_ZN13PackDirectoryC2EPKc = 0x00254D94; // type:func
+_ZN13PackDirectoryC1EPKc = 0x00254E68; // type:func
+_ZN13PackDirectoryD2Ev = 0x00254F3C; // type:func
+_ZN13PackDirectoryD1Ev = 0x00254FF0; // type:func
+_ZN20StaticDataBufferImpl13enterArchivesEv = 0x0050C374; // type:func
+_ZN20StaticDataBufferImpl14removeArchivesEv = 0x0050C42C; // type:func

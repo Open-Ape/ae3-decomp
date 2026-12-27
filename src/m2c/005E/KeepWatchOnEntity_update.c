@@ -8,7 +8,7 @@ typedef struct {
     Sub sub;
 } KeepWatchOnEntity;
 
-Item *entities_find_0020B130(void *);
+Item *entities_find(void *);
 
 static inline u8 IsIdle(Item *it)
 {
@@ -17,7 +17,7 @@ static inline u8 IsIdle(Item *it)
 
 void KeepWatchOnEntity_update(KeepWatchOnEntity *p)
 {
-    Item *it = entities_find_0020B130(p->list);
+    Item *it = entities_find(p->list);
     if (!it)
         p->sub.vt[0](&p->sub, 1);
     else if (!IsIdle(it))

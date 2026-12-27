@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_MonkeyWeaponConfig_load, ExdbTable_MonkeyWeaponConfig_vtable, ExdbMonkeyWeaponConfig_constructWithAllocator, ExdbMonkeyWeaponConfig_getTypeName)

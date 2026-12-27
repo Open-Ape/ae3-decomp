@@ -29,12 +29,12 @@ struct Actor {
 };
 extern Name D_006FE740, D_006FE760;
 extern const float D_006FE780[], D_006FE784[];
-extern float D_00635488;
+extern float game_pictureTime;
 extern char D_006FE720[];
-float func_0054F6A4(Actor *, Name *, float, float);
+float MGSPlayerBody_playMotion(Actor *, Name *, float, float);
 void Octaword_fromText(Name *, char *);
-s32 func_0036252C(Name *, u128, int, int, int, int, int, float);
-void func_002DD880(Actor *);
+s32 sound_playAt(Name *, u128, int, int, int, int, int, float);
+void MGSPlayerBody_stateStandOrRun(Actor *);
 
 static inline float scalar(const float *p)
 {
@@ -43,7 +43,9 @@ static inline float scalar(const float *p)
     return f;
 }
 
-void func_002DE940(Actor *p)
+/* State of the player: jumps backward out of the way when a jump button is pressed with the stick pulled back;
+ * pressing again repeats it. */
+void MGSPlayerBody_stateDodgeBackward(Actor *p)
 {
     Name name;
     if (p->time == 0) {
@@ -59,12 +61,12 @@ void func_002DE940(Actor *p)
         name.hi = hi;
         name.lo = lo;
         float scale = scalar(D_006FE784);
-        float length = func_0054F6A4(p, copy, rate, 0);
+        float length = MGSPlayerBody_playMotion(p, copy, rate, 0);
         p->scale = scale;
         p->flags |= 0x8000000;
-        p->duration = length - D_00635488;
+        p->duration = length - game_pictureTime;
         Octaword_fromText(&name, D_006FE720);
-        func_0036252C(&name, p->position, 64, 64, 0, 0, 0, scale);
+        sound_playAt(&name, p->position, 64, 64, 0, 0, 0, scale);
     }
     register float diff asm("$f1") = p->time / p->duration - scalar(D_006FE784);
     if (diff < 0) {
@@ -77,7 +79,7 @@ void func_002DE940(Actor *p)
         p->offset = __builtin_mips5900_vadd(15, offset, v, offset);
     }
     if (p->state & 0x6000) p->flags |= 0x20000000;
-    p->time += D_00635488;
+    p->time += game_pictureTime;
     p->mode = 34;
     register unsigned old asm("t5") = p->flags;
     p->flags = old | 0x20;
@@ -94,7 +96,7 @@ void func_002DE940(Actor *p)
             register unsigned flags asm("t7") = old | 0x30;
             p->flags = flags & mask;
             __asm__ volatile("" : : "m"(p->flags));
-            p->next = func_002DD880;
+            p->next = MGSPlayerBody_stateStandOrRun;
         }
     }
 }

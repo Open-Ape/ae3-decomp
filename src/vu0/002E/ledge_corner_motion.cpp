@@ -44,14 +44,14 @@ struct Corner {
 
 extern "C" {
 /* matching device: the end points are passed as 128-bit integers. */
-void func_0028FFB0(Hit *, Vec, Vec, f32, s32, s32, s32);
-void func_0029045C(Buffer *, V4, s32, s32, s32, f32);
+void LineHit_constructAnyRadius(Hit *, Vec, Vec, f32, s32, s32, s32);
+void NearWalls_construct(Buffer *, V4, s32, s32, s32, f32);
 /* matching device: pass the corner array and packed vectors in the same registers as the vector rows. */
-void func_002E6F7C(Corner *, Buffer *, Vec, Vec);
-f32 func_004748AC(V4, V4);
+void NearWalls_getFacingQuad(Corner *, Buffer *, Vec, Vec);
+f32 Vector_dot(V4, V4);
 /* matching device: the caller passes excess travel in f12. The five-argument definition ignores it. */
-void func_002E7204(State *, Vec, Vec, Vec, Vec, f32);
-void func_002E75C4(State *, bool);
+void MGSPlayerBody_moveAroundCorner(State *, Vec, Vec, Vec, Vec, f32);
+void MGSPlayerBody_moveAlongWallOrLedge(State *, bool);
 }
 
 /* matching device: the two views keep packed copies in general registers between VU operations. */
@@ -134,9 +134,9 @@ static inline Vec project(Vec base, Vec axis, Vec point)
     return setW(add(base, scale(axis, dot(axis, sub(point, base)))), 1.0f);
 }
 
-static inline f32 length(Vec d) { return __builtin_sqrtf(func_004748AC(v4(d), v4(d))); }
+static inline f32 length(Vec d) { return __builtin_sqrtf(Vector_dot(v4(d), v4(d))); }
 
-void func_002E75C4(State *self, bool)
+void MGSPlayerBody_moveAlongWallOrLedge(State *self, bool)
 {
     Corner quad[4];
     Corner ends[2], contacts[2], normals[2];
@@ -157,7 +157,7 @@ void func_002E75C4(State *self, bool)
     Vec at = center;
     Vec inner = sub(center, scale(self->surface, 8.0f));
     Vec outer = add(center, scale(self->surface, 8.0f));
-    func_0028FFB0(&hit, outer, inner, 0.0f, self->filter, 0, 0);
+    LineHit_constructAnyRadius(&hit, outer, inner, 0.0f, self->filter, 0, 0);
     if (!hit.hit) {
 #ifndef VERSION_SCPS_15096
         self->active = 0;
@@ -165,7 +165,7 @@ void func_002E75C4(State *self, bool)
         self->delta = stop(self->delta);
         return;
     }
-    func_0029045C(&buffer, v4(add(at, scale(self->surface, 3.0f))), self->filter, 0, 1, 6.0f);
+    NearWalls_construct(&buffer, v4(add(at, scale(self->surface, 3.0f))), self->filter, 0, 1, 6.0f);
     if (!buffer.count) {
         self->delta = stop(self->delta);
         if (buffer.data)
@@ -185,7 +185,7 @@ void func_002E75C4(State *self, bool)
     Vec contact = m2c_ee_pcpyld(pair, hit.point);
     /* matching device: copy the list after packing and leave a0 for the call delay slot. */
     asm("daddu %0,%1,$0" : "=r"(list) : "r"(&buffer), "r"(contact), "r"(surface) : "$4");
-    func_002E6F7C(quad, list, surface, contact);
+    NearWalls_getFacingQuad(quad, list, surface, contact);
     ends[0].v = setY(quad[0].v, self->height);
     ends[1].v = setY(quad[2].v, self->height);
     if (!(self->flags & 0x4000)) {
@@ -202,7 +202,7 @@ void func_002E75C4(State *self, bool)
         to = vec(offset);
         from = add(setY(foot, self->height), to);
         to = add(add(setY(ends[i].v, self->height), scale(unit(sub(ends[i].v, ends[1 - i].v)), 5.0f)), to);
-        func_0028FFB0(&side, from, to, 0.0f, self->filter, 0, 0);
+        LineHit_constructAnyRadius(&side, from, to, 0.0f, self->filter, 0, 0);
         if (side.hit) {
             contacts[i].v = setW(side.point, 1.0f);
             normals[i].v = side.normal;
@@ -216,7 +216,7 @@ void func_002E75C4(State *self, bool)
         } else {
             Vec below = to;
             to = sub(below, inVU(scale(self->surface, 10.0f)));
-            func_0028FFB0(&wall, below, to, 0.0f, self->filter, 0, 0);
+            LineHit_constructAnyRadius(&wall, below, to, 0.0f, self->filter, 0, 0);
             if (wall.hit && dot(self->surface, wall.normal) <= 0.99f) {
                 contacts[i].v = setW(wall.point, 1.0f);
                 if (length(sub(below, contacts[i].v)) < 5.0f) {
@@ -233,14 +233,14 @@ void func_002E75C4(State *self, bool)
             Vec outward = unit(sub(ends[i].v, ends[1 - i].v));
             from = sub(setY(foot, self->height + 1.0f), scale(self->surface, 0.5f));
             to = sub(add(setY(ends[i].v, self->height + 1.0f), scale(outward, 5.0f)), scale(self->surface, 0.5f));
-            func_0028FFB0(&wall, from, to, 0.0f, self->filter, 0, 0);
+            LineHit_constructAnyRadius(&wall, from, to, 0.0f, self->filter, 0, 0);
             if (wall.hit)
                 ends[i].v = add(setW(add(setY(wall.point, getY(ends[i].v)),
                                          scale(unit(sub(from, wall.point)), 5.0f)), 1.0f),
                                 scale(self->surface, 0.5f));
             from = sub(add(setY(foot, self->height + 1.0f), scale(outward, 4.0f)), scale(self->surface, 0.5f));
             to = sub(from, scale(up(), 2.0f));
-            func_0028FFB0(&floor, from, to, 0.0f, self->filter, 0, 0);
+            LineHit_constructAnyRadius(&floor, from, to, 0.0f, self->filter, 0, 0);
             u8 supported = floor.hit;
             if (supported && dot(floor.normal, up()) < 0.9999f)
                 supported = 0;
@@ -260,7 +260,7 @@ void func_002E75C4(State *self, bool)
     f32 t = dot(axis, sub(at, ends[0].v)) / len;
     if (t > 1.0f) {
         if (corners & 2) {
-            func_002E7204(self, ends[1].v, ends[0].v, contacts[1].v, normals[1].v,
+            MGSPlayerBody_moveAroundCorner(self, ends[1].v, ends[0].v, contacts[1].v, normals[1].v,
                           (t - 1.0f) * len / cosine[1]);
         } else {
             self->pos = setY(ends[1].v, self->height);
@@ -268,7 +268,7 @@ void func_002E75C4(State *self, bool)
         }
     } else if (t < 0.0f) {
         if (corners & 1) {
-            func_002E7204(self, ends[0].v, ends[1].v, contacts[0].v, normals[0].v,
+            MGSPlayerBody_moveAroundCorner(self, ends[0].v, ends[1].v, contacts[0].v, normals[0].v,
                           -t * len / cosine[0]);
         } else {
             self->pos = setY(ends[0].v, self->height);

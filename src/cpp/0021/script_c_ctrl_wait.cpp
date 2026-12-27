@@ -14,7 +14,7 @@ f32 lua_tonumber(lua_State *, s32);
 void lua_pushlightuserdata(lua_State *, void *);
 
 extern const char D_006E2DF8[];
-void *func_0037321C(f32);
+void *OrderWait_create(f32);
 
 s32 script_c_ctrl_wait(lua_State *L)
 {
@@ -27,7 +27,7 @@ s32 script_c_ctrl_wait(lua_State *L)
             lua_settop(L, -2);
         }
     }
-    lua_pushlightuserdata(L, func_0037321C(scale));
+    lua_pushlightuserdata(L, OrderWait_create(scale));
     return 1;
 }
 }

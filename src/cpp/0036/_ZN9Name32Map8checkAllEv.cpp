@@ -1,5 +1,5 @@
-// Name32Map::checkAll() (0x0036D94C; names are guesses): runs a check on every Name32Map's hash table, which the
-// maps keep in a std::vector (D_00698220). The call goes to the game's std::for_each<..., CheckTable> copy
+// NameMap::checkAll() (0x0036D94C; names are guesses): runs a check on every NameMap's hash table, which the
+// maps keep in a std::vector (nameMaps). The call goes to the game's std::for_each<..., CheckTable> copy
 // (0x005B9A50); written with a minimal std::vector so the call is not a tail call, as in retail.
 #include "common.h"
 
@@ -30,18 +30,18 @@ template <typename _InputIter, typename _Function> _Function for_each(_InputIter
 
 struct Name32;
 template <class K> class HashTable;
-extern std::vector<HashTable<Name32> *> D_00698220;
+extern std::vector<HashTable<Name32> *> nameMaps;
 
 struct CheckTable {
     void operator()(HashTable<Name32> *table) const;
 };
 
-class Name32Map {
+class NameMap {
 public:
     static void checkAll();
 };
 
-void Name32Map::checkAll()
+void NameMap::checkAll()
 {
-    std::for_each(D_00698220.begin(), D_00698220.end(), CheckTable());
+    std::for_each(nameMaps.begin(), nameMaps.end(), CheckTable());
 }

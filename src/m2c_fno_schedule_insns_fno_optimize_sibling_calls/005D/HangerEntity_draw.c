@@ -1,12 +1,13 @@
 #include "m2c_ee_packed.h"
 #include "m2c_macros.h"
+#include "game/entity/HangerEntity.h"
 
-void func_003794F8(s128 pos, s128 color, f32 size);
+void drawDebugSphere(s128 pos, s128 color, f32 size);
 s32 isDebugDisplayOn(void);
 
 /* matching device: -fno-schedule-insns keeps the color pairs in order.
  * -fno-optimize-sibling-calls preserves the return after the third box. */
-void HangerEntity_draw(void *self)
+void HangerEntity_draw(HangerEntity *self)
 {
     s128 second;
     s128 last;
@@ -22,15 +23,15 @@ void HangerEntity_draw(void *self)
                 : "=&r"(low), "=r"(color)
                 : "r"(0), "r"(0x3F800000), "r"(high), "f"(2.0f));
         register s128 saved asm("s3") = low;
-        func_003794F8(M2C_FIELD(self, s128 *, 0x180), color, 2.0f);
+        drawDebugSphere(self->touchOnBar, color, 2.0f);
 
         second = m2c_ee_ppacw_bits(high, m2c_ee_ppacw_bits(0, 0));
-        func_003794F8(M2C_FIELD(self, s128 *, 0x190), second, 2.0f);
+        drawDebugSphere(self->touch, second, 2.0f);
 
         last = second;
         if (M2C_FIELD(self, u8 *, 0x1A4) != 0) {
             last = m2c_ee_ppacw_bits(m2c_ee_ppacw_bits(0x3F800000, 0), saved);
         }
-        func_003794F8(M2C_FIELD(self, s128 *, 0x30), last, 3.0f);
+        drawDebugSphere(self->position, last, 3.0f);
     }
 }

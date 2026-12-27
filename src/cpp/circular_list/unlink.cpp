@@ -22,26 +22,17 @@ static inline __attribute__((always_inline)) void unlinkNode(List *list, Node *n
 
 using namespace CircularList;
 
-extern "C" void func_004A91C4(List *list, Node *node) {
+/* Takes a handler out of the ring of all handlers. */
+extern "C" void DemoChunkHandlerRing_remove(List *list, Node *node) {
     unlinkNode(list, node);
 }
 
-extern "C" void func_00508448(List *list, Node *node) {
+/* Takes a stream out of the ring of all demo streams. */
+extern "C" void DemoStreamRing_remove(List *list, Node *node) {
     unlinkNode(list, node);
 }
 
-extern "C" void func_005085C8(List *list, Node *node) {
-    unlinkNode(list, node);
-}
-
-extern "C" void func_00519564(List *list, Node *node) {
-    unlinkNode(list, node);
-}
-
-extern "C" void func_00519734(List *list, Node *node) {
-    unlinkNode(list, node);
-}
-
-extern "C" void func_0057F128(List *list, Node *node) {
+/* Takes a stream out of the ring of all picture streams. */
+extern "C" void IpicStreamRing_remove(List *list, Node *node) {
     unlinkNode(list, node);
 }

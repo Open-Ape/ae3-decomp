@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 
 void *_Znwj(u32);
-void func_003781D0(void *, void *);
+void EntityState_changeTo(void *, void *);
 void WaitingForGetOut_construct(void *, s32);
 
 void WaitingForComeInState_onUpdate(void *self)
@@ -26,7 +26,7 @@ void WaitingForComeInState_onUpdate(void *self)
             mode = index;
 construct:
             WaitingForGetOut_construct(receiver, mode);
-            func_003781D0(self, object);
+            EntityState_changeTo(self, object);
             /* matching device: retain the allocated pointer through registration. */
             __asm__ volatile("" : : "r"(object));
         } else {

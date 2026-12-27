@@ -22,13 +22,13 @@ extern "C" {
 extern const char D_0071CCC0[];
 extern const char D_0071CD50[];
 void _ZSt20__throw_out_of_rangePKc(const char *);
-s32 func_0044BE58(TieEntityHits *, const Hit *);
+s32 boss_HitHistory_isNew(TieEntityHits *, const Hit *);
 f32 Timer_get(Timer *);
 void MessagePipe_send(void *, Name *);
 void Octaword_fromText(Name *, const char *);
 void Timer_set(Timer *, f32);
-u128 func_0037A948();
-void func_00616ACC(TieEntityJoint *, void *, Vec);
+u128 getPlayerPosition();
+void TieEntityJoint_hit(TieEntityJoint *, void *, Vec);
 }
 
 inline Name::Name(const char *text) { Octaword_fromText(this, text); }
@@ -57,7 +57,7 @@ static inline TieEntityJoint *&at(TieEntity *self, u32 i)
 extern "C" s32 TieEntity_onHit(TieEntity *self, Entity *source, u32 shape, const Hit *hit)
 {
     TieEntityHits *ring = &self->hits;
-    s32 accepted = func_0044BE58(ring, hit);
+    s32 accepted = boss_HitHistory_isNew(ring, hit);
     /* matching device: the result stays in t7 until the common return. */
     register s32 result asm("t7") = 0;
     if (accepted) {
@@ -70,12 +70,12 @@ extern "C" s32 TieEntity_onHit(TieEntity *self, Entity *source, u32 shape, const
             part->play(1);
             if (shape < 2) {
                 TieEntityJoint *target = at(self, count(self) - 1);
-                func_00616ACC(target, source, (Vec)func_0037A948());
+                TieEntityJoint_hit(target, source, (Vec)getPlayerPosition());
             } else {
                 u32 i = shape - 1000;
                 if (i < count(self)) {
                     TieEntityJoint *target = get(self, i);
-                    func_00616ACC(target, source, (Vec)func_0037A948());
+                    TieEntityJoint_hit(target, source, (Vec)getPlayerPosition());
                 }
             }
             Timer start(0.0f);

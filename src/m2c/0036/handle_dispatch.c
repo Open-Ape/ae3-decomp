@@ -1,83 +1,91 @@
 #include "common.h"
 
-void func_0035C44C(s32, s32);
-void func_0035D4A4(s32);
-void func_0035D518(s32);
-void func_0035D528(s32);
-void func_0035D5CC(s32, s32);
-void func_0035D610(s32, s32);
-void func_0035D700(s32, s32);
-void func_0035D744(s32, s32);
-s32 func_003704E8(s32);
-s32 func_0037052C(s32);
+void SoundEffect_setPitch(s32, s32);
+void BgmTask_start(s32);
+void BgmTask_resume(s32);
+void BgmTask_pause(s32);
+void BgmTask_setPan(s32, s32);
+void BgmTask_setNoteShift(s32, s32);
+void BgmTask_setPitch(s32, s32);
+void BgmTask_setTempo(s32, s32);
+s32 SHandle_h2p(s32);
+s32 SHandle_isAlive(s32);
 
-void func_003627D4(s32 handle, s32 argument)
+/* Changes the pitch of a running sound effect; 4096 is the normal pitch. */
+void sound_setPitch(s32 handle, s32 argument)
 {
-    if ((func_0037052C(handle) & 0xFF) != 0) {
-        func_0035C44C(func_003704E8(handle), argument);
+    if ((SHandle_isAlive(handle) & 0xFF) != 0) {
+        SoundEffect_setPitch(SHandle_h2p(handle), argument);
         /* matching device: keep the last call from becoming a tail jump. */
         __asm__ volatile ("");
     }
 }
 
-void func_00362C94(s32 handle)
+/* Starts a loaded piece of background music; it begins with the next update of its task. */
+void bgm_play(s32 handle)
 {
-    if ((func_0037052C(handle) & 0xFF) != 0) {
-        func_0035D4A4(func_003704E8(handle));
+    if ((SHandle_isAlive(handle) & 0xFF) != 0) {
+        BgmTask_start(SHandle_h2p(handle));
         /* matching device: keep the last call from becoming a tail jump. */
         __asm__ volatile ("");
     }
 }
 
-void func_00362CD4(s32 handle)
+/* Holds a playing piece of background music so that it can go on from the same place later. */
+void bgm_pause(s32 handle)
 {
-    if ((func_0037052C(handle) & 0xFF) != 0) {
-        func_0035D528(func_003704E8(handle));
+    if ((SHandle_isAlive(handle) & 0xFF) != 0) {
+        BgmTask_pause(SHandle_h2p(handle));
         /* matching device: keep the last call from becoming a tail jump. */
         __asm__ volatile ("");
     }
 }
 
-void func_00362D64(s32 handle)
+/* Lets a paused piece of background music go on. */
+void bgm_resume(s32 handle)
 {
-    if ((func_0037052C(handle) & 0xFF) != 0) {
-        func_0035D518(func_003704E8(handle));
+    if ((SHandle_isAlive(handle) & 0xFF) != 0) {
+        BgmTask_resume(SHandle_h2p(handle));
         /* matching device: keep the last call from becoming a tail jump. */
         __asm__ volatile ("");
     }
 }
 
-void func_00362DF4(s32 handle, s32 argument)
+/* Moves a piece of background music to the left or right, 64 is the middle; nothing in the game uses it. */
+void bgm_setPan(s32 handle, s32 argument)
 {
-    if ((func_0037052C(handle) & 0xFF) != 0) {
-        func_0035D5CC(func_003704E8(handle), argument);
+    if ((SHandle_isAlive(handle) & 0xFF) != 0) {
+        BgmTask_setPan(SHandle_h2p(handle), argument);
         /* matching device: keep the last call from becoming a tail jump. */
         __asm__ volatile ("");
     }
 }
 
-void func_00362E44(s32 handle, s32 argument)
+/* Shifts all notes of a piece of background music up or down by semitones, 0 is normal; nothing in the game uses it. */
+void bgm_setNoteShift(s32 handle, s32 argument)
 {
-    if ((func_0037052C(handle) & 0xFF) != 0) {
-        func_0035D610(func_003704E8(handle), argument);
+    if ((SHandle_isAlive(handle) & 0xFF) != 0) {
+        BgmTask_setNoteShift(SHandle_h2p(handle), argument);
         /* matching device: keep the last call from becoming a tail jump. */
         __asm__ volatile ("");
     }
 }
 
-void func_00362F44(s32 handle, s32 argument)
+/* Changes the pitch of a whole piece of background music, probably 4096 for normal; nothing in the game uses it. */
+void bgm_setPitch(s32 handle, s32 argument)
 {
-    if ((func_0037052C(handle) & 0xFF) != 0) {
-        func_0035D700(func_003704E8(handle), argument);
+    if ((SHandle_isAlive(handle) & 0xFF) != 0) {
+        BgmTask_setPitch(SHandle_h2p(handle), argument);
         /* matching device: keep the last call from becoming a tail jump. */
         __asm__ volatile ("");
     }
 }
 
-void func_00362F94(s32 handle, s32 argument)
+/* Sets the speed of a piece of background music in beats per minute; nothing in the game uses it. */
+void bgm_setTempo(s32 handle, s32 argument)
 {
-    if ((func_0037052C(handle) & 0xFF) != 0) {
-        func_0035D744(func_003704E8(handle), argument);
+    if ((SHandle_isAlive(handle) & 0xFF) != 0) {
+        BgmTask_setTempo(SHandle_h2p(handle), argument);
         /* matching device: keep the last call from becoming a tail jump. */
         __asm__ volatile ("");
     }

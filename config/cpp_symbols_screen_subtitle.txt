@@ -1,0 +1,16 @@
+_ZN9SubtitlesC2Ev = 0x002890C4; // type:func
+_ZN9SubtitlesC1Ev = 0x002890DC; // type:func
+_ZN9SubtitlesD2Ev = 0x002890F4; // type:func
+_ZN9SubtitlesD1Ev = 0x00289160; // type:func
+_ZN9SubtitlesD0Ev = 0x002891CC; // type:func
+_ZTV9Subtitles = 0x006AF930; // type:data
+_ZN7CreditsC2Ev = 0x002897BC; // type:func
+_ZN7CreditsC1Ev = 0x00289820; // type:func
+_ZN7CreditsD2Ev = 0x00289884; // type:func
+_ZN7CreditsD1Ev = 0x00289970; // type:func
+_ZN7CreditsD0Ev = 0x00289A5C; // type:func
+_ZTV7Credits = 0x006AF920; // type:data
+_ZN11TextKeyListC1Ev = 0x001E1D84; // type:func
+_ZN11TextKeyListD1Ev = 0x001E1E6C; // type:func
+_ZN9FileGroupC1Ev = 0x0024DA28; // type:func
+_ZN9FileGroupD1Ev = 0x0024DAC0; // type:func

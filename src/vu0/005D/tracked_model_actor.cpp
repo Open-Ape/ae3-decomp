@@ -1,6 +1,7 @@
 /* matching device: -mvu0-use-vf1-vf31 supplies the identity matrix basis. */
 #include "game/entity/CounterSwitchEntity.h"
 #include "m2c_ee_packed.h"
+#include "name_compare.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 
@@ -8,11 +9,11 @@ typedef float Vec __attribute__((vector_size(16)));
  * keep their order against the float fields. */
 union Name {
     struct Quads { u128 lo, hi; } quads;
-    m2c_ee_v4si lanes[2];
+    u128 lanes[2];
     void clear()
     {
-        lanes[0] = (m2c_ee_v4si)(s128)0;
-        lanes[1] = (m2c_ee_v4si)(s128)0;
+        lanes[0] = 0;
+        lanes[1] = 0;
     }
 };
 
@@ -24,26 +25,26 @@ struct Model { u8 pad[0xFC]; void *animation; };
 
 extern "C" {
 extern const char D_00717620[];
-extern const u8 CounterSwitchEntity_vtable[], D_006B49D0[];
+extern const u8 CounterSwitchEntity_vtable[], CounterSwitchTrigger_vtable[];
 extern const Name D_00717600;
 void Entity_construct_base(CounterSwitchEntity *, const char *, s32, const Name *, s32);
 /* matching device: the definition spells both pointers as s32. */
-void *func_0023C3D8(void *, const Name *);
-void func_0023C898(void *, f32);
+void *Animator_setMotionByName(void *, const Name *);
+void Animator_setFirstTime(void *, f32);
 /* matching device: the definition spells the pointer as s32. */
-f32 func_0023CAE8(void *, s32);
+f32 Animator_getLength(void *, s32);
 /* matching device: the definition returns s32, which is unused here. */
-void func_00267F8C(Model *, Matrix *);
-Model *func_0027F8CC(void *, const Name *, Matrix *, s32);
-void *func_00281870(void);
+void Model_setMatrix(Model *, Matrix *);
+Model *Scene_createModel(void *, const Name *, Matrix *, s32);
+void *getSceneManager(void);
 /* matching device: the definition spells the pointers and the result with other types of the same size. */
-void *func_0028197C(void *, const Name &);
-void func_00379864(Entry *);
-void func_00379B9C(Entry *, const Name &, s32);
-void func_0037A1CC(Entry *);
+void *SceneManager_find(void *, const Name &);
+void EntityTransform_construct(Entry *);
+void EntityTransform_constructFromName(Entry *, const Name &, s32);
+void EntityTransform_makeMatrix(Entry *);
 void Timer_set(Timer *, f32);
-void func_003809E8(void *, const Name &, const Name &, const Name &, f32);
-void func_00441F40(Matrix *);
+void PathMotion_construct(void *, const Name &, const Name &, const Name &, f32);
+void Matrix_construct(Matrix *);
 }
 
 /* matching device: vf0 supplies the constant W unit vector. */
@@ -61,19 +62,10 @@ static inline void identity(Matrix &m)
     m.z = z;
 }
 
-static inline s32 equal(m2c_ee_v4si a, m2c_ee_v4si b)
-{
-    s128 mask = m2c_ee_ppach(0, m2c_ee_pceqw((s128)a, (s128)b));
-    s32 result;
-    /* matching device: reduce the packed comparison to one flag without a scheduling gap. */
-    asm("nor %0,$0,%1\n\tsltiu %0,%0,1" : "=r"(result) : "r"(mask));
-    return result;
-}
-
 /* The first half of the track name is already loaded. */
-static inline bool hasTrack(const CounterSwitchEntity *self, m2c_ee_v4si trackStart, const Name &blank)
+static inline bool hasTrack(const CounterSwitchEntity *self, u128 trackStart, const Name &blank)
 {
-    bool same = equal(trackStart, blank.lanes[0]) && equal(((const Name *)&self->settings.path)->lanes[1], blank.lanes[1]);
+    bool same = sameNameAsm2(trackStart, blank.lanes[0]) && sameNameAsm2(((const Name *)&self->settings.path)->lanes[1], blank.lanes[1]);
     return !same;
 }
 
@@ -86,42 +78,42 @@ extern "C" void CounterSwitchEntity_construct(CounterSwitchEntity *self, const C
 
     Entity_construct_base(self, D_00717620, sizeof(CounterSwitchEntity), (const Name *)&settings->name, 5);
     *(const void **)self = CounterSwitchEntity_vtable;
-    self->trigger.vtable = D_006B49D0;
+    self->trigger.vtable = CounterSwitchTrigger_vtable;
     self->trigger.on = false;
     self->trigger.count = self->trigger.limit = settings->count;
     self->trigger.f10 = 0;
     self->frames = 0;
-    func_00379864((Entry *)&self->transform);
+    EntityTransform_construct((Entry *)&self->transform);
     self->settings = *settings;
     Timer_set((Timer *)&self->hitTime, 0.0f);
     Timer_set((Timer *)&self->swingTime, 0.0f);
-    func_00379864((Entry *)&self->local);
+    EntityTransform_construct((Entry *)&self->local);
     self->path = 0;
-    func_00441F40((Matrix *)self->drag);
-    func_00441F40((Matrix *)self->pathMatrix);
-    func_00441F40(&work);
+    Matrix_construct((Matrix *)self->drag);
+    Matrix_construct((Matrix *)self->pathMatrix);
+    Matrix_construct(&work);
     identity(work);
     copy = work;
     *(Matrix *)self->pathMatrix = copy;
     *(Matrix *)self->drag = work;
 
     name.quads = ((Name *)&self->settings.place)->quads;
-    func_00379B9C(&entry, name, 1);
+    EntityTransform_constructFromName(&entry, name, 1);
     *(Entry *)&self->transform = entry;
-    func_0037A1CC((Entry *)&self->transform);
-    (u128 &)self->position = (u128 &)self->transform.position;
-    void *registry = func_00281870();
+    EntityTransform_makeMatrix((Entry *)&self->transform);
+    self->position = self->transform.position;
+    void *registry = getSceneManager();
     name = D_00717600;
-    self->model = func_0027F8CC(func_0028197C(registry, name), (const Name *)&self->settings.model, (Matrix *)self->transform.matrix, 0);
+    self->model = Scene_createModel(SceneManager_find(registry, name), (const Name *)&self->settings.model, (Matrix *)self->transform.matrix, 0);
 /* matching device: the definition returns s32, which is unused here. */
-    func_00267F8C((Model *)self->model, (Matrix *)self->transform.matrix);
+    Model_setMatrix((Model *)self->model, (Matrix *)self->transform.matrix);
 
     void *animation = ((Model *)self->model)->animation;
 /* matching device: the definition spells both pointers as s32. */
-    func_0023C3D8(animation, (const Name *)&self->settings.animation);
-    f32 rate = func_0023CAE8(animation, 0);
+    Animator_setMotionByName(animation, (const Name *)&self->settings.animation);
+    f32 rate = Animator_getLength(animation, 0);
     self->animationTime = rate;
-    func_0023C898(animation, rate);
+    Animator_setFirstTime(animation, rate);
     self->touched = self->hit = false;
     self->prohibitTime = self->settings.prohibitTime;
     self->waitTime = 0.0f;
@@ -131,14 +123,14 @@ extern "C" void CounterSwitchEntity_construct(CounterSwitchEntity *self, const C
 
     name.clear();
     /* matching device: read the first half of the track name before the delay is stored. */
-    m2c_ee_v4si trackStart = ((const Name *)&self->settings.path)->lanes[0];
+    u128 trackStart = ((const Name *)&self->settings.path)->lanes[0];
     *(Timer *)&self->swingTime = delay;
     if (hasTrack(self, trackStart, name)) {
         void *tracker = ::operator new(0x30);
         empty.clear();
         palette.quads = ((Name *)&self->settings.tripBehavior)->quads;
         track.quads = ((Name *)&self->settings.path)->quads;
-        func_003809E8(tracker, palette, track, empty, self->settings.startTime);
+        PathMotion_construct(tracker, palette, track, empty, self->settings.startTime);
         self->path = tracker;
     } else {
         self->path = 0;

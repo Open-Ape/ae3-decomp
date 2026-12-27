@@ -43,87 +43,87 @@ struct Outfit { s128 a, b; };
 
 extern "C" {
 /* matching device: the result is u32 here and s32 in the definition. */
-u32 func_0025B1E0(Step *);
-void func_0025B208(Step *, s32, s32);
-void func_0025B284(Step *, s32);
-void func_0025B2AC(Step *);
-void func_0025B2E0(Step *);
-s32 func_0026CC60(void);
-void func_0026CCF0(f32);
-void func_0026CD6C(f32);
-bool func_00288498(s32, s32, s32);
-void func_00288530(s32);
+u32 Task_getStep(Step *);
+void Task_pushStep(Step *, s32, s32);
+void Task_setStep(Step *, s32);
+void Task_nextStep(Step *);
+void Task_popStep(Step *);
+s32 screenFade_isBusy(void);
+void screenFade_toBlack(f32);
+void screenFade_fromBlack(f32);
+bool spriteLayers_create(s32, s32, s32);
+void spriteLayers_delete(s32);
 /* matching device: the definition does not name the second argument. */
-s32 func_002885D8(s32, const char *);
-Anim *func_002886C0(s32);
-void func_00288AB0(Anim *, s32, s32, s32);
-void func_00288BD4(Anim *, s32, u8);
+s32 spriteLayers_addTexture(s32, const char *);
+Anim *spriteLayers_newSprite(s32);
+void Sprite_setTexture(Anim *, s32, s32, s32);
+void Sprite_setPriority(Anim *, s32, u8);
 void Octaword_fromText(Name *, const char *);
 /* matching device: the unused s32 result is dropped. */
-void func_00362178(const Name &);
+void sound_play(const Name &);
 /* matching device: the flag is s32 here and bool in the definition. */
-s32 func_00362A4C(const char *, s32);
-void func_00362C1C(s32);
-void func_00362C94(s32);
+s32 bgm_load(const char *, s32);
+void bgm_unload(s32);
+void bgm_play(s32);
 /* matching device: the second argument is u8 in the definition. */
-void func_00362D14(s32, s32);
+void bgm_stop(s32, s32);
 /* matching device: the handle is s32 here and a pointer in the definition. */
-void func_00362EE4(s32, s32, s32);
-s32 func_0037052C(s32);
+void bgm_fadeVolume(s32, s32, s32);
+s32 SHandle_isAlive(s32);
 /* matching device: the result is a pointer here and s32 in the definition. */
-void *func_003704E8(s32);
-s32 func_001E8BE8(const char *, const char *, Name);
+void *SHandle_h2p(s32);
+s32 text_create(const char *, const char *, Name);
 /* matching device: the key is a pointer here and s32 in the definition. */
-s32 func_001E8D68(const char *, const char *);
-void func_001E744C(void *, s32);
-void func_001E7484(void *, s32);
-void func_001E7490(void *, s32);
-void func_001E74CC(void *, s32);
-void func_001E7708(void *, s128);
-void func_001F0268(void *);
-s32 func_001F7B28(Date *);
+s32 text_createUtf8(const char *, const char *);
+void TextLabel_setStays(void *, s32);
+void TextLabel_setInstant(void *, s32);
+void TextLabel_setFadesIn(void *, s32);
+void TextLabel_setLook(void *, s32);
+void TextLabel_setScale(void *, s128);
+void CTask_kill(void *);
+s32 FortuneDate_getDayNumber(Date *);
 /* matching device: the result is compared as a number; the definition returns a pointer. */
-s32 func_0038AA78(void *, s32);
-Anim *func_004D105C(s32);
-void func_002586B8(Anim *, s128, s128);
-void func_002586C4(Anim *, s128, s128);
-void func_00258700(Anim *, s32, s128);
-void func_00258710(Anim *, s32, s32, s128);
-void func_0025872C(Anim *, s32, s32, s128);
-void func_00258758(Anim *, s32);
-void func_00258994(Anim *, s32, s32);
+s32 MenuKeys_get(void *, s32);
+Anim *FocusSprite_create(s32);
+void FocusSprite_setScales(Anim *, s128, s128);
+void FocusSprite_setColors(Anim *, s128, s128);
+void FocusSprite_setSwingSize(Anim *, s32, s128);
+void FocusSprite_setSwingSpeed(Anim *, s32, s32, s128);
+void FocusSprite_setSwingTime(Anim *, s32, s32, s128);
+void FocusSprite_showFocus(Anim *, s32);
+void FocusSprite_changeFocus(Anim *, s32, s32);
 /* matching device: the definition returns nothing; the caller uses the result left by its last call. */
-Person *func_0025C2DC(People *, s32, s32);
+Person *MonkeyDB_findFirstByBirthday(People *, s32, s32);
 /* matching device: the definition takes the index as a pointer. */
-const char *func_0025CAC8(s32);
-s32 func_0025D6A4(void *, s32);
-void func_0025D738(void *, s32);
-s32 func_0025D878(void *, s32, u8);
+const char *monkeyMap_findStageOfMonkey(s32);
+s32 MonkeyPacks_request(void *, s32);
+void MonkeyPacks_release(void *, s32);
+s32 MonkeyPacks_isLoaded(void *, s32, u8);
 /* matching device: the result is a structure here; the definition returns its address. */
-Outfit func_0025D910(void *, s32, s32);
-Actor *func_0025DA0C(void *, s32, const Name &);
+Outfit MonkeyPacks_getMotionName(void *, s32, s32);
+Actor *MonkeyPacks_createModel(void *, s32, const Name &);
 /* matching device: the arguments are typed pointers here and s32 in the definition. */
-void func_0023C3D8(Node *, const Outfit &);
+void Animator_setMotionByName(Node *, const Outfit &);
 /* matching device: the unused s32 result is dropped. */
-void func_0026B4A0(Actor *);
-void func_002687E0(Actor *, f32, f32, f32);
-void func_00268890(Actor *, f32, f32, f32);
-void func_00268940(Actor *, f32, f32, f32);
+void Model_createSimulations(Actor *);
+void Model_setPosition(Actor *, f32, f32, f32);
+void Model_setRotation(Actor *, f32, f32, f32);
+void Model_setScale(Actor *, f32, f32, f32);
 /* matching device: the names are references here and s32 in the definition; the unused u8 result is dropped. */
-void func_0026AFD8(Actor *, const Name &, const Name &);
-void func_002540E4(void *, s128, s128, s128, f32);
+void Model_replaceTexture(Actor *, const Name &, const Name &);
+void SceneCamera_lookAt(void *, s128, s128, s128, f32);
 s32 sprintf(char *, const char *, ...);
-extern u8 D_00699D38[];
+extern u8 menuKeys[];
 extern Place D_00646720[];
 extern Birthday D_006465E8[];
 extern const char *D_006466F0[]; /* text keys of the twelve signs */
 extern s32 D_006465E0; /* the result text chosen by hand */
 extern People *D_0064968C;
-extern Album D_00649910;
+extern Album playerStatus;
 extern void *D_0064943C; /* camera */
-extern s32 D_00635470;
-extern bool D_006354D0; /* set for the European languages, numbers 4 to 13 */
-extern s32 D_00649DC8; /* screen shape */
+extern s32 game_buildKind;
+extern bool language_isEuropean; /* set for the European languages, numbers 4 to 13 */
+extern s32 isWideScreen; /* screen shape */
 extern const Name D_006DCE10, D_006DCE30; /* the names of two motions */
 extern const Name D_006DCE50, D_006DCE70; /* both "fortune" */
 }
@@ -159,16 +159,16 @@ struct Obj {
     }
     void stopMusic()
     {
-        if ((u8)func_0037052C(music))
-            func_00362D14(music, 0);
-        if ((u8)func_0037052C(music))
-            func_00362C1C(music);
+        if ((u8)SHandle_isAlive(music))
+            bgm_stop(music, 0);
+        if ((u8)SHandle_isAlive(music))
+            bgm_unload(music);
     }
-    void SignsResult(Step *) __asm__("func_001F48AC");
+    void SignsResult(Step *) __asm__("Fortune12Signs_runSignsResult");
 };
 extern "C" {
 /* matching device: the definition does not name the second argument. */
-Step *func_0025B758(Obj *, const char *);
+Step *TaskList_find(Obj *, const char *);
 }
 
 static inline s128 vec(f32 x, f32 y, f32 z, f32 w)
@@ -202,99 +202,99 @@ static inline void play(const char *text)
 {
     Name name;
     Octaword_fromText(&name, text);
-    func_00362178(name);
+    sound_play(name);
 }
 
 static inline void releaseText(s32 &text)
 {
-    if ((u8)func_0037052C(text))
-        func_001F0268(func_003704E8(text));
+    if ((u8)SHandle_isAlive(text))
+        CTask_kill(SHandle_h2p(text));
 }
 
 static inline s32 createText(const char *scene, const char *key, const Name &variant)
 {
     Name copy = variant;
-    return func_001E8BE8(scene, key, copy);
+    return text_create(scene, key, copy);
 }
 
 /* The European languages have narrower letters. */
 static inline void setLetterSize(const s32 &text)
 {
 #ifndef VERSION_SCPS_15096
-    if (D_006354D0) {
-        func_001E7708(func_003704E8(text), vec(0.5f, 0.7f, 1.0f, 1.0f));
+    if (language_isEuropean) {
+        TextLabel_setScale(SHandle_h2p(text), vec(0.5f, 0.7f, 1.0f, 1.0f));
         return;
     }
 #endif
-    func_001E7708(func_003704E8(text), vec(0.7f, 0.7f, 1.0f, 1.0f));
+    TextLabel_setScale(SHandle_h2p(text), vec(0.7f, 0.7f, 1.0f, 1.0f));
 }
 
 static inline void setMotion(Actor *actor, const Name &motion, const Name &face)
 {
     Name second = face;
     Name first = motion;
-    func_0026AFD8(actor, first, second);
+    Model_replaceTexture(actor, first, second);
 }
 
 /* The result for a star sign: a monkey born under it, its name and place, and the text of the day. */
 void Obj::SignsResult(Step *step)
 {
-    void *keys = D_00699D38;
-    switch (func_0025B1E0(step)) {
+    void *keys = menuKeys;
+    switch (Task_getStep(step)) {
     case 0: {
         for (s32 i = 0; i < 3; ++i)
             labels[i] = 0;
-        func_00288530(4);
-        func_00288498(4, 0x20, 0x20);
-        func_002885D8(4, "seiza_name");
-        func_002885D8(4, "seiza_date");
-        func_002885D8(4, "cons");
-        func_002885D8(4, "seiza_menu");
-        func_002885D8(4, "seiza_base01");
-        func_002885D8(4, "seiza_base02");
-        func_002885D8(4, "u_triangle");
+        spriteLayers_delete(4);
+        spriteLayers_create(4, 0x20, 0x20);
+        spriteLayers_addTexture(4, "seiza_name");
+        spriteLayers_addTexture(4, "seiza_date");
+        spriteLayers_addTexture(4, "cons");
+        spriteLayers_addTexture(4, "seiza_menu");
+        spriteLayers_addTexture(4, "seiza_base01");
+        spriteLayers_addTexture(4, "seiza_base02");
+        spriteLayers_addTexture(4, "u_triangle");
         s32 place = 0;
         for (s32 i = 0; i < 3; ++i) {
-            Anim *s = func_002886C0(4);
+            Anim *s = spriteLayers_newSprite(4);
             setPosition(s, D_00646720[place].x, D_00646720[place].y);
             if (i == 0)
-                func_00288AB0(s, D_00646720[place].picture, 100, 30);
+                Sprite_setTexture(s, D_00646720[place].picture, 100, 30);
             else if (i == 1)
-                func_00288AB0(s, D_00646720[place].picture, 120, 30);
+                Sprite_setTexture(s, D_00646720[place].picture, 120, 30);
             else
-                func_00288AB0(s, D_00646720[place].picture, 40, 39);
+                Sprite_setTexture(s, D_00646720[place].picture, 40, 39);
             fitHeight(s);
             s->sign = sign;
             s->flags &= ~2;
-            func_00288BD4(s, 0, 1);
+            Sprite_setPriority(s, 0, 1);
             labels[i] = s;
             ++place;
         }
         for (s32 i = 0; i < 3; ++i) {
             if (i < 2) {
-                Anim *s = func_002886C0(4);
+                Anim *s = spriteLayers_newSprite(4);
                 setPosition(s, D_00646720[place].x + 0.015625f, D_00646720[place].y + 1.0f / 448.0f * 28.0f);
-                func_00288AB0(s, D_00646720[place].picture + i + 1, -1, -1);
+                Sprite_setTexture(s, D_00646720[place].picture + i + 1, -1, -1);
                 fitHeight(s);
 #ifndef VERSION_SCPS_15096
                 setUv(s, 0.0f, 0.0f, 1.0f, 0.99f); /* without the lowest edge of the picture */
 #endif
                 s->flags &= ~2;
-                func_00288BD4(s, 0, 1);
+                Sprite_setPriority(s, 0, 1);
             }
-            Anim *s = func_002886C0(4);
+            Anim *s = spriteLayers_newSprite(4);
             setPosition(s, D_00646720[place].x, D_00646720[place].y);
-            func_00288AB0(s, D_00646720[place].picture, 250, 30);
+            Sprite_setTexture(s, D_00646720[place].picture, 250, 30);
             fitHeight(s);
             s->sign = i;
             s->flags &= ~2;
-            func_00288BD4(s, 0, 1);
+            Sprite_setPriority(s, 0, 1);
             ++place;
         }
         for (s32 i = 0; i < 2; ++i) {
-            Anim *s = func_004D105C(4);
+            Anim *s = FocusSprite_create(4);
             setPosition(s, D_00646720[place].x, D_00646720[place].y);
-            func_00288AB0(s, D_00646720[place].picture, 24, 24);
+            Sprite_setTexture(s, D_00646720[place].picture, 24, 24);
             fitHeight(s);
             setPivot(s, 0.5f, 0.5f);
 #ifdef VERSION_SCPS_15096
@@ -309,52 +309,52 @@ void Obj::SignsResult(Step *step)
                 setUv(s, 0.75f, 0.0f, 0.965f, 0.965f);
 #endif
             s->flags &= ~2;
-            func_00288BD4(s, 0, 1);
-            func_002586B8(s, vec(1.0f, 1.0f, 1.0f, 0.0f), vec(1.0f, 1.0f, 1.0f, 0.0f));
-            func_002586C4(s, vec(128.0f, 128.0f, 128.0f, 128.0f), vec(128.0f, 128.0f, 128.0f, 128.0f));
-            func_00258700(s, 0, vec(0.4f, 0.4f, 0.0f, 0.0f));
-            func_0025872C(s, 0, 0, vec(0.5f, 0.5f, 0.0f, 0.0f));
-            func_00258710(s, 0, 0, vec(3.0f, 3.0f, 0.0f, 0.0f));
-            func_00258758(s, 0);
+            Sprite_setPriority(s, 0, 1);
+            FocusSprite_setScales(s, vec(1.0f, 1.0f, 1.0f, 0.0f), vec(1.0f, 1.0f, 1.0f, 0.0f));
+            FocusSprite_setColors(s, vec(128.0f, 128.0f, 128.0f, 128.0f), vec(128.0f, 128.0f, 128.0f, 128.0f));
+            FocusSprite_setSwingSize(s, 0, vec(0.4f, 0.4f, 0.0f, 0.0f));
+            FocusSprite_setSwingTime(s, 0, 0, vec(0.5f, 0.5f, 0.0f, 0.0f));
+            FocusSprite_setSwingSpeed(s, 0, 0, vec(3.0f, 3.0f, 0.0f, 0.0f));
+            FocusSprite_showFocus(s, 0);
             arrows[i] = s;
             ++place;
         }
         state[11] = 2;
-        func_0025B284(func_0025B758(this, "BackGround"), 1);
-        person = func_0025C2DC(D_0064968C, D_006465E8[sign].month, D_006465E8[sign].day);
+        Task_setStep(TaskList_find(this, "BackGround"), 1);
+        person = MonkeyDB_findFirstByBirthday(D_0064968C, D_006465E8[sign].month, D_006465E8[sign].day);
         if (!person)
             person = &D_0064968C->list[100];
         nextIndex = person->index;
-        next = func_0025D6A4(stage, nextIndex);
+        next = MonkeyPacks_request(stage, nextIndex);
         stopMusic();
-        music = func_00362A4C("m_2", 1);
-        func_00362C94(music);
-        func_0025B2AC(step);
+        music = bgm_load("m_2", 1);
+        bgm_play(music);
+        Task_nextStep(step);
         break;
     }
     case 1:
-        if (func_0025D878(stage, next, 0)) {
+        if (MonkeyPacks_isLoaded(stage, next, 0)) {
             if (shown != -1)
-                func_0025D738(stage, shown);
+                MonkeyPacks_release(stage, shown);
             f32 size = 1.0f;
             Actor *actor;
             {
                 Name variant;
                 Octaword_fromText(&variant, "default");
-                actor = func_0025DA0C(stage, next, variant);
+                actor = MonkeyPacks_createModel(stage, next, variant);
             }
             Node *node = actor->node;
             Outfit spareOutfit; /* matching device: never used; it only takes its place on the stack. */
-            Outfit outfit = func_0025D910(stage, next, 1);
+            Outfit outfit = MonkeyPacks_getMotionName(stage, next, 1);
             /* matching device: passes the outfit before the node. */
             __asm__("" : "+r"(node));
-            func_0023C3D8(node, outfit);
-            func_0026B4A0(actor);
-            if (D_00649DC8 == 1)
+            Animator_setMotionByName(node, outfit);
+            Model_createSimulations(actor);
+            if (isWideScreen == 1)
                 size = 1.35f;
-            func_002687E0(actor, size * 10.0f, 4.5f, 0.0f);
-            func_00268890(actor, 0.0f, size * -0.3f, 0.0f);
-            func_00268940(actor, 0.85f, 0.85f, 0.85f);
+            Model_setPosition(actor, size * 10.0f, 4.5f, 0.0f);
+            Model_setRotation(actor, 0.0f, size * -0.3f, 0.0f);
+            Model_setScale(actor, 0.85f, 0.85f, 0.85f);
             setMotion(actor, D_006DCE30, D_006DCE10);
             /* The order of these values is the order in which retail makes them. */
             void *camera = D_0064943C;
@@ -365,8 +365,8 @@ void Obj::SignsResult(Step *step)
             s128 to = vec(0.0f, 5.0f, 0.0f, 1.0f);
             s128 up = vec(0.0f, -1.0f, 0.0f, 1.0f);
             s128 from = vec(0.0f, 5.0f, 30.0f, 1.0f);
-            func_002540E4(camera, from, to, up, 0.0f);
-            func_0025B2AC(step);
+            SceneCamera_lookAt(camera, from, to, up, 0.0f);
+            Task_nextStep(step);
         }
         break;
     case 2: {
@@ -381,50 +381,50 @@ void Obj::SignsResult(Step *step)
             Name spare;
             Name variant;
             Octaword_fromText(&variant, "default");
-            nameText = func_001E8BE8("monkeytext", key, variant);
+            nameText = text_create("monkeytext", key, variant);
         }
-        PLACE_TEXT(func_003704E8(nameText), 40.0f, 102.0f);
+        PLACE_TEXT(SHandle_h2p(nameText), 40.0f, 102.0f);
         setLetterSize(nameText);
-        func_001E744C(func_003704E8(nameText), 1);
-        func_001E7484(func_003704E8(nameText), 1);
-        func_001E7490(func_003704E8(nameText), 0);
+        TextLabel_setStays(SHandle_h2p(nameText), 1);
+        TextLabel_setInstant(SHandle_h2p(nameText), 1);
+        TextLabel_setFadesIn(SHandle_h2p(nameText), 0);
         releaseText(placeText);
-        sprintf(key, "stg_name_%s", func_0025CAC8(person->index));
+        sprintf(key, "stg_name_%s", monkeyMap_findStageOfMonkey(person->index));
         {
             Name spare;
             Name variant;
             Octaword_fromText(&variant, "default");
-            placeText = func_001E8BE8("monitor", key, variant);
+            placeText = text_create("monitor", key, variant);
         }
-        PLACE_TEXT(func_003704E8(placeText), 40.0f, 198.0f);
+        PLACE_TEXT(SHandle_h2p(placeText), 40.0f, 198.0f);
         setLetterSize(placeText);
-        func_001E744C(func_003704E8(placeText), 1);
-        func_001E7484(func_003704E8(placeText), 1);
-        func_001E7490(func_003704E8(placeText), 0);
+        TextLabel_setStays(SHandle_h2p(placeText), 1);
+        TextLabel_setInstant(SHandle_h2p(placeText), 1);
+        TextLabel_setFadesIn(SHandle_h2p(placeText), 0);
         releaseText(resultText);
-        sprintf(key, D_006466F0[sign], func_001F7B28(today) % 50);
+        sprintf(key, D_006466F0[sign], FortuneDate_getDayNumber(today) % 50);
         resultText = createText("fortune_12signs", key, D_006DCE50);
-        func_001E74CC(func_003704E8(resultText), 0x69);
-        PLACE_TEXT(func_003704E8(resultText), 40.0f, 318.0f);
-        func_001E744C(func_003704E8(resultText), 1);
-        func_001E7484(func_003704E8(resultText), 1);
-        func_001E7490(func_003704E8(resultText), 0);
+        TextLabel_setLook(SHandle_h2p(resultText), 0x69);
+        PLACE_TEXT(SHandle_h2p(resultText), 40.0f, 318.0f);
+        TextLabel_setStays(SHandle_h2p(resultText), 1);
+        TextLabel_setInstant(SHandle_h2p(resultText), 1);
+        TextLabel_setFadesIn(SHandle_h2p(resultText), 0);
         if (length[0] != time[0])
             state[0] = 1;
         moveItem(11, 0.0f, 1.0f / 448.0f * 112.0f);
-        func_0025B2AC(step);
-        func_0025B208(step, 4, 0);
+        Task_nextStep(step);
+        Task_pushStep(step, 4, 0);
         break;
     }
     case 3: {
         s32 direction = 0;
         s32 moved = 0;
 #ifndef VERSION_SCPS_15096
-        if (D_00635470 != 2) {
+        if (game_buildKind != 2) {
             /* The text can be chosen by hand. */
-            void *pad = D_00699D38;
+            void *pad = menuKeys;
             bool changed = false;
-            if (func_0038AA78(pad, 4) == 1) {
+            if (MenuKeys_get(pad, 4) == 1) {
                 if (D_006465E0 >= 0) {
                     if (++D_006465E0 >= 600)
                         D_006465E0 = 0;
@@ -432,7 +432,7 @@ void Obj::SignsResult(Step *step)
                     D_006465E0 = 0;
                 }
                 changed = true;
-            } else if (func_0038AA78(pad, 4) == 2) {
+            } else if (MenuKeys_get(pad, 4) == 2) {
                 if (D_006465E0 >= 0) {
                     if (--D_006465E0 < 0)
                         D_006465E0 = 599;
@@ -448,38 +448,38 @@ void Obj::SignsResult(Step *step)
                 char *key = (char *)&keyName;
                 Name spare;
                 sprintf(key, D_006466F0[D_006465E0 / 50], D_006465E0 % 50);
-                placeText = func_001E8D68("fortune_text", key);
-                PLACE_TEXT(func_003704E8(placeText), 40.0f, 198.0f);
-                func_001E7708(func_003704E8(placeText), vec(0.7f, 0.7f, 1.0f, 1.0f));
-                func_001E744C(func_003704E8(placeText), 1);
-                func_001E7484(func_003704E8(placeText), 1);
-                func_001E7490(func_003704E8(placeText), 0);
+                placeText = text_createUtf8("fortune_text", key);
+                PLACE_TEXT(SHandle_h2p(placeText), 40.0f, 198.0f);
+                TextLabel_setScale(SHandle_h2p(placeText), vec(0.7f, 0.7f, 1.0f, 1.0f));
+                TextLabel_setStays(SHandle_h2p(placeText), 1);
+                TextLabel_setInstant(SHandle_h2p(placeText), 1);
+                TextLabel_setFadesIn(SHandle_h2p(placeText), 0);
                 releaseText(resultText);
                 resultText = createText("fortune_12signs", key, D_006DCE70);
-                func_001E74CC(func_003704E8(resultText), 0x69);
-                PLACE_TEXT(func_003704E8(resultText), 40.0f, 318.0f);
-                func_001E744C(func_003704E8(resultText), 1);
-                func_001E7484(func_003704E8(resultText), 1);
-                func_001E7490(func_003704E8(resultText), 0);
+                TextLabel_setLook(SHandle_h2p(resultText), 0x69);
+                PLACE_TEXT(SHandle_h2p(resultText), 40.0f, 318.0f);
+                TextLabel_setStays(SHandle_h2p(resultText), 1);
+                TextLabel_setInstant(SHandle_h2p(resultText), 1);
+                TextLabel_setFadesIn(SHandle_h2p(resultText), 0);
             }
         }
 #endif
-        if (func_0038AA78(keys, 2) == 3 || func_0038AA78(keys, 2) == 7) {
-            func_00258994(arrows[0], 1, 1);
+        if (MenuKeys_get(keys, 2) == 3 || MenuKeys_get(keys, 2) == 7) {
+            FocusSprite_changeFocus(arrows[0], 1, 1);
             direction = -1;
             moved = 1;
         }
-        if (func_0038AA78(keys, 2) == 4 || func_0038AA78(keys, 0) == 5 || func_0038AA78(keys, 2) == 8) {
-            func_00258994(arrows[1], 1, 1);
+        if (MenuKeys_get(keys, 2) == 4 || MenuKeys_get(keys, 0) == 5 || MenuKeys_get(keys, 2) == 8) {
+            FocusSprite_changeFocus(arrows[1], 1, 1);
             direction = 1;
             moved = 1;
         }
-        if (func_0038AA78(keys, 0) == 6) {
+        if (MenuKeys_get(keys, 0) == 6) {
             play("COM3_NSYS_Cansel");
             state[0] = -1;
-            func_00362EE4(music, 0, 0);
-            func_0025B284(step, 7);
-            func_0025B208(step, 5, 0);
+            bgm_fadeVolume(music, 0, 0);
+            Task_setStep(step, 7);
+            Task_pushStep(step, 5, 0);
         } else if (moved) {
             play("COM3_NSYS_OK");
             do {
@@ -488,37 +488,37 @@ void Obj::SignsResult(Step *step)
                     sign = 11;
                 if (sign >= 12)
                     sign = 0;
-                person = func_0025C2DC(D_0064968C, D_006465E8[sign].month, D_006465E8[sign].day);
-            } while (!person || !D_00649910.seen[person->index]);
+                person = MonkeyDB_findFirstByBirthday(D_0064968C, D_006465E8[sign].month, D_006465E8[sign].day);
+            } while (!person || !playerStatus.seen[person->index]);
             nextIndex = person->index;
-            next = func_0025D6A4(stage, nextIndex);
-            func_0025B284(step, 1);
-            func_0025B208(step, 5, 0);
+            next = MonkeyPacks_request(stage, nextIndex);
+            Task_setStep(step, 1);
+            Task_pushStep(step, 5, 0);
         }
         break;
     }
     case 4:
-        func_0026CD6C(0.25f);
-        func_0025B284(step, 6);
+        screenFade_fromBlack(0.25f);
+        Task_setStep(step, 6);
         break;
     case 5:
-        func_0026CCF0(0.25f);
-        func_0025B284(step, 6);
+        screenFade_toBlack(0.25f);
+        Task_setStep(step, 6);
         break;
     case 6:
-        if (!func_0026CC60())
-            func_0025B2E0(step);
+        if (!screenFade_isBusy())
+            Task_popStep(step);
         break;
     case 7:
         stopMusic();
         releaseText(nameText);
         releaseText(placeText);
         releaseText(resultText);
-        func_0025D738(stage, shown);
+        MonkeyPacks_release(stage, shown);
         shownIndex = -1;
         shown = -1;
         state[11] = 4;
-        func_00288530(4);
+        spriteLayers_delete(4);
         delete step;
         return;
     }

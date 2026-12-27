@@ -1,4 +1,4 @@
-/* Joint chain tables and the parameter block passed to func_0033BC38. */
+/* Joint chain tables and the parameter block passed to ModelChains_add. */
 #ifndef LINK_CHAIN_H
 #define LINK_CHAIN_H
 #include "common.h"
@@ -56,8 +56,8 @@ struct Actor { u8 pad[0x2E4]; Slot *slot; };
 struct State { u8 pad[4]; Actor *actor; };
 
 extern "C" {
-s32 func_00350970();
-void func_0033BC38(void *, s32, ChainParams, s32);
+s32 player_getCharacter();
+void ModelChains_add(void *, s32, ChainParams, s32);
 }
 
 static inline ChainParams MakeChain(s32 count, const Link *links, const char *prefix, const char *root,

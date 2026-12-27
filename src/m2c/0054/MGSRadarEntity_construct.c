@@ -25,17 +25,17 @@ typedef struct {
     s32 textures[5];    /* 11C */
 } MGSRadarEntity;
 
-extern s32 D_00635480;
-extern s32 D_00649DC4;
+extern s32 game_tvSystem;
+extern s32 pictureHeight;
 extern const s32 D_00693C90[5];
 extern void *MGSRadarEntity_vtable[];
 extern const char D_006FBDD8[];
 
 void Entity_construct_base(void *, const char *, s32, void *, s32);
-void *func_0028A31C(void);
-s32 func_0028A508(void *, s32);
-void func_002CCA30(Quad *, u16, u16, u16, u16, u16, u16, u16, u16, u32);
-void func_00288530(s32);
+void *getTexDb(void);
+s32 TexDb_findText(void *, s32);
+void MGSRadarQuad_setRect(Quad *, u16, u16, u16, u16, u16, u16, u16, u16, u32);
+void spriteLayers_delete(s32);
 
 void MGSRadarEntity_construct(MGSRadarEntity *self, void *owner, s32 valueF4, s32 valueF8)
 {
@@ -50,10 +50,10 @@ void MGSRadarEntity_construct(MGSRadarEntity *self, void *owner, s32 valueF4, s3
 
     Entity_construct_base(self, D_006FBDD8, sizeof(MGSRadarEntity), owner, 1);
     self->vt = MGSRadarEntity_vtable;
-    textures = func_0028A31C();
+    textures = getTexDb();
     /* matching device: a loop made with goto, so the compiler does not give self a second register in it. */
 next:
-    self->textures[i] = func_0028A508(textures, D_00693C90[i]);
+    self->textures[i] = TexDb_findText(textures, D_00693C90[i]);
     if (++i < 5)
         goto next;
 
@@ -64,8 +64,8 @@ next:
     self->range = 100.0f;
     self->value118 = 0;
 #ifndef VERSION_SCPS_15096
-    if (D_00635480 == 1)
-        self->y = D_00649DC4 * 0.3303571f;
+    if (game_tvSystem == 1)
+        self->y = pictureHeight * 0.3303571f;
 #endif
     self->radius = 48;
     self->valueFC = 32;
@@ -86,27 +86,27 @@ next:
 #ifdef VERSION_SCPS_15096
     shade = &self->shade;
 #endif
-    func_002CCA30(&self->dial, (self->x - self->radius) << 4, (self->y - self->radius) << 4, 8, 8,
+    MGSRadarQuad_setRect(&self->dial, (self->x - self->radius) << 4, (self->y - self->radius) << 4, 8, 8,
                   (self->x + self->radius) << 4, (self->y + self->radius) << 4, 0x7F8, 0x7F8, 0x34808080);
     mark = &self->mark;
 #ifdef VERSION_SCPS_15096
-    func_002CCA30(shade, 0, 0, 0, 0, 0x1000, 0xE00, 8, 8, 0x34808080);
+    MGSRadarQuad_setRect(shade, 0, 0, 0, 0, 0x1000, 0xE00, 8, 8, 0x34808080);
 #else
-    func_002CCA30(&self->shade, 0, 0, 0, 0, 0x1000, 0xE00, 8, 8, 0x34808080);
-    if (D_00635480 == 1) {
+    MGSRadarQuad_setRect(&self->shade, 0, 0, 0, 0, 0x1000, 0xE00, 8, 8, 0x34808080);
+    if (game_tvSystem == 1) {
         /* The other display mode: scale the heights to the screen. */
         /* matching device: y as a local here and below, so both loads have the same form. */
         u16 y = self->y;
-        s32 height = self->radius * (f32)D_00649DC4 * 0.0022321427f;
-        func_002CCA30(&self->dial, (self->x - self->radius) << 4, (y - height) << 4, 8, 8,
+        s32 height = self->radius * (f32)pictureHeight * 0.0022321427f;
+        MGSRadarQuad_setRect(&self->dial, (self->x - self->radius) << 4, (y - height) << 4, 8, 8,
                       (self->x + self->radius) << 4, (y + height) << 4, 0x7F8, 0x7F8, 0x34808080);
-        func_002CCA30(&self->shade, 0, 0, 0, 0, 0x1000, (s32)(D_00649DC4 * 0.49999997f) << 4, 8, 8, 0x34808080);
+        MGSRadarQuad_setRect(&self->shade, 0, 0, 0, 0, 0x1000, (s32)(pictureHeight * 0.49999997f) << 4, 8, 8, 0x34808080);
     }
 #endif
     {
         u16 x = self->x, y = self->y;
-        func_002CCA30(mark, (x - 6) << 4, (y - 6) << 4, 8, 8,
+        MGSRadarQuad_setRect(mark, (x - 6) << 4, (y - 6) << 4, 8, 8,
                       (x + 6) << 4, (y + 6) << 4, 0x1F0, 0x1F0, 0x8080502D);
     }
-    func_00288530(20);
+    spriteLayers_delete(20);
 }

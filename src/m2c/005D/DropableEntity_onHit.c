@@ -1,7 +1,7 @@
 #include "common.h"
-#include "m2c_macros.h"
+#include "game/entity/DropableEntity.h"
 
-s32 DropableEntity_onHit(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x3C5) = 1;
+s32 DropableEntity_onHit(DropableEntity *self) {
+    self->hit = 1;
     return 1;
 }

@@ -14,14 +14,14 @@ struct MGSPlayerEntity {
 };
 
 extern Clock D_00693A28;
-extern f32 D_00635488;
-void func_00551830(void *);
-void func_00552188(MGSPlayerEntity *);
+extern f32 game_pictureTime;
+void MGSPlayerEntity_beginUpdate(void *);
+void MGSPlayerEntity_endUpdate(MGSPlayerEntity *);
 
 void MGSPlayerEntity_update(MGSPlayerEntity *p)
 {
     Clock *c = &D_00693A28;
-    f32 t = c->frac + D_00635488;
+    f32 t = c->frac + game_pictureTime;
     c->frac = t;
     if (1.0f < t) {
         s32 n;
@@ -32,7 +32,7 @@ void MGSPlayerEntity_update(MGSPlayerEntity *p)
             c->seconds = 0x57E3F;
         }
     }
-    func_00551830(p);
+    MGSPlayerEntity_beginUpdate(p);
     p->update(p->sub);
-    func_00552188(p);
+    MGSPlayerEntity_endUpdate(p);
 }

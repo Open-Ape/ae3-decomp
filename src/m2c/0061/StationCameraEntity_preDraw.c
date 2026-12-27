@@ -1,12 +1,13 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/entity/StationCameraEntity.h"
 
 void EntityStateMachine_preDraw(void *);
-M2C_UNK func_006128E4(void *);
+M2C_UNK StationCameraEntity_updateCamera(void *);
 
-void StationCameraEntity_preDraw(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x330) = (s32) (M2C_FIELD(arg0, s32 *, 0x330) + 1);
-    M2C_FIELD(arg0, s128 *, 0x30) = (s128) M2C_FIELD(arg0, s128 *, 0x270);
-    EntityStateMachine_preDraw(M2C_FIELD(arg0, void **, 0x2E0));
-    func_006128E4(arg0);
+void StationCameraEntity_preDraw(StationCameraEntity *self) {
+    self->frames = (s32) (self->frames + 1);
+    self->position = (s128) self->transform.position;
+    EntityStateMachine_preDraw(self->states);
+    StationCameraEntity_updateCamera(self);
 }

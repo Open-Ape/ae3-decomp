@@ -25,31 +25,31 @@ struct Model {
 
 extern "C" {
 extern const char MatTriggerEntity_vtable[]; /* the object's virtual table */
-extern const char D_006B5868[]; /* the sensor's virtual table */
+extern const char MatTriggerPart_vtable[]; /* the sensor's virtual table */
 extern const Name D_00719600;   /* "default": model set of the first model */
 extern const Name D_00719620;   /* "default": model set of the second model */
 void Entity_construct_base(MatTriggerEntity *, const char *, s32, const Name *, s32);
-void func_00441F40(Matrix *);
-v4sf *func_00441F70(Matrix *, const Matrix *, const Matrix *);
-Matrix *func_00359E74(Matrix *, u128);
-void func_00379864(MatTriggerEntityTransform *);
-void func_0037D5C0(void *);
-void ***func_00281870();
-s32 func_0028197C(void ***, const Name *);
-Model *func_0027F8CC(s32, const Name *, const Matrix *, s32);
-s32 func_00267F8C(Model *, const Matrix *);
-void func_0023C3D8(Animation *, const Name *);
-f32 func_0023CAE8(Animation *, s32);
-void func_0023C898(Animation *, f32);
-void **func_0023F4A0();
-s32 func_0023F6C4(void **, const Name *, Model *);
-void **func_002410F8();
+void Matrix_construct(Matrix *);
+v4sf *Matrix_multiply(Matrix *, const Matrix *, const Matrix *);
+Matrix *Matrix_fromQuaternion(Matrix *, u128);
+void EntityTransform_construct(MatTriggerEntityTransform *);
+void MessagePipe_construct(void *);
+void ***getSceneManager();
+s32 SceneManager_find(void ***, const Name *);
+Model *Scene_createModel(s32, const Name *, const Matrix *, s32);
+s32 Model_setMatrix(Model *, const Matrix *);
+void Animator_setMotionByName(Animation *, const Name *);
+f32 Animator_getLength(Animation *, s32);
+void Animator_setFirstTime(Animation *, f32);
+void **getShapeFiles();
+s32 ShapeFiles_applyTo(void **, const Name *, Model *);
+void **getCollisionMeshes();
 /* matching device: the name and the model are passed too; the definition does not name those arguments. */
-void func_00241200(void **, const Name *, Model *);
-void func_0037C384(MatTriggerEntity *);
+void CollisionMeshes_attachTo(void **, const Name *, Model *);
+void luaParam_setNamespaceFromEntity(MatTriggerEntity *);
 /* matching device: the flag is declared bool here; the definition returns it as u8. */
-bool func_0037BBAC(const char *);
-f32 func_0037B960(const char *, f32);
+bool luaParam_getFlag(const char *);
+f32 luaParam_getNumber(const char *, f32);
 }
 
 static inline u128 MakeVec4(f32 x, f32 y, f32 z, f32 w)
@@ -65,7 +65,7 @@ static inline u128 MakeVec4(f32 x, f32 y, f32 z, f32 w)
 static inline Matrix Translate(u128 position)
 {
     Matrix m;
-    func_00441F40(&m);
+    Matrix_construct(&m);
     v4sf w;
     w = __builtin_mips5900_vmove(7, (v4sf)position, w);
     w = __builtin_mips5900_vmove(8, vz, w);
@@ -85,14 +85,14 @@ static inline Matrix Translate(u128 position)
 static inline Matrix Rotate(u128 rotation)
 {
     Matrix m;
-    func_00441F40(&m);
-    return *func_00359E74(&m, rotation);
+    Matrix_construct(&m);
+    return *Matrix_fromQuaternion(&m, rotation);
 }
 
 static inline void Multiply(Matrix *out, const Matrix &a, const Matrix &b)
 {
-    func_00441F40(out);
-    func_00441F70(out, &a, &b);
+    Matrix_construct(out);
+    Matrix_multiply(out, &a, &b);
 }
 
 /* The constructor of "MatTrigger", a switch with two models that plays one clip while it is on and one while off. */
@@ -111,55 +111,55 @@ extern "C" void MatTriggerEntity_construct(MatTriggerEntity *self, const Name *n
     self->trigger.f08 = self->trigger.f0C = 9;
     self->trigger.on = on;
     (Name &)self->animationOn = *onClip;
-    self->trigger.time = zero;
+    self->trigger.value = zero;
     self->trigger.next = on;
     (Name &)self->animationOff = *offClip;
     *(const void **)self = MatTriggerEntity_vtable;
-    self->trigger.vtable = D_006B5868;
+    self->trigger.vtable = (const TriggerPartMethods *)MatTriggerPart_vtable;
     Multiply((Matrix *)self->matrix, Translate(position), Rotate(rotation));
     self->once = once;
     self->updates = 0;
-    func_00379864(&self->transform);
+    EntityTransform_construct(&self->transform);
     self->touches = 0;
-    func_0037D5C0(self->messages);
+    MessagePipe_construct(self->messages);
     self->vehicleOnly = vehicleOnly;
     (Name &)self->parent = parent;
     (Name &)self->parentPoint = parentPoint;
     Name local = *name;
-    *(u128 *)&self->position = position;
-    *(u128 *)&self->transform.position = position;
+    self->position = position;
+    self->transform.position = position;
     (Name &)self->ownName = local;
     self->time = zero;
     self->box = false;
-    *(u128 *)&self->boxSize = (u128)vz;
-    *(u128 *)&self->movement = (u128)vz;
+    self->boxSize = vz;
+    self->movement = vz;
 
-    void ***sets = func_00281870();
+    void ***sets = getSceneManager();
     local = D_00719600;
-    self->model = func_0027F8CC(func_0028197C(sets, &local), firstModel, (Matrix *)self->matrix, 0);
-    func_00267F8C((Model *)self->model, (Matrix *)self->matrix);
-    sets = func_00281870();
+    self->model = Scene_createModel(SceneManager_find(sets, &local), firstModel, (Matrix *)self->matrix, 0);
+    Model_setMatrix((Model *)self->model, (Matrix *)self->matrix);
+    sets = getSceneManager();
     local = D_00719620;
-    self->secondModel = func_0027F8CC(func_0028197C(sets, &local), secondModel, (Matrix *)self->matrix, 0);
-    func_00267F8C((Model *)self->secondModel, (Matrix *)self->matrix);
+    self->secondModel = Scene_createModel(SceneManager_find(sets, &local), secondModel, (Matrix *)self->matrix, 0);
+    Model_setMatrix((Model *)self->secondModel, (Matrix *)self->matrix);
 
     Animation *animation = ((Model *)self->model)->animation;
     const Name *clip = on ? onClip : offClip;
-    func_0023C3D8(animation, clip);
-    self->animationTime = func_0023CAE8(animation, 0);
-    func_0023C898(animation, self->animationTime);
+    Animator_setMotionByName(animation, clip);
+    self->animationTime = Animator_getLength(animation, 0);
+    Animator_setFirstTime(animation, self->animationTime);
     self->side = state;
     self->touched = false;
-    func_0023F6C4(func_0023F4A0(), firstModel, (Model *)self->model);
-    func_0023F6C4(func_0023F4A0(), secondModel, (Model *)self->secondModel);
-    func_00241200(func_002410F8(), firstModel, (Model *)self->model);
-    func_00241200(func_002410F8(), secondModel, (Model *)self->secondModel);
-    func_0037C384(self);
-    self->box = func_0037BBAC("sensor_cube");
+    ShapeFiles_applyTo(getShapeFiles(), firstModel, (Model *)self->model);
+    ShapeFiles_applyTo(getShapeFiles(), secondModel, (Model *)self->secondModel);
+    CollisionMeshes_attachTo(getCollisionMeshes(), firstModel, (Model *)self->model);
+    CollisionMeshes_attachTo(getCollisionMeshes(), secondModel, (Model *)self->secondModel);
+    luaParam_setNamespaceFromEntity(self);
+    self->box = luaParam_getFlag("sensor_cube");
     if (self->box) {
-        f32 x = func_0037B960("sensor_cube_x", 10.0f);
-        f32 y = func_0037B960("sensor_cube_y", 10.0f);
-        f32 z = func_0037B960("sensor_cube_z", 10.0f);
-        *(u128 *)&self->boxSize = MakeVec4(x, y, z, zero);
+        f32 x = luaParam_getNumber("sensor_cube_x", 10.0f);
+        f32 y = luaParam_getNumber("sensor_cube_y", 10.0f);
+        f32 z = luaParam_getNumber("sensor_cube_z", 10.0f);
+        self->boxSize = MakeVec4(x, y, z, zero);
     }
 }

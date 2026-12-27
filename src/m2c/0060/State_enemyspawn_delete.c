@@ -1,10 +1,10 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_0018AED8();
-M2C_UNK func_00378190();
-M2C_UNK func_0041A3B0();
-void func_006060C8();
+M2C_UNK enemy_System_unregisterSpawnPlace();
+M2C_UNK EntityState_destruct_base();
+M2C_UNK operator_delete();
+void enemySpawnRing_remove();
 extern s32 D_006B6530;
 extern s32 D_006B6534;
 extern M2C_UNK State_enemyspawn_vtable;
@@ -19,13 +19,13 @@ static inline __attribute__((always_inline)) void destroy(M2C_UNK **arg0, int re
     if (temp_t6 == 0) {
         goto block_2;
     }
-    func_0018AED8(temp_t6);
+    enemy_System_unregisterSpawnPlace(temp_t6);
 block_2:
     D_006B6534 -= 1;
-    func_006060C8((u8 *)var_s0 + 0x48, var_s0, &D_006B6530);
-    func_00378190(var_s0);
+    enemySpawnRing_remove((u8 *)var_s0 + 0x48, var_s0, &D_006B6530);
+    EntityState_destruct_base(var_s0);
     if (release)
-        func_0041A3B0(var_s0);
+        operator_delete(var_s0);
     return;
 }
 

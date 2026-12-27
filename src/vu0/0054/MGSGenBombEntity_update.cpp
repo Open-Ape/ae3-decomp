@@ -10,16 +10,16 @@ typedef simd::Octaword Name;
 struct Matrix { s128 x, y, z, w; };
 
 extern "C" {
-extern f32 D_00635488;
-extern u8 D_00698E48[];
+extern f32 game_pictureTime;
+extern u8 gameRandom[];
 extern const char D_006FA1F8[], D_006FA208[];
-s32 func_002EB150() throw();
-void func_00441F40(Matrix *) throw();
-f32 func_0036F548(void *, f32, f32) throw();
+s32 mgsStage_getAlertState() throw();
+void Matrix_construct(Matrix *) throw();
+f32 Random_float(void *, f32, f32) throw();
 f32 fastSin(f32) throw();
 f32 fastCos(f32) throw();
-s128 func_0044C3C8(Vec, f32) throw();
-void func_00359E74(Matrix *, s128) throw();
+s128 simd_withW(Vec, f32) throw();
+void Matrix_fromQuaternion(Matrix *, s128) throw();
 Name Octaword_fromText(const char *) throw();
 void MGSGrenadeEntity_create(const Name &, const char *, MGSGenBombEntity *, const Matrix &, Vec, f32) throw();
 void MGSGenBombEntity_update(MGSGenBombEntity *self);
@@ -49,7 +49,7 @@ static inline s128 rotation(Vec axis, f32 angle)
 {
     f32 half = angle * 0.5f;
     Vec v = scale(axis, fastSin(half));
-    return func_0044C3C8(v, fastCos(half));
+    return simd_withW(v, fastCos(half));
 }
 
 static inline Vec transform(const Matrix &m, Vec v)
@@ -75,20 +75,20 @@ static inline void identity(Matrix &m)
 
 void MGSGenBombEntity_update(MGSGenBombEntity *self)
 {
-    if (func_002EB150() == 2) {
-        self->timer -= D_00635488;
+    if (mgsStage_getAlertState() == 2) {
+        self->timer -= game_pictureTime;
         if (self->timer < 0.0f) {
             Matrix m;
             self->timer = self->interval;
-            func_00441F40(&m);
-            f32 angle = func_0036F548(D_00698E48, 0.0f, 1.0f) * 0.01745329f;
-            f32 speed = func_0036F548(D_00698E48, self->minimumSpeed, self->maximumSpeed);
-            Vec axis = normalized(vector(func_0036F548(D_00698E48, -1.0f, 1.0f), func_0036F548(D_00698E48, -1.0f, 1.0f),
-                                         func_0036F548(D_00698E48, -1.0f, 1.0f), 0.0f));
-            func_00359E74(&m, rotation(axis, angle));
+            Matrix_construct(&m);
+            f32 angle = Random_float(gameRandom, 0.0f, 1.0f) * 0.01745329f;
+            f32 speed = Random_float(gameRandom, self->minimumSpeed, self->maximumSpeed);
+            Vec axis = normalized(vector(Random_float(gameRandom, -1.0f, 1.0f), Random_float(gameRandom, -1.0f, 1.0f),
+                                         Random_float(gameRandom, -1.0f, 1.0f), 0.0f));
+            Matrix_fromQuaternion(&m, rotation(axis, angle));
             Vec direction = transform(m, self->direction);
             identity(m);
-            m.w = (s128)self->place;
+            m.w = self->place;
             MGSGrenadeEntity_create(Octaword_fromText(D_006FA1F8), D_006FA208, self, m, scale(direction, speed), 2.0f);
         }
     }

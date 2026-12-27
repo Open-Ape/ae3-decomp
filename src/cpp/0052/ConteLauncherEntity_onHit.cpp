@@ -4,13 +4,13 @@
 struct Entry { u128 q[5]; };
 
 extern "C" {
-s32 func_0044BE58(ConteHits *r, const Hit *hit) throw();
+s32 boss_HitHistory_isNew(ConteHits *r, const Hit *hit) throw();
 }
 
 extern "C" s32 ConteLauncherEntity_onHit(ConteLauncherEntity *self, Entity *source, s32 shape, const Hit *hit)
 {
     ConteHits *r = &self->hits;
-    if (!func_0044BE58(r, hit)) {
+    if (!boss_HitHistory_isNew(r, hit)) {
         return 0;
     }
     s32 i = self->hits.next;

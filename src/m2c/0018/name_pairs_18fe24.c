@@ -57,7 +57,8 @@ extern Name D_00732B30;
 extern Pair D_007327F0[];
 extern Pair D_00732930[];
 
-void func_0018FE24(int init, int priority)
+/* Prepares Butanko's joint names, effect names and motion option pairs at startup. */
+void butanko_initStatics(int init, int priority)
 {
     Name names[18];
     int skip = (priority ^ 65535) | (init ^ 1);

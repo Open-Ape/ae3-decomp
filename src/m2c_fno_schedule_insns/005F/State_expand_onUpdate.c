@@ -1,13 +1,13 @@
 /* matching device: -fno-schedule-insns preserves the null checks and packed result. */
 #include "m2c_ee_packed.h"
 #include "m2c_macros.h"
+#include "game/entity/parts.h"
 
 typedef struct Key Key;
-typedef struct Entry Entry;
-Entry *entities_find_0020B150(const Key *);
+Entity *entities_findByName(const Key *);
 f32 Timer_get(f32 *);
 void Timer_advance(f32 *, f32);
-extern s128 D_0071B200;
+extern s128 D_0071B200; /* "Trigger" */
 
 /* matching device: use the EE minimum for the upper limit. */
 static inline f32 Minimum(f32 a, f32 b)
@@ -21,12 +21,11 @@ void State_expand_onUpdate(u8 *self)
 {
     u8 enabled;
     u8 *owner = M2C_FIELD(self, u8 **, 0x14);
-    Entry *entry = entities_find_0020B150((const Key *)(owner + 0x180));
+    Entity *entry = entities_findByName((const Key *)(owner + 0x180));
     if (entry != NULL) {
-        void *table = M2C_FIELD(entry, void **, 0);
-        void *result = M2C_FIELD(table, void *(**)(Entry *, s128), 8)(entry, D_0071B200);
-        if (result != NULL) {
-            enabled = M2C_FIELD(result, u8 *, 4);
+        TriggerPart *trigger = entry->vtable->query(entry, D_0071B200);
+        if (trigger != NULL) {
+            enabled = trigger->on;
             /* matching device: keep the byte load on the non-null path. */
             __asm__ volatile("" : : "r"(enabled));
         } else {

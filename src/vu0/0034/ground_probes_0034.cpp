@@ -81,10 +81,10 @@ struct Mover {
 };
 
 extern "C" {
-Hit func_0029023C(Vec, Vec, void *, s32, u8);
-void func_003474EC(s32, u128, u128, u8);
+Hit LineHit_construct(Vec, Vec, void *, s32, u8);
+void playerDebug_addLine(s32, u128, u128, u8);
 
-s32 func_0034054C(Mover *self)
+s32 PlayerBody_leaveGap(Mover *self)
 {
     s32 material = self->material;
     bool airborne = !(material & 1);
@@ -146,9 +146,9 @@ s32 func_0034054C(Mover *self)
         Vec base = (Vec)origin;
         Vec from = scale((Vec)p.direction, p.range.from);
         Vec to = scale((Vec)p.direction, p.range.to);
-        Hit hit = func_0029023C(add(base, from), add(base, to), 0, 0, 0);
+        Hit hit = LineHit_construct(add(base, from), add(base, to), 0, 0, 0);
         Vec a = add(base, from), b = add(base, to);
-        func_003474EC(8, (u128)a, (u128)b, 0);
+        playerDebug_addLine(8, (u128)a, (u128)b, 0);
         if (hit.hit) {
             self->shift(from);
             break;

@@ -11,8 +11,8 @@ static inline s128 Vec4(f32 x, f32 y, f32 z, f32 w)
     return m2c_ee_ppacw(zw, xy);
 }
 
-struct B_001F7964;
-extern "C" void func_001F792C(B_001F7964 *) throw();
+struct FortuneDate;
+extern "C" void FortuneDate_construct(FortuneDate *) throw();
 
 struct Sprite {
     s32 id;
@@ -32,10 +32,10 @@ struct Row {
     f32 x, y;
 };
 
-struct B_001F7964 {
+struct FortuneDate {
     s32 fields[7];
-    B_001F7964() { func_001F792C(this); }
-    ~B_001F7964() throw();
+    FortuneDate() { FortuneDate_construct(this); }
+    ~FortuneDate() throw();
 };
 
 enum { DAYS = 31, VISIBLE = 7 };
@@ -55,10 +55,10 @@ struct Fortune {
 
 extern "C" {
 extern Row D_006475F0[VISIBLE];
-void func_001F7A90(B_001F7964 *, s32, s32, s32) throw();
-s32 func_001F7A34(B_001F7964 *) throw();
-s32 func_0037052C(s32);
-void *func_003704E8(s32);
+void FortuneDate_setDate(FortuneDate *, s32, s32, s32) throw();
+s32 FortuneDate_getDaysInMonth(FortuneDate *) throw();
+s32 SHandle_isAlive(s32);
+void *SHandle_h2p(s32);
 }
 
 #ifdef VERSION_SCPS_15096
@@ -88,13 +88,13 @@ inline Component::operator f32() const
 }
 #endif
 
-extern "C" void func_001FF24C(Fortune *self)
+extern "C" void FortuneToday_placeDayRows(Fortune *self)
 {
     for (s32 i = 0; i < DAYS; i++) {
         s128 hidden = Vec4(-100.0f, -100.0f, 1.0f, 1.0f);
-        PLACE_LABEL(func_003704E8(self->numbers[i]), hidden);
-        if ((u8)func_0037052C(self->names[i]))
-            PLACE_LABEL(func_003704E8(self->names[i]), hidden);
+        PLACE_LABEL(SHandle_h2p(self->numbers[i]), hidden);
+        if ((u8)SHandle_isAlive(self->names[i]))
+            PLACE_LABEL(SHandle_h2p(self->names[i]), hidden);
         self->panels[i]->setPosition(2.0f, 2.0f);
     }
     s32 day = self->first;
@@ -105,13 +105,13 @@ extern "C" void func_001FF24C(Fortune *self)
         const f32 &y = D_006475F0[i].y;
 #ifdef VERSION_SCPS_15096
         Point point = Vec4(x * 512.0f, y * 448.0f, 1.0f, 1.0f);
-        PLACE_LABEL(func_003704E8(self->numbers[day]), Vec4(point[0] + 32.0f, point[1] + 3.0f, 1.0f, 1.0f));
-        if ((u8)func_0037052C(self->names[day]))
-            PLACE_LABEL(func_003704E8(self->names[day]), Vec4(point[0] + 160.0f, point[1] + 4.0f, 1.0f, 1.0f));
+        PLACE_LABEL(SHandle_h2p(self->numbers[day]), Vec4(point[0] + 32.0f, point[1] + 3.0f, 1.0f, 1.0f));
+        if ((u8)SHandle_isAlive(self->names[day]))
+            PLACE_LABEL(SHandle_h2p(self->names[day]), Vec4(point[0] + 160.0f, point[1] + 4.0f, 1.0f, 1.0f));
 #else
-        func_001E7510(func_003704E8(self->numbers[day]), Vec4(x + 0.109375f, y + 0.011160714f, 1.0f, 1.0f));
-        if ((u8)func_0037052C(self->names[day]))
-            func_001E7510(func_003704E8(self->names[day]), Vec4(x + 0.3125f, y + 0.013392856f, 1.0f, 1.0f));
+        TextLabel_setScreenPlace(SHandle_h2p(self->numbers[day]), Vec4(x + 0.109375f, y + 0.011160714f, 1.0f, 1.0f));
+        if ((u8)SHandle_isAlive(self->names[day]))
+            TextLabel_setScreenPlace(SHandle_h2p(self->names[day]), Vec4(x + 0.3125f, y + 0.013392856f, 1.0f, 1.0f));
 #endif
         self->panels[day]->setPosition(x + 0.69140625f, y);
     }
@@ -120,9 +120,9 @@ extern "C" void func_001FF24C(Fortune *self)
     } else {
         self->up->flags |= 4;
     }
-    B_001F7964 date;
-    func_001F7A90(&date, 2004, self->month + 1, 1);
-    if (self->first == func_001F7A34(&date) - VISIBLE) {
+    FortuneDate date;
+    FortuneDate_setDate(&date, 2004, self->month + 1, 1);
+    if (self->first == FortuneDate_getDaysInMonth(&date) - VISIBLE) {
         self->down->flags &= ~4;
     } else {
         self->down->flags |= 4;

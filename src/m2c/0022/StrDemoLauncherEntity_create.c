@@ -1,7 +1,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s128 *func_0041B800();
+s128 *operator_new();
 
 void StrDemoLauncherEntity_construct(s128 *, void *);
 s128 *StrDemoLauncherEntity_create(M2C_UNK *arg0) {
@@ -10,7 +10,7 @@ s128 *StrDemoLauncherEntity_create(M2C_UNK *arg0) {
     s128 *var_s0;
 
     var_s1 = arg0;
-    temp_v0 = func_0041B800(0xF0);
+    temp_v0 = operator_new(0xF0);
     var_s0 = temp_v0;
     StrDemoLauncherEntity_construct(temp_v0, var_s1);
     return var_s0;

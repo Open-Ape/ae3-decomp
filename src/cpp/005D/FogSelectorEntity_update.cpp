@@ -1,12 +1,12 @@
 #include "game/entity/FogSelectorEntity.h"
 #include "m2c_ee_packed.h"
+#include "game/entity/parts.h"
 
 namespace std { void __throw_out_of_range(const char *); }
 
 typedef simd::Octaword Name;
 typedef FogSelectorEntityFog Fog;
 typedef FogSelectorEntityEntry Entry;
-struct Reply { u8 pad[4]; bool flag; };
 struct View { s128 pos; f32 a, c, b, d; };
 
 template <class T> struct Vector {
@@ -15,26 +15,26 @@ template <class T> struct Vector {
     T &at(u32 n) { if (n >= size()) std::__throw_out_of_range("vector"); return start[n]; }
 };
 extern "C" {
-extern const s128 D_00718300;
-void func_005DA5B0(FogSelectorEntity *);
-Entity *entities_find_0020B130(const Name *);
-Entity *entities_find_0020B150(const Name *);
-void *func_00281870();
-void *func_0028197C(void *, const Name &);
-void func_0027EFE4(void *, const View &);
+extern const s128 D_00718300; /* "Trigger" */
+void FogSelectorEntity_readEntries(FogSelectorEntity *);
+Entity *entities_find(const Name *);
+Entity *entities_findByName(const Name *);
+void *getSceneManager();
+void *SceneManager_find(void *, const Name &);
+void Scene_setFog(void *, const View &);
 Name Octaword_fromText(const char *);
-void func_005D9B64(Fog *);
+void FogParam_construct(Fog *);
 
-static inline Reply *ask(Entity *o, s128 k) { return (Reply *)o->query((u128)k); }
+static inline TriggerPart *ask(Entity *o, s128 k) { return (TriggerPart *)o->query((u128)k); }
 
 void FogSelectorEntity_update(FogSelectorEntity *self)
 {
     if (!self->started) {
         self->started = true;
-        func_005DA5B0(self);
+        FogSelectorEntity_readEntries(self);
     }
     Fog p;
-    func_005D9B64(&p);
+    FogParam_construct(&p);
     switch (self->step) {
     case 0: {
         Entry *c = ((Vector<Entry *> &)self->entries).at(0);
@@ -44,10 +44,10 @@ void FogSelectorEntity_update(FogSelectorEntity *self)
             self->fog = p;
         }
         for (Entry **it = self->entries; it != self->entriesEnd; ++it) {
-            Entity *o = entities_find_0020B130(&(*it)->trigger);
+            Entity *o = entities_find(&(*it)->trigger);
             if (o) {
-                Reply *r = ask(o, D_00718300);
-                if (r && r->flag) {
+                TriggerPart *trigger = ask(o, D_00718300);
+                if (trigger && trigger->on) {
                     self->step = 1;
                     self->current = *it;
                     return;
@@ -59,9 +59,9 @@ void FogSelectorEntity_update(FogSelectorEntity *self)
     case 1: {
         Entry *c = self->current;
         p = c->fog;
-        Entity *o = entities_find_0020B150(&c->trigger);
-        Reply *r = ask(o, D_00718300);
-        if (r && !r->flag)
+        Entity *o = entities_findByName(&c->trigger);
+        TriggerPart *trigger = ask(o, D_00718300);
+        if (trigger && !trigger->on)
             self->step = 0;
         break;
     }
@@ -79,6 +79,6 @@ void FogSelectorEntity_update(FogSelectorEntity *self)
     v.c = self->fog.f34;
     v.b = self->fog.f30;
     v.d = self->fog.f38;
-    func_0027EFE4(func_0028197C(func_00281870(), Octaword_fromText("default")), v);
+    Scene_setFog(SceneManager_find(getSceneManager(), Octaword_fromText("default")), v);
 }
 }

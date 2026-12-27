@@ -35,12 +35,12 @@ extern "C" s32 MGSPlayerEntity_onHit(MGSPlayerEntity *self, Entity *, s32, const
     self->body.flags |= 0x200000;
     self->body.knockSerial = hit->serial;
     self->body.damage = hit->power * 0.099999994f;
-    s128 direction = setW(*(s128 *)&hit->direction, 0.0f);
-    self->body.knockDirection = (simd::Vector)direction;
+    s128 direction = setW(hit->direction, 0.0f);
+    self->body.knockDirection = direction;
     s128 level = setY(direction, 0.0f);
     Vec flat = normalized((Vec)level);
     self->body.knockDirection = flat;
-    *(s128 *)&self->body.knockPoint = *(s128 *)&hit->position;
+    self->body.knockPoint = hit->position;
     self->body.knockKind = hit->kind;
     return 1;
 }

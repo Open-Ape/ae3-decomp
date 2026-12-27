@@ -1,6 +1,6 @@
 #include "common.h"
-#include "m2c_macros.h"
+#include "game/entity/DropableEntity.h"
 
-void DropableEntity_onTouch(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x3C4) = 1;
+void DropableEntity_onTouch(DropableEntity *self) {
+    self->touched = 1;
 }

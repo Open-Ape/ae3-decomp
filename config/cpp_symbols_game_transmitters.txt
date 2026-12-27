@@ -1,0 +1,14 @@
+// The classes of src/game/game/transmitters.cpp. The table of virtual functions of WatchedTarget is used by several files.
+_ZN12TransmittersC1Ev = 0x004F203C; // type:func
+_ZN12Transmitters11findWatchedERKN4simd8OctawordE = 0x004F2090; // type:func
+_ZN12Transmitters7acceptsEiRKN4simd8OctawordE = 0x004F2100; // type:func
+_ZN11MonkeyAreas10hasMonkeysERKN4simd8OctawordE = 0x004F22A4; // type:func
+_ZN18WatchedTransmitterD1Ev = 0x004F202C; // type:func
+_ZN18WatchedTransmitterD0Ev = 0x004F2474; // type:func
+_ZN18WatchedTransmitter11getPositionEv = 0x004F2494; // type:func
+_ZN18WatchedTransmitter12getDirectionEv = 0x004F24B4; // type:func
+_ZN18WatchedTransmitter11getMovementEv = 0x004F24DC; // type:func
+_ZTV18WatchedTransmitter = 0x006AE790; // type:data
+_ZTV13WatchedTarget = 0x006ADCD0; // type:data
+_ZN13WatchedTargetD1Ev = 0x004DCAA8; // type:func
+_ZN13WatchedTargetD0Ev = 0x004DCAB8; // type:func

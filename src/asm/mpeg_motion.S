@@ -22,7 +22,7 @@
    _rix_ is luma and _ri0_ is chroma; what the letters stand for is not known.
 
    All have the same form, void _rix_000(const MotionParams *params). _getRef0 (mpeg_predict_reference.c) fills in the
-   structure and takes the function from one of two tables, D_0069E458 for luma and D_0069E478 for chroma, with the
+   structure and takes the function from one of two tables, Mpeg_LumaPredictors for luma and Mpeg_ChromaPredictors for chroma, with the
    three digits as the index. _doMC (mpeg_motion_compensation.c) calls it. One call makes all rows of a macroblock or,
    where each field or each half has a motion vector of its own, half of them.
 

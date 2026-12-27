@@ -24,15 +24,15 @@ struct Rows {
 };
 
 extern "C" {
-void func_00441F40(Rows *);
-v4sf *func_00441F70(void *, const void *, const void *);
-Matrix *func_00359E74(Rows *, u128);
+void Matrix_construct(Rows *);
+v4sf *Matrix_multiply(void *, const void *, const void *);
+Matrix *Matrix_fromQuaternion(Rows *, u128);
 }
 
 static inline Rows Translate(u128 t)
 {
     Rows m;
-    func_00441F40(&m);
+    Matrix_construct(&m);
     v4sf w;
     w = __builtin_mips5900_vmove(7, (v4sf)t, w);
     w = __builtin_mips5900_vmove(8, vz, w);
@@ -51,22 +51,22 @@ static inline Rows Translate(u128 t)
 static inline Matrix operator*(const Rows &a, const Matrix &b)
 {
     Matrix r;
-    func_00441F40((Rows *)&r);
-    func_00441F70(&r, &a, &b);
+    Matrix_construct((Rows *)&r);
+    Matrix_multiply(&r, &a, &b);
     return r;
 }
 
 static inline Matrix QuatMatrix(u128 q)
 {
     Rows m;
-    func_00441F40(&m);
-    return Matrix(*func_00359E74(&m, q));
+    Matrix_construct(&m);
+    return Matrix(*Matrix_fromQuaternion(&m, q));
 }
 
 extern "C" void ChangeAreaEntity_update(ChangeAreaEntity *self)
 {
     ++self->ticks;
-    Matrix result = Translate((u128)self->box.position) * QuatMatrix((u128)self->box.rotation);
+    Matrix result = Translate(self->box.position) * QuatMatrix(self->box.rotation);
     *(Matrix *)self->transform = result;
     if (self->touched) {
         self->framesAway = 0;

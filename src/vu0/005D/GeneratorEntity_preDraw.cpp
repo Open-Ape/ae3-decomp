@@ -15,12 +15,12 @@ struct Matrix {
     Matrix(const Matrix &m) { x = m.x; y = m.y; z = m.z; w = m.w; }
 };
 
-extern "C" void func_00441F40(Matrix *);
+extern "C" void Matrix_construct(Matrix *);
 
 static inline Matrix Translate(u128 t)
 {
     Matrix m;
-    func_00441F40(&m);
+    Matrix_construct(&m);
     /* matching device: reserve a fresh VU destination. Both masked moves together
        set all four lanes before the first use of the column. */
     v4sf w;
@@ -42,15 +42,15 @@ static inline Matrix Translate(u128 t)
 typedef simd::Octaword Name;
 /* The local name follows the 0x90-byte output area. */
 struct Result { u128 pos; u8 rest[0x80]; };
-extern "C" void func_00379B9C(Result *, const Name &, int);
-extern "C" void func_00234FEC(int, void *, Matrix);
+extern "C" void EntityTransform_constructFromName(Result *, const Name &, int);
+extern "C" void transmitters_add(int, void *, Matrix);
 extern "C" void GeneratorEntity_preDraw(GeneratorEntity *self)
 {
     self->trigger.on = self->trigger.next;
     if (self->settings.f090 && !self->done) {
         struct { Result result; Name name; } data;
         data.name = self->settings.place;
-        func_00379B9C(&data.result, data.name, 1);
-        func_00234FEC(2, &self->settings.monkey, Translate(data.result.pos));
+        EntityTransform_constructFromName(&data.result, data.name, 1);
+        transmitters_add(2, &self->settings.monkey, Translate(data.result.pos));
     }
 }

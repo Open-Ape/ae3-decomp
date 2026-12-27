@@ -32,7 +32,7 @@ static inline f32 dot(const Vector a, const Vector b)
 
 /* Squared distance from p + s*a to q + t*b, with s and t in [0, 1]. The
  * unclamped solution selects one of nine regions of the parameter square. */
-f32 func_003C17B0(const Vector p, const Vector a, const Vector q, const Vector b, f32 *sOut, f32 *tOut)
+f32 i3d_distanceSqSegmentSegment(const Vector p, const Vector a, const Vector q, const Vector b, f32 *sOut, f32 *tOut)
 {
     Vector delta;
     f32 aa, ab, bb, da, db, dd, det, proj, s, t, distance;

@@ -1,10 +1,10 @@
 #include "common.h"
-#include "m2c_macros.h"
+#include "game/entity/RAfterCamEntity.h"
 
-s32 func_0037A8AC(s32);
+s32 entity_existsAndIsPlayer(s32);
 
-void RAfterCamEntity_onTouch(void *arg0, s32 arg1) {
-    if (func_0037A8AC(arg1) != 0) {
-        M2C_FIELD(arg0, s32 *, 0xF0) = 0;
+void RAfterCamEntity_onTouch(RAfterCamEntity *self, s32 arg1) {
+    if (entity_existsAndIsPlayer(arg1) != 0) {
+        *(s32 *)&self->touchTime = 0;
     }
 }

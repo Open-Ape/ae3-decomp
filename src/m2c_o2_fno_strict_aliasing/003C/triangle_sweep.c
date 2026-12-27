@@ -17,13 +17,13 @@ typedef struct {
     Vector delta;
 } Sweep;
 
-void func_003BD3B0(Vector, const Vector, const Vector);
-void func_003BD338(Vector, const Vector, f32);
-f32 func_003BD470(const Vector, const Vector);
-f32 func_003C1470(const Vector, const Vector, const Vector, const Vector, f32 *, f32 *);
-s32 func_003C3A18(const Vector, const Vector, const Vector, const Vector, f32 *, f32 *);
-f32 func_003C17B0(const Vector, const Vector, const Vector, const Vector, f32 *, f32 *);
-s32 func_003C3A98(const Vector, const Vector, const Vector, const Vector, f32 *, f32 *);
+void vu0_subtractVectors(Vector, const Vector, const Vector);
+void vu0_scaleVector(Vector, const Vector, f32);
+f32 vu0_dotProduct(const Vector, const Vector);
+f32 i3d_distanceSqRaySegment(const Vector, const Vector, const Vector, const Vector, f32 *, f32 *);
+s32 i3d_intersectCapsuleRay(const Vector, const Vector, const Vector, const Vector, f32 *, f32 *);
+f32 i3d_distanceSqSegmentSegment(const Vector, const Vector, const Vector, const Vector, f32 *, f32 *);
+s32 i3d_intersectCapsuleSegment(const Vector, const Vector, const Vector, const Vector, f32 *, f32 *);
 
 /* matching device: VU0 subtraction uses all four lanes. */
 static inline void sub(Vector out, const Vector a, const Vector b)
@@ -111,20 +111,20 @@ static inline void copy(Vector dst, const Vector src)
 
 /* matching device: specialize both queries before optimization. An inlined
  * dispatcher changes the register assigned to the contact ID. */
-#define QUERY func_003BFF00
+#define QUERY i3d_queryTriangleFirstContactAlongSegment
 #define SEGMENT 1
-#define EDGE_DISTANCE func_003C17B0
-#define EDGE_HITS func_003C3A98
+#define EDGE_DISTANCE i3d_distanceSqSegmentSegment
+#define EDGE_HITS i3d_intersectCapsuleSegment
 #include "triangle_sweep.h"
 #undef QUERY
 #undef SEGMENT
 #undef EDGE_DISTANCE
 #undef EDGE_HITS
 
-#define QUERY func_003C0488
+#define QUERY i3d_queryTriangleFirstContactAlongRay
 #define SEGMENT 0
-#define EDGE_DISTANCE func_003C1470
-#define EDGE_HITS func_003C3A18
+#define EDGE_DISTANCE i3d_distanceSqRaySegment
+#define EDGE_HITS i3d_intersectCapsuleRay
 #include "triangle_sweep.h"
 #undef QUERY
 #undef SEGMENT

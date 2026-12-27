@@ -4,25 +4,25 @@
 #include "game/entity.h"
 
 /* The boss itself; the functions of its states get a pointer to this. */
-struct MGSMetalBody {
-    simd::Vector position;
-    simd::Vector direction;     /* 0x10 */
-    simd::Vector start, end;    /* 0x20: it moves between these two */
-    simd::Vector corners[4];    /* 0x40: the body tilts with them */
+typedef struct MGSMetalBody {
+    SimdVector position;
+    SimdVector direction;     /* 0x10 */
+    SimdVector start, end;    /* 0x20: it moves between these two */
+    SimdVector corners[4];    /* 0x40: the body tilts with them */
     f32 cornerSpeeds[4];        /* 0x80 */
-    simd::Vector cameraFrom;    /* 0x90 */
-    simd::Vector cameraAhead;   /* 0xA0 */
-    simd::Vector eye;           /* 0xB0: the middle between two bones */
-    simd::Vector facing;        /* 0xC0: from there to the player, follows slowly */
-    simd::Vector gunAxis[3];    /* 0xD0 */
-    simd::Vector gunDirection[3]; /* 0x100 */
-    simd::Vector gunPosition[3]; /* 0x130 */
-    simd::Vector cannonAxis[3]; /* 0x160 */
-    simd::Vector cannonDirection[3]; /* 0x190 */
-    simd::Vector cannonPosition[3]; /* 0x1C0 */
+    SimdVector cameraFrom;    /* 0x90 */
+    SimdVector cameraAhead;   /* 0xA0 */
+    SimdVector eye;           /* 0xB0: the middle between two bones */
+    SimdVector facing;        /* 0xC0: from there to the player, follows slowly */
+    SimdVector gunAxis[3];    /* 0xD0 */
+    SimdVector gunDirection[3]; /* 0x100 */
+    SimdVector gunPosition[3]; /* 0x130 */
+    SimdVector cannonAxis[3]; /* 0x160 */
+    SimdVector cannonDirection[3]; /* 0x190 */
+    SimdVector cannonPosition[3]; /* 0x1C0 */
     s64 serial;                 /* 0x1F0: of the last hit */
     s64 attackSerial;           /* 0x1F8: of its own hits */
-    Entity *owner;              /* 0x200 */
+    struct Entity *owner;              /* 0x200 */
     void *model;                /* 0x204 */
     f32 angle;                  /* 0x208: of two turning bones */
     f32 turnSpeed;              /* 0x20C */
@@ -59,24 +59,30 @@ struct MGSMetalBody {
     u8 pad2C4[0x2D8 - 0x2C4];
     void *hitEffectModel;       /* 0x2D8 */
     u8 pad2DC[4];
-};
+} MGSMetalBody;
 
 /* A ClutBlender. */
-struct MGSMetalBlender {
+typedef struct MGSMetalBlender {
     u8 pad0[8];
     s32 table[3];               /* 0x08: entries of eight bytes */
     s32 index;                  /* 0x14 */
     s32 texture;                /* 0x18 */
     u8 pad1C;
-    bool ready;                 /* 0x1D */
+    b8 ready;                 /* 0x1D */
     u8 pad1E[2];
-};
+} MGSMetalBlender;
 
 /* The metal boss. Size 0x360. */
+#ifdef __cplusplus
 struct MGSMetalEntity : Entity {
-    u8 pad58[8];
+#else
+typedef struct MGSMetalEntity {
+    ENTITY_FIELDS
+#endif
+    u8 pad58[0x60 - 0x58];
     MGSMetalBody body;          /* 0x60 */
     MGSMetalBlender blender;    /* 0x340 */
+#ifdef __cplusplus
 
     MGSMetalEntity();
     virtual ~MGSMetalEntity() throw();
@@ -87,5 +93,8 @@ struct MGSMetalEntity : Entity {
     virtual void interact();
     virtual void update();
 };
+#else
+} MGSMetalEntity;
+#endif
 
 #endif

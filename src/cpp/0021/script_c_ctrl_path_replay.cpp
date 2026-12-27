@@ -1,15 +1,6 @@
 #include "common.h"
+#include "name_compare.h"
 #include "m2c_ee_packed.h"
-
-static inline s32 equalHalf(s128 a, s128 b)
-{
-    s128 packed = m2c_ee_ppach(0, m2c_ee_pceqw(a, b));
-    u64 inv = ~(u64)packed;
-    s32 same;
-    /* matching device: test all four packed comparison flags at once. */
-    asm("sltiu %0,%1,1" : "=r"(same) : "r"(inv));
-    return same;
-}
 
 /* The packed key consists of two 128-bit halves. */
 struct Key {
@@ -17,7 +8,7 @@ struct Key {
     Key() {}
     Key(const Key &other) : low(other.low), high(other.high) {}
     bool operator==(const Key &other) const {
-        return equalHalf(low, other.low) && equalHalf(high, other.high);
+        return sameName(low, other.low) && sameName(high, other.high);
     }
     Key &operator=(const Key &rhs) {
         low = rhs.low;
@@ -29,7 +20,7 @@ struct Key {
 extern "C" {
 extern const char D_006E2C38[], D_006E2C48[], D_006E2C60[], D_006E2CD8[], D_006E2CF0[];
 extern const char D_006E2C78[], D_006E2C88[], D_006E2C98[], D_006E2CA8[], D_006E2CC0[], D_006E0F90[];
-extern f32 D_00635488;
+extern f32 game_pictureTime;
 Key Octaword_fromText(const char *) throw();
 Key script_getName(void *, s32, const char *, const char *);
 f32 script_getNumber(void *, s32, const char *, f32);
@@ -44,7 +35,7 @@ struct Config {
     u8 flag;
 };
 
-void *func_00373050(const Config &);
+void *OrderPathReplay_create(const Config &);
 
 s32 script_c_ctrl_path_replay(void *state)
 {
@@ -52,7 +43,7 @@ s32 script_c_ctrl_path_replay(void *state)
     Config cfg;
     cfg.mode = 0;
     cfg.type = 0;
-    cfg.second = D_00635488;
+    cfg.second = game_pictureTime;
     cfg.first = 0.0f;
     cfg.flag = 1;
 
@@ -75,7 +66,7 @@ s32 script_c_ctrl_path_replay(void *state)
         cfg.type = 1;
 
     cfg.flag = script_getFlag(state, 2, D_006E0F90, cfg.flag);
-    lua_pushlightuserdata(state, func_00373050(cfg));
+    lua_pushlightuserdata(state, OrderPathReplay_create(cfg));
     return 1;
 }
 }

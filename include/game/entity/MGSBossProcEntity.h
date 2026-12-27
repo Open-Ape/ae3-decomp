@@ -4,14 +4,20 @@
 #include "game/entity.h"
 
 /* Runs the functions of one kind of boss fight as long as the boss exists. Size 0xC0. */
+#ifdef __cplusplus
 struct MGSBossProcEntity : Entity {
-    u8 pad58[8];
-    simd::Octaword targetName;  /* 0x60 */
+#else
+typedef struct MGSBossProcEntity {
+    ENTITY_FIELDS
+#endif
+    u8 pad58[0x60 - 0x58];
+    SimdOctaword targetName;    /* 0x60 */
     u8 work[0x30];              /* 0x80: for the functions of the kind */
     s32 bossKind;               /* 0xB0: selects the functions */
     s32 playerState;            /* 0xB4 */
     Entity *target;             /* 0xB8: found by its name in every frame */
     s32 step;                   /* 0xBC: below 0 until the start function was called */
+#ifdef __cplusplus
 
     MGSBossProcEntity();
     virtual ~MGSBossProcEntity() throw();
@@ -19,5 +25,8 @@ struct MGSBossProcEntity : Entity {
     virtual void interact();
     virtual void update();
 };
+#else
+} MGSBossProcEntity;
+#endif
 
 #endif

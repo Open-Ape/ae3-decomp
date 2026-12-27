@@ -22,21 +22,21 @@ extern "C" {
 extern const char D_006C4048[]; /* "captionKeeper::captionKeeper()" */
 extern const char D_006C4068[]; /* "caption" */
 extern s32 D_006318A8; /* handle of an object that ends with the captions */
-void *func_0036EDAC(u32 size, const char *name, const char *function);
-void func_0036EDE8(void *);
-s32 func_0037052C(s32 handle); /* does the object still exist? The answer is in the low byte. */
-void *func_003704E8(s32 handle);
-void func_001F0268(void *);
+void *MemoryManager_allocate(u32 size, const char *name, const char *function);
+void MemoryManager_free(void *);
+s32 SHandle_isAlive(s32 handle); /* does the object still exist? The answer is in the low byte. */
+void *SHandle_h2p(s32 handle);
+void CTask_kill(void *);
 }
 
 captionKeeper::captionKeeper()
 {
-    captions = (Caption *)func_0036EDAC(CAPTIONS * sizeof(Caption), D_006C4068, D_006C4048);
+    captions = (Caption *)MemoryManager_allocate(CAPTIONS * sizeof(Caption), D_006C4068, D_006C4048);
 }
 
 captionKeeper::~captionKeeper()
 {
-    if (func_0037052C(D_006318A8) & 0xFF)
-        func_001F0268(func_003704E8(D_006318A8));
-    func_0036EDE8(captions);
+    if (SHandle_isAlive(D_006318A8) & 0xFF)
+        CTask_kill(SHandle_h2p(D_006318A8));
+    MemoryManager_free(captions);
 }

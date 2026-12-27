@@ -3,20 +3,12 @@
  * Each type either goes to its own reader or fills a record here and passes it on.
  */
 #include "common.h"
+#include "name_compare.h"
 #include "m2c_ee_packed.h"
+#include "game/entity/parts.h"
 
 typedef int v4si __attribute__((vector_size(16)));
 typedef short v8hi __attribute__((vector_size(16)));
-
-static inline s32 equalHalf(s128 a, s128 b)
-{
-    s128 packed = m2c_ee_ppach(0, m2c_ee_pceqw(a, b));
-    u64 inv = ~(u64)packed;
-    s32 same;
-    /* matching device: test all four packed comparison flags at once. */
-    asm("sltiu %0,%1,1" : "=r"(same) : "r"(inv));
-    return same;
-}
 
 /* matching device: one expression of builtins, so that the two zero operands get their registers in this order. */
 static inline u64 firstDifference(s128 a, s128 b)
@@ -40,7 +32,7 @@ struct Key {
     Key() {}
     explicit Key(s128 v) : low(v), high(v) {}
     const char *text() const { return (const char *)this; }
-    bool empty() const { return equalHalf(low, 0) && equalHalf(high, 0); }
+    bool empty() const { return emptyName(low) && emptyName(high); }
     s32 emptyLate() const
     {
         s32 same;
@@ -49,13 +41,13 @@ struct Key {
         asm("sltiu %0,%2,1" : "=r"(same), "=r"(result) : "r"(firstDifference(low, 0)));
         result = 0;
         if (same)
-            result = equalHalf(high, 0) != 0;
+            result = emptyName(high) != 0;
         return result;
     }
-    bool emptyName() const { return equalFirst(low, 0) && equalHalf(high, 0); }
+    bool emptyLongName() const { return equalFirst(low, 0) && emptyName(high); }
     Key(const Key &other) : low(other.low), high(other.high) {}
     bool operator==(const Key &other) const {
-        return equalHalf(low, other.low) && equalHalf(high, other.high);
+        return sameName(low, other.low) && sameName(high, other.high);
     }
     Key &operator=(const Key &rhs) {
         low = rhs.low;
@@ -66,11 +58,6 @@ struct Key {
 
 struct lua_State;
 struct Placement { u8 pad[0x20]; s128 position, rotation, scale; };
-struct Manager {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void *get(s128);
-};
 
 static inline f32 low(s128 bits)
 {
@@ -102,35 +89,35 @@ struct Vehicle { s128 buf[68]; };
 struct String;
 struct Alloc;
 extern "C" {
-void func_00627128(String *, const char *, const Alloc *) throw();
-String *func_00627718(String *, const String *) throw();
-void func_00626D48(void *, const Alloc *) throw();
-void func_00626C70(Alloc *) throw();
-void func_00626C68(String *) throw();
-void func_00626FB0(String *, const String *) throw();
-void func_00627600(String *, const char *, u32) throw();
+void string_constructWithCString(String *, const char *, const Alloc *) throw();
+String *string_assign(String *, const String *) throw();
+void string_Rep_M_dispose(void *, const Alloc *) throw();
+void allocator_destruct_Char(Alloc *) throw();
+void allocator_destruct_base_Char(String *) throw();
+void string_constructCopy(String *, const String *) throw();
+void string_appendCharsN(String *, const char *, u32) throw();
 u32 strlen(const char *) throw();
 extern u8 D_0072BFB4;
 }
 struct Alloc {
     Alloc() {}
-    void destroy() { func_00626C70(this); }
+    void destroy() { allocator_destruct_Char(this); }
 } __attribute__((aligned(16)));
 
 struct String {
     char *data;
     String(const char *text, const Alloc &a = Alloc()) throw();
-    String(const String &o) { func_00626FB0(this, &o); }
+    String(const String &o) { string_constructCopy(this, &o); }
     ~String()
     {
         Alloc a;
         dispose(a);
         a.destroy();
-        func_00626C68(this);
+        allocator_destruct_base_Char(this);
     }
-    void dispose(const Alloc &a) { func_00626D48(data - 12, &a); }
-    String &operator=(const String &o) { func_00627718(this, &o); return *this; }
-    String &append(const char *text) { func_00627600(this, text, strlen(text)); return *this; }
+    void dispose(const Alloc &a) { string_Rep_M_dispose(data - 12, &a); }
+    String &operator=(const String &o) { string_assign(this, &o); return *this; }
+    String &append(const char *text) { string_appendCharsN(this, text, strlen(text)); return *this; }
     const char *text() const
     {
         data[((u32 *)data)[-3]] = D_0072BFB4;
@@ -166,24 +153,24 @@ Key script_getNameOr(lua_State *, s32, const char *, Key) throw();
 f32 script_getNumber(lua_State *, s32, const char *, f32) throw();
 u8 script_getFlag(lua_State *, s32, const char *, u8) throw();
 Placement *script_findPlacement(const Key &) throw();
-s128 func_0020D49C(s128) throw();
-void func_00315A0C(const Key &, s128, s128, s32, const char *, const char *, const char *) throw();
+s128 script_directionFromQuaternion(s128) throw();
+void MonkeyEntity_create(const Key &, s128, s128, s32, const char *, const char *, const char *) throw();
 void DummyMonkeyEntity_create(const Key &, s128, s128, const Key &) throw();
 void EnemyEntity_create(const Key &, const Key &, const Key &, s128, s128, s128) throw();
-void func_00372A78(const Key &, Placement *, Placement *, const Key &, const Key &, const Key &, const Key &, u8) throw();
+void ChangeAreaEntity_create(const Key &, Placement *, Placement *, const Key &, const Key &, const Key &, const Key &, u8) throw();
 void *ReviveEntity_create(void *) throw();
-void *func_00382144(void *) throw();
-Manager *ReviveExEntity_create(void *) throw();
-Manager *EnvSeHolderEntity_create(void *) throw();
-void func_0038219C(void *, const Key &) throw();
-void func_003822B8(void *, const Key &) throw();
-void func_00376164(void *, const Key &) throw();
-void func_00376220(void *, const Key &) throw();
-void func_00375870(void *, void *) throw();
-void func_003837D8(void *, const Key &) throw();
-void func_00383800(void *, const Key &) throw();
-void func_00213B34(lua_State *, void *) throw();
-extern s32 D_00649910;
+void *ReviveEntity_getInterface(void *) throw();
+Entity *ReviveExEntity_create(void *) throw();
+Entity *EnvSeHolderEntity_create(void *) throw();
+void IReviveEntity_addPoint(void *, const Key &) throw();
+void IReviveEntity_addBoxToLastPoint(void *, const Key &) throw();
+void IfcReviveEx_addPoint(void *, const Key &) throw();
+void IfcReviveEx_addBoxToLastPoint(void *, const Key &) throw();
+void EnvSeHolder_add(void *, void *) throw();
+void SubCameraEntitySettings_addArea(void *, const Key &) throw();
+void SubCameraEntitySettings_addTarget(void *, const Key &) throw();
+void script_readVehicleSpawns(lua_State *, void *) throw();
+extern s32 playerStatus;
 extern const s128 D_006E1F90, D_006E1FA0;
 extern const Key D_006E1FB0, D_006E1FD0;
 extern const char D_006E0A80[], D_006E0AB8[], D_006E0AC0[], D_006E0AD0[], D_006E0AE0[];
@@ -228,9 +215,9 @@ extern const char D_006E2908[], D_006E2910[], D_006E2918[], D_006E2928[], D_006E
 extern const char D_006E2948[], D_006E2960[], D_006E2968[], D_006E2978[], D_006E2988[];
 extern const char D_006E2998[], D_006E29A8[], D_006E29B8[], D_006E29C8[], D_006E29D8[];
 extern const char D_006E29E8[], D_006E29F8[], D_006E2A08[], D_006E2A10[], D_006E2A20[];
-void boss_bossBase_006A43B8_create(const char *) throw();
+void boss_ManagerCreator_create(const char *) throw();
 void DemoLauncherEntity_create(void *) throw();
-void func_0020A4E0(void *) throw();
+void stageIntro_setSettings(void *) throw();
 void script_new_ent_Player(lua_State *, const char *, const char *, const char *) throw();
 void script_new_ent_MGSPlayer(lua_State *, const char *, const char *, const char *) throw();
 void script_new_ent_MGSSnake(lua_State *, const char *, const char *) throw();
@@ -283,34 +270,34 @@ void AttrVolSwitchEntity_create(void *) throw();
 void BarEntity_create(void *) throw();
 void BreathEntity_create(void *) throw();
 void DebugEntity_create(void *) throw();
-void func_00373FC8(void *) throw();
-void func_003756B4(void *) throw();
+void DropableEntity_create(void *) throw();
+void EnvSe_construct(void *) throw();
 void GalleryItemEntity_create(void *) throw();
 void GeneratorEntity_create(void *) throw();
-void func_00379864(void *) throw();
+void EntityTransform_construct(void *) throw();
 void LimitCameraEntity_create(void *) throw();
 void PersonalPhoneEntity_create(void *) throw();
 void RangeCameraEntity_create(void *) throw();
 void RoundCameraEntity_create(void *) throw();
 void RAfterCamEntity_create(void *) throw();
-void func_0038371C(void *) throw();
+void SubCameraEntitySettings_construct(void *) throw();
 void SubCameraEntity_create(void *) throw();
 void VehicleEntity_boat_create(void *) throw();
 void VehicleEntity_car_create(void *) throw();
-void VehicleEntity_006B7328_create(void *) throw();
+void VehicleEntity_robot_create(void *) throw();
 void VehicleEntity_tank_create(void *) throw();
-void func_003A57F4(void *) throw();
-void func_004748D0(void *) throw();
-void func_004E0484(void *) throw();
-void func_004E0D1C(void *) throw();
-void func_004E1208(void *) throw();
-void func_004E126C(void *) throw();
-void func_004E12D4(void *) throw();
-void func_004E1418(void *) throw();
-void func_004E148C(void *) throw();
-void func_004E14FC(void *) throw();
-void func_004E16AC(void *) throw();
-void func_004E16F4(void *) throw();
+void VehicleEntitySettings_construct(void *) throw();
+void BarRequest_construct(void *) throw();
+void DemoLauncherSettings_construct(void *) throw();
+void AttrVolSwitchEntitySettings_construct(void *) throw();
+void RAfterCamEntitySettings_construct(void *) throw();
+void LimitCameraEntitySettings_construct(void *) throw();
+void RangeCameraEntitySettings_construct(void *) throw();
+void DropableEntitySettings_construct(void *) throw();
+void BreathEntitySettings_construct(void *) throw();
+void DebugEntitySettings_construct(void *) throw();
+void GeneratorEntitySettings_construct(void *) throw();
+void PersonalPhoneEntitySettings_construct(void *) throw();
 }
 
 /* Four floats packed into one quadword. */
@@ -331,9 +318,9 @@ struct NameCopy {
     v4si low, high;
     NameCopy(const Key &k) : low((v4si)k.low), high((v4si)k.high) {}
 };
-static inline bool sameName(const Key &a, const NameCopy &b)
+static inline bool sameLongName(const Key &a, const NameCopy &b)
 {
-    return equalHalf(a.low, (s128)b.low) && equalHalf(a.high, (s128)b.high);
+    return sameName(a.low, (s128)b.low) && sameName(a.high, (s128)b.high);
 }
 
 extern "C" s32 script_new_ent(lua_State *state)
@@ -429,17 +416,17 @@ extern "C" s32 script_new_ent(lua_State *state)
         Key b = script_getName(state, 2, D_006E21D0, 0);
         Key c = script_getName(state, 2, D_006E21E0, 0);
         const char *third = c.emptyLate() ? 0 : c.text();
-        const char *second = b.emptyName() ? 0 : b.text();
-        const char *first = a.emptyName() ? 0 : a.text();
-        s128 rotation = func_0020D49C(p->rotation);
+        const char *second = b.emptyLongName() ? 0 : b.text();
+        const char *first = a.emptyLongName() ? 0 : a.text();
+        s128 rotation = script_directionFromQuaternion(p->rotation);
         s128 position = p->position;
         Key target = script_getName(state, 2, D_006E0AB8, 0);
         s32 index = (s32)script_getNumber(state, 2, D_006E21E8, 0.0f);
-        func_00315A0C(target, position, rotation, index, first, second, third);
+        MonkeyEntity_create(target, position, rotation, index, first, second, third);
     } else if (!strcmp(type.text(), D_006E21B8)) {
         Key source = script_getName(state, 2, D_006E0AC0, 0);
         Placement *p = script_findPlacement(source);
-        s128 rotation = func_0020D49C(p->rotation);
+        s128 rotation = script_directionFromQuaternion(p->rotation);
         s128 position = p->position;
         Key target = script_getName(state, 2, D_006E0AB8, 0);
         Key snap = script_getName(state, 2, D_006E1A28, 0);
@@ -449,7 +436,7 @@ extern "C" s32 script_new_ent(lua_State *state)
         Key option = script_getName(state, 2, D_006E2208, 0);
         Placement *p = script_findPlacement(tag);
         s128 scale = p->scale;
-        s128 rotation = func_0020D49C(p->rotation);
+        s128 rotation = script_directionFromQuaternion(p->rotation);
         EnemyEntity_create(name, cls, option, p->position, rotation, scale);
     } else if (!strcmp(type.text(), D_006E21F8)) {
         script_new_ent_Controller(state, name.text(), model.text(), tag.text(), type.text());
@@ -496,13 +483,13 @@ extern "C" s32 script_new_ent(lua_State *state)
         script_new_ent_InfraredRaysEntity(state, name.text());
     } else if (!strcmp(type.text(), D_006E22D0)) {
         struct Phone { Key name, tag, number, target; } record;
-        func_004E16F4(&record);
+        PersonalPhoneEntitySettings_construct(&record);
         record.name = script_getNameOr(state, 2, D_006E0AB8, record.name);
         record.tag = script_getNameOr(state, 2, D_006E0AC0, record.tag);
         String prefix(D_006E22F0);
-        if (!D_00649910)
+        if (!playerStatus)
             prefix = String(D_006E22F0);
-        else if (D_00649910 == 1)
+        else if (playerStatus == 1)
             prefix = String(D_006E2310);
         String full = prefix + script_getNameOr(state, 2, D_006E22F8, record.name).text();
         record.number = Octaword_fromText(full.text());
@@ -520,14 +507,14 @@ extern "C" s32 script_new_ent(lua_State *state)
             Key until = script_getName(state, 2, D_006E17F0, 0);
             u8 flag = script_getFlag(state, 2, D_006E2370, 0);
             Key target = script_getName(state, 2, D_006E0AB8, 0);
-            func_00372A78(target, start, end, a, b, c, until, flag);
+            ChangeAreaEntity_create(target, start, end, a, b, c, until, flag);
         }
     } else if (!strcmp(type.text(), D_006E2318)) {
         script_new_ent_Breakable(state, name.text(), model.text(), tag.text());
     } else if (!strcmp(type.text(), D_006E2380)) {
         struct Record { s128 buf[11]; } record;
         u8 *data = (u8 *)&record;
-        func_00379864(data + 0x40);
+        EntityTransform_construct(data + 0x40);
         Key empty((s128)0);
         FIELD(f32, 0x20) = FIELD(f32, 0x24) = FIELD(f32, 0x28) = FIELD(f32, 0x2C) =
             FIELD(f32, 0x30) = FIELD(f32, 0x34) = FIELD(f32, 0x38) = 0.0f;
@@ -543,7 +530,7 @@ extern "C" s32 script_new_ent(lua_State *state)
     } else if (!strcmp(type.text(), D_006E2390)) {
         struct Record { s128 buf[9]; } record;
         u8 *data = (u8 *)&record;
-        func_004E126C(data);
+        LimitCameraEntitySettings_construct(data);
         FIELD(Key, 0x0) = name;
         FIELD(Key, 0x20) = script_getName(state, 2, D_006E0C88, 0);
         FIELD(u8, 0x40) = script_getFlag(state, 2, D_006E2440, FIELD(u8, 0x40));
@@ -562,7 +549,7 @@ extern "C" s32 script_new_ent(lua_State *state)
     } else if (!strcmp(type.text(), D_006E2428)) {
         struct Record { s128 buf[9]; } record;
         u8 *data = (u8 *)&record;
-        func_004E1208(data);
+        RAfterCamEntitySettings_construct(data);
         FIELD(Key, 0x0) = name;
         FIELD(Key, 0x20) = script_getNameOr(state, 2, D_006E0AD0, FIELD(Key, 0x20));
         FIELD(Key, 0x40) = script_getNameOr(state, 2, D_006E0B50, FIELD(Key, 0x40));
@@ -580,7 +567,7 @@ extern "C" s32 script_new_ent(lua_State *state)
     } else if (!strcmp(type.text(), D_006E2470)) {
         struct Record { s128 buf[238]; } record;
         u8 *data = (u8 *)&record;
-        func_004E12D4(data);
+        RangeCameraEntitySettings_construct(data);
         FIELD(Key, 0x20) = name;
         FIELD(Key, 0x40) = script_getName(state, 2, D_006E1210, 0);
         FIELD(Key, 0x60) = script_getName(state, 2, D_006E0C88, 0);
@@ -613,11 +600,11 @@ extern "C" s32 script_new_ent(lua_State *state)
         FIELD(Key, 0xEB0) = script_getName(state, 2, D_006E26D8, 0);
         RangeCameraEntity_create(data);
     } else if (!strcmp(type.text(), D_006E24E0)) {
-        boss_bossBase_006A43B8_create(name.text());
+        boss_ManagerCreator_create(name.text());
     } else if (!strcmp(type.text(), D_006E26F0)) {
         struct Record { s128 buf[23]; } record;
         u8 *data = (u8 *)&record;
-        func_004E16AC(data);
+        GeneratorEntitySettings_construct(data);
         FIELD(Key, 0x0) = script_getName(state, 2, D_006E0AB8, 0);
         FIELD(Key, 0x20) = script_getName(state, 2, D_006E2710, 0);
         FIELD(Key, 0x40) = script_getName(state, 2, D_006E2728, 0);
@@ -639,7 +626,7 @@ extern "C" s32 script_new_ent(lua_State *state)
     } else if (!strcmp(type.text(), D_006E2700)) {
         struct Record { s128 buf[21]; } record;
         u8 *data = (u8 *)&record;
-        func_004E1418(data);
+        DropableEntitySettings_construct(data);
         FIELD(Key, 0x20) = name;
         FIELD(Key, 0x40) = tag;
         FIELD(Key, 0xA0) = script_getName(state, 2, D_006E2750, 0);
@@ -650,11 +637,11 @@ extern "C" s32 script_new_ent(lua_State *state)
         FIELD(Key, 0x100) = script_getNameOr(state, 2, D_006E2780, FIELD(Key, 0x100));
         FIELD(Key, 0x120) = script_getNameOr(state, 2, D_006E2790, FIELD(Key, 0x120));
         FIELD(f32, 0x140) = script_getNumber(state, 2, D_006E27A0, FIELD(f32, 0x140));
-        func_00373FC8(data);
+        DropableEntity_create(data);
     } else if (!strcmp(type.text(), D_006E2748)) {
         struct Record { s128 buf[19]; } record;
         u8 *data = (u8 *)&record;
-        func_004E148C(data);
+        BreathEntitySettings_construct(data);
         FIELD(Key, 0x20) = name;
         FIELD(Key, 0x40) = model;
         FIELD(Key, 0x60) = script_getName(state, 2, D_006E1B50, 0);
@@ -671,7 +658,7 @@ extern "C" s32 script_new_ent(lua_State *state)
     } else if (!strcmp(type.text(), D_006E27B0)) {
         struct Record { s128 buf[27]; } record;
         u8 *data = (u8 *)&record;
-        func_004E0D1C(data);
+        AttrVolSwitchEntitySettings_construct(data);
         FIELD(void *, 0x20) = lua_touserdata(state, 3);
         FIELD(Key, 0x30) = name;
         FIELD(Key, 0x70) = model;
@@ -689,7 +676,7 @@ extern "C" s32 script_new_ent(lua_State *state)
         AttrVolSwitchEntity_create(data);
     } else if (!strcmp(type.text(), D_006E2820)) {
         u8 data[0x330] __attribute__((aligned(16)));
-        func_004E0484(data);
+        DemoLauncherSettings_construct(data);
         FIELD(Key, 0x0) = name;
         FIELD(Key, 0x20) = script_getName(state, 2, D_006E0C88, 0);
         FIELD(Key, 0x60) = script_getName(state, 2, D_006E2710, 0);
@@ -718,7 +705,7 @@ extern "C" s32 script_new_ent(lua_State *state)
             }
         }
         if (FIELD(u8, 0x321))
-            func_0020A4E0(data);
+            stageIntro_setSettings(data);
         else
             DemoLauncherEntity_create(data);
     } else if (!strcmp(type.text(), D_006E28E8)) {
@@ -733,7 +720,7 @@ extern "C" s32 script_new_ent(lua_State *state)
             COPY_HALF(keys.name.high, name.high);
             keys.zero.low = keys.zero.high = ZERO_HALF(3);
         }
-        void *object = func_00382144(ReviveEntity_create(&keys));
+        void *object = ReviveEntity_getInterface(ReviveEntity_create(&keys));
         /* matching device: the extra use gives the index the first saved register. */
         asm("" : "+r"(i));
         for (; i < lua_gettop(state) - 1; ++i) {
@@ -742,9 +729,9 @@ extern "C" s32 script_new_ent(lua_State *state)
             while (lua_next(state, i)) {
                 if (lua_type(state, -1) == 4) {
                     if (index == 0)
-                        func_0038219C(object, Octaword_fromText(lua_tostring(state, -1)));
+                        IReviveEntity_addPoint(object, Octaword_fromText(lua_tostring(state, -1)));
                     else
-                        func_003822B8(object, Octaword_fromText(lua_tostring(state, -1)));
+                        IReviveEntity_addBoxToLastPoint(object, Octaword_fromText(lua_tostring(state, -1)));
                     ++index;
                 }
                 lua_settop(state, -2);
@@ -764,16 +751,16 @@ extern "C" s32 script_new_ent(lua_State *state)
                 empty.high = last;
             }
         }
-        void *object = ReviveExEntity_create(&keys)->get(D_006E1F90);
+        void *object = ReviveExEntity_create(&keys)->query(D_006E1F90);
         for (s32 i = 3; i < lua_gettop(state) - 1; ++i) {
             lua_pushnil(state);
             s32 index = 0;
             while (lua_next(state, i)) {
                 if (lua_type(state, -1) == 4) {
                     if (index == 0)
-                        func_00376164(object, Octaword_fromText(lua_tostring(state, -1)));
+                        IfcReviveEx_addPoint(object, Octaword_fromText(lua_tostring(state, -1)));
                     else if (index > 0)
-                        func_00376220(object, Octaword_fromText(lua_tostring(state, -1)));
+                        IfcReviveEx_addBoxToLastPoint(object, Octaword_fromText(lua_tostring(state, -1)));
                     ++index;
                 }
                 lua_settop(state, -2);
@@ -788,7 +775,7 @@ extern "C" s32 script_new_ent(lua_State *state)
             COPY_HALF(holder.high, name.high);
             empty.high = ZERO_HALF(2);
         }
-        void *object = EnvSeHolderEntity_create(&holder)->get(D_006E1FA0);
+        void *object = EnvSeHolderEntity_create(&holder)->query(D_006E1FA0);
         for (s32 i = 3; i < lua_gettop(state) - 1; ++i) {
             lua_pushnil(state);
             s32 index = 0;
@@ -800,7 +787,7 @@ extern "C" s32 script_new_ent(lua_State *state)
                 u8 pad58[12];
                 f32 limit;
             } record;
-            func_003756B4(&record);
+            EnvSe_construct(&record);
             while (lua_next(state, i)) {
                 if (index == 0)
                     record.first = Octaword_fromText(lua_tostring(state, -1));
@@ -815,12 +802,12 @@ extern "C" s32 script_new_ent(lua_State *state)
                 ++index;
                 lua_settop(state, -2);
             }
-            func_00375870(object, &record);
+            EnvSeHolder_add(object, &record);
         }
     } else if (!strcmp(type.text(), D_006E2960)) {
         struct Record { s128 buf[11]; } record;
         u8 *data = (u8 *)&record;
-        func_004748D0(data);
+        BarRequest_construct(data);
         FIELD(Key, 0x20) = name;
         FIELD(Key, 0x40) = script_getName(state, 2, D_006E0C88, 0);
         FIELD(Key, 0x60) = script_getName(state, 2, D_006E0AE0, 0);
@@ -831,7 +818,7 @@ extern "C" s32 script_new_ent(lua_State *state)
         BarEntity_create(data);
     } else if (!strcmp(type.text(), D_006E2968)) {
         u8 data[0x170] __attribute__((aligned(16)));
-        func_0038371C(data);
+        SubCameraEntitySettings_construct(data);
         FIELD(Key, 0x10) = name;
         FIELD(Key, 0x30) = tag;
         FIELD(Key, 0x50) = script_getName(state, 2, D_006E29B8, 0);
@@ -839,18 +826,18 @@ extern "C" s32 script_new_ent(lua_State *state)
         while (lua_next(state, 2)) {
             if (lua_type(state, -2) == 4) {
                 Key key = Octaword_fromText(lua_tostring(state, -2));
-                if (sameName(key, NameCopy(D_006E1FB0))) {
+                if (sameLongName(key, NameCopy(D_006E1FB0))) {
                     s32 table = lua_gettop(state);
                     lua_pushnil(state);
                     while (lua_next(state, table)) {
-                        func_003837D8(data, Octaword_fromText(lua_tostring(state, -1)));
+                        SubCameraEntitySettings_addArea(data, Octaword_fromText(lua_tostring(state, -1)));
                         lua_settop(state, -2);
                     }
-                } else if (sameName(key, NameCopy(D_006E1FD0))) {
+                } else if (sameLongName(key, NameCopy(D_006E1FD0))) {
                     s32 table = lua_gettop(state);
                     lua_pushnil(state);
                     while (lua_next(state, table)) {
-                        func_00383800(data, Octaword_fromText(lua_tostring(state, -1)));
+                        SubCameraEntitySettings_addTarget(data, Octaword_fromText(lua_tostring(state, -1)));
                         lua_settop(state, -2);
                     }
                 }
@@ -866,35 +853,35 @@ extern "C" s32 script_new_ent(lua_State *state)
     } else if (!strcmp(type.text(), D_006E29C8)) {
         Vehicle record;
         u8 *data = (u8 *)&record;
-        func_003A57F4(data);
+        VehicleEntitySettings_construct(data);
         FIELD(Key, 0x0) = tag;
-        func_00213B34(state, data);
+        script_readVehicleSpawns(state, data);
         VehicleEntity_tank_create(data);
     } else if (!strcmp(type.text(), D_006E29D8)) {
         Vehicle record;
         u8 *data = (u8 *)&record;
-        func_003A57F4(data);
+        VehicleEntitySettings_construct(data);
         FIELD(Key, 0x0) = tag;
-        func_00213B34(state, data);
+        script_readVehicleSpawns(state, data);
         VehicleEntity_car_create(data);
     } else if (!strcmp(type.text(), D_006E29E8)) {
         Vehicle record;
         u8 *data = (u8 *)&record;
-        func_003A57F4(data);
+        VehicleEntitySettings_construct(data);
         FIELD(Key, 0x0) = tag;
-        func_00213B34(state, data);
+        script_readVehicleSpawns(state, data);
         VehicleEntity_boat_create(data);
     } else if (!strcmp(type.text(), D_006E29F8)) {
         Vehicle record;
         u8 *data = (u8 *)&record;
-        func_003A57F4(data);
+        VehicleEntitySettings_construct(data);
         FIELD(Key, 0x0) = tag;
-        func_00213B34(state, data);
-        VehicleEntity_006B7328_create(data);
+        script_readVehicleSpawns(state, data);
+        VehicleEntity_robot_create(data);
     } else if (!strcmp(type.text(), D_006E2A08)) {
         struct Record { s128 buf[10]; } record;
         u8 *data = (u8 *)&record;
-        func_004E14FC(data);
+        DebugEntitySettings_construct(data);
         FIELD(Key, 0x0) = name;
         FIELD(Key, 0x40) = tag;
         FIELD(Key, 0x60) = model;

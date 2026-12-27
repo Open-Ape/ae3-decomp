@@ -3,15 +3,15 @@
 extern s32 D_0069E688;
 extern s32 D_007696B8[];
 extern s32 D_007696C0;
-extern void **func_004244F0(void);
-extern s32 *func_00424500(void);
+extern void **gthread_getValues(void);
+extern s32 *gthread_getKeysInUse(void);
 extern s32 QueryIntrContext(void);
 extern s32 GetThreadId(void);
 
 static inline void *getspecific(s32 key)
 {
-    void **values = func_004244F0();
-    s32 *used = func_00424500();
+    void **values = gthread_getValues();
+    s32 *used = gthread_getKeysInUse();
     s32 tid;
 
     if (key >= 9 || used[key] == 0) {

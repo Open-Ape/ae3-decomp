@@ -9,23 +9,23 @@ typedef struct malloc_chunk {
 } *mchunkptr;
 typedef struct malloc_chunk *mbinptr;
 
-extern mbinptr D_006A1310[];
+extern mbinptr __malloc_av_[];
 struct mallinfo { int arena; int ordblks; int smblks; int hblks; int hblkhd; int usmblks; int fsmblks; int uordblks; int fordblks; int keepcost; };
-extern unsigned long D_006A1720;
-extern char *D_006A1728;
+extern unsigned long __malloc_top_pad;
+extern char *__malloc_sbrk_base;
 extern unsigned long D_006A1730;
 extern unsigned long D_006A1738;
-extern struct mallinfo D_006A1740;
+extern struct mallinfo __malloc_current_mallinfo;
 
-#define av_ D_006A1310
-#define sbrk_top_pad D_006A1720
-#define sbrk_base D_006A1728
+#define av_ __malloc_av_
+#define sbrk_top_pad __malloc_top_pad
+#define sbrk_base __malloc_sbrk_base
 #define max_sbrked_mem D_006A1730
 #define max_total_mem D_006A1738
-#define sbrked_mem (D_006A1740.arena)
+#define sbrked_mem (__malloc_current_mallinfo.arena)
 
 void _free_r(struct _reent *, void *);
-void *func_0042B8D0(struct _reent *, int);
+void *_sbrk_r(struct _reent *, int);
 
 #define SIZE_SZ 4
 #define MALLOC_ALIGNMENT 16
@@ -59,7 +59,7 @@ void malloc_extend_top(struct _reent *reent_ptr, size_t nb)
     if (sbrk_base != (char *)(-1))
         sbrk_size = (sbrk_size + (pagesz - 1)) & ~(pagesz - 1);
 
-    brk = (char *)func_0042B8D0(reent_ptr, sbrk_size);
+    brk = (char *)_sbrk_r(reent_ptr, sbrk_size);
 
     if (brk == (char *)(-1) || (brk < old_end && old_top != initial_top))
         return;
@@ -84,7 +84,7 @@ void malloc_extend_top(struct _reent *reent_ptr, size_t nb)
 
         correction += pagesz - ((unsigned long)(brk + sbrk_size) & (pagesz - 1));
 
-        new_brk = (char *)func_0042B8D0(reent_ptr, correction);
+        new_brk = (char *)_sbrk_r(reent_ptr, correction);
         if (new_brk == (char *)(-1)) {
             correction = 0;
             new_brk = brk;

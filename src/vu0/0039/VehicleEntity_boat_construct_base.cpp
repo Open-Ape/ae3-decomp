@@ -42,11 +42,11 @@ struct Matrix {
     Matrix() throw();
 };
 
-struct B_0039FEC8 {
+struct RigidBody {
     u128 pos, dir, m[4], n[4], a[3], b[3];
     int id;
     f32 speed, range;
-    B_0039FEC8() throw();
+    RigidBody() throw();
 };
 
 struct LaneRef {
@@ -89,30 +89,30 @@ extern Name D_0071E370;
 extern Name D_0071E390;
 extern Name D_0071E3B0;
 extern Name D_0071E3D0;
-extern s32 D_00649D60;
-void func_003A0038(void *, f32, f32, f32, f32) throw();
-s32 func_003942A0(void *, void *) throw();
-void ***func_00281870(void) throw();
-s32 func_00281994(void ***) throw();
-Model *func_0027F8CC(s32, const Name &, Mat *, s32) throw();
-void **func_002410F8(void) throw();
-s32 func_00241200(void **, Name *, Model *) throw();
-void **func_0023F4A0(void) throw();
-s32 func_0023F6C4(void **, Name *, Model *) throw();
-s32 func_0023C168(s32, Name *) throw();
-s32 func_003A59C0(Params *) throw();
-Obj *func_0027240C(s32, s32) throw();
-Matrix *func_00359E74(Matrix *, u128) throw();
-s32 func_00267F8C(Model *, Matrix *) throw();
-f32 func_003A5F8C(f32) throw();
-f32 func_003A5E1C(void *) throw();
-void *func_00268AA4(Model *) throw();
-s32 func_0025645C(void *, const char *) throw();
+extern s32 stagePlaceholders;
+void RigidBody_setBoxMass(void *, f32, f32, f32, f32) throw();
+s32 VehicleBoatInterface_construct(void *, void *) throw();
+void ***getSceneManager(void) throw();
+s32 SceneManager_getFirst(void ***) throw();
+Model *Scene_createModel(s32, const Name &, Mat *, s32) throw();
+void **getCollisionMeshes(void) throw();
+s32 CollisionMeshes_attachTo(void **, Name *, Model *) throw();
+void **getShapeFiles(void) throw();
+s32 ShapeFiles_applyTo(void **, Name *, Model *) throw();
+s32 Animator_findNode(s32, Name *) throw();
+s32 VehicleEntitySettings_getSpawnName(Params *) throw();
+Obj *PlaceholderTable_find(s32, s32) throw();
+Matrix *Matrix_fromQuaternion(Matrix *, u128) throw();
+s32 Model_setMatrix(Model *, Matrix *) throw();
+f32 vehicle_speedFromKmh(f32) throw();
+f32 VehicleEntity_getSpeedFactor(void *) throw();
+void *Model_getMarks(Model *) throw();
+s32 LocatorSet_findText(void *, const char *) throw();
 }
 
 struct Sub38 {
     u8 pad[8];
-    Sub38(void *owner) throw() { func_003942A0(this, owner); }
+    Sub38(void *owner) throw() { VehicleBoatInterface_construct(this, owner); }
 };
 
 class VehicleEntity {
@@ -130,7 +130,7 @@ class VehicleEntity_boat : public VehicleEntity {
 public:
     VehicleEntity_boat(Params *p);
     virtual ~VehicleEntity_boat();
-    B_0039FEC8 m7C0;
+    RigidBody m7C0;
     Model *model;
     u8 pad8D4[0xC];
     Matrix m8E0;
@@ -199,7 +199,7 @@ VehicleEntity_boat::VehicleEntity_boat(Params *p)
     Mat mraw;
     Matrix *pm = reinterpret_cast<Matrix *>(&mraw);
     v2di z = (v2di)(__int128_t)0;
-    func_003A0038(&m7C0, 1.0f, 20.0f, 10.0f, 20.0f);
+    RigidBody_setBoxMass(&m7C0, 1.0f, 20.0f, 10.0f, 20.0f);
     SCALAR(k1, "$15", -2.0f);
     SCALAR(k2, "$14", -6.0f);
     PACK(h3, "$8", k1, 0.0f);
@@ -263,24 +263,24 @@ VehicleEntity_boat::VehicleEntity_boat(Params *p)
         m.r[1].v = (v4si)r1;
         ORDER();
         m.r[3].v = (v4si)r3;
-        s32 h = func_00281994(func_00281870());
+        s32 h = SceneManager_getFirst(getSceneManager());
         Mat *tp = &t;
-        Model *fresh = func_0027F8CC(h, Name(D_0071E468), tp, 0);
+        Model *fresh = Scene_createModel(h, Name(D_0071E468), tp, 0);
         /* matching device: constrain instruction scheduling. */ __asm__("" : "+r"(fresh) : "m"(D_0071E370));
         model = fresh;
     }
     {
         Name key = D_0071E370;
-        void **ctx = func_002410F8();
+        void **ctx = getCollisionMeshes();
         Model *obj = model;
         /* matching device: pass the key in a1 after fetching the model. */
         register Name *name asm("a1") = &key;
         asm("" : "+r"(name));
-        func_00241200(ctx, name, obj);
+        CollisionMeshes_attachTo(ctx, name, obj);
     }
     {
         Name n = D_0071E390;
-        func_0023F6C4(func_0023F4A0(), &n, model);
+        ShapeFiles_applyTo(getShapeFiles(), &n, model);
     }
     Name n(Name::Uninitialized);
     /* matching device: set up the key argument between the two Z stores. */
@@ -329,11 +329,11 @@ VehicleEntity_boat::VehicleEntity_boat(Params *p)
     bA90 = false;
     bA91 = false;
     wB34 = 0;
-    s32 a = func_0023C168(fc, pn);
+    s32 a = Animator_findNode(fc, pn);
     n = D_0071E3D0;
     hA98 = a;
-    hA94 = func_0023C168(model->fFC, &n);
-    Obj *o = func_0027240C(D_00649D60, func_003A59C0(p));
+    hA94 = Animator_findNode(model->fFC, &n);
+    Obj *o = PlaceholderTable_find(stagePlaceholders, VehicleEntitySettings_getSpawnName(p));
     if (o) {
         u128 *d = &m7C0.dir;
         register u128 a20 asm("$14") = o->v20; /* matching device: register pin */
@@ -341,20 +341,20 @@ VehicleEntity_boat::VehicleEntity_boat(Params *p)
         *d = a20;
         m7C0.pos = a30;
         new (pm) Matrix;
-        func_00359E74(pm, o->v30);
+        Matrix_fromQuaternion(pm, o->v30);
         pm->r[3].v = SetW((v4si)o->v20, 1.0f);
-        func_00267F8C(model, pm);
+        Model_setMatrix(model, pm);
         LaneRef r;
         r.v = d;
         r.i = 1;
         wB2C = r.Get();
     }
-    void *anim = func_00268AA4(model);
-    hA9C = func_0025645C(anim, D_0071E470);
-    hAA4 = func_0025645C(anim, D_0071E480);
-    hAA0 = func_0025645C(anim, D_0071E490);
-    hAA8 = func_0025645C(anim, D_0071E4A0);
+    void *anim = Model_getMarks(model);
+    hA9C = LocatorSet_findText(anim, D_0071E470);
+    hAA4 = LocatorSet_findText(anim, D_0071E480);
+    hAA0 = LocatorSet_findText(anim, D_0071E490);
+    hAA8 = LocatorSet_findText(anim, D_0071E4A0);
     bAAC = false;
     bAAD = false;
-    m7C0.speed = func_003A5F8C(func_003A5E1C(this) * 20.0f);
+    m7C0.speed = vehicle_speedFromKmh(VehicleEntity_getSpeedFactor(this) * 20.0f);
 }

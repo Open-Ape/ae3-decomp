@@ -1,10 +1,10 @@
 #include "common.h"
-#include "m2c_macros.h"
+#include "game/entity/CollidableEntity.h"
 
 typedef int v4si __attribute__((vector_size(16)));
 typedef long long v2di __attribute__((vector_size(16)));
 
-void func_0037A598(s128, const char *, ...);
+void drawDebugTextAt(s128, const char *, ...);
 extern char D_007174D8[];
 
 /* matching device: sign-extend the low word in t7 before moving it to the FPU. */
@@ -15,17 +15,17 @@ static inline f32 FirstLane(s128 vector)
     return value;
 }
 
-void CollidableEntity_draw(char *self)
+void CollidableEntity_draw(CollidableEntity *self)
 {
-    s128 vector = M2C_FIELD(self, s128 *, 0x60);
+    s128 vector = self->settings.transform.position;
     /* matching device: preserve the three field addresses across the conversions. */
-    register char *first asm("s6") = self + 0x10;
+    register char *first asm("s6") = &self->name.lo;
     __asm__("" : "+r"(first));
-    register char *second asm("s5") = self + 0xF0;
+    register char *second asm("s5") = &self->settings.model;
     __asm__("" : "+r"(second));
-    register char *third asm("s4") = self + 0x130;
+    register char *third asm("s4") = &self->settings.animation;
     __asm__("" : "+r"(third));
-    char *fourth = self + 0x180;
+    char *fourth = &self->settings.bone;
 
     /* matching device: finish address setup before extracting x so mtc1 fills the delay slot. */
     f32 x;
@@ -33,5 +33,5 @@ void CollidableEntity_draw(char *self)
     f64 dx = x;
     f64 dy = FirstLane((s128)__builtin_mips5900_prot3w((v4si)vector));
     f64 dz = FirstLane((s128)__builtin_mips5900_pcpyud((v2di)vector, (v2di)(s128)0));
-    func_0037A598(vector, D_007174D8, first, second, third, fourth, dx, dy, dz);
+    drawDebugTextAt(vector, D_007174D8, first, second, third, fourth, dx, dy, dz);
 }

@@ -1,20 +1,21 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/entity/RangeSwitchEntity.h"
 
 M2C_UNK EntityStateMachine_interact(s32);
-M2C_UNK func_006059EC(void *);
+M2C_UNK RangeSwitchEntity_touchAroundPlayer(void *);
 
-void RangeSwitchEntity_interact(void *arg0) {
+void RangeSwitchEntity_interact(RangeSwitchEntity *self) {
     s32 temp_t7;
     s32 temp_t7_2;
 
-    temp_t7 = M2C_FIELD(arg0, s32 *, 0x648);
+    temp_t7 = (s32)self->extraStates;
     if (temp_t7 != 0) {
         EntityStateMachine_interact(temp_t7);
     }
-    temp_t7_2 = M2C_FIELD(arg0, s32 *, 0x644);
+    temp_t7_2 = (s32)self->states;
     if (temp_t7_2 != 0) {
         EntityStateMachine_interact(temp_t7_2);
     }
-    func_006059EC(arg0);
+    RangeSwitchEntity_touchAroundPlayer(self);
 }

@@ -14,15 +14,8 @@ static inline __attribute__((always_inline)) f32 wrap_angle(f32 angle) {
     return reduce_period(angle + 3.1415927f, 6.2831855f) - 3.1415927f;
 }
 
-f32 func_00312588(f32 angle) {
-    return wrap_angle(angle);
-}
-
-f32 func_003363D4(f32 angle) {
-    return wrap_angle(angle);
-}
-
-f32 func_00377CB8(f32 angle) {
+/* Brings an angle in radians into the range from -pi to pi. */
+f32 hugeSpecter_wrapAngle(f32 angle) {
     return wrap_angle(angle);
 }
 
@@ -38,32 +31,24 @@ static inline __attribute__((always_inline)) f32 angle_delta(f32 first, f32 seco
     return to - from;
 }
 
-f32 func_00372090(f32 first, f32 second) {
+/* The shorter turn from one angle to another in radians; tells an aiming cannon to which side it has to turn. */
+f32 cannon_angleDifference(f32 first, f32 second) {
     return angle_delta(first, second);
 }
 
-f32 func_00377AF4(f32 first, f32 second) {
+/* The shortest turn from the first angle to the second in radians; used when the giant Specter begins to turn. */
+f32 hugeSpecter_angleDifference(f32 first, f32 second) {
     return angle_delta(first, second);
 }
 
-f32 func_0037E4EC(f32 first, f32 second) {
+/* The shorter turn from one angle to another, from -pi to pi in radians; used for the swinging and the curves of the
+ * monkey cars. */
+f32 saruCar_angleDifference(f32 first, f32 second) {
     return angle_delta(first, second);
 }
 
-f32 func_00383430(f32 first, f32 second) {
+/* The shorter turn from the first angle to the second, from -pi to pi in radians; used to turn the view after the
+ * player. */
+f32 stationCamera_angleDifference(f32 first, f32 second) {
     return angle_delta(first, second);
-}
-
-/* This variant subtracts before adjusting the result by one revolution. */
-f32 func_00331D18(f32 first, f32 second) {
-    f32 from = wrap_angle(first);
-    f32 to = wrap_angle(second);
-    f32 delta = to - from;
-    if (delta >= 0.0f) {
-        if (delta > 3.1415927f)
-            delta -= 6.2831855f;
-    } else if (delta < -3.1415927f) {
-        delta += 6.2831855f;
-    }
-    return delta;
 }

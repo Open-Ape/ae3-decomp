@@ -1,17 +1,9 @@
 #include "game/entity/DebugEntity.h"
 #include "m2c_ee_packed.h"
-
-/* matching device: both 64-bit halves are packed to one mask; the test for all ones is written as in the retail code. */
-static inline s32 equal(s128 a, s128 b)
-{
-    s128 packed = m2c_ee_ppach(0, m2c_ee_pceqw(a, b));
-    s32 result;
-    __asm__("nor %0,$0,%1\n\tsltiu %0,%0,1" : "=r"(result) : "r"(packed));
-    return result;
-}
+#include "name_compare.h"
 
 typedef simd::Octaword Name;
-extern "C" s128 func_0044BD80(s128, s32, f32);
+extern "C" s128 simd_Vector_with(s128, s32, f32);
 
 struct Lane {
     s128 *const vector;
@@ -26,7 +18,7 @@ struct Lane {
         asm("sll %0,%1,0" : "=r"(f) : "r"(t));
         return f;
     }
-    void operator=(f32 value) const { s128 *v = vector; *v = func_0044BD80(*v, index, value); }
+    void operator=(f32 value) const { s128 *v = vector; *v = simd_Vector_with(*v, index, value); }
 };
 
 struct Child { u8 pad[0x140]; s32 active; };
@@ -35,40 +27,40 @@ struct Loop { const void *vt; u32 pad[2]; };
 
 extern "C" {
 extern const char D_00717CD0[];
-extern const u8 D_006B4C98[];
-extern f32 D_00635488;
+extern const u8 DebugEventReceiver_vtable[];
+extern f32 game_pictureTime;
 Name Octaword_fromText(const char *);
-void *func_0025F0CC();
-s32 func_0023CAA4(Child *, s32);
-f32 func_0023CAC8(Child *, s32);
-void func_0025F3DC(void *, s32, Loop *, f32, f32);
-s32 func_0023C8D0(Child *, u8, s32, f32);
+void *getMotionTable();
+s32 Animator_getMotionId(Child *, s32);
+f32 Animator_getTime(Child *, s32);
+void MotionTable_visitEvents(void *, s32, Loop *, f32, f32);
+s32 Animator_advance(Child *, u8, s32, f32);
 f32 fastSin(f32);
-void func_0023CF94(Child *);
+void Animator_updateSimulations(Child *);
 }
 /* matching device: the wrapper fixes the order in which the arguments are evaluated. */
-static inline void play(void *t, s32 id, Loop *l, f32 a, f32 b) { func_0025F3DC(t, id, l, a, b); }
+static inline void play(void *t, s32 id, Loop *l, f32 a, f32 b) { MotionTable_visitEvents(t, id, l, a, b); }
 extern "C" {
 void DebugEntity_update(DebugEntity *self)
 {
     const Name &key = Octaword_fromText(D_00717CD0);
-    s32 match = equal(self->settings.type.lo, key.lo) && equal(self->settings.type.hi, key.hi);
+    s32 match = sameName(self->settings.type.lo, key.lo) && sameName(self->settings.type.hi, key.hi);
     if ((u8)match) {
         Child *child = ((Parent *)self->model)->child;
         Loop loop;
-        loop.vt = D_006B4C98;
-        f32 step = D_00635488;
-        void *ctx = func_0025F0CC();
-        s32 id = func_0023CAA4(child, 0);
-        play(ctx, id, &loop, func_0023CAC8(child, 0), step);
-        func_0023C8D0(child, 1, 0, D_00635488);
+        loop.vt = DebugEventReceiver_vtable;
+        f32 step = game_pictureTime;
+        void *ctx = getMotionTable();
+        s32 id = Animator_getMotionId(child, 0);
+        play(ctx, id, &loop, Animator_getTime(child, 0), step);
+        Animator_advance(child, 1, 0, game_pictureTime);
         Lane((s128 *)&self->transform.position, 2) = Lane((s128 *)&self->transform.position, 2) + fastSin(self->angle);
         self->angle += 0.01f;
     }
     if (self->plays)
-        func_0023C8D0(((Parent *)self->model)->child, self->f187, 0, D_00635488);
+        Animator_advance(((Parent *)self->model)->child, self->f187, 0, game_pictureTime);
     Child *child = ((Parent *)self->model)->child;
     if (child->active)
-        func_0023CF94(child);
+        Animator_updateSimulations(child);
 }
 }

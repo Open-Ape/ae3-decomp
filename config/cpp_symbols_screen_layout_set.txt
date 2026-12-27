@@ -1,0 +1,3 @@
+// LayoutSet (src/game/screen/layout_set.cpp).
+_ZN9LayoutSetC2Ev = 0x0028E66C; // type:func
+_ZN9LayoutSetD0Ev = 0x0028E724; // type:func

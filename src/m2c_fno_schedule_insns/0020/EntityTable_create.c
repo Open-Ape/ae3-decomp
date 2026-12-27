@@ -14,7 +14,7 @@ extern s32 D_00647A5C;
 extern s32 D_00647A60;
 
 void *_Znwj(u32 size);
-void func_004DD010(s32 *first, s32 *last, const s32 *value);
+void fill_EntityPointers(s32 *first, s32 *last, const s32 *value);
 
 void EntityTable_create(void)
 {
@@ -27,7 +27,7 @@ void EntityTable_create(void)
     o->self = o;
     *last = -1;
     D_00647A58 = o;
-    func_004DD010(o->arr, last, &zero);
+    fill_EntityPointers(o->arr, last, &zero);
     D_00647A5C = (s32)o;
     D_00647A60++;
 }

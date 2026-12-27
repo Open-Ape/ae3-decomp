@@ -3,7 +3,7 @@ void *_Znwj(u32);
 #include "m2c_macros.h"
 s32 Octaword_fromText();
 s32 EntityState_construct_base();
-void func_003781D0();
+void EntityState_changeTo();
 void Timer_set(f32 *, f32);
 f32 Timer_get();
 void Timer_advance(s32, f32);
@@ -33,6 +33,6 @@ void State_falling_onUpdate(void *arg0) {
         EntityState_construct_base(temp_s0_2, sp);
         *temp_s0_2 = &State_waitfortouch_vtable;
         Timer_set((f32 *)((u8 *)temp_s0_2 + 0x40), 0.0f);
-        func_003781D0(arg0, temp_s0_2);
+        EntityState_changeTo(arg0, temp_s0_2);
     }
 }

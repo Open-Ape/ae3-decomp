@@ -1,0 +1,9 @@
+#include "common.h"
+
+struct Name;
+struct Matrix_00277E6C Puppet_markMatrixByName(void *, const struct Name *);
+
+/* Answer to a hit during braking from a run: the process above decides. */
+s32 monkey_BrakeProcess_onHit(void) {
+    return 0;
+}

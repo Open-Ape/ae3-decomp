@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern volatile u64 timer_overflows __asm__("D_006A2E20");
+extern volatile u64 timer_overflows __asm__("g_Timer");
 int DIntr(void);
 int EIntr(void);
 

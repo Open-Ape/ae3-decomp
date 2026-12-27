@@ -15,29 +15,29 @@ typedef struct {
     f32 timer;
 } Stone;
 
-extern f32 D_00635488;
+extern f32 game_pictureTime;
 typedef struct { u8 empty; } Fn;
-Fn func_005DFC8C(s32, s32, s32);
-Fn func_00525304(void *, s32, s32);
-void func_006139F4(Stone *);
-void func_0061441C(Stone *);
+Fn EntityModels_update(s32, s32, s32);
+Fn TrackList_update(void *, s32, s32);
+void Stone_updateBetweenPlaces(Stone *);
+void Stone_updateOnPath(Stone *);
 
 void Stone_update(Stone *p)
 {
     Stone *base = p;
 
-    p->timer += D_00635488;
+    p->timer += game_pictureTime;
     p->count++;
     {
         Stone *bounds = base;
         __typeof__(bounds->f150.b) arg = bounds->f150.b;
         /* matching device: keep the second iterator live before loading the first. */
         __asm__("" : "+r"(arg));
-        func_005DFC8C(bounds->f150.a, arg, 0);
+        EntityModels_update(bounds->f150.a, arg, 0);
     }
-    func_00525304(p->f15C, p->f160, 0);
+    TrackList_update(p->f15C, p->f160, 0);
     if (p->flag)
-        func_006139F4(p);
+        Stone_updateBetweenPlaces(p);
     else
-        func_0061441C(p);
+        Stone_updateOnPath(p);
 }

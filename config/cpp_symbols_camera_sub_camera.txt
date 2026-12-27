@@ -1,0 +1,8 @@
+_ZN6CameraC2ERKN4simd8OctawordE = 0x0020B498; // type:func
+_ZN6CameraD2Ev = 0x0020B628; // type:func
+_ZN6Camera5onUseEPS_ = 0x00452A88; // type:func
+_ZN6Camera7onLeaveEv = 0x00452A90; // type:func
+_ZN6Camera10getControlEo = 0x00452AA8; // type:func
+_ZN9SubCameraD0Ev = 0x00520EC4; // type:func
+_ZN9SubCamera10beforeViewEv = 0x00520E98; // type:func
+_ZN9SubCamera4stepEv = 0x00288C5C; // type:func

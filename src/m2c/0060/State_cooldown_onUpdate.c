@@ -3,7 +3,7 @@
 void *_Znwj(u32);
 void Octaword_fromText(void *, const void *);
 M2C_UNK EntityState_construct_base();
-void func_003781D0();
+void EntityState_changeTo();
 void Timer_set(void *, f32);
 void Timer_advance(void *, f32);
 extern M2C_UNK State_watching_trigger_vtable;
@@ -25,6 +25,6 @@ void State_cooldown_onUpdate(void *arg0) {
         Octaword_fromText(sp, &D_0071B0C8);
         EntityState_construct_base(var_s0, sp);
         *var_s0 = &State_watching_trigger_vtable;
-        func_003781D0(var_s1, var_s0);
+        EntityState_changeTo(var_s1, var_s0);
     }
 }

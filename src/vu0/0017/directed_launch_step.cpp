@@ -47,12 +47,12 @@ struct Anim {
 
 extern "C" {
 
-s128 func_0044BD3C(f32 x, f32 y, f32 z, f32 w);
+s128 simd_Vector_make(f32 x, f32 y, f32 z, f32 w);
 f32 fastSin(f32);
 f32 fastCos(f32);
-s32 func_0018B5E8(void *, s32);
-void func_00276538(void *, u128);
-void func_0017FCBC(void *, v4sf *, v4sf *, f32, f32, f32, f32, f32, f32);
+s32 enemy_ActionMachine_dispatch(void *, s32);
+void Puppet_setDirection(void *, u128);
+void enemy_Knockback_begin(void *, v4sf *, v4sf *, f32, f32, f32, f32, f32, f32);
 }
 
 static inline v4sf Apply(const Matrix &m, v4sf p)
@@ -97,9 +97,9 @@ static inline __attribute__((always_inline)) Matrix RotX(f32 a)
     f32 s = fastSin(a);
     f32 c = fastCos(a);
     u128 r0 = MakeVec4(1.0f, 0.0f, 0.0f, 0.0f);
-    u128 r1 = func_0044BD3C(0.0f, c, s, 0.0f);
-    u128 r2 = func_0044BD3C(0.0f, -s, c, 0.0f);
-    u128 r3 = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
+    u128 r1 = simd_Vector_make(0.0f, c, s, 0.0f);
+    u128 r2 = simd_Vector_make(0.0f, -s, c, 0.0f);
+    u128 r3 = simd_Vector_make(0.0f, 0.0f, 0.0f, 1.0f);
     m.r[0].q = r0;
     m.r[1].q = r1;
     m.r[2].q = r2;
@@ -110,7 +110,7 @@ static inline __attribute__((always_inline)) Matrix RotX(f32 a)
 
 extern s8 D_00732148;
 extern StepState D_007321E0;
-extern u8 D_006A6BC8[];
+extern u8 GroundContinuation_RecoverAfterKnockback_vtable[];
 
 struct Body { u8 pad[0x10]; void *slot; };
 
@@ -157,18 +157,18 @@ static inline __attribute__((always_inline)) void launch(Self *self, Actor *acto
     v4sf normal = Normalized(actor->direction);
     /* matching device: save the direction before computing the negated vector. */
     asm("sqc2 %1,%0" : "=m"(n) : "j"(normal));
-    func_00276538(actor->body, Q(Neg(normal)));
+    Puppet_setDirection(actor->body, Q(Neg(normal)));
     Matrix m = RotX(High ? 1.413716674f : 0.7853981853f);
     up = Apply(m, Up());
     v4sf *pn = &n;
-    func_0017FCBC(self->motion, pn, pu, 300.0f, 2000.0f, 0.1f, High ? 9.424777985f : 6.283185482f, 0.0f, 0.0f);
+    enemy_Knockback_begin(self->motion, pn, pu, 300.0f, 2000.0f, 0.1f, High ? 9.424777985f : 6.283185482f, 0.0f, 0.0f);
 }
 
 /* Turns the body, starts its motion with one of two launch angles and begins the next animation. */
-extern "C" void func_0017BB4C(s32, s32, Self *self)
+extern "C" void GroundContinuation_KnockbackAfterVibration_run(s32, s32, Self *self)
 {
     if (!D_00732148) {
-        D_007321E0.table = D_006A6BC8;
+        D_007321E0.table = GroundContinuation_RecoverAfterKnockback_vtable;
         D_00732148 = 1;
     }
     Actor *actor = self->actor;
@@ -177,7 +177,7 @@ extern "C" void func_0017BB4C(s32, s32, Self *self)
     else
         launch<false>(self, actor);
     self->current = &D_007321E0;
-    func_0018B5E8(self->nextSteps, 3);
+    enemy_ActionMachine_dispatch(self->nextSteps, 3);
     Actor *owner = self->actor;
     Anim *anim = owner->anim;
     Body *body = owner->body;
@@ -189,5 +189,5 @@ extern "C" void func_0017BB4C(s32, s32, Self *self)
     slot->flag = 0;
     slot->active = 1;
     self->state = 0;
-    func_0018B5E8(self->steps, 3);
+    enemy_ActionMachine_dispatch(self->steps, 3);
 }

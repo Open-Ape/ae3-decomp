@@ -1,0 +1,8 @@
+// Names of the C++ library and of the compiler for src/game/system/debug_menu_window/debug_menu_window.cpp.
+_ZSt8for_eachIN9__gnu_cxx17__normal_iteratorIPP13DebugMenuItemSt6vectorIS3_SaIS3_EEEE10DeleteItemET0_T_SB_SA_ = 0x0049B9E4; // type:func
+_ZNSt14__simple_allocIP13DebugMenuItemSt23__malloc_alloc_templateILi0EEE10deallocateEPS1_j = 0x0049BEE8; // type:func
+_ZNSt6vectorIP13DebugMenuItemSaIS1_EE13_M_insert_auxEN9__gnu_cxx17__normal_iteratorIPS1_S3_EERKS1_ = 0x0049BF48; // type:func
+_ZNSt18_Vector_alloc_baseIP13DebugMenuItemSaIS1_ELb1EEC2ERKS2_ = 0x0049C4EC; // type:func
+_ZNSt12_Vector_baseIP13DebugMenuItemSaIS1_EED2Ev = 0x0049C4FC; // type:func
+_ZGVZ13debugText_getE4text = 0x007312C8; // type:data
+_ZZ13debugText_getE4text = 0x007312D0; // type:data

@@ -16,23 +16,23 @@ struct Light {
 typedef SubCameraEntitySettings Params;
 
 extern "C" {
-extern const char D_0071CC80[], SubCameraEntity_vtable[], D_006B6F68[], D_006B6F50[];
-extern void *D_00649D60;
+extern const char D_0071CC80[], SubCameraEntity_vtable[], SubCameraInterface_vtable[], SubCameraTrigger_vtable[];
+extern void *stagePlaceholders;
 void Entity_construct_base(SubCameraEntity *, const char *, s32, const Name *, s32);
-Light *func_0028906C(const Name *);
-Place *func_0027240C(void *, const Name &);
-void func_00441F40(Matrix *);
-Matrix *func_00359E74(Matrix *, s128);
-void func_003838AC(SubCameraEntityArea *, const Name *);
-void func_00614FFC(SubCameraEntityAreas *, const SubCameraEntityArea &);
-void *func_0028A31C();
-s32 func_0028A53C(void *, const Name &);
-s32 func_0028A4B0(void *, s32);
-void func_0028A554(void *, s32, s32 *, s32 *);
-void func_00462E90(SubCameraEntityNames *, const Name &);
-void *func_00281870();
-void *func_00281994(void *);
-void func_0027F834(void *, SubCameraEntityInterface *);
+Light *SubCamera_create(const Name *);
+Place *PlaceholderTable_find(void *, const Name &);
+void Matrix_construct(Matrix *);
+Matrix *Matrix_fromQuaternion(Matrix *, s128);
+void SubCameraEntityArea_construct(SubCameraEntityArea *, const Name *);
+void vector_pushBack_SubCameraEntityArea(SubCameraEntityAreas *, const SubCameraEntityArea &);
+void *getTexDb();
+s32 TexDb_find(void *, const Name &);
+s32 TexDb_getPixels(void *, s32);
+void TexDb_getSize(void *, s32, s32 *, s32 *);
+void std_vector_Octaword_pushBack(SubCameraEntityNames *, const Name &);
+void *getSceneManager();
+void *SceneManager_getFirst(void *);
+void Scene_addSubScreen(void *, SubCameraEntityInterface *);
 }
 
 static inline Vec MakeVec4(f32 x, f32 y, f32 z, f32 w)
@@ -66,7 +66,7 @@ extern "C" void SubCameraEntity_construct(SubCameraEntity *self, const Params *p
     *(const char **)self = SubCameraEntity_vtable;
     self->on = false;
     self->touched = false;
-    self->interface.vtable = D_006B6F68;
+    self->interface.vtable = SubCameraInterface_vtable;
     self->interface.owner = self;
     self->textureName = params->texture;
     self->texture = 0;
@@ -76,40 +76,40 @@ extern "C" void SubCameraEntity_construct(SubCameraEntity *self, const Params *p
     self->targets.begin = 0;
     self->targets.end = 0;
     self->targets.limit = 0;
-    self->trigger.vtable = D_006B6F50;
+    self->trigger.vtable = (const TriggerPartMethods *)SubCameraTrigger_vtable;
     self->trigger.on = true;
     self->trigger.f0C = 9;
     self->trigger.f08 = 9;
-    self->trigger.time = zero;
+    self->trigger.value = zero;
     self->trigger.next = true;
-    self->view = func_0028906C(&params->name);
-    Place *place = func_0027240C(D_00649D60, params->place);
+    self->view = SubCamera_create(&params->name);
+    Place *place = PlaceholderTable_find(stagePlaceholders, params->place);
     ((Light *)self->view)->position = place->position;
     /* matching device: offset and down are held as integer vectors to select the register order. */
     m2c_ee_v4si offset = (m2c_ee_v4si) MakeVec4(0.0f, 0.0f, -50.0f, 1.0f);
     Matrix m;
-    func_00441F40(&m);
-    func_00359E74(&m, place->rotation);
+    Matrix_construct(&m);
+    Matrix_fromQuaternion(&m, place->rotation);
     Vec at = add((Vec)place->position, transform(m, (Vec)offset));
     m2c_ee_v4si down = (m2c_ee_v4si)MakeVec4(0.0f, -1.0f, 0.0f, 0.0f);
     Vec direction = transform(m, (Vec)down);
     Light *light = (Light *)self->view;
     light->target = (s128)at;
     light->direction = (s128)direction;
-    (s128 &)self->defaultTarget = (s128)at;
+    self->defaultTarget = (s128)at;
     for (s32 i = 0; i < params->areaCount; i++) {
         SubCameraEntityArea record;
-        func_003838AC(&record, &params->areas[i]);
+        SubCameraEntityArea_construct(&record, &params->areas[i]);
         if (record.valid)
-            func_00614FFC(&self->areas, record);
+            vector_pushBack_SubCameraEntityArea(&self->areas, record);
     }
-    void *images = func_0028A31C();
-    s32 id = func_0028A53C(images, params->texture);
+    void *images = getTexDb();
+    s32 id = TexDb_find(images, params->texture);
     if (id >= 0) {
-        self->texture = func_0028A4B0(images, id);
-        func_0028A554(images, id, &self->width, &self->height);
+        self->texture = TexDb_getPixels(images, id);
+        TexDb_getSize(images, id, &self->width, &self->height);
     }
     for (s32 i = 0; i < params->targetCount; i++)
-        func_00462E90(&self->targets, params->targets[i]);
-    func_0027F834(func_00281994(func_00281870()), &self->interface);
+        std_vector_Octaword_pushBack(&self->targets, params->targets[i]);
+    Scene_addSubScreen(SceneManager_getFirst(getSceneManager()), &self->interface);
 }

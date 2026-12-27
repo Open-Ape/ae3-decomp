@@ -1,5 +1,6 @@
 #include "game/entity/PlatformEntity.h"
 #include "m2c_ee_packed.h"
+#include "name_compare.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 /* matching device: vf0 supplies the homogeneous origin. */
@@ -13,16 +14,16 @@ extern s128 D_0071AA80, D_0071AA90, D_0071AAA0, D_0071AAB0, D_0071AAC0, D_0071AA
 extern s128 D_0071AB00, D_0071AB30, D_0071AB80, D_0071AB90, D_0071ABA0;
 extern Name D_0071AAE0, D_0071AB10, D_0071AB40, D_0071AB60, D_0071ABB0;
 extern const char D_0071ABD0[];
-void func_00441F40(Matrix *);
-Vec *func_00441F70(Matrix *, const Matrix *, const Matrix *);
-s128 func_0044BD3C(f32, f32, f32, f32);
-void *func_00268AA4(void *);
-s32 func_00256444(void *, const Name &);
-s32 func_00256490(void *, s32, Matrix *);
-Matrix *func_0037FF04(void *);
-void func_0037C384(PlatformEntity *);
-s32 func_0037BBAC(const char *);
-s32 func_00382F0C(void *, Matrix *);
+void Matrix_construct(Matrix *);
+Vec *Matrix_multiply(Matrix *, const Matrix *, const Matrix *);
+s128 simd_Vector_make(f32, f32, f32, f32);
+void *Model_getMarks(void *);
+s32 LocatorSet_find(void *, const Name &);
+s32 LocatorSet_getMatrix(void *, s32, Matrix *);
+Matrix *PathMotion_getMatrix(void *);
+void luaParam_setNamespaceFromEntity(PlatformEntity *);
+s32 luaParam_getFlag(const char *);
+s32 SnapPlayer_getMatrix(void *, Matrix *);
 }
 
 static inline void translate(Matrix &copy, Matrix &m, s128 position)
@@ -43,8 +44,8 @@ static inline void translate(Matrix &copy, Matrix &m, s128 position)
 
 static inline void multiply(Matrix &result, const Matrix &a, const Matrix &b)
 {
-    func_00441F40(&result);
-    func_00441F70(&result, &a, &b);
+    Matrix_construct(&result);
+    Matrix_multiply(&result, &a, &b);
 }
 
 static inline void scale(Matrix &m, s128 v)
@@ -62,78 +63,78 @@ extern "C" s32 PlatformEntity_getMatrix(PlatformEntity *self, s128 key, Matrix *
     Name name;
     Matrix result, offset, temp;
 
-    if (m2c_ee_eq128(key, D_0071AA80) && (self->frames < 2 || self->updates < 2)) {
-        *out = *func_0037FF04(self->mover);
+    if (sameName(key, D_0071AA80) && (self->frames < 2 || self->updates < 2)) {
+        *out = *PathMotion_getMatrix(self->mover);
         return true;
     }
-    if (m2c_ee_eq128(key, D_0071AA90))
+    if (sameName(key, D_0071AA90))
     {
         *out = *(Matrix *)self->local;
         return true;
     }
-    if (m2c_ee_eq128(key, D_0071AAA0) || m2c_ee_eq128(key, D_0071AAB0) || m2c_ee_eq128(key, D_0071AAC0)) {
+    if (sameName(key, D_0071AAA0) || sameName(key, D_0071AAB0) || sameName(key, D_0071AAC0)) {
         if (self->updates >= 4 && self->frames >= 4) {
-            func_00441F40(&joint);
+            Matrix_construct(&joint);
             if (!self->model)
                 return false;
-            void *parts = func_00268AA4(self->model);
+            void *parts = Model_getMarks(self->model);
             if (!parts)
             {
                 *out = *(Matrix *)self->local;
                 return true;
             }
-            if (m2c_ee_eq128(key, D_0071AAD0))
+            if (sameName(key, D_0071AAD0))
                 name = D_0071AAE0;
-            else if (m2c_ee_eq128(key, D_0071AB00))
+            else if (sameName(key, D_0071AB00))
                 name = D_0071AB10;
-            else if (m2c_ee_eq128(key, D_0071AB30))
+            else if (sameName(key, D_0071AB30))
                 name = D_0071AB40;
             else
                 name = D_0071AB60;
-            s32 index = func_00256444(parts, name);
+            s32 index = LocatorSet_find(parts, name);
             if (index < 0) {
                 s128 shift = m2c_ee_vec4_bits(0, 30, 0, 0);
-                func_00441F40(&temp);
+                Matrix_construct(&temp);
                 translate(offset, temp, shift);
                 multiply(result, *(Matrix *)self->local, offset);
                 *out = result;
                 return true;
             }
-            func_00256490(parts, index, &joint);
+            LocatorSet_getMatrix(parts, index, &joint);
             *out = joint;
             return true;
         }
-        func_00441F40(&offset);
-        scale(offset, func_0044BD3C(0, 0, 0, 0));
+        Matrix_construct(&offset);
+        scale(offset, simd_Vector_make(0, 0, 0, 0));
         temp = offset;
         *out = temp;
         return true;
     }
     if (self->updates > 0 && self->frames > 0) {
-        if (m2c_ee_eq128(key, D_0071AB80)) {
-            func_0037C384(self);
-            if (func_0037BBAC(D_0071ABD0))
+        if (sameName(key, D_0071AB80)) {
+            luaParam_setNamespaceFromEntity(self);
+            if (luaParam_getFlag(D_0071ABD0))
                 return false;
             if (!self->snap) {
                 *out = *(Matrix *)self->change;
                 return true;
             }
-            return func_00382F0C(self->snap, out);
+            return SnapPlayer_getMatrix(self->snap, out);
         }
-        if (m2c_ee_eq128(key, D_0071AB90)) {
+        if (sameName(key, D_0071AB90)) {
             *out = *(Matrix *)self->base;
             return true;
         }
-        if (m2c_ee_eq128(key, D_0071ABA0)) {
-            func_00441F40(&temp);
+        if (sameName(key, D_0071ABA0)) {
+            Matrix_construct(&temp);
             if (!self->model)
                 return false;
-            void *parts = func_00268AA4(self->model);
+            void *parts = Model_getMarks(self->model);
             if (parts) {
                 name = D_0071ABB0;
-                s32 index = func_00256444(parts, name);
+                s32 index = LocatorSet_find(parts, name);
                 if (index >= 0) {
-                    func_00256490(parts, index, &temp);
+                    LocatorSet_getMatrix(parts, index, &temp);
                     *out = temp;
                     return true;
                 }
@@ -143,6 +144,6 @@ extern "C" s32 PlatformEntity_getMatrix(PlatformEntity *self, s128 key, Matrix *
         }
         return false;
     }
-    *out = *func_0037FF04(self->mover);
+    *out = *PathMotion_getMatrix(self->mover);
     return false;
 }

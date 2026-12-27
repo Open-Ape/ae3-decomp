@@ -1,32 +1,34 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/entity/parts.h"
+#include "game/entity/MatTriggerEntity.h"
 
-extern s128 D_007196C0;
-extern s128 D_007196D0;
+extern s128 D_007196C0; /* "vehicleIF" */
+extern s128 D_007196D0; /* "enemy" */
 
-void MatTriggerEntity_onTouch(void *arg0, void **arg1) {
+void MatTriggerEntity_onTouch(MatTriggerEntity *self, Entity *arg1) {
     s32 temp_t5;
-    void **temp_v0;
+    VehiclePart *part;
 
-    if (M2C_FIELD(arg0, s32 *, 0x118) >= 3) {
-        if (M2C_FIELD(arg0, u8 *, 0x1FC) != 0) {
-            temp_v0 = M2C_FIELD(*arg1, void **(**)(void **, s128), 8)(arg1, D_007196C0);
-            if (temp_v0 != NULL) {
-                if (M2C_FIELD(*temp_v0, s32 *, 0x58) == 0) {
+    if (self->updates >= 3) {
+        if (self->vehicleOnly != 0) {
+            part = arg1->vtable->query(arg1, D_007196C0);
+            if (part != NULL) {
+                if (M2C_FIELD(part->vehicle, s32 *, 0x58) == 0) {
                     goto block_4;
                 }
             }
         } else {
 block_4:
-            if (M2C_FIELD(*arg1, s32 (**)(void **, s128), 8)(arg1, D_007196D0) == 0) {
-                temp_t5 = M2C_FIELD(arg0, s32 *, 0x1F0) + 1;
-                M2C_FIELD(arg0, s32 *, 0x1F0) = temp_t5;
-                if (M2C_FIELD(arg0, u8 *, 0x114) != 0) {
+            if (arg1->vtable->query(arg1, D_007196D0) == 0) {
+                temp_t5 = self->touches + 1;
+                self->touches = temp_t5;
+                if (self->once != 0) {
                     if (temp_t5 == 1) {
-                        M2C_FIELD(arg0, s8 *, 0x108) = (s8) temp_t5;
+                        self->touched = (s8) temp_t5;
                     }
                 } else {
-                    M2C_FIELD(arg0, s8 *, 0x108) = 1;
+                    self->touched = 1;
                 }
             }
         }

@@ -1,9 +1,9 @@
 #include "common.h"
 extern "C" {
 void _ZSt20__throw_out_of_rangePKc(const char *) throw();
-bool func_0020B944(void *) throw();
-void func_0037D6B8(void *) throw();
-void func_005CF604(s32, s32) throw();
+bool cameras_remove(void *) throw();
+void MessagePipe_destruct(void *) throw();
+void vector_free_ChopCameraProcess(s32, s32) throw();
 extern char Entity_vtable[];
 extern char D_00717390[];
 }
@@ -30,14 +30,14 @@ struct ChopCameraEntity {
 
 /* matching device: disable sibling calls, exceptions and RTTI for this destructor and its vtable. */
 ChopCameraEntity::~ChopCameraEntity() throw() {
-    func_0020B944(owner);
+    cameras_remove(owner);
     for (int i = 0; i < 10; i++) {
         if (at(i)) {
             delete at(i);
             at(i) = 0;
         }
     }
-    func_005CF604((s32)first, end - first);
-    func_0037D6B8(fieldDC);
+    vector_free_ChopCameraProcess((s32)first, end - first);
+    MessagePipe_destruct(fieldDC);
     *(void **)this = Entity_vtable;
 }

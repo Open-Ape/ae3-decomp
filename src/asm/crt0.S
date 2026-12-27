@@ -13,7 +13,7 @@
 #define ARGUMENTS   D_0072D6C0          /* in .bss: argc, then argv[] */
 
 /* Functions that are known by their address only. */
-#define fill_stack  func_001036D8
+#define fill_stack  stackCheck_fill
 
 /* Kernel calls: the number goes into v1, the arguments go into a0 to a3 and t0, the result comes back in v0. */
 #define SETUP_THREAD 0x3C
@@ -90,7 +90,7 @@ clear_last_bytes:
      nop
 
     /* Not part of the usual start-up code: the game fills the stack with a pattern. Where the pattern is gone, the
-       stack has been used. func_00103758 measures how much that is, but nothing calls it in any of the three versions.
+       stack has been used. stackCheck_getUsedBytes measures how much that is, but nothing calls it in any of the three versions.
        The filling has to come before the stack is in use, and sp is still 0, so fill_stack must not need a stack. */
 2:  jal     fill_stack
      nop
@@ -113,7 +113,7 @@ clear_last_bytes:
     move    sp, v0
 
     /* SetupHeap(start, size): the heap of the C library, right behind the program. The game's own heap gets the memory
-       between this one and the stack (func_0036E05C). */
+       between this one and the stack (heap_init). */
     lui     a0, %hi(BSS_END)
     lui     a1, %hi(HEAP_SIZE)
     addiu   a0, a0, %lo(BSS_END)

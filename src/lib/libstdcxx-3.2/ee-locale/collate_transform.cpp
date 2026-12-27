@@ -31,7 +31,7 @@
 // Narrow collation transform using the EE library's two return paths.
 #include <locale>
 extern unsigned transform(const std::collate<char> *, char *, const char *, unsigned) __asm__("_ZNKSt7collateIcE12_M_transformEPcPKcj");
-extern "C" std::string func_00622290(const std::collate<char> *self, const char *lo, const char *hi)
+extern "C" std::string std_collate_char_do_transform(const std::collate<char> *self, const char *lo, const char *hi)
 {
     unsigned capacity = (hi - lo) * 2;
     char *buffer = static_cast<char *>(__builtin_alloca(capacity));

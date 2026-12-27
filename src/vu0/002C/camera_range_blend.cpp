@@ -64,7 +64,7 @@ static inline Vec4 operator*(const Vec4 &a, f32 s)
     return Vec4((u128)o);
 }
 
-/* The eye offset of the blended placement in func_002C61F8. */
+/* The eye offset of the blended placement in MGSMetalBody_cameraFromAbove. */
 static inline Vec4 EyeOffset(f32 x, f32 y, f32 z, f32 w)
 {
     /* matching device: hold the XY pair in t2, which moves the vehicle eye pair from t5 to t2 as well. */
@@ -82,11 +82,13 @@ struct Self {
 };
 
 extern "C" {
-u128 func_002EA5F4();
+u128 mgsPlayer_getPosition();
 
-void func_002C61F8(Self *self)
+/* Chooses a camera place that shows the robot from above when the player is near, and the normal place behind the
+ * player when he is far. */
+void MGSMetalBody_cameraFromAbove(Self *self)
 {
-    Vec4 player = func_002EA5F4();
+    Vec4 player = mgsPlayer_getPosition();
     Vec4 position = self->position;
     f32 depth = position.Z() - player.Z();
 
@@ -114,9 +116,11 @@ void func_002C61F8(Self *self)
     }
 }
 
-void func_002C6484(Self *self)
+/* Chooses a low camera place that looks up at the robot when the player is near, and a place behind the player when he
+ * is far. */
+void MGSMetalBody_cameraFromBelow(Self *self)
 {
-    Vec4 player = func_002EA5F4();
+    Vec4 player = mgsPlayer_getPosition();
     Vec4 position = self->position;
     f32 depth = position.Z() - player.Z();
 

@@ -1,15 +1,5 @@
 #include "common.h"
-
-typedef int v4si __attribute__((vector_size(16)));
-typedef short v8hi __attribute__((vector_size(16)));
-
-static inline u64 EqualMask(v4si a, v4si b)
-{
-    v4si t = __builtin_mips5900_pceqw(a, b);
-    v8hi p = __builtin_mips5900_ppach((v8hi)(__int128_t)0, (v8hi)t);
-    __int128_t w = (__int128_t)p;
-    return (u64)w;
-}
+#include "name_compare.h"
 
 /* matching device: nor/sltiu tail of the 128-bit compare */
 static inline s32 AllSet(u64 mask)
@@ -31,9 +21,9 @@ static inline s32 AllSetFirst(u64 mask)
 }
 
 struct Key {
-    v4si low, high;
+    u128 low, high;
 
-    Key() : low((v4si)(s128)0), high((v4si)(s128)0) {}
+    Key() : low(0), high(0) {}
     Key(const Key &rhs) { __builtin_memcpy(this, &rhs, sizeof(Key)); }
     Key &operator=(const Key &rhs) {
         low = rhs.low;
@@ -41,7 +31,7 @@ struct Key {
         return *this;
     }
     bool operator==(const Key &rhs) const {
-        return AllSetFirst(EqualMask(low, rhs.low)) && AllSet(EqualMask(high, rhs.high));
+        return AllSetFirst(equalWords(low, rhs.low)) && AllSet(equalWords(high, rhs.high));
     }
 };
 
@@ -76,14 +66,14 @@ static inline Key check_name(const Key &key)
 }
 
 extern "C" {
-void func_004E1504(void *);
+void InfraredRaysEntitySettings_construct(void *);
 void *InfraredRaysEntity_create(void *);
 
 /* Reads the script table at stack index 2 into a creation record and passes it on. */
 void script_new_ent_InfraredRaysEntity(void *state)
 {
     u8 data[0x100];
-    func_004E1504(data);
+    InfraredRaysEntitySettings_construct(data);
     FIELD(Key, 0x00) = script_getName(state, 2, D_006E0AB8, 0);
     FIELD(Key, 0x20) = script_getName(state, 2, D_006E0AE0, 0);
     FIELD(Key, 0x60) = script_getName(state, 2, D_006E1560, 0);

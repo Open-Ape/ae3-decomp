@@ -1,7 +1,7 @@
 /* matching device: -fno-exceptions -fforce-addr -finline-limit=475 */
 #include "record_vector_owners.h"
 
-extern "C" RecordBase0051C52C* func_0027CCFC(RecordOwner0027F67C* owner, int id)
+extern "C" RecordBase0051C52C* Scene_getLight(RecordOwner0027F67C* owner, int id)
 {
     switch (id & 0xf000) {
     case 0x1000:

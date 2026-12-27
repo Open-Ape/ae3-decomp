@@ -1,5 +1,6 @@
 /* matching device: -mvu0-use-vf1-vf31 for the vector math. */
 #include "game/entity/MGSSnakeEntity.h"
+#include "game/entity/parts.h"
 
 typedef float v4sf __attribute__((vector_size(16)));
 typedef int Words __attribute__((vector_size(16)));
@@ -13,14 +14,10 @@ struct Matrix {
     Matrix() throw();
 };
 
-struct Node {
-    void (**vt)(Node *, const Matrix &, s32);
-};
-
 extern "C" {
-extern const u128 D_006FCFA0;
+extern const u128 D_006FCFA0; /* "force" */
 Entity *getPlayer() throw();
-s32 func_002D2D8C(u128 *, u128) throw();
+s32 mgsSnake_findPlayerPush(u128 *, u128) throw();
 }
 
 /* An identity rotation and a position. */
@@ -46,9 +43,9 @@ static inline Matrix Translate(u128 t)
 extern "C" void MGSSnakeEntity_interact(MGSSnakeEntity *self)
 {
     u128 point;
-    if (func_002D2D8C(&point, (u128)self->place)) {
+    if (mgsSnake_findPlayerPush(&point, self->place)) {
         Entity *target = getPlayer();
-        Node *node = (Node *)target->query(D_006FCFA0);
-        node->vt[0](node, Translate(point), 3);
+        ForcePart *force = (ForcePart *)target->query(D_006FCFA0);
+        force->push(Translate(point), 3);
     }
 }

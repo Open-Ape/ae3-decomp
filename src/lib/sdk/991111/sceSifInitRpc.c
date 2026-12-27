@@ -17,7 +17,7 @@ extern s32 D_006A1794;
 extern u32 D_0076A740[0x200];
 extern u8 D_0076AF40[0x800];
 extern u8 D_0076B740[0x800];
-extern RpcData D_0076BF40;
+extern RpcData _sif_rpc_data;
 
 s32 DIntr(void);
 s32 EIntr(void);
@@ -50,21 +50,21 @@ void sceSifInitRpc(u32 mode)
     sceSifInitCmd();
 
     DIntr();
-    D_0076BF40.pkt_table = UNCACHED(D_0076A740);
-    D_0076BF40.pkt_table_len = 32;
-    D_0076BF40.unused1 = 0;
-    D_0076BF40.unused2 = 0;
-    D_0076BF40.rdata_table = UNCACHED(D_0076AF40);
-    D_0076BF40.rdata_table_len = 32;
-    D_0076BF40.client_table = UNCACHED(D_0076B740);
-    D_0076BF40.client_table_len = 32;
-    D_0076BF40.rdata_table_idx = 0;
-    D_0076BF40.pid = 1;
+    _sif_rpc_data.pkt_table = UNCACHED(D_0076A740);
+    _sif_rpc_data.pkt_table_len = 32;
+    _sif_rpc_data.unused1 = 0;
+    _sif_rpc_data.unused2 = 0;
+    _sif_rpc_data.rdata_table = UNCACHED(D_0076AF40);
+    _sif_rpc_data.rdata_table_len = 32;
+    _sif_rpc_data.client_table = UNCACHED(D_0076B740);
+    _sif_rpc_data.client_table_len = 32;
+    _sif_rpc_data.rdata_table_idx = 0;
+    _sif_rpc_data.pid = 1;
 
-    sceSifAddCmdHandler(0x80000008, _request_end, &D_0076BF40);
-    sceSifAddCmdHandler(0x80000009, _request_bind, &D_0076BF40);
-    sceSifAddCmdHandler(0x8000000A, _request_call, &D_0076BF40);
-    sceSifAddCmdHandler(0x8000000C, _request_rdata, &D_0076BF40);
+    sceSifAddCmdHandler(0x80000008, _request_end, &_sif_rpc_data);
+    sceSifAddCmdHandler(0x80000009, _request_bind, &_sif_rpc_data);
+    sceSifAddCmdHandler(0x8000000A, _request_call, &_sif_rpc_data);
+    sceSifAddCmdHandler(0x8000000C, _request_rdata, &_sif_rpc_data);
     EIntr();
 
     if (sceSifGetReg(0x80000002))

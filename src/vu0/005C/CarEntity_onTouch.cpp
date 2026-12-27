@@ -1,5 +1,7 @@
 #include "game/entity/CarEntity.h"
 #include "m2c_ee_packed.h"
+#include "name_compare.h"
+#include "game/entity/parts.h"
 
 /* matching device: -mvu0-use-vf1-vf31 enables vector arithmetic. */
 typedef float Vec __attribute__((vector_size(16)));
@@ -9,18 +11,9 @@ register Vec unit asm("vf0");
 /* matching device: reuse vf3 for the normalized direction. The scale consumes it before the next call. */
 register Vec norm asm("vf3");
 
-static inline s32 equal(s128 a, s128 b)
-{
-    u64 mask = ~(u64)m2c_ee_ppach(0, m2c_ee_pceqw(a, b));
-    s32 result;
-    /* matching device: reduce four comparison lanes to one flag. */
-    asm("sltiu %0,%1,1" : "=r"(result) : "r"(mask));
-    return result;
-}
-
 struct Name {
     s128 lo, hi;
-    bool matches(const Name &n) const { return equal(lo, n.lo) && equal(hi, n.hi); }
+    bool matches(const Name &n) const { return sameName(lo, n.lo) && sameName(hi, n.hi); }
 };
 struct Matrix { s128 x, y, z, w; };
 /* matching device: a hit that is filled in with integer fields; vector fields change the order of the stores. */
@@ -34,13 +27,12 @@ struct HitWords {
 struct Slot { void (**vt)(Slot *, s32); };
 static inline bool isEmpty(const CarEntity *self)
 {
-    return equal(self->settings.touchMeaning.lo, 0) && equal(self->settings.touchMeaning.hi, 0);
+    return emptyName(self->settings.touchMeaning.lo) && emptyName(self->settings.touchMeaning.hi);
 }
 static inline bool matches(const CarEntity *self, const Name &n)
 {
-    return equal(self->settings.touchMeaning.lo, n.lo) && equal(self->settings.touchMeaning.hi, n.hi);
+    return sameName(self->settings.touchMeaning.lo, n.lo) && sameName(self->settings.touchMeaning.hi, n.hi);
 }
-struct Part { virtual void apply(Matrix *, s32); };
 
 #ifdef VERSION_SCPS_15096
 enum { NAMES = 9 };
@@ -56,13 +48,13 @@ struct Work {
 
 extern "C" {
 extern s64 D_006A2F28;
-extern s128 D_007170E0;
+extern s128 D_007170E0; /* "force" */
 extern const char D_007170F0[], D_00717100[], D_00717110[], D_00717128[];
 extern const char D_00717138[], D_00717148[], D_00717158[], D_00717168[], D_00717178[];
 void Octaword_fromText(Name *, const char *);
-s32 func_0037A8AC(Entity *);
-Vec func_0037A948();
-void func_00441F40(Matrix *);
+s32 entity_existsAndIsPlayer(Entity *);
+Vec getPlayerPosition();
+void Matrix_construct(Matrix *);
 }
 
 static inline Vec normal(Vec d)
@@ -79,7 +71,7 @@ extern "C" void CarEntity_onTouch(CarEntity *self, Entity *actor)
 {
     Work work;
     if (!self->settings.monkeyCar) {
-        if (func_0037A8AC(actor)) {
+        if (entity_existsAndIsPlayer(actor)) {
             Slot *trigger = (Slot *)&self->trigger;
             trigger->vt[0](trigger, 1);
             Name *key = (Name *)&self->settings.touchMeaning;
@@ -112,8 +104,8 @@ extern "C" void CarEntity_onTouch(CarEntity *self, Entity *actor)
 #endif
             Octaword_fromText(&work.names[NAMES - 1], D_007170F0);
             if (key->matches(work.names[NAMES - 1])) {
-                ((Part *)actor->query(D_007170E0))->apply((Matrix *)self->drag, 2);
-                func_00441F40(&work.temp);
+                ((ForcePart *)actor->query(D_007170E0))->push((Matrix *)self->drag, 2);
+                Matrix_construct(&work.temp);
                 s128 w = m2c_ee_pcpyud(0, m2c_ee_prot3w((s128)unit));
                 s128 y = m2c_ee_pcpyud(w, 0);
                 ((Matrix *)self->drag)->y = y;
@@ -147,8 +139,8 @@ extern "C" void CarEntity_onTouch(CarEntity *self, Entity *actor)
             msg->serial = serial;
             actor->onHit(self, 0, (const Hit *)msg);
         }
-    } else if (func_0037A8AC(actor)) {
-        Vec pos = func_0037A948();
+    } else if (entity_existsAndIsPlayer(actor)) {
+        Vec pos = getPlayerPosition();
         Vec d = __builtin_mips5900_vsub(15, pos, self->position, pos);
         norm = normal(d);
         Vec direction = __builtin_mips5900_vmulf(15, norm, 2.0f, d);

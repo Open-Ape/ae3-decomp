@@ -29,126 +29,127 @@ struct Menu {
 extern "C" {
 s32 sprintf(char *out, const char *format, ...);
 Name Octaword_fromText(const char *text);
-s32 func_00362178(const Name &name);
+s32 sound_play(const Name &name);
 /* matching device: the definition returns this value as a pointer. */
-s32 func_0038AA78(Pad *pad, s32 mode);
-void func_0038D9CC(void *ui, s32 flags);
-s32 func_0026CC60();
-void func_0026CD6C(f32 time);
-void func_002C0C24(void *ui, void *panel, s32 selected);
-s32 func_002C0C7C(void *ui, void *panel, s32 offset, s32 count);
-s32 func_002C0E40(void *ui, void *panel, s32 offset, s32 count);
-s32 func_002C1004(void *ui, void *panel, s32 offset, s32 count);
-s32 func_002C10E8(void *ui, void *header);
+s32 MenuKeys_get(Pad *pad, s32 mode);
+void Layout_setFlags(void *ui, s32 flags);
+s32 screenFade_isBusy();
+void screenFade_fromBlack(f32 time);
+void mgsHintScreen_setListFrame(void *ui, void *panel, s32 selected);
+s32 mgsHintScreen_openList(void *ui, void *panel, s32 offset, s32 count);
+s32 mgsHintScreen_closeList(void *ui, void *panel, s32 offset, s32 count);
+s32 mgsHintScreen_drawList(void *ui, void *panel, s32 offset, s32 count);
+s32 mgsHintScreen_openBorder(void *ui, void *header);
 /* matching device: called with the header too; the definition only uses the first argument. */
-s32 func_002C117C(void *ui, void *header);
+s32 mgsHintScreen_drawBorder(void *ui, void *header);
 /* matching device: called with a fourth argument that the definition does not use. */
-void func_002C11C8(void *ui, void *list, s32 selected, s32 flags);
-s32 func_002C11D8(void *ui, void *list, s32 selected);
-void func_002C1294(void *ui, void *tail);
-void func_002C12F4(Menu *menu);
-void func_002CF14C(const Name &name, s32 loop);
-void func_002CF1FC();
-s32 func_002CF258();
-void func_002D98F8();
-void func_002D9944();
-void func_002EB250();
-void func_002EB2E4();
-extern Pad D_00699D38;
+void mgsHintScreen_resetCursor(void *ui, void *list, s32 selected, s32 flags);
+s32 mgsHintScreen_drawCursor(void *ui, void *list, s32 selected);
+void mgsHintScreen_drawControls(void *ui, void *tail);
+void mgsHintScreen_chooseHint(Menu *menu);
+void mgsCodecScreen_startCall(const Name &name, s32 loop);
+void mgsCodecScreen_endCall();
+s32 mgsCodecScreen_isFinished();
+void mgsTitleMenu_stopMusic();
+void mgsTitleMenu_startMusic();
+void mgsStage_stopMusic();
+void mgsStage_startMusic();
+extern Pad menuKeys;
 }
 
-extern "C" void func_002C14AC(Menu *menu)
+/* Runs the hint screen for one frame: list, controls page, the radio talk of a hint and the way back. */
+extern "C" void mgsHintScreen_update(Menu *menu)
 {
     if (menu->state < 0)
         return;
     switch ((u16)menu->state) {
     case 0:
-        func_0038D9CC(menu->layerUi, 8);
-        if (func_002C10E8(menu->headerUi, menu->header)) {
+        Layout_setFlags(menu->layerUi, 8);
+        if (mgsHintScreen_openBorder(menu->headerUi, menu->header)) {
             menu->state++;
-            func_002C0C24(menu->panelUi, menu->panel, 0);
-            func_002C11C8(menu->listUi, menu->list, menu->selected, 0);
+            mgsHintScreen_setListFrame(menu->panelUi, menu->panel, 0);
+            mgsHintScreen_resetCursor(menu->listUi, menu->list, menu->selected, 0);
         }
         break;
     case 1:
-        func_002C117C(menu->headerUi, menu->header);
-        func_0038D9CC(menu->layerUi, 8);
-        if (func_002C0C7C(menu->panelUi, menu->panel, menu->offset, menu->count))
+        mgsHintScreen_drawBorder(menu->headerUi, menu->header);
+        Layout_setFlags(menu->layerUi, 8);
+        if (mgsHintScreen_openList(menu->panelUi, menu->panel, menu->offset, menu->count))
             menu->state++;
         break;
     case 2:
-        func_002C12F4(menu);
-        func_002C117C(menu->headerUi, menu->header);
-        func_0038D9CC(menu->layerUi, 8);
-        func_002C1004(menu->panelUi, menu->panel, menu->offset, menu->count);
-        func_002C11D8(menu->listUi, menu->list, menu->selected);
+        mgsHintScreen_chooseHint(menu);
+        mgsHintScreen_drawBorder(menu->headerUi, menu->header);
+        Layout_setFlags(menu->layerUi, 8);
+        mgsHintScreen_drawList(menu->panelUi, menu->panel, menu->offset, menu->count);
+        mgsHintScreen_drawCursor(menu->listUi, menu->list, menu->selected);
         break;
     case 3:
-        func_002C117C(menu->headerUi, menu->header);
-        func_0038D9CC(menu->layerUi, 8);
-        if (func_002C0E40(menu->panelUi, menu->panel, menu->offset, menu->count)) {
+        mgsHintScreen_drawBorder(menu->headerUi, menu->header);
+        Layout_setFlags(menu->layerUi, 8);
+        if (mgsHintScreen_closeList(menu->panelUi, menu->panel, menu->offset, menu->count)) {
             menu->state = menu->nextState;
-            func_002C0C24(menu->panelUi, menu->panel, 0);
-            func_002C11C8(menu->listUi, menu->list, menu->selected, 0);
+            mgsHintScreen_setListFrame(menu->panelUi, menu->panel, 0);
+            mgsHintScreen_resetCursor(menu->listUi, menu->list, menu->selected, 0);
         }
         break;
     case 4:
-        func_002C117C(menu->headerUi, menu->header);
-        func_0038D9CC(menu->layerUi, 8);
-        if (!func_0026CC60()) {
+        mgsHintScreen_drawBorder(menu->headerUi, menu->header);
+        Layout_setFlags(menu->layerUi, 8);
+        if (!screenFade_isBusy()) {
             if (menu->mode == 0)
-                func_002D98F8();
+                mgsTitleMenu_stopMusic();
             else if (menu->mode == 2)
-                func_002EB250();
+                mgsStage_stopMusic();
             char text[16];
             sprintf(text, "mgs_h%02d", (menu->selected + menu->offset) % 18);
-            func_002CF14C(Octaword_fromText(text), 1);
+            mgsCodecScreen_startCall(Octaword_fromText(text), 1);
             menu->state++;
         }
         break;
     case 5:
-        if (func_002CF258()) {
+        if (mgsCodecScreen_isFinished()) {
             menu->state++;
             menu->nextState = 1;
-            func_0026CD6C(0.3f);
-            func_002CF1FC();
+            screenFade_fromBlack(0.3f);
+            mgsCodecScreen_endCall();
         }
         break;
     case 6:
-        func_002C117C(menu->headerUi, menu->header);
-        func_0038D9CC(menu->layerUi, 8);
-        if (!func_0026CC60()) {
+        mgsHintScreen_drawBorder(menu->headerUi, menu->header);
+        Layout_setFlags(menu->layerUi, 8);
+        if (!screenFade_isBusy()) {
             menu->state = menu->nextState;
             if (menu->mode == 0)
-                func_002D9944();
+                mgsTitleMenu_startMusic();
             else if (menu->mode == 2)
-                func_002EB2E4();
+                mgsStage_startMusic();
         }
         break;
     case 7:
-        func_002C117C(menu->headerUi, menu->header);
-        func_0038D9CC(menu->layerUi, 8);
+        mgsHintScreen_drawBorder(menu->headerUi, menu->header);
+        Layout_setFlags(menu->layerUi, 8);
         menu->state++;
         break;
     case 8:
-        func_002C117C(menu->headerUi, menu->header);
-        func_0038D9CC(menu->layerUi, 8);
-        func_002C1294(menu->tailUi, menu->tail);
-        if (func_0038AA78(&D_00699D38, 0) == 5 || func_0038AA78(&D_00699D38, 0) == 6) {
+        mgsHintScreen_drawBorder(menu->headerUi, menu->header);
+        Layout_setFlags(menu->layerUi, 8);
+        mgsHintScreen_drawControls(menu->tailUi, menu->tail);
+        if (MenuKeys_get(&menuKeys, 0) == 5 || MenuKeys_get(&menuKeys, 0) == 6) {
             menu->nextState = 1;
             menu->state++;
-            func_00362178(Octaword_fromText("MGS_cansel"));
+            sound_play(Octaword_fromText("MGS_cansel"));
         }
         break;
     case 9:
-        func_002C117C(menu->headerUi, menu->header);
-        func_0038D9CC(menu->layerUi, 8);
+        mgsHintScreen_drawBorder(menu->headerUi, menu->header);
+        Layout_setFlags(menu->layerUi, 8);
         menu->state = menu->nextState;
         break;
     case 10:
-        func_002C117C(menu->headerUi, menu->header);
-        func_0038D9CC(menu->layerUi, 8);
-        if (!func_0026CC60())
+        mgsHintScreen_drawBorder(menu->headerUi, menu->header);
+        Layout_setFlags(menu->layerUi, 8);
+        if (!screenFade_isBusy())
             menu->state = -1;
         break;
     }

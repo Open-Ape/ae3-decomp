@@ -1,15 +1,16 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/objects/Seesaw.h"
 
 M2C_UNK EntityStateMachine_preDraw();
 
-void Seesaw_onPreDraw(void *arg0) {
-    M2C_FIELD(arg0, s128 *, 0xA0) = (s128) M2C_FIELD(arg0, s128 *, 0x110);
-    M2C_FIELD(arg0, s128 *, 0xB0) = (s128) M2C_FIELD(arg0, s128 *, 0x120);
-    M2C_FIELD(arg0, s128 *, 0xC0) = (s128) M2C_FIELD(arg0, s128 *, 0x130);
-    M2C_FIELD(arg0, s128 *, 0xD0) = (s128) M2C_FIELD(arg0, s128 *, 0x140);
-    M2C_FIELD(arg0, s128 *, 0xE0) = (s128) M2C_FIELD(arg0, s128 *, 0x150);
-    M2C_FIELD(arg0, s128 *, 0xF0) = (s128) M2C_FIELD(arg0, s128 *, 0x160);
-    M2C_FIELD(arg0, s128 *, 0x100) = (s128) M2C_FIELD(arg0, s128 *, 0x170);
-    EntityStateMachine_preDraw(M2C_FIELD(arg0, s32 *, 0x180));
+void Seesaw_onPreDraw(Seesaw *self) {
+    self->sample = (s128) self->unknown_110;
+    self->rows = (s128) self->unknown_120;
+    self->unknown_C0 = (s128) self->unknown_130;
+    self->unknown_D0 = (s128) self->unknown_140;
+    self->unknown_E0 = (s128) self->unknown_150;
+    self->unknown_F0 = (s128) self->unknown_160;
+    self->unknown_100 = (s128) self->unknown_170;
+    EntityStateMachine_preDraw((s32)self->member);
 }

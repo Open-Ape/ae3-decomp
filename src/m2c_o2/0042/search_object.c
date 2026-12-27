@@ -38,7 +38,7 @@ struct object {
 };
 
 void init_object(struct object *ob);
-const unsigned char *read_encoded_value_with_base_00426F30(unsigned char encoding, _Unwind_Ptr base, const unsigned char *p, _Unwind_Ptr *val);
+const unsigned char *read_encoded_value_with_base_fde(unsigned char encoding, _Unwind_Ptr base, const unsigned char *p, _Unwind_Ptr *val);
 _Unwind_Ptr base_from_object(unsigned char encoding, struct object *ob);
 int get_cie_encoding(const struct dwarf_cie *cie);
 const fde *linear_search_fdes(struct object *ob, const fde *this_fde, void *pc);
@@ -90,8 +90,8 @@ static inline const fde *binary_search_single_encoding_fdes(struct object *ob, v
         _Unwind_Ptr pc_begin, pc_range;
         const unsigned char *p;
 
-        p = read_encoded_value_with_base_00426F30(encoding, base, f->pc_begin, &pc_begin);
-        read_encoded_value_with_base_00426F30(encoding & 0x0F, 0, p, &pc_range);
+        p = read_encoded_value_with_base_fde(encoding, base, f->pc_begin, &pc_begin);
+        read_encoded_value_with_base_fde(encoding & 0x0F, 0, p, &pc_range);
 
         if ((_Unwind_Ptr)pc < pc_begin)
             hi = i;
@@ -116,8 +116,8 @@ static inline const fde *binary_search_mixed_encoding_fdes(struct object *ob, vo
         int encoding;
 
         encoding = get_fde_encoding(f);
-        p = read_encoded_value_with_base_00426F30(encoding, base_from_object(encoding, ob), f->pc_begin, &pc_begin);
-        read_encoded_value_with_base_00426F30(encoding & 0x0F, 0, p, &pc_range);
+        p = read_encoded_value_with_base_fde(encoding, base_from_object(encoding, ob), f->pc_begin, &pc_begin);
+        read_encoded_value_with_base_fde(encoding & 0x0F, 0, p, &pc_range);
 
         if ((_Unwind_Ptr)pc < pc_begin)
             hi = i;

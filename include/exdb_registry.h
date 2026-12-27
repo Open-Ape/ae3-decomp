@@ -2,7 +2,7 @@
 #define EXDB_REGISTRY_H
 
 /* The game's settings that are read from data files ("exdb", tables of values), for C. Two archives hold them: one for
-   the whole game, which is read at the start (func_00246738), and one for each stage (func_00246AD4). A table is read
+   the whole game, which is read at the start (configPool_loadGameTables), and one for each stage (configPool_loadStageTables). A table is read
    in three steps:
 
      exdbFiles()       where the data of each table lies in the archive, by the name of the table
@@ -41,26 +41,26 @@ typedef struct {
 extern s8 D_0072D418[], D_0072D420, D_0072D428, D_0072D430;
 extern LocalExdbAllocator D_007725D0;
 extern ExdbTables D_007725E0;
-extern u8 D_006AF000[];   /* the virtual table of LocalExdbAllocator */
+extern u8 LocalExdbAllocator_vtable[];   /* the virtual table of LocalExdbAllocator */
 extern char D_006EA750[]; /* "<unnamed>::LocalExdbAllocator::LocalExdbAllocator()" */
 extern char D_006EA788[]; /* "configpool" */
 
-s32 func_0036D498(void *map); /* sets up an empty map */
-s32 func_00505B90(void *map); /* the same */
-void func_00247364(void);     /* deletes exdbFiles() */
-void func_00247384(void);     /* deletes exdbTables() */
+s32 NameMap_construct(void *map); /* sets up an empty map */
+s32 ExdbTableMap_construct(void *map); /* the same */
+void configPool_destroyFileMap(void);     /* deletes exdbFiles() */
+void configPool_destroyTableMaps(void);     /* deletes exdbTables() */
 s32 atexit(void (*)(void));
-void *func_0036EDAC(s32 size, const char *name, const char *function);
+void *MemoryManager_allocate(s32 size, const char *name, const char *function);
 
 enum { EXDB_MEMORY = 0x24000 };
 
 static inline void *exdbFiles(void)
 {
     if (D_0072D430 == 0) {
-        func_0036D498(D_0072D418);
+        NameMap_construct(D_0072D418);
         /* matching device: keep the guard store before the remaining initialization, here and below. */
         *(volatile s8 *)&D_0072D430 = 1;
-        atexit(func_00247364);
+        atexit(configPool_destroyFileMap);
     }
     return D_0072D418;
 }
@@ -68,8 +68,8 @@ static inline void *exdbFiles(void)
 static inline LocalExdbAllocator *exdbAllocator(void)
 {
     if (D_0072D428 == 0) {
-        D_007725D0.table = D_006AF000;
-        D_007725D0.memory = func_0036EDAC(EXDB_MEMORY, D_006EA788, D_006EA750);
+        D_007725D0.table = LocalExdbAllocator_vtable;
+        D_007725D0.memory = MemoryManager_allocate(EXDB_MEMORY, D_006EA788, D_006EA750);
         *(volatile s8 *)&D_0072D428 = 1;
         D_007725D0.stageStart = 0;
         D_007725D0.used = 0;
@@ -80,11 +80,11 @@ static inline LocalExdbAllocator *exdbAllocator(void)
 static inline ExdbTables *exdbTables(void)
 {
     if (D_0072D420 == 0) {
-        func_00505B90(&D_007725E0.game);
-        func_00505B90(&D_007725E0.stage);
+        ExdbTableMap_construct(&D_007725E0.game);
+        ExdbTableMap_construct(&D_007725E0.stage);
         *(volatile s8 *)&D_0072D420 = 1;
         D_007725E0.gameComplete = 0;
-        atexit(func_00247384);
+        atexit(configPool_destroyTableMaps);
     }
     return &D_007725E0;
 }
@@ -99,8 +99,8 @@ typedef struct {
 
 extern s32 D_006EADA8[];
 s32 Octaword_fromText(ExdbName *, const char *);
-ExdbFile *func_0036D6F4(void *map, const ExdbName *);
-s32 func_0036D610(void *map, const ExdbName *, void *value);
+ExdbFile *NameMap_find(void *map, const ExdbName *);
+s32 NameMap_add(void *map, const ExdbName *, void *value);
 void *_Znwj(u32);
 
 /* Defines a function that reads one table and adds it to the registry. The game has one for each type of table; they
@@ -114,7 +114,7 @@ void *_Znwj(u32);
     { \
         ExdbName key; \
         Octaword_fromText((exdbFiles(), &key), name); \
-        ExdbFile *file = func_0036D6F4(D_0072D418, &key); \
+        ExdbFile *file = NameMap_find(D_0072D418, &key); \
         ExdbEntry *entry = _Znwj(sizeof(ExdbEntry)); \
         LocalExdbAllocator *allocator = exdbAllocator(); \
         entry->values = 0; \
@@ -129,9 +129,9 @@ void *_Znwj(u32);
         ExdbTables *tables = exdbTables(); \
         Octaword_fromText(&key, name); \
         if (tables->gameComplete) \
-            func_0036D610(&tables->stage, &key, entry); \
+            NameMap_add(&tables->stage, &key, entry); \
         else \
-            func_0036D610(&tables->game, &key, entry); \
+            NameMap_add(&tables->game, &key, entry); \
     }
 
 #endif

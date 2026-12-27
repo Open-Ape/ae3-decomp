@@ -1,0 +1,11 @@
+// The constructors of src/game/game/line_hit.cpp.
+_ZN7LineHitC2Eoofiih = 0x0028FE40; // type:func
+_ZN7LineHitC1Eoofiih = 0x0028FFB0; // type:func
+_ZN7LineHitC2Eooiih = 0x00290120; // type:func
+_ZN7LineHitC1Eooiih = 0x0029023C; // type:func
+_ZN7LineHitC2Eooiihf = 0x00290358; // type:func
+_ZN7LineHitC1Eooiihf = 0x002903B8; // type:func
+_ZN9NearWallsC2Eoiihf = 0x00290418; // type:func
+_ZN9NearWallsC1Eoiihf = 0x0029045C; // type:func
+_ZN13SinglePolygonC2EooPvih = 0x002904A0; // type:func
+_ZN13SinglePolygonC1EooPvih = 0x00290568; // type:func

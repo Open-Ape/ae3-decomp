@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_b_white_DragonParam_load, ExdbTable_b_white_DragonParam_vtable, Exdbb_white_DragonParam_constructWithAllocator, Exdbb_white_DragonParam_getTypeName)

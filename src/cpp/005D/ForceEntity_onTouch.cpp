@@ -7,7 +7,7 @@ void __throw_out_of_range(const char *);
 
 extern "C" char D_00718438[];
 /* list<int>::_M_create_node, out of line in the game */
-extern "C" void *func_005DBEE0(void *, const void *);
+extern "C" void *list_createNode_ForceTouch(void *, const void *);
 
 struct _List_node_base {
     _List_node_base *_M_next;
@@ -34,7 +34,7 @@ struct list {
     typedef _List_node<_Tp> _Node;
     typedef _List_iterator<_Tp> iterator;
     _Node *_M_node;
-    _Node *_M_create_node(const _Tp &__x) { return (_Node *)func_005DBEE0(this, &__x); }
+    _Node *_M_create_node(const _Tp &__x) { return (_Node *)list_createNode_ForceTouch(this, &__x); }
     iterator end() { return _M_node; }
     iterator insert(iterator __position, const _Tp &__x)
     {
@@ -70,16 +70,16 @@ struct vector {
 typedef vector<ForceEntitySegment *> Segments;
 typedef list<s32> Touched;
 
-extern "C" s32 func_0037A8AC(Entity *);
+extern "C" s32 entity_existsAndIsPlayer(Entity *);
 
 /* When the player touches a segment: notes its number and where the player is (vector::at range check). */
 extern "C" void ForceEntity_onTouch(ForceEntity *self, Entity *other, s32, s32 shape, u128 point)
 {
-    if (func_0037A8AC(other) == 0)
+    if (entity_existsAndIsPlayer(other) == 0)
         return;
     if (shape < self->firstShape)
         return;
     s32 n = shape - self->firstShape;
     ((Touched &)self->touched).push_back(n);
-    ((Segments &)self->segments).at(n)->touch = (simd::Vector)point;
+    ((Segments &)self->segments).at(n)->touch = point;
 }

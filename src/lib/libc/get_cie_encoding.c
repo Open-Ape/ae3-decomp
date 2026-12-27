@@ -12,9 +12,9 @@ struct dwarf_cie {
 };
 
 extern s32 strlen(const char *);
-extern const unsigned char *read_uleb128_00426EA0(const unsigned char *p, _Unwind_Word *val);
-extern const unsigned char *read_sleb128_00426ED8(const unsigned char *p, _Unwind_Sword *val);
-extern const unsigned char *read_encoded_value_with_base_00426F30(unsigned char encoding, _Unwind_Ptr base, const unsigned char *p, _Unwind_Ptr *val);
+extern const unsigned char *read_uleb128_fde(const unsigned char *p, _Unwind_Word *val);
+extern const unsigned char *read_sleb128_fde(const unsigned char *p, _Unwind_Sword *val);
+extern const unsigned char *read_encoded_value_with_base_fde(unsigned char encoding, _Unwind_Ptr base, const unsigned char *p, _Unwind_Ptr *val);
 
 int get_cie_encoding(struct dwarf_cie *cie)
 {
@@ -28,17 +28,17 @@ int get_cie_encoding(struct dwarf_cie *cie)
         return 0;
 
     p = aug + strlen((const char *)aug) + 1;
-    p = read_uleb128_00426EA0(p, &utmp);
-    p = read_sleb128_00426ED8(p, &stmp);
+    p = read_uleb128_fde(p, &utmp);
+    p = read_sleb128_fde(p, &stmp);
     p++;
 
     aug++;
-    p = read_uleb128_00426EA0(p, &utmp);
+    p = read_uleb128_fde(p, &utmp);
     while (1) {
         if (*aug == 'R')
             return *p;
         else if (*aug == 'P')
-            p = read_encoded_value_with_base_00426F30(*p & 0x7F, 0, p + 1, &dummy);
+            p = read_encoded_value_with_base_fde(*p & 0x7F, 0, p + 1, &dummy);
         else if (*aug == 'L')
             p++;
         else

@@ -23,7 +23,7 @@ import struct
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from symbols import function_sizes, named_addresses  # noqa: E402
+from symbols import ENTRY, function_sizes, named_addresses  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TEXT_VRAM, TEXT_OFFSET = 0x00100000, 0x1000
@@ -212,10 +212,11 @@ def main():
     if "--write" in sys.argv:
         path = ROOT / "config" / "symbol_addrs.txt"
         lines = path.read_text(encoding="utf-8").splitlines()
-        known = {re.split(r"\s*=", l)[0].strip() for l in lines if "=" in l}
+        entries = [m for m in map(ENTRY.match, lines) if m]
+        known, named = {m[1] for m in entries}, {int(m[2], 16) for m in entries}
         added = 0
         for address, (name, library, size, _) in sorted(matches.items()):
-            if name in known:
+            if name in known or address in named:
                 continue
             lines.append(f"{name} = 0x{address:08X}; // type:func size:0x{size:X} {library} (SDK, by code hash)")
             known.add(name)

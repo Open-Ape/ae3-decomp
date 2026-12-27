@@ -6,12 +6,12 @@ void *_Znwj(u32);
 typedef struct { s128 a, b; } Name;
 Name Octaword_fromText(const char *);
 void EntityState_construct_base(void *, const Name *);
-void func_003781D0(void *, void *);
-void func_0037A4D8(v4si *, f32, f32);
+void EntityState_changeTo(void *, void *);
+void cosineShake_getOffset(v4si *, f32, f32);
 void Timer_set(f32 *, f32);
 void Timer_advance(f32 *, f32);
-s32 func_00385310(s32);
-extern u8 VWaitingIdle_006B4CE8_vtable;
+s32 flags_getInStage(s32);
+extern u8 Draggable_VWaitingIdle_vtable;
 extern const char D_00717E20[];
 
 /* matching device: max.s */
@@ -26,16 +26,16 @@ void VFix_onUpdate(void *arg0) {
 
     Timer_advance(arg0 + 0x40, 1.0f);
     progress = M2C_FIELD(arg0, f32 *, 0x40);
-    func_0037A4D8(M2C_FIELD(arg0, void **, 0x14) + 0x270, progress,
+    cosineShake_getOffset(M2C_FIELD(arg0, void **, 0x14) + 0x270, progress,
                   EE_fminn(EE_fmaxx(1.0f - 2.0f * progress, 0.0f), 0.2f));
-    if (func_00385310(M2C_FIELD(arg0, s32 *, 0x14) + 0x10) == 0) {
+    if (flags_getInStage(M2C_FIELD(arg0, s32 *, 0x14) + 0x10) == 0) {
         if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), f32 *, 0x194) < 5.0f) {
             object = _Znwj(0x50);
             key = Octaword_fromText(D_00717E20);
             EntityState_construct_base(object, &key);
-            *object = &VWaitingIdle_006B4CE8_vtable;
+            *object = &Draggable_VWaitingIdle_vtable;
             Timer_set((f32 *)(object + 16), 0.0f);
-            func_003781D0(arg0, object);
+            EntityState_changeTo(arg0, object);
         }
     }
 }

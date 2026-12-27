@@ -4,20 +4,20 @@
 #include "m2c_macros.h"
 void _ZdlPv(void *);
 void *_Znwj(u32);
-void func_0025F5DC(void ***, s32);
+void I3dMotionHandle_construct(void ***, s32);
 typedef struct { s128 a, b; } Name;
 Name Octaword_fromText(const char *);
 void EntityState_construct_base(void *, const Name *);
-void func_003781D0(void *, void *);
+void EntityState_changeTo(void *, void *);
 void Timer_set(f32 *, f32);
 f32 Timer_get(f32 *);
 void Timer_subtract(f32 *, f32);
 void Timer_advance(f32 *, f32);
 f32 Timer_clamp(f32 *, f32, f32);
-void func_005D4F14(void ***);
-s128 func_005D59A4(void *, f32);
-extern f32 D_00635488;
-extern void *VWaitingIdle_006B4CE8_vtable;
+void I3dMotionHandle_destruct(void ***);
+s128 DraggableEntity_placeOnPath(void *, f32);
+extern f32 game_pictureTime;
+extern void *Draggable_VWaitingIdle_vtable;
 extern void *VFix_vtable;
 extern const char D_00717E18[];
 extern const char D_00717E20[];
@@ -55,7 +55,7 @@ void VDragging_onUpdate(void *self) {
         Timer_advance(timer, 1.0f);
         Timer_advance(state + 0x304, 1.0f);
         handle = _Znwj(4);
-        func_0025F5DC(handle, M2C_FIELD(state, s32 *, 0x310));
+        I3dMotionHandle_construct(handle, M2C_FIELD(state, s32 *, 0x310));
         object = *handle;
         limit = M2C_FIELD(*object, f32 (**)(void **), 0x18)(object);
         if (handle != NULL) {
@@ -68,10 +68,10 @@ void VDragging_onUpdate(void *self) {
         Timer_clamp(timer, 0.0f, limit);
         current = Timer_get(timer);
         secondHandle = _Znwj(4);
-        func_0025F5DC(secondHandle, M2C_FIELD(timer, s32 *, 0x10));
+        I3dMotionHandle_construct(secondHandle, M2C_FIELD(timer, s32 *, 0x10));
         secondObject = *secondHandle;
         updatedLimit = M2C_FIELD(*secondObject, f32 (**)(void **), 0x18)(secondObject);
-        func_005D4F14(secondHandle);
+        I3dMotionHandle_destruct(secondHandle);
         _ZdlPv(secondHandle);
         equal = 1;
         if (current != updatedLimit) {
@@ -81,10 +81,10 @@ void VDragging_onUpdate(void *self) {
     } else {
         otherState = M2C_FIELD(self, void **, 0x14);
         otherTimer = otherState + 0x300;
-        Timer_subtract(otherTimer, D_00635488);
+        Timer_subtract(otherTimer, game_pictureTime);
         Timer_advance(otherState + 0x304, 1.0f);
         otherHandle = _Znwj(4);
-        func_0025F5DC(otherHandle, M2C_FIELD(otherState, s32 *, 0x310));
+        I3dMotionHandle_construct(otherHandle, M2C_FIELD(otherState, s32 *, 0x310));
         otherObject = *otherHandle;
         otherLimit = M2C_FIELD(*otherObject, f32 (**)(void **), 0x18)(otherObject);
         if (otherHandle != NULL) {
@@ -97,7 +97,7 @@ void VDragging_onUpdate(void *self) {
         Timer_clamp(otherTimer, 0.0f, otherLimit);
     }
     Timer_set(&value, Timer_get(M2C_FIELD(self, void **, 0x14) + 0x300));
-    func_005D59A4(M2C_FIELD(self, void **, 0x14), value);
+    DraggableEntity_placeOnPath(M2C_FIELD(self, void **, 0x14), value);
     f32 progress = Timer_get(M2C_FIELD(self, void **, 0x14) + 0x304);
     finished = 1;
     if (!(progress >= 1.0f)) {
@@ -111,15 +111,15 @@ void VDragging_onUpdate(void *self) {
         next = _Znwj(0x50);
         name = Octaword_fromText(D_00717E20);
         EntityState_construct_base(next, &name);
-        *next = &VWaitingIdle_006B4CE8_vtable;
+        *next = &Draggable_VWaitingIdle_vtable;
         Timer_set((void *)next + 0x40, 0.0f);
-        func_003781D0(self, next);
+        EntityState_changeTo(self, next);
     } else if (atLimit != 0) {
         next = _Znwj(0x50);
         name = Octaword_fromText(D_00717E18);
         EntityState_construct_base(next, &name);
         *next = &VFix_vtable;
         Timer_set((void *)next + 0x40, 0.0f);
-        func_003781D0(self, next);
+        EntityState_changeTo(self, next);
     }
 }

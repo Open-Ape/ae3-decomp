@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 func_003C6F78(void);
+extern s32 sdpr2_getDebugOutput(void);
 extern s32 printf(const char *, ...);
 extern char D_00721BD0[]; /* "SDPR2 ERR OutOfRange (Under) !! %d\n" */
 extern char D_00721BF8[]; /* "SDPR2 ERR OutOfRange (Over) !! %d\n" */
@@ -30,12 +30,12 @@ extern SdPr2Ops *D_0069C0B8[];
 static inline s32 OutOfRange(s32 v, s32 min, s32 max)
 {
     if (v < min) {
-        if (func_003C6F78() == 1)
+        if (sdpr2_getDebugOutput() == 1)
             printf(D_00721BD0, v);
         return -1;
     }
     if (v > max) {
-        if (func_003C6F78() == 1)
+        if (sdpr2_getDebugOutput() == 1)
             printf(D_00721BF8, v);
         return -1;
     }
@@ -45,7 +45,7 @@ static inline s32 OutOfRange(s32 v, s32 min, s32 max)
 static inline s32 CheckFunc(void *p)
 {
     if (p == 0) {
-        if (func_003C6F78() == 1)
+        if (sdpr2_getDebugOutput() == 1)
             printf(D_00721C20);
         return -1;
     }
@@ -53,7 +53,7 @@ static inline s32 CheckFunc(void *p)
 }
 
 
-s32 func_003C9450(s32 slot, s32 value)
+s32 sdpr2_getSpeakerGains(s32 slot, s32 value)
 {
     SdPr2Ops *ops;
 
@@ -67,7 +67,7 @@ s32 func_003C9450(s32 slot, s32 value)
     return ops->fn2c(slot, value);
 }
 
-s32 func_003C9770(s32 slot, s32 a)
+s32 sdpr2_callModuleOneArgument(s32 slot, s32 a)
 {
     SdPr2Ops *ops;
 
@@ -81,7 +81,7 @@ s32 func_003C9770(s32 slot, s32 a)
     return ops->fn38(a);
 }
 
-s32 func_003C9958(s32 slot, s32 a, s32 b)
+s32 sdpr2_callModuleTwoArguments(s32 slot, s32 a, s32 b)
 {
     SdPr2Ops *ops;
 
@@ -95,7 +95,7 @@ s32 func_003C9958(s32 slot, s32 a, s32 b)
     return ops->fn3c(a, b);
 }
 
-s32 func_003C9B50(s32 slot, s32 a, s32 b, s32 c)
+s32 sdpr2_callModuleThreeArguments(s32 slot, s32 a, s32 b, s32 c)
 {
     SdPr2Ops *ops;
 
@@ -109,7 +109,7 @@ s32 func_003C9B50(s32 slot, s32 a, s32 b, s32 c)
     return ops->fn40(a, b, c);
 }
 
-f32 func_003C9F68(s32 slot)
+f32 sdpr2_getPitchRatio(s32 slot)
 {
     SdPr2Ops *ops;
 

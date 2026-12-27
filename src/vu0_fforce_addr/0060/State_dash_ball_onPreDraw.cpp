@@ -31,15 +31,15 @@ struct Matrix {
 
 
 extern "C" {
-s128 func_0044BD3C(f32, f32, f32, f32);
-f32 func_0044C39C(v4sf);
-f32 func_0044C3A8(v4sf);
-f32 func_0044C3B8(v4sf);
-s128 func_0044C3C8(s128, f32);
-v4sf func_0044C3DC(u128, u128);
+s128 simd_Vector_make(f32, f32, f32, f32);
+f32 simd_getX(v4sf);
+f32 simd_getY(v4sf);
+f32 simd_getZ(v4sf);
+s128 simd_withW(s128, f32);
+v4sf simd_multiplyQuaternions(u128, u128);
 f32 fastSin(f32);
 f32 fastCos(f32);
-Matrix *func_00359E74(Matrix *, u128);
+Matrix *Matrix_fromQuaternion(Matrix *, u128);
 }
 
 static inline u128 AxisAngle(u128 axis, f32 rad)
@@ -48,24 +48,24 @@ static inline u128 AxisAngle(u128 axis, f32 rad)
     f32 sn = fastSin(half);
     v4sf xyz = F(axis);
     u128 scaled = Q(__builtin_mips5900_vmulf(15, xyz, sn, xyz));
-    return func_0044C3C8(scaled, fastCos(half));
+    return simd_withW(scaled, fastCos(half));
 }
 
 static inline u128 Euler(u128 angle)
 {
-    u128 axis = (u128)func_0044BD3C(1.0f,0.0f,0.0f,0.0f);
-    u128 x = AxisAngle(axis, func_0044C39C(F(angle)));
-    axis = (u128)func_0044BD3C(0.0f,1.0f,0.0f,0.0f);
-    u128 y = AxisAngle(axis, func_0044C3A8(F(angle)));
-    axis = (u128)func_0044BD3C(0.0f,0.0f,1.0f,0.0f);
-    u128 z = AxisAngle(axis, func_0044C3B8(F(angle)));
-    return Q(func_0044C3DC(Q(func_0044C3DC(z, y)), x));
+    u128 axis = (u128)simd_Vector_make(1.0f,0.0f,0.0f,0.0f);
+    u128 x = AxisAngle(axis, simd_getX(F(angle)));
+    axis = (u128)simd_Vector_make(0.0f,1.0f,0.0f,0.0f);
+    u128 y = AxisAngle(axis, simd_getY(F(angle)));
+    axis = (u128)simd_Vector_make(0.0f,0.0f,1.0f,0.0f);
+    u128 z = AxisAngle(axis, simd_getZ(F(angle)));
+    return Q(simd_multiplyQuaternions(Q(simd_multiplyQuaternions(z, y)), x));
 }
 
 static inline Matrix Rotation(u128 q)
 {
     Matrix tmp;
-    return *func_00359E74(&tmp, q);
+    return *Matrix_fromQuaternion(&tmp, q);
 }
 
 
@@ -99,43 +99,43 @@ struct Registry {
 };
 
 extern "C" {
-extern u128 D_0071BBC0;
+extern u128 D_0071BBC0; /* "iDashBall" */
 extern char D_0071B4F8[], D_0071B500[];
-void func_00606C70(State_dash_ball *);
-void func_0037B08C(void *);
-Component *func_0037B2D4(void *, const char *);
-Matrix *func_004585E0(Matrix *, u128);
-v4sf *func_00441F70(Matrix *,const Matrix *, const Matrix *);
-s32 func_0037EE30(s32 *, Matrix *, s32);
-s32 func_0037EEF0(void *, u128);
-void func_00285774(s32, u128, f32, Actor *, s32);
+void State_dash_ball_findNextBalls(State_dash_ball *);
+void ValueInterfaceMap_preDraw(void *);
+Component *ValueInterfaceMap_get(void *, const char *);
+Matrix *matrix_setScaling(Matrix *, u128);
+v4sf *Matrix_multiply(Matrix *,const Matrix *, const Matrix *);
+s32 EntityModel_setExtraMatrix(s32 *, Matrix *, s32);
+s32 EntityModel_setPosition(void *, u128);
+void collision_addSphere(s32, u128, f32, Actor *, s32);
 int getPlayer();
-int func_0037E9BC(void *);
+int EntityModel_preDraw(void *);
 }
 
 static inline Matrix Translate(u128 p)
 {
     Matrix tmp;
-    return *func_004585E0(&tmp,p);
+    return *matrix_setScaling(&tmp,p);
 }
 
 static inline Matrix operator*(const Matrix &a, const Matrix &b)
 {
     Matrix r;
-    func_00441F70(&r,&a,&b);
+    Matrix_multiply(&r,&a,&b);
     return r;
 }
 
 extern "C" void State_dash_ball_onPreDraw(State_dash_ball *self)
 {
     if (!self->initialized)
-        func_00606C70(self);
+        State_dash_ball_findNextBalls(self);
     self->initialized++;
-    func_0037B08C(self->data);
-    Matrix m = Rotation(Euler(func_0037B2D4(self->data,D_0071B4F8)->vector)) * Translate(func_0037B2D4(self->data,D_0071B500)->vector);
-    func_0037EE30(self->model,&m,0);
-    func_0037EEF0(self->model,self->owner->position);
-    func_00285774(1,self->owner->position,self->size,self->owner,0);
+    ValueInterfaceMap_preDraw(self->data);
+    Matrix m = Rotation(Euler(ValueInterfaceMap_get(self->data,D_0071B4F8)->vector)) * Translate(ValueInterfaceMap_get(self->data,D_0071B500)->vector);
+    EntityModel_setExtraMatrix(self->model,&m,0);
+    EntityModel_setPosition(self->model,self->owner->position);
+    collision_addSphere(1,self->owner->position,self->size,self->owner,0);
     if (self->flag != 1) {
         State *state = ((Registry *)getPlayer())->lookup(D_0071BBC0);
         if (self->owner == state->owner) {
@@ -149,5 +149,5 @@ extern "C" void State_dash_ball_onPreDraw(State_dash_ball *self)
         }
     }
     self->flag = 0;
-    func_0037E9BC(self->model);
+    EntityModel_preDraw(self->model);
 }

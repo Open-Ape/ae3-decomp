@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_VehicleConfig_load, ExdbTable_VehicleConfig_vtable, ExdbVehicleConfig_constructWithAllocator, ExdbVehicleConfig_getTypeName)

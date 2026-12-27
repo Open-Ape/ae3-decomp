@@ -1,25 +1,16 @@
+#include "game/enemies/SkyGenerator.h"
 typedef struct Child { void (**vtable)(); } Child;
-typedef struct {
-    void *vtable;
-    char pad[0x10];
-    void *resource;
-    void *first, *second;
-    char body[0x80C];
-    Child *children[16];
-    int count;
-    void *storage;
-} Object;
 
-extern char D_006AB530[], D_006A65E8[], D_006AB480[];
-extern void func_00275C90(void *);
-extern void func_0018AA4C(void *);
-extern void func_0018AC68(void *);
-extern void func_0017CD94(void *);
+extern char SkyGenerator_vtable[], enemy_Action_vtable[], zak_gen_Process_vtable[];
+extern void Puppet_destruct(void *);
+extern void enemy_System_releaseAnimSequences(void *);
+extern void enemy_System_releaseClutSequences(void *);
+extern void ClutAnimation_destruct(void *);
 extern void EntityHandle_destruct(void *);
 extern void _ZdaPv(void *);
 extern void _ZdlPv(void *);
 
-static inline __attribute__((always_inline)) void destroy(Object *p)
+static inline __attribute__((always_inline)) void destroy(SkyGenerator *p)
 {
     int i;
     char *cursor;
@@ -27,9 +18,9 @@ static inline __attribute__((always_inline)) void destroy(Object *p)
     void *resource;
     char *base = (char *)p;
 
-    p->vtable = D_006AB530;
-    if (p->storage)
-        _ZdaPv(p->storage);
+    p->vtable = SkyGenerator_vtable;
+    if (p->capacity)
+        _ZdaPv(p->capacity);
     cursor = base;
     for (i = 0; i < 16; ++i) {
         child = *(Child **)(cursor + 0x82C);
@@ -37,37 +28,41 @@ static inline __attribute__((always_inline)) void destroy(Object *p)
         if (child)
             child->vtable[1](child);
     }
-    resource = p->resource;
+    resource = p->model;
     if (resource) {
-        func_00275C90(resource);
+        Puppet_destruct(resource);
         _ZdlPv(resource);
     }
-    if (p->first)
-        func_0018AA4C(p->first);
+    if (p->table)
+        enemy_System_releaseAnimSequences(p->table);
     if (p->second)
-        func_0018AC68(p->second);
-    func_0017CD94(base + 0x730);
-    func_0017CD94(base + 0x6D8);
-    func_0017CD94(base + 0x680);
+        enemy_System_releaseClutSequences(p->second);
+    ClutAnimation_destruct(base + 0x730);
+    ClutAnimation_destruct(base + 0x6D8);
+    ClutAnimation_destruct(base + 0x680);
     EntityHandle_destruct(base + 0x4B0);
-    *(void **)(base + 0x47C) = D_006A65E8;
-    *(void **)(base + 0x44C) = D_006A65E8;
-    *(void **)(base + 0x400) = D_006A65E8;
-    *(void **)(base + 0x370) = D_006A65E8;
-    p->vtable = D_006AB480;
+    *(void **)(base + 0x47C) = enemy_Action_vtable;
+    *(void **)(base + 0x44C) = enemy_Action_vtable;
+    *(void **)(base + 0x400) = enemy_Action_vtable;
+    *(void **)(base + 0x370) = enemy_Action_vtable;
+    p->vtable = zak_gen_Process_vtable;
 }
 
-void func_00196128(Object *p)
+/* Releases the path array, tracked projectiles, the puppet and other resources when destroying the generator as a base
+ * subobject. */
+void SkyGenerator_destruct_base(SkyGenerator *p)
 {
     destroy(p);
 }
 
-void func_00196230(Object *p)
+/* Deletes the list of members, the up to 16 robots that are still in its list, its model, animations and palettes. */
+void SkyGenerator_destruct(SkyGenerator *p)
 {
     destroy(p);
 }
 
-void func_00196338(Object *p)
+/* Destroys the sky generator and frees its storage on virtual deletion. */
+void SkyGenerator_delete(SkyGenerator *p)
 {
     destroy(p);
     _ZdlPv(p);

@@ -11,6 +11,8 @@
 - [../CONTRIBUTING.md](../CONTRIBUTING.md): quick start and rules
 - [contributing/workflow.md](contributing/workflow.md): how a change is checked, what counts as a match, what changes
   the generated code
+- [contributing/shared_structs.md](contributing/shared_structs.md): how the local structs of a class become one shared
+  declaration
 - [contributing/vu0_and_128bit.md](contributing/vu0_and_128bit.md): VU0 builtins, inline asm and 128-bit compares
 - [contributing/style.md](contributing/style.md): names and how they are found
 - [../src/README.md](../src/README.md): how the source tree is organised

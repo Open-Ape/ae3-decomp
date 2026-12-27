@@ -1,31 +1,33 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/entity/parts.h"
+#include "game/entity/LimitCameraEntity.h"
 
 typedef struct { s128 a, b; } Name;
 typedef float Vec __attribute__((vector_size(16)));
 typedef struct { Vec row[4]; } Matrix;
 void *_Znwj(u32);
-void func_001E0D74();
+void ScrollConsole_print();
 struct SHandle;
-struct SHandle *func_001E11E8();
-s32 func_0020B498();
-void func_0020B8F0();
-void func_0028572C();
-int func_003216BC();
-Matrix *func_00359E74(Matrix *, Vec);
-s32 func_003704E8();
+struct SHandle *scrollConsoles_find();
+s32 Camera_construct_base();
+void cameras_add();
+void collision_addBox();
+int playerCamera_find();
+Matrix *Matrix_fromQuaternion(Matrix *, Vec);
+s32 SHandle_h2p();
 s32 MessagePipe_takeText();
-void func_00441F40();
-s128 func_0044C3C8(s128, f32);
-extern M2C_UNK D_006B56F0;
-extern s128 D_00719340;
+void Matrix_construct();
+s128 simd_withW(s128, f32);
+extern M2C_UNK LimitCamera_vtable;
+extern s128 D_00719340; /* "MessagePipe" */
 extern char D_00719350;
 extern char D_00719360;
 extern char D_00719368;
 extern char D_00719388;
 extern char D_00719398;
 
-void LimitCameraEntity_preDraw(void *self)
+void LimitCameraEntity_preDraw(LimitCameraEntity *self)
 {
     /* matching device: align the local storage to a quadword. */
     u8 sp[0xA0] __attribute__((aligned(16)));
@@ -41,42 +43,42 @@ void LimitCameraEntity_preDraw(void *self)
     s128 *position;
     void *rows;
     void *param;
-    if ((M2C_FIELD(self, u8 *, 0x128)) == 0)
+    if ((*(u8 *)&self->started) == 0)
     {
-        M2C_FIELD(self, _Bool *, 0x128) = 1U;
-        owner = (void *)func_003216BC();
+        *(_Bool *)&self->started = 1U;
+        owner = (void *)playerCamera_find();
         object = _Znwj(0xA0);
-        *(Name *)sp = *(Name *)(self + 0x60);
-        func_0020B498(object, sp);
-        M2C_FIELD(object, M2C_UNK **, 0) = &D_006B56F0;
-        M2C_FIELD(self, void **, 0x12C) = object;
-        M2C_FIELD(object, s128 *, 0x30) = func_0044C3C8(M2C_FIELD(owner, s128 *, 0x30), 1.0f);
-        child = M2C_FIELD(self, void **, 0x12C);
-        M2C_FIELD(child, s128 *, 0x40) = func_0044C3C8(M2C_FIELD(owner, s128 *, 0x40), 1.0f);
-        func_0020B8F0(M2C_FIELD(self, void **, 0x12C));
+        *(Name *)sp = *(Name *)&self->settings.name;
+        Camera_construct_base(object, sp);
+        M2C_FIELD(object, M2C_UNK **, 0) = &LimitCamera_vtable;
+        self->camera = object;
+        M2C_FIELD(object, s128 *, 0x30) = simd_withW(M2C_FIELD(owner, s128 *, 0x30), 1.0f);
+        child = self->camera;
+        M2C_FIELD(child, s128 *, 0x40) = simd_withW(M2C_FIELD(owner, s128 *, 0x40), 1.0f);
+        cameras_add(self->camera);
     }
     key = D_00719340;
-    if (MessagePipe_takeText(M2C_FIELD(M2C_FIELD(self, void **, 0), s32 (**)(void *, s128), 8)(self, key), &D_00719350) != 0)
+    if (MessagePipe_takeText(((Entity *)self)->vtable->query((Entity *)self, key), &D_00719350) != 0)
     {
-        M2C_FIELD(self, _Bool *, 0x1DB) = 1U;
-        param = self + 0x10;
-        handle = func_003704E8(func_001E11E8(&D_00719360));
+        *(_Bool *)&self->sensor = 1U;
+        param = &self->name.lo;
+        handle = SHandle_h2p(scrollConsoles_find(&D_00719360));
         format = &D_00719368;
-        func_001E0D74(handle, format, param);
+        ScrollConsole_print(handle, format, param);
     }
-    else if (MessagePipe_takeText(M2C_FIELD(M2C_FIELD(self, void **, 0), s32 (**)(void *, s128), 8)(self, key), &D_00719388) != 0)
+    else if (MessagePipe_takeText(((Entity *)self)->vtable->query((Entity *)self, key), &D_00719388) != 0)
     {
-        M2C_FIELD(self, _Bool *, 0x1DB) = 0U;
-        param = self + 0x10;
-        handle = func_003704E8(func_001E11E8(&D_00719360));
+        *(_Bool *)&self->sensor = 0U;
+        param = &self->name.lo;
+        handle = SHandle_h2p(scrollConsoles_find(&D_00719360));
         format = &D_00719398;
-        func_001E0D74(handle, format, param);
+        ScrollConsole_print(handle, format, param);
     }
-    if (((M2C_FIELD(self, u8 *, 0x1D8)) != 0) && ((M2C_FIELD(self, u8 *, 0x1DB)) != 0))
+    if (((*(u8 *)&self->hasArea) != 0) && ((*(u8 *)&self->sensor) != 0))
     {
-        rotation = M2C_FIELD(self, Vec *, 0x100);
-        func_00441F40((Matrix *)(sp + 0x60));
-        rows = func_00359E74((Matrix *)(sp + 0x60), rotation);
+        rotation = *(Vec *)&self->areaRotation;
+        Matrix_construct((Matrix *)(sp + 0x60));
+        rows = Matrix_fromQuaternion((Matrix *)(sp + 0x60), rotation);
         {
             /* matching device: pin the first matrix row to t7. */
             register typeof(M2C_FIELD(sp, s128 *, 0x20)) value asm("t7") = M2C_FIELD(rows, s128 *, 0);
@@ -87,8 +89,8 @@ void LimitCameraEntity_preDraw(void *self)
 
         M2C_FIELD(sp, s128 *, 0x30) = M2C_FIELD(rows, s128 *, 0x10);
         M2C_FIELD(sp, s128 *, 0x40) = M2C_FIELD(rows, s128 *, 0x20);
-        position = &(M2C_FIELD(self, s128 *, 0x110));
+        position = &(*(s128 *)&self->areaScale);
         M2C_FIELD(sp, s128 *, 0x50) = M2C_FIELD(rows, s128 *, 0x30);
-        func_0028572C(1, M2C_FIELD(self, s128 *, 0xF0), &(M2C_FIELD(sp, s128 *, 0x20)), *position, self, 0);
+        collision_addBox(1, *(s128 *)&self->areaPosition, &(M2C_FIELD(sp, s128 *, 0x20)), *position, self, 0);
     }
 }

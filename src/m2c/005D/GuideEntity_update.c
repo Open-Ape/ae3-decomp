@@ -1,8 +1,8 @@
 #include "common.h"
-#include "m2c_macros.h"
+#include "game/entity/GuideEntity.h"
 
-extern f32 D_00635488;
+extern f32 game_pictureTime;
 
-void GuideEntity_update(void *arg0) {
-    M2C_FIELD(arg0, f32 *, 0x114) = (f32) (M2C_FIELD(arg0, f32 *, 0x114) + D_00635488);
+void GuideEntity_update(GuideEntity *self) {
+    self->time = (f32) (self->time + game_pictureTime);
 }

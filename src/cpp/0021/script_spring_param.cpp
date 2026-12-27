@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game/entity/parts.h"
 
 struct Key {
     s128 low, high;
@@ -35,36 +36,31 @@ static inline Words replaceX(Words v, f32 x)
     return __builtin_mips5900_ppacw(zw, xy);
 }
 
-/* Inferred from the 96-byte element copied by func_0037D024. */
+/* Inferred from the 96-byte element copied by SpringHolder_add. */
 struct Record {
     Key name;
     f32 first, second;
     Words a, b;
     u8 flag;
 };
-struct Owner;
-struct Manager {
-    virtual void slot0();
-    virtual void slot1();
-    virtual Owner *get(u128);
-};
+struct SpringHolderPart;
 struct lua_State;
 
 extern "C" {
 Key script_getName(lua_State *, int, const char *, const char *);
 u8 script_getFlag(lua_State *, int, const char *, u8);
 f32 script_getNumber(lua_State *, int, const char *, f32);
-Manager *func_0037D348();
-void func_0037D024(Owner *, const Record &);
-void func_0037AE24(Record *);
+Entity *getTrapSingle();
+void SpringHolder_add(SpringHolderPart *, const Record &);
+void SpringParam_construct(Record *);
 extern const char D_006E0AB8[], D_006E3010[], D_006E3020[], D_006E3028[], D_006E3030[], D_006E3038[];
-extern const u128 D_006E3000;
+extern const u128 D_006E3000; /* "iSpring" */
 }
 
 extern "C" s32 script_spring_param(lua_State *state)
 {
     Record data;
-    func_0037AE24(&data);
+    SpringParam_construct(&data);
     data.name = script_getName(state, 1, D_006E0AB8, 0);
     data.first = script_getNumber(state, 1, D_006E3010, data.first);
     data.second = script_getNumber(state, 1, D_006E3020, data.second);
@@ -95,6 +91,6 @@ extern "C" s32 script_spring_param(lua_State *state)
     f32 xb = script_getNumber(state, 1, D_006E3030, next);
     data.b = replaceX(data.b, xb);
     data.flag = script_getFlag(state, 1, D_006E3038, data.flag);
-    func_0037D024(func_0037D348()->get(D_006E3000), data);
+    SpringHolder_add((SpringHolderPart *)getTrapSingle()->query(D_006E3000), data);
     return 0;
 }

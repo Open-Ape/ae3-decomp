@@ -1,54 +1,65 @@
 typedef int (*Test)();
-extern int func_003BFBF8(void *, void *, void *, Test, Test);
-extern int func_003C1D18();
-extern int func_003BE9F0();
-extern int func_003C1F08();
-extern int func_003BE7E0();
-extern int func_003C1F58();
-extern int func_003BE890();
-extern int func_003C1E70();
-extern int func_003BE940();
-extern int func_003C2108();
-extern int func_003BF238();
-extern int func_003C2050();
-extern int func_003BF5F0();
-extern int func_003C2008();
-extern int func_003BEE20();
-extern int func_003BFF00();
-extern int func_003C0488();
+extern int i3d_queryModel(void *, void *, void *, Test, Test);
+extern int i3d_testBoxSphere();
+extern int i3d_queryTriangleSphere();
+extern int i3d_testBoxLine();
+extern int i3d_queryTriangleLine();
+extern int i3d_testBoxRay();
+extern int i3d_queryTriangleRay();
+extern int i3d_testBoxSegment();
+extern int i3d_queryTriangleSegment();
+extern int i3d_testBoxSphereAlongLine();
+extern int i3d_queryTriangleSphereAlongLine();
+extern int i3d_testBoxSphereAlongRay();
+extern int i3d_queryTriangleSphereAlongRay();
+extern int i3d_testBoxSphereAlongSegment();
+extern int i3d_queryTriangleSphereAlongSegment();
+extern int i3d_queryTriangleFirstContactAlongSegment();
+extern int i3d_queryTriangleFirstContactAlongRay();
 
-int func_003BFDE8(void *tree, void *query, void *handler) {
-    return func_003BFBF8(tree, query, handler, func_003C1D18, func_003BE9F0);
+/* Reports all triangles of a model that a sphere touches. */
+int i3d_queryModelSphere(void *tree, void *query, void *handler) {
+    return i3d_queryModel(tree, query, handler, i3d_testBoxSphere, i3d_queryTriangleSphere);
 }
 
-int func_003BFE10(void *tree, void *query, void *handler) {
-    return func_003BFBF8(tree, query, handler, func_003C1F08, func_003BE7E0);
+/* Reports all triangles of a model that an endless line goes through. */
+int i3d_queryModelLine(void *tree, void *query, void *handler) {
+    return i3d_queryModel(tree, query, handler, i3d_testBoxLine, i3d_queryTriangleLine);
 }
 
-int func_003BFE38(void *tree, void *query, void *handler) {
-    return func_003BFBF8(tree, query, handler, func_003C1F58, func_003BE890);
+/* Reports all triangles of a model that a ray hits. */
+int i3d_queryModelRay(void *tree, void *query, void *handler) {
+    return i3d_queryModel(tree, query, handler, i3d_testBoxRay, i3d_queryTriangleRay);
 }
 
-int func_003BFE60(void *tree, void *query, void *handler) {
-    return func_003BFBF8(tree, query, handler, func_003C1E70, func_003BE940);
+/* Reports all triangles of a model between two points; the game uses it for hits of lines against the ground and walls. */
+int i3d_queryModelSegment(void *tree, void *query, void *handler) {
+    return i3d_queryModel(tree, query, handler, i3d_testBoxSegment, i3d_queryTriangleSegment);
 }
 
-int func_003BFE88(void *tree, void *query, void *handler) {
-    return func_003BFBF8(tree, query, handler, func_003C2108, func_003BF238);
+/* Reports all triangles of a model that a sphere touches when it moves along an endless line. */
+int i3d_queryModelSphereAlongLine(void *tree, void *query, void *handler) {
+    return i3d_queryModel(tree, query, handler, i3d_testBoxSphereAlongLine, i3d_queryTriangleSphereAlongLine);
 }
 
-int func_003BFEB0(void *tree, void *query, void *handler) {
-    return func_003BFBF8(tree, query, handler, func_003C2050, func_003BF5F0);
+/* Reports all triangles of a model that a sphere touches when it moves from a point on without an end. */
+int i3d_queryModelSphereAlongRay(void *tree, void *query, void *handler) {
+    return i3d_queryModel(tree, query, handler, i3d_testBoxSphereAlongRay, i3d_queryTriangleSphereAlongRay);
 }
 
-int func_003BFED8(void *tree, void *query, void *handler) {
-    return func_003BFBF8(tree, query, handler, func_003C2008, func_003BEE20);
+/* Reports all triangles of a model that a sphere touches on its way between two points. */
+int i3d_queryModelSphereAlongSegment(void *tree, void *query, void *handler) {
+    return i3d_queryModel(tree, query, handler, i3d_testBoxSphereAlongSegment, i3d_queryTriangleSphereAlongSegment);
 }
 
-int func_003C09D8(void *tree, void *query, void *handler) {
-    return func_003BFBF8(tree, query, handler, func_003C2008, func_003BFF00);
+/* Reports the triangles that a sphere meets between two points, each with the time of the contact instead of that of
+ * passing the plane. */
+int i3d_queryModelFirstContactAlongSegment(void *tree, void *query, void *handler) {
+    return i3d_queryModel(tree, query, handler, i3d_testBoxSphereAlongSegment, i3d_queryTriangleFirstContactAlongSegment);
 }
 
-int func_003C0A00(void *tree, void *query, void *handler) {
-    return func_003BFBF8(tree, query, handler, func_003C2050, func_003C0488);
+/* Reports the triangles that a sphere meets on a ray, each with the time of the contact instead of that of passing the
+ * plane. */
+int i3d_queryModelFirstContactAlongRay(void *tree, void *query, void *handler) {
+    return i3d_queryModel(tree, query, handler, i3d_testBoxSphereAlongRay, i3d_queryTriangleFirstContactAlongRay);
 }

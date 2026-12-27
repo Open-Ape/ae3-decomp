@@ -27,12 +27,12 @@ static inline Vec4 operator+(Vec4 a, const Vec4 &b)
 }
 
 struct DbgDraw;
-extern "C" void func_002478EC(DbgDraw *) throw();
+extern "C" void DbgDraw_construct(DbgDraw *) throw();
 
-/* The debug-draw context: a function-local static built by func_002478EC on first use (guard D_0072C6C8). */
+/* The debug-draw context: a function-local static built by DbgDraw_construct on first use (guard D_0072C6C8). */
 struct DbgDraw {
     u8 data[0x10];
-    DbgDraw() { func_002478EC(this); }
+    DbgDraw() { DbgDraw_construct(this); }
 };
 
 inline DbgDraw &GetD_0072C6E0()
@@ -43,10 +43,10 @@ inline DbgDraw &GetD_0072C6E0()
 
 extern "C" {
 s32 isDebugDisplayOn() throw();
-void func_00379EF8(Vec4 *, u128, u8) throw();
+void EntityTransform_drawBox(Vec4 *, u128, u8) throw();
 f32 fastSin(f32) throw();
 f32 fastCos(f32) throw();
-void func_00247A9C(DbgDraw *, u128, u128, u128, u128) throw();
+void DbgDraw_addLine(DbgDraw *, u128, u128, u128, u128) throw();
 }
 
 static inline Vec4 rim(f32 angle, f32 r)
@@ -58,7 +58,7 @@ static inline Vec4 rim(f32 angle, f32 r)
 
 static inline void line(DbgDraw &d, const Vec4 &a, const Vec4 &ca, const Vec4 &b, const Vec4 &cb)
 {
-    func_00247A9C(&d, a.q, ca.q, b.q, cb.q);
+    DbgDraw_addLine(&d, a.q, ca.q, b.q, cb.q);
 }
 
 /* Debug view: the cylinder's wall as forty panels with a cross each, and the spokes of both ends. */
@@ -66,7 +66,7 @@ extern "C" void RoundCameraEntity_draw(RoundCameraEntity *self)
 {
     if (!isDebugDisplayOn())
         return;
-    func_00379EF8((Vec4 *)&self->settings.transform.position, Vec4(1.0f, 0.0f, 0.0f, 1.0f).q, 0);
+    EntityTransform_drawBox((Vec4 *)&self->settings.transform.position, Vec4(1.0f, 0.0f, 0.0f, 1.0f).q, 0);
     for (s32 i = 0; i < 40; i++) {
         f32 r = self->settings.touchRadius;
         f32 a = i * 0.15707962f;

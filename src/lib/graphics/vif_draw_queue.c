@@ -57,25 +57,25 @@ typedef union {
     u32 words[9];
 } Packet;
 
-Packet *func_003BBB50(Context *, Resource *, s32);
-char *func_003A9300(char *);
-u32 *func_003B57C0(u64 *, const void *, u8, u32);
-DmaTag *func_003B5890(DmaTag *, const s8 *, const DmaAddress *, const DmaAddress *, u32);
-void func_003B5900(Group *, u32 *, s32, u32, DmaAddress *, s8 *, u32, u8 *, s32, s32, u8, Context *, State *);
-void func_003B6740(Group *, u32 *, s32, u32, DmaAddress *, s8 *, u32, u8 *, Context *, State *);
+Packet *I3dMaterialPackets_get(Context *, Resource *, s32);
+char *I3dMeshGroup_getBoundingBox(char *);
+u32 *dmaPacket_addMeshStart(u64 *, const void *, u8, u32);
+DmaTag *dmaPacket_addLayerCalls(DmaTag *, const s8 *, const DmaAddress *, const DmaAddress *, u32);
+void i3d_queueDeformedMeshes(Group *, u32 *, s32, u32, DmaAddress *, s8 *, u32, u8 *, s32, s32, u8, Context *, State *);
+void i3d_queueRigidGroupSortedClipped(Group *, u32 *, s32, u32, DmaAddress *, s8 *, u32, u8 *, Context *, State *);
 
-s32 func_003A9270(char *);
-s32 func_003A9280(void *);
-void func_003BD368(void *, void *, void *);
-f32 func_003BAC00(void *, void *);
-u32 func_003B8840(u32 *, u32, s32, s32);
-s32 func_003B8898(void *, s32);
-void func_003BD690(void *, void *, void *);
-s32 func_003BA898(void *, void *);
+s32 I3dMeshGroup_getMeshesBegin(char *);
+s32 I3dMeshGroup_getMeshesEnd(void *);
+void vu0_transformVector(void *, void *, void *);
+f32 I3dPreparedCamera_getDepth(void *, void *);
+u32 DrawQueue_beginUnalignedPacketWithSetup(u32 *, u32, s32, s32);
+s32 DrawQueue_endUnalignedPacketWithSetup(void *, s32);
+void vu0_multiplyMatrices(void *, void *, void *);
+s32 I3dPreparedCamera_testBox(void *, void *);
 
 /* matching device: the last word is declared with 32 bits here; the definition takes 64 and uses the low half. */
-extern u64 *func_003AFD98(u64 *, u16, u8, s64, u32, s32);
-extern void func_003BD2E0(u32 *, const void *);
+extern u64 *dmaPacket_addTag(u64 *, u16, u8, s64, u32, s32);
+extern void vu0_copyVector(u32 *, const void *);
 
 /* Emit one DMA CALL tag with no VIF commands. */
 static inline DmaTag *tag(DmaTag *packet, u32 address)
@@ -85,7 +85,7 @@ static inline DmaTag *tag(DmaTag *packet, u32 address)
     return packet + 1;
 }
 
-/* Pair enabled addresses as in func_003B5890. */
+/* Pair enabled addresses as in dmaPacket_addLayerCalls. */
 static inline DmaTag *links(DmaTag *packet, const s8 *indices, const DmaAddress *first,
                             const DmaAddress *second, u32 count)
 {
@@ -112,16 +112,16 @@ static inline u32 depthKey(f32 depth)
     return copy ^ (sign | 0x80000000);
 }
 
-/* Inlined form of the control upload in func_003B57C0. */
+/* Inlined form of the control upload in dmaPacket_addMeshStart. */
 static inline DmaTag *control(DmaTag *packet, const void *source, u8 clipping, u32 value)
 {
-    u32 cursor = (u32)func_003AFD98((u64 *)packet, 4, 0x10, 0, 0x01000101, 0x6C038000);
+    u32 cursor = (u32)dmaPacket_addTag((u64 *)packet, 4, 0x10, 0, 0x01000101, 0x6C038000);
     u32 *words = (u32 *)cursor;
     DmaTag *header = (DmaTag *)cursor;
     header->words[0] = 0x190;
     header->words[1] = 0x3F4;
     header->words[2] = 0x3F2;
-    func_003BD2E0(words + 4, source);
+    vu0_copyVector(words + 4, source);
     words[8] = 0;
     words[9] = clipping ? 0x8000 : 0;
     words[10] = 0;
@@ -134,22 +134,22 @@ static inline DmaTag *control(DmaTag *packet, const void *source, u8 clipping, u
     return (DmaTag *)cursor;
 }
 
-void func_003B62C0(Group *obj, u32 *queue, s32 index, u32 address, DmaAddress *targets, s8 *map, u32 n,
+void i3d_queueRigidGroupClipped(Group *obj, u32 *queue, s32 index, u32 address, DmaAddress *targets, s8 *map, u32 n,
                    u8 *special, Context *ctx, State *state)
 {
     Matrix matrix;
-    Entry *it = (Entry *)func_003A9270((char *)obj);
-    Entry *end = (Entry *)func_003A9280(obj);
+    Entry *it = (Entry *)I3dMeshGroup_getMeshesBegin((char *)obj);
+    Entry *end = (Entry *)I3dMeshGroup_getMeshesEnd(obj);
     u8 *source = state->source;
-    DmaTag *packet = (DmaTag *)func_003B8840(queue, 0, 0, index);
+    DmaTag *packet = (DmaTag *)DrawQueue_beginUnalignedPacketWithSetup(queue, 0, 0, index);
     packet = tag(packet, address);
     /* matching device: keep the camera in s7 across the clipping calls. */
     register void *cam asm("$23") = ctx->camera;
     do {
         s32 result = 2;
         if (special != it->part->matrix) {
-            func_003BD690(matrix, state->transform, it->part->matrix);
-            result = func_003BA898(cam, matrix);
+            vu0_multiplyMatrices(matrix, state->transform, it->part->matrix);
+            result = I3dPreparedCamera_testBox(cam, matrix);
             if (!result)
                 continue;
         }
@@ -158,44 +158,44 @@ void func_003B62C0(Group *obj, u32 *queue, s32 index, u32 address, DmaAddress *t
         packet = control(packet, source, result == 2, data->value);
         packet = links(packet, map, targets, data->links, n);
     } while (++it != end);
-    func_003B8898(queue, (s32)packet);
+    DrawQueue_endUnalignedPacketWithSetup(queue, (s32)packet);
 }
 
-void func_003B6508(Group *obj, u32 *queue, s32 index, u32 address, DmaAddress *targets, s8 *map, u32 n,
+void i3d_queueRigidGroupSorted(Group *obj, u32 *queue, s32 index, u32 address, DmaAddress *targets, s8 *map, u32 n,
                   Context *ctx, State *state)
 {
     Vec4 pos;
-    Entry *it = (Entry *)func_003A9270((char *)obj);
-    Entry *end = (Entry *)func_003A9280(obj);
+    Entry *it = (Entry *)I3dMeshGroup_getMeshesBegin((char *)obj);
+    Entry *end = (Entry *)I3dMeshGroup_getMeshesEnd(obj);
     u8 *source = state->source;
     void *cam = ctx->camera;
     do {
-        func_003BD368(pos, state->transform, it->part->matrix + 0x30);
-        f32 depth = func_003BAC00(cam, pos);
-        DmaTag *packet = (DmaTag *)func_003B8840(queue, depthKey(depth), 0, index);
+        vu0_transformVector(pos, state->transform, it->part->matrix + 0x30);
+        f32 depth = I3dPreparedCamera_getDepth(cam, pos);
+        DmaTag *packet = (DmaTag *)DrawQueue_beginUnalignedPacketWithSetup(queue, depthKey(depth), 0, index);
         Data *data = it->data;
         packet = tag(packet, address);
         packet = tag(packet, data->address);
         packet = control(packet, source, 0, data->value);
         packet = links(packet, map, targets, data->links, n);
-        func_003B8898(queue, (s32)packet);
+        DrawQueue_endUnalignedPacketWithSetup(queue, (s32)packet);
     } while (++it != end);
 }
 
-void func_003B6FE0(Group *obj, u32 *queue, s32 index, u32 address, DmaAddress *targets, s8 *map, u32 n,
+void i3d_queueSingleBoneGroupClipped(Group *obj, u32 *queue, s32 index, u32 address, DmaAddress *targets, s8 *map, u32 n,
                   Context *ctx, State *state)
 {
     Matrix matrix;
-    Entry *it = (Entry *)func_003A9270((char *)obj);
-    Entry *end = (Entry *)func_003A9280(obj);
+    Entry *it = (Entry *)I3dMeshGroup_getMeshesBegin((char *)obj);
+    Entry *end = (Entry *)I3dMeshGroup_getMeshesEnd(obj);
     u8 *source = state->source;
-    DmaTag *packet = (DmaTag *)func_003B8840(queue, 0, 0, index);
+    DmaTag *packet = (DmaTag *)DrawQueue_beginUnalignedPacketWithSetup(queue, 0, 0, index);
     packet = tag(packet, address);
     void *cam = ctx->camera;
     do {
         s32 result;
-        func_003BD690(matrix, state->view, it->part->matrix);
-        result = func_003BA898(cam, matrix);
+        vu0_multiplyMatrices(matrix, state->view, it->part->matrix);
+        result = I3dPreparedCamera_testBox(cam, matrix);
         if (!result)
             continue;
         Data *data = it->data;
@@ -203,36 +203,36 @@ void func_003B6FE0(Group *obj, u32 *queue, s32 index, u32 address, DmaAddress *t
         packet = control(packet, source, result == 2, data->value);
         packet = links(packet, map, targets, data->links, n);
     } while (++it != end);
-    func_003B8898(queue, (s32)packet);
+    DrawQueue_endUnalignedPacketWithSetup(queue, (s32)packet);
 }
 
-void func_003B7220(Group *obj, u32 *queue, s32 index, u32 address, DmaAddress *targets, s8 *map, u32 n,
+void i3d_queueSingleBoneGroupSorted(Group *obj, u32 *queue, s32 index, u32 address, DmaAddress *targets, s8 *map, u32 n,
                   Context *ctx, State *state)
 {
     Vec4 pos;
-    Entry *it = (Entry *)func_003A9270((char *)obj);
-    Entry *end = (Entry *)func_003A9280(obj);
+    Entry *it = (Entry *)I3dMeshGroup_getMeshesBegin((char *)obj);
+    Entry *end = (Entry *)I3dMeshGroup_getMeshesEnd(obj);
     u8 *source = state->source;
     void *cam = ctx->camera;
     do {
-        func_003BD368(pos, state->view, it->part->matrix + 0x30);
-        f32 depth = func_003BAC00(cam, pos);
-        DmaTag *packet = (DmaTag *)func_003B8840(queue, depthKey(depth), 0, index);
+        vu0_transformVector(pos, state->view, it->part->matrix + 0x30);
+        f32 depth = I3dPreparedCamera_getDepth(cam, pos);
+        DmaTag *packet = (DmaTag *)DrawQueue_beginUnalignedPacketWithSetup(queue, depthKey(depth), 0, index);
         Data *data = it->data;
         packet = tag(packet, address);
         packet = tag(packet, data->address);
         packet = control(packet, source, 0, data->value);
         packet = links(packet, map, targets, data->links, n);
-        func_003B8898(queue, (s32)packet);
+        DrawQueue_endUnalignedPacketWithSetup(queue, (s32)packet);
     } while (++it != end);
 }
 
-void func_003B7460(Group *obj, u32 *queue, s32 index, u32 address, DmaAddress *targets, s8 *map, u32 n,
+void i3d_queueSingleBoneGroupSortedClipped(Group *obj, u32 *queue, s32 index, u32 address, DmaAddress *targets, s8 *map, u32 n,
                   Context *ctx, State *state)
 {
     Matrix matrix;
-    Entry *it = (Entry *)func_003A9270((char *)obj);
-    Entry *end = (Entry *)func_003A9280(obj);
+    Entry *it = (Entry *)I3dMeshGroup_getMeshesBegin((char *)obj);
+    Entry *end = (Entry *)I3dMeshGroup_getMeshesEnd(obj);
     u8 *source = state->source;
     u8 *view = state->view;
     void *cam = ctx->camera;
@@ -242,8 +242,8 @@ void func_003B7460(Group *obj, u32 *queue, s32 index, u32 address, DmaAddress *t
         DmaTag *packet;
         Data *data;
         s32 result;
-        func_003BD690(matrix, view, it->part->matrix);
-        result = func_003BA898(cam, matrix);
+        vu0_multiplyMatrices(matrix, view, it->part->matrix);
+        result = I3dPreparedCamera_testBox(cam, matrix);
         if (__builtin_expect(result != 0, 1))
             goto draw;
         ++it;
@@ -252,14 +252,14 @@ void func_003B7460(Group *obj, u32 *queue, s32 index, u32 address, DmaAddress *t
             return;
         continue;
     draw:
-        depth = func_003BAC00(cam, &matrix[12]);
-        packet = (DmaTag *)func_003B8840(queue, depthKey(depth), 0, index);
+        depth = I3dPreparedCamera_getDepth(cam, &matrix[12]);
+        packet = (DmaTag *)DrawQueue_beginUnalignedPacketWithSetup(queue, depthKey(depth), 0, index);
         data = it->data;
         packet = tag(packet, address);
         packet = tag(packet, data->address);
         packet = control(packet, source, result == 2, data->value);
         packet = links(packet, map, targets, data->links, n);
-        func_003B8898(queue, (s32)packet);
+        DrawQueue_endUnalignedPacketWithSetup(queue, (s32)packet);
         ++it;
         goto next;
     } while (1);
@@ -279,7 +279,7 @@ static inline s32 useBatch(s32 flags, State *state)
     return enabled;
 }
 
-void func_003B5048(Context *ctx, Group *begin, Group *end, u8 *special, s32 initial, s32 flags, State *state)
+void i3d_queueRigidMeshes(Context *ctx, Group *begin, Group *end, u8 *special, s32 initial, s32 flags, State *state)
 {
     /* matching device: move the initial group to a0 before testing the flags. */
     register Group *first asm("$4") = begin;
@@ -292,11 +292,11 @@ void func_003B5048(Context *ctx, Group *begin, Group *end, u8 *special, s32 init
         s32 mode = initial;
         u8 *ref = special;
         if (mode == 2) {
-            u8 *current = *(u8 **)func_003A9300((char *)p);
+            u8 *current = *(u8 **)I3dMeshGroup_getBoundingBox((char *)p);
             if (ref != current) {
                 ref = current;
-                func_003BD690(matrix, state->transform, current);
-                mode = func_003BA898(ctx->camera, matrix);
+                vu0_multiplyMatrices(matrix, state->transform, current);
+                mode = I3dPreparedCamera_testBox(ctx->camera, matrix);
                 if (mode)
                     goto draw;
                 if (++p == end)
@@ -307,7 +307,7 @@ void func_003B5048(Context *ctx, Group *begin, Group *end, u8 *special, s32 init
     draw:
         item = p->item;
         Resource *resource = &state->root->children->children[item->index];
-        Packet *info = func_003BBB50(ctx, resource, state->fieldA8);
+        Packet *info = I3dMaterialPackets_get(ctx, resource, state->fieldA8);
         u32 count = (resource->children->count << 8) >> 8;
         u32 *queue = info->queue;
         s8 *map = item->map;
@@ -317,35 +317,35 @@ void func_003B5048(Context *ctx, Group *begin, Group *end, u8 *special, s32 init
         if (!active) {
             if (!info->sorted) {
                 if (mode == 1) {
-                    Entry *it = (Entry *)func_003A9270((char *)p);
-                    Entry *last = (Entry *)func_003A9280(p);
+                    Entry *it = (Entry *)I3dMeshGroup_getMeshesBegin((char *)p);
+                    Entry *last = (Entry *)I3dMeshGroup_getMeshesEnd(p);
                     u8 *source = state->source;
-                    DmaTag *packet = (DmaTag *)func_003B8840(queue, 0, 0, index);
+                    DmaTag *packet = (DmaTag *)DrawQueue_beginUnalignedPacketWithSetup(queue, 0, 0, index);
                     packet = tag(packet, address);
                     do {
                         Data *data = it->data;
                         packet = tag(packet, data->address);
-                        packet = (DmaTag *)func_003B57C0((u64 *)packet, source, 0, data->value);
-                        packet = func_003B5890(packet, map, targets, data->links, count);
+                        packet = (DmaTag *)dmaPacket_addMeshStart((u64 *)packet, source, 0, data->value);
+                        packet = dmaPacket_addLayerCalls(packet, map, targets, data->links, count);
                     } while (++it != last);
-                    func_003B8898(queue, (s32)packet);
+                    DrawQueue_endUnalignedPacketWithSetup(queue, (s32)packet);
                 } else {
-                    func_003B62C0(p, queue, index, address, targets, map, count, ref, ctx, state);
+                    i3d_queueRigidGroupClipped(p, queue, index, address, targets, map, count, ref, ctx, state);
                 }
             } else if (mode == 1) {
-                func_003B6508(p, queue, index, address, targets, map, count, ctx, state);
+                i3d_queueRigidGroupSorted(p, queue, index, address, targets, map, count, ctx, state);
             } else {
-                func_003B6740(p, queue, index, address, targets, map, count, ref, ctx, state);
+                i3d_queueRigidGroupSortedClipped(p, queue, index, address, targets, map, count, ref, ctx, state);
             }
         } else {
-            func_003B5900(p, queue, index, address, targets, map, count, ref, mode, flags, info->sorted != 0, ctx, state);
+            i3d_queueDeformedMeshes(p, queue, index, address, targets, map, count, ref, mode, flags, info->sorted != 0, ctx, state);
         }
         if (++p == end)
             return;
     } while (1);
 }
 
-void func_003B5508(Context *ctx, Group *begin, Group *end, s32 mode, s32 flags, State *st)
+void i3d_queueSingleBoneMeshes(Context *ctx, Group *begin, Group *end, s32 mode, s32 flags, State *st)
 {
     /* matching device: keep the draw state in s4 and the initial group in a0. */
     register State *state asm("$20") = st;
@@ -356,7 +356,7 @@ void func_003B5508(Context *ctx, Group *begin, Group *end, s32 mode, s32 flags, 
     do {
         Item *item = p->item;
         Resource *resource = &state->root->children->children[item->index];
-        Packet *info = func_003BBB50(ctx, resource, state->fieldA8);
+        Packet *info = I3dMaterialPackets_get(ctx, resource, state->fieldA8);
         s8 *map = item->map;
         u32 count = (resource->children->count << 8) >> 8;
         u32 *queue = info->queue;
@@ -366,31 +366,31 @@ void func_003B5508(Context *ctx, Group *begin, Group *end, s32 mode, s32 flags, 
         if (!active) {
             if (!info->sorted) {
                 if (mode == 1) {
-                    Entry *it = (Entry *)func_003A9270((char *)p);
-                    Entry *last = (Entry *)func_003A9280(p);
+                    Entry *it = (Entry *)I3dMeshGroup_getMeshesBegin((char *)p);
+                    Entry *last = (Entry *)I3dMeshGroup_getMeshesEnd(p);
                     u8 *source = state->source;
                     /* matching device: move the queue into a0 before the index into a3. */
                     register u32 *q asm("$4") = queue;
                     asm("");
-                    DmaTag *packet = (DmaTag *)func_003B8840(q, 0, 0, index);
+                    DmaTag *packet = (DmaTag *)DrawQueue_beginUnalignedPacketWithSetup(q, 0, 0, index);
                     packet = tag(packet, address);
                     do {
                         Data *data = it->data;
                         packet = tag(packet, data->address);
-                        packet = (DmaTag *)func_003B57C0((u64 *)packet, source, 0, data->value);
-                        packet = func_003B5890(packet, map, targets, data->links, count);
+                        packet = (DmaTag *)dmaPacket_addMeshStart((u64 *)packet, source, 0, data->value);
+                        packet = dmaPacket_addLayerCalls(packet, map, targets, data->links, count);
                     } while (++it != last);
-                    func_003B8898(queue, (s32)packet);
+                    DrawQueue_endUnalignedPacketWithSetup(queue, (s32)packet);
                 } else {
-                    func_003B6FE0(p, queue, index, address, targets, map, count, ctx, state);
+                    i3d_queueSingleBoneGroupClipped(p, queue, index, address, targets, map, count, ctx, state);
                 }
             } else if (mode == 1) {
-                func_003B7220(p, queue, index, address, targets, map, count, ctx, state);
+                i3d_queueSingleBoneGroupSorted(p, queue, index, address, targets, map, count, ctx, state);
             } else {
-                func_003B7460(p, queue, index, address, targets, map, count, ctx, state);
+                i3d_queueSingleBoneGroupSortedClipped(p, queue, index, address, targets, map, count, ctx, state);
             }
         } else {
-            func_003B5900(p, queue, index, address, targets, map, count, 0, mode, flags, info->sorted != 0, ctx, state);
+            i3d_queueDeformedMeshes(p, queue, index, address, targets, map, count, 0, mode, flags, info->sorted != 0, ctx, state);
         }
         if (++p == end)
             return;

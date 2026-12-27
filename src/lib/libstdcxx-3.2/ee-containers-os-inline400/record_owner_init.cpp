@@ -7,5 +7,5 @@ extern template RecordPointers::vector(const allocator_type&);
 extern template allocator<Record002678C4*>::~allocator() throw();
 }
 
-#define AE3_RECORD_OWNER_INIT func_0027F0F4
+#define AE3_RECORD_OWNER_INIT Scene_construct_base
 #include "record_owner_init.inc"

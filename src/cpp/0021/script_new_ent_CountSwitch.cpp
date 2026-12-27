@@ -18,7 +18,7 @@ extern "C" {
 Key Octaword_fromText(const char *) throw();
 Key script_getName(void *, int, const char *, const char *);
 f32 script_getNumber(void *, int, const char *, f32);
-void func_004E0F00(void *);
+void CounterSwitchEntitySettings_construct(void *);
 void *CounterSwitchEntity_create(void *);
 extern char D_006E1B50[];
 extern char D_006E1D38[];
@@ -31,7 +31,7 @@ extern char D_006E0AF0[];
 void script_new_ent_CountSwitch(void *state, const char *a, const char *b, const char *c) {
     u8 data[0x120];
 
-    func_004E0F00(data);
+    CounterSwitchEntitySettings_construct(data);
     FIELD(Key, 0x20) = Octaword_fromText(a);
     FIELD(Key, 0x40) = Octaword_fromText(b);
     FIELD(Key, 0x60) = Octaword_fromText(c);

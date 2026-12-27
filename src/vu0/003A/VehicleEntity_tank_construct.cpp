@@ -45,11 +45,11 @@ struct Matrix {
     Matrix() throw();
 };
 
-struct B_0039FEC8 {
+struct RigidBody {
     u128 pos, dir, m[4], n[4], a[3], b[3];
     int id;
     f32 speed, range;
-    B_0039FEC8() throw();
+    RigidBody() throw();
 };
 
 struct Model;
@@ -70,32 +70,32 @@ extern Name D_0071F930;
 extern Name D_0071F950;
 extern Name D_0071F970;
 extern Name D_0071F990;
-extern s32 D_00649D60;
-extern void *D_006B7400[];
-void func_003A0038(void *, f32, f32, f32, f32) throw();
-void ***func_00281870(void) throw();
-s32 func_00281994(void ***) throw();
-Model *func_0027F8CC(s32, const Name &, Mat *, s32) throw();
-void **func_002410F8(void) throw();
+extern s32 stagePlaceholders;
+extern void *TankSubjectiveCamera_vtable[];
+void RigidBody_setBoxMass(void *, f32, f32, f32, f32) throw();
+void ***getSceneManager(void) throw();
+s32 SceneManager_getFirst(void ***) throw();
+Model *Scene_createModel(s32, const Name &, Mat *, s32) throw();
+void **getCollisionMeshes(void) throw();
 /* matching device: the name and model are passed here and a result is returned; the definition takes one argument. */
-s32 func_00241200(void **, Name *, Model *) throw();
-void **func_0023F4A0(void) throw();
-s32 func_0023F6C4(void **, Name *, Model *) throw();
-s32 func_003A59C0(Params *) throw();
+s32 CollisionMeshes_attachTo(void **, Name *, Model *) throw();
+void **getShapeFiles(void) throw();
+s32 ShapeFiles_applyTo(void **, Name *, Model *) throw();
+s32 VehicleEntitySettings_getSpawnName(Params *) throw();
 /* matching device: the object id is passed as a second argument here; the definition takes one. */
-Obj *func_0027240C(s32, s32) throw();
+Obj *PlaceholderTable_find(s32, s32) throw();
 /* matching device: the vector is passed as floats here; the definition takes an integer quadword. */
-void func_003A69E4(void *, v4sf) throw();
+void VehicleWarpIn_start(void *, v4sf) throw();
 /* matching device: the rotation is passed as an integer quadword here; the definition takes floats and returns the matrix. */
-void func_00359E74(Matrix *, u128) throw();
+void Matrix_fromQuaternion(Matrix *, u128) throw();
 /* matching device: the result is unused and declared void here; the definition returns s32. */
-void func_00267F8C(Model *, Matrix *) throw();
-f32 func_003A5F8C(f32) throw();
-void func_0020B498(void *, Name *) throw();
-void func_0020B8F0(void *) throw();
-Info *func_003A5EA8(void *) throw();
-void *func_00268AA4(Model *) throw();
-s32 func_00256444(void *, Name *) throw();
+void Model_setMatrix(Model *, Matrix *) throw();
+f32 vehicle_speedFromKmh(f32) throw();
+void Camera_construct_base(void *, Name *) throw();
+void cameras_add(void *) throw();
+Info *VehicleEntity_getConfig(void *) throw();
+void *Model_getMarks(Model *) throw();
+s32 LocatorSet_find(void *, Name *) throw();
 }
 
 void *operator new(unsigned int);
@@ -104,7 +104,7 @@ inline void *operator new(unsigned int, void *p) { return p; }
 struct Sub {
     u32 vt;
     u8 pad[0x9C];
-    Sub(Name n) throw() { func_0020B498(this, &n); vt = (u32)D_006B7400; }
+    Sub(Name n) throw() { Camera_construct_base(this, &n); vt = (u32)TankSubjectiveCamera_vtable; }
 };
 
 class VehicleEntity {
@@ -122,7 +122,7 @@ class VehicleEntity_tank : public VehicleEntity {
 public:
     VehicleEntity_tank(Params *p);
     virtual ~VehicleEntity_tank();
-    B_0039FEC8 m7C0;
+    RigidBody m7C0;
     Vec4 v8D0[8];
     Matrix m950;
     Matrix m990;
@@ -187,7 +187,7 @@ VehicleEntity_tank::VehicleEntity_tank(Params *p)
     register f32 y asm("$f14") = x;
     register f32 z asm("$f15") = x;
     asm("ppacw %0,%1,%2" : "=r"(h00) : "r"(0.0f), "r"(0.0f), "f"(one), "f"(y));
-    func_003A0038(&m7C0, one, x, y, z);
+    RigidBody_setBoxMass(&m7C0, one, x, y, z);
     f32 k1 = 4.0f;
     ORDER();
     f32 k2 = -6.0f;
@@ -263,17 +263,17 @@ VehicleEntity_tank::VehicleEntity_tank(Params *p)
         m.r[2].v = r2;
         m.r[1].v = (v4si)r1;
         m.r[3].v = (v4si)r3;
-        s32 h = func_00281994(func_00281870());
+        s32 h = SceneManager_getFirst(getSceneManager());
         Mat *tp = &t;
-        model = func_0027F8CC(h, Name(D_0071FA08), tp, 0);
+        model = Scene_createModel(h, Name(D_0071FA08), tp, 0);
     }
     {
         Name n = D_0071F8F0;
-        func_00241200(func_002410F8(), &n, model);
+        CollisionMeshes_attachTo(getCollisionMeshes(), &n, model);
     }
     {
         Name n = D_0071F910;
-        func_0023F6C4(func_0023F4A0(), &n, model);
+        ShapeFiles_applyTo(getShapeFiles(), &n, model);
     }
     fA68 = 0.0f;
     fA6C = 0.0f;
@@ -283,7 +283,7 @@ VehicleEntity_tank::VehicleEntity_tank(Params *p)
     bA34 = false;
     bA98 = false;
     bA99 = false;
-    Obj *o = func_0027240C(D_00649D60, func_003A59C0(p));
+    Obj *o = PlaceholderTable_find(stagePlaceholders, VehicleEntitySettings_getSpawnName(p));
     v4sf off = (v4sf)Pack(h00, h0a);
     v4sf d = __builtin_mips5900_vadd(15, o->v20, off, off);
     m7C0.dir = (u128)d;
@@ -291,14 +291,14 @@ VehicleEntity_tank::VehicleEntity_tank(Params *p)
         d = __builtin_mips5900_vadd(15, d, off, d);
         wA38 = 0;
         m7C0.dir = (u128)d;
-        func_003A69E4(m7A0, d);
+        VehicleWarpIn_start(m7A0, d);
     } else {
         wA38 = 1;
     }
     m7C0.pos = o->v30;
     {
         new (pm) Matrix;
-        func_00359E74(pm, o->v30);
+        Matrix_fromQuaternion(pm, o->v30);
         v4si v = (v4si)o->v20, tmp;
         /* matching device: pack the unit W lane. */
         asm("ppacw %0,%1,%2" : "=r"(tmp) : "r"(1.0f), "r"(v));
@@ -309,21 +309,21 @@ VehicleEntity_tank::VehicleEntity_tank(Params *p)
         Matrix *q = pm;
         /* matching device: pass the matrix after its last row is stored. */
         asm("" : "+r"(q) : "m"(mraw.r[3]));
-        func_00267F8C(model, q);
+        Model_setMatrix(model, q);
     }
-    m7C0.speed = func_003A5F8C(20.0f);
+    m7C0.speed = vehicle_speedFromKmh(20.0f);
     {
         Sub *s = new Sub(D_0071F930);
         objA60 = s;
-        func_0020B8F0(s);
+        cameras_add(s);
     }
-    Info *info = func_003A5EA8(this);
-    void *anim = func_00268AA4(model);
+    Info *info = VehicleEntity_getConfig(this);
+    void *anim = Model_getMarks(model);
     Name n = D_0071F950;
-    hA80 = func_00256444(anim, &n);
+    hA80 = LocatorSet_find(anim, &n);
     n = D_0071F970;
-    hA84 = func_00256444(anim, &n);
+    hA84 = LocatorSet_find(anim, &n);
     n = D_0071F990;
-    hA88 = func_00256444(anim, &n);
+    hA88 = LocatorSet_find(anim, &n);
     f60 = f64 = (f32)info->i74;
 }

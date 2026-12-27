@@ -37,17 +37,17 @@ struct vector {
 };
 
 extern "C" {
-void func_00379EF8(void *, u128, s32);
-void func_00379128(void);
-void func_0037913C(void);
-void func_00612120(StationCameraEntitySector *);
+void EntityTransform_drawBox(void *, u128, s32);
+void debugDisplay_beginForced(void);
+void debugDisplay_endForced(void);
+void StationCameraEntitySector_draw(StationCameraEntitySector *);
 }
 
 extern "C" void StationCameraEntity_draw(StationCameraEntity *self)
 {
-    func_00379EF8(&self->transform, MakeVec4(1.0f, 1.0f, 0.0f, 1.0f), 0);
-    func_00379128();
-    func_0037913C();
+    EntityTransform_drawBox(&self->transform, MakeVec4(1.0f, 1.0f, 0.0f, 1.0f), 0);
+    debugDisplay_beginForced();
+    debugDisplay_endForced();
     for (iterator it = ((vector &)self->sectors).begin(); it != ((vector &)self->sectors).end(); ++it)
-        func_00612120(*it);
+        StationCameraEntitySector_draw(*it);
 }

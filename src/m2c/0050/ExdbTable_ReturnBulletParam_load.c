@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_ReturnBulletParam_load, ExdbTable_ReturnBulletParam_vtable, ExdbReturnBulletParam_constructWithAllocator, ExdbReturnBulletParam_getTypeName)

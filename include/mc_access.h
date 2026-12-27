@@ -2,13 +2,13 @@
 #define MC_ACCESS_H
 
 /* The class that reads and writes the saved games of the memory card, for C and C++. The name McAccess is from the
-   game's own debug texts "void <unnamed>::McAccess::initialize()" (func_00531A54) and
-   "bool <unnamed>::McAccess::decodeData(int)" (func_00531F18). The names of the members are inferred. In the game the
-   class is in a nameless namespace, for which the compiler makes up symbols; so its functions keep their address names
+   game's own debug texts "void <unnamed>::McAccess::initialize()" (McAccess_initialize) and
+   "bool <unnamed>::McAccess::decodeData(int)" (McAccess_decodeData). The names of the members are inferred. In the game the
+   class is in a nameless namespace, for which the compiler makes up symbols; so its functions have plain names
    here.
 
-   func_005300E4 and func_00530158 start to read the card, the menu (func_0052E5B0) starts to save and to load, and
-   func_0052FB10 does one step of this in each frame. */
+   McAccess_readAtStart and McAccess_readForMenu start to read the card, the menu (MemoryCardMenu_update) starts to save and to load, and
+   McAccess_update does one step of this in each frame. */
 
 #include "common.h"
 
@@ -25,7 +25,7 @@ enum {
     MC_LOAD
 };
 
-/* The steps, in the order in which func_0052FB10 handles them. */
+/* The steps, in the order in which McAccess_update handles them. */
 enum {
     MC_IDLE,
     MC_LIST_FILES,
@@ -84,15 +84,15 @@ typedef struct McAccess {
     struct GZDeflator *backup; /* the state of the game when the menu was opened. It is what gets saved. */
     u8 *work;                  /* room for that state, 0x10000 bytes */
     McFlag *loaded, *saved;    /* set when a game was loaded or saved */
-    u8 resume;                 /* func_0020862C is called after a game was loaded */
+    u8 resume;                 /* stageCommand_restartGame is called after a game was loaded */
     u8 found;                  /* both icon files are on the card */
     u8 hasIcon, hasIconSys;
     s32 error; /* from the memory card library, or -4649 */
     SaveSlot slots[MC_SLOTS];
 
 #ifdef __cplusplus
-    void initialize() __asm__("func_00531A54");
-    bool decodeData(int slot) __asm__("func_00531F18");
+    void initialize() __asm__("McAccess_initialize");
+    bool decodeData(int slot) __asm__("McAccess_decodeData");
 #endif
 } McAccess;
 

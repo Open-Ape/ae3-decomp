@@ -86,11 +86,11 @@ struct Names {
 
 struct Set;
 extern "C" {
-void func_0036F274(Pool *, Entry *);
-void func_00519E34(Names *, NameIter, NameIter);
-void func_00519F2C(Entries *, Entries::iterator, Entries::iterator);
-void func_00279438(Set *);
-s32 func_002789F8(struct Owner *, const Name &, const Matrix &, Vec4);
+void MemoryPool_free(Pool *, Entry *);
+void vector_erase_ZonePoint(Names *, NameIter, NameIter);
+void vector_erase_SceneZone(Entries *, Entries::iterator, Entries::iterator);
+void SceneZones_numberAndLink(Set *);
+s32 SceneZonesImpl_add(struct Owner *, const Name &, const Matrix &, Vec4);
 void Octaword_fromText(Name *, const char *);
 }
 inline Name::Name(const char *text) { Octaword_fromText(this, text); }
@@ -102,9 +102,9 @@ struct Owner {
     void clear()
     {
         for (u32 i = 0; i < entries.size(); i++)
-            func_0036F274(&pool, entries[i]);
-        func_00519E34(&names, names.begin(), names.end());
-        func_00519F2C(&entries, entries.begin(), entries.end());
+            MemoryPool_free(&pool, entries[i]);
+        vector_erase_ZonePoint(&names, names.begin(), names.end());
+        vector_erase_SceneZone(&entries, entries.begin(), entries.end());
     }
 };
 struct Set {
@@ -146,27 +146,27 @@ static inline Matrix Translate(Vec4 t, Matrix m = Matrix())
     return Matrix(m.x, m.y, m.z, m.w);
 }
 
-extern "C" void func_002795FC(Set *self, s32 mode)
+extern "C" void SceneZones_makeTestZones(Set *self, s32 mode)
 {
     self->owner->clear();
     switch (mode) {
     case 0:
-        func_002789F8(self->owner, Name("all"), Identity(), Vec4(4000.0f, 4000.0f, 4000.0f, 1.0f));
+        SceneZonesImpl_add(self->owner, Name("all"), Identity(), Vec4(4000.0f, 4000.0f, 4000.0f, 1.0f));
         break;
     case 1:
         for (s32 i = 0; i < 10; i++)
             for (s32 j = 0; j < 10; j++) {
                 Vec4 position((i - 5) * 400.0f, 0.0f, (j - 5) * 400.0f, 1.0f);
-                func_002789F8(self->owner, Name("type_1"), Translate(position), Vec4(260.0f, 260.0f, 260.0f, 1.0f));
+                SceneZonesImpl_add(self->owner, Name("type_1"), Translate(position), Vec4(260.0f, 260.0f, 260.0f, 1.0f));
             }
         break;
     case 2:
         for (s32 i = 0; i < 10; i++)
             for (s32 j = 0; j < 10; j++) {
                 Vec4 position((i - 5) * 100.0f, 0.0f, (j - 5) * 100.0f, 1.0f);
-                func_002789F8(self->owner, Name("type_1"), Translate(position), Vec4(60.0f, 260.0f, 60.0f, 1.0f));
+                SceneZonesImpl_add(self->owner, Name("type_1"), Translate(position), Vec4(60.0f, 260.0f, 60.0f, 1.0f));
             }
         break;
     }
-    func_00279438(self);
+    SceneZones_numberAndLink(self);
 }

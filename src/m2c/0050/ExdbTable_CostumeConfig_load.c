@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_CostumeConfig_load, ExdbTable_CostumeConfig_vtable, ExdbCostumeConfig_constructWithAllocator, ExdbCostumeConfig_getTypeName)

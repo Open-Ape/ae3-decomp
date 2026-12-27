@@ -1,15 +1,16 @@
 /* matching device: -fno-optimize-sibling-calls keeps the final call in the frame. */
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/entity/MGSHostageEntity.h"
 
 typedef int v4si __attribute__((vector_size(16)));
 typedef float v4sf __attribute__((vector_size(16)));
 
 void Entity_kill(void *);
-void func_002782E0(void *);
-v4si func_002EA5F4(void);
-s32 func_003BAF48(s32);
-f32 func_004748AC(v4sf, v4sf);
+void Puppet_update(void *);
+v4si mgsPlayer_getPosition(void);
+s32 I3dPreparedCamera_getWorldToView(s32);
+f32 Vector_dot(v4sf, v4sf);
 extern void *D_0064943C;
 
 static inline f32 WordFloat(s32 x) { union { s32 i; f32 f; } u; u.i = x; return u.f; }
@@ -56,7 +57,7 @@ static inline s32 EE_wordx(s128 a)
     return r;
 }
 
-void MGSHostageEntity_update(void *self) {
+void MGSHostageEntity_update(MGSHostageEntity *self) {
     s128 lanes;
     v4sf delta;
     s128 point;
@@ -64,23 +65,23 @@ void MGSHostageEntity_update(void *self) {
     s32 far;
     void *matrix;
 
-    func_002782E0(M2C_FIELD(self, void **, 0x114));
-    if (!((M2C_FIELD(self, u8 *, 0x118) ^ 1) & 1 & 0xFF)) {
-        v4sf origin = (v4sf)func_002EA5F4();
+    Puppet_update(self->model);
+    if (!((*(u8 *)&self->flags ^ 1) & 1 & 0xFF)) {
+        v4sf origin = (v4sf)mgsPlayer_getPosition();
         /* matching device: transfer the origin before loading the local vector. */
         __asm__("" : "+j"(origin) : : "memory");
-        v4sf position = M2C_FIELD(self, v4sf *, 0x30);
+        v4sf position = *(v4sf *)&self->position;
         delta = __builtin_mips5900_vsub(15, position, origin, position);
 
-        f32 distance = func_004748AC(delta, delta);
+        f32 distance = Vector_dot(delta, delta);
         far = 1;
 
-        if (!(M2C_FIELD(self, f32 *, 0x110) < distance)) {
+        if (!(self->leaveDistance < distance)) {
             far = 0;
         }
         if (far & 0xFF) {
-            matrix = (void *)func_003BAF48(M2C_FIELD(D_0064943C, s32 *, 4));
-            point = M2C_FIELD(self, s128 *, 0xE0);
+            matrix = (void *)I3dPreparedCamera_getWorldToView(M2C_FIELD(D_0064943C, s32 *, 4));
+            point = self->exit;
             inside = 1;
             lanes = EE_pcpyud(EE_vmaddw_xyzw(
                 EE_vmaddaz_xyzw(

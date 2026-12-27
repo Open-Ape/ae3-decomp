@@ -2,9 +2,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 M2C_UNK Entity_construct_base(void *, void *, s32, s32, s32);
-s32 *func_0028A31C(void);
-s32 func_0028A508(s32 *, const char *);
-void func_00441F40(void *);
+s32 *getTexDb(void);
+s32 TexDb_findText(s32 *, const char *);
+void Matrix_construct(void *);
 extern const char *D_00692728[];
 extern void *D_006931C8;
 extern M2C_UNK MGSBikkuriManEntity_vtable;
@@ -33,7 +33,7 @@ void MGSBikkuriManEntity_construct(void *arg0, s32 arg1) {
     M2C_FIELD(self, M2C_UNK **, 0) = &MGSBikkuriManEntity_vtable;
     do {
         var_s1 -= 1;
-        func_00441F40(var_s0 + 0x20);
+        Matrix_construct(var_s0 + 0x20);
         var_s0 += 0xC0;
     } while (var_s1 != -1);
     M2C_FIELD(self, s32 *, 0xC60) = 0;
@@ -47,7 +47,7 @@ void MGSBikkuriManEntity_construct(void *arg0, s32 arg1) {
     M2C_FIELD(self, s32 *, 0xC6C) = 0;
     D_006931C8 = self;
     var_s1_2 = 0;
-    temp_s3_2 = func_0028A31C();
+    temp_s3_2 = getTexDb();
 
     do {
         temp_t6 = var_s1_2 * 4;
@@ -55,6 +55,6 @@ void MGSBikkuriManEntity_construct(void *arg0, s32 arg1) {
         temp_s0 = (void *)(temp_t6 + (u32)self);
         temp_a1 = *(const char **)(temp_t6 + (u32)D_00692728);
         var_s1_2 += 1;
-        M2C_FIELD(temp_s0, s32 *, 0xC70) = func_0028A508(temp_s3_2, temp_a1);
+        M2C_FIELD(temp_s0, s32 *, 0xC70) = TexDb_findText(temp_s3_2, temp_a1);
     } while (var_s1_2 < 2);
 }

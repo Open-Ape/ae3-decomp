@@ -20,9 +20,11 @@ struct Stage {
 };
 
 /* matching device: give the guard byte of the static table its address name. */
-asm("D_0073BC10 = _ZGVZ13func_00246370E6stages");
+asm("D_0073BC10 = _ZGVZ23colorFlash_getWhiteKeysE6stages");
 
-extern "C" const Stage *func_00246370()
+/* Returns the colors of a white flash that fades out, for example when the player heals or the genie appears or
+ * leaves: seven steps with their lengths in frames. */
+extern "C" const Stage *colorFlash_getWhiteKeys()
 {
     /* matching device: the label gives the table its address name. */
     static const Stage stages[7] asm("D_0073BC20") = {

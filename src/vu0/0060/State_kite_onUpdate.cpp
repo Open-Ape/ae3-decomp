@@ -37,23 +37,23 @@ struct State_kite {
 };
 
 extern "C" {
-extern const s128 D_0071BA30;
+extern const s128 D_0071BA30; /* "iVectorMap" */
 extern const Name D_0071BA10, D_0071BA40, D_0071BA60, D_0071BA80;
-void func_00441F40(Matrix *);
+void Matrix_construct(Matrix *);
 void Timer_advance(f32 *, f32);
 f32 Timer_get(f32 *);
 f32 fastCos(f32);
 f32 fastSin(f32);
 s32 MessagePipe_takeName(void *, const Name &, Name *);
-Entry *entities_find_0020B150(const Name *);
-void func_00497B20(List *, const Name &, s128);
-s128 func_0060625C(List *, const Name &);
+Entry *entities_findByName(const Name *);
+void VectorMap_set(List *, const Name &, s128);
+s128 VectorMap_get(List *, const Name &);
 }
 
 static inline Matrix translate(s128 position)
 {
     Matrix m;
-    func_00441F40(&m);
+    Matrix_construct(&m);
     Vec w;
     w = __builtin_mips5900_vmove(7, (Vec)position, w);
     w = __builtin_mips5900_vmove(8, unit, w);
@@ -71,13 +71,13 @@ static inline Matrix translate(s128 position)
 static inline void put(List *list, const Name &key, s128 value)
 {
     Name name = key;
-    func_00497B20(list, name, value);
+    VectorMap_set(list, name, value);
 }
 
 static inline s128 get(List *list, const Name &key)
 {
     Name name = key;
-    return func_0060625C(list, name);
+    return VectorMap_get(list, name);
 }
 
 extern "C" void State_kite_onUpdate(State_kite *self)
@@ -90,7 +90,7 @@ extern "C" void State_kite_onUpdate(State_kite *self)
             self->locked = true;
         return;
     }
-    Entry *entry = entities_find_0020B150(&self->target);
+    Entry *entry = entities_findByName(&self->target);
     if (entry) {
         List *list = entry->table[2](entry, D_0071BA30);
         if (list) {

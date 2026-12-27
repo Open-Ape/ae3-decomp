@@ -1,8 +1,8 @@
 #include "common.h"
-#include "m2c_macros.h"
+#include "game/entity/FogHandlerEntity.h"
 
-void FogHandlerEntity_preDraw(void *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0x344) == 0) {
-        M2C_FIELD(arg0, u8 *, 0x344) = 1U;
+void FogHandlerEntity_preDraw(FogHandlerEntity *self) {
+    if (self->started == 0) {
+        self->started = 1U;
     }
 }

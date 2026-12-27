@@ -5,9 +5,9 @@ code is organised. They are leads, not names for specific functions yet: most of
 (as debug or allocation tags), and a C++ function can only be named properly once its parameter types are known
 (GCC's encoded "mangled" names include them).
 
-The classes of the game objects have their own page, [classes.md](classes.md). Other matched C++ code uses placeholder
-class names until real ones are known: `C_<vtable address>` and `B_<destructor address>` (`src/cpp/`,
-`config/cpp_symbols.txt`). Standard library code
+The classes of the game objects have their own page, [classes.md](classes.md). Most classes of the other C++ code
+have names now; some types in `src/cpp/` and `src/m2c/` are still called after an address (`S_<address>`,
+`Obj_<address>`). Standard library code
 (std::vector, std::map with std::string keys, std::deque) is matched from minimal copies of GCC 3.2's libstdc++.
 
 Found by listing the strings that functions refer to (`asm/`, after a split):
@@ -80,7 +80,7 @@ other 756 were read one by one. Most of their texts name files, bones, sounds or
 Their constructors and destructors have these names (`SpriteEmitter_construct`, `Scene_DirLight_destruct`), except for
 `LocalExdbAllocator`, which has no function of its own.
 
-Likely, and not used as names yet: the modes of the game and the mini games give their name to the main task they start with
+Likely: the modes of the game and the mini games give their name to the main task they start with
 `0x0025B1BC` or a sibling: `GameTitle` (`0x006AE788`), `Fortune12Signs` (`0x006AD8A8`), `FortuneSynastry` (`0x006AD8B8`),
 `FortuneTitle` (`0x006AD8C8`), `FortuneToday` (`0x006AD8D8`), `ApeFistChar` (`0x006B0970`), `ApeFistGameMain` (`0x006B09A0`),
 `ApeFistOption` (`0x006B09C8`), `ApeFistInst` (`0x006B09D8`), `ApeFistTitle` (`0x006B09E8`), `ApeThrowGame` (`0x006B0AA0`),

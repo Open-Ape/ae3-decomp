@@ -1,17 +1,17 @@
 /* matching device: -fforce-addr for instruction scheduling and register allocation. */
 // ScreenLauncherEntity_destruct / ScreenLauncherEntity_delete: complete and deleting destructors of a placeholder
 // class (vtable ScreenLauncherEntity_vtable; a second vtable pointer at +0x60 owns a polymorphic object at +0x68;
-// base vtables Entity_vtable / D_006A32A8 restored at the end); the base-object copy is not in the retail program.
+// base vtables Entity_vtable / ModelEvent_vtable restored at the end); the base-object copy is not in the retail program.
 #include "common.h"
 
 extern "C" {
 void _ZdlPv(void *);
 void EntityHandle_destruct(void *) throw();
-void func_00388608(void *) throw();
-extern char D_006A8A68[];
-extern char D_006B7220[];
+void StationCommentSlot_destruct(void *) throw();
+extern char Trigger_vtable[];
+extern char ScreenLauncherEvent_vtable[];
 extern char Entity_vtable[];
-extern char D_006A32A8[];
+extern char ModelEvent_vtable[];
 }
 
 struct Owned {
@@ -24,7 +24,7 @@ struct Holder {
     Owned *obj;
     void Release()
     {
-        vt = D_006B7220;
+        vt = ScreenLauncherEvent_vtable;
         Owned *o = obj;
         if (o)
             delete obj;
@@ -44,11 +44,11 @@ struct ScreenLauncherEntity {
 
 ScreenLauncherEntity::~ScreenLauncherEntity()
 {
-    vtFC = D_006A8A68;
+    vtFC = Trigger_vtable;
     EntityHandle_destruct(fF0);
     Holder *hp = &h;
     hp->Release();
-    func_00388608(fA0);
-    h.vt = D_006A32A8;
+    StationCommentSlot_destruct(fA0);
+    h.vt = ModelEvent_vtable;
     *(void **)this = Entity_vtable;
 }

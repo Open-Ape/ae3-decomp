@@ -31,24 +31,24 @@ struct Param { u8 pad[0x254]; s32 id; };
 struct Handler { const void *table; };
 
 extern "C" {
-extern f32 D_00635488;
-void func_00180300(Piece *);
-Vec func_00359D08();
-void func_00441F40(Matrix *);
+extern f32 game_pictureTime;
+void LoosePart_release(Piece *);
+Vec randomDirectionInSpace();
+void Matrix_construct(Matrix *);
 f32 fastSin(f32);
 f32 fastCos(f32);
-Vec func_0044C3C8(Vec, f32);
-Matrix *func_00359E74(Matrix *, Vec);
-void func_001853CC(Point *, const Vec *);
-void func_001853A4(Point *, Vec);
-const Name *func_004A06CC();
-s32 func_0018B5E8(void *, s32);
-Matrix *func_00275FF8(Model *);
-void func_0016563C(Result *, Name *, const Matrix *);
-void func_00275EB8(Model *, s32);
-void func_0027651C(Model *, s32);
-void func_0020A7C8(Vec *, s32, s32, s32);
-s32 func_0020C0F8(f32, f32, f32, f32);
+Vec simd_withW(Vec, f32);
+Matrix *Matrix_fromQuaternion(Matrix *, Vec);
+void SoftBall_setSpin(Point *, const Vec *);
+void SoftBall_addVelocity(Point *, Vec);
+const Name *enemy_getCenterMarkName();
+s32 enemy_ActionMachine_dispatch(void *, s32);
+Matrix *Puppet_getMatrix(Model *);
+void effects_playWithMatrix(Result *, Name *, const Matrix *);
+void Puppet_setCulling(Model *, s32);
+void Puppet_show(Model *, s32);
+void dropItems(Vec *, s32, s32, s32);
+s32 cameras_shake(f32, f32, f32, f32);
 }
 
 static inline Vec horizontal(Vec v)
@@ -88,50 +88,50 @@ static inline Vec scale(Vec v, f32 k)
 
 extern "C" {
 extern const Name D_007336B0, D_007336D0, D_006D3230;
-extern const u8 D_006ABEF8[];
+extern const u8 PowerLoader_VanishContinuation_vtable[];
 extern s8 D_00733B70;
 extern Handler D_00733BA0;
-extern u8 D_00698E48[];
-Matrix *func_002764E4(Model *);
-s32 func_00276370(Model *);
-s32 func_0036F508(void *, s32, s32);
-Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
-void func_0019E4DC(void *);
-s32 func_00277D0C(Model *, const Name *, Matrix *);
-s32 func_0019DC14(Name *, Vec, f32);
+extern u8 gameRandom[];
+Matrix *Puppet_getNodeMatrices(Model *);
+s32 Puppet_getNodeCount(Model *);
+s32 Random_int(void *, s32, s32);
+Matrix *Matrix_multiply(Matrix *, const Matrix *, const Matrix *);
+void PowerLoader_releaseRider(void *);
+s32 Puppet_getMarkMatrixByName(Model *, const Name *, Matrix *);
+s32 powerLoader_playSound(Name *, Vec, f32);
 extern const Name D_00734230, D_006D47D0;
-extern const u8 D_006AC8B0[];
+extern const u8 enemy_MonkeyRobot_VanishContinuation_vtable[];
 extern s8 D_007349C0;
 extern Handler D_007349F0;
-void func_0018887C(void *);
-void func_00275F78(Model *, Matrix *);
-s32 func_001A73CC(Name *, Vec, f32);
+void enemy_MonkeyRider_dismount(void *);
+void Puppet_setMatrix(Model *, Matrix *);
+s32 srb_playSound(Name *, Vec, f32);
 extern const Name D_00734BB0, D_00734BD0, D_006D5150;
-extern const u8 D_006ACC88[];
+extern const u8 enemy_MonkeyUfo_VanishContinuation_vtable[];
 extern s8 D_00735130;
 extern Handler D_00735178;
-s32 func_001AE820(Name *, Vec, f32);
+s32 sufo_playSound(Name *, Vec, f32);
 }
 
 struct Part { u8 pad[8]; Model *model; };
 
 static inline void startEffect(Model *model, Matrix &m, Name &first, Result &result, const Name &key)
 {
-    Matrix *bones = func_002764E4(model);
-    s32 count = func_00276370(model);
+    Matrix *bones = Puppet_getNodeMatrices(model);
+    s32 count = Puppet_getNodeCount(model);
     first = key;
-    Matrix *world = func_00275FF8(model);
-    Matrix *bone = &bones[func_0036F508(D_00698E48, 0, count)];
-    func_00441F40(&m);
-    func_00441F70(&m, world, bone);
-    func_0016563C(&result, &first, &m);
+    Matrix *world = Puppet_getMatrix(model);
+    Matrix *bone = &bones[Random_int(gameRandom, 0, count)];
+    Matrix_construct(&m);
+    Matrix_multiply(&m, world, bone);
+    effects_playWithMatrix(&result, &first, &m);
 }
 
 /* matching device: inline the vector operations to keep the direction and axis in registers. */
 static inline __attribute__((always_inline))
 s128 scatterAxis(Piece *piece, const s128 &source, const Vec &origin, Vec &axis)
 {
-    func_00180300(piece);
+    LoosePart_release(piece);
     /* matching device: keep the indexed center in s0 and load the origin second. */
     register s128 center asm("s0") = source;
     asm("" : "+r"(center) : : "memory");
@@ -141,7 +141,7 @@ s128 scatterAxis(Piece *piece, const s128 &source, const Vec &origin, Vec &axis)
     register Vec diff asm("vf2") = (Vec)center;
     asm("vsub.xyzw %0,%0,%1" : "+j"(diff) : "j"(ref));
     s128 delta = (s128)diff;
-    Vec random = func_00359D08();
+    Vec random = randomDirectionInSpace();
     /* matching device: add the random offset in vf3 after reloading the saved delta. */
     asm("" : "+r"(delta) : "r"(random));
     register Vec sum asm("vf3") = (Vec)delta;
@@ -172,25 +172,25 @@ static inline void pushPoints(Piece *piece, s128 direction, bool useT5)
     asm("" : "+r"(saved));
     register Vec out asm("vf2") = (Vec)saved;
     asm("" : "+j"(out));
-    Vec speed = scale(out, D_00635488);
+    Vec speed = scale(out, game_pictureTime);
     asm("" : "+j"(speed) : "j"(out));
     if (useT5) {
         /* matching device: reuse t5 for the drift once the first scale has finished. */
         register f32 drift asm("t5") = 50.0f;
         asm("" : "+r"(drift) : "j"(speed));
-        func_001853A4(piece->points, scale(speed, drift));
+        SoftBall_addVelocity(piece->points, scale(speed, drift));
     } else {
         /* matching device: reuse t6 for the drift once the first scale has finished. */
         register f32 drift asm("t6") = 50.0f;
         asm("" : "+r"(drift) : "j"(speed));
-        func_001853A4(piece->points, scale(speed, drift));
+        SoftBall_addVelocity(piece->points, scale(speed, drift));
     }
     Vec vertical;
     /* matching device: reserve a vector for the masked writes to XZW and then Y. */
     asm("" : "=j"(vertical));
     vertical = __builtin_mips5900_vsub(13, unit, unit, vertical);
     vertical = __builtin_mips5900_vaddbc(2, unit, unit, 8, vertical);
-    func_001853A4(piece->points, scale(scale(vertical, D_00635488), 100.0f));
+    SoftBall_addVelocity(piece->points, scale(scale(vertical, game_pictureTime), 100.0f));
 }
 
 /* Field names inferred from model, state and point updates. */
@@ -213,7 +213,9 @@ struct Actor_001A19B8 {
     bool flag;
 };
 
-extern "C" void func_001A19B8(void *, void *, Actor_001A19B8 *self)
+/* Triggers explosions on timer ticks and, at zero, drops items, releases any rider, scatters 19 parts and schedules
+ * disappearance after three seconds. */
+extern "C" void PowerLoader_DestructionTimerContinuation_run(void *, void *, Actor_001A19B8 *self)
 {
     Model *model = self->model;
     Result result;
@@ -225,26 +227,26 @@ extern "C" void func_001A19B8(void *, void *, Actor_001A19B8 *self)
     Name last;
     if (!self->state) {
         if (!D_00733B70) {
-            D_00733BA0.table = D_006ABEF8;
+            D_00733BA0.table = PowerLoader_VanishContinuation_vtable;
             D_00733B70 = 1;
         }
         self->duration = 3.0f;
         self->time = 3.0f;
         self->state = 1;
         self->handler = &D_00733BA0;
-        func_0018B5E8(self->action, 3);
+        enemy_ActionMachine_dispatch(self->action, 3);
         Name *arg = &second;
         second = D_007336D0;
-        func_0016563C(&result, arg, func_00275FF8(model));
-        func_00275EB8(model, 0);
+        effects_playWithMatrix(&result, arg, Puppet_getMatrix(model));
+        Puppet_setCulling(model, 0);
         model->flagAC = false;
         if (self->enabled) {
-            func_0027651C(self->secondary, 0);
-            func_0019E4DC(self->part);
+            Puppet_show(self->secondary, 0);
+            PowerLoader_releaseRider(self->part);
         }
-        func_00441F40(&m);
-        func_00277D0C(model, func_004A06CC(), &m);
-        func_0020A7C8(&m.pos, 0, self->param->id, 0);
+        Matrix_construct(&m);
+        Puppet_getMarkMatrixByName(model, enemy_getCenterMarkName(), &m);
+        dropItems(&m.pos, 0, self->param->id, 0);
         self->flag = false;
         for (s32 i = 0; i < 19; ++i) {
             Piece *piece = &self->pieces[i];
@@ -252,16 +254,16 @@ extern "C" void func_001A19B8(void *, void *, Actor_001A19B8 *self)
             Vec axis;
             /* matching device: preserve the direction in s4 through the matrix calls. */
             register s128 saved asm("s4") = scatterAxis(piece, self->pieces[i].center, m.pos, axis);
-            f32 angle = -D_00635488;
-            func_00441F40(&rotation);
+            f32 angle = -game_pictureTime;
+            Matrix_construct(&rotation);
             angle *= 0.5f;
             Vec xyz = scale(axis, fastSin(angle));
-            Vec q = func_0044C3C8(xyz, fastCos(angle));
-            func_00441F40(&temp);
-            copy = *func_00359E74(&temp, q);
+            Vec q = simd_withW(xyz, fastCos(angle));
+            Matrix_construct(&temp);
+            copy = *Matrix_fromQuaternion(&temp, q);
             rotation = copy;
             basis = rotation;
-            func_001853CC(piece->points, &basis.x);
+            SoftBall_setSpin(piece->points, &basis.x);
 
             pushPoints(piece, saved, false);
         }
@@ -270,7 +272,7 @@ extern "C" void func_001A19B8(void *, void *, Actor_001A19B8 *self)
         Vec pos = self->model->pos;
         Name *arg = &last;
         last = D_006D3230;
-        func_0019DC14(arg, pos, 1.0f);
+        powerLoader_playSound(arg, pos, 1.0f);
     }
 }
 
@@ -296,7 +298,9 @@ struct Actor_001ADE20 {
     bool flag;
 };
 
-extern "C" void func_001ADE20(void *, void *, Actor_001ADE20 *self)
+/* Plays an explosion at a random joint each tick and on the final tick scatters parts, drops items, releases the rider
+ * and schedules disappearance. */
+extern "C" void enemy_MonkeyRobot_DestructionTimerContinuation_run(void *, void *, Actor_001ADE20 *self)
 {
     Model *model = self->model;
     Result result;
@@ -307,23 +311,23 @@ extern "C" void func_001ADE20(void *, void *, Actor_001ADE20 *self)
     Name last;
     if (!self->state) {
         if (!D_007349C0) {
-            D_007349F0.table = D_006AC8B0;
+            D_007349F0.table = enemy_MonkeyRobot_VanishContinuation_vtable;
             D_007349C0 = 1;
         }
         self->handler = &D_007349F0;
         self->duration = 5.0f;
         self->time = 5.0f;
         self->state = 1;
-        func_0018B5E8(self->action, 3);
-        func_00275EB8(model, 0);
+        enemy_ActionMachine_dispatch(self->action, 3);
+        Puppet_setCulling(model, 0);
         model->flagAC = false;
         model->flagA2 = false;
         model->state = 0;
         self->enabled = true;
         self->flag1AA8 = false;
-        func_00441F40(&m);
-        func_00277D0C(model, func_004A06CC(), &m);
-        func_0020A7C8(&m.pos, 1, self->param->id, 0);
+        Matrix_construct(&m);
+        Puppet_getMarkMatrixByName(model, enemy_getCenterMarkName(), &m);
+        dropItems(&m.pos, 1, self->param->id, 0);
         self->flag = false;
         for (s32 i = 0; i < 19; ++i) {
             Piece *piece = &self->pieces[i];
@@ -331,16 +335,16 @@ extern "C" void func_001ADE20(void *, void *, Actor_001ADE20 *self)
             Vec axis;
             /* matching device: preserve the direction in s4 through the matrix calls. */
             register s128 saved asm("s4") = scatterAxis(piece, self->pieces[i].center, m.pos, axis);
-            f32 angle = -D_00635488;
-            func_00441F40(&rotation);
+            f32 angle = -game_pictureTime;
+            Matrix_construct(&rotation);
             angle *= 0.5f;
             Vec xyz = scale(axis, fastSin(angle));
-            Vec q = func_0044C3C8(xyz, fastCos(angle));
-            func_00441F40(&temp);
-            copy = *func_00359E74(&temp, q);
+            Vec q = simd_withW(xyz, fastCos(angle));
+            Matrix_construct(&temp);
+            copy = *Matrix_fromQuaternion(&temp, q);
             rotation = copy;
             basis = rotation;
-            func_001853CC(piece->points, &basis.x);
+            SoftBall_setSpin(piece->points, &basis.x);
 
             pushPoints(piece, saved, true);
         }
@@ -348,17 +352,17 @@ extern "C" void func_001ADE20(void *, void *, Actor_001ADE20 *self)
             Part *target = &self->part;
             /* matching device: keep the second model in s3 through both calls. */
             register Model *other asm("s3") = self->part.model;
-            func_0027651C(other, 0);
-            func_00275F78(other, &m);
-            func_0018887C(target);
+            Puppet_show(other, 0);
+            Puppet_setMatrix(other, &m);
+            enemy_MonkeyRider_dismount(target);
         }
-        func_0020C0F8(1.0f, 10.0f, 1.0f, 0.0f);
+        cameras_shake(1.0f, 10.0f, 1.0f, 0.0f);
     }
     if (self->state % 3 == 0) {
         Vec pos = self->model->pos;
         Name *arg = &last;
         last = D_006D47D0;
-        func_001A73CC(arg, pos, 1.0f);
+        srb_playSound(arg, pos, 1.0f);
     }
 }
 
@@ -382,7 +386,9 @@ struct Actor_001B230C {
     bool flag;
 };
 
-extern "C" void func_001B230C(void *, void *, Actor_001B230C *self)
+/* Plays explosions on timer ticks and on the final tick scatters seven parts, drops items, releases any rider and
+ * schedules disappearance. */
+extern "C" void enemy_MonkeyUfo_DestructionTimerContinuation_run(void *, void *, Actor_001B230C *self)
 {
     Model *model = self->model;
     Result result;
@@ -394,21 +400,21 @@ extern "C" void func_001B230C(void *, void *, Actor_001B230C *self)
     Name last;
     if (!self->state) {
         if (!D_00735130) {
-            D_00735178.table = D_006ACC88;
+            D_00735178.table = enemy_MonkeyUfo_VanishContinuation_vtable;
             D_00735130 = 1;
         }
         self->duration = 3.0f;
         self->time = 3.0f;
         self->state = 1;
         self->handler = &D_00735178;
-        func_0018B5E8(self->action, 3);
+        enemy_ActionMachine_dispatch(self->action, 3);
         Name *arg = &second;
         second = D_00734BD0;
-        func_0016563C(&result, arg, func_00275FF8(model));
-        func_00275EB8(model, 0);
-        func_00441F40(&m);
-        func_00277D0C(model, func_004A06CC(), &m);
-        func_0020A7C8(&m.pos, 0, self->param->id, 0);
+        effects_playWithMatrix(&result, arg, Puppet_getMatrix(model));
+        Puppet_setCulling(model, 0);
+        Matrix_construct(&m);
+        Puppet_getMarkMatrixByName(model, enemy_getCenterMarkName(), &m);
+        dropItems(&m.pos, 0, self->param->id, 0);
         self->flag = false;
         for (s32 i = 0; i < 7; ++i) {
             Piece *piece = &self->pieces[i];
@@ -416,16 +422,16 @@ extern "C" void func_001B230C(void *, void *, Actor_001B230C *self)
             Vec axis;
             /* matching device: preserve the direction in s4 through the matrix calls. */
             register s128 saved asm("s4") = scatterAxis(piece, self->pieces[i].center, m.pos, axis);
-            f32 angle = -D_00635488;
-            func_00441F40(&rotation);
+            f32 angle = -game_pictureTime;
+            Matrix_construct(&rotation);
             angle *= 0.5f;
             Vec xyz = scale(axis, fastSin(angle));
-            Vec q = func_0044C3C8(xyz, fastCos(angle));
-            func_00441F40(&temp);
-            copy = *func_00359E74(&temp, q);
+            Vec q = simd_withW(xyz, fastCos(angle));
+            Matrix_construct(&temp);
+            copy = *Matrix_fromQuaternion(&temp, q);
             rotation = copy;
             basis = rotation;
-            func_001853CC(piece->points, &basis.x);
+            SoftBall_setSpin(piece->points, &basis.x);
 
             pushPoints(piece, saved, false);
         }
@@ -433,16 +439,16 @@ extern "C" void func_001B230C(void *, void *, Actor_001B230C *self)
             Part *target = &self->part;
             /* matching device: keep the second model in s3 through both calls. */
             register Model *other asm("s3") = self->part.model;
-            func_0027651C(other, 0);
-            func_00275F78(other, &m);
-            func_0018887C(target);
+            Puppet_show(other, 0);
+            Puppet_setMatrix(other, &m);
+            enemy_MonkeyRider_dismount(target);
         }
     }
     if (self->state % 3 == 0) {
         Vec pos = self->model->pos;
         Name *arg = &last;
         last = D_006D5150;
-        func_001AE820(arg, pos, 1.0f);
+        sufo_playSound(arg, pos, 1.0f);
     }
 }
 
@@ -497,32 +503,34 @@ struct Actor_0019818C {
 };
 
 extern "C" {
-void func_0018503C(Point *, const Matrix *);
-s32 func_001858E4(ScatterPose *, ScatterPose *, s32, s32, s32);
-void func_00180668(Piece *);
+void SoftBall_place(Point *, const Matrix *);
+s32 SoftBall_collide(ScatterPose *, ScatterPose *, s32, s32, s32);
+void LoosePart_update(Piece *);
 }
 
-extern "C" s32 func_0019818C(Actor_0019818C *self)
+/* Moves the crashing puppet until impact, scatters 19 pieces on collision and updates the debris on subsequent frames
+ * while advancing the destruction timer. */
+extern "C" s32 SkyGenerator_updateDestruction(Actor_0019818C *self)
 {
     Matrix m, product, basis, rotation, copy, temp;
-    func_00441F40(&m);
+    Matrix_construct(&m);
     if (!self->active) {
         if (self->timer > 0.0f) {
-            Matrix *world = func_00275FF8(self->model);
+            Matrix *world = Puppet_getMatrix(self->model);
             __builtin_memcpy(&m, world, 0x30);
             m.pos = unit;
             Vec axis = self->axis;
-            f32 angle = -D_00635488;
-            func_00441F40(&rotation);
+            f32 angle = -game_pictureTime;
+            Matrix_construct(&rotation);
             angle *= 0.5f;
             Vec xyz = sineScale(axis, fastSin(angle));
-            Vec q = func_0044C3C8(xyz, fastCos(angle));
-            func_00441F40(&temp);
-            copy = *func_00359E74(&temp, q);
+            Vec q = simd_withW(xyz, fastCos(angle));
+            Matrix_construct(&temp);
+            copy = *Matrix_fromQuaternion(&temp, q);
             rotation = copy;
             basis = rotation;
-            func_00441F40(&product);
-            func_00441F70(&product, &basis, &m);
+            Matrix_construct(&product);
+            Matrix_multiply(&product, &basis, &m);
             /* matching device: load the first row before the model, then copy all four rows with integer transfers. */
             s128 first;
             __builtin_memcpy(&first, &product.x, sizeof(first));
@@ -530,11 +538,11 @@ extern "C" s32 func_0019818C(Actor_0019818C *self)
             Model *model = self->model;
             __builtin_memcpy(&m.x, &first, sizeof(first));
             __builtin_memcpy((u8 *)&m + 0x10, (u8 *)&product + 0x10, 0x30);
-            Matrix *current = func_00275FF8(model);
+            Matrix *current = Puppet_getMatrix(model);
             __builtin_memcpy(&m.pos, &current->pos, sizeof(m.pos));
-            self->timer -= D_00635488;
+            self->timer -= game_pictureTime;
         } else {
-            m = *func_00275FF8(self->model);
+            m = *Puppet_getMatrix(self->model);
         }
         {
             /* matching device: finish the vf1 to vf2 normalization before reading the movement distance. */
@@ -550,7 +558,7 @@ extern "C" s32 func_0019818C(Actor_0019818C *self)
             asm("" : "+r"(dist) : "r"(ptr));
             Vec delta = scale(n, dist);
             m.pos = __builtin_mips5900_vadd(15, m.pos, delta, m.pos);
-            func_00275F78(model, ptr);
+            Puppet_setMatrix(model, ptr);
         }
 
         /* matching device: keep the scale in vf4 across the three interleaved normalizations. */
@@ -579,39 +587,39 @@ extern "C" s32 func_0019818C(Actor_0019818C *self)
             asm("" : "+j"(out) : "j"(d));
             m.z = out;
         }
-        func_0018503C(self->pose.points, &m);
-        if (func_001858E4(&self->pose, &self->pose, 0, self->id, 0)) {
-            func_00275EB8(self->model, 0);
+        SoftBall_place(self->pose.points, &m);
+        if (SoftBall_collide(&self->pose, &self->pose, 0, self->id, 0)) {
+            Puppet_setCulling(self->model, 0);
             Model *model = self->model;
             model->flagA2 = false;
             model->flagAC = false;
             model->state = 0;
             self->flag = false;
-            func_00441F40(&temp);
-            func_00277D0C(self->model, func_004A06CC(), &temp);
+            Matrix_construct(&temp);
+            Puppet_getMarkMatrixByName(self->model, enemy_getCenterMarkName(), &temp);
             for (s32 i = 0; i < 19; ++i) {
                 Piece *piece = &self->pieces[i];
                 Vec axis;
                 /* matching device: preserve the direction in s4 through the matrix calls. */
                 register s128 saved asm("s4") = scatterAxis(piece, self->pieces[i].center, temp.pos, axis);
-                f32 angle = -D_00635488;
-                func_00441F40(&rotation);
+                f32 angle = -game_pictureTime;
+                Matrix_construct(&rotation);
                 angle *= 0.5f;
                 Vec xyz = scale(axis, fastSin(angle));
-                Vec q = func_0044C3C8(xyz, fastCos(angle));
-                func_00441F40(&product);
-                basis = *func_00359E74(&product, q);
+                Vec q = simd_withW(xyz, fastCos(angle));
+                Matrix_construct(&product);
+                basis = *Matrix_fromQuaternion(&product, q);
                 rotation = basis;
                 copy = rotation;
-                func_001853CC(piece->points, &copy.x);
+                SoftBall_setSpin(piece->points, &copy.x);
                 pushPoints(piece, saved, true);
             }
             self->active = true;
-            func_0020C0F8(1.0f, 10.0f, 1.0f, 0.0f);
+            cameras_shake(1.0f, 10.0f, 1.0f, 0.0f);
         }
     } else {
         for (s32 i = 0; i < 19; ++i)
-            func_00180668(&self->pieces[i]);
+            LoosePart_update(&self->pieces[i]);
     }
     Callback *handler = self->step.handler;
     handler->methods->update(handler, &self->step);

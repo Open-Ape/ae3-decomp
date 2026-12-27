@@ -10,10 +10,10 @@ typedef struct {
 
 s32 DIntr(void);
 s32 EIntr(void);
-void func_004030E8(void);
-s32 func_00403408(void);
+void Sg2Mem_checkInit(void);
+s32 sh_getNullHandle(void);
 void scePrintf(const char *, ...);
-void func_00403B00(const char *, s32, const char *, const char *, ...);
+void sg2_fatalError(const char *, s32, const char *, const char *, ...);
 void *Sg2MemAlloc(s32, const char *);
 u32 strlen(const char *);
 char *strcpy(char *, const char *);
@@ -35,20 +35,20 @@ s32 sh_alloc(s32 size, const char *name) {
 
     old = DIntr();
     tries = 0;
-    func_004030E8();
-    func_00403408();
+    Sg2Mem_checkInit();
+    sh_getNullHandle();
     if (size <= 0) {
         scePrintf(D_00727B00, size);
-        func_00403B00(D_00727AC0, 0xF6, D_00727B38, D_00727B00, size);
+        sg2_fatalError(D_00727AC0, 0xF6, D_00727B38, D_00727B00, size);
     }
     if (strlen(name) >= 7) {
         scePrintf(D_00727B48);
     }
     if (strlen(name) >= 7) {
-        func_00403B00(D_00727AC0, 0xF9, D_00727B38, D_0072C5B0);
+        sg2_fatalError(D_00727AC0, 0xF9, D_00727B38, D_0072C5B0);
     }
     for (;;) {
-        if (D_0074FDC0.handle[D_0074FDC0.index] == func_00403408()) {
+        if (D_0074FDC0.handle[D_0074FDC0.index] == sh_getNullHandle()) {
             break;
         }
         D_0074FDC0.index++;
@@ -57,7 +57,7 @@ s32 sh_alloc(s32 size, const char *name) {
         }
         if (tries++ > 0x200) {
             scePrintf(D_00727B60, 0x200);
-            func_00403B00(D_00727AC0, 0x105, D_00727B38, D_0072C5B8);
+            sg2_fatalError(D_00727AC0, 0x105, D_00727B38, D_0072C5B8);
         }
     }
     serial = D_0074FDC0.serial;

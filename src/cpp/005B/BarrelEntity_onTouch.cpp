@@ -7,20 +7,20 @@ typedef s32 (*Callback)(Obj *, BarrelEntity *, s32, const Hit &);
 struct Obj { Callback *vt; };
 
 extern "C" {
-s32 func_0037A8AC(s32);
-bool func_0037A8D0(Obj *);
+s32 entity_existsAndIsPlayer(s32);
+bool entity_isRcCar(Obj *);
 extern s64 D_006A2F28;
 extern const s128 D_00715CD0;
 }
 
 extern "C" void BarrelEntity_onTouch(BarrelEntity *self, Obj *actor)
 {
-    if (func_0037A8AC((s32)actor) || func_0037A8D0(actor)) {
+    if (entity_existsAndIsPlayer((s32)actor) || entity_isRcCar(actor)) {
         Hit hit;
         /* matching device: clear the position in t5 before reusing it for the upper pair. */
         register s128 position asm("t5") = 0;
         asm volatile("" : "+r"(position));
-        (s128 &)hit.position = position;
+        hit.position.quad = position;
 
         /* matching device: keep the vtable in t2 and fetch slot 6 before packing the direction. */
         register Callback *table asm("t2") = actor->vt;
@@ -42,7 +42,7 @@ extern "C" void BarrelEntity_onTouch(BarrelEntity *self, Obj *actor)
         s64 next = counter;
         s128 kind = D_00715CD0;
         register s64 serial asm("t4") = next;
-        (s128 &)hit.direction = direction;
+        hit.direction = direction;
         hit.power = 10.0f;
         ++next;
         /* matching device: keep the increment live across the power load. */

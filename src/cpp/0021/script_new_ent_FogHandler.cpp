@@ -24,7 +24,7 @@ Key script_getNameOr(void *, int, const char *, Key);
 f32 script_getNumber(void *, int, const char *, f32);
 extern char D_006E1658[];
 int sprintf(char *, const char *, ...);
-void func_004E15B0(void *);
+void FogHandlerEntitySettings_construct(void *);
 void *FogHandlerEntity_create(void *);
 extern char D_006E1668[];
 extern char D_006E1678[];
@@ -36,7 +36,7 @@ extern char D_006E16B8[];
 void script_new_ent_FogHandler(void *state, const char *name) {
     u8 data[0x2d0];
 
-    func_004E15B0(data);
+    FogHandlerEntitySettings_construct(data);
     FIELD(Key, 0) = Key(name);
     for (unsigned i = 0; i < 16; ++i) {
         char field[64];

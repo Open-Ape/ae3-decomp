@@ -5,15 +5,15 @@ typedef float v4sf __attribute__((vector_size(16)));
 typedef struct { s128 a, b; } Name;
 
 void *_Znwj(u32);
-v4sf func_00359D08(void);
+v4sf randomDirectionInSpace(void);
 Name Octaword_fromText(const char *);
 f32 fastSin(f32);
 f32 fastCos(f32);
 void EntityState_construct_base(void *, const Name *);
-void func_003781D0(void *, void *);
+void EntityState_changeTo(void *, void *);
 void Timer_advance(f32 *, f32);
-s128 func_0044BD3C(f32, f32, f32, f32);
-void func_005CA5C0(void *, s128);
+s128 simd_Vector_make(f32, f32, f32, f32);
+void CannonEntity_fire(void *, s128);
 extern s32 AimingState_vtable;
 extern const char D_00716F08[];
 
@@ -47,13 +47,13 @@ void FireingState_onUpdate(void *self)
 
     Timer_advance(self + 0x40, 1.0f);
     if (M2C_FIELD(self, f32 *, 0x40) > 3.0f) {
-        func_005CA5C0(M2C_FIELD(self, void **, 0x14), M2C_FIELD(self, s128 *, 0x50));
+        CannonEntity_fire(M2C_FIELD(self, void **, 0x14), M2C_FIELD(self, s128 *, 0x50));
         child = _Znwj(0x50);
         radius = M2C_FIELD(M2C_FIELD(self, void **, 0x14), f32 *, 0xC0);
         name = Octaword_fromText(D_00716F08);
         EntityState_construct_base(child, &name);
         M2C_FIELD(child, s32 **, 0) = &AimingState_vtable;
-        raw = GetX((s128)func_00359D08());
+        raw = GetX((s128)randomDirectionInSpace());
         if (raw < 0.0f) {
             shifted = raw - 3.1415927f;
             angle = shifted - Whole(shifted / 6.2831855f) * 6.2831855f + 3.1415927f;
@@ -62,7 +62,7 @@ void FireingState_onUpdate(void *self)
             angle = positive - Whole(positive / 6.2831855f) * 6.2831855f - 3.1415927f;
         }
         x = radius * fastCos(angle);
-        M2C_FIELD(child, s128 *, 0x40) = func_0044BD3C(x, 0.0f, radius * fastSin(angle), 1.0f);
-        func_003781D0(self, child);
+        M2C_FIELD(child, s128 *, 0x40) = simd_Vector_make(x, 0.0f, radius * fastSin(angle), 1.0f);
+        EntityState_changeTo(self, child);
     }
 }

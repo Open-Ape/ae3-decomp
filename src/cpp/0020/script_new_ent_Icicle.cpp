@@ -19,7 +19,7 @@ Key script_getName(void *, int, const char *, const char *);
 Key script_getNameOr(void *, int, const char *, Key);
 u8 script_getFlag(void *, int, const char *, u8);
 f32 script_getNumber(void *, int, const char *, f32);
-void func_004E0948(void *);
+void IcicleEntitySettings_construct(void *);
 void *IcicleEntity_create(void *);
 extern char D_006E0AB8[];
 extern char D_006E0AC0[];
@@ -34,7 +34,7 @@ extern char D_006E1040[];
 void script_new_ent_Icicle(void *state) {
     u8 data[0xb0];
 
-    func_004E0948(data);
+    IcicleEntitySettings_construct(data);
     FIELD(Key, 0x20) = script_getName(state, 2, D_006E0AB8, 0);
     FIELD(Key, 0x40) = script_getName(state, 2, D_006E0AC0, 0);
     FIELD(Key, 0x60) = script_getNameOr(state, 2, D_006E0AE0, FIELD(Key, 0x60));

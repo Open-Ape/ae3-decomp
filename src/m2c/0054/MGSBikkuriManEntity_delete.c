@@ -2,8 +2,8 @@
 #include "m2c_macros.h"
 
 struct Name;
-struct Matrix_00277E6C func_00277E6C(void *, const struct Name *);
-M2C_UNK func_0041A3B0();
+struct Matrix_00277E6C Puppet_markMatrixByName(void *, const struct Name *);
+M2C_UNK operator_delete();
 
 extern M2C_UNK Entity_vtable;
 
@@ -13,5 +13,5 @@ void MGSBikkuriManEntity_delete(void **arg0) {
     s32 z = 0;
     *arg0 = vt;
     D_006931C8 = z;
-    func_0041A3B0(arg0);
+    operator_delete(arg0);
 }

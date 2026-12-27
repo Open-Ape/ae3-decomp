@@ -25,31 +25,31 @@ struct Calendar : Date {
 };
 
 extern "C" {
-extern s32 D_00649DC4, D_006354CC;
-void func_001F7A90(Calendar *, s32, s32, s32);
-void func_001F7B18(Calendar *, s32, s32, s32);
+extern s32 pictureHeight, language_current;
+void FortuneDate_setDate(Calendar *, s32, s32, s32);
+void FortuneDate_setTime(Calendar *, s32, s32, s32);
 s32 sceScfGetDateNotation();
-extern u8 D_006354D0;
-s32 func_00288684(s32, const char *);
-Sprite *func_002886C0(s32);
-void func_00288AB0(Sprite *, s32, s32, s32);
-void func_00288BD4(Sprite *, s32, u8);
+extern u8 language_isEuropean;
+s32 spriteLayers_findTexture(s32, const char *);
+Sprite *spriteLayers_newSprite(s32);
+void Sprite_setTexture(Sprite *, s32, s32, s32);
+void Sprite_setPriority(Sprite *, s32, u8);
 }
 
 /* matching device: inline sprite allocation at each digit and separator. */
 template<int group>
 static inline __attribute__((always_inline)) Sprite *draw(s32 texture, f32 x, f32 y, s32 size)
 {
-    Sprite *s = func_002886C0(group);
+    Sprite *s = spriteLayers_newSprite(group);
     s->cx = x;
     s->cy = y;
-    func_00288AB0(s, texture, size, size);
+    Sprite_setTexture(s, texture, size, size);
     s->flags &= ~2;
 #ifndef VERSION_SCPS_15096
-    s->sy = s->sy * D_00649DC4 * 0.002232142724f;
-    s->otherY = s->otherY * D_00649DC4 * 0.002232142724f;
+    s->sy = s->sy * pictureHeight * 0.002232142724f;
+    s->otherY = s->otherY * pictureHeight * 0.002232142724f;
 #endif
-    func_00288BD4(s, 0, 1);
+    Sprite_setPriority(s, 0, 1);
     return s;
 }
 
@@ -96,15 +96,15 @@ static inline __attribute__((always_inline)) void drawDate(T *self, f32 x, f32 y
     }
 #else
     /* matching device: separate format tests preserve both branches. */
-    if (D_006354D0) {
+    if (language_isEuropean) {
         parts[0] = self->day();
         parts[1] = self->month();
         parts[2] = self->year();
-    } else if (D_006354CC == 2) {
+    } else if (language_current == 2) {
         parts[0] = self->month();
         parts[1] = self->day();
         parts[2] = self->year();
-    } else if (D_006354CC == 3) {
+    } else if (language_current == 3) {
         parts[0] = self->month();
         parts[1] = self->day();
         parts[2] = self->year();
@@ -115,7 +115,7 @@ static inline __attribute__((always_inline)) void drawDate(T *self, f32 x, f32 y
     }
 #endif
 
-    s32 digits = func_00288684(group, "figure");
+    s32 digits = spriteLayers_findTexture(group, "figure");
     for (s32 i = 0; i < 3; i++) {
         /* matching device: keep the texture live across all three date fields. */
         if (group == 4)

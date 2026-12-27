@@ -3,13 +3,14 @@ typedef struct { int first, second; } State;
 typedef struct { void *vt; int actor; State state; void *task; int pad[3]; void *value; } Action;
 typedef struct { void *vt; int actor; void *value; int pad[9]; float scale; int tail[3]; } Task;
 extern const float D_007085F8[], D_007085FC[];
-extern const State D_007085C8;
-extern char D_006B16E0[], D_006B16C0[];
+extern const State monkey_RouteProcess_Step_ChooseNextPoint;
+extern char monkey_RouteCrawlProcess_vtable[], monkey_RouteForceMoveProcess_vtable[];
 void *_Znwj(unsigned);
-int func_003161B8(void **, int, int, int);
-int func_00316174(void *, int);
+int monkeyTask_update(void **, int, int, int);
+int monkeyProcess_update(void *, int);
 
-int func_00577DB8(Action *p, int arg)
+/* Step of a route for the action !crawl: the monkey crawls through a hole to the point, then goes on to the next one. */
+int monkey_RouteProcess_crawl(Action *p, int arg)
 {
     int actor = p->actor;
     if (!p->task) {
@@ -17,7 +18,7 @@ int func_00577DB8(Action *p, int arg)
         void *value = p->value;
         task->actor = actor;
         task->value = value;
-        task->vt = D_006B16E0;
+        task->vt = monkey_RouteCrawlProcess_vtable;
         register Task *owned asm("s0") = task;
         __asm__("" : "+r"(owned));
         register const float *scale asm("t7") = D_007085F8;
@@ -28,19 +29,20 @@ int func_00577DB8(Action *p, int arg)
             (*(void (***)(void *))old)[1](old);
         p->task = owned;
     }
-    if (func_003161B8(&p->task, arg, 0, 0)) {
+    if (monkeyTask_update(&p->task, arg, 0, 0)) {
         State copy, next;
-        next = D_007085C8;
+        next = monkey_RouteProcess_Step_ChooseNextPoint;
         p->state.first = next.first;
         copy.first = next.first;
         p->state.second = next.second;
         copy.second = next.second;
-        return func_00316174(p, arg);
+        return monkeyProcess_update(p, arg);
     }
     return 0;
 }
 
-int func_00577EAC(Action *p, int arg)
+/* Step of a route for the action !force_move: the monkey is moved straight to the point, then goes on to the next one. */
+int monkey_RouteProcess_forceMove(Action *p, int arg)
 {
     int actor = p->actor;
     if (!p->task) {
@@ -48,7 +50,7 @@ int func_00577EAC(Action *p, int arg)
         void *value = p->value;
         task->actor = actor;
         task->value = value;
-        task->vt = D_006B16C0;
+        task->vt = monkey_RouteForceMoveProcess_vtable;
         register Task *owned asm("s0") = task;
         __asm__("" : "+r"(owned));
         register const float *scale asm("t7") = D_007085FC;
@@ -59,14 +61,14 @@ int func_00577EAC(Action *p, int arg)
             (*(void (***)(void *))old)[1](old);
         p->task = owned;
     }
-    if (func_003161B8(&p->task, arg, 0, 0)) {
+    if (monkeyTask_update(&p->task, arg, 0, 0)) {
         State copy, next;
-        next = D_007085C8;
+        next = monkey_RouteProcess_Step_ChooseNextPoint;
         p->state.first = next.first;
         copy.first = next.first;
         p->state.second = next.second;
         copy.second = next.second;
-        return func_00316174(p, arg);
+        return monkeyProcess_update(p, arg);
     }
     return 0;
 }

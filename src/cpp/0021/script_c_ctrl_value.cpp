@@ -1,15 +1,6 @@
 #include "common.h"
+#include "name_compare.h"
 #include "m2c_ee_packed.h"
-
-static inline s32 equalHalf(s128 a, s128 b)
-{
-    s128 packed = m2c_ee_ppach(0, m2c_ee_pceqw(a, b));
-    u64 inv = ~(u64)packed;
-    s32 same;
-    /* matching device: test all four packed comparison flags at once. */
-    asm("sltiu %0,%1,1" : "=r"(same) : "r"(inv));
-    return same;
-}
 
 /* The packed key consists of two 128-bit halves. */
 struct Key {
@@ -17,7 +8,7 @@ struct Key {
     Key() {}
     Key(const Key &other) : low(other.low), high(other.high) {}
     bool operator==(const Key &other) const {
-        return equalHalf(low, other.low) && equalHalf(high, other.high);
+        return sameName(low, other.low) && sameName(high, other.high);
     }
     Key &operator=(const Key &rhs) {
         low = rhs.low;
@@ -61,14 +52,14 @@ extern const Key D_006E2B40;
 Key Octaword_fromText(const char *) throw();
 Key script_getNameOr(lua_State *, int, const char *, Key);
 f32 script_getNumber(lua_State *, int, const char *, f32);
-void *func_00373764(const Config &);
+void *OrderValue_create(const Config &);
 void lua_pushlightuserdata(lua_State *, void *);
-void func_004E0548(Config *);
+void OrderValueSettings_construct(Config *);
 
 s32 script_c_ctrl_value(lua_State *state)
 {
     Config data;
-    func_004E0548(&data);
+    OrderValueSettings_construct(&data);
     /* The initializer leaves the first key untouched. The lookup still uses it as its default. */
     data.entity = script_getNameOr(state, 2, D_006E1648, data.entity);
     data.function = script_getNameOr(state, 2, D_006E2B60, data.function);
@@ -125,7 +116,7 @@ readBoth:
     } else if (data.function == Octaword_fromText(D_006E2C10)) {
         data.rollerEntity = script_getNameOr(state, 2, D_006E2C20, data.rollerEntity);
     }
-    lua_pushlightuserdata(state, func_00373764(data));
+    lua_pushlightuserdata(state, OrderValue_create(data));
     return 1;
 }
 }

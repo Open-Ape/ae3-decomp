@@ -18,14 +18,14 @@ struct Rows {
 
 extern "C" {
 extern const char RAfterCamEntity_vtable[]; /* the object's virtual table */
-extern const char D_006B6CC8[]; /* the callback's virtual table */
+extern const char RAfterCamQueryComment_vtable[]; /* the callback's virtual table */
 void Entity_construct_base(void *, const char *, s32, const Settings *, s32);
-void *func_0025F0CC(void);
-s32 func_0025F14C(void *, const Name *);
-void func_0025F5DC(void *, s32);
+void *getMotionTable(void);
+s32 MotionTable_find(void *, const Name *);
+void I3dMotionHandle_construct(void *, s32);
 void Timer_set(void *, f32);
-void func_0037D5C0(void *);
-void func_00441F40(void *);
+void MessagePipe_construct(void *);
+void Matrix_construct(void *);
 }
 void *operator new(__SIZE_TYPE__) throw();
 
@@ -41,7 +41,7 @@ struct Path {
 static inline Rows Identity()
 {
     Rows m;
-    func_00441F40(&m);
+    Matrix_construct(&m);
     v2di zero = (v2di)(__int128_t)0;
     u128 w = (u128)__builtin_mips5900_pcpyud(zero, (v2di)__builtin_mips5900_prot3w((v4si)vz));
     u128 y = (u128)__builtin_mips5900_pcpyud((v2di)w, zero);
@@ -64,14 +64,14 @@ extern "C" void RAfterCamEntity_construct(RAfterCamEntity *self, const Settings 
     self->on = 0;
     self->cameraMade = 0;
     self->camera = 0;
-    func_0037D5C0(self->messages);
+    MessagePipe_construct(self->messages);
     self->path = 0;
     *(Rows *)self->matrix = Identity();
-    self->comment = D_006B6CC8;
+    self->comment = RAfterCamQueryComment_vtable;
     self->commentOwner = self;
     self->touchTime = Timer(100.0f).value;
-    s32 handle = func_0025F14C(func_0025F0CC(), &self->settings.path);
+    s32 handle = MotionTable_find(getMotionTable(), &self->settings.path);
     Path *path = (Path *)operator new(sizeof(Path));
-    func_0025F5DC(path, handle);
+    I3dMotionHandle_construct(path, handle);
     self->path = path;
 }

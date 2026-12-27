@@ -2,7 +2,7 @@
 
 typedef int v4si __attribute__((vector_size(16)));
 
-/* the game's Vec4(x, y, z, w) (zw pair first, as func_0044BA18) */
+/* the game's Vec4(x, y, z, w) (zw pair first, as boss_Blue2_stateCaught) */
 static inline u128 MakeVec4(f32 x, f32 y, f32 z, f32 w)
 {
     v4si xy, zw;
@@ -12,7 +12,7 @@ static inline u128 MakeVec4(f32 x, f32 y, f32 z, f32 w)
 }
 
 s32 isDebugDisplayOn(void *);
-void func_00379EF8(void *, u128, s32);
+void EntityTransform_drawBox(void *, u128, s32);
 
 typedef struct {
     u8 pad[0x14];
@@ -22,6 +22,6 @@ typedef struct {
 void DropState_onDraw(DropState *self)
 {
     if (isDebugDisplayOn(self) != 0) {
-        func_00379EF8(self->model + 0x120, MakeVec4(1.0f, 1.0f, 0.0f, 1.0f), 0);
+        EntityTransform_drawBox(self->model + 0x120, MakeVec4(1.0f, 1.0f, 0.0f, 1.0f), 0);
     }
 }

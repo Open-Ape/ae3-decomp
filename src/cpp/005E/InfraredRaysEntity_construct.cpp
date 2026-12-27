@@ -1,10 +1,10 @@
 #include "game/entity/InfraredRaysEntity.h"
 
 extern "C" {
-extern const char D_00719020[], InfraredRaysEntity_vtable[], D_006B55C0[];
+extern const char D_00719020[], InfraredRaysEntity_vtable[], InfraredRaysTrigger_vtable[];
 void Entity_construct_base(InfraredRaysEntity *, const char *, s32, const InfraredRaysEntitySettings *, s32);
 void Timer_set(f32 *, f32);
-void func_0037D5C0(void *);
+void MessagePipe_construct(void *);
 }
 
 extern "C" void InfraredRaysEntity_construct(InfraredRaysEntity *self, const InfraredRaysEntitySettings *settings)
@@ -29,13 +29,13 @@ extern "C" void InfraredRaysEntity_construct(InfraredRaysEntity *self, const Inf
     self->model = 0;
     Timer_set(&self->time, zero);
     Timer_set(&self->touchTime, zero);
-    self->trigger.vtable = D_006B55C0;
+    self->trigger.vtable = (const TriggerPartMethods *)InfraredRaysTrigger_vtable;
     self->trigger.on = 0;
     self->trigger.f0C = 9;
     self->trigger.f08 = 9;
     self->trigger.value = zero;
     self->trigger.next = 0;
-    func_0037D5C0(self->messages);
+    MessagePipe_construct(self->messages);
     Timer_set(&initial, 100.0f);
     self->touchTime = initial;
 }

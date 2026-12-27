@@ -3,25 +3,26 @@
 
 #include "game/entity.h"
 
-/* A place in the world; func_0037A1CC makes the matrix from the three vectors. */
-struct StationCameraEntityTransform {
-    simd::Vector position, rotation, scale;
-    simd::Vector matrix[4];
-};
+/* A place in the world; EntityTransform_makeMatrix makes the matrix from the three vectors. */
+typedef struct StationCameraEntityTransform {
+    SimdVector position, rotation, scale;
+    SimdVector matrix[4];
+} StationCameraEntityTransform;
 
 /* A sector: a range of directions with its own place, or empty. */
-struct StationCameraEntityFirstRow {
+typedef struct StationCameraEntityFirstRow {
     f32 range, axisLength, nearLength; /* "r_range", "len_axis", "l_near": of the whole object */
     f32 from, to;                   /* "cut_pi_0_min", "cut_pi_0_max": degrees */
-    simd::Octaword place;           /* 0x20: "cut_pi_0_tag", name of a transform */
-};
+    SimdOctaword place;           /* 0x20: "cut_pi_0_tag", name of a transform */
+} StationCameraEntityFirstRow;
 
-struct StationCameraEntityRow {
+typedef struct StationCameraEntityRow {
     f32 previousDrag;               /* "cut_pi_0_drg": belongs to the row before this one */
     f32 from, to;                   /* "cut_pi_1_min", "cut_pi_1_max" */
-    simd::Octaword place;           /* 0x10: "cut_pi_1_tag" */
-};
+    SimdOctaword place;           /* 0x10: "cut_pi_1_tag" */
+} StationCameraEntityRow;
 
+#ifdef __cplusplus
 /* What the object is made from. 0x210 bytes. The names of script_new_ent_StationCamera are in quotes. */
 struct StationCameraEntitySettings {
     simd::Octaword f000;
@@ -33,27 +34,40 @@ struct StationCameraEntitySettings {
     f32 timeEnabled __attribute__((aligned(16))); /* 0x200: seconds of the change to this camera */
     f32 timeDisabled;               /* 0x204: seconds of the change back */
 };
+#endif
 
 struct StationCameraEntitySector;
 
 /* The layout of std::vector. */
-struct StationCameraEntitySectors { StationCameraEntitySector **begin, **end, **limit; };
+typedef struct StationCameraEntitySectors { struct StationCameraEntitySector **begin, **end, **limit; } StationCameraEntitySectors;
 
 /* A camera at a fixed place that looks at the player. */
+#ifdef __cplusplus
 struct StationCameraEntity : Entity {
-    u8 pad58[8];
+#else
+typedef struct StationCameraEntity {
+    ENTITY_FIELDS
+#endif
+    u8 pad58[0x60 - 0x58];
+#ifdef __cplusplus
     StationCameraEntitySettings settings; /* 0x060 */
+#else
+    u8 settings[0x210];
+#endif
     StationCameraEntityTransform transform; /* 0x270 */
     void *states;                       /* 0x2E0: state machine */
     void *camera;                       /* 0x2E4 */
     void *secondCamera;                 /* 0x2E8: "StationCam" */
-    simd::Vector f2F0;
-    simd::Vector eye, look;             /* 0x300: what camera gets in each frame */
+    u8 pad2EC[0x2F0 - 0x2EC];
+    SimdVector f2F0;
+    SimdVector eye, look;               /* 0x300: what camera gets in each frame */
     f32 time;                           /* 0x320 */
     StationCameraEntitySectors sectors; /* 0x324: one for each row with valid angles */
     s32 frames;                         /* 0x330 */
     s32 messages[2];                    /* 0x334: query("MessagePipe") */
-    bool escaping;                      /* 0x33C */
+    b8 escaping;                        /* 0x33C */
+    u8 pad33D[0x340 - 0x33D];
+#ifdef __cplusplus
 
     StationCameraEntity();
     virtual ~StationCameraEntity() throw();
@@ -63,6 +77,10 @@ struct StationCameraEntity : Entity {
     virtual void draw();
     virtual void interact();
     virtual void update();
-};                                      /* 0x340 */
+};
+#else
+} StationCameraEntity;
+#endif
+                                     /* 0x340 */
 
 #endif

@@ -11,7 +11,7 @@ typedef struct {
 
 extern u8 D_007209B0[];
 
-void func_003B18B8(u64 *packet, u8 alternate)
+void i3dStripBatch_addSetup(u64 *packet, u8 alternate)
 {
     const u8 *source = alternate ? D_007209B0 + 0x60 : D_007209B0;
     packet[0] = ((u64)(u32)source << 32) | 0x30000006;
@@ -20,7 +20,7 @@ void func_003B18B8(u64 *packet, u8 alternate)
 }
 
 /* Emit two DMA CALL tags for each enabled index. */
-DmaTag *func_003B5890(DmaTag *packet, const s8 *indices, const DmaAddress *first, const DmaAddress *second, u32 count)
+DmaTag *dmaPacket_addLayerCalls(DmaTag *packet, const s8 *indices, const DmaAddress *first, const DmaAddress *second, u32 count)
 {
     u32 i;
     for (i = 0; i < count; i++, first++) {

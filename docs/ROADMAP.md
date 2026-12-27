@@ -11,16 +11,20 @@
   passed through a loophole, and 14 functions that had been listed as original assembly although they were compiled
   code. All of them match now. `python3 tools/progress.py --complete` fails if a function has no matching source.
 
+- **Names.** Every function has a name (`config/symbol_addrs.txt`). Where it is ours, its reason stands beside it, so that
+  others can check it. The classes of the game objects have the names that the game itself shows
+  ([game/classes.md](game/classes.md)). Most of the other names are ours. They can be wrong, and a better one is always
+  welcome.
+
 ## Next
 
 The work goes on with the sources themselves. All functions keep matching while the sources change, and the check stays
 as it is. The goals for this repository, in no fixed order except that the last one needs the fourth:
 
-1. **Names and types.** The main work now. The classes of the game objects have their names
-   ([game/classes.md](game/classes.md)). Most other functions are still named after their address, and about half of the
-   sources use the placeholders of the decompiler (`M2C_FIELD`, `arg0`). The goal is real names and real structs, each with
-   a reason that others can check ([contributing/style.md](contributing/style.md)).
-2. **Shared headers.** About 7,000 source files define the structs they use themselves, and the declarations of one
+1. **Types.** The main work now. About half of the sources use the placeholders of the decompiler (`M2C_FIELD`, `temp_v0`), and
+   most of the game's data is still named after its address (`D_XXXXXXXX`). The goal is real structs and names for
+   variables, fields and arguments, each with a reason that others can check ([contributing/style.md](contributing/style.md)).
+2. **Shared headers.** About 4,500 source files define the structs they use themselves, and the declarations of one
    function can differ from file to file. The goal is one declaration for each class and each function, in headers that
    all files include.
 3. **Fewer matching devices.** Register pins, empty asm statements, volatile accesses and extra compiler options stand

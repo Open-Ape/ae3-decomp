@@ -5,11 +5,11 @@
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4;
 typedef struct { Vec4 row[4]; } Matrix;
 
-extern void func_003BDDC8(Vec4 *out, const Vec4 *q);
-extern void func_003AC348(Vec4 *out, const Vec4 *q);
+extern void I3dVector_negate(Vec4 *out, const Vec4 *q);
+extern void I3dQuaternion_normalize(Vec4 *out, const Vec4 *q);
 
 /* Unit quaternion of a rotation matrix; divides by the largest component when w is close to zero. */
-void func_003ACAF8(Vec4 *out, const Matrix *m)
+void I3dQuaternion_fromMatrix(Vec4 *out, const Matrix *m)
 {
     Vec4 q;
     f32 ww = (m->row[0].x + m->row[1].y + m->row[2].z + m->row[3].w) * 0.25f;
@@ -61,6 +61,6 @@ void func_003ACAF8(Vec4 *out, const Matrix *m)
         break;
     }
     if (q.w < 0.0f)
-        func_003BDDC8(&q, &q);
-    func_003AC348(out, &q);
+        I3dVector_negate(&q, &q);
+    I3dQuaternion_normalize(out, &q);
 }

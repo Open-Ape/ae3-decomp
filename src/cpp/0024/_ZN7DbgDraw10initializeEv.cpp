@@ -49,7 +49,7 @@ extern void *D_00649390;
 extern void *D_00649394;
 extern char D_006EADC0[];
 extern char D_006EADE8[];
-void *func_0036EDAC(s32 size, const char *file, const char *func);
+void *MemoryManager_allocate(s32 size, const char *file, const char *func);
 }
 
 static inline M44 Identity()
@@ -70,5 +70,5 @@ void DbgDraw::initialize()
 {
     Matrix &g = D_00649310;
     g = Identity();
-    D_00649390 = D_00649394 = func_0036EDAC(0x4000, D_006EADE8, D_006EADC0);
+    D_00649390 = D_00649394 = MemoryManager_allocate(0x4000, D_006EADE8, D_006EADC0);
 }

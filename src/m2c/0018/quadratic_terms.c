@@ -1,15 +1,9 @@
-float func_00181708(float a, float b, float t) {
+/* Evaluates vertical displacement at a given distance along a parabolic path. */
+float enemyAttack_evaluateParabola(float a, float b, float t) {
     return a*t*t + b*t;
 }
 
-float func_001A6230(float a, float b, float t) {
-    return a*t*t + b*t;
-}
-
-float func_0049EAB8(float t) {
-    return (t+t) - t*t;
-}
-
-float func_0057F64C(float t) {
+/* Course of a movement that starts fast and slows down to its end, for a part of the time from 0 to 1. */
+float easeOut(float t) {
     return (t+t) - t*t;
 }

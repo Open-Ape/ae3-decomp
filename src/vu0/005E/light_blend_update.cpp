@@ -1,12 +1,13 @@
 /* matching device: -mvu0-use-vf1-vf31 enables the vector math. */
 #include "game/entity/LightHandlerEntity.h"
+#include "game/entity/parts.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 
 typedef simd::Octaword Name;
 /* Only the second name of each pair is passed on. */
 struct Lookup { Name unused, key; };
-struct Holder;
+struct LightHolderPart;
 struct Light;
 struct LightMethods { void *slots[2]; void (*aim)(Light *, Vec); };
 struct Light {
@@ -16,20 +17,20 @@ struct Light {
 };
 
 extern "C" {
-extern const u128 D_007192F0;
+extern const u128 D_007192F0; /* "iLightHolder" */
 extern const char D_00719300[];
-Entity *func_0037D348();
-s32 func_0037CDCC(Holder *, const Name *, LightHandlerEntityColor *);
-void *func_00281870();
+Entity *getTrapSingle();
+s32 LightHolder_find(LightHolderPart *, const Name *, LightHandlerEntityColor *);
+void *getSceneManager();
 Name Octaword_fromText(const char *) throw();
-void *func_0028197C(void *, const Name &);
-Light *func_0027CDB0(void *, const Name *);
-void func_0038A42C(void *);
+void *SceneManager_find(void *, const Name &);
+Light *Scene_findLight(void *, const Name *);
+void ValueInterface_drawDebug(void *);
 }
 
-static inline Holder *findHolder()
+static inline LightHolderPart *findHolder()
 {
-    return (Holder *)func_0037D348()->query(D_007192F0);
+    return (LightHolderPart *)getTrapSingle()->query(D_007192F0);
 }
 
 /* matching device: read the low word of a quadword register as a float. */
@@ -53,39 +54,39 @@ extern "C" void LightHandlerEntity_preDraw(LightHandlerEntity *self)
 {
     if (!self->started) {
         Lookup lookup[4];
-        Holder *holder;
+        LightHolderPart *holder;
         holder = findHolder();
         lookup[0].key = self->settings.colors[0];
-        func_0037CDCC(holder, &lookup[0].key, &self->firstColors[0]);
+        LightHolder_find(holder, &lookup[0].key, &self->firstColors[0]);
         holder = findHolder();
         lookup[1].key = self->settings.colors[1];
-        func_0037CDCC(holder, &lookup[1].key, &self->firstColors[1]);
+        LightHolder_find(holder, &lookup[1].key, &self->firstColors[1]);
         holder = findHolder();
         lookup[2].key = self->settings.colors[2];
-        func_0037CDCC(holder, &lookup[2].key, &self->secondColors[0]);
+        LightHolder_find(holder, &lookup[2].key, &self->secondColors[0]);
         holder = findHolder();
         lookup[3].key = self->settings.colors[3];
-        func_0037CDCC(holder, &lookup[3].key, &self->secondColors[1]);
-        void *factory0 = func_00281870();
+        LightHolder_find(holder, &lookup[3].key, &self->secondColors[1]);
+        void *factory0 = getSceneManager();
         Name first = Octaword_fromText(D_00719300);
-        self->first = func_0027CDB0(func_0028197C(factory0, first), &self->settings.lights[0]);
-        void *factory1 = func_00281870();
+        self->first = Scene_findLight(SceneManager_find(factory0, first), &self->settings.lights[0]);
+        void *factory1 = getSceneManager();
         Name second = Octaword_fromText(D_00719300);
-        self->second = func_0027CDB0(func_0028197C(factory1, second), &self->settings.lights[1]);
+        self->second = Scene_findLight(SceneManager_find(factory1, second), &self->settings.lights[1]);
         self->started = 1;
     }
-    func_0038A42C(&self->blend);
+    ValueInterface_drawDebug(&self->blend);
     f32 t = low(self->blend.value);
     Light *light = (Light *)self->first;
     if (light) {
         void (*aim)(Light *, Vec) = light->vt->aim;
-        Vec color = mix((s128 &)self->firstColors[0].color, (s128 &)self->firstColors[1].color, t);
+        Vec color = mix(self->firstColors[0].color, self->firstColors[1].color, t);
         light->color = (s128)color;
-        aim(light, mix((s128 &)self->firstColors[0].direction, (s128 &)self->firstColors[1].direction, t));
+        aim(light, mix(self->firstColors[0].direction, self->firstColors[1].direction, t));
     }
     Light *other = (Light *)self->second;
     if (other) {
-        Vec color = mix((s128 &)self->secondColors[0].color, (s128 &)self->secondColors[1].color, t);
+        Vec color = mix(self->secondColors[0].color, self->secondColors[1].color, t);
         other->color = (s128)color;
     }
 }

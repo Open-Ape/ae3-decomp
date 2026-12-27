@@ -9,11 +9,11 @@ register Vec unit asm("vf0");
 extern "C" {
 extern s32 D_0064991C;
 extern f32 D_006999E4;
-s32 func_0037A890(Entity *);
-s32 func_002216C0(Entity *);
-Vec func_0037A948();
-f32 func_004748AC(Vec, Vec);
-Vec func_0037E7F4(void *);
+s32 entity_isPlayer(Entity *);
+s32 isSlingshot(Entity *);
+Vec getPlayerPosition();
+f32 Vector_dot(Vec, Vec);
+Vec EntityModel_getPosition(void *);
 }
 
 static inline Vec sub(Vec a, Vec b)
@@ -53,12 +53,12 @@ static inline s128 pair(f32 v)
 static inline f32 distance(Vec a, Vec b)
 {
     Vec d = sub(a, b);
-    return __builtin_sqrtf(func_004748AC(d, d));
+    return __builtin_sqrtf(Vector_dot(d, d));
 }
 
 static inline bool playerNear(const PersonalPhoneEntity *self)
 {
-    return distance(func_0037A948(), self->home) < D_006999E4;
+    return distance(getPlayerPosition(), self->home) < D_006999E4;
 }
 
 extern "C" s32 PersonalPhoneEntity_onHit(PersonalPhoneEntity *self, Entity *source, s32, const Hit *hit)
@@ -67,23 +67,23 @@ extern "C" s32 PersonalPhoneEntity_onHit(PersonalPhoneEntity *self, Entity *sour
         return 0;
     /* matching device: 64-bit flags keep the masked test of the distance result. */
     s64 near = false;
-    s32 struck = func_0037A890(source);
-    if (func_002216C0(source) && (D_0064991C == 2 || D_0064991C == 6)) {
+    s32 struck = entity_isPlayer(source);
+    if (isSlingshot(source) && (D_0064991C == 2 || D_0064991C == 6)) {
         s64 x = playerNear(self);
         if (x)
             near = true;
     }
     if (!struck && !near)
         return 2;
-    s128 point = (s128)hit->position;
-    *(s128 *)&self->hitPoint = point;
+    s128 point = hit->position;
+    self->hitPoint = point;
     Vec axis = normalize(cross(normalize(sub((Vec)point, source->position)), normalize(sub((Vec)point, self->position))));
     self->hitPower = 1.0f;
     self->hit = true;
-    *(s128 *)&self->hitAxis = setW((s128)axis, 1.0f);
+    self->hitAxis = setW((s128)axis, 1.0f);
     if (D_0064991C == 1)
         self->hitPower = 2.0f;
-    Vec direction = normalize(sub(func_0037E7F4(self->model), source->position));
+    Vec direction = normalize(sub(EntityModel_getPosition(self->model), source->position));
     s128 xy = m2c_ee_ppacw_bits(1.5f, 1.0f);
     s128 scale = m2c_ee_ppacw(pair(1.0f), xy);
     self->speed += self->hitPower * 1.6f;

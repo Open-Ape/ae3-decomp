@@ -40,10 +40,10 @@ struct TieEntityJoint {
 extern "C" {
 extern const char D_0071CCC0[], D_0071CD10[];
 void _ZSt20__throw_out_of_rangePKc(const char *);
-void func_00285EEC(u128, s32, f32, f32);
+void shadow_addBelow(u128, s32, f32, f32);
 s32 isDebugDisplayOn();
-void func_0037A598(s128, const char *, ...);
-void func_00379150(u128, u128, u128);
+void drawDebugTextAt(s128, const char *, ...);
+void drawDebugLine(u128, u128, u128);
 }
 
 static inline u32 size(const TieEntity *self) { return u32(self->joints.end - self->joints.begin); }
@@ -61,11 +61,11 @@ extern "C" void TieEntity_draw(TieEntity *self)
     TieEntityJoint *&last = at(self, size(self) - 1);
     /* matching device: load the first float argument before the vector. */
     register f32 radius asm("$f12") = 20.0f;
-    func_00285EEC(setW(last->position, 1.0f), 0, radius, 500.0f);
+    shadow_addBelow(setW(last->position, 1.0f), 0, radius, 500.0f);
     if (isDebugDisplayOn()) {
         Name name = (Name &)self->name;
         const char *second = (const char *)&self->settings.model;
-        func_0037A598((s128 &)self->transform.position, D_0071CD10, &name, (const char *)&self->settings.place, second);
+        drawDebugTextAt(self->transform.position, D_0071CD10, &name, (const char *)&self->settings.place, second);
         /* matching device: the loop has its own copy of the pointer. Clearing the first one keeps the copy. */
         TieEntity *path = self;
         self = 0;
@@ -78,7 +78,7 @@ extern "C" void TieEntity_draw(TieEntity *self)
             TieEntityJoint *node = at(path, i);
             bool odd = i & 1;
             u128 color = odd ? makeVec4(1.0f, 0.0f, 0.0f, 1.0f) : makeVec4(0.0f, 0.0f, 1.0f, 1.0f);
-            func_00379150(setW(node->position, 1.0f), setW(node->next->position, 1.0f), color);
+            drawDebugLine(setW(node->position, 1.0f), setW(node->next->position, 1.0f), color);
         }
     }
 }

@@ -43,8 +43,8 @@ static inline Path *path(ForceEntity *self) { return *(Path **)self->path; }
 extern "C" {
 extern const f32 D_00718480; /* 0.1f */
 s32 isDebugDisplayOn(void) throw();
-void func_0037A598(v4si pos, const char *fmt, ...) throw();
-void func_00379150(v4si from, v4si to, v4si color) throw();
+void drawDebugTextAt(v4si pos, const char *fmt, ...) throw();
+void drawDebugLine(v4si from, v4si to, v4si color) throw();
 void EntityStateMachine_draw(void *states) throw();
 }
 
@@ -71,15 +71,15 @@ extern "C" void ForceEntity_draw(ForceEntity *self)
             v4si v = cur.v;
             if (i > 0) {
                 if ((i & 7) == (self->frames & 7))
-                    func_00379150(prev, v, Vec4(1.0f, 1.0f, 1.0f, 1.0f));
+                    drawDebugLine(prev, v, Vec4(1.0f, 1.0f, 1.0f, 1.0f));
                 else
-                    func_00379150(prev, v, Vec4(1.0f, 0.0f, 0.0f, 1.0f));
+                    drawDebugLine(prev, v, Vec4(1.0f, 0.0f, 0.0f, 1.0f));
             }
             prev = v;
             if (i == 0)
-                func_0037A598(v, "ForceEntity:name[%s]\nstart:%f", (char *)&self->name, t);
+                drawDebugTextAt(v, "ForceEntity:name[%s]\nstart:%f", (char *)&self->name, t);
         }
-        func_0037A598(prev, "end:%f\n", t);
+        drawDebugTextAt(prev, "end:%f\n", t);
     }
     EntityStateMachine_draw(self->states);
 }

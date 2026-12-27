@@ -23,14 +23,14 @@ struct ChopCameraEntityView {
 
 extern "C" {
 extern char D_00717380[], D_00717390[];
-extern char ChopCameraEntity_vtable[], D_006B4880[], D_006B48C0[], D_006B48A8[];
+extern char ChopCameraEntity_vtable[], ChopCamera_vtable[], ChopCameraProcess_vtable[], DefaultCameraProcess_vtable[];
 void Entity_construct_base(ChopCameraEntity *, const char *, u32, const Name &, s32);
-void func_0037D5C0(void *);
-void func_0020B498(Model *, const Name &);
-void func_00379864(void *);
-void func_0020B8F0(Model *);
-void func_005CEE24(ChopCameraEntityView ***, ChopCameraEntityView *const &);
-s128 func_0044BD3C(f32, f32, f32, f32);
+void MessagePipe_construct(void *);
+void Camera_construct_base(Model *, const Name &);
+void EntityTransform_construct(void *);
+void cameras_add(Model *);
+void vector_pushBack_ChopCameraProcess(ChopCameraEntityView ***, ChopCameraEntityView *const &);
+s128 simd_Vector_make(f32, f32, f32, f32);
 void _ZSt20__throw_out_of_rangePKc(const char *);
 }
 
@@ -43,35 +43,35 @@ extern "C" void ChopCameraEntity_construct(ChopCameraEntity *self, const ChopCam
     self->settings = settings;
     self->active = false;
     self->frames = 0;
-    func_0037D5C0(self->messages);
+    MessagePipe_construct(self->messages);
     self->views = 0;
     self->viewsEnd = 0;
     self->viewsLimit = 0;
 
     Model *model = (Model *)::operator new(sizeof(Model));
     work.name = *(Name *)&self->settings.name;
-    func_0020B498(model, work.name);
-    model->vt = D_006B4880;
-    func_00379864(model->entry);
+    Camera_construct_base(model, work.name);
+    model->vt = ChopCamera_vtable;
+    EntityTransform_construct(model->entry);
     self->camera = model;
-    func_0020B8F0(model);
+    cameras_add(model);
 
     for (int i = 0; i < 10; ++i) {
         work.slot = 0;
-        func_005CEE24(&self->views, work.slot);
+        vector_pushBack_ChopCameraProcess(&self->views, work.slot);
     }
 
     ChopCameraEntityView *item = (ChopCameraEntityView *)::operator new(sizeof(ChopCameraEntityView));
     item->owner = self;
     f32 x = 0.0f;
     f32 y;
-    item->vt = D_006B48C0;
+    item->vt = ChopCameraProcess_vtable;
     item->enabled = true;
     /* matching device: copy zero to Y and store the origin through the saved item pointer. */
     asm("mov.s %1,%3\n\tsqc2 vf0,16(%0)"
         : "+r"(item), "=f"(y), "=m"(item->pos) : "f"(x));
     work.base = (s128)origin;
-    Vec delta = (Vec)func_0044BD3C(x, y, 1.0f, 1.0f);
+    Vec delta = (Vec)simd_Vector_make(x, y, 1.0f, 1.0f);
     /* matching device: move the offset to the vector unit before loading the origin. */
     asm("" : "+j"(delta) : "m"(((Name *)&self->settings.name)->lo));
     /* matching device: keep the origin in vf2 across the name copy. */
@@ -80,7 +80,7 @@ extern "C" void ChopCameraEntity_construct(ChopCameraEntity *self, const ChopCam
     item->offset = (s128)__builtin_mips5900_vadd(15, start, delta, start);
     item->settings.key.hi = ((Name *)&self->settings.name)->hi;
     item->settings.rest = ((SettingsParts *)&self->settings)->rest;
-    item->vt = D_006B48A8;
+    item->vt = DefaultCameraProcess_vtable;
     if (self->viewsEnd - self->views == 0)
         _ZSt20__throw_out_of_rangePKc(D_00717390);
     self->views[0] = item;

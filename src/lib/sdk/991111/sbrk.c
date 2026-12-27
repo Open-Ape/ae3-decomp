@@ -2,7 +2,7 @@
 
 extern char *D_006A1784;
 extern char *EndOfHeap(void);
-extern int *func_00428CA8(void);
+extern int *__errno(void);
 
 void *sbrk(int incr)
 {
@@ -22,7 +22,7 @@ void *sbrk(int incr)
     }
     new_end = D_006A1784 + incr;
     if (EndOfHeap() < new_end) {
-        *func_00428CA8() = 12;
+        *__errno() = 12;
         if (stat) {
             __asm__ volatile("ei");
         }

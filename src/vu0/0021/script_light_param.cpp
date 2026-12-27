@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game/entity/parts.h"
 
 typedef long long Pair __attribute__((vector_size(16)));
 
@@ -33,25 +34,23 @@ struct Light {
     Light();
 };
 
-struct Service;
-struct ServiceTable { void *unk0, *unk4; void *(*find)(Service *, u128); };
-struct Service { ServiceTable *table; };
+struct ServiceTable { void *unk0, *unk4; void *(*find)(Entity *, u128); };
 
 extern "C" {
 extern char D_006E0AB8[];
-extern u128 D_006E30B0;
+extern u128 D_006E30B0; /* "iLightHolder" */
 extern char D_006E30C0[], D_006E30C8[], D_006E30D0[], D_006E30D8[];
 extern char D_006E30E0[], D_006E30E8[], D_006E30F0[], D_006E30F8[];
 extern char D_006E3100[], D_006E3108[], D_006E3110[], D_006E3118[];
-void func_004E1768(Light *);
+void LightParam_construct(Light *);
 Name script_getName(void *, int, const char *, const char *);
 f32 script_getNumber(void *, int, const char *, f32);
-Service *func_0037D348();
-void func_0037CD50(void *, Light *);
-u128 func_0044BD80(u128, s32, f32);
+Entity *getTrapSingle();
+void LightHolder_add(void *, Light *);
+u128 simd_Vector_with(u128, s32, f32);
 }
 
-inline Light::Light() { func_004E1768(this); }
+inline Light::Light() { LightParam_construct(this); }
 
 /* matching device: the lane is shifted down with the quadword funnel shift, as in the shared
    lane helpers; the nops are the padding those helpers carry before the shift amount is set. */
@@ -79,7 +78,7 @@ __attribute__((always_inline)) inline f32 Lane::last() const
     return v.f;
 }
 
-inline void Lane::operator=(f32 value) const { vector->q = func_0044BD80(vector->q, index, value); }
+inline void Lane::operator=(f32 value) const { vector->q = simd_Vector_with(vector->q, index, value); }
 
 /* The first lane update is expanded in place; the others call the shared copy. */
 inline void Lane::set(f32 value) const
@@ -122,7 +121,7 @@ extern "C" s32 script_light_param(void *L)
     light.direction[2] = script_getNumber(L, table, D_006E3110, direction[2].last());
     light.direction[3] = script_getNumber(L, table, D_006E3118, direction[3].last());
 
-    Service *service = func_0037D348();
-    func_0037CD50(service->table->find(service, D_006E30B0), &light);
+    Entity *service = getTrapSingle();
+    LightHolder_add(service->query(D_006E30B0), &light);
     return 0;
 }

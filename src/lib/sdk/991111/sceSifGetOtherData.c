@@ -29,7 +29,7 @@ typedef struct {
     void *pktAddr;          /* 0x14 */
 } PktHdr;
 
-extern u8 D_0076BF40[];
+extern u8 _sif_rpc_data[];
 extern u8 D_0072B598[];
 void *_sceRpcGetPacket(void *);
 s32 _sceRpcFreePacket(void *);
@@ -43,7 +43,7 @@ s32 sceSifGetOtherData(RecvData *rd, void *src, void *dest, s32 size, u32 mode)
     OtherPkt *pkt;
     SemaParam sp;
 
-    pkt = _sceRpcGetPacket(D_0076BF40);
+    pkt = _sceRpcGetPacket(_sif_rpc_data);
     if (pkt == NULL) {
         return -1;
     }

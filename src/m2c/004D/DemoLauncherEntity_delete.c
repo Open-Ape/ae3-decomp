@@ -1,30 +1,31 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/entity/DemoLauncherEntity.h"
 
-M2C_UNK func_00378B88();
-M2C_UNK func_0041A3B0();
-M2C_UNK func_004DB5F0();
-M2C_UNK func_004DB784();
+M2C_UNK EntityStateMachineHandle_destruct();
+M2C_UNK operator_delete();
+M2C_UNK DemoCameraPlayer_destruct();
+M2C_UNK DemoLauncherTrigger_destruct();
 extern M2C_UNK Entity_vtable;
-extern M2C_UNK D_006A32A8;
+extern M2C_UNK ModelEvent_vtable;
 extern M2C_UNK DemoLauncherEntity_vtable;
-extern M2C_UNK D_006ADC78;
+extern M2C_UNK DemoLauncherEvent_vtable;
 
-void DemoLauncherEntity_delete(void *arg0) {
+void DemoLauncherEntity_delete(DemoLauncherEntity *self) {
     s32 var_s0;
     void *var_s1;
 
-    var_s1 = arg0;
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &DemoLauncherEntity_vtable;
-    var_s0 = M2C_FIELD(arg0, s32 *, 0x434);
+    var_s1 = self;
+    self->vtable = &DemoLauncherEntity_vtable;
+    var_s0 = (s32)self->states;
     if (var_s0 != 0) {
-        func_00378B88(var_s0);
-        func_0041A3B0(var_s0);
+        EntityStateMachineHandle_destruct(var_s0);
+        operator_delete(var_s0);
     }
-    M2C_FIELD(var_s1, M2C_UNK **, 0x460) = &D_006ADC78;
-    func_004DB5F0(var_s1 + 0x7A0);
-    M2C_FIELD(var_s1, M2C_UNK **, 0x460) = &D_006A32A8;
-    func_004DB784(var_s1 + 0x58);
+    M2C_FIELD(var_s1, M2C_UNK **, 0x460) = &DemoLauncherEvent_vtable;
+    DemoCameraPlayer_destruct(var_s1 + 0x7A0);
+    M2C_FIELD(var_s1, M2C_UNK **, 0x460) = &ModelEvent_vtable;
+    DemoLauncherTrigger_destruct(var_s1 + 0x58);
     M2C_FIELD(var_s1, M2C_UNK **, 0) = &Entity_vtable;
-    func_0041A3B0((s32) var_s1);
+    operator_delete((s32) var_s1);
 }

@@ -1,39 +1,40 @@
 #include "common.h"
+#include "name_compare.h"
 #include "m2c_macros.h"
-#include "mmi.h"
+#include "game/entity/RangeSwitchEntity.h"
 
 void *_Znwj(M2C_UNK);
 typedef struct { s128 a, b; } Name;
-void func_0037494C(void *, const Name *);
-extern s128 D_0071B200;
-extern s128 D_0071B210;
-extern s128 D_0071B220;
-extern s128 D_0071B230;
-extern s128 D_0071B240;
+void SeEntityHolder_construct(void *, const Name *);
+extern s128 D_0071B200; /* "Trigger" */
+extern s128 D_0071B210; /* "MessagePipe" */
+extern s128 D_0071B220; /* "generator" */
+extern s128 D_0071B230; /* "EvInterface" */
+extern s128 D_0071B240; /* "SeEntHolder" */
 
-void *RangeSwitchEntity_query(void *arg0, s128 arg1) {
+void *RangeSwitchEntity_query(RangeSwitchEntity *self, s128 arg1) {
     Name key;
     void *temp_v0;
     void *var_v0;
 
-    var_v0 = arg0 + 0x5F0;
-    if (EQ128(arg1, (s128) D_0071B200) == 0) {
-        var_v0 = arg0 + 0x864;
-        if (EQ128(arg1, (s128) D_0071B210) == 0) {
-            if (EQ128(arg1, (s128) D_0071B220) != 0) {
-                var_v0 = M2C_FIELD(arg0, void **, 0x86C);
+    var_v0 = (u8 *)self + 0x5F0;
+    if (!sameName(arg1, D_0071B200)) {
+        var_v0 = &self->messages[0];
+        if (!sameName(arg1, D_0071B210)) {
+            if (sameName(arg1, D_0071B220)) {
+                var_v0 = self->generator;
             } else {
-                var_v0 = arg0 + 0x8B4;
-                if (EQ128(arg1, (s128) D_0071B230) == 0) {
+                var_v0 = &self->events[0];
+                if (!sameName(arg1, D_0071B230)) {
                     var_v0 = NULL;
-                    if (EQ128(arg1, (s128) D_0071B240) != 0) {
-                        if (M2C_FIELD(arg0, void **, 0x8C0) == NULL) {
+                    if (sameName(arg1, D_0071B240)) {
+                        if (self->soundHolder == NULL) {
                             temp_v0 = _Znwj(0x40);
-                            key = M2C_FIELD(arg0, Name *, 0x10);
-                            func_0037494C(temp_v0, &key);
-                            M2C_FIELD(arg0, void **, 0x8C0) = temp_v0;
+                            key = *(Name *)&self->name;
+                            SeEntityHolder_construct(temp_v0, &key);
+                            self->soundHolder = temp_v0;
                         }
-                        var_v0 = M2C_FIELD(arg0, void **, 0x8C0);
+                        var_v0 = self->soundHolder;
                     }
                 }
             }

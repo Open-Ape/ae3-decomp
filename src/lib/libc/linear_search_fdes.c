@@ -29,8 +29,8 @@ struct object {
 
 _Unwind_Ptr base_from_object(unsigned char encoding, struct object *ob);
 int get_cie_encoding(struct dwarf_cie *cie);
-const u8 *read_encoded_value_with_base_00426F30(unsigned char encoding, _Unwind_Ptr base, const u8 *p, _Unwind_Ptr *val);
-u32 size_of_encoded_value_00426E38(unsigned char encoding);
+const u8 *read_encoded_value_with_base_fde(unsigned char encoding, _Unwind_Ptr base, const u8 *p, _Unwind_Ptr *val);
+u32 size_of_encoded_value_fde(unsigned char encoding);
 
 fde *linear_search_fdes(struct object *ob, fde *this_fde, void *pc)
 {
@@ -63,10 +63,10 @@ fde *linear_search_fdes(struct object *ob, fde *this_fde, void *pc)
             _Unwind_Ptr mask;
             const u8 *p;
 
-            p = read_encoded_value_with_base_00426F30(encoding, base, this_fde->pc_begin, &pc_begin);
-            read_encoded_value_with_base_00426F30(encoding & 0x0F, 0, p, &pc_range);
+            p = read_encoded_value_with_base_fde(encoding, base, this_fde->pc_begin, &pc_begin);
+            read_encoded_value_with_base_fde(encoding & 0x0F, 0, p, &pc_range);
 
-            mask = size_of_encoded_value_00426E38(encoding);
+            mask = size_of_encoded_value_fde(encoding);
             if (mask < sizeof(void *))
                 mask = (1L << (mask << 3)) - 1;
             else

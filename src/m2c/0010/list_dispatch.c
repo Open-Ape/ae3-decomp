@@ -22,7 +22,7 @@ int name(List list, void *ctx, Message msg) { \
     return found; \
 }
 
-DEFINE_DISPATCH(func_0010BF1C)
-DEFINE_DISPATCH(func_0010C028)
-DEFINE_DISPATCH(func_0010C134)
-DEFINE_DISPATCH(func_0010C240)
+DEFINE_DISPATCH(boss_PointTargets_hit)
+DEFINE_DISPATCH(boss_LineTargets_hit)
+DEFINE_DISPATCH(boss_SphereTargets_hit)
+DEFINE_DISPATCH(boss_CapsuleTargets_hit)

@@ -1,12 +1,13 @@
 /* Constructor of a configurable actor: copies its settings, loads the model, and builds the state machine
    named by the settings. Layouts are inferred from the copies, allocation sizes and calls. */
 #include "game/entity/RangeSwitchEntity.h"
+#include "name_compare.h"
+#include "game/entity/parts.h"
 
 inline void *operator new(unsigned, void *p) { return p; }
 
 typedef float v4sf __attribute__((vector_size(16)));
 typedef int v4si __attribute__((vector_size(16)));
-typedef short v8hi __attribute__((vector_size(16)));
 typedef long long v2di __attribute__((vector_size(16)));
 /* matching device: the VU constant has xyz zero and w one. */
 register v4sf vz asm("vf0");
@@ -19,11 +20,11 @@ struct StateBase;
 /* matching device: these prototypes name the structures of this file. Some definitions elsewhere use plain words
    for the same arguments and results. */
 extern "C" {
-void func_00441F40(Matrix *);
+void Matrix_construct(Matrix *);
 void Octaword_fromText(Name *, const char *);
-void func_00379864(Entry *);
+void EntityTransform_construct(Entry *);
 void Timer_set(f32 *, f32);
-void func_00378AEC(Machine *, void *);
+void EntityStateMachineHandle_construct(Machine *, void *);
 void EntityState_construct_base(StateBase *, const Name &);
 void EntityStateMachine_change(Machine *, StateBase *);
 }
@@ -35,20 +36,9 @@ struct Name : Key {
     Name(const Key &n) { q[0] = n.q[0]; q[1] = n.q[1]; }
 };
 
-static inline s32 equal(u128 a, u128 b)
-{
-    u128 mask = (u128)__builtin_mips5900_ppach((v8hi)(u128)0, (v8hi)__builtin_mips5900_pceqw((v4si)a, (v4si)b));
-    u64 lanes = ~(u64)mask;
-    s32 same;
-    /* matching device: turn the inverted lane mask into a flag. */
-    __asm__("sltiu %0,%1,1" : "=r"(same) : "r"(lanes));
-    return same;
-}
 static inline s32 equalPlain(u128 a, u128 b)
 {
-    u128 mask = (u128)__builtin_mips5900_ppach((v8hi)(u128)0, (v8hi)__builtin_mips5900_pceqw((v4si)a, (v4si)b));
-    u64 lanes = ~(u64)mask;
-    u64 flag = lanes == 0;
+    u64 flag = nameDifference(a, b) == 0;
     s32 same;
     /* matching device: the compiler's own compare, kept apart from the branch by an empty barrier. This gives
        the compare one more step in the schedule than the instruction above. */
@@ -59,11 +49,11 @@ static inline s32 equalPlain(u128 a, u128 b)
 struct Vec4 { u128 q; };
 struct Matrix {
     Vec4 r[4];
-    Matrix() { func_00441F40(this); }
+    Matrix() { Matrix_construct(this); }
 };
 struct Entry {
     Vec4 pos, turn, scale, rest[4];
-    Entry() { func_00379864(this); }
+    Entry() { EntityTransform_construct(this); }
 };
 struct Timer {
     f32 value;
@@ -117,7 +107,6 @@ static inline u128 Splat(f32 v)
 
 struct Model;
 struct Skeleton;
-struct Registry;
 /* matching device: these prototypes name the structures of this file. Some definitions elsewhere use plain words
    for the same arguments and results. */
 extern "C" {
@@ -125,40 +114,40 @@ extern const char D_0071B040[], D_0071B050[], D_0071B060[], D_0071B078[], D_0071
     D_0071B0A8[], D_0071B0B8[], D_0071B0C8[], D_0071B0E0[], D_0071B0F0[], D_0071B100[], D_0071B110[], D_0071B120[],
     D_0071B130[], D_0071B140[], D_0071B148[], D_0071B158[], D_0071B160[], D_0071B168[], D_0071B170[], D_0071B180[],
     D_0071B190[], D_0071B198[], D_0071B1A8[], D_0071B1C0[], D_0071B1D0[], D_0071B1D8[], D_0071B1E8[];
-extern const char RangeSwitchEntity_vtable[], D_006B6520[], VWaitingForTouchState_006B6018_vtable[], State_none_006B64E8_vtable[], D_006B6168[], D_006B6130[], State_energycharger_vtable[],
-    State_watching_trigger_vtable[], State_turnfloor_vtable[], State_dependdoor_vtable[], D_006B6248[], D_006B6210[], D_006B60C0[], D_006B6088[], State_expand_vtable[],
-    EntityState_006B6398_vtable[], State_eaves_vtable[], State_out_006B6360_vtable[], State_eaves_single_vtable[], State_waitfortouch_vtable[], EntityState_006B63D0_vtable[], State_waiting_for_inrange_vtable[], State_majin_stage_vtable[],
+extern const char RangeSwitchEntity_vtable[], RangeSwitchTrigger_vtable[], RangeSwitch_VWaitingForTouchState_vtable[], RangeSwitch_State_none_vtable[], State_dashzone_vtable[], State_jumpzone_vtable[], State_energycharger_vtable[],
+    State_watching_trigger_vtable[], State_turnfloor_vtable[], State_dependdoor_vtable[], State_multitrigger_vtable[], State_ortrigger_vtable[], State_rollertrans_vtable[], State_rolleranim_vtable[], State_expand_vtable[],
+    State_debug_vtable[], State_eaves_vtable[], Eaves_State_out_vtable[], State_eaves_single_vtable[], State_waitfortouch_vtable[], State_majin_jar_vtable[], State_waiting_for_inrange_vtable[], State_majin_stage_vtable[],
     State_stg_sts_vtable[], State_scene_particle_vtable[];
-extern u128 D_0071B030;
+extern u128 D_0071B030; /* "iDashBallHolder" */
 void Entity_construct_base(void *, const char *, s32, const Key *, s32);
-void func_0037D5C0(void *);
-void func_00375FA4(void *);
-void func_00381CCC(void *, RangeSwitchEntity *);
-void func_0037C384(RangeSwitchEntity *);
-f32 func_0037B960(const char *, f32);
-Entry func_00379B9C(Key, s32);
-void *func_00281870();
-void *func_0028197C(void *, const Name &);
-Model *func_0027F8CC(void *, const Key *, const Matrix *, bool);
-const Matrix *func_0037A1CC(const Entry *);
-void func_00267F8C(Model *, const Matrix *);
-void *func_0023F4A0();
-void func_0023F6C4(void *, const Key *, Model *);
-void *func_002410F8();
-void func_00241200(void *, const Key *, Model *);
-void func_0023C3D8(Skeleton *, const Key *);
-f32 func_0023CAE8(Skeleton *, s32);
-void func_0025EA14(s32 *, s32);
+void MessagePipe_construct(void *);
+void EvInterface_construct(void *);
+void EntitySwitches_construct(void *, RangeSwitchEntity *);
+void luaParam_setNamespaceFromEntity(RangeSwitchEntity *);
+f32 luaParam_getNumber(const char *, f32);
+Entry EntityTransform_constructFromName(Key, s32);
+void *getSceneManager();
+void *SceneManager_find(void *, const Name &);
+Model *Scene_createModel(void *, const Key *, const Matrix *, bool);
+const Matrix *EntityTransform_makeMatrix(const Entry *);
+void Model_setMatrix(Model *, const Matrix *);
+void *getShapeFiles();
+void ShapeFiles_applyTo(void *, const Key *, Model *);
+void *getCollisionMeshes();
+void CollisionMeshes_attachTo(void *, const Key *, Model *);
+void Animator_setMotionByName(Skeleton *, const Key *);
+f32 Animator_getLength(Skeleton *, s32);
+void MotionEventSlots_reserveEffects(s32 *, s32);
 void State_enemyspawn_construct(void *);
 void State_kite_construct(void *);
 void State_dash_ball_construct(void *, RangeSwitchEntity *);
 void Seesaw_construct(void *);
-Registry *func_0037D348();
-void func_0037CA4C(void *, RangeSwitchEntity *);
-void func_003851B8(void *, const Key &);
-void *func_00271710();
-void *func_002716BC();
-s32 func_003713F8(void *, const Key *);
+Entity *getTrapSingle();
+void DashBallHolder_add(void *, RangeSwitchEntity *);
+void TrapShadow_construct(void *, const Key &);
+void *getStageValues();
+void *getGameValues();
+s32 Variables_getNumber(void *, const Key *);
 }
 
 #define NEW(T) new (::operator new(sizeof(T))) T
@@ -166,7 +155,7 @@ s32 func_003713F8(void *, const Key *);
 /* A machine holds states by name. Each state starts with its table and name. */
 struct Machine {
     void *head;
-    Machine(void *owner) { func_00378AEC(this, owner); }
+    Machine(void *owner) { EntityStateMachineHandle_construct(this, owner); }
     void add(StateBase *s) { EntityStateMachine_change(this, s); }
 };
 /* The part that all states begin with. */
@@ -184,40 +173,39 @@ static inline bool isPlace(const RangeSwitchEntity *self, const Name &n)
 }
 static inline bool isBone(const RangeSwitchEntity *self, const Name &n)
 {
-    return equal(self->settings.otherPlace.lo, n.q[0]) && equal(self->settings.otherPlace.hi, n.q[1]);
+    return sameName(self->settings.otherPlace.lo, n.q[0]) && sameName(self->settings.otherPlace.hi, n.q[1]);
 }
 static inline bool isModel(const RangeSwitchEntity *self, const Name &n)
 {
-    return equal(self->settings.model.lo, n.q[0]) && equal(self->settings.model.hi, n.q[1]);
+    return sameName(self->settings.model.lo, n.q[0]) && sameName(self->settings.model.hi, n.q[1]);
 }
 static inline bool isClip(const RangeSwitchEntity *self, const Name &n)
 {
-    return equal(self->settings.animation.lo, n.q[0]) && equal(self->settings.animation.hi, n.q[1]);
+    return sameName(self->settings.animation.lo, n.q[0]) && sameName(self->settings.animation.hi, n.q[1]);
 }
 static inline bool isState(const RangeSwitchEntity *self, const Name &n)
 {
-    return equal(self->settings.state.lo, n.q[0]) && equal(self->settings.state.hi, n.q[1]);
+    return sameName(self->settings.state.lo, n.q[0]) && sameName(self->settings.state.hi, n.q[1]);
 }
 static inline bool noShapes(const RangeSwitchEntity *self)
 {
-    return equal(self->settings.shapes.lo, 0) && equal(self->settings.shapes.hi, 0);
+    return emptyName(self->settings.shapes.lo) && emptyName(self->settings.shapes.hi);
 }
 struct Table { void *pad[2]; void *(*find)(void *, u128); };
-struct Registry { Table *vt; };
 
 /* The states. Their constructors are inlined into the factory below. */
 #define PLAIN_STATE(type, table) \
     struct type : StateBase { type(const Name &name) : StateBase(name) { vt = table; } }
-PLAIN_STATE(Idle, State_none_006B64E8_vtable);
-PLAIN_STATE(StateB098, D_006B6168);
-PLAIN_STATE(StateB0A8, D_006B6130);
+PLAIN_STATE(Idle, RangeSwitch_State_none_vtable);
+PLAIN_STATE(StateB098, State_dashzone_vtable);
+PLAIN_STATE(StateB0A8, State_jumpzone_vtable);
 PLAIN_STATE(StateB0C8, State_watching_trigger_vtable);
-PLAIN_STATE(StateB100, D_006B6248);
-PLAIN_STATE(StateB110, D_006B6210);
+PLAIN_STATE(StateB100, State_multitrigger_vtable);
+PLAIN_STATE(StateB110, State_ortrigger_vtable);
 
 struct ModelState : StateBase {
     s32 count; u8 pad44[0xC];
-    ModelState(const Name &name) : StateBase(name) { vt = VWaitingForTouchState_006B6018_vtable; count = 0; }
+    ModelState(const Name &name) : StateBase(name) { vt = RangeSwitch_VWaitingForTouchState_vtable; count = 0; }
 };
 struct StateB0B8 : StateBase {
     Machine *machine, *w44, *w48; f32 timer; u8 pad50[0x10];
@@ -242,19 +230,19 @@ struct StateB0F0 : StateBase {
     bool b40; s32 w44; s32 w48; s32 w4C;
     StateB0F0(const Name &name) : StateBase(name) { vt = State_dependdoor_vtable; b40 = false; w44 = 0; w48 = 0; }
 };
-struct StateB120 : StateBase { u8 pad40[0x10]; StateB120(const Name &name) : StateBase(name) { vt = D_006B60C0; } };
-struct StateB130 : StateBase { u8 pad40[0x10]; StateB130(const Name &name) : StateBase(name) { vt = D_006B6088; } };
+struct StateB120 : StateBase { u8 pad40[0x10]; StateB120(const Name &name) : StateBase(name) { vt = State_rollertrans_vtable; } };
+struct StateB130 : StateBase { u8 pad40[0x10]; StateB130(const Name &name) : StateBase(name) { vt = State_rolleranim_vtable; } };
 struct StateB140 : StateBase {
     f32 timer; u8 pad44[0xC];
     StateB140(const Name &name) : StateBase(name) { vt = State_expand_vtable; Timer_set(&timer, 0.0f); }
 };
 struct StateB158 : StateBase {
     Machine *w40; f32 timer; u8 pad48[0x28]; Machine *w70; u8 pad74[0xC];
-    StateB158(const Name &name) : StateBase(name) { vt = EntityState_006B6398_vtable; w40 = 0; Timer_set(&timer, 0.0f); w70 = 0; }
+    StateB158(const Name &name) : StateBase(name) { vt = State_debug_vtable; w40 = 0; Timer_set(&timer, 0.0f); w70 = 0; }
 };
 struct StateB168 : StateBase {
     f32 timer; u8 pad44[0xC];
-    StateB168(const Name &name) : StateBase(name) { vt = State_out_006B6360_vtable; Timer_set(&timer, 0.0f); }
+    StateB168(const Name &name) : StateBase(name) { vt = Eaves_State_out_vtable; Timer_set(&timer, 0.0f); }
 };
 struct StateB160 : StateBase {
     f32 time, limit; Machine *machine; u8 pad4C[4];
@@ -298,7 +286,7 @@ struct StateB198 : StateBase {
     Machine *machine; u8 pad44[0xC];
     StateB198(const Name &name) : StateBase(name)
     {
-        vt = EntityState_006B63D0_vtable;
+        vt = State_majin_jar_vtable;
         machine = NEW(Machine)(this);
         {
             StateBase *s = NEW(StateB1A8)(Name(D_0071B1A8));
@@ -332,7 +320,7 @@ struct StateB148 { u8 data[0x130]; StateB148() { State_enemyspawn_construct(this
 struct StateB190 { u8 data[0x80]; StateB190() { State_kite_construct(this); } };
 struct StateB1E8 { u8 data[0x70]; StateB1E8(RangeSwitchEntity *owner) { State_dash_ball_construct(this, owner); } };
 struct ExtraState { u8 data[0x1A0]; ExtraState() { Seesaw_construct(this); } };
-struct Effect { u8 data[0x30]; Effect(const Key &name) { func_003851B8(this, name); } };
+struct Effect { u8 data[0x30]; Effect(const Key &name) { TrapShadow_construct(this, name); } };
 
 static inline f32 Same(f32 v) { return v; }
 
@@ -376,27 +364,27 @@ static inline void initialize(RangeSwitchEntity *self, const RangeSwitchEntitySe
     Entity_construct_base(self, D_0071B040, sizeof(RangeSwitchEntity), (const Key *)&p->name, 5);
     *(const void **)self = RangeSwitchEntity_vtable;
     self->settings = *p;
-    self->trigger.vtable = D_006B6520;
+    self->trigger.vtable = (const TriggerPartMethods *)RangeSwitchTrigger_vtable;
     self->trigger.on = false;
     self->trigger.f0C = 9;
     self->trigger.f08 = 9;
-    self->trigger.time = Same(0.0f);
+    self->trigger.value = Same(0.0f);
     self->trigger.next = false;
-    self->trigger.always = false;
+    self->trigger.fixed = false;
     self->animationSpeed = 1.0f;
     self->touched = false;
     self->model = 0;
     Timer_set(&self->time, 0.0f);
-    func_00379864((Entry *)&self->transform);
+    EntityTransform_construct((Entry *)&self->transform);
     setLocalIdentity(self);
     self->animationLength = 0.0f;
-    func_00441F40((Matrix *)self->change);
-    func_00441F40((Matrix *)self->world);
-    func_00379864((Entry *)&self->start);
+    Matrix_construct((Matrix *)self->change);
+    Matrix_construct((Matrix *)self->world);
+    EntityTransform_construct((Entry *)&self->start);
     self->f810 = 0;
     setModelMatrixIdentity(self);
     self->touches = 0;
-    func_0037D5C0(self->messages);
+    MessagePipe_construct(self->messages);
     self->generator = 0;
     self->motionEvents[0] = 0;
     self->motionEvents[1] = 0;
@@ -406,27 +394,27 @@ static inline void initialize(RangeSwitchEntity *self, const RangeSwitchEntitySe
     self->frames = 0;
     new (&self->f890) Name;
     self->updates = 0;
-    func_00375FA4(self->events);
+    EvInterface_construct(self->events);
     self->shapes = 0;
     self->soundHolder = 0;
     self->snap = 0;
-    func_00381CCC(&self->activity, self);
+    EntitySwitches_construct(&self->activity, self);
 }
 
 extern "C" void RangeSwitchEntity_construct(RangeSwitchEntity *self, const RangeSwitchEntitySettings *p)
 {
     initialize(self, p);
-    func_0037C384(self);
-    self->animationSpeed = func_0037B960(D_0071B050, self->animationSpeed);
+    luaParam_setNamespaceFromEntity(self);
+    self->animationSpeed = luaParam_getNumber(D_0071B050, self->animationSpeed);
     {
         Matrix none = Identity();
         *(Matrix *)self->change = none;
         *(Matrix *)self->world = none;
     }
     if (!(isPlace(self, Name()))) {
-        (Entry &)self->transform = func_00379B9C((const Key &)self->settings.place, 0);
+        (Entry &)self->transform = EntityTransform_constructFromName((const Key &)self->settings.place, 0);
     } else if (!(isBone(self, Name()))) {
-        (Entry &)self->transform = func_00379B9C((const Key &)self->settings.otherPlace, 1);
+        (Entry &)self->transform = EntityTransform_constructFromName((const Key &)self->settings.otherPlace, 1);
     } else {
         ((Entry &)self->transform).pos.q = (u128)vz;
         ((Vec4 &)self->boxSize).q = Splat(0.0f);
@@ -444,22 +432,22 @@ extern "C" void RangeSwitchEntity_construct(RangeSwitchEntity *self, const Range
     const Key *model = (const Key *)&self->settings.model;
     if (!(isModel(self, Name()))) {
         Matrix place = Identity();
-        void *registry = func_00281870();
-        self->model = func_0027F8CC(func_0028197C(registry, Name(D_0071B078)), model, &place, self->settings.sharedModel != 0);
-        func_00267F8C((Model *)self->model, func_0037A1CC((Entry *)&self->transform));
+        void *registry = getSceneManager();
+        self->model = Scene_createModel(SceneManager_find(registry, Name(D_0071B078)), model, &place, self->settings.sharedModel != 0);
+        Model_setMatrix((Model *)self->model, EntityTransform_makeMatrix((Entry *)&self->transform));
         ((Model *)self->model)->b32 = 0;
         ((Model *)self->model)->b30 = 0;
-        func_0023F6C4(func_0023F4A0(), model, (Model *)self->model);
-        func_00241200(func_002410F8(), model, (Model *)self->model);
+        ShapeFiles_applyTo(getShapeFiles(), model, (Model *)self->model);
+        CollisionMeshes_attachTo(getCollisionMeshes(), model, (Model *)self->model);
         const Key *clip = (const Key *)&self->settings.animation;
         if (!(isClip(self, Name()))) {
             Skeleton *skeleton = ((Model *)self->model)->skeleton;
-            func_0023C3D8(skeleton, clip);
-            self->animationLength = func_0023CAE8(skeleton, 0);
-            func_00267F8C((Model *)self->model, func_0037A1CC((Entry *)&self->transform));
+            Animator_setMotionByName(skeleton, clip);
+            self->animationLength = Animator_getLength(skeleton, 0);
+            Model_setMatrix((Model *)self->model, EntityTransform_makeMatrix((Entry *)&self->transform));
         }
     }
-    func_0025EA14(self->motionEvents, 2);
+    MotionEventSlots_reserveEffects(self->motionEvents, 2);
     *(Machine **)&self->states = NEW(Machine)(self);
     if (isState(self, Name()) || isState(self, Name(D_0071B080))) {
         StateBase *s = NEW(Idle)(Name(D_0071B080));
@@ -523,8 +511,8 @@ extern "C" void RangeSwitchEntity_construct(RangeSwitchEntity *self, const Range
     } else if (isState(self, Name(D_0071B1E8))) {
         StateBase *s = (StateBase *)NEW(StateB1E8)(self);
         EntityStateMachine_change(*(Machine **)&self->states, s);
-        Registry *r = func_0037D348();
-        func_0037CA4C(r->vt->find(r, D_0071B030), self);
+        Entity *r = getTrapSingle();
+        DashBallHolder_add(r->query(D_0071B030), self);
     }
     if (self->settings.unitScale)
         ((Entry &)self->transform).scale.q = Splat(1.0f);
@@ -545,11 +533,11 @@ extern "C" void RangeSwitchEntity_construct(RangeSwitchEntity *self, const Range
     }
     u8 found;
     if (self->settings.rememberA)
-        found = func_003713F8(func_00271710(), (const Key *)&self->name);
+        found = Variables_getNumber(getStageValues(), (const Key *)&self->name);
     else if (self->settings.rememberB)
-        found = func_003713F8(func_002716BC(), (const Key *)&self->name);
+        found = Variables_getNumber(getGameValues(), (const Key *)&self->name);
     else
         return;
     if (found)
-        { self->trigger.always = true; self->trigger.on = true; }
+        { self->trigger.fixed = true; self->trigger.on = true; }
 }

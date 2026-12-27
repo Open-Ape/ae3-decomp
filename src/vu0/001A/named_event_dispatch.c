@@ -1,5 +1,5 @@
 #include "common.h"
-#include "mmi.h"
+#include "name_compare.h"
 
 /* Provisional layouts. Each handler requires two distinct named arguments.
  * The owner slot selects the origin used for the query and the displacement.
@@ -30,26 +30,15 @@ extern u128 D_00734A00[];
 extern u128 D_006D5180, D_006D5190, D_006D51A0, D_006D51B0;
 extern signed char D_00735148;
 extern u128 D_00735180[];
-extern u128 D_006CE590, D_006CE5A0, D_006CE5B0, D_006CE5C0;
-extern signed char D_00732050;
-extern u128 D_00732060[];
 extern u128 D_006D14E0, D_006D14F0, D_006D1500, D_006D1510;
 extern signed char D_00732C10;
 extern u128 D_00732C20[];
 extern volatile long D_006A2F28;
-void func_00441F40(Transform *);
-int func_00277D0C(Origin *, u128 *, Transform *);
-Data *func_0018A09C(u128 *, int);
-void func_0028552C(void *, s128, f32, void *, u8);
-void func_0044BE94(List *);
-
-static inline int different(u128 a, u128 b)
-{
-    int r;
-    __asm__("pceqw %0,%1,%2\n\tppach %0,$0,%0\n\tnor %0,$0,%0\n\tsltu %0,$0,%0"
-            : "=r"(r) : "r"(a), "r"(b));
-    return r;
-}
+void Matrix_construct(Transform *);
+int Puppet_getMarkMatrixByName(Origin *, u128 *, Transform *);
+Data *enemy_System_findImpact(u128 *, int);
+void FoundObjects_constructInSphere(void *, s128, f32, void *, u8);
+void EntityHitList_destruct(List *);
 
 #define SEND_DELTA(slot) \
         Target *t = p->obj; \
@@ -84,7 +73,7 @@ static inline int different(u128 a, u128 b)
 void fn(Handler *self, Event *ev, Arg *args) \
 { \
     Frame f; \
-    if (different(ev->name, eventName)) return; \
+    if (differentName(ev->name, eventName)) return; \
     if (!ready) { \
         keys[0] = keyA; \
         keys[1] = keyB; \
@@ -97,7 +86,7 @@ void fn(Handler *self, Event *ev, Arg *args) \
         for (j = 0; j < 2; ++j) { \
             Arg *a = (Arg *)(sizeof(Arg)*i + (unsigned)args); \
             register u128 key __asm__("t7") = keys[j]; \
-            if (EQ128(key, a->name)) { \
+            if (sameName(key, a->name)) { \
                 int bit = 1 << j; \
                 __asm__("" : "+r"(bit)); \
                 if (mask & bit) continue; \
@@ -111,10 +100,10 @@ void fn(Handler *self, Event *ev, Arg *args) \
         } \
     } \
     if ((mask & 3) != 3) return; \
-    func_00441F40(&f.tr); \
-    if (!func_00277D0C(self->owner->slots[slot], second, &f.tr)) return; \
-    Data *data = func_0018A09C(first, 1); \
-    func_0028552C(&f.list, f.tr.data[3], data->radius, (void *)self->owner->id, 4); \
+    Matrix_construct(&f.tr); \
+    if (!Puppet_getMarkMatrixByName(self->owner->slots[slot], second, &f.tr)) return; \
+    Data *data = enemy_System_findImpact(first, 1); \
+    FoundObjects_constructInSphere(&f.list, f.tr.data[3], data->radius, (void *)self->owner->id, 4); \
     f.msg.bits = 0; \
     f.msg.other = 0; \
     f.msg.amount = data->value; \
@@ -127,18 +116,16 @@ void fn(Handler *self, Event *ev, Arg *args) \
         __asm__("" : "+r"(p)); \
         send(slot) \
     } \
-    func_0044BE94(&f.list); \
+    EntityHitList_destruct(&f.list); \
 }
 
-DEFINE_EVENT(func_0019D8DC, 5, SEND_DELTA, D_00733580, D_00733590,
+DEFINE_EVENT(enemy_Camera_ImpactReceiver_onImpact, 5, SEND_DELTA, D_00733580, D_00733590,
              D_006D2950, D_006D2960, D_006D2970, D_006D2980)
-DEFINE_EVENT(func_001A56E0, 2, SEND_DELTA, D_00734080, D_00734090,
+DEFINE_EVENT(ShieldRobot_ImpactReceiver_onImpact, 2, SEND_DELTA, D_00734080, D_00734090,
              D_006D38F0, D_006D3900, D_006D3910, D_006D3920)
-DEFINE_EVENT(func_001AE2AC, 12, SEND_DELTA, D_007349D8, D_00734A00,
+DEFINE_EVENT(enemy_MonkeyRobot_ImpactReceiver_onImpact, 12, SEND_DELTA, D_007349D8, D_00734A00,
              D_006D4800, D_006D4810, D_006D4820, D_006D4830)
-DEFINE_EVENT(func_001B26FC, 7, SEND_DELTA, D_00735148, D_00735180,
+DEFINE_EVENT(enemy_MonkeyUfo_ImpactReceiver_onImpact, 7, SEND_DELTA, D_00735148, D_00735180,
              D_006D5180, D_006D5190, D_006D51A0, D_006D51B0)
-DEFINE_EVENT(func_00172564, 11, SEND_UNIT, D_00732050, D_00732060,
-             D_006CE590, D_006CE5A0, D_006CE5B0, D_006CE5C0)
-DEFINE_EVENT(func_0019068C, 6, SEND_UNIT, D_00732C10, D_00732C20,
+DEFINE_EVENT(enemy_Butanko_ImpactReceiver_onImpact, 6, SEND_UNIT, D_00732C10, D_00732C20,
              D_006D14E0, D_006D14F0, D_006D1500, D_006D1510)

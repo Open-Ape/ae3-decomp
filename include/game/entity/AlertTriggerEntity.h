@@ -2,21 +2,24 @@
 #define GAME_ENTITY_ALERTTRIGGERENTITY_H
 
 #include "game/entity.h"
+#include "game/entity/parts.h"
 
-/* What query("Trigger") returns: a switch with its own table. */
-struct AlertTriggerEntityTrigger {
-    const void *vtable;
-    bool on;                /* the state of this frame */
-    s32 f08, f0C;           /* both 9 at first */
-    f32 time;
-    bool next;              /* preDraw copies it to on */
-};
-
-/* A switch that is on while func_002EB150 gives 2 or 3. 0xA0 bytes. */
+/* A switch that is on while mgsStage_getAlertState gives 2 or 3. 0xA0 bytes. */
+#ifdef __cplusplus
 struct AlertTriggerEntity : Entity {
+#else
+typedef struct AlertTriggerEntity {
+    ENTITY_FIELDS
+#endif
     u8 pad58[0x60 - 0x58];
-    simd::Octaword triggerName;         /* 0x60 */
-    AlertTriggerEntityTrigger trigger;  /* 0x80 */
+    SimdOctaword triggerName;           /* 0x60 */
+#ifdef __cplusplus
+    TriggerPart trigger;                /* 0x80 */
+#else
+    u8 trigger[0x18];
+#endif
+    u8 pad98[0xA0 - 0x98];
+#ifdef __cplusplus
 
     AlertTriggerEntity();
     virtual ~AlertTriggerEntity() throw();
@@ -24,5 +27,8 @@ struct AlertTriggerEntity : Entity {
     virtual void preDraw();
     virtual void update();
 };
+#else
+} AlertTriggerEntity;
+#endif
 
 #endif

@@ -22,12 +22,12 @@ struct Matrix {
 };
 
 extern "C" {
-s128 func_0044BD3C(f32, f32, f32, f32);
-v4sf *func_00441F70(Matrix *, const Matrix *, const Matrix *);
-Matrix *func_004585E0(Matrix *, u128);
-s32 func_00267F8C(void *, Matrix *);
-void func_00285774(s32, u128, f32, void *, s32);
-void func_00285EEC(u128, s32, f32, f32);
+s128 simd_Vector_make(f32, f32, f32, f32);
+v4sf *Matrix_multiply(Matrix *, const Matrix *, const Matrix *);
+Matrix *matrix_setScaling(Matrix *, u128);
+s32 Model_setMatrix(void *, Matrix *);
+void collision_addSphere(s32, u128, f32, void *, s32);
+void shadow_addBelow(u128, s32, f32, f32);
 }
 
 struct Rows {
@@ -36,12 +36,12 @@ struct Rows {
     Rows() {}
     Rows(const Rows &m) { x = m.x; y = m.y; z = m.z; w = m.w; }
 };
-extern "C" void func_00441F40(Rows *);
+extern "C" void Matrix_construct(Rows *);
 
 static inline Rows Translate(u128 t)
 {
     Rows m;
-    func_00441F40(&m);
+    Matrix_construct(&m);
     v4sf w;
     w = __builtin_mips5900_vmove(7, (v4sf)t, w);
     w = __builtin_mips5900_vmove(8, vz, w);
@@ -60,35 +60,35 @@ static inline Rows Translate(u128 t)
 static inline Matrix operator*(const Rows &a, const Matrix &b)
 {
     Matrix r;
-    func_00441F70(&r, (const Matrix *)&a, &b);
+    Matrix_multiply(&r, (const Matrix *)&a, &b);
     return r;
 }
 
 static inline Matrix operator*(const Matrix &a, const Matrix &b)
 {
     Matrix r;
-    func_00441F70(&r, &a, &b);
+    Matrix_multiply(&r, &a, &b);
     return r;
 }
 
 static inline Matrix Scale(f32 s)
 {
     Matrix m;
-    return Matrix(*func_004585E0(&m, (u128)func_0044BD3C(s, s, s, 0)));
+    return Matrix(*matrix_setScaling(&m, (u128)simd_Vector_make(s, s, s, 0)));
 }
 
-extern "C" Matrix *func_00359E74(Matrix *, u128);
+extern "C" Matrix *Matrix_fromQuaternion(Matrix *, u128);
 
 static inline Matrix Rotate(u128 direction)
 {
     Matrix m;
-    return Matrix(*func_00359E74(&m, direction));
+    return Matrix(*Matrix_fromQuaternion(&m, direction));
 }
 
 extern "C" void MGSGrenadeEntity_preDraw(MGSGrenadeEntity *self)
 {
     self->position = self->current;
-    Matrix result = Translate((u128)self->current) * Rotate((u128)self->rotation) * Scale(self->record->scale);
-    func_00267F8C(self->model, &result);
-    func_00285EEC((u128)self->current, 0, self->record->shadowRadius, 80.0f);
+    Matrix result = Translate(self->current) * Rotate(self->rotation) * Scale(self->record->scale);
+    Model_setMatrix(self->model, &result);
+    shadow_addBelow(self->current, 0, self->record->shadowRadius, 80.0f);
 }

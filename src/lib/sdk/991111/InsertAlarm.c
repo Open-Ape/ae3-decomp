@@ -16,13 +16,13 @@ typedef struct {
     Alarm *head;
 } AlarmCtl;
 
-extern AlarmCtl D_006A2E20;
+extern AlarmCtl g_Timer;
 
 void InsertAlarm(Alarm *a)
 {
     unsigned long long t = a->f20 + a->f10 - a->f18;
     Alarm *prev = 0;
-    Alarm *cur = D_006A2E20.head;
+    Alarm *cur = g_Timer.head;
 
     while (cur != 0) {
         if (t < cur->f20 + cur->f10 - cur->f18)
@@ -37,5 +37,5 @@ void InsertAlarm(Alarm *a)
     if (prev != 0)
         prev->next = a;
     else
-        D_006A2E20.head = a;
+        g_Timer.head = a;
 }

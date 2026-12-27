@@ -7,21 +7,21 @@ struct Matrix { Vec x, y, z, w; };
 struct Model { u8 pad[0x30]; u8 active; };
 
 extern "C" {
-void func_00381ACC(void *);
+void EntitySwitches_takeMessages(void *);
 void EntityStateMachine_preDraw(void *);
-Matrix *func_0037A1CC(void *);
-void func_00441F40(Matrix *);
-void func_00441F70(Matrix *, const Matrix *, const Matrix *);
-void func_00267F8C(Model *, const Matrix *);
-u8 func_00381A78(void *);
-u8 func_00381A94(void *);
-u8 func_00381AB0(void *);
-void *func_002689F8(Model *);
-void *func_00268A50(Model *);
-s32 func_00285C44(void *, DropableEntity *, s32, s32);
+Matrix *EntityTransform_makeMatrix(void *);
+void Matrix_construct(Matrix *);
+void Matrix_multiply(Matrix *, const Matrix *, const Matrix *);
+void Model_setMatrix(Model *, const Matrix *);
+u8 EntitySwitches_isSensorOn(void *);
+u8 EntitySwitches_isCollisionOn(void *);
+u8 EntitySwitches_isDisplayOn(void *);
+void *Model_getShapes(Model *);
+void *Model_getCollision(Model *);
+s32 SensorSet_submit(void *, DropableEntity *, s32, s32);
 s32 isDebugDisplayOn();
-void func_00285C7C(void *, s32);
-s32 func_002460A0(void *, DropableEntity *);
+void SensorSet_draw(void *, s32);
+s32 ModelCollision_submit(void *, DropableEntity *);
 
 /* matching device: vf0 supplies the homogeneous origin. */
 register Vec unit asm("vf0");
@@ -41,28 +41,28 @@ void DropableEntity_preDraw(DropableEntity *self)
 {
     Matrix world, local;
     Matrix *base = (Matrix *)self->base;
-    func_00381ACC(&self->visibility);
+    EntitySwitches_takeMessages(&self->visibility);
     EntityStateMachine_preDraw(self->states);
     self->touched = false;
     self->hit = false;
-    Matrix *first = func_0037A1CC(&self->carried);
-    func_00441F40(&local);
-    func_00441F70(&local, base, first);
-    Matrix *second = func_0037A1CC(&self->local);
-    func_00441F40(&world);
-    func_00441F70(&world, &local, second);
-    func_00267F8C((Model *)self->model, &world);
+    Matrix *first = EntityTransform_makeMatrix(&self->carried);
+    Matrix_construct(&local);
+    Matrix_multiply(&local, base, first);
+    Matrix *second = EntityTransform_makeMatrix(&self->local);
+    Matrix_construct(&world);
+    Matrix_multiply(&world, &local, second);
+    Model_setMatrix((Model *)self->model, &world);
     /* matching device: order the state byte with the second matrix row. */
     (volatile bool &)self->trigger.on = self->trigger.next;
     self->position = origin(world);
-    if (func_00381A78(&self->visibility)) {
-        func_00285C44(func_002689F8((Model *)self->model), self, -1, 0);
+    if (EntitySwitches_isSensorOn(&self->visibility)) {
+        SensorSet_submit(Model_getShapes((Model *)self->model), self, -1, 0);
         if (isDebugDisplayOn())
-            func_00285C7C(func_002689F8((Model *)self->model), -1);
+            SensorSet_draw(Model_getShapes((Model *)self->model), -1);
     }
-    if (func_00381A94(&self->visibility))
-        func_002460A0(func_00268A50((Model *)self->model), self);
+    if (EntitySwitches_isCollisionOn(&self->visibility))
+        ModelCollision_submit(Model_getCollision((Model *)self->model), self);
     Model *model = (Model *)self->model;
-    model->active = func_00381AB0(&self->visibility);
+    model->active = EntitySwitches_isDisplayOn(&self->visibility);
 }
 }

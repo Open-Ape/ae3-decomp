@@ -8,13 +8,13 @@ that differs between the versions is written, and what we know about the code th
 ## Changing a function
 
 1. Set up the build once: [building.md](../build/building.md).
-2. Find the source: `git grep -n func_0021AFB8 src`. The retail code is in `asm/1000.s` after the split.
-3. Change the source and check it: `bash tools/check_one.sh src/m2c/0021/func_0021AFB8.c --diff`. This takes seconds.
-   `OK (matches)` with `0 unresolved` is a match. For everything else `--diff` shows the retail code beside the new
-   code.
+2. Find the source: `git grep -n I3dCollisionData_findKey src`. The retail code is in `asm/1000.s` after the split.
+3. Change the source and check it: `bash tools/check_one.sh src/m2c/003A/I3dCollisionData_findKey.c --diff`. This takes
+   seconds. `OK (matches)` with `0 unresolved` is a match. For everything else `--diff` shows the retail code beside the
+   new code.
 4. Check it for the other versions you have set up, for example
-   `VERSION=SCES_536.42 bash tools/check_one.sh src/m2c/0021/func_0021AFB8.c --diff`. A source with a version switch
-   has to match in all of them.
+   `VERSION=SCES_536.42 bash tools/check_one.sh src/m2c/003A/I3dCollisionData_findKey.c --diff`. A source with a version
+   switch has to match in all of them.
 5. Before a pull request: `bash tools/prepush.sh`. It checks the repository and builds every version that is set up.
 
 Changing a header or a shared struct can change the code of every file that uses it: run the full build after that.
@@ -29,7 +29,7 @@ function is matched when all of this is true:
 - **Right section.** Code has to be in `.text`, and the data it uses in the section where retail has it.
 - **Every relocated field.** Call targets, the `%hi`/`%lo` halves of addresses and `$gp` offsets are filled in by the
   linker's own rules and then compared. A `%hi` belongs to the next `%lo` in the relocation table. This works because
-  symbols are named after their retail address (`func_XXXXXXXX`, `D_XXXXXXXX`) or have a line in `config/`.
+  symbols have a line in `config/` or are named after their retail address (`D_XXXXXXXX`).
 - **The function's own data.** Strings, tables and constants that the source defines itself have no name with an
   address. Their address is the one that the retail instructions load, and what lies there has to be the same: the
   whole string, every entry of a jump table, the whole constant. One item can have only one address, and two items
@@ -59,9 +59,10 @@ To add a function that differs in one version:
 1. Make sure that it is the same function. Small functions are often equal to others, so a name can sit at the wrong
    place. Compare the callers in both splits (`asm/`, `build/<version>/asm/`).
 2. Give it its address in that version, in `config/<version>.symbol_addrs.txt`:
-   `func_00159BEC = 0x00159D10; // type:func`. Correct a wrong line there instead of writing the branch for another
+   `language_setDefault = 0x00159D10; // type:func`. Correct a wrong line there instead of writing the branch for another
    function. If the split has the wrong borders, run `tools/version_symbols.py` and the split of that version again.
-3. If NTSC-U has no such function, it gets a tagged name (`func_JP_001E80D0`) and a source of its own in `src/jp/`.
+3. If NTSC-U has no such function, it gets a name in `config/<version>.symbol_addrs.txt`, with its address there and the
+   reason for the name, and a source of its own in `src/jp/`.
 4. Write the branch, and check the file for every version.
 
 Rules for the branches:
@@ -71,7 +72,7 @@ Rules for the branches:
 - **Class layouts.** If a class lacks a member in one version, take the member out at its own place with one `#ifndef`
   and a comment, in every file that defines the class, with the same name and the same condition. An offset that is
   only known from one version is not written down for another.
-- **Names keep their meaning.** Never define one address name as another (`#define func_00168DF0 func_00359DE4`). If a
+- **Names keep their meaning.** Never define one function as another (`#define effects_randomVector randomVectorZeroToOne`). If a
   callee, a variable or a number differs, declare both under the switch and give them one neutral name there, such as
   `randomUnit()` or `STRONG_HIT`. The shared code uses only that name.
 - **One difference, one switch.** If the same difference comes back in a file, put it into one `static inline` helper.
@@ -94,8 +95,8 @@ construct that steers the compiler and does nothing else. Typical ones are
   part in the choice of registers;
 - `always_inline`, and a folder whose `build.flags` add a compiler option ([src/README.md](../../src/README.md)).
 
-Each one gets a comment that begins with `matching device:` and says what it does. More than 4,500 of the 21,100
-sources have such a comment. About 100 older sources still contain a pin or an empty `asm` without one, and others an
+Each one gets a comment that begins with `matching device:` and says what it does. About 2,800 of the 11,600
+sources have such a comment. About 130 others still contain a pin or an empty `asm` without one, and others an
 `always_inline`: add the comment when you change such a file. A device must not change what the function does. The
 game's bytes written as data are never a match.
 
@@ -125,10 +126,11 @@ they are compiled code and match from C.
 
 ## What is left to do
 
-- **Names.** Most functions and variables are only known by their address. A name needs a reason that others can check
-  ([style.md](style.md)).
-- **Types.** About half of the sources still use the placeholder types of the decompiler (`M2C_FIELD`, `M2C_UNK`), and
-  prototypes differ between files. Shared headers with the real structs replace both.
+- **Names.** All functions have one, but most variables are only known by their address. A name needs a reason that others
+  can check, and the name of a function can be wrong, too ([style.md](style.md)).
+- **Types.** About 4,500 of the 11,600 sources still use the placeholder types of the decompiler (`M2C_FIELD`,
+  `M2C_UNK`), and prototypes differ between files. Shared headers with the real structs replace both:
+  `tools/shared_struct.py` joins the local structs of a class into one ([shared_structs.md](shared_structs.md)).
 - **Devices.** Replace a matching device by the plain form that gives the same code, and take a function out of a
   folder with an extra option if it matches without.
 - **Data.** The tables, strings and other data of the game are not in the sources. Defining them, in the order of the
@@ -151,7 +153,7 @@ These patterns come from functions that were a few instructions off.
   separate pointer to the element can turn it.
 - **Structs passed by value.** A struct larger than 8 bytes is copied to the caller's stack and passed by address:
   retail `lq`/`sq` pairs into the frame, then `move a1,sp`. Passing `*(Blk2 *)b` directly lets GCC pass `b` without a
-  copy, so make the copy a local (`func_001E234C`, `func_00384324`, `func_00237ABC`). When several branches pass the
+  copy, so make the copy a local (`TextFaceListener_on3dc`, `TrapBlut_sendCommand`, `status_prepareForLastStage`). When several branches pass the
   same stack address to a reference parameter, declare one local outside the branches
   ([selection_updates.c](../../src/m2c/0015/selection_updates.c)).
 - **Other kinds of argument.** `por aN,zero,aM` is a 128-bit move, so the parameter is an `s128`. A constant that
@@ -183,7 +185,7 @@ These patterns come from functions that were a few instructions off.
   base-object (D2) and a complete-object (D1) copy with the same code. `config/cpp_symbols*.txt` lists where retail
   has each copy; only the comparison tools read it.
 - **Weak symbols.** Declaring a shared pointer `weak` keeps the compiler from loading it early in the delay slot of a
-  branch (`func_001367A4`). This is a device; whether the original symbol was weak is not known.
+  branch (`bgm_unload`). This is a device; whether the original symbol was weak is not known.
 - **Vectors.** A vector of four floats built in a 128-bit register (`ppacw`), 128-bit comparisons (`pceqw`, `ppach`)
   and VU0 instructions: [vu0_and_128bit.md](vu0_and_128bit.md).
 

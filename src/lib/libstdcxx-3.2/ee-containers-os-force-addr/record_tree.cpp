@@ -13,16 +13,16 @@ RecordTree0051CA54::~RecordTree0051CA54()
     }
 }
 
-extern "C" void func_00267E74(Record002678C4*);
+extern "C" void Model_clear(Record002678C4*);
 
-extern "C" void func_0051C784(RecordCollections0051C784* records)
+extern "C" void SceneModels_deleteAll(RecordCollections0051C784* records)
 {
     for (RecordPointers::iterator it = records->first.begin(); it != records->first.end(); ++it) {
-        func_00267E74(*it);
+        Model_clear(*it);
         delete *it;
     }
     for (RecordPointers::iterator it = records->second.begin(); it != records->second.end(); ++it) {
-        func_00267E74(*it);
+        Model_clear(*it);
         delete *it;
     }
 }

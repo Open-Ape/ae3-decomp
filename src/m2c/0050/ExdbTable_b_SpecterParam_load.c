@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_b_SpecterParam_load, ExdbTable_b_SpecterParam_vtable, Exdbb_SpecterParam_constructWithAllocator, Exdbb_SpecterParam_getTypeName)

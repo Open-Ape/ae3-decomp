@@ -1,10 +1,10 @@
 #include "common.h"
-#include "m2c_macros.h"
+#include "game/entity/MGSMineEntity.h"
 
-extern f32 D_00635488;
+extern f32 game_pictureTime;
 
-s32 MGSMineEntity_onHit(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x84) = (s32) (M2C_FIELD(arg0, s32 *, 0x84) | 1);
-    M2C_FIELD(arg0, f32 *, 0x80) = (f32) (D_00635488 * 4.0f);
+s32 MGSMineEntity_onHit(MGSMineEntity *self) {
+    self->flags = (s32) (self->flags | 1);
+    self->timer = (f32) (game_pictureTime * 4.0f);
     return 1;
 }

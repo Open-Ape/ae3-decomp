@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_font_desc_load, ExdbTable_font_desc_vtable, Exdbfont_desc_constructWithAllocator, Exdbfont_desc_getTypeName)

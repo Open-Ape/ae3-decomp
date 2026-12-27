@@ -1,9 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_00267F8C(void *, void *);
+s32 Model_setMatrix(void *, void *);
 void EntityStateMachine_preDraw(void **);
-void *func_0037A1CC(void *);
+void *EntityTransform_makeMatrix(void *);
 s32 MessagePipe_takeText(s32, const char *);
 extern const char D_007158F8[];
 
@@ -44,5 +44,5 @@ void AttrVolSwitchEntity_preDraw(void *self) {
         M2C_FIELD(self, void **, 0x3E0) = (void *) (self + (current * step) + 0x480);
         M2C_FIELD(self, void **, 0x3E4) = (void *) (self + (((previous < 0) ? 0 : previous) * step) + 0x480);
     }
-    func_00267F8C(M2C_FIELD(self, void **, 0x230), func_0037A1CC(self + 0x3F0));
+    Model_setMatrix(M2C_FIELD(self, void **, 0x230), EntityTransform_makeMatrix(self + 0x3F0));
 }

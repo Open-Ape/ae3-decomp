@@ -10,7 +10,7 @@ sources, which has no address. The reason says how others can check the name; it
 config/symbol_addrs.txt (docs/contributing/style.md). For a type it is only printed.
 
 Nothing is written if a new name is taken: known in config/ already, given twice, or used for something else in a file
-that would get it. Names never change the compiled code, but run the checks of docs/contributing/workflow.md afterwards:
+that would get it. The same if OLD is an address that has a name: splat reads one name for each address. Names never change the compiled code, but run the checks of docs/contributing/workflow.md afterwards:
 a function named like a built-in of the compiler (memcpy, abs) can compile differently.
 """
 import collections
@@ -136,6 +136,9 @@ def run(root, jobs, write):
     config = root / "config"
     names = config / "symbol_addrs.txt"
     new_texts[names] = r.config_lines(read(names))
+    listed = {int(m[2], 16): m[1] for m in map(ENTRY.match, read(names).split("\n")) if m}
+    errors += [f"{old}: is {listed[address]} in config/symbol_addrs.txt, give that name" for old, (address, _, _) in r.lines.items()
+               if symbols.ADDRESS_NAME.match(old) and listed.get(address, old) != old]
     for path in [*sorted(config.glob("*.txt")), *sorted(config.glob("*.yaml"))]:
         if path != names:
             text = read(path)

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game/entity/parts.h"
 
 typedef float v4sf __attribute__((vector_size(16)));
 typedef int v4si __attribute__((vector_size(16)));
@@ -22,21 +23,21 @@ struct Vec4 {
     s128 q;
 };
 
-extern "C" void func_00441F40(void *);
+extern "C" void Matrix_construct(void *);
 struct Matrix {
     Vec4 r[4];
 };
 
 extern "C" {
-s128 func_0044BD3C(f32, f32, f32, f32);
-f32 func_0044C39C(v4sf);
-f32 func_0044C3A8(v4sf);
-f32 func_0044C3B8(v4sf);
-s128 func_0044C3C8(s128, f32);
-v4sf func_0044C3DC(v4sf, v4sf);
+s128 simd_Vector_make(f32, f32, f32, f32);
+f32 simd_getX(v4sf);
+f32 simd_getY(v4sf);
+f32 simd_getZ(v4sf);
+s128 simd_withW(s128, f32);
+v4sf simd_multiplyQuaternions(v4sf, v4sf);
 f32 fastSin(f32);
 f32 fastCos(f32);
-Matrix *func_00359E74(Matrix *, v4sf);
+Matrix *Matrix_fromQuaternion(Matrix *, v4sf);
 }
 
 static inline s128 AxisAngle(s128 axis, f32 rad)
@@ -45,18 +46,18 @@ static inline s128 AxisAngle(s128 axis, f32 rad)
     f32 sn = fastSin(half);
     v4sf xyz = F(axis);
     s128 scaled = Q(__builtin_mips5900_vmulf(15, xyz, sn, xyz));
-    return func_0044C3C8(scaled, fastCos(half));
+    return simd_withW(scaled, fastCos(half));
 }
 
 static inline s128 Euler(const volatile s128 &angle)
 {
-    s128 axis = func_0044BD3C(1.0f, 0.0f, 0.0f, 0.0f);
-    s128 x = AxisAngle(axis, func_0044C39C(F(angle)));
-    axis = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f);
-    s128 y = AxisAngle(axis, func_0044C3A8(F(angle)));
-    axis = func_0044BD3C(0.0f, 0.0f, 1.0f, 0.0f);
-    s128 z = AxisAngle(axis, func_0044C3B8(F(angle)));
-    return Q(func_0044C3DC(func_0044C3DC(F(z), F(y)), F(x)));
+    s128 axis = simd_Vector_make(1.0f, 0.0f, 0.0f, 0.0f);
+    s128 x = AxisAngle(axis, simd_getX(F(angle)));
+    axis = simd_Vector_make(0.0f, 1.0f, 0.0f, 0.0f);
+    s128 y = AxisAngle(axis, simd_getY(F(angle)));
+    axis = simd_Vector_make(0.0f, 0.0f, 1.0f, 0.0f);
+    s128 z = AxisAngle(axis, simd_getZ(F(angle)));
+    return Q(simd_multiplyQuaternions(simd_multiplyQuaternions(F(z), F(y)), F(x)));
 }
 
 /* Fields inferred from the distance, angle and stage lookup operations. */
@@ -69,56 +70,47 @@ struct Object {
     u8 gap280[0x84];
     f32 angle;
 };
-struct State {
-    u8 pad[4];
-    f32 angle;
-    u8 gap8[0x88];
-    u8 active;
-};
-struct Stage {
-    virtual void slot0() = 0;
-    virtual void slot1() = 0;
-    virtual State *find(s128) = 0;
-};
 extern "C" {
 extern char D_00715B48[];
-extern s128 D_00715AD0;
-s32 func_005BD1AC();
-void func_0037C0D8(const char *);
-u8 func_0037BBAC(const char *);
-f32 func_004748AC(v4sf, v4sf);
-Stage *getPlayer();
-State *func_005BD168(Object *);
-void func_0028572C(s32, s128, const Matrix &, s128, Object *, s32);
+extern s128 D_00715AD0; /* "bar_interface" */
+s32 bar_isPlayerMovingNormally();
+void luaParam_setNamespace(const char *);
+u8 luaParam_getFlag(const char *);
+f32 Vector_dot(v4sf, v4sf);
+Entity *getPlayer();
+BarPart *bar_getPlayerPart(Object *);
+void collision_addBox(s32, s128, const Matrix &, s128, Object *, s32);
 }
 
-extern "C" void func_005BCD4C(Object *self)
+/* Adds a thin box along the pole to the collisions of this frame, unless the setting not_add_static_collidee is on or
+ * the player is in a special action. */
+extern "C" void BarEntity_addStaticCollidee(Object *self)
 {
-    if (!func_005BD1AC())
+    if (!bar_isPlayerMovingNormally())
         return;
-    func_0037C0D8(self->name);
-    if (func_0037BBAC(D_00715B48))
+    luaParam_setNamespace(self->name);
+    if (luaParam_getFlag(D_00715B48))
         return;
     v4sf target = self->target;
     v4sf d = __builtin_mips5900_vsub(15, self->position, target, target);
-    f32 length = __builtin_sqrtf(func_004748AC(d, d));
+    f32 length = __builtin_sqrtf(Vector_dot(d, d));
     s128 size = MakeVec4(2.0f, length, 2.0f, 0.0f);
     f32 origin = 0.0f;
     s128 position = Q(self->position);
-    Stage *stage = getPlayer();
-    State *state = 0;
+    Entity *stage = getPlayer();
+    BarPart *bar = 0;
     if (stage)
-        state = stage->find(D_00715AD0);
+        bar = (BarPart *)stage->query(D_00715AD0);
     /* matching device: make the conditional lookup result an input at the join. */
-    __asm__ volatile("" : : "r"(state));
+    __asm__ volatile("" : : "r"(bar));
     /* The caller assumes that this lookup succeeds. */
-    if (state->active)
-        self->angle = func_005BD168(self)->angle;
+    if (bar->held)
+        self->angle = bar_getPlayerPart(self)->yaw;
     Matrix m, tmp;
     /* matching device: reload the Euler vector for each of the three axis calls. */
     volatile s128 angle = MakeVec4(origin, self->angle, 0.0f, 0.0f);
     s128 q = Euler(angle);
-    func_00441F40(&tmp);
-    m = *func_00359E74(&tmp, F(q));
-    func_0028572C(16, position, m, size, self, 0);
+    Matrix_construct(&tmp);
+    m = *Matrix_fromQuaternion(&tmp, F(q));
+    collision_addBox(16, position, m, size, self, 0);
 }

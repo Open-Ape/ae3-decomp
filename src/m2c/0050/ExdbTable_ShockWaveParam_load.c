@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_ShockWaveParam_load, ExdbTable_ShockWaveParam_vtable, ExdbShockWaveParam_constructWithAllocator, ExdbShockWaveParam_getTypeName)

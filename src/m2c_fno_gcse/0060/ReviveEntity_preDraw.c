@@ -1,14 +1,15 @@
 /* matching device: -fno-gcse keeps the outer and inner loop tests separate. */
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/entity/ReviveEntity.h"
 
 typedef struct { s128 r[4]; } Matrix;
 typedef float Vec __attribute__((vector_size(16)));
-void func_0028572C(s32, s128, s32, s128, s32, s32);
-Matrix *func_00359E74(Matrix *, Vec);
-void func_00441F40(void *);
+void collision_addBox(s32, s128, s32, s128, s32, s32);
+Matrix *Matrix_fromQuaternion(Matrix *, Vec);
+void Matrix_construct(void *);
 
-void ReviveEntity_preDraw(void *self)
+void ReviveEntity_preDraw(ReviveEntity *self)
 {
     Matrix copy, temp;
     /* matching device: retain the iterator on the stack. */
@@ -22,9 +23,9 @@ void ReviveEntity_preDraw(void *self)
     void *current;
     Matrix *result;
 
-    outer = M2C_FIELD(self, void ***, 0xA4);
+    outer = self->begin;
 loop:
-    if (outer != M2C_FIELD(self, void ***, 0xA8)) {
+    if (outer != self->end) {
         cursor = NULL;
         current = *outer;
         first = M2C_FIELD(current, void ***, 0xA0);
@@ -35,10 +36,10 @@ loop:
             do {
                 item = *it;
                 rotation = M2C_FIELD(item, s128 *, 0x40);
-                func_00441F40(&temp);
-                result = func_00359E74(&temp, (Vec)rotation);
+                Matrix_construct(&temp);
+                result = Matrix_fromQuaternion(&temp, (Vec)rotation);
                 copy = *result;
-                func_0028572C(1, M2C_FIELD(item, s128 *, 0x30), (s32)&copy,
+                collision_addBox(1, M2C_FIELD(item, s128 *, 0x30), (s32)&copy,
                               M2C_FIELD(item, s128 *, 0x50), M2C_FIELD(item, s32 *, 0),
                               (M2C_FIELD(item, s32 *, 4) << 8) + M2C_FIELD(item, s32 *, 8));
                 next = cursor + 1;

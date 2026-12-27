@@ -10,13 +10,13 @@ struct State;
 struct Slot { void (**vt)(Slot *, s32); };
 
 extern "C" {
-void func_00377EE8(void *);
+void InfTransmitter_update(void *);
 void Timer_advance(f32 *, f32);
-Matrix func_0037F978(State **, const void *);
-Matrix *func_0037FF04(State **);
-Matrix *func_0037FF10(State **);
-void func_00441F40(Matrix *);
-void func_005CCF30(CarEntity *);
+Matrix PathMotion_update(State **, const void *);
+Matrix *PathMotion_getMatrix(State **);
+Matrix *PathMotion_getStep(State **);
+void Matrix_construct(Matrix *);
+void CarEntity_updateMonkeyCar(CarEntity *);
 
 void CarEntity_update(CarEntity *self)
 {
@@ -25,16 +25,16 @@ void CarEntity_update(CarEntity *self)
     Timer_advance(&self->f208, 1.0f);
     Timer_advance(&self->dragTime, 1.0f);
     Timer_advance(&self->hitTime, 1.0f);
-    func_00377EE8(self->transmitter);
+    InfTransmitter_update(self->transmitter);
     if (!self->settings.monkeyCar)
         ((Slot *)&self->trigger)->vt[0]((Slot *)&self->trigger, 0);
     if (self->pathId != -1 && !self->settings.monkeyCar && self->time > 0.1f) {
-        Matrix scratch = func_0037F978((State **)self->path, self->world);
+        Matrix scratch = PathMotion_update((State **)self->path, self->world);
         if (self->dragTime > 0.2f) {
-            *(Matrix *)self->drag = *func_0037FF10((State **)self->path);
+            *(Matrix *)self->drag = *PathMotion_getStep((State **)self->path);
         } else {
             Matrix temp;
-            func_00441F40(&temp);
+            Matrix_construct(&temp);
             s128 w = m2c_ee_pcpyud(0, m2c_ee_prot3w((s128)unit));
             s128 y = m2c_ee_pcpyud(w, 0);
             ((Matrix *)self->drag)->y = y;
@@ -58,9 +58,9 @@ void CarEntity_update(CarEntity *self)
             scratch.z = z;
             scratch.w = w;
         }
-        *(Matrix *)self->world = *func_0037FF04((State **)self->path);
+        *(Matrix *)self->world = *PathMotion_getMatrix((State **)self->path);
     }
     if (self->settings.monkeyCar)
-        func_005CCF30(self);
+        CarEntity_updateMonkeyCar(self);
 }
 }

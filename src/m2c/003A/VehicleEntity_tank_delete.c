@@ -1,14 +1,14 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-s32 func_001651E4();
-M2C_UNK func_0016525C();
-M2C_UNK func_0020B944();
-M2C_UNK func_002801EC();
-s32 func_00281870();
-s32 func_00281994();
-M2C_UNK func_003A6070();
-M2C_UNK func_0041A3B0();
+s32 EffectHandle_isAlive();
+M2C_UNK EffectHandle_stop();
+M2C_UNK cameras_remove();
+M2C_UNK Scene_deleteModel();
+s32 getSceneManager();
+s32 SceneManager_getFirst();
+M2C_UNK VehicleEntity_destruct_base();
+M2C_UNK operator_delete();
 extern M2C_UNK VehicleEntity_tank_vtable;
 
 static inline __attribute__((always_inline)) void destroy(void *arg0, int release) {
@@ -16,16 +16,16 @@ static inline __attribute__((always_inline)) void destroy(void *arg0, int releas
 
     M2C_FIELD(arg0, M2C_UNK **, 0) = &VehicleEntity_tank_vtable;
     temp_s0 = arg0 + 0xB50;
-    func_002801EC(func_00281994(func_00281870()), M2C_FIELD(arg0, s32 *, 0xA30));
-    func_0020B944(M2C_FIELD(arg0, s32 *, 0xA60));
-    if (func_001651E4(temp_s0) == 0) {
+    Scene_deleteModel(SceneManager_getFirst(getSceneManager()), M2C_FIELD(arg0, s32 *, 0xA30));
+    cameras_remove(M2C_FIELD(arg0, s32 *, 0xA60));
+    if (EffectHandle_isAlive(temp_s0) == 0) {
         goto block_2;
     }
-    func_0016525C(temp_s0, 3);
+    EffectHandle_stop(temp_s0, 3);
 block_2:
-    func_003A6070(arg0);
+    VehicleEntity_destruct_base(arg0);
     if (release)
-        func_0041A3B0(arg0);
+        operator_delete(arg0);
     return;
 }
 

@@ -2,19 +2,12 @@
 /* matching device: -fforce-addr keeps both kind loads relative to the actor. */
 #include "game/entity/PlatformEntity.h"
 #include "m2c_ee_packed.h"
+#include "name_compare.h"
+#include "game/entity/parts.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 /* matching device: vf0 provides the identity column and the normalization numerator. */
 register Vec unit asm("vf0");
-
-static inline s32 equal(s128 a, s128 b)
-{
-    u64 inv = ~(u64)m2c_ee_ppach(0, m2c_ee_pceqw(a, b));
-    s32 result;
-    /* matching device: test the four packed words together. */
-    asm("sltiu %0,%1,1" : "=r"(result) : "r"(inv));
-    return result;
-}
 
 struct Name { s128 lo, hi; };
 struct Matrix { s128 x, y, z, w; };
@@ -28,7 +21,6 @@ struct Message {
     u128 kind;
     s64 serial;
 };
-struct Reader { void (**vt)(Reader *, Matrix *, s32); };
 struct Listener { void (**vt)(Listener *, Entity *, s32, s32, s128); };
 struct Switch { void (**vt)(Switch *, s32); };
 
@@ -65,52 +57,51 @@ extern Name D_0071A8F0, D_0071A920, D_0071A940, D_0071A970, D_0071A990;
 extern s128 D_0071A850, D_0071A8E0, D_0071A910, D_0071A960, D_0071A9B0;
 extern s64 D_006A2F28;
 void Octaword_fromText(Name *, const char *);
-Entity *func_003391EC();
-s32 func_0037A8AC(Entity *);
+Entity *rcCar_getCar();
+s32 entity_existsAndIsPlayer(Entity *);
 Entity *getPlayer();
-Vec func_0037A948();
-void func_0037C384(PlatformEntity *);
-f32 func_0037B960(const char *, f32);
-s32 func_00383324();
-u8 func_0037BBAC(const char *);
-void func_003830D4(void *, Params *, s32);
-void func_00441F40(Matrix *);
+Vec getPlayerPosition();
+void luaParam_setNamespaceFromEntity(PlatformEntity *);
+f32 luaParam_getNumber(const char *, f32);
+s32 snapPlayer_isReady();
+u8 luaParam_getFlag(const char *);
+void SnapPlayer_construct(void *, Params *, s32);
+void Matrix_construct(Matrix *);
 }
 
 /* matching device: keep all nine conditional name constructions in the caller. */
 static inline __attribute__((always_inline)) bool probe(PlatformEntity *a, Name &slot, const char *text)
 {
     Octaword_fromText(&slot, text);
-    return equal(a->settings.touchMeaning.lo, slot.lo) && equal(a->settings.touchMeaning.hi, slot.hi);
+    return sameName(a->settings.touchMeaning.lo, slot.lo) && sameName(a->settings.touchMeaning.hi, slot.hi);
 }
 
 /* matching device: the first test takes the low half and false result from entry. */
 static inline u8 firstEmpty(PlatformEntity *a, s128 lo, s32 value)
 {
-    if (equal(lo, 0))
-        value = equal(a->settings.touchMeaning.hi, 0) != 0;
+    if (emptyName(lo))
+        value = emptyName(a->settings.touchMeaning.hi) != 0;
     return (u8)value;
 }
 
 static inline bool isEmpty(PlatformEntity *a, s128 lo)
 {
-    return equal(lo, 0) && equal(a->settings.touchMeaning.hi, 0);
+    return emptyName(lo) && emptyName(a->settings.touchMeaning.hi);
 }
 
 /* matching device: group the low-half reduction to leave the branch slot free. */
 static inline bool emptyPacked(PlatformEntity *a, s128 lo)
 {
-    return m2c_ee_eq128(lo, 0) && equal(a->settings.touchMeaning.hi, 0);
+    return sameNameAsm2(lo, 0) && emptyName(a->settings.touchMeaning.hi);
 }
 
 static inline bool emptyAfterPower(PlatformEntity *a, s128 lo)
 {
-    s128 eq = m2c_ee_pceqw(lo, 0);
-    s128 p = m2c_ee_ppach(0, eq);
+    u64 p = equalWords(lo, 0);
     s32 test;
     /* matching device: keep the flag test after the power return value is saved. */
     asm volatile("sltiu %0,%1,1" : "=r"(test) : "r"(~(u64)p));
-    return test && equal(a->settings.touchMeaning.hi, 0);
+    return test && emptyName(a->settings.touchMeaning.hi);
 }
 
 static inline bool matches(Name *name, Name &copy, const Name &key)
@@ -120,12 +111,12 @@ static inline bool matches(Name *name, Name &copy, const Name &key)
     s128 high = key.hi;
     /* matching device: store the low half after packing its comparison mask. */
     *(volatile s128 *)&copy.lo = low;
-    s128 packed = m2c_ee_ppach(0, m2c_ee_pceqw(lo, low));
+    u64 packed = equalWords(lo, low);
     s32 flag;
     /* matching device: keep the high half live until its branch delay slot store. */
     asm("nor %0,$0,%2\n\tsltiu %0,%0,1" : "=r"(flag), "+r"(high) : "r"(packed), "m"(copy.lo));
     copy.hi = high;
-    return flag && equal(name->hi, high);
+    return flag && sameName(name->hi, high);
 }
 
 /* Each probe constructs a name. Stop at the first match, even though the
@@ -197,7 +188,7 @@ static inline bool nonzero(s128 v)
 
 static inline void reset(PlatformEntity *self, Work &w)
 {
-    func_00441F40(&w.temp);
+    Matrix_construct(&w.temp);
     s128 origin = m2c_ee_pcpyud(0, m2c_ee_prot3w((s128)unit));
     s128 y = m2c_ee_pcpyud(origin, 0);
     s128 x = m2c_ee_prot3w(y);
@@ -253,21 +244,21 @@ extern "C" void PlatformEntity_onTouch(PlatformEntity *self, Entity *other, s32 
     s32 special = 0;
     scan<0x100, 0xE0, -0x20, 0, 0xE0>(self, w);
     if (matches(action, w.keys[8], D_0071A860))
-        special = other == func_003391EC();
-    if (func_0037A8AC(other) || special) {
+        special = other == rcCar_getCar();
+    if (entity_existsAndIsPlayer(other) || special) {
         scan<0x100, 0xE0, -0x20, 0, 0xE0>(self, w);
         if (matches(action, w.keys[8], D_0071A880)) {
             if (getPlayer()) {
-                s128 dir = (s128)self->movement;
+                s128 dir = self->movement;
                 if (__builtin_sqrtf(getX(lengthSquared((Vec)dir))) < 0.01f) {
-                    Vec p = func_0037A948();
+                    Vec p = getPlayerPosition();
                     Vec v = __builtin_mips5900_vsub(15, p, self->position, p);
                     Vec len = lengthSquared(v);
                     f32 q = __builtin_mips5900_vwaitq(__builtin_mips5900_vrsqrt(unit, 8, len, 1));
                     dir = (s128)__builtin_mips5900_vmulf(15, v, q, v);
                 }
-                func_0037C384(self);
-                f32 power = func_0037B960(D_0071AA58, 10.0f);
+                luaParam_setNamespaceFromEntity(self);
+                f32 power = luaParam_getNumber(D_0071AA58, 10.0f);
                 Entity *target = getPlayer();
                 w.msg.direction = dir;
                 w.msg.position = 0;
@@ -279,15 +270,15 @@ extern "C" void PlatformEntity_onTouch(PlatformEntity *self, Entity *other, s32 
         } else {
             scan<0xE0, 0xC0, -0x20, FIRST, 0xC0>(self, w);
             if (matches(action, w.first, D_0071A920)) {
-                if (!func_00383324())
+                if (!snapPlayer_isReady())
                     return;
                 if (!self->snap) {
-                    func_0037C384(self);
+                    luaParam_setNamespaceFromEntity(self);
                     w.params.actor = self;
                     w.params.enabled = 0;
-                    w.params.enabled = func_0037BBAC(D_0071AA60);
+                    w.params.enabled = luaParam_getFlag(D_0071AA60);
                     void *task = ::operator new(12);
-                    func_003830D4(task, &w.params, 0);
+                    SnapPlayer_construct(task, &w.params, 0);
                     self->snap = task;
                     turnOn(self);
                     return;
@@ -295,11 +286,11 @@ extern "C" void PlatformEntity_onTouch(PlatformEntity *self, Entity *other, s32 
             } else {
                 scan<0xE0, 0xC0, -0x20, LAST, 0xC0>(self, w);
                 if (matches(action, w.last, D_0071A940)) {
-                    Reader *reader = (Reader *)other->query(D_0071A960);
-                    if (other == func_003391EC()) {
-                        reader->vt[0](reader, (Matrix *)self->dragBase, 2);
+                    ForcePart *reader = (ForcePart *)other->query(D_0071A960);
+                    if (other == rcCar_getCar()) {
+                        reader->push((Matrix *)self->dragBase, 2);
                     } else {
-                        reader->vt[0](reader, (Matrix *)self->change, 2);
+                        reader->push((Matrix *)self->change, 2);
                         if (nonzero(((Matrix *)self->change)->w))
                             *(Matrix *)self->dragBase = *(Matrix *)self->change;
                     }
@@ -360,8 +351,8 @@ extern "C" void PlatformEntity_onTouch(PlatformEntity *self, Entity *other, s32 
     s32 special = 0;
     scan<9, 8, -1, 0, 8>(self, w);
     if (matches(action, w.keys[9], D_0071A860))
-        special = other == func_003391EC();
-    if (func_0037A8AC(other) || special) {
+        special = other == rcCar_getCar();
+    if (entity_existsAndIsPlayer(other) || special) {
         s32 reacts = false;
         scan<9, 8, -1, 0, 8>(self, w);
         if (matches(action, w.keys[9], D_0071A880) ||
@@ -370,17 +361,17 @@ extern "C" void PlatformEntity_onTouch(PlatformEntity *self, Entity *other, s32 
         /* matching device: narrow the combined result at the branch. */
         if ((u8)reacts) {
             if (getPlayer()) {
-                s128 dir = (s128)self->movement;
+                s128 dir = self->movement;
                 if (__builtin_sqrtf(getX(lengthSquared((Vec)dir))) < 0.01f) {
-                    Vec p = func_0037A948();
+                    Vec p = getPlayerPosition();
                     Vec v = __builtin_mips5900_vsub(15, p, self->position, p);
                     Vec len = lengthSquared(v);
                     f32 q = __builtin_mips5900_vwaitq(__builtin_mips5900_vrsqrt(unit, 8, len, 1));
                     dir = (s128)__builtin_mips5900_vmulf(15, v, q, v);
                 }
                 Name *type = (Name *)&self->settings.touchMeaning;
-                func_0037C384(self);
-                f32 power = func_0037B960(D_0071AA58, 10.0f);
+                luaParam_setNamespaceFromEntity(self);
+                f32 power = luaParam_getNumber(D_0071AA58, 10.0f);
                 scan<8, 7, -1, 11, 7>(self, w);
                 if (matches(type, w.extra[1], D_0071A8C0)) {
                     send(self, getPlayer(), otherShape, w.msg, dir, power, D_0071A8E0);
@@ -394,15 +385,15 @@ extern "C" void PlatformEntity_onTouch(PlatformEntity *self, Entity *other, s32 
             action = (Name *)&self->settings.touchMeaning;
             scan<12, 11, -1, 1, 9>(self, w);
             if (matches(action, w.extra[2], D_0071A920)) {
-                if (!func_00383324())
+                if (!snapPlayer_isReady())
                     return;
                 if (!self->snap) {
-                    func_0037C384(self);
+                    luaParam_setNamespaceFromEntity(self);
                     w.params.actor = self;
                     w.params.enabled = 0;
-                    w.params.enabled = func_0037BBAC(D_0071AA60);
+                    w.params.enabled = luaParam_getFlag(D_0071AA60);
                     void *task = ::operator new(12);
-                    func_003830D4(task, &w.params, 0);
+                    SnapPlayer_construct(task, &w.params, 0);
                     self->snap = task;
                     turnOn(self);
                     return;
@@ -410,11 +401,11 @@ extern "C" void PlatformEntity_onTouch(PlatformEntity *self, Entity *other, s32 
             } else {
                 scan<11, 8, -1, 0, 8>(self, w);
                 if (matches(action, w.extra[1], D_0071A940)) {
-                    Reader *reader = (Reader *)other->query(D_0071A960);
-                    if (other == func_003391EC()) {
-                        reader->vt[0](reader, (Matrix *)self->dragBase, 2);
+                    ForcePart *reader = (ForcePart *)other->query(D_0071A960);
+                    if (other == rcCar_getCar()) {
+                        reader->push((Matrix *)self->dragBase, 2);
                     } else {
-                        reader->vt[0](reader, (Matrix *)self->change, 2);
+                        reader->push((Matrix *)self->change, 2);
                         if (nonzero(((Matrix *)self->change)->w))
                             *(Matrix *)self->dragBase = *(Matrix *)self->change;
                     }

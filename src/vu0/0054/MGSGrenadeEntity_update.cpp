@@ -6,8 +6,8 @@ typedef float Vec __attribute__((vector_size(16)));
 register Vec unit asm("vf0");
 
 extern "C" {
-extern f32 D_00635488;
-Vec func_0044C3C8(Vec, f32);
+extern f32 game_pictureTime;
+Vec simd_withW(Vec, f32);
 f32 fastSin(f32);
 f32 fastCos(f32);
 }
@@ -71,13 +71,13 @@ static inline Vec axisAngle(Vec v, f32 half)
 {
     f32 sine = fastSin(half);
     Vec xyz = __builtin_mips5900_vmulf(15, v, sine, v);
-    return func_0044C3C8(xyz, fastCos(half));
+    return simd_withW(xyz, fastCos(half));
 }
 
-/* Quaternion product, the inline form of func_0044C3DC. */
+/* Quaternion product, the inline form of simd_multiplyQuaternions. */
 static inline Vec compose(Vec a_, Vec b)
 {
-    /* matching device: hold the first operand in vf1, as func_0044C3DC pins its operands. */
+    /* matching device: hold the first operand in vf1, as simd_multiplyQuaternions pins its operands. */
     register Vec a asm("vf1") = a_;
     Vec m, r, t;
     r = __builtin_mips5900_vopmsub(__builtin_mips5900_vopmula(a, b), b, a);
@@ -105,7 +105,7 @@ static inline Vec normalized4(Vec v)
 
 extern "C" void MGSGrenadeEntity_update(MGSGrenadeEntity *self)
 {
-    self->timer -= D_00635488;
+    self->timer -= game_pictureTime;
     if ((bool)(self->flags & 1))
         return;
     self->next = __builtin_mips5900_vadd(15, self->current, self->velocity, self->current);

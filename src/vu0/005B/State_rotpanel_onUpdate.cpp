@@ -24,17 +24,17 @@ struct State_rotpanel {
 extern "C" {
 f32 fastSin(f32);
 f32 fastCos(f32);
-s128 func_0044C3C8(s128, f32);
-void func_00441F40(Matrix *);
-Matrix *func_00359E74(Matrix *, s128);
+s128 simd_withW(s128, f32);
+void Matrix_construct(Matrix *);
+Matrix *Matrix_fromQuaternion(Matrix *, s128);
 void State_rotpanel_onUpdate(State_rotpanel *self);
 }
 
 static inline Matrix rotation(s128 q)
 {
     Matrix m;
-    func_00441F40(&m);
-    return *func_00359E74(&m, q);
+    Matrix_construct(&m);
+    return *Matrix_fromQuaternion(&m, q);
 }
 
 static inline s128 axisAngle(s128 axis, f32 angle)
@@ -42,7 +42,7 @@ static inline s128 axisAngle(s128 axis, f32 angle)
     f32 half = angle;
     f32 s = fastSin(half);
     Vec v = __builtin_mips5900_vmulf(15, (Vec)axis, s, (Vec)axis);
-    return func_0044C3C8((s128)v, fastCos(half));
+    return simd_withW((s128)v, fastCos(half));
 }
 
 void State_rotpanel_onUpdate(State_rotpanel *self)

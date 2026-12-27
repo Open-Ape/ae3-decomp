@@ -9,34 +9,34 @@
 
 inline void *operator new(__SIZE_TYPE__, void *place) { return place; }
 
-/* Base class of the allocators for files that are read (placeholder name: the address of its destructor). */
-struct B_0024D358 {
+/* Base class of the allocators for files that are read. */
+struct FileReadAllocator {
     s32 unknown04;
 
-    B_0024D358() : unknown04(0) {}
+    FileReadAllocator() : unknown04(0) {}
     virtual void *doalloc(int size, const char *name);
     virtual void dofree(void *);
     virtual void *dorealloc(void *, int size);
     virtual s32 available();
-    virtual ~B_0024D358();
+    virtual ~FileReadAllocator();
 };
 
 extern "C" {
 extern const char D_006DC138[]; /* the name of the constructor */
 extern const char D_006DC168[]; /* "ForFontBitmap" */
-void *func_0036EDAC(u32 size, const char *name, const char *function) throw();
-void func_0036EDE8(void *) throw();
+void *MemoryManager_allocate(u32 size, const char *name, const char *function) throw();
+void MemoryManager_free(void *) throw();
 }
 
-struct OnceAllocator : B_0024D358 {
+struct OnceAllocator : FileReadAllocator {
     s32 size;
     void *buffer;
 
 #ifdef VERSION_SCPS_15096
     /* The size is fixed here; later versions take it as an argument. */
-    OnceAllocator() : size(0x4B000) { buffer = func_0036EDAC(size, D_006DC168, D_006DC138); }
+    OnceAllocator() : size(0x4B000) { buffer = MemoryManager_allocate(size, D_006DC168, D_006DC138); }
 #else
-    OnceAllocator(int bytes) : size(bytes) { buffer = func_0036EDAC(size, D_006DC168, D_006DC138); }
+    OnceAllocator(int bytes) : size(bytes) { buffer = MemoryManager_allocate(size, D_006DC168, D_006DC138); }
 #endif
     virtual void *doalloc(int size, const char *name);
     virtual void dofree(void *);
@@ -45,7 +45,7 @@ struct OnceAllocator : B_0024D358 {
     virtual ~OnceAllocator();
 };
 
-OnceAllocator::~OnceAllocator() { func_0036EDE8(buffer); }
+OnceAllocator::~OnceAllocator() { MemoryManager_free(buffer); }
 
 #ifdef VERSION_SCPS_15096
 extern "C" void OnceAllocator_construct(void *place) { new (place) OnceAllocator; }

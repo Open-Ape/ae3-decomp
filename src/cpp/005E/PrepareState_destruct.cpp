@@ -1,5 +1,4 @@
 // PrepareState_destruct: destructor of the class whose vtable is at 0x006B54D8
-// (placeholder class names; see tools/cpp_dtors.py)
-struct B_00378190 { virtual void key(); virtual ~B_00378190(); };
-struct PrepareState : B_00378190 { virtual void key(); virtual ~PrepareState(); };
+struct EntityState { virtual void key(); virtual ~EntityState(); };
+struct PrepareState : EntityState { virtual void key(); virtual ~PrepareState(); };
 PrepareState::~PrepareState() {}

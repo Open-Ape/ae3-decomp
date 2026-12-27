@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game/entity/parts.h"
 
 struct Key {
     s128 low, high;
@@ -36,19 +37,14 @@ struct Data {
     }
 };
 
-struct Sink;
-struct Manager {
-    virtual void v0();
-    virtual void v1();
-    virtual Sink *Find(u128 id);
-};
+struct FogParamHolderPart;
 
 extern "C" {
 Key script_getName(void *, int, const char *, const char *);
 f32 script_getNumber(void *, int, const char *, f32);
-Manager *func_0037D348(void);
-void func_0037CAAC(Sink *, const Data &);
-extern u128 D_006E3040;
+Entity *getTrapSingle(void);
+void FogParamHolder_add(FogParamHolderPart *, const Data &);
+extern u128 D_006E3040; /* "iFogParamHolder" */
 extern char D_006E0AB8[];
 extern char D_006E3050[];
 extern char D_006E3058[];
@@ -70,7 +66,7 @@ s32 script_fog_param(void *state)
     d.f[4] = script_getNumber(state, 1, D_006E3070, 0);
     d.f[5] = script_getNumber(state, 1, D_006E3078, 0);
     d.f[6] = script_getNumber(state, 1, D_006E3088, 0);
-    func_0037CAAC(func_0037D348()->Find(D_006E3040), d);
+    FogParamHolder_add((FogParamHolderPart *)getTrapSingle()->query(D_006E3040), d);
     return 0;
 }
 }

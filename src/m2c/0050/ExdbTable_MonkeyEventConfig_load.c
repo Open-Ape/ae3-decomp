@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_MonkeyEventConfig_load, ExdbTable_MonkeyEventConfig_vtable, ExdbMonkeyEventConfig_constructWithAllocator, ExdbMonkeyEventConfig_getTypeName)

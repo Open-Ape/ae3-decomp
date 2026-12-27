@@ -1,12 +1,12 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-int func_0032D214(void);
+int getGenie(void);
 void Timer_advance(f32 *, f32);
-s32 func_00385310(s32);
-void func_00385368(s32 *, s32);
+s32 flags_getInStage(s32);
+void flags_setInStage(s32 *, s32);
 extern f32 D_0070C5B8;
-extern s128 D_0071B280;
+extern s128 D_0071B280; /* "genie" */
 
 /* State and virtual slots inferred from the switch and indirect calls. */
 #define TARGET(p) M2C_FIELD(M2C_FIELD(p, void **, 0x14), void **, 0x14)
@@ -23,10 +23,10 @@ void State_stg_sts_onUpdate(void *self)
 
     switch (state) {
     case 0:
-        if (func_00385310((s32)TARGET(self) + 0x10) == 0) {
+        if (flags_getInStage((s32)TARGET(self) + 0x10) == 0) {
             Timer_advance(TARGET(self) + 0x650, 1.0f);
             if (M2C_FIELD(self, u8 *, 0x40)) {
-                manager = (void **)func_0032D214();
+                manager = (void **)getGenie();
                 if (manager) {
                     item = LOOKUP(manager);
                     if (item)
@@ -42,11 +42,11 @@ void State_stg_sts_onUpdate(void *self)
         M2C_FIELD(self, s32 *, 0x44) = 3;
         break;
     case 1:
-        manager = (void **)func_0032D214();
+        manager = (void **)getGenie();
         if (manager && (item = LOOKUP(manager))) {
             value = M2C_FIELD(item, f32 *, 4);
             if (value > 0.0f) {
-                func_00385368(TARGET(self) + 0x10, 1);
+                flags_setInStage(TARGET(self) + 0x10, 1);
                 target = TARGET(self);
                 M2C_FIELD(target, s8 *, 0x605) = state;
                 M2C_FIELD(target, s8 *, 0x5F4) = state;

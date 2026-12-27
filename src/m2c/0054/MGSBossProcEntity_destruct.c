@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game/entity/MGSBossProcEntity.h"
 
 typedef struct {
     u128 a, b;
@@ -6,17 +7,11 @@ typedef struct {
 
 typedef void (*Handler)(void);
 
-void func_002EB344(Name *);
+void mgsStage_setMusic(Name *);
 
 extern u8 MGSBossProcEntity_vtable[];
 extern u8 Entity_vtable[];
-extern Handler D_00693A08[];
-
-typedef struct {
-    void *vtable;
-    u8 pad[0xAC];
-    s32 kind;
-} MGSBossProcEntity;
+extern Handler MGSBossEndHandlers[];
 
 void MGSBossProcEntity_destruct(MGSBossProcEntity *self)
 {
@@ -24,7 +19,7 @@ void MGSBossProcEntity_destruct(MGSBossProcEntity *self)
     zero.a = 0;
     self->vtable = MGSBossProcEntity_vtable;
     zero.b = 0;
-    func_002EB344(&zero);
-    D_00693A08[self->kind]();
+    mgsStage_setMusic(&zero);
+    MGSBossEndHandlers[self->bossKind]();
     self->vtable = Entity_vtable;
 }

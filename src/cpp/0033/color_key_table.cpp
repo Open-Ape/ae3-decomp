@@ -26,13 +26,13 @@ struct ColorKey {
 
 extern "C" {
 extern ColorKey D_00741DA0[5];
-void func_00330370(s32 init, s32 priority);
+void ninja_initStatics(s32 init, s32 priority);
 }
 
 /* Constructs a table entry in place, as the initializer of a global array does. */
 inline void *operator new(__SIZE_TYPE__, void *p) { return p; }
 
-void func_00330370(s32 init, s32 priority)
+void ninja_initStatics(s32 init, s32 priority)
 {
     if (((priority ^ 0xFFFF) | (init ^ 1)) == 0) {
         /* matching device: one expression, so that every entry keeps its own temporary. The temporaries are const

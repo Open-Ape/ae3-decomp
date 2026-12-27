@@ -50,9 +50,9 @@ extern char D_006E1E58[];
 Key script_getName(lua_State *, int, const char *, const char *);
 f32 script_getNumber(lua_State *, int, const char *, f32);
 s32 script_findPlacement(const Key &);
-void func_00441F40(void *);
-Matrix *func_00359E74(Matrix *, v4sf);
-void func_002C4154(const Key *, s32, s128, v4sf, s128, s128, s128, const Key *, const Key *, const Key *);
+void Matrix_construct(void *);
+Matrix *Matrix_fromQuaternion(Matrix *, v4sf);
+void MGSHostageEntity_create(const Key *, s32, s128, v4sf, s128, s128, s128, const Key *, const Key *, const Key *);
 }
 
 extern "C" void script_new_ent_MGSHostage(lua_State *state)
@@ -72,8 +72,8 @@ extern "C" void script_new_ent_MGSHostage(lua_State *state)
     v4sf rotation = (v4sf)p1[3];
     Matrix r;
     Matrix m;
-    func_00441F40(&m);
-    Matrix *rows = func_00359E74(&m, rotation);
+    Matrix_construct(&m);
+    Matrix *rows = Matrix_fromQuaternion(&m, rotation);
     r.r[0] = rows->r[0];
 
     /* matching device: load the last vector into t2 between matrix rows. */
@@ -88,5 +88,5 @@ extern "C" void script_new_ent_MGSHostage(lua_State *state)
     s128 right = p2[4];
     /* matching device: load t0 before t1 while the result stays in the VU. */
     asm("" : "+j"(v) : "r"(left));
-    func_002C4154(&k0, n, position, v, left, right, part, &k3, &k4, &k5);
+    MGSHostageEntity_create(&k0, n, position, v, left, right, part, &k3, &k4, &k5);
 }

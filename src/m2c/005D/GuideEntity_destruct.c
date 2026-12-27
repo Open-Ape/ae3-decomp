@@ -1,20 +1,21 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/entity/GuideEntity.h"
 
-M2C_UNK func_00377784(s32);
-M2C_UNK func_003777C4();
+M2C_UNK guide_deleteSign(s32);
+M2C_UNK guide_releaseLayouts();
 extern M2C_UNK Entity_vtable;
 extern M2C_UNK GuideEntity_vtable;
 
-void GuideEntity_destruct(void *arg0) {
+void GuideEntity_destruct(GuideEntity *self) {
     s32 temp_t6;
 
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &GuideEntity_vtable;
-    temp_t6 = M2C_FIELD(arg0, s32 *, 0x110);
+    self->vtable = &GuideEntity_vtable;
+    temp_t6 = (s32)self->sign;
     if (temp_t6 != 0) {
-        func_00377784(temp_t6);
-        M2C_FIELD(arg0, s32 *, 0x110) = 0;
+        guide_deleteSign(temp_t6);
+        *(s32 *)&self->sign = 0;
     }
-    func_003777C4();
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &Entity_vtable;
+    guide_releaseLayouts();
+    self->vtable = &Entity_vtable;
 }

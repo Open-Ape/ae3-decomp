@@ -3,8 +3,8 @@
 
 void *_Znwj(u32);
 void Entity_construct_base(void *, const void *, s32, const void *, s32);
-void func_00379864(void *);
-void func_00379B9C(void *, const void *, s32);
+void EntityTransform_construct(void *);
+void EntityTransform_constructFromName(void *, const void *, s32);
 void Timer_set(f32 *, f32);
 extern M2C_UNK AntLionEntity_vtable;
 extern M2C_UNK D_00715870;
@@ -27,12 +27,12 @@ M2C_UNK **AntLionEntity_create(void *arg0) {
     M2C_FIELD(var_s0, s128 *, 0xA0) = (s128) M2C_FIELD(var_s1, s128 *, 0x40);
     M2C_FIELD(var_s0, s128 *, 0xB0) = (s128) M2C_FIELD(var_s1, s128 *, 0x50);
     M2C_FIELD(var_s0, s128 *, 0xC0) = (s128) M2C_FIELD(var_s1, s128 *, 0x60);
-    func_00379864(var_s0 + 52);
+    EntityTransform_construct(var_s0 + 52);
     M2C_FIELD(var_s0, s32 *, 0x140) = 0;
     Timer_set((f32 *)(var_s0 + 81), 0.0f);
     M2C_FIELD(sp, s128 *, 0x90) = M2C_FIELD(var_s0, s128 *, 0xA0);
     M2C_FIELD(sp, s128 *, 0xA0) = M2C_FIELD(var_s0, s128 *, 0xB0);
-    func_00379B9C(sp, (sp + 0x90), 1);
+    EntityTransform_constructFromName(sp, (sp + 0x90), 1);
     M2C_FIELD(var_s0, s128 *, 0xD0) = M2C_FIELD(sp, s128 *, 0x0);
     M2C_FIELD(var_s0, s128 *, 0xE0) = M2C_FIELD(sp, s128 *, 0x10);
     M2C_FIELD(var_s0, s128 *, 0xF0) = M2C_FIELD(sp, s128 *, 0x20);

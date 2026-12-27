@@ -27,10 +27,10 @@ typedef struct {
     s128 safe;
 } BarEntity;
 
-void func_0029023C(SegmentHit *, s128, s128, s32, s32, s32);
-void *func_001E11E8(const char *);
-void *func_003704E8(void *);
-void func_001E0D74(void *, const char *, ...);
+void LineHit_construct(SegmentHit *, s128, s128, s32, s32, s32);
+void *scrollConsoles_find(const char *);
+void *SHandle_h2p(void *);
+void ScrollConsole_print(void *, const char *, ...);
 
 static inline s128 add(s128 a, s128 b) {
     Vec sum;
@@ -50,16 +50,16 @@ void BarEntity_interact(BarEntity *self) {
         SegmentHit result;
         for (;;) {
             s128 step = m2c_ee_vec4_bits(0.0f, 10.0f, 0.0f, 0.0f);
-            func_0029023C(&result, add(self->origin, step), pos, 0, 0, 0);
+            LineHit_construct(&result, add(self->origin, step), pos, 0, 0, 0);
             if (!result.hit || count >= 100) {
                 break;
             }
             ++count;
             pos = add(pos, step);
         }
-        func_001E0D74(func_003704E8(func_001E11E8("trap")), "failsafe:%d\n", count);
+        ScrollConsole_print(SHandle_h2p(scrollConsoles_find("trap")), "failsafe:%d\n", count);
         if (count > 0) {
-            func_0029023C(&result, pos, subtract(pos, m2c_ee_vec4_bits(0.0f, 30.0f, 0.0f, 0.0f)), 0, 0, 0);
+            LineHit_construct(&result, pos, subtract(pos, m2c_ee_vec4_bits(0.0f, 30.0f, 0.0f, 0.0f)), 0, 0, 0);
             if (result.hit) {
                 pos = result.point;
             }
@@ -68,11 +68,11 @@ void BarEntity_interact(BarEntity *self) {
     }
 }
 #else
-M2C_UNK func_001E0D74();
-s32 func_001E11E8();
-M2C_UNK func_0029023C();
-s32 func_003704E8();
-extern M2C_UNK (*D_006B46F8)(void *, M2C_UNK);
+M2C_UNK ScrollConsole_print();
+s32 scrollConsoles_find();
+M2C_UNK LineHit_construct();
+s32 SHandle_h2p();
+extern M2C_UNK (*ButtonTrigger_vtable)(void *, M2C_UNK);
 
 void BarEntity_interact(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x30C) != 0) {

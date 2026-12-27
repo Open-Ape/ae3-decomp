@@ -1,11 +1,11 @@
 #include "common.h"
 
-extern u64 *func_003AFDD8(u64 *packet, s32 qwc, s32 id, s64 address);
+extern u64 *dmaPacket_addDirect(u64 *packet, s32 qwc, s32 id, s64 address);
 
 /* A single REGLIST loop with the end-of-packet bit set. */
 #define GIF_REGLIST(nreg) (((u64)(nreg) << 60) | ((u64)1 << 58) | 0x8001)
 
-u64 *func_003B0CC0(u64 *out, u64 xyz0, u64 xyz1, u64 xyz2, u64 color0, u64 color1, u64 color2)
+u64 *dmaPacket_addGouraudTriangle(u64 *out, u64 xyz0, u64 xyz1, u64 xyz2, u64 color0, u64 color1, u64 color2)
 {
     register u64 *packet __asm__("a0") = out;
     packet[11] = xyz2;
@@ -17,10 +17,10 @@ u64 *func_003B0CC0(u64 *out, u64 xyz0, u64 xyz1, u64 xyz2, u64 color0, u64 color
     packet[3] = 0x515151f0;
     packet[9] = xyz1;
     packet[4] = 0x4b;
-    return func_003AFDD8(packet, 5, 0x10, 0) + 10;
+    return dmaPacket_addDirect(packet, 5, 0x10, 0) + 10;
 }
 
-u64 *func_003B0D30(u64 *out, u64 xyz0, u64 xyz1, u64 xyz2, u64 uv0, u64 uv1, u64 uv2, u64 color0, u64 color1, u64 color2)
+u64 *dmaPacket_addGouraudUvTriangle(u64 *out, u64 xyz0, u64 xyz1, u64 xyz2, u64 uv0, u64 uv1, u64 uv2, u64 color0, u64 color1, u64 color2)
 {
     register u64 *packet __asm__("a0") = out;
     packet[13] = xyz2;
@@ -35,10 +35,10 @@ u64 *func_003B0D30(u64 *out, u64 xyz0, u64 xyz1, u64 xyz2, u64 uv0, u64 uv1, u64
     packet[10] = xyz1;
     packet[11] = uv2;
     packet[12] = color2;
-    return func_003AFDD8(packet, 6, 0x10, 0) + 12;
+    return dmaPacket_addDirect(packet, 6, 0x10, 0) + 12;
 }
 
-u64 *func_003B0DB8(u64 *out, u64 xyz0, u64 xyz1, u64 xyz2, u64 st0, u64 st1, u64 st2, u64 color0, u64 color1, u64 color2)
+u64 *dmaPacket_addGouraudStTriangle(u64 *out, u64 xyz0, u64 xyz1, u64 xyz2, u64 st0, u64 st1, u64 st2, u64 color0, u64 color1, u64 color2)
 {
     register u64 *packet __asm__("a0") = out;
     packet[13] = xyz2;
@@ -53,5 +53,5 @@ u64 *func_003B0DB8(u64 *out, u64 xyz0, u64 xyz1, u64 xyz2, u64 st0, u64 st1, u64
     packet[10] = xyz1;
     packet[11] = st2;
     packet[12] = color2;
-    return func_003AFDD8(packet, 6, 0x10, 0) + 12;
+    return dmaPacket_addDirect(packet, 6, 0x10, 0) + 12;
 }

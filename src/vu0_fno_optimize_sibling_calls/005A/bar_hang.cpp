@@ -1,6 +1,7 @@
 /* States of an actor hanging from a bar: approach, attach, hang and release. The motion names start with "hgr_s_". */
 #include "common.h"
 #include "m2c_ee_packed.h"
+#include "game/entity/parts.h"
 
 namespace {
 /* matching device: -mvu0-use-vf1-vf31 enables the vector arithmetic. Vectors travel as 128-bit integers and only
@@ -38,21 +39,6 @@ struct Actor {
     u8 aimed;
 };
 
-struct Bar {
-    u8 pad0[4];
-    f32 yaw, side;
-    u8 padC[4];
-    u128 origin;
-    u8 pad20[0x90 - 0x20];
-    bool active;
-};
-
-struct BarPool {
-    virtual void slot0();
-    virtual void slot1();
-    virtual Bar *find(u128 name);
-};
-
 struct Hang;
 typedef s32 (Hang::*Handler)();
 
@@ -61,7 +47,7 @@ struct Hang {
     Actor *actor;
     u8 pad24[8];
     Handler next;
-    Bar *bar;
+    BarPart *bar;
     s32 turn;
     u8 pad3C;
     bool settled;
@@ -78,52 +64,52 @@ struct Release {
     f32 elapsed;
 };
 
-struct Matrix { u128 row[4]; };
+struct Pose { u128 row[4]; };
 struct Name { s128 data[3]; };
 struct Part { u8 pad[0x40]; s32 enabled; };
 struct Node { u8 pad[0x140]; Part *part; };
 }
 
 extern "C" {
-void func_00332428(void *, s32);
-void func_0033E304(Actor *);
-s32 func_0033CD88(Actor *, s32);
-s32 func_0033E804(Actor *, s32, f32, f32);
-s32 func_0033EB20(Actor *);
-f32 func_0033EDDC(f32, f32);
-s32 func_003439A0(Actor *, s32);
-void func_00344760(Actor *);
-void func_00344798(Actor *);
-void *func_00344DA0(Actor *);
-s32 func_00344E14(Actor *);
-void func_00344EA4(Actor *, f32);
-u128 func_003451A0(Actor *);
-void func_00345520(Actor *, f32);
-void func_0034823C(void *, s32);
-void func_00348C5C(void *, s32);
-void func_003497A8(void *, s32);
-s32 func_00350988();
-s32 func_00350FA8(Name *, const char *);
-s32 func_00351218(Hang *);
-Node *func_0031AF8C(void *, Name *, s32, f32);
-void func_00355934(u128 *, u128);
-void func_00355A50(u128 *, u128, f32);
-f32 func_0036F4D4(void *);
-s32 func_00381900(Bar *, Matrix *);
-void func_00441F40(Matrix *);
-f32 func_0044C39C(u128);
-f32 func_0044C3A8(u128);
-f32 func_0044C3B8(u128);
-u128 func_0047DACC(u128, f32);
-s32 func_005AC960(Bar *);
-s32 func_005ACCE0(Hang *, bool);
-void func_005ACE70(Hang *, Matrix *);
+void PlayerFace_setMood(void *, s32);
+void PlayerBody_land(Actor *);
+s32 PlayerStand_create(Actor *, s32);
+s32 PlayerJump_create(Actor *, s32, f32, f32);
+s32 PlayerBody_wantsToPush(Actor *);
+f32 playerClimb_angleOfXZ(f32, f32);
+s32 PlayerBody_hasInput(Actor *, s32);
+void PlayerBody_hideGadget(Actor *);
+void PlayerBody_closeGadgetSelect(Actor *);
+void *PlayerBody_getMotionPlayer(Actor *);
+s32 PlayerBody_isMotionOver(Actor *);
+void PlayerBody_setUntouchable(Actor *, f32);
+u128 PlayerBody_getLeftDirection(Actor *);
+void PlayerBody_startSlide(Actor *, f32);
+void PlayerEffects_playGrab(void *, s32);
+void PlayerEffects_raiseDust(void *, s32);
+void PlayerEffects_say(void *, s32);
+s32 player_getCostume();
+s32 playerMotion_makeWhole(Name *, const char *);
+s32 PlayerState_updateAll(Hang *);
+Node *MotionPlayer_queueMotion(void *, Name *, s32, f32);
+void Heading_set(u128 *, u128);
+void Heading_turnTo(u128 *, u128, f32);
+f32 Random_nextFloat(void *);
+s32 PlayerGrip_getPlayerMatrix(BarPart *, Pose *);
+void Matrix_construct(Pose *);
+f32 simd_getX(u128);
+f32 simd_getY(u128);
+f32 simd_getZ(u128);
+u128 Vector_withHeight(u128, f32);
+s32 BarPart_getIfInReach(BarPart *);
+s32 PlayerHangerState_followHanger(Hang *, bool);
+void PlayerHangerState_updateSide(Hang *, Pose *);
 
-extern f32 D_00635484, D_00635488;
-extern BarPool *D_00697CF0;
-extern u8 D_00698E48[];
+extern f32 game_pictureRate, game_pictureTime;
+extern Entity *currentPlayer;
+extern u8 gameRandom[];
 extern const u128 D_00710DB0; /* "bar_interface" */
-extern const Handler D_00710E40, D_00710F18;
+extern const Handler PlayerHangerState_Step_BeginHang, PlayerClimb_Step_BeginHold;
 extern const char D_00710E50[], D_00710E68[], D_00710E78[], D_00710EE0[];
 }
 
@@ -172,12 +158,12 @@ static inline u128 Normalize(u128 v)
 #define DEFINE_SET(NAME, FIELD)                                        \
     static inline void NAME(Actor *actor, u128 v)                      \
     {                                                                  \
-        u128 flat = func_0047DACC(v, 0.0f);                            \
+        u128 flat = Vector_withHeight(v, 0.0f);                            \
         actor->FIELD.path.value = flat;                                \
         actor->FIELD.path.end = flat;                                  \
         actor->FIELD.path.start = flat;                                \
         actor->FIELD.path.time = actor->FIELD.path.duration = 0.0f;    \
-        f32 y = func_0044C3A8(v);                                      \
+        f32 y = simd_getY(v);                                      \
         actor->FIELD.height.value = y;                                 \
         actor->FIELD.height.end = y;                                   \
         actor->FIELD.height.start = y;                                 \
@@ -191,46 +177,46 @@ static inline s32 LetGo(Hang *self)
     Actor *actor = self->actor;
     f32 rate = 1.0f;
     actor->blend = rate;
-    func_0034823C(actor->sound, 7);
-    return func_0033E804(actor, 2, rate, 0.0f);
+    PlayerEffects_playGrab(actor->sound, 7);
+    return PlayerJump_create(actor, 2, rate, 0.0f);
 }
 
 static inline bool Within(s32 frames, f32 count)
 {
-    return frames < (s32)(D_00635484 * count * 0.016666666f);
+    return frames < (s32)(game_pictureRate * count * 0.016666666f);
 }
 
 extern "C" {
 
 /* Follow the bar, or let go when it is lost or the release input arrives. */
-s32 func_005ACCE0(Hang *self, bool turning)
+s32 PlayerHangerState_followHanger(Hang *self, bool turning)
 {
     Actor *actor = self->actor;
-    f32 drop = func_00350988() == 7 ? -5.5f : -2.5f;
+    f32 drop = player_getCostume() == 7 ? -5.5f : -2.5f;
     actor->swing = Vertical(drop);
 
-    Matrix grip;
-    func_00441F40(&grip);
-    if (self->bar && func_00381900(self->bar, &grip)) {
+    Pose grip;
+    Matrix_construct(&grip);
+    if (self->bar && PlayerGrip_getPlayerMatrix(self->bar, &grip)) {
         if (turning)
-            func_005ACE70(self, &grip);
+            PlayerHangerState_updateSide(self, &grip);
         SetPosition(actor, Add(grip.row[3], Vertical(-3.0f)));
-        func_00355934(&actor->facing, grip.row[2]);
+        Heading_set(&actor->facing, grip.row[2]);
     } else if (actor->mode != 0x1A) {
         return LetGo(self);
     }
-    if (func_003439A0(actor, 8))
+    if (PlayerBody_hasInput(actor, 8))
         return LetGo(self);
     return 0;
 }
 
 /* Select the standing, left or right motion from the side the input points to. */
-void func_005ACE70(Hang *self, Matrix *grip)
+void PlayerHangerState_updateSide(Hang *self, Pose *grip)
 {
     Actor *actor = self->actor;
-    f32 side = GetY(Cross(func_003451A0(actor), grip->row[2]));
+    f32 side = GetY(Cross(PlayerBody_getLeftDirection(actor), grip->row[2]));
     s32 turn;
-    if (func_003439A0(actor, 2))
+    if (PlayerBody_hasInput(actor, 2))
         turn = side < 0.0f ? 1 : 2;
     else
         turn = 0;
@@ -240,13 +226,15 @@ void func_005ACE70(Hang *self, Matrix *grip)
     if (self->turn != turn) {
         self->turn = turn;
         Name name;
-        func_00350FA8(&name, motions[turn]);
-        func_0031AF8C(func_00344DA0(actor), &name, 5, rates[turn]);
+        playerMotion_makeWhole(&name, motions[turn]);
+        MotionPlayer_queueMotion(PlayerBody_getMotionPlayer(actor), &name, 5, rates[turn]);
     }
 }
 
+/* While hanging after a hit, starts the final recovery motion after 1.5 seconds or as early as half a second with
+ * stick input. */
 /* Recover from a hit while hanging. */
-s32 func_005AD0D4(Hang *self)
+s32 PlayerHangerState_recoverFromHit(Hang *self)
 {
     Actor *actor = self->actor;
     /* The height track is cleared from the duration just stored. */
@@ -261,72 +249,72 @@ s32 func_005AD0D4(Hang *self)
     actor->velocity.height.duration = actor->velocity.path.duration;
     actor->velocity.height.time = actor->velocity.path.duration;
     if (--self->delay == 0)
-        func_00344EA4(actor, 1.0f);
-    s32 moving = func_003439A0(actor, 2);
+        PlayerBody_setUntouchable(actor, 1.0f);
+    s32 moving = PlayerBody_hasInput(actor, 2);
     if (!moving)
         self->settled = true;
     if (self->hold > 0) {
         if (--self->hold == 0 || (Within(self->hold, 60.499996f) && moving)) {
             actor->flags &= ~0x100;
             Name name;
-            func_00350FA8(&name, D_00710EE0);
-            func_0031AF8C(func_00344DA0(actor), &name, 3, 2.0f)->part->enabled = 1;
+            playerMotion_makeWhole(&name, D_00710EE0);
+            MotionPlayer_queueMotion(PlayerBody_getMotionPlayer(actor), &name, 3, 2.0f)->part->enabled = 1;
             self->hold = 0;
         }
-    } else if (func_00344E14(actor)) {
-        self->next = D_00710E40;
-        return func_00351218(self);
+    } else if (PlayerBody_isMotionOver(actor)) {
+        self->next = PlayerHangerState_Step_BeginHang;
+        return PlayerState_updateAll(self);
     }
-    return func_005ACCE0(self, false);
+    return PlayerHangerState_followHanger(self, false);
 }
 
 /* Take hold of the bar and turn it towards the actor. */
-s32 func_005AD2F4(Hang *self)
+s32 PlayerClimb_begin(Hang *self)
 {
     Actor *actor = self->actor;
     actor->flags = 0x5820;
-    func_00332428(actor->effect, 0);
+    PlayerFace_setMood(actor->effect, 0);
     actor->held = 1;
-    func_00344798(actor);
-    func_00344760(actor);
+    PlayerBody_closeGadgetSelect(actor);
+    PlayerBody_hideGadget(actor);
 #ifdef VERSION_SCPS_15096
-    func_0033E304(actor);
+    PlayerBody_land(actor);
 #else
     bool visible = actor->visible;
-    func_0033E304(actor);
+    PlayerBody_land(actor);
     if (visible)
         actor->visible = 1;
 #endif
-    self->bar = D_00697CF0->find(D_00710DB0);
-    self->turn = func_005AC960(self->bar);
+    self->bar = (BarPart *)currentPlayer->query(D_00710DB0);
+    self->turn = BarPart_getIfInReach(self->bar);
 
-    Bar *bar = self->bar;
+    BarPart *bar = self->bar;
     u128 position = WithY(WithY(actor->position.path.value, actor->position.height.value), 0.0f);
-    u128 offset = Sub(position, func_0047DACC(bar->origin, 0.0f));
-    f32 z = func_0044C3B8(offset);
-    bar->yaw = -func_0033EDDC(func_0044C39C(offset), z);
-    bar->active = true;
-    func_003497A8(actor->sound, 2);
+    u128 offset = Sub(position, Vector_withHeight(bar->position, 0.0f));
+    f32 z = simd_getZ(offset);
+    bar->yaw = -playerClimb_angleOfXZ(simd_getX(offset), z);
+    bar->held = true;
+    PlayerEffects_say(actor->sound, 2);
     self->frames = 3;
-    self->next = D_00710F18;
-    return func_00351218(self);
+    self->next = PlayerClimb_Step_BeginHold;
+    return PlayerState_updateAll(self);
 }
 
 /* Fly from the bar to the target. */
-s32 func_005ADACC(Release *self)
+s32 PlayerPush_push(Release *self)
 {
     Actor *actor = self->actor;
-    self->elapsed += D_00635488;
+    self->elapsed += game_pictureTime;
     u128 offset = Sub(actor->target, WithY(actor->position.path.value, actor->position.height.value));
     u128 direction = Normalize(WithY(offset, 0.0f));
-    func_00355A50(&actor->facing, direction, 20.943947f);
+    Heading_turnTo(&actor->facing, direction, 20.943947f);
     SetVelocity(actor, Scale(direction, 10.0f));
-    if (func_0036F4D4(D_00698E48) < 0.1f)
-        func_00348C5C(actor->sound, 0);
-    if (self->elapsed > 1.1f && (!func_0033EB20(actor) || func_003439A0(actor, 8))) {
+    if (Random_nextFloat(gameRandom) < 0.1f)
+        PlayerEffects_raiseDust(actor->sound, 0);
+    if (self->elapsed > 1.1f && (!PlayerBody_wantsToPush(actor) || PlayerBody_hasInput(actor, 8))) {
         actor->aimed = 0;
-        func_00345520(actor, 0.0f);
-        return func_0033CD88(actor, 8);
+        PlayerBody_startSlide(actor, 0.0f);
+        return PlayerStand_create(actor, 8);
     }
     return 0;
 }

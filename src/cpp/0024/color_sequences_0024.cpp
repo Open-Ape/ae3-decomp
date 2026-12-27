@@ -20,10 +20,12 @@ struct Stage {
 };
 
 /* matching device: give the guard byte of each static table its address name. */
-asm("D_0073BA30 = _ZGVZ13func_002460BCE6stages");
-asm("D_0073BB20 = _ZGVZ13func_00246218E6stages");
+asm("D_0073BA30 = _ZGVZ24colorFlash_getDamageKeysE6stages");
+asm("D_0073BB20 = _ZGVZ24colorFlash_getEnergyKeysE6stages");
 
-extern "C" const Stage *func_002460BC()
+/* Returns the colors of the short red and white flash of something that was hit: seven steps with their lengths in
+ * frames. */
+extern "C" const Stage *colorFlash_getDamageKeys()
 {
     /* matching device: the label gives the table its address name. */
     static const Stage stages[7] asm("D_0073BA40") = {
@@ -38,7 +40,9 @@ extern "C" const Stage *func_002460BC()
     return stages;
 }
 
-extern "C" const Stage *func_00246218()
+/* Returns the colors of the greenish flash of the player when an energy item is collected: seven steps with their
+ * lengths in frames. */
+extern "C" const Stage *colorFlash_getEnergyKeys()
 {
     /* matching device: the label gives the table its address name. */
     static const Stage stages[7] asm("D_0073BB30") = {

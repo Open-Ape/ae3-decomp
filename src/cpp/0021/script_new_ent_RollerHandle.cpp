@@ -1,22 +1,12 @@
 #include "common.h"
+#include "name_compare.h"
 #include "m2c_ee_packed.h"
-
-static inline s32 equalHalf(s128 a, s128 b)
-{
-    s128 packed = m2c_ee_ppach(0, m2c_ee_pceqw(a, b));
-    s32 same;
-    /* matching device: test all four packed comparison flags at once. */
-    u64 inv = ~(u64)packed;
-    asm("sltiu %0,%1,1" : "=r"(same) : "r"(inv));
-    return same;
-}
 
 static inline s32 equalLow(s128 a, s128 b)
 {
-    s128 packed = m2c_ee_ppach(0, m2c_ee_pceqw(a, b));
     s32 same;
     /* matching device: keep t1 available for the default point copy in the delay slot. */
-    u64 inv = ~(u64)packed;
+    u64 inv = nameDifference(a, b);
     asm("sltiu %0,%1,1" : "=r"(same) : "r"(inv) : "t1");
     return same;
 }
@@ -26,7 +16,7 @@ struct Key {
     Key() : low(0), high(0) {}
     Key(const Key &other) : low(other.low), high(other.high) {}
     bool operator==(const Key &other) const {
-        return equalLow(low, other.low) && equalHalf(high, other.high);
+        return equalLow(low, other.low) && sameName(high, other.high);
     }
     bool operator!=(const Key &other) const { return !(*this == other); }
 };
@@ -44,7 +34,7 @@ s32 script_findPlacement(const Key &);
 extern const char D_006E1B50[], D_006E1CE0[], D_006E1CF0[], D_006E1D00[];
 extern const char D_006E1D10[], D_006E1D20[], D_006E1A28[], D_006E1A38[];
 f32 script_getNumber(lua_State *, s32, const char *, f32);
-Entry510 *func_003823F8(s32, s32, s32, s32, u128, u128,
+Entry510 *RollerHandleEntity_create(s32, s32, s32, s32, u128, u128,
                         const Key &, const Key &, f32, f32, f32, f32);
 
 void script_new_ent_RollerHandle(lua_State *state, const char *a, const char *b, const char *c)
@@ -70,6 +60,6 @@ void script_new_ent_RollerHandle(lua_State *state, const char *a, const char *b,
         x = p->first;
         y = p->second;
     }
-    func_003823F8((s32)&first, (s32)&second, (s32)&e, (s32)&d, x, y, f, g, f0, f1, f2, f3);
+    RollerHandleEntity_create((s32)&first, (s32)&second, (s32)&e, (s32)&d, x, y, f, g, f0, f1, f2, f3);
 }
 }

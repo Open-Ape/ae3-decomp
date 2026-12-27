@@ -1,22 +1,15 @@
 #include "common.h"
+#include "name_compare.h"
 
-/* Returns the object's body (self + 8) when the 16-byte type name matches "enemy_manager", else NULL.
+/* Gives out the part "MessagePipe", which is at 0xAC of the object; 0 for every other name.
  * Retail's pceqw / ppach $zero / nor compare is the EE builtins plus a C ~ on the low 64 bits. */
-typedef int v4si __attribute__((mode(V4SI)));
-typedef short v8hi __attribute__((mode(V8HI)));
 
-extern v4si D_006CFDB0;
-extern v4si D_00715F00;
+extern u128 D_006CFDB0; /* "enemy_manager" */
+extern u128 D_00715F00; /* "MessagePipe" */
 
- /* "enemy_manager" */
-
-void *BehindCameraEntity_query(u8 *self, v4si name) {
-    v4si eq = __builtin_mips5900_pceqw(name, D_00715F00);
-    v8hi packed = __builtin_mips5900_ppach((v8hi)(__int128_t)0, (v8hi)eq);
-    __int128_t wide = (__int128_t)packed;
-    u64 lo = wide;
-    if (~lo) {
+void *BehindCameraEntity_query(u8 *self, u128 name) {
+    if (nameDifference(name, D_00715F00) != 0) {
         return 0;
     }
-    return self + 172;
+    return self + 0xAC;
 }

@@ -1,0 +1,2 @@
+// Called by the swings of the gadgets (include/game/gadgets/action.h); the function belongs to the costumes.
+_ZN11SwingAction9drawTrailEv = 0x00325C58; // type:func

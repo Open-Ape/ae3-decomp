@@ -1,13 +1,14 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/entity/DraggableEntity.h"
 
 M2C_UNK EntityStateMachine_interact();
-f32 func_005D64BC();
+f32 DraggableEntity_measureGroundDistance();
 
-void DraggableEntity_interact(void *arg0) {
-    EntityStateMachine_interact(M2C_FIELD(arg0, s32 *, 0x264));
-    if (M2C_FIELD(arg0, s32 *, 0x330) == 1) {
-        M2C_FIELD(arg0, f32 *, 0x334) = func_005D64BC(arg0);
+void DraggableEntity_interact(DraggableEntity *self) {
+    EntityStateMachine_interact((s32)self->states);
+    if (self->frames == 1) {
+        self->startGroundDistance = DraggableEntity_measureGroundDistance(self);
     }
-    func_005D64BC(arg0);
+    DraggableEntity_measureGroundDistance(self);
 }

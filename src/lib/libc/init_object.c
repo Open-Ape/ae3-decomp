@@ -38,7 +38,7 @@ typedef s32 (*FdeCmp)(Obj *, Fde *, Fde *);
 
 void *malloc(u32);
 void free(void *);
-void func_00428B28(void) __attribute__((noreturn));
+void abort(void) __attribute__((noreturn));
 u32 classify_object_over_fdes(Obj *, Fde *);
 void add_fdes(Obj *, Accu *, Fde *);
 void fde_split(Obj *, FdeCmp, FdeVec *, FdeVec *);
@@ -90,7 +90,7 @@ static inline void end_fde_sort(Obj *ob, Accu *accu, u32 count)
     FdeCmp fde_compare;
 
     if (accu->linear && accu->linear->count != count)
-        func_00428B28();
+        abort();
 
     if (ob->s.b.mixed_encoding)
         fde_compare = fde_mixed_encoding_compare;
@@ -102,7 +102,7 @@ static inline void end_fde_sort(Obj *ob, Accu *accu, u32 count)
     if (accu->erratic) {
         fde_split(ob, fde_compare, accu->linear, accu->erratic);
         if (accu->linear->count + accu->erratic->count != count)
-            func_00428B28();
+            abort();
         frame_heapsort(ob, fde_compare, accu->erratic);
         fde_merge(ob, fde_compare, accu->linear, accu->erratic);
         free(accu->erratic);

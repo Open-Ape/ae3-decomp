@@ -1,8 +1,8 @@
 #include "common.h"
 
 u8 *D_0072C618;
-extern void (*D_0069DEA8[])(void);
+extern void (*Sg2Midi_ControlChange[])(void);
 
-void func_003FA948(void) {
-    D_0069DEA8[D_0072C618[1]]();
+void Sg2Midi_controlChange(void) {
+    Sg2Midi_ControlChange[D_0072C618[1]]();
 }

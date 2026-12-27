@@ -1,0 +1,15 @@
+// C++ names of src/game/enemies/navigation_*.cpp, for the comparison tools only (see cpp_symbols.txt).
+_ZZ9debugDrawvE4draw = 0x0072C6E0; // type:data
+_ZGVZ9debugDrawvE4draw = 0x0072C6C8; // type:data
+_ZZ18SoftTriangle_placeE7corners = 0x00732470; // type:data
+_ZGVZ18SoftTriangle_placeE7corners = 0x00732460; // type:data
+_ZZ14SoftBall_placeE7corners = 0x007324B0; // type:data
+_ZGVZ14SoftBall_placeE7corners = 0x007324A0; // type:data
+_ZZ15NavWalker_startE6agrees = 0x00732578; // type:data
+_ZGVZ15NavWalker_startE6agrees = 0x00732570; // type:data
+_ZTV17NavWalkerListener = 0x006AA840; // type:data
+_ZN17NavWalkerListener7onWallsEP9NavWalkerPKN4simd6VectorEPS3_i = 0x004C1BD8; // type:func
+_ZN17NavWalkerListener7onCrossEP9NavWalkerPKN4simd6VectorEPS3_i = 0x004C1BE0; // type:func
+_ZN9NavWalkerC2EP11NavTrianglePKN4simd6VectorEf = 0x00186230; // type:func
+_ZN9NavWalkerC1EP11NavTrianglePKN4simd6VectorEf = 0x001862E8; // type:func
+_ZN8NavWallsC1Ev = 0x004B4DD0; // type:func

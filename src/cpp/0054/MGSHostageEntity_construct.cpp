@@ -28,14 +28,14 @@ extern const Name D_006FA4D0, D_006FA4F0;
 extern void *MGSHostageEntity_vtable[];
 void *_Znwj(__SIZE_TYPE__) throw();
 void Entity_construct_base(void *, const char *, s32, const Name &, s32) throw();
-void func_00275460(Model *, void *, s128, s128, const Name &, const Name &) throw();
-void func_00275DD8(Model *, Name) throw();
-void func_00275EA0(Model *, s32, f32, f32) throw();
-s32 func_00276320(Model *, Name) throw();
-s32 func_00276780(Model *, const Name &) throw();
-Entry *func_002C40DC(const Name &) throw();
-void func_00441F40(Matrix *) throw();
-void func_005470B4(MGSHostageEffect *, Model *, s32) throw();
+void Puppet_construct(Model *, void *, s128, s128, const Name &, const Name &) throw();
+void Puppet_addShapes(Model *, Name) throw();
+void Puppet_setDetailRange(Model *, s32, f32, f32) throw();
+s32 Puppet_setShadowMark(Model *, Name) throw();
+s32 Puppet_attachModel(Model *, const Name &) throw();
+Entry *mgsHostage_findType(const Name &) throw();
+void Matrix_construct(Matrix *) throw();
+void mgsHostage_setLampColor(MGSHostageEffect *, Model *, s32) throw();
 }
 
 struct Model {
@@ -48,7 +48,7 @@ struct Model {
     u8 padB4[0xCC];
     Model(void *owner, s128 position, s128 rotation, const Name &key, const Name &motion) throw()
     {
-        func_00275460(this, owner, position, rotation, key, motion);
+        Puppet_construct(this, owner, position, rotation, key, motion);
     }
 };
 
@@ -65,33 +65,33 @@ extern "C" void MGSHostageEntity_construct(MGSHostageEntity *self, const Name &n
 {
     Entity_construct_base(self, D_006FA510, sizeof(MGSHostageEntity), name, 4);
     *(void ***)self = MGSHostageEntity_vtable;
-    func_00441F40((Matrix *)self->effect.matrix);
+    Matrix_construct((Matrix *)self->effect.matrix);
     self->effect.id = -1;
     self->effect.generation = -1;
     self->effect.kind = -1;
     self->model = 0;
 
-    Entry *entry = func_002C40DC(key);
+    Entry *entry = mgsHostage_findType(key);
     Model *model = new Model(self, position, rotation, entry->model, modelMotion);
     self->model = model;
-    func_00275DD8(model, D_006FA4D0);
+    Puppet_addShapes(model, D_006FA4D0);
     for (s32 i = 0; i < entry->count; i++)
-        func_00276780(model, entry->parts[i]);
-    func_00276320(model, D_006FA4F0);
+        Puppet_attachModel(model, entry->parts[i]);
+    Puppet_setShadowMark(model, D_006FA4F0);
     model->rate = 5.0f;
     model->visible = true;
     model->color = color4(1.1f, 1.1f, 1.1f, 1.0f);
-    func_00275EA0(model, 0, 0.0f, 300.0f);
+    Puppet_setDetailRange(model, 0, 0.0f, 300.0f);
 
-    *(s128 *)&self->position = position;
-    *(s128 *)&self->start = position;
+    self->position = position;
+    self->start = position;
     self->flags = 0;
     ((MotionName *)&self->freedMotion)->first = motion.first;
     ((MotionName *)&self->freedMotion)->second = motion.second;
-    func_005470B4(&self->effect, model, 1);
-    *(s128 *)&self->vectorD0 = d0;
-    self->exit = (simd::Vector)e0;
-    self->vector100 = (simd::Vector)v100;
+    mgsHostage_setLampColor(&self->effect, model, 1);
+    self->vectorD0 = d0;
+    self->exit = e0;
+    self->vector100 = v100;
     self->leaveDistance = 900.0f;
     self->index = index;
 }

@@ -59,20 +59,20 @@ struct Turret {
 };
 
 extern "C" {
-Table *func_0018A844(const Name *, u8);
-Table *func_0018AADC(const Name *);
+Table *enemy_System_acquireAnimSequences(const Name *, u8);
+Table *enemy_System_acquireClutSequences(const Name *);
 Model *_Znwj(u32);
 void Octaword_fromText(Name *, const char *);
-void func_00275460(Model *, void *, s128, s128, const Name *, const Name *);
+void Puppet_construct(Model *, void *, s128, s128, const Name *, const Name *);
 /* matching device: the name is passed as a pointer where the matched definition takes a word. */
-void func_00275DD8(Model *, const Name *);
-void func_00275EB8(Model *, s32);
+void Puppet_addShapes(Model *, const Name *);
+void Puppet_setCulling(Model *, s32);
 /* matching device: this call passes three values; the matched definition declares only the model. */
-void func_00275EA0(Model *, s32, f32, f32);
-s32 func_0018A818();
-void func_00276DF4(Model *, u8 *, s32, s32);
-void func_0017CFE8(ClutAnimation *, void *);
-s32 func_00276380(Model *, const Name *, s32);
+void Puppet_setDetailRange(Model *, s32, f32, f32);
+s32 enemy_System_getAnimAttributeTable();
+void Puppet_play(Model *, u8 *, s32, s32);
+void ClutAnimation_setClip(ClutAnimation *, void *);
+s32 Puppet_findNode(Model *, const Name *, s32);
 s32 snprintf(char *, u32, const char *, ...);
 extern const Name D_006D5D60, D_006D5D80, D_006D5DA0, D_006D5DC0, D_006D5DE0;
 extern const char D_006D5E00[], D_006D5E08[], D_006D5578[];
@@ -89,9 +89,10 @@ static inline bool sameLow(s128 a, s128 b)
 {
     s128 full = packedEquality(a, b);
     /* matching device: keep the first half's result in one register. */
+    register u64 difference asm("t6");
+    asm("nor %0,$0,%1" : "=r"(difference) : "r"(full));
+    register u64 wide asm("t6") = difference == 0;
     register s32 flag asm("t6");
-    asm("nor %0,$0,%1" : "=r"(flag) : "r"(full));
-    flag = !flag;
     return flag;
 }
 static inline bool sameHigh(s128 a, s128 b)
@@ -124,7 +125,7 @@ static inline Model *modelAfterCopy(Turret *self, const NameBuffer &name)
 }
 
 /* Builds the turret model: picks the variant by name, attaches its animations and palettes and looks up two bones. */
-extern "C" void func_001B8638(Turret *self, void *parent, const Name *key, const s128 *a, const s128 *b,
+extern "C" void Gunpod_initialize(Turret *self, void *parent, const Name *key, const s128 *a, const s128 *b,
                               const s128 *position, s32 value)
 {
     self->parent = parent;
@@ -137,38 +138,38 @@ extern "C" void func_001B8638(Turret *self, void *parent, const Name *key, const
     snprintf(temp.text, sizeof(temp.text), D_006D5E00, D_006D5E08);
     NameBuffer name;
     Octaword_fromText(&name.name, temp.text);
-    self->clips = func_0018A844(&name.name, 1);
+    self->clips = enemy_System_acquireAnimSequences(&name.name, 1);
     name.name = D_006D5D80;
-    self->palettes = func_0018AADC(&name.name);
+    self->palettes = enemy_System_acquireClutSequences(&name.name);
     Model *m = _Znwj(0x180);
     Octaword_fromText(&name.name, 0);
     s128 first = *a;
     /* matching device: lengthen the first vector pointer's live range by one instruction. */
     asm("" : "+r"(first));
-    func_00275460(m, parent, first, *b, key, &name.name);
+    Puppet_construct(m, parent, first, *b, key, &name.name);
     m->position = *position;
     m->owner = self->owner;
     self->model = m;
     m->flag11D = false;
-    func_00276DF4(self->model, self->clips->get(0), 0, 1);
-    func_00276DF4(self->model, self->clips->get(2), 0, 0);
+    Puppet_play(self->model, self->clips->get(0), 0, 1);
+    Puppet_play(self->model, self->clips->get(2), 0, 0);
     self->model->flagBC = true;
     setName(name, D_006D5DA0);
-    func_00275DD8(self->model, &name.name);
-    func_00275EB8(self->model, 1);
-    func_00275EA0(self->model, 0, 0.0f, 1000.0f);
-    self->model->resource = func_0018A818();
+    Puppet_addShapes(self->model, &name.name);
+    Puppet_setCulling(self->model, 1);
+    Puppet_setDetailRange(self->model, 0, 0.0f, 1000.0f);
+    self->model->resource = enemy_System_getAnimAttributeTable();
     Model *loaded = self->model;
     loaded->flagA1 = false;
     loaded->flagAC = false;
     loaded->flag176 = false;
     loaded->valueA8 = value;
     setName(name, D_006D5DC0);
-    self->mountBone = func_00276380(self->model, &name.name, 0);
+    self->mountBone = Puppet_findNode(self->model, &name.name, 0);
     name.name = D_006D5DE0;
-    self->gunBone = func_00276380(modelAfterCopy(self, name), &name.name, 0);
+    self->gunBone = Puppet_findNode(modelAfterCopy(self, name), &name.name, 0);
     self->value3EC = self->value3E8 = 0.0f;
     self->palette.initialize(D_006D5578, false, true);
-    func_0017CFE8(&self->palette, self->palettes->get(2) + 16);
+    ClutAnimation_setClip(&self->palette, self->palettes->get(2) + 16);
     self->model384 = self->model350 = self->model2B4 = self->model;
 }

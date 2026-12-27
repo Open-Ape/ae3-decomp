@@ -1,12 +1,12 @@
 #include "common.h"
-#include "m2c_macros.h"
+#include "game/objects/EntityTable.h"
 
-s32 func_00284178();
+s32 screen_isPictureDropped();
 void EntityTable_draw(s32 arg0);
 
-void EntityTable_onDraw(void *arg0) {
-    if (func_00284178() != 0) {
+void EntityTable_onDraw(EntityTable *self) {
+    if (screen_isPictureDropped() != 0) {
         return;
     }
-    EntityTable_draw(M2C_FIELD(arg0, s32 *, 4));
+    EntityTable_draw(self->unknown_4);
 }

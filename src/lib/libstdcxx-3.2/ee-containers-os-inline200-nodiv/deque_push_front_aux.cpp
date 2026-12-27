@@ -12,7 +12,7 @@ typedef deque<DequeValue005C1AFC*> ValueDeque;
 
 // Same label as in deque_push_front.cpp. The body is the library's own, written as a specialization so that the
 // label can be attached.
-template<> void ValueDeque::_M_push_front_aux(DequeValue005C1AFC* const&) __asm__("func_005C1BEC");
+template<> void ValueDeque::_M_push_front_aux(DequeValue005C1AFC* const&) __asm__("deque_pushFrontAux_DamageRecord");
 
 template<> void ValueDeque::_M_push_front_aux(DequeValue005C1AFC* const& value)
 {

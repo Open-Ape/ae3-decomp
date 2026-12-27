@@ -21,93 +21,93 @@ struct FortuneSynastry {
     Menu menu;
     s32 confirmed;
 
-    void BackGround(Step *) __asm__("func_001FBB3C");
-    void InputPersonInfo(Step *) __asm__("func_001FA414");
-    void SynastryResult(Step *) __asm__("func_001F876C");
+    void BackGround(Step *) __asm__("FortuneSynastry_runBackGround");
+    void InputPersonInfo(Step *) __asm__("FortuneSynastry_runInputPersonInfo");
+    void SynastryResult(Step *) __asm__("FortuneSynastry_runSynastryResult");
 };
 
 typedef void (FortuneSynastry::*Handler)(Step *);
 
 extern "C" {
-u32 func_0025B1E0(Step *);
-void func_0025B284(Step *, s32);
-void func_0025B2AC(Step *);
-void func_0025B2E0(Step *);
-void **func_0025B758(FortuneSynastry *, const char *);
-void func_0025B844(FortuneSynastry *);
-s32 func_0026CC60();
-void func_0026CCF0(f32);
-void func_0026CD6C(f32);
-void *func_00271668();
-bool func_00288498(s32, s32, s32);
-void func_00288530(s32);
-void func_0028E758(Menu *, s32, s32, const char *, const char *, const char *);
-void func_0028E96C(Menu *, s32, s32, const char *);
-void func_0028EA44(Menu *);
-void func_0028ED00(Menu *);
+u32 Task_getStep(Step *);
+void Task_setStep(Step *, s32);
+void Task_nextStep(Step *);
+void Task_popStep(Step *);
+void **TaskList_find(FortuneSynastry *, const char *);
+void TaskList_deleteAll(FortuneSynastry *);
+s32 screenFade_isBusy();
+void screenFade_toBlack(f32);
+void screenFade_fromBlack(f32);
+void *getGlobalValues();
+bool spriteLayers_create(s32, s32, s32);
+void spriteLayers_delete(s32);
+void GameLayoutSet_load(Menu *, s32, s32, const char *, const char *, const char *);
+void GameLayoutSet_takePicture(Menu *, s32, s32, const char *);
+void GameLayoutSet_clear(Menu *);
+void GameLayoutSet_update(Menu *);
 Name Octaword_fromText(const char *) throw();
-s32 func_003713F8(void *, const Name &);
-void func_00371424(void *, const Name &, s32);
-void *func_004D10A8(FortuneSynastry *, const char *, Handler, s32);
+s32 Variables_getNumber(void *, const Name &);
+void Variables_setNumber(void *, const Name &, s32);
+void *FortuneSynastry_addTask(FortuneSynastry *, const char *, Handler, s32);
 }
 
-extern "C" void func_001F8334(FortuneSynastry *self, Step *step)
+extern "C" void FortuneSynastry_run(FortuneSynastry *self, Step *step)
 {
-    switch (func_0025B1E0(step)) {
+    switch (Task_getStep(step)) {
     case 0:
-        func_0026CCF0(0.0f);
-        func_00288498(3, 0x20, 0x20);
-        func_0028E758(&self->menu, 0, 3, "/fortune", "fortune", "ui_yesno");
-        if ((u8)func_003713F8(func_00271668(), Octaword_fromText("fortune_synastry")) == 1) {
+        screenFade_toBlack(0.0f);
+        spriteLayers_create(3, 0x20, 0x20);
+        GameLayoutSet_load(&self->menu, 0, 3, "/fortune", "fortune", "ui_yesno");
+        if ((u8)Variables_getNumber(getGlobalValues(), Octaword_fromText("fortune_synastry")) == 1) {
             self->menu.state[0] = 1;
         } else {
             self->menu.state[0] = 0;
             self->menu.time[0] = self->menu.duration[0];
-            func_00371424(func_00271668(), Octaword_fromText("fortune_synastry"), 1);
+            Variables_setNumber(getGlobalValues(), Octaword_fromText("fortune_synastry"), 1);
         }
-        func_0028E758(&self->menu, 1, 3, "/fortune", "fortune", "maku");
+        GameLayoutSet_load(&self->menu, 1, 3, "/fortune", "fortune", "maku");
         self->menu.state[1] = 4;
-        func_0028E96C(&self->menu, 2, 1, "s_pol");
+        GameLayoutSet_takePicture(&self->menu, 2, 1, "s_pol");
         self->menu.state[2] = 4;
-        func_0028E96C(&self->menu, 3, 1, "maku");
+        GameLayoutSet_takePicture(&self->menu, 3, 1, "maku");
         self->menu.state[3] = 4;
-        func_0028E96C(&self->menu, 4, 1, "waku");
+        GameLayoutSet_takePicture(&self->menu, 4, 1, "waku");
         self->menu.state[4] = 4;
-        func_0028E96C(&self->menu, 5, 1, "hart_a");
+        GameLayoutSet_takePicture(&self->menu, 5, 1, "hart_a");
         self->menu.state[5] = 4;
-        func_0028E96C(&self->menu, 6, 1, "hart_b");
+        GameLayoutSet_takePicture(&self->menu, 6, 1, "hart_b");
         self->menu.state[6] = 4;
-        func_0028E96C(&self->menu, 7, 1, "hart_c");
+        GameLayoutSet_takePicture(&self->menu, 7, 1, "hart_c");
         self->menu.state[7] = 4;
-        func_0028E96C(&self->menu, 8, 1, "hart_d");
+        GameLayoutSet_takePicture(&self->menu, 8, 1, "hart_d");
         self->menu.state[8] = 4;
-        func_004D10A8(self, "BackGround", &FortuneSynastry::BackGround, 0x10);
-        func_0025B2AC(step);
+        FortuneSynastry_addTask(self, "BackGround", &FortuneSynastry::BackGround, 0x10);
+        Task_nextStep(step);
         break;
     case 1:
-        func_004D10A8(self, "InputPersonInfo", &FortuneSynastry::InputPersonInfo, 0x10);
-        func_0025B2AC(step);
+        FortuneSynastry_addTask(self, "InputPersonInfo", &FortuneSynastry::InputPersonInfo, 0x10);
+        Task_nextStep(step);
         break;
     case 2:
-        if (!func_0025B758(self, "InputPersonInfo")) {
+        if (!TaskList_find(self, "InputPersonInfo")) {
             if (self->confirmed) {
-                func_0025B284(step, 4);
+                Task_setStep(step, 4);
             } else {
-                func_0025B284(step, 3);
+                Task_setStep(step, 3);
             }
         }
         break;
     case 3:
-        func_0025B284(step, 9);
+        Task_setStep(step, 9);
         break;
     case 4:
-        func_004D10A8(self, "SynastryResult", &FortuneSynastry::SynastryResult, 0x10);
-        func_0025B2AC(step);
+        FortuneSynastry_addTask(self, "SynastryResult", &FortuneSynastry::SynastryResult, 0x10);
+        Task_nextStep(step);
         break;
     case 5:
-        if (!func_0025B758(self, "SynastryResult")) {
+        if (!TaskList_find(self, "SynastryResult")) {
             if (self->confirmed) {
-                func_0025B284(step, 9);
+                Task_setStep(step, 9);
             } else {
                 self->menu.state[1] = 4;
                 self->menu.state[2] = 4;
@@ -117,29 +117,29 @@ extern "C" void func_001F8334(FortuneSynastry *self, Step *step)
                 self->menu.state[6] = 4;
                 self->menu.state[7] = 4;
                 self->menu.state[8] = 4;
-                func_0025B284(step, 1);
+                Task_setStep(step, 1);
             }
         }
         break;
     case 6:
-        func_0026CD6C(0.25f);
-        func_0025B284(step, 8);
+        screenFade_fromBlack(0.25f);
+        Task_setStep(step, 8);
         break;
     case 7:
-        func_0026CCF0(0.25f);
-        func_0025B284(step, 8);
+        screenFade_toBlack(0.25f);
+        Task_setStep(step, 8);
         break;
     case 8:
-        if (!func_0026CC60()) {
-            func_0025B2E0(step);
+        if (!screenFade_isBusy()) {
+            Task_popStep(step);
         }
         break;
     case 9:
-        func_0028EA44(&self->menu);
-        func_00288530(3);
-        func_00288530(0x21);
-        func_0025B844(self);
+        GameLayoutSet_clear(&self->menu);
+        spriteLayers_delete(3);
+        spriteLayers_delete(0x21);
+        TaskList_deleteAll(self);
         break;
     }
-    func_0028ED00(&self->menu);
+    GameLayoutSet_update(&self->menu);
 }

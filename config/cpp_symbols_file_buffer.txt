@@ -1,0 +1,19 @@
+// C++ names of src/game/files/file_buffer: the compiler makes them from the classes and the library templates used there.
+_ZN32MemoryManagerFileBufferAllocator4freeEPv = 0x001DD698; // type:func
+_ZN10FileBufferC2EPKcP19FileBufferAllocatorb = 0x001DD730; // type:func
+_ZN10FileBufferC1EPKcP19FileBufferAllocatorb = 0x001DD930; // type:func
+_ZN10FileBufferD2Ev = 0x001DDB30; // type:func
+_ZN10FileBufferD1Ev = 0x001DDB60; // type:func
+_ZN9FileLinesC2EPKc = 0x001DDB90; // type:func
+_ZN9FileLinesC1EPKc = 0x001DDD6C; // type:func
+_ZN9FileLinesD2Ev = 0x001DDF00; // type:func
+_ZN9FileLinesD1Ev = 0x001DDF80; // type:func
+_ZN9FileLines8getCountEv = 0x001DE000; // type:func
+_ZN9FileLines7getLineEj = 0x001DE018; // type:func
+_ZTV32MemoryManagerFileBufferAllocator = 0x006AD500; // type:data
+_ZNSt6vectorISsSaISsEE13_M_insert_auxEN9__gnu_cxx17__normal_iteratorIPSsS1_EERKSs = 0x0049FEAC; // type:func
+_ZNSt18_Vector_alloc_baseISsSaISsELb1EEC2ERKS0_ = 0x004C598C; // type:func
+_ZNSt12_Vector_baseISsSaISsEED2Ev = 0x004C599C; // type:func
+_ZSt13__destroy_auxIPSsEvT_S1_12__false_type = 0x004C59CC; // type:func
+_ZNSt6vectorISsSaISsEE9push_backERKSs = 0x004C5A28; // type:func
+_ZNSs7replaceEN9__gnu_cxx17__normal_iteratorIPcSsEES2_jc = 0x00627A78; // type:func

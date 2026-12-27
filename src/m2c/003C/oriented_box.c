@@ -42,7 +42,8 @@ typedef Vector Frame[4];
     READ_GAP("$8") \
     "bnez $8, 1f\n\tnop\n\t"
 
-int func_003C4360(const Vector extentA, const Frame a, const Vector extentB, const Frame b)
+/* Tells whether two turned boxes touch, each given by half sizes and matrix. */
+int i3d_testOrientedBoxes(const Vector extentA, const Frame a, const Vector extentB, const Frame b)
 {
     Frame rotation;
     int separated, intersects;
@@ -131,7 +132,7 @@ int func_003C4360(const Vector extentA, const Frame a, const Vector extentB, con
 }
 
 /* Project a world direction into the three local axes of a box. */
-void func_003C3E00(Vector out, const Frame basis, const Vector direction)
+void i3d_rotateIntoFrame(Vector out, const Frame basis, const Vector direction)
 {
     __asm__ volatile(
         "lqc2 $vf4, 0(%0)\n\t"
@@ -144,7 +145,7 @@ void func_003C3E00(Vector out, const Frame basis, const Vector direction)
 }
 
 /* Compare the projected moment against the box support on each cross axis. */
-int func_003C3D80(const Vector moment, const Vector direction, const Vector extent, const Frame basis)
+int i3d_testBoxCrossAxes(const Vector moment, const Vector direction, const Vector extent, const Frame basis)
 {
     register int separated asm("$2");
     __asm__ volatile(
@@ -181,7 +182,8 @@ int func_003C3D80(const Vector moment, const Vector direction, const Vector exte
     "vsub.xyz $vf0, $vf5, $vf11\n\t" \
     READ_GAP("$8")
 
-int func_003C1F08(const Vector origin, const Vector direction, const Vector extent)
+/* Tells whether an endless line goes through a box that lies along the axes around the origin. */
+int i3d_testBoxLine(const Vector origin, const Vector direction, const Vector extent)
 {
     int result;
     __asm__ volatile(
@@ -196,7 +198,7 @@ int func_003C1F08(const Vector origin, const Vector direction, const Vector exte
 }
 
 /* For a segment, test its midpoint and half-length against the faces first. */
-int func_003C1E70(const Vector start, const Vector delta, const Vector extent)
+int i3d_testBoxSegment(const Vector start, const Vector delta, const Vector extent)
 {
     int result;
     __asm__ volatile(

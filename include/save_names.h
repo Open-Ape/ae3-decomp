@@ -30,18 +30,18 @@ extern const char *const D_006923B4;
 
 #else
 
-const char *func_0029BC38(void);
-const char *func_0029BC98(void);
-const char *func_002CF278(void);
-const char *func_002CF2B8(void);
-const char *func_002C50C0(void);
-const char *func_002C5100(void);
-#define GAME_FOLDER_NAME func_0029BC38()
-#define GAME_SAVE_NAME func_0029BC98()
-#define MGS_FOLDER_NAME func_002CF278()
-#define MGS_SAVE_NAME func_002CF2B8()
-#define MGS_TITLE_FOLDER_NAME func_002C50C0()
-#define MGS_TITLE_SAVE_NAME func_002C5100()
+const char *saveNames_getFolder(void);
+const char *saveNames_getFileFormat(void);
+const char *mgsSaveScreen_getFolderName(void);
+const char *mgsSaveScreen_getSaveNameFormat(void);
+const char *mgsMemoryCheck_getFolderName(void);
+const char *mgsMemoryCheck_getSaveNameFormat(void);
+#define GAME_FOLDER_NAME saveNames_getFolder()
+#define GAME_SAVE_NAME saveNames_getFileFormat()
+#define MGS_FOLDER_NAME mgsSaveScreen_getFolderName()
+#define MGS_SAVE_NAME mgsSaveScreen_getSaveNameFormat()
+#define MGS_TITLE_FOLDER_NAME mgsMemoryCheck_getFolderName()
+#define MGS_TITLE_SAVE_NAME mgsMemoryCheck_getSaveNameFormat()
 
 #endif
 

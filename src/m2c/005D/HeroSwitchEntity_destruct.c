@@ -1,27 +1,27 @@
 #include "common.h"
-#include "m2c_macros.h"
-void func_0037D6B8();
-s32 func_00525358();
-void func_0052549C();
-void func_005DF1FC();
-s32 func_005DFCE0();
-void func_005DFD50();
+#include "game/entity/HeroSwitchEntity.h"
+void MessagePipe_destruct();
+s32 TrackList_delete();
+void TrackList_free();
+void HeroSwitchTrigger_destruct();
+s32 EntityModels_deleteAll();
+void vector_free_EntityModel();
 extern s32 Entity_vtable;
 extern s32 HeroSwitchEntity_vtable;
 
-void HeroSwitchEntity_destruct(void *arg0)
+void HeroSwitchEntity_destruct(HeroSwitchEntity *self)
 {
     s32 temp_t7;
     s32 temp_t7_2;
 
-    M2C_FIELD(arg0, s32 **, 0) = &HeroSwitchEntity_vtable;
-    func_005DFCE0(M2C_FIELD(arg0, s32 *, 0xCC), M2C_FIELD(arg0, s32 *, 0xD0), 0);
-    func_00525358(M2C_FIELD(arg0, s32 *, 0xD8), M2C_FIELD(arg0, s32 *, 0xDC), 0);
-    func_005DF1FC(arg0 + 0xF4);
-    func_0037D6B8(arg0 + 0xEC);
-    temp_t7 = M2C_FIELD(arg0, s32 *, 0xD8);
-    func_0052549C(temp_t7, (s32)(M2C_FIELD(arg0, s32 *, 0xE0) - temp_t7) >> 2);
-    temp_t7_2 = M2C_FIELD(arg0, s32 *, 0xCC);
-    func_005DFD50(temp_t7_2, (s32)(M2C_FIELD(arg0, s32 *, 0xD4) - temp_t7_2) >> 2);
-    M2C_FIELD(arg0, s32 **, 0) = &Entity_vtable;
+    self->vtable = &HeroSwitchEntity_vtable;
+    EntityModels_deleteAll((s32)self->models, (s32)self->modelsEnd, 0);
+    TrackList_delete((s32)self->values, (s32)self->valuesEnd, 0);
+    HeroSwitchTrigger_destruct((u8 *)self + 0xF4);
+    MessagePipe_destruct(&self->messages[0]);
+    temp_t7 = (s32)self->values;
+    TrackList_free(temp_t7, (s32)((s32)self->valuesLimit - temp_t7) >> 2);
+    temp_t7_2 = (s32)self->models;
+    vector_free_EntityModel(temp_t7_2, (s32)((s32)self->modelsLimit - temp_t7_2) >> 2);
+    self->vtable = &Entity_vtable;
 }

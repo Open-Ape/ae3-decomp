@@ -32,10 +32,10 @@ static inline int read_4s(const void *p) { const union unaligned *up = p; return
 static inline unsigned long long read_8u(const void *p) { const union unaligned *up = p; return up->u8; }
 static inline long long read_8s(const void *p) { const union unaligned *up = p; return up->s8; }
 
-extern const unsigned char *read_uleb128_00424628(const unsigned char *p, _Unwind_Word *val);
-extern const unsigned char *read_sleb128_00424660(const unsigned char *p, _Unwind_Sword *val);
-extern void func_00428B28(void) __attribute__((noreturn));
-#define abort func_00428B28
+extern const unsigned char *read_uleb128_unwind(const unsigned char *p, _Unwind_Word *val);
+extern const unsigned char *read_sleb128_unwind(const unsigned char *p, _Unwind_Sword *val);
+extern void abort(void) __attribute__((noreturn));
+#define abort abort
 
 static inline _Unwind_Word _Unwind_GetGR(struct _Unwind_Context *context, int index)
 {
@@ -102,10 +102,10 @@ _Unwind_Word execute_stack_op(const unsigned char *op_ptr, const unsigned char *
             op_ptr += 8;
             break;
         case 0x10:
-            op_ptr = read_uleb128_00424628(op_ptr, &result);
+            op_ptr = read_uleb128_unwind(op_ptr, &result);
             break;
         case 0x11:
-            op_ptr = read_sleb128_00424660(op_ptr, &stmp);
+            op_ptr = read_sleb128_unwind(op_ptr, &stmp);
             result = stmp;
             break;
 
@@ -116,7 +116,7 @@ _Unwind_Word execute_stack_op(const unsigned char *op_ptr, const unsigned char *
             result = _Unwind_GetGR(context, op - 0x50);
             break;
         case 0x90:
-            op_ptr = read_uleb128_00424628(op_ptr, &reg);
+            op_ptr = read_uleb128_unwind(op_ptr, &reg);
             result = _Unwind_GetGR(context, reg);
             break;
 
@@ -124,12 +124,12 @@ _Unwind_Word execute_stack_op(const unsigned char *op_ptr, const unsigned char *
         case 0x78: case 0x79: case 0x7a: case 0x7b: case 0x7c: case 0x7d: case 0x7e: case 0x7f:
         case 0x80: case 0x81: case 0x82: case 0x83: case 0x84: case 0x85: case 0x86: case 0x87:
         case 0x88: case 0x89: case 0x8a: case 0x8b: case 0x8c: case 0x8d: case 0x8e: case 0x8f:
-            op_ptr = read_sleb128_00424660(op_ptr, &offset);
+            op_ptr = read_sleb128_unwind(op_ptr, &offset);
             result = _Unwind_GetGR(context, op - 0x70) + offset;
             break;
         case 0x92:
-            op_ptr = read_uleb128_00424628(op_ptr, &reg);
-            op_ptr = read_sleb128_00424660(op_ptr, &offset);
+            op_ptr = read_uleb128_unwind(op_ptr, &reg);
+            op_ptr = read_sleb128_unwind(op_ptr, &offset);
             result = _Unwind_GetGR(context, reg) + offset;
             break;
 
@@ -218,7 +218,7 @@ _Unwind_Word execute_stack_op(const unsigned char *op_ptr, const unsigned char *
                 result = ~result;
                 break;
             case 0x23:
-                op_ptr = read_uleb128_00424628(op_ptr, &utmp);
+                op_ptr = read_uleb128_unwind(op_ptr, &utmp);
                 result += utmp;
                 break;
 

@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_ExplosionParam_load, ExdbTable_ExplosionParam_vtable, ExdbExplosionParam_constructWithAllocator, ExdbExplosionParam_getTypeName)

@@ -38,7 +38,7 @@ expat. Lua numbers are `float`, not Lua's default `double` (the PS2's FPU is sin
 `-DLUA_NUMBER=float`, all 399 functions in the Lua range match from Lua's own source with three small changes
 (`src/lib/lua-5.0/README.md`). zlib's calls to `crc32` go
 to `0x00101460`, in the game code, which is not zlib's `crc32`: the game defines its own, and the linker used that one
-(`src/m2c/0010/func_00101460.c`). The game supplies its own `free` (`0x001015D0`) too, which zlib's `zcfree` calls. The
+(`src/game/system/game_crc32.cpp`). The game supplies its own `free` (`0x001015D0`) too, which zlib's `zcfree` calls. The
 sound layers "SDPR2" and "Sg2" name some of their functions in their debug messages; 22 Sg2 functions are named that way
 (`Sg2MemInit`, `Sg2ExStAdpcmPlay`, `sh_alloc`, ...).
 
@@ -68,4 +68,5 @@ are missing there.
 - Open-source libraries the game contains (zlib, Lua, expat, newlib, libgcc, libstdc++, libsupc++):
   `tools/match_library.py` compiles the original source and finds each function in the game; the matches are built from
   that source in `src/lib/`.
-- Everything else keeps its address name (`func_XXXXXXXX`) until someone works out what it does.
+- Everything else got its name from what the code does, who calls it and the texts it uses. The reason stands behind the
+  name in `config/symbol_addrs.txt`.

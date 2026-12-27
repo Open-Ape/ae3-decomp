@@ -1,4 +1,4 @@
-// func_005F7348: shares the load of a point between four springs, then steps each damped spring once.
+// FloatFlorePlugin_update: shares the load of a point between four springs, then steps each damped spring once.
 #include "common.h"
 
 /* One lane of a vector in memory. */
@@ -38,7 +38,7 @@ struct Suspension {
     u8 loaded;
 };
 
-extern "C" void func_005F7348(Suspension *self)
+extern "C" void FloatFlorePlugin_update(Suspension *self)
 {
     if (self->loaded == 1) {
         f32 x = (Lane(&self->center, 0) + self->halfX) / (self->halfX + self->halfX);

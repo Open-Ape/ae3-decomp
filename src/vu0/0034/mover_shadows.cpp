@@ -119,8 +119,8 @@ struct Mover {
 };
 
 extern "C" {
-void func_00441F40(Matrix *);
-void func_00285E60(Matrix *, f32, f32);
+void Matrix_construct(Matrix *);
+void shadow_addAt(Matrix *, f32, f32);
 }
 
 static inline f32 minimum(f32 a, f32 b)
@@ -131,7 +131,7 @@ static inline f32 minimum(f32 a, f32 b)
     return r;
 }
 
-extern "C" void func_00342E94(Mover *self)
+extern "C" void PlayerBody_drawShadows(Mover *self)
 {
     if (!self->visible)
         return;
@@ -150,7 +150,7 @@ extern "C" void func_00342E94(Mover *self)
     for (s32 i = 0; i < 5; i++) {
         const Shadow &shadow = shadows[i];
         Matrix basis;
-        func_00441F40(&basis);
+        Matrix_construct(&basis);
         Words ground = *(Words *)&self->ground;
         Vec up = self->up;
         Vec side = normalized(cross(up, forwardAxis()));
@@ -179,7 +179,7 @@ extern "C" void func_00342E94(Mover *self)
         Vec offset = sub(setY(point, y), base);
         f32 fade = minimum(rise * 0.0454545431f, 1.0f);
         basis.pos = transform(side, top, front, offset, base);
-        func_00285E60(&basis, size * (fade * 0.75f + 1.0f) * speed,
+        shadow_addAt(&basis, size * (fade * 0.75f + 1.0f) * speed,
                       strength * (1.0f - fade * 0.7f));
     }
 }

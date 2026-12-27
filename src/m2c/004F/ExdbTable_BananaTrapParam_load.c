@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_BananaTrapParam_load, ExdbTable_BananaTrapParam_vtable, ExdbBananaTrapParam_constructWithAllocator, ExdbBananaTrapParam_getTypeName)

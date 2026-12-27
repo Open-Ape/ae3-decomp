@@ -84,7 +84,7 @@ size_of_encoded_value (unsigned char encoding)
    not available.  */
 
 static _Unwind_Ptr
-base_of_encoded_value (unsigned char encoding, struct _Unwind_Context *context)
+base_of_encoded_value_unwind (unsigned char encoding, struct _Unwind_Context *context)
 {
   if (encoding == DW_EH_PE_omit)
     return 0;
@@ -161,7 +161,7 @@ read_sleb128 (const unsigned char *p, _Unwind_Sword *val)
 
 /* Load an encoded value from memory at P.  The value is returned in VAL;
    The function returns P incremented past the value.  BASE is as given
-   by base_of_encoded_value for this encoding in the appropriate context.  */
+   by base_of_encoded_value_unwind for this encoding in the appropriate context.  */
 
 static const unsigned char *
 read_encoded_value_with_base (unsigned char encoding, _Unwind_Ptr base,
@@ -266,7 +266,7 @@ read_encoded_value (struct _Unwind_Context *context, unsigned char encoding,
 		    const unsigned char *p, _Unwind_Ptr *val)
 {
   return read_encoded_value_with_base (encoding,
-		base_of_encoded_value (encoding, context),
+		base_of_encoded_value_unwind (encoding, context),
 		p, val);
 }
 

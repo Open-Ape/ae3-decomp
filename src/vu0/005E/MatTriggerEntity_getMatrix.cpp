@@ -1,21 +1,11 @@
 #include "game/entity/MatTriggerEntity.h"
+#include "name_compare.h"
 
 typedef float v4sf __attribute__((vector_size(16)));
 typedef int v4si __attribute__((vector_size(16)));
 typedef long long v2di __attribute__((vector_size(16)));
 
 register v4sf vz asm("vf0");
-
-typedef short v8hi __attribute__((vector_size(16)));
-
-static inline s64 Eq128(v4si a, v4si b)
-{
-    v4si t = __builtin_mips5900_pceqw(a, b);
-    v8hi p = __builtin_mips5900_ppach((v8hi)(__int128_t)0, (v8hi)t);
-    s64 r;
-    __asm__("nor %0,$0,%1\n\tsltiu %0,%0,1" : "=r"(r) : "r"(p));
-    return r;
-}
 
 struct Matrix {
     v4si x, y, z;
@@ -29,14 +19,14 @@ struct Matrix {
 };
 
 extern "C" {
-extern v4si D_007197B0;
-void func_00441F40(Matrix *);
+extern u128 D_007197B0;
+void Matrix_construct(Matrix *);
 }
 
 static inline Matrix Translate(u128 t)
 {
     Matrix m;
-    func_00441F40(&m);
+    Matrix_construct(&m);
     v4sf w;
     w = __builtin_mips5900_vmove(7, (v4sf)t, w);
     w = __builtin_mips5900_vmove(8, vz, w);
@@ -52,10 +42,10 @@ static inline Matrix Translate(u128 t)
     return Matrix(m);
 }
 
-extern "C" s32 MatTriggerEntity_getMatrix(MatTriggerEntity *self, v4si name, Matrix *out)
+extern "C" s32 MatTriggerEntity_getMatrix(MatTriggerEntity *self, u128 name, Matrix *out)
 {
-    if (Eq128(name, D_007197B0)) {
-        *out = Translate((u128)self->movement);
+    if (sameName(name, D_007197B0)) {
+        *out = Translate(self->movement);
         return 1;
     }
     return 0;

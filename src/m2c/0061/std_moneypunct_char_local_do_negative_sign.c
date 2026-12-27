@@ -1,0 +1,9 @@
+#include "common.h"
+
+extern s32 string_constructCopy(void *a0, void *a1);
+
+/* Returns the sign text for negative amounts in the local currency format. */
+void *std_moneypunct_char_local_do_negative_sign(void *a0, u8 *a1) {
+    string_constructCopy(a0, a1 + 0x18);
+    return a0;
+}

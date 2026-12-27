@@ -1,14 +1,5 @@
 #include "m2c_ee_packed.h"
-
-/* Whether all four words of two quadwords are equal. */
-static inline s32 equalHalf(s128 a, s128 b)
-{
-    s128 packed = m2c_ee_ppach(0, m2c_ee_pceqw(a, b));
-    s32 same;
-    /* matching device: invert and test the comparison flags as one step. */
-    asm("nor %0,$0,%1\n\tsltiu %0,%0,1" : "=r"(same) : "r"(packed));
-    return same;
-}
+#include "name_compare.h"
 
 struct Name {
     struct Halves { s128 a, b; } v;
@@ -33,7 +24,7 @@ u8 script_getFlag(void *, s32, const char *, u8);
 /* matching device: the matched definition returns the address as an integer. */
 Placement *script_findPlacement(const Name &);
 /* matching device: the matched definition takes the five name addresses it only passes on as integers. */
-void *func_0037D454(const Name &, const Name &, const Name &, s128, s128, const Name &, const Name &,
+void *MatTriggerEntity_create(const Name &, const Name &, const Name &, s128, s128, const Name &, const Name &,
                     u8, u8, const Name &, const Name &, u8);
 }
 
@@ -61,13 +52,13 @@ extern "C" void script_new_ent_MatTrigger(void *state, const char *effectText, c
     u8 flag3 = script_getFlag(state, 2, D_006E1C88, 0);
     Name empty;
     s128 rotation = makeVector(0.0f, 0.0f, 0.0f, 1.0f);
-    s32 low = equalHalf(point.v.a, empty.v.a);
+    s32 low = sameNameAsm2(point.v.a, empty.v.a);
     bool same = false;
     /* matching device: copy the default vector only after the first half is compared. */
     asm("" : "+r"(rotation) : "r"(low));
     s128 position = rotation;
     if (low)
-        same = equalHalf(point.v.b, empty.v.b);
+        same = sameNameAsm2(point.v.b, empty.v.b);
     /* matching device: the negated result is a separate value. */
     bool named = !same;
     if (named) {
@@ -75,5 +66,5 @@ extern "C" void script_new_ent_MatTrigger(void *state, const char *effectText, c
         rotation = placement->rotation;
         position = placement->position;
     }
-    func_0037D454(effect, target, f, rotation, position, d, e, flag1, flag2, g, h, flag3);
+    MatTriggerEntity_create(effect, target, f, rotation, position, d, e, flag1, flag2, g, h, flag3);
 }

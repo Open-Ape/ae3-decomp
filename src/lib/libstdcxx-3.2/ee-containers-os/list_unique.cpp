@@ -6,6 +6,6 @@ struct ListValue005DBBF8;
 namespace std {
 typedef list<ListValue005DBBF8*> ValueList;
 
-template<> ValueList::iterator ValueList::erase(ValueList::iterator) __asm__("func_005DBD3C");
+template<> ValueList::iterator ValueList::erase(ValueList::iterator) __asm__("list_erase_ForceTouch");
 template void ValueList::unique();
 }

@@ -3,10 +3,10 @@
 
 void Octaword_fromText(void *, void *);
 void EntityState_construct_base(void *, void *);
-M2C_UNK func_003781D0();
+M2C_UNK EntityState_changeTo();
 void Timer_set(void *, f32);
-s32 func_0037A8AC();
-M2C_UNK **func_0041B800();
+s32 entity_existsAndIsPlayer();
+M2C_UNK **operator_new();
 extern M2C_UNK State_omen_vtable;
 extern M2C_UNK *D_0071B370;
 
@@ -16,12 +16,12 @@ void State_waitfortouch_onTouch(void *arg0, void **arg1) {
     u8 sp[0x20];
 
     var_s1 = arg0;
-    if (func_0037A8AC(arg1) != 0) {
-        var_s0 = func_0041B800(0x50);
+    if (entity_existsAndIsPlayer(arg1) != 0) {
+        var_s0 = operator_new(0x50);
         Octaword_fromText(sp, &D_0071B370);
         EntityState_construct_base(var_s0, sp);
         *var_s0 = &State_omen_vtable;
         Timer_set((u8 *)var_s0 + 0x40, 0.0f);
-        func_003781D0(var_s1, var_s0);
+        EntityState_changeTo(var_s1, var_s0);
     }
 }

@@ -8,6 +8,6 @@ zlib license (see the notice at the top of `zlib.h`). Compiled with EE GCC 3.2 b
 
 All 64 functions in the game's zlib block (0x003CF2C8-0x003D62E8) match from these files. The rest of the library is
 not in the game and is not built (`build.skip`): `gzio.c`, `infback.c`, `uncompr.c` and `crc32.c`. The game has a
-`crc32` of its own (`src/m2c/0010/func_00101460.c`), which zlib's code calls.
+`crc32` of its own (`src/game/system/game_crc32.cpp`), which zlib's code calls.
 
 `example.c` and `minigzip.c` (test programs) are left out.

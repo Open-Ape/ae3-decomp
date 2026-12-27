@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_EnemyProfile_load, ExdbTable_EnemyProfile_vtable, ExdbEnemyProfile_constructWithAllocator, ExdbEnemyProfile_getTypeName)

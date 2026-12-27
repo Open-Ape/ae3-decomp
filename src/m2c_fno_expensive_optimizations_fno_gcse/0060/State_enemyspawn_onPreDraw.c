@@ -1,18 +1,19 @@
 /* matching device: -fno-expensive-optimizations -fno-gcse preserve the token loop. */
 #include "common.h"
 #include "m2c_macros.h"
-void func_001818A8(void *, s32);
-int func_00187E30();
-void *func_0018AF68();
-void * entities_find_0020B130();
+#include "game/entity/parts.h"
+void EnemyGenerator_setProfile(void *, s32);
+int enemy_splitWords();
+void *enemy_System_findSpawnPlace();
+void * entities_find();
 void Octaword_fromText(void *, const char *);
-M2C_UNK func_00606870();
+M2C_UNK State_enemyspawn_parseOptions();
 int strcmp(const char *, const char *);
 char *strcpy(char *, const char *);
-extern M2C_UNK D_006B6830;
-extern M2C_UNK D_006B6840;
-extern M2C_UNK D_006B6850;
-extern s128 D_0071B200;
+extern M2C_UNK EnemySpawn_AnimTimerAction_vtable;
+extern M2C_UNK EnemySpawn_ManagerTriggerAction_vtable;
+extern M2C_UNK EnemySpawn_TriggerAction_vtable;
+extern s128 D_0071B200; /* "Trigger" */
 extern M2C_UNK *D_0071BB68;
 extern M2C_UNK *D_0072D560;
 extern M2C_UNK *D_0072D570;
@@ -29,7 +30,7 @@ void State_enemyspawn_onPreDraw(void *arg0) {
     s32 offset;
     s32 row;
     s32 count;
-    void **entry;
+    Entity *entry;
     void *next;
     void *table;
     void *self;
@@ -37,19 +38,19 @@ void State_enemyspawn_onPreDraw(void *arg0) {
     self = arg0;
     if (M2C_FIELD(arg0, void **, 0x58) == NULL) {
         if (D_0072D590 == 0) {
-            D_0072D560 = &D_006B6850;
+            D_0072D560 = &EnemySpawn_TriggerAction_vtable;
             D_0072D590 = 1;
         }
         if (D_0072D588 == 0) {
-            D_0072D578 = &D_006B6840;
+            D_0072D578 = &EnemySpawn_ManagerTriggerAction_vtable;
             D_0072D588 = 1;
         }
         if (D_0072D580 == 0) {
-            D_0072D570 = &D_006B6830;
+            D_0072D570 = &EnemySpawn_AnimTimerAction_vtable;
             D_0072D580 = 1;
         }
         row = 1;
-        table = func_0018AF68(M2C_FIELD(self, s32 *, 0x14) + 0x10);
+        table = enemy_System_findSpawnPlace(M2C_FIELD(self, s32 *, 0x14) + 0x10);
         M2C_FIELD(self, void **, 0x58) = table;
         if (table != NULL) {
             count = M2C_FIELD(table, s32 *, 0x54);
@@ -62,13 +63,13 @@ check_row:
                 __asm__ volatile("" : : "r"(offset));
                 row += 1;
                 strcpy(sp, M2C_FIELD(M2C_FIELD(self, void **, 0x58), char **, 0x5C) + offset);
-                if (func_00187E30(sp, (sp + 0x20), 8) >= 2) {
+                if (enemy_splitWords(sp, (sp + 0x20), 8) >= 2) {
                     if (strcmp((const char *)&D_0071BB68, M2C_FIELD(sp, char **, 0x20)) == 0) {
                         key = (s128 *)(sp + 0x40);
                         Octaword_fromText(key, M2C_FIELD(sp, char **, 0x24));
                         /* matching device: set up the name in a1 before the destination. */
                         register s128 *name asm("a1") = key;
-                        func_001818A8(self + 0x5C, (s32)name);
+                        EnemyGenerator_setProfile(self + 0x5C, (s32)name);
                     }
                 }
                 next = M2C_FIELD(self, void **, 0x58);
@@ -78,10 +79,10 @@ check_row:
                 }
             }
         }
-        func_00606870(self, M2C_FIELD(self, s32 *, 0x14) + 0x100);
-        entry = entities_find_0020B130(M2C_FIELD(self, s32 *, 0x14) + 0x1A0);
+        State_enemyspawn_parseOptions(self, M2C_FIELD(self, s32 *, 0x14) + 0x100);
+        entry = entities_find(M2C_FIELD(self, s32 *, 0x14) + 0x1A0);
         if (entry != NULL) {
-            M2C_FIELD(self, s32 *, 0xC0) = M2C_FIELD(*entry, s32 (**)(void **, s128), 8)(entry, D_0071B200);
+            M2C_FIELD(self, s32 *, 0xC0) = entry->vtable->query(entry, D_0071B200);
         }
         M2C_FIELD(self, s32 *, 0xC8) = 0;
         if (M2C_FIELD(self, u8 *, 0xD6) != 0) {

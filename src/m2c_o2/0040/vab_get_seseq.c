@@ -12,34 +12,34 @@ extern char D_00727A60[];
 extern char D_00727A70[];
 extern char D_0072C5A0[];
 
-s32 func_00402AB0(s32 arg0);
-void func_00403BA8(char *file, s32 line, char *func, char *fmt);
+s32 vab_isOpen(s32 arg0);
+void sg2_debugPrint(char *file, s32 line, char *func, char *fmt);
 
 u8 *vab_get_seseq(s32 vab, s32 seq, s32 se) {
     SgVab *e = &D_0074F840[vab];
     u16 *p;
     u32 idx;
 
-    if (!func_00402AB0(vab)) {
-        func_00403BA8(D_00727A60, 0xF1, D_00727A70, D_0072C5A0);
+    if (!vab_isOpen(vab)) {
+        sg2_debugPrint(D_00727A60, 0xF1, D_00727A70, D_0072C5A0);
         return 0;
     }
     if (e->f14 == 0) {
-        func_00403BA8(D_00727A60, 0xF7, D_00727A70, D_0072C5A0);
+        sg2_debugPrint(D_00727A60, 0xF7, D_00727A70, D_0072C5A0);
         return 0;
     }
     p = *(u16 **)(e->f14 + 0x3C);
     if (p == 0) {
-        func_00403BA8(D_00727A60, 0xFE, D_00727A70, D_0072C5A0);
+        sg2_debugPrint(D_00727A60, 0xFE, D_00727A70, D_0072C5A0);
         return 0;
     }
     if (p[0] < seq) {
-        func_00403BA8(D_00727A60, 0x105, D_00727A70, D_0072C5A0);
+        sg2_debugPrint(D_00727A60, 0x105, D_00727A70, D_0072C5A0);
         return 0;
     }
     idx = p[seq + 1] >> 1;
     if (p[idx] < se) {
-        func_00403BA8(D_00727A60, 0x10B, D_00727A70, D_0072C5A0);
+        sg2_debugPrint(D_00727A60, 0x10B, D_00727A70, D_0072C5A0);
         return 0;
     }
     return (u8 *)p + p[idx + se + 1];

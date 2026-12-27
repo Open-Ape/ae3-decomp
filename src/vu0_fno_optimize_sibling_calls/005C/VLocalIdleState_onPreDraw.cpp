@@ -28,32 +28,32 @@ struct VLocalIdleState {
 };
 
 extern "C" {
-u8 func_00207F84(void);
-s32 func_002460A0(void *, Actor *);
-void *func_002689F8(s32);
-void *func_00268A50(s32);
-s32 func_00285C44(void *, Actor *, s32, s32);
-void func_00285C7C(void *, s32);
-u32 func_00378E4C(void *);
+u8 stage_isSnakeGame(void);
+s32 ModelCollision_submit(void *, Actor *);
+void *Model_getShapes(s32);
+void *Model_getCollision(s32);
+s32 SensorSet_submit(void *, Actor *, s32, s32);
+void SensorSet_draw(void *, s32);
+u32 EntityOwnedEffectList_draw(void *);
 s32 isDebugDisplayOn(void);
-Vec func_0037A948(void);
-u8 func_00381A78(void *);
-u8 func_00381A94(void *);
-f32 func_004748AC(Vec, Vec);
+Vec getPlayerPosition(void);
+u8 EntitySwitches_isSensorOn(void *);
+u8 EntitySwitches_isCollisionOn(void *);
+f32 Vector_dot(Vec, Vec);
 }
 
 /* matching device: return the range comparison as a bool before testing the flags. */
 static inline bool InRange(Actor *actor)
 {
-    Vec pos = func_0037A948();
+    Vec pos = getPlayerPosition();
     Vec d = __builtin_mips5900_vsub(15, pos, actor->position, pos);
-    return __builtin_sqrtf(func_004748AC(d, d)) < actor->range;
+    return __builtin_sqrtf(Vector_dot(d, d)) < actor->range;
 }
 
 /* matching device: -fno-optimize-sibling-calls keeps the final dispatch in the common frame. */
 extern "C" void VLocalIdleState_onPreDraw(VLocalIdleState *self)
 {
-    u8 force = func_00207F84();
+    u8 force = stage_isSnakeGame();
     bool sent = false;
     if (!InRange(self->actor))
         return;
@@ -63,17 +63,17 @@ extern "C" void VLocalIdleState_onPreDraw(VLocalIdleState *self)
     if (!enabled && !force)
         return;
     if (!actor->flag5C4 || force) {
-        if (func_00381A78(actor->state) || force) {
+        if (EntitySwitches_isSensorOn(actor->state) || force) {
             Actor *target = self->actor;
             sent = true;
-            func_00285C44(func_002689F8(target->id), target, -1, 0);
+            SensorSet_submit(Model_getShapes(target->id), target, -1, 0);
         }
-        if (func_00381A94(self->actor->state) || force) {
+        if (EntitySwitches_isCollisionOn(self->actor->state) || force) {
             Actor *target = self->actor;
-            func_002460A0(func_00268A50(target->id), target);
+            ModelCollision_submit(Model_getCollision(target->id), target);
         }
     }
-    func_00378E4C(self->data);
+    EntityOwnedEffectList_draw(self->data);
     if (isDebugDisplayOn() && (sent || force))
-        func_00285C7C(func_002689F8(self->actor->id), -1);
+        SensorSet_draw(Model_getShapes(self->actor->id), -1);
 }

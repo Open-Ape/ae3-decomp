@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_GMechaConfig_load, ExdbTable_GMechaConfig_vtable, ExdbGMechaConfig_constructWithAllocator, ExdbGMechaConfig_getTypeName)

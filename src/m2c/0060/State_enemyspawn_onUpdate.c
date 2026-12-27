@@ -11,30 +11,30 @@ typedef struct {
     u8 f114[4];
 } State_enemyspawn;
 
-extern f32 D_00635488;
-void func_00181B28(void *);
-void func_00606A04(State_enemyspawn *);
-void func_00606638(void *);
-void func_006066C8(void *);
-void func_006067FC(void *);
+extern f32 game_pictureTime;
+void EnemyGenerator_update(void *);
+void State_enemyspawn_updateManager(State_enemyspawn *);
+void enemySpawn_releaseEnemy(void *);
+void EnemySpawn_AnimTimer_update(void *);
+void EnemySpawn_TriggerWatcher_update(void *);
 
 void State_enemyspawn_onUpdate(State_enemyspawn *p)
 {
     f32 zero;
-    func_00181B28(p->f5C);
+    EnemyGenerator_update(p->f5C);
     if (p->fD6)
-        func_00606A04(p);
+        State_enemyspawn_updateManager(p);
     zero = 0.0f;
     if (p->tm.time != zero) {
         Timer *t = &p->tm;
         /* matching device: preserve the neighboring load and store order. */
         __asm__ volatile("");
-        p->tm.time -= D_00635488;
+        p->tm.time -= game_pictureTime;
         if (p->tm.time <= zero) {
-            func_00606638(t);
+            enemySpawn_releaseEnemy(t);
             p->tm.time = zero;
         }
     }
-    func_006066C8(p->fF0);
-    func_006067FC(p->f114);
+    EnemySpawn_AnimTimer_update(p->fF0);
+    EnemySpawn_TriggerWatcher_update(p->f114);
 }

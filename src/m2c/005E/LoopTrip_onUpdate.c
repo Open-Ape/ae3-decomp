@@ -9,38 +9,38 @@ typedef struct {
     s32 state;
 } LoopTrip;
 
-s32 func_0038003C(void *);
-f32 func_00380030(void *);
-f32 func_0037FE68(void *);
+s32 PathMotion_isStartAllowed(void *);
+f32 PathMotion_getSpeed(void *);
+f32 PathMotion_getLength(void *);
 void Timer_advance(f32 *, f32);
 f32 Timer_get(f32 *);
 void Timer_subtract(f32 *, f32);
 void Timer_set(f32 *, f32);
-void func_0037FAF0(void *, f32);
+void PathMotion_moveToTime(void *, f32);
 
 void LoopTrip_onUpdate(LoopTrip *p)
 {
     switch (p->state) {
     case 0:
-        if (func_0038003C(p->target))
+        if (PathMotion_isStartAllowed(p->target))
             p->state = 1;
         break;
     case 1: {
         f32 *timer = &p->value;
         f32 current;
-        Timer_advance(timer, func_00380030(p->target));
+        Timer_advance(timer, PathMotion_getSpeed(p->target));
         current = Timer_get(timer);
-        if (current > func_0037FE68(p->target)) {
-            Timer_subtract(timer, func_0037FE68(p->target));
+        if (current > PathMotion_getLength(p->target)) {
+            Timer_subtract(timer, PathMotion_getLength(p->target));
         } else if (Timer_get(timer) < 0.0f) {
             f32 adjusted;
             void *target = p->target;
             f32 sum = *timer;
-            sum += func_0037FE68(target);
+            sum += PathMotion_getLength(target);
             Timer_set(&adjusted, sum);
             p->value = adjusted;
         }
-        func_0037FAF0(p->target, p->value);
+        PathMotion_moveToTime(p->target, p->value);
         break;
     }
     }

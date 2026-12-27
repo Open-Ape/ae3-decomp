@@ -9,26 +9,26 @@ typedef struct { Blk32 *blk; char *name; } Slot;
 typedef struct { Slot *slots; s32 count; } SeqTab;
 typedef struct { u8 pad[0x1328]; SeqTab tab[42]; } SysData;
 
-extern s32 func_00252E1C(void);
-extern s32 func_00252C18(s32);
-extern s32 func_00252B3C(s32, void *, s32, s32);
-extern void func_0026DD4C(Obj16 *, s32);
-extern s32 func_0026D030(List *);
-extern void func_0026DF38(Obj16 *, void *, List *);
-extern s32 func_0026D120(List *);
-extern Entry *func_0026D214(List *, s32);
-extern s32 func_0026D0D0(List *);
-extern s32 func_0026DDC8(Obj16 *);
+extern s32 fileReader(void);
+extern s32 FileReader_getDefaultAllocator(s32);
+extern s32 FileReader_load(s32, void *, s32, s32);
+extern void PackageReader_construct(Obj16 *, s32);
+extern s32 PackageSection_construct(List *);
+extern void PackageReader_getSection(Obj16 *, void *, List *);
+extern s32 PackageSection_getCount(List *);
+extern Entry *PackageSection_getEntry(List *, s32);
+extern s32 PackageSection_destruct(List *);
+extern s32 PackageReader_destruct(Obj16 *);
 extern s32 strcmp(const char *, const char *);
 extern s32 strlen(const char *);
 extern char *strcpy(char *, const char *);
-extern void *func_0041B800(s32);
-extern void func_0041A3B0(void *);
-extern s32 func_001BE558(void *, s32, s32);
-extern s32 func_001BE3F0(void *);
-extern u8 *func_001BE408(void *, s32);
-extern s32 func_001BE854(void *);
-extern void *func_0036EDAC(s32 size, const char *file, const char *func);
+extern void *operator_new(s32);
+extern void operator_delete(void *);
+extern s32 ExdbAnimSequence_construct(void *, s32, s32);
+extern s32 ExdbAnimSequence_getRowCount(void *);
+extern u8 *ExdbAnimSequence_getRow(void *, s32);
+extern s32 ExdbAnimSequence_destruct(void *);
+extern void *MemoryManager_allocate(s32 size, const char *file, const char *func);
 extern char D_006D07F8[];
 extern char D_006D0818[];
 extern char D_006D0820[];
@@ -57,58 +57,58 @@ extern "C" void _ZN5enemy6System16loadAnimSequenceEv(void)
 
     size = 0;
     total = 0;
-    r = func_00252E1C();
-    func_0026DD4C(&a, func_00252B3C(r, D_006D07F8, func_00252C18(r), 0));
+    r = fileReader();
+    PackageReader_construct(&a, FileReader_load(r, D_006D07F8, FileReader_getDefaultAllocator(r), 0));
     for (i = 0; i < 42; i++) {
         seq[i] = 0;
-        func_0026D030(&list);
+        PackageSection_construct(&list);
         list.i = 0;
-        func_0026DF38(&a, D_006D0818, &list);
-        for (; !done(list, func_0026D120(&list)); list.i++) {
-            Entry *e = func_0026D214(&list, list.i);
+        PackageReader_getSection(&a, D_006D0818, &list);
+        for (; !done(list, PackageSection_getCount(&list)); list.i++) {
+            Entry *e = PackageSection_getEntry(&list, list.i);
             if (strcmp(e->name, D_0063DC60[i]) == 0) {
-                void *p = func_0041B800(4);
-                Entry *e1 = func_0026D214(&list, list.i);
-                Entry *e2 = func_0026D214(&list, list.i);
-                func_001BE558(p, e1->a8, e2->aC);
+                void *p = operator_new(4);
+                Entry *e1 = PackageSection_getEntry(&list, list.i);
+                Entry *e2 = PackageSection_getEntry(&list, list.i);
+                ExdbAnimSequence_construct(p, e1->a8, e2->aC);
                 seq[i] = p;
                 break;
             }
         }
-        func_0026D0D0(&list);
-        n = func_001BE3F0(seq[i]);
+        PackageSection_destruct(&list);
+        n = ExdbAnimSequence_getRowCount(seq[i]);
         total += n;
         size += n << 5;
         {
             s32 k;
             for (k = 0; k < n; k++) {
-                size += strlen((char *)func_001BE408(seq[i], k) + 0x20) + 1;
+                size += strlen((char *)ExdbAnimSequence_getRow(seq[i], k) + 0x20) + 1;
             }
         }
     }
-    buf = (u8 *)func_0036EDAC((total << 3) + size, D_006D0820, D_006D07C8);
+    buf = (u8 *)MemoryManager_allocate((total << 3) + size, D_006D0820, D_006D07C8);
     slot = (Slot *)buf;
     blk = (Blk32 *)(buf + (total << 3));
     str = (char *)(blk + total);
     for (i2 = 0; i2 < 42; i2++) {
-        n = func_001BE3F0(seq[i2]);
+        n = ExdbAnimSequence_getRowCount(seq[i2]);
         D_0063DD10.tab[i2].slots = slot;
         D_0063DD10.tab[i2].count = n;
         for (j = 0; j < n; j++) {
             slot->blk = blk;
             slot->name = str;
             slot++;
-            *blk++ = *(Blk32 *)func_001BE408(seq[i2], j);
-            strcpy(str, (char *)func_001BE408(seq[i2], j) + 0x20);
-            str += strlen((char *)func_001BE408(seq[i2], j) + 0x20) + 1;
+            *blk++ = *(Blk32 *)ExdbAnimSequence_getRow(seq[i2], j);
+            strcpy(str, (char *)ExdbAnimSequence_getRow(seq[i2], j) + 0x20);
+            str += strlen((char *)ExdbAnimSequence_getRow(seq[i2], j) + 0x20) + 1;
         }
         {
             void *p = seq[i2];
             if (p) {
-                func_001BE854(p);
-                func_0041A3B0(p);
+                ExdbAnimSequence_destruct(p);
+                operator_delete(p);
             }
         }
     }
-    func_0026DDC8(&a);
+    PackageReader_destruct(&a);
 }

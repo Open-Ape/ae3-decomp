@@ -13,7 +13,7 @@ struct Matrix {
     Vec position;
     Matrix() {}
 };
-extern "C" void func_0044BE94(struct HitList *) throw();
+extern "C" void EntityHitList_destruct(struct HitList *) throw();
 /* matching device: the calls are declared as not throwing; otherwise the hit list gets cleanup code around them. */
 struct Target : Entity {
     Target();
@@ -31,7 +31,7 @@ struct HitList {
     HitEntry *data;
     s32 count;
     u8 active;
-    ~HitList() { func_0044BE94(this); }
+    ~HitList() { EntityHitList_destruct(this); }
 };
 
 struct Ray {
@@ -44,15 +44,15 @@ extern "C" {
 extern s64 D_006A2F28;
 extern const s128 D_006FB5E0;
 extern const char D_006FB5F0[], D_006FB608[];
-Ray func_0028FFB0(s128, s128, void *, f32, s32, s32) throw();
-void func_002BD410(s128) throw();
+Ray LineHit_constructAnyRadius(s128, s128, void *, f32, s32, s32) throw();
+void mgsCamera_shake(s128) throw();
 /* matching device: the list is returned by value here; the definition takes its address as the first argument. */
-HitList func_0028552C(s128, f32, Entity *, s32) throw();
-void func_00441F40(Matrix *) throw();
+HitList FoundObjects_constructInSphere(s128, f32, Entity *, s32) throw();
+void Matrix_construct(Matrix *) throw();
 void Octaword_fromText(Name *, const char *) throw();
 /* matching device: the last vector is passed as floats and the result is unused here; the definition takes integers and returns a pointer. */
-void func_00165494(MGSMMissileHandle *, const Name *, s128, s128, Vec) throw();
-s32 func_0036252C(const Name *, s128, s32, s32, s32, s32, s32, f32) throw();
+void effects_playAlong(MGSMMissileHandle *, const Name *, s128, s128, Vec) throw();
+s32 sound_playAt(const Name *, s128, s32, s32, s32, s32, s32, f32) throw();
 void Entity_kill(Entity *) throw();
 }
 
@@ -95,27 +95,27 @@ static inline bool isDone(const MGSMMissileEntity *self) { return self->flags & 
 
 extern "C" void MGSMMissileEntity_interact(MGSMMissileEntity *self)
 {
-    Ray ray = func_0028FFB0((s128)self->previous, (s128)self->current, self->owner, 1.0f, 3, 0);
+    Ray ray = LineHit_constructAnyRadius(self->previous, self->current, self->owner, 1.0f, 3, 0);
     if (ray.found) {
-        self->current = (simd::Vector)setW(ray.position, 1.0f);
+        self->current = setW(ray.position, 1.0f);
         self->flags |= 1;
     }
     if (isDone(self)) {
         s64 serial = nextSerial();
-        func_002BD410((s128)self->current);
-        HitList hits = func_0028552C((s128)self->current, 20.0f, self, 4);
+        mgsCamera_shake(self->current);
+        HitList hits = FoundObjects_constructInSphere(self->current, 20.0f, self, 4);
         Matrix joint;
         Hit message;
         for (s32 i = 0; i < hits.count; i++) {
             Target *target = hits.data[i].target;
-            func_00441F40(&joint);
+            Matrix_construct(&joint);
             if (target != (Target *)self) {
                 target->getMatrix(D_006FB5E0, &joint);
                 s32 part = hits.data[i].part;
                 f32 strength = 20.0f;
                 Vec direction = normalized(sub(joint.position, self->current));
-                *(s128 *)&message.direction = (s128)direction;
-                *(s128 *)&message.position = (s128)self->current;
+                message.direction = (s128)direction;
+                message.position = (s128)(Vec &)self->current;
                 message.power = strength;
                 message.kind = 0;
                 message.serial = serial;
@@ -125,9 +125,9 @@ extern "C" void MGSMMissileEntity_interact(MGSMMissileEntity *self)
         MGSMMissileHandle effect;
         Name name;
         Octaword_fromText(&name, D_006FB5F0);
-        func_00165494(&effect, &name, (s128)self->current, pack(1.0f, 1.0f, 1.0f, 0.0f), axisY());
+        effects_playAlong(&effect, &name, self->current, pack(1.0f, 1.0f, 1.0f, 0.0f), axisY());
         Octaword_fromText(&name, D_006FB608);
-        func_0036252C(&name, (s128)self->current, 64, 64, 0, 0, 0, 1.0f);
+        sound_playAt(&name, self->current, 64, 64, 0, 0, 0, 1.0f);
         Entity_kill(self);
     }
 }

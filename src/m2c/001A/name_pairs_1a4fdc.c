@@ -48,7 +48,8 @@ extern Name D_00733F90[];
 extern Pair D_00733D10[];
 extern Pair D_00733F10[];
 
-void func_001A4FDC(int init, int priority)
+/* Builds shared joint, marker, effect and motion command names for the shield robot at initialization priority 65535. */
+void shieldRobot_initStatics(int init, int priority)
 {
     Name names[18];
     int skip = (priority ^ 65535) | (init ^ 1);

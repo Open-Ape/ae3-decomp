@@ -44,7 +44,8 @@ extern Name D_00733950;
 extern Pair D_007336F0[];
 extern Pair D_007338F0[];
 
-void func_001A1368(int init, int priority)
+/* Builds the shared names and motion command tables for PowerLoader when called with initialization priority 65535. */
+void powerLoader_initStatics(int init, int priority)
 {
     Name names[18];
     int skip = (priority ^ 65535) | (init ^ 1);

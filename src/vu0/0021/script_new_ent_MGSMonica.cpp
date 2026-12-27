@@ -47,8 +47,8 @@ extern char D_006E1ED8[];
 Key script_getName(void *, int, const char *, const char *);
 f32 script_getNumber(void *, int, const char *, f32);
 s128 *script_findPlacement(const Key *);
-void func_00441F40(Matrix *);
-Matrix *func_00359E74(Matrix *, s128);
+void Matrix_construct(Matrix *);
+Matrix *Matrix_fromQuaternion(Matrix *, s128);
 void MGSMonicaEntity_create(const Key *, s128, v4sf, v4sf, f32, f32, f32);
 }
 
@@ -77,8 +77,8 @@ extern "C" void script_new_ent_MGSMonica(void *state)
     s128 pos = p1[3];
     Matrix r;
     Matrix m;
-    func_00441F40(&m);
-    r = *func_00359E74(&m, pos);
+    Matrix_construct(&m);
+    r = *Matrix_fromQuaternion(&m, pos);
     v4sf v = r * MakeVec4(0, 0, 1.0f, 1.0f);
     v4sf dir = normalized(__builtin_mips5900_vsub(15, (v4sf)p3[2], (v4sf)p2[2], dir));
     f32 a = script_getNumber(state, 2, D_006E1EC0, 0);

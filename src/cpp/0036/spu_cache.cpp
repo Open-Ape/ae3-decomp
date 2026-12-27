@@ -1,7 +1,7 @@
 // ImplSpuCache::ImplSpuCache() (name from the game's own debug text at 0x007150E8) and the constructor of the class
 // that owns it, SpuCache::SpuCache(). The name of the latter is inferred: SpuCache is the class of
 // SpuCache::readGenieToIopCache, and its only member is this pointer. Member names are guesses from the functions
-// func_00369078 and func_00369310, which work with them.
+// SpuCache_updateLoad and SpuCache_updateExchange, which work with them.
 //
 // The cache holds sound data in IOP memory that takes turns with a part of the SPU's own memory. The two are exchanged
 // line by line through two small buffers, one in main memory and one in IOP memory.
@@ -10,7 +10,7 @@
 extern "C" {
 extern const char D_007150E8[]; /* "ImplSpuCache::ImplSpuCache()" */
 extern const char D_00715108[]; /* "ee_linebuff" */
-void *func_0036EDAC(u32 size, const char *name, const char *function) throw();
+void *MemoryManager_allocate(u32 size, const char *name, const char *function) throw();
 void *sceSifAllocSysMemory(int type, unsigned size, void *address) throw();
 }
 
@@ -42,7 +42,7 @@ struct ImplSpuCache {
     s32 loadChunk;
 
     ImplSpuCache() throw();
-    ~ImplSpuCache() throw(); /* func_005B8DC4 */
+    ~ImplSpuCache() throw(); /* ImplSpuCache_destruct */
 };
 
 class SpuCache {
@@ -77,7 +77,7 @@ ImplSpuCache::ImplSpuCache() throw()
     loadTransfer = 0;
     loadChunk = 0;
     iopData = sceSifAllocSysMemory(0, size, 0);
-    eeLine = func_0036EDAC(lineSize, D_00715108, D_007150E8);
+    eeLine = MemoryManager_allocate(lineSize, D_00715108, D_007150E8);
     iopLine = sceSifAllocSysMemory(0, lineSize, 0);
 }
 

@@ -1,5 +1,6 @@
 #include "game/entity/SaruCar2Entity.h"
 #include "m2c_ee_packed.h"
+#include "game/entity/parts.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 /* matching device: vf0 supplies the constant (0, 0, 0, 1). */
@@ -24,26 +25,25 @@ struct Motion {
     virtual f32 duration() = 0;
     virtual void sample(Key *, s32, f32) = 0;
 };
-struct Trigger { s32 id; bool on; };
 extern "C" {
-extern s128 D_007199D0;
-void func_005ECFA4(SaruCar2Entity *);
-void func_005EB374(SaruCar2Entity *);
-void func_005EBD88(SaruCar2Entity *);
-void func_005ECBDC(SaruCar2Entity *);
-void func_005DFC8C(void *, void *, s32);
-void func_00377EE8(void *);
-s128 func_0044BD3C(f32, f32, f32, f32);
-void func_00441F40(Matrix *);
-Matrix *func_0047DAE4(Matrix *, s128);
-Matrix *func_00359E74(Matrix *, s128);
-void func_00441F70(Matrix *, const Matrix *, const Matrix *);
-void func_005EC224(SaruCar2Entity *);
-void func_005EC584(SaruCar2Entity *);
-void func_005ECA18(SaruCar2Entity *);
-void func_005EBC30(SaruCar2EntityWheel *);
-void func_005EB838(SaruCar2Entity *);
-Entity *entities_find_0020B130(void *);
+extern s128 D_007199D0; /* "Trigger" */
+void SaruCar2Entity_advanceOnPath(SaruCar2Entity *);
+void SaruCar2Entity_findPlayerOnPath(SaruCar2Entity *);
+void SaruCar2Entity_controlSpeed(SaruCar2Entity *);
+void SaruCar2Entity_updateWreck(SaruCar2Entity *);
+void EntityModels_update(void *, void *, s32);
+void InfTransmitter_update(void *);
+s128 simd_Vector_make(f32, f32, f32, f32);
+void Matrix_construct(Matrix *);
+Matrix *Matrix_makeTranslation(Matrix *, s128);
+Matrix *Matrix_fromQuaternion(Matrix *, s128);
+void Matrix_multiply(Matrix *, const Matrix *, const Matrix *);
+void SaruCar2Entity_updateDrift(SaruCar2Entity *);
+void SaruCar2Entity_updateDamage(SaruCar2Entity *);
+void SaruCar2Entity_updateEngineSound(SaruCar2Entity *);
+void SaruCar2EntityWheel_update(SaruCar2EntityWheel *);
+void SaruCar2Entity_startTailLamps(SaruCar2Entity *);
+Entity *entities_find(void *);
 }
 
 static inline f32 wrap(f32 value, f32 period)
@@ -83,20 +83,20 @@ static inline void sample(SaruCar2Entity *self, Key *key)
 static inline Matrix translation(s128 p)
 {
     Matrix tmp;
-    func_00441F40(&tmp);
-    return *func_0047DAE4(&tmp, p);
+    Matrix_construct(&tmp);
+    return *Matrix_makeTranslation(&tmp, p);
 }
 static inline Matrix rotation(s128 q)
 {
     Matrix tmp;
-    func_00441F40(&tmp);
-    return *func_00359E74(&tmp, q);
+    Matrix_construct(&tmp);
+    return *Matrix_fromQuaternion(&tmp, q);
 }
 static inline Matrix product(const Matrix &a, const Matrix &b)
 {
     Matrix r;
-    func_00441F40(&r);
-    func_00441F70(&r, &a, &b);
+    Matrix_construct(&r);
+    Matrix_multiply(&r, &a, &b);
     return r;
 }
 
@@ -104,29 +104,29 @@ extern "C" void SaruCar2Entity_update(SaruCar2Entity *self)
 {
     Key key;
     self->updates++;
-    func_005ECFA4(self);
-    func_005EB374(self);
+    SaruCar2Entity_advanceOnPath(self);
+    SaruCar2Entity_findPlayerOnPath(self);
     if (self->active)
-        func_005EBD88(self);
+        SaruCar2Entity_controlSpeed(self);
     else
-        func_005ECBDC(self);
-    func_005DFC8C(self->modelsBegin, self->modelsEnd, 0);
-    func_00377EE8(self->transmitter);
+        SaruCar2Entity_updateWreck(self);
+    EntityModels_update(self->modelsBegin, self->modelsEnd, 0);
+    InfTransmitter_update(self->transmitter);
     sample(self, &key);
     s128 p = key.pos;
     Vec4 start(p);
-    s128 q = func_0044BD3C(key.quat[0], key.quat[1], key.quat[2], key.quat[3]);
+    s128 q = simd_Vector_make(key.quat[0], key.quat[1], key.quat[2], key.quat[3]);
     *(Matrix *)self->transform = product(translation(p), rotation(q));
     Vec4 landed, current;
-    func_005EC224(self);
-    func_005EC584(self);
-    func_005ECA18(self);
+    SaruCar2Entity_updateDrift(self);
+    SaruCar2Entity_updateDamage(self);
+    SaruCar2Entity_updateEngineSound(self);
     if (self->groundKnown) {
-        *(s128 *)&self->velocity = add(*(s128 *)&self->velocity, m2c_ee_vec4_bits(0.0f, -0.15f, 0.0f, 0.0f));
-        Entity *object = entities_find_0020B130(&self->settings.jumpTrigger);
+        self->velocity = add(self->velocity, m2c_ee_vec4_bits(0.0f, -0.15f, 0.0f, 0.0f));
+        Entity *object = entities_find(&self->settings.jumpTrigger);
         u8 on;
         if (object) {
-            Trigger *trigger = (Trigger *)object->query(D_007199D0);
+            TriggerPart *trigger = (TriggerPart *)object->query(D_007199D0);
             if (trigger) {
                 __asm__ volatile(""); /* matching device: preserve the null-test branch direction. */
                 on = trigger->on;
@@ -138,18 +138,18 @@ extern "C" void SaruCar2Entity_update(SaruCar2Entity *self)
         }
         if (on) {
             sample(self, &key);
-            s128 pos = *(s128 *)&self->drawPosition;
-            *(s128 *)&self->velocity = (s128)unit;
+            s128 pos = self->drawPosition;
+            self->velocity = unit;
             s128 p = key.pos;
             landed.q = p;
-            *(s128 *)&self->drawPosition = setY(pos, getY(pos) + (getY(p) - getY(pos)) * 0.1428571343f);
+            self->drawPosition = setY(pos, getY(pos) + (getY(p) - getY(pos)) * 0.1428571343f);
         } else {
-            s128 v = *(s128 *)&self->velocity;
-            s128 p = *(s128 *)&self->drawPosition = add(*(s128 *)&self->drawPosition, v);
-            f32 floor = getY((s128)self->ground);
+            s128 v = self->velocity;
+            s128 p = self->drawPosition = add(self->drawPosition, v);
+            f32 floor = getY(self->ground);
             if (less(getY(p), floor)) {
-                *(s128 *)&self->drawPosition = setY(p, floor);
-                *(s128 *)&self->velocity = setY(v, getY(v) * -0.5f);
+                self->drawPosition = setY(p, floor);
+                self->velocity = setY(v, getY(v) * -0.5f);
             }
         }
     }
@@ -157,9 +157,9 @@ extern "C" void SaruCar2Entity_update(SaruCar2Entity *self)
     {
         s128 p = key.pos;
         current.q = p;
-        *(s128 *)&self->position = *(s128 *)&self->drawPosition = m2c_ee_vec4_bits(getX(p), getY(*(s128 *)&self->drawPosition), getZ(p), 1.0f);
+        self->position = self->drawPosition = m2c_ee_vec4_bits(getX(p), getY(self->drawPosition), getZ(p), 1.0f);
     }
     for (s32 i = 0; i < 4; i++)
-        func_005EBC30(&self->wheels[i]);
-    func_005EB838(self);
+        SaruCar2EntityWheel_update(&self->wheels[i]);
+    SaruCar2Entity_startTailLamps(self);
 }

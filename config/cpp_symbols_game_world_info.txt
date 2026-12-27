@@ -1,0 +1,28 @@
+// The methods of WorldInfoParser and of its base class XmlReader (src/game/game/world_info.cpp).
+_ZN15WorldInfoParserD0Ev = 0x0052308C; // type:func
+_ZN15WorldInfoParser12startElementEPKcPS1_ = 0x005230E4; // type:func
+_ZN15WorldInfoParser10endElementEPKc = 0x005231B8; // type:func
+_ZN15WorldInfoParser20retrieveStageElementEPPKc = 0x00523374; // type:func
+_ZN15WorldInfoParser19retrieveAreaElementEPPKc = 0x005235B8; // type:func
+_ZN9XmlReaderC2Ev = 0x0036C1F8; // type:func
+_ZN9XmlReaderC1Ev = 0x0036C280; // type:func
+_ZN9XmlReaderD2Ev = 0x0036C308; // type:func
+_ZN9XmlReaderD1Ev = 0x0036C33C; // type:func
+_ZN9XmlReaderD0Ev = 0x0036C370; // type:func
+_ZN9XmlReader5parseEPKcii = 0x0036C3B4; // type:func
+_ZN9XmlReader12startElementEPKcPS1_ = 0x005B9948; // type:func
+_ZN9XmlReader10endElementEPKc = 0x0050CDB4; // type:func
+_ZN9XmlReader13characterDataEPKci = 0x004D9EAC; // type:func
+_ZN9XmlReader7commentEPKc = 0x0049A6B8; // type:func
+_ZN9XmlReader9otherTextEPKci = 0x0049A6C0; // type:func
+_ZTV9XmlReader = 0x006B40C0; // type:data
+// The maps of WorldInfo and their base class NameMap (include/game/name32_map.h).
+_ZN7NameMapC2Ev = 0x0036D498; // type:func
+_ZN7NameMapD2Ev = 0x0036D5A8; // type:func
+_ZN7NameMap3addERKN4simd8OctawordEPv = 0x0036D610; // type:func
+_ZN7NameMap4findERKN4simd8OctawordE = 0x0036D6F4; // type:func
+_ZN7NameMap5clearEv = 0x0036D7FC; // type:func
+_ZN9NameMapOfI9StageInfoEC1Ev = 0x00523008; // type:func
+_ZN9NameMapOfI8AreaInfoEC1Ev = 0x0052301C; // type:func
+_ZN9NameMapOfI8AreaInfoED1Ev = 0x0052322C; // type:func
+_ZN9WorldInfo5clearEv = 0x00523030; // type:func

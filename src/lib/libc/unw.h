@@ -36,8 +36,8 @@ typedef struct UnwAccu {
 
 extern s32 get_cie_encoding(void *cie);
 extern u32 base_from_object(u8 enc, UnwObj *ob);
-extern u32 size_of_encoded_value_00426E38(u8 enc);
-extern const u8 *read_encoded_value_with_base_00426F30(u8 enc, u32 base, const u8 *p, u32 *val);
+extern u32 size_of_encoded_value_fde(u8 enc);
+extern const u8 *read_encoded_value_with_base_fde(u8 enc, u32 base, const u8 *p, u32 *val);
 
 static inline void *unw_get_cie(UnwFde *f)
 {

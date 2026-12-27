@@ -1,19 +1,20 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/entity/DebugEntity.h"
 
-M2C_UNK func_00252C38(s32);
-s32 func_00252E1C();
-M2C_UNK func_002801EC(s32, s32);
-s32 func_00281870();
-s32 func_00281994(s32);
-M2C_UNK func_005D3DEC(void *);
+M2C_UNK FileReader_endPreload(s32);
+s32 fileReader();
+M2C_UNK Scene_deleteModel(s32, s32);
+s32 getSceneManager();
+s32 SceneManager_getFirst(s32);
+M2C_UNK DebugTrigger_destruct(void *);
 extern M2C_UNK Entity_vtable;
 extern M2C_UNK DebugEntity_vtable;
 
-void DebugEntity_destruct(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &DebugEntity_vtable;
-    func_00252C38(func_00252E1C());
-    func_002801EC(func_00281994(func_00281870()), M2C_FIELD(arg0, s32 *, 0x180));
-    func_005D3DEC(arg0 + 0x58);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &Entity_vtable;
+void DebugEntity_destruct(DebugEntity *self) {
+    self->vtable = &DebugEntity_vtable;
+    FileReader_endPreload(fileReader());
+    Scene_deleteModel(SceneManager_getFirst(getSceneManager()), (s32)self->model);
+    DebugTrigger_destruct((u8 *)self + 0x58);
+    self->vtable = &Entity_vtable;
 }

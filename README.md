@@ -16,7 +16,8 @@ code as the game's executable. One source tree serves the American, the European
 You! 3*). Part of [Open-Ape](https://github.com/Open-Ape).
 
 The decompilation is the base for a native PC port, [ae3-port](https://github.com/Open-Ape/ae3-port), in the style of
-OpenGOAL and OpenRAC: the game's own code compiled for PC with its own renderer, no emulation. It is in early development.
+OpenGOAL and OpenRAC: the game's own code compiled for PC with its own renderer, no emulation. An early version of it can
+be played from the beginning to the end.
 
 > **Warning.** This repository contains no game data, executables, disc images or proprietary toolchains. You need your
 > own copy of the game. Read [LEGAL.md](LEGAL.md) before contributing.
@@ -33,8 +34,8 @@ Every function of the game is matched, in all three versions.
 
 ### Names
 
-Matching is done; giving the functions real names is the main work now. A function without one is called after its NTSC-U
-address (`func_0021AFB8`).
+Every function has a name now. Each stands in [config/symbol_addrs.txt](config/symbol_addrs.txt), with the reason for it
+where the name is ours.
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="docs/progress/names-dark.svg">
@@ -42,8 +43,10 @@ address (`func_0021AFB8`).
 </picture>
 
 The names come from the game itself where it shows them: 310 classes are called what the original program calls them
-([docs/game/classes.md](docs/game/classes.md) gives the reason for each). The others say what a function does.
-[docs/contributing/style.md](docs/contributing/style.md#names) explains how to add one.
+([docs/game/classes.md](docs/game/classes.md) gives the reason for each). Libraries with a public source have the names of
+that source. The others are ours and say what a function does. No compiler can check them as it checks the bytes, so some
+will be wrong. If you find a better one, [docs/contributing/style.md](docs/contributing/style.md#names) explains how to
+change it. Variables, fields and arguments still have many placeholders.
 
 The game was written in several hundred source files, one for the net, one for the pink boss, one for the pause menu. 486
 of them can still be told apart in the executable ([docs/game/files.md](docs/game/files.md)). The areas above come from
@@ -53,12 +56,12 @@ read it. How far that is:
 <!-- readability -->
 | The game's own code | Now | Of | Share |
 |---|---:|---:|---:|
-| Functions with a real name | 2,320 | 23,250 | 10.0 % |
-| Files of the original that are together again | 0 | 486 | 0.0 % |
-| Functions in these files | 0 | 23,250 | 0.0 % |
-| C++ classes with a real name | 216 | 665 | 32.5 % |
-| Placeholders of the decompiler that are left | 157,799 |  |  |
-| Matching devices that are left | 17,290 |  |  |
+| Functions with a real name | 23,250 | 23,250 | 100.0 % |
+| Files of the original that are together again | 167 | 486 | 34.4 % |
+| Functions in these files | 10,324 | 23,250 | 44.4 % |
+| C++ classes with a real name | 1,236 | 1,251 | 98.8 % |
+| Placeholders of the decompiler that are left | 72,199 |  |  |
+| Matching devices that are left | 11,235 |  |  |
 <!-- /readability -->
 
 ### What the numbers mean
@@ -81,8 +84,8 @@ What the numbers do not say:
 - **Types.** Many structs and variables still have the placeholders of the decompiler. Making the sources readable is the
   goal of the present work ([docs/ROADMAP.md](docs/ROADMAP.md)).
 - **Help for the compiler.** Many functions match only with a *matching device* in the source (a register pin, an empty
-  asm statement, a volatile access; marked in about 4,500 of 21,100 source files) or with an extra compiler option for
-  their folder (about 1,350 functions). Some vector routines are one asm block that follows the retail instructions. See
+  asm statement, a volatile access; marked in about 2,800 of 11,600 source files) or with an extra compiler option for
+  their folder (about 1,000 functions). Some vector routines are one asm block that follows the retail instructions. See
   [docs/contributing/vu0_and_128bit.md](docs/contributing/vu0_and_128bit.md) and [src/README.md](src/README.md).
 
 Most of the game's own code was built with Sony's EE GCC 3.2 at `-Os`, the libraries with four other EE GCC releases
@@ -132,7 +135,7 @@ check the game's own code with `tools/check_one.sh`. Where to get them, the pack
 
 ## Contributing
 
-Start with [CONTRIBUTING.md](CONTRIBUTING.md). The work that is left is on names, types, headers and data
+Start with [CONTRIBUTING.md](CONTRIBUTING.md). The work that is left is on types, headers and data
 ([docs/ROADMAP.md](docs/ROADMAP.md)). All docs are listed in [docs/README.md](docs/README.md). Questions and discussion:
 [Discord](https://discord.gg/NeUzz78wzC). Keep the build matching retail. Never commit game images, extracted game data,
 disassembly or proprietary compiler binaries.
@@ -140,8 +143,8 @@ disassembly or proprietary compiler binaries.
 ## Related projects and credits
 
 - [reape3](https://github.com/Open-Ape/reape3), also part of Open-Ape: an experimental static recompilation that runs
-  the game's original program on a model of the console. It is used as a research tool; the planned port does not build
-  on it.
+  the game's original program on a model of the console. It is used as a research tool; the port does not build on
+  it.
 - [OpenRAC](https://github.com/OpenRAC), whose Ratchet & Clank decompilations show how a project like this can be
   organised.
 - [AutoMoo](https://github.com/AutoMoo) contributed newlib and GCC's libraries from their original sources, game

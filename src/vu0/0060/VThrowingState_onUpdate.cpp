@@ -48,22 +48,22 @@ extern const Name D_0071C270; /* Mech_PunchGar_Normal_Shoot */
 extern const Name D_0071C290; /* Mech_PunchGar_Guide_Hit */
 extern const char D_0071C2B0[]; /* rope.se_fire_tune */
 extern const char D_0071C230[]; /* VWaitingForTouchState */
-extern const char VWaitingForTouchState_006B6B10_vtable[];
-s32 func_00362178(const Name &);
-s32 func_0037052C(s32);
-void *func_003704E8(s32);
-s32 func_00384444(void *, const char *);
-void func_0035C44C(void *, s32);
+extern const char Rope_VWaitingForTouchState_vtable[];
+s32 sound_play(const Name &);
+s32 SHandle_isAlive(s32);
+void *SHandle_h2p(s32);
+s32 TrapConfig_getInteger(void *, const char *);
+void SoundEffect_setPitch(void *, s32);
 void Timer_advance(f32 *, f32);
 f32 Timer_clamp(f32 *, f32, f32);
 f32 Timer_get(f32 *);
 void Timer_set(f32 *, f32);
 f32 fastSin(f32);
-void func_0060AC40(Chain *);
-void func_0060AA94(Chain *);
+void RopeEntity_simulatePoints(Chain *);
+void RopeEntity_easePointsToSegments(Chain *);
 void Octaword_fromText(Name *, const char *);
 void EntityState_construct_base(EntityState *, const Name &);
-void func_003781D0(VThrowingState *, EntityState *);
+void EntityState_changeTo(VThrowingState *, EntityState *);
 }
 
 /* matching device: s128 values keep the blended position in a general register across the sine call. */
@@ -94,15 +94,15 @@ extern "C" void VThrowingState_onUpdate(VThrowingState *self)
     if (!self->started) {
         if (self->owner->audible) {
             Name name = D_0071C270;
-            s32 handle = func_00362178(name);
-            if ((u8)func_0037052C(handle)) {
-                void *sound = func_003704E8(handle);
-                func_0035C44C(sound, func_00384444(D_00699A00, D_0071C2B0));
+            s32 handle = sound_play(name);
+            if ((u8)SHandle_isAlive(handle)) {
+                void *sound = SHandle_h2p(handle);
+                SoundEffect_setPitch(sound, TrapConfig_getInteger(D_00699A00, D_0071C2B0));
             }
             name = D_0071C290;
-            handle = func_00362178(name);
-            if ((u8)func_0037052C(handle))
-                func_0035C44C(func_003704E8(handle), 500);
+            handle = sound_play(name);
+            if ((u8)SHandle_isAlive(handle))
+                SoundEffect_setPitch(SHandle_h2p(handle), 500);
         }
         self->started = true;
     }
@@ -123,18 +123,18 @@ extern "C" void VThrowingState_onUpdate(VThrowingState *self)
     Chain *owner = self->owner;
     if (time < duration + owner->settleTime) {
         for (s32 i = 0; i < 3; ++i)
-            func_0060AC40(self->owner);
+            RopeEntity_simulatePoints(self->owner);
     } else {
-        func_0060AA94(owner);
+        RopeEntity_easePointsToSegments(owner);
         if (Timer_get(&self->timer) > duration + self->owner->endTime) {
             EntityState *next = (EntityState *)::operator new(sizeof(EntityState));
             Name name;
             Octaword_fromText(&name, D_0071C230);
             EntityState_construct_base(next, name);
-            next->table = VWaitingForTouchState_006B6B10_vtable;
+            next->table = Rope_VWaitingForTouchState_vtable;
             Timer_set(&next->timer, 0.0f);
             next->active = false;
-            func_003781D0(self, next);
+            EntityState_changeTo(self, next);
         }
     }
 }

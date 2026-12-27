@@ -22,16 +22,16 @@ struct Node {
 };
 
 extern "C" {
-s128 func_005F76D0(Node *);
-Matrix func_005F710C(Node *) throw();
-void func_00441F40(void *);
-void func_00441F70(Matrix *, const Matrix *, const Matrix *);
+s128 FloatFlorePlugin_getSinkOffset(Node *);
+Matrix FloatFlorePlugin_getTilt(Node *) throw();
+void Matrix_construct(void *);
+void Matrix_multiply(Matrix *, const Matrix *, const Matrix *);
 }
 
 static inline Matrix Translate(s128 t)
 {
     Rows m;
-    func_00441F40(&m);
+    Matrix_construct(&m);
     v4sf w;
     w = __builtin_mips5900_vmove(7, (v4sf)t, w);
     w = __builtin_mips5900_vmove(8, vz, w);
@@ -50,7 +50,7 @@ static inline Matrix Translate(s128 t)
 static inline Matrix Identity()
 {
     Rows m;
-    func_00441F40(&m);
+    Matrix_construct(&m);
     v2di zero = (v2di)(__int128_t)0;
     v2di last = __builtin_mips5900_pcpyud(zero, (v2di)__builtin_mips5900_prot3w((v4si)vz));
     s128 y = (s128)__builtin_mips5900_pcpyud(last, zero);
@@ -66,14 +66,15 @@ static inline Matrix Identity()
 
 static inline void Mul(Matrix *out, const Matrix &a, const Matrix &b)
 {
-    func_00441F40(out);
-    func_00441F70(out, &a, &b);
+    Matrix_construct(out);
+    Matrix_multiply(out, &a, &b);
 }
 
-extern "C" Matrix *func_005F6FB0(Matrix *out, Node *self)
+/* Extra movement of a floating platform: how deep it lies and how far it is tilted. */
+extern "C" Matrix *FloatFlorePlugin_getMatrix(Matrix *out, Node *self)
 {
-    Matrix position = self->positionSource ? Translate(func_005F76D0(self)) : Identity();
-    Matrix rotation = self->rotationSource ? func_005F710C(self) : Identity();
+    Matrix position = self->positionSource ? Translate(FloatFlorePlugin_getSinkOffset(self)) : Identity();
+    Matrix rotation = self->rotationSource ? FloatFlorePlugin_getTilt(self) : Identity();
     Mul(out, position, rotation);
     return out;
 }

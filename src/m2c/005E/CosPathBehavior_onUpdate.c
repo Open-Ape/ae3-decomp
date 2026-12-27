@@ -4,10 +4,10 @@
 f32 fastCos(f32);
 void Timer_set(void *, f32);
 f32 Timer_get();
-void func_0037A6FC(void *, f32);
+void Timer_wrap(void *, f32);
 void Timer_advance(void *, f32);
-void func_0037FAF0(s32, f32);
-f32 func_0037FE68();
+void PathMotion_moveToTime(s32, f32);
+f32 PathMotion_getLength();
 
 void CosPathBehavior_onUpdate(void *arg0) {
     u8 sp[0x10] __attribute__((aligned(16)));
@@ -20,6 +20,6 @@ void CosPathBehavior_onUpdate(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x48) = (f32) (fastCos(Timer_get(temp_s1) * 0.125f) * 0.03f);
     Timer_set((sp + 0x0), Timer_get(temp_s2) + M2C_FIELD(arg0, f32 *, 0x48));
     M2C_FIELD(arg0, f32 *, 0x44) = M2C_FIELD(sp, f32 *, 0x0);
-    func_0037A6FC(temp_s2, func_0037FE68(M2C_FIELD(arg0, s32 *, 0x14)));
-    func_0037FAF0(M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(arg0, f32 *, 0x44));
+    Timer_wrap(temp_s2, PathMotion_getLength(M2C_FIELD(arg0, s32 *, 0x14)));
+    PathMotion_moveToTime(M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(arg0, f32 *, 0x44));
 }

@@ -1,0 +1,8 @@
+#include "common.h"
+#include "m2c_macros.h"
+
+/* Returns the 16-byte record of one of the entries below the first child of a record of type 71 (purpose open) by its
+ * number, which is not checked. */
+s32 I3dNode_type71_getChild0Item(void *arg0, s32 arg1) {
+    return M2C_FIELD(M2C_FIELD(arg0, void **, 8), s32 *, 8) + (arg1 * 0x10);
+}

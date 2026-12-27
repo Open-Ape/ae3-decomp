@@ -18,11 +18,11 @@ extern s32 D_00646A70[11][11];
 extern f32 D_00646938[];
 extern f32 D_006469A0[];
 
-s32 func_001F6F14(void *, s32 *);
-f32 func_001F7074(void *, s32, f32);
-f32 func_001F713C(void *, s32, f32);
-f32 func_001F7204(void *, s32, f32);
-f32 func_001F72A0(void *, f32 *, s32, s32);
+s32 FortuneReading_getBirthNumber(void *, s32 *);
+f32 FortuneReading_getPhysicalLevel(void *, s32, f32);
+f32 FortuneReading_getEmotionalLevel(void *, s32, f32);
+f32 FortuneReading_getIntellectualLevel(void *, s32, f32);
+f32 FortuneReading_rateBiorhythm(void *, f32 *, s32, s32);
 
 /* matching device: the retail schedule shows abs.s issued as an opaque instruction, not as the fabsf built-in. */
 static inline f32 AbsF(f32 x)
@@ -32,17 +32,19 @@ static inline f32 AbsF(f32 x)
     return r;
 }
 
-void func_001F74D0(MatchReading *self)
+/* Calculates how well two persons fit together today, 0 to 100 percent, and the three numbers that select the text of
+ * the result. */
+void FortuneReading_calculateMatch(MatchReading *self)
 {
     s32 a, b, i;
     f32 sum, wave_a, wave_b;
 
-    a = func_001F6F14(self, self->birth_a);
+    a = FortuneReading_getBirthNumber(self, self->birth_a);
     if (a == 11)
         a = 9;
     if (a == 22)
         a = 10;
-    b = func_001F6F14(self, self->birth_b);
+    b = FortuneReading_getBirthNumber(self, self->birth_b);
     if (b == 11)
         b = 9;
     if (b == 22)
@@ -55,21 +57,21 @@ void func_001F74D0(MatchReading *self)
     else
         self->affinity = 9 - D_00646A70[a][b];
 
-    sum = func_001F72A0(self, D_00646938, 0, 0);
-    sum += func_001F72A0(self, D_00646938, 0, 1);
-    sum += func_001F72A0(self, D_00646938, 0, 2);
-    sum += func_001F72A0(self, D_00646938, 1, 0);
-    sum += func_001F72A0(self, D_00646938, 1, 1);
-    sum += func_001F72A0(self, D_00646938, 1, 2);
+    sum = FortuneReading_rateBiorhythm(self, D_00646938, 0, 0);
+    sum += FortuneReading_rateBiorhythm(self, D_00646938, 0, 1);
+    sum += FortuneReading_rateBiorhythm(self, D_00646938, 0, 2);
+    sum += FortuneReading_rateBiorhythm(self, D_00646938, 1, 0);
+    sum += FortuneReading_rateBiorhythm(self, D_00646938, 1, 1);
+    sum += FortuneReading_rateBiorhythm(self, D_00646938, 1, 2);
     sum *= 0.16666666f;
 
-    wave_a = func_001F7074(self, 0, 0.0f);
-    wave_a += func_001F7204(self, 0, 0.0f);
-    wave_a += func_001F713C(self, 0, 0.0f);
+    wave_a = FortuneReading_getPhysicalLevel(self, 0, 0.0f);
+    wave_a += FortuneReading_getIntellectualLevel(self, 0, 0.0f);
+    wave_a += FortuneReading_getEmotionalLevel(self, 0, 0.0f);
     wave_a *= 0.3333333f;
-    wave_b = func_001F7074(self, 1, 0.0f);
-    wave_b += func_001F7204(self, 1, 0.0f);
-    wave_b += func_001F713C(self, 1, 0.0f);
+    wave_b = FortuneReading_getPhysicalLevel(self, 1, 0.0f);
+    wave_b += FortuneReading_getIntellectualLevel(self, 1, 0.0f);
+    wave_b += FortuneReading_getEmotionalLevel(self, 1, 0.0f);
     wave_b *= 0.3333333f;
 
     sum += 1.0f - AbsF(wave_a - wave_b);
@@ -82,24 +84,24 @@ void func_001F74D0(MatchReading *self)
 
     self->advice_kind = -1;
     for (i = 0; i < 3; i++) {
-        if (func_001F72A0(self, D_006469A0, 1, i) == 7.0f) {
+        if (FortuneReading_rateBiorhythm(self, D_006469A0, 1, i) == 7.0f) {
             self->advice_kind = i;
             break;
         }
     }
     if (self->advice_kind == -1) {
-        if (AbsF(func_001F7074(self, 1, 0.5f)) >= AbsF(func_001F713C(self, 1, 0.5f))) {
-            if (AbsF(func_001F7074(self, 1, 0.5f)) >= AbsF(func_001F7204(self, 1, 0.5f)))
+        if (AbsF(FortuneReading_getPhysicalLevel(self, 1, 0.5f)) >= AbsF(FortuneReading_getEmotionalLevel(self, 1, 0.5f))) {
+            if (AbsF(FortuneReading_getPhysicalLevel(self, 1, 0.5f)) >= AbsF(FortuneReading_getIntellectualLevel(self, 1, 0.5f)))
                 self->advice_kind = 0;
             else
                 self->advice_kind = 2;
         } else {
-            if (AbsF(func_001F713C(self, 1, 0.0f)) >= AbsF(func_001F7204(self, 1, 0.0f)))
+            if (AbsF(FortuneReading_getEmotionalLevel(self, 1, 0.0f)) >= AbsF(FortuneReading_getIntellectualLevel(self, 1, 0.0f)))
                 self->advice_kind = 1;
             else
                 self->advice_kind = 2;
         }
     }
-    self->advice_a = (s32)func_001F72A0(self, D_006469A0, 0, self->advice_kind);
-    self->advice_b = (s32)func_001F72A0(self, D_006469A0, 1, self->advice_kind);
+    self->advice_a = (s32)FortuneReading_rateBiorhythm(self, D_006469A0, 0, self->advice_kind);
+    self->advice_b = (s32)FortuneReading_rateBiorhythm(self, D_006469A0, 1, self->advice_kind);
 }

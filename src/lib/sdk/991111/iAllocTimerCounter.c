@@ -22,10 +22,10 @@ typedef struct {
     Counter *free;
 } TimerState;
 
-extern TimerState D_006A2E20;
+extern TimerState g_Timer;
 
 s32 iAllocTimerCounter(void) {
-    TimerState *t = &D_006A2E20;
+    TimerState *t = &g_Timer;
     Counter *c = t->free;
 
     if (c == 0) {

@@ -1,6 +1,7 @@
 /* matching device: -funsafe-math-optimizations selects the EE rsqrt.s for distance over square root. */
 #include "game/entity/BarEntity.h"
 #include "m2c_ee_packed.h"
+#include "game/entity/parts.h"
 
 /* matching device: -mvu0-use-vf1-vf31 enables the vector products and the identity basis. */
 typedef float Vec __attribute__((vector_size(16)));
@@ -20,15 +21,15 @@ struct Rows { s128 x, y, z, w; };
 struct Entry { Vec4 pos; s128 dir, scale; Rows matrix; };
 
 struct Matrix;
-extern "C" void func_00441F40(Matrix *);
+extern "C" void Matrix_construct(Matrix *);
 struct Matrix {
     s128 x, y, z, w;
-    Matrix() { func_00441F40(this); }
+    Matrix() { Matrix_construct(this); }
     Matrix(const Matrix &m) { x = m.x; y = m.y; z = m.z; w = m.w; }
     void set(const Matrix &m) { x = m.x; y = m.y; z = m.z; w = m.w; }
 };
 
-extern "C" s128 func_0044BD3C(f32, f32, f32, f32);
+extern "C" s128 simd_Vector_make(f32, f32, f32, f32);
 
 static inline Matrix Unit()
 {
@@ -59,24 +60,18 @@ struct Swing {
     Swing()
     {
         value = 0.0f;
-        from = to = current = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
+        from = to = current = simd_Vector_make(0.0f, 0.0f, 0.0f, 1.0f);
         matrix.set(Unit());
     }
-};
-
-struct State {
-    Swing swing;
-    bool enabled, active;
-    f32 range, speed;
 };
 
 extern "C" {
 extern const s128 D_00715AD0, D_00715AE0;
 Entity *getPlayer();
-Vec func_00371994(Swing *, f32, f32);
+Vec BarPart_moveTo(Swing *, f32, f32);
 void Timer_set(f32 *, f32);
-s32 func_0037A8AC(Entity *);
-Entity *func_0037D348();
+s32 entity_existsAndIsPlayer(Entity *);
+Entity *getTrapSingle();
 }
 
 static inline s128 MakeVec4(f32 x, f32 y, f32 z, f32 w)
@@ -125,7 +120,7 @@ struct Timer {
 
 extern "C" void BarEntity_onTouch(BarEntity *self, Entity *actor, s32, s32 message)
 {
-    if (func_0037A8AC(actor)) {
+    if (entity_existsAndIsPlayer(actor)) {
         if (message == 100 || message == 101)
             self->blockTime = Timer(self->blockLength).value;
         if (message == 101)
@@ -142,15 +137,15 @@ extern "C" void BarEntity_onTouch(BarEntity *self, Entity *actor, s32, s32 messa
             swing.from = ((Entry &)self->lower).pos.q;
             swing.to = ((Entry &)self->upper).pos.q;
             swing.value = self->gripRatio;
-            func_00371994(&swing, self->gripRatio, 3.14159274f);
+            BarPart_moveTo(&swing, self->gripRatio, 3.14159274f);
             swing.owner.set(self);
-            State *state = (State *)actor->query(D_00715AD0);
-            if (state && !state->enabled) {
-                state->swing = swing;
-                state->active = true;
-                if (func_0037D348()) {
-                    Entity *tracker = func_0037D348();
-                    state->speed = *(f32 *)tracker->query(D_00715AE0);
+            BarPart *bar = (BarPart *)actor->query(D_00715AD0);
+            if (bar && !bar->held) {
+                *(Swing *)bar = swing;
+                bar->near = true;
+                if (getTrapSingle()) {
+                    Entity *tracker = getTrapSingle();
+                    bar->touchTime = ((TrapTrackerPart *)tracker->query(D_00715AE0))->time;
                 }
             }
         }

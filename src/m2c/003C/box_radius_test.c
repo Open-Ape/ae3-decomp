@@ -1,8 +1,8 @@
 typedef float Vector[4] __attribute__((aligned(16)));
-extern int func_003C2108(const Vector, const Vector, const Vector);
+extern int i3d_testBoxSphereAlongLine(const Vector, const Vector, const Vector);
 
 /* The fourth component of start supplies the radius around the box. */
-int func_003C2050(const Vector start, const Vector direction, const Vector extent)
+int i3d_testBoxSphereAlongRay(const Vector start, const Vector direction, const Vector extent)
 {
     Vector gap, product;
     register float radius asm("$f1") = start[3];
@@ -32,5 +32,5 @@ int func_003C2050(const Vector start, const Vector direction, const Vector exten
     if ((gx > radius && px >= 0) ||
         (gy > radius && py >= 0) ||
         (gz > radius && pz >= 0)) return 0;
-    return func_003C2108(start, direction, extent);
+    return i3d_testBoxSphereAlongLine(start, direction, extent);
 }

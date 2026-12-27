@@ -1,19 +1,19 @@
 #include "common.h"
-#include "m2c_macros.h"
+#include "game/entity/MGSRadarEntity.h"
 
-s32 func_002EB150(void);
+s32 mgsStage_getAlertState(void);
 
-void MGSRadarEntity_update(void *arg0) {
-    if (func_002EB150() == 2) {
-        M2C_FIELD(arg0, s32 *, 0xFC) += 8;
-        if (M2C_FIELD(arg0, s32 *, 0xFC) > 128) {
-            M2C_FIELD(arg0, s32 *, 0xFC) = 128;
+void MGSRadarEntity_update(MGSRadarEntity *self) {
+    if (mgsStage_getAlertState() == 2) {
+        self->darkness += 8;
+        if (self->darkness > 128) {
+            self->darkness = 128;
         }
     } else {
-        M2C_FIELD(arg0, s32 *, 0xFC) -= 4;
-        if (M2C_FIELD(arg0, s32 *, 0xFC) < 32) {
-            M2C_FIELD(arg0, s32 *, 0xFC) = 32;
+        self->darkness -= 4;
+        if (self->darkness < 32) {
+            self->darkness = 32;
         }
     }
-    M2C_FIELD(arg0, s32 *, 0x118)++;
+    self->time++;
 }

@@ -1,0 +1,89 @@
+// The Stun Club, the gadget on the ground and the base class of the gadgets (src/game/gadgets/club.cpp). The readable names of the
+// same functions are in symbol_addrs.txt (Club::attach is Club_attach there).
+//
+// Bases (other areas)
+_ZN11ModelHolderD1Ev = 0x0033C1B8; // type:func
+_ZN11ModelHolderD0Ev = 0x0033C234; // type:func
+_ZN6Action6updateEv = 0x00580E14; // type:func
+_ZN7LineHitC1Eooiih = 0x0029023C; // type:func
+// Gadget
+_ZN6Gadget6selectEv = 0x00332800; // type:func
+_ZN6Gadget8deselectEv = 0x00332850; // type:func
+_ZN6Gadget3popEb = 0x003328CC; // type:func
+// LostGadget. LostModel is a step between it and ModelHolder that only the constructor needs.
+_ZN9LostModelD2Ev = 0x0033C0E8; // type:func
+_ZN10LostGadgetC2EP6Playeri = 0x00332BD4; // type:func
+_ZN10LostGadgetC1EP6Playeri = 0x00332CAC; // type:func
+_ZN10LostGadgetD2Ev = 0x00332D84; // type:func
+_ZN10LostGadgetD1Ev = 0x00332DC0; // type:func
+_ZN10LostGadgetD0Ev = 0x00332DFC; // type:func
+_ZN10LostGadget7preDrawEv = 0x00332E3C; // type:func
+_ZN10LostGadget8interactEv = 0x00332ED4; // type:func
+_ZN10LostGadget6updateEv = 0x00333030; // type:func
+_ZN11ModelHolder9onVisibleEb = 0x00584F28; // type:func
+_ZN10LostGadget10virtual_18Ev = 0x003330E8; // type:func
+_ZN10LostGadget7throwToEoobb = 0x00333260; // type:func
+_ZN10LostGadget9findPlaceEoo = 0x003334E4; // type:func
+_ZNK10LostGadget11getPositionEv = 0x003336D0; // type:func
+_ZNK10LostGadget6getEndEv = 0x00333704; // type:func
+// Club
+_ZN4Club8onSelectEv = 0x00333808; // type:func
+_ZN4Club10onDeselectEv = 0x00333840; // type:func
+_ZN4Club6attachEv = 0x00333848; // type:func
+_ZN4Club10updateEndsEv = 0x0033390C; // type:func
+_ZN4ClubC2EP6Player = 0x00596DE4; // type:func
+_ZN4ClubC1EP10PlayerBody = 0x00596DE4; // type:func
+_ZN4ClubD2Ev = 0x00596F68; // type:func
+_ZN4ClubD1Ev = 0x00596F68; // type:func
+_ZN4ClubD0Ev = 0x00596FAC; // type:func
+_ZN4Club8onUpdateEv = 0x00596FF4; // type:func
+_ZN4Club15setModelVisibleEb = 0x0059702C; // type:func
+_ZN7ClubHit5onHitEi = 0x00597048; // type:func
+// The swings
+_ZN14ClubStandSwingC2EP6Playerhh = 0x00597074; // type:func
+_ZN14ClubStandSwingC1EP10PlayerBodyhh = 0x00597074; // type:func
+_ZN14ClubStandSwingD2Ev = 0x00597CB8; // type:func
+_ZN14ClubStandSwingD1Ev = 0x00597CB8; // type:func
+_ZN14ClubStandSwingD0Ev = 0x00597D00; // type:func
+_ZN14ClubStandSwing10beginSwingEv = 0x00597D58; // type:func
+_ZN14ClubStandSwing11updateSwingEv = 0x005980F8; // type:func
+_ZN14ClubStandSwing11updateWhirlEv = 0x00598580; // type:func
+_ZN14ClubStandSwing15playWhirlMotionEv = 0x00598A40; // type:func
+_ZN12ClubLieSwingD2Ev = 0x005971C4; // type:func
+_ZN12ClubLieSwingD1Ev = 0x005971C4; // type:func
+_ZN12ClubLieSwingD0Ev = 0x00597244; // type:func
+_ZN12ClubLieSwing10beginSwingEv = 0x005972C8; // type:func
+_ZN12ClubLieSwing11updateSwingEv = 0x005973A4; // type:func
+_ZN13ClubJumpSwingD2Ev = 0x00597408; // type:func
+_ZN13ClubJumpSwingD1Ev = 0x00597408; // type:func
+_ZN13ClubJumpSwingD0Ev = 0x00597450; // type:func
+_ZN13ClubJumpSwing10beginSwingEv = 0x005974A8; // type:func
+_ZN13ClubJumpSwing11updateSwingEv = 0x00597588; // type:func
+_ZN13ClubJumpSwing4landEv = 0x005976A4; // type:func
+// ClubAttack ("ClubAttck") and Reflected
+_ZN10ClubAttackC2EP6PlayerRK14ClubAttackPart = 0x00597714; // type:func
+_ZN10ClubAttackC1EP10PlayerBodyRK14ClubAttackPart = 0x00597714; // type:func
+_ZN10ClubAttackD2Ev = 0x00598B7C; // type:func
+_ZN10ClubAttackD1Ev = 0x00598B7C; // type:func
+_ZN10ClubAttackD0Ev = 0x00598BE4; // type:func
+_ZN10ClubAttack7preDrawEv = 0x00598C50; // type:func
+_ZN10ClubAttack6updateEv = 0x00598C80; // type:func
+_ZN10ClubAttack3runEv = 0x0059781C; // type:func
+_ZN5TrailC2Ev = 0x00597C70; // type:func
+_ZN5TrailC1Ev = 0x00597C70; // type:func
+_ZN9ReflectedD2Ev = 0x00596D8C; // type:func
+_ZN9ReflectedD1Ev = 0x00596D8C; // type:func
+_ZN9ReflectedD0Ev = 0x00596DB0; // type:func
+_ZN9Reflected6updateEv = 0x00597954; // type:func
+_ZN9Reflected5beginEv = 0x005979B0; // type:func
+_ZN9Reflected3runEv = 0x00597BF0; // type:func
+// Tables of virtual functions, from the two words in front of the first function on; the compiler makes them from the classes
+_ZTV10LostGadget = 0x006B2A58; // type:data
+_ZTV6Gadget = 0x006B2A80; // type:data
+_ZTV9Reflected = 0x006B2AC0; // type:data
+_ZTV13ClubJumpSwing = 0x006B2AE0; // type:data
+_ZTV12ClubLieSwing = 0x006B2B08; // type:data
+_ZTV7ClubHit = 0x006B2B30; // type:data
+_ZTV4Club = 0x006B2B60; // type:data
+_ZTV10ClubAttack = 0x006B2BA0; // type:data
+_ZTV14ClubStandSwing = 0x006B2BC0; // type:data

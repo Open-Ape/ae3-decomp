@@ -91,12 +91,12 @@ struct VFlowState {
 };
 
 extern "C" {
-u128 func_00359D08() throw();
-Vec4 *func_0037FEF8(u8 *) throw();
-void func_00165578(Handle *, const Name &, u128) throw();
-Effect *func_001652A8(Handle *) throw();
+u128 randomDirectionInSpace() throw();
+Vec4 *PathMotion_getPosition(u8 *) throw();
+void effects_playAt(Handle *, const Name &, u128) throw();
+Effect *EffectHandle_placement(Handle *) throw();
 void VFlowState_construct(VFlowState *) throw();
-void func_003781D0(VInitState *, VFlowState *) throw();
+void EntityState_changeTo(VInitState *, VFlowState *) throw();
 void VInitState_onUpdate(VInitState *self);
 }
 
@@ -117,19 +117,19 @@ void VInitState_onUpdate(VInitState *self)
         bullet->first = point;
     }
     Vec4 spread(3.0f, 3.0f, 3.0f, 1.0f);
-    self->owner->third += Vec4(func_00359D08()) * (spread * 0.19999999f);
-    self->owner->second += Vec4(func_00359D08()) * spread;
-    self->owner->first += Vec4(func_00359D08()) * spread;
+    self->owner->third += Vec4(randomDirectionInSpace()) * (spread * 0.19999999f);
+    self->owner->second += Vec4(randomDirectionInSpace()) * spread;
+    self->owner->first += Vec4(randomDirectionInSpace()) * spread;
     {
         Bullet *bullet = self->owner;
         Launcher *launcher = bullet->launcher;
         Handle handle;
         Name name = launcher->effect;
         bullet->position = bullet->third;
-        func_00165578(&handle, name, (*func_0037FEF8(launcher->path) + self->owner->position).q);
+        effects_playAt(&handle, name, (*PathMotion_getPosition(launcher->path) + self->owner->position).q);
         bullet->effect = handle;
     }
     f32 scale = self->owner->launcher->scale;
-    func_001652A8(&self->owner->effect)->scale = Vec4(scale, scale, scale, 1.0f);
-    func_003781D0(self, new VFlowState);
+    EffectHandle_placement(&self->owner->effect)->scale = Vec4(scale, scale, scale, 1.0f);
+    EntityState_changeTo(self, new VFlowState);
 }

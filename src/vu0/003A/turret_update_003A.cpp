@@ -9,14 +9,14 @@ register Vec unit asm("vf0");
 typedef int Words __attribute__((vector_size(16)));
 
 struct Matrix;
-extern "C" void func_00441F40(Matrix *);
+extern "C" void Matrix_construct(Matrix *);
 struct Matrix {
     s128 x, y, z, w;
-    Matrix() { func_00441F40(this); }
+    Matrix() { Matrix_construct(this); }
 };
 struct Name { s128 lo, hi; };
 /* The handle is copied as one unaligned word. */
-/* The nontrivial copy returns it through a hidden pointer, the first parameter in the definition of func_0016563C. */
+/* The nontrivial copy returns it through a hidden pointer, the first parameter in the definition of effects_playWithMatrix. */
 struct Handle {
     char id[4];
     Handle(const Handle &h) { *this = h; }
@@ -58,34 +58,34 @@ struct VehicleEntity_tank {
 };
 
 extern "C" {
-void func_003A02D8(Motion *, Matrix *);
-Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
-s32 func_00267F8C(void *, const Matrix *);
-void *func_00268A50(void *);
-s32 func_002460A0(void *, VehicleEntity_tank *);
-void *func_002689F8(void *);
+void RigidBody_getMatrix(Motion *, Matrix *);
+Matrix *Matrix_multiply(Matrix *, const Matrix *, const Matrix *);
+s32 Model_setMatrix(void *, const Matrix *);
+void *Model_getCollision(void *);
+s32 ModelCollision_submit(void *, VehicleEntity_tank *);
+void *Model_getShapes(void *);
 /* matching device: the object is passed as a pointer here; the definition takes an integer. */
-s32 func_00285C44(void *, VehicleEntity_tank *, s32, s32);
+s32 SensorSet_submit(void *, VehicleEntity_tank *, s32, s32);
 extern const char D_0071FC80[], D_0071FC98[];
 Name Octaword_fromText(const char *);
 /* matching device: the object and name are passed by address here; the definition takes integers. */
-void func_0026B1E0(void *, const Name &, s32, s128);
-void func_0026B310(void *, s128, f32);
+void Model_setTextureOffset(void *, const Name &, s32, s128);
+void Model_setFog(void *, s128, f32);
 /* matching device: the object is a pointer here; the definition takes an integer. */
-void func_0026B3A4(void *, s32);
-s32 func_003A62AC(void *);
-s32 func_003A62B8(void *, s128 *, f32 *);
-void func_003A07C8(void *);
+void Model_enableFog(void *, s32);
+s32 VehicleFlash_isActive(void *);
+s32 VehicleFlash_getColor(void *, s128 *, f32 *);
+void TankAim_draw(void *);
 f32 fastSin(f32);
 f32 fastCos(f32);
 /* matching device: the object is passed here; the definition takes no arguments. */
-s32 func_003A6B24(VehicleEntity_tank *);
-s128 func_0044BD3C(f32, f32, f32, f32);
-s32 func_001651E4(Handle *);
-void *func_001652A8(Handle *);
-void func_0015DF6C(void *, const Matrix *);
-void func_0016525C(Handle *, s32);
-Handle func_0016563C(const Name &, const Matrix *);
+s32 vehicleMarker_isAllowed(VehicleEntity_tank *);
+s128 simd_Vector_make(f32, f32, f32, f32);
+s32 EffectHandle_isAlive(Handle *);
+void *EffectHandle_placement(Handle *);
+void EffectPlacement_setMatrix(void *, const Matrix *);
+void EffectHandle_stop(Handle *, s32);
+Handle effects_playWithMatrix(const Name &, const Matrix *);
 }
 
 /* matching device: always_inline and const parameters load each constant where it is packed. */
@@ -107,7 +107,7 @@ static inline s128 withW(s128 v, const f32 w)
 static inline Matrix operator*(const Matrix &a, const Matrix &b)
 {
     Matrix m;
-    func_00441F70(&m, &a, &b);
+    Matrix_multiply(&m, &a, &b);
     return m;
 }
 
@@ -145,9 +145,9 @@ static inline Matrix rotateX(f32 angle)
     f32 s = fastSin(angle);
     f32 c = fastCos(angle);
     s128 x = vec4(1.0f, 0.0f, 0.0f, 0.0f);
-    s128 y = func_0044BD3C(0.0f, c, s, 0.0f);
-    s128 z = func_0044BD3C(0.0f, -s, c, 0.0f);
-    s128 w = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
+    s128 y = simd_Vector_make(0.0f, c, s, 0.0f);
+    s128 z = simd_Vector_make(0.0f, -s, c, 0.0f);
+    s128 w = simd_Vector_make(0.0f, 0.0f, 0.0f, 1.0f);
     m.x = x;
     m.y = y;
     m.z = z;
@@ -188,55 +188,55 @@ static inline s128 transformRows(const Matrix &m, Vec v)
 
 static inline void stop(Handle *effect, s32 mode)
 {
-    if (func_001651E4(effect))
-        func_0016525C(effect, mode);
+    if (EffectHandle_isAlive(effect))
+        EffectHandle_stop(effect, mode);
 }
 
 extern "C" void VehicleEntity_tank_preDraw(VehicleEntity_tank *self)
 {
     Matrix joint;
-    func_003A02D8(&self->motion, &joint);
+    RigidBody_getMatrix(&self->motion, &joint);
     self->body = joint * translation(vec4(0.0f, 0.0f, 0.0f, 0.0f));
     joint = joint * translation(vec4(0.0f, -5.0f, 0.0f, 0.0f)) * scaling(vec4(1.25f, 1.25f, 1.25f, 0.0f));
-    func_00267F8C(self->model, &joint);
-    func_0026B1E0(self->model, Octaword_fromText(D_0071FC80), 0, vec4(0.0f, self->turn, 0.0f, 0.0f));
-    func_0026B1E0(self->model, Octaword_fromText(D_0071FC98), 0, vec4(0.0f, self->pitch, 0.0f, 0.0f));
+    Model_setMatrix(self->model, &joint);
+    Model_setTextureOffset(self->model, Octaword_fromText(D_0071FC80), 0, vec4(0.0f, self->turn, 0.0f, 0.0f));
+    Model_setTextureOffset(self->model, Octaword_fromText(D_0071FC98), 0, vec4(0.0f, self->pitch, 0.0f, 0.0f));
     if (self->leftSpark) {
         Matrix m = joint * translation(vec4(8.0f, 0.0f, 0.0f, 1.0f));
         Handle *effect = &self->sparks[0];
-        if (func_001651E4(effect))
-            func_0015DF6C(func_001652A8(effect), &m);
+        if (EffectHandle_isAlive(effect))
+            EffectPlacement_setMatrix(EffectHandle_placement(effect), &m);
         else
-            *effect = func_0016563C(self->sparkName, &m);
+            *effect = effects_playWithMatrix(self->sparkName, &m);
     } else {
         stop(&self->sparks[0], 1);
     }
     if (self->rightSpark) {
         Matrix m = joint * translation(vec4(-8.0f, 0.0f, 0.0f, 1.0f));
         Handle *effect = &self->sparks[1];
-        if (func_001651E4(effect))
-            func_0015DF6C(func_001652A8(effect), &m);
+        if (EffectHandle_isAlive(effect))
+            EffectPlacement_setMatrix(EffectHandle_placement(effect), &m);
         else
-            *effect = func_0016563C(self->sparkName, &m);
+            *effect = effects_playWithMatrix(self->sparkName, &m);
     } else {
         stop(&self->sparks[1], 1);
     }
     if (self->state > 0) {
         if (!self->active)
-            func_002460A0(func_00268A50(self->model), self);
-        func_00285C44(func_002689F8(self->model), self, -1, 0);
+            ModelCollision_submit(Model_getCollision(self->model), self);
+        SensorSet_submit(Model_getShapes(self->model), self, -1, 0);
     }
     self->aim->origin = transform(joint, (Vec)vec4(0.0f, 10.0f, 0.0f, 1.0f));
     Matrix turned = rotateX(self->angle);
     turned.w = withW(vec4(0.0f, 10.0f, 0.0f, 0.0f), 1.0f);
     self->aim->target = transformPoint(joint, (Vec)transformRows(turned, (Vec)vec4(0.0f, 0.0f, 100.0f, 1.0f)));
-    if (func_003A62AC(self->shake)) {
+    if (VehicleFlash_isActive(self->shake)) {
         s128 colour;
         f32 amount;
-        if (func_003A62B8(self->shake, &colour, &amount))
-            func_0026B310(self->model, colour, amount);
+        if (VehicleFlash_getColor(self->shake, &colour, &amount))
+            Model_setFog(self->model, colour, amount);
     } else {
-        func_0026B3A4(self->model, 0);
+        Model_enableFog(self->model, 0);
     }
     if (self->manual) {
         if (self->elapsed > 0.08f)
@@ -246,17 +246,17 @@ extern "C" void VehicleEntity_tank_preDraw(VehicleEntity_tank *self)
             self->model->visible = true;
     }
     self->position = self->motion.position;
-    if (!self->active && self->health > 0.0f && func_003A6B24(self)) {
+    if (!self->active && self->health > 0.0f && vehicleMarker_isAllowed(self)) {
         Matrix m = translation(transform((Vec &)self->world.x, (Vec &)self->world.y, (Vec &)self->world.z,
                                          (Vec &)self->world.w, self->effectOffset));
         Handle *effect = &self->effect;
-        if (func_001651E4(effect))
-            func_0015DF6C(func_001652A8(effect), &m);
+        if (EffectHandle_isAlive(effect))
+            EffectPlacement_setMatrix(EffectHandle_placement(effect), &m);
         else
-            *effect = func_0016563C(self->effectName, &m);
+            *effect = effects_playWithMatrix(self->effectName, &m);
     } else {
         stop(&self->effect, 3);
     }
-    func_003A07C8(self->beams);
+    TankAim_draw(self->beams);
     self->position = self->motion.position;
 }

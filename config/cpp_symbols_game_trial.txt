@@ -1,0 +1,9 @@
+// The classes of src/game/game/trial.cpp.
+_ZTV13TimeAttackEnd = 0x006AE860; // type:data
+_ZTV13StageClearAct = 0x006A32A0; // type:data
+_ZN13TimeAttackEndD1Ev = 0x004F260C; // type:func
+_ZN13TimeAttackEndD0Ev = 0x004F261C; // type:func
+_ZN13TimeAttackEnd5beginEv = 0x004F263C; // type:func
+_ZN13TimeAttackEnd6updateEv = 0x004F26AC; // type:func
+_ZN13StageClearActD1Ev = 0x0044BE28; // type:func
+_ZN13StageClearActD0Ev = 0x0044BE38; // type:func

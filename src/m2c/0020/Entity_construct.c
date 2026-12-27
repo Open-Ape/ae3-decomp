@@ -25,7 +25,7 @@ typedef struct {
 
 extern Table *D_00647A58;
 extern u8 Entity_vtable[];
-extern s32 *func_004DD030(s32 *, s32 *, const s32 *, s32);
+extern s32 *find_EntityPointer(s32 *, s32 *, const s32 *, s32);
 
 void Entity_construct(Entity *obj, void *field40, void *field44, const Name *name, s32 field48)
 {
@@ -46,5 +46,5 @@ void Entity_construct(Entity *obj, void *field40, void *field44, const Name *nam
     obj->state = 0;
     obj->flag = 0;
     obj->references = 0;
-    *func_004DD030(table->slots, table->slots + 256, &zero, 0) = (s32)obj;
+    *find_EntityPointer(table->slots, table->slots + 256, &zero, 0) = (s32)obj;
 }

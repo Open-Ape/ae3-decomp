@@ -2,9 +2,9 @@
 #include "m2c_macros.h"
 void *_Znwj(u32);
 void Entity_construct_base();
-void func_0020B8F0();
-M2C_UNK func_0037D5C0();
-void func_005BEADC();
+void cameras_add();
+M2C_UNK MessagePipe_construct();
+void BehindCamera_construct();
 extern M2C_UNK BehindCameraEntity_vtable;
 extern M2C_UNK D_00715ED0;
 
@@ -27,13 +27,13 @@ M2C_UNK **BehindCameraEntity_create(M2C_UNK **arg0) {
     M2C_FIELD(var_s0, s128 *, 0x70) = (s128) M2C_FIELD(var_s1, s128 *, 0x10);
     M2C_FIELD(var_s0, s128 *, 0x80) = (s128) M2C_FIELD(var_s1, s128 *, 0x20);
     M2C_FIELD(var_s0, s128 *, 0x90) = (s128) M2C_FIELD(var_s1, s128 *, 0x30);
-    func_0037D5C0((u8 *)var_s0 + 0xAC);
+    MessagePipe_construct((u8 *)var_s0 + 0xAC);
     temp_v0_2 = _Znwj(0x120);
     var_s1 = temp_v0_2;
     M2C_FIELD(sp, s128 *, 0x20) = M2C_FIELD(var_s0, s128 *, 0x60);
     M2C_FIELD(sp, s128 *, 0x30) = M2C_FIELD(var_s0, s128 *, 0x70);
-    func_005BEADC(temp_v0_2, (sp + 0x20));
+    BehindCamera_construct(temp_v0_2, (sp + 0x20));
     M2C_FIELD(var_s0, M2C_UNK ***, 0xA8) = var_s1;
-    func_0020B8F0(var_s1);
+    cameras_add(var_s1);
     return var_s0;
 }

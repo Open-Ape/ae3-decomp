@@ -1,6 +1,7 @@
 /* matching device: -mvu0-use-vf1-vf31 enables the VU0 vector operations. */
 #include "m2c_ee_packed.h"
 #include "game/entity/ButtonEntity.h"
+#include "name_compare.h"
 
 /* matching device: a hit as it is copied, without vector fields. */
 struct HitWords {
@@ -14,37 +15,28 @@ struct Matrix { Vec row[4]; };
 
 extern "C" {
 /* matching device: the matched definition takes the history as an integer address. */
-s32 func_0044BE58(ButtonEntityHits *, Hit *);
+s32 boss_HitHistory_isNew(ButtonEntityHits *, Hit *);
 Entity *getPlayer();
 /* matching device: the matched definition returns its output pointer and takes the last argument as a bool. */
-void func_0026B5B4(Matrix *, void *, s32);
+void Model_getDrawMatrix(Matrix *, void *, s32);
 f32 Timer_get(const f32 *);
 void Timer_set(f32 *, f32);
 s32 isPlayer(s32);
-s32 func_002216C0(Entity *);
+s32 isSlingshot(Entity *);
 /* matching device: the 32-byte name is passed as an explicit return buffer. */
 void Octaword_fromText(Name *, const char *);
 /* matching device: the matched definition returns a pointer, which is unused here. */
-void func_00375E28(void *, const Name *);
-const Name *func_003A5AB8();
-const Name *func_003A5AC4();
-Entity *func_0032D214();
+void EvInterface_raise(void *, const Name *);
+const Name *VehicleEntity_tank_getMissileName();
+const Name *VehicleEntity_tank_getGunName();
+Entity *getGenie();
 extern s32 D_0064991C;
 extern const char D_00716BC0[];
 }
 
-static inline s32 equal(s128 a, s128 b)
+static inline bool sameLongName(const Entity &source, const Name &b)
 {
-    s128 mask = m2c_ee_pceqw(a, b);
-    s32 result;
-    /* matching device: reduce four equal words to a single flag. */
-    asm("ppach %0,$0,%1\n\tnor %0,$0,%0\n\tsltiu %0,%0,1" : "=r"(result) : "r"(mask));
-    return result;
-}
-
-static inline bool sameName(const Entity &source, const Name &b)
-{
-    return equal(source.name.lo, b.lo) && equal(source.name.hi, b.hi);
+    return sameName(source.name.lo, b.lo) && sameName(source.name.hi, b.hi);
 }
 
 static inline Vec normalized(Vec v)
@@ -105,7 +97,7 @@ extern "C" s32 ButtonEntity_onHit(ButtonEntity *self, Entity *from, s32 part, Hi
     register Entity *source asm("s3") = from;
 
     ButtonEntityHits *ring = &self->hits;
-    if (!func_0044BE58(ring, hit))
+    if (!boss_HitHistory_isNew(ring, hit))
         return 0;
     s32 index = self->hits.next;
     s32 slot = ring->next;
@@ -123,7 +115,7 @@ extern "C" s32 ButtonEntity_onHit(ButtonEntity *self, Entity *from, s32 part, Hi
     f32 reset;
     Name *sent;
     if (mode(self) != 1) {
-        func_0026B5B4(&matrix, self->model, 0);
+        Model_getDrawMatrix(&matrix, self->model, 0);
         /* matching device: pack the offset from scalar float bits. */
         s128 offset = m2c_ee_vec4_bits(0.0f, 0.0f, 10.0f, 1.0f);
         Vec point = transform(matrix, offset);
@@ -132,7 +124,7 @@ extern "C" s32 ButtonEntity_onHit(ButtonEntity *self, Entity *from, s32 part, Hi
         Vec toward = normalized(__builtin_mips5900_vsub(15, source->position, pos, source->position));
         if (dot(forward, toward) < 0.0f)
             return 0;
-        if (dot(forward, (Vec)hit->direction) > 0.0f)
+        if (dot(forward, hit->direction) > 0.0f)
             return 0;
     }
     if (Timer_get(&self->hitTime) > 0.5f) {
@@ -151,18 +143,18 @@ extern "C" s32 ButtonEntity_onHit(ButtonEntity *self, Entity *from, s32 part, Hi
                 return 0;
             }
         } else if (self->settings.namedOnly) {
-            if (!sameName(*source, *func_003A5AB8()) && !sameName(*source, *func_003A5AC4()))
+            if (!sameLongName(*source, *VehicleEntity_tank_getMissileName()) && !sameLongName(*source, *VehicleEntity_tank_getGunName()))
                 return 2;
         } else {
-            if (func_002216C0(source))
+            if (isSlingshot(source))
                 goto accepted;
-            if (!isPlayer((s32)source) && source != func_0032D214())
+            if (!isPlayer((s32)source) && source != getGenie())
                 return 0;
         }
         sent = &event;
     send:
         Octaword_fromText(sent, D_00716BC0);
-        func_00375E28(self->events, sent);
+        EvInterface_raise(self->events, sent);
     accepted:
         self->hit = 1;
         self->pending = 0;

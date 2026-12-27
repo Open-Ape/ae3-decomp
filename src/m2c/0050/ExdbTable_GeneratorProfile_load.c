@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_GeneratorProfile_load, ExdbTable_GeneratorProfile_vtable, ExdbGeneratorProfile_constructWithAllocator, ExdbGeneratorProfile_getTypeName)

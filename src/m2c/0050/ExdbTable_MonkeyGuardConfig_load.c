@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_MonkeyGuardConfig_load, ExdbTable_MonkeyGuardConfig_vtable, ExdbMonkeyGuardConfig_constructWithAllocator, ExdbMonkeyGuardConfig_getTypeName)

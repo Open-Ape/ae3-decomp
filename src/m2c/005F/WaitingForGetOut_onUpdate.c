@@ -1,18 +1,19 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/objects/WaitingForGetOut.h"
 
 void *_Znwj(M2C_UNK);
-void *func_0020BC3C(void *, s32, f32);
-void **func_0032161C();
-int func_003216BC();
+void *cameras_change(void *, s32, f32);
+void **playerCamera_findInterface();
+int playerCamera_find();
 void Octaword_fromText();
 void EntityState_construct_base();
-void func_003781D0();
-f32 func_00381D58(f32);
+void EntityState_changeTo();
+f32 rangeCamera_getBlendTime(f32);
 extern M2C_UNK WaitingForComeInState_vtable;
 extern M2C_UNK D_0071AE90;
 
-void WaitingForGetOut_onUpdate(void *arg0) {
+void WaitingForGetOut_onUpdate(WaitingForGetOut *self) {
     /* matching device: align the local Name buffer. */
     u8 sp[0x20] __attribute__((aligned(16)));
     f32 temp_f20;
@@ -22,8 +23,8 @@ void WaitingForGetOut_onUpdate(void *arg0) {
     void *temp_s0;
     void *temp_t6;
 
-    if (M2C_FIELD(arg0, s32 *, 0x40) >= 0xA) {
-        temp_t6 = M2C_FIELD(arg0, void **, 0x14);
+    if (self->count >= 0xA) {
+        temp_t6 = self->owner;
         var_t4 = 0;
         if (M2C_FIELD(temp_t6, u8 *, 0xF70) != 0) {
             temp_t5 = M2C_FIELD(temp_t6, s32 **, 0x10B8);
@@ -34,16 +35,16 @@ void WaitingForGetOut_onUpdate(void *arg0) {
             }
         }
         if (var_t4 == 0) {
-            temp_v0 = func_0032161C();
+            temp_v0 = playerCamera_findInterface();
             M2C_FIELD(*temp_v0, void (**)(void **), 0x18)(temp_v0);
-            temp_f20 = func_00381D58(M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), f32 *, 0xF38));
-            func_0020BC3C((void *)func_003216BC(), 0, temp_f20);
+            temp_f20 = rangeCamera_getBlendTime(M2C_FIELD(self->owner, f32 *, 0xF38));
+            cameras_change((void *)playerCamera_find(), 0, temp_f20);
             temp_s0 = _Znwj(0x50);
             Octaword_fromText(sp, &D_0071AE90);
             EntityState_construct_base(temp_s0, sp);
             M2C_FIELD(temp_s0, s32 *, 0x40) = 0;
             M2C_FIELD(temp_s0, M2C_UNK **, 0) = &WaitingForComeInState_vtable;
-            func_003781D0(arg0, temp_s0);
+            EntityState_changeTo(self, temp_s0);
         }
     }
 }

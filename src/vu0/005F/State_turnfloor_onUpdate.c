@@ -7,9 +7,9 @@ typedef struct { s128 x, y, z, w; } Matrix;
 
 f32 fastSin(f32);
 f32 fastCos(f32);
-s128 func_0044C3C8(s128, f32);
-void func_00441F40(Matrix *);
-Matrix *func_00359E74(Matrix *, Vec);
+s128 simd_withW(s128, f32);
+void Matrix_construct(Matrix *);
+Matrix *Matrix_fromQuaternion(Matrix *, Vec);
 
 static inline f32 laneY(s128 v)
 {
@@ -32,9 +32,9 @@ void State_turnfloor_onUpdate(void *self)
     /* matching device: multiply by the X lane of the promoted sine in vf1. */
     register Vec sine asm("vf1") = __builtin_mips5900_vpromotef(fastSin(half));
     Vec scaled = __builtin_mips5900_vmulbc(15, (Vec)axis, sine, 1, sine);
-    s128 rotation = func_0044C3C8((s128)scaled, fastCos(half));
-    func_00441F40(&local);
-    const Matrix *result = func_00359E74(&local, (Vec)rotation);
+    s128 rotation = simd_withW((s128)scaled, fastCos(half));
+    Matrix_construct(&local);
+    const Matrix *result = Matrix_fromQuaternion(&local, (Vec)rotation);
     copy = *result;
     M2C_FIELD(owner, Matrix *, 0x6D0) = copy;
 }

@@ -38,11 +38,11 @@ typedef struct {
 } Context;
 
 /* matching device: the definition returns the allocated address as an s32 in the same register. */
-extern void *func_003B3CE0(void *heap, u32 quadwords);
-extern Skin *func_003B7950(Context *context, Object *object, const Modifier *modifier);
-extern void func_003BB8E8(Cached *cached, Context *context, Modifier *modifier);
-extern void func_003BBB10(Cached *node, Cached *head);
-extern void func_003BBB28(Cached *node, Cached *head);
+extern void *I3dRender_allocateFromTop(void *heap, u32 quadwords);
+extern Skin *RenderContext_getStateForMaterial(Context *context, Object *object, const Modifier *modifier);
+extern void I3dMaterialPackets_build(Cached *cached, Context *context, Modifier *modifier);
+extern void I3dMaterialPackets_insertBefore(Cached *node, Cached *head);
+extern void I3dMaterialPackets_moveBefore(Cached *node, Cached *head);
 
 static inline u8 sameKey(const Cached *cached, const Key *key)
 {
@@ -62,7 +62,7 @@ static inline u32 hashKey(const Key *key)
 
 /* Returns the prepared record of an object. Without a modifier in effect, records are shared through a table of
  * circular lists and the one that is found moves to the front. */
-Cached *func_003BBB50(Context *context, Object *object, Modifier *modifier)
+Cached *I3dMaterialPackets_get(Context *context, Object *object, Modifier *modifier)
 {
     Key key;
     Cached *head = 0;
@@ -97,7 +97,7 @@ Cached *func_003BBB50(Context *context, Object *object, Modifier *modifier)
             do {
                 if (wanted == cached->hash && sameKey(cached, &key)) {
                     if (cached != head) {
-                        func_003BBB28(cached, head);
+                        I3dMaterialPackets_moveBefore(cached, head);
                         context->buckets[bucket] = cached;
                     }
                     return cached;
@@ -107,15 +107,15 @@ Cached *func_003BBB50(Context *context, Object *object, Modifier *modifier)
         }
     }
     heap = context->heap;
-    created = func_003B3CE0(heap, 4);
+    created = I3dRender_allocateFromTop(heap, 4);
     created->hash = hash;
     created->next = created;
     created->prev = created;
-    created->skin = func_003B7950(context, object, modifier);
+    created->skin = RenderContext_getStateForMaterial(context, object, modifier);
     created->skinCount = created->skin->count;
     created->flagged = info->flag != 0;
     created->count = (object->list->count << 8) >> 8;
-    created->starts = func_003B3CE0(heap, (created->count * 4 + 15) >> 4);
+    created->starts = I3dRender_allocateFromTop(heap, (created->count * 4 + 15) >> 4);
     {
         void *camera = context->camera;
         void *fog = context->fog;
@@ -127,10 +127,10 @@ Cached *func_003BBB50(Context *context, Object *object, Modifier *modifier)
         created->key.object = object;
         created->key.id = info->id;
     }
-    func_003BB8E8(created, context, modifier);
+    I3dMaterialPackets_build(created, context, modifier);
     if (shared) {
         if (head)
-            func_003BBB10(created, head);
+            I3dMaterialPackets_insertBefore(created, head);
         context->buckets[bucket] = created;
     }
     return created;

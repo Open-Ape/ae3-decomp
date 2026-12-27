@@ -8,31 +8,16 @@
  *   void enemy::zak_srb_nrm::BaseProcess::initialize(Entity*, const simd::Octaword&, const simd::Octaword&,
  *                                                    const simd::Vector&, const simd::Vector&, const simd::Vector&)
  * whose two Octaword arguments are the name of the object and the name of its type. query is original as well: "Entity [%s]
- * was found, but the query of its SeEntityHolderInterface failed" (AddEntitySe). All other names here are ours.
+ * was found, but the query of its SeEntityHolderInterface failed" (OrderAddEntitySe_run). All other names here are ours.
  */
 
-#include "common.h"
+#include "game/types.h"
 
 #ifdef __cplusplus
 
-namespace simd {
-
-/* 32 bytes: eight words. Texts of up to 31 characters, compared as two 128-bit integers: names of objects, models,
- * bones, sounds. Octaword_fromText makes one from a C string. */
-struct Octaword {
-    u128 lo, hi;
-};
-
-/* Four floats in one 128-bit register: positions, directions, colors. The original type was probably a class around a
- * 128-bit integer: accesses to this one conflict with all others, so some sources read a field as (u128 &)self->position to
- * get the order of loads and stores in retail. */
-typedef float Vector __attribute__((vector_size(16)));
-
-}
-
 struct Matrix;
 
-/* What onHit gets. The field names come from the code that fills it (MissileEntity_interact, BreathEntity_onTouch). */
+/* What onHit gets. The field names come from the code that fills it (Missile_interact, BreathEntity_onTouch). */
 struct Hit {
     simd::Vector direction;
     simd::Vector position;  /* where it hits, or 0 */
@@ -65,10 +50,10 @@ enum EntityLife {
  * in this order:
  *
  *   preDraw   puts the object where it is now: writes position, gives the model its matrix, enters the shape of the object
- *             for hit tests (func_0028572C, func_00285774). Also while the game is paused. A new object gets a second call in
+ *             for hit tests (collision_addBox, collision_addSphere). Also while the game is paused. A new object gets a second call in
  *             its first pass; one that is created during the pass is called in the same pass.
  *   draw      draws what is no model: beams, markers, and with the debug display switched on (isDebugDisplayOn) names and shapes
- *   interact  mostly acts on other objects: finds the ones near it by their shapes (func_0028552C), hits them, pushes the
+ *   interact  mostly acts on other objects: finds the ones near it by their shapes (FoundObjects_constructInSphere), hits them, pushes the
  *             player. MGSRadarEntity draws its radar here. Not while the game or the kind is stopped.
  *   update    moves the object on by one frame: timers, states. Not while the game or the kind is stopped.
  *
@@ -128,7 +113,7 @@ struct EntityState {
     virtual void onUpdate();            /* 0x10 */
     virtual void onFirstUpdate();       /* 0x14 */
     virtual void onDraw();              /* 0x18 */
-    virtual void virtual_1C();          /* 0x1C: after onUpdate if func_00378560 asked for it; no state has its own */
+    virtual void virtual_1C();          /* 0x1C: after onUpdate if EntityStateMachine_enableExtraStep asked for it; no state has its own */
     virtual void onInteract();          /* 0x20 */
     virtual void onTouch(Entity *other, s32 shape, u128 point); /* 0x24 */
     virtual simd::Octaword virtual_28(); /* 0x28: an empty name; one state has its own */
@@ -136,23 +121,42 @@ struct EntityState {
 
 #else /* C */
 
-typedef struct {
-    u128 lo, hi;
-} Octaword;
+typedef struct Entity Entity;
+struct Matrix;
+struct Hit;
 
-typedef struct Entity {
-    const void *vtable;
-    u8 pad04[0x0C];
-    Octaword name;
-    s128 position;
-    const char *className;
-    s32 size;
-    s32 kind;
-    s32 state;
-    u8 runsAlways;
-    u8 pad51[3];
+/* The virtual functions of Entity; the C++ declaration above says what each does. */
+typedef struct EntityMethods {
+    void (*destruct)(Entity *self);
+    void (*destroy)(Entity *self);      /* the destructor that also frees the object */
+    void *(*query)(Entity *self, u128 part);
+    _Bool (*getMatrix)(Entity *self, u128 point, struct Matrix *out);
+    void (*onKill)(Entity *self);
+    void (*onTouch)(Entity *self, Entity *other, s32 otherShape, s32 shape, u128 point);
+    s32 (*onHit)(Entity *self, Entity *source, s32 shape, const struct Hit *hit);
+    void (*preDraw)(Entity *self);
+    void (*draw)(Entity *self);
+    void (*interact)(Entity *self);
+    void (*update)(Entity *self);
+} EntityMethods;
+
+/* The members of Entity, 0x58 bytes. A struct for a derived class begins with ENTITY_FIELDS and goes on at 0x58. */
+#define ENTITY_FIELDS \
+    const EntityMethods *vtable; \
+    u8 pad04[0x0C]; \
+    SimdOctaword name; \
+    SimdVector position; \
+    const char *className; \
+    s32 size; \
+    s32 kind; \
+    s32 state; \
+    u8 runsAlways; \
+    u8 pad51[3]; \
     s32 references;
-} Entity;
+
+struct Entity {
+    ENTITY_FIELDS
+};
 
 #endif
 

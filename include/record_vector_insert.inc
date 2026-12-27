@@ -6,7 +6,7 @@ typedef int ptrdiff_t;
 typedef Iterator<Element> Iter;
 extern "C" void *malloc(size_t);
 extern "C" void free(void *);
-extern "C" void *func_0044E280(size_t);
+extern "C" void *malloc_alloc_oom_malloc(size_t);
 
 #ifdef COPY_BACKWARD
 extern "C" Element *COPY_BACKWARD(Element *, Element *, Element *, RandomAccess) throw();
@@ -51,7 +51,7 @@ inline void destroy(Iter first, Iter last) {
 struct Heap {
     static void *allocate(size_t count) {
         void *result = malloc(count);
-        if (!result) result = func_0044E280(count);
+        if (!result) result = malloc_alloc_oom_malloc(count);
         return result;
     }
     static void deallocate(void *p, size_t) { free(p); }
@@ -75,14 +75,14 @@ struct Vector {
     Element *limit;
     Element *allocate(size_t n) {
 #ifdef GAME_ALLOCATOR
-        return static_cast<Element *>(func_0036EDAC(n * sizeof(Element), ALLOC_FILE, ALLOC_FUNCTION));
+        return static_cast<Element *>(MemoryManager_allocate(n * sizeof(Element), ALLOC_FILE, ALLOC_FUNCTION));
 #else
         return RecordAllocator<Element>::allocate(n);
 #endif
     }
     void deallocate(Element *p, size_t n) {
 #ifdef GAME_ALLOCATOR
-        if (p) func_0036EDE8(p);
+        if (p) MemoryManager_free(p);
 #elif defined(RELEASE_STORAGE)
         RELEASE_STORAGE(p, n);
 #else

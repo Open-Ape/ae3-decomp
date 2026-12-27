@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_MonkeyUfoProfile_load, ExdbTable_MonkeyUfoProfile_vtable, ExdbMonkeyUfoProfile_constructWithAllocator, ExdbMonkeyUfoProfile_getTypeName)

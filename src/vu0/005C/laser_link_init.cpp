@@ -1,23 +1,15 @@
 /* matching device: -mvu0-use-vf1-vf31 enables the vector arithmetic. */
 #include "common.h"
+#include "name_compare.h"
 #include "m2c_ee_packed.h"
 
 typedef float Vec __attribute__((vector_size(16)));
 /* matching device: read the VU zero and unit lanes from vf0. */
 register Vec basis asm("vf0");
 
-static inline s32 equal(s128 a, s128 b)
-{
-    s128 mask = m2c_ee_ppach(0, m2c_ee_pceqw(a, b));
-    s32 result;
-    /* matching device: reduce the packed comparison to one flag without a scheduling gap. */
-    asm("nor %0,$0,%1\n\tsltiu %0,%0,1" : "=r"(result) : "r"(mask));
-    return result;
-}
-
 struct Name {
     s128 words[2];
-    bool empty() const { return equal(words[0], 0) && equal(words[1], 0); }
+    bool empty() const { return emptyName(words[0]) && emptyName(words[1]); }
 };
 
 /* A reference to one float of a point. */
@@ -45,24 +37,24 @@ struct Volume {
 
 extern "C" {
 extern const char D_00715F88[];
-extern const u8 D_006B4578[], D_006B4598[];
+extern const u8 BreakableFragment_vtable[], BreakableFragment_CommandListener_vtable[];
 /* matching device: not const, so the load keeps its place. */
 extern Name D_007165E0;
-void *func_00253074(void);
-s32 func_00253260(void *, const Name *);
-void *func_0027F8CC(void *, const Name *, const Matrix &, s32);
-void *func_00281870(void);
+void *i3rTable(void);
+s32 I3rTable_find(void *, const Name *);
+void *Scene_createModel(void *, const Name *, const Matrix &, s32);
+void *getSceneManager(void);
 /* matching device: the definition spells the pointers and the result with other types of the same size. */
-void *func_0028197C(void *, const Name *);
+void *SceneManager_find(void *, const Name *);
 void Octaword_fromText(Name *, const char *);
 /* matching device: the definition returns a float vector. The quadword keeps the product in a general register. */
-s128 func_00359D08(void);
+s128 randomDirectionInSpace(void);
 /* matching device: the definition spells the second pointer as s32. */
-void func_00383E00(void *, Volume *);
-void func_0038424C(void *, const Name *, s32);
-void func_00441F40(Matrix *);
-s128 func_0044BD3C(f32, f32, f32, f32);
-s128 func_0044BD80(s128, s32, f32);
+void TrapBlut_setListener(void *, Volume *);
+void TrapBlut_construct(void *, const Name *, s32);
+void Matrix_construct(Matrix *);
+s128 simd_Vector_make(f32, f32, f32, f32);
+s128 simd_Vector_with(s128, s32, f32);
 }
 
 /* matching device: the game's lane read shifts the wanted word down before the transfer. */
@@ -76,7 +68,7 @@ inline Lane::operator f32() const
     return f;
 }
 
-inline void Lane::operator=(f32 f) const { p->q = func_0044BD80(p->q, i, f); }
+inline void Lane::operator=(f32 f) const { p->q = simd_Vector_with(p->q, i, f); }
 
 static inline f32 absolute(f32 f)
 {
@@ -93,7 +85,7 @@ static inline s128 multiply(s128 a, s128 b)
 
 static inline void identity(Matrix &m)
 {
-    func_00441F40(&m);
+    Matrix_construct(&m);
     u128 w = m2c_ee_pcpyud(0, m2c_ee_prot3w((u128)basis));
     u128 y = m2c_ee_pcpyud(w, 0);
     u128 x = m2c_ee_prot3w(y);
@@ -109,12 +101,12 @@ struct End {
     End()
     {
         position.q = m2c_ee_vec4_bits(0.0f, 0.0f, 0.0f, 1.0f);
-        speed.q = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
-        acceleration.q = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
+        speed.q = simd_Vector_make(0.0f, 0.0f, 0.0f, 1.0f);
+        acceleration.q = simd_Vector_make(0.0f, 0.0f, 0.0f, 1.0f);
     }
 };
 
-/* Layout shared with func_005C3984. */
+/* Layout shared with BreakableFragment_update. */
 struct Link {
     const void *vtable;
     bool dead;
@@ -136,9 +128,11 @@ inline void *operator new(__SIZE_TYPE__, void *p) { return p; }
 static inline void setBegin(End *&end, End *first) { end = first; }
 static inline void setLast(s32 &left, s32 count) { left = count - 1; }
 
-extern "C" void func_005C35F4(Link *self, Name name, s32 effects, Name key)
+/* Makes a fragment as a stick between two moving points, 5 units long, with random upward speed; a row of
+ * trap_blut.exdb can make it blink. */
+extern "C" void BreakableFragment_construct(Link *self, Name name, s32 effects, Name key)
 {
-    self->vtable = D_006B4578;
+    self->vtable = BreakableFragment_vtable;
     self->dead = false;
     self->name = name;
     self->time = 0.0f;
@@ -157,7 +151,7 @@ extern "C" void func_005C35F4(Link *self, Name name, s32 effects, Name key)
 
     Volume *volume = &self->volume;
     self->sound = 0;
-    self->volume.vtable = D_006B4598;
+    self->volume.vtable = BreakableFragment_CommandListener_vtable;
     self->volume.left = 100;
     self->volume.pan = 0;
     self->volume.right = 100;
@@ -172,17 +166,17 @@ extern "C" void func_005C35F4(Link *self, Name name, s32 effects, Name key)
     self->bounces = 0;
     if (!key.empty()) {
         void *sound = ::operator new(4);
-        func_0038424C(sound, &key, 1);
+        TrapBlut_construct(sound, &key, 1);
         self->sound = sound;
 /* matching device: the definition spells the second pointer as s32. */
-        func_00383E00(sound, volume);
+        TrapBlut_setListener(sound, volume);
     }
-    if (func_00253260(func_00253074(), &name) >= 0) {
-        void *models = func_00281870();
+    if (I3rTable_find(i3rTable(), &name) >= 0) {
+        void *models = getSceneManager();
         text = D_007165E0;
-        self->model = func_0027F8CC(func_0028197C(models, &text), &self->name, unit, 0);
+        self->model = Scene_createModel(SceneManager_find(models, &text), &self->name, unit, 0);
         for (s32 i = 0; i < 2; i++) {
-            self->ends[i].speed.q = multiply(func_00359D08(), m2c_ee_vec4_bits(0.5f, 2.0f, 0.5f, 1.0f));
+            self->ends[i].speed.q = multiply(randomDirectionInSpace(), m2c_ee_vec4_bits(0.5f, 2.0f, 0.5f, 1.0f));
             self->ends[i].speed[1] = absolute(self->ends[i].speed[1]);
             self->ends[i].acceleration[1] = -0.1f;
         }

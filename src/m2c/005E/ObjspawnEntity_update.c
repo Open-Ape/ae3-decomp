@@ -1,8 +1,9 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/entity/ObjspawnEntity.h"
 
 M2C_UNK EntityStateMachine_update(s32);
 
-void ObjspawnEntity_update(void *arg0) {
-    EntityStateMachine_update(M2C_FIELD(arg0, s32 *, 0x1F0));
+void ObjspawnEntity_update(ObjspawnEntity *self) {
+    EntityStateMachine_update((s32)self->states);
 }

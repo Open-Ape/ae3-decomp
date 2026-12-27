@@ -1,11 +1,11 @@
 /* matching device: folder options -Os -G0 -fno-gcse */
-// Octaword_fromText: constructor of a packed 32-byte name (complete-object copy; func_0035AAFC is the base-object
+// Octaword_fromText: constructor of a packed 32-byte name (complete-object copy; Octaword_fromText_base is the base-object
 // copy).
 #include "common.h"
 
 typedef long v2di __attribute__((mode(V2DI)));
 
-extern "C" u128 func_0035A17C(const char *);
+extern "C" u128 quadword_fromText(const char *);
 
 struct Name {
     u128 lo, hi;
@@ -19,7 +19,7 @@ static inline u128 ReadByte(u128 dst, const char *s)
     return dst;
 }
 
-/* Packs up to 16 characters into the first half; func_0035A17C packs the rest into the second. */
+/* Packs up to 16 characters into the first half; quadword_fromText packs the rest into the second. */
 Name::Name(const char *s)
 {
     if (!s || !*s) {
@@ -50,5 +50,5 @@ Name::Name(const char *s)
         s++;
     }
     lo = key;
-    hi = func_0035A17C(s);
+    hi = quadword_fromText(s);
 }

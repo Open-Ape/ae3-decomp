@@ -1,0 +1,8 @@
+_ZN11MenuPointerC2Ev = 0x0038C160; // type:func
+_ZN11MenuPointerC1Ev = 0x0038C16C; // type:func
+_ZN11MenuPointerD2Ev = 0x0038C178; // type:func
+_ZN11MenuPointerD1Ev = 0x0038C18C; // type:func
+_ZN12YesNoAnswersC2Ev = 0x0038C774; // type:func
+_ZN12YesNoAnswersC1Ev = 0x0038C780; // type:func
+_ZN12YesNoAnswersD2Ev = 0x0038C78C; // type:func
+_ZN12YesNoAnswersD1Ev = 0x0038C7A0; // type:func

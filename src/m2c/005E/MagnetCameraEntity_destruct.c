@@ -1,25 +1,26 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/entity/MagnetCameraEntity.h"
 
-M2C_UNK func_0020B944(s32);
-M2C_UNK func_00378B88(M2C_UNK **);
-M2C_UNK func_0041A3B0(M2C_UNK **);
+M2C_UNK cameras_remove(s32);
+M2C_UNK EntityStateMachineHandle_destruct(M2C_UNK **);
+M2C_UNK operator_delete(M2C_UNK **);
 extern M2C_UNK Entity_vtable;
 extern M2C_UNK MagnetCameraEntity_vtable;
 
-void MagnetCameraEntity_destruct(void *arg0) {
+void MagnetCameraEntity_destruct(MagnetCameraEntity *self) {
     M2C_UNK **temp_s0;
     s32 temp_t6;
 
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &MagnetCameraEntity_vtable;
-    temp_t6 = M2C_FIELD(arg0, s32 *, 0x1D8);
+    self->vtable = &MagnetCameraEntity_vtable;
+    temp_t6 = (s32)self->camera;
     if (temp_t6 != 0) {
-        func_0020B944(temp_t6);
+        cameras_remove(temp_t6);
     }
-    temp_s0 = M2C_FIELD(arg0, M2C_UNK ***, 0x1E0);
+    temp_s0 = self->states;
     if (temp_s0 != NULL) {
-        func_00378B88(temp_s0);
-        func_0041A3B0(temp_s0);
+        EntityStateMachineHandle_destruct(temp_s0);
+        operator_delete(temp_s0);
     }
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &Entity_vtable;
+    self->vtable = &Entity_vtable;
 }

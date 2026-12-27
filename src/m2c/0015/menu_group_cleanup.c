@@ -1,43 +1,43 @@
 typedef struct { void *group; int pad[4]; int id; int gap[2]; } Entry;
 typedef struct { Entry entries[10]; char pad[0x38]; void *extra; } Menu;
 typedef struct Manager Manager;
-extern Manager *D_006A5B08;
+extern Manager *windowManager;
 void *_Znwj(unsigned);
 void _ZdlPv(void *);
-void func_0038ADB4(Manager *);
-void func_0038B048(Manager *, int);
-void func_0038B104(Manager *);
-void func_0038D4FC(void *);
-void func_00288530(int);
+void WindowManager_construct(Manager *);
+void WindowManager_close(Manager *, int);
+void WindowManager_closeAll(Manager *);
+void Layout_clear(void *);
+void spriteLayers_delete(int);
 /* These helpers use global tables. The US caller still passes the menu in a0. */
-void func_00153918();
-void func_001540D0();
-void func_001552AC();
-void func_00155B1C();
-void func_001569E8();
-void func_0015718C();
-void func_00157A24();
-void func_001581E4();
-void func_00158978();
-void func_001594AC();
+void CinemaMenu_freeScreening();
+void CinemaMenu_freeFile();
+void CinemaMenu_freeActors();
+void CinemaMenu_freeSets();
+void CinemaMenu_freeCamera();
+void CinemaMenu_freeRename();
+void CinemaMenu_freeMusic();
+void CinemaMenu_freeSounds();
+void CinemaMenu_freeSubtitles();
+void CinemaMenu_freeReturn();
 
 static inline Manager *manager(void)
 {
-    if (!D_006A5B08) {
+    if (!windowManager) {
         Manager *m = _Znwj(0x1000);
-        func_0038ADB4(m);
-        D_006A5B08 = m;
+        WindowManager_construct(m);
+        windowManager = m;
     }
-    return D_006A5B08;
+    return windowManager;
 }
 
 /* The first cleanup can replace the group. Reload its pointer before deletion. */
 static inline void release(void **slot)
 {
-    func_0038D4FC(*slot);
+    Layout_clear(*slot);
     void *group = *slot;
     if (group) {
-        func_0038D4FC(group);
+        Layout_clear(group);
         _ZdlPv(group);
     }
 }
@@ -53,23 +53,23 @@ void name(Menu *self) \
         Entry *entry = (Entry *)(offset + (unsigned)self); \
         release(&entry->group); \
         __asm__("" : "+r"(offset)); \
-        func_0038B048(m, ((Entry *)((char *)self + offset))->id); \
+        WindowManager_close(m, ((Entry *)((char *)self + offset))->id); \
     } \
-    func_00153918(self); \
-    func_001540D0(self); \
-    func_001552AC(self); \
-    func_00155B1C(self); \
-    func_001569E8(self); \
-    func_0015718C(self); \
-    func_00157A24(self); \
-    func_001581E4(self); \
-    func_00158978(self); \
-    func_001594AC(self); \
+    CinemaMenu_freeScreening(self); \
+    CinemaMenu_freeFile(self); \
+    CinemaMenu_freeActors(self); \
+    CinemaMenu_freeSets(self); \
+    CinemaMenu_freeCamera(self); \
+    CinemaMenu_freeRename(self); \
+    CinemaMenu_freeMusic(self); \
+    CinemaMenu_freeSounds(self); \
+    CinemaMenu_freeSubtitles(self); \
+    CinemaMenu_freeReturn(self); \
     release(&self->extra); \
-    func_0038B104(manager()); \
-    func_00288530(6); \
-    func_00288530(31); \
+    WindowManager_closeAll(manager()); \
+    spriteLayers_delete(6); \
+    spriteLayers_delete(31); \
 }
 
-DEFINE_MENU_CLEANUP(func_00151F70)
-DEFINE_MENU_CLEANUP(func_001520E0)
+DEFINE_MENU_CLEANUP(CinemaMenu_destruct_base)
+DEFINE_MENU_CLEANUP(CinemaMenu_destruct)

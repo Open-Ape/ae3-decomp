@@ -64,8 +64,8 @@ static inline M44 Unit()
     return t;
 }
 
-extern "C" void func_0028572C(s32, s128, const M44 &, s128, void *, s32);
-extern "C" Vec *func_0037FEF8(char *);
+extern "C" void collision_addBox(s32, s128, const M44 &, s128, void *, s32);
+extern "C" Vec *PathMotion_getPosition(char *);
 
 /* Owner and state layouts are inferred from the position, offset and counter accesses. */
 struct Owner {
@@ -88,12 +88,12 @@ extern "C" void VFlowState_onPreDraw(VFlowState *s)
 {
     f32 depth = 30.0f;
     if (!s->active) {
-        Vec p = *func_0037FEF8(s->owner->actor + 0x390);
+        Vec p = *PathMotion_getPosition(s->owner->actor + 0x390);
         char *actor = s->owner->actor;
         s->pos = Add(Add(p, s->owner->offset), Pack(0.0f, 0.0f, 25.0f, 0.0f));
-        func_0028572C(1, (s128)s->pos, Unit(), (s128)(Words)Pack(20.0f, 40.0f, depth, 1.0f), actor, 0);
+        collision_addBox(1, (s128)s->pos, Unit(), (s128)(Words)Pack(20.0f, 40.0f, depth, 1.0f), actor, 0);
     } else if (++s->count < 7) {
         char *actor = s->owner->actor;
-        func_0028572C(1, (s128)s->pos, Unit(), (s128)(Words)Pack(20.0f, 40.0f, depth, 1.0f), actor, 0);
+        collision_addBox(1, (s128)s->pos, Unit(), (s128)(Words)Pack(20.0f, 40.0f, depth, 1.0f), actor, 0);
     }
 }

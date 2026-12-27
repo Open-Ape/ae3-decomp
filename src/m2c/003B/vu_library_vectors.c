@@ -9,17 +9,20 @@ void clear_vector(Vector out)
     __asm__ volatile("sq $0, 0(%0)" : : "r"(out) : "memory");
 }
 
-void func_003BD2C0(Vector out)
+/* Sets all four parts of a vector to zero. */
+void vu0_clearVector(Vector out)
 {
     clear_vector(out);
 }
 
-void func_003BDAE0(Vector out)
+/* Sets all four parts of a vector to zero. */
+void I3dVector_clear(Vector out)
 {
     clear_vector(out);
 }
 
-void func_003BDAE8(Vector out)
+/* Sets red, green, blue and alpha of a colour to zero. No caller in the game. */
+void I3dColor_clear(Vector out)
 {
     clear_vector(out);
 }
@@ -31,18 +34,21 @@ void clear_matrix(Matrix out)
     __asm__ volatile("sq $0, 48(%0)" : : "r"(out) : "memory");
 }
 
-void func_003BD2C8(Matrix out)
+/* Sets all sixteen numbers of a matrix to zero. No caller in the game. */
+void vu0_clearMatrix(Matrix out)
 {
     clear_matrix(out);
 }
 
-void func_003BDB28(Matrix out)
+/* Sets all sixteen numbers of a matrix to zero. No caller in the game. */
+void I3dMatrix_clear(Matrix out)
 {
     clear_matrix(out);
 }
 
+/* Sets a vector to (0, 0, 0, 1): the point at the origin or a rotation by nothing. No caller in the game. */
 /* Homogeneous origin. */
-void func_003BDAF0(Vector out)
+void I3dVector_setUnitW(Vector out)
 {
     __asm__ volatile("sqc2 $vf0, 0(%0)" : : "r"(out) : "memory");
 }
@@ -58,17 +64,20 @@ void add_vector(Vector out, const Vector a, const Vector b)
     __asm__ volatile("sqc2 $vf6, 0(%0)" : : "r"(out) : "memory");
 }
 
-void func_003BD398(Vector out, const Vector a, const Vector b)
+/* Adds two vectors in all four parts. */
+void vu0_addVectors(Vector out, const Vector a, const Vector b)
 {
     add_vector(out, a, b);
 }
 
-void func_003BDD38(Vector out, const Vector a, const Vector b)
+/* Adds two vectors in all four parts. */
+void I3dVector_add(Vector out, const Vector a, const Vector b)
 {
     add_vector(out, a, b);
 }
 
-void func_003BDD50(Vector out, const Vector a, const Vector b)
+/* Adds two colours in all four parts, without a limit. No caller in the game. */
+void I3dColor_add(Vector out, const Vector a, const Vector b)
 {
     add_vector(out, a, b);
 }
@@ -84,17 +93,20 @@ void sub_vector(Vector out, const Vector a, const Vector b)
     __asm__ volatile("sqc2 $vf6, 0(%0)" : : "r"(out) : "memory");
 }
 
-void func_003BD3B0(Vector out, const Vector a, const Vector b)
+/* Subtracts the second vector from the first in all four parts. */
+void vu0_subtractVectors(Vector out, const Vector a, const Vector b)
 {
     sub_vector(out, a, b);
 }
 
-void func_003BDD68(Vector out, const Vector a, const Vector b)
+/* Subtracts the second vector from the first in all four parts. No caller in the game. */
+void I3dVector_subtract(Vector out, const Vector a, const Vector b)
 {
     sub_vector(out, a, b);
 }
 
-void func_003BDD80(Vector out, const Vector a, const Vector b)
+/* Subtracts the second colour from the first in all four parts. No caller in the game. */
+void I3dColor_subtract(Vector out, const Vector a, const Vector b)
 {
     sub_vector(out, a, b);
 }
@@ -110,17 +122,20 @@ void mul_vector(Vector out, const Vector a, const Vector b)
     __asm__ volatile("sqc2 $vf3, 0(%0)" : : "r"(out) : "memory");
 }
 
-void func_003BD3E0(Vector out, const Vector a, const Vector b)
+/* Multiplies two vectors part by part; used to change the colours of a texture layer. */
+void vu0_multiplyVectors(Vector out, const Vector a, const Vector b)
 {
     mul_vector(out, a, b);
 }
 
-void func_003BDD98(Vector out, const Vector a, const Vector b)
+/* Multiplies two vectors part by part, for example a position by a scale. */
+void I3dVector_multiply(Vector out, const Vector a, const Vector b)
 {
     mul_vector(out, a, b);
 }
 
-void func_003BDDB0(Vector out, const Vector a, const Vector b)
+/* Multiplies two colours part by part, for example to bring them into the range of the GS. */
+void I3dColor_multiply(Vector out, const Vector a, const Vector b)
 {
     mul_vector(out, a, b);
 }
@@ -135,12 +150,14 @@ void ftoi0(IntVector out, const Vector in)
     __asm__ volatile("sqc2 $vf4, 0(%0)" : : "r"(out) : "memory");
 }
 
-void func_003BD4C0(IntVector out, const Vector in)
+/* Turns four floating point numbers into whole numbers. No caller in the game. */
+void vu0_floatToInt(IntVector out, const Vector in)
 {
     ftoi0(out, in);
 }
 
-void func_003BDF30(IntVector out, const Vector in)
+/* Turns four floating point numbers into whole numbers, for the colours in GS packets. */
+void I3dVector_floatToInt(IntVector out, const Vector in)
 {
     ftoi0(out, in);
 }
@@ -155,12 +172,16 @@ void ftoi4(IntVector out, const Vector in)
     __asm__ volatile("sqc2 $vf4, 0(%0)" : : "r"(out) : "memory");
 }
 
-void func_003BD4D0(IntVector out, const Vector in)
+/* Turns four floating point numbers into fixed point numbers with four fraction bits, as the GS wants positions. No
+ * caller. */
+void vu0_floatToFixed4(IntVector out, const Vector in)
 {
     ftoi4(out, in);
 }
 
-void func_003BDF40(IntVector out, const Vector in)
+/* Turns four floating point numbers into fixed point numbers with four fraction bits, for positions and texture
+ * coordinates in GS packets. */
+void I3dVector_floatToFixed4(IntVector out, const Vector in)
 {
     ftoi4(out, in);
 }
@@ -175,12 +196,14 @@ void itof0(Vector out, const IntVector in)
     __asm__ volatile("sqc2 $vf4, 0(%0)" : : "r"(out) : "memory");
 }
 
-void func_003BD4E0(Vector out, const IntVector in)
+/* Turns four whole numbers into floating point numbers. No caller in the game. */
+void vu0_intToFloat(Vector out, const IntVector in)
 {
     itof0(out, in);
 }
 
-void func_003BDF50(Vector out, const IntVector in)
+/* Turns four whole numbers into floating point numbers. No caller in the game. */
+void I3dVector_intToFloat(Vector out, const IntVector in)
 {
     itof0(out, in);
 }
@@ -195,12 +218,14 @@ void itof4(Vector out, const IntVector in)
     __asm__ volatile("sqc2 $vf4, 0(%0)" : : "r"(out) : "memory");
 }
 
-void func_003BD4F0(Vector out, const IntVector in)
+/* Turns four fixed point numbers with four fraction bits into floating point numbers. No caller in the game. */
+void vu0_fixed4ToFloat(Vector out, const IntVector in)
 {
     itof4(out, in);
 }
 
-void func_003BDF60(Vector out, const IntVector in)
+/* Turns four fixed point numbers with four fraction bits into floating point numbers. No caller in the game. */
+void I3dVector_fixed4ToFloat(Vector out, const IntVector in)
 {
     itof4(out, in);
 }
@@ -217,17 +242,20 @@ void scale_vector(Vector out, const Vector in, float scalar)
     __asm__ volatile("sqc2 $vf6, 0(%0)" : : "r"(out) : "memory");
 }
 
-void func_003BD338(Vector out, const Vector in, float scalar)
+/* Multiplies all four parts of a vector by a number. */
+void vu0_scaleVector(Vector out, const Vector in, float scalar)
 {
     scale_vector(out, in, scalar);
 }
 
-void func_003BDCC0(Vector out, const Vector in, float scalar)
+/* Multiplies all four parts of a vector or quaternion by a number. */
+void I3dVector_scale(Vector out, const Vector in, float scalar)
 {
     scale_vector(out, in, scalar);
 }
 
-void func_003BDCD8(Vector out, const Vector in, float scalar)
+/* Multiplies all four parts of a colour by a number. No caller in the game. */
+void I3dColor_scale(Vector out, const Vector in, float scalar)
 {
     scale_vector(out, in, scalar);
 }
@@ -244,12 +272,14 @@ void scale_xyz(Vector out, const Vector in, float scalar)
     __asm__ volatile("sqc2 $vf4, 0(%0)" : : "r"(out) : "memory");
 }
 
-void func_003BD350(Vector out, const Vector in, float scalar)
+/* Multiplies x, y and z of a vector by a number and keeps w. No caller in the game. */
+void vu0_scaleVectorXYZ(Vector out, const Vector in, float scalar)
 {
     scale_xyz(out, in, scalar);
 }
 
-void func_003BDCF0(Vector out, const Vector in, float scalar)
+/* Multiplies x, y and z of a vector by a number and keeps w; used for the division by w in projecting a point. */
+void I3dVector_scaleXYZ(Vector out, const Vector in, float scalar)
 {
     scale_xyz(out, in, scalar);
 }
@@ -270,18 +300,21 @@ float dot_xyz(const Vector a, const Vector b)
     return result;
 }
 
-float func_003BD470(const Vector a, const Vector b)
+/* Returns the dot product of two vectors; w is ignored. */
+float vu0_dotProduct(const Vector a, const Vector b)
 {
     return dot_xyz(a, b);
 }
 
-float func_003BDEB0(const Vector a, const Vector b)
+/* Returns the dot product of two vectors; w is ignored. */
+float I3dVector_dotProduct(const Vector a, const Vector b)
 {
     return dot_xyz(a, b);
 }
 
+/* Returns the length of a vector; w is ignored. No caller in the game. */
 /* Length of the spatial components. */
-float func_003BDED8(const Vector v)
+float I3dVector_getLength(const Vector v)
 {
     float result;
     __asm__ volatile(

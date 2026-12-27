@@ -45,13 +45,13 @@ public:
 };
 
 extern "C" {
-extern const Pad D_00649730;
+extern const Pad stickInputs;
 Entity *getPlayer();
 f32 Timer_get(f32 *);
-void func_0037A780(void *);
-void func_0037A788(void *);
-s32 func_0037A8AC(s32);
-u128 func_0047DACC(u128, f32);
+void RequestFlag_clear(void *);
+void RequestFlag_raise(void *);
+s32 entity_existsAndIsPlayer(s32);
+u128 Vector_withHeight(u128, f32);
 }
 
 static inline f32 absolute(f32 f)
@@ -89,7 +89,7 @@ static inline bool inRange(Stone *self)
 static inline void approach(Stone *self)
 {
     self->pushed = 1;
-    func_0037A788(self->pushRequest);
+    RequestFlag_raise(self->pushRequest);
     if (getPlayer())
         (Vec4 &)self->playerPosition = (u128)getPlayer()->position;
 }
@@ -98,22 +98,22 @@ static inline void approach(Stone *self)
    its timer and takes the player's position as the center. */
 extern "C" void Stone_onTouch(Stone *self, s32 event)
 {
-    if (func_0037A8AC(event))
+    if (entity_existsAndIsPlayer(event))
         self->touched = 1;
     if (!self->betweenPlaces) {
-        if (D_00649730.strength() > 0.1f && self->state != 2 && func_0037A8AC(event) && inRange(self))
+        if (stickInputs.strength() > 0.1f && self->state != 2 && entity_existsAndIsPlayer(event) && inRange(self))
             approach(self);
     } else if (self->placeState == 1 && Timer_get(&self->idleTime) > 0.5f) {
-        const Pad &pad = D_00649730;
+        const Pad &pad = stickInputs;
         if (pad.strength() > 0.5f) {
             const Vec4 &start = (Vec4 &)self->start.position;
             const Vec4 &end = (Vec4 &)self->end.position;
-            Vec4 path = normalized(Vec4(func_0047DACC((end - start).q, 0.0f)));
-            if (absolute(dot(path, pad.direction())) > 0.5f && func_0037A8AC(event) && inRange(self))
+            Vec4 path = normalized(Vec4(Vector_withHeight((end - start).q, 0.0f)));
+            if (absolute(dot(path, pad.direction())) > 0.5f && entity_existsAndIsPlayer(event) && inRange(self))
                 approach(self);
         }
     } else {
         self->pushed = 0;
-        func_0037A780(self->pushRequest);
+        RequestFlag_clear(self->pushRequest);
     }
 }

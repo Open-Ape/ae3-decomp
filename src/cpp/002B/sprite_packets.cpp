@@ -6,7 +6,7 @@ union Qword {
     f32 f[4];
 };
 
-/* Layout inferred from the packet calls and from the script in func_002BDA38. */
+/* Layout inferred from the packet calls and from the script in attentionMark_runScript. */
 struct Sprite {
     s128 position;
     f32 u0, v0, u1, v1;
@@ -43,20 +43,20 @@ struct Color {
 };
 
 extern "C" {
-extern Graphics *D_00649434;
+extern Graphics *renderContexts;
 extern s32 D_007406F8;
-Qword *func_003B2E28(Qword *, void *, f32, f32);
-Qword *func_003B2D90(Qword *, const void *);
-Qword *func_003B2F98(Qword *, const s128 *, const s128 *);
-void func_003AFC08(Key *);
-void *func_003B7A00(void *, Key *);
-void func_003B76D0(void *, void *);
-Qword *func_003B7740(void *, f32);
-s32 func_003AFB68(void *, s32);
-Qword *func_003AFE00(Qword *, s32);
-Qword *func_002BF4B0(Qword *, void *);
-Qword *func_002BF054(Qword *, void *);
-void func_003B7798(void *, Qword *);
+Qword *dmaPacket_addScaledBillboardAxes(Qword *, void *, f32, f32);
+Qword *dmaPacket_addBillboardTexRect(Qword *, const void *);
+Qword *dmaPacket_addBillboard(Qword *, const s128 *, const s128 *);
+void GsState_construct(Key *);
+void *RenderContext_getState(void *, Key *);
+void RenderContext_useState(void *, void *);
+Qword *RenderContext_beginPacket(void *, f32);
+s32 GsStateEntry_useTexture(void *, s32);
+Qword *dmaPacket_addTextureSettings(Qword *, s32);
+Qword *LaserSight_drawLine(Qword *, void *);
+Qword *LaserSight_drawGlow(Qword *, void *);
+void RenderContext_endPacket(void *, Qword *);
 }
 
 /* matching device: each packet quadword joins two 64-bit values in a fresh register. */
@@ -77,7 +77,7 @@ static inline Qword *setRegister(Qword *packet, u64 reg, u64 value)
 }
 
 /* Draws the sprite twice, with the ALPHA_1 values 0x8000000044 and 0x8000000048. */
-extern "C" Qword *func_002BDD28(Qword *packet, void *view, Particle *particle)
+extern "C" Qword *attentionMark_draw(Qword *packet, void *view, Particle *particle)
 {
     /* matching device: take this address before the packet writes. */
     const s128 *position = &particle->sprite.position;
@@ -86,29 +86,29 @@ extern "C" Qword *func_002BDD28(Qword *packet, void *view, Particle *particle)
                 particle->sprite.color[2] * 0.0039215684f, particle->sprite.color[3] * 0.0039215684f);
     packet = setRegister(packet, 0x47, 0x53001); /* TEST_1 */
     packet = setRegister(packet, 0x42, 0x8000000044ULL);
-    packet = func_003B2E28(packet, view, particle->sprite.width, particle->sprite.height);
-    packet = func_003B2D90(packet, &particle->sprite.u0);
-    packet = func_003B2F98(packet, position, &color.q);
+    packet = dmaPacket_addScaledBillboardAxes(packet, view, particle->sprite.width, particle->sprite.height);
+    packet = dmaPacket_addBillboardTexRect(packet, &particle->sprite.u0);
+    packet = dmaPacket_addBillboard(packet, position, &color.q);
     packet = setRegister(packet, 0x42, 0x8000000048ULL);
-    return func_003B2F98(packet, position, &color.q);
+    return dmaPacket_addBillboard(packet, position, &color.q);
 }
 
 /* Draws an object with the primitive settings taken from PRMODE, then switches back to PRIM. */
-extern "C" void func_002BF978(void *self)
+extern "C" void LaserSight_draw(void *self)
 {
     Key key;
-    void *table = D_00649434->table;
-    func_003AFC08(&key);
+    void *table = renderContexts->table;
+    GsState_construct(&key);
     key.count = 5;
     key.data = &D_007406F8;
-    void *entry = func_003B7A00(table, &key);
-    func_003B76D0(table, entry);
-    Qword *packet = func_003B7740(table, 0.0f);
-    packet = func_003AFE00(packet, func_003AFB68(entry, 3));
+    void *entry = RenderContext_getState(table, &key);
+    RenderContext_useState(table, entry);
+    Qword *packet = RenderContext_beginPacket(table, 0.0f);
+    packet = dmaPacket_addTextureSettings(packet, GsStateEntry_useTexture(entry, 3));
     packet = setRegister(packet, 0x1A, 0); /* PRMODECONT */
     packet = setRegister(packet, 0x1B, 0x58); /* PRMODE */
-    packet = func_002BF4B0(packet, self);
-    packet = func_002BF054(packet, self);
+    packet = LaserSight_drawLine(packet, self);
+    packet = LaserSight_drawGlow(packet, self);
     packet = setRegister(packet, 0x1A, 1);
-    func_003B7798(table, packet);
+    RenderContext_endPacket(table, packet);
 }

@@ -28,13 +28,13 @@ struct Context;
 
 /* Sort key, data list and its length, set up by the constructor. */
 struct Key;
-extern "C" void func_003AFC08(Key *);
+extern "C" void GsState_construct(Key *);
 struct Key {
     f32 sort;
     s32 *data;
     u32 count;
     u32 params[3];
-    Key() { func_003AFC08(this); }
+    Key() { GsState_construct(this); }
 };
 
 /* Layout inferred from the ring indexing: samples run backwards from head. */
@@ -50,20 +50,20 @@ static inline s32 &pick(s32 *p, s32 i) { return p[i]; }
 static inline Sample &pick(Sample *p, s32 i) { return p[i]; }
 
 extern "C" {
-extern Context **D_00649434;
-s32 func_00284178(void);
-void func_00441F40(Matrix *);
-void *func_003B7A00(Context *, const Key *);
-s32 func_003B76D0(Context *, void *);
+extern Context **renderContexts;
+s32 screen_isPictureDropped(void);
+void Matrix_construct(Matrix *);
+void *RenderContext_getState(Context *, const Key *);
+s32 RenderContext_useState(Context *, void *);
 /* matching device: the packet is a pointer here; the definition returns an integer. */
-u64 *func_003B7740(Context *, f32);
+u64 *RenderContext_beginPacket(Context *, f32);
 /* matching device: the packet end is passed as a pointer here; the definition takes the address as an s32. */
-void func_003B7798(Context *, u64 *);
-u64 *func_003AFEA8(u64 *, Context *);
-u64 *func_003AFE58(u64 *, u64, u64);
+void RenderContext_endPacket(Context *, u64 *);
+u64 *dmaPacket_addCameraCall(u64 *, Context *);
+u64 *dmaPacket_addGsRegister(u64 *, u64, u64);
 /* matching device: the arguments have their real types here; the definition takes integers. */
-u64 *func_003B2420(u64 *, const Matrix *, s32, s32, Point *, Point *, u8 *);
-s128 func_0044BD80(s128, s32, f32);
+u64 *dmaPacket_addColoredTriangleStrip(u64 *, const Matrix *, s32, s32, Point *, Point *, u8 *);
+s128 simd_Vector_with(s128, s32, f32);
 }
 
 inline Lane::operator f32() const
@@ -96,7 +96,7 @@ static inline s128 setLane(s128 q, s32 index, f32 value)
 }
 
 /* The first lane update is expanded in place; the others call the shared copy. */
-inline void Lane::operator=(f32 value) const { point->q = func_0044BD80(point->q, index, value); }
+inline void Lane::operator=(f32 value) const { point->q = simd_Vector_with(point->q, index, value); }
 inline void Lane::set(f32 value) const { point->q = setLane(point->q, index, value); }
 
 /* matching device: always_inline and const parameters load each constant where it is packed. */
@@ -140,7 +140,7 @@ static inline f32 getW(s128 v)
 static inline Matrix identity()
 {
     Matrix m;
-    func_00441F40(&m);
+    Matrix_construct(&m);
     s128 w = m2c_ee_pcpyud(0, m2c_ee_prot3w((s128)unit));
     s128 y = m2c_ee_pcpyud(w, 0);
     s128 x = m2c_ee_prot3w(y);
@@ -153,20 +153,20 @@ static inline Matrix identity()
 }
 
 /* Draws the ribbon behind a moving object, facing across its recorded normals. */
-extern "C" void func_003A47F8(Ribbon *ribbon, Point color, f32 width)
+extern "C" void Ribbon_drawOnGround(Ribbon *ribbon, Point color, f32 width)
 {
-    if (func_00284178())
+    if (screen_isPictureDropped())
         return;
     Key key;
-    Context *context = D_00649434[10];
+    Context *context = renderContexts[10];
     key.data = 0;
     key.count = 0;
     key.sort = 2100.0f;
-    func_003B76D0(context, func_003B7A00(context, &key));
-    u64 *p = func_003B7740(context, 0.0f);
-    p = func_003AFEA8(p, context);
-    p = func_003AFE58(p, 0x42, 0x8000000044ULL);
-    p = func_003AFE58(p, 0x47, 0x51001);
+    RenderContext_useState(context, RenderContext_getState(context, &key));
+    u64 *p = RenderContext_beginPacket(context, 0.0f);
+    p = dmaPacket_addCameraCall(p, context);
+    p = dmaPacket_addGsRegister(p, 0x42, 0x8000000044ULL);
+    p = dmaPacket_addGsRegister(p, 0x47, 0x51001);
     Matrix world = identity();
     Point *points = new Point[ribbon->count * 2];
     Point *colors = new Point[ribbon->count * 2];
@@ -215,24 +215,24 @@ extern "C" void func_003A47F8(Ribbon *ribbon, Point color, f32 width)
             colors[j * 2 + 1].q = colors[j * 2].q = withW(c, (getW(c) - alpha) >? 0.0f);
         }
     }
-    p = func_003B2420(p, &world, ribbon->count * 2, 0, colors, points, (u8 *)breaks);
+    p = dmaPacket_addColoredTriangleStrip(p, &world, ribbon->count * 2, 0, colors, points, (u8 *)breaks);
     delete[] points;
     delete[] colors;
-    func_003B7798(context, p);
+    RenderContext_endPacket(context, p);
 }
 
 /* Draws the wall behind a moving object, narrowing by a tenth per sample. */
-extern "C" void func_003A4DD4(Ribbon *ribbon, Point color, f32 width)
+extern "C" void Ribbon_drawNarrowing(Ribbon *ribbon, Point color, f32 width)
 {
     Key key;
-    Context *context = D_00649434[10];
+    Context *context = renderContexts[10];
     key.data = 0;
     key.count = 0;
     key.sort = 3000.0f;
-    func_003B76D0(context, func_003B7A00(context, &key));
-    u64 *p = func_003B7740(context, 0.0f);
-    p = func_003AFEA8(p, context);
-    p = func_003AFE58(p, 0x42, 0x8000000048ULL);
+    RenderContext_useState(context, RenderContext_getState(context, &key));
+    u64 *p = RenderContext_beginPacket(context, 0.0f);
+    p = dmaPacket_addCameraCall(p, context);
+    p = dmaPacket_addGsRegister(p, 0x42, 0x8000000048ULL);
     Matrix world = identity();
     Point *points = new Point[ribbon->count * 2];
     Point *colors = new Point[ribbon->count * 2];
@@ -281,8 +281,8 @@ extern "C" void func_003A4DD4(Ribbon *ribbon, Point color, f32 width)
             colors[j * 2 + 1].q = colors[j * 2].q = withW(c, (getW(c) - alpha) >? 0.0f);
         }
     }
-    p = func_003B2420(p, &world, ribbon->count * 2, 0, colors, points, (u8 *)breaks);
+    p = dmaPacket_addColoredTriangleStrip(p, &world, ribbon->count * 2, 0, colors, points, (u8 *)breaks);
     delete[] points;
     delete[] colors;
-    func_003B7798(context, p);
+    RenderContext_endPacket(context, p);
 }

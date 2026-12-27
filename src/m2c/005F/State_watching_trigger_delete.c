@@ -1,12 +1,12 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_00378190();
-M2C_UNK func_0041A3B0();
+M2C_UNK EntityState_destruct_base();
+M2C_UNK operator_delete();
 extern M2C_UNK State_watching_trigger_vtable;
 
 void State_watching_trigger_delete(M2C_UNK **arg0) {
     *arg0 = &State_watching_trigger_vtable;
-    func_00378190(arg0);
-    func_0041A3B0(arg0);
+    EntityState_destruct_base(arg0);
+    operator_delete(arg0);
 }

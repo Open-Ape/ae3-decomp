@@ -1,0 +1,11 @@
+// C++ names of src/game/enemies/navigation_members.cpp, for the comparison tools only (see cpp_symbols.txt).
+_ZN8NavWallsC2Ev = 0x004B4DD0; // type:func
+_ZN15DistanceMeasure7measureEP14DistanceSensorRKU8__vectorf = 0x004B7C24; // type:func
+_ZN16DistanceListener9onReachedEP14DistanceSensorj = 0x004B4C94; // type:func
+_ZN16DistanceListener6onLeftEP14DistanceSensorj = 0x004B4C9C; // type:func
+_ZTV16DistanceListener = 0x006A8A78; // type:data
+_ZTV15DistanceMeasure = 0x006A93F8; // type:data
+_ZGVZ26DistanceSensor_setListenerE6nobody = 0x0072C8D8; // type:data
+_ZZ26DistanceSensor_setListenerE6nobody = 0x0072D0A0; // type:data
+_ZGVZ25DistanceSensor_setMeasureE13withoutHeight = 0x0072C8F8; // type:data
+_ZZ25DistanceSensor_setMeasureE13withoutHeight = 0x0072D1D0; // type:data

@@ -1,4 +1,5 @@
 #include "m2c_ee_packed.h"
+#include "name_compare.h"
 
 /* Film test set-up of the cinema studio. The debug window either plays every ape and actor clip in turn or fills the
    film from its own choices; the camera, the marks and the sound track are then written for the whole film. */
@@ -13,26 +14,6 @@ static inline s128 Vec4(f32 x, f32 y, f32 z, f32 w)
     return m2c_ee_ppacw(zw, xy);
 }
 
-typedef int Words __attribute__((vector_size(16)));
-
-/* Not zero when any of the four words differs from zero. */
-static inline s32 differs(s128 value)
-{
-    Words equal = __builtin_mips5900_pceqw((Words)value, (Words)(s128)0);
-    s32 lanes;
-    /* matching device: gather the four word comparisons in one register. */
-    asm("ppach %0,$0,%1" : "=r"(lanes) : "r"(equal));
-    return ~lanes;
-}
-
-static inline s32 isZero(s128 value)
-{
-    s32 zero = differs(value) == 0;
-    /* matching device: keep the 0/1 flag as a value instead of folding it into the branch. */
-    asm("" : "+r"(zero));
-    return zero;
-}
-
 /* Builds an object in place. */
 inline void *operator new(unsigned int, void *p) { return p; }
 
@@ -43,18 +24,18 @@ struct Name {
     s128 lo, hi;
     Name() {}
     Name(const Name &o) { *(Pair *)this = *(const Pair *)&o; }
-    bool empty() const { return isZero(lo) && isZero(hi); }
+    bool empty() const { return emptyName(lo) && emptyName(hi); }
     /* Same test for the random picks, where the result is cleared after the first flag is known. */
     u8 emptyLate() const
     {
-        s32 different = differs(lo);
+        u64 different = nameDifference(lo, 0);
         s32 first;
         s32 none;
         /* matching device: compute the flag before the result is cleared, so the clear fills the delay slot. */
         asm("sltiu %0,%2,1" : "=r"(first), "=r"(none) : "r"(different));
         none = 0;
         if (first)
-            none = isZero(hi) != 0;
+            none = emptyName(hi) != 0;
         return none;
     }
 };
@@ -139,19 +120,19 @@ struct Captions;
 struct Random;
 
 extern "C" {
-Film *func_0012FB3C(Studio *);
-void func_001305AC(Studio *);
-void func_0025CC5C(ClipList *, const Name *);
-Name func_00116B30(Cast *, s32);
-s32 func_00117568(Cast *, s32, s32, s32);
-void func_001156B8(Camera *, s32, s32, s128);
-void func_00115738(Camera *, s32, s32, s128);
-void func_001157E4(Camera *, s32, s32, f32);
-void func_00131B8C(Sound *, s32, s32);
-Name func_00131C10(Sound *, s32);
-void func_00116260(Captions *);
-void func_00116524(Captions *, s32, const Caption *);
-s32 func_0036F508(Random *, s32, s32);
+Film *FilmList_getCurrentFilm(Studio *);
+void FilmList_beginPlayback(Studio *);
+void StageMonkeyList_construct(ClipList *, const Name *);
+Name castKeeper_getMotionName(Cast *, s32);
+s32 castKeeper_recordMotion(Cast *, s32, s32, s32);
+void cameraKeeper_recordPosition(Camera *, s32, s32, s128);
+void cameraKeeper_recordTarget(Camera *, s32, s32, s128);
+void cameraKeeper_recordFieldOfView(Camera *, s32, s32, f32);
+void studioKeeper_setFrameSound(Sound *, s32, s32);
+Name studioKeeper_getSoundName(Sound *, s32);
+void captionKeeper_clear(Captions *);
+void captionKeeper_setCaption(Captions *, s32, const Caption *);
+s32 Random_int(Random *, s32, s32);
 int sprintf(char *, const char *, ...);
 
 extern Camera *D_006A5AA0;
@@ -160,7 +141,7 @@ extern Sound *D_006A5AA8;
 extern Studio *D_006A5AAC;
 extern Captions *D_006A5AB0;
 extern Window *D_006A5AB4;
-extern Random D_00698E48;
+extern Random gameRandom;
 extern s8 D_00730E48;       /* set once the stage names are copied */
 extern Name D_00730E50[22]; /* stage names, "zero" to "snake" */
 extern const Name D_006CB150, D_006CB170, D_006CB190, D_006CB1B0, D_006CB1D0, D_006CB1F0, D_006CB210, D_006CB230,
@@ -176,11 +157,13 @@ static inline void place(Mark &mark, f32 x, f32 y, f32 z, f32 w)
     mark.w = w;
 }
 
-extern "C" void func_0014BB08(void)
+/* Builds a film for the load test from the debug settings: monkeys, motions, music, sounds and a caption for all 900
+ * frames. */
+extern "C" void screening_setUpLoadTest(void)
 {
     Studio *studio = D_006A5AAC;
     Window *window = D_006A5AB4;
-    Film *film = func_0012FB3C(studio);
+    Film *film = FilmList_getCurrentFilm(studio);
     Settings *settings = &window->settings;
     s32 i;
 
@@ -214,7 +197,7 @@ extern "C" void func_0014BB08(void)
         if (settings->numbersDone) {
             for (s32 i = 0; i < 4; i++) {
                 ClipList *list = (ClipList *)operator new(sizeof(ClipList));
-                func_0025CC5C(list, &D_00730E50[settings->stage]);
+                StageMonkeyList_construct(list, &D_00730E50[settings->stage]);
                 if (settings->clip >= list->count - 1)
                     settings->nextStage();
                 else
@@ -227,7 +210,7 @@ extern "C" void func_0014BB08(void)
         /* The clip and stage start values belong to the loop: set before it, they get extra copies. */
         for (s32 i = 0, clip = settings->clip, stage = settings->stage; i < 4; i++) {
             ClipList *list = (ClipList *)operator new(sizeof(ClipList));
-            func_0025CC5C(list, &D_00730E50[stage]);
+            StageMonkeyList_construct(list, &D_00730E50[stage]);
             s32 id = list->items[clip].id;
             film->apes[i] = id;
             if (clip >= list->count - 1) {
@@ -238,15 +221,15 @@ extern "C" void func_0014BB08(void)
             }
             delete list;
         }
-        func_001305AC(D_006A5AAC);
+        FilmList_beginPlayback(D_006A5AAC);
         s32 end = 0;
         while (true) {
-            Name name = func_00116B30(D_006A5AA4, settings->number);
+            Name name = castKeeper_getMotionName(D_006A5AA4, settings->number);
             if (!name.empty()) {
-                func_00117568(D_006A5AA4, 0, settings->number, end);
-                func_00117568(D_006A5AA4, 1, settings->number, end);
-                func_00117568(D_006A5AA4, 2, settings->number, end);
-                end = func_00117568(D_006A5AA4, 3, settings->number, end);
+                castKeeper_recordMotion(D_006A5AA4, 0, settings->number, end);
+                castKeeper_recordMotion(D_006A5AA4, 1, settings->number, end);
+                castKeeper_recordMotion(D_006A5AA4, 2, settings->number, end);
+                end = castKeeper_recordMotion(D_006A5AA4, 3, settings->number, end);
                 settings->nextNumber();
                 if (end >= 900)
                     break;
@@ -259,13 +242,13 @@ extern "C" void func_0014BB08(void)
                 place(D_006A5AA4->tracks[track][i], track * 20 - 30, -50.0f, 0.0f, 1.0f);
         }
         for (i = 0; i < 900; i++) {
-            func_001156B8(D_006A5AA0, 0, i, Vec4(0.0f, 0.0f, 40.0f, 0.0f));
-            func_00115738(D_006A5AA0, 0, i, Vec4(0.0f, 8.0f, 0.0f, 0.0f));
-            func_001157E4(D_006A5AA0, 0, i, 60.0f);
+            cameraKeeper_recordPosition(D_006A5AA0, 0, i, Vec4(0.0f, 0.0f, 40.0f, 0.0f));
+            cameraKeeper_recordTarget(D_006A5AA0, 0, i, Vec4(0.0f, 8.0f, 0.0f, 0.0f));
+            cameraKeeper_recordFieldOfView(D_006A5AA0, 0, i, 60.0f);
         }
         for (s32 frame = 0; frame < 900; frame += 8)
-            func_00131B8C(D_006A5AA8, frame, 0);
-        func_00116260(D_006A5AB0);
+            studioKeeper_setFrameSound(D_006A5AA8, frame, 0);
+        captionKeeper_clear(D_006A5AB0);
         return;
     }
 
@@ -275,10 +258,10 @@ extern "C" void func_0014BB08(void)
             bool again;
             do {
                 again = false;
-                pick[0] = func_0036F508(&D_00698E48, 0, 256) % 15;
-                pick[1] = func_0036F508(&D_00698E48, 0, 256) % 15;
-                pick[2] = func_0036F508(&D_00698E48, 0, 256) % 15;
-                pick[3] = func_0036F508(&D_00698E48, 0, 256) % 15;
+                pick[0] = Random_int(&gameRandom, 0, 256) % 15;
+                pick[1] = Random_int(&gameRandom, 0, 256) % 15;
+                pick[2] = Random_int(&gameRandom, 0, 256) % 15;
+                pick[3] = Random_int(&gameRandom, 0, 256) % 15;
                 for (i = 0; i < 4; i++) {
                     /* matching device: the inner counter gets the last free register. */
                     register s32 j asm("$9");
@@ -308,26 +291,26 @@ extern "C" void func_0014BB08(void)
     film->kind = 1;
     if (settings->useMusic) {
         if (settings->randomMusic)
-            film->music = func_0036F508(&D_00698E48, 0, 20) + 1;
+            film->music = Random_int(&gameRandom, 0, 20) + 1;
         else
             film->music = settings->music;
     } else {
         film->music = 0;
     }
-    func_001305AC(D_006A5AAC);
+    FilmList_beginPlayback(D_006A5AAC);
     for (i = 0; i < 900; i++) {
-        func_001156B8(D_006A5AA0, 0, i, Vec4(0.0f, 0.0f, 40.0f, 0.0f));
-        func_00115738(D_006A5AA0, 0, i, Vec4(0.0f, 8.0f, 0.0f, 0.0f));
-        func_001157E4(D_006A5AA0, 0, i, 60.0f);
+        cameraKeeper_recordPosition(D_006A5AA0, 0, i, Vec4(0.0f, 0.0f, 40.0f, 0.0f));
+        cameraKeeper_recordTarget(D_006A5AA0, 0, i, Vec4(0.0f, 8.0f, 0.0f, 0.0f));
+        cameraKeeper_recordFieldOfView(D_006A5AA0, 0, i, 60.0f);
     }
     if (settings->fillTracks) {
         for (i = 0; i < 4; i++) {
             s32 end = 0;
             do {
-                s32 number = func_0036F508(&D_00698E48, 0, 256);
-                while (func_00116B30(D_006A5AA4, number).emptyLate())
-                    number = func_0036F508(&D_00698E48, 0, 256);
-                end = func_00117568(D_006A5AA4, i, number, end);
+                s32 number = Random_int(&gameRandom, 0, 256);
+                while (castKeeper_getMotionName(D_006A5AA4, number).emptyLate())
+                    number = Random_int(&gameRandom, 0, 256);
+                end = castKeeper_recordMotion(D_006A5AA4, i, number, end);
             } while (end < 900);
         }
     }
@@ -347,23 +330,23 @@ extern "C" void func_0014BB08(void)
     for (i = 0; i < 900; i += 8) {
         if (settings->useSound) {
             if (settings->randomSound) {
-                s32 sound = func_0036F508(&D_00698E48, 0, 74);
-                while (func_00131C10(D_006A5AA8, sound).emptyLate())
-                    sound = func_0036F508(&D_00698E48, 0, 74);
-                func_00131B8C(D_006A5AA8, i, sound);
+                s32 sound = Random_int(&gameRandom, 0, 74);
+                while (studioKeeper_getSoundName(D_006A5AA8, sound).emptyLate())
+                    sound = Random_int(&gameRandom, 0, 74);
+                studioKeeper_setFrameSound(D_006A5AA8, i, sound);
             } else {
-                func_00131B8C(D_006A5AA8, i, settings->sound);
+                studioKeeper_setFrameSound(D_006A5AA8, i, settings->sound);
             }
         } else {
-            func_00131B8C(D_006A5AA8, i, 0);
+            studioKeeper_setFrameSound(D_006A5AA8, i, 0);
         }
     }
-    func_00116260(D_006A5AB0);
+    captionKeeper_clear(D_006A5AB0);
     if (settings->useCaption) {
         Caption caption;
         caption.start = 0;
         caption.end = 899;
         sprintf(caption.text, "負荷テストデバック中\n負荷テストデバック中");
-        func_00116524(D_006A5AB0, 0, &caption);
+        captionKeeper_setCaption(D_006A5AB0, 0, &caption);
     }
 }

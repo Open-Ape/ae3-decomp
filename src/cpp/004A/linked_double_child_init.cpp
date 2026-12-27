@@ -134,34 +134,34 @@ struct Self {
 
 extern "C" {
 extern s64 D_006A2F28;
-extern const u8 D_006A6A80[], D_006A6A90[], D_006A6AA8[], D_006A6AC0[], D_006A6B20[], D_006A8880[], D_006A8908[],
-    D_006A8A50[], D_006A8A80[], D_006ACF00[], D_006ACFE8[], D_006AD0F0[], D_006AD100[], D_006AD158[], D_006AD1B0[],
-    D_006AD1F0[], D_006AD208[], D_006AD218[], D_006AD230[], D_006AD248[], D_006AD260[], D_006AD278[], D_006AD290[],
-    D_006AD2B0[];
-extern s64 D_0072C830, D_0072C840, D_0072C850, D_0072C8A8, D_0072C8C0, D_0072C8D8, D_0072C8E0, D_0072C900,
+extern const u8 enemy_SignalHandler_vtable[], enemy_MoveGuide_vtable[], enemy_ActionListener_vtable[], enemy_ActionLogTracer_vtable[], enemy_ActionTracer_vtable[], gunpod_Tracer_vtable[], monkey_rider_Tracer_vtable[],
+    hit_level_Tracer_vtable[], DistanceListener_vtable[], Elephant_vtable[], Elephant_MonkeyRider_vtable[], ElephantDistanceListener_vtable[], ElephantThrow_vtable[], ElephantSuction_vtable[], ElephantHitLevel_vtable[],
+    ElephantFlashEnd_vtable[], ElephantCommands_vtable[], ElephantAnimEnd_vtable[], ElephantRetreatGuide_vtable[], ElephantMoveGuide_vtable[], ElephantMoveEnd_vtable[], ElephantTimerEnd_vtable[], ElephantManagerPart_vtable[],
+    ElephantEnemyPart_vtable[];
+extern s64 D_0072C830, D_0072C840, D_0072C850, D_0072C8A8, D_0072C8C0, DistanceListener_nobody_ready, D_0072C8E0, D_0072C900,
     D_0072CC78, D_0072D080, D_0072D2D8;
 extern Handler D_0072C998, D_0072C9F0, D_0072CA40, D_0072CAF8, D_0072CB10, D_0072CC60, D_0072CC68, D_0072D060,
-    D_0072D0A0, D_0072D138, D_0072D230;
-void func_0017CCB8(void *);
-void func_0017E008(void *);
-void func_0017E1A8(void *);
-void func_0017ECBC(void *);
-void func_0017F0E8(void *);
-void func_00441F40(void *);
-void func_004432CC(void *);
-void func_00458580(void *, s32);
-void func_0048C3A4(void *, u128, u128, u128, f32, s64);
-void *func_004A0EE0(void);
-void func_004A14F0(Item *);
-void func_004B4CA4(void *, s32, u8, u8);
-void func_004B4D24(void *, void *);
-void func_004B4D5C(void *, void *);
-void func_004B4D94(Entry *);
-void func_004B4DFC(void *);
-void *func_004B4ED4(void);
-void *func_004B585C(void);
-void *func_004B5CE0(void);
-void func_004B5D30(void *, Self *);
+    DistanceListener_nobody_object, D_0072D138, D_0072D230;
+void ClutAnimation_construct(void *);
+void enemy_Timer_construct(void *);
+void enemy_Move_construct(void *);
+void enemy_Anim_construct(void *);
+void enemy_Flash_construct(void *);
+void Matrix_construct(void *);
+void boss_HitHistory_construct(void *);
+void SoundHandle_construct(void *, s32);
+void Hit_construct(void *, u128, u128, u128, f32, s64);
+void *enemy_ActionMachine_initialState(void);
+void Zenmai_construct(Item *);
+void DistanceSensor_construct(void *, s32, u8, u8);
+void DistanceSensor_setListener(void *, void *);
+void DistanceSensor_setMeasure(void *, void *);
+void SoftBall_construct(Entry *);
+void NavMover_construct(void *);
+void *hit_level_Machine_initialState(void);
+void *monkey_rider_Machine_initialState(void);
+void *gunpod_Machine_initialState(void);
+void Gunpod_construct(void *, Self *);
 }
 
 /* matching device: a function-local static is guarded by the first byte of a 64-bit flag. The original names do not
@@ -180,14 +180,14 @@ void func_004B5D30(void *, Self *);
  * changes which addresses are formed again later. */
 static inline Handler *orShared(Handler *own)
 {
-    INIT_SHARED(D_0072C8A8, D_0072C9F0, D_006A6B20)
+    INIT_SHARED(D_0072C8A8, D_0072C9F0, enemy_ActionTracer_vtable)
     return own ? own : &D_0072C9F0;
 }
 
 #define INIT_LINK(link) \
     link.target = 0; \
     link.handler = orShared(0); \
-    link.id = func_004A0EE0();
+    link.id = enemy_ActionMachine_initialState();
 
 /* Stores the object's own handler, or the shared one when there is none. */
 #define SET_HANDLER(field, own, guard, object, table) \
@@ -231,80 +231,80 @@ static inline Handler *orShared(Handler *own)
         CONNECT_PART_TO(child, link, to) \
     }
 
-extern "C" void func_004ABBC4(Self *self, Self *owner)
+extern "C" void Elephant_construct(Self *self, Self *owner)
 {
     /* matching device: one float register supplies every zero. */
     f32 zero = 0.0f;
 
-    self->vtable = D_006ACF00;
+    self->vtable = Elephant_vtable;
     self->count = 0;
     self->values8[0] = 0;
-    INIT_PORT(self->portC, D_006AD2B0)
-    INIT_PORT(self->port14, D_006AD290)
+    INIT_PORT(self->portC, ElephantEnemyPart_vtable)
+    INIT_PORT(self->port14, ElephantManagerPart_vtable)
     self->value1C = 0;
     self->value20 = 0;
     self->value24 = 0;
     self->value28 = 0;
-    func_00441F40(self->matrix);
+    Matrix_construct(self->matrix);
     self->value70 = 0;
     self->value74 = 0;
-    func_004432CC(self->table);
+    boss_HitHistory_construct(self->table);
     s64 id = D_006A2F28++;
     self->scale = zero;
     self->position = 0;
     self->direction = 0;
     self->rotation = 0;
     self->id = id;
-    func_004B4DFC(self->body360);
+    NavMover_construct(self->body360);
 
     Child *child0 = &self->child0;
-    func_0017E1A8(child0);
-    INIT_PORT(self->port440, D_006AD260)
+    enemy_Move_construct(child0);
+    INIT_PORT(self->port440, ElephantMoveEnd_vtable)
     self->port440.value = 0;
-    INIT_PORT(self->port44C, D_006AD248)
+    INIT_PORT(self->port44C, ElephantMoveGuide_vtable)
     INIT_LINK(self->link454)
     Child *child1 = &self->child1;
-    func_0017E1A8(child1);
-    INIT_PORT(self->port4D0, D_006AD260)
+    enemy_Move_construct(child1);
+    INIT_PORT(self->port4D0, ElephantMoveEnd_vtable)
     self->port4D0.value = 0;
-    INIT_PORT(self->port4DC, D_006AD230)
+    INIT_PORT(self->port4DC, ElephantRetreatGuide_vtable)
     INIT_LINK(self->link4E4)
     Child *child2 = &self->child2;
-    func_0017ECBC(child2);
-    INIT_PORT(self->port51C, D_006AD218)
+    enemy_Anim_construct(child2);
+    INIT_PORT(self->port51C, ElephantAnimEnd_vtable)
     self->port51C.value = 0;
-    INIT_PORT(self->port528, D_006AD208)
+    INIT_PORT(self->port528, ElephantCommands_vtable)
     INIT_LINK(self->link530)
     Child *child3 = &self->child3;
-    func_0017F0E8(child3);
-    INIT_PORT(self->port554, D_006AD1F0)
+    enemy_Flash_construct(child3);
+    INIT_PORT(self->port554, ElephantFlashEnd_vtable)
     self->port554.value = 0;
     INIT_LINK(self->link560)
-    INIT_PORT(self->child4, D_006AD158)
+    INIT_PORT(self->child4, ElephantSuction_vtable)
     self->slot59C = -1;
     self->slot59E = -1;
-    func_00458580(self->part5A0, 0);
+    SoundHandle_construct(self->part5A0, 0);
     INIT_LINK(self->link5A4)
-    INIT_PORT(self->child5, D_006AD100)
+    INIT_PORT(self->child5, ElephantThrow_vtable)
     self->flag5B8 = false;
     s64 id5 = D_006A2F28++;
-    func_0048C3A4(self->body5C0, 0, 0, 0, zero, id5);
+    Hit_construct(self->body5C0, 0, 0, 0, zero, id5);
     /* matching device: this link address stays in a variable until the link is connected. */
     Link *link5 = &self->link610;
     INIT_LINK((*link5))
     Child *child6 = &self->child6;
-    func_0017E008(child6);
-    INIT_PORT(self->port630, D_006AD278)
+    enemy_Timer_construct(child6);
+    INIT_PORT(self->port630, ElephantTimerEnd_vtable)
     self->port630.value = 0;
     INIT_LINK(self->link63C)
 
-    self->base648.vtable = D_006A6AC0;
+    self->base648.vtable = enemy_ActionLogTracer_vtable;
     self->source64C = self->values8;
     self->link650.target = 0;
-    INIT_SHARED(D_0072CC78, D_0072D138, D_006A8A50)
+    INIT_SHARED(D_0072CC78, D_0072D138, hit_level_Tracer_vtable)
     self->link650.handler = &D_0072D138;
-    self->link650.id = func_004B4ED4();
-    INIT_PORT(self->port65C, D_006AD1B0)
+    self->link650.id = hit_level_Machine_initialState();
+    INIT_PORT(self->port65C, ElephantHitLevel_vtable)
     self->value664 = 0;
     self->value668 = zero;
     self->value66C = zero;
@@ -317,37 +317,37 @@ extern "C" void func_004ABBC4(Self *self, Self *owner)
     self->flag6B4 = false;
     self->flag6B5 = false;
     u8 *body = self->body680;
-    func_004B4D24(body, 0);
-    func_004B4D5C(body, 0);
-    INIT_PORT(self->port6C0, D_006AD0F0)
+    DistanceSensor_setListener(body, 0);
+    DistanceSensor_setMeasure(body, 0);
+    INIT_PORT(self->port6C0, ElephantDistanceListener_vtable)
     self->port6C0.value = 0;
     self->value6CC = 0;
     self->flag6DC = true;
     self->flag6DE = false;
     self->value6E0 = 0;
-    func_00441F40(self->matrix6F0);
-    func_00441F40(self->matrix730);
+    Matrix_construct(self->matrix6F0);
+    Matrix_construct(self->matrix730);
     Item *item = self->items;
     s32 itemsLeft = 1;
     do {
-        func_004A14F0(item);
+        Zenmai_construct(item);
         item++;
         itemsLeft--;
     } while (itemsLeft != -1);
 
-    func_0017CCB8(self->part910);
-    func_0017CCB8(self->part968);
+    ClutAnimation_construct(self->part910);
+    ClutAnimation_construct(self->part968);
     Child *child7 = &self->child7;
-    func_004B5D30(child7, self);
+    Gunpod_construct(child7, self);
     self->linkEF0.target = 0;
-    INIT_SHARED(D_0072D080, D_0072D060, D_006A8880)
+    INIT_SHARED(D_0072D080, D_0072D060, gunpod_Tracer_vtable)
     self->linkEF0.handler = &D_0072D060;
-    self->linkEF0.id = func_004B5CE0();
+    self->linkEF0.id = gunpod_Machine_initialState();
     Slot *slots = self->slots;
     Slot *slot = slots;
     s32 slotsLeft = 1;
     do {
-        slot->vtable = D_006ACFE8;
+        slot->vtable = Elephant_MonkeyRider_vtable;
         slot->value4 = 0;
         slot->value8 = 0;
         slot->valueC = 0;
@@ -359,9 +359,9 @@ extern "C" void func_004ABBC4(Self *self, Self *owner)
     s32 linksLeft = 1;
     do {
         link->target = 0;
-        INIT_SHARED(D_0072D2D8, D_0072D230, D_006A8908)
+        INIT_SHARED(D_0072D2D8, D_0072D230, monkey_rider_Tracer_vtable)
         link->handler = &D_0072D230;
-        link->id = func_004B585C();
+        link->id = monkey_rider_Machine_initialState();
         link++;
         linksLeft--;
     } while (linksLeft != -1);
@@ -372,7 +372,7 @@ extern "C" void func_004ABBC4(Self *self, Self *owner)
     Entry *entry = self->entries;
     s32 entriesLeft = 19;
     do {
-        func_004B4D94(entry);
+        SoftBall_construct(entry);
         entry->state = 0;
         entry->index = -1;
         entry->count = 0;
@@ -386,29 +386,29 @@ extern "C" void func_004ABBC4(Self *self, Self *owner)
     self->value3578 = 0;
     self->flag357C = true;
 
-    SET_HANDLER(self->handler400, self->port440, D_0072C8C0, D_0072CA40, D_006A6AA8)
-    SET_HANDLER(self->handler404, self->port44C, D_0072C830, D_0072C998, D_006A6A90)
+    SET_HANDLER(self->handler400, self->port440, D_0072C8C0, D_0072CA40, enemy_ActionListener_vtable)
+    SET_HANDLER(self->handler404, self->port44C, D_0072C830, D_0072C998, enemy_MoveGuide_vtable)
     /* matching device: the first link address is formed before the handler address. */
     Link *link0 = &self->link454;
     Handler *linkHandler = &self->base648;
     CONNECT_TO(child0, self->link454, link0)
-    SET_HANDLER(self->handler490, self->port4D0, D_0072C8C0, D_0072CA40, D_006A6AA8)
-    SET_HANDLER(self->handler494, self->port4DC, D_0072C830, D_0072C998, D_006A6A90)
+    SET_HANDLER(self->handler490, self->port4D0, D_0072C8C0, D_0072CA40, enemy_ActionListener_vtable)
+    SET_HANDLER(self->handler494, self->port4DC, D_0072C830, D_0072C998, enemy_MoveGuide_vtable)
     CONNECT(child1, self->link4E4)
-    SET_HANDLER(self->handler504, self->port51C, D_0072C840, D_0072CAF8, D_006A6AA8)
-    SET_HANDLER(self->handler508, self->port528, D_0072C8E0, D_0072CB10, D_006A6A80)
+    SET_HANDLER(self->handler504, self->port51C, D_0072C840, D_0072CAF8, enemy_ActionListener_vtable)
+    SET_HANDLER(self->handler508, self->port528, D_0072C8E0, D_0072CB10, enemy_SignalHandler_vtable)
     CONNECT(child2, self->link530)
     /* matching device: a named flag gets a register of its own. */
     bool enabled = true;
     self->enabled519 = enabled;
-    SET_HANDLER(self->handler544, self->port554, D_0072C850, D_0072CC60, D_006A6AA8)
+    SET_HANDLER(self->handler544, self->port554, D_0072C850, D_0072CC60, enemy_ActionListener_vtable)
     CONNECT(child3, self->link560)
     CONNECT_PART(child4, self->link5A4)
     CONNECT_PART_TO(child5, self->link610, link5)
-    SET_HANDLER(self->handler620, self->port630, D_0072C900, D_0072CC68, D_006A6AA8)
+    SET_HANDLER(self->handler620, self->port630, D_0072C900, D_0072CC68, enemy_ActionListener_vtable)
     CONNECT(child6, self->link63C)
-    func_004B4CA4(body, 3, 0, 0);
-    SET_HANDLER(self->handler6AC, self->port6C0, D_0072C8D8, D_0072D0A0, D_006A8A80)
+    DistanceSensor_construct(body, 3, 0, 0);
+    SET_HANDLER(self->handler6AC, self->port6C0, DistanceListener_nobody_ready, DistanceListener_nobody_object, DistanceListener_vtable)
     self->linkEF0.target = child7;
     self->child7.methods->connectSelf(child7, &self->linkEF0);
     self->linksFC0[0].target = slots;

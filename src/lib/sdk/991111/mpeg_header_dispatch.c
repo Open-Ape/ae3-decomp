@@ -28,8 +28,8 @@ void _pictureTemporalScalableExtension(Decoder *s)
 }
 
 
-void _flushBuf_00412140(Decoder *s, int bits);
+void mpeg_flushBuf_header(Decoder *s, int bits);
 void flushBuf32(Decoder *s)
 {
-    _flushBuf_00412140(s, 32);
+    mpeg_flushBuf_header(s, 32);
 }

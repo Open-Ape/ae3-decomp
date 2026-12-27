@@ -100,7 +100,7 @@ What is compared, and when a function counts as matched:
 ## Check one file
 
 ```
-bash tools/check_one.sh src/m2c/0021/func_0021AFB8.c --diff
+bash tools/check_one.sh src/m2c/003A/I3dCollisionData_findKey.c --diff
 ```
 
 This compiles one file in a temporary folder and compares it, which takes a few seconds. It does not touch the results
@@ -108,7 +108,7 @@ of the full build, so several can run at once. `--diff` shows each function that
 report looks like this:
 
 ```
-func_0021AFB8: 92 bytes, 0 relocated fields, 0 unresolved: OK (matches)
+I3dCollisionData_findKey: 128 bytes, 1 relocated fields, 0 unresolved: OK (matches)
 ```
 
 ## All versions

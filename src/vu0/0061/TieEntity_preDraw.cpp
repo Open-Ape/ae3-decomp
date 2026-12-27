@@ -45,27 +45,27 @@ struct LinkVector {
 
 extern char D_0071CCF0[];
 extern "C" {
-Matrix *func_0023CDB4(void *);
-Matrix *func_0037A0B8(void *);
-void func_003839A0(char *, s32);
+Matrix *Animator_getLocalMtxArray(void *);
+Matrix *EntityTransform_makeUnscaledMatrix(void *);
+void tie_clearBytes(char *, s32);
 int sprintf(char *, const char *, ...);
 void Octaword_fromText(Name *, const char *);
-s32 func_0023C168(void *, const Name *);
-void func_00441F40(Matrix *);
-s128 func_0044C3C8(s128, f32);
-s128 func_0044BD3C(f32, f32, f32, f32);
-s128 func_0044BE04(s128);
-f32 func_004748AC(s128, s128);
-Matrix *func_00359E74(Matrix *, s128);
-Vec *func_00441F70(Matrix *, const Matrix *, const Matrix *);
-void func_0023CF80(void *);
-s32 func_00267F8C(Model *, Matrix *);
-void *func_00268A50(Model *);
-s32 func_002460A0(void *, TieEntity *);
-void *func_002689F8(Model *);
-s32 func_00285C44(void *, TieEntity *, s32, s32);
-void func_00285774(s32, s128, f32, void *, s32);
-f32 func_00616A6C(TieEntityJoint *);
+s32 Animator_findNode(void *, const Name *);
+void Matrix_construct(Matrix *);
+s128 simd_withW(s128, f32);
+s128 simd_Vector_make(f32, f32, f32, f32);
+s128 simd_normalize(s128);
+f32 Vector_dot(s128, s128);
+Matrix *Matrix_fromQuaternion(Matrix *, s128);
+Vec *Matrix_multiply(Matrix *, const Matrix *, const Matrix *);
+void Animator_onLocalMtxChanged(void *);
+s32 Model_setMatrix(Model *, Matrix *);
+void *Model_getCollision(Model *);
+s32 ModelCollision_submit(void *, TieEntity *);
+void *Model_getShapes(Model *);
+s32 SensorSet_submit(void *, TieEntity *, s32, s32);
+void collision_addSphere(s32, s128, f32, void *, s32);
+f32 TieEntityJoint_getLength(TieEntityJoint *);
 
 static inline s128 point(s128 v)
 {
@@ -87,7 +87,7 @@ static inline s128 Pack(f32 x, f32 y, f32 z, f32 w)
 static inline Matrix Translate(s128 t)
 {
     Matrix m;
-    func_00441F40(&m);
+    Matrix_construct(&m);
     Vec w;
     w = __builtin_mips5900_vmove(7, (Vec)t, w);
     w = __builtin_mips5900_vmove(8, unit, w);
@@ -106,15 +106,15 @@ static inline Matrix Translate(s128 t)
 static inline Matrix Rotate(s128 q)
 {
     Matrix m;
-    func_00441F40(&m);
-    return Matrix(*func_00359E74(&m, q));
+    Matrix_construct(&m);
+    return Matrix(*Matrix_fromQuaternion(&m, q));
 }
 
 static inline Matrix operator*(const Matrix &a, const Matrix &b)
 {
     Matrix r;
-    func_00441F40(&r);
-    func_00441F70(&r, &a, &b);
+    Matrix_construct(&r);
+    Matrix_multiply(&r, &a, &b);
     return r;
 }
 
@@ -128,17 +128,17 @@ static inline s128 Cross(s128 a, s128 b)
 /* The quaternion that turns one unit vector onto another. */
 static inline s128 Arc(s128 from, s128 to)
 {
-    f32 dot = func_004748AC(from, to) + 1.0f;
+    f32 dot = Vector_dot(from, to) + 1.0f;
     f32 length = __builtin_sqrtf(dot + dot);
-    return func_0044C3C8(Scale(Cross(from, to), 1.0f / length), length * 0.5f);
+    return simd_withW(Scale(Cross(from, to), 1.0f / length), length * 0.5f);
 }
 
 static inline s128 Aim(TieEntity *p, s32 i)
 {
     TieEntityJoint *link = ((LinkVector &)p->joints).at(i);
-    s128 delta = Sub(point(link->next->pos), func_0044C3C8(link->pos, 1.0f));
-    s128 down = func_0044BD3C(0, -1, 0, 0);
-    return Arc(down, func_0044BE04(delta));
+    s128 delta = Sub(point(link->next->pos), simd_withW(link->pos, 1.0f));
+    s128 down = simd_Vector_make(0, -1, 0, 0);
+    return Arc(down, simd_normalize(delta));
 }
 
 void TieEntity_preDraw(TieEntity *p)
@@ -146,34 +146,34 @@ void TieEntity_preDraw(TieEntity *p)
     char text[32];
     p->trigger.on = p->trigger.next;
 #ifdef VERSION_SCPS_15096
-    (s128 &)p->position = (s128 &)p->sensor;
+    p->position = p->sensor;
 #else
     if (p->hasSensor)
-        (s128 &)p->position = (s128 &)p->sensor;
+        p->position = p->sensor;
     else
-        (s128 &)p->position = point(((LinkVector &)p->joints).back()->pos);
+        p->position = point(((LinkVector &)p->joints).back()->pos);
 #endif
     void *data = p->model->data;
-    Matrix *rows = func_0023CDB4(data);
-    Matrix *world = func_0037A0B8(&p->transform);
+    Matrix *rows = Animator_getLocalMtxArray(data);
+    Matrix *world = EntityTransform_makeUnscaledMatrix(&p->transform);
     for (s32 i = 0; i < p->settings.jointCount - 1; i++) {
         if (*(p->bones + i) == -1) {
             Name name;
-            func_003839A0(text, 32);
+            tie_clearBytes(text, 32);
             sprintf(text, D_0071CCF0, (char *)&p->settings.jointName, i + 1);
             Octaword_fromText(&name, text);
-            *(p->bones + i) = func_0023C168(data, &name);
+            *(p->bones + i) = Animator_findNode(data, &name);
         }
         if (*(p->bones + i) >= 0) {
             Matrix result = Translate(Pack(0, -p->settings.jointLength, 0, 0)) * Rotate(Aim(p, i));
             rows[*(p->bones + i)] = result;
-            func_0023CF80(data);
+            Animator_onLocalMtxChanged(data);
         }
     }
-    func_00267F8C(p->model, world);
+    Model_setMatrix(p->model, world);
     p->model->active = 1;
-    func_002460A0(func_00268A50(p->model), p);
-    func_00285C44(func_002689F8(p->model), p, -1, 0);
+    ModelCollision_submit(Model_getCollision(p->model), p);
+    SensorSet_submit(Model_getShapes(p->model), p, -1, 0);
     /* matching device: enter at the test, which stays below the loop body and is not copied to the entry. */
     u32 j = 0;
     goto test;
@@ -181,18 +181,18 @@ body: {
         TieEntityJoint *link = ((LinkVector &)p->joints).at(j);
         s128 start = point(link->pos);
         void *owner = link->owner;
-        f32 length = func_00616A6C(link);
-        func_00285774(4, start, length * 0.5f, owner, link->id + 1000);
-        link->saved = func_0044C3C8(link->pos, 1.0f);
+        f32 length = TieEntityJoint_getLength(link);
+        collision_addSphere(4, start, length * 0.5f, owner, link->id + 1000);
+        link->saved = simd_withW(link->pos, 1.0f);
         ++j;
     }
 test:
     if (j < ((LinkVector &)p->joints).size() - 1)
         goto body;
     if (p->hasSensor && p->sensorTime > 1.2f) {
-        func_00285774(4, (s128 &)p->sensor, 10, p, 0);
-        func_00285774(1, (s128 &)p->sensor, 10, p, 0);
-        func_00285774(16, (s128 &)p->sensor, 10, p, 0);
+        collision_addSphere(4, p->sensor, 10, p, 0);
+        collision_addSphere(1, p->sensor, 10, p, 0);
+        collision_addSphere(16, p->sensor, 10, p, 0);
     }
 }
 }

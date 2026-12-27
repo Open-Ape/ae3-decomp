@@ -15,10 +15,10 @@ struct Name { s128 lo, hi; };
 struct VecName { Vec lo, hi; };
 struct RawMatrix { v4si x, y, z, w; };
 struct Matrix;
-extern "C" void func_00441F40(Matrix *);
+extern "C" void Matrix_construct(Matrix *);
 struct Matrix {
     s128 x, y, z, w;
-    Matrix() { func_00441F40(this); }
+    Matrix() { Matrix_construct(this); }
     Matrix(const Matrix &m) { x = m.x; y = m.y; z = m.z; w = m.w; }
 };
 
@@ -98,46 +98,46 @@ extern Name D_0071E730, D_0071E750, D_0071E770;
 extern char D_0071E790[], D_0071E7A8[], D_0071E7B8[], D_0071E7D0[];
 extern char D_0071E7E8[], D_0071E800[], D_0071E818[], D_0071E828[];
 extern char D_0071E830[], D_0071E840[], D_0071E850[];
-extern char VehicleEntity_car_vtable[], D_006B72E0[], D_006B7300[];
-extern s32 D_00649D60;
+extern char VehicleEntity_car_vtable[], CarCameraTarget_vtable[], CarCamera_vtable[];
+extern s32 stagePlaceholders;
 void VehicleEntity_construct_base(VehicleEntity *, Params *, u32, const Name &, s32);
-void func_0039FF78(void *);
-void func_002A8A74(void *);
-void func_006196B4(void *);
-void func_003A5534(s32 *, s32);
+void RigidBody_construct(void *);
+void LayoutSet_construct(void *);
+void CarLapTimer_construct(void *);
+void SkidMark_construct(s32 *, s32);
 void Octaword_fromText(Name *, const char *);
-void func_003A0038(void *, f32, f32, f32, f32);
-void *func_00281870(void);
+void RigidBody_setBoxMass(void *, f32, f32, f32, f32);
+void *getSceneManager(void);
 /* matching device: the result is passed on as a pointer here; the definition returns s32. */
-void *func_00281994(void *);
-Model *func_0027F8CC(void *, const Name &, const RawMatrix &, s32);
+void *SceneManager_getFirst(void *);
+Model *Scene_createModel(void *, const Name &, const RawMatrix &, s32);
 /* matching device: the name is passed by reference here; the definition takes integers. */
-void func_0023C3D8(s32, const Name &);
-void *func_002410F8(void);
+void Animator_setMotionByName(s32, const Name &);
+void *getCollisionMeshes(void);
 /* matching device: the name and model are passed here; the definition takes one argument. */
-void func_00241200(void *, const Name &, Model *);
-void *func_0023F4A0(void);
+void CollisionMeshes_attachTo(void *, const Name &, Model *);
+void *getShapeFiles(void);
 /* matching device: the result is unused and the arguments are pointers here; the definition uses integers and returns s32. */
-void func_0023F6C4(void *, const Name &, Model *);
-void func_0039FC94(void *, const Name &, bool);
-void *func_003A59C0(Params *);
+void ShapeFiles_applyTo(void *, const Name &, Model *);
+void VehicleSound_setSound(void *, const Name &, bool);
+void *VehicleEntitySettings_getSpawnName(Params *);
 /* matching device: the object id or name is passed as a second argument here; the definition takes one. */
-Actor *func_0027240C(s32, const void *);
+Actor *PlaceholderTable_find(s32, const void *);
 /* matching device: the vector is passed as floats here; the definition takes an integer quadword. */
-void func_003A69E4(void *, Vec);
+void VehicleWarpIn_start(void *, Vec);
 /* matching device: the rotation is passed as an integer quadword here; the definition takes floats and returns the matrix. */
-void func_00359E74(Matrix *, s128);
+void Matrix_fromQuaternion(Matrix *, s128);
 /* matching device: the result is unused and declared void here; the definition returns s32. */
-void func_00267F8C(Model *, Matrix *);
-void *func_00268AA4(Model *);
-s32 func_0025645C(void *, const char *);
-f32 func_003A5F8C(f32);
-void func_0020B498(Camera *, const Name &);
+void Model_setMatrix(Model *, Matrix *);
+void *Model_getMarks(Model *);
+s32 LocatorSet_findText(void *, const char *);
+f32 vehicle_speedFromKmh(f32);
+void Camera_construct_base(Camera *, const Name &);
 /* matching device: the camera is passed as a pointer here; the definition takes an integer. */
-void func_0020B8F0(Camera *);
+void cameras_add(Camera *);
 /* matching device: the result is unused and declared void here; the definition returns the matrix. */
-void func_002721C4(RawMatrix *, Actor *);
-s128 func_0044BD3C(f32, f32, f32, f32);
+void Placeholder_getMatrix(RawMatrix *, Actor *);
+s128 simd_Vector_make(f32, f32, f32, f32);
 }
 
 static inline Vec add(Vec a, Vec b) { return __builtin_mips5900_vadd(15, a, b, a); }
@@ -190,7 +190,7 @@ extern "C" void VEHICLE_CTOR(VehicleEntity *self, Params *params)
         VehicleEntity_construct_base(self, params, sizeof(VehicleEntity), key, 1);
     }
     self->vt = VehicleEntity_car_vtable;
-    func_0039FF78(&self->rotation);
+    RigidBody_construct(&self->rotation);
     /* matching device: preserve the empty construction loops over the vectors. */
     {
         s128 *p = self->spheres;
@@ -199,10 +199,10 @@ extern "C" void VEHICLE_CTOR(VehicleEntity *self, Params *params)
             p++;
         } while (--i != -1);
     }
-    func_00441F40((Matrix *)&self->first);
+    Matrix_construct((Matrix *)&self->first);
     /* matching device: keep the finished counter, -1, in a saved register for the index stores. */
     s32 none = 5;
-    func_00441F40((Matrix *)&self->second);
+    Matrix_construct((Matrix *)&self->second);
     /* matching device: start the loop after this call. */
     asm volatile("" : "+r"(none));
     {
@@ -213,11 +213,11 @@ extern "C" void VEHICLE_CTOR(VehicleEntity *self, Params *params)
         none = i;
     }
     ORDER();
-    func_002A8A74(self->fieldA3C);
+    LayoutSet_construct(self->fieldA3C);
     Vec *contacts;
     {
         RawMatrix t;
-        func_00441F40((Matrix *)&t);
+        Matrix_construct((Matrix *)&t);
 #ifndef CALL_ORIGIN
         /* matching device: build the identity rows one step at a time, between the other stores. */
         register v4si basis asm("$13");  /* matching device: register pin */
@@ -254,7 +254,7 @@ extern "C" void VEHICLE_CTOR(VehicleEntity *self, Params *params)
         ORDER();
         self->pose.z = z;
         ORDER();
-        void *listenerVt = D_006B72E0;
+        void *listenerVt = CarCameraTarget_vtable;
         OPAQUE(listenerVt);
         ORDER();
         /* matching device: set up the next argument before the temporary matrix is stored. */
@@ -302,10 +302,10 @@ extern "C" void VEHICLE_CTOR(VehicleEntity *self, Params *params)
         t.w = w;
         t.z = z;
         t.x = x;
-        s128 origin = func_0044BD3C(x0, y0, z0, w0);
+        s128 origin = simd_Vector_make(x0, y0, z0, w0);
         self->originA90 = origin;
         self->originA80 = origin;
-        self->listenerVt = D_006B72E0;
+        self->listenerVt = CarCameraTarget_vtable;
         contacts = self->corners;
         self->fieldA70 = false;
         self->listenerOwner = self;
@@ -313,9 +313,9 @@ extern "C" void VEHICLE_CTOR(VehicleEntity *self, Params *params)
     }
     RawMatrix pose, turned;
     Model *fresh;
-    func_006196B4(contacts);
-    func_003A5534(&self->fieldB84, 0x50);
-    func_003A5534(&self->fieldB88, 0x50);
+    CarLapTimer_construct(contacts);
+    SkidMark_construct(&self->fieldB84, 0x50);
+    SkidMark_construct(&self->fieldB88, 0x50);
     Octaword_fromText(&self->nameBA0, D_0071E790);
     Octaword_fromText(&self->nameBC0, D_0071E7A8);
     self->indexBE0[0] = none;
@@ -433,7 +433,7 @@ extern "C" void VEHICLE_CTOR(VehicleEntity *self, Params *params)
         self->moveLow.handle = 0;
         self->moveHigh.active = false;
         self->moveHigh.handle = 0;
-        func_003A0038(body, extentX, extentY, extentZ, extentW);
+        RigidBody_setBoxMass(body, extentX, extentY, extentZ, extentW);
     }
     f32 z = zero;
     register f32 twentyBits asm("$15") = twenty;  /* matching device: register pin */
@@ -495,7 +495,7 @@ extern "C" void VEHICLE_CTOR(VehicleEntity *self, Params *params)
     PACK_IN(q4, "$17", pn10_0, zeroOne);
     self->planes[5] = q5;
     self->planes[4] = q4;
-    func_00441F40((Matrix *)next);
+    Matrix_construct((Matrix *)next);
     {
         /* matching device: keep $14 free while the basis is copied, then build the rows step by step. */
         register s32 held asm("$14");  /* matching device: register pin */
@@ -526,13 +526,13 @@ extern "C" void VEHICLE_CTOR(VehicleEntity *self, Params *params)
     }
     {
         Name key;
-        void *models = func_00281994(func_00281870());
+        void *models = SceneManager_getFirst(getSceneManager());
         Octaword_fromText(&key, D_0071E828);
         /* matching device: set up the last two arguments first. */
         register s32 flags asm("$7") = 0;  /* matching device: register pin */
         register const RawMatrix *start asm("$6") = &pose;  /* matching device: register pin */
         ORDER();
-        fresh = func_0027F8CC(models, key, *start, flags);
+        fresh = Scene_createModel(models, key, *start, flags);
         /* matching device: start the address of the next name before the store. */
         asm("" : "+r"(fresh) : "m"(D_0071E6D0));
         self->model = fresh;
@@ -549,15 +549,15 @@ extern "C" void VEHICLE_CTOR(VehicleEntity *self, Params *params)
         key.lo = (Vec)first;
         ORDER();
         key.hi = (Vec)second;
-        func_0023C3D8(fresh->parts, *carStart);
+        Animator_setMotionByName(fresh->parts, *carStart);
     }
     {
         Name key = D_0071E6F0;
-        func_00241200(func_002410F8(), key, self->model);
+        CollisionMeshes_attachTo(getCollisionMeshes(), key, self->model);
     }
     {
         Name key = D_0071E710;
-        func_0023F6C4(func_0023F4A0(), key, self->model);
+        ShapeFiles_applyTo(getShapeFiles(), key, self->model);
     }
     self->fieldA34 = one;
     self->field9B8 = 0.5f;
@@ -576,14 +576,14 @@ extern "C" void VEHICLE_CTOR(VehicleEntity *self, Params *params)
         self->fieldA2C = 0.0f;
         self->fieldA30 = 0.0f;
         self->fieldA38 = 0.0f;
-        func_0039FC94(low, *(Name *)&key, true);
+        VehicleSound_setSound(low, *(Name *)&key, true);
     }
     {
         Name key = D_0071E750;
-        func_0039FC94(high, key, true);
+        VehicleSound_setSound(high, key, true);
     }
     self->fieldCB0 = false;
-    Actor *actor = func_0027240C(D_00649D60, func_003A59C0(params));
+    Actor *actor = PlaceholderTable_find(stagePlaceholders, VehicleEntitySettings_getSpawnName(params));
     Vec lift = (Vec)m2c_ee_ppacw(zeros, m2c_ee_ppacw_bits(ten, 0.0f));
     Vec pos = add(actor->pos, lift);
     self->rotation = actor->rotation;
@@ -592,42 +592,42 @@ extern "C" void VEHICLE_CTOR(VehicleEntity *self, Params *params)
         self->state = 0;
         pos = add(pos, lift);
         self->pos = pos;
-        func_003A69E4(self->sound, pos);
+        VehicleWarpIn_start(self->sound, pos);
     } else {
         self->state = 1;
     }
     {
-        func_00441F40((Matrix *)&turned);
-        func_00359E74((Matrix *)&turned, actor->rotation);
+        Matrix_construct((Matrix *)&turned);
+        Matrix_fromQuaternion((Matrix *)&turned, actor->rotation);
         s128 pos = (s128)actor->pos;
         /* matching device: replace the W lane while preserving XYZ. */
         s128 pair = m2c_ee_ppacw_bits(1.0f, pos);
         *(s128 *)&turned.w = m2c_ee_pcpyld(m2c_ee_prot3w(pair), pos);
-        func_00267F8C(self->model, (Matrix *)&turned);
+        Model_setMatrix(self->model, (Matrix *)&turned);
     }
-    void *skeleton = func_00268AA4(self->model);
-    self->leftJet = func_0025645C(skeleton, D_0071E830);
-    self->rightJet = func_0025645C(skeleton, D_0071E840);
-    self->speed = func_003A5F8C(200.1f);
+    void *skeleton = Model_getMarks(self->model);
+    self->leftJet = LocatorSet_findText(skeleton, D_0071E830);
+    self->rightJet = LocatorSet_findText(skeleton, D_0071E840);
+    self->speed = vehicle_speedFromKmh(200.1f);
     {
         Camera *camera = new Camera;
         Name key = D_0071E770;
-        func_0020B498(camera, key);
-        camera->vt = D_006B7300;
+        Camera_construct_base(camera, key);
+        camera->vt = CarCamera_vtable;
         camera->owner = self;
         camera->active = false;
         self->camera = camera;
-        func_0020B8F0(camera);
+        cameras_add(camera);
         self->camera->listener = &self->listenerVt;
     }
     Actor *line;
     {
         Name key;
         Octaword_fromText(&key, D_0071E850);
-        line = func_0027240C(D_00649D60, &key);
+        line = PlaceholderTable_find(stagePlaceholders, &key);
     }
     if (line) {
-        func_002721C4(&pose, line);
+        Placeholder_getMatrix(&pose, line);
         self->corners[0] = transform(pose, m2c_ee_vec4_bits(-1.0f, 1.0f, 0.0f, 1.0f));
         self->corners[1] = transform(pose, m2c_ee_vec4_bits(1.0f, 1.0f, 0.0f, 1.0f));
         self->corners[2] = transform(pose, m2c_ee_vec4_bits(-1.0f, -1.0f, 0.0f, 1.0f));

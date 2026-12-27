@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_area_se_table_load, ExdbTable_area_se_table_vtable, Exdbarea_se_table_constructWithAllocator, Exdbarea_se_table_getTypeName)

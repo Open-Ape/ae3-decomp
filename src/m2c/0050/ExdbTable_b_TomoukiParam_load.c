@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_b_TomoukiParam_load, ExdbTable_b_TomoukiParam_vtable, Exdbb_TomoukiParam_constructWithAllocator, Exdbb_TomoukiParam_getTypeName)

@@ -133,32 +133,32 @@ struct Self {
 
 extern "C" {
 extern s64 D_006A2F28;
-extern const u8 D_006A6A80[], D_006A6A90[], D_006A6AA8[], D_006A6AC0[], D_006A6B20[], D_006A85F8[], D_006A8908[],
-    D_006A8A50[], D_006AC998[], D_006ACA30[], D_006ACA50[], D_006ACA90[], D_006ACAA0[], D_006ACAB0[], D_006ACAC0[],
-    D_006ACAD8[], D_006ACAE8[], D_006ACB00[], D_006ACB18[], D_006ACB30[], D_006ACB48[], D_006ACB60[], D_006ACB78[],
-    D_006ACB90[], D_006ACBA0[];
+extern const u8 enemy_SignalHandler_vtable[], enemy_MoveGuide_vtable[], enemy_ActionListener_vtable[], enemy_ActionLogTracer_vtable[], enemy_ActionTracer_vtable[], enemy_MonkeyUfo_MissileListener_vtable[], monkey_rider_Tracer_vtable[],
+    hit_level_Tracer_vtable[], enemy_MonkeyUfo_vtable[], enemy_MonkeyUfo_ParalyzerListener_vtable[], enemy_MonkeyUfoHitLevel_vtable[], enemy_MonkeyUfoWallListener_vtable[], enemy_MonkeyUfoPlayerInReach_vtable[], enemy_MonkeyUfoPlayerSeen_vtable[], enemy_MonkeyUfoFlashEnd_vtable[],
+    enemy_MonkeyUfoCommands_vtable[], enemy_MonkeyUfoAnimEnd_vtable[], enemy_MonkeyUfoLookAtEnd_vtable[], enemy_MonkeyUfoSpinEnd_vtable[], enemy_MonkeyUfoJumpEnd_vtable[], enemy_MonkeyUfoMoveGuide_vtable[], enemy_MonkeyUfoMoveEnd_vtable[], enemy_MonkeyUfoTimerEnd_vtable[],
+    enemy_MonkeyUfoRidePart_vtable[], enemy_MonkeyUfoEnemyPart_vtable[];
 extern s64 D_0072C828, D_0072C830, D_0072C840, D_0072C850, D_0072C890, D_0072C8A8, D_0072C8C0, D_0072C8E0, D_0072C8E8,
     D_0072C900, D_0072CC78, D_0072D2D8;
 extern Handler D_0072C920, D_0072C980, D_0072C998, D_0072C9F0, D_0072CA40, D_0072CAF8, D_0072CB10, D_0072CB88,
     D_0072CC60, D_0072CC68, D_0072D138, D_0072D230;
-void func_0017CCB8(void *);
-void func_0017E008(void *);
-void func_0017E1A8(void *);
-void func_0017EA10(void *);
-void func_0017ECBC(void *);
-void func_0017F0E8(void *);
-void func_0017F5A4(void *);
-void func_0017F980(void *);
-void func_00441F40(void *);
-void func_004432CC(void *);
-void *func_004A0EE0(void);
-void func_004A14F0(Item *);
-void func_004B4D94(Entry *);
-void func_004B4DFC(void *);
-void *func_004B4ED4(void);
-void *func_004B585C(void);
-void func_004B58AC(void *);
-void func_004B7BE8(void *);
+void ClutAnimation_construct(void *);
+void enemy_Timer_construct(void *);
+void enemy_Move_construct(void *);
+void enemy_Jump_construct(void *);
+void enemy_Anim_construct(void *);
+void enemy_Flash_construct(void *);
+void enemy_Spin_construct(void *);
+void enemy_LookAt_construct(void *);
+void Matrix_construct(void *);
+void boss_HitHistory_construct(void *);
+void *enemy_ActionMachine_initialState(void);
+void Zenmai_construct(Item *);
+void SoftBall_construct(Entry *);
+void NavMover_construct(void *);
+void *hit_level_Machine_initialState(void);
+void *monkey_rider_Machine_initialState(void);
+void enemy_MonkeyRider_construct(void *);
+void enemy_MonkeyUfoLaser_construct(void *);
 }
 
 /* matching device: a function-local static is guarded by the first byte of a 64-bit flag. The original names do not
@@ -175,9 +175,9 @@ void func_004B7BE8(void *);
 
 #define INIT_LINK(link) \
     link.target = 0; \
-    INIT_SHARED(D_0072C8A8, D_0072C9F0, D_006A6B20) \
+    INIT_SHARED(D_0072C8A8, D_0072C9F0, enemy_ActionTracer_vtable) \
     link.handler = &D_0072C9F0; \
-    link.id = func_004A0EE0();
+    link.id = enemy_ActionMachine_initialState();
 
 /* Stores the object's own handler, or the shared one when there is none. */
 #define SET_HANDLER(field, own, guard, object, table) \
@@ -193,7 +193,7 @@ void func_004B7BE8(void *);
 #define CONNECT(child, link) \
     { \
         Link *to = &link; \
-        INIT_SHARED(D_0072C8A8, D_0072C9F0, D_006A6B20) \
+        INIT_SHARED(D_0072C8A8, D_0072C9F0, enemy_ActionTracer_vtable) \
         Handler *handler = linkHandler; \
         if (!linkHandler) \
             handler = &D_0072C9F0; \
@@ -202,89 +202,89 @@ void func_004B7BE8(void *);
         self->child.methods->connect(child, to); \
     }
 
-extern "C" void func_004B0744(Self *self, Self *owner)
+extern "C" void enemy_MonkeyUfo_construct(Self *self, Self *owner)
 {
     /* matching device: one float register supplies every zero. */
     f32 zero = 0.0f;
 
-    self->vtable = D_006AC998;
+    self->vtable = enemy_MonkeyUfo_vtable;
     self->count = 0;
-    INIT_PORT(self->port8, D_006ACBA0)
-    INIT_PORT(self->port10, D_006ACB90)
+    INIT_PORT(self->port8, enemy_MonkeyUfoEnemyPart_vtable)
+    INIT_PORT(self->port10, enemy_MonkeyUfoRidePart_vtable)
     self->values18[0] = 0;
     self->values18[1] = 0;
     self->values18[2] = 0;
     self->values18[3] = 0;
-    func_00441F40(self->matrix);
+    Matrix_construct(self->matrix);
     self->value70 = 0;
     self->value74 = 0;
-    func_004432CC(self->table);
+    boss_HitHistory_construct(self->table);
     s64 id = D_006A2F28++;
     self->scale = zero;
     self->position = 0;
     self->direction = 0;
     self->rotation = 0;
     self->id = id;
-    func_004B4DFC(self->body360);
-    INIT_PORT(self->port3D0, D_006ACA90)
+    NavMover_construct(self->body360);
+    INIT_PORT(self->port3D0, enemy_MonkeyUfoWallListener_vtable)
 
     Child *child0 = &self->child0;
-    func_0017E1A8(child0);
-    INIT_PORT(self->port450, D_006ACB60)
+    enemy_Move_construct(child0);
+    INIT_PORT(self->port450, enemy_MonkeyUfoMoveEnd_vtable)
     self->port450.value = 0;
-    INIT_PORT(self->port45C, D_006ACB48)
+    INIT_PORT(self->port45C, enemy_MonkeyUfoMoveGuide_vtable)
     INIT_LINK(self->link464)
     Child *child1 = &self->child1;
-    func_0017EA10(child1);
-    INIT_PORT(self->port498, D_006ACB30)
+    enemy_Jump_construct(child1);
+    INIT_PORT(self->port498, enemy_MonkeyUfoJumpEnd_vtable)
     self->port498.value = 0;
     INIT_LINK(self->link4A4)
     Child *child2 = &self->child2;
-    func_0017F5A4(child2);
-    INIT_PORT(self->port540, D_006ACB18)
+    enemy_Spin_construct(child2);
+    INIT_PORT(self->port540, enemy_MonkeyUfoSpinEnd_vtable)
     self->port540.value = 0;
     INIT_LINK(self->link54C)
     Child *child3 = &self->child3;
-    func_0017F980(child3);
-    INIT_PORT(self->port5A0, D_006ACB00)
+    enemy_LookAt_construct(child3);
+    INIT_PORT(self->port5A0, enemy_MonkeyUfoLookAtEnd_vtable)
     self->port5A0.value = 0;
     INIT_LINK(self->link5AC)
     Child *child4 = &self->child4;
-    func_0017ECBC(child4);
-    INIT_PORT(self->port5E4, D_006ACAE8)
+    enemy_Anim_construct(child4);
+    INIT_PORT(self->port5E4, enemy_MonkeyUfoAnimEnd_vtable)
     self->port5E4.value = 0;
-    INIT_PORT(self->port5F0, D_006ACAD8)
+    INIT_PORT(self->port5F0, enemy_MonkeyUfoCommands_vtable)
     INIT_LINK(self->link5F8)
     Child *child5 = &self->child5;
-    func_0017F0E8(child5);
-    INIT_PORT(self->port61C, D_006ACAC0)
+    enemy_Flash_construct(child5);
+    INIT_PORT(self->port61C, enemy_MonkeyUfoFlashEnd_vtable)
     self->port61C.value = 0;
     Link *link5 = &self->link628;
     self->link628.target = 0;
-    INIT_SHARED(D_0072C8A8, D_0072C9F0, D_006A6B20)
+    INIT_SHARED(D_0072C8A8, D_0072C9F0, enemy_ActionTracer_vtable)
     link5->handler = &D_0072C9F0;
-    link5->id = func_004A0EE0();
+    link5->id = enemy_ActionMachine_initialState();
     Child *child6 = &self->child6;
-    func_0017E008(child6);
-    INIT_PORT(self->port648, D_006ACB78)
+    enemy_Timer_construct(child6);
+    INIT_PORT(self->port648, enemy_MonkeyUfoTimerEnd_vtable)
     self->port648.value = 0;
     INIT_LINK(self->link654)
 
-    self->base660.vtable = D_006A6AC0;
+    self->base660.vtable = enemy_ActionLogTracer_vtable;
     self->source664 = self->values18;
     self->link668.target = 0;
-    INIT_SHARED(D_0072CC78, D_0072D138, D_006A8A50)
+    INIT_SHARED(D_0072CC78, D_0072D138, hit_level_Tracer_vtable)
     self->link668.handler = &D_0072D138;
     Item *item = self->items;
-    self->link668.id = func_004B4ED4();
-    INIT_PORT(self->port674, D_006ACA50)
+    self->link668.id = hit_level_Machine_initialState();
+    INIT_PORT(self->port674, enemy_MonkeyUfoHitLevel_vtable)
     /* matching device: the scope places the loop counter after the last use of the owner. */
     {
         Self *scoped = owner;
-        self->port6AC.vtable = D_006ACAB0;
+        self->port6AC.vtable = enemy_MonkeyUfoPlayerSeen_vtable;
         new (&self->port6AC.owner) Owner(scoped);
     }
-    INIT_PORT(self->port6B4, D_006ACAA0)
+    INIT_PORT(self->port6B4, enemy_MonkeyUfoPlayerInReach_vtable)
     self->floats67C[0] = zero;
     self->floats67C[1] = zero;
     self->floats67C[2] = zero;
@@ -304,23 +304,23 @@ extern "C" void func_004B0744(Self *self, Self *owner)
     self->flag702 = true;
     s32 itemsLeft = 0;
     do {
-        func_004A14F0(item);
+        Zenmai_construct(item);
         item++;
         itemsLeft--;
     } while (itemsLeft != -1);
 
-    func_0017CCB8(self->part7E0);
-    func_0017CCB8(self->part838);
+    ClutAnimation_construct(self->part7E0);
+    ClutAnimation_construct(self->part838);
     self->link8B0.target = 0;
-    INIT_SHARED(D_0072D2D8, D_0072D230, D_006A8908)
+    INIT_SHARED(D_0072D2D8, D_0072D230, monkey_rider_Tracer_vtable)
     self->link8B0.handler = &D_0072D230;
-    self->link8B0.id = func_004B585C();
-    func_004B58AC(self->body8C0);
-    func_004B7BE8(self->bodyBC0);
+    self->link8B0.id = monkey_rider_Machine_initialState();
+    enemy_MonkeyRider_construct(self->body8C0);
+    enemy_MonkeyUfoLaser_construct(self->bodyBC0);
     Entry *entry = self->entries;
     s32 entriesLeft = 6;
     do {
-        func_004B4D94(entry);
+        SoftBall_construct(entry);
         entry->state = 0;
         entry->index = -1;
         entry->count = 0;
@@ -342,44 +342,44 @@ extern "C" void func_004B0744(Self *self, Self *owner)
     self->slots[6] = -1;
     self->slots[7] = -1;
     self->value194C = 0;
-    self->base1980.vtable = D_006A85F8;
+    self->base1980.vtable = enemy_MonkeyUfo_MissileListener_vtable;
     self->value1984 = 0;
     self->value198C = 0;
-    self->base1990.vtable = D_006ACA30;
+    self->base1990.vtable = enemy_MonkeyUfo_ParalyzerListener_vtable;
     self->value1994 = 0;
     self->flag199C = false;
 
-    SET_HANDLER(self->handler410, self->port450, D_0072C8C0, D_0072CA40, D_006A6AA8)
-    SET_HANDLER(self->handler414, self->port45C, D_0072C830, D_0072C998, D_006A6A90)
+    SET_HANDLER(self->handler410, self->port450, D_0072C8C0, D_0072CA40, enemy_ActionListener_vtable)
+    SET_HANDLER(self->handler414, self->port45C, D_0072C830, D_0072C998, enemy_MoveGuide_vtable)
     Link *link0 = &self->link464;
     Handler *linkHandler = &self->base660;
-    INIT_SHARED(D_0072C8A8, D_0072C9F0, D_006A6B20)
+    INIT_SHARED(D_0072C8A8, D_0072C9F0, enemy_ActionTracer_vtable)
     Handler *handler0 = linkHandler;
     if (!linkHandler)
         handler0 = &D_0072C9F0;
     self->link464.handler = handler0;
     self->link464.target = child0;
     self->child0.methods->connect(child0, link0);
-    SET_HANDLER(self->handler478, self->port498, D_0072C8E8, D_0072CB88, D_006A6AA8)
+    SET_HANDLER(self->handler478, self->port498, D_0072C8E8, D_0072CB88, enemy_ActionListener_vtable)
     CONNECT(child1, self->link4A4)
-    SET_HANDLER(self->handler4B8, self->port540, D_0072C890, D_0072C920, D_006A6AA8)
+    SET_HANDLER(self->handler4B8, self->port540, D_0072C890, D_0072C920, enemy_ActionListener_vtable)
     CONNECT(child2, self->link54C)
-    SET_HANDLER(self->handler568, self->port5A0, D_0072C828, D_0072C980, D_006A6AA8)
+    SET_HANDLER(self->handler568, self->port5A0, D_0072C828, D_0072C980, enemy_ActionListener_vtable)
     CONNECT(child3, self->link5AC)
-    SET_HANDLER(self->handler5CC, self->port5E4, D_0072C840, D_0072CAF8, D_006A6AA8)
-    SET_HANDLER(self->handler5D0, self->port5F0, D_0072C8E0, D_0072CB10, D_006A6A80)
+    SET_HANDLER(self->handler5CC, self->port5E4, D_0072C840, D_0072CAF8, enemy_ActionListener_vtable)
+    SET_HANDLER(self->handler5D0, self->port5F0, D_0072C8E0, D_0072CB10, enemy_SignalHandler_vtable)
     CONNECT(child4, self->link5F8)
     /* matching device: a named flag gets a register of its own. */
     bool enabled = true;
     self->enabled5E1 = enabled;
-    SET_HANDLER(self->handler60C, self->port61C, D_0072C850, D_0072CC60, D_006A6AA8)
-    INIT_SHARED(D_0072C8A8, D_0072C9F0, D_006A6B20)
+    SET_HANDLER(self->handler60C, self->port61C, D_0072C850, D_0072CC60, enemy_ActionListener_vtable)
+    INIT_SHARED(D_0072C8A8, D_0072C9F0, enemy_ActionTracer_vtable)
     Handler *handler5 = linkHandler;
     if (!linkHandler)
         handler5 = &D_0072C9F0;
     self->link628.target = child5;
     self->link628.handler = handler5;
     self->child5.methods->connect(child5, link5);
-    SET_HANDLER(self->handler638, self->port648, D_0072C900, D_0072CC68, D_006A6AA8)
+    SET_HANDLER(self->handler638, self->port648, D_0072C900, D_0072CC68, enemy_ActionListener_vtable)
     CONNECT(child6, self->link654)
 }

@@ -1,0 +1,3 @@
+// Names of the C++ library and of the compiler for src/game/system/search_path/search_path.cpp.
+_ZNSs12_Alloc_hiderD1Ev = 0x0049C148; // type:func
+_ZStplIcSt11char_traitsIcESaIcEESbIT_T0_T1_ERKS6_S8_ = 0x0049BF08; // type:func

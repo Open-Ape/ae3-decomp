@@ -1,0 +1,100 @@
+// The weapons that are no plain shots: the classes of include/game/gadgets/weapons/traps.h, compiled with
+// src/game/gadgets/weapons.cpp. The readable names of the same functions are in symbol_addrs.txt (Exploade::interact is
+// Exploade_interact there).
+//
+// Other areas
+_ZN11WallLineHitC1EooP6Entityih = 0x0029023C; // type:func
+_ZN9DebugDrawC1Ev = 0x002478EC; // type:func
+_ZZ9debugDrawvE4draw = 0x0072C6E0; // type:data
+_ZGVZ9debugDrawvE4draw = 0x0072C6C8; // type:data
+_ZN9ShapeListD1Ev = 0x0044BE94; // type:func
+_ZN10HitHistoryC1Ev = 0x004432CC; // type:func
+_ZN12EntityHandleC1EP6Entity = 0x0020B2FC; // type:func
+_ZN12EntityHandleD1Ev = 0x0020B3B8; // type:func
+_ZN6PuppetC1EP6EntityooRK8TextCopyS4_ = 0x00275460; // type:func
+_ZN6PuppetD1Ev = 0x00275C90; // type:func
+_ZN14PuppetListener10virtual_00EP6Puppet = 0x00452734; // type:func
+_ZN14PuppetListener12onMotionOverEP6Puppet = 0x0045273C; // type:func
+_ZN14PuppetListener9onCommandEP6PuppetiPPc = 0x00452744; // type:func
+_ZN6Entity5queryEo = 0x00442018; // type:func
+_ZN6Entity9getMatrixEoP6Matrix = 0x00442020; // type:func
+_ZN6Entity7onTouchEPS_iio = 0x00442030; // type:func
+_ZN6Entity5onHitEPS_iPK3Hit = 0x00442038; // type:func
+_ZN6Entity4drawEv = 0x00442048; // type:func
+// ShapeHits
+_ZN9ShapeHits9push_backERK8ShapeHit = 0x004FBDBC; // type:func
+_ZN9ShapeHits6insertE13ShapeIteratorI8ShapeHitERKS1_ = 0x004FBE1C; // type:func
+_ZN9ShapeHits7destroyEP8ShapeHitS1_NS_3TagE = 0x004FBFD4; // type:func
+_ZN11ShapeMemory9freeItemsEP8ShapeHitj = 0x004FBFE4; // type:func
+_ZN9ShapeHits7destroyE13ShapeIteratorI8ShapeHitES2_NS_3TagE = 0x004FC048; // type:func
+_ZN9ShapeHits4copyE13ShapeIteratorI8ShapeHitES2_S2_NS_3TagE = 0x004FC07C; // type:func
+// ShockWave
+_ZTV9ShockWave = 0x006AE9D0; // type:data
+_ZN9ShockWaveC2ERKN4simd8OctawordEPKcoP6Entity = 0x004F4924; // type:func
+_ZN9ShockWaveC1ERKN4simd8OctawordEPKcoP6Entity = 0x004F4924; // type:func
+_ZN9ShockWaveD2Ev = 0x004F8F3C; // type:func
+_ZN9ShockWaveD1Ev = 0x004F8F3C; // type:func
+_ZN9ShockWaveD0Ev = 0x004F9034; // type:func
+_ZN9ShockWave7preDrawEv = 0x004F9134; // type:func
+_ZN9ShockWave7onTouchEP6Entityiio = 0x004F9364; // type:func
+_ZN9ShockWave8interactEv = 0x004F93EC; // type:func
+_ZN9ShockWave4drawEv = 0x004F95AC; // type:func
+_ZN9ShockWave6updateEv = 0x004F980C; // type:func
+_ZN9ShockWave6onKillEv = 0x004F989C; // type:func
+_ZN9ShockWave8containsERK9ShapeHitsP6Entityi = 0x004FC124; // type:func
+// BananaTrap
+_ZTV10BananaTrap = 0x006AE980; // type:data
+_ZN10BananaTrapC2ERKN4simd8OctawordEPKcooP6Entity = 0x004F4C60; // type:func
+_ZN10BananaTrapC1ERKN4simd8OctawordEPKcooP6Entity = 0x004F4C60; // type:func
+_ZN10BananaTrap5queryEo = 0x004F992C; // type:func
+_ZN10BananaTrap11onMotionEndEP6Puppet = 0x004F9A3C; // type:func
+_ZThn88_N10BananaTrap11onMotionEndEP6Puppet = 0x004F9A48; // type:func
+_ZN10BananaTrap6updateEv = 0x004F9A60; // type:func
+_ZN10BananaTrap7preDrawEv = 0x004F9DA0; // type:func
+_ZN10BananaTrap8interactEv = 0x004F9E48; // type:func
+_ZN10BananaTrap6onKillEv = 0x004FA00C; // type:func
+_ZN10BananaTrapD2Ev = 0x004FA06C; // type:func
+_ZN10BananaTrapD1Ev = 0x004FA06C; // type:func
+_ZN10BananaTrapD0Ev = 0x004FA0EC; // type:func
+_ZN16BananaTrapParamsC1Ev = 0x004FC10C; // type:func
+// Paralyzer
+_ZTV9Paralyzer = 0x006AE948; // type:data
+_ZN9ParalyzerC2ERKN4simd8OctawordEPKcooP6Entity = 0x004F506C; // type:func
+_ZN9ParalyzerC1ERKN4simd8OctawordEPKcooP6Entity = 0x004F506C; // type:func
+_ZN9Paralyzer5queryEo = 0x004FA170; // type:func
+_ZN9Paralyzer6updateEv = 0x004FA270; // type:func
+_ZN9Paralyzer8interactEv = 0x004FA4C8; // type:func
+_ZN9Paralyzer7preDrawEv = 0x004FA690; // type:func
+_ZN9Paralyzer6onKillEv = 0x004FA85C; // type:func
+_ZN9ParalyzerD2Ev = 0x004FA940; // type:func
+_ZN9ParalyzerD1Ev = 0x004FA940; // type:func
+_ZN9ParalyzerD0Ev = 0x004FA97C; // type:func
+_ZN15ParalyzerParamsC1Ev = 0x004FC114; // type:func
+// ReturnBullet
+_ZTV12ReturnBullet = 0x006AE910; // type:data
+_ZN12ReturnBulletC2ERKN4simd8OctawordEPKcooP6EntityS7_ = 0x004F5444; // type:func
+_ZN12ReturnBulletC1ERKN4simd8OctawordEPKcooP6EntityS7_ = 0x004F5444; // type:func
+_ZN12ReturnBullet5queryEo = 0x004FA9BC; // type:func
+_ZN12ReturnBullet7preDrawEv = 0x004FAA9C; // type:func
+_ZN12ReturnBullet8interactEv = 0x004FAC40; // type:func
+_ZN12ReturnBullet6updateEv = 0x004FAE2C; // type:func
+_ZN12ReturnBullet9getMatrixEoP6Matrix = 0x004FB2A8; // type:func
+_ZN12ReturnBullet5onHitEP6EntityiPK3Hit = 0x004FB358; // type:func
+_ZN12ReturnBulletD2Ev = 0x004FB7A0; // type:func
+_ZN12ReturnBulletD1Ev = 0x004FB7A0; // type:func
+_ZN12ReturnBulletD0Ev = 0x004FB7EC; // type:func
+_ZN12ReturnBullet6onKillEv = 0x004FB83C; // type:func
+_ZN18ReturnBulletParamsC1Ev = 0x004FC11C; // type:func
+// Exploade
+_ZTV8Exploade = 0x006AE8D8; // type:data
+_ZN8ExploadeC2ERKN4simd8OctawordEPKcooP6Entity = 0x004F58DC; // type:func
+_ZN8ExploadeC1ERKN4simd8OctawordEPKcooP6Entity = 0x004F58DC; // type:func
+_ZN8Exploade6onKillEv = 0x004FB90C; // type:func
+_ZN8Exploade7preDrawEv = 0x004FB914; // type:func
+_ZN8Exploade6updateEv = 0x004FB920; // type:func
+_ZN8Exploade8interactEv = 0x004FB990; // type:func
+_ZN8Exploade3hitEP6Entityioo = 0x004FBBC8; // type:func
+_ZN8Exploade4drawEv = 0x004FBCEC; // type:func
+_ZN8ExploadeD2Ev = 0x004FBD8C; // type:func
+_ZN8ExploadeD1Ev = 0x004FBD8C; // type:func
+_ZN8ExploadeD0Ev = 0x004FBD9C; // type:func

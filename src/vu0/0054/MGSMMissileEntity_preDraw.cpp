@@ -9,17 +9,17 @@ struct Matrix { s128 x, y, z, pos; };
 struct Effect { u8 pad[0x30]; s128 pos; };
 
 extern "C" {
-void func_00441F40(Matrix *);
-Matrix *func_00441F70(Matrix *, const Matrix *, const Matrix *);
-void func_00359E74(Matrix *, s128);
-f32 func_004748AC(s128, s128);
-s128 func_0044C3C8(s128, f32);
-s128 func_0044BD3C(f32, f32, f32, f32);
+void Matrix_construct(Matrix *);
+Matrix *Matrix_multiply(Matrix *, const Matrix *, const Matrix *);
+void Matrix_fromQuaternion(Matrix *, s128);
+f32 Vector_dot(s128, s128);
+s128 simd_withW(s128, f32);
+s128 simd_Vector_make(f32, f32, f32, f32);
 f32 fastSin(f32);
 f32 fastCos(f32);
-void func_00267F8C(void *, const Matrix *);
-s32 func_001651E4(MGSMMissileHandle *);
-Effect *func_001652A8(MGSMMissileHandle *);
+void Model_setMatrix(void *, const Matrix *);
+s32 EffectHandle_isAlive(MGSMMissileHandle *);
+Effect *EffectHandle_placement(MGSMMissileHandle *);
 }
 
 /* Shortest rotation that turns the Z axis into the given unit vector. */
@@ -28,11 +28,11 @@ static inline s128 fromZ(s128 to)
     Vec a;
     a = __builtin_mips5900_vsub(11, unit, unit, a);
     a = __builtin_mips5900_vaddbc(4, unit, unit, 8, a);
-    f32 dot = func_004748AC((s128)a, to) + 1.0f;
+    f32 dot = Vector_dot((s128)a, to) + 1.0f;
     Vec cross = __builtin_mips5900_vopmsub(__builtin_mips5900_vopmula(a, (Vec)to), (Vec)to, a);
     f32 length = __builtin_sqrtf(dot + dot);
     cross = __builtin_mips5900_vmulf(15, cross, 1.0f / length, cross);
-    return func_0044C3C8((s128)cross, length * 0.5f);
+    return simd_withW((s128)cross, length * 0.5f);
 }
 
 static inline Vec UnitY()
@@ -57,21 +57,21 @@ static inline void identity(Matrix &m)
 static inline Matrix operator*(const Matrix &a, const Matrix &b)
 {
     Matrix r;
-    func_00441F40(&r);
-    func_00441F70(&r, &a, &b);
+    Matrix_construct(&r);
+    Matrix_multiply(&r, &a, &b);
     return r;
 }
 
 static inline Matrix rotationY(f32 angle)
 {
     Matrix m;
-    func_00441F40(&m);
+    Matrix_construct(&m);
     f32 s = fastSin(angle);
     f32 c = fastCos(angle);
     s128 x = m2c_ee_vec4_bits(c, 0.0f, -s, 0.0f);
-    s128 y = func_0044BD3C(0.0f, 1.0f, 0.0f, 0.0f);
-    s128 z = func_0044BD3C(s, 0.0f, c, 0.0f);
-    s128 w = func_0044BD3C(0.0f, 0.0f, 0.0f, 1.0f);
+    s128 y = simd_Vector_make(0.0f, 1.0f, 0.0f, 0.0f);
+    s128 z = simd_Vector_make(s, 0.0f, c, 0.0f);
+    s128 w = simd_Vector_make(0.0f, 0.0f, 0.0f, 1.0f);
     m.x = x;
     m.y = y;
     m.z = z;
@@ -87,16 +87,16 @@ extern "C" void MGSMMissileEntity_preDraw(MGSMMissileEntity *self)
 {
     MGSMMissileHandle *jet = &self->jet;
     Matrix m;
-    func_00441F40(&m);
-    func_00359E74(&m, fromZ((s128)self->direction));
-    s128 position = (s128)self->current;
-    self->position = (simd::Vector)position;
+    Matrix_construct(&m);
+    Matrix_fromQuaternion(&m, fromZ(self->direction));
+    s128 position = self->current;
+    self->position = position;
     m.pos = raw(add((Vec)position, scale((Vec)m.z, 5.0f)));
-    func_00267F8C(self->missileModel, &m);
+    Model_setMatrix(self->missileModel, &m);
 
     identity(m);
     m.pos = raw(add(self->ground, scale(UnitY(), 0.5f)));
-    func_00267F8C(self->markModel, &m);
+    Model_setMatrix(self->markModel, &m);
 
     Matrix turned = m * rotationY(self->markAngle);
     f32 size = self->markScale;
@@ -107,11 +107,11 @@ extern "C" void MGSMMissileEntity_preDraw(MGSMMissileEntity *self)
     m.x = (s128)x;
     m.y = (s128)y;
     m.z = (s128)z;
-    func_00267F8C(self->turningMarkModel, &m);
+    Model_setMatrix(self->turningMarkModel, &m);
 
-    if (func_001651E4(jet)) {
-        Effect *effect = func_001652A8(jet);
-        s128 p = (s128)self->current;
+    if (EffectHandle_isAlive(jet)) {
+        Effect *effect = EffectHandle_placement(jet);
+        s128 p = self->current;
         effect->pos = m2c_ee_pcpyld(m2c_ee_prot3w(m2c_ee_ppacw_bits(1.0f, p)), p);
     }
 }

@@ -33,24 +33,24 @@ extern const char D_00718B08[], D_00718BC0[], D_00718DB0[], D_00718DD8[], D_0071
     D_00718E18[], D_00718E28[], D_00718E38[], D_00718E50[], D_00718E68[], D_00718E80[], D_00718E98[], D_00718EA8[],
     D_00718EB8[], D_00718EC8[];
 extern char HandUpState_vtable[];
-extern f32 D_00635488;
-void func_0037C0D8(const char *);
-s32 func_0037F044(void *);
-f32 func_0037B960(const char *, f32);
-void func_0020C0F8(f32, f32, f32, f32);
-void func_00168838(f32, f32);
-void func_00168968(f32, f32, f32);
-Name func_0037BDC8(const char *, const char *) throw();
-void func_0037F2B8(void *, const Name &, const Name &);
-void func_00441F40(Matrix *);
-s32 func_0037EF48(void *, const Name &, Matrix *);
-s32 func_0036252C(const Name *, s128, s32, s32, u8, s32, u8, f32);
+extern f32 game_pictureTime;
+void luaParam_setNamespace(const char *);
+s32 EntityModel_isMotionFinished(void *);
+f32 luaParam_getNumber(const char *, f32);
+void cameras_shake(f32, f32, f32, f32);
+void screenGhost_start(f32, f32);
+void cameraPunch_start(f32, f32, f32);
+Name luaParam_getName(const char *, const char *) throw();
+void EntityModel_startEffectAtMark(void *, const Name &, const Name &);
+void Matrix_construct(Matrix *);
+s32 EntityModel_getMarkMatrix(void *, const Name &, Matrix *);
+s32 sound_playAt(const Name *, s128, s32, s32, u8, s32, u8, f32);
 void Timer_advance(f32 *, f32);
 f32 Timer_get(f32 *);
 Name Octaword_fromText(const char *) throw();
 void EntityState_construct_base(EntityState *, const Name &);
 void Timer_set(f32 *, f32);
-void func_003781D0(HandDownState *, EntityState *);
+void EntityState_changeTo(HandDownState *, EntityState *);
 }
 
 static inline Vec origin(const Matrix &m)
@@ -71,44 +71,44 @@ static inline Vec origin(const Matrix &m)
 
 extern "C" void HandDownState_onUpdate(HandDownState *self)
 {
-    func_0037C0D8(D_00718B08);
+    luaParam_setNamespace(D_00718B08);
     if (self->landed == 0) {
-        if (!func_0037F044(self->owner->model))
+        if (!EntityModel_isMotionFinished(self->owner->model))
             return;
         self->landed = 1;
         {
-            f32 power = func_0037B960(D_00718DD8, 0.0f);
-            f32 frequency = func_0037B960(D_00718DE8, 0.0f);
-            f32 time = func_0037B960(D_00718DF8, 0.0f);
-            f32 bank = func_0037B960(D_00718E08, 0.0f);
-            func_0020C0F8(power, frequency, time, bank);
+            f32 power = luaParam_getNumber(D_00718DD8, 0.0f);
+            f32 frequency = luaParam_getNumber(D_00718DE8, 0.0f);
+            f32 time = luaParam_getNumber(D_00718DF8, 0.0f);
+            f32 bank = luaParam_getNumber(D_00718E08, 0.0f);
+            cameras_shake(power, frequency, time, bank);
         }
         {
-            f32 time = func_0037B960(D_00718E18, 0.0f);
-            f32 depth = func_0037B960(D_00718E28, 0.0f);
-            func_00168838(time, depth);
+            f32 time = luaParam_getNumber(D_00718E18, 0.0f);
+            f32 depth = luaParam_getNumber(D_00718E28, 0.0f);
+            screenGhost_start(time, depth);
         }
         {
-            f32 rate = D_00635488;
-            f32 time = rate * func_0037B960(D_00718E38, 0.0f);
-            f32 dolly = func_0037B960(D_00718E50, 0.0f);
-            f32 angle = func_0037B960(D_00718E68, 0.0f);
-            func_00168968(time, dolly, angle);
+            f32 rate = game_pictureTime;
+            f32 time = rate * luaParam_getNumber(D_00718E38, 0.0f);
+            f32 dolly = luaParam_getNumber(D_00718E50, 0.0f);
+            f32 angle = luaParam_getNumber(D_00718E68, 0.0f);
+            cameraPunch_start(time, dolly, angle);
         }
         void *model = self->owner->model;
-        func_0037F2B8(model, func_0037BDC8(D_00718E80, D_00718BC0), func_0037BDC8(D_00718DB0, D_00718BC0));
+        EntityModel_startEffectAtMark(model, luaParam_getName(D_00718E80, D_00718BC0), luaParam_getName(D_00718DB0, D_00718BC0));
         Matrix m;
-        func_00441F40(&m);
+        Matrix_construct(&m);
         void *current = self->owner->model;
-        if (func_0037EF48(current, func_0037BDC8(D_00718DB0, D_00718BC0), &m)) {
+        if (EntityModel_getMarkMatrix(current, luaParam_getName(D_00718DB0, D_00718BC0), &m)) {
             Vec place = origin(m);
-            Name a = func_0037BDC8(D_00718E98, D_00718BC0);
-            Name b = func_0037BDC8(D_00718EA8, D_00718BC0);
-            Name c = func_0037BDC8(D_00718EB8, D_00718BC0);
-            func_0036252C(&a, (s128)place, 64, 64, 0, 0, 0, 1.0f);
-            func_0036252C(&b, (s128)place, 64, 64, 0, 0, 0, 1.0f);
-            func_0036252C(&c, (s128)place, 64, 64, 0, 0, 0, 1.0f);
-            func_0037C0D8(D_00718B08);
+            Name a = luaParam_getName(D_00718E98, D_00718BC0);
+            Name b = luaParam_getName(D_00718EA8, D_00718BC0);
+            Name c = luaParam_getName(D_00718EB8, D_00718BC0);
+            sound_playAt(&a, (s128)place, 64, 64, 0, 0, 0, 1.0f);
+            sound_playAt(&b, (s128)place, 64, 64, 0, 0, 0, 1.0f);
+            sound_playAt(&c, (s128)place, 64, 64, 0, 0, 0, 1.0f);
+            luaParam_setNamespace(D_00718B08);
         }
     } else if (self->landed == 1) {
         Timer_advance(&self->clock, 1.0f);
@@ -117,7 +117,7 @@ extern "C" void HandDownState_onUpdate(HandDownState *self)
             EntityState_construct_base(next, Octaword_fromText(D_00718EC8));
             next->vptr = HandUpState_vtable;
             Timer_set(&next->clock, 0.0f);
-            func_003781D0(self, next);
+            EntityState_changeTo(self, next);
         }
     }
 }

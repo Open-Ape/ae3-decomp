@@ -35,19 +35,19 @@ struct Callback {
 };
 
 extern "C" {
-extern const char D_007166E0[], BreathEntity_vtable[], D_006B45E0[], D_007166E8[], D_007166F8[];
+extern const char D_007166E0[], BreathEntity_vtable[], BreathTrigger_vtable[], D_007166E8[], D_007166F8[];
 void Entity_construct_base(BreathEntity *, const char *, s32, const void *, s32);
-void func_00379864(Entry *);
+void EntityTransform_construct(Entry *);
 void Timer_set(f32 *, f32);
-void func_00441F40(Matrix *);
-void func_00379B9C(Entry *, const Name &, s32);
-void *func_00281870();
-void *func_0028197C(void *, const Name &);
-Model *func_0027F8CC(void *, const Name *, Matrix *, s32);
+void Matrix_construct(Matrix *);
+void EntityTransform_constructFromName(Entry *, const Name &, s32);
+void *getSceneManager();
+void *SceneManager_find(void *, const Name &);
+Model *Scene_createModel(void *, const Name *, Matrix *, s32);
 void Octaword_fromText(Name *, const char *);
-void func_00378C50(void *);
-void func_003809E8(void *, const Name &, const Name &, const Name &, f32);
-void func_0037D5C0(void *);
+void EntityOwnedEffectList_construct(void *);
+void PathMotion_construct(void *, const Name &, const Name &, const Name &, f32);
+void MessagePipe_construct(void *);
 }
 
 extern "C" void BreathEntity_construct(BreathEntity *self, const BreathEntitySettings *settings)
@@ -57,41 +57,41 @@ extern "C" void BreathEntity_construct(BreathEntity *self, const BreathEntitySet
     Entry point, result;
     Entity_construct_base(self, D_007166E0, 0x480, &settings->name, 5);
     *(const char **)self = BreathEntity_vtable;
-    self->trigger.vtable = D_006B45E0;
+    self->trigger.vtable = (const TriggerPartMethods *)BreathTrigger_vtable;
     self->trigger.on = false;
     self->trigger.f0C = 9;
     self->trigger.f08 = 9;
-    self->trigger.time = 0;
+    self->trigger.value = 0;
     self->trigger.next = false;
     self->settings = *settings;
-    func_00379864((Entry *)&self->base);
-    func_00379864((Entry *)&self->start);
-    func_00379864((Entry *)&self->middle);
-    func_00379864((Entry *)&self->end);
+    EntityTransform_construct((Entry *)&self->base);
+    EntityTransform_construct((Entry *)&self->start);
+    EntityTransform_construct((Entry *)&self->middle);
+    EntityTransform_construct((Entry *)&self->end);
     int i = 1;
     do {
         --i;
         /* matching device: retain the five idle cycles for each count. */
         asm("nop\n\tnop\n\tnop\n\tnop\n\tnop" : "+r"(i));
     } while (i != -1);
-    func_00378C50(self->states);
+    EntityOwnedEffectList_construct(self->states);
     empty.lo = 0;
     empty.hi = 0;
     Octaword_fromText(&label, D_007166E8);
     key = (const Name &)settings->motion;
-    func_003809E8(self->motion, label, key, empty, 0);
-    func_00441F40((Matrix *)self->modelMatrix);
-    func_00441F40((Matrix *)self->motionMatrix);
+    PathMotion_construct(self->motion, label, key, empty, 0);
+    Matrix_construct((Matrix *)self->modelMatrix);
+    Matrix_construct((Matrix *)self->motionMatrix);
     Timer_set(&self->time, 0);
     self->callback = settings->callback;
     Timer_set(&self->f464, 0);
-    func_0037D5C0(self->messages);
+    MessagePipe_construct(self->messages);
     self->moves = false;
     self->direction = 0;
     self->f44C = false;
     self->touching = false;
     self->motionTime = 0;
-    func_00441F40(&work);
+    Matrix_construct(&work);
     identity(work);
     copy = work;
     (Matrix &)self->modelMatrix[0] = copy;
@@ -101,17 +101,17 @@ extern "C" void BreathEntity_construct(BreathEntity *self, const BreathEntitySet
         bits(((Entry &)self->end).pos) = m2c_ee_vec4_bits(0, 0, -200, 1);
         bits(((Entry &)self->start).pos) = m2c_ee_vec4_bits(0, 0, 0, 1);
     } else {
-        func_00379864(&point);
+        EntityTransform_construct(&point);
         key = (Name &)self->settings.start;
-        func_00379B9C(&result, key, 0);
+        EntityTransform_constructFromName(&result, key, 0);
         point = result;
         ((Entry &)self->start).pos = point.pos;
         key = (Name &)self->settings.middle;
-        func_00379B9C(&result, key, 0);
+        EntityTransform_constructFromName(&result, key, 0);
         point = result;
         ((Entry &)self->middle).pos = point.pos;
         key = (Name &)self->settings.end;
-        func_00379B9C(&result, key, 0);
+        EntityTransform_constructFromName(&result, key, 0);
         point = result;
         ((Entry &)self->end).pos = point.pos;
     }
@@ -121,13 +121,13 @@ extern "C" void BreathEntity_construct(BreathEntity *self, const BreathEntitySet
     u128 zw = m2c_ee_ppacw_bits(1.0f, 20.0f);
     u128 scale = m2c_ee_ppacw(zw, xy);
     bits(((Entry &)self->start).scale) = bits(((Entry &)self->middle).scale) = bits(((Entry &)self->end).scale) = scale;
-    func_00441F40(&copy);
+    Matrix_construct(&copy);
     identity(copy);
     work = copy;
-    void *registry = func_00281870();
+    void *registry = getSceneManager();
     Octaword_fromText(&key, D_007166F8);
-    self->model = func_0027F8CC(func_0028197C(registry, key), (const Name *)&settings->model, &work, 0);
-    (u128 &)self->touchPosition = m2c_ee_vec4_bits(0, 0, 0, 1);
+    self->model = Scene_createModel(SceneManager_find(registry, key), (const Name *)&settings->model, &work, 0);
+    self->touchPosition = m2c_ee_vec4_bits(0, 0, 0, 1);
     self->f460 = 1;
     self->touchBegins = false;
     self->wasTouching = false;

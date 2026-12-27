@@ -6,8 +6,8 @@
      randomRange(low, high)   a number between two limits
      randomUpTo(high)         a number between zero and a limit
 
-   The NTSC-U and PAL versions call the shared generator, func_0036F548. The Japanese version, which is older, draws the
-   number in place from the random number register of the VU0. In some places it calls func_0036F548 as well: there the
+   The NTSC-U and PAL versions call the shared generator, Random_float. The Japanese version, which is older, draws the
+   number in place from the random number register of the VU0. In some places it calls Random_float as well: there the
    sources call that function by its name. The sources that use this file are in folders whose build.flags have
    -mvu0-use-vf1-vf31: without it the compiler has no VU0 register for the draw. */
 
@@ -16,9 +16,9 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct Random D_00698E48; /* the shared generator */
-s32 func_0036F508(struct Random *random, s32 low, s32 high); /* a whole number below the upper limit */
-f32 func_0036F548(struct Random *random, f32 low, f32 high);
+extern struct Random gameRandom; /* the shared generator */
+s32 Random_int(struct Random *random, s32 low, s32 high); /* a whole number below the upper limit */
+f32 Random_float(struct Random *random, f32 low, f32 high);
 #ifdef __cplusplus
 }
 #endif
@@ -59,8 +59,8 @@ static inline f32 randomUpTo(f32 high) { return RANDOM_UNIT() * high; }
 
 #else
 
-static inline f32 randomRange(f32 low, f32 high) { return func_0036F548(&D_00698E48, low, high); }
-static inline f32 randomUpTo(f32 high) { return func_0036F548(&D_00698E48, 0.0f, high); }
+static inline f32 randomRange(f32 low, f32 high) { return Random_float(&gameRandom, low, high); }
+static inline f32 randomUpTo(f32 high) { return Random_float(&gameRandom, 0.0f, high); }
 
 #endif
 

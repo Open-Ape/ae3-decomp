@@ -2,18 +2,16 @@
 
 typedef int Words __attribute__((mode(V4SI)));
 
-extern Words func_0016F584(const Words *point);
-extern Words func_00183398(const Words *point);
-extern Words func_0018C268(const Words *point);
-extern Words func_00190900(const Words *point);
-extern Words func_0019478C(const Words *point);
-extern Words func_00195E50(const Words *point);
-extern Words func_0019A738(const Words *point);
-extern Words func_001A20C8(const Words *point);
-extern Words func_001A727C(const Words *point);
-extern Words func_001AE6D0(const Words *point);
-extern Words func_001B351C(const Words *point);
-extern void func_00276234(void *object, const Words *point);
+extern Words butanko_findGround(const Words *point);
+extern Words thief_findGround(const Words *point);
+extern Words groundGenerator_findGround(const Words *point);
+extern Words skyGenerator_findGround(const Words *point);
+extern Words cameraEnemy_findGround(const Words *point);
+extern Words shieldRobot_findGround(const Words *point);
+extern Words srb_findGround(const Words *point);
+extern Words sufo_findGround(const Words *point);
+extern Words elephant_findGround(const Words *point);
+extern void Puppet_setPosition(void *object, const Words *point);
 
 typedef struct {
     u8 fields[0x40];
@@ -24,60 +22,60 @@ static inline void update_position(ProbeObject *object, Words (*probe)(const Wor
 {
     Words point = object->position;
     Words result = probe(&point);
-    func_00276234(object, &result);
+    Puppet_setPosition(object, &result);
 }
 
-void func_0016F60C(void *object)
+/* Applies the ground probe to the puppet's current position during navigation updates. */
+void butanko_putOnGround(void *object)
 {
-    update_position(object, func_0016F584);
+    update_position(object, butanko_findGround);
 }
 
-void func_00183420(void *object)
+/* Applies the ground probe to the puppet's current position during navigation updates. */
+void thief_putOnGround(void *object)
 {
-    update_position(object, func_00183398);
+    update_position(object, thief_findGround);
 }
 
-void func_0018C2F0(void *object)
+/* Sets the puppet's position to the vertical probe result, retaining its original height if the probe misses. */
+void groundGenerator_putOnGround(void *object)
 {
-    update_position(object, func_0018C268);
+    update_position(object, groundGenerator_findGround);
 }
 
-void func_00190988(void *object)
+/* Sets the puppet's position to the vertical probe result, retaining its original height if the probe misses. */
+void skyGenerator_putOnGround(void *object)
 {
-    update_position(object, func_00190900);
+    update_position(object, skyGenerator_findGround);
 }
 
-void func_00194814(void *object)
+/* Sets the puppet's position to the vertical probe result, retaining its original height if the probe misses. */
+void cameraEnemy_putOnGround(void *object)
 {
-    update_position(object, func_0019478C);
+    update_position(object, cameraEnemy_findGround);
 }
 
-void func_00195ED8(void *object)
+/* During the robot update, sets the puppet to the probed ground height or keeps its original position if the probe
+ * misses. */
+void shieldRobot_putOnGround(void *object)
 {
-    update_position(object, func_00195E50);
+    update_position(object, shieldRobot_findGround);
 }
 
-void func_0019A7C0(void *object)
+/* Sets the puppet to the ground height found within ten units or keeps its position on a miss. */
+void srb_putOnGround(void *object)
 {
-    update_position(object, func_0019A738);
+    update_position(object, srb_findGround);
 }
 
-void func_001A2150(void *object)
+/* Moves the puppet to the ground height found within ten units or keeps its position if the probe misses. */
+void sufo_putOnGround(void *object)
 {
-    update_position(object, func_001A20C8);
+    update_position(object, sufo_findGround);
 }
 
-void func_001A7304(void *object)
+/* During the elephant update, adjusts the model to the ground height found within ten units above or below its position. */
+void elephant_putOnGround(void *object)
 {
-    update_position(object, func_001A727C);
-}
-
-void func_001AE758(void *object)
-{
-    update_position(object, func_001AE6D0);
-}
-
-void func_001B35A4(void *object)
-{
-    update_position(object, func_001B351C);
+    update_position(object, elephant_findGround);
 }

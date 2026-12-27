@@ -24,13 +24,13 @@ private:
 extern "C" {
 /* "CSeUnit::Dump:: nBank:%d nReq:%d bLoop:%d reverb_setting:%s nPriority:%d\n" */
 extern const char D_00714218[];
-void func_00370560(void *, const char *); /* a debug print; it does nothing */
+void SHandle_trace(void *, const char *); /* a debug print; it does nothing */
 s32 printf(const char *, ...);
 }
 
 CSeUnit::CSeUnit(void *owner, Name name) : owner(0)
 {
-    func_00370560(owner, "");
+    SHandle_trace(owner, "");
     this->owner = owner;
     this->name = name;
 }

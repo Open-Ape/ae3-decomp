@@ -1,23 +1,24 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/entity/RoundCameraEntity.h"
 
-M2C_UNK func_0020B944(s32);
-M2C_UNK func_00378B88(M2C_UNK **);
-M2C_UNK func_0041A3B0(M2C_UNK **);
-M2C_UNK func_0060E9A4(void *);
+M2C_UNK cameras_remove(s32);
+M2C_UNK EntityStateMachineHandle_destruct(M2C_UNK **);
+M2C_UNK operator_delete(M2C_UNK **);
+M2C_UNK RoundCameraTrigger_destruct(void *);
 extern M2C_UNK Entity_vtable;
 extern M2C_UNK RoundCameraEntity_vtable;
 
-void RoundCameraEntity_destruct(void *arg0) {
+void RoundCameraEntity_destruct(RoundCameraEntity *self) {
     M2C_UNK **temp_s0;
 
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &RoundCameraEntity_vtable;
-    temp_s0 = M2C_FIELD(arg0, M2C_UNK ***, 0x128);
+    self->vtable = &RoundCameraEntity_vtable;
+    temp_s0 = self->states;
     if (temp_s0 != NULL) {
-        func_00378B88(temp_s0);
-        func_0041A3B0(temp_s0);
+        EntityStateMachineHandle_destruct(temp_s0);
+        operator_delete(temp_s0);
     }
-    func_0020B944(M2C_FIELD(arg0, s32 *, 0x12C));
-    func_0060E9A4(arg0 + 0x110);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &Entity_vtable;
+    cameras_remove((s32)self->camera);
+    RoundCameraTrigger_destruct((u8 *)self + 0x110);
+    self->vtable = &Entity_vtable;
 }

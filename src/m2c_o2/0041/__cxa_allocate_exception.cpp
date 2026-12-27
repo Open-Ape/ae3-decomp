@@ -7,7 +7,7 @@ extern void *malloc(size_t);
 extern void *memset(void *, int, size_t);
 extern int DIntr(void);
 extern int EIntr(void);
-extern void func_0041B5E8(void) __attribute__((noreturn));
+extern void std_terminate(void) __attribute__((noreturn));
 
 extern int D_00759690;
 extern char D_007596A0[64][1024];
@@ -43,7 +43,7 @@ void *__cxa_allocate_exception(size_t thrown_size)
         if (D_00759690)
             EIntr();
         if (!ret)
-            func_0041B5E8();
+            std_terminate();
     }
 
     memset(ret, 0, 0x50);

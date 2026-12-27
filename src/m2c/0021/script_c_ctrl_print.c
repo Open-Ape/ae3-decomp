@@ -6,7 +6,7 @@ s32 lua_isstring(void *L, s32 idx);
 const char *lua_tostring(void *L, s32 idx);
 u32 strlen(const char *s);
 void Octaword_fromText(void *out, const char *s);
-void *func_00373570(void *name);
+void *OrderPrint_create(void *name);
 void lua_pushlightuserdata(void *L, void *p);
 
 s32 script_c_ctrl_print(void *L)
@@ -20,7 +20,7 @@ s32 script_c_ctrl_print(void *L)
         } else {
             Octaword_fromText(sp, D_006E2D20);
         }
-        lua_pushlightuserdata(L, func_00373570(sp));
+        lua_pushlightuserdata(L, OrderPrint_create(sp));
     }
     return 1;
 }

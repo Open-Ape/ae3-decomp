@@ -1,18 +1,19 @@
 #include "common.h"
 #include "m2c_macros.h"
+#include "game/entity/ControlTowerEntity.h"
 
-M2C_UNK func_005E88A4();
+M2C_UNK vector_free_Entity();
 extern void *D_006999C0;
 extern void *Entity_vtable;
 extern void *ControlTowerEntity_vtable;
 
-void ControlTowerEntity_destruct(void *arg0) {
+void ControlTowerEntity_destruct(ControlTowerEntity *self) {
     s32 temp_t6;
 
-    M2C_FIELD(arg0, void ***, 0) = &ControlTowerEntity_vtable;
-    temp_t6 = M2C_FIELD(arg0, s32 *, 0x58);
+    self->vtable = &ControlTowerEntity_vtable;
+    temp_t6 = (s32)self->begin;
     D_006999C0 = NULL;
-    func_005E88A4(temp_t6, (s32) (M2C_FIELD(arg0, s32 *, 0x60) - temp_t6) >> 2);
-    M2C_FIELD(arg0, void ***, 0) = &Entity_vtable;
+    vector_free_Entity(temp_t6, (s32) ((s32)self->limit - temp_t6) >> 2);
+    self->vtable = &Entity_vtable;
     return;
 }

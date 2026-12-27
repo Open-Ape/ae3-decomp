@@ -5,15 +5,15 @@ typedef struct { s128 a, b; } Name;
 Name Octaword_fromText(const char *);
 void EntityState_construct_base(void *, const Name *);
 typedef struct Node Node;
-void func_0060351C(void *, Node *, Node **);
-extern f32 D_00635488;
+void enemySpawnRing_add(void *, Node *, Node **);
+extern f32 game_pictureTime;
 extern Node *D_006B6530;
 extern s32 D_006B6534;
 extern s32 State_enemyspawn_vtable;
-extern s32 D_006B6690;
-extern s32 D_006B66A0;
-extern s32 D_006B66C0;
-extern s32 D_006B66D0;
+extern s32 EnemySpawn_SpawnListener_vtable;
+extern s32 EnemySpawn_Generator_vtable;
+extern s32 EnemySpawn_TriggerCallback_vtable;
+extern s32 EnemySpawn_AnimTimerCallback_vtable;
 extern const char D_0071B148[];
 
 void State_enemyspawn_construct(void *self)
@@ -38,7 +38,7 @@ void State_enemyspawn_construct(void *self)
     M2C_FIELD(self, s32 *, 0x58) = 0;
     M2C_FIELD(self, s32 *, 0x5C) = 0;
     M2C_FIELD(self, void **, 0x60) = 0;
-    M2C_FIELD(self, s32 **, 0x4C) = &D_006B66A0;
+    M2C_FIELD(self, s32 **, 0x4C) = &EnemySpawn_Generator_vtable;
     M2C_FIELD(self, s32 *, 0x64) = 0;
     M2C_FIELD(self, s32 *, 0x68) = 0;
     M2C_FIELD(self, s32 *, 0x70) = -1;
@@ -46,7 +46,7 @@ void State_enemyspawn_construct(void *self)
     M2C_FIELD(self, _Bool *, 0x74) = 0;
     M2C_FIELD(self, _Bool *, 0x75) = 0;
 
-    M2C_FIELD(self, s32 **, 0xB8) = &D_006B6690;
+    M2C_FIELD(self, s32 **, 0xB8) = &EnemySpawn_SpawnListener_vtable;
     M2C_FIELD(self, void **, 0xBC) = self;
     M2C_FIELD(self, s32 *, 0xC0) = 0;
     M2C_FIELD(self, _Bool *, 0xD5) = 1;
@@ -66,12 +66,12 @@ void State_enemyspawn_construct(void *self)
     M2C_FIELD(self, s32 *, 0xF0) = 0;
     M2C_FIELD(self, s32 *, 0xF4) = 0;
     M2C_FIELD(self, s32 *, 0xF8) = 0;
-    M2C_FIELD(self, f32 *, 0xFC) = D_00635488;
+    M2C_FIELD(self, f32 *, 0xFC) = game_pictureTime;
 
-    M2C_FIELD(self, s32 **, 0x108) = &D_006B66D0;
+    M2C_FIELD(self, s32 **, 0x108) = &EnemySpawn_AnimTimerCallback_vtable;
     M2C_FIELD(self, _Bool *, 0x100) = 0;
     M2C_FIELD(self, _Bool *, 0x101) = 0;
-    M2C_FIELD(self, s32 **, 0x11C) = &D_006B66C0;
+    M2C_FIELD(self, s32 **, 0x11C) = &EnemySpawn_TriggerCallback_vtable;
     M2C_FIELD(self, void **, 0x104) = 0;
     M2C_FIELD(self, void **, 0x10C) = self;
     M2C_FIELD(self, s32 *, 0x110) = 0;
@@ -80,7 +80,7 @@ void State_enemyspawn_construct(void *self)
     M2C_FIELD(self, void **, 0x120) = self;
     M2C_FIELD(self, s32 *, 0x124) = 0;
 
-    func_0060351C(self + 0x48, self, &D_006B6530);
+    enemySpawnRing_add(self + 0x48, self, &D_006B6530);
     count = D_006B6534;
     M2C_FIELD(self, void **, 0x118) = last;
     M2C_FIELD(self, void **, 0x104) = middle;

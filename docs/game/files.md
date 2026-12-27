@@ -1,12 +1,13 @@
 # The original source files
 
-The sources in this repository are named after addresses, one function per file. The game was written in larger files:
-one for the red boss, one for the net, one for the pause menu. [files.tsv](files.tsv) lists them, as far as the
-executable still shows where each one began and ended: **486 files** with 23,250 functions in 27 areas. The list is
-there so that people can work on what belongs together, and so that the sources can become files again.
+Most sources in this repository hold one function or a few, in folders named after addresses. The game was written in
+larger files: one for the red boss, one for the net, one for the pause menu. [files.tsv](files.tsv) lists them, as far as
+the executable still shows where each one began and ended: **486 files** with 23,250 functions in 27 areas. 167 of them
+are together again in `src/game/`. The list is there so that people can work on what belongs together, and so that the
+sources can become files again.
 
-`python3 tools/original_files.py --write` makes the list from your own executable. Names, areas and subjects in it are
-written by people and stay when the list is made again.
+`python3 tools/original_files.py --write` makes the list from your own executable. Names, areas and subjects in it do
+not come from the tool; they stay when the list is made again.
 
 ## The list
 
@@ -125,33 +126,33 @@ compiler.
 <!-- readability -->
 | Area | Files | Together again | Functions | With a real name | Bytes | Placeholders | Matching devices |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| objects | 64 | 0 | 2,455 | 39.5 % | 533,308 | 15,023 | 2,487 |
-| enemies | 38 | 0 | 4,224 | 3.6 % | 463,040 | 22,622 | 1,724 |
-| bosses | 16 | 0 | 1,777 | 27.7 % | 419,232 | 13,313 | 1,781 |
-| menus | 25 | 0 | 1,116 | 0.9 % | 383,520 | 12,249 | 880 |
-| player | 25 | 0 | 1,750 | 2.5 % | 357,328 | 15,113 | 2,265 |
-| cinema | 28 | 0 | 616 | 3.9 % | 300,368 | 2,769 | 571 |
-| mgs | 35 | 0 | 824 | 14.8 % | 255,052 | 7,005 | 1,069 |
-| monkeys | 21 | 0 | 1,300 | 2.2 % | 221,504 | 8,792 | 879 |
-| models | 18 | 0 | 1,228 | 2.5 % | 197,216 | 7,157 | 725 |
-| tables | 57 | 0 | 959 | 0.3 % | 162,344 | 16,044 | 13 |
-| minigames | 10 | 0 | 254 | 0.0 % | 145,568 | 1,457 | 382 |
-| text | 16 | 0 | 852 | 5.0 % | 135,240 | 3,242 | 310 |
-| game | 19 | 0 | 625 | 2.4 % | 129,896 | 3,899 | 436 |
-| gadgets | 9 | 0 | 448 | 18.8 % | 110,212 | 3,562 | 654 |
-| scripts | 6 | 0 | 563 | 9.9 % | 105,344 | 3,871 | 379 |
-| effects | 16 | 0 | 569 | 6.3 % | 99,212 | 3,138 | 355 |
-| sound | 13 | 0 | 588 | 4.1 % | 90,612 | 2,470 | 117 |
-| vehicles | 5 | 0 | 253 | 19.4 % | 89,672 | 1,255 | 446 |
-| screen | 11 | 0 | 553 | 0.4 % | 84,204 | 3,341 | 378 |
-| fortune | 5 | 0 | 132 | 0.0 % | 73,520 | 560 | 80 |
-| debug | 7 | 0 | 386 | 1.0 % | 65,756 | 1,739 | 185 |
-| files | 7 | 0 | 396 | 5.3 % | 61,108 | 1,997 | 59 |
-| collision | 8 | 0 | 342 | 1.8 % | 61,012 | 1,487 | 292 |
-| system | 14 | 0 | 437 | 12.4 % | 56,776 | 1,857 | 304 |
-| camera | 4 | 0 | 220 | 4.5 % | 48,320 | 1,509 | 307 |
-| demos | 5 | 0 | 235 | 14.9 % | 44,060 | 1,136 | 147 |
-| movies | 4 | 0 | 148 | 4.7 % | 18,132 | 1,192 | 65 |
+| objects | 64 | 0 | 2,455 | 100.0 % | 533,308 | 12,515 | 2,264 |
+| enemies | 38 | 10 | 4,224 | 100.0 % | 463,040 | 9,886 | 1,215 |
+| bosses | 16 | 15 | 1,777 | 100.0 % | 419,232 | 0 | 590 |
+| menus | 25 | 22 | 1,116 | 100.0 % | 383,520 | 295 | 438 |
+| player | 25 | 17 | 1,750 | 100.0 % | 357,328 | 4,563 | 1,182 |
+| cinema | 28 | 0 | 616 | 100.0 % | 300,368 | 2,500 | 518 |
+| mgs | 35 | 0 | 824 | 100.0 % | 255,052 | 6,504 | 986 |
+| monkeys | 21 | 10 | 1,300 | 100.0 % | 221,504 | 7,940 | 837 |
+| models | 18 | 13 | 1,228 | 100.0 % | 197,216 | 752 | 428 |
+| tables | 57 | 0 | 959 | 100.0 % | 162,344 | 16,044 | 13 |
+| minigames | 10 | 0 | 254 | 100.0 % | 145,568 | 1,409 | 335 |
+| text | 16 | 10 | 852 | 100.0 % | 135,240 | 718 | 198 |
+| game | 18 | 11 | 540 | 100.0 % | 119,176 | 419 | 253 |
+| gadgets | 9 | 9 | 448 | 100.0 % | 110,212 | 0 | 52 |
+| scripts | 6 | 3 | 563 | 100.0 % | 105,344 | 133 | 185 |
+| effects | 16 | 13 | 569 | 100.0 % | 99,212 | 55 | 186 |
+| screen | 11 | 10 | 633 | 100.0 % | 93,700 | 82 | 148 |
+| sound | 13 | 0 | 588 | 100.0 % | 90,612 | 2,311 | 104 |
+| vehicles | 5 | 0 | 253 | 100.0 % | 89,672 | 1,153 | 380 |
+| fortune | 5 | 0 | 132 | 100.0 % | 73,520 | 539 | 70 |
+| debug | 7 | 0 | 386 | 100.0 % | 65,756 | 1,203 | 166 |
+| files | 7 | 4 | 396 | 100.0 % | 61,108 | 31 | 33 |
+| collision | 8 | 5 | 342 | 100.0 % | 61,012 | 0 | 143 |
+| system | 14 | 11 | 437 | 100.0 % | 56,776 | 72 | 84 |
+| camera | 5 | 4 | 225 | 100.0 % | 49,544 | 890 | 233 |
+| demos | 5 | 0 | 235 | 100.0 % | 44,060 | 1,021 | 129 |
+| movies | 4 | 0 | 148 | 100.0 % | 18,132 | 1,164 | 65 |
 <!-- /readability -->
 
 `enemies` has the most functions because one of its files, `enemies/create`, is the first that uses the templates of all
@@ -194,19 +195,22 @@ stages.
 | fortune | 132 | 2 | 23 |
 | vehicles | 253 | 2 | 3 |
 
+These numbers are older than the table above: since then `screen/layout_set` (85 functions) has moved from `game` to
+`screen`, and `camera/sub_camera` (5) from `screen` to `camera`.
+
 Up to the title menu 267 of the files run, by the end of the session 384. In this order they are worth reading first:
 
-1. **Start, files, memory:** `system/start_and_heap`, `system/memory_manager`, `system/iop_modules`,
+1. **Start, files, memory:** `system/start_and_heap`, `system/memory_manager`, `system/game_setup`,
    `files/file_system`, `files/file_read`, `system/gz_inflate`.
 2. **Tables and texts:** `tables/table_base`, `tables/config_pool`, `text/text_files`, `text/font_loader`,
    `text/fntpkt`, `text/rich_text`.
-3. **The picture:** `screen/screen`, `screen/texture_db`, `screen/layout`, `screen/sprite_groups`,
+3. **The picture:** `screen/screen`, `screen/texture_db`, `screen/menu_parts`, `screen/sprite_groups`,
    `models/i3d_manager`, `models/remora_object`, `models/scene`, `effects/emitter`.
 4. **Sound:** `sound/sound_system`, `sound/sound_effects`, `sound/sound_stream`.
 5. **The course of the game:** `game/scene_switch`, `menus/title_field`, `menus/title`, `menus/memory_card`.
 
 Then the first stage: `game/field`, `game/area`, `objects/create`, `objects/entity`, `scripts/lua_functions`,
-`player/player_body`, `player/ground`, `player/catching`, `monkeys/actions`, `enemies/actions`.
+`player/player_body`, `player/ground`, `player/catching`, `monkeys/actions`, `enemies/gnd`.
 
 ## Working with the list
 

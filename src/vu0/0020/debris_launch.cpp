@@ -59,23 +59,25 @@ static inline Vec vertical(f32 y)
 }
 
 extern "C" {
-extern u32 D_00698E48;
+extern u32 gameRandom;
 extern const char D_006E08B0[]; /* "fx_com_weak_trail" */
-f32 func_0036F548(void *, f32, f32);
-s32 func_0036F508(void *, s32, s32);
-Vec func_00359D08();
-void func_0020D244(Vec, Vec, f32, f32);
+f32 Random_float(void *, f32, f32);
+s32 Random_int(void *, s32, s32);
+Vec randomDirectionInSpace();
+void playWeakPointHit(Vec, Vec, f32, f32);
 void Octaword_fromText(Name *, const char *);
-void func_00165578(Handle *, const Name *, s128);
-void func_0020D07C(Debris *, Handle *, f32);
-Effect *func_001652F0(Handle *);
-void func_0029023C(Hit *, Vec, Vec, s32, s32, s32);
-s32 *func_00238BF8(Vec);
+void effects_playAt(Handle *, const Name *, s128);
+void effect_followPosition(Debris *, Handle *, f32);
+Effect *EffectHandle_playback(Handle *);
+void LineHit_construct(Hit *, Vec, Vec, s32, s32, s32);
+s32 *attrVolumes_find(Vec);
 }
 
-static inline f32 random(f32 low, f32 high) { return func_0036F548(&D_00698E48, low, high); }
+static inline f32 random(f32 low, f32 high) { return Random_float(&gameRandom, low, high); }
 
-extern "C" void func_0020C62C(Debris *self, s128 direction, f32 duration, f32 strength)
+/* Launches an inactive body or key with randomized velocity, spin and lifetime after a hit, adding an impact effect
+ * and trail for a key. */
+extern "C" void Debris_launch(Debris *self, s128 direction, f32 duration, f32 strength)
 {
     if (self->active)
         return;
@@ -85,9 +87,9 @@ extern "C" void func_0020C62C(Debris *self, s128 direction, f32 duration, f32 st
     f32 gravity = random(0.4f, 0.43f);
     f32 rise = random(110.0f, 140.0f);
     f32 speed = random(90.0f, 120.0f);
-    self->axis = func_00359D08();
+    self->axis = randomDirectionInSpace();
     self->spin = random(17.453289f, 29.670593f);
-    if (func_0036F508(&D_00698E48, 0, 2) > 0)
+    if (Random_int(&gameRandom, 0, 2) > 0)
         self->spin = -self->spin;
     self->angle = 0.0f;
 
@@ -99,25 +101,25 @@ extern "C" void func_0020C62C(Debris *self, s128 direction, f32 duration, f32 st
         self->spin *= random(1.25f, 2.0f);
         Vec lift = vertical(random(0.0f, 3.0f));
         self->position = add(self->position, lift);
-        func_0020D244(self->position, (Vec)direction, strength, 1.0f);
+        playWeakPointHit(self->position, (Vec)direction, strength, 1.0f);
         Handle handle;
         Name name;
         Octaword_fromText(&name, D_006E08B0);
-        func_00165578(&handle, &name, 0);
-        func_0020D07C(self, &handle, gravity);
-        func_001652F0(&handle)->scale = 1.25f;
+        effects_playAt(&handle, &name, 0);
+        effect_followPosition(self, &handle, gravity);
+        EffectHandle_playback(&handle)->scale = 1.25f;
     } else {
         Vec drop = vertical(-6.0f);
         Vec below = add(self->position, drop);
         bool bounce = self->kind == 1;
         if (!bounce) {
             Hit hit;
-            func_0029023C(&hit, add(self->position, vertical(5.0f)), below, 0, 0, 0);
+            LineHit_construct(&hit, add(self->position, vertical(5.0f)), below, 0, 0, 0);
             if (!hit.hit)
                 bounce = true;
         }
         if (bounce) {
-            s32 *ground = func_00238BF8(below);
+            s32 *ground = attrVolumes_find(below);
             if (ground && *ground == 1)
                 bounce = false;
         }

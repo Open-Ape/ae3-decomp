@@ -1,0 +1,3 @@
+#include "exdb_registry.h"
+
+DEFINE_EXDB_READER(ExdbTable_b_GoliacParam_load, ExdbTable_b_GoliacParam_vtable, Exdbb_GoliacParam_constructWithAllocator, Exdbb_GoliacParam_getTypeName)

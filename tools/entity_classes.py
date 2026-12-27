@@ -38,8 +38,8 @@ BASES = {
     0x00111B8C: ("boss::Manager", None, None, None, None, 0x006A43F0),
     0x003A5AD0: ("VehicleEntity", None, 6, None, None, 0x006B7428),
     0x003A5B7C: ("VehicleEntity", None, 6, None, None, 0x006B7428),
-    0x0035724C: ("BulletEntity_006B3CE0", None, None, 5, None, 0x006B3CE0),
-    0x00357424: ("BulletEntity_006B3CE0", None, None, 5, None, 0x006B3CE0),
+    0x0035724C: ("BulletEntity", None, None, 5, None, 0x006B3CE0),
+    0x00357424: ("BulletEntity", None, None, 5, None, 0x006B3CE0),
     0x00378100: ("EntityState", None, None, 5, None, STATE_TABLE),
     0x00378148: ("EntityState", None, None, 5, None, STATE_TABLE),
 }
@@ -76,12 +76,14 @@ NAMES = {
     0x006B73C0: ("VehicleEntity_tank", "its effects are called `fx_vcl_tnk_...`"),
     0x006A32C0: ("boss::Dinamite", "name of the object, `Dinamite%05d`"),
     0x006A4FF0: ("boss::FakeSpecter", "name of the object, `FakeSpecter%d`"),
-    0x006A4900: ("boss::ThrowObject_006A4900", "name of the object, `ThrowObject%02d`; two classes have it"),
-    0x006A5110: ("boss::ThrowObject_006A5110", CONSTANT + "; two classes have it"),
+    0x006A4900: ("boss::ThrowObjectPink", "name of the object, `ThrowObject%02d`; two classes have it"),
+    0x006A5110: ("boss::ThrowObjectSpecter", CONSTANT + "; two classes have it"),
     0x006A53C0: ("boss::Dragon", "name of the object, given by the manager that creates it"),
-    0x006B6AD8: ("VIdleState_006B6AD8", "name of the state, `_VIdleState`"),
+    0x006B6AD8: ("Rope_VIdleState", "name of the state, `_VIdleState`"),
     0x006A3F68: ("boss::Weak", "names of the two objects, `WeakL` and `WeakR`"),
 }
+# table of virtual functions: name of the class, from config/symbol_addrs.txt (known() fills it)
+TABLES = {}
 # texts of the program that show the name of a class in full
 MESSAGES = {
     "ChipItemManagerEntity": "<unnamed>::ChipItemManagerEntity::ChipItemManagerEntity()",
@@ -228,8 +230,17 @@ def collect(program):
     return rows, calls, stores, sizes
 
 
+def known(table, otherwise):
+    """The name of the class whose table of virtual functions has a name in config/symbol_addrs.txt."""
+    if not TABLES:
+        TABLES.update((a, n.removesuffix("_vtable")) for n, a in symbols.named_addresses().items() if n.endswith("_vtable"))
+    name = TABLES.get(table, otherwise)
+    return "boss::" + name.removeprefix("boss_") if name.startswith("boss_") else name
+
+
 def class_name(row, tags, names):
-    """(name, reason) of a class. A tag or name that several classes have carries the address of the table."""
+    """(name, reason) of a class. Of classes with the same tag or name, or without one, config/symbol_addrs.txt says what the
+    table is called (`BulletEntity_Cannon_vtable`)."""
     table = row["table"]
     if table in NAMES:
         return NAMES[table]
@@ -239,20 +250,20 @@ def class_name(row, tags, names):
             tag += "Entity"
             reason = f"tag, and the text `{MESSAGES[tag]}`" if tag in MESSAGES else f"tag `{row['tag']}`"
         if tags[row["tag"]] > 1:
-            return f"{tag}_{table:08X}", reason + "; several classes have it"
+            return known(table, f"{tag}_{table:08X}"), reason + "; several classes have it"
         return tag, reason
     if row["base"] == "boss::bossBase" and row["name"]:
         if names[row["base"], row["name"]] > 1:
-            return f"boss::{row['name']}_{table:08X}", CONSTANT + "; several classes have it"
+            return known(table, f"boss::{row['name']}_{table:08X}"), CONSTANT + "; several classes have it"
         return "boss::" + row["name"], CONSTANT
     if row["base"].startswith("BulletEntity") and row["name"]:
         return "BulletEntity_" + row["name"], CONSTANT
     if row["base"] == "EntityState" and row["name"]:
         name = row["name"] if re.match(r"[A-Z][A-Za-z]*[a-z]", row["name"]) else "State_" + row["name"]
         if names[row["base"], row["name"]] > 1:
-            return f"{name}_{table:08X}", "name of the state; several classes have it"
+            return known(table, f"{name}_{table:08X}"), "name of the state; several classes have it"
         return name, "name of the state"
-    return f"{row['base']}_{table:08X}", f"own name unknown; a class below `{row['base']}`"
+    return known(table, f"{row['base']}_{table:08X}"), f"own name unknown; a class below `{row['base']}`"
 
 
 def identifier(name):
@@ -398,7 +409,7 @@ passes the calls on to one state object (`EntityState`, our name).
   (`0x00180F28`) builds them.
 - **Name of the state.** States get their name in the constructor. Names such as `VWaitingForEscape` look like class names,
   others (`omen`, `none`) do not and are written `State_omen`.
-- A name that several classes have carries the address of the table of virtual functions: `BulletEntity_006B4688`.
+- If several classes have the same name, a word of ours says which of them it is: `BulletEntity_Cannon`, `Seesaw_State_in`.
 - In the sources `::` becomes `_` (`boss_bossBase`). The names of the methods are ours, one name for each place in the table.
 
 ## Virtual functions
@@ -409,7 +420,8 @@ passes the calls on to one state object (`EntityState`, our name).
 
 Behind these a class can have more. `EnemyEntity` calls them from the first ones (`preDraw` calls `doPreDraw`, `0x30`),
 `boss::bossBase` as well (`getWorldMatrix` `0x2C`, `doUpdate` `0x34`, `doPreDraw` `0x38`, `getStateName` `0x3C`). A place
-whose purpose is not known is called by its number (`virtual_40`).
+that the script has no name for is called by its number (`virtual_40`); the function itself mostly has a real name in
+`config/symbol_addrs.txt`.
 
 ## Parts of an object
 
@@ -463,7 +475,7 @@ def render(program, classes):
         out.append("")
     out.append("## Functions of each class\n\n`construct_base`, `destruct_base`: the copies that GCC 3 makes for derived classes"
                " (C2, D2). `delete`: the\ndestructor that also frees the object (D0). `create`: allocates the object and calls"
-               " its constructor. A source is given\nwhere the file is not called after the function.\n")
+               " its constructor. A source is given\nwhere the file is not called after the function and the script finds it; it does not find functions in headers.\n")
     order = {n: i for i, n in enumerate(["create", "construct_base", "construct", "destruct_base", "destruct", "delete"])}
     for c in classes:
         name = identifier(c["name"])

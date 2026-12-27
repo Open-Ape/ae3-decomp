@@ -13,8 +13,8 @@ typedef struct {
 } ControlTowerEntity;
 
 extern Name D_00719B80;
-Vec func_0037A948(ControlTowerEntity *);
-s32 entities_find_0020B150(Name *);
+Vec getPlayerPosition(ControlTowerEntity *);
+s32 entities_findByName(Name *);
 
 void ControlTowerEntity_update(ControlTowerEntity *self)
 {
@@ -22,10 +22,10 @@ void ControlTowerEntity_update(ControlTowerEntity *self)
     Vec old;
 
     self->count++;
-    pos = func_0037A948(self);
+    pos = getPlayerPosition(self);
     if (self->count == 1) {
         Name n = D_00719B80;
-        self->id = entities_find_0020B150(&n);
+        self->id = entities_findByName(&n);
         self->pos = pos;
     }
     old = self->pos;

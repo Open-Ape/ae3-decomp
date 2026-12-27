@@ -9,82 +9,88 @@ typedef struct {
     void *task;
 } Action10;
 
-extern const State D_007085C8;
+extern const State monkey_RouteProcess_Step_ChooseNextPoint;
 void *_Znwj(unsigned);
-void func_0057880C(void *, void *, void *, int);
-void func_0057894C(void *, void *, void *);
-void func_005789C4(void *, void *, void *);
-int func_003161B8(void **, int, int, int);
-int func_00316174(void *, int);
+void monkey_RouteMotionProcess_construct(void *, void *, void *, int);
+void monkey_RouteWaitTriggerProcess_construct(void *, void *, void *);
+void monkey_RouteSnapStayProcess_construct(void *, void *, void *);
+int monkeyTask_update(void **, int, int, int);
+int monkeyProcess_update(void *, int);
 
-int func_00577694(Action10 *p, int arg)
+/* Step of a route at a point without special action: lets the monkey play the motions listed there, then goes on to
+ * the next point. */
+int monkey_RouteProcess_playMotions(Action10 *p, int arg)
 {
     char *actor = p->actor;
     if (!p->task) {
         void *task = _Znwj(0x1C);
         void *old;
-        func_0057880C(task, actor, *(void **)((char *)p + 0x20), 0);
+        monkey_RouteMotionProcess_construct(task, actor, *(void **)((char *)p + 0x20), 0);
         old = p->task;
         if (old)
             (*(void (***)(void *))old)[1](old);
         p->task = task;
     }
-    if (func_003161B8(&p->task, arg, 0, 0)) {
+    if (monkeyTask_update(&p->task, arg, 0, 0)) {
         State copy, next;
-        next = D_007085C8;
+        next = monkey_RouteProcess_Step_ChooseNextPoint;
         p->state.first = next.first;
         copy.first = next.first;
         p->state.second = next.second;
         copy.second = next.second;
-        return func_00316174(p, arg);
+        return monkeyProcess_update(p, arg);
     }
     return 0;
 }
 
-int func_005779FC(Action10 *p, int arg)
+/* Step of a route for the action !wait_trigger: the monkey stays at the point until a trigger is switched on, then
+ * goes on to the next point. */
+int monkey_RouteProcess_waitForTrigger(Action10 *p, int arg)
 {
     char *actor = p->actor;
     if (!p->task) {
         void *task = _Znwj(0x18);
         void *old;
-        func_0057894C(task, actor, *(void **)((char *)p + 0x20));
+        monkey_RouteWaitTriggerProcess_construct(task, actor, *(void **)((char *)p + 0x20));
         old = p->task;
         if (old)
             (*(void (***)(void *))old)[1](old);
         p->task = task;
     }
-    if (func_003161B8(&p->task, arg, 0, 0)) {
+    if (monkeyTask_update(&p->task, arg, 0, 0)) {
         State copy, next;
-        next = D_007085C8;
+        next = monkey_RouteProcess_Step_ChooseNextPoint;
         p->state.first = next.first;
         copy.first = next.first;
         p->state.second = next.second;
         copy.second = next.second;
-        return func_00316174(p, arg);
+        return monkeyProcess_update(p, arg);
     }
     return 0;
 }
 
-int func_00577AD8(Action10 *p, int arg)
+/* Step of a route for the action !snap_stay: the monkey stays fixed to the mark of an object until a trigger has been
+ * switched on and something else stops it. */
+int monkey_RouteProcess_snapAndStay(Action10 *p, int arg)
 {
     char *actor = p->actor;
     if (!p->task) {
         void *task = _Znwj(0x90);
         void *old;
-        func_005789C4(task, actor, *(void **)((char *)p + 0x20));
+        monkey_RouteSnapStayProcess_construct(task, actor, *(void **)((char *)p + 0x20));
         old = p->task;
         if (old)
             (*(void (***)(void *))old)[1](old);
         p->task = task;
     }
-    if (func_003161B8(&p->task, arg, 0, 0)) {
+    if (monkeyTask_update(&p->task, arg, 0, 0)) {
         State copy, next;
-        next = D_007085C8;
+        next = monkey_RouteProcess_Step_ChooseNextPoint;
         p->state.first = next.first;
         copy.first = next.first;
         p->state.second = next.second;
         copy.second = next.second;
-        return func_00316174(p, arg);
+        return monkeyProcess_update(p, arg);
     }
     return 0;
 }

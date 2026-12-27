@@ -28,7 +28,7 @@ Everything runs on Linux, or on Windows in WSL (Ubuntu).
    collection of decomp.me](https://github.com/decompme/compilers/releases/tag/compilers). Archives and folder names:
    [docs/build/building.md](docs/build/building.md). `x040921` (3.2, build 040921) alone is enough to check the game's
    own code with `tools/check_one.sh`; the full build needs all five.
-5. Check one function: `bash tools/check_one.sh src/m2c/0010/func_00100B24.c --diff`. It takes seconds and shows your
+5. Check one function: `bash tools/check_one.sh src/m2c/003A/I3dCollisionData_findKey.c --diff`. It takes seconds and shows your
    code next to retail where they differ.
 6. Before a pull request: `bash tools/prepush.sh`. It checks the repository, builds NTSC-U and every other version that
    is set up, and fails if a function differs or has no matching source. This takes a few minutes with many processor
@@ -36,9 +36,9 @@ Everything runs on Linux, or on Windows in WSL (Ubuntu).
 
 ## What there is to do
 
-Every function matches. The work that is left is to make the sources better while they keep matching: real
-names and types, shared headers, fewer matching devices, the game's data, and descriptions of how things work. See
-[docs/contributing/workflow.md](docs/contributing/workflow.md#what-is-left-to-do) and
+Every function matches and has a name. The work that is left is to make the sources better while they keep matching:
+real types, names for variables and fields, shared headers, fewer matching devices, the game's data, and descriptions
+of how things work. See [docs/contributing/workflow.md](docs/contributing/workflow.md#what-is-left-to-do) and
 [docs/ROADMAP.md](docs/ROADMAP.md).
 
 Fork, then send a pull request. Say in the project chat ([Discord](https://discord.gg/NeUzz78wzC)) which files you are

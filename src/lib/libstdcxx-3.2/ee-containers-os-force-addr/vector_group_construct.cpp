@@ -36,12 +36,12 @@ template<class T> inline void* operator new(std::size_t, T& destination)
     return &destination;
 }
 
-extern "C" void func_004ECDB0(RecordGroup004ED504& destination, const RecordGroup004ED504& source)
+extern "C" void ShopSeries_copy(RecordGroup004ED504& destination, const RecordGroup004ED504& source)
 {
     new (destination) RecordGroup004ED504(source);
 }
 
-extern "C" void func_004ECEBC(RecordSet004ECD08& destination, const RecordSet004ECD08& source)
+extern "C" void ShopCategory_copy(RecordSet004ECD08& destination, const RecordSet004ECD08& source)
 {
     new (destination) RecordSet004ECD08(source);
 }

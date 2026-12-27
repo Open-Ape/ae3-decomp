@@ -15,12 +15,12 @@ union Qword {
 extern "C" {
 extern const Line D_00693222[];
 extern const Offset D_006935E8[];
-extern s32 D_00649DC4;
+extern s32 pictureHeight;
 f32 powf(f32, f32);
-u32 func_002BE364(s32, s32);
-Qword *func_002BE1D4(Qword *, u32, u32, f32, f32, f32, f32);
-Qword *func_002BE268(Qword *, u32, u32, f32, f32, f32, f32, f32, f32, f32, f32);
-void func_002BE124(Qword *, const Qword *, s32);
+u32 mgsGameoverScreen_getLineColor(s32, s32);
+Qword *mgsGameoverScreen_writeLine(Qword *, u32, u32, f32, f32, f32, f32);
+Qword *mgsGameoverScreen_writeQuad(Qword *, u32, u32, f32, f32, f32, f32, f32, f32, f32, f32);
+void mgsGameoverScreen_copyQuadwords(Qword *, const Qword *, s32);
 }
 
 /* matching device: each packet quadword joins two 64-bit values in a fresh register. */
@@ -67,7 +67,7 @@ static inline void regList(Qword *tag, s32 loops, u64 control, u64 list)
 
 /* Draws 120 screen lines whose end points shake and fade with the frame counter, then the quads collected in the
  * scratchpad. */
-extern "C" Qword *func_002BE3D0(Effect *effect, Qword *p)
+extern "C" Qword *mgsGameoverScreen_drawLines(Effect *effect, Qword *p)
 {
     const Line *line = D_00693222;
     const Offset *offset = D_006935E8;
@@ -95,7 +95,7 @@ extern "C" Qword *func_002BE3D0(Effect *effect, Qword *p)
     }
 
     f32 xScale = 1.5999999f;
-    f32 yScale = D_00649DC4 * 0.0041666664f;
+    f32 yScale = pictureHeight * 0.0041666664f;
     for (s32 i = 0; i < 120; ++i, ++line, ++offset) {
         f32 dx = 0, dy = 0;
         if (animated) {
@@ -124,9 +124,9 @@ extern "C" Qword *func_002BE3D0(Effect *effect, Qword *p)
         y0 *= yScale;
         x1 *= xScale;
         y1 *= yScale;
-        a = func_002BE364(a, phase);
-        b = func_002BE364(b, phase);
-        p = func_002BE1D4(p, a, b, x0, y0, x1, y1);
+        a = mgsGameoverScreen_getLineColor(a, phase);
+        b = mgsGameoverScreen_getLineColor(b, phase);
+        p = mgsGameoverScreen_writeLine(p, a, b, x0, y0, x1, y1);
 
         if (phase >= 8 && phase < 14) {
             quads += 2;
@@ -135,9 +135,9 @@ extern "C" Qword *func_002BE3D0(Effect *effect, Qword *p)
             f32 my = (y0 + y1) * 0.5f;
             dy = offset->x * k;
             dx = -offset->y * k;
-            scratch = func_002BE268(scratch, 0x80000000, 0x80804000,
+            scratch = mgsGameoverScreen_writeQuad(scratch, 0x80000000, 0x80804000,
                                     x1 - dx, y1 - dy, x0 - dx, y0 - dy, mx, my, x0 + dx, y0 + dy);
-            scratch = func_002BE268(scratch, 0x80000000, 0x80804000,
+            scratch = mgsGameoverScreen_writeQuad(scratch, 0x80000000, 0x80804000,
                                     x1 - dx, y1 - dy, x1 + dx, y1 + dy, mx, my, x0 + dx, y0 + dy);
         }
     }
@@ -158,7 +158,7 @@ extern "C" Qword *func_002BE3D0(Effect *effect, Qword *p)
         p->low = n | 0x8000 | 0x8400000000000000ULL;
         p->high = 0x5151D1D1;
         p++;
-        func_002BE124(p, (Qword *)0x70000000, quads * 4);
+        mgsGameoverScreen_copyQuadwords(p, (Qword *)0x70000000, quads * 4);
         p += quads * 4;
     }
     return p;

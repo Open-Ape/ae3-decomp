@@ -1,66 +1,59 @@
+#include "game/vehicles/VehicleEntity_robot.h"
 typedef struct { char data[0x70]; } Entry;
-typedef struct {
-    void *vtable;
-    char pad[0x8CC];
-    void *resource;
-    char reserved[0x8C];
-    void *handle;
-    char space[0x34];
-    void *other, *buffer;
-    char state[0xC0];
-    Entry entries[7];
-} VehicleEntity_006B7328;
 
-extern char VehicleEntity_006B7328_vtable[];
-extern void func_0020B944(void *);
-extern void func_00275C90(void *);
-extern void func_0039B0E4(void *);
-extern void func_0039B770(Entry *);
+extern char VehicleEntity_robot_vtable[];
+extern void cameras_remove(void *);
+extern void Puppet_destruct(void *);
+extern void RobotHud_destruct(void *);
+extern void RobotJet_destruct(Entry *);
 extern void EntityHandle_destruct(void *);
-extern void func_003A6070(VehicleEntity_006B7328 *);
+extern void VehicleEntity_destruct_base(VehicleEntity_robot *);
 extern void _ZdlPv(void *);
 
-static inline __attribute__((always_inline)) void destroy(VehicleEntity_006B7328 *p)
+static inline __attribute__((always_inline)) void destroy(VehicleEntity_robot *p)
 {
     Entry *end;
     void *item;
 
-    p->vtable = VehicleEntity_006B7328_vtable;
-    func_0020B944(p->handle);
-    if ((item = p->resource)) {
-        func_00275C90(item);
+    p->vtable = VehicleEntity_robot_vtable;
+    cameras_remove(p->camera);
+    if ((item = p->model)) {
+        Puppet_destruct(item);
         _ZdlPv(item);
     }
-    if ((item = p->other)) {
-        func_0039B0E4(item);
+    if ((item = p->spark)) {
+        RobotHud_destruct(item);
         _ZdlPv(item);
     }
     _ZdlPv(p->buffer);
-    if (p->entries) {
-        end = p->entries + 7;
+    if ((Entry *)p->parts) {
+        end = (Entry *)p->parts + 7;
         for (;;) {
-            if (p->entries == end)
+            if ((Entry *)p->parts == end)
                 break;
-            func_0039B770(--end);
+            RobotJet_destruct(--end);
         }
     }
-    EntityHandle_destruct(p->state);
-    func_003A6070(p);
+    EntityHandle_destruct((char *)&p->target);
+    VehicleEntity_destruct_base(p);
     /* Keep the destructor epilogue after the last call. */
     __asm__ volatile ("" ::: "memory");
 }
 
-void VehicleEntity_006B7328_destruct_base(VehicleEntity_006B7328 *p)
+/* Destructor for derived classes: frees the camera, the model, the display and the jets of the robot. */
+void VehicleEntity_robot_destruct_base(VehicleEntity_robot *p)
 {
     destroy(p);
 }
 
-void VehicleEntity_006B7328_destruct(VehicleEntity_006B7328 *p)
+/* Destructor of the robot: frees its camera, model, display and jets. */
+void VehicleEntity_robot_destruct(VehicleEntity_robot *p)
 {
     destroy(p);
 }
 
-void VehicleEntity_006B7328_delete(VehicleEntity_006B7328 *p)
+/* Destructor of the robot that also frees its memory. */
+void VehicleEntity_robot_delete(VehicleEntity_robot *p)
 {
     destroy(p);
     _ZdlPv(p);

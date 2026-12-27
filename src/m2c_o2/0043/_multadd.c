@@ -11,7 +11,7 @@ struct _reent;
 extern _Bigint *_Balloc(struct _reent *, int);
 extern void _Bfree(struct _reent *, _Bigint *);
 /* Declared with a non-standard type, as in the neighbouring libc file
-   func_00432A30.c: the library was built without builtin memcpy, and this
+   _close_r.c: the library was built without builtin memcpy, and this
    keeps GCC from treating the call as __builtin_memcpy. */
 extern int memcpy(void *, void *, unsigned int);
 

@@ -1,0 +1,34 @@
+// enemy_MonkeyUfo_ParalyzerAnimContinuation_run: state setup for step 3 (the third argument is the state; the first two are unused), table pointer
+// initialised once behind guard D_00735080, as enemy_MonkeyUfo_beginParalyzerDescent.
+#include "common.h"
+
+extern "C" {
+extern s8 D_00735080;
+extern void *D_007351A0;
+extern char enemy_MonkeyUfo_ParalyzerAscentContinuation_vtable[];
+extern f32 game_pictureTime;
+int enemy_ActionMachine_dispatch(void *, int);
+}
+
+struct State {
+    u8 pad[0x64C];
+    f32 x, y;
+    int mode;
+    u8 pad658[8];
+    void **table;
+    u8 data[0x98];
+    f32 speed;
+};
+
+extern "C" void enemy_MonkeyUfo_ParalyzerAnimContinuation_run(void *, void *, State *self)
+{
+    if (!D_00735080) {
+        D_00735080 = 1;
+        D_007351A0 = enemy_MonkeyUfo_ParalyzerAscentContinuation_vtable;
+    }
+    self->x = self->y = 0.25f;
+    self->mode = 1;
+    self->table = &D_007351A0;
+    self->speed = game_pictureTime * 40.0f;
+    enemy_ActionMachine_dispatch(self->data, 3);
+}

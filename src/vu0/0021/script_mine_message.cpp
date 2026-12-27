@@ -29,16 +29,16 @@ extern "C" {
 extern const char D_006E0AB8[], D_006E0AC0[], D_006E1E08[];
 Key script_getName(void *, s32, const char *, const char *);
 Tag *script_findPlacement(const Key *);
-void func_00441F40(void *);
-void func_00441F70(Matrix *, const Rows *, const Matrix *);
-Matrix *func_00359E74(Matrix *, s128);
+void Matrix_construct(void *);
+void Matrix_multiply(Matrix *, const Rows *, const Matrix *);
+Matrix *Matrix_fromQuaternion(Matrix *, s128);
 void MGSMineEntity_create(const Key *, const char *, const Matrix *);
 }
 
 static inline void Translate(Rows *out, s128 t)
 {
     Rows m;
-    func_00441F40(&m);
+    Matrix_construct(&m);
     v4sf w;
     w = __builtin_mips5900_vmove(7, (v4sf)t, w);
     w = __builtin_mips5900_vmove(8, vz, w);
@@ -61,8 +61,8 @@ static inline void Translate(Rows *out, s128 t)
 static inline Matrix QuatMatrix(s128 q)
 {
     Matrix m;
-    func_00441F40(&m);
-    return *func_00359E74(&m, q);
+    Matrix_construct(&m);
+    return *Matrix_fromQuaternion(&m, q);
 }
 
 extern "C" void script_new_ent_MGSMine(void *state)
@@ -75,8 +75,8 @@ extern "C" void script_new_ent_MGSMine(void *state)
         Rows position;
         Translate(&position, tag->position);
         Matrix rotation = QuatMatrix(tag->rotation);
-        func_00441F40(&placement);
-        func_00441F70(&placement, &position, &rotation);
+        Matrix_construct(&placement);
+        Matrix_multiply(&placement, &position, &rotation);
     }
     MGSMineEntity_create(&name, D_006E1E08, &placement);
 }

@@ -21,7 +21,7 @@ struct Wall {
     u8 hit;
 };
 
-extern "C" void func_0029023C(Wall *, Vec, Vec, s32, s32, s32);
+extern "C" void LineHit_construct(Wall *, Vec, Vec, s32, s32, s32);
 
 struct Motion {
     u8 pad[0x30];
@@ -39,18 +39,18 @@ struct Handle {
 };
 
 extern "C" {
-extern f32 D_00635488;
-void func_0033AAEC(void *);
+extern f32 game_pictureTime;
+void ModelNode_update(void *);
 void Entity_kill(Entity *);
-Vec func_00331AA8(BusterVectorTrack *);
-f32 func_00331948(f32 *);
-f32 func_0044C3A8(Vec);
+Vec VectorTween_update(BusterVectorTrack *);
+f32 Tween_update(f32 *);
+f32 simd_getY(Vec);
 }
 
 extern "C" void BusterEntity_update(BusterEntity *self)
 {
-    self->time -= D_00635488;
-    func_0033AAEC(&self->model);
+    self->time -= game_pictureTime;
+    ModelNode_update(&self->model);
     if (self->countdown > 0) {
         if (--self->countdown == 0)
             Entity_kill(self);
@@ -79,7 +79,7 @@ extern "C" void BusterEntity_update(BusterEntity *self)
     Vec ahead = __builtin_mips5900_vmulf(15, dir, 7.0f, dir);
     Vec behind = __builtin_mips5900_vmulf(15, dir, -15.0f, dir);
     Wall result;
-    func_0029023C(&result, __builtin_mips5900_vadd(15, point, behind, point),
+    LineHit_construct(&result, __builtin_mips5900_vadd(15, point, behind, point),
                   __builtin_mips5900_vadd(15, point, ahead, point), 0, 0, 0);
     if (result.hit) {
         f32 zeroTime = 0.0f;
@@ -98,13 +98,13 @@ extern "C" void BusterEntity_update(BusterEntity *self)
         self->path.value = flat;
         self->path.end = flat;
         self->path.start = flat;
-        f32 y = func_0044C3A8(stop);
+        f32 y = simd_getY(stop);
         self->height.value = y;
         self->height.end = y;
         self->height.start = y;
         self->height.time = self->height.duration = zeroTime;
     } else {
-        func_00331AA8(path);
-        func_00331948(&track->time);
+        VectorTween_update(path);
+        Tween_update(&track->time);
     }
 }

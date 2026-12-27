@@ -7,7 +7,7 @@ typedef long long Pair __attribute__((vector_size(16)));
 register Vec unit asm("vf0");
 
 struct Row;
-extern "C" u128 func_0044BD80(u128, s32, f32);
+extern "C" u128 simd_Vector_with(u128, s32, f32);
 
 /* A reference to one lane of a row. */
 struct Lane {
@@ -53,7 +53,7 @@ static inline u128 setLane(u128 q, s32 index, f32 value)
 }
 
 /* The first lane update is expanded in place; the others call the shared copy. */
-inline void Lane::operator=(f32 value) const { row->q = func_0044BD80(row->q, index, value); }
+inline void Lane::operator=(f32 value) const { row->q = simd_Vector_with(row->q, index, value); }
 inline void Lane::set(f32 value) const
 {
     row->q = setLane(row->q, index, value);
@@ -72,7 +72,8 @@ struct Body {
     f32 mass;
 };
 
-extern "C" void func_003A0038(Body *self, f32 mass, f32 width, f32 height, f32 depth)
+/* Sets the mass and the resistance to turning of a solid box with the given width, height and depth. */
+extern "C" void RigidBody_setBoxMass(Body *self, f32 mass, f32 width, f32 height, f32 depth)
 {
     self->mass = mass;
     s128 w_ = m2c_ee_pcpyud(0, m2c_ee_prot3w((s128)unit));

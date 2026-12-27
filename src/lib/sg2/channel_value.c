@@ -10,11 +10,11 @@ typedef struct {
 
 unsigned char *D_0072C618;
 int D_0072C61C;
-void func_004037C0(int);
-Player *func_00403410(int);
+void sh_assertValid(int);
+Player *sh_getPointer(int);
 
-void func_003F9DF8(void) {
-    func_004037C0(D_0072C61C);
-    Player *p = func_00403410(D_0072C61C);
+void Sg2Midi_ControlChange_bankSelect(void) {
+    sh_assertValid(D_0072C61C);
+    Player *p = sh_getPointer(D_0072C61C);
     p->ch[D_0072C618[0] & 15].value = D_0072C618[2];
 }

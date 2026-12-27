@@ -3,18 +3,8 @@
  * from the kind of box, and passes the record on.
  */
 #include "common.h"
+#include "name_compare.h"
 #include "m2c_ee_packed.h"
-
-typedef int v4si __attribute__((vector_size(16)));
-typedef short v8hi __attribute__((vector_size(16)));
-
-static inline u64 EqualMask(v4si a, v4si b)
-{
-    v4si t = __builtin_mips5900_pceqw(a, b);
-    v8hi p = __builtin_mips5900_ppach((v8hi)(__int128_t)0, (v8hi)t);
-    __int128_t w = (__int128_t)p;
-    return (u64)w;
-}
 
 /* matching device: nor/sltiu tail of the 128-bit compare */
 static inline s32 AllSet(u64 mask)
@@ -36,11 +26,11 @@ static inline s32 AllSetFirst(u64 mask)
 }
 
 struct Key {
-    v4si low, high;
+    u128 low, high;
 
     /* leaves both halves unset */
     explicit Key(int) {}
-    Key() : low((v4si)(s128)0), high((v4si)(s128)0) {}
+    Key() : low(0), high(0) {}
     Key(const Key &rhs) { __builtin_memcpy(this, &rhs, sizeof(Key)); }
     Key &operator=(const Key &rhs) {
         low = rhs.low;
@@ -48,10 +38,10 @@ struct Key {
         return *this;
     }
     bool operator==(const Key &rhs) const {
-        return AllSet(EqualMask(low, rhs.low)) && AllSet(EqualMask(high, rhs.high));
+        return AllSet(equalWords(low, rhs.low)) && AllSet(equalWords(high, rhs.high));
     }
     bool empty(const Key &other) const {
-        return AllSetFirst(EqualMask(low, other.low)) && AllSet(EqualMask(high, other.high));
+        return AllSetFirst(equalWords(low, other.low)) && AllSet(equalWords(high, other.high));
     }
 };
 
@@ -97,7 +87,7 @@ Key readTrigger(lua_State *, s32, const char *, const Key &) asm("script_getName
 s32 script_findPlacement(const Key &);
 f32 script_getNumber(lua_State *, s32, const char *, f32);
 u8 script_getFlag(lua_State *, s32, const char *, u8);
-BoxConfig func_004E0F7C();
+BoxConfig RangeSwitchEntitySettings_construct();
 void *RangeSwitchEntity_create(const BoxConfig &, s32);
 extern const char D_006E0A80[], D_006E0AB8[], D_006E0AC0[], D_006E0AE0[], D_006E0B40[];
 extern const char D_006E0C88[], D_006E1210[], D_006E1280[], D_006E12B8[], D_006E1350[];
@@ -150,7 +140,7 @@ extern "C" void script_new_ent_RangeSwitch(lua_State *state, const Key &, const 
     s32 handle = script_findPlacement(box);
     if (!handle)
         return;
-    BoxConfig data = func_004E0F7C();
+    BoxConfig data = RangeSwitchEntitySettings_construct();
     data.box = box;
     data.tag = script_getName(state, 2, D_006E0AC0, 0);
     data.name = script_getName(state, 2, D_006E0AB8, 0);

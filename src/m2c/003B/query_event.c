@@ -4,7 +4,7 @@ struct Handler {
     int pad[4];
     int (*notify)(Handler *, unsigned, void *, void *, Vector, Vector);
 };
-extern int func_003BE658(void *, void *, void *, Vector, Vector, unsigned char, int);
+extern int i3d_intersectTriangle(void *, void *, void *, Vector, Vector, unsigned char, int);
 
 /* Modes 0, 1 and 3 constrain the intersection parameter to a line,
  * a forward ray and a segment respectively. */
@@ -12,7 +12,7 @@ extern int func_003BE658(void *, void *, void *, Vector, Vector, unsigned char, 
 int name(void *line, void *indices, void *vertices, Handler *handler, unsigned id, unsigned char flags) \
 { \
     Vector normal, hit; \
-    if (!func_003BE658(line, indices, vertices, normal, hit, flags, mode)) \
+    if (!i3d_intersectTriangle(line, indices, vertices, normal, hit, flags, mode)) \
         return 0; \
     /* Keep the handler in its saved register after the query. */ \
     __asm__("" : "+r"(handler)); \
@@ -25,6 +25,6 @@ int name(void *line, void *indices, void *vertices, Handler *handler, unsigned i
     return 1; \
 }
 
-DEFINE_QUERY(func_003BE7E0, 0)
-DEFINE_QUERY(func_003BE890, 1)
-DEFINE_QUERY(func_003BE940, 3)
+DEFINE_QUERY(i3d_queryTriangleLine, 0)
+DEFINE_QUERY(i3d_queryTriangleRay, 1)
+DEFINE_QUERY(i3d_queryTriangleSegment, 3)

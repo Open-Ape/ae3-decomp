@@ -1,28 +1,26 @@
 // Ape Escape 3 (PAL), SCES_536.42: functions that differ from NTSC-U, and functions and data that the map does not place
 // or places wrongly, by their name in this repository (the NTSC-U address) and their address in this executable. D_PAL_...
 // exists only in this version. Every other name is placed by config/SCES_536.42.map.txt.
-func_0012250C = 0x0012250C; // type:func
-func_0012C010 = 0x0012C130; // type:func
-func_00159B68 = 0x00159C88; // type:func
-func_00159BEC = 0x00159D10; // type:func
-func_001EDA1C = 0x001EDB40; // type:func
-func_00279D14 = 0x00279E54; // type:func
-func_00289244 = 0x002893B0; // type:func
-func_00291918 = 0x00291AB4; // type:func
-func_002B3434 = 0x002B35D0; // type:func
-func_002B3630 = 0x002B37D0; // type:func
-func_002B391C = 0x002B3AC0; // type:func
-func_002B3924 = 0x002B3ACC; // type:func
-func_002B392C = 0x002B3AD4; // type:func
+filmSave_writeIconInfo = 0x0012250C; // type:func
+cinemaTitle_checkUnlockAllButtons = 0x0012C130; // type:func
+game_setVersion = 0x00159C88; // type:func
+language_setDefault = 0x00159D10; // type:func
+letterMetrics_setForFont = 0x001EDB40; // type:func
+DemoPlayer_load = 0x00279E54; // type:func
+Subtitles_open = 0x002893B0; // type:func
+stageDisplays_create = 0x00291AB4; // type:func
+StageClock_construct_base = 0x002B35D0; // type:func
+StageClock_construct = 0x002B37D0; // type:func
+StageClock_startCountdown = 0x002B3AC0; // type:func
+StageClock_update = 0x002B3ACC; // type:func
+StageClock_draw = 0x002B3AD4; // type:func
 _kTLBException = 0x0043FB00; // type:func
 _kExitTLBHandler = 0x0043FC40; // type:func
 _kDebugException = 0x0043FD40; // type:func
-func_004E2148 = 0x004E2408; // type:func
-func_004E2730 = 0x004E29F8; // type:func
-func_004F26AC = 0x004F29F8; // type:func
-func_00525920 = 0x00525C6C; // type:func
-_ZN10B_002B3434C2Ev = 0x002B35D0; // type:func
-_ZN10B_002B3434C1Ev = 0x002B37D0; // type:func
+MpegDemoScene_begin = 0x004E2408; // type:func
+MpegDemoScene_update = 0x004E29F8; // type:func
+TimeAttackEnd_update = 0x004F29F8; // type:func
+StageDisplaysTask_run = 0x00525C6C; // type:func
 D_PAL_006F7860 = 0x006F7860; // type:data
 D_PAL_006F7880 = 0x006F7880; // type:data
 D_PAL_006F78A0 = 0x006F78A0; // type:data

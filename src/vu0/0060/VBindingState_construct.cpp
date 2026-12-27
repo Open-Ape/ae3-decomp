@@ -63,13 +63,13 @@ void _ZSt20__throw_out_of_rangePKc(const char *);
 void Octaword_fromText(Name *, const char *);
 void EntityState_construct_base(Self *, const Name &);
 void Timer_set(f32 *, f32);
-void func_0060C088(Block *, void *);
-void func_00441F40(Matrix *);
-Block *func_00359F44(Block *, const Block *);
-u128 func_00468E24(Block *, u128);
+void RopeEntity_makeLineMatrix(Block *, void *);
+void Matrix_construct(Matrix *);
+Block *Matrix_invert(Block *, const Block *);
+u128 multiplyMatrixVector(Block *, u128);
 /* matching device: takes the vector as u128; the definition uses a float vector. */
-f32 func_0044C3B8(u128);
-bool func_003827C4();
+f32 simd_getZ(u128);
+bool rope_isPlayerHipDropping();
 }
 
 inline Node *&Chain::at(u32 i)
@@ -103,21 +103,21 @@ static inline v4sf normalize(v4sf v)
 static inline Block Inverse(const Block &m)
 {
     Block t;
-    func_00441F40((Matrix *)&t);
-    return *func_00359F44(&t, &m);
+    Matrix_construct((Matrix *)&t);
+    return *Matrix_invert(&t, &m);
 }
 
 static inline Block LocalFrame(const Node *node)
 {
     Block world;
-    func_0060C088(&world, node->transform);
+    RopeEntity_makeLineMatrix(&world, node->transform);
     return Inverse(world);
 }
 
 static inline Matrix Translate(u128 t)
 {
     Matrix m;
-    func_00441F40(&m);
+    Matrix_construct(&m);
     v4sf w;
     /* matching device: reserve a VU destination overwritten by the two masked moves. */
     __asm__ volatile("" : "=j"(w));
@@ -158,7 +158,7 @@ extern "C" void VBindingState_construct(Self *self, u32 index, u128 position, Ch
     Node *node = owner->at(index);
     u128 anchor = self->anchor;
     Block local = LocalFrame(node);
-    f32 length = func_0044C3B8(func_00468E24(&local, point(anchor)));
+    f32 length = simd_getZ(multiplyMatrixVector(&local, point(anchor)));
     self->length = length;
     Chain *chain = self->owner;
     v4sf offset = normalize((v4sf)__builtin_mips5900_vsub(15, (v4sf)chain->end, (v4sf)chain->start, (v4sf)chain->end));
@@ -174,5 +174,5 @@ extern "C" void VBindingState_construct(Self *self, u32 index, u128 position, Ch
     target->mat.rows[3] = (u128)m.w;
     self->timer = Timer(0.2f).value;
     self->elapsed = 0;
-    self->ridden = func_003827C4();
+    self->ridden = rope_isPlayerHipDropping();
 }

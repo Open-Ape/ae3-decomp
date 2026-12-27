@@ -1,0 +1,8 @@
+#include "common.h"
+
+struct Name;
+struct Matrix_00277E6C Puppet_markMatrixByName(void *, const struct Name *);
+
+void CatchAction_aimFailure(void) {
+
+}

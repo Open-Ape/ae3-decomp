@@ -28,7 +28,7 @@ struct Actor {
     s128 savedPosition;
     Vec direction;
     u8 pad380[0x300];
-    /* func_002E4D14 fills these in from the two sticks, each with its direction in the world, as the camera sees it, and
+    /* MGSPlayerBody_readInput fills these in from the two sticks, each with its direction in the world, as the camera sees it, and
        with its plain direction. */
     Vec worldInput, input;
     Vec rightWorldInput, rightInput;
@@ -71,9 +71,9 @@ static inline bool IsActive(Actor *self) { return self->active; }
 #endif
 
 extern "C" {
-extern f32 D_00635488;
+extern f32 game_pictureTime;
 extern s32 D_00693A4C;
-extern u8 D_00698E48;
+extern u8 gameRandom;
 extern Name D_006FE590, D_006FE5B0, D_006FE5D0, D_006FE5F0;
 extern Name D_006FE610, D_006FE630, D_006FE650, D_006FE670;
 extern const char D_006FE690[], D_006FE6A0[], D_006FE6B0[];
@@ -88,30 +88,30 @@ extern Name D_006FEFB0, D_006FEFD0, D_006FEFF0, D_006FF010;
 extern Name D_006FF030, D_006FF050, D_006FF070;
 extern Name D_006FF1A0, D_006FF1C0, D_006FF1E0, D_006FF200, D_006FF220;
 int strcmp(const char *, const char *);
-void func_00277118(void *, u32, f32);
-void func_002BCA10(Actor *, Name);
-void func_002BD378(Name, s32);
-void func_002BD3D8(Name, s32);
-void func_002DA188(Actor *);
-void func_002DA7E4(Actor *);
-void func_002DAEE4(Actor *);
-void func_002DC7F4(Actor *);
-void func_002DCCF4(Actor *);
-void func_002DE5D4(Actor *);
-void func_002DFC80(Actor *);
-void func_002E03A4(Actor *);
-void func_002E0AC4(Actor *);
-void func_002E1234(Actor *);
-void func_002E13EC(Actor *);
-void func_002E1928(Actor *);
-s32 func_002E1E20(Actor *);
-s32 func_002E8BC4(Actor *);
-s32 func_002E8D54(Actor *, f32, f32);
-s32 func_002E9AAC(Actor *);
-s32 func_002E9C90(Actor *);
-s32 func_0036252C(const Name &, s128, s32, s32, s32, s32, s32, f32);
-s32 func_0036F4AC(void *);
-f32 func_0054F6A4(Actor *, Name, f32, f32) throw();
+void Puppet_setRate(void *, u32, f32);
+void mgsPlayer_placePreIntrudeCamera(Actor *, Name);
+void mgsCamera_startView(Name, s32);
+void mgsCamera_endView(Name, s32);
+void MGSPlayerBody_stateRaiseGunCrawling(Actor *);
+void MGSPlayerBody_stateRaiseGunWallRight(Actor *);
+void MGSPlayerBody_stateRaiseGunWallLeft(Actor *);
+void MGSPlayerBody_stateThrowGrenadeWallRight(Actor *);
+void MGSPlayerBody_stateThrowGrenadeWallLeft(Actor *);
+void MGSPlayerBody_stateStandUp(Actor *);
+void MGSPlayerBody_stateWallLookRightStart(Actor *);
+void MGSPlayerBody_stateWallLookLeftStart(Actor *);
+void MGSPlayerBody_stateWallLeave(Actor *);
+void MGSPlayerBody_stateHangClimbUp(Actor *);
+void MGSPlayerBody_stateHangDrop(Actor *);
+void MGSPlayerBody_stateBoxSitDown(Actor *);
+s32 MGSPlayerBody_reactToHit(Actor *);
+s32 MGSPlayerBody_isAtWallEnd(Actor *);
+s32 MGSPlayerBody_hasGroundBeside(Actor *, f32, f32);
+s32 MGSPlayerBody_isUnderLowCeiling(Actor *);
+s32 MGSPlayerBody_checkClimbUpSpace(Actor *);
+s32 sound_playAt(const Name &, s128, s32, s32, s32, s32, s32, f32);
+s32 Random_nextPositive(void *);
+f32 MGSPlayerBody_playMotion(Actor *, Name, f32, f32) throw();
 }
 
 static inline Vec Normalize(Vec v)
@@ -139,23 +139,25 @@ static inline f32 Dot(Vec a, Vec b)
     return GetX(d);
 }
 
-extern "C" void func_002DE070(Actor *self)
+/* State of the player: lies or crawls with the left stick; under a low ceiling the view changes and he cannot stand
+ * up; can shoot from here. */
+extern "C" void MGSPlayerBody_stateCrawl(Actor *self)
 {
     if (self->timer == 0) {
-        func_0054F6A4(self, D_006FE590, 1.0f, 0);
-        self->timer += D_00635488;
+        MGSPlayerBody_playMotion(self, D_006FE590, 1.0f, 0);
+        self->timer += game_pictureTime;
         self->countdown = self->secondTimer = -1.0f;
     }
     self->flags &= ~0x80000;
-    if (func_002E1E20(self))
+    if (MGSPlayerBody_reactToHit(self))
         return;
     if (!(self->flags & 0x1000000) && (self->pressedButtons & 0x1000)) {
         self->flags |= 0x10;
         self->timer = 0;
-        self->next = func_002DE5D4;
+        self->next = MGSPlayerBody_stateStandUp;
         return;
     }
-    if (func_002E9AAC(self)) {
+    if (MGSPlayerBody_isUnderLowCeiling(self)) {
         if (!(self->flags & 0x1000000)) {
             self->flags |= 0x1000000;
             /* matching device: keep input in vf1 and the normalized result in vf2. */
@@ -166,16 +168,16 @@ extern "C" void func_002DE070(Actor *self)
             if (self->flags & 0x4000000)
                 self->frames = 36;
             self->secondTimer = -1.0f;
-            func_002BD378(D_006FE5B0, 2);
-            func_002BD378(D_006FE5D0, 0);
-            func_002BCA10(self, D_006FE5F0);
+            mgsCamera_startView(D_006FE5B0, 2);
+            mgsCamera_startView(D_006FE5D0, 0);
+            mgsPlayer_placePreIntrudeCamera(self, D_006FE5F0);
         }
     } else if (self->flags & 0x1000000) {
         self->flags &= ~0x1000000;
         self->flags &= ~0x100000;
         self->flags |= 0x20;
-        func_002BD3D8(D_006FE610, 0);
-        func_002BD3D8(D_006FE630, 0);
+        mgsCamera_endView(D_006FE610, 0);
+        mgsCamera_endView(D_006FE630, 0);
         self->direction = self->facing;
         if (self->flags & 0x4000000)
             self->direction = __builtin_mips5900_vmulf(15, self->direction, -1.0f, self->direction);
@@ -187,17 +189,17 @@ extern "C" void func_002DE070(Actor *self)
         self->flags &= ~0x400000;
         self->flags |= 0x10;
         self->timer = 0;
-        self->next = func_002E1928;
+        self->next = MGSPlayerBody_stateBoxSitDown;
         return;
     }
     if (self->selected == 1 && self->rightSpeed >= 1.0f) {
         self->flags |= 0x80010;
         self->timer = 0;
-        self->next = func_002DA188;
+        self->next = MGSPlayerBody_stateRaiseGunCrawling;
         return;
     }
     if (self->flags & 0x800000) {
-        func_0054F6A4(self, D_006FE650, 1.0f, 0);
+        MGSPlayerBody_playMotion(self, D_006FE650, 1.0f, 0);
         self->idle = true;
         self->mode = 7;
         return;
@@ -206,16 +208,16 @@ extern "C" void func_002DE070(Actor *self)
         f32 sign = 1.0f;
         if (self->flags & 0x4000000)
             sign = -1.0f;
-        func_0054F6A4(self, D_006FE670, 1.0f, 0);
-        func_00277118(self, 0, self->speed * sign);
-        self->countdown -= D_00635488;
+        MGSPlayerBody_playMotion(self, D_006FE670, 1.0f, 0);
+        Puppet_setRate(self, 0, self->speed * sign);
+        self->countdown -= game_pictureTime;
         self->mode = 10;
         self->idle = false;
         if (self->countdown < 0) {
             Name names[] = {D_006FE690, D_006FE6A0, D_006FE6B0};
-            int i = (func_0036F4AC(&D_00698E48) >> 4) % 3;
-            func_0036252C(names[i], self->position, 64, 64, 0, 0, 0, 1.0f);
-            f32 delay = ((1.0f - (self->speed <? 1.0f)) * 30.0f + 30.0f) * D_00635488;
+            int i = (Random_nextPositive(&gameRandom) >> 4) % 3;
+            sound_playAt(names[i], self->position, 64, 64, 0, 0, 0, 1.0f);
+            f32 delay = ((1.0f - (self->speed <? 1.0f)) * 30.0f + 30.0f) * game_pictureTime;
             self->countdown = delay;
         }
     } else {
@@ -255,12 +257,12 @@ static inline Vec SideStep(Vec facing, f32 turn)
 static inline __attribute__((always_inline)) void StepSound(Actor *self, f32 turn)
 {
     if (turn != 0) {
-        self->countdown -= D_00635488;
+        self->countdown -= game_pictureTime;
         if (self->countdown < 0) {
             Name names[] = {D_006FEC40, D_006FEC50, D_006FEC60};
-            int i = (func_0036F4AC(&D_00698E48) >> 4) % 3;
-            func_0036252C(names[i], self->position, 64, 64, 0, 0, 0, 1.0f);
-            f32 delay = ((1.0f - (self->speed <? 1.0f)) * 30.0f + 30.0f) * D_00635488;
+            int i = (Random_nextPositive(&gameRandom) >> 4) % 3;
+            sound_playAt(names[i], self->position, 64, 64, 0, 0, 0, 1.0f);
+            f32 delay = ((1.0f - (self->speed <? 1.0f)) * 30.0f + 30.0f) * game_pictureTime;
             /* matching device: keep 1.0 live through the delay calculation. */
             asm("" : : "f"(1.0f));
             self->countdown = delay;
@@ -272,46 +274,48 @@ static inline bool ShouldStop(Actor *self)
 {
     return !IsActive(self) || (self->flags & 0x800000) ||
            ((self->flags & 0x20000000) && GetZ(self->input) > 0.99f) ||
-           self->timer > D_00635488 * 15.0f;
+           self->timer > game_pictureTime * 15.0f;
 }
 
-extern "C" void func_002DF680(Actor *self)
+/* Player state: stands with his back to the wall and steps left or right with the stick; looks round a corner or
+ * leaves the wall from here. */
+extern "C" void MGSPlayerBody_stateWallSidle(Actor *self)
 {
     if (self->timer == 0) {
         if (Dot(self->facing, self->axis) < 0)
             self->facing = __builtin_mips5900_vmulf(15, self->facing, -1.0f, self->facing);
-        func_0054F6A4(self, D_006FEAA0, 1.0f, 0);
+        MGSPlayerBody_playMotion(self, D_006FEAA0, 1.0f, 0);
         self->secondTimer = 0;
         self->flags &= ~0x20000000;
-        self->timer += D_00635488;
+        self->timer += game_pictureTime;
         self->countdown = -1.0f;
     } else {
         self->held = true;
     }
     self->flags |= 1;
-    if (func_002E1E20(self)) {
+    if (MGSPlayerBody_reactToHit(self)) {
         if (Dot(self->facing, UnitZ()) > 0.1f)
-            func_002BD3D8(D_006FEAC0, 0);
+            mgsCamera_endView(D_006FEAC0, 0);
         else
-            func_002BD3D8(D_006FEAE0, 2);
+            mgsCamera_endView(D_006FEAE0, 2);
         self->held = true;
         return;
     }
     self->savedFacing = self->facing;
     if (self->speed <= 0) {
         self->flags |= 0x20000000;
-        self->timer += D_00635488;
+        self->timer += game_pictureTime;
     } else {
-        self->timer = D_00635488;
+        self->timer = game_pictureTime;
     }
     if (ShouldStop(self)) {
         self->timer = 0;
-        self->next = func_002E0AC4;
+        self->next = MGSPlayerBody_stateWallLeave;
         self->flags |= 0x10;
         if (Dot(self->facing, UnitZ()) > 0.1f)
-            func_002BD3D8(D_006FEB00, 0);
+            mgsCamera_endView(D_006FEB00, 0);
         else
-            func_002BD3D8(D_006FEB20, 1);
+            mgsCamera_endView(D_006FEB20, 1);
         self->held = true;
         return;
     }
@@ -323,34 +327,34 @@ extern "C" void func_002DF680(Actor *self)
     if (__builtin_fabsf(turn) < 0.2f)
         turn = 0;
     self->motion = Scaled(self, SideStep(self->facing, turn));
-    self->secondTimer += D_00635488;
-    if (self->secondTimer > D_00635488 * 5.0f)
-        hit = func_002E8BC4(self);
+    self->secondTimer += game_pictureTime;
+    if (self->secondTimer > game_pictureTime * 5.0f)
+        hit = MGSPlayerBody_isAtWallEnd(self);
     if (turn > 0) {
         if (hit) {
-            self->next = func_002DFC80;
+            self->next = MGSPlayerBody_stateWallLookRightStart;
             self->timer = 0;
             self->flags |= 0x10;
-            func_002BD378(D_006FEB40, 2);
+            mgsCamera_startView(D_006FEB40, 2);
             return;
         }
-        func_0054F6A4(self, D_006FEB60, 1.0f, 0);
-        func_00277118(self, 0, turn * 1.5f);
+        MGSPlayerBody_playMotion(self, D_006FEB60, 1.0f, 0);
+        Puppet_setRate(self, 0, turn * 1.5f);
     } else if (turn < 0) {
         if (hit) {
-            self->next = func_002E03A4;
+            self->next = MGSPlayerBody_stateWallLookLeftStart;
             self->timer = 0;
             self->flags |= 0x10;
-            func_002BD378(D_006FEB80, 2);
+            mgsCamera_startView(D_006FEB80, 2);
             return;
         }
-        func_0054F6A4(self, D_006FEBA0, 1.0f, 0);
-        func_00277118(self, 0, -turn * 1.5f);
+        MGSPlayerBody_playMotion(self, D_006FEBA0, 1.0f, 0);
+        Puppet_setRate(self, 0, -turn * 1.5f);
     } else {
-        func_0054F6A4(self, D_006FEBC0, 1.0f, 0);
+        MGSPlayerBody_playMotion(self, D_006FEBC0, 1.0f, 0);
     }
     StepSound(self, turn);
-    if (!func_002E8D54(self, 0.1f, 3.0f))
+    if (!MGSPlayerBody_hasGroundBeside(self, 0.1f, 3.0f))
         self->motion = __builtin_mips5900_vmulbc(15, self->motion, vz, 1, self->motion);
 }
 
@@ -394,7 +398,7 @@ static inline bool CanChange(Actor *self)
     /* matching device: retain the change flag across the contact check. */
     register bool change asm("s2") = false;
     if (self->rightSpeed >= 1.0f && __builtin_fabsf(Dot(self->rightInput, PackedZ(1.0f))) > 0.9f &&
-        func_002E8D54(self, 0.5f, 1.0f))
+        MGSPlayerBody_hasGroundBeside(self, 0.5f, 1.0f))
         change = true;
     /* matching device: test the low byte in a separate register. */
     register u8 active asm("t7") = (u8)change;
@@ -407,142 +411,148 @@ static inline bool Moving(Actor *self)
     return (positive ? GetX(self->input) > 0 : GetX(self->input) < 0) && self->speed > 0;
 }
 
-extern "C" void func_002DFEC8(Actor *self)
+/* Player state: keeps looking round the right corner while the stick is held, lets him shoot or throw from there, then
+ * returns to the wall. */
+extern "C" void MGSPlayerBody_stateWallLookRight(Actor *self)
 {
     if (self->timer == 0) {
         self->name = Name(D_006FEDA0);
         if (self->selected)
-            self->duration = func_0054F6A4(self, D_006FEDC0, 1.0f, D_00635488 * 18.0f);
+            self->duration = MGSPlayerBody_playMotion(self, D_006FEDC0, 1.0f, game_pictureTime * 18.0f);
         else
-            self->duration = func_0054F6A4(self, D_006FEDE0, 1.0f, D_00635488 * 18.0f);
-        self->duration -= D_00635488 * 21.0f;
+            self->duration = MGSPlayerBody_playMotion(self, D_006FEDE0, 1.0f, game_pictureTime * 18.0f);
+        self->duration -= game_pictureTime * 21.0f;
         self->held = false;
         self->flags &= ~0x80000;
     }
     if (!strcmp((char *)&self->name, D_006FED60) && !self->selected)
-        func_0054F6A4(self, D_006FEE00, 1.0f, self->timer + D_00635488 * 18.0f);
+        MGSPlayerBody_playMotion(self, D_006FEE00, 1.0f, self->timer + game_pictureTime * 18.0f);
     else if (!strcmp((char *)&self->name, D_006FED78) && self->selected)
-        func_0054F6A4(self, D_006FEE20, 1.0f, self->timer + D_00635488 * 18.0f);
+        MGSPlayerBody_playMotion(self, D_006FEE20, 1.0f, self->timer + game_pictureTime * 18.0f);
     self->flags |= 0x23;
-    if (func_002E1E20(self)) {
+    if (MGSPlayerBody_reactToHit(self)) {
         if (Dot(self->facing, UnitZ()) > 0.1f)
-            func_002BD3D8(D_006FEE40, 0);
+            mgsCamera_endView(D_006FEE40, 0);
         else
-            func_002BD3D8(D_006FEE60, 2);
+            mgsCamera_endView(D_006FEE60, 2);
         return;
     }
 
     self->ratio = self->timer / self->duration - 1.0f;
-    self->timer += D_00635488;
-    if (self->timer >= D_00635488 * 5.0f && self->timer < D_00635488 * 6.0f)
-        func_0036252C(Name(D_006FEE80), self->position, 64, 64, 0, 0, 0, 1.0f);
-    if (self->timer >= D_00635488 * 2.0f && self->timer < D_00635488 * 3.0f && Moving<true>(self)) {
-        self->timer -= D_00635488;
-        func_00277118(self, 0, 0);
+    self->timer += game_pictureTime;
+    if (self->timer >= game_pictureTime * 5.0f && self->timer < game_pictureTime * 6.0f)
+        sound_playAt(Name(D_006FEE80), self->position, 64, 64, 0, 0, 0, 1.0f);
+    if (self->timer >= game_pictureTime * 2.0f && self->timer < game_pictureTime * 3.0f && Moving<true>(self)) {
+        self->timer -= game_pictureTime;
+        Puppet_setRate(self, 0, 0);
         if (CanChange(self)) {
             if (self->selected == 1) {
-                Select(self, func_002DA7E4);
+                Select(self, MGSPlayerBody_stateRaiseGunWallRight);
                 return;
             }
             if (self->selected == 2) {
-                Select(self, func_002DC7F4);
+                Select(self, MGSPlayerBody_stateThrowGrenadeWallRight);
                 return;
             }
         }
     } else {
-        func_00277118(self, 0, 1.0f);
+        Puppet_setRate(self, 0, 1.0f);
     }
     if (self->timer >= self->duration) {
         self->flags |= 0x10;
         self->timer = 0;
-        self->next = func_002DF680;
+        self->next = MGSPlayerBody_stateWallSidle;
     }
 }
 
-extern "C" void func_002E05E8(Actor *self)
+/* Player state: keeps looking round the left corner while the stick is held, lets him shoot or throw from there, then
+ * returns to the wall. */
+extern "C" void MGSPlayerBody_stateWallLookLeft(Actor *self)
 {
     if (self->timer == 0) {
         self->name = Name(D_006FEFB0);
         if (self->selected)
-            self->duration = func_0054F6A4(self, D_006FEFD0, 1.0f, D_00635488 * 18.0f);
+            self->duration = MGSPlayerBody_playMotion(self, D_006FEFD0, 1.0f, game_pictureTime * 18.0f);
         else
-            self->duration = func_0054F6A4(self, D_006FEFF0, 1.0f, D_00635488 * 18.0f);
-        self->duration -= D_00635488 * 21.0f;
+            self->duration = MGSPlayerBody_playMotion(self, D_006FEFF0, 1.0f, game_pictureTime * 18.0f);
+        self->duration -= game_pictureTime * 21.0f;
         self->held = false;
         self->flags &= ~0x80000;
     }
     if (!strcmp((char *)&self->name, D_006FEF70) && !self->selected)
-        func_0054F6A4(self, D_006FF010, 1.0f, self->timer + D_00635488 * 18.0f);
+        MGSPlayerBody_playMotion(self, D_006FF010, 1.0f, self->timer + game_pictureTime * 18.0f);
     else if (!strcmp((char *)&self->name, D_006FEF88) && self->selected)
-        func_0054F6A4(self, D_006FF030, 1.0f, self->timer + D_00635488 * 18.0f);
+        MGSPlayerBody_playMotion(self, D_006FF030, 1.0f, self->timer + game_pictureTime * 18.0f);
     self->flags |= 0x23;
-    if (func_002E1E20(self)) {
+    if (MGSPlayerBody_reactToHit(self)) {
         if (Dot(self->facing, UnitZ()) > 0.1f)
-            func_002BD3D8(D_006FF050, 0);
+            mgsCamera_endView(D_006FF050, 0);
         else
-            func_002BD3D8(D_006FF070, 2);
+            mgsCamera_endView(D_006FF070, 2);
         return;
     }
 
     self->ratio = 1.0f - self->timer / self->duration;
-    self->timer += D_00635488;
-    if (self->timer >= D_00635488 * 5.0f && self->timer < D_00635488 * 6.0f)
-        func_0036252C(Name(D_006FEE80), self->position, 64, 64, 0, 0, 0, 1.0f);
-    if (self->timer >= D_00635488 * 2.0f && self->timer < D_00635488 * 3.0f && Moving<false>(self)) {
-        self->timer -= D_00635488;
-        func_00277118(self, 0, 0);
+    self->timer += game_pictureTime;
+    if (self->timer >= game_pictureTime * 5.0f && self->timer < game_pictureTime * 6.0f)
+        sound_playAt(Name(D_006FEE80), self->position, 64, 64, 0, 0, 0, 1.0f);
+    if (self->timer >= game_pictureTime * 2.0f && self->timer < game_pictureTime * 3.0f && Moving<false>(self)) {
+        self->timer -= game_pictureTime;
+        Puppet_setRate(self, 0, 0);
         if (CanChange(self)) {
             if (self->selected == 1) {
-                Select(self, func_002DAEE4);
+                Select(self, MGSPlayerBody_stateRaiseGunWallLeft);
                 return;
             }
             if (self->selected == 2) {
-                Select(self, func_002DCCF4);
+                Select(self, MGSPlayerBody_stateThrowGrenadeWallLeft);
                 return;
             }
         }
     } else {
-        func_00277118(self, 0, 1.0f);
+        Puppet_setRate(self, 0, 1.0f);
     }
     if (self->timer >= self->duration) {
         self->flags |= 0x10;
         self->timer = 0;
-        self->next = func_002DF680;
+        self->next = MGSPlayerBody_stateWallSidle;
     }
 }
 
-extern "C" void func_002E0E2C(Actor *self)
+/* Player state: hangs from a ledge and moves left or right along it with the stick; pushing the stick fully drops him
+ * or lets him climb up. */
+extern "C" void MGSPlayerBody_stateHang(Actor *self)
 {
     if (self->timer == 0) {
-        func_0054F6A4(self, D_006FF1A0, 1.0f, 0);
-        self->timer += D_00635488;
+        MGSPlayerBody_playMotion(self, D_006FF1A0, 1.0f, 0);
+        self->timer += game_pictureTime;
         self->flags &= ~0x08000000;
         self->countdown = -1.0f;
     }
     self->flags |= 0x4221;
     self->mode = 7;
     self->savedFacing = Negate(self->facing);
-    if (func_002E1E20(self))
+    if (MGSPlayerBody_reactToHit(self))
         return;
     if (self->flags & 0x800000) {
-        func_0054F6A4(self, D_006FF1C0, 1.0f, 0);
+        MGSPlayerBody_playMotion(self, D_006FF1C0, 1.0f, 0);
         return;
     }
     if (self->speed >= 1.0f) {
         if (GetZ(self->input) > 0.89f) {
             self->flags |= 0x10;
             self->timer = 0;
-            self->next = func_002E13EC;
+            self->next = MGSPlayerBody_stateHangDrop;
             return;
         }
         /* matching device: retain the byte across the collision test in s0. */
         register bool ok asm("s0") = false;
-        if (ReadZAgain(self->input) < -0.89f && func_002E9C90(self) >= 0)
+        if (ReadZAgain(self->input) < -0.89f && MGSPlayerBody_checkClimbUpSpace(self) >= 0)
             ok = true;
         if ((u8)ok) {
             self->flags |= 0x10;
             self->timer = 0;
-            self->next = func_002E1234;
+            self->next = MGSPlayerBody_stateHangClimbUp;
             return;
         }
         /* matching device: keep the masked test separate from the saved byte. */
@@ -552,13 +562,13 @@ extern "C" void func_002E0E2C(Actor *self)
     f32 turn = GetX(self->input) * self->speed;
     self->motion = Scaled(self, SideStep(Negate(self->facing), turn));
     if (turn > 0.1f) {
-        func_0054F6A4(self, D_006FF1E0, 1.0f, 0);
-        func_00277118(self, 0, turn);
+        MGSPlayerBody_playMotion(self, D_006FF1E0, 1.0f, 0);
+        Puppet_setRate(self, 0, turn);
     } else if (turn < -0.1f) {
-        func_0054F6A4(self, D_006FF200, 1.0f, 0);
-        func_00277118(self, 0, -turn);
+        MGSPlayerBody_playMotion(self, D_006FF200, 1.0f, 0);
+        Puppet_setRate(self, 0, -turn);
     } else {
-        func_0054F6A4(self, D_006FF220, 1.0f, 0);
+        MGSPlayerBody_playMotion(self, D_006FF220, 1.0f, 0);
     }
     StepSound(self, turn);
 }

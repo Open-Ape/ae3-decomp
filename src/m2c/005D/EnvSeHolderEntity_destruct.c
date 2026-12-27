@@ -1,8 +1,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-M2C_UNK func_00375A70();
-void func_0037D6B8();
+M2C_UNK EnvSeHolder_destruct();
+void MessagePipe_destruct();
 extern M2C_UNK Entity_vtable;
 extern M2C_UNK EnvSeHolderEntity_vtable;
 
@@ -11,8 +11,8 @@ void EnvSeHolderEntity_destruct(M2C_UNK **arg0) {
 
     var_s0 = arg0;
     *var_s0 = &EnvSeHolderEntity_vtable;
-    func_0037D6B8((u8 *)arg0 + 0x88);
-    func_00375A70((u8 *)var_s0 + 0x80);
+    MessagePipe_destruct((u8 *)arg0 + 0x88);
+    EnvSeHolder_destruct((u8 *)var_s0 + 0x80);
     *var_s0 = &Entity_vtable;
     return;
 }
