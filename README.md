@@ -11,20 +11,27 @@
 <a href="https://discord.gg/NeUzz78wzC"><img src="https://img.shields.io/badge/Discord-join%20us-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
 </p>
 
-A matching decompilation of **Ape Escape 3** for PlayStation 2: C and C++ source code that compiles to the same machine
-code as the game's executable. One source tree serves the American, the European and the Japanese version (*Saru! Get
-You! 3*). Part of [Open-Ape](https://github.com/Open-Ape).
+[Open-Ape](https://github.com/Open-Ape) maintains this matching decompilation of **Ape Escape 3** for PlayStation 2.
+We compare each function built from our C, C++ and assembly sources with the corresponding code on the American,
+European and Japanese (*Saru! Get You! 3*) discs. The build doesn't link a complete PS2 executable.
 
-The decompilation is the base for a native PC port, [ae3-port](https://github.com/Open-Ape/ae3-port), in the style of
-OpenGOAL and OpenRAC: the game's own code compiled for PC with its own renderer, no emulation. An early version of it can
-be played from the beginning to the end.
+To play on PC, see [ae3-port](https://github.com/Open-Ape/ae3-port). It uses the code from this project with
+a native PC renderer.
+
+If you've ever swung the net too early, look at [how the Monkey Net works](docs/game/gadgets/net.md).
+The game looks for a target when you start the swing. If it finds none, the swing will miss even if a monkey
+runs under the net on the way down. You can follow `hasTarget` from `NetCatch::findMonkeys` to
+`NetCatch::updateApproach` in [net.h](include/game/gadgets/net.h).
 
 > **Warning.** This repository contains no game data, executables, disc images or proprietary toolchains. You need your
 > own copy of the game. Read [LEGAL.md](LEGAL.md) before contributing.
 
 ## Status
 
-Every function of the game is matched, in all three versions.
+All three releases match at the function level. A match requires the exact length and bytes, including the
+addresses of calls and data after relocation. The [checker](docs/contributing/workflow.md#what-counts-as-a-match)
+also compares the strings, constants and jump tables defined by the source. A single unresolved field rules
+out a match.
 
 | Version | Executable | Functions matched | Code bytes matched |
 |---|---|---|---|
@@ -34,24 +41,26 @@ Every function of the game is matched, in all three versions.
 
 ### Names
 
-Every function has a name now. Each stands in [config/symbol_addrs.txt](config/symbol_addrs.txt), with the reason for it
-where the name is ours.
+Every function has a name. Some names come from the game or a library's source code. We chose others
+based on what the function does. [The symbol list](config/symbol_addrs.txt) records the evidence for those
+choices. A byte match can't tell us whether we chose the right name.
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="docs/progress/names-dark.svg">
 <img src="docs/progress/names-light.svg" width="680" alt="How many functions have a real name: all, the game's own code, the libraries, and each area of the game">
 </picture>
 
-The names come from the game itself where it shows them: 310 classes are called what the original program calls them
-([docs/game/classes.md](docs/game/classes.md) gives the reason for each). Libraries with a public source have the names of
-that source. The others are ours and say what a function does. No compiler can check them as it checks the bytes, so some
-will be wrong. If you find a better one, [docs/contributing/style.md](docs/contributing/style.md#names) explains how to
-change it. Variables, fields and arguments still have many placeholders.
+[The class list](docs/game/classes.md) explains how we identified 310 class names in the game.
+If you spot a mistake, see [how to suggest a name](docs/contributing/style.md#names).
 
-The game was written in several hundred source files, one for the net, one for the pink boss, one for the pause menu. 486
-of them can still be told apart in the executable ([docs/game/files.md](docs/game/files.md)). The areas above come from
-this list, and the goal is that the sources become these files again, so that somebody who knows C++ can open one and
-read it. How far that is:
+The executable gives us enough clues to group functions into [486 likely source files](docs/game/files.md).
+We don't know their original filenames. We're regrouping the functions in [src/game/](src/game/). For instance,
+[net.cpp](src/game/gadgets/net.cpp) chooses the swing based on the player's stance.
+[NetCatch_playSwing.cpp](src/game/gadgets/net/NetCatch_playSwing.cpp) sets the timing of the animation.
+
+The [readability table](tools/readability.py) excludes libraries and code unique to Japan. A function counts
+as named when it has a name without a placeholder address. The last two rows count occurrences in the source.
+Many arguments, variables and structure fields still have temporary names.
 
 <!-- readability -->
 | The game's own code | Now | Of | Share |
@@ -66,35 +75,26 @@ read it. How far that is:
 
 ### What the numbers mean
 
-The sources are C and C++, except for 28 functions (5,524 bytes) that were assembly in the original program and are
-assembly here too (`src/asm/`): MPEG motion compensation, program entry, exception and thread switching, `setjmp` and
-`longjmp`, a cache routine and a kernel call. Another 164, nearly all of them kernel call stubs, were assembly as well;
-they are written as C functions around the instruction. `config/original_asm.txt` lists both groups, and the build
-refuses an assembly source for any other function.
+The **Code bytes matched** column covers the functions in each executable's `.text` section. The sources refer to game
+tables, models, text and VU microcode by address. The [roadmap](docs/ROADMAP.md) covers the remaining
+work on data, types and linking.
 
-**Matched** means that the compiled function is the same as in the executable, byte for byte and at its exact length.
-Addresses are filled in by the linker's rules and compared too, and so are the function's strings, constants and jump
-tables ([docs/contributing/workflow.md](docs/contributing/workflow.md)).
+The totals include [192 functions originally written in assembly](config/original_asm.txt). We keep 28 of
+them (5,524 bytes) in [src/asm/](src/asm/), including MPEG motion compensation, program entry and thread
+switching. The other 164 are C wrappers around assembly instructions, mostly kernel calls. The build rejects
+standalone assembly sources for functions outside that list.
 
-What the numbers do not say:
+A *matching device* helps the compiler reproduce a particular instruction sequence. For example, a register
+pin tells GCC which register to use. About 2,800 of 11,600 source files mark these devices, and about 1,000
+functions need extra compiler options for their folder. Some [vector routines](docs/contributing/vu0_and_128bit.md)
+use an inline assembly block. See [the source guide](src/README.md) for details.
 
-- **Data.** The game's tables, models, text and VU microcode are not in this repository. The sources refer to them by
-  address.
-- **Linking.** No complete executable is linked yet. The functions are compared one by one.
-- **Types.** Many structs and variables still have the placeholders of the decompiler. Making the sources readable is the
-  goal of the present work ([docs/ROADMAP.md](docs/ROADMAP.md)).
-- **Help for the compiler.** Many functions match only with a *matching device* in the source (a register pin, an empty
-  asm statement, a volatile access; marked in about 2,800 of 11,600 source files) or with an extra compiler option for
-  their folder (about 1,000 functions). Some vector routines are one asm block that follows the retail instructions. See
-  [docs/contributing/vu0_and_128bit.md](docs/contributing/vu0_and_128bit.md) and [src/README.md](src/README.md).
+Most game code uses Sony's EE GCC 3.2 at `-Os`. The libraries use [four other EE GCC releases](docs/build/toolchain.md).
+We build Lua 5.0 (399 functions), expat 1.95.8 (261), newlib (161), zlib 1.2.1 (64) and GCC's libgcc, libsupc++
+and libstdc++ from their published sources in `src/lib/`.
 
-Most of the game's own code was built with Sony's EE GCC 3.2 at `-Os`, the libraries with four other EE GCC releases
-([docs/build/toolchain.md](docs/build/toolchain.md)). Libraries with public source are built from that source in
-`src/lib/`: Lua 5.0 (399 functions), expat 1.95.8 (261), newlib (161), zlib 1.2.1 (64) and GCC's libgcc, libsupc++ and
-libstdc++.
-
-`python3 tools/progress.py` prints the current numbers. [ByteMatch](https://bytematch.dev/Open-Ape/ae3-decomp) tracks all
-three versions with a comparison of its own ([objdiff](https://github.com/encounter/objdiff)).
+After a build, run `python3 tools/progress.py --complete` to check coverage. [ByteMatch](https://bytematch.dev/Open-Ape/ae3-decomp)
+tracks all three releases using [objdiff](https://github.com/encounter/objdiff).
 
 ## Supported versions
 
@@ -112,11 +112,15 @@ Expected SHA-1 of the executables:
 07a3711c8a7785b663c6094ffe32371ee659410e  SCPS_150.96
 ```
 
-How one source tree covers all three, and what differs: [docs/build/versions.md](docs/build/versions.md).
+Some [regional differences](docs/build/versions.md) affect play. In [`NinjaWallRun::run`](include/game/player/ninja.h),
+the Japanese version counts down the frames left in a wall run. The later versions check whether the ninja has
+moved 200 units horizontally from the starting point.
 
 ## Setup
 
-On Linux, or on Windows in WSL:
+Use Linux or Ubuntu in WSL. The [build guide](docs/build/building.md) lists the packages and compilers to install.
+A full build needs five releases of Sony's EE GCC. With just `x040921` you can
+[check one game source file](docs/build/building.md#check-one-file) after the split.
 
 ```
 git clone https://github.com/Open-Ape/ae3-decomp.git && cd ae3-decomp
@@ -129,16 +133,11 @@ python3 -m venv .venv
 bash tools/build.sh                                       # compiles src/ and compares every function
 ```
 
-`tools/build.sh` needs five releases of Sony's EE GCC, which are not part of this repository. One of them is enough to
-check the game's own code with `tools/check_one.sh`. Where to get them, the packages they need and every step in detail:
-[docs/build/building.md](docs/build/building.md).
-
 ## Contributing
 
-Start with [CONTRIBUTING.md](CONTRIBUTING.md). The work that is left is on types, headers and data
-([docs/ROADMAP.md](docs/ROADMAP.md)). All docs are listed in [docs/README.md](docs/README.md). Questions and discussion:
-[Discord](https://discord.gg/NeUzz78wzC). Keep the build matching retail. Never commit game images, extracted game data,
-disassembly or proprietary compiler binaries.
+Start with [CONTRIBUTING.md](CONTRIBUTING.md). The [roadmap](docs/ROADMAP.md) lists work on types, headers
+and data. See the [documentation index](docs/README.md) or ask on [Discord](https://discord.gg/NeUzz78wzC).
+Keep the build matching retail. Never commit game images, extracted data, disassembly or proprietary compilers.
 
 ## Related projects and credits
 
