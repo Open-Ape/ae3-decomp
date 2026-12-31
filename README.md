@@ -148,7 +148,7 @@ Keep the build matching retail. Never commit game images, extracted data, disass
   organised.
 - [AutoMoo](https://github.com/AutoMoo) contributed newlib and GCC's libraries from their original sources, game
   functions, and the addresses of many library functions, from a separate rebuild that relinks the whole executable.
-  [RareSlyFustic](https://github.com/RareSlyFustic) contributed a clean-up of navigation code.
+  [RareSkyFustik](https://github.com/RareSkyFustik) contributed a clean-up of navigation code.
 - Tools and libraries of other projects: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## License
